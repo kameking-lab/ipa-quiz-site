@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { AlertTriangle, ExternalLink, HomeIcon, MessageSquare, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { captureException } from "@/lib/monitoring/sentry";

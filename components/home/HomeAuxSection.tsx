@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { CalendarClock, MessageCircleQuestion, RotateCcw } from "lucide-react";
 import { createHistoryStore } from "@/lib/storage/history";
 import { EXAM_LABELS } from "@/lib/utils";

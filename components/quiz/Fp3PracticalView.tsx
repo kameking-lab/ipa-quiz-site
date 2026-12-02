@@ -1,6 +1,6 @@
 import {NativeQuestionGate} from "@/mobile/shared/NativeQuestionGate";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import type { PracticalQuestion, getPracticalEdition } from "@/lib/fp3/practical";
 function Fp3PracticalViewBody({edition,data,q,source}:{edition:string;data:Omit<NonNullable<ReturnType<typeof getPracticalEdition>>,"questions">;q:PracticalQuestion;source:{question:string;answer:string}}) {

@@ -60,10 +60,10 @@ describe("official exam library integration", () => {
     const surveySnapshot = answerSnapshot.filter(([id]) => String(id).startsWith("private-gsi-survey-assistant-20261021-"));
     const peIds = new Set(EXAM_CATALOG.filter(entry => entry.group === "pe-first").flatMap(entry => (loadExamPaper(entry.id) ?? []).map(question => question.id)));
     const peSnapshot = answerSnapshot.filter(([id]) => peIds.has(String(id)));
-    expect(answerSnapshot).toHaveLength(5598);
+    expect(answerSnapshot).toHaveLength(5599);
     expect(createHash("sha256").update(JSON.stringify(answerSnapshot)).digest("hex"))
-      .toBe("8ef01d1a490868ce59f8afb0d5b964d2a15bd40ebbce3a72ad29d58193dd66b6");
-    expect(peSnapshot).toHaveLength(2222);
+      .toBe("0b6e674dc1a10aed0e4edec7a97b1145425ff8f2d49899ea1bfacaee8370f723");
+    expect(peSnapshot).toHaveLength(2223);
     // Bound to the existing packet's 55 officialKey values; 2026 No.12 stays unscored.
     expect(surveySnapshot).toHaveLength(55);
     expect(createHash("sha256").update(JSON.stringify(surveySnapshot)).digest("hex"))

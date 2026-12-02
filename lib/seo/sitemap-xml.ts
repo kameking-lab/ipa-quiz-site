@@ -7,23 +7,16 @@ import { DENKEN3_NATIVE_QUESTIONS, denken3NativeQuestionPaths, denken3NativeSubj
 import { getFp1ExtensionQuestions } from "@/lib/fp1/published-extension";
 import { publicBlogDates } from "@/lib/blog/editorial";
 import { getAllBlogSummaries } from "@/data/blog";
-import { getLastUpdatedISO } from "@/lib/questions/last-updated";
 import { SITE_BASE_URL } from "./config";
-import { isIndexableCategoryCollection } from "./collection-policy";
+import { mergedTopic } from "./topic-destinations";
 import {
   getAvailableExams,
   getQuestionsByExamStrict,
   groupByCategory,
   groupByYearSeason,
 } from "./exam-meta";
-import { questionPagePath } from "./question-url";
-import {
-  SITEMAP_CHUNK_SIZE,
-  getIndexableQuestions,
-  getSitemapQuestions,
-  getSitemapChunkCount,
-} from "./sitemap-pagination";
-import { getHubTopics } from "./topics";
+import { questionSitemapChunks } from "./question-sitemap-chunks";
+import { getAllTopics } from "./topics";
 import { KEYWORD_PAGES } from "@/data/keywords";
 import { FEATURE_LANDING_PAGES } from "@/data/features";
 import { getAllEssayQuestions } from "@/lib/essay/load";
@@ -40,19 +33,6 @@ import { getPublishedQualificationGroups } from "@/lib/qualifications/published-
 import { QUALIFICATION_GROUPS, qualificationGroupPath } from "@/lib/qualifications/groups";
 import { EXAM_CODE_ALIASES } from "@/lib/questions/exam-aliases";
 
-// Build date (YYYY-MM-DD). Auto-advances every deploy, so genuinely static
-// pages no longer carry a hand-maintained literal that goes stale (E-5).
-const STATIC_CONTENT_DATE = new Date().toISOString().slice(0, 10);
-// Newest question last-updated date, computed from the data — auto-advances
-// when content is regenerated instead of being a fixed literal (E-5).
-const CONTENT_LAST_UPDATED = ((): string => {
-  let max = "";
-  for (const q of getIndexableQuestions()) {
-    const d = getLastUpdatedISO(q);
-    if (d > max) max = d;
-  }
-  return max || STATIC_CONTENT_DATE;
-})();
 // Hub blog article slugs from PR #241 — receive elevated priority 0.8
 const HUB_BLOG_SLUGS = new Set([
   "kakumon-gakushuu-science",
@@ -94,7 +74,7 @@ const RECOMMENDED_BOOKS_EXAMS = [
 // they carry `robots: { index: false }` in their page metadata or are blocked
 // by robots.txt. Including them here would contradict crawler signals.
 const STATIC_ROUTES: UrlEntry[] = [
-  { url: `${SITE_BASE_URL}/e-learning/exams`, lastModified: "2026-09-11", changeFrequency: "monthly", priority: 0.8 },
+  { url: `${SITE_BASE_URL}/e-learning/exams`, changeFrequency: "monthly", priority: 0.8 },
   ...QUALIFICATION_HUBS.map((hub): UrlEntry => ({
     url: `${SITE_BASE_URL}${qualificationHubPath(hub.slug)}`,
     lastModified: getQualificationHubEntries(hub).reduce(
@@ -105,50 +85,50 @@ const STATIC_ROUTES: UrlEntry[] = [
     priority: 0.8,
   })),
   ...EXAM_CATALOG.map((entry): UrlEntry => ({ url: `${SITE_BASE_URL}/e-learning/exams/${entry.id}`, lastModified: entry.checkedAt, changeFrequency: "monthly", priority: 0.7 })),
-  { url: `${SITE_BASE_URL}/ipa`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "daily", priority: 0.9 },
-  { url: `${SITE_BASE_URL}/qualifications`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.8 },
-  { url: SITE_BASE_URL, lastModified: STATIC_CONTENT_DATE, changeFrequency: "daily", priority: 1 },
-  { url: `${SITE_BASE_URL}/modes/year`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { url: `${SITE_BASE_URL}/ipa`, changeFrequency: "daily", priority: 0.9 },
+  { url: `${SITE_BASE_URL}/qualifications`, changeFrequency: "monthly", priority: 0.8 },
+  { url: SITE_BASE_URL, changeFrequency: "daily", priority: 1 },
+  { url: `${SITE_BASE_URL}/modes/year`, changeFrequency: "monthly", priority: 0.8 },
   { url: `${SITE_BASE_URL}/topics`, changeFrequency: "weekly", priority: 0.8 },
-  { url: `${SITE_BASE_URL}/glossary`, lastModified: CONTENT_LAST_UPDATED, changeFrequency: "monthly", priority: 0.7 },
-  { url: `${SITE_BASE_URL}/keywords`, lastModified: CONTENT_LAST_UPDATED, changeFrequency: "weekly", priority: 0.7 },
+  { url: `${SITE_BASE_URL}/glossary`, changeFrequency: "monthly", priority: 0.7 },
+  { url: `${SITE_BASE_URL}/keywords`, changeFrequency: "weekly", priority: 0.7 },
   ...KEYWORD_PAGES.map(
     (p): UrlEntry => ({
       url: `${SITE_BASE_URL}/keywords/${p.slug}`,
-      lastModified: CONTENT_LAST_UPDATED,
+
       changeFrequency: "monthly",
       priority: 0.7,
     }),
   ),
-  { url: `${SITE_BASE_URL}/features`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { url: `${SITE_BASE_URL}/features`, changeFrequency: "monthly", priority: 0.8 },
   ...FEATURE_LANDING_PAGES.map(
     (p): UrlEntry => ({
       url: `${SITE_BASE_URL}/features/${p.slug}`,
-      lastModified: STATIC_CONTENT_DATE,
+
       changeFrequency: "monthly",
       priority: 0.8,
     }),
   ),
-  { url: `${SITE_BASE_URL}/why-kakomon-ai`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { url: `${SITE_BASE_URL}/why-kakomon-ai`, changeFrequency: "monthly", priority: 0.8 },
   { url: `${SITE_BASE_URL}/blog`, changeFrequency: "weekly", priority: 0.8 },
   // /success-stories は廃止・301。/essays は noindex。
   // noindex ページを sitemap に載せるとクローラ signal が矛盾するため除外する。
-  { url: `${SITE_BASE_URL}/mock-exam`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.6 },
+  { url: `${SITE_BASE_URL}/mock-exam`, changeFrequency: "monthly", priority: 0.6 },
   { url: `${SITE_BASE_URL}/challenge`, changeFrequency: "daily", priority: 0.6 },
-  { url: `${SITE_BASE_URL}/essay`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.6 },
-  { url: `${SITE_BASE_URL}/study-plan`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.7 },
-  { url: `${SITE_BASE_URL}/sitemap`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "weekly", priority: 0.5 },
-  { url: `${SITE_BASE_URL}/faq`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.4 },
-  { url: `${SITE_BASE_URL}/about`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.8 },
-  { url: `${SITE_BASE_URL}/contact`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.4 },
-  { url: `${SITE_BASE_URL}/transparency`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.8 },
-  { url: `${SITE_BASE_URL}/community-guidelines`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.4 },
-  { url: `${SITE_BASE_URL}/updates`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "monthly", priority: 0.4 },
-  { url: `${SITE_BASE_URL}/license`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "yearly", priority: 0.3 },
+  { url: `${SITE_BASE_URL}/essay`, changeFrequency: "monthly", priority: 0.6 },
+  { url: `${SITE_BASE_URL}/study-plan`, changeFrequency: "monthly", priority: 0.7 },
+  { url: `${SITE_BASE_URL}/sitemap`, changeFrequency: "weekly", priority: 0.5 },
+  { url: `${SITE_BASE_URL}/faq`, changeFrequency: "monthly", priority: 0.4 },
+  { url: `${SITE_BASE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
+  { url: `${SITE_BASE_URL}/contact`, changeFrequency: "monthly", priority: 0.4 },
+  { url: `${SITE_BASE_URL}/transparency`, changeFrequency: "monthly", priority: 0.8 },
+  { url: `${SITE_BASE_URL}/community-guidelines`, changeFrequency: "monthly", priority: 0.4 },
+  { url: `${SITE_BASE_URL}/updates`, changeFrequency: "monthly", priority: 0.4 },
+  { url: `${SITE_BASE_URL}/license`, changeFrequency: "yearly", priority: 0.3 },
   { url: `${SITE_BASE_URL}/stats`, changeFrequency: "daily", priority: 0.8 },
-  { url: `${SITE_BASE_URL}/terms`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "yearly", priority: 0.2 },
-  { url: `${SITE_BASE_URL}/privacy`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "yearly", priority: 0.4 },
-  { url: `${SITE_BASE_URL}/operator`, lastModified: STATIC_CONTENT_DATE, changeFrequency: "yearly", priority: 0.2 },
+  { url: `${SITE_BASE_URL}/terms`, changeFrequency: "yearly", priority: 0.2 },
+  { url: `${SITE_BASE_URL}/privacy`, changeFrequency: "yearly", priority: 0.4 },
+  { url: `${SITE_BASE_URL}/operator`, changeFrequency: "yearly", priority: 0.2 },
 ];
 
 function getBlogRoutes(): UrlEntry[] {
@@ -190,23 +170,23 @@ function getExamHubRoutes(): UrlEntry[] {
     if (questions.length === 0) continue;
     entries.push({
       url: `${SITE_BASE_URL}/${exam}`,
-      lastModified: CONTENT_LAST_UPDATED,
+
       changeFrequency: "weekly",
       priority: 0.9,
     });
     for (const g of groupByYearSeason(questions)) {
       entries.push({
         url: `${SITE_BASE_URL}/${exam}/${g.key}`,
-        lastModified: CONTENT_LAST_UPDATED,
+
         changeFrequency: "yearly",
         priority: 0.6,
       });
     }
     for (const c of groupByCategory(questions)) {
-      if (!isIndexableCategoryCollection(c.count)) continue;
+      if (mergedTopic(exam, c.category)) continue;
       entries.push({
         url: `${SITE_BASE_URL}/${exam}/topic/${encodeURIComponent(c.category)}`,
-        lastModified: CONTENT_LAST_UPDATED,
+
         changeFrequency: "monthly",
         priority: 0.65,
       });
@@ -252,7 +232,7 @@ function getFpPracticalRoutes(): UrlEntry[] {
 }
 
 function getTopicHubRoutes(): UrlEntry[] {
-  return getHubTopics(80, 4).map((t) => ({
+  return getAllTopics().map((t) => ({
     url: `${SITE_BASE_URL}/topics/${encodeURIComponent(t.slug)}`,
     changeFrequency: "weekly",
     priority: 0.7,
@@ -304,7 +284,6 @@ ${entries.map(renderUrl).join("\n")}
  * カテゴリ別 sitemap (main/exams/topics/blog/books/questions chunks) を束ねる。
  */
 export function renderSitemapIndexXml(): string {
-  const now = new Date().toISOString();
   const entries: string[] = [
     `${SITE_BASE_URL}/sitemap/main.xml`,
     `${SITE_BASE_URL}/sitemap/exams.xml`,
@@ -315,14 +294,11 @@ export function renderSitemapIndexXml(): string {
     // /sitemap/essays.xml と /sitemap/success-stories.xml は意図的に外す:
     // 配下ページは noindex（致命傷③）であり、sitemap 掲載は矛盾シグナルになる。
   ];
-  const chunkCount = getSitemapChunkCount();
-  for (let i = 0; i < chunkCount; i += 1) {
-    entries.push(`${SITE_BASE_URL}/sitemap/questions/${i}.xml`);
-  }
+  entries.push(...questionSitemapChunks().map(chunk => `${SITE_BASE_URL}/sitemap/questions/${chunk.id}`));
   const items = entries
     .map(
       (loc) =>
-        `  <sitemap><loc>${xmlEscape(loc)}</loc><lastmod>${now}</lastmod></sitemap>`,
+        `  <sitemap><loc>${xmlEscape(loc)}</loc></sitemap>`,
     )
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -333,16 +309,12 @@ ${items}
 }
 
 export function renderMainSitemapXml(): string {
-  // STATIC_ROUTES entries already carry per-entry lastModified dates.
-  // Dynamic pages (/topics index, /stats, /challenge, /blog, /ranking, /review)
-  // that reflect live data get the current build timestamp as a fallback.
-  const now = new Date().toISOString();
   return renderUrlSet([
-    ...STATIC_ROUTES.map((r) => ({ lastModified: now, ...r })),
+    ...STATIC_ROUTES,
     ...getPublishedQualificationGroups().map(({ group }) => ({
       url: `${SITE_BASE_URL}${qualificationGroupPath(group.slug)}`, changeFrequency: "monthly", priority: 0.8,
     })),
-    ...getEssayRoutes().map((r) => ({ lastModified: now, ...r })),
+    ...getEssayRoutes(),
   ]);
 }
 
@@ -361,8 +333,7 @@ export function renderFpPracticalSitemapXml(): string {
 }
 
 export function renderTopicsSitemapXml(): string {
-  const now = new Date().toISOString();
-  return renderUrlSet(getTopicHubRoutes().map((r) => ({ ...r, lastModified: now })));
+  return renderUrlSet(getTopicHubRoutes());
 }
 
 export function renderBlogSitemapXml(): string {
@@ -370,20 +341,12 @@ export function renderBlogSitemapXml(): string {
 }
 
 export function renderBooksSitemapXml(): string {
-  return renderUrlSet(getBookRoutes().map((r) => ({ ...r, lastModified: CONTENT_LAST_UPDATED })));
+  return renderUrlSet(getBookRoutes());
 }
 
-export function renderQuestionsSitemapChunkXml(pageIndex: number): string {
-  const indexable = getSitemapQuestions();
-  const start = pageIndex * SITEMAP_CHUNK_SIZE;
-  const slice = indexable.slice(start, start + SITEMAP_CHUNK_SIZE);
-  return renderUrlSet(
-    slice.map((q) => ({
-      url: `${SITE_BASE_URL}${questionPagePath(q)}`,
-      lastModified: getLastUpdatedISO(q),
-      changeFrequency: "yearly",
-      priority: 0.5,
-    })),
-  );
+export function renderQuestionsSitemapChunkXml(id: string): string {
+  const chunk = questionSitemapChunks().find(chunk => chunk.id === id);
+  return renderUrlSet((chunk?.entries ?? []).map(({ path, date }) => ({
+    url: `${SITE_BASE_URL}${path}`, lastModified: date, changeFrequency: "yearly", priority: 0.5,
+  })));
 }
-

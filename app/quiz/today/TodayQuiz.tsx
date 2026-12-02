@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { QuizClient } from "../QuizClient";
 import { listPacePlans, retainConfirmedExamDays } from "@/lib/study-plan/pace-storage";
 import { clearBatchQuestion, loadPlanCatalog, loadPlanSchedule, paceAttempts, type CatalogQuestion } from "@/lib/study-plan/client";

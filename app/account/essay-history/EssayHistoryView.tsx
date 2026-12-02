@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { useEffect, useMemo, useState } from "react";
 import { Trash2, ChevronRight, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";

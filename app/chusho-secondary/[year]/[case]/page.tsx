@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { CaseSource } from "@/components/chusho-secondary/CaseSource";
 import { CHUSHO_SECONDARY_CASES, getChushoCase, chushoCasePath, chushoQuestionPath, INDEPENDENT_EXAMPLE_NOTICE } from "@/lib/chusho-secondary/data";
@@ -11,7 +11,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const paramsValue = await params;
   const p = getChushoCase(Number(paramsValue.year), paramsValue.case);
   if (!p) return {};
-  return { title: `${p.year}年度 中小企業診断士二次 ${p.caseTitle}｜原問と独自解答例`, alternates: { canonical: chushoCasePath(p.year, p.case) } };
+  return {
+    description: `${p.year}年度の中小企業診断士二次試験、${p.caseTitle}（${p.domain}）。全${p.questions.length}問の原問と配点を確認し、記述した解答を独自解答例と比較できます。`,
+    title: `${p.year}年度 中小企業診断士二次 ${p.caseTitle}｜原問と独自解答例`,
+    alternates: { canonical: chushoCasePath(p.year, p.case) },
+  };
 }
 export default async function ChushoCasePage({ params }: Props) {
   const value = await params;

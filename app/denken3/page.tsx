@@ -5,17 +5,20 @@ import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import { Suspense } from "react";
 import { Denken3Practice, Denken3PracticeSelection, type PracticePeriod } from "./Denken3Practice";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { DENKEN3_QUESTIONS } from "@/data/questions/denken3";
 import { ExamYearArchiveLinks } from "@/components/seo/ExamYearArchiveLinks";
 import type { Session } from "@/lib/questions/types";
 import { DENKEN3_NATIVE_QUESTIONS, DENKEN3_NATIVE_SUBJECTS, DENKEN3_PUBLISHED_ORIGINAL_COUNT, denken3NativeSittingLabel, denken3NativeSubjectPath } from "@/lib/denken3/native";
 
-const searchMetadata = formatExamSearchMetadata("電験三種", DENKEN3_PUBLISHED_ORIGINAL_COUNT, DENKEN3_QUESTIONS.map(q => q.year));
-export const metadata: Metadata = withCanonicalSocialMetadata({
-  ...searchMetadata,
-  alternates: { canonical: "/denken3" },
-});
+const searchMetadata = formatExamSearchMetadata(
+  "電験三種", DENKEN3_PUBLISHED_ORIGINAL_COUNT,
+  [...DENKEN3_QUESTIONS.map(q => q.year), ...DENKEN3_NATIVE_QUESTIONS.map(q => q.year)],
+);
+export const metadata: Metadata = {
+  ...withCanonicalSocialMetadata({ ...searchMetadata, alternates: { canonical: "/denken3" } }),
+  title: { absolute: searchMetadata.title },
+};
 
 const SUBJECTS: { session: Session; name: string; description: string }[] = [
   { session: "riron", name: "理論", description: "電気・電子の基礎と計測" },

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { CalendarDays, Trash2 } from "lucide-react";
 import { SchedulePlanner } from "@/components/SchedulePlanner";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";

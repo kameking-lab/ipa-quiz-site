@@ -1,6 +1,6 @@
 import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { SENTAKU_EDITIONS, getSentakuEdition, sentakuPath } from "@/lib/sharoushi/sentaku";
 export const dynamicParams=false;

@@ -2,7 +2,7 @@ import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
 import { filterReferralPapers } from "@/lib/analytics/referral-query";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 
@@ -90,23 +90,6 @@ export default async function QualificationHubPage({ params, searchParams }: Qua
   const url = `${SITE_BASE_URL}${path}`;
   const description = hubDescription(hub, papers);
   const schemas = [
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      name: `${hub.name}の過去問`,
-      description,
-      url,
-      mainEntity: {
-        "@type": "ItemList",
-        numberOfItems: papers.length,
-        itemListElement: papers.map(({ entry }, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          name: `${entry.subject} ${describeExamDate(entry)}`,
-          url: `${SITE_BASE_URL}${examPath(entry.id)}`,
-        })),
-      },
-    },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",

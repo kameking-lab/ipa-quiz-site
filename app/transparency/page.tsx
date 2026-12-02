@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { HISTORY_PRIVACY_COPY, AI_RATE_LIMIT_PRIVACY_COPY } from "@/lib/privacy/disclosure";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { AMAZON_ASSOCIATE_DISCLOSURE } from "@/data/recommended-books";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

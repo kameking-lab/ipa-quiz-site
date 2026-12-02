@@ -19,5 +19,8 @@ it("does not put protected FP bodies into HTML/Flight metadata when the shared g
 });
 it("keeps ordinary public metadata when the shared gate is disabled",async()=>{
   vi.stubEnv("WEB_STRICT_CONTENT_GATE","false");vi.stubEnv("MOBILE_IAP_ENABLED","true");
-  for(const metadata of [fp2,fp3])expect((await metadata({params:Promise.resolve({edition:"fixture",number:"1"})})).description).toBe(body);
+  for (const [metadata, level] of [[fp2, 2], [fp3, 3]] as const) {
+    const result = await metadata({ params: Promise.resolve({ edition: "fixture", number: "1" }) });
+    expect(result.description).toBe(`FP${level}級実技 fixture 問1。${body}`);
+  }
 });

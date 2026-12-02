@@ -1,7 +1,7 @@
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { ContentPage } from "@/mobile/server/ContentPage";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import {
   NOTE_IDS, getAnnotatedNote, annotatedNotePath, NOTES_PATH,

@@ -3,7 +3,7 @@ import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import { questionNumberLabel } from "@/lib/questions/display";
 import { practiceCategoryLabel, practiceSessionLabel } from "@/lib/questions/practice-session";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 
@@ -17,18 +17,14 @@ import {
 } from "@/lib/seo/exam-meta";
 import { questionPagePath } from "@/lib/seo/question-url";
 import { decodeRouteSegment } from "@/lib/seo/route-segment";
-import { isIndexableCategoryCollection } from "@/lib/seo/collection-policy";
+import { mergedTopic } from "@/lib/seo/topic-destinations";
+import { topicContext } from "@/lib/seo/topic-context";
 import { isPlaceholderExplanation } from "@/lib/questions/filter";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-// ~1,900 (exam, category) pages render on their first request and are then
-// cached until the next deployment (no revalidate: content changes only on
-// deploy). The reachable set is unchanged: the page 404s unless the exam is
-// available and the category has at least one question in the strict pool —
-// exactly the pairs the old full prerender listed (see
-// __tests__/seo/adk-collection-indexing.test.ts).
+// Retained categories are cached on first access.
 export const dynamicParams = true;
 
 function topicHeading(examName: string, categoryLabel: string): string {
@@ -57,14 +53,16 @@ export async function generateMetadata({
   if (category === undefined) {
     return { title: "分野が見つかりません", robots: { index: false } };
   }
+  const destination = mergedTopic(exam, category);
+  if (destination) return { alternates: { canonical: destination }, robots: { index: false, follow: true } };
   const questionCount = getQuestionsByExamStrict(exam as ExamCode)
     .filter((q) => q.category === category).length;
   const categoryLabel = practiceCategoryLabel(category, exam as ExamCode);
   const examName = examLabel(exam as ExamCode);
   const topic = topicHeading(examName, categoryLabel);
   const title = `${topic} 過去問・解説`;
-  const subject = examName === categoryLabel ? examName : `${examName}試験の「${categoryLabel}」分野`;
-  const description = `${subject}の過去問をまとめて確認できます。AI解説付きで理解を深められます。`;
+  const subject = examName === categoryLabel ? examName : `${examName}の「${categoryLabel}」`;
+  const description = `${subject}の過去問${questionCount.toLocaleString("ja-JP")}問を掲載。出題年度と問題文から選び、答えと解説を確認できます。`;
   const ogImageUrl = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
     type: "topic",
     title: categoryLabel,
@@ -74,7 +72,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `/${exam}/topic/${encodeURIComponent(category)}` },
-    robots: { index: isIndexableCategoryCollection(questionCount), follow: true },
+    robots: { index: questionCount > 0, follow: true },
     openGraph: {
       title,
       description,
@@ -96,7 +94,7 @@ export default async function ExamTopicPage({
   const { exam, topicSlug } = await params;
   if (!getAvailableExams().includes(exam as ExamCode)) notFound();
   const category = decodeRouteSegment(topicSlug);
-  if (category === undefined) notFound();
+  if (category === undefined || mergedTopic(exam, category)) notFound();
   const code = exam as ExamCode;
   const pool = getQuestionsByExamStrict(code)
     .filter((q) => q.category === category)
@@ -106,6 +104,7 @@ export default async function ExamTopicPage({
   const examName = examLabel(code);
   const topic = topicHeading(examName, categoryLabel);
 
+  const context = topicContext(pool, category, `/${exam}/topic/${encodeURIComponent(category)}`);
   const absUrl = `${SITE_BASE_URL}/${exam}/topic/${encodeURIComponent(category)}`;
 
   const jsonLd = {
@@ -181,6 +180,11 @@ export default async function ExamTopicPage({
           </h1>
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
             <Badge variant="outline">{pool.length} 問</Badge>
+            {context.mentions && <span>解説で扱う主な用語：{context.mentions}</span>}
+            <span>関連分野：{context.related.map(({ href, label }, i) => (
+              <span key={label}>{i > 0 && "、"}{href
+                ? <Link href={href} prefetch={false} className="underline">{label}</Link> : label}</span>
+            ))}</span>
           </div>
         </header>
 
@@ -203,6 +207,7 @@ export default async function ExamTopicPage({
               <li key={q.id}>
                 <Link
                   href={questionPagePath(q)}
+                  prefetch={false}
                   className="group flex items-start gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-muted/30"
                 >
                   <span className="flex h-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft px-2.5 text-xs font-bold text-primary-soft-foreground">

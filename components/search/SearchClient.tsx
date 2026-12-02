@@ -3,7 +3,7 @@ import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import {
   ArrowRight,
   Loader2,

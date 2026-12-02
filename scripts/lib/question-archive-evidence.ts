@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Question } from "@/lib/questions/types";
@@ -8,7 +9,8 @@ const JEMAI = ["www.jemai.or.jp"];
 
 export const OFFICIAL_ARCHIVE_HOSTS: Readonly<Record<string, readonly string[]>> = {
   amateur1: NICHIMU, amateur2: NICHIMU, general1: NICHIMU, general2: NICHIMU,
-  "koku-toku": NICHIMU, maritime1: NICHIMU, maritime2: NICHIMU,
+  "koku-toku": NICHIMU, general3: NICHIMU, maritime1: NICHIMU, maritime2: NICHIMU,
+  maritime3: NICHIMU, "aviation-comm": NICHIMU,
   "riku-tech1": NICHIMU, "riku-tech2": NICHIMU,
   "cfp-realestate": JAFP, "cfp-souzoku": JAFP, fp2: JAFP,
   "kogai-01": JEMAI, "kogai-taiki-gairon": JEMAI, "kogai-taiki-tokuron": JEMAI,
@@ -52,12 +54,22 @@ export interface ArchivePaperEvidence {
   }[];
 }
 
-export function indexArchiveEvidence(papers: readonly ArchivePaperEvidence[]) {
-  const indexed = new Map<string, { paper: ArchivePaperEvidence; entry: ArchivePaperEvidence["questions"][number] }>();
+export function indexArchiveEvidence(
+  papers: readonly ArchivePaperEvidence[],
+  verifyStoredPdf: (doc: OfficialPdf) => boolean = () => false,
+) {
+  const indexed = new Map<string, {
+    paper: ArchivePaperEvidence;
+    entry: ArchivePaperEvidence["questions"][number];
+    storedQuestion: boolean;
+    storedAnswer: boolean;
+  }>();
   for (const paper of papers) {
+    const storedQuestion = verifyStoredPdf(paper.question);
+    const storedAnswer = verifyStoredPdf(paper.answer);
     for (const entry of paper.questions) {
       if (indexed.has(entry.id)) throw new Error(`出典台帳で問題IDが重複しています (${entry.id})`);
-      indexed.set(entry.id, { paper, entry });
+      indexed.set(entry.id, { paper, entry, storedQuestion, storedAnswer });
     }
   }
   return indexed;
@@ -67,7 +79,22 @@ export type ArchiveEvidence = ReturnType<typeof indexArchiveEvidence>;
 
 export function loadArchiveEvidence(root: string): ArchiveEvidence {
   const path = join(root, "docs", "question-sources", "verified-archive-papers.json");
-  return indexArchiveEvidence(JSON.parse(readFileSync(path, "utf8")) as ArchivePaperEvidence[]);
+  const stored = new Map<string, boolean>();
+  return indexArchiveEvidence(JSON.parse(readFileSync(path, "utf8")) as ArchivePaperEvidence[], doc => {
+    const match = /^https:\/\/www\.kakomon-ai\.jp\/questions\/source-archive\/nichimu\/([a-f0-9]{64})\.pdf$/u.exec(doc.archiveUrl ?? "");
+    if (!match || match[1] !== doc.sha256 || !officialPdfUrl(doc.originalUrl, NICHIMU)) return false;
+    const filename = doc.sha256 + ".pdf";
+    const previous = stored.get(filename);
+    if (previous !== undefined) return previous;
+    let valid = false;
+    try {
+      const bytes = readFileSync(join(root, "public", "questions", "source-archive", "nichimu", filename));
+      valid = bytes.subarray(0, 5).toString("ascii") === "%PDF-" &&
+        createHash("sha256").update(bytes).digest("hex") === doc.sha256;
+    } catch { /* A missing stored file cannot verify the source. */ }
+    stored.set(filename, valid);
+    return valid;
+  });
 }
 
 function parseUrl(value: string | undefined): URL | undefined {
@@ -100,11 +127,11 @@ function captureOriginal(raw: string | undefined): string | undefined {
 }
 
 function verifiedDocument(
-  doc: OfficialPdf, original: string | undefined, archive: string | undefined, hosts: readonly string[],
+  doc: OfficialPdf, original: string | undefined, archive: string | undefined, hosts: readonly string[], stored: boolean,
 ) {
   return officialPdfUrl(original, hosts) && doc.originalUrl === withoutFragment(original) &&
     /^[a-f0-9]{64}$/u.test(doc.sha256) && doc.archiveUrl === withoutFragment(archive) &&
-    (archive === undefined || captureOriginal(doc.archiveUrl) === doc.originalUrl);
+    (archive === undefined || stored || captureOriginal(doc.archiveUrl) === doc.originalUrl);
 }
 
 export function sourceUrlRule(value: string): "archived-source" | "rolling-source" | undefined {
@@ -130,7 +157,7 @@ export function verifiedArchiveSource(
   if (!hosts || !verified || !q.sourceArchiveUrl || !q.sourceAttribution?.trim()) return false;
   // 奈良県の調理師試験は令和7年度から関西広域連合実施。旧県試験の出典を転用しない。
   if (q.exam === "chori-nara" && q.year >= 2025) return false;
-  const { paper, entry } = verified;
+  const { paper, entry, storedQuestion, storedAnswer } = verified;
   const slots = q.type === "native-b" ? q.nativeB?.slots : undefined;
   const nativeAnswersMatch = slots && entry.nativeAnswers
     ? Object.keys(entry.nativeAnswers).length === slots.length &&
@@ -141,7 +168,7 @@ export function verifiedArchiveSource(
     paper.session === q.session && Boolean(paper.edition.trim()) &&
     entry.number === q.qNumber && entry.part === q.part && Boolean(entry.label.trim()) &&
     JSON.stringify(entry.answer) === JSON.stringify(q.answer) &&
-    verifiedDocument(paper.question, q.sourcePdfUrl, q.sourceArchiveUrl, hosts) &&
-    verifiedDocument(paper.answer, q.sourceAnswerUrl, q.sourceAnswerArchiveUrl, hosts) &&
+    verifiedDocument(paper.question, q.sourcePdfUrl, q.sourceArchiveUrl, hosts, storedQuestion) &&
+    verifiedDocument(paper.answer, q.sourceAnswerUrl, q.sourceAnswerArchiveUrl, hosts, storedAnswer) &&
     (Boolean(q.sourceAnswerArchiveUrl) || (q.sourceAnswerUrl?.startsWith("https://") === true && !sourceUrlRule(q.sourceAnswerUrl)));
 }

@@ -1,6 +1,6 @@
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ALL_QUESTIONS } from "@/data/questions";
 import { Badge } from "@/components/ui/badge";

@@ -1,4 +1,6 @@
+import { canonicalTopicEncoding, ipaArchiveDestination } from "@/lib/seo/ipa-archive";
 import { NextRequest, NextResponse } from "next/server";
+import { topicRedirectForPath } from "@/lib/seo/topic-destinations";
 import { legacyExamPath } from "@/lib/seo/legacy-exam-path";
 import { referralRedirectHref } from "@/lib/analytics/referral-query";
 import { EXAM_CATALOG, EXAM_LIBRARY_PATH } from "@/lib/exam-library-catalog";
@@ -138,16 +140,30 @@ function decodeBasicCredentials(header: string): { user: string; pass: string } 
 }
 
 export function middleware(req: NextRequest) {
-  // 削除済みルートは admin 認証より前に 410 を返す（admin パスとは重複しない）。
-  if (GONE_SET.has(req.nextUrl.pathname)) return gone();
-
-  // React のストリーミング開始後に page.tsx で redirect() すると、HTTP 200 と
-  // クライアント側リダイレクトになる。旧絞り込みURLはヘッダー送信前に 308 へ寄せる。
-  if (req.nextUrl.pathname === EXAM_LIBRARY_PATH) return examLibraryRedirect(req);
-
   const path = req.nextUrl.pathname;
+  const archive = ipaArchiveDestination(path);
+  if (archive === 410 || GONE_SET.has(path)) return gone();
+
+  // Resolve alternate encodings and merged topics together to avoid a second redirect.
+  const encoded = canonicalTopicEncoding(path);
+  const destination = archive ?? topicRedirectForPath(encoded ?? path.replace(/\/$/, "")) ?? encoded;
+  if (destination) {
+    const target = new URL(req.url);
+    target.pathname = destination;
+    return NextResponse.redirect(target, 301);
+  }
+
+  if (path === EXAM_LIBRARY_PATH) return examLibraryRedirect(req);
+
   if (!/^\/(?:api\/)?admin(?:\/|$)/.test(path)) {
-    if (!legacyExamPath(path)) return NextResponse.next();
+    if (!legacyExamPath(path)) {
+      if (path.endsWith("/") && path !== "/") {
+        const url = new URL(req.url);
+        url.pathname = path.slice(0, -1);
+        return NextResponse.redirect(url, 308);
+      }
+      return NextResponse.next();
+    }
     const target = req.nextUrl.clone();
     target.pathname = "/api/legacy-exam" + path;
     return NextResponse.rewrite(target);
@@ -195,8 +211,11 @@ export const config = {
     "/e-learning/exams",
     "/:exam/:edition",
     "/:exam/:year/:season",
-    "/q/:exam/:edition/:section/:question",
-    "/q/:exam/:year/:season/:section/:question",
+    "/:root([qQ])/:exam/:edition/:section",
+    "/:ap([aA][pP])/:root([qQ])/:edition/:question",
+    "/:ap([aA][pP])/:edition/:section/:question",
+    "/:root([qQ])/:exam/:edition/:section/:question",
+    "/:root([qQ])/:exam/:year/:season/:section/:question",
     "/sitemap/essays.xml",
     "/sitemap/success-stories.xml",
     // --- GONE_PATHS（410 Gone・後継なし削除ページ）---

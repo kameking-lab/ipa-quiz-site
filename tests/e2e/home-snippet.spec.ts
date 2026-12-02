@@ -45,7 +45,7 @@ test.describe("home SERP snippet", () => {
     expect(metaContent(html, "name", "twitter:description")).toBe(desc);
   });
 
-  test("qualification catalog replaces the demo while preserving IPA structured data", async ({ page, request }) => {
+  test("qualification catalog exposes all IPA exams and the search breadcrumb", async ({ page, request }) => {
     await page.goto("/ipa");
     await expect(page.locator(".hero-ai-demo")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "資格を選ぶ", exact: true })).toBeVisible();
@@ -53,11 +53,15 @@ test.describe("home SERP snippet", () => {
       const data = JSON.parse(script.textContent ?? "{}");
       return data["@graph"] ?? [data];
     }));
-    const list = nodes.find(node => node["@type"] === "ItemList");
-    expect(list?.numberOfItems).toBe(list?.itemListElement.length);
-    expect(list?.itemListElement).toHaveLength(13);
+    const breadcrumb = nodes.find(node => node["@type"] === "BreadcrumbList");
+    expect(breadcrumb?.itemListElement).toEqual([
+      expect.objectContaining({ position: 1, item: expect.stringMatching(/\/$/) }),
+      expect.objectContaining({ position: 2, item: expect.stringMatching(/\/ipa$/) }),
+    ]);
+    const exams = page.getByRole("region", { name: "資格を選ぶ", exact: true });
+    await expect(exams.getByRole("link")).toHaveCount(13);
     for (const code of ["ip", "sg", "fe", "ap", "st", "sa", "pm", "nw", "db", "es", "sc", "sm", "au"]) {
-      expect(list?.itemListElement.some((item: { url: string }) => item.url.endsWith(`/${code}`))).toBe(true);
+      await expect(exams.locator(`a[href="/${code}"]`)).toBeVisible();
     }
     const home = await request.get("/");
     await expect(home).toBeOK();

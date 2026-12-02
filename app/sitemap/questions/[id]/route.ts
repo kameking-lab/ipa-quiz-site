@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
-import { getSitemapChunkCount } from "@/lib/seo/sitemap-pagination";
+import { questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
 import { renderQuestionsSitemapChunkXml } from "@/lib/seo/sitemap-xml";
 
 export const dynamic = "force-static";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
-  const count = getSitemapChunkCount();
-  return Array.from({ length: count }, (_, i) => ({ id: `${i}.xml` }));
+  return questionSitemapChunks().map(({ id }) => ({ id }));
 }
 
 export async function GET(
@@ -14,11 +15,8 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
-  const match = /^(\d+)\.xml$/.exec(id);
-  if (!match) notFound();
-  const pageIndex = Number(match[1]);
-  if (pageIndex < 0 || pageIndex >= getSitemapChunkCount()) notFound();
-  return new Response(renderQuestionsSitemapChunkXml(pageIndex), {
+  if (!questionSitemapChunks().some(chunk => chunk.id === id)) notFound();
+  return new Response(renderQuestionsSitemapChunkXml(id), {
     headers: { "Content-Type": "application/xml; charset=utf-8" },
   });
 }

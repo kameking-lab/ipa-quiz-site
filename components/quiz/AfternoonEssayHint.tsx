@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { FileText, ArrowRight } from "lucide-react";
 
 import { ESSAY_EXAM_CODES } from "@/lib/essay/exams";

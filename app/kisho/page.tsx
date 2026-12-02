@@ -1,7 +1,11 @@
-import Link from 'next/link';
+import Link from "@/components/navigation/IntentLink";
 import { KISHO_STUDY_QUESTIONS } from '@/lib/kisho-study';
 
-export const metadata = { title: '気象予報士 第65・66回の過去問', alternates: { canonical: '/kisho' } };
+export const metadata = {
+  title: '気象予報士 第65・66回の過去問',
+  description: '気象予報士第65・66回の学科60問と実技18問を収録。学科は選択肢ごとの解説を読み、実技は公式解答例・作図と見比べて自己採点できます。',
+  alternates: { canonical: '/kisho' },
+};
 const subjects = { ippan: '学科一般', senmon: '学科専門', pm1: '実技1', pm2: '実技2' } as const;
 
 export default function KishoPage() {

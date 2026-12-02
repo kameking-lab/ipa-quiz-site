@@ -1,3 +1,4 @@
+import { questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
 import { describe, expect, it } from "vitest";
 
 import robots from "@/app/robots";
@@ -77,8 +78,12 @@ describe("AI crawler policy (2026-11-17)", () => {
     const matches = groups.flatMap(rule => [
       ...list(rule.allow).map(pattern => ({ pattern, allow: true })),
       ...list(rule.disallow).map(pattern => ({ pattern, allow: false })),
-    ]).filter(({ pattern }) => pattern.endsWith("$")
-      ? path === pattern.slice(0, -1) : path.startsWith(pattern));
+    ]).filter(({ pattern }) => {
+      const anchored = pattern.endsWith("$");
+      const literal = anchored ? pattern.slice(0, -1) : pattern;
+      const expression = literal.split("*").map(part => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*");
+      return new RegExp("^" + expression + (anchored ? "$" : "")).test(path);
+    });
     matches.sort((a, b) => b.pattern.replace(/\$$/, "").length - a.pattern.replace(/\$$/, "").length || Number(b.allow) - Number(a.allow));
     return matches[0]?.allow ?? true;
   }
@@ -104,6 +109,15 @@ describe("AI crawler policy (2026-11-17)", () => {
   it.each(["Googlebot", "Google-Extended", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot"])("keeps %s on the public search policy", bot => {
     for (const path of ["/", "/sc", "/blog/example", "/q/ap/2009-autumn/am/q1", "/fp2/practical/2025-05/1", "/api/og"]) expect(canCrawl(bot, path), path).toBe(true);
     for (const path of ["/api/copilot", "/admin/", "/auth/signin"]) expect(canCrawl(bot, path), path).toBe(false);
+  });
+
+  it.each(["Googlebot", "Googlebot-Image", "Twitterbot", "Mediapartners-Google"])("%s keeps clean pages and share images reachable", bot => {
+    for (const path of ["/q/ip/2025-cbt/am/q1", "/api/og/result?title=ip", "/ads.txt", "/blog/review", "/quiz/today"]) {
+      expect(canCrawl(bot, path), path).toBe(true);
+    }
+    for (const path of ["/ip?_rsc=abc", "/ip?x=1&_rsc=abc", "/quiz?question=abc", "/ip?returnTo=%2F", "/ip?x=1&returnTo=%2F", "/0123456789abcdef/view", "/0123456789abcdef/view?x=1", "/api/questions"]) {
+      expect(canCrawl(bot, path), path).toBe(false);
+    }
   });
 
   it.each(["Amazonbot", "Bytespider", "CCBot"])("blocks %s throughout the site", bot => {
@@ -147,7 +161,7 @@ describe("robots Disallow は sitemap 掲載 URL と矛盾しない", () => {
     ...locs(renderTopicsSitemapXml()),
     ...locs(renderBlogSitemapXml()),
     ...locs(renderBooksSitemapXml()),
-    ...locs(renderQuestionsSitemapChunkXml(0)),
+    ...locs(renderQuestionsSitemapChunkXml(questionSitemapChunks()[0].id)),
   ];
 
   // robots の longest-match 評価: path に前方一致する最長 Disallow 長 > 最長 Allow 長

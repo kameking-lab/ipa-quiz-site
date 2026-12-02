@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { ChevronRight } from "lucide-react";
 import type { ExamCode } from "@/lib/questions/types";
 import { isMockExamCode } from "@/lib/mock-exam/config";
@@ -45,7 +45,7 @@ export function ExamBrowseTabs({ exam, years, categories }: Props) {
         <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">分野別の過去問</summary>
         {categories.length === 0 ? (
           <p className="rounded-2xl border border-border bg-card p-5 text-sm text-muted-foreground">
-            分野データがまだ登録されていません。
+            上の年度一覧から、この資格の収録問題を確認できます。
           </p>
         ) : (
           <ul className="grid gap-2 sm:grid-cols-2">

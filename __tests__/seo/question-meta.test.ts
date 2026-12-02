@@ -25,31 +25,48 @@ const baseQuestion: Question = {
 
 
 describe("questionSnippet", () => {
-  it.each([baseQuestion.question, "あ".repeat(300), "次はどれか。"])("leads with the stem and explains what the page includes", question => {
-    const snippet = questionSnippet({ ...baseQuestion, question });
-    expect(snippet.startsWith(question.slice(0, 7))).toBe(true);
-    expect(snippet).toContain("答えと解説");
-    expect(snippet).toContain("問1");
-    expect(snippet).not.toContain("正解はウ");
-    expect(snippet.length).toBeGreaterThanOrEqual(80);
-    expect(snippet.length).toBeLessThanOrEqual(110);
+  it("continues the printed question and includes an actual explanation only when public", () => {
+    const q = { ...baseQuestion, question: "可変長符号化について説明した文章を比較するとき、文字の出現頻度によって長さが変わるものはどれか。" };
+    const open = questionSnippet(q, true);
+    expect(open).not.toContain("可変長符号化について説明した文章");
+    expect(open).toContain("長さが変わるものはどれか。");
+    expect(open).toContain("出現頻度の高いシンボルに短い符号を割り当てる。");
+    expect(open).toContain("問1");
+    expect(open.length).toBeLessThanOrEqual(158);
+    expect(questionSnippet(q)).not.toContain("短い符号");
+    expect(questionSnippet({ ...q, publicAllowed: false }, true)).not.toContain("短い符号");
   });
 });
 
 describe("questionTitle", () => {
-  it.each([baseQuestion.question, "図の説明で正しいのはどれか。", "あ".repeat(80)])("leads with the stem and identifies the source question", question => {
-    const title = questionTitle({ ...baseQuestion, question });
-    expect(title.startsWith(question.slice(0, 6))).toBe(true);
-    expect(title).toContain("｜答えと解説｜");
-    expect(title).toContain("問1");
-    expect(title).toContain("春期");
-    expect(title.length).toBeLessThanOrEqual(42);
+  it.each([
+    ["医療保険はどれか。", "医療保険はどれか。"],
+    ["図2：次の回路に流れる電流はいくらか。", "回路に流れる電流はいくらか。"],
+    ["下記<親族関係図>において、Aさんの相続が開始した場合の法定相続人はどれか。", "Aさんの相続が開始した場合の法定相続人はどれか。"],
+    ["Aさんは退院した。退院後の訪問看護で最初に確認することはどれか。2つ選べ。", "退院後の訪問看護で最初に確認することはどれか。"],
+    ["売上高は200万円である。営業利益率はいくらか。", "営業利益率はいくらか。"],
+    ["条件を表に示す。温度と圧力の組合せで正しいのはどれか。", "温度と圧力の組合せで正しいのはどれか。"],
+    ["Read the following passage. It was cold and rainy. Why did Sarah take the bus?", "Why did Sarah take the bus?"],
+    ["A trip to London\n\n---\n\nWhat did John buy?", "What did John buy?"],
+  ])("selects the identifying prompt from %s", (question, stem) => {
+    expect(questionTitle({ ...baseQuestion, question })).toBe(stem + "｜答えと解説｜AP 令和6年度 春期 午前 問1");
   });
 
-  it("identifies AM1 as a common paper", () => {
+  it("reserves 32 code points for a long stem even with a long qualification label", () => {
+    const question = "電界の" + "𠮷".repeat(60);
+    const stem = questionTitle({ ...baseQuestion, exam: "dekyo-chief-2", question }).split("｜")[0];
+    expect(stem).toBe("電界の" + "𠮷".repeat(28) + "…");
+  });
+
+  it("prefers a scan's printed transcript and falls back to its topic when missing", () => {
+    const q = { ...baseQuestion, hasImage: true, imageUrls: ["/figure.png"], question: "原本画像の設問を読み、答えなさい。" };
+    expect(questionTitle(q)).toContain("情報量・符号化（図表問題）｜");
+    expect(questionTitle({ ...q, originalContent: { body: "資産の時価を求めよ。" } })).toContain("資産の時価を求めよ。（図表問題）｜");
+  });
+
+  it("identifies the shared paper and requested exam", () => {
     const title = questionTitle({ ...baseQuestion, exam: "es", session: "am1" });
     expect(title).toContain("高度試験共通");
-    expect(title).toContain("午前I");
-    expect(title).not.toContain("エンベデッド");
+    expect(title).toContain("午前I ES 問1");
   });
 });

@@ -15,7 +15,6 @@ import { ExamCatalogBrowser } from "@/components/exam-library/exam-catalog-brows
 import { ExamQuestionPlayer } from "@/components/exam-library/exam-question-player";
 import { createExamProgress, parseExamProgress, summarizeExamProgress, saveExamProgress, examProgressKey } from "@/lib/exam-library-progress";
 import { listExamLearningSummaries } from "@/lib/exam-library-session";
-import { PE_FIRST_REFERENCE_ID } from "@/lib/exam-library/survey-assistant-reference-policy";
 
 beforeEach(() => { localStorage.clear(); sessionStorage.clear(); });
 afterEach(cleanup);
@@ -35,7 +34,7 @@ describe("LQ3 existing manuscript adoption", () => {
     const reviewed = PE_FIRST_CATALOG.filter(entry => reviewedIds.has(entry.id));
     expect(reviewed).toHaveLength(reviewedIds.size);
     expect(reviewed.reduce((sum, entry) => sum + entry.questionCount!, 0)).toBe(595 + 35 * continuationCount);
-    expect(reviewed.reduce((sum, entry) => sum + entry.scoredCount!, 0)).toBe(594 + 35 * continuationCount);
+    expect(reviewed.reduce((sum, entry) => sum + entry.scoredCount!, 0)).toBe(595 + 35 * continuationCount);
     for (const entry of PE_FIRST_CATALOG) {
       expect(findExamEntry(entry.id)).toEqual(entry);
       expect(listAvailableExamIds()).toContain(entry.id);
@@ -92,25 +91,28 @@ describe("LQ3 existing manuscript adoption", () => {
     expect(screen.getByRole("heading", {name:"正解"})).toBeInTheDocument();
   });
 
-  it("displays the accepted biotechnology transcription as text and never admits information Q25 to scores or storage", () => {
+  it("grades information Q25 from the official key and keeps its source figures", () => {
     const bio = loadPeFirstPaper("pe-first-biotechnology-2025")![0];
     expect(bio.presentation?.prompt).toContain("DNA");
     expect(bio.presentation?.figures).toEqual([]);
     const examId = "pe-first-information-2025";
     const questions = loadPeFirstPaper(examId)!;
     const q = questions[24];
-    expect(q.id).toBe(PE_FIRST_REFERENCE_ID);
-    const poisoned = createExamProgress(examId, {[q.id]: {choice:3,submitted:true,memo:"old"}}, q.id);
-    expect(poisoned.answers).toEqual({});
-    expect(parseExamProgress(JSON.stringify(poisoned), examId, questions)?.lastQuestionId).toBeNull();
-    expect(summarizeExamProgress(questions, poisoned.answers)).toMatchObject({total:34,scorable:34,answered:0});
-    const stale = {...poisoned, answers:{[q.id]:{choice:3,submitted:true,memo:"old"}}, summary:{total:35,scorable:35,answered:1,correct:1,incorrect:0,unscored:0,examTitle:"情報工学"}};
-    expect(saveExamProgress(localStorage, stale)).toBe(true);
-    expect(JSON.parse(localStorage.getItem(examProgressKey(examId))!).summary).toMatchObject({total:34,scorable:34,answered:0});
-    expect(listExamLearningSummaries()[0]).toMatchObject({total:34,scorable:34,answered:0});
+    expect(q.id).toBe("gijutsushi1-information-2025-annual-senmon-q25");
+    expect(q.presentation?.figures).toHaveLength(1);
+    expect(gradeExamAnswer(q, 3)).toBe("correct");
+    expect(gradeExamAnswer(q, 2)).toBe("incorrect");
+    const answers = { [q.id]: { choice: 3, submitted: true, memo: "" } };
+    const summary = { ...summarizeExamProgress(questions, answers), examTitle: "情報工学" };
+    const progress = { ...createExamProgress(examId, answers, q.id), summary };
+    expect(saveExamProgress(localStorage, progress)).toBe(true);
+    expect(parseExamProgress(JSON.stringify(progress), examId, questions)?.answers[q.id]?.choice).toBe(3);
+    expect(JSON.parse(localStorage.getItem(examProgressKey(examId))!).summary).toMatchObject({ total: 35, scorable: 35, answered: 1, correct: 1 });
+    expect(listExamLearningSummaries()[0]).toMatchObject({ total: 35, scorable: 35, answered: 1, correct: 1 });
+    localStorage.clear();
     render(<ExamQuestionPlayer examId={examId} examTitle="情報工学" pdfUrl={q.originalPdf!} indexUrl={PE_FIRST_CATALOG[0].indexUrl} questions={questions} initialQuestionId={q.id} />);
-    expect(screen.getByRole("region", {name:"参照専用の問題と解説"})).toBeInTheDocument();
-    expect(screen.queryAllByRole("radio")).toHaveLength(0);
-    expect(screen.getByRole("list", {name:"選択肢ごとの参照理由"}).children).toHaveLength(5);
+    expect(screen.getAllByRole("radio")).toHaveLength(5);
+    fireEvent.click(screen.getAllByRole("radio")[2]);
+    expect(screen.getByRole("heading", { name: "正解" })).toBeInTheDocument();
   });
 });

@@ -2,14 +2,16 @@ import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLin
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import { practiceSessionLabel } from "@/lib/questions/practice-session";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 
-import type { ExamCode } from "@/lib/questions/types";
+import type { ExamCode, Question } from "@/lib/questions/types";
 import { examLabelAt, publicExamLabel as examLabel } from "@/lib/exam-naming/history";
-import { questionSourceEdition } from "@/lib/questions/source-label";
-import { formatYearSeason } from "@/lib/utils";
+import { editionExamDates, sessionAnswerSource } from "@/lib/seo/edition-facts";
+import { entryEditionLabel, editionDescriptionLabel } from "@/lib/seo/entry-edition";
+import { isIpaTop } from "@/lib/seo/ipa-top";
+import { entryExamName } from "@/lib/seo/exam-entry-copy";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import {
   getAvailableExams,
@@ -74,6 +76,19 @@ const TOHAN_KANSAI_SECTIONS = [
   { id: "tohan-chapter5", label: "後半 医薬品の適正使用と安全対策 101〜120", first: 101, last: 120 },
 ] as const;
 
+function isCommonMorning(pool: readonly Question[]): boolean {
+  return isIpaTop(pool[0].exam) && pool.every(q => q.session === "am1");
+}
+
+function editionExamName(pool: readonly Question[], commonOnly: boolean): string {
+  const { exam, year, season } = pool[0];
+  if (commonOnly) {
+    return `${entryExamName(exam)}向け 高度試験共通 午前I`;
+  }
+  const historical = examLabelAt(exam, year, season);
+  return historical === examLabel(exam) ? entryExamName(exam) : historical;
+}
+
 export async function generateStaticParams(): Promise<RouteParams[]> {
   const out: RouteParams[] = [];
   for (const exam of getAvailableExams()) {
@@ -97,11 +112,14 @@ export async function generateMetadata({
   const parsed = parseQuestionYearSeason(yearSeason);
   if (!parsed) return { title: "年度が見つかりません", robots: { index: false } };
   const pool = getQuestionsByExamStrict(exam as ExamCode).filter(q => q.year === parsed.year && q.season === parsed.season);
-  const commonOnly = pool.length > 0 && pool.every(q => q.session === "am1");
-  const label = pool[0] ? questionSourceEdition(pool[0]) : formatYearSeason(parsed.year, parsed.season);
-  const histLabel = commonOnly ? `${examLabel(exam as ExamCode)}向け 高度試験共通 午前I` : examLabelAt(exam as ExamCode, parsed.year, parsed.season);
-  const title = `${label} ${histLabel} 過去問一覧`;
-  const description = `${label}の${histLabel}の収録問題を一覧で確認できます。解説付きで効率的に学習を進められます。`;
+  if (!pool.length) return { title: "年度が見つかりません", robots: { index: false } };
+  const label = entryEditionLabel(pool);
+  const commonOnly = isCommonMorning(pool);
+  const histLabel = editionExamName(pool, commonOnly);
+  const kind = exam === "literas" ? "公式例題" : "過去問";
+  const size = parsed.season === "published" ? pool.length.toLocaleString("ja-JP") + "問" : "";
+  const title = `${histLabel} ${label} ${kind}${size}・解説`;
+  const description = `${histLabel}の${kind}から、${editionDescriptionLabel(label)}の${pool.length.toLocaleString("ja-JP")}問を収録。問題番号から演習や解説を選べます。`;
   const ogImageUrl = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
     type: "exam",
     title: `${label} ${histLabel}`,
@@ -141,9 +159,9 @@ export default async function ExamYearSeasonPage({
     .sort((a, b) => (a.session === b.session ? a.qNumber - b.qNumber : a.session.localeCompare(b.session)));
   if (pool.length === 0) notFound();
 
-  const commonOnly = pool.every(q => q.session === "am1");
-  const label = questionSourceEdition(pool[0]!);
-  const histLabel = commonOnly ? `${examLabel(code)}向け 高度試験共通 午前I` : examLabelAt(code, parsed.year, parsed.season);
+  const label = entryEditionLabel(pool);
+  const commonOnly = isCommonMorning(pool);
+  const histLabel = editionExamName(pool, commonOnly);
   const absUrl = `${SITE_BASE_URL}/${exam}/${yearSeason}`;
 
   const sessionMap = new Map<string, typeof pool>();
@@ -151,6 +169,7 @@ export default async function ExamYearSeasonPage({
     if (!sessionMap.has(q.session)) sessionMap.set(q.session, []);
     sessionMap.get(q.session)!.push(q);
   }
+  const examDates = editionExamDates(pool);
   const videos = listEditionVideos(code, parsed.year, parsed.season)
     .filter((video) => sessionMap.has(video.sessionCode));
   let sessionGroups: SessionGroup[] = [...sessionMap.entries()].map(
@@ -238,7 +257,7 @@ export default async function ExamYearSeasonPage({
           {
             "@type": "ListItem",
             position: 2,
-            name: examLabel(code),
+            name: entryExamName(code),
             item: `${SITE_BASE_URL}/${exam}`,
           },
           { "@type": "ListItem", position: 3, name: label, item: absUrl },
@@ -268,7 +287,7 @@ export default async function ExamYearSeasonPage({
                 href={`/${exam}`}
                 className="inline-flex min-h-11 min-w-11 items-center py-1.5 hover:text-foreground hover:underline"
               >
-                {examLabel(code)}
+                {entryExamName(code)}
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -290,7 +309,7 @@ export default async function ExamYearSeasonPage({
             <P3Mascot exam={code} className="p3-year-mascot" />
           </div>
           <p className="mt-3 text-sm text-muted-foreground">
-            過去問一覧 — 問題と解説を確認して学習を進められます。
+            {examDates ? `収録問題の試験日：${examDates}` : `${label}の収録問題を、問題番号と問題文から選べます。`}
           </p>
           {code === "shakai" && (
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -349,7 +368,13 @@ export default async function ExamYearSeasonPage({
             </p>
           )}
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
-            {[...sessionMap.entries()].map(([session, items]) => <Badge key={session} variant="outline">{practiceSessionLabel(session as typeof pool[number]["session"], code)} {items.length}問</Badge>)}
+            {[...sessionMap.entries()].map(([session, items]) => {
+              const answer = sessionAnswerSource(items);
+              const label = `${practiceSessionLabel(session as typeof pool[number]["session"], code)} ${items.length}問`;
+              return <Badge key={session} variant="outline">{answer
+                ? <a href={answer.href} className="underline">{label}・{answer.label}</a>
+                : label}</Badge>;
+            })}
             {commonOnly && <p className="w-full text-muted-foreground">{examLabel(code)}の学習に使える共通の午前I問題です。この一覧には午前IIの問題は含まれません。</p>}
           </div>
         </header>

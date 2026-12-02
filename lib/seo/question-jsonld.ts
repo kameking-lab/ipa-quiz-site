@@ -1,3 +1,4 @@
+import { searchBreadcrumbs } from "./search-breadcrumbs";
 import { isImageOnlyQuestion, isOriginalChoicePlaceholder } from "@/lib/questions/content-quality";
 import { isTokyoRegistrationSource } from "@/lib/questions/source-link";
 import { isSelfReviewedDescriptiveQuestion } from "@/lib/questions/descriptive";
@@ -32,7 +33,7 @@ export function sessionLabel(session: string, exam?: ExamCode): string {
   const configured = parsed && configuredPracticeSessionLabel(parsed, exam);
   if (configured) return configured;
   if (parsed && exam === "gijutsushi1-kikai") return practiceSessionLabel(parsed, exam);
-  if (parsed && (exam === "kisho" || exam === "kenchiku-setsubishi" || exam === "chizai2" || exam === "kanteishi" || exam === "kaikeishi")) return practiceSessionLabel(parsed, exam);
+  if (parsed && (exam === "kisho" || exam === "kenchiku-setsubishi" || exam === "chizai1" || exam === "chizai2" || exam === "kanteishi" || exam === "kaikeishi")) return practiceSessionLabel(parsed, exam);
   if (parsed && (exam === "kanteishi" || exam === "kaikeishi" || exam?.startsWith("khk-reito-"))) return practiceSessionLabel(parsed, exam);
   if (parsed && (exam === "kenki1" || exam === "kenki2" || exam === "kanteishi" || exam === "kaikeishi")) return practiceSessionLabel(parsed, exam);
   if (parsed && ["gyosei", "kanri", "kansa", "rousai", "koyou", "kenpo", "kounen", "kokunen", "ippan", "sentaku", "required", "theory", "practical", "kiso", "kogaku-a", "kogaku-b", "hoki", "tiri"].includes(parsed)) return practiceSessionLabel(parsed);
@@ -459,15 +460,7 @@ export function buildQuestionJsonLd({
 
   const resource: typeof learningResource | (typeof learningResource & { hasPart: NonNullable<typeof questionEntity> }) =
     questionEntity ? { ...learningResource, hasPart: questionEntity } : learningResource;
-  const breadcrumbs = {
-    "@type": "BreadcrumbList" as const,
-    itemListElement: breadcrumbItems.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: item.href.startsWith("/") ? `${SITE_BASE_URL}${item.href}` : item.href,
-    })),
-  };
+  const breadcrumbs = searchBreadcrumbs(breadcrumbItems);
   return {
     "@context": "https://schema.org",
     "@graph": [resource, breadcrumbs] satisfies [typeof resource, typeof breadcrumbs],
@@ -480,7 +473,15 @@ export function buildQuestionJsonLd({
  * content (Google flexible sampling), so the crawler's full view is not cloaking.
  */
 export function withQuotaPaywall(jsonLd: ReturnType<typeof buildQuestionJsonLd>) {
-  return { ...jsonLd, "@graph": jsonLd["@graph"].map(node => node["@type"] === "LearningResource"
-    ? { ...node, isAccessibleForFree: false, hasPart: [...("hasPart" in node ? [node.hasPart] : []), { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: PAYWALLED_SELECTOR }] }
-    : node) };
+  const paywall = { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: PAYWALLED_SELECTOR };
+  const graph = jsonLd["@graph"].map(node => {
+    if (node["@type"] !== "LearningResource") return node;
+    const parts = [];
+    if ("hasPart" in node) {
+      const prompt = Object.entries(node.hasPart).filter(([key]) => key !== "acceptedAnswer" && key !== "suggestedAnswer");
+      parts.push(Object.fromEntries(prompt));
+    }
+    return { ...node, isAccessibleForFree: false, hasPart: [...parts, paywall] };
+  });
+  return { ...jsonLd, "@graph": graph };
 }

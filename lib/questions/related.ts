@@ -131,8 +131,8 @@ function byTopicTags(
       (x) =>
         x.id !== current.id &&
         x.exam !== current.exam &&
-        isLinkableTarget(x) &&
-        x.topicTags.some((t) => tagSet.has(t)),
+        x.topicTags.some((t) => tagSet.has(t)) &&
+        isLinkableTarget(x),
     )
     .map((x) => ({
       q: x,
@@ -177,9 +177,8 @@ function byCategoryGroup(
   const repByExam = new Map<ExamCode, Question>();
   for (const x of allQuestions) {
     if (x.exam === current.exam || x.id === current.id) continue;
-    if (!isMorningKnowledge(x) || !isLinkableTarget(x)) continue;
     const cats = otherExamCats.get(x.exam);
-    if (!cats || !cats.has(x.category)) continue;
+    if (!cats?.has(x.category) || !isMorningKnowledge(x) || !isLinkableTarget(x)) continue;
     const cur = repByExam.get(x.exam);
     if (!cur || x.year > cur.year) repByExam.set(x.exam, x);
   }

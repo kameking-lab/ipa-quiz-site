@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ComponentProps } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { QuizPlayer } from "@/components/quiz/QuizPlayer";
 import { QuestionSkeleton } from "@/components/quiz/QuestionSkeleton";
 import { QualificationSelect } from "@/components/qualifications/QualificationSelect";

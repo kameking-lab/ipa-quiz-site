@@ -16,8 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ edition: 
   const { edition, number } = await params;
   const data = getPracticalEdition(edition);
   const q = data?.questions.find((item) => item.number === Number(number));
-  if (!q) return { title: "問題が見つかりません", robots: { index: false } };
-  return withCanonicalSocialMetadata({ title: `FP3級 実技 ${data!.label} 問${q.number} 解答`, description: q.stem.replace(/\s+/g, " ").slice(0, 140), alternates: { canonical: `/fp3/practical/${edition}/${q.number}` } });
+  if (!data || !q) return { title: "問題が見つかりません", robots: { index: false } };
+  return withCanonicalSocialMetadata({
+    title: `FP3級 実技 ${data.label} 問${q.number} 解答`,
+    description: `FP3級実技 ${data.label} 問${q.number}。${q.stem.replace(/\s+/g, " ").trim()}`.slice(0, 140),
+    alternates: { canonical: `/fp3/practical/${edition}/${q.number}` },
+  });
 }
 
 export default async function Fp3PracticalQuestion({ params }: { params: Promise<{ edition: string; number: string }> }) {

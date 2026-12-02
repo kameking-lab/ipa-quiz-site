@@ -1,14 +1,19 @@
 import { test, expect } from "./helpers/fixtures";
 
-test("singleton category stays readable without JavaScript and points to an explained question", async ({ browser, request }) => {
+test("singleton category redirects directly to the year archive and its explained question works without JavaScript", async ({ browser, request }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   const path = `/chintai/topic/${encodeURIComponent("重要事項説明書")}`;
+  const redirect = await request.get(path, { maxRedirects: 0 });
+  expect(redirect.status()).toBe(301);
+  const destination = "/chintai/2024-annual";
+  expect(new URL(redirect.headers().location, redirect.url()).pathname).toBe(destination);
   const response = await page.goto(path);
   expect(response?.status()).toBe(200);
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://www.kakomon-ai.jp${path}`);
-  const question = page.locator('main a[href^="/q/"]').first();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://www.kakomon-ai.jp${destination}`);
+  const archive = page.locator("details").filter({ has: page.getByText("問題別の解説", { exact: true }) });
+  await archive.locator("summary").click();
+  const question = archive.locator('a[href="/q/chintai/2024-annual/gakka/q2"]');
   await expect(question).toBeVisible();
   await question.click();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");

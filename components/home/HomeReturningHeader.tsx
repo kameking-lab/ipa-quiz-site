@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { ArrowRight, BookOpen, Flame, Target } from "lucide-react";
 import { readUserContext, recordHomepageVisit } from "@/lib/storage/user-context";
 import { readLastQuestion, type LastQuestionState } from "@/lib/storage/last-question";

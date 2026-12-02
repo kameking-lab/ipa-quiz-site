@@ -231,6 +231,10 @@ export function configuredPracticeSessionLabel(session: Session, exam?: ExamCode
 }
 
 export function practiceSessionLabel(session: Session, exam?: ExamCode): string {
+  if (exam?.startsWith("zensho-")) {
+    const label = configuredPracticeSessionLabel(session, exam);
+    if (label) return label;
+  }
   if (exam === "toukei1" && session === "gakka") return "統計数理（記述式）";
   if (exam === "literas" && session === "gakka") return "社会理解力の公式例題";
   if (exam === "cfp" && session === "gakka") return "金融資産運用設計";
@@ -254,7 +258,7 @@ export function practiceSessionLabel(session: Session, exam?: ExamCode): string 
     if (session === "pm") return "建築設備";
   }
   if (exam === "denko1" && session === "am") return "学科（午前）";
-  if (exam === "chizai2" && session === "practical") return "実技";
+  if ((exam === "chizai1" || exam === "chizai2") && session === "practical") return "実技";
   if (exam === "kisho" && session === "ippan") return "学科一般";
   if (exam === "kisho" && session === "senmon") return "学科専門";
   if (exam === "kanteishi" && session === "riron") return "鑑定評価理論";

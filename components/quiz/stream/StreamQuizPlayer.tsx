@@ -21,7 +21,7 @@ import { QuestionCard } from "../QuestionCard";
 import { QuestionBody } from "../QuestionBody";
 import { QuestionFigures } from "../QuestionFigures";
 import { isAcceptedAnswer, formatAcceptedAnswers, CHOICE_SHORTCUTS, getChoiceKeys } from "@/lib/questions/answers";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { useRouter } from "next/navigation";
 import type { ChoiceKey, Question } from "@/lib/questions/types";
 import { choiceDisplayLabel, questionDisplayNumber } from "@/lib/questions/display";

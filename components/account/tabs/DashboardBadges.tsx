@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { BadgeWall } from "@/app/account/badges/BadgeWall";
 import { readXp, xpProgress, type XpProgress } from "@/lib/gamification/xp";
 

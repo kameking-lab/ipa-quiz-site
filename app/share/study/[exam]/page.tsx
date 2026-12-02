@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CARD_LABELS, cardImagePath } from "@/lib/sharing/card";
 import { studyCardDetails, studyCardMetadata, type ShareSearchParams } from "@/lib/sharing/card-metadata";
@@ -24,8 +23,8 @@ export default async function StudyCardPage(props: Props) {
     <h1 className="text-2xl font-bold">{qualification.name}｜{CARD_LABELS[card.kind]}</h1>
     <Image unoptimized src={cardImagePath(exam, card)} width={1200} height={630} className="h-auto w-full rounded-xl"
       alt={`正解済み ${card.mastered}/${card.total}問・連続学習 ${card.streak}日`} />
-    <Link href={qualification.path} className="inline-block rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground">
+    <a href={qualification.path} className="inline-block rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground">
       {qualification.name}の過去問へ
-    </Link>
+    </a>
   </main>;
 }

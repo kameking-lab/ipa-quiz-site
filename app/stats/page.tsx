@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HISTORY_PRIVACY_COPY, AI_RATE_LIMIT_PRIVACY_COPY } from "@/lib/privacy/disclosure";
 import { getHomeDirectory } from "@/lib/home/home-directory";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import {
   Activity,

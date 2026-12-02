@@ -6795,8 +6795,8 @@ IPA は科目B を「**情報セキュリティ**」と「**データ構造及�
   general.push({
     slug: "koudo-gozen1-taisaku",
     practicePlacement: "after-body",
-    editorialDates: { firstPublishedAt: null, lastEditedAt: "2026-11-11" },
-    title: "高度試験の午前I対策｜科目A-1の勉強法と過去問の復習手順",
+    editorialDates: { firstPublishedAt: null, lastEditedAt: "2026-12-03" },
+    title: "高度試験の午前I対策｜科目A-1の30問を50分で解く練習法",
     description:
       "高度試験・情報処理安全確保支援士の科目A-1（旧午前I）対策。30問・50分の知識問題を、応用情報の過去問で分野別に復習する手順と、免除条件の確認先、時間配分の練習方法を整理します。",
     sourceUrls: ["https://www.ipa.go.jp/shiken/kubun/nw.html"],
@@ -6804,7 +6804,7 @@ IPA は科目B を「**情報セキュリティ**」と「**データ構造及�
     publishedAt: publishedAtFor(longtail2Offset + 41),
     body: `# 高度試験の午前I・科目A-1の勉強法
 
-科目A-1（旧午前I）は、高度試験・支援士の共通知識を確認する科目です。初回の演習、誤答の整理、二周目の復習を分けて進めましょう。
+科目A-1（旧午前I）は30問・50分です。まず高度試験・支援士の共通問題を時間を測って解き、二周目は間違えた問題と、正答の理由を説明できなかった問題を解き直します。
 
 ## 初めて解くときは通常演習から始める
 
@@ -7229,14 +7229,14 @@ IPA の [過去問題・解答例ページ](https://www.ipa.go.jp/shiken/mondai-
   general.push({
     slug: "ipa-shiken-fukusuu-kubun-juken",
     practicePlacement: "after-body",
-    title: "情報処理技術者試験は併願できる？CBTの複数区分申込と受験計画",
+    title: "情報処理技術者試験は併願できる？AP・高度・支援士は各期1区分",
     description:
       "2026年度の情報処理技術者試験は併願できる？AP・高度・支援士は前期・後期ごとに1回・1区分。通年CBTのIP・SG・FEとの組み合わせと、科目群の予約をIPA公式情報で確認します。",
     tags: ["申し込み", "受験ガイド", "複数区分", "制度"],
     publishedAt: publishedAtFor(longtail2Offset + 21),
     body: `# IPA試験の併願と受験計画
 
-AP・高度試験・SCは、前期・後期の各試験で申込みは1回のみです。同一期に複数区分を申し込むことはできません。IP・SG・FEの通年CBTは別の制度として計画します。
+2026年度のAP・高度試験・SCは、前期・後期の各試験で申込みは1回のみです。同一期に複数区分を申し込むことはできません。IP・SG・FEの通年CBTは別の制度として計画します。
 
 ## 組合せごとに申込制限を確認する
 
@@ -7255,7 +7255,7 @@ AP・高度試験・SCは、前期・後期の各試験で申込みは1回のみ
 
 まず[FE](/fe)で基礎知識・擬似言語の理解を確認し、[AP](/ap)では科目Bの長文条件を読んでみます。受験順は、今解ける内容と確保できる学習時間から決めます。免除は[対象条件](/blog/ipa-gozen1-menjo-jouken)を別に確認してください。
 
-IP・SG・FEには[一時休止の案内](https://www.ipa.go.jp/shiken/mousikomi/cbt_sg_fe.html)があり、2026年12月28日から休止、再開は2027年1月下旬予定です。空席と受付状況を確認して予定を立てます。
+SG・FEの受験日は、[IPAの通年CBTの申込案内](https://www.ipa.go.jp/shiken/mousikomi/cbt_sg_fe.html)から会場の空席を確認して選びます。
 
 ## 高度試験を選んだ人の次の手順
 
@@ -7277,7 +7277,7 @@ IP・SG・FEには[一時休止の案内](https://www.ipa.go.jp/shiken/mousikomi
       "ipa-koudo-9kubun-chigai",
     ],
     sourceUrls: ["https://www.ipa.go.jp/shiken/2026/ap_koudo_sc_kikan.html", "https://www.ipa.go.jp/shiken/mousikomi/cbt_sg_fe.html"],
-    editorialDates: { firstPublishedAt: null, lastEditedAt: "2026-11-11" },
+    editorialDates: { firstPublishedAt: null, lastEditedAt: "2026-12-03" },
   });
 
   general.push({
@@ -8842,17 +8842,17 @@ ITIL の基本用語（インシデント管理・問題管理・変更管理・
   general.push({
     slug: "nw-gogo-jikan-haibun",
     practicePlacement: "after-body",
-    editorialDates: { firstPublishedAt: null, lastEditedAt: "2026-11-11" },
-    title: "ネットワークスペシャリストの午後対策｜CBT科目Bの時間配分",
+    editorialDates: { firstPublishedAt: null, lastEditedAt: "2026-12-03" },
+    title: "ネットワークスペシャリストの午後の時間配分｜90分・120分の解き方",
     description:
-      "ネットワークスペシャリストの午後で時間が足りない人へ。CBT科目B-1・B-2（旧午後I・II）の時間配分例、構成図と長文の読み方、見直し時間を残す練習方法を紹介します。",
+      "ネットワークスペシャリストの科目B-1（旧午後I）は90分で2問、科目B-2（旧午後II）は120分で1問。問題選択と見直しに何分残すか、時間配分の練習例を示します。",
     sourceUrls: ["https://www.ipa.go.jp/shiken/kubun/nw.html", "https://www.ipa.go.jp/shiken/2026/ap_koudo_sc_kikan.html"],
     tags: ["NW", "午後対策", "時間配分"],
     exam: "nw" as ExamCode,
     publishedAt: publishedAtFor(longtail2Offset - 1),
     body: `# ネットワークスペシャリストの科目Bの時間配分
 
-時間が足りないときは、問題選択・条件読解・解答・見直しのどこで止まったかを記録します。知識の不足と、根拠を探す手順の両方を確認しましょう。
+科目B-1の90分は、最初の5分で2問を選び、各40分で解くと見直しに5分残ります。科目B-2の120分は、選択5分・読解と解答100分・見直し15分が練習の一例です。
 
 ## 科目B-1の90分を区切る
 
@@ -9964,14 +9964,14 @@ IPA は午後II論述の **正確な採点基準や配点を公表していま�
   general.push({
     slug: "it-shikaku-rirekisho-kakikata",
     practicePlacement: "none",
-    title: "IT資格の履歴書の書き方｜正式名称・記載例・合格年月",
+    title: "IT資格の履歴書の書き方｜基本情報・応用情報・支援士の記載例",
     description:
       "IT資格を履歴書に書くときの正式名称、合格年月、記載順序を例で確認。基本情報・応用情報・情報処理安全確保支援士などの表記と、応募職種に合わせた資格欄のまとめ方を整理します。",
     tags: ["履歴書", "IT資格", "転職", "資格活用"],
     publishedAt: publishedAtFor(longtail2Offset + 8),
     body: `# IT資格の履歴書の書き方
 
-免許・資格欄には、正式な試験名と「合格」を記載します。SCは試験への合格と資格の登録を分けて書きましょう。
+年月欄に合格年月、免許・資格欄に「基本情報技術者試験 合格」のように正式な試験名と「合格」を書きます。支援士に登録済みの人は、登録年月と「情報処理安全確保支援士 登録」を記載できます。
 
 ## 基本情報・応用情報・支援士の記載例
 
@@ -10028,7 +10028,7 @@ FE・APなどの略称だけより正式な試験名を使うと、区分を正�
 `,
     relatedSlugs: ["ipa-goukaku-tsuchi-jiki", "ipa-goukaku-shoumeisho-koufu", "ipa-shiken-zenkubun-hikaku"],
     sourceUrls: ["https://www.ipa.go.jp/shiken/goukaku/hassou.html", "https://www.ipa.go.jp/shiken/goukaku/shinsei_01.html"],
-    editorialDates: { firstPublishedAt: null, lastEditedAt: "2026-11-11" },
+    editorialDates: { firstPublishedAt: null, lastEditedAt: "2026-12-03" },
   });
 
   general.push({

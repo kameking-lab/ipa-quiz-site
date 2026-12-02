@@ -30,37 +30,32 @@ test.describe("safety qualification hubs", () => {
 
     const html = await page.content();
     const schemas = jsonLd(html) as Array<Record<string, unknown>>;
-    const collection = schemas.find((schema) => schema["@type"] === "CollectionPage");
-    const breadcrumb = schemas.find((schema) => schema["@type"] === "BreadcrumbList");
-    expect(collection?.name).toBe("第一種衛生管理者の過去問");
-    expect(collection?.url).toBe(`https://www.kakomon-ai.jp${FIRST_HUB}`);
-    expect(breadcrumb).toBeTruthy();
+    const breadcrumb = schemas.find(schema => schema["@type"] === "BreadcrumbList");
+    expect(breadcrumb?.itemListElement).toEqual([
+      expect.objectContaining({ position: 1, name: "ホーム" }),
+      expect.objectContaining({ position: 2, item: "https://www.kakomon-ai.jp/e-learning/exams" }),
+      expect.objectContaining({ position: 3, name: "第一種衛生管理者", item: `https://www.kakomon-ai.jp${FIRST_HUB}` }),
+    ]);
   });
 
-  test("measurement and consultant item lists never cross qualification boundaries", async ({ request }) => {
-    const measurementHtml = await (
-      await request.get("/e-learning/exams/qualifications/sagyo-kankyo-sokuteishi")
-    ).text();
-    const safetyHtml = await (
-      await request.get("/e-learning/exams/qualifications/rodo-anzen-consultant")
-    ).text();
-    const healthHtml = await (
-      await request.get("/e-learning/exams/qualifications/rodo-eisei-consultant")
-    ).text();
-
-    const itemUrls = (html: string): string[] => {
-      const collection = (jsonLd(html) as Array<Record<string, unknown>>).find(
-        (schema) => schema["@type"] === "CollectionPage",
-      );
-      const list = collection?.mainEntity as { itemListElement?: Array<{ url?: string }> } | undefined;
-      return (list?.itemListElement ?? []).flatMap((item) => item.url ? [item.url] : []);
-    };
-    expect(itemUrls(measurementHtml).length).toBeGreaterThan(0);
-    expect(itemUrls(measurementHtml).every((url) => url.includes("/emkohyo-"))).toBe(true);
-    expect(itemUrls(safetyHtml).every((url) => url.includes("/cskohyo-"))).toBe(true);
-    expect(itemUrls(healthHtml).every((url) => url.includes("/cskohyo-"))).toBe(true);
-    expect(safetyHtml).not.toContain("<h3 id=\"subject-労働衛生一般\"");
-    expect(healthHtml).not.toContain("<h3 id=\"subject-産業安全一般\"");
+  test("measurement and consultant paper links stay within each qualification", async ({ page }) => {
+    const seen = new Set<string>();
+    for (const [slug, prefix, excludedSubject] of [
+      ["sagyo-kankyo-sokuteishi", "emkohyo-", null],
+      ["rodo-anzen-consultant", "cskohyo-", "労働衛生一般"],
+      ["rodo-eisei-consultant", "cskohyo-", "産業安全一般"],
+    ] as const) {
+      await page.goto(`/e-learning/exams/qualifications/${slug}`);
+      const papers = page.getByRole("region", { name: "科目・公表回を選ぶ" });
+      const hrefs = await papers.getByRole("link").evaluateAll(links => links.map(link => (link as HTMLAnchorElement).pathname));
+      expect(hrefs.length).toBeGreaterThan(0);
+      for (const href of hrefs) {
+        expect(href).toMatch(new RegExp(`^/e-learning/exams/${prefix}`));
+        expect(seen.has(href)).toBe(false);
+        seen.add(href);
+      }
+      if (excludedSubject) await expect(papers.getByRole("heading", { name: excludedSubject, exact: true })).toHaveCount(0);
+    }
   });
 
   test("legacy filters redirect to canonical hubs and invalid filters recover cleanly", async ({ request }) => {

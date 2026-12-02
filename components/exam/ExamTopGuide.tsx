@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { EXAM_ENTRIES, type ExamEntryCode } from "@/lib/seo/exam-entry";
 import { EXAM_OFFICIAL_LINKS } from "@/lib/seo/exam-resources";
 import { ScAfternoonTopicIndex } from "@/components/exam/ScAfternoonTopicIndex";

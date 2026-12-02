@@ -1,9 +1,16 @@
+import { questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
 import { describe, expect, it } from "vitest";
+import type { Metadata } from "next";
 
 import { ALL_QUESTIONS } from "@/data/questions";
+import { generateMetadata as editionMetadata } from "@/app/[exam]/[yearSeason]/page";
+import { generateMetadata as categoryMetadata } from "@/app/[exam]/topic/[topicSlug]/page";
+import { generateMetadata as questionMetadata } from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
+import { generateMetadata as topicMetadata } from "@/app/topics/[slug]/page";
 import { loadExamPaper } from "@/lib/exam-library-papers";
 import { getAllBlogSummaries } from "@/data/blog";
 import { getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
+import { ipaArchiveDestination } from "@/lib/seo/ipa-archive";
 import { legacyExamPath } from "@/lib/seo/legacy-exam-path";
 import { findQuestionByRoute, parseQuestionYearSeason } from "@/lib/seo/question-url";
 import { findTopicByAnySlug } from "@/lib/seo/topics";
@@ -23,7 +30,6 @@ import {
   renderQuestionsSitemapChunkXml,
   renderTopicsSitemapXml,
 } from "@/lib/seo/sitemap-xml";
-import { getSitemapChunkCount } from "@/lib/seo/sitemap-pagination";
 import { getPracticalEdition as getFp2PracticalEdition } from "@/lib/fp2/practical";
 import { getPracticalEdition as getFp3PracticalEdition } from "@/lib/fp3/practical";
 import type { ExamCode } from "@/lib/questions/types";
@@ -110,20 +116,74 @@ describe("sitemap data-driven URLs all resolve (no 404s emitted)", () => {
     expect(paths.length).toBeGreaterThan(0);
     expect(paths.filter((path) => !isResolvable(path))).toEqual([]);
   });
-  it("every question URL resolves to an answerable, non-needsReview question", () => {
-    const chunks = getSitemapChunkCount();
+  it("every question URL resolves to a unique, indexable canonical page", async () => {
     const bad: string[] = [];
-    for (let i = 0; i < chunks; i += 1) {
-      for (const p of locs(renderQuestionsSitemapChunkXml(i))) {
-        if (!isResolvable(p)) bad.push(p);
+    const titles = new Map<string, string>();
+    const descriptions = new Map<string, string>();
+    const paths = new Set<string>();
+    for (const { id } of questionSitemapChunks()) {
+      for (const p of locs(renderQuestionsSitemapChunkXml(id))) {
+        if (!isResolvable(p) || ipaArchiveDestination(p) || paths.has(p)) {
+          bad.push(p);
+          continue;
+        }
+        paths.add(p);
+        const [, , exam, yearSeason, section, qnum] = p.split("/");
+        const metadata = await questionMetadata({ params: Promise.resolve({ exam, yearSeason, section, qnum }) });
+        if (metadata.alternates?.canonical !== p ||
+            typeof metadata.robots !== "object" || metadata.robots?.index !== true) bad.push(p);
+        const title = typeof metadata.title === "string" ? metadata.title
+          : metadata.title && "absolute" in metadata.title ? metadata.title.absolute : undefined;
+        for (const [values, value] of [[titles, title], [descriptions, metadata.description]] as const) {
+          if (!value) {
+            bad.push(p);
+            continue;
+          }
+          const previous = values.get(value);
+          if (previous) bad.push(`${previous} = ${p}`);
+          values.set(value, p);
+        }
       }
     }
+    expect(paths.size).toBeGreaterThan(100_000);
     expect(bad).toEqual([]);
   });
 
   it("every exam hub / year-season / category URL resolves", () => {
     const bad = locs(renderExamsSitemapXml()).filter((p) => !isResolvable(p));
     expect(bad).toEqual([]);
+  });
+
+  it("gives every published annual and topic collection unique metadata and a self canonical", async () => {
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+    const paths = [...locs(renderExamsSitemapXml()), ...locs(renderTopicsSitemapXml())];
+    for (const path of paths) {
+      const [, segment, slug, detail] = path.split("/");
+      let metadata: Metadata;
+      if (segment === "topics" && slug) {
+        metadata = await topicMetadata({ params: Promise.resolve({ slug: decodeURIComponent(slug) }) });
+      } else if (slug === "topic" && detail) {
+        metadata = await categoryMetadata({ params: Promise.resolve({ exam: segment, topicSlug: decodeURIComponent(detail) }) });
+      } else if (slug && !detail && parseQuestionYearSeason(slug)) {
+        metadata = await editionMetadata({ params: Promise.resolve({ exam: segment, yearSeason: slug }) });
+      } else {
+        continue;
+      }
+      expect(metadata.alternates?.canonical, path).toBe(path);
+      const indexable = typeof metadata.robots === "string"
+        ? !metadata.robots.includes("noindex")
+        : metadata.robots?.index !== false;
+      expect(indexable, path).toBe(true);
+      const { title, description } = metadata;
+      expect(title, path).toEqual(expect.any(String));
+      expect(description, path).toEqual(expect.any(String));
+      expect(titles.has(String(title)), path).toBe(false);
+      expect(descriptions.has(String(description)), path).toBe(false);
+      titles.add(String(title));
+      descriptions.add(String(description));
+    }
+    expect(titles.size).toBeGreaterThan(6_000);
   });
 
   it("every FP practical hub, edition and question URL resolves", () => {

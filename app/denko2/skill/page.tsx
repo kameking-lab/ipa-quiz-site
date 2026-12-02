@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { isExamPublished } from "@/lib/qualifications/catalog";
 import { DENKO2_SKILL_PROBLEMS, skillDateLabel } from "@/lib/denko2/skills";

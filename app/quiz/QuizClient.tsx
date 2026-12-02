@@ -7,7 +7,7 @@ import { QuizPlayer } from "@/components/quiz/QuizPlayer";
 import { startSession } from "@/lib/motivation/session";
 import { LS_KEYS } from "@/lib/storage/keys";
 import { PracticeDailyLimit, PracticeLoading } from "@/components/quiz/PracticeTransition";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { fetchPracticeQuestion, PracticeRequestError } from "@/lib/billing/guest-client";
 import type { PracticeAccess } from "@/lib/billing/practice-contract";
 import { MEMBERSHIP_CHECK_PENDING, MEMBERSHIP_CHECK_PENDING_MESSAGE } from "@/lib/billing/domain";

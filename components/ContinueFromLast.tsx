@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { PlayCircle, ArrowRight } from "lucide-react";
 import { readLastQuestion, type LastQuestionState } from "@/lib/storage/last-question";
 import { examLabel, formatYearSeason } from "@/lib/utils";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { ArrowRight, LogOut } from "lucide-react";
