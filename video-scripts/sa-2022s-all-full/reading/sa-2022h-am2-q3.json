@@ -29,7 +29,7 @@
     "answer_official_label": "エ"
   },
   "ask": {
-    "text": "システムアーキテクチャについて、条件に当てはまるのはどれですか。1つ選んでください。",
+    "text": "ソフトウェアを2つの階層に分け、構造や動作を実行中に変えられるPOSAのパターンを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -49,9 +49,10 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "Pattern-Oriented Software Architecture 、POSA、のアーキテクチャパターンのうち、ソフトウェアをメタレベルとベースレベルの二つのレベルに分割し、ソフトウェアの構造と振る舞いとを動的に変更できる仕組みを提供しているものはどれか。",
+      "say": "Pattern-Oriented Software Architecture 、ポーサ、のアーキテクチャパターンのうち、ソフトウェアをメタレベルとベースレベルの二つのレベルに分割し、ソフトウェアの構造と振る舞いとを動的に変更できる仕組みを提供しているものはどれか。",
       "transform_codes": [
-        "format"
+        "format",
+        "label"
       ],
       "choice_label": null
     },
@@ -103,9 +104,10 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "システムアーキテクチャについて、条件に当てはまるのはどれですか。1つ選んでください。",
+      "say": "ソフトウェアを2つの階層に分け、構造や動作を実行中に変えられるポーサのパターンを1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -157,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは「Model-View-Controller」という内容でした。誤りです。MVCはデータや処理、表示、入力制御を分離するパターンです。メタ情報としてシステムの構造を持ち、それを変更に利用するReflectionとは目的が異なります。",
+      "say": "ウは「Model-View-Controller」という内容でした。誤りです。エムブイシーはデータや処理、表示、入力制御を分離するパターンです。メタ情報としてシステムの構造を持ち、それを変更に利用するReflectionとは目的が異なります。",
       "transform_codes": [
         "label",
         "format"
@@ -182,7 +184,7 @@
       "judgement_span": "Broker",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "イ",
@@ -190,7 +192,7 @@
       "judgement_span": "Microkernel",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "ウ",
@@ -198,7 +200,7 @@
       "judgement_span": "Model-View-Controller",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "エ",
@@ -206,7 +208,7 @@
       "judgement_span": "Reflection",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     }
   ],
   "visuals": [
@@ -224,6 +226,18 @@
           "正しいです"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "POSA",
+      "meaning": "略語の読み",
+      "reading": "ポーサ"
+    },
+    {
+      "literal": "MVC",
+      "meaning": "略語の読み",
+      "reading": "エムブイシー"
     }
   ]
 }

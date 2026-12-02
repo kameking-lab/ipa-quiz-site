@@ -29,7 +29,7 @@
     "answer_official_label": "ア"
   },
   "ask": {
-    "text": "開発技術について、条件に当てはまるのはどれですか。1つ選んでください。",
+    "text": "業務の分岐、並行処理、処理の同期を表すときに使うUMLの図を1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -49,9 +49,10 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "UMLの図のうち、業務要件定義において、業務フローを記述する際に使用する、処理の分岐や並行処理、処理の同期などを表現できる図はどれか。",
+      "say": "ユーエムエルの図のうち、業務要件定義において、業務フローを記述する際に使用する、処理の分岐や並行処理、処理の同期などを表現できる図はどれか。",
       "transform_codes": [
-        "format"
+        "format",
+        "label"
       ],
       "choice_label": null
     },
@@ -103,9 +104,10 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "開発技術について、条件に当てはまるのはどれですか。1つ選んでください。",
+      "say": "業務の分岐、並行処理、処理の同期を表すときに使うユーエムエルの図を1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -184,7 +186,7 @@
       "judgement_span": "アクティビティ図",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     },
     {
       "choice_label": "イ",
@@ -192,7 +194,7 @@
       "judgement_span": "クラス図",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "ウ",
@@ -200,7 +202,7 @@
       "judgement_span": "状態マシン図",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "エ",
@@ -208,7 +210,7 @@
       "judgement_span": "ユースケース図",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -216,6 +218,11 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "UML",
+      "meaning": "略語の読み",
+      "reading": "ユーエムエル"
     }
   ],
   "visuals": [

@@ -29,7 +29,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "品質管理について、条件に当てはまるのはどれですか。1つ選んでください。",
+    "text": "JIS X 0160の2021年版で、目的を満たすようプロセスを修正したり新しく定義したりすることを何と呼びますか。",
     "direction": "other",
     "selection": "one"
   },
@@ -49,10 +49,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "JIS X 0160:2021 、ソフトウェアライフサイクルプロセス、によれば、ライフサイクルモデルの目的及び成果を達成するために、ライフサイクルプロセスを修正するか、又は新しいライフサイクルプロセスを定義することを何というか。",
+      "say": "ジス エックス 0160:2021 、ソフトウェアライフサイクルプロセス、によれば、ライフサイクルモデルの目的及び成果を達成するために、ライフサイクルプロセスを修正するか、又は新しいライフサイクルプロセスを定義することを何というか。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -104,9 +105,10 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "品質管理について、条件に当てはまるのはどれですか。1つ選んでください。",
+      "say": "ジス エックス 0160の2021年版で、目的を満たすようプロセスを修正したり新しく定義したりすることを何と呼びますか。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -125,7 +127,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは「修整、Tailoring」という内容でした。正しいです。修整は目的や状況に適合するよう、プロセスを選択、修正したり新しく定義したりすることです。一律の手順をそのまま適用するとは限りません。出題当時のJIS X 0160:2021に基づく説明です。",
+      "say": "イは「修整、Tailoring」という内容でした。正しいです。修整は目的や状況に適合するよう、プロセスを選択、修正したり新しく定義したりすることです。一律の手順をそのまま適用するとは限りません。出題当時のジス エックス 0160:2021に基づく説明です。",
       "transform_codes": [
         "label",
         "format",
@@ -138,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは「シミュレーション」という内容でした。誤りです。シミュレーションはモデルを使って動作や結果を模擬的に調べることです。適用状況に合わせてライフサイクルプロセスを修整する活動ではありません。出題当時のJIS X 0160:2021に基づく説明です。",
+      "say": "アは「シミュレーション」という内容でした。誤りです。シミュレーションはモデルを使って動作や結果を模擬的に調べることです。適用状況に合わせてライフサイクルプロセスを修整する活動ではありません。出題当時のジス エックス 0160:2021に基づく説明です。",
       "transform_codes": [
         "label",
         "format",
@@ -150,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは「統治、Governance」という内容でした。誤りです。統治は方針や責任、監督などを通じて活動を方向付ける考え方です。適用するプロセスの内容を修整するTailoringの名称とは異なります。出題当時のJIS X 0160:2021に基づく説明です。",
+      "say": "ウは「統治、Governance」という内容でした。誤りです。統治は方針や責任、監督などを通じて活動を方向付ける考え方です。適用するプロセスの内容を修整するTailoringの名称とは異なります。出題当時のジス エックス 0160:2021に基づく説明です。",
       "transform_codes": [
         "label",
         "format",
@@ -162,7 +164,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは「ベンチマーキング」という内容でした。誤りです。ベンチマーキングは他の優れた事例や指標などと比較して改善を考える活動です。目的に合わせたプロセスの修整を表す名称ではありません。出題当時のJIS X 0160:2021に基づく説明です。",
+      "say": "エは「ベンチマーキング」という内容でした。誤りです。ベンチマーキングは他の優れた事例や指標などと比較して改善を考える活動です。目的に合わせたプロセスの修整を表す名称ではありません。出題当時のジス エックス 0160:2021に基づく説明です。",
       "transform_codes": [
         "label",
         "format",
@@ -188,7 +190,7 @@
       "judgement_span": "シミュレーション",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "イ",
@@ -196,7 +198,7 @@
       "judgement_span": "修整 (Tailoring)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     },
     {
       "choice_label": "ウ",
@@ -204,7 +206,7 @@
       "judgement_span": "統治 (Governance)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "エ",
@@ -212,7 +214,7 @@
       "judgement_span": "ベンチマーキング",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -220,6 +222,16 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "略語の読み",
+      "reading": "ジス"
+    },
+    {
+      "literal": "X",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エックス"
     }
   ],
   "visuals": [

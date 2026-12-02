@@ -59,12 +59,13 @@
       "id": "s03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "時刻tの1からtの10でスケジュールされたトランザクションTの1からTの4がある。時刻tの10でTの1がコミットを発行する直前の、トランザクションの待ちグラフを作成した。aに当てはまるトランザクションはどれか。ここで、セレクトXは共有ロックを掛けて資源Xを参照することを表し、アップデートXは専有ロックを掛けて資源Xを更新することを表す。これらのロックはコミットされた時にアンロックされるものとする。また、トランザクションの待ちグラフでTのiからTのjに矢印が向くとき、Tのjがロックしている資源のアンロックを、Tのiが待つことを表す。",
+      "say": "時刻tの1からtの10でスケジュールされたトランザクションティーの1からティーの4がある。時刻tの10でティーの1がコミットを発行する直前の、トランザクションの待ちグラフを作成した。エーに当てはまるトランザクションはどれか。ここで、セレクトエックスは共有ロックを掛けて資源エックスを参照することを表し、アップデートエックスは専有ロックを掛けて資源エックスを更新することを表す。これらのロックはコミットされた時にアンロックされるものとする。また、トランザクションの待ちグラフでティーのiからティーのjに矢印が向くとき、ティーのjがロックしている資源のアンロックを、ティーのiが待つことを表す。",
       "transform_codes": [
         "format",
         "formula",
         "number_unit",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -72,10 +73,11 @@
       "id": "s04",
       "role": "figure_overview",
       "source_ref": "figure[0]",
-      "say": "表には、時刻ごとに行う操作があります。時刻1はT1がAを参照、2はT2がBを参照、3はT3がBを参照。時刻4はT4がAを参照、5はT4がBを更新、6はT1がCを参照、7はT2がCを参照、8はT2がCを更新、9はT3がAを更新、10はT1がコミットです。これ以外の欄に操作はありません。待ちグラフは、aからd、bからa、bからc、cからb、cからdへ矢印が向いています。",
+      "say": "表には、時刻ごとに行う操作があります。時刻1はT1がエーを参照、2はT2がビーを参照、3はT3がビーを参照。時刻4はT4がエーを参照、5はT4がビーを更新、6はT1がシーを参照、7はT2がシーを参照、8はT2がシーを更新、9はT3がエーを更新、10はT1がコミットです。これ以外の欄に操作はありません。待ちグラフは、エーからディー、ビーからエー、ビーからシー、シーからビー、シーからdへ矢印が向いています。",
       "transform_codes": [
         "figure",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -83,7 +85,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[ア]",
-      "say": "ア。Tの1。",
+      "say": "ア。ティーの1。",
       "transform_codes": [
         "label",
         "formula",
@@ -96,7 +98,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "イ。Tの2。",
+      "say": "イ。ティーの2。",
       "transform_codes": [
         "label",
         "formula",
@@ -109,7 +111,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[ウ]",
-      "say": "ウ。Tの3。",
+      "say": "ウ。ティーの3。",
       "transform_codes": [
         "label",
         "formula",
@@ -122,7 +124,7 @@
       "id": "s08",
       "role": "choice",
       "source_ref": "choices[エ]",
-      "say": "エ。Tの4。",
+      "say": "エ。ティーの4。",
       "transform_codes": [
         "label",
         "formula",
@@ -135,9 +137,10 @@
       "id": "s09",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "aに当てはまるトランザクションはどれですか。1つ選んでください。",
+      "say": "エーに当てはまるトランザクションはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -145,7 +148,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。Tの2です。",
+      "say": "正解はイ。ティーの2です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +159,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは「Tの2」という内容でした。T2はCの更新でT1の共有ロックを待ち、Bの共有ロックを持つのでT4から待たれます。aならばdとbならばaに対応します。",
+      "say": "イは「ティーの2」という内容でした。T2はシーの更新でT1の共有ロックを待ち、ビーの共有ロックを持つのでT4から待たれます。aならばディーとbならばエーに対応します。",
       "transform_codes": [
         "label",
         "format",
@@ -168,7 +171,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは「Tの1」という内容でした。T1はAとCの共有ロックを保持し、T2とT3から待たれます。自身は他のロック解放を待っておらず、出る矢印がないdです。",
+      "say": "アは「ティーの1」という内容でした。T1はエーとシーの共有ロックを保持し、T2とT3から待たれます。自身は他のロック解放を待っておらず、出る矢印がないディーです。",
       "transform_codes": [
         "label",
         "format"
@@ -179,7 +182,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは「Tの3」という内容でした。T3はAの更新でT1とT4を待ち、BのロックをT4から待たれます。dとbに矢印が出てbからも矢印が入るcです。",
+      "say": "ウは「ティーの3」という内容でした。T3はエーの更新でT1とT4を待ち、ビーのロックをT4から待たれます。ディーとビーに矢印が出てビーからも矢印が入るシーです。",
       "transform_codes": [
         "label",
         "format"
@@ -190,7 +193,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは「Tの4」という内容でした。T4はBの更新に際し、Bを共有ロックしているT2とT3の両方を待ちます。aとcへ矢印が出ているbです。",
+      "say": "エは「ティーの4」という内容でした。T4はビーの更新に際し、ビーを共有ロックしているT2とT3の両方を待ちます。エーとcへ矢印が出ているビーです。",
       "transform_codes": [
         "label",
         "format"
@@ -201,9 +204,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "T2はCの更新でT1の共有ロックを待ち、Bの共有ロックを持つのでT4から待たれます。",
+      "say": "T2はシーの更新でT1の共有ロックを待ち、ビーの共有ロックを持つのでT4から待たれます。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -215,7 +219,7 @@
       "judgement_span": "T₁",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "イ",
@@ -223,7 +227,7 @@
       "judgement_span": "T₂",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "ウ",
@@ -231,7 +235,7 @@
       "judgement_span": "T₃",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "エ",
@@ -239,7 +243,7 @@
       "judgement_span": "T₄",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "figures": [
@@ -266,6 +270,51 @@
       "literal": "→",
       "meaning": "向きを示す矢印",
       "reading": "ならば"
+    },
+    {
+      "literal": "T",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ティー"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "X",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
     }
   ],
   "visuals": [

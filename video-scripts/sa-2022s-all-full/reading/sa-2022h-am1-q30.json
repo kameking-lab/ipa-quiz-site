@@ -49,9 +49,10 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "A社は、B社と著作物の権利に関する特段の取決めをせず、A社の要求仕様に基づいて、販売管理システムのプログラム作成をB社に委託した。この場合のプログラム著作権の原始的帰属に関する記述のうち、適切なものはどれか。",
+      "say": "エー社は、ビー社と著作物の権利に関する特段の取決めをせず、エー社の要求仕様に基づいて、販売管理システムのプログラム作成をビー社に委託した。この場合のプログラム著作権の原始的帰属に関する記述のうち、適切なものはどれか。",
       "transform_codes": [
-        "format"
+        "format",
+        "label"
       ],
       "choice_label": null
     },
@@ -59,7 +60,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[ア]",
-      "say": "ア。A社とB社が話し合って帰属先を決定する。",
+      "say": "ア。エー社とビー社が話し合って帰属先を決定する。",
       "transform_codes": [
         "label",
         "format"
@@ -70,7 +71,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "イ。A社とB社の共有帰属となる。",
+      "say": "イ。エー社とビー社の共有帰属となる。",
       "transform_codes": [
         "label",
         "format"
@@ -81,7 +82,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[ウ]",
-      "say": "ウ。A社に帰属する。",
+      "say": "ウ。エー社に帰属する。",
       "transform_codes": [
         "label",
         "format"
@@ -92,7 +93,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[エ]",
-      "say": "エ。B社に帰属する。",
+      "say": "エ。ビー社に帰属する。",
       "transform_codes": [
         "label",
         "format"
@@ -113,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。B社に帰属するです。",
+      "say": "正解はエ。ビー社に帰属するです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +125,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは「B社に帰属する」という内容でした。著作権法では、著作物を実際に創作した者に著作権が原始的に帰属するのが原則です。委託契約において著作権の帰属について特別な取り決めがない場合、プログラムを創作したB社に著作権が帰属します。",
+      "say": "エは「ビー社に帰属する」という内容でした。著作権法では、著作物を実際に創作した者に著作権が原始的に帰属するのが原則です。委託契約において著作権の帰属について特別な取り決めがない場合、プログラムを創作したビー社に著作権が帰属します。",
       "transform_codes": [
         "label",
         "format"
@@ -135,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは「A社とB社が話し合って帰属先を決定する」という内容でした。原始的な帰属は著作物を創作した者などに生じ、後の話合いで初めて決まるものではありません。委託の特約がないこの設問では、作成を受託したB社に帰属します。",
+      "say": "アは「エー社とビー社が話し合って帰属先を決定する」という内容でした。原始的な帰属は著作物を創作した者などに生じ、後の話合いで初めて決まるものではありません。委託の特約がないこの設問では、作成を受託したビー社に帰属します。",
       "transform_codes": [
         "label",
         "format"
@@ -146,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは「A社とB社の共有帰属となる」という内容でした。A社が要求仕様を示して費用を負担しただけで、B社とプログラムの共同著作者になるわけではありません。契約に別の定めがない設問ではB社への帰属です。",
+      "say": "イは「エー社とビー社の共有帰属となる」という内容でした。エー社が要求仕様を示して費用を負担しただけで、ビー社とプログラムの共同著作者になるわけではありません。契約に別の定めがない設問ではビー社への帰属です。",
       "transform_codes": [
         "label",
         "format"
@@ -157,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは「A社に帰属する」という内容でした。プログラムの作成を発注したことや開発費の支払いだけで、著作権がA社へ原始的に帰属するわけではありません。権利の譲渡などは別途の取決めが必要です。",
+      "say": "ウは「エー社に帰属する」という内容でした。プログラムの作成を発注したことや開発費の支払いだけで、著作権がエー社へ原始的に帰属するわけではありません。権利の譲渡などは別途の取決めが必要です。",
       "transform_codes": [
         "label",
         "format"
@@ -182,7 +183,7 @@
       "judgement_span": "A社とB社が話し合って帰属先を決定する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "イ",
@@ -190,7 +191,7 @@
       "judgement_span": "A社とB社の共有帰属となる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "ウ",
@@ -198,7 +199,7 @@
       "judgement_span": "A社に帰属する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "エ",
@@ -206,7 +207,7 @@
       "judgement_span": "B社に帰属する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     }
   ],
   "visuals": [
@@ -224,6 +225,18 @@
           "著作権法では、著作物を実際に創作した者に著作権が原始的に帰属するのが原則です"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
     }
   ]
 }

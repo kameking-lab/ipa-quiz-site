@@ -29,7 +29,7 @@
     "answer_official_label": "エ"
   },
   "ask": {
-    "text": "ネットワークについて、適切ものはどれですか。1つ選んでください。",
+    "text": "OpenFlowを使ったSDNの説明として、適切なものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -49,9 +49,10 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "OpenFlowを使ったSDN 、Software-Defined Networking、に関する記述として、適切なものはどれか。",
+      "say": "オープンフローを使ったエスディーエヌ 、Software-Defined Networking、に関する記述として、適切なものはどれか。",
       "transform_codes": [
-        "format"
+        "format",
+        "label"
       ],
       "choice_label": null
     },
@@ -59,7 +60,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[ア]",
-      "say": "ア。インターネットのドメイン名を管理する世界規模の分散データベースを用いて、IPアドレスの代わりに名前を指定して通信できるようにする仕組み。",
+      "say": "ア。インターネットのドメイン名を管理する世界規模の分散データベースを用いて、アイピーアドレスの代わりに名前を指定して通信できるようにする仕組み。",
       "transform_codes": [
         "label",
         "format"
@@ -81,7 +82,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ストレージ装置とサーバを接続し、WWN 、World Wide Name、によってノードやポートを識別するストレージ用ネットワーク。",
+      "say": "ウ。ストレージ装置とサーバを接続し、ダブリューダブリューエヌ 、World Wide Name、によってノードやポートを識別するストレージ用ネットワーク。",
       "transform_codes": [
         "label",
         "format"
@@ -103,9 +104,10 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ネットワークについて、適切ものはどれですか。1つ選んでください。",
+      "say": "オープンフローを使ったエスディーエヌの説明として、適切なものを1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -124,7 +126,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは「データ転送機能とネットワーク制御機能を論理的に分離し、ネットワーク制御を集中的に行うことを可能にしたアーキテクチャ」という内容でした。転送機器の動作を決める制御部分を分離し、コントローラからまとめて指示します。OpenFlowはコントローラと転送機器との間で規則などをやり取りします。",
+      "say": "エは「データ転送と制御を分離し、制御を集中させる」という説明です。データ転送は、届いたデータを次の機器へ送る役割です。制御は、その送り先の規則を決める役割です。エスディーエヌはこの2つの役割を分けます。オープンフローは、規則を決める装置と転送機器の間で指示をやり取りする方法です。",
       "transform_codes": [
         "label",
         "format"
@@ -135,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは「インターネットのドメイン名を管理する世界規模の分散データベースを用いて、IPアドレスの代わりに名前を指定して通信できるようにする仕組み」という内容でした。名前からIPアドレスを調べるDNSの説明です。SDNは名前解決ではなく、データ転送とその制御を分離してネットワークの動作を管理する構成です。",
+      "say": "アは「通信先を名前で指定できる」という説明です。名前を通信に使う番号に変えるのは、ディーエヌエスという仕組みです。転送規則をまとめて決める役割とは異なります。",
       "transform_codes": [
         "label",
         "format"
@@ -146,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは「携帯電話網において、回線交換方式ではなく、パケット交換方式で音声通話を実現する方式」という内容でした。音声をパケットで運ぶVoIPなどに関係する説明です。OpenFlowを使ったSDNは音声の伝送方式ではなく、ネットワークの制御を集中させる考え方です。",
+      "say": "イは「携帯電話で音声をパケットで運ぶ」という説明です。パケットはデータを小分けにしたものです。音声の運び方を述べていて、転送と制御の役割分担の話には当たりません。",
       "transform_codes": [
         "label",
         "format"
@@ -157,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは「ストレージ装置とサーバを接続し、WWN 、World Wide Name、によってノードやポートを識別するストレージ用ネットワーク」という内容でした。WWNなどを使ってストレージを接続するSANに関する説明です。SDNはストレージ専用の網ではなく、制御と転送の役割を分けるアーキテクチャです。",
+      "say": "ウは「記憶装置とサーバをつなぎ、機器を番号で見分ける」という説明です。記憶装置用のネットワークの目的を述べています。転送規則をまとめて指示する構成とは別です。",
       "transform_codes": [
         "label",
         "format"
@@ -168,7 +170,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "転送機器の動作を決める制御部分を分離し、コントローラからまとめて指示します。",
+      "say": "ネットワークの技術を見分けるときは、データを運ぶ作業と、行き先を決める作業を分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +184,7 @@
       "judgement_span": "インターネットのドメイン名を管理する世界規模の分散データベースを用いて,IPアドレスの代わりに名前を指定して通信できるようにする仕組み",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "イ",
@@ -190,7 +192,7 @@
       "judgement_span": "携帯電話網において、回線交換方式ではなく、パケット交換方式で音声通話を実現する方式",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "ウ",
@@ -198,7 +200,7 @@
       "judgement_span": "ストレージ装置とサーバを接続し、WWN (World Wide Name) によってノードやポートを識別するストレージ用ネットワーク",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "エ",
@@ -206,7 +208,50 @@
       "judgement_span": "データ転送機能とネットワーク制御機能を論理的に分離し、ネットワーク制御を集中的に行うことを可能にしたアーキテクチャ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "OpenFlowを使うSDN",
+      "rows": [
+        [
+          "制御装置",
+          "転送ルールをまとめて決める"
+        ],
+        [
+          "OpenFlow",
+          "制御装置と転送機器でルールを共有"
+        ],
+        [
+          "転送機器",
+          "ルールに従ってデータを送る"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "OpenFlow",
+      "meaning": "略語の読み",
+      "reading": "オープンフロー"
+    },
+    {
+      "literal": "SDN",
+      "meaning": "略語の読み",
+      "reading": "エスディーエヌ"
+    },
+    {
+      "literal": "IP",
+      "meaning": "略語の読み",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "WWN",
+      "meaning": "略語の読み",
+      "reading": "ダブリューダブリューエヌ"
     }
   ]
 }

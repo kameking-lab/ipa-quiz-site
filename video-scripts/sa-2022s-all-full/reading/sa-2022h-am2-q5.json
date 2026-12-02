@@ -69,10 +69,11 @@
       "id": "s04",
       "role": "figure_overview",
       "source_ref": "figure[0]",
-      "say": "クラス図です。コンテキストから帳票出力ストラテジへ線がつながります。その下に、PDF帳票出力ストラテジとHTML帳票出力ストラテジがあり、上の帳票出力ストラテジへ矢印が向いています。この3つに帳票出力の操作が示されています。",
+      "say": "クラス図です。コンテキストから帳票出力ストラテジへ線がつながります。その下に、PDF帳票出力ストラテジとエイチティーエムエル帳票出力ストラテジがあり、上の帳票出力ストラテジへ矢印が向いています。この3つに帳票出力の操作が示されています。",
       "transform_codes": [
         "figure",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -134,7 +135,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。新規フォーマット用のアルゴリズムの追加が容易であるです。",
+      "say": "正解はイ。新規フォーマット用のアルゴリズムの追加が容易であるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは「帳票出力ストラテジクラスの中で、どのフォーマットで帳票を出力するかの振り分けを行っている」という内容でした。図ではPDF用とHTML用のアルゴリズムがそれぞれのサブクラスにあります。抽象側の帳票出力ストラテジは共通の操作を定めます。",
+      "say": "ウは「帳票出力ストラテジクラスの中で、どのフォーマットで帳票を出力するかの振り分けを行っている」という内容でした。図ではPDF用とエイチティーエムエル用のアルゴリズムがそれぞれのサブクラスにあります。抽象側の帳票出力ストラテジは共通の操作を定めます。",
       "transform_codes": [
         "label",
         "format"
@@ -178,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは「帳票出力のアルゴリズムは、コンテキストクラスの中に記述する」という内容でした。コンテキストは選ばれたストラテジに帳票出力を委譲します。PDFやHTMLの具体的な出力処理は、それぞれのサブクラスに置きます。",
+      "say": "エは「帳票出力のアルゴリズムは、コンテキストクラスの中に記述する」という内容でした。コンテキストは選ばれたストラテジに帳票出力を委譲します。PDFやエイチティーエムエルの具体的な出力処理は、それぞれのサブクラスに置きます。",
       "transform_codes": [
         "label",
         "format"
@@ -203,7 +204,7 @@
       "judgement_span": "クライアントは、使用したいフォーマットに対応する,帳票出力ストラテジクラスのサブクラスを意識せずに利用できる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "イ",
@@ -211,7 +212,7 @@
       "judgement_span": "新規フォーマット用のアルゴリズムの追加が容易である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "ウ",
@@ -219,7 +220,7 @@
       "judgement_span": "帳票出力ストラテジクラスの中で,どのフォーマットで帳票を出力するかの振り分けを行っている。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "エ",
@@ -227,7 +228,7 @@
       "judgement_span": "帳票出力のアルゴリズムは,コンテキストクラスの中に記述する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "figures": [
@@ -259,6 +260,13 @@
         ]
       ],
       "after_segment": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "HTML",
+      "meaning": "略語の読み",
+      "reading": "エイチティーエムエル"
     }
   ]
 }

@@ -49,11 +49,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "第1、第2、第3正規形とリレーションの特徴a、b、cの組合せのうち、適切なものはどれか。aの記述、どの非キー属性も、主キーの真部分集合に対して関数従属しない。bの記述、どの非キー属性も、主キーに推移的に関数従属しない。cの記述、繰返し属性が存在しない。",
+      "say": "第1、第2、第3正規形とリレーションの特徴エー、ビー、シーの組合せのうち、適切なものはどれか。エーの記述、どの非キー属性も、主キーの真部分集合に対して関数従属しない。ビーの記述、どの非キー属性も、主キーに推移的に関数従属しない。シーの記述、繰返し属性が存在しない。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -61,7 +62,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[ア]",
-      "say": "ア。第1正規形、a、第2正規形、b、第3正規形、c。",
+      "say": "ア。第1正規形、エー、第2正規形、ビー、第3正規形、シー。",
       "transform_codes": [
         "label",
         "format",
@@ -74,7 +75,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "イ。第1正規形、a、第2正規形、c、第3正規形、b。",
+      "say": "イ。第1正規形、エー、第2正規形、シー、第3正規形、ビー。",
       "transform_codes": [
         "label",
         "format",
@@ -87,7 +88,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[ウ]",
-      "say": "ウ。第1正規形、c、第2正規形、a、第3正規形、b。",
+      "say": "ウ。第1正規形、シー、第2正規形、エー、第3正規形、ビー。",
       "transform_codes": [
         "label",
         "format",
@@ -100,7 +101,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[エ]",
-      "say": "エ。第1正規形、c、第2正規形、b、第3正規形、a。",
+      "say": "エ。第1正規形、シー、第2正規形、ビー、第3正規形、エー。",
       "transform_codes": [
         "label",
         "format",
@@ -113,9 +114,10 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "第1、第2、第3正規形とリレーションの特徴a、b、cの組合せのうち、適切なものはどれですか。1つ選んでください。",
+      "say": "第1、第2、第3正規形とリレーションの特徴エー、ビー、シーの組合せのうち、適切なものはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -123,7 +125,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。第1正規形、c、第2正規形、a、第3正規形、bです。",
+      "say": "正解はウ。第1正規形、シー、第2正規形、エー、第3正規形、ビーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +136,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは「第1正規形、c、第2正規形、a、第3正規形、b」という内容でした。正規形は、表の重複や更新ミスを減らすための段階です。第1は、一つの欄に繰り返しの値を入れません。第2は、組にした主キーの一部だけで決まる項目を分けます。第3は、キーでない項目を経由して決まる項目を分けます。順にc、a、bです。",
+      "say": "ウは「第1正規形、シー、第2正規形、エー、第3正規形、b」という内容でした。正規形は、表の重複や更新ミスを減らすための段階です。第1は、一つの欄に繰り返しの値を入れません。第2は、組にした主キーの一部だけで決まる項目を分けます。第3は、キーでない項目を経由して決まる項目を分けます。順にシー、エー、ビーです。",
       "transform_codes": [
         "label",
         "format",
@@ -146,7 +148,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは「第1正規形、a、第2正規形、b、第3正規形、c」という内容でした。第1で扱うのは繰り返しです。キーの一部だけで決まる項目を扱うaは、第2です。",
+      "say": "アは「第1正規形、エー、第2正規形、ビー、第3正規形、c」という内容でした。第1で扱うのは繰り返しです。キーの一部だけで決まる項目を扱うエーは、第2です。",
       "transform_codes": [
         "label",
         "format",
@@ -158,7 +160,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは「第1正規形、a、第2正規形、c、第3正規形、b」という内容でした。第2ではキーの一部だけで決まる項目を分けます。cの繰り返しを扱うのは第1です。",
+      "say": "イは「第1正規形、エー、第2正規形、シー、第3正規形、b」という内容でした。第2ではキーの一部だけで決まる項目を分けます。シーの繰り返しを扱うのは第1です。",
       "transform_codes": [
         "label",
         "format",
@@ -170,7 +172,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは「第1正規形、c、第2正規形、b、第3正規形、a」という内容でした。第1のcは合います。第2のaと、別の項目を経由する第3のbが入れ替わっています。",
+      "say": "エは「第1正規形、シー、第2正規形、ビー、第3正規形、a」という内容でした。第1のシーは合います。第2のエーと、別の項目を経由する第3のビーが入れ替わっています。",
       "transform_codes": [
         "label",
         "format",
@@ -196,7 +198,7 @@
       "judgement_span": "第1正規形: a, 第2正規形: b, 第3正規形: c",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "イ",
@@ -204,7 +206,7 @@
       "judgement_span": "第1正規形: a, 第2正規形: c, 第3正規形: b",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "ウ",
@@ -212,7 +214,7 @@
       "judgement_span": "第1正規形: c, 第2正規形: a, 第3正規形: b",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     },
     {
       "choice_label": "エ",
@@ -220,7 +222,7 @@
       "judgement_span": "第1正規形: c, 第2正規形: b, 第3正規形: a",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -243,6 +245,21 @@
       "literal": ":",
       "meaning": "区切り記号",
       "reading": "、"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
     }
   ],
   "visuals": [
