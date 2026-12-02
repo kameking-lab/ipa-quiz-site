@@ -35,7 +35,7 @@
     "question_official_label": "33"
   },
   "ask": {
-    "text": "エス、アイ、エー、エスに含まれるについて、当てはまるものを1つ選んでください。",
+    "text": "SIASに含まれるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q33.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問33。エス、アイ、エー、エスに含まれる。",
+      "say": "問33。サイアスに含まれる。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q33.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エス、アイ、エー、エスに含まれるのはどれか。",
+      "say": "サイアスに含まれるのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q33.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エス、アイ、エー、エスに含まれるについて、当てはまるものを1つ選んでください。",
+      "say": "サイアスに含まれるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -142,7 +142,7 @@
       "id": "q33.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、視空間認知という内容でした。視空間認知はエス、アイ、エー、エスに含まれます。",
+      "say": "5番は、視空間認知という内容でした。視空間認知はサイアスに含まれます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "q33.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、意識障害という内容でした。意識の程度はエス、アイ、エー、エスの採点項目にありません。",
+      "say": "1番は、意識障害という内容でした。意識の程度はサイアスの採点項目にありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q33.reason1": 0,
+        "q33.reason2": 1,
+        "q33.reason3": 2,
+        "q33.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "測定障害を独立項目として評価する尺度ではありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "SIAS",
-      "meaning": "英字・識別記号",
-      "reading": "エス、アイ、エー、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "サイアス"
     }
   ]
 }

@@ -35,7 +35,7 @@
     "question_official_label": "94"
   },
   "ask": {
-    "text": "急性心筋梗塞について、当てはまるものを1つ選んでください。",
+    "text": "急性心筋梗塞が疑われる場合に最も優先度が低い検査を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -88,7 +88,7 @@
       "id": "q94.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。冠動脈シー、ティー。",
+      "say": "3番。冠動脈シーティー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q94.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "急性心筋梗塞について、当てはまるものを1つ選んでください。",
+      "say": "急性心筋梗塞が疑われる場合に最も優先度が低い検査を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -178,7 +178,7 @@
       "id": "q94.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、冠動脈シー、ティーという内容でした。冠動脈シー、ティーは病状と緊急性を考慮して選択します。",
+      "say": "3番は、冠動脈シーティーという内容でした。冠動脈シーティーは病状と緊急性を考慮して選択します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q94.reason1": 0,
+        "q94.reason2": 1,
+        "q94.reason3": 2,
+        "q94.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "冠動脈造影は病変を確認し、緊急の再灌流治療につなげられます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "CT",
-      "meaning": "英字・識別記号",
-      "reading": "シー、ティー"
+      "meaning": "エックス線で体の断面を撮る検査",
+      "reading": "シーティー"
     }
   ]
 }

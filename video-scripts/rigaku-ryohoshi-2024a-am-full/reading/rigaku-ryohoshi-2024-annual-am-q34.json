@@ -35,7 +35,7 @@
     "question_official_label": "34"
   },
   "ask": {
-    "text": "第59回について、当てはまるものを1つ選んでください。",
+    "text": "Parkinson 病で正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q34.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問34。第59回。",
+      "say": "問34。パーキンソン 病。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q34.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ピーarkinson 病で正しいのはどれか。",
+      "say": "パーキンソン 病で正しいのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q34.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "第59回について、当てはまるものを1つ選んでください。",
+      "say": "パーキンソン 病で正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -142,7 +142,7 @@
       "id": "q34.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、安静時振戦が出現するという内容でした。動かしていない安静時にみられる振戦は、ピーarkinson病に特徴的な運動症状です。",
+      "say": "2番は、安静時振戦が出現するという内容でした。動かしていない安静時にみられる振戦は、パーキンソン病に特徴的な運動症状です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -270,7 +270,7 @@
         "q34.reason4"
       ],
       "kind": "compare",
-      "title": "第59回",
+      "title": "Parkinson 病",
       "rows": [
         [
           "2番",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q34.reason1": 0,
+        "q34.reason2": 1,
+        "q34.reason3": 2,
+        "q34.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -298,15 +303,14 @@
         "q34.summary1"
       ],
       "kind": "compare",
-      "title": "第59回",
+      "title": "Parkinson 病",
       "rows": [
         [
           "5番",
           "発症初期には左右差を伴うことがあり、左右対称に出現するとはいえない"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -314,6 +318,11 @@
       "literal": "P",
       "meaning": "英字・識別記号",
       "reading": "ピー"
+    },
+    {
+      "literal": "Parkinson",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "パーキンソン"
     }
   ]
 }

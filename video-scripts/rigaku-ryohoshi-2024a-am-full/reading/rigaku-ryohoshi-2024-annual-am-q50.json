@@ -35,7 +35,7 @@
     "question_official_label": "50"
   },
   "ask": {
-    "text": "非ステロイド性抗炎症薬、エヌ、エス、エー、アイ、ディーエスについて、当てはまるものを1つ選んでください。",
+    "text": "非ステロイド性抗炎症薬、エヌ、エス、エー、アイ、ディーエスの副作用で正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q50.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "非ステロイド性抗炎症薬、エヌ、エス、エー、アイ、ディーエス、の副作用で正しいのはどれか。",
+      "say": "非ステロイド性抗炎症薬、エヌ、エス、エー、アイ、ディーエスの副作用で正しいのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q50.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "非ステロイド性抗炎症薬、エヌ、エス、エー、アイ、ディーエスについて、当てはまるものを1つ選んでください。",
+      "say": "非ステロイド性抗炎症薬、エヌ、エス、エー、アイ、ディーエスの副作用で正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q50.reason1": 0,
+        "q50.reason2": 1,
+        "q50.reason3": 2,
+        "q50.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "低血糖は設問の代表的な副作用ではありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "NSAID",
       "meaning": "英字・識別記号",
-      "reading": "エヌ、エス、エー、アイ、ディー"
+      "reading": "エヌエスエーアイディー"
     }
   ]
 }

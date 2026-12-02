@@ -35,7 +35,7 @@
     "question_official_label": "59"
   },
   "ask": {
-    "text": "視覚器で誤っているについて、誤っているものを1つ選んでください。",
+    "text": "視覚器で誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q59.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "視覚器で誤っているについて、誤っているものを1つ選んでください。",
+      "say": "視覚器で誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q59.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、虹彩と水晶体の間を前眼房という。",
+      "say": "選ぶ答えは、1番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「虹彩と水晶体の間を前眼房という」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q59.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、虹彩と水晶体の間を前眼房というという内容でした。虹彩と水晶体の間は後眼房です。",
+      "say": "1番は、虹彩と水晶体の間を前眼房というという内容でした。この記述は誤りです。虹彩と水晶体の間は後眼房です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q59.reason1": 0,
+        "q59.reason2": 1,
+        "q59.reason3": 2,
+        "q59.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "小帯の張力が低下すると水晶体は丸みを増し、厚くなります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ]
 }

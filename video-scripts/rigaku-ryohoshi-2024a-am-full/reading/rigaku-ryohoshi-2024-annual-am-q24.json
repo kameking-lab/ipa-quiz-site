@@ -35,7 +35,7 @@
     "question_official_label": "24"
   },
   "ask": {
-    "text": "課題と記憶について、当てはまるものを1つ選んでください。",
+    "text": "課題と記憶の組合せで正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q24.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "課題と記憶について、当てはまるものを1つ選んでください。",
+      "say": "課題と記憶の組合せで正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q24.reason1": 0,
+        "q24.reason2": 1,
+        "q24.reason3": 2,
+        "q24.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "建築方法を知識として説明することは意味記憶に対応し、実行技能そのものとは異なる"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ]
 }

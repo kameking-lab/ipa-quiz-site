@@ -35,7 +35,7 @@
     "question_official_label": "79"
   },
   "ask": {
-    "text": "陽性転移について、当てはまるものを1つ選んでください。",
+    "text": "陽性転移はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q79.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "陽性転移について、当てはまるものを1つ選んでください。",
+      "say": "陽性転移はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q79.reason1": 0,
+        "q79.reason2": 1,
+        "q79.reason3": 2,
+        "q79.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "患者側から向かう嫌悪は陰性転移に当たります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ]
 }

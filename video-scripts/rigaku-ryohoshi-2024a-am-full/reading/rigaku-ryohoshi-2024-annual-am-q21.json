@@ -35,7 +35,7 @@
     "question_official_label": "21"
   },
   "ask": {
-    "text": "対応について、当てはまるものを1つ選んでください。",
+    "text": "対応があり正規分布を示さない連続変数の2 群間の差を検討するものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q21.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。ピーaired、ティー 検定。",
+      "say": "1番。ペアド、ティー 検定。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -88,7 +88,7 @@
       "id": "q21.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。ケーruskal、ダブリューallis 検定。",
+      "say": "3番。クラスカル、ウォリス 検定。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q21.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。エムann、ダブリューhitney のユー 検定。",
+      "say": "4番。マン、ホイットニー のユー 検定。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "q21.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ダブリューilcoxon 符号付順位検定。",
+      "say": "5番。ウィルコクソン 符号付順位検定。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q21.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "対応について、当てはまるものを1つ選んでください。",
+      "say": "対応があり正規分布を示さない連続変数の2 群間の差を検討するものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q21.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、ダブリューilcoxon 符号付順位検定。",
+      "say": "正解は、5番、ウィルコクソン 符号付順位検定。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q21.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ダブリューilcoxon 符号付順位検定という内容でした。同一対象の前後など、対応した値の差に符号と順位を付けて比較できます。",
+      "say": "5番は、ウィルコクソン 符号付順位検定という内容でした。同一対象の前後など、対応した値の差に符号と順位を付けて比較できます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "q21.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ピーaired、ティー 検定という内容でした。対応のある2群の平均の差を扱うが、差の分布に正規性を仮定する検定です。",
+      "say": "1番は、ペアド、ティー 検定という内容でした。対応のある2群の平均の差を扱うが、差の分布に正規性を仮定する検定です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q21.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ケーruskal、ダブリューallis 検定という内容でした。独立した複数群を順位で比較する方法であり、同じ対象を対応させる本問には合わない。",
+      "say": "3番は、クラスカル、ウォリス 検定という内容でした。独立した複数群を順位で比較する方法であり、同じ対象を対応させる本問には合わない。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q21.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エムann、ダブリューhitney のユー 検定という内容でした。独立した2群の順位を比較する方法であり、対応のあるデータにはこのまま用いない。",
+      "say": "4番は、マン、ホイットニー のユー 検定という内容でした。独立した2群の順位を比較する方法であり、対応のあるデータにはこのまま用いない。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q21.reason1": 0,
+        "q21.reason2": 1,
+        "q21.reason3": 2,
+        "q21.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "独立した2群の順位を比較する方法であり、対応のあるデータにはこのまま用いない"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -334,6 +338,36 @@
       "literal": "U",
       "meaning": "英字・識別記号",
       "reading": "ユー"
+    },
+    {
+      "literal": "Wilcoxon",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ウィルコクソン"
+    },
+    {
+      "literal": "Kruskal",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "クラスカル"
+    },
+    {
+      "literal": "Whitney",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ホイットニー"
+    },
+    {
+      "literal": "Paired",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ペアド"
+    },
+    {
+      "literal": "Wallis",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ウォリス"
+    },
+    {
+      "literal": "Mann",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "マン"
     }
   ]
 }

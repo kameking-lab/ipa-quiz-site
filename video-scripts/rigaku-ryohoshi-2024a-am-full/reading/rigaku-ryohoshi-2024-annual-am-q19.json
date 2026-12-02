@@ -35,7 +35,7 @@
     "question_official_label": "19"
   },
   "ask": {
-    "text": "73歳について、当てはまるものを1つ選んでください。",
+    "text": "胸部単純エックス線写真。考えられる疾患または状態はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q19.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問19。73歳。",
+      "say": "問19。73 歳の女性。",
       "transform_codes": [
         "label"
       ],
@@ -64,7 +64,7 @@
       "id": "q19.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "73歳の女性。胸部単純エックス線写真、別冊エヌオー。 5、を別に示す。考えられる疾患または状態はどれか。",
+      "say": "73歳の女性。胸部単純エックス線写真、別冊5番を別に示す。考えられる疾患または状態はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -76,7 +76,7 @@
       "id": "q19.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "胸部単純エックス線写真、別冊エヌオー。 5。",
+      "say": "胸部単純エックス線写真、別冊5番。",
       "transform_codes": [
         "figure"
       ],
@@ -141,7 +141,7 @@
       "id": "q19.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "73歳について、当てはまるものを1つ選んでください。",
+      "say": "胸部単純エックス線写真。考えられる疾患または状態はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,7 @@
         "q19.reason4"
       ],
       "kind": "compare",
-      "title": "73 歳",
+      "title": "73 歳の女性",
       "rows": [
         [
           "2番",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q19.reason1": 0,
+        "q19.reason2": 1,
+        "q19.reason3": 2,
+        "q19.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -318,15 +323,14 @@
         "q19.summary1"
       ],
       "kind": "compare",
-      "title": "73 歳",
+      "title": "73 歳の女性",
       "rows": [
         [
           "5番",
           "COPDの典型的な単純写真では肺過膨張などをみます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -338,7 +342,7 @@
     {
       "literal": "COPD",
       "meaning": "英字・識別記号",
-      "reading": "シー、オー、ピー、ディー"
+      "reading": "シーオーピーディー"
     }
   ],
   "figures": [

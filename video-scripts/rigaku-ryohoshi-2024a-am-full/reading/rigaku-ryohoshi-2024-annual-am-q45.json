@@ -35,7 +35,7 @@
     "question_official_label": "45"
   },
   "ask": {
-    "text": "フレイルについて、でないものを1つ選んでください。",
+    "text": "フレイルの判定要件でないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q45.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "フレイルについて、でないものを1つ選んでください。",
+      "say": "フレイルの判定要件でないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q45.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、歩行距離減少。",
+      "say": "選ぶ答えは、5番。条件に当てはまらないものを選ぶ問題です。該当する記述は、「歩行距離減少」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q45.reason1": 0,
+        "q45.reason2": 1,
+        "q45.reason3": 2,
+        "q45.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "身体活動の低下は判定項目に含まれます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ]
 }

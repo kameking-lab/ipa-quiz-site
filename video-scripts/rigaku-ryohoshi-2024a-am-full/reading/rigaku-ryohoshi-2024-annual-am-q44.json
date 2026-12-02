@@ -57,7 +57,7 @@
       "id": "q44.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "重症筋無力症患者のキュー、エム、ジー score、キューuantitative エムyasthenia ジーravis score、に含まれる評価はどれか。2つ選べ。",
+      "say": "重症筋無力症患者のキューエムジー スコア、クオンティテイティブ マイアスセニア グラビス スコア、に含まれる評価はどれか。2つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -184,7 +184,7 @@
       "id": "q44.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、感覚障害という内容でした。感覚障害は筋力と易疲労性をみるキュー、エム、ジーの採点項目ではありません。",
+      "say": "3番は、感覚障害という内容でした。感覚障害は筋力と易疲労性をみるキューエムジーの採点項目ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q44.reason1": 0,
+        "q44.reason2": 1,
+        "q44.reason3": 2,
+        "q44.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,15 +316,14 @@
           "排尿に関する機能は含まれません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "QMG",
-      "meaning": "英字・識別記号",
-      "reading": "キュー、エム、ジー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "キューエムジー"
     },
     {
       "literal": "Q",
@@ -335,6 +339,26 @@
       "literal": "G",
       "meaning": "英字・識別記号",
       "reading": "ジー"
+    },
+    {
+      "literal": "score",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "スコア"
+    },
+    {
+      "literal": "Quantitative",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "クオンティテイティブ"
+    },
+    {
+      "literal": "Myasthenia",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "マイアスセニア"
+    },
+    {
+      "literal": "Gravis",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "グラビス"
     }
   ]
 }

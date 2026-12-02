@@ -38,7 +38,7 @@
     "question_official_label": "91"
   },
   "ask": {
-    "text": "脳卒中患者について、当てはまるものを2つ選んでください。",
+    "text": "脳卒中患者の身体機能評価に用いられる評価尺度はどれですか。2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -69,7 +69,7 @@
       "id": "q91.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。ジー、エム、エフ、シー、エス。",
+      "say": "1番。ジーエムエフシーエス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -80,7 +80,7 @@
       "id": "q91.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。エム、エム、ピー、アイ。",
+      "say": "2番。エムエムピーアイ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -91,7 +91,7 @@
       "id": "q91.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。エヌ、アイ、エイチ、エス、エス。",
+      "say": "3番。エヌアイエイチエスエス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -102,7 +102,7 @@
       "id": "q91.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。エス、アイ、エー、エス。",
+      "say": "4番。サイアス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -113,7 +113,7 @@
       "id": "q91.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ユー、ピー、ディー、アール、エス。",
+      "say": "5番。ユーピーディーアールエス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "q91.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "脳卒中患者について、当てはまるものを2つ選んでください。",
+      "say": "脳卒中患者の身体機能評価に用いられる評価尺度はどれですか。2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -134,7 +134,7 @@
       "id": "q91.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、エヌ、アイ、エイチ、エス、エス。4番、エス、アイ、エー、エス。",
+      "say": "正解は、3番、エヌアイエイチエスエス。4番、サイアス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "q91.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エヌ、アイ、エイチ、エス、エスという内容でした。エヌ、アイ、エイチ、エス、エスは脳卒中の神経症状の重症度を評価します。",
+      "say": "3番は、エヌアイエイチエスエスという内容でした。エヌアイエイチエスエスは脳卒中の神経症状の重症度を評価します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -160,7 +160,7 @@
       "id": "q91.reason2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エス、アイ、エー、エスという内容でした。エス、アイ、エー、エスは脳卒中の機能障害を複数領域で評価します。",
+      "say": "4番は、サイアスという内容でした。サイアスは脳卒中の機能障害を複数領域で評価します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "q91.reason3",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ジー、エム、エフ、シー、エスという内容でした。ジー、エム、エフ、シー、エスは脳性麻痺の粗大運動能力の分類です。",
+      "say": "1番は、ジーエムエフシーエスという内容でした。ジーエムエフシーエスは脳性麻痺の粗大運動能力の分類です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "q91.reason4",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エム、エム、ピー、アイという内容でした。エム、エム、ピー、アイは人格検査です。",
+      "say": "2番は、エムエムピーアイという内容でした。エムエムピーアイは人格検査です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q91.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ユー、ピー、ディー、アール、エスという内容でした。ユー、ピー、ディー、アール、エスはピーarkinson病の評価尺度です。",
+      "say": "5番は、ユーピーディーアールエスという内容でした。ユーピーディーアールエスはパーキンソン病の評価尺度です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q91.reason1": 0,
+        "q91.reason2": 1,
+        "q91.reason3": 2,
+        "q91.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,40 +316,44 @@
           "UPDRSはParkinson病の評価尺度です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "GMFCS",
-      "meaning": "英字・識別記号",
-      "reading": "ジー、エム、エフ、シー、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ジーエムエフシーエス"
     },
     {
       "literal": "MMPI",
-      "meaning": "英字・識別記号",
-      "reading": "エム、エム、ピー、アイ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エムエムピーアイ"
     },
     {
       "literal": "NIHSS",
-      "meaning": "英字・識別記号",
-      "reading": "エヌ、アイ、エイチ、エス、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エヌアイエイチエスエス"
     },
     {
       "literal": "SIAS",
-      "meaning": "英字・識別記号",
-      "reading": "エス、アイ、エー、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "サイアス"
     },
     {
       "literal": "UPDRS",
-      "meaning": "英字・識別記号",
-      "reading": "ユー、ピー、ディー、アール、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ユーピーディーアールエス"
     },
     {
       "literal": "P",
       "meaning": "英字・識別記号",
       "reading": "ピー"
+    },
+    {
+      "literal": "Parkinson",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "パーキンソン"
     }
   ]
 }

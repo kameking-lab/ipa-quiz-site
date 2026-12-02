@@ -35,7 +35,7 @@
     "question_official_label": "30"
   },
   "ask": {
-    "text": "関節リウマチについて、最も適切なものを1つ選んでください。",
+    "text": "関節リウマチの槌指による中足骨頭部の疼痛に対する装具で最も適切なものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -99,7 +99,7 @@
       "id": "q30.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。逆ティーhomas ヒール。",
+      "say": "4番。逆トーマス ヒール。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q30.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "関節リウマチについて、最も適切なものを1つ選んでください。",
+      "say": "関節リウマチの槌指による中足骨頭部の疼痛に対する装具で最も適切なものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q30.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、逆ティーhomas ヒールという内容でした。逆ティーhomasヒールは靴の踵部の補正であり、本問の中足骨頭部の除圧にはパッドを選びます。",
+      "say": "4番は、逆トーマス ヒールという内容でした。逆トーマスヒールは靴の踵部の補正であり、本問の中足骨頭部の除圧にはパッドを選びます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q30.reason1": 0,
+        "q30.reason2": 1,
+        "q30.reason3": 2,
+        "q30.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "逆Thomasヒールは靴の踵部の補正であり、本問の中足骨頭部の除圧にはパッドを選ぶ"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -314,6 +318,11 @@
       "literal": "T",
       "meaning": "英字・識別記号",
       "reading": "ティー"
+    },
+    {
+      "literal": "Thomas",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "トーマス"
     }
   ]
 }

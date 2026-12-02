@@ -35,7 +35,7 @@
     "question_official_label": "92"
   },
   "ask": {
-    "text": "手根管症候群でみられる症候について、当てはまるものを1つ選んでください。",
+    "text": "手根管症候群でみられる症候はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q92.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ジーuyon 管のティーinel 徴候陽性。",
+      "say": "5番。ギヨン 管のチネル 徴候陽性。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q92.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "手根管症候群でみられる症候について、当てはまるものを1つ選んでください。",
+      "say": "手根管症候群でみられる症候はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q92.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ジーuyon 管のティーinel 徴候陽性という内容でした。ジーuyon管でのティーinel徴候は尺骨神経の障害を示唆します。",
+      "say": "5番は、ギヨン 管のチネル 徴候陽性という内容でした。ギヨン管でのチネル徴候は尺骨神経の障害を示唆します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q92.reason1": 0,
+        "q92.reason2": 1,
+        "q92.reason3": 2,
+        "q92.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "Guyon管でのTinel徴候は尺骨神経の障害を示唆します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -319,6 +323,16 @@
       "literal": "T",
       "meaning": "英字・識別記号",
       "reading": "ティー"
+    },
+    {
+      "literal": "Tinel",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ティネル"
+    },
+    {
+      "literal": "Guyon",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ギヨン"
     }
   ]
 }

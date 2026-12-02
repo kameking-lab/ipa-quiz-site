@@ -35,7 +35,7 @@
     "question_official_label": "75"
   },
   "ask": {
-    "text": "病因について、当てはまるものを1つ選んでください。",
+    "text": "病因のうち化学的要因を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q75.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "病因について、当てはまるものを1つ選んでください。",
+      "say": "病因のうち化学的要因を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q75.reason1": 0,
+        "q75.reason2": 1,
+        "q75.reason3": 2,
+        "q75.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "放射線は物理的要因に分類します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ]
 }

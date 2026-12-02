@@ -35,7 +35,7 @@
     "question_official_label": "3"
   },
   "ask": {
-    "text": "65歳について、当てはまるものを1つ選んでください。",
+    "text": "入浴中、軽度の意識障害および左片麻痺が突然出現したため救急車で搬送された。考えられるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q3.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問3。65歳。",
+      "say": "問3。入浴中。",
       "transform_codes": [
         "label"
       ],
@@ -64,7 +64,7 @@
       "id": "q3.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "65歳の男性。入浴中、軽度の意識障害および左片麻痺が突然出現したため救急車で搬送された。救急外来到着時の頭部単純シー、ティー、別冊エヌオー。 1、を別に示す。考えられるのはどれか。",
+      "say": "65歳の男性。入浴中、軽度の意識障害および左片麻痺が突然出現したため救急車で搬送された。救急外来到着時の頭部単純シーティー、別冊1番を別に示す。考えられるのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -76,7 +76,7 @@
       "id": "q3.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "頭部単純シー、ティー、別冊エヌオー。 1。",
+      "say": "頭部単純シーティー、別冊1番。",
       "transform_codes": [
         "figure"
       ],
@@ -141,7 +141,7 @@
       "id": "q3.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "65歳について、当てはまるものを1つ選んでください。",
+      "say": "入浴中、軽度の意識障害および左片麻痺が突然出現したため救急車で搬送された。考えられるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,7 @@
         "q3.reason4"
       ],
       "kind": "compare",
-      "title": "65 歳",
+      "title": "入浴中",
       "rows": [
         [
           "5番",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q3.reason1": 0,
+        "q3.reason2": 1,
+        "q3.reason3": 2,
+        "q3.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -318,22 +323,21 @@
         "q3.summary1"
       ],
       "kind": "compare",
-      "title": "65 歳",
+      "title": "入浴中",
       "rows": [
         [
           "4番",
           "脳挫傷では頭部外傷と皮質付近の損傷を考えます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "CT",
-      "meaning": "英字・識別記号",
-      "reading": "シー、ティー"
+      "meaning": "エックス線で体の断面を撮る検査",
+      "reading": "シーティー"
     },
     {
       "literal": "N",

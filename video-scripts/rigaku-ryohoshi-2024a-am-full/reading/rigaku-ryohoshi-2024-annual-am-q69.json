@@ -35,7 +35,7 @@
     "question_official_label": "69"
   },
   "ask": {
-    "text": "第59回について、当てはまるものを1つ選んでください。",
+    "text": "エネルギー代謝で正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q69.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問69。第59回。",
+      "say": "問69。エネルギー代謝。",
       "transform_codes": [
         "label"
       ],
@@ -99,7 +99,7 @@
       "id": "q69.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。代謝当量、エム、イー、ティーエス、は基礎代謝量を基準にしている。",
+      "say": "4番。代謝当量、メッツエス、は基礎代謝量を基準にしている。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "q69.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。エネルギー代謝率、アール、エム、アール、は安静時代謝量を基準にしている。",
+      "say": "5番。エネルギー代謝率、アールエムアール、は安静時代謝量を基準にしている。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q69.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "第59回について、当てはまるものを1つ選んでください。",
+      "say": "エネルギー代謝で正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -178,7 +178,7 @@
       "id": "q69.reason4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、代謝当量、エム、イー、ティーエス、は基礎代謝量を基準にしているという内容でした。エム、イー、ティーエスは安静時の酸素摂取量を基準とします。",
+      "say": "4番は、代謝当量、メッツエス、は基礎代謝量を基準にしているという内容でした。メッツエスは安静時の酸素摂取量を基準とします。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q69.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エネルギー代謝率、アール、エム、アール、は安静時代謝量を基準にしているという内容でした。アール、エム、アールでは活動による消費分を基礎代謝量と比較します。",
+      "say": "5番は、エネルギー代謝率、アールエムアール、は安静時代謝量を基準にしているという内容でした。アールエムアールでは活動による消費分を基礎代謝量と比較します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -270,7 +270,7 @@
         "q69.reason4"
       ],
       "kind": "compare",
-      "title": "第59回",
+      "title": "エネルギー代謝",
       "rows": [
         [
           "2番",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q69.reason1": 0,
+        "q69.reason2": 1,
+        "q69.reason3": 2,
+        "q69.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -298,27 +303,31 @@
         "q69.summary1"
       ],
       "kind": "compare",
-      "title": "第59回",
+      "title": "エネルギー代謝",
       "rows": [
         [
           "5番",
           "RMRでは活動による消費分を基礎代謝量と比較します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "MET",
       "meaning": "英字・識別記号",
-      "reading": "エム、イー、ティー"
+      "reading": "メッツ"
     },
     {
       "literal": "RMR",
-      "meaning": "英字・識別記号",
-      "reading": "アール、エム、アール"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "アールエムアール"
+    },
+    {
+      "literal": "METs",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "メッツ"
     }
   ]
 }

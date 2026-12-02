@@ -35,7 +35,7 @@
     "question_official_label": "6"
   },
   "ask": {
-    "text": "図のように検者について、当てはまるものを1つ選んでください。",
+    "text": "該当する病的反射はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -86,7 +86,7 @@
       "id": "q6.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。ビーabinski 反射。",
+      "say": "1番。バビンスキー 反射。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -97,7 +97,7 @@
       "id": "q6.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。シーhaddock 反射。",
+      "say": "2番。チャドック 反射。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -108,7 +108,7 @@
       "id": "q6.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。ジーonda 反射。",
+      "say": "3番。ゴンダ 反射。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -119,7 +119,7 @@
       "id": "q6.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。ジーordon 反射。",
+      "say": "4番。ゴードン 反射。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -130,7 +130,7 @@
       "id": "q6.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。オーppenheim 反射。",
+      "say": "5番。オッペンハイム 反射。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "q6.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "図のように検者について、当てはまるものを1つ選んでください。",
+      "say": "該当する病的反射はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -151,7 +151,7 @@
       "id": "q6.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、オーppenheim 反射。",
+      "say": "正解は、5番、オッペンハイム 反射。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -162,7 +162,7 @@
       "id": "q6.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、オーppenheim 反射という内容でした。脛骨内側に沿ってこする操作がオーppenheim反射です。",
+      "say": "5番は、オッペンハイム 反射という内容でした。脛骨内側に沿ってこする操作がオッペンハイム反射です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -174,7 +174,7 @@
       "id": "q6.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビーabinski 反射という内容でした。ビーabinski反射では足底外側を刺激します。",
+      "say": "1番は、バビンスキー 反射という内容でした。バビンスキー反射では足底外側を刺激します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -186,7 +186,7 @@
       "id": "q6.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、シーhaddock 反射という内容でした。シーhaddock反射は外果周辺の刺激で調べます。",
+      "say": "2番は、チャドック 反射という内容でした。チャドック反射は外果周辺の刺激で調べます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -198,7 +198,7 @@
       "id": "q6.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ジーonda 反射という内容でした。ジーonda反射では足趾への操作を用います。",
+      "say": "3番は、ゴンダ 反射という内容でした。ゴンダ反射では足趾への操作を用います。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -210,7 +210,7 @@
       "id": "q6.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ジーordon 反射という内容でした。ジーordon反射は下腿三頭筋の圧迫で調べます。",
+      "say": "4番は、ゴードン 反射という内容でした。ゴードン反射は下腿三頭筋の圧迫で調べます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q6.reason1": 0,
+        "q6.reason2": 1,
+        "q6.reason3": 2,
+        "q6.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "Gordon反射は下腿三頭筋の圧迫で調べます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -349,6 +353,31 @@
       "literal": "O",
       "meaning": "英字・識別記号",
       "reading": "オー"
+    },
+    {
+      "literal": "Babinski",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "バビンスキー"
+    },
+    {
+      "literal": "Oppenheim",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "オッペンハイム"
+    },
+    {
+      "literal": "Chaddock",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "チャドック"
+    },
+    {
+      "literal": "Gordon",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ゴードン"
+    },
+    {
+      "literal": "Gonda",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ゴンダ"
     }
   ],
   "figures": [

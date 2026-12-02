@@ -35,7 +35,7 @@
     "question_official_label": "43"
   },
   "ask": {
-    "text": "ピーarkinson 病について、適切でないものを1つ選んでください。",
+    "text": "Parkinson 病の治療で適切でないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q43.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問43。ピーarkinson 病。",
+      "say": "問43。パーキンソン 病。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q43.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ピーarkinson 病の治療で適切でないのはどれか。",
+      "say": "パーキンソン 病の治療で適切でないのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q43.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ピーarkinson 病について、適切でないものを1つ選んでください。",
+      "say": "パーキンソン 病の治療で適切でないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q43.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、ボツリヌス毒素療法。",
+      "say": "選ぶ答えは、5番。不適切なものを選ぶ問題です。該当する記述は、「ボツリヌス毒素療法」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q43.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ボツリヌス毒素療法という内容でした。局所のジストニアなどへの対症的な用途はありますが、設問のピーarkinson病全体の治療としては該当しません。",
+      "say": "5番は、ボツリヌス毒素療法という内容でした。この記述は誤りです。局所のジストニアなどへの対症的な用途はありますが、設問のパーキンソン病全体の治療としては該当しません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "q43.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ボツリヌス毒素は、ピーarkinson病の主な運動症状に対する標準治療としては選びません。",
+      "say": "ボツリヌス毒素は、パーキンソン病の主な運動症状に対する標準治療としては選びません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q43.reason1": 0,
+        "q43.reason2": 1,
+        "q43.reason3": 2,
+        "q43.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "経頭蓋磁気刺激は非侵襲的刺激として研究・検討されています"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -319,6 +323,11 @@
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "Parkinson",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "パーキンソン"
     }
   ]
 }

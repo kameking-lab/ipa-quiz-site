@@ -38,7 +38,7 @@
     "question_official_label": "48"
   },
   "ask": {
-    "text": "第59回について、当てはまるものを2つ選んでください。",
+    "text": "脊髄小脳変性症について正しい記述を2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -47,7 +47,7 @@
       "id": "q48.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問48。第59回。",
+      "say": "問48。脊髄小脳変性症。",
       "transform_codes": [
         "label"
       ],
@@ -69,7 +69,7 @@
       "id": "q48.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エフrenkel 体操が有効である。",
+      "say": "1番。フレンケル 体操が有効である。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -91,7 +91,7 @@
       "id": "q48.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。包括的な評価指標にエス、エー、アール、エー がある。",
+      "say": "3番。包括的な評価指標にサラ がある。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "q48.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "第59回について、当てはまるものを2つ選んでください。",
+      "say": "脊髄小脳変性症について正しい記述を2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -134,7 +134,7 @@
       "id": "q48.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、エフrenkel 体操が有効である。3番、包括的な評価指標にエス、エー、アール、エー がある。",
+      "say": "正解は、1番、フレンケル 体操が有効である。3番、包括的な評価指標にサラ がある。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "q48.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エフrenkel 体操が有効であるという内容でした。運動の正確さや協調性を意識して練習する方法です。",
+      "say": "1番は、フレンケル 体操が有効であるという内容でした。運動の正確さや協調性を意識して練習する方法です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -160,7 +160,7 @@
       "id": "q48.reason2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、包括的な評価指標にエス、エー、アール、エー があるという内容でした。エス、エー、アール、エーでは歩行や構音、四肢の協調運動などの失調を測ります。",
+      "say": "3番は、包括的な評価指標にサラ があるという内容でした。サラでは歩行や構音、四肢の協調運動などの失調を測ります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -208,7 +208,7 @@
       "id": "q48.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "運動を意識して反復するエフrenkel体操と、失調の重症度尺度エス、エー、アール、エーを選びます。",
+      "say": "運動を意識して反復するフレンケル体操と、失調の重症度尺度サラを選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -276,7 +276,7 @@
         "q48.reason4"
       ],
       "kind": "compare",
-      "title": "第59回",
+      "title": "脊髄小脳変性症",
       "rows": [
         [
           "1番",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q48.reason1": 0,
+        "q48.reason2": 1,
+        "q48.reason3": 2,
+        "q48.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -304,15 +309,14 @@
         "q48.summary1"
       ],
       "kind": "compare",
-      "title": "第59回",
+      "title": "脊髄小脳変性症",
       "rows": [
         [
           "5番",
           "自律神経障害は非遺伝性の多系統萎縮症などで目立ちます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -323,8 +327,13 @@
     },
     {
       "literal": "SARA",
-      "meaning": "英字・識別記号",
-      "reading": "エス、エー、アール、エー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "サラ"
+    },
+    {
+      "literal": "Frenkel",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "フレンケル"
     }
   ]
 }

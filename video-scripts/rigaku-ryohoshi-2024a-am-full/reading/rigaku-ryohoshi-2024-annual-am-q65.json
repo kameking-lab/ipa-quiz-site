@@ -35,7 +35,7 @@
     "question_official_label": "65"
   },
   "ask": {
-    "text": "線維素溶解系で働く因子について、当てはまるものを1つ選んでください。",
+    "text": "線維素溶解系で働く因子はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q65.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。von ダブリューillebrand 因子。",
+      "say": "5番。フォン ヴィレブランド 因子。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q65.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "線維素溶解系で働く因子について、当てはまるものを1つ選んでください。",
+      "say": "線維素溶解系で働く因子はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q65.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、von ダブリューillebrand 因子という内容でした。von ダブリューillebrand因子は血小板粘着などを支えます。",
+      "say": "5番は、フォン ヴィレブランド 因子という内容でした。フォン ヴィレブランド因子は血小板粘着などを支えます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q65.reason1": 0,
+        "q65.reason2": 1,
+        "q65.reason3": 2,
+        "q65.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "von Willebrand因子は血小板粘着などを支えます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -314,6 +318,16 @@
       "literal": "W",
       "meaning": "英字・識別記号",
       "reading": "ダブリュー"
+    },
+    {
+      "literal": "Willebrand",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ウィルブランド"
+    },
+    {
+      "literal": "von",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "フォン"
     }
   ]
 }

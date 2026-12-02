@@ -35,7 +35,7 @@
     "question_official_label": "55"
   },
   "ask": {
-    "text": "ドーパミンについて、当てはまるものを1つ選んでください。",
+    "text": "ドーパミンが主に神経伝達物質となっている部位はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q55.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ドーパミンについて、当てはまるものを1つ選んでください。",
+      "say": "ドーパミンが主に神経伝達物質となっている部位はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -166,7 +166,7 @@
       "id": "q55.reason3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、小脳という内容でした。小脳の主な回路にはグルタミン酸やジー、エー、ビー、エーが関わります。",
+      "say": "3番は、小脳という内容でした。小脳の主な回路にはグルタミン酸やギャバが関わります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q55.reason1": 0,
+        "q55.reason2": 1,
+        "q55.reason3": 2,
+        "q55.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "前頭葉はドーパミン投射を受けますが、設問では伝達物質を産生する代表的な部位を選びます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "GABA",
       "meaning": "英字・識別記号",
-      "reading": "ジー、エー、ビー、エー"
+      "reading": "ギャバ"
     }
   ]
 }
