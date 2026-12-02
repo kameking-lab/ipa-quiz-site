@@ -1,6 +1,7 @@
 import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
 import { isSelfReviewedDescriptiveQuestion } from "@/lib/questions/descriptive";
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
+import { BILLING_SAMPLE_ID } from "@/lib/billing/sample";
 import { practiceGateEnabled } from "@/lib/billing/practice-access";
 import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
 import { ContentPage } from "@/mobile/server/ContentPage";
@@ -41,6 +42,7 @@ import {
 import { examTopicPageExists } from "@/lib/seo/exam-meta";
 import { buildQuestionJsonLd, questionBreadcrumbItems, sessionLabel, withQuotaPaywall } from "@/lib/seo/question-jsonld";
 import { questionHeadingContext, questionSnippet, questionTitle } from "@/lib/seo/question-meta";
+import { questionSearchText, searchExcerpt } from "@/lib/seo/question-search-text";
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { CurrentLearningLinks } from "@/components/term-relations/CurrentLearningLinks";
 import { QuestionAnswerCard } from "@/components/quiz/QuestionAnswerCard";
@@ -79,6 +81,15 @@ export async function generateStaticParams(): Promise<QuestionRouteParams[]> {
   return [];
 }
 
+// Keep metadata conservative if the billing configuration cannot be read.
+function questionPracticeGate(): boolean | undefined {
+  try { return practiceGateEnabled(); } catch { return undefined; }
+}
+
+function hasPublicAnswer(q: Question, gate: boolean | undefined): boolean {
+  return gate === false || (gate === true && q.id === BILLING_SAMPLE_ID);
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -91,7 +102,7 @@ export async function generateMetadata({
     return { title: "問題が見つかりません", robots: { index: false, follow: false } };
   }
   const title = questionTitle(q);
-  const description = questionSnippet(q);
+  const description = questionSnippet(q, hasPublicAnswer(q, questionPracticeGate()));
   const canonical = questionPagePath(
     getQuestionCanonicalRepresentative(ALL_QUESTIONS, q),
   );
@@ -241,8 +252,7 @@ export default async function QuestionPage({
   const breadcrumbItems = questionBreadcrumbItems(q, requestedPageUrlAbs);
   const nextHref = next ? questionPagePath(next) : breadcrumbItems[2].href;
   const nextLabel = next ? "次の問題へ" : "年度の問題一覧へ戻る";
-  let gateEnabled = false;
-  try { gateEnabled = practiceGateEnabled(); } catch { /* Billing misconfigured: the page stays fully open. */ }
+  const gateEnabled = questionPracticeGate();
   const jsonLd = buildQuestionJsonLd({
     question: q,
     pageUrlAbs: canonicalPageUrlAbs,
@@ -305,7 +315,7 @@ export default async function QuestionPage({
         <link rel="next" href={`${SITE_BASE_URL}${questionPagePath(next)}`} />
       )}
     <main data-study-presence-exam={q.exam} className={`${styles.questionPage} p3-page p3-question study-column`}>
-      <JsonLd data={gateEnabled ? withQuotaPaywall(jsonLd) : jsonLd} />
+      <JsonLd data={hasPublicAnswer(q, gateEnabled) ? jsonLd : withQuotaPaywall(jsonLd)} />
 
       {/* Breadcrumb — no viewport prefetch: rarely clicked, and each prefetch
           downloads another page's RSC payload on every question view. */}
@@ -393,7 +403,7 @@ export default async function QuestionPage({
       {/* Question, answer and explanation: past the shared daily free 10 a person
           sees the limit screen here instead (crawlers keep the full text; the
           part is declared paywalled in JSON-LD — flexible sampling). */}
-      <QuestionPracticeGate id={q.id} enabled={gateEnabled}>
+      <QuestionPracticeGate id={q.id} enabled={gateEnabled ?? false}>
       <section
         aria-label="問題文"
         data-auto-ad-keep-clear="question-body"
@@ -477,7 +487,7 @@ export default async function QuestionPage({
                 {questions.map((r) => (
                   <li key={r.id}>
                     <Link href={questionPagePath(r)} prefetch={false} className="underline underline-offset-4">
-                      {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} {questionDisplayNumber(r)} {questionSnippet(r)}
+                      {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} {questionDisplayNumber(r)} {searchExcerpt(questionSearchText(r), 80)}
                     </Link>
                   </li>
                 ))}
