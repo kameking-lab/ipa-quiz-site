@@ -21,7 +21,7 @@
     "answer_official_label": "○"
   },
   "ask": {
-    "text": "この記述は正しいですか。まるか、ばつで答えてください。",
+    "text": "A群の仕上げ・管材の記述は正しいですか。まるか、ばつで答えてください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -41,10 +41,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "日本産業規格、JIS、によれば、呼び径が6Bの配管用炭素鋼鋼管と呼び径が150アンペアの配管用炭素鋼鋼管は、外径が同じである。",
+      "say": "日本産業規格、ジス、によれば、呼び径が6ビーの配管用炭素鋼鋼管と呼び径が150アンペアの配管用炭素鋼鋼管は、外径が同じである。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -76,9 +77,10 @@
       "id": "s05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "この記述は正しいですか。まるか、ばつで答えてください。",
+      "say": "エー群の仕上げ・管材の記述は正しいですか。まるか、ばつで答えてください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -97,7 +99,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "まると判断するのは、「日本産業規格、JIS、によれば、呼び径が6Bの配管用炭素鋼鋼管と呼び径が150アンペアの配管用炭素鋼鋼管は、外径が同じである」という記述です。A呼称とB呼称は同じ管サイズを異なる系列で表す。150アンペアと6Bは対応する呼び径なので、同種の鋼管では外径が同じになる。",
+      "say": "まると判断するのは、「日本産業規格、ジス、によれば、呼び径が6ビーの配管用炭素鋼鋼管と呼び径が150アンペアの配管用炭素鋼鋼管は、外径が同じである」という記述です。エー呼称とビー呼称は同じ管サイズを異なる系列で表す。150アンペアと6ビーは対応する呼び径なので、同種の鋼管では外径が同じになる。",
       "transform_codes": [
         "label",
         "format",
@@ -109,9 +111,10 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "要点は、A呼称とB呼称は同じ管サイズを異なる系列で表す。",
+      "say": "要点は、エー呼称とビー呼称は同じ管サイズを異なる系列で表す。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -123,7 +126,7 @@
       "judgement_span": "日本産業規格（JIS）によれば、呼び径が6Bの配管用炭素鋼鋼管と呼び径が150Aの配管用炭素鋼鋼管は、外径が同じである。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s07"
     },
     {
       "choice_label": "×",
@@ -149,6 +152,21 @@
       "literal": "(×)",
       "meaning": "真偽記号",
       "reading": "ばつ"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "略語の読み",
+      "reading": "ジス"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
     }
   ]
 }
