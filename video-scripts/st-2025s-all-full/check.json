@@ -1124,28 +1124,29 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:03:21+09:00",
+    "checked_at": "2026-12-02T16:18:45+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
     "checked_questions": 55,
-    "changed_questions": 16,
+    "changed_questions": 21,
     "held_questions": 0,
     "mechanical_status": "PASS_WITH_EXISTING_WARNINGS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
       {
         "question_id": "st-2025h-am1-q1",
         "status": "PASS",
-        "sha256": "75757f00345b06275174332fe4aa6eb6937a6673f4c93ba6e3da4a1c56da1e1d",
+        "sha256": "d0c02426f5913ffa4cb44cab080bb65f858d8962364a5a88c734b70a7a849b0b",
         "changes": [
           "ask"
         ]
@@ -1158,7 +1159,7 @@
       {
         "question_id": "st-2025h-am1-q3",
         "status": "PASS",
-        "sha256": "17b14cd9bba9f564a4a52fd6291de4d9674f867dd712c7d9cf79f77ec57647a9",
+        "sha256": "ece78459ea6507d3c30392e243cda7c92b1dc8ce2a7451c4da61025e14eeaf07",
         "changes": [
           "ask"
         ]
@@ -1166,7 +1167,7 @@
       {
         "question_id": "st-2025h-am1-q4",
         "status": "PASS",
-        "sha256": "838e81bd693a48bfd411d9226cb23da0baf3dc0703c102e5ce7b800c2beb83ae",
+        "sha256": "6683b80fc8732fd9a4a1f2661fce8276e3bb797052d5b08fe02bb00af13774f5",
         "changes": [
           "ask"
         ]
@@ -1174,17 +1175,20 @@
       {
         "question_id": "st-2025h-am1-q5",
         "status": "PASS",
-        "sha256": "9ffe51769780973094f07a2ce7093514b728844f739405cdca49719db88e2400",
+        "sha256": "be1290310a8a523156ad68e2c34915c9bfdc69d2798b4c4cd3c0d8beb5b858f2",
         "changes": [
           "ask"
         ]
       },
       {
         "question_id": "st-2025h-am1-q6",
-        "status": "PASS",
-        "sha256": "47eb0dbdbec77cab52c13675fb803d2f70e8c1a420e575e3bfcaf25b516a6080",
+        "status": "WARN",
+        "sha256": "4ecc23d2c1051f7a9c3c4140ad64eef6c35fb57fe10fd0b1ba33074116457c03",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1194,10 +1198,13 @@
       },
       {
         "question_id": "st-2025h-am1-q8",
-        "status": "PASS",
-        "sha256": "d186918905c89bda09ec41eed4cd78e7477b8d8980ffebce6b0b18526584b84b",
+        "status": "WARN",
+        "sha256": "577a621b909f724f3af5b59a5985bb3c50d80b2a0d760a31beaae387eb8afbde",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1207,10 +1214,13 @@
       },
       {
         "question_id": "st-2025h-am1-q10",
-        "status": "PASS",
-        "sha256": "f85cdbfc0bfc37eb6cfa34c4ec595a0be27a2f4c4d3c1d64c23b3f19f825cc5d",
+        "status": "WARN",
+        "sha256": "af1835562350da2851711008d4678ed19dffb5f9c3c675731119216903da3c29",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1220,18 +1230,24 @@
       },
       {
         "question_id": "st-2025h-am1-q12",
-        "status": "PASS",
-        "sha256": "2e4862b1d675b303b182420403293525ad3f26956e9224b1543d54b53dadc26b",
+        "status": "WARN",
+        "sha256": "309123726c0f4951ba66c62dcda26ba821fdcadafa486ecc5f278a95aa7ab91f",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
         "question_id": "st-2025h-am1-q13",
-        "status": "PASS",
-        "sha256": "02fcc8b31e1ec6a20fd1a38a9815bf2d01851664cb4b750eae13e2286e661a66",
+        "status": "WARN",
+        "sha256": "c5b29123f48153d4f2a08356225705496107139160f34e5eede3f1f863eb10ef",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1241,10 +1257,13 @@
       },
       {
         "question_id": "st-2025h-am1-q15",
-        "status": "PASS",
-        "sha256": "eaa021fb919f9e6863bf053c9cf79b7c9e554c679f838e02e40c068c22b8583c",
+        "status": "WARN",
+        "sha256": "19709bbcad09212e2fea6f43b36158a0cbe66a4834479e45a073101161e0d6cd",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1254,16 +1273,19 @@
       },
       {
         "question_id": "st-2025h-am1-q17",
-        "status": "PASS",
-        "sha256": "8a4352215d6b6803b2de536c787df2eedc9ec2f309bc90db5c4c150fb658e6cc",
+        "status": "WARN",
+        "sha256": "daa182ccd04c75bda8740264a0d93389a87df9d8ccc7013401489ee105efb57c",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
         "question_id": "st-2025h-am1-q18",
         "status": "PASS",
-        "sha256": "fa789180ed075a88cf2bf2ddb50acf92a8a053d4b27b015e746d3f43de4c15eb",
+        "sha256": "ecdf4d9aa1e2611c8eb66318f754f6a6b326ae726f61ca4e3cdda3096c437a74",
         "changes": [
           "ask"
         ]
@@ -1276,7 +1298,7 @@
       {
         "question_id": "st-2025h-am1-q20",
         "status": "PASS",
-        "sha256": "04d722a85069be68cf322632ac98e459bea2f4a575dc1de87085220d28c97663",
+        "sha256": "18aca78c6caddceb2db331e25b6b3f5b10b9ce32385ad8542b6b87047053925f",
         "changes": [
           "ask"
         ]
@@ -1308,18 +1330,24 @@
       },
       {
         "question_id": "st-2025h-am1-q26",
-        "status": "PASS",
-        "sha256": "2ff15589abb681c426a02294253898148514356dda467fb7517fd298b1414e5f",
+        "status": "WARN",
+        "sha256": "d23ff3376a942533628aa9e50a163c54c906de5c9b8224a65f3cd7c05276eacc",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
         "question_id": "st-2025h-am1-q27",
-        "status": "PASS",
-        "sha256": "b466c1f45786835701152fbeb641e36ad40e232d590660a79288b338656c30f4",
+        "status": "WARN",
+        "sha256": "9bdd4691fd31ac1533bb7b57810561ded9a4b8a41a050162e2f2bf7a4cba9600",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1334,16 +1362,22 @@
       },
       {
         "question_id": "st-2025h-am1-q30",
-        "status": "PASS",
-        "sha256": "73c740717ef03bef9bb07a948d36fc510e9911c917c831df07187feb1ddb5cf6",
+        "status": "WARN",
+        "sha256": "3047a8825434fb9b210394b12eb29e2b7cc71bf2aea1ec8f0df013388673eb6d",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
         "question_id": "st-2025h-am2-q1",
         "status": "PASS",
-        "sha256": "e02e839eb94e81f31cd737e2bdef6076dcf28e1428c6ce867f0da93e6536d274"
+        "sha256": "3910e3c1ad351735776ba1f66d5a785e0c7302ab7fa7312bdb9fc032e3afd3c1",
+        "changes": [
+          "ask"
+        ]
       },
       {
         "question_id": "st-2025h-am2-q2",
@@ -1353,7 +1387,10 @@
       {
         "question_id": "st-2025h-am2-q3",
         "status": "PASS",
-        "sha256": "55a5be15094f12e06323adee14845ac880330333dae1cfa964e18d4c736dc90a"
+        "sha256": "767f7b26d9fdfb6d7c953350a5a18111817bd635baaba51f62aec4bce24c6ec7",
+        "changes": [
+          "ask"
+        ]
       },
       {
         "question_id": "st-2025h-am2-q4",
@@ -1403,9 +1440,12 @@
       {
         "question_id": "st-2025h-am2-q13",
         "status": "WARN",
-        "sha256": "74d33ff5e965305b252309c5827d58056ea5dba51e6723d67397b712436fce61",
+        "sha256": "c3014b4756240bad26eac574632088d244a8d7939bfababeb3b7904d03fbd7f4",
+        "changes": [
+          "ask"
+        ],
         "existing_warnings": [
-          "ask_over_60"
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1456,21 +1496,31 @@
       {
         "question_id": "st-2025h-am2-q23",
         "status": "WARN",
-        "sha256": "524917c091f0636cbd189cb17c8b1ab26cac21ec5d04e7d69dd98d57b31c7379",
+        "sha256": "1ff6772c83c88b04c3b99824dac52a51d87214a405c4d57f8f94741547c85ea8",
+        "changes": [
+          "ask"
+        ],
         "existing_warnings": [
-          "ask_over_60"
+          "original_ask_excerpt_over_60"
         ]
       },
       {
         "question_id": "st-2025h-am2-q24",
         "status": "PASS",
-        "sha256": "2b78daf855391f2b8c21a9563dddcb59530101f98fa7f90e450a5d51c0be6f56"
+        "sha256": "ba52d5f81f9af958d9cfab5cf60d1422fdf75dfb98cfbb6e1c2f6afcb2264b35",
+        "changes": [
+          "ask"
+        ]
       },
       {
         "question_id": "st-2025h-am2-q25",
         "status": "PASS",
         "sha256": "61eaa21cb481a5472960bac27d7feadf3038e016fb78a3378b14602922463974"
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": false
+    }
   }
 }
