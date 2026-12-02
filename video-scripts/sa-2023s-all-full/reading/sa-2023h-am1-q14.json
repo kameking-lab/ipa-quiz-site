@@ -60,7 +60,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[ア]",
-      "say": "ア。DNSサーバにSPFレコードを問い合わせる。",
+      "say": "ア。ディーエヌエスサーバにエスピーエフレコードを問い合わせる。",
       "transform_codes": [
         "label",
         "format"
@@ -71,7 +71,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "イ。DNSサーバに登録されている公開鍵を使用して、デジタル署名を検証する。",
+      "say": "イ。ディーエヌエスサーバに登録されている公開鍵を使用して、デジタル署名を検証する。",
       "transform_codes": [
         "label",
         "format"
@@ -82,7 +82,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[ウ]",
-      "say": "ウ。POP before SMTPを使用して、メール送信者を認証する。",
+      "say": "ウ。POP before エスエムティーピーを使用して、メール送信者を認証する。",
       "transform_codes": [
         "label",
         "format"
@@ -93,7 +93,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[エ]",
-      "say": "エ。SMTP-AUTHを使用して、メール送信者を認証する。",
+      "say": "エ。エスエムティーピーオースを使用して、メール送信者を認証する。",
       "transform_codes": [
         "label",
         "format"
@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。SMTP-AUTHを使用して、メール送信者を認証するです。",
+      "say": "正解はエ。エスエムティーピーオースを使用して、メール送信者を認証するです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは「SMTP-AUTHを使用して、メール送信者を認証する」という内容でした。利用者からのメール投稿を、メールサーバ同士の中継とは別の入口で受付けます。SMTP-AUTHを適用して送信者を確認し、不正なメール送信を抑えます。",
+      "say": "エは「エスエムティーピーオースを使用して、メール送信者を認証する」という内容でした。利用者からのメール投稿を、メールサーバ同士の中継とは別の入口で受付けます。エスエムティーピーオースを適用して送信者を確認し、不正なメール送信を抑えます。",
       "transform_codes": [
         "label",
         "format"
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは「DNSサーバにSPFレコードを問い合わせる」という内容でした。SPFはDNSに登録した送信元の情報と照合する仕組みです。サブミッションポートは利用者からの送信受付を分離し、送信者認証などを適用するために使います。",
+      "say": "アは「ディーエヌエスサーバにエスピーエフレコードを問い合わせる」という内容でした。エスピーエフはディーエヌエスに登録した送信元の情報と照合する仕組みです。サブミッションポートは利用者からの送信受付を分離し、送信者認証などを適用するために使います。",
       "transform_codes": [
         "label",
         "format"
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは「DNSサーバに登録されている公開鍵を使用して、デジタル署名を検証する」という内容でした。DNSの公開鍵で署名を検証するのはDKIMに関する説明です。サブミッションポートの目的は、その署名検証ではなく利用者のメール送信を認証付きで受付けることです。",
+      "say": "イは「ディーエヌエスサーバに登録されている公開鍵を使用して、デジタル署名を検証する」という内容でした。ディーエヌエスの公開鍵で署名を検証するのはDKIMに関する説明です。サブミッションポートの目的は、その署名検証ではなく利用者のメール送信を認証付きで受付けることです。",
       "transform_codes": [
         "label",
         "format"
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは「POP before SMTPを使用して、メール送信者を認証する」という内容でした。POP before SMTPは先行するメール受信の認証結果を使う方式です。サブミッションでは、SMTP-AUTHによって送信時に利用者を認証する構成を用います。",
+      "say": "ウは「POP before エスエムティーピーを使用して、メール送信者を認証する」という内容でした。POP before エスエムティーピーは先行するメール受信の認証結果を使う方式です。サブミッションでは、エスエムティーピーオースによって送信時に利用者を認証する構成を用います。",
       "transform_codes": [
         "label",
         "format"
@@ -183,7 +183,7 @@
       "judgement_span": "DNS サーバに SPF レコードを問い合わせる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "イ",
@@ -191,7 +191,7 @@
       "judgement_span": "DNS サーバに登録されている公開鍵を使用して、デジタル署名を検証する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "ウ",
@@ -199,7 +199,7 @@
       "judgement_span": "POP before SMTP を使用して、メール送信者を認証する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "エ",
@@ -207,7 +207,46 @@
       "judgement_span": "SMTP-AUTH を使用して、メール送信者を認証する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "メールを受け付ける入口",
+      "rows": [
+        [
+          "投稿口 587",
+          "利用者の送信を受け付ける"
+        ],
+        [
+          "SMTP-AUTH",
+          "送信者の本人確認をする"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DNS",
+      "meaning": "略語の読み",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "SPF",
+      "meaning": "略語の読み",
+      "reading": "エスピーエフ"
+    },
+    {
+      "literal": "SMTP",
+      "meaning": "略語の読み",
+      "reading": "エスエムティーピー"
+    },
+    {
+      "literal": "SMTP-AUTH",
+      "meaning": "略語の読み",
+      "reading": "エスエムティーピーオース"
     }
   ]
 }

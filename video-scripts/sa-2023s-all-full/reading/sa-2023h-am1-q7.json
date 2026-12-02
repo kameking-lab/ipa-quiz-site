@@ -49,12 +49,13 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ナンド素子を用いた次の組合せ回路の出力Zを表す式はどれか。ここで、中点は論理積、プラス記号は論理和、記号ノットXはXの否定を表す。回路では、Xを上側のナンド素子の2入力へ、Yを下側のナンド素子の2入力へ、それぞれ同時に接続します。この2素子の出力を最後のナンド素子の2入力へ接続し、Zを出力します。",
+      "say": "ナンド素子を用いた次の組合せ回路の出力ゼットを表す式はどれか。ここで、中点は論理積、プラス記号は論理和、記号ノットエックスはエックスの否定を表す。回路では、エックスを上側のナンド素子の2入力へ、ワイを下側のナンド素子の2入力へ、それぞれ同時に接続します。この2素子の出力を最後のナンド素子の2入力へ接続し、ゼットを出力します。",
       "transform_codes": [
         "format",
         "formula",
         "number_unit",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -62,7 +63,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[ア]",
-      "say": "ア。XとYの論理積。",
+      "say": "ア。エックスとワイの論理積。",
       "transform_codes": [
         "label",
         "formula",
@@ -75,7 +76,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "イ。XとYの論理和。",
+      "say": "イ。エックスとワイの論理和。",
       "transform_codes": [
         "label",
         "formula",
@@ -88,7 +89,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[ウ]",
-      "say": "ウ。XとYの論理積を否定したもの。",
+      "say": "ウ。エックスとワイの論理積を否定したもの。",
       "transform_codes": [
         "label",
         "formula",
@@ -101,7 +102,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[エ]",
-      "say": "エ。XとYの論理和を否定したもの。",
+      "say": "エ。エックスとワイの論理和を否定したもの。",
       "transform_codes": [
         "label",
         "formula",
@@ -114,9 +115,10 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ナンド素子を用いた次の組合せ回路の出力Zを表す式はどれですか。1つ選んでください。",
+      "say": "ナンド素子を用いた次の組合せ回路の出力ゼットを表す式はどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -124,7 +126,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。XとYの論理和です。",
+      "say": "正解はイ。エックスとワイの論理和です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -135,7 +137,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは「XとYの論理和」という内容でした。ナンド素子は、両方の入力が1のときだけ出力が0です。同じ信号を2つの入力に入れると、0は1に、1は0になります。初めの2つの素子で、XとYはそれぞれ反転します。最後の素子が0を出すのは、両方の反転した値が1のときだけです。つまり元のXとYが両方0のときです。これは論理和です。",
+      "say": "イは「エックスとワイの論理和」という内容でした。ナンド素子は、両方の入力が1のときだけ出力が0です。同じ信号を2つの入力に入れると、0は1に、1は0になります。初めの2つの素子で、エックスとワイはそれぞれ反転します。最後の素子が0を出すのは、両方の反転した値が1のときだけです。つまり元のエックスとワイが両方0のときです。これは論理和です。",
       "transform_codes": [
         "label",
         "format",
@@ -147,7 +149,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは「XとYの論理積」という内容でした。論理積では、片方だけが1のときの出力は0です。この回路では1です。",
+      "say": "アは「エックスとワイの論理積」という内容でした。論理積では、片方だけが1のときの出力は0です。この回路では1です。",
       "transform_codes": [
         "label",
         "format",
@@ -159,7 +161,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは「XとYの論理積を否定したもの」という内容でした。元の2つの入力が両方0なら、最後の出力は0です。元の入力を直接ナンドに入れた出力は1になります。",
+      "say": "ウは「エックスとワイの論理積を否定したもの」という内容でした。元の2つの入力が両方0なら、最後の出力は0です。元の入力を直接ナンドに入れた出力は1になります。",
       "transform_codes": [
         "label",
         "format",
@@ -171,7 +173,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは「XとYの論理和を否定したもの」という内容でした。論理和の否定は、元の入力が両方0のときに1を出します。この回路はその場合に0です。",
+      "say": "エは「エックスとワイの論理和を否定したもの」という内容でした。論理和の否定は、元の入力が両方0のときに1を出します。この回路はその場合に0です。",
       "transform_codes": [
         "label",
         "format",
@@ -197,7 +199,7 @@
       "judgement_span": "X・Y",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "イ",
@@ -205,7 +207,7 @@
       "judgement_span": "X＋Y",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     },
     {
       "choice_label": "ウ",
@@ -213,7 +215,7 @@
       "judgement_span": "¬(X・Y)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "エ",
@@ -221,7 +223,7 @@
       "judgement_span": "¬(X＋Y)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -234,6 +236,21 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "Z",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ゼット"
+    },
+    {
+      "literal": "X",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ワイ"
     }
   ],
   "visuals": [
