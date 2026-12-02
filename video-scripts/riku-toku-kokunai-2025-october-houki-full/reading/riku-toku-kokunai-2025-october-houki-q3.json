@@ -32,7 +32,7 @@
     "question_official_label": "3"
   },
   "ask": {
-    "text": "電波法第73条第1項の定期検査の検査事項に該当しないものを1つ選んでください。",
+    "text": "電波法第73条第1項の無線局の定期検査で、検査の対象に該当しない事項を1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -107,7 +107,7 @@
       "id": "q3.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "電波法第73条第1項の定期検査の検査事項に該当しないものを1つ選んでください。",
+      "say": "電波法第73条第1項の無線局の定期検査で、検査の対象に該当しない事項を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -117,7 +117,7 @@
       "id": "q3.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、無線従事者の知識及び技能。",
+      "say": "選ぶ答えは3番。該当しない事項は「無線従事者の知識及び技能」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -255,7 +255,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q3.reason1": 0,
+        "q3.reason2": 1,
+        "q3.reason3": 2,
+        "q3.reason4": 3
+      }
     }
   ],
   "evidence": [

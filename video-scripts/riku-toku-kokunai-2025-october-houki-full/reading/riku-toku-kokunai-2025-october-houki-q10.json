@@ -32,8 +32,8 @@
     "question_official_label": "10"
   },
   "ask": {
-    "text": "呼出しが他の通信に混信を与えると通知を受けたときの対応を1つ選んでください。",
-    "direction": "incorrect",
+    "text": "自局の呼出しが進行中の他の通信に混信を与えると通知を受けたとき、必要な対応を1つ選んでください。",
+    "direction": "correct",
     "selection": "one"
   },
   "segments": [
@@ -107,7 +107,7 @@
       "id": "q10.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "呼出しが他の通信に混信を与えると通知を受けたときの対応を1つ選んでください。",
+      "say": "自局の呼出しが進行中の他の通信に混信を与えると通知を受けたとき、必要な対応を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -117,7 +117,7 @@
       "id": "q10.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、直ちにその呼出しを中止する。",
+      "say": "正解は3番。「直ちにその呼出しを中止する」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -255,7 +255,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q10.reason1": 0,
+        "q10.reason2": 1,
+        "q10.reason3": 2,
+        "q10.reason4": 3
+      }
     }
   ],
   "evidence": [

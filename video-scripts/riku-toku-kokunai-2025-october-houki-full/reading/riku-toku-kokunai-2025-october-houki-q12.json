@@ -32,8 +32,8 @@
     "question_official_label": "12"
   },
   "ask": {
-    "text": "有線通信が復旧したときの非常通信の取扱いを1つ選んでください。",
-    "direction": "incorrect",
+    "text": "非常通信を取り扱い始めた後に有線通信が復旧しました。しなければならないことを1つ選んでください。",
+    "direction": "correct",
     "selection": "one"
   },
   "segments": [
@@ -107,7 +107,7 @@
       "id": "q12.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "有線通信が復旧したときの非常通信の取扱いを1つ選んでください。",
+      "say": "非常通信を取り扱い始めた後に有線通信が復旧しました。しなければならないことを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -117,7 +117,7 @@
       "id": "q12.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、速やかにその取扱いを停止する。",
+      "say": "正解は3番。「速やかにその取扱いを停止する」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -255,7 +255,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q12.reason1": 0,
+        "q12.reason2": 1,
+        "q12.reason3": 2,
+        "q12.reason4": 3
+      }
     }
   ],
   "evidence": [

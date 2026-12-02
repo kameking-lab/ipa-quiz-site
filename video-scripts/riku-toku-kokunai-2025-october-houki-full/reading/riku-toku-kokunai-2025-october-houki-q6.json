@@ -32,8 +32,8 @@
     "question_official_label": "6"
   },
   "ask": {
-    "text": "無線従事者を選任し、又は解任したときの手続を1つ選んでください。",
-    "direction": "incorrect",
+    "text": "無線局の免許人が無線従事者を選任または解任したとき、しなければならないことを1つ選んでください。",
+    "direction": "correct",
     "selection": "one"
   },
   "segments": [
@@ -107,7 +107,7 @@
       "id": "q6.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "無線従事者を選任し、又は解任したときの手続を1つ選んでください。",
+      "say": "無線局の免許人が無線従事者を選任または解任したとき、しなければならないことを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -117,7 +117,7 @@
       "id": "q6.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、遅滞なく、その旨を総務大臣に届け出る。",
+      "say": "正解は4番。「遅滞なく、その旨を総務大臣に届け出る」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -255,7 +255,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q6.reason1": 0,
+        "q6.reason2": 1,
+        "q6.reason3": 2,
+        "q6.reason4": 3
+      }
     }
   ],
   "symbols": [

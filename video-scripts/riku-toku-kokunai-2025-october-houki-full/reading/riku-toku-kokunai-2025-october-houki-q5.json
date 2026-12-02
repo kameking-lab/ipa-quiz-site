@@ -32,8 +32,8 @@
     "question_official_label": "5"
   },
   "ask": {
-    "text": "電波発射停止の命令後、電波の質を総務省令に適合させた無線局の手続を1つ選んでください。",
-    "direction": "incorrect",
+    "text": "発射停止命令を受けた無線局が、電波の質を総務省令に適合させたとき、必要な手続を1つ選んでください。",
+    "direction": "correct",
     "selection": "one"
   },
   "segments": [
@@ -107,7 +107,7 @@
       "id": "q5.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "電波発射停止の命令後、電波の質を総務省令に適合させた無線局の手続を1つ選んでください。",
+      "say": "発射停止命令を受けた無線局が、電波の質を総務省令に適合させたとき、必要な手続を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -117,7 +117,7 @@
       "id": "q5.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、その旨を総務大臣に申し出る。",
+      "say": "正解は1番。「その旨を総務大臣に申し出る」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -255,7 +255,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q5.reason1": 0,
+        "q5.reason2": 1,
+        "q5.reason3": 2,
+        "q5.reason4": 3
+      }
     }
   ],
   "evidence": [

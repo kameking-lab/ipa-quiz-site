@@ -32,8 +32,8 @@
     "question_official_label": "7"
   },
   "ask": {
-    "text": "無線設備の試験又は調整になるべく使用しなければならないものを1つ選んでください。",
-    "direction": "incorrect",
+    "text": "無線局が無線設備の機器を試験または調整するとき、なるべく使用しなければならないものを1つ選んでください。",
+    "direction": "correct",
     "selection": "one"
   },
   "segments": [
@@ -107,7 +107,7 @@
       "id": "q7.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "無線設備の試験又は調整になるべく使用しなければならないものを1つ選んでください。",
+      "say": "無線局が無線設備の機器を試験または調整するとき、なるべく使用しなければならないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -117,7 +117,7 @@
       "id": "q7.reveal1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は、2番、擬似空中線回路。",
+      "say": "正解は2番。「擬似空中線回路」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -255,7 +255,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q7.reason1": 0,
+        "q7.reason2": 1,
+        "q7.reason3": 2,
+        "q7.reason4": 3
+      }
     }
   ],
   "symbols": [

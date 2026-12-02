@@ -32,7 +32,7 @@
     "question_official_label": "9"
   },
   "ask": {
-    "text": "無線局運用規則の無線通信の原則に該当しないものを1つ選んでください。",
+    "text": "無線局運用規則に照らし、一般通信方法での無線通信の原則に該当しない事項を1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -107,7 +107,7 @@
       "id": "q9.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "無線局運用規則の無線通信の原則に該当しないものを1つ選んでください。",
+      "say": "無線局運用規則に照らし、一般通信方法での無線通信の原則に該当しない事項を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -117,7 +117,7 @@
       "id": "q9.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、無線通信は、迅速に行うものとし、できる限り短時間に終わるようにしなければならない。",
+      "say": "選ぶ答えは4番。該当しない事項は「無線通信は、迅速に行うものとし、できる限り短時間に終わるようにしなければならない」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -255,7 +255,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q9.reason1": 0,
+        "q9.reason2": 1,
+        "q9.reason3": 2,
+        "q9.reason4": 3
+      }
     }
   ],
   "evidence": [
