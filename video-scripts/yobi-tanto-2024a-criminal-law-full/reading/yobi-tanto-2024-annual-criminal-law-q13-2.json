@@ -22,8 +22,8 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "刑法について、誤っているものを1つ選んでください。",
-    "direction": "incorrect",
+    "text": "イの記述が正しい場合は1番、誤っている場合は2番を選んでください。",
+    "direction": "other",
     "selection": "one"
   },
   "segments": [
@@ -81,7 +81,7 @@
       "id": "q13.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "刑法について、誤っているものを1つ選んでください。",
+      "say": "イの記述が正しい場合は1番、誤っている場合は2番を選んでください。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -92,7 +92,7 @@
       "id": "q13.c06",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、誤っているです。",
+      "say": "正解は2番です。記述は誤っていると判断します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -104,7 +104,7 @@
       "id": "q13.c07",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番の内容は、誤っている。死体を移動させず放置したことを不作為による遺棄として処罰するには葬祭等の作為義務が必要であり、甲が殺害したことだけでその義務は生じない。",
+      "say": "2番は「誤っている」です。イの記述は誤っていると判断します。死体を移動させず放置したことを不作為による遺棄として処罰するには葬祭等の作為義務が必要であり、甲が殺害したことだけでその義務は生じない。",
       "transform_codes": [
         "label",
         "format",
@@ -117,7 +117,7 @@
       "id": "q13.c08",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "この記述の論点は、正しい。誤っていると判断します。死体を移動させず放置したことを不作為による遺棄として処罰するには葬祭等の作為義務が必要であり、甲が殺害したことだけでその義務は生じない。",
+      "say": "1番は「正しい」です。同じ根拠から、イの記述は誤っていると判断するので、1番は選びません。",
       "transform_codes": [
         "label",
         "format",
@@ -146,7 +146,7 @@
       "judgement_span": "正しい",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "q13.c08"
     },
     {
       "choice_label": "2",
@@ -154,7 +154,7 @@
       "judgement_span": "誤っている",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "q13.c07"
     }
   ],
   "visuals": [
