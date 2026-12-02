@@ -9,6 +9,7 @@ import { examSearchMetadata } from "@/lib/seo/exam-search-metadata";
 import { getAvailableExams, getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
 import { getSitemapQuestions } from "@/lib/seo/sitemap-pagination";
 import { questionPagePath } from "@/lib/seo/question-url";
+import { getQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
 import { questionSnippet, questionTitle } from "@/lib/seo/question-meta";
 
 const entries = ["kankoji2", "nw", "sa", "ap", "kikai-hozen", "kai-toku2", "tsushin2", "sc", "st"] as const;
@@ -61,6 +62,19 @@ describe("search entry metadata", () => {
     expect(metadata.title).toContain(`${count.toLocaleString("ja-JP")}問`);
     expect(metadata.description).toContain(yearCount + "年分");
     expect(metadata.description).toContain("無料");
+  });
+
+  it.each([
+    [6, "C0～C3", "エ"],
+    [14, "〔定義〕", "ア"],
+  ])("keeps AU 2025 autumn morning I Q%i playable under the shared SC canonical", (number, restoredText, answer) => {
+    const idSuffix = "-2025a-am1-q" + number;
+    const auQuestion = getQuestionsByExamStrict("au").find(q => q.id === "au" + idSuffix);
+    const scQuestion = getQuestionsByExamStrict("sc").find(q => q.id === "sc" + idSuffix);
+    expect(auQuestion?.question).toContain(restoredText);
+    expect(auQuestion?.answer).toBe(answer);
+    expect(scQuestion).toBeDefined();
+    expect(getQuestionCanonicalRepresentative([auQuestion!, scQuestion!], auQuestion!)).toBe(scQuestion);
   });
 
   it("keeps titles and snippets distinct on canonical question pages", () => {
