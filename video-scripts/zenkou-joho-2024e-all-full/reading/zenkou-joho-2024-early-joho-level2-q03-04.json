@@ -1,0 +1,184 @@
+{
+  "question_id": "zenkou-joho-2024-early-joho-level2-q03-04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/72joho_kekka.pdf#page=39",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/72joho_kekka.pdf#page=61"
+  },
+  "original": {
+    "prompt": "共通クロック CK で動く3段のDフリップフロップのタイムチャートを完成させなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "CKの各立ち上がり直後（1〜5）\nQ₁ 01010\nQ₂ 00101\nQ₃ 00010"
+  },
+  "ask": {
+    "text": "5回の立ち上がり直後の出力を、3段すべてについて求めなさい。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。3段の入力と出力の波形。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "共通のクロックで動く3段のディーフリップフロップのタイムチャートを完成させなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "最初の段は入力ディーを受けます。2段目と3段目は、1つ前の段の出力を受けます。波形は上からクロック、ディー、キュー1、キュー2、キュー3の順です。最初は3段ともゼロです。クロックが上がる5つの時点のディーは、ゼロ、1、ゼロ、1、ゼロです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "5回の立ち上がり直後の出力を、3段すべてについて求めなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.06",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は、キュー1がゼロ、1、ゼロ、1、ゼロ。キュー2がゼロ、ゼロ、1、ゼロ、1。キュー3がゼロ、ゼロ、ゼロ、1、ゼロです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ディーフリップフロップは、合図が来た瞬間の値を覚えます。1段目は合図の直前のディーを覚えます。2段目と3段目も、直前の前の段の値を覚えます。2回目でディーが1なのでキュー1が1です。この1は3回目にキュー2へ移り、4回目にキュー3へ移ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "各段は同じ合図で、前の段の更新前の値を受け取ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "D",
+      "meaning": "記憶する値の入力",
+      "reading": "ディー"
+    },
+    {
+      "literal": "CK",
+      "meaning": "動作の合図となるクロック信号",
+      "reading": "クロック信号"
+    },
+    {
+      "literal": "Q₁",
+      "meaning": "各段の出力",
+      "reading": "キュー1"
+    },
+    {
+      "literal": "Q₂",
+      "meaning": "各段の出力",
+      "reading": "キュー2"
+    },
+    {
+      "literal": "Q₃",
+      "meaning": "各段の出力",
+      "reading": "キュー3"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "public/images/questions/zenkou-joho/72-level2-04-p39.webp"
+    }
+  ],
+  "figure_regions": [
+    [
+      0.14,
+      0.07,
+      0.8,
+      0.39
+    ],
+    [
+      0.1,
+      0.53,
+      0.9,
+      0.99
+    ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "q4.07",
+      "kind": "table",
+      "title": "3段の入力と出力の波形",
+      "rows": [
+        [
+          "立ち上がり",
+          "1 → 5回目"
+        ],
+        [
+          "Q₁",
+          "01010"
+        ],
+        [
+          "Q₂",
+          "00101"
+        ],
+        [
+          "Q₃",
+          "00010"
+        ]
+      ],
+      "progressive": true,
+      "caption": "各段は同じ合図で、前の段の更新前の値を受け取ります"
+    }
+  ]
+}

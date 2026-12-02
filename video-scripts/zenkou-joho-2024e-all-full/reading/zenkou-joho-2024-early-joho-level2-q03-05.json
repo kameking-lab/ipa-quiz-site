@@ -150,7 +150,7 @@
       "id": "q19.10",
       "role": "choice",
       "source_ref": "choices[カ]",
-      "say": "カ、ディー割るエー変換器。",
+      "say": "カ、ディーエー変換器。",
       "transform_codes": [
         "format",
         "label",
@@ -163,7 +163,7 @@
       "id": "q19.11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "図のディーフリップフロップによる回路の名称を選びなさい。",
+      "say": "3段のディーフリップフロップを順につないだ回路の名称を1つ選びなさい。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "q19.14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは「シフトレジスタ」という内容でした。共通クロックのたびに入力のビット列が一段ずつ後ろに移るため、シフトレジスタである。",
+      "say": "ア、シフトレジスタ。シフトは、値を1つ隣に移すことです。クロックの合図ごとに、覚えた値が1段ずつ後ろへ移ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -206,7 +206,7 @@
       "id": "q19.15",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは「マルチプレクサ」という内容でした。複数の入力線のうち1本を選択信号で出力するが、図には選択用の入力がない。",
+      "say": "イ、マルチプレクサ。選択信号で複数の入力から1本を選びます。この回路には、どの入力を選ぶかを指示する線がありません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -217,7 +217,7 @@
       "id": "q19.16",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは「デコーダ回路」という内容でした。入力符号に応じて出力線を選ぶが、図の後段には前のクロックの値が残る。",
+      "say": "ウ、デコーダ回路。入力の組合せに応じて、1本の出力線を選ぶ回路です。この回路の後ろの段は、前の合図の値を覚えています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -228,7 +228,7 @@
       "id": "q19.17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは「アップカウンタ」という内容でした。パルスごとに二進値を加算する回路だが、図の各ビットはディーの履歴で決まる。",
+      "say": "エ、アップカウンタ。合図ごとに数を1増やす回路です。この回路の各段は、入力ディーの値を順に送ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -239,7 +239,7 @@
       "id": "q19.18",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オは「ダウンカウンタ」という内容でした。パルスごとに二進値を減算する回路で、図は入力履歴を順送りする。",
+      "say": "オ、ダウンカウンタ。合図ごとに数を1減らす回路です。この回路では、数を減らす計算をせず、値を次の段へ渡します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -250,7 +250,7 @@
       "id": "q19.19",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カは「ディー割るエー変換器」という内容でした。ディジタルの数からアナログ量を出す回路だが、図の出力はすべて1ビットである。",
+      "say": "カ、ディーエー変換器。デジタルの値を連続的な電圧に変えます。この回路の出力はどの段もゼロか1のままです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -261,7 +261,7 @@
       "id": "q19.20",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "各段は1クロック前の状態を次の段へ渡す。",
+      "say": "共通のクロックで値が1段ずつ隣へ移るなら、シフトレジスタです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -346,7 +346,7 @@
     }
   ],
   "ask": {
-    "text": "図のディーフリップフロップによる回路の名称を選びなさい。",
+    "text": "3段のDフリップフロップを順につないだ回路の名称を1つ選びなさい。",
     "direction": "correct",
     "selection": "one"
   },
@@ -354,7 +354,7 @@
     {
       "after_segment": "q19.14",
       "kind": "figure_marks",
-      "title": "3段の記憶回路",
+      "title": "3段のフリップフロップの接続",
       "rows": [
         [
           "着目点",
@@ -372,6 +372,38 @@
           ]
         }
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "D",
+      "meaning": "記憶する値の入力",
+      "reading": "ディー"
+    },
+    {
+      "literal": "CK",
+      "meaning": "動作の合図となるクロック信号",
+      "reading": "クロック信号"
+    },
+    {
+      "literal": "Q₁",
+      "meaning": "各段の出力",
+      "reading": "キュー1"
+    },
+    {
+      "literal": "Q₂",
+      "meaning": "各段の出力",
+      "reading": "キュー2"
+    },
+    {
+      "literal": "Q₃",
+      "meaning": "各段の出力",
+      "reading": "キュー3"
+    },
+    {
+      "literal": "D/A",
+      "meaning": "デジタルからアナログへ変換する方式",
+      "reading": "ディーエー"
     }
   ]
 }

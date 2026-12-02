@@ -1,0 +1,185 @@
+{
+  "question_id": "zenkou-joho-2024-early-joho-level2-q02-02",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/72joho_kekka.pdf#page=38",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/72joho_kekka.pdf#page=61"
+  },
+  "original": {
+    "prompt": "図の論理回路の入力 X₂、X₁ を00、01、10、11と変え、出力 Y₃〜Y₀ の空欄①〜⑯を埋めなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "①〜④ 0001\n⑤〜⑧ 0010\n⑨〜⑫ 0100\n⑬〜⑯ 1000"
+  },
+  "ask": {
+    "text": "入力の4通りについて、出力欄をワイ3からワイ0の順にすべて埋めなさい。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。論理回路の真理値表。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "論理回路の入力エックス2、エックス1を、ゼロゼロ、ゼロイチ、イチゼロ、イチイチと変えます。ワイ3からワイ0までの空欄1から16を埋めて、真理値表を完成させなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "上の回路には、ゼロと1を入れ替える反転と、両方が1なら1を出す論理積があります。図の出力端子は上からワイ0、ワイ1、ワイ2、ワイ3です。表の出力欄は左から逆の順で、ワイ3、ワイ2、ワイ1、ワイ0です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "入力の4通りについて、出力欄をワイ3からワイ0の順にすべて埋めなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.06",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は、上から順に、ゼロゼロゼロイチ、ゼロゼロイチゼロ、ゼロイチゼロゼロ、イチゼロゼロゼロです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "論理積は2つとも1のときにだけ1です。入力がゼロゼロのときは、両方を反転した線が1になります。ワイ0だけが両方を反転して受け取ります。ゼロイチではワイ1、イチゼロではワイ2だけが1です。イチイチのときは、どちらも反転しないワイ3だけが1です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "表の列順を確かめ、2本とも1が入る論理積を探します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "X₁",
+      "meaning": "入力端子",
+      "reading": "エックス1"
+    },
+    {
+      "literal": "X₂",
+      "meaning": "入力端子",
+      "reading": "エックス2"
+    },
+    {
+      "literal": "Y₀",
+      "meaning": "出力端子",
+      "reading": "ワイ0"
+    },
+    {
+      "literal": "Y₁",
+      "meaning": "出力端子",
+      "reading": "ワイ1"
+    },
+    {
+      "literal": "Y₂",
+      "meaning": "出力端子",
+      "reading": "ワイ2"
+    },
+    {
+      "literal": "Y₃",
+      "meaning": "出力端子",
+      "reading": "ワイ3"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "public/images/questions/zenkou-joho/72-level2-02-p38.webp"
+    }
+  ],
+  "figure_regions": [
+    [
+      0.29,
+      0.05,
+      0.7,
+      0.61
+    ],
+    [
+      0.2,
+      0.69,
+      0.82,
+      0.99
+    ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2.07",
+      "kind": "table",
+      "title": "論理回路の真理値表",
+      "rows": [
+        [
+          "X₂ X₁",
+          "Y₃ Y₂ Y₁ Y₀"
+        ],
+        [
+          "00 / 01",
+          "0001 / 0010"
+        ],
+        [
+          "10 / 11",
+          "0100 / 1000"
+        ]
+      ],
+      "progressive": true,
+      "caption": "表の列順を確かめ、2本とも1が入る論理積を探します"
+    }
+  ]
+}
