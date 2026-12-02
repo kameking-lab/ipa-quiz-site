@@ -90,7 +90,7 @@
     ]
   },
   "ask": {
-    "text": "磁極間を移動する導線について、項目ごとに答えを1つ選んでください。",
+    "text": "磁極間を移動する正方形の導線に生じる起電力と電流方向の各空欄に入る語句を1つずつ選んでください。",
     "direction": "other",
     "selection": "all"
   },
@@ -131,7 +131,7 @@
       "id": "kiso.q21.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "図1には、向かい合う磁極の間を長方形の導線が横切る様子が描かれています。図2には、時間と起電力の関係を比べるための2つの波形があります。",
+      "say": "図1では正方形の導線が、向かい合うエヌ極とエス極の間を左から右に移動します。図2では横軸が時間、縦軸が起電力です。波形1は進入と退出の間に平らな区間があり、正と負の高さはそれぞれ一定です。波形2は、正と負の頂点を斜めの直線でつないでいます。",
       "transform_codes": [
         "figure"
       ],
@@ -251,7 +251,7 @@
       "id": "kiso.q21.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "磁極間を移動する導線について、項目ごとに答えを1つ選んでください。",
+      "say": "磁極間を移動する正方形の導線に生じる起電力と電流方向の各空欄に入る語句を1つずつ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -278,7 +278,7 @@
       "id": "kiso.q21.reason1",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "空欄アの候補6は、デルタファイ割るデルタティーという内容でした。6 デルタΦスラッシュデルタティー。ファラデーの法則より起電力の大きさは磁束変化率の絶対値。",
+      "say": "6番は、磁束の変化を時間で割る式でした。磁束は導線の輪を貫く磁気の量です。磁束が短い時間で大きく変わるほど、電流を流そうとする力である起電力が大きくなります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -289,7 +289,7 @@
       "id": "kiso.q21.reason2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "空欄イの候補2は、ビーかけるエルという内容でした。2 ビーエル。進入中は一辺エルが磁界を横切るので単位速度当たりの起電力はビーエル、イーイコールビーlv。",
+      "say": "2番は、磁束密度ビーと導線の辺の長さエルの積でした。磁束密度は面積あたりの磁束です。導線が磁界に入る間、1秒あたりに入り込む面積はエルかける速さブイです。磁束密度ビーを掛けるので、空欄イはビーかけるエルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -300,7 +300,7 @@
       "id": "kiso.q21.reason3",
       "role": "reason",
       "source_ref": "choices[8]",
-      "say": "空欄ウの候補8は、ビーからシー、ディー、エーの順という内容でした。8 ビーから次にシーから次にディーから次にエー。進入時にはエヌ極からエス極へ向かう鎖交磁束が増えます。レンツの法則により、それを妨げるエス極側からエヌ極側への誘導磁界を作る向きに電流が流れ、図の点エーからビーから次にシーから次にディーから次にエーとなります。",
+      "say": "8番は、ビーからシー、ディー、エーへ戻る順でした。導線が磁界に入る間は、エヌ極からエス極へ向かう磁束が増えます。電流は、その増加を打ち消すように、逆向きの磁界を作る向きに流れます。右手の親指をその磁界に向けたとき、指が曲がる向きをたどると、エー、ビー、シー、ディー、エーの順です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -311,7 +311,7 @@
       "id": "kiso.q21.reason4",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "空欄エの候補9は、ゼロという内容でした。9 0。導線全体が一様磁界内にある間は鎖交磁束が一定で起電力は零。",
+      "say": "9番は、起電力がゼロという候補でした。導線全体が同じ強さの磁界に入ると、輪を貫く磁束が変わりません。磁束の変化がゼロなので、起電力もゼロボルトです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -322,7 +322,7 @@
       "id": "kiso.q21.reason5",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "空欄オの候補10は、波形1という内容でした。10 アイ。進入中に一定の正起電力、全没中は零、退出中に同じ大きさで逆極性の一定起電力。",
+      "say": "10番は、進入時と退出時の山が逆向きの波形1でした。進入時には輪を貫く磁束が増え、退出時には減ります。変化の向きが反対なので、起電力の向きも反対です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -330,10 +330,21 @@
       "choice_label": "10"
     },
     {
+      "id": "kiso.q21.reason6",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "残りの候補も同じ関係で判断できます。1番は磁束の変化と時間を掛けていますが、必要なのは時間で割ることです。3番は、導線の電流をディーからシーへ向けるため、磁束の増加を抑える向きと逆です。4番はビーをエルで割り、7番は2倍していますが、磁界に入る辺の長さはエルです。5番の波形2は、頂点まで斜めに変化します。実際の進入中と退出中は、磁束の変わる速さがそれぞれ一定です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "kiso.q21.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "空欄ごとに、前後の文とつながる語句を押さえます。",
+      "say": "導線の輪を貫く磁束が増えるとき、一定のとき、減るときに分けると、起電力の大きさと向きが分かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -346,13 +357,9 @@
       "verdict": "incorrect",
       "judgement_span": "ΔΦΔt",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "kiso.q21.reason1",
-        "kiso.q21.reason2",
-        "kiso.q21.reason3",
-        "kiso.q21.reason4",
-        "kiso.q21.reason5"
+        "kiso.q21.reason6"
       ]
     },
     {
@@ -370,13 +377,9 @@
       "verdict": "incorrect",
       "judgement_span": "d→c→b→a",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "kiso.q21.reason1",
-        "kiso.q21.reason2",
-        "kiso.q21.reason3",
-        "kiso.q21.reason4",
-        "kiso.q21.reason5"
+        "kiso.q21.reason6"
       ]
     },
     {
@@ -384,13 +387,9 @@
       "verdict": "incorrect",
       "judgement_span": "B/l",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "kiso.q21.reason1",
-        "kiso.q21.reason2",
-        "kiso.q21.reason3",
-        "kiso.q21.reason4",
-        "kiso.q21.reason5"
+        "kiso.q21.reason6"
       ]
     },
     {
@@ -398,13 +397,9 @@
       "verdict": "incorrect",
       "judgement_span": "II",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "kiso.q21.reason1",
-        "kiso.q21.reason2",
-        "kiso.q21.reason3",
-        "kiso.q21.reason4",
-        "kiso.q21.reason5"
+        "kiso.q21.reason6"
       ]
     },
     {
@@ -422,13 +417,9 @@
       "verdict": "incorrect",
       "judgement_span": "2Bl",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "kiso.q21.reason1",
-        "kiso.q21.reason2",
-        "kiso.q21.reason3",
-        "kiso.q21.reason4",
-        "kiso.q21.reason5"
+        "kiso.q21.reason6"
       ]
     },
     {
@@ -490,8 +481,7 @@
           "0(零)"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     },
     {
       "after_segment": [
@@ -502,12 +492,15 @@
       "title": "磁極間を移動する導線",
       "rows": [
         [
-          "空欄オ",
-          "I"
+          "波形 I",
+          "進入と退出で逆向き"
+        ],
+        [
+          "波形 II",
+          "進入と退出で同じ向き"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -548,8 +541,28 @@
     },
     {
       "literal": "I",
-      "meaning": "英字・識別記号",
-      "reading": "アイ"
+      "meaning": "1つ目の波形",
+      "reading": "波形1"
+    },
+    {
+      "literal": "ΔΦ/Δt",
+      "meaning": "単位時間あたりの磁束変化",
+      "reading": "デルタファイをデルタティーで割る"
+    },
+    {
+      "literal": "Bl",
+      "meaning": "磁束密度と導線の1辺の長さの積",
+      "reading": "ビーかけるエル"
+    },
+    {
+      "literal": "b→c→d→a",
+      "meaning": "点をたどる向き",
+      "reading": "ビーからシー、ディー、エーの順"
+    },
+    {
+      "literal": "II",
+      "meaning": "2つ目の波形",
+      "reading": "波形2"
     }
   ],
   "figures": [

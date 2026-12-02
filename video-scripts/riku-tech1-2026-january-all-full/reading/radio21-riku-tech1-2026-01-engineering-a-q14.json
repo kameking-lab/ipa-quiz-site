@@ -35,7 +35,7 @@
     "question_official_label": "A-14"
   },
   "ask": {
-    "text": "移動平均フィルタの種類、振幅、位相の正しい組み合わせを1つ選んでください。",
+    "text": "デジタル信号を処理する移動平均フィルタの空欄に入る語句の正しい組み合わせを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "kogaku-a.q14.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問14。3点移動平均フィルタ。",
+      "say": "問14。移動平均フィルタ。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "kogaku-a.q14.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "移動平均フィルタの種類、振幅、位相の正しい組み合わせを1つ選んでください。",
+      "say": "デジタル信号を処理する移動平均フィルタの空欄に入る語句の正しい組み合わせを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "kogaku-a.q14.reason1": 0,
+        "kogaku-a.q14.reason2": 1,
+        "kogaku-a.q14.reason3": 2,
+        "kogaku-a.q14.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "低域通過・+2cosω・位相−ωが正しい"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -389,6 +393,11 @@
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "FIR",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エフアイアール"
     }
   ],
   "figures": [

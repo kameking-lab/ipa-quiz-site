@@ -36,7 +36,7 @@
     "question_official_label": "A-10"
   },
   "ask": {
-    "text": "電波法について、当てはまるものを1つ選んでください。",
+    "text": "電波法に照らし、無線通信の秘密の保護について適合するものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -45,7 +45,7 @@
       "id": "houki.q10.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問10。無線通信、注、の秘密の保護。",
+      "say": "問10。無線通信の秘密の保護。",
       "transform_codes": [
         "label"
       ],
@@ -55,7 +55,7 @@
       "id": "houki.q10.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "無線通信、注、の秘密の保護に関する次の記述のうち、電波法、第59条、の規定に照らし、この規定に定めるところに適合するものはどれか。下の1から5までのうちから一つ選べ。注電気通信事業法第4条、秘密の保護、第1項又は第164条、適用除外等、第3項の通信であるものを除く。",
+      "say": "無線通信、注の秘密の保護に関する次の記述のうち、電波法、第59条の規定に照らし、この規定に定めるところに適合するものはどれか。下の1から5までのうちから一つ選べ。注電気通信事業法第4条、秘密の保護、第1項又は第164条、適用除外等、第3項の通信であるものを除く。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -122,7 +122,7 @@
       "id": "houki.q10.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "電波法について、当てはまるものを1つ選んでください。",
+      "say": "電波法に照らし、無線通信の秘密の保護について適合するものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -291,7 +291,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "houki.q10.reason1": 0,
+        "houki.q10.reason2": 1,
+        "houki.q10.reason3": 2,
+        "houki.q10.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -306,8 +311,7 @@
           "第59条は傍受そのものを一律に禁じるのでなく、対象通信を傍受して存在・内容を漏らし又は窃用する行為を禁じる"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

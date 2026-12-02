@@ -90,7 +90,7 @@
     ]
   },
   "ask": {
-    "text": "無線工学エーについて、項目ごとに答えを1つ選んでください。",
+    "text": "高周波回路を設計するイミタンス・チャートの各空欄に入る語句を1つずつ選んでください。",
     "direction": "other",
     "selection": "all"
   },
@@ -99,7 +99,7 @@
       "id": "kogaku-a.q24.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問24。無線工学エー。",
+      "say": "問24。イミタンス・チャート。",
       "transform_codes": [
         "label"
       ],
@@ -251,7 +251,7 @@
       "id": "kogaku-a.q24.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "無線工学エーについて、項目ごとに答えを1つ選んでください。",
+      "say": "高周波回路を設計するイミタンス・チャートの各空欄に入る語句を1つずつ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -330,6 +330,17 @@
       "choice_label": "10"
     },
     {
+      "id": "kogaku-a.q24.other_candidates",
+      "role": "reason",
+      "source_ref": "choices[1], choices[5], choices[7], choices[8], choices[9]",
+      "say": "1番の「等コンダクタンス」、5番の「反時計」、7番の「等リアクタンス」と、8番の「0、零」、9番の「アドミタンス」は、どの空欄にも入りません。空欄ごとに、各空欄で求める量と、その値や式が一致する値や式を選びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "kogaku-a.q24.summary1",
       "role": "summary",
       "source_ref": "prompt",
@@ -348,11 +359,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-a.q24.reason1",
-        "kogaku-a.q24.reason2",
-        "kogaku-a.q24.reason3",
-        "kogaku-a.q24.reason4",
-        "kogaku-a.q24.reason5"
+        "kogaku-a.q24.other_candidates"
       ]
     },
     {
@@ -392,11 +399,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-a.q24.reason1",
-        "kogaku-a.q24.reason2",
-        "kogaku-a.q24.reason3",
-        "kogaku-a.q24.reason4",
-        "kogaku-a.q24.reason5"
+        "kogaku-a.q24.other_candidates"
       ]
     },
     {
@@ -416,11 +419,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-a.q24.reason1",
-        "kogaku-a.q24.reason2",
-        "kogaku-a.q24.reason3",
-        "kogaku-a.q24.reason4",
-        "kogaku-a.q24.reason5"
+        "kogaku-a.q24.other_candidates"
       ]
     },
     {
@@ -430,11 +429,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-a.q24.reason1",
-        "kogaku-a.q24.reason2",
-        "kogaku-a.q24.reason3",
-        "kogaku-a.q24.reason4",
-        "kogaku-a.q24.reason5"
+        "kogaku-a.q24.other_candidates"
       ]
     },
     {
@@ -444,11 +439,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-a.q24.reason1",
-        "kogaku-a.q24.reason2",
-        "kogaku-a.q24.reason3",
-        "kogaku-a.q24.reason4",
-        "kogaku-a.q24.reason5"
+        "kogaku-a.q24.other_candidates"
       ]
     },
     {
@@ -490,8 +481,7 @@
           "インピーダンス"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     },
     {
       "after_segment": [
@@ -506,8 +496,35 @@
           "時計"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
+    },
+    {
+      "after_segment": "kogaku-a.q24.other_candidates",
+      "kind": "compare",
+      "title": "残りの候補",
+      "rows": [
+        [
+          "1番",
+          "等コンダクタンス"
+        ],
+        [
+          "5番",
+          "反時計"
+        ],
+        [
+          "7番",
+          "等リアクタンス"
+        ],
+        [
+          "8番",
+          "0（零）"
+        ],
+        [
+          "9番",
+          "アドミタンス"
+        ]
+      ],
+      "caption": "空欄で問われる量や条件と照合"
     }
   ],
   "symbols": [

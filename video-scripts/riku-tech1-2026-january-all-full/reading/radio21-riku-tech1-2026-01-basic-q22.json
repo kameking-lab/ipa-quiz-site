@@ -90,7 +90,7 @@
     ]
   },
   "ask": {
-    "text": "四端子回路と複素数について、項目ごとに答えを1つ選んでください。",
+    "text": "直列リアクタンスと並列抵抗からなる二端子対回路の四端子定数の各空欄に入る語句を1つずつ選んでください。",
     "direction": "other",
     "selection": "all"
   },
@@ -99,7 +99,7 @@
       "id": "kiso.q22.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問22。四端子回路と複素数。",
+      "say": "問22。二端子対回路の定数。",
       "transform_codes": [
         "label"
       ],
@@ -251,7 +251,7 @@
       "id": "kiso.q22.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "四端子回路と複素数について、項目ごとに答えを1つ選んでください。",
+      "say": "直列リアクタンスと並列抵抗からなる二端子対回路の四端子定数の各空欄に入る語句を1つずつ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -330,6 +330,17 @@
       "choice_label": "5"
     },
     {
+      "id": "kiso.q22.other_candidates",
+      "role": "reason",
+      "source_ref": "choices[3], choices[4], choices[6], choices[7], choices[10]",
+      "say": "3番の「虚数単位ジェーかける30オーム」、4番の「20分の1ジーメンス」、6番の「減衰定数」と、7番の「2足す虚数単位ジェーかける1」、10番の「3」は、どの空欄にも入りません。空欄ごとに、各空欄で求める量と、その値や式が一致する値や式を選びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "kiso.q22.summary1",
       "role": "summary",
       "source_ref": "prompt",
@@ -368,11 +379,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kiso.q22.reason1",
-        "kiso.q22.reason2",
-        "kiso.q22.reason3",
-        "kiso.q22.reason4",
-        "kiso.q22.reason5"
+        "kiso.q22.other_candidates"
       ]
     },
     {
@@ -382,11 +389,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kiso.q22.reason1",
-        "kiso.q22.reason2",
-        "kiso.q22.reason3",
-        "kiso.q22.reason4",
-        "kiso.q22.reason5"
+        "kiso.q22.other_candidates"
       ]
     },
     {
@@ -406,11 +409,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kiso.q22.reason1",
-        "kiso.q22.reason2",
-        "kiso.q22.reason3",
-        "kiso.q22.reason4",
-        "kiso.q22.reason5"
+        "kiso.q22.other_candidates"
       ]
     },
     {
@@ -420,11 +419,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kiso.q22.reason1",
-        "kiso.q22.reason2",
-        "kiso.q22.reason3",
-        "kiso.q22.reason4",
-        "kiso.q22.reason5"
+        "kiso.q22.other_candidates"
       ]
     },
     {
@@ -454,11 +449,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kiso.q22.reason1",
-        "kiso.q22.reason2",
-        "kiso.q22.reason3",
-        "kiso.q22.reason4",
-        "kiso.q22.reason5"
+        "kiso.q22.other_candidates"
       ]
     }
   ],
@@ -494,6 +485,34 @@
         "60 Ω",
         "30 Ω"
       ]
+    },
+    {
+      "after_segment": "kiso.q22.other_candidates",
+      "kind": "compare",
+      "title": "残りの候補",
+      "rows": [
+        [
+          "3番",
+          "j30Ω"
+        ],
+        [
+          "4番",
+          "1/20S"
+        ],
+        [
+          "6番",
+          "減衰定数"
+        ],
+        [
+          "7番",
+          "2+j1"
+        ],
+        [
+          "10番",
+          "3"
+        ]
+      ],
+      "caption": "空欄で問われる量や条件と照合"
     }
   ],
   "symbols": [

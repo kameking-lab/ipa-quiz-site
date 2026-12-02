@@ -90,7 +90,7 @@
     ]
   },
   "ask": {
-    "text": "オー、エフ、ディー、エム信号について、項目ごとに答えを1つ選んでください。",
+    "text": "OFDM信号を受信するときの同期処理の各空欄に入る語句を1つずつ選んでください。",
     "direction": "other",
     "selection": "all"
   },
@@ -99,7 +99,7 @@
       "id": "kogaku-a.q22.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問22。オー、エフ、ディー、エム信号。",
+      "say": "問22。オーエフディーエム信号の同期。",
       "transform_codes": [
         "label"
       ],
@@ -109,7 +109,7 @@
       "id": "kogaku-a.q22.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "次の記述は、オー、エフ、ディー、エム信号を正しく受信するために必要な同期の原理について述べたものである。 空欄に入れるべき字句を。下の番号から選べ。項目1、 オー、エフ、ディー、エム信号の受信に必要な同期処理としては、送信側のシンボルの区切りと同じタイミングを検出するためのシンボルに対する同期、送信側で送られた搬送波と同一周波数にするための搬送波周波数に対する同期及び空欄アフーリエ変換処理に必要な標本を生成するためのサンプリング周波数に対する同期がそれぞれ必要である。項目2、 シンボルに対する同期は、シンボルの前後にある同じ情報を利用してとることができる。具体的な方法としては、受信したオー、エフ、ディー、エム信号と、それを空欄イ有効シンボル期間長分遅延させた信号との積をとり空欄ウすれば、遅延させた信号のシンボルのガードインターバル期間のみは、受信したオー、エフ、ディー、エム信号のシンボルの後半の一部分と相関が空欄エため出力が現れる。この相関値を演算し、ピークを求めることによってシンボルの区切りを検出できる。項目3、 搬送波周波数に対する同期及びサンプリング周波数に対する同期は、項目2、と同様にガードインターバル期間の相関を利用し、搬送波周波数及びサンプリング周波数の誤差によって生じる信号間の空欄オの差を利用してとることができる。",
+      "say": "次の記述は、オーエフディーエム信号を正しく受信するために必要な同期の原理について述べたものである。 空欄に入れるべき字句を。下の番号から選べ。項目1、 オーエフディーエム信号の受信に必要な同期処理としては、送信側のシンボルの区切りと同じタイミングを検出するためのシンボルに対する同期、送信側で送られた搬送波と同一周波数にするための搬送波周波数に対する同期及び空欄アフーリエ変換処理に必要な標本を生成するためのサンプリング周波数に対する同期がそれぞれ必要である。項目2、 シンボルに対する同期は、シンボルの前後にある同じ情報を利用してとることができる。具体的な方法としては、受信したオーエフディーエム信号と、それを空欄イ有効シンボル期間長分遅延させた信号との積をとり空欄ウすれば、遅延させた信号のシンボルのガードインターバル期間のみは、受信したオーエフディーエム信号のシンボルの後半の一部分と相関が空欄エため出力が現れる。この相関値を演算し、ピークを求めることによってシンボルの区切りを検出できる。項目3、 搬送波周波数に対する同期及びサンプリング周波数に対する同期は、項目2、と同様にガードインターバル期間の相関を利用し、搬送波周波数及びサンプリング周波数の誤差によって生じる信号間の空欄オの差を利用してとることができる。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -231,7 +231,7 @@
       "id": "kogaku-a.q22.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "オー、エフ、ディー、エム信号について、項目ごとに答えを1つ選んでください。",
+      "say": "オーエフディーエム信号を受信するときの同期処理の各空欄に入る語句を1つずつ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -258,7 +258,7 @@
       "id": "kogaku-a.q22.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "空欄アの候補1は、離散という内容でした。周波数は、波が1秒間に振動する回数です。受信オー、エフ、ディー、エムシンボルの周波数成分を得る処理は離散フーリエ変換。逆離散は送信側の生成処理。",
+      "say": "空欄アの候補1は、離散という内容でした。オーエフディーエムは、情報をいくつもの搬送波に分けて送る方式です。周波数は、波が1秒間に振動する回数です。受信オーエフディーエムシンボルの周波数成分を得る処理は離散フーリエ変換。逆離散は送信側の生成処理。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -310,6 +310,17 @@
       "choice_label": "10"
     },
     {
+      "id": "kogaku-a.q22.other_candidates",
+      "role": "reason",
+      "source_ref": "choices[3], choices[4], choices[5], choices[6], choices[7]",
+      "say": "3番の「微分」、4番の「ない、違う波形」、5番の「振幅」と、6番の「逆離散」、7番の「2分の1」は、どの空欄にも入りません。空欄ごとに、各空欄で求める量と、その値や式が一致する値や式を選びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "kogaku-a.q22.summary1",
       "role": "summary",
       "source_ref": "prompt",
@@ -348,11 +359,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-a.q22.reason1",
-        "kogaku-a.q22.reason2",
-        "kogaku-a.q22.reason3",
-        "kogaku-a.q22.reason4",
-        "kogaku-a.q22.reason5"
+        "kogaku-a.q22.other_candidates"
       ]
     },
     {
@@ -362,11 +369,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-a.q22.reason1",
-        "kogaku-a.q22.reason2",
-        "kogaku-a.q22.reason3",
-        "kogaku-a.q22.reason4",
-        "kogaku-a.q22.reason5"
+        "kogaku-a.q22.other_candidates"
       ]
     },
     {
@@ -376,11 +379,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-a.q22.reason1",
-        "kogaku-a.q22.reason2",
-        "kogaku-a.q22.reason3",
-        "kogaku-a.q22.reason4",
-        "kogaku-a.q22.reason5"
+        "kogaku-a.q22.other_candidates"
       ]
     },
     {
@@ -390,11 +389,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-a.q22.reason1",
-        "kogaku-a.q22.reason2",
-        "kogaku-a.q22.reason3",
-        "kogaku-a.q22.reason4",
-        "kogaku-a.q22.reason5"
+        "kogaku-a.q22.other_candidates"
       ]
     },
     {
@@ -404,11 +399,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-a.q22.reason1",
-        "kogaku-a.q22.reason2",
-        "kogaku-a.q22.reason3",
-        "kogaku-a.q22.reason4",
-        "kogaku-a.q22.reason5"
+        "kogaku-a.q22.other_candidates"
       ]
     },
     {
@@ -470,8 +461,7 @@
           "ある(同じ波形)"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     },
     {
       "after_segment": [
@@ -486,8 +476,7 @@
           "位相"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -498,8 +487,8 @@
     },
     {
       "literal": "OFDM",
-      "meaning": "英字・識別記号",
-      "reading": "オー、エフ、ディー、エム"
+      "meaning": "信号を複数の搬送波に分ける方式",
+      "reading": "オーエフディーエム"
     },
     {
       "literal": "・",

@@ -36,7 +36,7 @@
     "question_official_label": "A-13"
   },
   "ask": {
-    "text": "設備規則について、該当しないものを1つ選んでください。",
+    "text": "無線設備規則に照らし、空中線の指向特性を定めるものに該当しない事項を1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -45,7 +45,7 @@
       "id": "houki.q13.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問13。次に掲げる事項。",
+      "say": "問13。空中線の指向特性。",
       "transform_codes": [
         "label"
       ],
@@ -55,7 +55,7 @@
       "id": "houki.q13.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "次に掲げる事項のうち、空中線の指向特性を定めるものに該当しないものはどれか。無線設備規則、第22条、の規定に照らし、下の1から5までのうちから一つ選べ。",
+      "say": "次に掲げる事項のうち、空中線の指向特性を定めるものに該当しないものはどれか。無線設備規則、第22条の規定に照らし、下の1から5までのうちから一つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -122,7 +122,7 @@
       "id": "houki.q13.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "設備規則について、該当しないものを1つ選んでください。",
+      "say": "無線設備規則に照らし、空中線の指向特性を定めるものに該当しない事項を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -132,7 +132,7 @@
       "id": "houki.q13.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、空中線の利得及び能率。",
+      "say": "選ぶ答えは3番。該当しない事項は「空中線の利得及び能率」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -291,7 +291,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "houki.q13.reason1": 0,
+        "houki.q13.reason2": 1,
+        "houki.q13.reason3": 2,
+        "houki.q13.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -306,8 +311,7 @@
           "該当する"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

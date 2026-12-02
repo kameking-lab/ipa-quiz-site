@@ -90,7 +90,7 @@
     ]
   },
   "ask": {
-    "text": "対流圏の屈折と電波について、項目ごとに答えを1つ選んでください。",
+    "text": "対流圏の屈折率と電波の伝わり方の各空欄に入る語句を1つずつ選んでください。",
     "direction": "other",
     "selection": "all"
   },
@@ -251,7 +251,7 @@
       "id": "kogaku-b.q24.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "対流圏の屈折と電波について、項目ごとに答えを1つ選んでください。",
+      "say": "対流圏の屈折率と電波の伝わり方の各空欄に入る語句を1つずつ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -330,6 +330,17 @@
       "choice_label": "7"
     },
     {
+      "id": "kogaku-b.q24.other_candidates",
+      "role": "reason",
+      "source_ref": "choices[1], choices[3], choices[4], choices[6], choices[9]",
+      "say": "1番の「均一」、3番の「下方に凸に」、4番の「小文字のエム足す1」と、6番の「接地形」、9番の「等価半径」は、どの空欄にも入りません。空欄ごとに、今確認した定義や条件に当てはまる語句を選びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "kogaku-b.q24.summary1",
       "role": "summary",
       "source_ref": "prompt",
@@ -348,11 +359,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q24.reason1",
-        "kogaku-b.q24.reason2",
-        "kogaku-b.q24.reason3",
-        "kogaku-b.q24.reason4",
-        "kogaku-b.q24.reason5"
+        "kogaku-b.q24.other_candidates"
       ]
     },
     {
@@ -372,11 +379,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q24.reason1",
-        "kogaku-b.q24.reason2",
-        "kogaku-b.q24.reason3",
-        "kogaku-b.q24.reason4",
-        "kogaku-b.q24.reason5"
+        "kogaku-b.q24.other_candidates"
       ]
     },
     {
@@ -386,11 +389,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q24.reason1",
-        "kogaku-b.q24.reason2",
-        "kogaku-b.q24.reason3",
-        "kogaku-b.q24.reason4",
-        "kogaku-b.q24.reason5"
+        "kogaku-b.q24.other_candidates"
       ]
     },
     {
@@ -410,11 +409,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q24.reason1",
-        "kogaku-b.q24.reason2",
-        "kogaku-b.q24.reason3",
-        "kogaku-b.q24.reason4",
-        "kogaku-b.q24.reason5"
+        "kogaku-b.q24.other_candidates"
       ]
     },
     {
@@ -444,11 +439,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q24.reason1",
-        "kogaku-b.q24.reason2",
-        "kogaku-b.q24.reason3",
-        "kogaku-b.q24.reason4",
-        "kogaku-b.q24.reason5"
+        "kogaku-b.q24.other_candidates"
       ]
     },
     {
@@ -490,8 +481,7 @@
           "標準形"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     },
     {
       "after_segment": [
@@ -506,8 +496,35 @@
           "逆転"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
+    },
+    {
+      "after_segment": "kogaku-b.q24.other_candidates",
+      "kind": "compare",
+      "title": "残りの候補",
+      "rows": [
+        [
+          "1番",
+          "均一"
+        ],
+        [
+          "3番",
+          "下方に凸に"
+        ],
+        [
+          "4番",
+          "(m＋1)"
+        ],
+        [
+          "6番",
+          "接地形"
+        ],
+        [
+          "9番",
+          "等価半径"
+        ]
+      ],
+      "caption": "空欄で問われる量や条件と照合"
     }
   ],
   "symbols": [

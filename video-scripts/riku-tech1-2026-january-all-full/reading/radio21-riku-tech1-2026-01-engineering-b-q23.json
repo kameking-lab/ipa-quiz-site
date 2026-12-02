@@ -90,7 +90,7 @@
     ]
   },
   "ask": {
-    "text": "ヘリカルアンテナの特性について、項目ごとに答えを1つ選んでください。",
+    "text": "ヘリカルアンテナの電流、ビーム、偏波と帯域の各空欄に入る語句を1つずつ選んでください。",
     "direction": "other",
     "selection": "all"
   },
@@ -251,7 +251,7 @@
       "id": "kogaku-b.q23.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ヘリカルアンテナの特性について、項目ごとに答えを1つ選んでください。",
+      "say": "ヘリカルアンテナの電流、ビーム、偏波と帯域の各空欄に入る語句を1つずつ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -330,6 +330,17 @@
       "choice_label": "10"
     },
     {
+      "id": "kogaku-b.q23.other_candidates",
+      "role": "reason",
+      "source_ref": "choices[2], choices[5], choices[6], choices[8], choices[9]",
+      "say": "2番の「軸と直角の方向」、5番の「狭くなる」、6番の「定在波」と、8番の「直線」、9番の「小さく」は、どの空欄にも入りません。空欄ごとに、各空欄で求める量と、その値や式が一致する値や式を選びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "kogaku-b.q23.summary1",
       "role": "summary",
       "source_ref": "prompt",
@@ -358,11 +369,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q23.reason1",
-        "kogaku-b.q23.reason2",
-        "kogaku-b.q23.reason3",
-        "kogaku-b.q23.reason4",
-        "kogaku-b.q23.reason5"
+        "kogaku-b.q23.other_candidates"
       ]
     },
     {
@@ -392,11 +399,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q23.reason1",
-        "kogaku-b.q23.reason2",
-        "kogaku-b.q23.reason3",
-        "kogaku-b.q23.reason4",
-        "kogaku-b.q23.reason5"
+        "kogaku-b.q23.other_candidates"
       ]
     },
     {
@@ -406,11 +409,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q23.reason1",
-        "kogaku-b.q23.reason2",
-        "kogaku-b.q23.reason3",
-        "kogaku-b.q23.reason4",
-        "kogaku-b.q23.reason5"
+        "kogaku-b.q23.other_candidates"
       ]
     },
     {
@@ -430,11 +429,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q23.reason1",
-        "kogaku-b.q23.reason2",
-        "kogaku-b.q23.reason3",
-        "kogaku-b.q23.reason4",
-        "kogaku-b.q23.reason5"
+        "kogaku-b.q23.other_candidates"
       ]
     },
     {
@@ -444,11 +439,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q23.reason1",
-        "kogaku-b.q23.reason2",
-        "kogaku-b.q23.reason3",
-        "kogaku-b.q23.reason4",
-        "kogaku-b.q23.reason5"
+        "kogaku-b.q23.other_candidates"
       ]
     },
     {
@@ -490,8 +481,7 @@
           "大きく"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     },
     {
       "after_segment": [
@@ -506,8 +496,35 @@
           "広くなる"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
+    },
+    {
+      "after_segment": "kogaku-b.q23.other_candidates",
+      "kind": "compare",
+      "title": "残りの候補",
+      "rows": [
+        [
+          "2番",
+          "軸と直角の方向"
+        ],
+        [
+          "5番",
+          "狭くなる"
+        ],
+        [
+          "6番",
+          "定在波"
+        ],
+        [
+          "8番",
+          "直線"
+        ],
+        [
+          "9番",
+          "小さく"
+        ]
+      ],
+      "caption": "空欄で問われる量や条件と照合"
     }
   ],
   "symbols": [

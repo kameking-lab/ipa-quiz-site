@@ -35,8 +35,8 @@
     "question_official_label": "A-17"
   },
   "ask": {
-    "text": "指示電気計器の一般的な特徴について、当てはまるものを1つ選んでください。",
-    "direction": "correct",
+    "text": "指示電気計器の一般的な特徴について、誤っている記述を1つ選んでください。",
+    "direction": "incorrect",
     "selection": "one"
   },
   "segments": [
@@ -44,7 +44,7 @@
       "id": "kiso.q17.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問17。指示電気計器の一般的な特徴。",
+      "say": "問17。指示電気計器の特徴。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "kiso.q17.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指示電気計器の一般的な特徴について、当てはまるものを1つ選んでください。",
+      "say": "指示電気計器の一般的な特徴について、誤っている記述を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "kiso.q17.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、熱電対形計器は、波形にかかわらず最大値を指示する。",
+      "say": "選ぶ答えは3番。誤っている記述は「熱電対形計器は、波形にかかわらず最大値を指示する」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "kiso.q17.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、熱電対形計器は、波形にかかわらず最大値を指示するという内容でした。被測定電流の発熱を熱電対の熱起電力に変えて読む方式なので、発熱に対応する実効値を測る。瞬時の最大値を直接指示する方式ではありません。",
+      "say": "3番は、熱電対形計器は、波形にかかわらず最大値を指示するという内容でした。この記述は誤りです。被測定電流の発熱を熱電対の熱起電力に変えて読む方式なので、発熱に対応する実効値を測る。瞬時の最大値を直接指示する方式ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "kiso.q17.reason1": 0,
+        "kiso.q17.reason2": 1,
+        "kiso.q17.reason3": 2,
+        "kiso.q17.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "正しい記述"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

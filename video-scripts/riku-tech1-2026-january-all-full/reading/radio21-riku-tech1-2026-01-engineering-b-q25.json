@@ -90,7 +90,7 @@
     ]
   },
   "ask": {
-    "text": "電界と磁界の遮へいについて、項目ごとに答えを1つ選んでください。",
+    "text": "静電、磁気、高周波電磁遮へいの原理と材料の各空欄に入る語句を1つずつ選んでください。",
     "direction": "other",
     "selection": "all"
   },
@@ -231,7 +231,7 @@
       "id": "kogaku-b.q25.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "電界と磁界の遮へいについて、項目ごとに答えを1つ選んでください。",
+      "say": "静電、磁気、高周波電磁遮へいの原理と材料の各空欄に入る語句を1つずつ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,6 +310,17 @@
       "choice_label": "5"
     },
     {
+      "id": "kogaku-b.q25.other_candidates",
+      "role": "reason",
+      "source_ref": "choices[1], choices[2], choices[3], choices[9], choices[10]",
+      "say": "1番の「磁界」、2番の「透過率」、3番の「変位電流」と、9番の「フッ素樹脂」、10番の「大きく」は、どの空欄にも入りません。空欄ごとに、今確認した定義や条件に当てはまる語句を選びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "kogaku-b.q25.summary1",
       "role": "summary",
       "source_ref": "prompt",
@@ -328,11 +339,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q25.reason1",
-        "kogaku-b.q25.reason2",
-        "kogaku-b.q25.reason3",
-        "kogaku-b.q25.reason4",
-        "kogaku-b.q25.reason5"
+        "kogaku-b.q25.other_candidates"
       ]
     },
     {
@@ -342,11 +349,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q25.reason1",
-        "kogaku-b.q25.reason2",
-        "kogaku-b.q25.reason3",
-        "kogaku-b.q25.reason4",
-        "kogaku-b.q25.reason5"
+        "kogaku-b.q25.other_candidates"
       ]
     },
     {
@@ -356,11 +359,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q25.reason1",
-        "kogaku-b.q25.reason2",
-        "kogaku-b.q25.reason3",
-        "kogaku-b.q25.reason4",
-        "kogaku-b.q25.reason5"
+        "kogaku-b.q25.other_candidates"
       ]
     },
     {
@@ -420,11 +419,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q25.reason1",
-        "kogaku-b.q25.reason2",
-        "kogaku-b.q25.reason3",
-        "kogaku-b.q25.reason4",
-        "kogaku-b.q25.reason5"
+        "kogaku-b.q25.other_candidates"
       ]
     },
     {
@@ -434,11 +429,7 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-b.q25.reason1",
-        "kogaku-b.q25.reason2",
-        "kogaku-b.q25.reason3",
-        "kogaku-b.q25.reason4",
-        "kogaku-b.q25.reason5"
+        "kogaku-b.q25.other_candidates"
       ]
     }
   ],
@@ -470,8 +461,7 @@
           "アルミニウム"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     },
     {
       "after_segment": [
@@ -486,8 +476,7 @@
           "小さく"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
