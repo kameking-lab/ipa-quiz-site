@@ -33,7 +33,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "網掛けの欄に入る数値はどれか。",
+    "text": "エーが7、エー引くビーが2のとき、エーとビーの積に3を足した値を1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -143,7 +143,7 @@
       "id": "q1.c09",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "網掛けの欄に入る数値はどれか。",
+      "say": "エーが7、エー引くビーが2のとき、エーとビーの積に3を足した値を1つ選んでください。",
       "transform_codes": [
         "oral_reference",
         "oral_syntax",
@@ -182,7 +182,7 @@
       "id": "q1.c12",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "まず、答えが分かっている欄を使います。7引くビーは2です。この等式でビーを一つだけ残すと、ビーは5です。網掛けの式に値を入れます。7かける5足す3を計算すると、38になります。",
+      "say": "エーに7を入れると、7引くビーは2です。7から2を引くと、引かれた数のビーは5です。求める欄では、エーとビーを先にかけます。7かける5は35です。最後に3を足すと、38になります。",
       "transform_codes": [
         "number_unit",
         "formula",
@@ -194,7 +194,7 @@
       "id": "q1.c13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、38。計算した結果に対応する選択肢です。",
+      "say": "2番は38です。1番の37と、3番から5番の39、40、41は、どれも同じ理由で外れます。7と5をかけてから3を足すと、38になるからです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -207,7 +207,7 @@
       "id": "q1.c14",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "まず空欄のビーを決め、その値を網掛けの欄の式に入れます。",
+      "say": "空欄が2つあるときは、先に、分かっている数だけで一方を決められる式を探します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -262,8 +262,13 @@
   "symbols": [
     {
       "literal": "A",
-      "meaning": "アンペア",
-      "reading": "アンペア"
+      "meaning": "表の最初の数値欄",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "表の2番目の数値欄",
+      "reading": "ビー"
     }
   ],
   "visuals": [
