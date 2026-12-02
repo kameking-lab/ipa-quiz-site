@@ -3576,28 +3576,29 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:01:25+09:00",
+    "checked_at": "2026-12-02T16:15:44+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
     "checked_questions": 26,
     "changed_questions": 14,
     "held_questions": 0,
-    "mechanical_status": "PASS",
+    "mechanical_status": "PASS_WITH_EXISTING_WARNINGS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
       {
         "question_id": "fe-2026cbt-kamoku-a-q1",
         "status": "PASS",
-        "sha256": "d4068781f5b14ef1042ddc2f83eb6d87c34300b5809c739be0b91a9470edf62c",
+        "sha256": "cbe7bc52575a0b9c71e34f8a7c4f74a7a95fdb348613d16d73bb207bdc2ed3ae",
         "changes": [
           "ask"
         ]
@@ -3620,7 +3621,7 @@
       {
         "question_id": "fe-2026cbt-kamoku-a-q5",
         "status": "PASS",
-        "sha256": "2fca668233c1da7d9f802efdbf9880858c6fb12b9589e011f054183efe180b7e",
+        "sha256": "79d0a936bf913538cf901f698f891e0446260a01f916a7214cdd29a9fc5ad0e4",
         "changes": [
           "ask"
         ]
@@ -3628,7 +3629,7 @@
       {
         "question_id": "fe-2026cbt-kamoku-a-q6",
         "status": "PASS",
-        "sha256": "afee08fdb93d08588b81c18379c09c962bc8d44319edd8900ade61ad6d839297",
+        "sha256": "1bdde9bd0b6d8b42380a8ebb748c1847289e3a69f48220ee19d6e446f926cbf6",
         "changes": [
           "ask"
         ]
@@ -3636,7 +3637,7 @@
       {
         "question_id": "fe-2026cbt-kamoku-a-q7",
         "status": "PASS",
-        "sha256": "94754a83b3c5acbfc84580a1dc7d9b2fda37e1237e70f3524520f6fe380f1361",
+        "sha256": "03b23827a5d3c8bf5ae92d6626e22d883df6aa23ab56b70ed92fd5cc97294251",
         "changes": [
           "ask"
         ]
@@ -3644,7 +3645,7 @@
       {
         "question_id": "fe-2026cbt-kamoku-a-q8",
         "status": "PASS",
-        "sha256": "f4310896e95eaeb46df5b49bb5e4db2ce908a260eadfd0af7a6a92334b09b995",
+        "sha256": "e5a4f9a4ee6527654e95a53a5aa80845912b66bbed8c808597725c1b015e62c0",
         "changes": [
           "ask"
         ]
@@ -3672,7 +3673,7 @@
       {
         "question_id": "fe-2026cbt-kamoku-a-q13",
         "status": "PASS",
-        "sha256": "e8e4e01da9ec0118e691d30f82f54af2253bcd707113219c750ec56e4219f70c",
+        "sha256": "36d1064955136a1b1fbb0c5218cdd3ebce3eb370ed1012e252c6d71015e6d828",
         "changes": [
           "ask"
         ]
@@ -3680,17 +3681,20 @@
       {
         "question_id": "fe-2026cbt-kamoku-a-q14",
         "status": "PASS",
-        "sha256": "1bc890a744015674824123516902bbff7ca9964d87574d8beff3dac6ea9c92ae",
+        "sha256": "a3d13e118408cd80706c9045b96e2caf70e84985018cda1ddc92ccfa274d8712",
         "changes": [
           "ask"
         ]
       },
       {
         "question_id": "fe-2026cbt-kamoku-a-q15",
-        "status": "PASS",
-        "sha256": "3662a90d7ee881cd4df5dc10b978aff9441c126fc0adcf5f9898a77371930584",
+        "status": "WARN",
+        "sha256": "4aa35c791cbb9640ad78f997aad139cdcfb1a838670b76e437b71222c89598c0",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -3721,7 +3725,7 @@
       {
         "question_id": "fe-2026cbt-kamoku-b-q1",
         "status": "PASS",
-        "sha256": "b563e577560e70e681bc103c5d94cd11f429f4da15e9450ed2e00354bbfd2012",
+        "sha256": "c15d2510892953084892deef531c91413da5d71644ff8009a15b13c88f3f15b6",
         "changes": [
           "ask"
         ]
@@ -3729,7 +3733,7 @@
       {
         "question_id": "fe-2026cbt-kamoku-b-q2",
         "status": "PASS",
-        "sha256": "c8a9f1094d13ce986fb6691f25cc103b433305b8c8b9a95add7112015fa4f504",
+        "sha256": "591c540ecfbe8bce2e8ad788547b2017bffb5ff35c2d63b287caf15e2d36841b",
         "changes": [
           "ask"
         ]
@@ -3737,7 +3741,7 @@
       {
         "question_id": "fe-2026cbt-kamoku-b-q3",
         "status": "PASS",
-        "sha256": "e926418dadd9b58c05dbd68c65e9fde765e0a2ed9501b0cade9479d70d77af8d",
+        "sha256": "06318116962301aea9a5f5a2c4157e800f8b59639e5a70f5bc67656c62a1fc04",
         "changes": [
           "ask"
         ]
@@ -3745,7 +3749,7 @@
       {
         "question_id": "fe-2026cbt-kamoku-b-q4",
         "status": "PASS",
-        "sha256": "f9c50610dd025da48199dae1fa9960ce099d96dda62d9f359a697676ae111231",
+        "sha256": "bfa53a790a09fabe8e67751e5936b8dc271944b027a16b3b07cb88c848feef7f",
         "changes": [
           "ask"
         ]
@@ -3753,7 +3757,7 @@
       {
         "question_id": "fe-2026cbt-kamoku-b-q5",
         "status": "PASS",
-        "sha256": "10a63e0b77eacb5f30edd2754d48fef5a8e656933faf4c43b53e390e4287c133",
+        "sha256": "174e2501c33e9e45420677777488569dcfb8de52d50f0bb537463a732fd7213d",
         "changes": [
           "ask"
         ]
@@ -3761,11 +3765,15 @@
       {
         "question_id": "fe-2026cbt-kamoku-b-q6",
         "status": "PASS",
-        "sha256": "87732b15caf56b11d40b00aba62c8546ff2a3bba83e38e8777762e86361d3dd4",
+        "sha256": "59e369cd7758711e3d675bf7fcdf3e64f9218d1a95479be1169b2156cd4c70e3",
         "changes": [
           "ask"
         ]
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": false
+    }
   }
 }
