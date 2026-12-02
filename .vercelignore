@@ -21,10 +21,15 @@ scripts/*
 # Writes the verified question corpus before next build (package.json "questions:write").
 !scripts/build-question-corpus.ts
 !scripts/build-question-content-dates.ts
+!scripts/build-ipa-archive-index.ts
 !scripts/tsconfig.question-corpus.json
 
 # Internal docs (markdown; not imported by the app)
-docs/
+docs/*
+# build-ipa-archive-index.ts reads this list before next build.
+!docs/question-sources/
+docs/question-sources/*
+!docs/question-sources/ipa-archive-duplicates.json
 
 # Retained source images for unpublished k11 question data, never served.
 private-assets/
