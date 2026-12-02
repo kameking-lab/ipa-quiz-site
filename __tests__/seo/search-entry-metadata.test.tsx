@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { generateMetadata } from "@/app/[exam]/page";
+import ExamTopPage, { generateMetadata } from "@/app/[exam]/page";
+import { metadata as denken1 } from "@/app/denken1/page";
+import { metadata as denken2 } from "@/app/denken2/page";
+import { metadata as denken3 } from "@/app/denken3/page";
+import { metadata as ipa } from "@/app/ipa/page";
 import BlogArticlePage from "@/app/blog/[slug]/page";
 import { getAllBlogPosts } from "@/data/blog";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -15,11 +19,21 @@ import { questionSnippet, questionTitle } from "@/lib/seo/question-meta";
 const entries = ["kankoji2", "nw", "sa", "ap", "kikai-hozen", "kai-toku2", "tsushin2", "sc", "st"] as const;
 
 describe("search entry metadata", () => {
-  it("keeps every qualification title distinct, including both pneumatic assembly grades", () => {
-    const exams = getAvailableExams();
-    const metadata = exams.map(exam => examSearchMetadata(exam, getQuestionsByExamStrict(exam).length));
-    expect(new Set(metadata.map(entry => entry.title)).size).toBe(exams.length);
-    expect(exams.filter((_, i) => metadata[i].description.length < 80 || metadata[i].description.length > 110)).toEqual([]);
+  it("keeps the rendered titles and snippets distinct across all qualification entries", async () => {
+    const dedicated = new Map([["denken1", denken1], ["denken2", denken2], ["denken3", denken3]]);
+    const metadata = await Promise.all(getAvailableExams().map(exam =>
+      dedicated.get(exam) ?? generateMetadata({ params: Promise.resolve({ exam }) })));
+    metadata.push(ipa);
+    const titles = metadata.map(entry => {
+      const title = entry.title;
+      if (!title || typeof title !== "object" || !("absolute" in title)) throw new Error("Missing absolute entry title");
+      return title.absolute;
+    });
+    expect(new Set(titles).size).toBe(titles.length);
+    expect(titles.filter(title => title.length > 35)).toEqual([]);
+    expect(new Set(metadata.map(entry => entry.description)).size).toBe(metadata.length);
+    expect(metadata.filter(entry => !entry.description || entry.description.length < 80 || entry.description.length > 110)
+      .map(entry => entry.alternates?.canonical)).toEqual([]);
     for (const [exam, grade] of [["kuukiatsu-kumitate1", "1級"], ["kuukiatsu-kumitate2", "2級"]] as const) {
       const title = examSearchMetadata(exam, getQuestionsByExamStrict(exam).length).title;
       expect(title).toContain(`空気圧装置組立て技能士 ${grade}`);
@@ -31,15 +45,13 @@ describe("search entry metadata", () => {
     const count = getQuestionsByExamStrict(exam).length;
     const metadata = await generateMetadata({ params: Promise.resolve({ exam }) });
     expect(metadata.openGraph?.title).toContain(`${count.toLocaleString("ja-JP")}問`);
-    expect(metadata.openGraph?.title).toContain("解説つき・無料");
-    const years = new Set(getQuestionsByExamStrict(exam).map(q => q.year)).size;
-    expect(metadata.openGraph?.title).toContain(years + "年分");
-    expect(String(metadata.openGraph?.title).length).toBeLessThanOrEqual(43);
+    expect(metadata.openGraph?.title).toContain("解説");
+    expect(String(metadata.openGraph?.title).length).toBeLessThanOrEqual(35);
     expect(metadata.description).toContain("年度別・分野別");
     expect(metadata.description).toContain("無料");
     expect(metadata.description?.length).toBeGreaterThanOrEqual(80);
     expect(metadata.description?.length).toBeLessThanOrEqual(110);
-    expect(metadata.title).toEqual({ absolute: metadata.openGraph?.title + "｜過去問AI" });
+    expect(metadata.title).toEqual({ absolute: metadata.openGraph?.title });
     expect(metadata.openGraph?.description).toBe(metadata.description);
     expect(metadata.twitter?.description).toBe(metadata.description);
     expect(metadata.alternates?.canonical).toBe(`/${exam}`);
@@ -62,6 +74,23 @@ describe("search entry metadata", () => {
     expect(metadata.title).toContain(`${count.toLocaleString("ja-JP")}問`);
     expect(metadata.description).toContain(yearCount + "年分");
     expect(metadata.description).toContain("無料");
+  });
+
+  it.each([
+    ["ap", "応用情報技術者（AP）", "2025-autumn", "令和7年度 秋期"],
+    ["kankoji2", "2級管工事施工管理技士", "2026-late", "令和8年度 後期"],
+    ["eiken1", "英検1級", "2026-round2", "2026年度 第2回"],
+  ] as const)("shows the latest playable edition and question count on /%s", async (exam, name, key, edition) => {
+    const html = renderToStaticMarkup(await ExamTopPage({ params: Promise.resolve({ exam }) }));
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    expect(doc.querySelector("h1")?.textContent).toContain(name);
+    expect(doc.querySelector('[aria-current="page"]')?.textContent).toContain(name);
+    const hero = doc.querySelector('[data-auto-ad-keep-clear="exam-hero"]')?.textContent;
+    expect(hero).toContain(edition);
+    expect(hero).toContain(getQuestionsByExamStrict(exam).length.toLocaleString("ja-JP") + "問");
+    expect(hero).toContain("解説");
+    expect(doc.querySelector('header a[href^="/quiz?"]')).not.toBeNull();
+    expect(doc.querySelector("#years a")?.getAttribute("href")).toBe(`/${exam}/${key}`);
   });
 
   it.each([

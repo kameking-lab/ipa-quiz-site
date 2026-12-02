@@ -231,6 +231,10 @@ export function configuredPracticeSessionLabel(session: Session, exam?: ExamCode
 }
 
 export function practiceSessionLabel(session: Session, exam?: ExamCode): string {
+  if (exam?.startsWith("zensho-")) {
+    const label = configuredPracticeSessionLabel(session, exam);
+    if (label) return label;
+  }
   if (exam === "toukei1" && session === "gakka") return "統計数理（記述式）";
   if (exam === "literas" && session === "gakka") return "社会理解力の公式例題";
   if (exam === "cfp" && session === "gakka") return "金融資産運用設計";
