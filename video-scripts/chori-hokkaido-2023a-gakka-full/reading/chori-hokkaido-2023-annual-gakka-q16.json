@@ -1,0 +1,274 @@
+{
+  "question_id": "chori-hokkaido-2023-annual-gakka-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/7/_/R5%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/6/_/R5%20%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2023-08-29"
+  },
+  "original": {
+    "prompt": "次の栄養素の欠乏と疾病リスクの組み合わせのうち、正しいものを1つ選びなさい。（栄養素の欠乏） （疾病リスク）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ビタミンB₁の欠乏 ― 味覚障害"
+      },
+      {
+        "label_official": "2",
+        "text": "亜鉛の欠乏 ― カシオコア（クワシオルコル）"
+      },
+      {
+        "label_official": "3",
+        "text": "たんぱく質の欠乏 ― 脚気"
+      },
+      {
+        "label_official": "4",
+        "text": "ビタミンCの欠乏 ― 壊血病"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "栄養素の欠乏と疾病リスクの組み合わせについて、正しい組み合わせを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。栄養素の欠乏と疾病リスクの組み合わせ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の栄養素の欠乏と疾病リスクの組み合わせのうち、正しいものを1つ選びなさい。栄養素の欠乏、疾病リスク。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビタミンビーの下付き1の欠乏、組み合わせは、味覚障害。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。亜鉛の欠乏、組み合わせは、カシオコア、クワシオルコル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。たんぱく質の欠乏、組み合わせは、脚気。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビタミンシーの欠乏、組み合わせは、壊血病。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "栄養素の欠乏と疾病リスクの組み合わせについて、正しい組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ビタミンシーの欠乏、組み合わせは、壊血病。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ビタミンシーの欠乏、組み合わせは、壊血病、という内容でした。ビタミンシーが不足するとコラーゲンの合成が障害され、壊血病を起こすことがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ビタミンビーの下付き1の欠乏、組み合わせは、味覚障害、という内容でした。ビタミンビーの下付き1の不足は脚気などの原因になります。味覚障害は亜鉛欠乏で起こり得る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、亜鉛の欠乏、組み合わせは、カシオコア、クワシオルコル、という内容でした。亜鉛の不足は味覚障害などを起こし、クワシオルコルは重度栄養不良の一種です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、たんぱく質の欠乏、組み合わせは、脚気、という内容でした。たんぱく質不足は成長や組織の維持に影響します。脚気はビタミンビーの下付き1不足が原因です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビタミンシーが不足するとコラーゲンの合成が障害され、壊血病を起こすことがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンB₁の欠乏 ― 味覚障害",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "亜鉛の欠乏 ― カシオコア（クワシオルコル）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "たんぱく質の欠乏 ― 脚気",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ビタミンCの欠乏 ― 壊血病",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問16。栄養素の欠乏と疾病リスクの組み合わせ。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "栄養素の欠乏と疾病リスクの組み合わせ",
+      "rows": [
+        [
+          "4番",
+          "ビタミンCが不足するとコラーゲンの合成が障害され、壊血病を起こすことがある"
+        ],
+        [
+          "1番",
+          "ビタミンB₁の不足は脚気などの原因になる"
+        ],
+        [
+          "2番",
+          "亜鉛の不足は味覚障害などを起こし、クワシオルコルは重度栄養不良の一種である"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "栄養素の欠乏と疾病リスクの組み合わせ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "シー"
+    }
+  ]
+}

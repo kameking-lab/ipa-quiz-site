@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-hokkaido-2025-annual-gakka-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/4/1/_/%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%20%E5%8C%97%E6%B5%B7%E9%81%93%E8%AA%BF%E7%90%86%E5%B8%AB%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/4/2/_/%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%20%E5%8C%97%E6%B5%B7%E9%81%93%E8%AA%BF%E7%90%86%E5%B8%AB%E8%A9%A6%E9%A8%93%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2025-08-28"
+  },
+  "original": {
+    "prompt": "体内のホルモンとその主な作用に関する語句の組合せのうち、正しいものを1つ選びなさい。（ホルモン） （作用）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アドレナリン ― 胃酸分泌"
+      },
+      {
+        "label_official": "2",
+        "text": "インスリン ― 血糖値低下"
+      },
+      {
+        "label_official": "3",
+        "text": "グルカゴン ― 血圧低下"
+      },
+      {
+        "label_official": "4",
+        "text": "ガストリン ― 血糖値上昇"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "体内のホルモンとその主な作用について、正しい組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。体内のホルモンとその主な作用。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "体内のホルモンとその主な作用に関する語句の組合せのうち、正しいものを1つ選びなさい。ホルモン、作用。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アドレナリン、組み合わせは、胃酸分泌。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。インスリン、組み合わせは、血糖値低下。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。グルカゴン、組み合わせは、血圧低下。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ガストリン、組み合わせは、血糖値上昇。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "体内のホルモンとその主な作用について、正しい組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。インスリン、組み合わせは、血糖値低下。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、インスリン、組み合わせは、血糖値低下、という内容でした。インスリンとは、血液中の糖を細胞に取り込ませて血糖を下げるホルモンです。インスリンは細胞への糖の取り込みなどを促進し、血糖値を下げる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アドレナリン、組み合わせは、胃酸分泌、という内容でした。アドレナリンは心拍や糖代謝などに作用します。胃酸分泌を促すのはガストリンです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、グルカゴン、組み合わせは、血圧低下、という内容でした。グルカゴンの代表的な作用は血糖値の上昇です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ガストリン、組み合わせは、血糖値上昇、という内容でした。ガストリンの主な作用は胃酸の分泌促進です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "インスリンは細胞への糖の取り込みなどを促進し、血糖値を下げる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アドレナリン ― 胃酸分泌",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "インスリン ― 血糖値低下",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "グルカゴン ― 血圧低下",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ガストリン ― 血糖値上昇",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問23。体内のホルモンとその主な作用。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "体内のホルモンとその主な作用",
+      "rows": [
+        [
+          "2番",
+          "インスリンは細胞への糖の取り込みなどを促進し、血糖値を下げる"
+        ],
+        [
+          "1番",
+          "アドレナリンは心拍や糖代謝などに作用する"
+        ],
+        [
+          "3番",
+          "グルカゴンの代表的な作用は血糖値の上昇である"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "体内のホルモンとその主な作用"
+    }
+  ]
+}

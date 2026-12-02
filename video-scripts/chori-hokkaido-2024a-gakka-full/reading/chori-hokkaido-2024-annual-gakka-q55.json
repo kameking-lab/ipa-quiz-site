@@ -1,0 +1,279 @@
+{
+  "question_id": "chori-hokkaido-2024-annual-gakka-q55",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/8/_/R6%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=13",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/3/_/03%20R6%20%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2024-08-22"
+  },
+  "original": {
+    "prompt": "給食と新調理システムに関する記述のうち、正しいものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "クックフリーズシステムは、食材を加熱調理後、冷水または冷風による急速冷却（90分間以内に中心温度3℃以下まで冷却）を行い、冷蔵（3℃以下）により運搬・保管する。"
+      },
+      {
+        "label_official": "2",
+        "text": "クックサーブは、クックチルシステムの急速冷却の工程から、さらに冷却を続け、最終的な品温を－18℃以下としたものである。"
+      },
+      {
+        "label_official": "3",
+        "text": "クックチルシステムは、従来の調理方式（当日調理、当日喫食）である。"
+      },
+      {
+        "label_official": "4",
+        "text": "真空調理法は、食材を生、あるいは表面に軽く焦げ色をつけるなどの処理をした後に、調味液と一緒に専用の袋に詰めて真空包装し、低温（58～95℃）で一定時間加熱する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "給食と新調理システムについて、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。給食と新調理システム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給食と新調理システムに関する記述のうち、正しいものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。クックフリーズシステムは、食材を加熱調理後、冷水または冷風による急速冷却、90分間以内に中心温度3度以下まで冷却、を行い、冷蔵、3度以下、により運搬、保管する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。クックサーブは、クックチルシステムの急速冷却の工程から、さらに冷却を続け、最終的な品温をマイナス18度以下としたものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。クックチルシステムは、従来の調理方式、当日調理、当日喫食、である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。真空調理法は、食材を生、あるいは表面に軽く焦げ色をつけるなどの処理をした後に、調味液と一緒に専用の袋に詰めて真空包装し、低温、58から95度、で一定時間加熱する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給食と新調理システムについて、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。調味液と一緒に専用の袋に詰めて真空包装し、低温、58から95度、で一定時間加熱する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、調味液と一緒に専用の袋に詰めて真空包装し、低温、58から95度、で一定時間加熱する、という内容でした。真空調理では専用袋に食材などを入れて真空包装し、管理した温度と時間で加熱します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、冷水または冷風による急速冷却、90分間以内に中心温度3度以下まで冷却、を行い、冷蔵、3度以下、により運搬、保管する、という内容でした。加熱後に3度以下まで急速に冷却して冷蔵するのはクックチル方式です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、クックサーブは、クックチルシステムの急速冷却の工程から、さらに冷却を続け、最終的な品温をマイナス18度以下としたものである、という内容でした。マイナス18度以下に下げて保管するのはクックフリーズ方式です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、クックチルシステムは、従来の調理方式、当日調理、当日喫食、である、という内容でした。当日調理した食事をそのまま提供する方式はクックサーブと呼ばれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "真空調理では専用袋に食材などを入れて真空包装し、管理した温度と時間で加熱します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "クックフリーズシステムは、食材を加熱調理後、冷水または冷風による急速冷却（90分間以内に中心温度3℃以下まで冷却）を行い、冷蔵（3℃以下）により運搬・保管する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "クックサーブは、クックチルシステムの急速冷却の工程から、さらに冷却を続け、最終的な品温を－18℃以下としたものである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "クックチルシステムは、従来の調理方式（当日調理、当日喫食）である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "真空調理法は、食材を生、あるいは表面に軽く焦げ色をつけるなどの処理をした後に、調味液と一緒に専用の袋に詰めて真空包装し、低温（58～95℃）で一定時間加熱する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問55。給食と新調理システム。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "給食と新調理システム",
+      "rows": [
+        [
+          "4番",
+          "真空調理では専用袋に食材などを入れて真空包装し、管理した温度と時間で加熱する"
+        ],
+        [
+          "1番",
+          "加熱後に3℃以下まで急速に冷却して冷蔵するのはクックチル方式である"
+        ],
+        [
+          "2番",
+          "−18℃以下に下げて保管するのはクックフリーズ方式である"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "給食と新調理システム"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "－",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "℃",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "度"
+    },
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    }
+  ]
+}

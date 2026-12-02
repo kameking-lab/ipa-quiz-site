@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-ehime-2023-annual-gakka-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/104177.pdf#page=7",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/104182.pdf#page=1",
+    "law_reference_date": "2023-08-30"
+  },
+  "original": {
+    "prompt": "妊娠期の健康に関する記述のうち、最も適切なものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "妊娠時に必要な栄養素摂取量は、非妊娠時と変わらない。"
+      },
+      {
+        "label_official": "2",
+        "text": "日本人の食事摂取基準（2020 年版）では、妊娠時はカルシウムの必要量が増加するため、非妊娠時の3倍の量を摂取しなければならないとしている。"
+      },
+      {
+        "label_official": "3",
+        "text": "妊娠時には、肥満や糖尿病になりにくい。"
+      },
+      {
+        "label_official": "4",
+        "text": "妊娠時には、貧血になりやすいため、良質なたんぱく質、鉄、ビタミンを十分に摂取し、栄養バランスに留意する必要がある。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "妊娠期の健康について、最も適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。妊娠期の健康。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "妊娠期の健康に関する記述のうち、最も適切なものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。妊娠時に必要な栄養素摂取量は、非妊娠時と変わらない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。日本人の食事摂取基準、2020年版、では、妊娠時はカルシウムの必要量が増加するため、非妊娠時の3倍の量を摂取しなければならないとしている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。妊娠時には、肥満や糖尿病になりにくい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。妊娠時には、貧血になりやすいため、良質なたんぱく質、鉄、ビタミンを十分に摂取し、栄養バランスに留意する必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "妊娠期の健康について、最も適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。妊娠時には、貧血になりやすいため、良質なたんぱく質、鉄、ビタミンを十分に摂取し、栄養バランスに留意する必要がある。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、妊娠時には、貧血になりやすいため、良質なたんぱく質、鉄、ビタミンを十分に摂取し、栄養バランスに留意する必要がある、という内容でした。妊娠中は鉄の必要量が増すため、貧血を防ぐにはたんぱく質や鉄などをバランスよく摂取します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、妊娠時に必要な栄養素摂取量は、非妊娠時と変わらない、という内容でした。妊娠時は胎児の発育や母体の変化に伴い、一部の栄養素の必要量が増えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、妊娠時はカルシウムの必要量が増加するため、非妊娠時の3倍の量を摂取しなければならないとしている、という内容でした。2020年版では妊婦のカルシウムの付加量は設定されておらず、非妊娠時の3倍という規定もない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、妊娠時には、肥満や糖尿病になりにくい、という内容でした。妊娠中に妊娠糖尿病などが起こることがあるため、適正な体重管理と食事が大切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "妊娠中は鉄の必要量が増すため、貧血を防ぐにはたんぱく質や鉄などをバランスよく摂取します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "妊娠時に必要な栄養素摂取量は、非妊娠時と変わらない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "日本人の食事摂取基準（2020 年版）では、妊娠時はカルシウムの必要量が増加するため、非妊娠時の3倍の量を摂取しなければならないとしている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "妊娠時には、肥満や糖尿病になりにくい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "妊娠時には、貧血になりやすいため、良質なたんぱく質、鉄、ビタミンを十分に摂取し、栄養バランスに留意する必要がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問23。妊娠期の健康。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "妊娠期の健康",
+      "rows": [
+        [
+          "4番",
+          "貧血を防ぐにはたんぱく質や鉄などをバランスよく摂取する"
+        ],
+        [
+          "1番",
+          "妊娠時は胎児の発育や母体の変化に伴い、一部の栄養素の必要量が増える"
+        ],
+        [
+          "2番",
+          "非妊娠時の3倍という規定もない"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "妊娠期の健康"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-hokkaido-2025-annual-gakka-q45",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/4/1/_/%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%20%E5%8C%97%E6%B5%B7%E9%81%93%E8%AA%BF%E7%90%86%E5%B8%AB%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=12",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/4/2/_/%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%20%E5%8C%97%E6%B5%B7%E9%81%93%E8%AA%BF%E7%90%86%E5%B8%AB%E8%A9%A6%E9%A8%93%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2025-08-28"
+  },
+  "original": {
+    "prompt": "調味料と主要呈味物質（または原料）に関する語句の組み合わせのうち、誤っているものを1つ選びなさい。（調味料） （主要呈味物質（または原料））",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "砂糖 ― ブドウ糖"
+      },
+      {
+        "label_official": "2",
+        "text": "食酢 ― 酢酸"
+      },
+      {
+        "label_official": "3",
+        "text": "かんきつ搾汁 ― クエン酸"
+      },
+      {
+        "label_official": "4",
+        "text": "みりん ― 麦芽糖"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "調味料と主要呈味物質（または原料）について、誤っている組み合わせを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。調味料と主要呈味物質、または原料。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "調味料と主要呈味物質、または原料、に関する語句の組み合わせのうち、誤っているものを1つ選びなさい。調味料、主要呈味物質、または原料。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。砂糖、組み合わせは、ブドウ糖。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。食酢、組み合わせは、酢酸。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。かんきつ搾汁、組み合わせは、クエン酸。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。みりん、組み合わせは、麦芽糖。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調味料と主要呈味物質、または原料、について、誤っている組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。砂糖、組み合わせは、ブドウ糖。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、砂糖、組み合わせは、ブドウ糖、という内容でした。通常の砂糖の主成分はショ糖であり、ブドウ糖そのものではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、食酢、組み合わせは、酢酸、という内容でした。食酢の主な酸味成分は酢酸です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、かんきつ搾汁、組み合わせは、クエン酸、という内容でした。かんきつ類の果汁の酸味にはクエン酸が関わります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、みりん、組み合わせは、麦芽糖、という内容でした。みりんには原料の米のでん粉が糖化して生じる糖類が含まれ、麦芽糖もその一つです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "通常の砂糖の主成分はショ糖であり、ブドウ糖そのものではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "砂糖 ― ブドウ糖",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "食酢 ― 酢酸",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "かんきつ搾汁 ― クエン酸",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "みりん ― 麦芽糖",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問45。調味料と主要呈味物質（または原料）。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "調味料と主要呈味物質（または原料）",
+      "rows": [
+        [
+          "1番",
+          "通常の砂糖の主成分はショ糖であり、ブドウ糖そのものではない"
+        ],
+        [
+          "2番",
+          "食酢の主な酸味成分は酢酸である"
+        ],
+        [
+          "3番",
+          "かんきつ類の果汁の酸味にはクエン酸が関わる"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "調味料と主要呈味物質（または原料）"
+    }
+  ]
+}

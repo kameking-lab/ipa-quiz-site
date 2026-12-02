@@ -1,0 +1,194 @@
+{
+  "question_id": "chizai3-2026-march-practical-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei-info-ip-edu.org/library/pdf/260308_3Q_j.pdf#page=12",
+    "answer_url": "https://www.kentei-info-ip-edu.org/library/pdf/260308_3Q_j.pdf#page=14",
+    "law_reference_date": "2025-09-01"
+  },
+  "original": {
+    "prompt": "日本を代表する大手自動車メーカーＸ社は，自動運転装置に関する発明について，請求項の数を８とする特許出願Ｐについて，２０２６年１月２０日に出願し，その後，出願審査請求することについて検討している。この場合，出願審査請求のためにＸ社が必要な費用は何円か，記入例に従って算用数字で記入しなさい。記入例 ５００００円の場合は，左詰めで「５００００」と記入",
+    "conditions": [
+      "特許法第１９５条関係別表及び特許法等関係手数料令より抜粋",
+      "| 納付しなければならない者 | 金額 |\n| --- | --- |\n| 特許出願をする者 | １件につき１４０００円 |\n| 出願審査の請求をする者 | １件につき１３８０００円に１請求項につき４０００円を加えた額 |"
+    ],
+    "choices": [],
+    "answer_official_label": "170000",
+    "question_label_official": "第53回 実技 問27",
+    "numeric_answer_format": {
+      "format": "integer",
+      "unit": "円"
+    }
+  },
+  "ask": {
+    "text": "出願審査請求に必要な費用は、何円ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。出願審査請求の費用。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本を代表する大手自動車メーカーエックス社は、自動運転装置に関する発明について、請求項の数を8とする特許出願ピーについて、2026年1月20日に出願し、その後、出願審査請求することについて検討している。この場合、出願審査請求のためにエックス社が必要な費用は何円か、記入例に従って算用数字で記入しなさい。記入例50000円の場合は、左詰めで、50000、と記入。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "特許法第195条関係別表及び特許法等関係手数料令より抜粋。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "表の見出しは、納付しなければならない者と金額です。特許出願をする者。1件につき14000円。出願審査の請求をする者。1件につき138000円に1請求項につき4000円を加えた額。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "出願審査請求に必要な費用は、何円ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解は170000円です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "170000"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、請求項が8個、審査請求料の基本額が13万8000円です。請求項1個につき4000円を足します。請求項とは、特許で守りたい発明の範囲を示す項目です。4000円に8を掛けると、加算額は3万2000円です。基本額を足すと17万円になります。ここで問われているのは審査請求料なので、出願料1万4000円は合計に入れません。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "170000"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "審査請求料は基本額と請求項ごとの加算を足し、問われる手続きの分だけ計算します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "170000",
+      "verdict": "correct",
+      "judgement_span": "日本を代表する大手自動車メーカーＸ社は，自動運転装置に関する発明について，請求項の数を８とする特許出願Ｐについて，２０２６年１月２０日に出願し，その後，出願審査請求することについて検討している。この場合，出願審査請求のためにＸ社が必要な費用は何円か，記入例に従って算用数字で記入しなさい。記入例 ５００００円の場合は，左詰めで「５００００」と記入",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    }
+  ],
+  "title": "問27。出願審査請求の費用。",
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "calc",
+      "title": "出願審査請求の費用",
+      "rows": [
+        [
+          "加算額",
+          "4,000円 × 8 ＝ 32,000円"
+        ],
+        [
+          "審査請求料",
+          "138,000円 ＋ 32,000円 ＝ 170,000円"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "請求項",
+          "8個"
+        ],
+        [
+          "審査請求の基本額",
+          "138,000円"
+        ],
+        [
+          "請求項1個につき",
+          "4,000円"
+        ],
+        [
+          "別手続の出願料",
+          "14,000円"
+        ]
+      ],
+      "progressive": true,
+      "caption": "審査請求料は基本額と請求項ごとの加算を足し、問われる手続きの分だけ計算します"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "エックス"
+    },
+    {
+      "literal": "P",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ピー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "条件は、請求項が8個、審査請求料の基本額が13万8000円です",
+      "source": "https://laws.e-gov.go.jp/law/334AC0000000121"
+    }
+  ]
+}

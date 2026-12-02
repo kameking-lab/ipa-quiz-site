@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-kansai-2025-annual-gakka-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/chorishikenmondai7.pdf#page=3",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/chorishikenmondai7.pdf#page=28",
+    "law_reference_date": "2025-07-13"
+  },
+  "original": {
+    "prompt": "衛生統計に関する記述について、正しいものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "生後 8 週未満の死亡を、乳児死亡という。"
+      },
+      {
+        "label_official": "2",
+        "text": "合計特殊出生率とは、15 歳から 49 歳までの女性の年齢別出生率を合計したものである。"
+      },
+      {
+        "label_official": "3",
+        "text": "令和 4 年の日本の全人口に対する 65 歳以上の高齢者人口の割合(高齢化率)は 40％を超えている。"
+      },
+      {
+        "label_official": "4",
+        "text": "令和 4 年の日本の平均寿命は男性、女性ともに 85 歳を超えている。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "衛生統計について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。衛生統計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "衛生統計に関する記述について、正しいものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。生後8週未満の死亡を、乳児死亡という。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。合計特殊出生率とは、15歳から49歳までの女性の年齢別出生率を合計したものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。令和4年の日本の全人口に対する65歳以上の高齢者人口の割合、高齢化率、は40パーセントを超えている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。令和4年の日本の平均寿命は男性、女性ともに85歳を超えている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "衛生統計について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。合計特殊出生率とは、15歳から49歳までの女性の年齢別出生率を合計したものである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、合計特殊出生率とは、15歳から49歳までの女性の年齢別出生率を合計したものである、という内容でした。15から49歳の女性の年齢別出生率を足し合わせた指標です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、生後8週未満の死亡を、乳児死亡という、という内容でした。乳児死亡は生後1年未満の死亡を指します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、令和4年の日本の全人口に対する65歳以上の高齢者人口の割合、高齢化率、は40パーセントを超えている、という内容でした。令和4年の高齢化率は約29パーセントだった。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、令和4年の日本の平均寿命は男性、女性ともに85歳を超えている、という内容でした。令和4年の平均寿命は女性が約88歳、男性が約81歳だった。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "15から49歳の女性の年齢別出生率を足し合わせた指標です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "生後 8 週未満の死亡を、乳児死亡という。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "合計特殊出生率とは、15 歳から 49 歳までの女性の年齢別出生率を合計したものである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "令和 4 年の日本の全人口に対する 65 歳以上の高齢者人口の割合(高齢化率)は 40％を超えている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "令和 4 年の日本の平均寿命は男性、女性ともに 85 歳を超えている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問2。衛生統計。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "衛生統計",
+      "rows": [
+        [
+          "2番",
+          "15～49歳の女性の年齢別出生率を足し合わせた指標である"
+        ],
+        [
+          "1番",
+          "乳児死亡は生後1年未満の死亡を指す"
+        ],
+        [
+          "3番",
+          "令和4年の高齢化率は約29％だった"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "衛生統計"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "パーセント"
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-kanagawa-2025-annual-gakka-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.kanagawa.jp/documents/5214/r7mondai.pdf#page=5",
+    "answer_url": "https://www.pref.kanagawa.jp/documents/5214/r7kaitou.pdf#page=1",
+    "law_reference_date": "2025-07-13"
+  },
+  "original": {
+    "prompt": "次のうち、「日本食品標準成分表 2020 年版(八訂)」に記載されている食品のうち、廃棄率 55%であるものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "<いも類>じゃがいも 塊茎 皮つき 生"
+      },
+      {
+        "label_official": "2",
+        "text": "<魚類>(あじ類)まあじ 皮つき 生"
+      },
+      {
+        "label_official": "3",
+        "text": "りんご 皮なし 生"
+      },
+      {
+        "label_official": "4",
+        "text": "鶏卵 全卵 ゆで"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "食品成分表の廃棄率について、当てはまるものはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。食品成分表の廃棄率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、日本食品標準成分表2020年版、八訂、に記載されている食品のうち、廃棄率55パーセントであるものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。より小さいいも類より大きいじゃがいも、塊茎皮つき、生。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。より小さい魚類より大きい、あじ類、まあじ、皮つき、生。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。りんご、皮なし、生。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。鶏卵全卵ゆで。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品成分表の廃棄率について、当てはまるものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。より小さい魚類より大きい、あじ類、まあじ、皮つき、生。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、より小さい魚類より大きい、あじ類、まあじ、皮つき、生、という内容でした。皮つきの生のまあじの廃棄率は55パーセントで、頭、内臓、骨などが廃棄部に当たります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、より小さいいも類より大きいじゃがいも、塊茎皮つき、生、という内容でした。皮つきのじゃがいもの廃棄部には芽などがあるが、成分表の廃棄率は55パーセントではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、りんご、皮なし、生、という内容でした。皮なしのりんごでは、しんなどを除く割合は55パーセントより低い。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、鶏卵全卵ゆで、という内容でした。ゆでた鶏卵の廃棄部は主に殻であり、廃棄率は55パーセントより低い。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "皮つきの生のまあじの廃棄率は55パーセントで、頭、内臓、骨などが廃棄部に当たります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "<いも類>じゃがいも 塊茎 皮つき 生",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "<魚類>(あじ類)まあじ 皮つき 生",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "りんご 皮なし 生",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "鶏卵 全卵 ゆで",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問10。食品成分表の廃棄率。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "食品成分表の廃棄率",
+      "rows": [
+        [
+          "2番",
+          "皮つきの生のまあじの廃棄率は55％で、頭、内臓、骨などが廃棄部に当たる"
+        ],
+        [
+          "1番",
+          "皮つきのじゃがいもの廃棄部には芽などがあるが、成分表の廃棄率は55％ではない"
+        ],
+        [
+          "3番",
+          "皮なしのりんごでは、しんなどを除く割合は55％より低い"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "食品成分表の廃棄率"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "パーセント"
+    }
+  ]
+}

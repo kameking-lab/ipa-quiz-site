@@ -1,0 +1,267 @@
+{
+  "question_id": "chori-hokkaido-2024-annual-gakka-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/8/_/R6%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/3/_/03%20R6%20%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2024-08-22"
+  },
+  "original": {
+    "prompt": "BMI（体格指数）に関する記述の（ ）に入る語句の組み合わせのうち、正しいものを1つ選びなさい。\n「体重77kg、身長160㎝（1.6ｍ）の成人のBMIは（ ア ）kg/㎡であり、（ イ ）と判断される。」（ ア ） （ イ ）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "30 － 低体重（やせ）"
+      },
+      {
+        "label_official": "2",
+        "text": "30 － 肥満"
+      },
+      {
+        "label_official": "3",
+        "text": "40 － 低体重（やせ）"
+      },
+      {
+        "label_official": "4",
+        "text": "40 － 肥満"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "体格指数と体格の区分の空欄に入る正しい組み合わせを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。体格指数と体格の区分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビーエムアイ、体格指数、に関する記述の空欄に入る語句の組み合わせのうち、正しいものを1つ選びなさい。体重77キログラム、身長160センチメートル、1.6メートル、の成人のビーエムアイは空欄アキログラム毎平方メートルであり、空欄イと判断される。空欄ア、空欄イ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。30、組み合わせは、低体重、やせ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。30、組み合わせは、肥満。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。40、組み合わせは、低体重、やせ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。40、組み合わせは、肥満。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "体格指数と体格の区分の空欄に入る正しい組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。30、組み合わせは、肥満。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、30、組み合わせは、肥満、という内容でした。条件は、体重77キログラム、身長160センチメートルです。身長は1.6メートルです。体格指数は、体重をメートルで表した身長の2乗で割ります。1.6を2回掛けると2.56です。77を2.56で割ると約30です。日本の成人の区分では25以上が肥満に当たります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "体格指数を求めるときは、身長をメートルに直してから2乗します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "30 － 低体重（やせ）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "30 － 肥満",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "40 － 低体重（やせ）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "40 － 肥満",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問25。体格指数と体格の区分。",
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "体格指数と体格の区分",
+      "rows": [
+        [
+          "身長の2乗",
+          "1.6 × 1.6 ＝ 2.56 m²"
+        ],
+        [
+          "BMIを計算",
+          "77 ÷ 2.56 ≒ 30 kg/m²"
+        ],
+        [
+          "区分",
+          "肥満"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "体重",
+          "77 kg"
+        ],
+        [
+          "身長",
+          "160 cm ＝ 1.6 m"
+        ],
+        [
+          "成人の肥満の目安",
+          "BMI 25以上"
+        ]
+      ],
+      "progressive": true,
+      "caption": "体格指数を求めるときは、身長をメートルに直してから2乗します"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "－",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "㎡",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "㎝",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "BMI",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ビーエムアイ"
+    },
+    {
+      "literal": "kg",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "m",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "メートル"
+    }
+  ]
+}

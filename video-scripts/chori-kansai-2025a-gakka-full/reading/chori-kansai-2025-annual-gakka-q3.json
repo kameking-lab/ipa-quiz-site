@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-kansai-2025-annual-gakka-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/chorishikenmondai7.pdf#page=4",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/chorishikenmondai7.pdf#page=28",
+    "law_reference_date": "2025-07-13"
+  },
+  "original": {
+    "prompt": "環境衛生に関する記述について、誤っているものの組合せを一つ選べ。\nア） 令和 2 年度から 4 年度までの 3 年間において、一般廃棄物(ごみ)の総排出量は増加傾向にある。\nイ） 空気は、酸素が約 78％、窒素が約 21％、その他少量の気体で構成されている。\nウ） 水道法で水道は「水を人の飲用に適する水として供給する施設の総体」と定義されている。\nエ） 一般廃棄物は、市町村の責任で処理しなければならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア、イ"
+      },
+      {
+        "label_official": "2",
+        "text": "ア、ウ"
+      },
+      {
+        "label_official": "3",
+        "text": "イ、エ"
+      },
+      {
+        "label_official": "4",
+        "text": "ウ、エ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "環境衛生について、誤っている組合せを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。環境衛生。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "環境衛生に関する記述について、誤っているものの組合せを一つ選べ。記述ア。令和2年度から4年度までの3年間において、一般廃棄物、ごみ、の総排出量は増加傾向にある。記述イ。空気は、酸素が約78パーセント、窒素が約21パーセント、その他少量の気体で構成されている。記述ウ。水道法で水道は、水を人の飲用に適する水として供給する施設の総体、と定義されている。記述エ。一般廃棄物は、市町村の責任で処理しなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア、イ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、ウ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イ、エ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ウ、エ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "環境衛生について、誤っている組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。ア、イ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ア、イ、という内容でした。当該期間のごみ総排出量は減少し、空気の組成は窒素約78パーセント、酸素約21パーセントです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ア、ウ、という内容でした。アは誤りだが、ウは水道法第3条の定義の要点に沿う。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、イ、エ、という内容でした。イは窒素と酸素の割合が逆だが、エの市町村による処理は正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ウ、エ、という内容でした。ウの水道の定義とエの市町村の処理責任はともに正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "当該期間のごみ総排出量は減少し、空気の組成は窒素約78パーセント、酸素約21パーセントです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ア、イ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア、ウ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "イ、エ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ウ、エ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問3。環境衛生。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "環境衛生",
+      "rows": [
+        [
+          "1番",
+          "当該期間のごみ総排出量は減少し、空気の組成は窒素約78％、酸素約21％である"
+        ],
+        [
+          "2番",
+          "アは誤りだが、ウは水道法第3条の定義の要点に沿う"
+        ],
+        [
+          "3番",
+          "イは窒素と酸素の割合が逆だが、エの市町村による処理は正しい"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "環境衛生"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "パーセント"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-center-2023-annual-gakka-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/378709.pdf#page=8",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/378710.pdf#page=1",
+    "law_reference_date": "2023-10-28"
+  },
+  "original": {
+    "prompt": "消化液に関する記述について、正しいものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "唾液には、ショ糖（スクロース）の分解酵素が含まれている。"
+      },
+      {
+        "label_official": "2",
+        "text": "胆汁には、リパーゼが含まれている。"
+      },
+      {
+        "label_official": "3",
+        "text": "胃液には、塩酸とペプシノーゲン（ペプシン）が含まれている。"
+      },
+      {
+        "label_official": "4",
+        "text": "膵液には、糖質とたんぱく質の分解酵素は含まれるが、脂肪の分解酵素は含まれていない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "消化液について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。消化液。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消化液に関する記述について、正しいものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。唾液には、ショ糖、スクロース、の分解酵素が含まれている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。胆汁には、リパーゼが含まれている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。胃液には、塩酸とペプシノーゲン、ペプシン、が含まれている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。膵液には、糖質とたんぱく質の分解酵素は含まれるが、脂肪の分解酵素は含まれていない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消化液について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。胃液には、塩酸とペプシノーゲン、ペプシン、が含まれている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、胃液には、塩酸とペプシノーゲン、ペプシン、が含まれている、という内容でした。ペプシンとは、胃でたんぱく質を分解する酵素です。胃液の塩酸は胃内を酸性にし、ペプシノーゲンはペプシンに活性化されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、唾液には、ショ糖、スクロース、の分解酵素が含まれている、という内容でした。アミラーゼとは、でんぷんを分解する酵素です。唾液のアミラーゼはでん粉に作用します。ショ糖は小腸のスクラーゼが分解します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、胆汁には、リパーゼが含まれている、という内容でした。リパーゼとは、脂肪を分解する酵素です。胆汁の胆汁酸は脂肪の乳化を助ける。脂肪の分解酵素リパーゼは主に膵液に含まれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、膵液には、糖質とたんぱく質の分解酵素は含まれるが、脂肪の分解酵素は含まれていない、という内容でした。膵液にはアミラーゼやたんぱく質分解酵素に加え、脂肪を分解する膵リパーゼが含まれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "胃液の塩酸は胃内を酸性にし、ペプシノーゲンはペプシンに活性化されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "唾液には、ショ糖（スクロース）の分解酵素が含まれている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "胆汁には、リパーゼが含まれている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "胃液には、塩酸とペプシノーゲン（ペプシン）が含まれている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "膵液には、糖質とたんぱく質の分解酵素は含まれるが、脂肪の分解酵素は含まれていない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問23。消化液。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "消化液",
+      "rows": [
+        [
+          "3番",
+          "胃液の塩酸は胃内を酸性にし、ペプシノーゲンはペプシンに活性化される"
+        ],
+        [
+          "1番",
+          "唾液のアミラーゼはでん粉に作用する"
+        ],
+        [
+          "2番",
+          "胆汁の胆汁酸は脂肪の乳化を助ける"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "消化液"
+    }
+  ]
+}

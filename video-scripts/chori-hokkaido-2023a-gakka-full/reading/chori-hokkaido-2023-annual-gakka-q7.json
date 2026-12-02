@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-hokkaido-2023-annual-gakka-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/7/_/R5%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/6/_/R5%20%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2023-08-29"
+  },
+  "original": {
+    "prompt": "次の疾病と予防対策に関する記述のうち、正しいものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "令和3年のわが国における死亡数の死因別順位は、1位 悪性新生物、2位 心疾患、3位 老衰となっている。"
+      },
+      {
+        "label_official": "2",
+        "text": "検診等による糖尿病者もしくは耐糖能異常者の早期発見は、糖尿病対策における一次予防である。"
+      },
+      {
+        "label_official": "3",
+        "text": "脂質異常症は、動脈硬化の重要な危険因子であり、特にHDLコレステロールと中性脂肪は関連が深い。"
+      },
+      {
+        "label_official": "4",
+        "text": "肝臓病は、良質なたんぱく質の過剰摂取が誘因になることがある。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "疾病と予防対策について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。疾病と予防対策。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の疾病と予防対策に関する記述のうち、正しいものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。令和3年のわが国における死亡数の死因別順位は、1位悪性新生物、2位心疾患、3位老衰となっている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。検診等による糖尿病者もしくは耐糖能異常者の早期発見は、糖尿病対策における一次予防である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。脂質異常症は、動脈硬化の重要な危険因子であり、特にエイチディーエルコレステロールと中性脂肪は関連が深い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。肝臓病は、良質なたんぱく質の過剰摂取が誘因になることがある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "疾病と予防対策について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。令和3年のわが国における死亡数の死因別順位は、1位悪性新生物、2位心疾患、3位老衰となっている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、令和3年のわが国における死亡数の死因別順位は、1位悪性新生物、2位心疾患、3位老衰となっている、という内容でした。人口動態とは、出生や死亡などによる人口の動きです。令和3年の人口動態統計で、死亡数の上位3死因は悪性新生物、心疾患、老衰の順だった。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、検診等による糖尿病者もしくは耐糖能異常者の早期発見は、糖尿病対策における一次予防である、という内容でした。すでに発症した病気や異常を早期に発見するのは二次予防です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、脂質異常症は、動脈硬化の重要な危険因子であり、特にエイチディーエルコレステロールと中性脂肪は関連が深い、という内容でした。動脈硬化とは、動脈の壁が硬くなって血の流れを妨げやすくなる状態です。動脈硬化では高エルディーエルコレステロール血症が重要な危険因子で、低エイチディーエルや高トリグリセリドも関わります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、肝臓病は、良質なたんぱく質の過剰摂取が誘因になることがある、という内容でした。肝疾患の主な原因にはウイルス感染、飲酒、代謝異常などがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "令和3年の人口動態統計で、死亡数の上位3死因は悪性新生物、心疾患、老衰の順だった。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "令和3年のわが国における死亡数の死因別順位は、1位 悪性新生物、2位 心疾患、3位 老衰となっている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "検診等による糖尿病者もしくは耐糖能異常者の早期発見は、糖尿病対策における一次予防である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "脂質異常症は、動脈硬化の重要な危険因子であり、特にHDLコレステロールと中性脂肪は関連が深い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "肝臓病は、良質なたんぱく質の過剰摂取が誘因になることがある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問7。疾病と予防対策。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "疾病と予防対策",
+      "rows": [
+        [
+          "1番",
+          "令和3年の人口動態統計で、死亡数の上位3死因は悪性新生物、心疾患、老衰の順だった"
+        ],
+        [
+          "2番",
+          "すでに発症した病気や異常を早期に発見するのは二次予防である"
+        ],
+        [
+          "3番",
+          "低HDLや高トリグリセリドも関わる"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "疾病と予防対策"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "HDL",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "エイチディーエル"
+    }
+  ]
+}

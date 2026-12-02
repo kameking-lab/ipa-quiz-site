@@ -1,0 +1,274 @@
+{
+  "question_id": "chori-nagano-2024-annual-gakka-q31",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/6chtest.pdf#page=10",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/6chseitou.pdf#page=1",
+    "law_reference_date": "2024-09-11"
+  },
+  "original": {
+    "prompt": "次のアニサキスに関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アニサキスの幼虫は、主に魚介類の内臓や腹腔内に寄生している。"
+      },
+      {
+        "label_official": "2",
+        "text": "人の胃内で幼虫から成虫になるため、激しい嘔吐を引き起こす。"
+      },
+      {
+        "label_official": "3",
+        "text": "低温に弱いため、冷凍処理（－20℃、24時間以上）で死滅する。"
+      },
+      {
+        "label_official": "4",
+        "text": "熱に弱いため、加熱（60℃、1分間以上）で死滅する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "アニサキスについて、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。アニサキス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のアニサキスに関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アニサキスの幼虫は、主に魚介類の内臓や腹腔内に寄生している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。人の胃内で幼虫から成虫になるため、激しい嘔吐を引き起こす。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。低温に弱いため、冷凍処理、マイナス20度、24時間以上、で死滅する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。熱に弱いため、加熱、60度、1分間以上、で死滅する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アニサキスについて、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。人の胃内で幼虫から成虫になるため、激しい嘔吐を引き起こす。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、人の胃内で幼虫から成虫になるため、激しい嘔吐を引き起こす、という内容でした。人体内で成虫にはならず、幼虫が胃や腸の壁に入り込むことで症状が生じる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アニサキスの幼虫は、主に魚介類の内臓や腹腔内に寄生している、という内容でした。アニサキス幼虫は魚介類の内臓や腹腔などにみられます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、低温に弱いため、冷凍処理、マイナス20度、24時間以上、で死滅する、という内容でした。マイナス20度以下で24時間以上冷凍すると幼虫が死滅します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、熱に弱いため、加熱、60度、1分間以上、で死滅する、という内容でした。中心部を60度で1分以上加熱することは予防に有効です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "人体内で成虫にはならず、幼虫が胃や腸の壁に入り込むことで症状が生じる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アニサキスの幼虫は、主に魚介類の内臓や腹腔内に寄生している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "人の胃内で幼虫から成虫になるため、激しい嘔吐を引き起こす。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "低温に弱いため、冷凍処理（－20℃、24時間以上）で死滅する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "熱に弱いため、加熱（60℃、1分間以上）で死滅する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問31。アニサキス。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "アニサキス",
+      "rows": [
+        [
+          "2番",
+          "人体内で成虫にはならず、幼虫が胃や腸の壁に入り込むことで症状が生じる"
+        ],
+        [
+          "1番",
+          "アニサキス幼虫は魚介類の内臓や腹腔などにみられる"
+        ],
+        [
+          "3番",
+          "マイナス20℃以下で24時間以上冷凍すると幼虫が死滅する"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "アニサキス"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "－",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "℃",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "度"
+    }
+  ]
+}

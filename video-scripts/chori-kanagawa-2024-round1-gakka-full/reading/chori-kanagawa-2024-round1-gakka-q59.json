@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-kanagawa-2024-round1-gakka-q59",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.kanagawa.jp/documents/5214/r6_1_mondai.pdf#page=18",
+    "answer_url": "https://www.pref.kanagawa.jp/documents/5214/r6_1_kaitou.pdf#page=1",
+    "law_reference_date": "2024-07-14"
+  },
+  "original": {
+    "prompt": "次のうち、農林水産省による「食料需給表」の中の「食料自給率の推移」において、令和3年度の自給率が 95%以上の品目として、正しいものの組合せを1つ選びなさい。\nア 米 イ 魚介類 ウ 鶏卵 エ 野菜",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア、イ"
+      },
+      {
+        "label_official": "2",
+        "text": "ア、ウ"
+      },
+      {
+        "label_official": "3",
+        "text": "イ、エ"
+      },
+      {
+        "label_official": "4",
+        "text": "ウ、エ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "農林水産省について、正しい組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問59。農林水産省。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、農林水産省による、食料需給表、の中の、食料自給率の推移、において、令和3年度の自給率が95パーセント以上の品目として、正しいものの組合せを1つ選びなさい。記述ア。米イ魚介類ウ鶏卵エ野菜。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア、イ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、ウ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イ、エ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ウ、エ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "農林水産省について、正しい組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ア、ウ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ア、ウ、という内容でした。令和3年度の品目別自給率で、米と鶏卵はいずれも95パーセント以上だった。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ア、イ、という内容でした。米は95パーセント以上であるが、魚介類は95パーセントに届かない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、イ、エ、という内容でした。魚介類と野菜はいずれも令和3年度の自給率が95パーセント未満だった。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ウ、エ、という内容でした。鶏卵は95パーセント以上であるが、野菜は95パーセント未満だった。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "令和3年度の品目別自給率で、米と鶏卵はいずれも95パーセント以上だった。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア、イ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ア、ウ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "イ、エ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ウ、エ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問59。農林水産省。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "農林水産省",
+      "rows": [
+        [
+          "2番",
+          "令和3年度の品目別自給率で、米と鶏卵はいずれも95%以上だった"
+        ],
+        [
+          "1番",
+          "米は95%以上であるが、魚介類は95%に届かない"
+        ],
+        [
+          "3番",
+          "魚介類と野菜はいずれも令和3年度の自給率が95%未満だった"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "農林水産省"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "パーセント"
+    }
+  ]
+}

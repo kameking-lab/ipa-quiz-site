@@ -1,0 +1,284 @@
+{
+  "question_id": "chori-gunma-2023-annual-gakka-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/605802.pdf#page=6",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/639313.pdf#page=1",
+    "law_reference_date": "2023-09-05"
+  },
+  "original": {
+    "prompt": "次の消化吸収に関する記述で、 A ～ C にあてはまる正しい組合せを選びなさい。摂取した食物を消化管内で吸収できる状態まで A することを Bという。 B された物質が、腸粘膜を経て血管やリンパ液に取り込まれることを C という。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "分解 消化 吸収"
+      },
+      {
+        "label_official": "2",
+        "text": "分解 吸収 消化"
+      },
+      {
+        "label_official": "3",
+        "text": "消化 分解 吸収"
+      },
+      {
+        "label_official": "4",
+        "text": "消化 吸収 分解"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "消化吸収について、正しい組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。消化吸収。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の消化吸収に関する記述で、アンペア、から、シー、にあてはまる正しい組合せを選びなさい。摂取した食物を消化管内で吸収できる状態まで、アンペア、することを、ビーという、ビー、された物質が、腸粘膜を経て血管やリンパ液に取り込まれることを、シー、という。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。分解消化吸収。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。分解吸収消化。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。消化分解吸収。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。消化吸収分解。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消化吸収について、正しい組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。分解消化吸収。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、分解消化吸収、という内容でした。食物を分解することを消化、消化物を体内に取り込むことを吸収という。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、分解吸収消化、という内容でした。食物を分解する段階は消化であり、吸収はその後に起こる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、消化分解吸収、という内容でした。取り込むことは吸収で合うが、食物を分解する過程の名称は消化です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、消化吸収分解、という内容でした。食物を小さな成分に分解するのが消化で、その産物が腸で吸収されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "食物を分解することを消化、消化物を体内に取り込むことを吸収という。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "分解 消化 吸収",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "分解 吸収 消化",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "消化 分解 吸収",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "消化 吸収 分解",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問17。消化吸収。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "消化吸収",
+      "rows": [
+        [
+          "1番",
+          "食物を分解することを消化、消化物を体内に取り込むことを吸収という"
+        ],
+        [
+          "2番",
+          "食物を分解する段階は消化であり、吸収はその後に起こる"
+        ],
+        [
+          "3番",
+          "取り込むことは吸収で合うが、食物を分解する過程の名称は消化である"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "消化吸収"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "エー"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "シー"
+    },
+    {
+      "literal": "B",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ビー"
+    }
+  ]
+}

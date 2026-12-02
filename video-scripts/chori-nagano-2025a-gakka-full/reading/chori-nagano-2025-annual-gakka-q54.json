@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-nagano-2025-annual-gakka-q54",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/7chtest.pdf#page=18",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/7chseitou.pdf#page=1",
+    "law_reference_date": "2025-09-09"
+  },
+  "original": {
+    "prompt": "次の炊飯に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "米の品質、水加減、火加減は飯のおいしさを決める要素である。"
+      },
+      {
+        "label_official": "2",
+        "text": "うるち米の炊飯時、沸騰までの時間は長い方がよい。"
+      },
+      {
+        "label_official": "3",
+        "text": "洗米後、うるち米の加熱前の浸漬時間は、普通30分～90分である。"
+      },
+      {
+        "label_official": "4",
+        "text": "おこわご飯（もち米）は、一般的に蒸して作るが、炊飯も可能である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "炊飯について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問54。炊飯。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の炊飯に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。米の品質、水加減、火加減は飯のおいしさを決める要素である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。うるち米の炊飯時、沸騰までの時間は長い方がよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。洗米後、うるち米の加熱前の浸漬時間は、普通30分から90分である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。おこわご飯、もち米、は、一般的に蒸して作るが、炊飯も可能である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "炊飯について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。うるち米の炊飯時、沸騰までの時間は長い方がよい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、うるち米の炊飯時、沸騰までの時間は長い方がよい、という内容でした。沸騰までの時間は長いほどよいわけではなく、米が均一に加熱される火加減が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、米の品質、水加減、火加減は飯のおいしさを決める要素である、という内容でした。原料の米、吸水や加水の量、火の使い方で、炊き上がりが変わる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、洗米後、うるち米の加熱前の浸漬時間は、普通30分から90分である、という内容でした。浸漬とは、材料を液体につけることです。浸漬は加熱前に米粒全体へ水を行き渡らせるために行い、水温などに応じて時間を調整します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、おこわご飯、もち米、は、一般的に蒸して作るが、炊飯も可能である、という内容でした。もち米は蒸しておこわにするほか、水加減を調整して炊くこともできます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "沸騰までの時間は長いほどよいわけではなく、米が均一に加熱される火加減が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "米の品質、水加減、火加減は飯のおいしさを決める要素である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "うるち米の炊飯時、沸騰までの時間は長い方がよい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "洗米後、うるち米の加熱前の浸漬時間は、普通30分～90分である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "おこわご飯（もち米）は、一般的に蒸して作るが、炊飯も可能である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問54。炊飯。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "炊飯",
+      "rows": [
+        [
+          "2番",
+          "沸騰までの時間は長いほどよいわけではなく、米が均一に加熱される火加減が必要である"
+        ],
+        [
+          "1番",
+          "原料の米、吸水や加水の量、火の使い方で、炊き上がりが変わる"
+        ],
+        [
+          "3番",
+          "水温などに応じて時間を調整する"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "炊飯"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    }
+  ]
+}

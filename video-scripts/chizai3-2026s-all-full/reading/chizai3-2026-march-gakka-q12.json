@@ -1,0 +1,238 @@
+{
+  "question_id": "chizai3-2026-march-gakka-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei-info-ip-edu.org/library/pdf/260308_3Q_g.pdf",
+    "answer_url": "https://www.kentei-info-ip-edu.org/library/pdf/260308_3Q_g.pdf",
+    "law_reference_date": "2025-09-01"
+  },
+  "original": {
+    "prompt": "ア~ウを比較して,実用新案権を行使するために必要な書類として,最も適切と考えられるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "特許庁が発行した実用新案公報"
+      },
+      {
+        "label_official": "イ",
+        "text": "特許庁の審査官が作成した実用新案技術評価書"
+      },
+      {
+        "label_official": "ウ",
+        "text": "弁理士が作成した実用新案鑑定書"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "実用新案権を行使するために必要な書類について、最も適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。実用新案権を行使するために必要な書類。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アからウまでを比較して、実用新案権を行使するために必要な書類として、最も適切と考えられるものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。特許庁が発行した実用新案公報。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。特許庁の審査官が作成した実用新案技術評価書。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。弁理士が作成した実用新案鑑定書。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "実用新案権を行使するために必要な書類について、最も適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。特許庁の審査官が作成した実用新案技術評価書。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、特許庁の審査官が作成した実用新案技術評価書、という内容でした。実用新案権を行使するには、実用新案技術評価書を提示して警告する必要があります。無審査登録を補うための制度です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、特許庁が発行した実用新案公報、という内容でした。実用新案公報が発行されたというだけでは、実用新案権を行使する際に示すべき技術評価書の代わりにならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、弁理士が作成した実用新案鑑定書、という内容でした。弁理士の鑑定書は、特許庁の審査官が作成する実用新案技術評価書とは異なり、法定の書類を代替しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "無審査登録を補うための制度です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "特許庁が発行した実用新案公報",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "特許庁の審査官が作成した実用新案技術評価書",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "弁理士が作成した実用新案鑑定書",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "title": "問12。実用新案権を行使するために必要な書類。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s08",
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "実用新案権を行使するために必要な書類",
+      "rows": [
+        [
+          "イ",
+          "実用新案権を行使するには、実用新案技術評価書を提示して警告する必要がある"
+        ],
+        [
+          "ア",
+          "実用新案権を行使する際に示すべき技術評価書の代わりにならない"
+        ],
+        [
+          "ウ",
+          "特許庁の審査官が作成する実用新案技術評価書とは異なり、法定の書類を代替しない"
+        ]
+      ],
+      "active": {
+        "s08": 0,
+        "s09": 1,
+        "s10": 2
+      },
+      "caption": "実用新案権を行使するために必要な書類"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "実用新案権を行使するには、実用新案技術評価書を提示して警告する必要がある",
+      "source": "https://laws.e-gov.go.jp/law/334AC0000000123"
+    }
+  ]
+}

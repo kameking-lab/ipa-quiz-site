@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-gunma-2025-annual-gakka-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/678201.pdf#page=5",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/678203.pdf#page=1",
+    "law_reference_date": "2025-09-09"
+  },
+  "original": {
+    "prompt": "次の加工品に関する記述のうち、誤っているものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "豆腐は、豆乳に塩化マグネシウムなどの凝固剤を加えて作られる。"
+      },
+      {
+        "label_official": "2",
+        "text": "雑節は、かつお以外の魚から製造された節類である。"
+      },
+      {
+        "label_official": "3",
+        "text": "ピータンは、石灰の酸性によって変性させた卵の加工品である。"
+      },
+      {
+        "label_official": "4",
+        "text": "プロセスチーズは、ナチュラルチーズを原料にして作られる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "加工品について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。加工品。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の加工品に関する記述のうち、誤っているものを選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。豆腐は、豆乳に塩化マグネシウムなどの凝固剤を加えて作られる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。雑節は、かつお以外の魚から製造された節類である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ピータンは、石灰の酸性によって変性させた卵の加工品である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。プロセスチーズは、ナチュラルチーズを原料にして作られる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "加工品について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ピータンは、石灰の酸性によって変性させた卵の加工品である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ピータンは、石灰の酸性によって変性させた卵の加工品である、という内容でした。ピータンは石灰などによる強いアルカリ性で卵のたんぱく質を変性させる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、豆腐は、豆乳に塩化マグネシウムなどの凝固剤を加えて作られる、という内容でした。凝固とは、液体などが固まることです。豆乳のたんぱく質は塩化マグネシウムなどの凝固剤で固まる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、雑節は、かつお以外の魚から製造された節類である、という内容でした。さば節やいわし節など、かつお以外の魚から作る節類を雑節という。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、プロセスチーズは、ナチュラルチーズを原料にして作られる、という内容でした。プロセスチーズはナチュラルチーズを加熱し乳化して成形したものをいいます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ピータンは石灰などによる強いアルカリ性で卵のたんぱく質を変性させる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "豆腐は、豆乳に塩化マグネシウムなどの凝固剤を加えて作られる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "雑節は、かつお以外の魚から製造された節類である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ピータンは、石灰の酸性によって変性させた卵の加工品である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "プロセスチーズは、ナチュラルチーズを原料にして作られる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問14。加工品。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "加工品",
+      "rows": [
+        [
+          "3番",
+          "ピータンは石灰などによる強いアルカリ性で卵のたんぱく質を変性させる"
+        ],
+        [
+          "1番",
+          "豆乳のたんぱく質は塩化マグネシウムなどの凝固剤で固まる"
+        ],
+        [
+          "2番",
+          "さば節やいわし節など、かつお以外の魚から作る節類を雑節という"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "加工品"
+    }
+  ]
+}

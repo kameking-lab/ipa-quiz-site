@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-hokkaido-2025-annual-gakka-q44",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/4/1/_/%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%20%E5%8C%97%E6%B5%B7%E9%81%93%E8%AA%BF%E7%90%86%E5%B8%AB%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=12",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/4/2/_/%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%20%E5%8C%97%E6%B5%B7%E9%81%93%E8%AA%BF%E7%90%86%E5%B8%AB%E8%A9%A6%E9%A8%93%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2025-08-28"
+  },
+  "original": {
+    "prompt": "日本料理のだしの取り方に関する記述のうち、正しいものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "かつお節は、薄く削って水に浸漬し30～60分間置くか、水から浸漬し、静かに加熱して汁が沸とうしないうちに取り出す。"
+      },
+      {
+        "label_official": "2",
+        "text": "かつお節は、水中で時間をかけて加熱することで、うま味成分であるグルタミン酸が溶け出す。"
+      },
+      {
+        "label_official": "3",
+        "text": "こんぶは、沸とう水に入れたらすぐ加熱を止める。"
+      },
+      {
+        "label_official": "4",
+        "text": "煮干しは、常温の水でうま味成分を浸出させると風味のよいだし汁となる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "日本料理のだしの取り方について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。日本料理のだしの取り方。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本料理のだしの取り方に関する記述のうち、正しいものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。かつお節は、薄く削って水に浸漬し30から60分間置くか、水から浸漬し、静かに加熱して汁が沸とうしないうちに取り出す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。かつお節は、水中で時間をかけて加熱することで、うま味成分であるグルタミン酸が溶け出す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。こんぶは、沸とう水に入れたらすぐ加熱を止める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。煮干しは、常温の水でうま味成分を浸出させると風味のよいだし汁となる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本料理のだしの取り方について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。煮干しは、常温の水でうま味成分を浸出させると風味のよいだし汁となる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、煮干しは、常温の水でうま味成分を浸出させると風味のよいだし汁となる、という内容でした。煮干しを常温の水に浸してうま味を抽出する水出しでも、風味のよいだしが取れる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、かつお節は、薄く削って水に浸漬し30から60分間置くか、水から浸漬し、静かに加熱して汁が沸とうしないうちに取り出す、という内容でした。水に浸して沸騰直前に取り出すのは、主に昆布のだしの取り方です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、かつお節は、水中で時間をかけて加熱することで、うま味成分であるグルタミン酸が溶け出す、という内容でした。かつお節の主なうま味はイノシン酸で、一般に短時間で抽出します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、こんぶは、沸とう水に入れたらすぐ加熱を止める、という内容でした。昆布は水から温め、沸騰直前に取り出すとぬめりを抑えやすい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "煮干しを常温の水に浸してうま味を抽出する水出しでも、風味のよいだしが取れる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "かつお節は、薄く削って水に浸漬し30～60分間置くか、水から浸漬し、静かに加熱して汁が沸とうしないうちに取り出す。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "かつお節は、水中で時間をかけて加熱することで、うま味成分であるグルタミン酸が溶け出す。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "こんぶは、沸とう水に入れたらすぐ加熱を止める。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "煮干しは、常温の水でうま味成分を浸出させると風味のよいだし汁となる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問44。日本料理のだしの取り方。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "日本料理のだしの取り方",
+      "rows": [
+        [
+          "4番",
+          "煮干しを常温の水に浸してうま味を抽出する水出しでも、風味のよいだしが取れる"
+        ],
+        [
+          "1番",
+          "水に浸して沸騰直前に取り出すのは、主に昆布のだしの取り方である"
+        ],
+        [
+          "2番",
+          "かつお節の主なうま味はイノシン酸で、一般に短時間で抽出する"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "日本料理のだしの取り方"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    }
+  ]
+}

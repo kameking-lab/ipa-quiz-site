@@ -1,0 +1,274 @@
+{
+  "question_id": "chori-center-2022-annual-gakka-q32",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/425080.pdf#page=10",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/425081.pdf#page=1",
+    "law_reference_date": "2022-10-29"
+  },
+  "original": {
+    "prompt": "「大量調理施設衛生管理マニュアル」における重点管理事項に関する記述について、正しいものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "原材料の納入では、生鮮食品は 1 日で使い切る量を調理前日に仕入れるようにする。"
+      },
+      {
+        "label_official": "2",
+        "text": "ノロウイルス汚染のおそれのある食品は、85～90 ℃で 60 秒間加熱する。"
+      },
+      {
+        "label_official": "3",
+        "text": "調理後直ちに提供される食品以外の食品は、10 ℃以下または 65 ℃以上で管理する。"
+      },
+      {
+        "label_official": "4",
+        "text": "調理後の食品は、調理終了後から 3 時間以内に喫食することが望ましい。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "大量調理施設衛生管理マニュアルについて、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。大量調理施設衛生管理マニュアル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大量調理施設衛生管理マニュアル、における重点管理事項に関する記述について、正しいものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。原材料の納入では、生鮮食品は1日で使い切る量を調理前日に仕入れるようにする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ノロウイルス汚染のおそれのある食品は、85から90度で60秒間加熱する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。調理後直ちに提供される食品以外の食品は、10度以下または65度以上で管理する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。調理後の食品は、調理終了後から3時間以内に喫食することが望ましい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大量調理施設衛生管理マニュアルについて、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。調理後直ちに提供される食品以外の食品は、10度以下または65度以上で管理する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、調理後直ちに提供される食品以外の食品は、10度以下または65度以上で管理する、という内容でした。すぐに提供しない調理済み食品は、10度以下または65度以上で管理します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、原材料の納入では、生鮮食品は1日で使い切る量を調理前日に仕入れるようにする、という内容でした。生鮮食品は原則として1回で使い切る量を調理当日に仕入れる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ノロウイルス汚染のおそれのある食品は、85から90度で60秒間加熱する、という内容でした。ノロウイルスとは、胃腸炎を起こすウイルスの一つです。ノロウイルス汚染のおそれのある食品の目安は、中心部85から90度で90秒以上です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、調理後の食品は、調理終了後から3時間以内に喫食することが望ましい、という内容でした。調理終了後から2時間以内に喫食することが望ましいとされます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "すぐに提供しない調理済み食品は、10度以下または65度以上で管理します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "原材料の納入では、生鮮食品は 1 日で使い切る量を調理前日に仕入れるようにする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ノロウイルス汚染のおそれのある食品は、85～90 ℃で 60 秒間加熱する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "調理後直ちに提供される食品以外の食品は、10 ℃以下または 65 ℃以上で管理する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "調理後の食品は、調理終了後から 3 時間以内に喫食することが望ましい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問32。大量調理施設衛生管理マニュアル。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "大量調理施設衛生管理マニュアル",
+      "rows": [
+        [
+          "3番",
+          "すぐに提供しない調理済み食品は、10℃以下または65℃以上で管理する"
+        ],
+        [
+          "1番",
+          "生鮮食品は原則として1回で使い切る量を調理当日に仕入れる"
+        ],
+        [
+          "2番",
+          "ノロウイルス汚染のおそれのある食品の目安は、中心部85〜90℃で90秒以上である"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "大量調理施設衛生管理マニュアル"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "度"
+    },
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    }
+  ]
+}

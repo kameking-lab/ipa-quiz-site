@@ -1,0 +1,238 @@
+{
+  "question_id": "chizai3-2026-march-gakka-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei-info-ip-edu.org/library/pdf/260308_3Q_g.pdf",
+    "answer_url": "https://www.kentei-info-ip-edu.org/library/pdf/260308_3Q_g.pdf",
+    "law_reference_date": "2025-09-01"
+  },
+  "original": {
+    "prompt": "ア~ウを比較して,商標登録に関して,最も不適切と考えられるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "同一の指定商品について使用する類似の商標について,同日に二以上の商標登録出願があったときに,特許庁長官の協議命令に従って協議をしたが,その協議が成立しなかった場合であっても,そのうちの1つが商標登録される場合がある。"
+      },
+      {
+        "label_official": "イ",
+        "text": "自己の登録商標と類似する商標であって,その商標登録に係る指定商品について使用をするものについて,商標登録を受けることができる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "他人の業務に係る商品を表示するものとして需要者の間に広く認識されている商標に類似する商標であって,その商品に類似する商品を指定商品とするものについて,商標登録を受けることができる。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "商標登録について、最も不適切なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。商標登録。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アからウまでを比較して、商標登録に関して、最も不適切と考えられるものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。同一の指定商品について使用する類似の商標について、同日に二以上の商標登録出願があったときに、特許庁長官の協議命令に従って協議をしたが、その協議が成立しなかった場合であっても、そのうちの1つが商標登録される場合がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。自己の登録商標と類似する商標であって、その商標登録に係る指定商品について使用をするものについて、商標登録を受けることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。他人の業務に係る商品を表示するものとして需要者の間に広く認識されている商標に類似する商標であって、その商品に類似する商品を指定商品とするものについて、商標登録を受けることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "商標登録について、最も不適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。他人の業務に係る商品を表示するものとして需要者の間に広く認識されている商標に類似する商標であって、その商品に類似する商品を指定商品とするものについて、商標登録を受けることができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、他人の業務に係る商品を表示するものとして需要者の間に広く認識されている商標に類似する商標であって、その商品に類似する商品を指定商品とするものについて、商標登録を受けることができる、という内容でした。商標とは、商品やサービスの目印になる名前やマークです。他人の周知商標に類似し、商品も類似する場合は商標法4条1項10号の不登録事由になります。登録できるとした点が誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、同一の指定商品について使用する類似の商標について、同日に二以上の商標登録出願があった、という内容でした。商標の同日出願で協議が成立しなければ、特許庁長官が公正な方法によるくじで一の出願人を定める制度があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、自己の登録商標と類似する商標であって、その商標登録に係る指定商品について使用をするものについて、商標登録を受けることができる、という内容でした。自分の登録商標に類似する商標について、所定の要件を満たして新たな商標登録を受けることは可能です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "登録できるとした点が誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "同一の指定商品について使用する類似の商標について,同日に二以上の商標登録出願があったときに,特許庁長官の協議命令に従って協議をしたが,その協議が成立しなかった場合であっても,そのうちの1つが商標登録される場合がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "自己の登録商標と類似する商標であって,その商標登録に係る指定商品について使用をするものについて,商標登録を受けることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "他人の業務に係る商品を表示するものとして需要者の間に広く認識されている商標に類似する商標であって,その商品に類似する商品を指定商品とするものについて,商標登録を受けることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    }
+  ],
+  "title": "問6。商標登録。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s08",
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "商標登録",
+      "rows": [
+        [
+          "ウ",
+          "商品も類似する場合は商標法4条1項10号の不登録事由になる"
+        ],
+        [
+          "ア",
+          "特許庁長官が公正な方法によるくじで一の出願人を定める制度がある"
+        ],
+        [
+          "イ",
+          "所定の要件を満たして新たな商標登録を受けることは可能である"
+        ]
+      ],
+      "active": {
+        "s08": 0,
+        "s09": 1,
+        "s10": 2
+      },
+      "caption": "商標登録"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "商品も類似する場合は商標法4条1項10号の不登録事由になる",
+      "source": "https://laws.e-gov.go.jp/law/334AC0000000127"
+    }
+  ]
+}
