@@ -1,0 +1,190 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-3-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=27",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=35"
+  },
+  "original": {
+    "prompt": "次の式の値を四捨五入により小数第2位まで求めよ。\n4.35 × 3.27^2.93/(5.76-15.3 × 3.97^(1/6))",
+    "conditions": [
+      "答は指定されたもの以外は、四捨五入により小数第2位まで求めること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "−10.38",
+    "question_official_label": "2－7"
+  },
+  "ask": {
+    "text": "6乗根を含む分数の式の値を、四捨五入で小数第2位まで求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。6乗根を含む分数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "式の値を四捨五入により小数第二位まで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "分子が、四点さんご、かける、括弧、三点にななの、二点きゅうさん乗、括弧閉じ。分母が、五点ななろく、ひく、括弧、十五点さん、かける、括弧、三点きゅうななの、括弧、分子が、一。分母が、六。この分数の値、括弧閉じ乗、括弧閉じ、括弧閉じ。この分数の値。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定されたもの以外は、四捨五入により小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "六乗根を含む分数の式の値を、四捨五入で小数第二位まで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、マイナス十点さんはちです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、四捨五入で小数第二位まで答えることです。六乗根は、六回かけると元の数になる値です。分母ではそれに係数をかけて引きます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "分子は、四点さんご、かける、括弧、三点にななの、二点きゅうさん乗、括弧閉じ。計算すると約百三十九点きゅうきゅうろくです。分母は、五点ななろく、ひく、括弧、十五点さん、かける、括弧、三点きゅうななの、括弧、分子が、一。分母が、六。この分数の値、括弧閉じ乗、括弧閉じ、括弧閉じ。計算すると約マイナス十三点よんきゅうにろくです。分子を分母でわります。丸める前の値は約マイナス十点さんななごなな。四捨五入で小数第二位までそろえます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "何乗根かは、根号の左上の数で確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "-",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗法",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数または除法",
+      "reading": "分子と分母に分けて読む"
+    },
+    {
+      "literal": "^",
+      "meaning": "累乗の指数",
+      "reading": "何乗"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q17.c07",
+        "q17.c08",
+        "q17.c09"
+      ],
+      "kind": "calc",
+      "title": "6乗根を含む分数",
+      "rows": [
+        [
+          "分子",
+          "4.35 × 3.27^2.93 ≈ 139.996"
+        ],
+        [
+          "分母",
+          "5.76−15.3 × 3.97^(1/6) ≈ −13.4926"
+        ],
+        [
+          "丸める前",
+          "約−10.3757"
+        ],
+        [
+          "小数第2位",
+          "−10.38"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "計算式　4.35 × 3.27^2.93/(5.76-15.3 × 3.97^(1/6))",
+        "四捨五入　小数第2位"
+      ]
+    }
+  ]
+}

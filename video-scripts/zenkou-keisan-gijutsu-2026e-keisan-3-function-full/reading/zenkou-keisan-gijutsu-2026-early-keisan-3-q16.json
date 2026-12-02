@@ -1,0 +1,195 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-3-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=27",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=35"
+  },
+  "original": {
+    "prompt": "次の式の値を四捨五入により小数第2位まで求めよ。\n31.2 × √(16.7)/((4.58 − 7.23)-23.9 × log₁₀(7.96))",
+    "conditions": [
+      "答は指定されたもの以外は、四捨五入により小数第2位まで求めること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "−5.27",
+    "question_official_label": "2－6"
+  },
+  "ask": {
+    "text": "対数を含む分母の式の値を、四捨五入で小数第2位まで求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。対数を含む分母。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "式の値を四捨五入により小数第二位まで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "分子が、三十一点に、かける、括弧、十六点なな、括弧閉じ、の平方根。分母が、四点ごはち、ひく、七点にさん、ひく、括弧、二十三点きゅう、かける、括弧、七点きゅうろく、括弧閉じ、の底を十とする対数、括弧閉じ。この分数の値。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定されたもの以外は、四捨五入により小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "対数を含む分母の式の値を、四捨五入で小数第二位まで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、マイナス五点にななです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、四捨五入で小数第二位まで答えることです。常用対数は、十を何乗すると元の数になるかを表します。分母で対数と係数をかけます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "分子は、三十一点に、かける、括弧、十六点なな、括弧閉じ、の平方根。計算すると約百二十七点ごゼロいちです。分母は、四点ごはち、ひく、七点にさん、ひく、括弧、二十三点きゅう、かける、括弧、七点きゅうろく、括弧閉じ、の底を十とする対数、括弧閉じ。計算すると約マイナス二十四点いちはちいちはちです。分子を分母でわります。丸める前の値は約マイナス五点にななにごきゅう。四捨五入で小数第二位までそろえます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "対数の対象の数と、その手前の係数を見分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "-",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗法",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数または除法",
+      "reading": "分子と分母に分けて読む"
+    },
+    {
+      "literal": "√",
+      "meaning": "平方根",
+      "reading": "平方根"
+    },
+    {
+      "literal": "log₁₀",
+      "meaning": "常用対数",
+      "reading": "底を十とする対数"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.c07",
+        "q16.c08",
+        "q16.c09"
+      ],
+      "kind": "calc",
+      "title": "対数を含む分母",
+      "rows": [
+        [
+          "分子",
+          "31.2 × √(16.7) ≈ 127.501"
+        ],
+        [
+          "分母",
+          "(4.58 − 7.23)−23.9 × log₁₀(7.96) ≈ −24.1818"
+        ],
+        [
+          "丸める前",
+          "約−5.27259"
+        ],
+        [
+          "小数第2位",
+          "−5.27"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "計算式　31.2 × √(16.7)/((4.58 − 7.23)-23.9 × log₁₀(7.96))",
+        "四捨五入　小数第2位"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-3-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=27",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=35"
+  },
+  "original": {
+    "prompt": "次の式の値を四捨五入により小数第2位まで求めよ。\n(61.4 − 62.4) × (7.18 × √(17.3)-4.71 × 0.69^3)",
+    "conditions": [
+      "答は指定されたもの以外は、四捨五入により小数第2位まで求めること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "−28.32",
+    "question_official_label": "2－5"
+  },
+  "ask": {
+    "text": "平方根と3乗を含む差の式の値を、四捨五入で小数第2位まで求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。平方根と3乗を含む差。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "式の値を四捨五入により小数第二位まで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "括弧、六十一点よん、ひく、六十二点よん、括弧閉じ、かける、括弧、七点いちはち、かける、括弧、十七点さん、括弧閉じ、の平方根、ひく、括弧、四点なないち、かける、括弧、ゼロ点ろくきゅうの、三乗、括弧閉じ、括弧閉じ、括弧閉じ。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定されたもの以外は、四捨五入により小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "平方根と三乗を含む差の式の値を、四捨五入で小数第二位まで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、マイナス二十八点さんにです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、四捨五入で小数第二位まで答えることです。左の括弧は差です。右は平方根を使う項から、小数の三乗を使う項を引きます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "左の因数は、六十一点よん、ひく、六十二点よん。計算するとマイナス一です。右の因数は、七点いちはち、かける、括弧、十七点さん、括弧閉じ、の平方根、ひく、括弧、四点なないち、かける、括弧、ゼロ点ろくきゅうの、三乗、括弧閉じ、括弧閉じ。計算すると約二十八点さんいちろくななです。左右の因数をかけます。丸める前の値は約マイナス二十八点さんいちろくなな。四捨五入で小数第二位までそろえます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "掛ける前に括弧ごとの符号を確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "-",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗法",
+      "reading": "かける"
+    },
+    {
+      "literal": "^",
+      "meaning": "累乗の指数",
+      "reading": "何乗"
+    },
+    {
+      "literal": "√",
+      "meaning": "平方根",
+      "reading": "平方根"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.c07",
+        "q15.c08",
+        "q15.c09"
+      ],
+      "kind": "calc",
+      "title": "平方根と3乗を含む差",
+      "rows": [
+        [
+          "左の因数",
+          "61.4 − 62.4 ＝ −1"
+        ],
+        [
+          "右の因数",
+          "7.18 × √(17.3)−4.71 × 0.69^3 ≈ 28.3167"
+        ],
+        [
+          "丸める前",
+          "約−28.3167"
+        ],
+        [
+          "小数第2位",
+          "−28.32"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "計算式　(61.4 − 62.4) × (7.18 × √(17.3)-4.71 × 0.69^3)",
+        "四捨五入　小数第2位"
+      ]
+    }
+  ]
+}

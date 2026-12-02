@@ -1,0 +1,217 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-3-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=27",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=35"
+  },
+  "original": {
+    "prompt": "RAD（ラジアン）。次の式の値を四捨五入により小数第2位まで求めよ。\n56.3/(80.7+sin(2 × π/7) × cos(3 × π/8))",
+    "conditions": [
+      "答は指定されたもの以外は、四捨五入により小数第2位まで求めること。",
+      "RAD"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "0.70",
+    "question_official_label": "2－10"
+  },
+  "ask": {
+    "text": "三角関数とラジアンの式の値を、四捨五入で小数第2位まで求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。三角関数とラジアン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "式の値を四捨五入により小数第二位まで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "分子が、五十六点さん。分母が、八十点なな、たす、括弧、分子が、二、かける、パイ。分母が、七。この分数の値、括弧閉じ、のサイン、かける、括弧、分子が、三、かける、パイ。分母が、八。この分数の値、括弧閉じ、のコサイン。この分数の値。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定されたもの以外は、四捨五入により小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ラジアンモードの指定です。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "三角関数とラジアンの式の値を、四捨五入で小数第二位まで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c07",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、ゼロ点ななゼロです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、四捨五入で小数第二位まで答えることです。サインとコサインは角度に対応する値です。角度は円周率を使うラジアンで設定します。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "分子は五十六点さんです。分母は、八十点なな、たす、括弧、分子が、二、かける、パイ。分母が、七。この分数の値、括弧閉じ、のサイン、かける、括弧、分子が、三、かける、パイ。分母が、八。この分数の値、括弧閉じ、のコサイン。計算すると約八十点きゅうきゅうきゅうにです。分子を分母でわります。丸める前の値は約ゼロ点ろくきゅうごゼロろくきゅう。四捨五入で小数第二位までそろえます。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ラジアンの指定があるときは、角度モードを最初に確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "加法",
+      "reading": "たす"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗法",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数または除法",
+      "reading": "分子と分母に分けて読む"
+    },
+    {
+      "literal": "π",
+      "meaning": "円周率",
+      "reading": "パイ"
+    },
+    {
+      "literal": "sin",
+      "meaning": "正弦",
+      "reading": "サイン"
+    },
+    {
+      "literal": "cos",
+      "meaning": "余弦",
+      "reading": "コサイン"
+    },
+    {
+      "literal": "RAD",
+      "meaning": "ラジアンの指定",
+      "reading": "ラジアンモード"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    },
+    {
+      "literal": "s",
+      "meaning": "秒、または式の変数",
+      "reading": "秒、または小文字のエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.c08",
+        "q20.c09",
+        "q20.c10"
+      ],
+      "kind": "calc",
+      "title": "三角関数とラジアン",
+      "rows": [
+        [
+          "分子",
+          "56.3"
+        ],
+        [
+          "分母",
+          "80.7+sin(2 × π/7) × cos(3 × π/8) ≈ 80.9992"
+        ],
+        [
+          "丸める前",
+          "約0.695069"
+        ],
+        [
+          "小数第2位",
+          "0.70"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "計算式　56.3/(80.7+sin(2 × π/7) × cos(3 × π/8))",
+        "四捨五入　小数第2位"
+      ]
+    }
+  ]
+}
