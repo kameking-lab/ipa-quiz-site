@@ -2,6 +2,7 @@ import { questionSearchGraph } from "@/lib/seo/search-breadcrumbs";
 import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
 import { isSelfReviewedDescriptiveQuestion } from "@/lib/questions/descriptive";
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
+import { BILLING_SAMPLE_ID } from "@/lib/billing/sample";
 import { practiceGateEnabled } from "@/lib/billing/practice-access";
 import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
 import { ContentPage } from "@/mobile/server/ContentPage";
@@ -40,6 +41,7 @@ import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { examTopicPageExists } from "@/lib/seo/exam-meta";
 import { questionBreadcrumbItems, sessionLabel } from "@/lib/seo/question-jsonld";
 import { questionHeadingContext, questionSnippet, questionTitle } from "@/lib/seo/question-meta";
+import { questionSearchText, searchExcerpt } from "@/lib/seo/question-search-text";
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { CurrentLearningLinks } from "@/components/term-relations/CurrentLearningLinks";
 import { QuestionPageAnswerCard } from "@/components/quiz/QuestionAnswerCard";
@@ -78,6 +80,15 @@ export async function generateStaticParams(): Promise<QuestionRouteParams[]> {
   return [];
 }
 
+// Keep metadata conservative if the billing configuration cannot be read.
+function questionPracticeGate(): boolean | undefined {
+  try { return practiceGateEnabled(); } catch { return undefined; }
+}
+
+function hasPublicAnswer(q: Question, gate: boolean | undefined): boolean {
+  return gate === false || (gate === true && q.id === BILLING_SAMPLE_ID);
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -90,7 +101,7 @@ export async function generateMetadata({
     return { title: "問題が見つかりません", robots: { index: false, follow: false } };
   }
   const title = questionTitle(q);
-  const description = questionSnippet(q);
+  const description = questionSnippet(q, hasPublicAnswer(q, questionPracticeGate()));
   const canonical = questionPagePath(
     getQuestionCanonicalRepresentative(ALL_QUESTIONS, q),
   );
@@ -230,9 +241,8 @@ export default async function QuestionPage({
   const breadcrumbItems = questionBreadcrumbItems(q, requestedPageUrlAbs);
   const nextHref = next ? questionPagePath(next) : breadcrumbItems[2].href;
   const nextLabel = next ? "次の問題へ" : "年度の問題一覧へ戻る";
-  let gateEnabled = false;
-  try { gateEnabled = practiceGateEnabled(); } catch { /* Billing misconfigured: the page stays fully open. */ }
-  const jsonLd = questionSearchGraph(breadcrumbItems, canonicalPageUrlAbs, gateEnabled);
+  const gateEnabled = questionPracticeGate();
+  const jsonLd = questionSearchGraph(breadcrumbItems, canonicalPageUrlAbs, gateEnabled === true && !hasPublicAnswer(q, gateEnabled));
 
   const explanation = (
     <section id="explanation" aria-label="解説" className="p3-listed mt-4 scroll-mt-20 p-3.5">
@@ -374,7 +384,7 @@ export default async function QuestionPage({
       {/* Question, answer and explanation: past the shared daily free 10 a person
           sees the limit screen here instead (crawlers keep the full text; the
           part is declared paywalled in JSON-LD — flexible sampling). */}
-      <QuestionPracticeGate id={q.id} enabled={gateEnabled}>
+      <QuestionPracticeGate id={q.id} enabled={gateEnabled ?? false}>
       <section
         aria-label="問題文"
         data-auto-ad-keep-clear="question-body"
@@ -441,7 +451,7 @@ export default async function QuestionPage({
                 {questions.map((r) => (
                   <li key={r.id}>
                     <Link href={questionPagePath(r)} prefetch={false} className="underline underline-offset-4">
-                      {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} {questionDisplayNumber(r)} {questionSnippet(r)}
+                      {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} {questionDisplayNumber(r)} {searchExcerpt(questionSearchText(r), 80)}
                     </Link>
                   </li>
                 ))}

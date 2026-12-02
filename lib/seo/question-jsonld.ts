@@ -473,7 +473,15 @@ export function buildQuestionJsonLd({
  * content (Google flexible sampling), so the crawler's full view is not cloaking.
  */
 export function withQuotaPaywall(jsonLd: ReturnType<typeof buildQuestionJsonLd>) {
-  return { ...jsonLd, "@graph": jsonLd["@graph"].map(node => node["@type"] === "LearningResource"
-    ? { ...node, isAccessibleForFree: false, hasPart: [...("hasPart" in node ? [node.hasPart] : []), { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: PAYWALLED_SELECTOR }] }
-    : node) };
+  const paywall = { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: PAYWALLED_SELECTOR };
+  const graph = jsonLd["@graph"].map(node => {
+    if (node["@type"] !== "LearningResource") return node;
+    const parts = [];
+    if ("hasPart" in node) {
+      const prompt = Object.entries(node.hasPart).filter(([key]) => key !== "acceptedAnswer" && key !== "suggestedAnswer");
+      parts.push(Object.fromEntries(prompt));
+    }
+    return { ...node, isAccessibleForFree: false, hasPart: [...parts, paywall] };
+  });
+  return { ...jsonLd, "@graph": graph };
 }
