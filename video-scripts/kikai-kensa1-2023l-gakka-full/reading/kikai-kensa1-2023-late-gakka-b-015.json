@@ -30,8 +30,8 @@
     "answer_official_label": "ニ"
   },
   "ask": {
-    "text": "管理図について、問いに当てはまるものを一つ選んでください。",
-    "direction": "other",
+    "text": "X̄−R管理図が工程の評価に適さないものを1つ選んでください。",
+    "direction": "incorrect",
     "selection": "one"
   },
   "segments": [
@@ -109,7 +109,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "管理図について、問いに当てはまるものを一つ選んでください。",
+      "say": "エックスバーとアール管理図が工程の評価に適さないものを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢ニは「試料個数が一定のめっき品の外観不良個数」でした。管理図は、工程の変化を決めた範囲と比べる図です。外観不良の個数は計数値です。計量値の平均と範囲を扱うエックスバー引くアール管理図には適しません。",
+      "say": "選択肢ニは「試料個数が一定のめっき品の外観不良個数」でした。管理図は、工程の変化を決めた範囲と比べる図です。外観不良の個数は計数値です。計量値の平均と範囲を扱うエックスバーとアール管理図には適しません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "計量値の平均と範囲を扱うエックスバー引くアール管理図には適しません。",
+      "say": "計量値の平均と範囲を扱うエックスバーとアール管理図には適しません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -221,6 +221,11 @@
       "literal": "−",
       "meaning": "減算または負号",
       "reading": "引く"
+    },
+    {
+      "literal": "X̄−R",
+      "meaning": "平均値と範囲を見る管理図の名称",
+      "reading": "エックスバーとアール"
     }
   ],
   "visuals": [

@@ -30,7 +30,7 @@
     "answer_official_label": "ロ"
   },
   "ask": {
-    "text": "日本産業規格、ジスのブロックゲージについて、適切なものを一つ選んでください。",
+    "text": "JISで、ブロックゲージの側面から何ミリまでを精度の対象から除きますか。適切な値を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -109,7 +109,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "日本産業規格、ジスのブロックゲージについて、適切なものを一つ選んでください。",
+      "say": "ジスで、ブロックゲージの側面から何ミリまでを精度の対象から除きますか。適切な値を1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢ロは「0.8」でした。ブロックゲージは、長さの基準になる精密な金属片です。側面から最大0.8ミリメートルの周辺部分を除いた測定面に適用します。",
+      "say": "選択肢ロは「0.8」でした。ブロックゲージは、長さの基準になる精密な金属片です。側面から最大0.8ミリメートルの周辺部分を除いた測定面に適用します。イの0.4ミリメートルは、除く周辺部分の最大幅より小さい値です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.4",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -210,6 +210,11 @@
       "literal": "mm",
       "meaning": "単位",
       "reading": "ミリメートル"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "日本産業規格",
+      "reading": "ジス"
     }
   ],
   "visuals": [
