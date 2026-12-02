@@ -11,7 +11,7 @@
 
 - 全37ユニットの `check.json` に検査結果を追記した。原文と公式正答の参照、保護された発話、問題文と選択肢の `source_ref`、全選択肢の `explanations` と `covered_by` を照合した。修正した問いの60字以内と、修正した計算スライドの固定表示も確認した。
 - 行政書士3年度の156問を主催者の公表正答と照合し、一致を確認した。[2022年度](https://www.gyosei-shiken.or.jp/doc/exam/r4ans.html) [2023年度](https://www.gyosei-shiken.or.jp/doc/exam/r5ans.html) [2024年度](https://www.gyosei-shiken.or.jp/doc/exam/r6ans.html)
-- ITパスポート2024年度は、台本のある99問がIPA公表PDFの索引テキストと一致した。既存保留の問100の公表正答はイで、保留一覧に照合結果を記録した。[IPA公表PDF](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_ans.pdf#page=1)
+- ITパスポート2024年度は、台本のある99問がIPA公表PDFの索引テキストと一致した。既存保留の問100の公表正答はイで、照合結果を当該ユニットの `check.json` に追記した。[IPA公表PDF](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_ans.pdf#page=1)
 - 2022年度ITパスポートの問11では、既存の条件読み上げに表の日付を分数として読む箇所がある。Gで保護される発話のため、問い直しに5月31日を明示し、該当箇所を `check.json` に記録した。
 - 検査は台本段階。ITパスポート2022・2023年度の照合情報は、統合元の記録を引き継いだ。
 
