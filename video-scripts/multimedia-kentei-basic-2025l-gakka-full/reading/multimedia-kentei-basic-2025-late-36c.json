@@ -1,0 +1,334 @@
+{
+  "question_id": "multimedia-kentei-basic-2025-late-36c",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2025/b/bas_mm_25b.pdf#page=15",
+    "answer_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2025/b/an05-bas_mm_25b2.pdf"
+  },
+  "original": {
+    "prompt": "動画が動いて見えるしくみは，複数の静止画を連続的に表示しているためである．この1つ\nの静止画をフレームとよび，1秒間あたりに表示するフレームの数をフレームレートとよ\nぶ．単位はfpsである．図２のように，1フレームのデータ量が一定の3MBで，フレームレー\nトが30fpsであるとき，1分間の動画のデータ量は\n①\nになる．なお，1GB=1,000MB\nとし，圧縮は行わないものとする．\n1フレーム3MB\n1秒間の動画\n30（fps）#1（秒）=30（枚）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0.9GB"
+      },
+      {
+        "label_official": "イ",
+        "text": "1.8GB"
+      },
+      {
+        "label_official": "ウ",
+        "text": "2.7GB"
+      },
+      {
+        "label_official": "エ",
+        "text": "5.4GB"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "1フレーム3MB、毎秒30フレームの動画は、非圧縮で1分間に何GBですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。動画のデータ量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "動画が動いて見えるしくみは、複数の静止画を連続的に表示しているためである。この1つの静止画をフレームとよび、1秒間あたりに表示するフレームの数をフレームレートとよぶ。単位はフレーム毎秒である。図2のように、1フレームのデータ量が一定の3メガバイトで、フレームレートが30フレーム毎秒であるとき、1分間の動画のデータ量は。空欄1になる。なお、1ギガバイトイコール1000メガバイトとし、圧縮は行わないものとする。1フレーム3メガバイト。1秒間の動画。30、フレーム毎秒、1、秒、イコール30、枚。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "図2の左は1枚のフレームが3メガバイトであることを示します。右には1秒に出る30枚のフレームが重なっています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。0.9ギガバイト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。1.8ギガバイト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。2.7ギガバイト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。5.4ギガバイト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1フレーム3メガバイト、毎秒30フレームの動画は、非圧縮で1分間に何ギガバイトですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.10",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ番。5.4ギガバイト。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "フレームは動画を作る1枚の静止画です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。5.4ギガバイトという内容です。条件は1枚3メガバイト、毎秒30枚、1分です。3に30を掛けると毎秒90メガバイトです。1分は60秒なので、90に60を掛けます。5400メガバイトを1000で割り、5.4ギガバイトです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。0.9ギガバイトという内容です。0.9ギガバイトは3メガバイトのフレーム300枚分であり、30フレーム毎秒で10秒分に当たる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q15.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。1.8ギガバイトという内容です。1.8ギガバイトは600枚分で、30フレーム毎秒では20秒分に当たる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q15.15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。2.7ギガバイトという内容です。2.7ギガバイトは900枚分で、30フレーム毎秒では30秒分に当たる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q15.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1枚の量、1秒の枚数、秒数を順に掛けてから単位を変えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "0.9GB",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q15.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1.8GB",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q15.14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "2.7GB",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q15.15"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "5.4GB",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "fps",
+      "meaning": "1秒間のフレーム数",
+      "reading": "フレーム毎秒"
+    },
+    {
+      "literal": "MB",
+      "meaning": "データ量の単位",
+      "reading": "メガバイト"
+    },
+    {
+      "literal": "GB",
+      "meaning": "原文の表記",
+      "reading": "ギガバイト"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図2の左は1枚のフレームが3メガバイトであることを示します。右には1秒に出る30枚のフレームが重なっています。"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/images/multimedia-kentei-basic/2025-late/36c-1.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.11",
+        "q15.12",
+        "q15.16"
+      ],
+      "kind": "calc",
+      "title": "動画のデータ量",
+      "rows": [
+        [
+          "1秒分",
+          "3 × 30 = 90 MB"
+        ],
+        [
+          "1分間",
+          "90 × 60 = 5,400 MB"
+        ],
+        [
+          "GBに換算",
+          "5,400 ÷ 1,000 = 5.4 GB"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "3 MB/フレーム",
+        "30 fps",
+        "1分 = 60秒",
+        "1 GB = 1,000 MB"
+      ]
+    }
+  ]
+}
