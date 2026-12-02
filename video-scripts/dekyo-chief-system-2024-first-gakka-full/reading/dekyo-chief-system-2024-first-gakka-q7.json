@@ -35,7 +35,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "受端の信号対雑音比について、条件に合うものを1つ選んでください。",
+    "text": "回線の損失は8 dBで、受端の雑音は−65 dBmです。受端のSN比を1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -131,7 +131,7 @@
       "id": "q7.ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "受端の信号対雑音比について、条件に合うものを1つ選んでください。",
+      "say": "回線の損失は8デシベルで、受端の雑音はマイナス65デシベルミリワットです。受端の信号対雑音比を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,7 +200,7 @@
       "id": "q7.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、77、という内容でした。両方とも負のdBm値であり、絶対値を足す計算ではありません。受端での信号から雑音を引きます。",
+      "say": "5番は、77、という内容でした。両方とも負のデシベルミリワット値であり、絶対値を足す計算ではありません。受端での信号から雑音を引きます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -292,6 +292,13 @@
         "−65 dBm",
         "−12 dBm"
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "dBm",
+      "meaning": "1 mWを基準とした電力のレベル",
+      "reading": "デシベルミリワット"
     }
   ]
 }
