@@ -124,7 +124,7 @@
       "id": "ask-9",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "問題の図の土の構成を表した模式図の記号を用いて、土粒子の密度ローs、を求める次の式のうち、正しいものはどれか。",
+      "say": "問題の図の土の構成を表した模式図の記号を用いて、土粒子の密度ローエス、を求める次の式のうち、正しいものはどれか。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ローsイコールエムsまたはブイsという内容でした。",
+      "say": "2番は、土粒子の質量エムの添字エスを、その体積ブイの添字エスで割る式でした。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "図の土粒子部分の質量エムsを、その体積ブイsで割ったものが土粒子の密度ローsです。",
+      "say": "密度は、単位体積にどれだけの質量があるかを表します。土の固体部分だけが対象なので、分子も分母も土粒子の値を使います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ローsイコールmまたはVという内容でした。",
+      "say": "1番は、土全体の質量エムを、土全体の体積ブイで割る式でした。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -182,7 +182,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "mまたはVは空気、水、土粒子を含む土全体の質量を全体積で割った湿潤密度であり、土粒子だけの密度ではありません。",
+      "say": "空気や水のすき間を含む全体を対象にすると、土粒子だけの密度は得られません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -190,7 +190,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ローsイコールブイvまたはブイsという内容でした。",
+      "say": "3番は、すき間の体積ブイの添字ブイを、土粒子の体積ブイの添字エスで割る式でした。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -201,7 +201,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ブイvまたはブイsは間隙体積と土粒子体積の比である間隙比で、密度を表す質量の項がありません。",
+      "say": "体積どうしを比べているので、すき間が固体部分の何倍かを表す間隙比になります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -209,7 +209,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ローsイコールブイwまたはブイvという内容でした。",
+      "say": "4番は、水の体積ブイの添字ダブリューを、すき間の体積ブイの添字ブイで割る式でした。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -220,7 +220,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ブイwまたはブイvは間隙体積に占める水の体積の割合である飽和度で、土粒子の密度ではありません。",
+      "say": "すき間の何割を水が占めるかを表しています。これは飽和度です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -228,7 +228,7 @@
       "id": "summary-20",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "図の全質量mや全体積V、間隙体積ブイvとは区別する。",
+      "say": "密度は質量を体積で割ります。両方が同じ範囲の値か、先に確かめましょう。",
       "transform_codes": [
         "format"
       ],
@@ -296,6 +296,46 @@
       "literal": "=",
       "meaning": "式・単位・公表ラベルの読み",
       "reading": "イコール"
+    },
+    {
+      "literal": "ρs",
+      "meaning": "土粒子の密度",
+      "reading": "ローエス"
+    },
+    {
+      "literal": "Ms",
+      "meaning": "土粒子だけの質量",
+      "reading": "エムの添字エス"
+    },
+    {
+      "literal": "Vs",
+      "meaning": "土粒子だけの体積",
+      "reading": "ブイの添字エス"
+    },
+    {
+      "literal": "M",
+      "meaning": "土全体の質量",
+      "reading": "エム"
+    },
+    {
+      "literal": "V",
+      "meaning": "土全体の体積",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "Vv",
+      "meaning": "すき間の体積",
+      "reading": "ブイの添字ブイ"
+    },
+    {
+      "literal": "Vw",
+      "meaning": "水の体積",
+      "reading": "ブイの添字ダブリュー"
+    },
+    {
+      "literal": "s",
+      "meaning": "設問中の記号",
+      "reading": "エス"
     }
   ],
   "figures": [
