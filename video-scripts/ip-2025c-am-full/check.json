@@ -3622,21 +3622,22 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:01:25+09:00",
+    "checked_at": "2026-12-02T16:18:46+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
     "checked_questions": 100,
-    "changed_questions": 4,
+    "changed_questions": 5,
     "held_questions": 0,
     "mechanical_status": "PASS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
@@ -3648,7 +3649,7 @@
       {
         "question_id": "ip-2025cbt-am-q2",
         "status": "PASS",
-        "sha256": "2fcb186b3747b5250a245eff7f81197be79e7061c53d38e98c94d9bcdd69d681",
+        "sha256": "6daa5d7b42e1b055bf3aa51136449269a2f91e92c6d3a881ca092e4103d0349c",
         "changes": [
           "ask"
         ]
@@ -3826,7 +3827,7 @@
       {
         "question_id": "ip-2025cbt-am-q37",
         "status": "PASS",
-        "sha256": "b9a020a8a178498f857fcfe26d005949e1e96f76924e584774a436f9db317067",
+        "sha256": "b2cc1f23b6fb2655839fade49ef5b1af38f3522c7e2fa7c7bd336ddbdfaa9d2f",
         "changes": [
           "ask"
         ]
@@ -3839,7 +3840,7 @@
       {
         "question_id": "ip-2025cbt-am-q39",
         "status": "PASS",
-        "sha256": "ef30e69ac339edfd598c73b7443596ad5c2216f710297cafebb7e5e1999e3f8f",
+        "sha256": "fa9a317953bbcb6597fc49f98bc902bfae6dd7103810e6b81e511bb6b44e14cd",
         "changes": [
           "ask"
         ]
@@ -3957,7 +3958,10 @@
       {
         "question_id": "ip-2025cbt-am-q62",
         "status": "PASS",
-        "sha256": "1a479e691c5623018bb4d3447e5ee57d4e15ede2c00d45bcf05deab9f0dc0472"
+        "sha256": "5d323c111d6dcb0a658e3b18876dab26aabf541fbe948e8f331e83581614e830",
+        "changes": [
+          "ask"
+        ]
       },
       {
         "question_id": "ip-2025cbt-am-q63",
@@ -4092,7 +4096,7 @@
       {
         "question_id": "ip-2025cbt-am-q89",
         "status": "PASS",
-        "sha256": "ec4347e4e4094c43e1eb0675ff9e7bebeacc26405d79c8d6ce49e3e677209515",
+        "sha256": "bf42f4b71f64bc88560f784e0f1a2293f1a337c234e8939634e32fb0e9b15f58",
         "changes": [
           "ask"
         ]
@@ -4152,6 +4156,10 @@
         "status": "PASS",
         "sha256": "df7d20175b08586ca826909a32ad30a74c268f0eb859bb9e48e34c9493de0d89"
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": false
+    }
   }
 }
