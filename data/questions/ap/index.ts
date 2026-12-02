@@ -1,4 +1,4 @@
-import { appendReplenishedQuestions } from "../published";
+import { appendReplenishedQuestions, publishedQuestions } from "../published";
 import officialWrittenQuestions from "./official-2021-autumn-pm.json";
 
 import official2024AutumnPM from "./official-2024-autumn-pm.json";
@@ -74,7 +74,7 @@ const QB13_OFFICIAL_QUESTIONS: Question[] = choiceExplanationOverlays.reduce<Que
 );
 
 
-export const AP_QUESTIONS: Question[] = appendReplenishedQuestions([...choiceExplanationOverlays.reduce<Question[]>(
+export const AP_QUESTIONS: Question[] = publishedQuestions(appendReplenishedQuestions([...choiceExplanationOverlays.reduce<Question[]>(
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
   applyIpaCorrections("ap", RAW_AP_QUESTIONS),
 ), ...official2022Spring as Question[]], [
@@ -91,4 +91,4 @@ export const AP_QUESTIONS: Question[] = appendReplenishedQuestions([...choiceExp
   official2017SpringPm,
   AP_2016_AUTUMN_PM_QUESTIONS,
   official2016SpringPm,
-]);
+]));
