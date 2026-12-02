@@ -35,7 +35,7 @@
     "question_official_label": "45"
   },
   "ask": {
-    "text": "粘膜筋板について、当てはまるものを1つ選んでください。",
+    "text": "粘膜筋板を有する臓器はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q45.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "粘膜筋板について、当てはまるものを1つ選んでください。",
+      "say": "粘膜筋板を有する臓器はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q45.reason1": 0,
+        "q45.reason2": 1,
+        "q45.reason3": 2,
+        "q45.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "胆囊には固有の筋層がありますが、粘膜筋板はありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ]
 }

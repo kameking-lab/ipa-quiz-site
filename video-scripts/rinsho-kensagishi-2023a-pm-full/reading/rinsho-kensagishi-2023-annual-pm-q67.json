@@ -35,7 +35,7 @@
     "question_official_label": "67"
   },
   "ask": {
-    "text": "エム、シー、ブイについて、当てはまるものを1つ選んでください。",
+    "text": "MCVが正常である患者の赤血球の大きさを測定し、健常人と比較した成績。考えられるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q67.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問67。エム、シー、ブイ。",
+      "say": "問67。エムシーブイ。",
       "transform_codes": [
         "label"
       ],
@@ -64,7 +64,7 @@
       "id": "q67.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エム、シー、ブイが正常である患者の赤血球の大きさを測定し、健常人と比較した成績、別冊エヌオー。 13、を別に示す。考えられるのはどれか。",
+      "say": "エムシーブイが正常である患者の赤血球の大きさを測定し、健常人と比較した成績、別冊13番を別に示す。考えられるのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -76,7 +76,7 @@
       "id": "q67.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "健常人と患者の赤血球直径の分布、別冊エヌオー。 13。",
+      "say": "健常人と患者の赤血球直径の分布、別冊13番。",
       "transform_codes": [
         "figure"
       ],
@@ -141,7 +141,7 @@
       "id": "q67.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エム、シー、ブイについて、当てはまるものを1つ選んでください。",
+      "say": "エムシーブイが正常である患者の赤血球の大きさを測定し、健常人と比較した成績。考えられるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -198,7 +198,7 @@
       "id": "q67.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、鉄欠乏性貧血という内容でした。鉄欠乏ではエム、シー、ブイ低下と低色素性が典型です。",
+      "say": "3番は、鉄欠乏性貧血という内容でした。鉄欠乏ではエムシーブイ低下と低色素性が典型です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q67.reason1": 0,
+        "q67.reason2": 1,
+        "q67.reason3": 2,
+        "q67.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,15 +330,14 @@
           "再生不良性貧血では骨髄低形成や複数系統の血球減少を見ます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "MCV",
-      "meaning": "英字・識別記号",
-      "reading": "エム、シー、ブイ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エムシーブイ"
     },
     {
       "literal": "N",

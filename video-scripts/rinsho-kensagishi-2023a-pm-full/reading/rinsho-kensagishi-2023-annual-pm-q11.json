@@ -35,7 +35,7 @@
     "question_official_label": "11"
   },
   "ask": {
-    "text": "第69回について、当てはまるものを1つ選んでください。",
+    "text": "ペルオキシダーゼに対する抗好中球細胞質抗体、MPO-ANCAが陽性となる疾患を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q11.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問11。第69回。",
+      "say": "問11。抗好中球細胞質抗体。",
       "transform_codes": [
         "label"
       ],
@@ -66,7 +66,7 @@
       "id": "q11.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。ビーehçet 病。",
+      "say": "1番。ベーチェット 病。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q11.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "第69回について、当てはまるものを1つ選んでください。",
+      "say": "ペルオキシダーゼに対する抗好中球細胞質抗体、エムピーオーアンカが陽性となる疾患を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -154,7 +154,7 @@
       "id": "q11.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビーehçet 病という内容でした。ビーehçet病では反復する口腔内潰瘍などを手掛かりにします。",
+      "say": "1番は、ベーチェット 病という内容でした。ベーチェット病では反復する口腔内潰瘍などを手掛かりにします。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -270,7 +270,7 @@
         "q11.reason4"
       ],
       "kind": "compare",
-      "title": "第69回",
+      "title": "抗好中球細胞質抗体",
       "rows": [
         [
           "4番",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q11.reason1": 0,
+        "q11.reason2": 1,
+        "q11.reason3": 2,
+        "q11.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -298,27 +303,26 @@
         "q11.summary1"
       ],
       "kind": "compare",
-      "title": "第69回",
+      "title": "抗好中球細胞質抗体",
       "rows": [
         [
           "5番",
           "筋炎では抗ARS抗体などが病型の手掛かりになります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "MPO",
       "meaning": "英字・識別記号",
-      "reading": "エム、ピー、オー"
+      "reading": "エムピーオー"
     },
     {
       "literal": "ANCA",
       "meaning": "英字・識別記号",
-      "reading": "エー、エヌ、シー、エー"
+      "reading": "エーエヌシーエー"
     },
     {
       "literal": "B",
@@ -333,7 +337,12 @@
     {
       "literal": "ARS",
       "meaning": "英字・識別記号",
-      "reading": "エー、アール、エス"
+      "reading": "エーアールエス"
+    },
+    {
+      "literal": "Behçet",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ベーチェット"
     }
   ]
 }

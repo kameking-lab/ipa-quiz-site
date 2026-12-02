@@ -38,7 +38,7 @@
     "question_official_label": "89"
   },
   "ask": {
-    "text": "第69回について、当てはまるものを2つ選んでください。",
+    "text": "間接抗グロブリン試験で使用される反応増強剤はどれですか。2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -47,7 +47,7 @@
       "id": "q89.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問89。第69回。",
+      "say": "問89。2 つ選べ。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "q89.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。低イオン強度溶液、エル、アイ、エス、エス。",
+      "say": "3番。低イオン強度溶液、エルアイエスエス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -102,7 +102,7 @@
       "id": "q89.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。ジチオスレイトール、ディー、ティー、ティー。",
+      "say": "4番。ジチオスレイトール、ディーティーティー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -113,7 +113,7 @@
       "id": "q89.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ポリエチレングリコール溶液、ピー、イー、ジー。",
+      "say": "5番。ポリエチレングリコール溶液、ピーイージー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "q89.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "第69回について、当てはまるものを2つ選んでください。",
+      "say": "間接抗グロブリン試験で使用される反応増強剤はどれですか。2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -134,7 +134,7 @@
       "id": "q89.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、低イオン強度溶液、エル、アイ、エス、エス。5番、ポリエチレングリコール溶液、ピー、イー、ジー。",
+      "say": "正解は、3番、低イオン強度溶液、エルアイエスエス。5番、ポリエチレングリコール溶液、ピーイージー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "q89.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、低イオン強度溶液、エル、アイ、エス、エスという内容でした。低イオン強度の環境で赤血球への抗体結合を促します。",
+      "say": "3番は、低イオン強度溶液、エルアイエスエスという内容でした。低イオン強度の環境で赤血球への抗体結合を促します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -160,7 +160,7 @@
       "id": "q89.reason2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ポリエチレングリコール溶液、ピー、イー、ジーという内容でした。ピー、イー、ジーは赤血球と抗体の反応を増強します。",
+      "say": "5番は、ポリエチレングリコール溶液、ピーイージーという内容でした。ピーイージーは赤血球と抗体の反応を増強します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q89.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ジチオスレイトール、ディー、ティー、ティーという内容でした。ディー、ティー、ティーはジスルフィド結合を還元する処理試薬です。",
+      "say": "4番は、ジチオスレイトール、ディーティーティーという内容でした。ディーティーティーはジスルフィド結合を還元する処理試薬です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -276,7 +276,7 @@
         "q89.reason4"
       ],
       "kind": "compare",
-      "title": "第69回",
+      "title": "2 つ選べ",
       "rows": [
         [
           "3番",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q89.reason1": 0,
+        "q89.reason2": 1,
+        "q89.reason3": 2,
+        "q89.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -304,32 +309,31 @@
         "q89.summary1"
       ],
       "kind": "compare",
-      "title": "第69回",
+      "title": "2 つ選べ",
       "rows": [
         [
           "4番",
           "DTTはジスルフィド結合を還元する処理試薬です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "LISS",
-      "meaning": "英字・識別記号",
-      "reading": "エル、アイ、エス、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エルアイエスエス"
     },
     {
       "literal": "DTT",
-      "meaning": "英字・識別記号",
-      "reading": "ディー、ティー、ティー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ディーティーティー"
     },
     {
       "literal": "PEG",
-      "meaning": "英字・識別記号",
-      "reading": "ピー、イー、ジー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ピーイージー"
     }
   ]
 }

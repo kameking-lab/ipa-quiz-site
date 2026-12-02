@@ -35,7 +35,7 @@
     "question_official_label": "6"
   },
   "ask": {
-    "text": "77歳について、当てはまるものを1つ選んでください。",
+    "text": "農作業で虫に刺されたため診療所を受診し、マダニ咬症と診断された。考えられる疾患を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q6.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問6。77歳。",
+      "say": "問6。農作業で虫に刺されたため診療所。",
       "transform_codes": [
         "label"
       ],
@@ -110,7 +110,7 @@
       "id": "q6.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。重症熱性血小板減少症候群、エス、エフ、ティー、エス。",
+      "say": "5番。重症熱性血小板減少症候群、エスエフティーエス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q6.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "77歳について、当てはまるものを1つ選んでください。",
+      "say": "農作業で虫に刺されたため診療所を受診し、マダニ咬症と診断された。考えられる疾患を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q6.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、重症熱性血小板減少症候群、エス、エフ、ティー、エス。",
+      "say": "正解は、5番、重症熱性血小板減少症候群、エスエフティーエス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q6.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、重症熱性血小板減少症候群、エス、エフ、ティー、エスという内容でした。マダニ咬傷後に発症し得る感染症です。",
+      "say": "5番は、重症熱性血小板減少症候群、エスエフティーエスという内容でした。マダニ咬傷後に発症し得る感染症です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -270,7 +270,7 @@
         "q6.reason4"
       ],
       "kind": "compare",
-      "title": "77 歳",
+      "title": "農作業で虫に刺されたため診療所",
       "rows": [
         [
           "5番",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q6.reason1": 0,
+        "q6.reason2": 1,
+        "q6.reason3": 2,
+        "q6.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -298,22 +303,21 @@
         "q6.summary1"
       ],
       "kind": "compare",
-      "title": "77 歳",
+      "title": "農作業で虫に刺されたため診療所",
       "rows": [
         [
           "4番",
           "デング熱は主にヤブカの仲間が媒介します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "SFTS",
-      "meaning": "英字・識別記号",
-      "reading": "エス、エフ、ティー、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エスエフティーエス"
     }
   ]
 }

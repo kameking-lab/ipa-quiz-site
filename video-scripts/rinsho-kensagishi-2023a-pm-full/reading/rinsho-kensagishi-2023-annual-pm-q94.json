@@ -35,7 +35,7 @@
     "question_official_label": "94"
   },
   "ask": {
-    "text": "ある疾患について、当てはまるものを1つ選んでください。",
+    "text": "ある疾患の罹患率を調べるために行うものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q94.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ある疾患について、当てはまるものを1つ選んでください。",
+      "say": "ある疾患の罹患率を調べるために行うものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q94.reason1": 0,
+        "q94.reason2": 1,
+        "q94.reason3": 2,
+        "q94.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "症例対照研究は発症の有無から出発し、主にオッズ比を求めます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ]
 }

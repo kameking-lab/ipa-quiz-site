@@ -35,7 +35,7 @@
     "question_official_label": "81"
   },
   "ask": {
-    "text": "フローサイトメトリで誤っているについて、誤っているものを1つ選んでください。",
+    "text": "フローサイトメトリで誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q81.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "フローサイトメトリで誤っているについて、誤っているものを1つ選んでください。",
+      "say": "フローサイトメトリで誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q81.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、蛍光強度は細胞数を反映する。",
+      "say": "選ぶ答えは、3番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「蛍光強度は細胞数を反映する」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q81.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、蛍光強度は細胞数を反映するという内容でした。蛍光強度は1細胞ごとの標識量を反映し、細胞数とは別です。",
+      "say": "3番は、蛍光強度は細胞数を反映するという内容でした。この記述は誤りです。蛍光強度は1細胞ごとの標識量を反映し、細胞数とは別です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q81.reason1": 0,
+        "q81.reason2": 1,
+        "q81.reason3": 2,
+        "q81.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "レーザー光で蛍光色素を励起します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ]
 }

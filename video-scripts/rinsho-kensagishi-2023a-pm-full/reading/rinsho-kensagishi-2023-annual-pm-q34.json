@@ -69,7 +69,7 @@
       "id": "q34.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。イー、ディー、ティー、エー 加血漿では高値となる。",
+      "say": "1番。イーディーティーエー 加血漿では高値となる。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -172,7 +172,7 @@
       "id": "q34.reason3",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イー、ディー、ティー、エー 加血漿では高値となるという内容でした。イー、ディー、ティー、エーはカルシウムをキレートするため、カルシウム測定用の検体には適しません。",
+      "say": "1番は、イーディーティーエー 加血漿では高値となるという内容でした。イーディーティーエーはカルシウムをキレートするため、カルシウム測定用の検体には適しません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q34.reason1": 0,
+        "q34.reason2": 1,
+        "q34.reason3": 2,
+        "q34.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,15 +316,14 @@
           "細胞内液の主な陽イオンはカリウムです"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "EDTA",
-      "meaning": "英字・識別記号",
-      "reading": "イー、ディー、ティー、エー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "イーディーティーエー"
     },
     {
       "literal": "²",

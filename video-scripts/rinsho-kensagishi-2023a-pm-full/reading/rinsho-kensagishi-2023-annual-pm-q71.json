@@ -38,7 +38,7 @@
     "question_official_label": "71"
   },
   "ask": {
-    "text": "第69回について、当てはまるものを2つ選んでください。",
+    "text": "サルモネラ属のチフス菌について正しい記述を2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -47,7 +47,7 @@
       "id": "q71.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問71。第69回。",
+      "say": "問71。2 つ選べ。",
       "transform_codes": [
         "label"
       ],
@@ -57,7 +57,7 @@
       "id": "q71.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エスalmonella enterica subsp。 enterica serovar ティーyphi について正しいのはどれか。2つ選べ。",
+      "say": "サルモネラ エンテリカ サブスペシーズ。 エンテリカ セロバー タイフィ について正しいのはどれか。2つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -113,7 +113,7 @@
       "id": "q71.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ティー、エス、アイ寒天培地でブドウ糖からのガスを産生する。",
+      "say": "5番。ティーエスアイ寒天培地でブドウ糖からのガスを産生する。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "q71.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "第69回について、当てはまるものを2つ選んでください。",
+      "say": "サルモネラ属のチフス菌について正しい記述を2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -196,7 +196,7 @@
       "id": "q71.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ティー、エス、アイ寒天培地でブドウ糖からのガスを産生するという内容でした。チフス菌はブドウ糖からガスを産生しない性状が鑑別点です。",
+      "say": "5番は、ティーエスアイ寒天培地でブドウ糖からのガスを産生するという内容でした。チフス菌はブドウ糖からガスを産生しない性状が鑑別点です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -276,7 +276,7 @@
         "q71.reason4"
       ],
       "kind": "compare",
-      "title": "第69回",
+      "title": "2 つ選べ",
       "rows": [
         [
           "2番",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q71.reason1": 0,
+        "q71.reason2": 1,
+        "q71.reason3": 2,
+        "q71.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -304,15 +309,14 @@
         "q71.summary1"
       ],
       "kind": "compare",
-      "title": "第69回",
+      "title": "2 つ選べ",
       "rows": [
         [
           "5番",
           "チフス菌はブドウ糖からガスを産生しない性状が鑑別点です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -328,8 +332,33 @@
     },
     {
       "literal": "TSI",
-      "meaning": "英字・識別記号",
-      "reading": "ティー、エス、アイ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ティーエスアイ"
+    },
+    {
+      "literal": "Salmonella",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "サルモネラ"
+    },
+    {
+      "literal": "enterica",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エンテリカ"
+    },
+    {
+      "literal": "serovar",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "セロバー"
+    },
+    {
+      "literal": "Typhi",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "タイフィ"
+    },
+    {
+      "literal": "subsp",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "サブスペシーズ"
     }
   ]
 }

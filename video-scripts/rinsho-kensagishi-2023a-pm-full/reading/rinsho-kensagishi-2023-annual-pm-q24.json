@@ -35,7 +35,7 @@
     "question_official_label": "24"
   },
   "ask": {
-    "text": "超音波検査で深度に応じて受信について、当てはまるものを1つ選んでください。",
+    "text": "超音波検査で深度に応じて受信の感度を変える機能はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q24.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。エス、ティー、シー、sensitivity time control。",
+      "say": "5番。エスティーシー、センシティビティタイムコントロール。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q24.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "超音波検査で深度に応じて受信について、当てはまるものを1つ選んでください。",
+      "say": "超音波検査で深度に応じて受信の感度を変える機能はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q24.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、エス、ティー、シー、sensitivity time control。",
+      "say": "正解は、5番、エスティーシー、センシティビティタイムコントロール。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q24.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エス、ティー、シー、sensitivity time controlという内容でした。感度は、病気のある人を陽性と判定できる割合です。エス、ティー、シーは深さに応じた受信感度の補正です。",
+      "say": "5番は、エスティーシー、センシティビティタイムコントロールという内容でした。感度は、病気のある人を陽性と判定できる割合です。エスティーシーは深さに応じた受信感度の補正です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q24.reason1": 0,
+        "q24.reason2": 1,
+        "q24.reason3": 2,
+        "q24.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "ダイナミックレンジは表示する信号強度の幅に関係します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -317,8 +321,18 @@
     },
     {
       "literal": "STC",
-      "meaning": "英字・識別記号",
-      "reading": "エス、ティー、シー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エスティーシー"
+    },
+    {
+      "literal": "control",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "コントロール"
+    },
+    {
+      "literal": "sensitivity time control",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "センシティビティタイムコントロール"
     }
   ]
 }

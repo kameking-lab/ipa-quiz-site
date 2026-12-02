@@ -35,7 +35,7 @@
     "question_official_label": "74"
   },
   "ask": {
-    "text": "検査について、でないものを1つ選んでください。",
+    "text": "検査が有用でないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q74.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。抗菌薬関連下痢症を疑う患者の糞便中シーlostridioides difficile トキシン抗原検査。",
+      "say": "5番。抗菌薬関連下痢症を疑う患者の糞便中クロストリディオイデス ディフィシル トキシン抗原検査。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q74.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "検査について、でないものを1つ選んでください。",
+      "say": "検査が有用でないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q74.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、尿路感染症を疑う患者の尿中レジオネラ抗原検査。",
+      "say": "選ぶ答えは、3番。条件に当てはまらないものを選ぶ問題です。該当する記述は、「尿路感染症を疑う患者の尿中レジオネラ抗原検査」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -190,7 +190,7 @@
       "id": "q74.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、抗菌薬関連下痢症を疑う患者の糞便中シーlostridioides difficile トキシン抗原検査という内容でした。便中毒素の検出はシー。difficile感染症の評価に用いられます。",
+      "say": "5番は、抗菌薬関連下痢症を疑う患者の糞便中クロストリディオイデス ディフィシル トキシン抗原検査という内容でした。便中毒素の検出はシー。ディフィシル感染症の評価に用いられます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q74.reason1": 0,
+        "q74.reason2": 1,
+        "q74.reason3": 2,
+        "q74.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "便中毒素の検出はC. difficile感染症の評価に用いられます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -314,6 +318,16 @@
       "literal": "C",
       "meaning": "英字・識別記号",
       "reading": "シー"
+    },
+    {
+      "literal": "Clostridioides",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "クロストリジオイデス"
+    },
+    {
+      "literal": "difficile",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ディフィシル"
     }
   ]
 }

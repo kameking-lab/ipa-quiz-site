@@ -38,7 +38,7 @@
     "question_official_label": "59"
   },
   "ask": {
-    "text": "第69回について、当てはまるものを2つ選んでください。",
+    "text": "PTが正常でAPTTが延長しているとき、考えられるものを2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -47,7 +47,7 @@
       "id": "q59.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問59。第69回。",
+      "say": "問59。凝固検査の結果。",
       "transform_codes": [
         "label"
       ],
@@ -57,7 +57,7 @@
       "id": "q59.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ピー、ティー 正常、エー、ピー、ティー、ティー 延長のときに考えられるのはどれか。2つ選べ。",
+      "say": "ピーティー 正常、エーピーティーティー 延長のときに考えられるのはどれか。2つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -124,7 +124,7 @@
       "id": "q59.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "第69回について、当てはまるものを2つ選んでください。",
+      "say": "ピーティーが正常でエーピーティーティーが延長しているとき、考えられるものを2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -148,7 +148,7 @@
       "id": "q59.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、血友病エーという内容でした。第ブイ、アイ、アイ、アイ因子が欠乏し、内因系のエー、ピー、ティー、ティーが延長します。",
+      "say": "1番は、血友病エーという内容でした。第ブイ、アイ、アイ、アイ因子が欠乏し、内因系のエーピーティーティーが延長します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -160,7 +160,7 @@
       "id": "q59.reason2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、抗リン脂質抗体症候群という内容でした。ループスアンチコアグラントによりエー、ピー、ティー、ティーが延長し得ます。",
+      "say": "5番は、抗リン脂質抗体症候群という内容でした。ループスアンチコアグラントによりエーピーティーティーが延長し得ます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "q59.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、重度肝障害という内容でした。重度肝障害では複数の凝固因子が減り、ピー、ティーも延長し得ます。",
+      "say": "2番は、重度肝障害という内容でした。重度肝障害では複数の凝固因子が減り、ピーティーも延長し得ます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q59.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ビタミンケー 欠乏症という内容でした。ビタミンケー欠乏では外因系の第ブイ、アイ、アイ因子が低下し、ピー、ティーに反映されます。",
+      "say": "4番は、ビタミンケー 欠乏症という内容でした。ビタミンケー欠乏では外因系の第ブイ、アイ、アイ因子が低下し、ピーティーに反映されます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -276,7 +276,7 @@
         "q59.reason4"
       ],
       "kind": "compare",
-      "title": "第69回",
+      "title": "凝固検査の結果",
       "rows": [
         [
           "1番",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q59.reason1": 0,
+        "q59.reason2": 1,
+        "q59.reason3": 2,
+        "q59.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -304,27 +309,26 @@
         "q59.summary1"
       ],
       "kind": "compare",
-      "title": "第69回",
+      "title": "凝固検査の結果",
       "rows": [
         [
           "4番",
           "ビタミンK欠乏では外因系の第VII因子が低下し、PTに反映されます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "PT",
-      "meaning": "英字・識別記号",
-      "reading": "ピー、ティー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ピーティー"
     },
     {
       "literal": "APTT",
-      "meaning": "英字・識別記号",
-      "reading": "エー、ピー、ティー、ティー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーピーティーティー"
     },
     {
       "literal": "A",
@@ -339,7 +343,7 @@
     {
       "literal": "VIII",
       "meaning": "英字・識別記号",
-      "reading": "ブイ、アイ、アイ、アイ"
+      "reading": "ブイアイアイアイ"
     },
     {
       "literal": "V",
@@ -349,7 +353,7 @@
     {
       "literal": "VII",
       "meaning": "英字・識別記号",
-      "reading": "ブイ、アイ、アイ"
+      "reading": "ブイアイアイ"
     }
   ]
 }

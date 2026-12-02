@@ -35,7 +35,7 @@
     "question_official_label": "21"
   },
   "ask": {
-    "text": "機能と部位について、誤っているものを1つ選んでください。",
+    "text": "機能と部位の組合せで誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -88,7 +88,7 @@
       "id": "q21.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。言語ビーroca 野。",
+      "say": "3番。言語ブローカ 野。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q21.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "機能と部位について、誤っているものを1つ選んでください。",
+      "say": "機能と部位の組合せで誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q21.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、運動中心後回。",
+      "say": "選ぶ答えは、1番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「運動中心後回」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q21.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、運動中心後回という内容でした。中心後回は体性感覚、運動は中心前回です。",
+      "say": "1番は、運動中心後回という内容でした。この記述は誤りです。中心後回は体性感覚、運動は中心前回です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -166,7 +166,7 @@
       "id": "q21.reason3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、言語ビーroca 野という内容でした。ビーroca野は発語に関係します。",
+      "say": "3番は、言語ブローカ 野という内容でした。ブローカ野は発語に関係します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q21.reason1": 0,
+        "q21.reason2": 1,
+        "q21.reason3": 2,
+        "q21.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "横側頭回に一次聴覚野があります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -314,6 +318,11 @@
       "literal": "B",
       "meaning": "英字・識別記号",
       "reading": "ビー"
+    },
+    {
+      "literal": "Broca",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ブローカ"
     }
   ]
 }

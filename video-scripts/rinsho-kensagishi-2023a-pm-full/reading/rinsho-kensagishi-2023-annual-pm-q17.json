@@ -38,7 +38,7 @@
     "question_official_label": "17"
   },
   "ask": {
-    "text": "標準12 誘導心電図、別冊エヌオー。 2について、当てはまるものを2つ選んでください。",
+    "text": "認められる所見を2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -67,7 +67,7 @@
       "id": "q17.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "標準12 誘導心電図、別冊エヌオー。 2、を別に示す。認められる所見はどれか。2つ選べ。",
+      "say": "標準12 誘導心電図、別冊2番を別に示す。認められる所見はどれか。2つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -79,7 +79,7 @@
       "id": "q17.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "標準12誘導心電図、別冊エヌオー。 2。",
+      "say": "標準12誘導心電図、別冊2番。",
       "transform_codes": [
         "figure"
       ],
@@ -144,7 +144,7 @@
       "id": "q17.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "標準12 誘導心電図、別冊エヌオー。 2について、当てはまるものを2つ選んでください。",
+      "say": "認められる所見を2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -192,7 +192,7 @@
       "id": "q17.reason3",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、右脚ブロックという内容でした。右脚ブロックに典型的なブイ、添え字1、の終末陽性波を主所見とする波形ではありません。",
+      "say": "1番は、右脚ブロックという内容でした。右脚ブロックに典型的なブイ、添え字1の終末陽性波を主所見とする波形ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -316,7 +316,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q17.reason1": 0,
+        "q17.reason2": 1,
+        "q17.reason3": 2,
+        "q17.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -331,8 +336,7 @@
           "予定より早く出た単発の心室波形を主所見とする図ではありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -344,7 +348,7 @@
     {
       "literal": "QRS",
       "meaning": "英字・識別記号",
-      "reading": "キュー、アール、エス"
+      "reading": "キューアールエス"
     },
     {
       "literal": "P",

@@ -35,7 +35,7 @@
     "question_official_label": "90"
   },
   "ask": {
-    "text": "法律とそれに規定されている内容について、当てはまるものを1つ選んでください。",
+    "text": "法律とそれに規定されている内容の組合せで正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q90.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "法律とそれに規定されている内容について、当てはまるものを1つ選んでください。",
+      "say": "法律とそれに規定されている内容の組合せで正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q90.reason1": 0,
+        "q90.reason2": 1,
+        "q90.reason3": 2,
+        "q90.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "地域包括支援センターは介護保険法に規定されます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "evidence": [

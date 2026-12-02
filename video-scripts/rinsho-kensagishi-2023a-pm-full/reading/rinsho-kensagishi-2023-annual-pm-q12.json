@@ -35,7 +35,7 @@
     "question_official_label": "12"
   },
   "ask": {
-    "text": "急性期について、当てはまるものを1つ選んでください。",
+    "text": "急性期の過換気症候群で低下するものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q12.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "急性期について、当てはまるものを1つ選んでください。",
+      "say": "急性期の過換気症候群で低下するものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -282,7 +282,7 @@
         ],
         [
           "3番",
-          "二酸化炭素の低下で動脈血pHは上昇します"
+          "2酸化炭素の低下で動脈血pHは上昇します"
         ],
         [
           "4番",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q12.reason1": 0,
+        "q12.reason2": 1,
+        "q12.reason3": 2,
+        "q12.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "血清ナトリウム低下は急性過換気の特徴ではありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "HCO",
       "meaning": "英字・識別記号",
-      "reading": "エイチ、シー、オー"
+      "reading": "エイチシーオー"
     },
     {
       "literal": "P",
@@ -323,7 +327,7 @@
     {
       "literal": "CO",
       "meaning": "英字・識別記号",
-      "reading": "シー、オー"
+      "reading": "シーオー"
     },
     {
       "literal": "H",

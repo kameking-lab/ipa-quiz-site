@@ -69,7 +69,7 @@
       "id": "q97.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。ビーluetooth。",
+      "say": "1番。ブルートゥース。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -80,7 +80,7 @@
       "id": "q97.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。ジー、ピー、エス。",
+      "say": "2番。ジーピーエス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -91,7 +91,7 @@
       "id": "q97.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。エイチ、ディー、エム、アイ。",
+      "say": "3番。エイチディーエムアイ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -102,7 +102,7 @@
       "id": "q97.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。ユー、エス、ビー。",
+      "say": "4番。ユーエスビー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -134,7 +134,7 @@
       "id": "q97.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、ビーluetooth。5番、ダブリューアイ、エフアイ。",
+      "say": "正解は、1番、ブルートゥース。5番、ダブリューアイ、エフアイ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "q97.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビーluetoothという内容でした。ビーluetoothは2.4ギガヘルツ帯を使います。",
+      "say": "1番は、ブルートゥースという内容でした。ブルートゥースは2.4ギガヘルツ帯を使います。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "q97.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ジー、ピー、エスという内容でした。ジー、ピー、エスの代表的な測位信号エル1は約1.575ギガヘルツです。",
+      "say": "2番は、ジーピーエスという内容でした。ジーピーエスの代表的な測位信号エル1は約1.575ギガヘルツです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "q97.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エイチ、ディー、エム、アイという内容でした。通常のエイチ、ディー、エム、アイは映像、音声の有線インターフェースです。",
+      "say": "3番は、エイチディーエムアイという内容でした。通常のエイチディーエムアイは映像、音声の有線インターフェースです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q97.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ユー、エス、ビーという内容でした。通常のユー、エス、ビーは有線インターフェースです。",
+      "say": "4番は、ユーエスビーという内容でした。通常のユーエスビーは有線インターフェースです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q97.reason1": 0,
+        "q97.reason2": 1,
+        "q97.reason3": 2,
+        "q97.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,8 +316,7 @@
           "通常のUSBは有線インターフェースです"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -328,18 +332,18 @@
     },
     {
       "literal": "GPS",
-      "meaning": "英字・識別記号",
-      "reading": "ジー、ピー、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ジーピーエス"
     },
     {
       "literal": "HDMI",
-      "meaning": "英字・識別記号",
-      "reading": "エイチ、ディー、エム、アイ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エイチディーエムアイ"
     },
     {
       "literal": "USB",
-      "meaning": "英字・識別記号",
-      "reading": "ユー、エス、ビー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ユーエスビー"
     },
     {
       "literal": "W",
@@ -360,6 +364,11 @@
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "Bluetooth",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ブルートゥース"
     }
   ]
 }

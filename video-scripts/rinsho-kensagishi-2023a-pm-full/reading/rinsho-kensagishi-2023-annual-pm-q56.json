@@ -35,7 +35,7 @@
     "question_official_label": "56"
   },
   "ask": {
-    "text": "病理解剖について、適切でないものを1つ選んでください。",
+    "text": "病理解剖において、剖検医の直接指示のもとで行う臨床検査技師の役割として適切でないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q56.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "病理解剖について、適切でないものを1つ選んでください。",
+      "say": "病理解剖において、剖検医の直接指示のもとで行う臨床検査技師の役割として適切でないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q56.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、遺族への説明。",
+      "say": "選ぶ答えは、5番。不適切なものを選ぶ問題です。該当する記述は、「遺族への説明」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q56.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、遺族への説明という内容でした。剖検に関する遺族への説明は剖検医が担当します。",
+      "say": "5番は、遺族への説明という内容でした。この記述は誤りです。剖検に関する遺族への説明は剖検医が担当します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q56.reason1": 0,
+        "q56.reason2": 1,
+        "q56.reason3": 2,
+        "q56.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "剖検後の縫合は補助作業に含まれます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "evidence": [

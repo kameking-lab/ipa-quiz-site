@@ -69,7 +69,7 @@
       "id": "q41.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。アイ、シー、ジー 試験。",
+      "say": "1番。アイシージー 試験。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -80,7 +80,7 @@
       "id": "q41.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。血清エー、エル、ティー。",
+      "say": "2番。血清エーエルティー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -134,7 +134,7 @@
       "id": "q41.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、アイ、シー、ジー 試験。3番、血中アンモニア。",
+      "say": "正解は、1番、アイシージー 試験。3番、血中アンモニア。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "q41.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アイ、シー、ジー 試験という内容でした。静注した色素が肝で処理、排泄される過程を見ます。",
+      "say": "1番は、アイシージー 試験という内容でした。静注した色素が肝で処理、排泄される過程を見ます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "q41.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、血清エー、エル、ティーという内容でした。エー、エル、ティーは主に肝細胞の障害を示します。",
+      "say": "2番は、血清エーエルティーという内容でした。エーエルティーは主に肝細胞の障害を示します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q41.reason1": 0,
+        "q41.reason2": 1,
+        "q41.reason3": 2,
+        "q41.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,20 +316,19 @@
           "血清コリンエステラーゼは肝の蛋白合成能を反映します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "ICG",
-      "meaning": "英字・識別記号",
-      "reading": "アイ、シー、ジー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "アイシージー"
     },
     {
       "literal": "ALT",
-      "meaning": "英字・識別記号",
-      "reading": "エー、エル、ティー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーエルティー"
     },
     {
       "literal": "・",

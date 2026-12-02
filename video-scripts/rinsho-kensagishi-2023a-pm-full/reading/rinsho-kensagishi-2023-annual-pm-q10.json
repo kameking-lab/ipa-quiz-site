@@ -35,7 +35,7 @@
     "question_official_label": "10"
   },
   "ask": {
-    "text": "発現蛋白について、当てはまるものを1つ選んでください。",
+    "text": "発現蛋白の機能亢進により発がん性を発揮するものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q10.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エー、ピー、シー。",
+      "say": "1番。エーピーシー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -88,7 +88,7 @@
       "id": "q10.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。エム、ワイ、シー。",
+      "say": "3番。エムワイシー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q10.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "発現蛋白について、当てはまるものを1つ選んでください。",
+      "say": "発現蛋白の機能亢進により発がん性を発揮するものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q10.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、エム、ワイ、シー。",
+      "say": "正解は、3番、エムワイシー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q10.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エム、ワイ、シーという内容でした。エム、ワイ、シーの機能が増すと増殖に関係する転写が促されます。",
+      "say": "3番は、エムワイシーという内容でした。エムワイシーの機能が増すと増殖に関係する転写が促されます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "q10.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エー、ピー、シーという内容でした。エー、ピー、シーの機能喪失はダブリューnt経路の制御を外します。",
+      "say": "1番は、エーピーシーという内容でした。エーピーシーの機能喪失はウィント経路の制御を外します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q10.reason1": 0,
+        "q10.reason2": 1,
+        "q10.reason3": 2,
+        "q10.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,35 +310,34 @@
           "TP53はDNA損傷などに応じて細胞周期停止を誘導します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "APC",
-      "meaning": "英字・識別記号",
-      "reading": "エー、ピー、シー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーピーシー"
     },
     {
       "literal": "BRCA",
       "meaning": "英字・識別記号",
-      "reading": "ビー、アール、シー、エー"
+      "reading": "ビーアールシーエー"
     },
     {
       "literal": "MYC",
-      "meaning": "英字・識別記号",
-      "reading": "エム、ワイ、シー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エムワイシー"
     },
     {
       "literal": "RB",
       "meaning": "英字・識別記号",
-      "reading": "アール、ビー"
+      "reading": "アールビー"
     },
     {
       "literal": "TP",
       "meaning": "英字・識別記号",
-      "reading": "ティー、ピー"
+      "reading": "ティーピー"
     },
     {
       "literal": "W",
@@ -343,7 +347,7 @@
     {
       "literal": "DNA",
       "meaning": "英字・識別記号",
-      "reading": "ディー、エヌ、エー"
+      "reading": "ディーエヌエー"
     }
   ]
 }

@@ -35,7 +35,7 @@
     "question_official_label": "30"
   },
   "ask": {
-    "text": "ビー、エヌ、ピーについて、誤っているものを1つ選んでください。",
+    "text": "BNP について誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q30.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問30。ビー、エヌ、ピー。",
+      "say": "問30。ビーエヌピー。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q30.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ビー、エヌ、ピー について誤っているのはどれか。",
+      "say": "ビーエヌピー について誤っているのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q30.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ビー、エヌ、ピーについて、誤っているものを1つ選んでください。",
+      "say": "ビーエヌピー について誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q30.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、血清で測定する。",
+      "say": "選ぶ答えは、1番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「血清で測定する」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q30.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、血清で測定するという内容でした。血漿は、血液が固まる前の液体成分です。ビー、エヌ、ピーの標準的な検体はイー、ディー、ティー、エー血漿です。",
+      "say": "1番は、血清で測定するという内容でした。この記述は誤りです。血漿は、血液が固まる前の液体成分です。ビーエヌピーの標準的な検体はイー、ディー、ティー、エー血漿です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q30.reason1": 0,
+        "q30.reason2": 1,
+        "q30.reason3": 2,
+        "q30.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "腎のナトリウム排泄を促します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "BNP",
-      "meaning": "英字・識別記号",
-      "reading": "ビー、エヌ、ピー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ビーエヌピー"
     },
     {
       "literal": "N",
@@ -328,7 +332,7 @@
     {
       "literal": "EDTA",
       "meaning": "英字・識別記号",
-      "reading": "イー、ディー、ティー、エー"
+      "reading": "イーディーティーエー"
     },
     {
       "literal": "・",

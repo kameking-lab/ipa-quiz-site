@@ -35,7 +35,7 @@
     "question_official_label": "28"
   },
   "ask": {
-    "text": "熱画像検査、サーモグラフィ、で高温相について、当てはまるものを1つ選んでください。",
+    "text": "熱画像検査、サーモグラフィ、で高温相を示すことが多い病態はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -99,7 +99,7 @@
       "id": "q28.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。アールaynaud 現象。",
+      "say": "4番。レイノー 現象。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q28.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "熱画像検査、サーモグラフィ、で高温相について、当てはまるものを1つ選んでください。",
+      "say": "熱画像検査、サーモグラフィ、で高温相を示すことが多い病態はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -178,7 +178,7 @@
       "id": "q28.reason4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アールaynaud 現象という内容でした。末梢血管の攣縮で冷たい相が現れます。",
+      "say": "4番は、レイノー 現象という内容でした。末梢血管の攣縮で冷たい相が現れます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q28.reason1": 0,
+        "q28.reason2": 1,
+        "q28.reason3": 2,
+        "q28.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "末梢への動脈血流が減って温度は低くなります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -314,6 +318,11 @@
       "literal": "R",
       "meaning": "英字・識別記号",
       "reading": "アール"
+    },
+    {
+      "literal": "Raynaud",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "レイノー"
     }
   ]
 }

@@ -38,7 +38,7 @@
     "question_official_label": "27"
   },
   "ask": {
-    "text": "医療用エム、アール、アイ検査で使用するについて、当てはまるものを2つ選んでください。",
+    "text": "医療用MRI検査で使用するについて、当てはまるものを2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -47,7 +47,7 @@
       "id": "q27.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問27。医療用エム、アール、アイ検査で使用する。",
+      "say": "問27。医療用エムアールアイ検査で使用する。",
       "transform_codes": [
         "label"
       ],
@@ -57,7 +57,7 @@
       "id": "q27.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "医療用エム、アール、アイ検査で使用するのはどれか。2つ選べ。",
+      "say": "医療用エムアールアイ検査で使用するのはどれか。2つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -113,7 +113,7 @@
       "id": "q27.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。超常磁性酸化鉄製剤、エス、ピー、アイ、オー。",
+      "say": "5番。超常磁性酸化鉄製剤、エスピーアイオー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "q27.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "医療用エム、アール、アイ検査で使用するについて、当てはまるものを2つ選んでください。",
+      "say": "医療用エムアールアイ検査で使用するについて、当てはまるものを2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -134,7 +134,7 @@
       "id": "q27.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、ガドリニウム製剤。5番、超常磁性酸化鉄製剤、エス、ピー、アイ、オー。",
+      "say": "正解は、4番、ガドリニウム製剤。5番、超常磁性酸化鉄製剤、エスピーアイオー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "q27.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ガドリニウム製剤という内容でした。ガドリニウム製剤はエム、アール、アイ信号を変化させます。",
+      "say": "4番は、ガドリニウム製剤という内容でした。ガドリニウム製剤はエムアールアイ信号を変化させます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -160,7 +160,7 @@
       "id": "q27.reason2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、超常磁性酸化鉄製剤、エス、ピー、アイ、オーという内容でした。エス、ピー、アイ、オーの磁性はエム、アール、アイでの信号低下に利用されます。",
+      "say": "5番は、超常磁性酸化鉄製剤、エスピーアイオーという内容でした。エスピーアイオーの磁性はエムアールアイでの信号低下に利用されます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q27.reason1": 0,
+        "q27.reason2": 1,
+        "q27.reason3": 2,
+        "q27.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,20 +316,19 @@
           "硫酸バリウムは主に消化管のX線造影に用います"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "MRI",
-      "meaning": "英字・識別記号",
-      "reading": "エム、アール、アイ"
+      "meaning": "公式問題で使われる略語",
+      "reading": "エムアールアイ"
     },
     {
       "literal": "SPIO",
-      "meaning": "英字・識別記号",
-      "reading": "エス、ピー、アイ、オー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エスピーアイオー"
     },
     {
       "literal": "X",

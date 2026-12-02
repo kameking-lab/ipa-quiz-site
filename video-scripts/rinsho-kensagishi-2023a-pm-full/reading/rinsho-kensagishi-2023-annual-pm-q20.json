@@ -35,7 +35,7 @@
     "question_official_label": "20"
   },
   "ask": {
-    "text": "1回呼吸法による肺拡散能力測定について、当てはまるものを1つ選んでください。",
+    "text": "ガスを採取する部分はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q20.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "1回呼吸法による肺拡散能力測定のスパイログラム、別冊エヌオー。 3、を別に示す。ガスを採取する部分はどれか。",
+      "say": "1回呼吸法による肺拡散能力測定のスパイログラム、別冊3番を別に示す。ガスを採取する部分はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -76,7 +76,7 @@
       "id": "q20.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "肺拡散能力測定のスパイログラム、別冊エヌオー。 3。",
+      "say": "肺拡散能力測定のスパイログラム、別冊3番。",
       "transform_codes": [
         "figure"
       ],
@@ -141,7 +141,7 @@
       "id": "q20.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "1回呼吸法による肺拡散能力測定について、当てはまるものを1つ選んでください。",
+      "say": "ガスを採取する部分はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q20.reason1": 0,
+        "q20.reason2": 1,
+        "q20.reason3": 2,
+        "q20.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "4は呼出初期で、死腔気を除く段階です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

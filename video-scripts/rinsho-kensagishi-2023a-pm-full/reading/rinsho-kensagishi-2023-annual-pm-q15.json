@@ -35,7 +35,7 @@
     "question_official_label": "15"
   },
   "ask": {
-    "text": "自己免疫疾患について、当てはまるものを1つ選んでください。",
+    "text": "自己免疫疾患を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q15.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エーlzheimer 病。",
+      "say": "1番。アルツハイマー 病。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -88,7 +88,7 @@
       "id": "q15.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。シーreutzfeldt、ジェーakob 病。",
+      "say": "3番。クロイツフェルトヤコブ 病。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "q15.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。筋萎縮性側索硬化症、エー、エル、エス。",
+      "say": "5番。筋萎縮性側索硬化症、エーエルエス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q15.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "自己免疫疾患について、当てはまるものを1つ選んでください。",
+      "say": "自己免疫疾患を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -154,7 +154,7 @@
       "id": "q15.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーlzheimer 病という内容でした。変性による認知症の一つです。",
+      "say": "1番は、アルツハイマー 病という内容でした。変性による認知症の一つです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -166,7 +166,7 @@
       "id": "q15.reason3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、シーreutzfeldt、ジェーakob 病という内容でした。異常プリオンに関係する疾患です。",
+      "say": "3番は、クロイツフェルトヤコブ 病という内容でした。異常プリオンに関係する疾患です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q15.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、筋萎縮性側索硬化症、エー、エル、エスという内容でした。エー、エル、エスは運動ニューロンの変性疾患で、自己抗体による神経筋伝達障害とは異なります。",
+      "say": "5番は、筋萎縮性側索硬化症、エーエルエスという内容でした。エーエルエスは運動ニューロンの変性疾患で、自己抗体による神経筋伝達障害とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q15.reason1": 0,
+        "q15.reason2": 1,
+        "q15.reason3": 2,
+        "q15.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "ALSは運動ニューロンの変性疾患で、自己抗体による神経筋伝達障害とは異なります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -327,13 +331,33 @@
     },
     {
       "literal": "ALS",
-      "meaning": "英字・識別記号",
-      "reading": "エー、エル、エス"
+      "meaning": "筋肉を動かす神経が徐々に傷む病気",
+      "reading": "エーエルエス"
     },
     {
       "literal": "JC",
       "meaning": "英字・識別記号",
-      "reading": "ジェー、シー"
+      "reading": "ジェーシー"
+    },
+    {
+      "literal": "Creutzfeldt-Jakob",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "クロイツフェルト、ヤコブ"
+    },
+    {
+      "literal": "Alzheimer",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "アルツハイマー"
+    },
+    {
+      "literal": "Creutzfeldt",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "クロイツフェルト"
+    },
+    {
+      "literal": "Jakob",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ヤコブ"
     }
   ]
 }

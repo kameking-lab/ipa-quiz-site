@@ -38,7 +38,7 @@
     "question_official_label": "85"
   },
   "ask": {
-    "text": "不規則抗体同定検査について、当てはまるものを2つ選んでください。",
+    "text": "可能性の高い抗体を2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -122,7 +122,7 @@
       "id": "q85.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。抗エフyb。",
+      "say": "4番。抗エフワイビー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -144,7 +144,7 @@
       "id": "q85.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "不規則抗体同定検査について、当てはまるものを2つ選んでください。",
+      "say": "可能性の高い抗体を2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -168,7 +168,7 @@
       "id": "q85.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、抗大文字のイーという内容でした。条件の値を確認します。2です。イー陽性の1、2、6で間接抗グロブリン試験が陽性です。",
+      "say": "3番は、抗大文字のイーという内容でした。イー陽性の1、2、6で間接抗グロブリン試験が陽性です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -216,7 +216,7 @@
       "id": "q85.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、抗エフybという内容でした。エフyb陰性の1も間接抗グロブリン試験で陽性です。",
+      "say": "4番は、抗エフワイビーという内容でした。エフワイビー陰性の1も間接抗グロブリン試験で陽性です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -293,13 +293,9 @@
         "q85.reason1",
         "q85.summary1"
       ],
-      "kind": "calc",
+      "kind": "compare",
       "title": "不規則抗体同定検査",
       "rows": [
-        [
-          "条件",
-          "2"
-        ],
         [
           "手順1",
           "間接抗グロブリン試験の陽性行は1、2、6で、E陽性の行と一致します"
@@ -310,10 +306,7 @@
         ]
       ],
       "progressive": true,
-      "caption": "条件と計算結果",
-      "pinned_numbers": [
-        "2"
-      ]
+      "caption": "条件と計算結果"
     }
   ],
   "symbols": [
@@ -346,6 +339,11 @@
       "literal": "M",
       "meaning": "英字・識別記号",
       "reading": "エム"
+    },
+    {
+      "literal": "Fyb",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "エフワイビー"
     }
   ],
   "figures": [

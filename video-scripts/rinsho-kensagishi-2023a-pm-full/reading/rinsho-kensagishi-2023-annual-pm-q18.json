@@ -35,7 +35,7 @@
     "question_official_label": "18"
   },
   "ask": {
-    "text": "右足について、当てはまるものを1つ選んでください。",
+    "text": "右足の足関節上腕血圧比、ABIの算出に用いるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q18.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "右足の足関節上腕血圧比、エー、ビー、アイ、の算出に用いるのはどれか。",
+      "say": "右足の足関節上腕血圧比、エービーアイの算出に用いるのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q18.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "右足について、当てはまるものを1つ選んでください。",
+      "say": "右足の足関節上腕血圧比、エービーアイの算出に用いるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q18.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、左右の上腕収縮期血圧のうち低い方という内容でした。低い方の値ではエー、ビー、アイが過大評価され得ます。",
+      "say": "5番は、左右の上腕収縮期血圧のうち低い方という内容でした。低い方の値ではエービーアイが過大評価され得ます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q18.reason1": 0,
+        "q18.reason2": 1,
+        "q18.reason3": 2,
+        "q18.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "低い方の値ではABIが過大評価され得ます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "ABI",
-      "meaning": "英字・識別記号",
-      "reading": "エー、ビー、アイ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エービーアイ"
     }
   ]
 }

@@ -35,7 +35,7 @@
     "question_official_label": "4"
   },
   "ask": {
-    "text": "出生児について、当てはまるものを1つ選んでください。",
+    "text": "出生児における染色体異常のうち最も発生数が多いものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q4.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。47、エックス、エックス、ワイ。",
+      "say": "5番。47、エックスエックスワイ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q4.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "出生児について、当てはまるものを1つ選んでください。",
+      "say": "出生児における染色体異常のうち最も発生数が多いものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q4.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、47、エックス、エックス、ワイという内容でした。47、エックス、エックス、ワイはクラインフェルター症候群の核型です。",
+      "say": "5番は、47、エックスエックスワイという内容でした。47、エックスエックスワイはクラインフェルター症候群の核型です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q4.reason1": 0,
+        "q4.reason2": 1,
+        "q4.reason3": 2,
+        "q4.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "47,XXYはクラインフェルター症候群の核型です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -317,8 +321,8 @@
     },
     {
       "literal": "XXY",
-      "meaning": "英字・識別記号",
-      "reading": "エックス、エックス、ワイ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エックスエックスワイ"
     }
   ]
 }

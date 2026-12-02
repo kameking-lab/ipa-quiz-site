@@ -35,7 +35,7 @@
     "question_official_label": "80"
   },
   "ask": {
-    "text": "アール、ピー、アールカードテストについて、当てはまるものを1つ選んでください。",
+    "text": "RPRカードテストについて正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q80.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問80。アール、ピー、アールカードテスト。",
+      "say": "問80。アールピーアールカードテスト。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q80.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "アール、ピー、アールカードテストについて正しいのはどれか。",
+      "say": "アールピーアールカードテストについて正しいのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q80.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "アール、ピー、アールカードテストについて、当てはまるものを1つ選んでください。",
+      "say": "アールピーアールカードテストについて正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -142,7 +142,7 @@
       "id": "q80.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、被検血清は不活化しなくてよいという内容でした。血清は、血液を固めた後に残る液体です。アール、ピー、アール法は非加熱血清で実施できます。",
+      "say": "3番は、被検血清は不活化しなくてよいという内容でした。血清は、血液を固めた後に残る液体です。アールピーアール法は非加熱血清で実施できます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q80.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、1分間に120 回転の速さで5 分間水平回転するという内容でした。提示の回転条件はアール、ピー、アールカードテストの標準条件ではありません。",
+      "say": "5番は、1分間に120 回転の速さで5 分間水平回転するという内容でした。提示の回転条件はアールピーアールカードテストの標準条件ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q80.reason1": 0,
+        "q80.reason2": 1,
+        "q80.reason3": 2,
+        "q80.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "提示の回転条件はRPRカードテストの標準条件ではありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "RPR",
-      "meaning": "英字・識別記号",
-      "reading": "アール、ピー、アール"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "アールピーアール"
     }
   ]
 }
