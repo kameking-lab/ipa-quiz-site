@@ -159,7 +159,7 @@
       "id": "q100.12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。シー、ディー。",
+      "say": "正解は4番。シー、ディー。設問で選ぶのは、誤っている記述です。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "q100.14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、シー、ディーの組合せでした。記述ごとに確認します。",
+      "say": "4番は、シー、ディーの組合せでした。同じ記述の判定を、ほかの組合せにも使います。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -231,10 +231,43 @@
       "choice_label": null
     },
     {
+      "id": "q100.a418",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーを含む組合せです。エーの記述は正しいので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q100.a419",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エーを含む組合せです。エーの記述は正しいので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q100.a420",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ビーを含む組合せです。ビーの記述は正しいので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "q100.19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "薬局の管理者は保健衛生上の支障を防ぐため、薬局の従事者の監督などを行う責任を負う。",
+      "say": "組合せは、条件に合う記述を先に拾い、余計な記述や抜けがないかを確かめます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -251,9 +284,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q100.15",
-        "q100.16",
-        "q100.17",
-        "q100.18"
+        "q100.a418"
       ]
     },
     {
@@ -264,9 +295,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q100.15",
-        "q100.16",
-        "q100.17",
-        "q100.18"
+        "q100.a419"
       ]
     },
     {
@@ -276,10 +305,8 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q100.15",
         "q100.16",
-        "q100.17",
-        "q100.18"
+        "q100.a420"
       ]
     },
     {
@@ -288,29 +315,35 @@
       "judgement_span": "ｃ、ｄ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q100.14"
+      "covered_by": [
+        "q100.14",
+        "q100.15",
+        "q100.16",
+        "q100.17",
+        "q100.18"
+      ]
     }
   ],
   "symbols": [
     {
-      "literal": "a ",
+      "literal": "a",
       "meaning": "記述のラベル",
-      "reading": "エー。"
+      "reading": "エー"
     },
     {
-      "literal": "b ",
+      "literal": "b",
       "meaning": "記述のラベル",
-      "reading": "ビー。"
+      "reading": "ビー"
     },
     {
-      "literal": "c ",
+      "literal": "c",
       "meaning": "記述のラベル",
-      "reading": "シー。"
+      "reading": "シー"
     },
     {
-      "literal": "d ",
+      "literal": "d",
       "meaning": "記述のラベル",
-      "reading": "ディー。"
+      "reading": "ディー"
     },
     {
       "literal": "a",
@@ -346,19 +379,19 @@
       "title": "薬局",
       "rows": [
         [
-          "エー",
+          "a",
           "開設者が薬剤師でなければ、当該薬局で薬事実務に従事する薬剤師を管理者として指定し"
         ],
         [
-          "ビー",
+          "b",
           "薬局の管理者は保健衛生上の支障を防ぐため、薬局の従事者の監督などを行う責任を負う"
         ],
         [
-          "シー",
+          "c",
           "医療提供施設との連携等に必要な機能について都道府県知事の認定を受けるのは、地域連携薬局である"
         ],
         [
-          "ディー",
+          "d",
           "薬剤師が不在の時間は調剤室を閉鎖する必要があり"
         ]
       ],
