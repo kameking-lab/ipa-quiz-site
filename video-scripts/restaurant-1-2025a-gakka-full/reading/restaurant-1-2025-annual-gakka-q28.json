@@ -23,7 +23,7 @@
     "question_official_label": "28"
   },
   "ask": {
-    "text": "労働者についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "労働者が常時30人以上なら健康診断の結果を報告する義務があるという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q28.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q28.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q28.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "労働者についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "労働者が常時30人以上なら健康診断の結果を報告する義務があるという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q28.reveal1",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、誤、記述は誤りです。",
+      "say": "正解はご。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q28.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、労働者が常時30人以上の事業者は、健康診断の結果を所轄労働基準監督署長へ報告しなければならないという内容でした。定期健康診断の結果報告が必要なのは、常時50人以上の労働者を使用する事業場です。健診の実施義務そのものと、監督署への結果報告の対象人数を区別します。",
+      "say": "ご。労働者が常時30人以上なら健康診断の結果を報告する義務があるという記述でした。定期健康診断の結果報告が必要なのは、常時50人以上の労働者を使用する事業場です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,14 +158,25 @@
           "健診の実施義務そのものと、監督署への結果報告の対象人数を区別する"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "evidence": [
     {
       "claim": "判定に使用した資料",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

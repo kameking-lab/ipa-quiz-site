@@ -23,7 +23,7 @@
     "question_official_label": "79"
   },
   "ask": {
-    "text": "宴会についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "宴会のワイン選びでは季節や客の年齢などを考慮する必要がないという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q79.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q79.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q79.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "宴会についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "宴会のワイン選びでは季節や客の年齢などを考慮する必要がないという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q79.reveal1",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、誤、記述は誤りです。",
+      "say": "正解はご。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q79.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、宴会の準備で、飲料、特にワイン、は、メニュー内容によって選ばれるが、季節やお客の年齢、性別などは考慮する必要はないという内容でした。宴会の飲料はメニューとの相性に加え、季節や客の好み、飲酒の可否などを考慮して選ぶ。料理だけで決め、参加する人や提供場面の条件を考えなくてよいという説明は誤りです。",
+      "say": "ご。宴会のワイン選びでは季節や客の年齢などを考慮する必要がないという記述でした。宴会の飲料はメニューとの相性に加え、季節や客の好み、飲酒の可否などを考慮して選ぶ。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,19 @@
           "料理だけで決め、参加する人や提供場面の条件を考えなくてよいという説明は誤りである"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

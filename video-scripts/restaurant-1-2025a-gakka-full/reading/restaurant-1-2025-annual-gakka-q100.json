@@ -23,7 +23,7 @@
     "question_official_label": "100"
   },
   "ask": {
-    "text": "農林水産省では野菜と果物の分類についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "農林水産省はイチゴ、メロン、スイカを果実的野菜として扱うという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q100.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q100.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q100.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "農林水産省では野菜と果物の分類についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "農林水産省はイチゴ、メロン、スイカを果実的野菜として扱うという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q100.reveal1",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解は、正、記述は正しいです。",
+      "say": "正解はせい。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q100.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、農林水産省では野菜と果物の分類について、はっきりした定義はないとした上で、木にならない草本性のいちご、メロン、すいかなどは野菜に分類されるが、果物的な利用をすることから果実的野菜として扱っているという内容でした。農林水産省では、いちご、メロン、すいかを、生産上の分類では野菜として扱う。果物のように利用されるため果実的野菜と呼ぶ区分がある点を押さえる。",
+      "say": "せい。農林水産省はイチゴ、メロン、スイカを果実的野菜として扱うという記述でした。農林水産省では、いちご、メロン、すいかを、生産上の分類では野菜として扱う。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,7 @@
           "果物のように利用されるため「果実的野菜」と呼ぶ区分がある点を押さえる"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "symbols": [
@@ -167,6 +166,16 @@
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ],
   "evidence": [

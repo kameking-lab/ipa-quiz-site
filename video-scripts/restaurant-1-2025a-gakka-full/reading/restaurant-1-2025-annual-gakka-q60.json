@@ -23,7 +23,7 @@
     "question_official_label": "60"
   },
   "ask": {
-    "text": "宴会部門についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "宴会部門は売上などの数字を正確に管理して利益を増やせるという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q60.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q60.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q60.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "宴会部門についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "宴会部門は売上などの数字を正確に管理して利益を増やせるという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q60.reveal1",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解は、正、記述は正しいです。",
+      "say": "正解はせい。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q60.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、宴会部門は計数管理を正確に行うことで、利益の増大を図ることのできる部門であり、社会的に評価を高め、大きな栄光を得るためには、可能な範囲で最良の運営ができるように心掛けたいという内容でした。宴会運営では、売上や原価、人員などを正確に把握する計数管理が利益に結び付く。客へのサービスの質と、限られた条件の中での運営の両方を考える必要があります。",
+      "say": "せい。宴会部門は売上などの数字を正確に管理して利益を増やせるという記述でした。宴会運営では、売上や原価、人員などを正確に把握する計数管理が利益に結び付く。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,19 @@
           "客へのサービスの質と、限られた条件の中での運営の両方を考える必要がある"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

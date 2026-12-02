@@ -23,7 +23,7 @@
     "question_official_label": "39"
   },
   "ask": {
-    "text": "ユダヤ教についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "ユダヤ教で食べてよいものはコーシェルと呼ばれるという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q39.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q39.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q39.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ユダヤ教についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "ユダヤ教で食べてよいものはコーシェルと呼ばれるという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q39.reveal1",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解は、正、記述は正しいです。",
+      "say": "正解はせい。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q39.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、ユダヤ教では、食べて良いものと食べてはいけないものが厳格に区別されており、食べてよい食べ物はコーシェルと呼び、なかでも適切な処理を施した食材はコーシャミールと呼ばれるという内容でした。コーシェルはユダヤ教の食規定に適合することを表し、コーシャミールはその規定に従った食事を指します。食材の種類だけでなく、処理や調理の方法も関係する点を押さえる。",
+      "say": "せい。ユダヤ教で食べてよいものはコーシェルと呼ばれるという記述でした。コーシェルはユダヤ教の食規定に適合することを表し、コーシャミールはその規定に従った食事を指します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,19 @@
           "食材の種類だけでなく、処理や調理の方法も関係する点を押さえる"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

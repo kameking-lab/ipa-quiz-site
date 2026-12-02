@@ -23,7 +23,7 @@
     "question_official_label": "74"
   },
   "ask": {
-    "text": "食品衛生法についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "食品衛生法では牛乳を殺菌した直後に0度まで冷やすという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q74.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q74.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q74.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "食品衛生法についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "食品衛生法では牛乳を殺菌した直後に0度まで冷やすという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q74.reveal1",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、誤、記述は誤りです。",
+      "say": "正解はご。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q74.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、食品衛生法では、牛乳の保存基準は殺菌後直ちに0度に冷却して保存することと定められているという内容でした。牛乳の保存基準は、殺菌後直ちに10度以下に冷却して保存することです。常温保存可能品などには例外があるが、一般的な牛乳の基準を0度に置き換えた設問は誤りです。",
+      "say": "ご。食品衛生法では牛乳を殺菌した直後に0度まで冷やすという記述でした。牛乳の保存基準は、殺菌後直ちに10度以下に冷却して保存することです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,14 +158,25 @@
           "常温保存可能品などには例外があるが、一般的な牛乳の基準を0°Cに置き換えた設問は誤りである"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "evidence": [
     {
       "claim": "判定に使用した資料",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=78333000&dataType=0&pageNo=1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

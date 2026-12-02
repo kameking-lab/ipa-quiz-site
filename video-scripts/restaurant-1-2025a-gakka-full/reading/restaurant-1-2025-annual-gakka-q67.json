@@ -23,7 +23,7 @@
     "question_official_label": "67"
   },
   "ask": {
-    "text": "安全衛生管理体制についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "統括安全衛生管理者の職務には健康診断や健康増進が含まれるという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q67.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q67.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q67.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "安全衛生管理体制についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "統括安全衛生管理者の職務には健康診断や健康増進が含まれるという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q67.reveal1",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解は、正、記述は正しいです。",
+      "say": "正解はせい。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q67.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、安全衛生管理体制の統括安全衛生管理者の職務、役割の1つに、健康診断の実施、その他健康の保持増進のための措置があるという内容でした。健康診断の実施や健康の保持増進の措置は、安全衛生管理を統括する職務に含まれる。原文の職名表記は統括だが、法令上の名称は総括安全衛生管理者です。",
+      "say": "せい。統括安全衛生管理者の職務には健康診断や健康増進が含まれるという記述でした。健康診断の実施や健康の保持増進の措置は、安全衛生管理を統括する職務に含まれる。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,14 +158,25 @@
           "原文の職名表記は「統括」だが、法令上の名称は「総括安全衛生管理者」である"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "evidence": [
     {
       "claim": "判定に使用した資料",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

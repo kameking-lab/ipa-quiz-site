@@ -23,7 +23,7 @@
     "question_official_label": "88"
   },
   "ask": {
-    "text": "公衆衛生行政についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "公衆衛生行政は予防衛生行政と一般衛生行政の2つに分かれるという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q88.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q88.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q88.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "公衆衛生行政についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "公衆衛生行政は予防衛生行政と一般衛生行政の2つに分かれるという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q88.reveal1",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、誤、記述は誤りです。",
+      "say": "正解はご。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q88.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、公衆衛生行政は、個人の疾病の予防や健康の増進を取り扱っている予防衛生行政と、生活環境を正常に保ち、社会全般の衛生を取り扱っている一般衛生行政の2つに分けられるという内容でした。一般衛生行政が扱うのは、生活環境など社会全体の衛生に関する領域です。設問は個人の疾病予防や健康増進を扱う領域を予防衛生行政としている点が公式では誤とされています。",
+      "say": "ご。公衆衛生行政は予防衛生行政と一般衛生行政の2つに分かれるという記述でした。一般衛生行政が扱うのは、生活環境など社会全体の衛生に関する領域です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,19 @@
           "設問は個人の疾病予防や健康増進を扱う領域を「予防衛生行政」としている点が公式では誤とされる"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

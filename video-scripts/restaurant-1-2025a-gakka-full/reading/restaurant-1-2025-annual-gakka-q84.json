@@ -23,7 +23,7 @@
     "question_official_label": "84"
   },
   "ask": {
-    "text": "à la ディーiableについての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "ディアブル風では鶏などを平たく開き、からしを付けて焼くという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -42,7 +42,7 @@
       "id": "q84.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "à la ディーiable とは、鶏や野鳥をクラポディーヌ、肉を切り開いて骨を抜き、平たくする方法、にして、辛子、マスタード、をつけて焼きsauce ディーiable で供する調理法である。",
+      "say": "ア・ラ・ディアブルとは、鶏や野鳥をクラポディーヌ、肉を切り開いて骨を抜き、平たくする方法、にして、辛子、マスタード、をつけて焼きソース・ディアブルで供する調理法である。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -54,7 +54,7 @@
       "id": "q84.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q84.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q84.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "à la ディーiableについての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "ディアブル風では鶏などを平たく開き、からしを付けて焼くという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q84.reveal1",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解は、正、記述は正しいです。",
+      "say": "正解はせい。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q84.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、à la ディーiable とは、鶏や野鳥をクラポディーヌ、肉を切り開いて骨を抜き、平たくする方法、にして、辛子、マスタード、をつけて焼きsauce ディーiable で供する調理法であるという内容でした。à la ディーiableは、からしなどの辛味を生かす悪魔風の調理様式です。鶏などを開いて平たくする処理と、からしを使った風味付けを合わせて理解します。",
+      "say": "せい。ディアブル風では鶏などを平たく開き、からしを付けて焼くという記述でした。ア・ラ・ディアブルは、からしなどの辛味を生かす悪魔風の調理様式です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,15 +158,29 @@
           "鶏などを開いて平たくする処理と、からしを使った風味付けを合わせて理解する"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "symbols": [
     {
-      "literal": "D",
-      "meaning": "英字・識別記号",
-      "reading": "ディー"
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
+    },
+    {
+      "literal": "à la Diable",
+      "meaning": "料理の様式名",
+      "reading": "ア・ラ・ディアブル"
+    },
+    {
+      "literal": "sauce Diable",
+      "meaning": "ソースの名称",
+      "reading": "ソース・ディアブル"
     }
   ]
 }

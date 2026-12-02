@@ -23,7 +23,7 @@
     "question_official_label": "8"
   },
   "ask": {
-    "text": "建築基準法についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "建築基準法で、防火設備の遮炎は60分、特定防火設備は20分であるという記述の正誤を1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q8.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q8.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q8.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "建築基準法についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "建築基準法で、防火設備の遮炎は60分、特定防火設備は20分であるという記述の正誤を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q8.reveal1",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、誤、記述は誤りです。",
+      "say": "正解はご。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q8.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、防火戸は、建築基準法に規定される防火設備の一種で、一般には防火扉や防火シャッターと呼ぶこともあり、60分の遮炎性能のある防火設備と、20分の遮炎性能のある特定防火設備に分けられるという内容でした。一般的な防火設備の遮炎性能は20分、特定防火設備は1時間です。設問はこの二つの時間を逆にしており、防火戸やシャッターの呼び名だけでは性能区分は決まらない。",
+      "say": "ご。建築基準法で、防火設備の遮炎は60分、特定防火設備は20分であるという記述でした。一般的な防火設備の遮炎性能は20分、特定防火設備は1時間です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,14 +158,25 @@
           "設問はこの2つの時間を逆にしており、防火戸やシャッターの呼び名だけでは性能区分は決まらない"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "evidence": [
     {
       "claim": "判定に使用した資料",
       "source": "https://laws.e-gov.go.jp/law/336CO0000000037"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }
