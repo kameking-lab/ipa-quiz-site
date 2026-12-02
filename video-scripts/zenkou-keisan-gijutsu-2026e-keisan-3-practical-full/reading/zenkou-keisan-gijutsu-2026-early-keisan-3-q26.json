@@ -1,0 +1,232 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-3-q26",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=28",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=35"
+  },
+  "original": {
+    "prompt": "a = √[b² + c² − 2bc cos(180° − θ)] において、b = 3.69、c = 8.57、θ = 103°2′ のとき a を小数第2位まで求めよ。",
+    "conditions": [
+      "答は指定されたものおよび整数以外は四捨五入により小数第2位まで求めること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "8.53",
+    "question_official_label": "3－6"
+  },
+  "ask": {
+    "text": "ビー、シー、角度シータを使う平方根の式で、エーを小数第2位まで求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q26.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。度と分で表した角度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーは、括弧、ビーの二乗たすシーの二乗ひく、二かけるビーかけるシーかける、百八十度からシータを引いた角度のコサイン。ここまで全体の平方根です。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビーは三点ろくきゅう。シーは八点ごなな。シータは百三度二分です。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定のある場合と整数の欄を除き、四捨五入で小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビー、シー、角度シータを使う平方根の式で、エーを小数第二位まで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、八点ごさんです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、ビーが三点ろくきゅう、シーが八点ごなな、シータが百三度二分です。角度の一分は一度の六十分の一です。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "百八十度から百三度二分を引くと、七十六度五十八分です。この角度のコサインを使って根の内側を計算します。ビーとシーの二乗の和から、二かけるビーかけるシーかけるコサインを引き、平方根を取ります。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "度と分が混ざる角度は、同じ単位にそろえてから計算します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "+",
+      "meaning": "加法",
+      "reading": "たす"
+    },
+    {
+      "literal": "²",
+      "meaning": "2乗",
+      "reading": "二乗"
+    },
+    {
+      "literal": "√",
+      "meaning": "平方根",
+      "reading": "平方根"
+    },
+    {
+      "literal": "cos",
+      "meaning": "余弦",
+      "reading": "コサイン"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    },
+    {
+      "literal": "[]",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    },
+    {
+      "literal": "=",
+      "meaning": "左右が等しい",
+      "reading": "は"
+    },
+    {
+      "literal": "°",
+      "meaning": "角度の度",
+      "reading": "ど"
+    },
+    {
+      "literal": "′",
+      "meaning": "角度の分または変数名のプライム",
+      "reading": "ふん、またはプライム"
+    },
+    {
+      "literal": "s",
+      "meaning": "秒、または式の変数",
+      "reading": "秒、または小文字のエス"
+    },
+    {
+      "literal": "a",
+      "meaning": "式または表の文字",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "式または表の文字",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "式または表の文字",
+      "reading": "シー"
+    },
+    {
+      "literal": "θ",
+      "meaning": "角度を表す文字",
+      "reading": "シータ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q26.c07",
+        "q26.c08",
+        "q26.c09"
+      ],
+      "kind": "calc",
+      "title": "度と分で表した角度",
+      "rows": [
+        [
+          "角度",
+          "180° − 103°2′ ＝ 76°58′"
+        ],
+        [
+          "根の内側",
+          "3.69² + 8.57² − 2 × 3.69 × 8.57 × cos(76°58′)"
+        ],
+        [
+          "a",
+          "根の内側の平方根 ≈ 8.53"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "b　3.69",
+        "c　8.57",
+        "θ　103°2′"
+      ]
+    }
+  ]
+}

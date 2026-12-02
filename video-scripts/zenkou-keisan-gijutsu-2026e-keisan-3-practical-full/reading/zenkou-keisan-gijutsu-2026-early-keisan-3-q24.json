@@ -1,0 +1,206 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-3-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=28",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=35"
+  },
+  "original": {
+    "prompt": "C = ₙ₋ₖC₃ を用い、(n, k) = (13, 4)、(20, 7) に対する C の空欄①、②を求めよ。",
+    "conditions": [
+      "答は指定されたものおよび整数以外は四捨五入により小数第2位まで求めること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "① 84、② 286",
+    "question_official_label": "3－4"
+  },
+  "ask": {
+    "text": "エヌからケーを引いた数の中から3個を選ぶ方法を、2つの条件で求めてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q24.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。3個を選ぶ組合せ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "シーは、エヌからケーを引いた個数の中から、順番を区別せず三個を選ぶ組合せの数です。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定のある場合と整数の欄を除き、四捨五入で小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "表は左が一番、右が二番です。エヌは左が十三、右が二十。ケーは左が四、右が七。シーの行の空欄を両方求めます。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エヌからケーを引いた数の中から三個を選ぶ方法を、二つの条件で求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c07",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、一番は八十四。二番は二百八十六です。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、エヌが十三でケーが四の組と、エヌが二十でケーが七の組です。組合せは、選んだものが同じなら一通りです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "一番は九個の中から三個を選びます。九、八、七をかけます。同じ三個の並べ方は六通りなので、六でわって八十四。二番は十三、十二、十一をかけ、六でわって二百八十六です。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "並び順を区別しない選び方は、並べる場合の数を選んだものの並べ替えの数でわります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    },
+    {
+      "literal": "=",
+      "meaning": "左右が等しい",
+      "reading": "は"
+    },
+    {
+      "literal": "C",
+      "meaning": "順番を区別しない組合せ",
+      "reading": "シー"
+    },
+    {
+      "literal": "n",
+      "meaning": "式または表の文字",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "k",
+      "meaning": "式または表の文字",
+      "reading": "ケー"
+    },
+    {
+      "literal": "ₙ₋ₖC₃",
+      "meaning": "n−k個から3個を選ぶ組合せ",
+      "reading": "エヌからケーを引いた個数の中から三個を選ぶ組合せ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/images/questions/zenkou-keisan-gijutsu/94-3-3-4.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q24.c08",
+        "q24.c09",
+        "q24.c10"
+      ],
+      "kind": "calc",
+      "title": "3個を選ぶ組合せ",
+      "rows": [
+        [
+          "重複の回数",
+          "3 × 2 × 1 ＝ 6"
+        ],
+        [
+          "①",
+          "(13 − 4)C3 ＝ 9 × 8 × 7 ÷ 6 ＝ 84"
+        ],
+        [
+          "②",
+          "(20 − 7)C3 ＝ 13 × 12 × 11 ÷ 6 ＝ 286"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "① n・k　13、4",
+        "② n・k　20、7",
+        "選ぶ個数　3個"
+      ]
+    }
+  ]
+}
