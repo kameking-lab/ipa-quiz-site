@@ -1,0 +1,121 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "ある商品を6個につき¥8,520で仕入れ，仕入代金¥954,240を支払った。仕入数量は 何個か。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "672個",
+    "answer_data_text": "672"
+  },
+  "ask": {
+    "text": "6個8520円の商品に954240円を払ったとき、仕入数量は何個ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。組単価と仕入数量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある商品を6個につき8520円で仕入れ、仕入代金954240円を支払った。仕入数量は何個か。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "6個8520円の商品に954240円を払ったとき、仕入数量は何個ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は672個です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、商品6個で8520円、支払った代金は954240円です。1個ずつの値段を出すため、8520を6で割ります。1個は1420円です。支払った954240円にこの代金が何回入るかを求めるので、1420で割ります。672個です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "まとめ買いの値段から数量を出すときは、最初に1個の値段を求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q5.05",
+      "kind": "calc",
+      "title": "組単価と仕入数量",
+      "rows": [
+        [
+          "1個の単価",
+          "8,520 ÷ 6 = 1,420円"
+        ],
+        [
+          "仕入数量",
+          "954,240 ÷ 1,420 = 672個"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "6個の代金 8,520円",
+        "仕入代金 954,240円"
+      ],
+      "caption": "組単価と仕入数量"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    }
+  ]
+}

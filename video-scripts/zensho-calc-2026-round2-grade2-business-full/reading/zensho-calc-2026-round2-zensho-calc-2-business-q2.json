@@ -1,0 +1,137 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "¥70,490は何ユーロ何セントか。ただし，€1＝¥184とする。（セント未満4捨5入）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "383.10ユーロ",
+    "answer_data_text": "383.10"
+  },
+  "ask": {
+    "text": "1ユーロ184円なら、70490円は何ユーロ何セントですか。セント未満は四捨五入します。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。円とユーロの換算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "70490円は何ユーロ何セントか。ただし、1ユーロは184円とする。セント未満四捨五入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1ユーロ184円なら、70490円は何ユーロ何セントですか。セント未満は四捨五入します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は383ユーロ10セントです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は70490円で、1ユーロが184円です。184円がいくつ分あるかを知るには、70490を184で割ります。約383.0978ユーロです。1セントは1ユーロの100分の1です。セント未満を四捨五入して、383ユーロ10セントです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q2.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "円を外国通貨に換えるには、円の金額を外国通貨1単位の値段で割ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q2.05",
+      "kind": "calc",
+      "title": "円とユーロの換算",
+      "rows": [
+        [
+          "ユーロへ換算",
+          "70,490 ÷ 184 ≒ 383.0978ユーロ"
+        ],
+        [
+          "セントまで",
+          "383.10ユーロ"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "元の金額 70,490円",
+        "換算率 184円/ユーロ",
+        "丸め セント未満を四捨五入"
+      ],
+      "caption": "円とユーロの換算"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "€",
+      "meaning": "ユーロの通貨記号",
+      "reading": "数字の後ろにユーロ"
+    },
+    {
+      "literal": "＝",
+      "meaning": "両辺が等しい",
+      "reading": "は"
+    },
+    {
+      "literal": "4捨5入",
+      "meaning": "指定単位未満を丸める",
+      "reading": "四捨五入"
+    }
+  ]
+}

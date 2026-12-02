@@ -1,0 +1,127 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "5枚につき¥1,940の商品を1,350枚仕入れ，諸掛り¥26,700を支払った。この商品に 諸掛込原価の2割8分の利益を見込んで全部販売すると，実売価の総額はいくらか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "704,640円",
+    "answer_data_text": "704640"
+  },
+  "ask": {
+    "text": "5枚1940円で1350枚を仕入れ、諸掛26700円を払い、諸掛込原価の2割8分を利益にすると、実売価はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。諸掛を含む原価と売価。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "5枚につき1940円の商品を1350枚仕入れ、諸掛り26700円を支払った。この商品に諸掛込原価の2割8分の利益を見込んで全部販売すると、実売価の総額はいくらか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "5枚1940円で1350枚を仕入れ、諸掛26700円を払い、諸掛込原価の2割8分を利益にすると、実売価はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は704640円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、5枚1940円で1350枚、諸掛は26700円です。利益は諸掛込原価の2割8分です。諸掛は仕入れに伴う運賃などです。1350枚には5枚の組が270個あります。1940円の270組分は523800円です。諸掛を足すと、原価は550500円です。これに、2割8分の利益を含めた1.28を掛けます。実売価の総額は704640円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "利益の基準が諸掛込原価なら、仕入代金に諸掛を足してから売価を計算します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q3.05",
+      "kind": "calc",
+      "title": "諸掛を含む原価と売価",
+      "rows": [
+        [
+          "仕入代金",
+          "1,940 × (1,350 ÷ 5) = 523,800円"
+        ],
+        [
+          "諸掛込原価",
+          "523,800 + 26,700 = 550,500円"
+        ],
+        [
+          "実売価の総額",
+          "550,500 × 1.28 = 704,640円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "5枚の代金 1,940円",
+        "仕入枚数 1,350枚",
+        "仕入諸掛 26,700円",
+        "利益率 2割8分"
+      ],
+      "caption": "諸掛を含む原価と売価"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    }
+  ]
+}

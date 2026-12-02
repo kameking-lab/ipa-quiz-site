@@ -1,0 +1,142 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "1米トンにつき¥964,000の商品を80kg建にするといくらか。ただし， 1米トン＝907.2kgとする。（計算の最終で円未満4捨5入）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "85,009円",
+    "answer_data_text": "85009"
+  },
+  "ask": {
+    "text": "1米トン907.2キログラムにつき964000円なら、80キログラムでは何円ですか。最後に円未満を四捨五入します。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。米トン建てとキログラム建て。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1米トンにつき964000円の商品を80キログラム建にするといくらか。ただし、1米トンは907.2キログラムとする。計算の最終で円未満四捨五入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1米トン907.2キログラムにつき964000円なら、80キログラムでは何円ですか。最後に円未満を四捨五入します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は85009円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、1米トンで964000円、1米トンは907.2キログラムです。80キログラム建てとは、80キログラム当たりの値段のことです。80を907.2で割ると、1米トンに対する80キログラムの割合になります。この割合を964000円に掛けます。最後に円未満を四捨五入して85009円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q11.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "異なる単位当たりの価格を求める場合は、重さの単位をそろえて価格を比例させます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q11.05",
+      "kind": "calc",
+      "title": "米トン建てとキログラム建て",
+      "rows": [
+        [
+          "80kgの割合",
+          "80 ÷ 907.2"
+        ],
+        [
+          "80kg分の値段",
+          "964,000 × 80 ÷ 907.2 ≒ 85,008.82円"
+        ],
+        [
+          "円未満を四捨五入",
+          "85,009円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "1米トンの値段 964,000円",
+        "1米トンの重さ 907.2kg",
+        "求める重さ 80kg",
+        "丸め 最後に円未満を四捨五入"
+      ],
+      "caption": "米トン建てとキログラム建て"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=4"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "＝",
+      "meaning": "両辺が等しい",
+      "reading": "は"
+    },
+    {
+      "literal": "kg",
+      "meaning": "キログラム",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "4捨5入",
+      "meaning": "指定単位未満を丸める",
+      "reading": "四捨五入"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "¥3,290,000を年利率5％，半年1期の複利で6年6か月間貸すと，複利終価はいくらか。 （円未満4捨5入）",
+    "conditions": [
+      "複利の計算については、別紙の数表を用いること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "4,535,301円",
+    "answer_data_text": "4535301"
+  },
+  "ask": {
+    "text": "3290000円を年利率5パーセントの半年複利で6年6か月貸すと、円未満四捨五入で終価はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。半年複利の終価。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "3290000円を年利率5パーセント、半年1期の複利で6年6か月間貸すと、複利終価はいくらか。円未満四捨五入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "複利の計算については、別紙の数表を用いること。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.05",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "複利終価表の行は期数、列は1期分の利率です。交わる欄には、元金に掛ける倍率が並びます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "3290000円を年利率5パーセントの半年複利で6年6か月貸すと、円未満四捨五入で終価はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.07",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は4535301円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、元金3290000円、年利率5パーセントです。利息を足す区切りは半年、期間は6年6か月です。複利では、元金に足した利息にも次の利息が付きます。終価は最後に受け取る合計です。半年の利率は2.5パーセントで、6年6か月は13期です。複利終価表の13期の行と2.5パーセントの列が交わる値は、1.37851104です。元金にその値を掛け、円未満を四捨五入します。4535301円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "複利の表を使う前に、1期分の利率と、期間全体が何期かを計算します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q4.08",
+      "kind": "calc",
+      "title": "半年複利の終価",
+      "rows": [
+        [
+          "1期の利率と期数",
+          "2.5%、13期"
+        ],
+        [
+          "複利終価表",
+          "13期の行・2.5%の列 → 1.37851104"
+        ],
+        [
+          "終価",
+          "3,290,000 × 1.37851104 ≒ 4,535,301.32円"
+        ],
+        [
+          "円未満を四捨五入",
+          "4,535,301円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "元金 3,290,000円",
+        "年利率 5%",
+        "1期 半年",
+        "期間 6年6か月",
+        "丸め 円未満を四捨五入"
+      ],
+      "caption": "半年複利の終価"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "4捨5入",
+      "meaning": "指定単位未満を丸める",
+      "reading": "四捨五入"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/zensho-calc/2026-153-grade2-business-lookup.webp"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/zensho-calc/2026-153-grade2-business-lookup.webp"
+      ]
+    }
+  ]
+}

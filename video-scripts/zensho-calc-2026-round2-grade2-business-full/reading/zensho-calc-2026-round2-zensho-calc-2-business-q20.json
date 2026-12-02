@@ -1,0 +1,228 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=5",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "取得価額¥9,850,000、耐用年数16年の固定資産を定額法で減価償却するとき、次の減価償却計算表の第4期末まで記入せよ。ただし、決算は年1回、残存簿価¥1とする。",
+    "conditions": [
+      "減価償却費の計算については、別紙の数表を用いること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "1期 9,850,000円・620,550円・620,550円\n2期 9,229,450円・620,550円・1,241,100円\n3期 8,608,900円・620,550円・1,861,650円\n4期 7,988,350円・620,550円・2,482,200円",
+    "answer_data_text": "| 期数 | 期首帳簿価額 | 償却限度額 | 減価償却累計額 |\n| --- | ---: | ---: | ---: |\n| 1 | 9,850,000 | 620,550 | 620,550 |\n| 2 | 9,229,450 | 620,550 | 1,241,100 |\n| 3 | 8,608,900 | 620,550 | 1,861,650 |\n| 4 | 7,988,350 | 620,550 | 2,482,200 |",
+    "data_prompt": "取得価額9,850,000円、耐用年数16年の固定資産を定額法で減価償却します。決算は年1回、残存簿価は1円とし、第4期末までの減価償却計算表を埋めましょう。"
+  },
+  "ask": {
+    "text": "取得価額9850000円、耐用年数16年、年1回決算、残存簿価1円。定額法の償却表を第4期末まで埋めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。定額法の償却計算表。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "取得価額9850000円、耐用年数16年の固定資産を定額法で減価償却します。減価償却計算表の第4期末まで記入せよ。ただし、決算は年1回、残存簿価1円とします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "減価償却費の計算については、別紙の数表を用いること。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.05",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "減価償却計算表の行は第1期から第4期まで。記入する列は、左から期首帳簿価額、償却限度額、減価償却累計額です。率は別の償却率表で、耐用年数に対応する欄を使います。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "取得価額9850000円、耐用年数16年、年1回決算、残存簿価1円。定額法の償却表を第4期末まで埋めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.07",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解を、期首帳簿価額、償却限度額、減価償却累計額の順に読みます。第1期は9850000円、620550円、620550円。第2期は9229450円、620550円、1241100円。第3期は8608900円、620550円、1861650円。第4期は7988350円、620550円、2482200円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、取得価額9850000円、耐用年数16年です。決算は年1回、最後に残す価額は1円。記入するのは第4期末までです。定額法では、物の価値を通常は毎期同じ額ずつ帳簿から減らします。表で16年に対応する率は0.063です。取得価額に掛けて、毎期の償却限度額が620550円になります。各期の初めの価額は前の期からこの額を引きます。累計額は、それまでに減らした額を足したものです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "第1期の初めの価額は9850000円です。第1期に620550円を減らすので、第2期は9229450円から始まります。第2期の累計は1241100円です。第3期は8608900円から始まり、累計は1861650円です。第4期は7988350円から始まり、累計は2482200円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "今期の償却額を今期の期首額から引くと、次の期首額です。累計には同じ償却額を足します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q20.08",
+      "kind": "calc",
+      "title": "定額法の償却計算表",
+      "rows": [
+        [
+          "耐用年数と定額法の率",
+          "16年 → 0.063"
+        ],
+        [
+          "償却限度額",
+          "9,850,000 × 0.063 = 620,550円"
+        ],
+        [
+          "次の期首帳簿価額",
+          "前の期首帳簿価額 − 620,550円"
+        ],
+        [
+          "次の累計額",
+          "前回の累計額 + 620,550円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "取得価額 9,850,000円",
+        "耐用年数 16年",
+        "決算 年1回",
+        "残存簿価 1円",
+        "対象 第1期〜第4期"
+      ],
+      "caption": "定額法の償却計算表"
+    },
+    {
+      "after_segment": "q20.09",
+      "kind": "table",
+      "title": "第1期から第4期までの償却表",
+      "rows": [
+        [
+          "第1期",
+          "9,850,000円",
+          "620,550円",
+          "620,550円"
+        ],
+        [
+          "第2期",
+          "9,229,450円",
+          "620,550円",
+          "1,241,100円"
+        ],
+        [
+          "第3期",
+          "8,608,900円",
+          "620,550円",
+          "1,861,650円"
+        ],
+        [
+          "第4期",
+          "7,988,350円",
+          "620,550円",
+          "2,482,200円"
+        ]
+      ],
+      "progressive": false,
+      "pinned_numbers": [
+        "取得価額 9,850,000円",
+        "耐用年数 16年",
+        "決算 年1回",
+        "残存簿価 1円",
+        "対象 第1期〜第4期"
+      ],
+      "caption": "期首帳簿価額、償却限度額、累計額の順"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=5"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/zensho-calc/2026-153-grade2-business-q20.webp",
+    "https://kakomon-ai.jp/questions/zensho-calc/2026-153-grade2-business-lookup.webp"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/zensho-calc/2026-153-grade2-business-q20.webp",
+        "https://kakomon-ai.jp/questions/zensho-calc/2026-153-grade2-business-lookup.webp"
+      ]
+    }
+  ]
+}

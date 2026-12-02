@@ -1,0 +1,173 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "取得価額¥4,620,000 耐用年数35年の固定資産を定額法で減価償却すれば， 第23期末減価償却累計額はいくらか。ただし，決算は年1回，残存簿価¥1とする。",
+    "conditions": [
+      "減価償却費の計算については、別紙の数表を用いること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "3,081,540円",
+    "answer_data_text": "3081540"
+  },
+  "ask": {
+    "text": "取得価額4620000円、耐用年数35年、年1回決算、残存簿価1円で、定額法の第23期末償却累計はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。定額法の償却累計。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "取得価額4620000円耐用年数35年の固定資産を定額法で減価償却すれば、第23期末減価償却累計額はいくらか。ただし、決算は年1回、残存簿価1円とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "減価償却費の計算については、別紙の数表を用いること。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.05",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "減価償却資産の償却率表は、耐用年数と定額法の償却率の組を並べています。使える年数を探し、そのすぐ右が対応する率です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "取得価額4620000円、耐用年数35年、年1回決算、残存簿価1円で、定額法の第23期末償却累計はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.07",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は3081540円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、取得価額4620000円、使える期間が35年です。決算は年1回、帳簿に残す最低額は1円で、第23期末を求めます。減価償却は機械などを使う年に分けて費用にすることです。定額法では、通常は毎期同じ額を費用にします。表で35年に対応する率は0.029です。4620000円に掛けると、1期の費用は133980円です。23期分の合計は3081540円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "定額法では、取得価額に指定の率を掛けて1期分を出し、求める期数分を積み上げます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q8.08",
+      "kind": "calc",
+      "title": "定額法の償却累計",
+      "rows": [
+        [
+          "償却率表",
+          "耐用年数35年 → 0.029"
+        ],
+        [
+          "1期分の償却額",
+          "4,620,000 × 0.029 = 133,980円"
+        ],
+        [
+          "23期分の累計額",
+          "133,980 × 23 = 3,081,540円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "取得価額 4,620,000円",
+        "耐用年数 35年",
+        "決算 年1回",
+        "残存簿価 1円",
+        "求める時点 第23期末"
+      ],
+      "caption": "定額法の償却累計"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=4"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/zensho-calc/2026-153-grade2-business-lookup.webp"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/zensho-calc/2026-153-grade2-business-lookup.webp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "年利率3.14 ％の単利で5月2日から7月14日まで借り入れたところ，期日に利息 ¥36,738を支払った。元金はいくらか。（片落とし）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "5,850,000円",
+    "answer_data_text": "5850000"
+  },
+  "ask": {
+    "text": "年利3.14パーセントの単利で5月2日から7月14日まで借り、利息が36738円なら片落としで元金はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。日割り単利と元金。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "年利率3.14パーセントの単利で5月2日から7月14日まで借り入れたところ、期日に利息36738円を支払った。元金はいくらか。片落とし。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "年利3.14パーセントの単利で5月2日から7月14日まで借り、利息が36738円なら片落としで元金はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は5850000円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、年利率3.14パーセント、5月2日から7月14日まで、利息36738円です。片落としで初日を除くと、5月29日分、6月30日分、7月14日分です。合計73日です。元金に対する73日分の利息の割合は、0.0314に365分の73を掛けて0.00628です。利息36738円を0.00628で割ると、借りた元金は5850000円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "利息から元金を求めるときは、借入期間に対応する利率で割ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q9.05",
+      "kind": "calc",
+      "title": "日割り単利と元金",
+      "rows": [
+        [
+          "経過日数",
+          "29 + 30 + 14 = 73日"
+        ],
+        [
+          "73日分の利率",
+          "0.0314 × 73 ÷ 365 = 0.00628"
+        ],
+        [
+          "元金",
+          "36,738 ÷ 0.00628 = 5,850,000円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "年利率 3.14%",
+        "期間 5月2日〜7月14日",
+        "利息 36,738円",
+        "日数計算 片落とし"
+      ],
+      "caption": "日割り単利と元金"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=4"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "元金¥2,310,000を年利率1.26％の単利で11月4日から翌年1月8日まで貸し付けると， 期日に受け取る元利合計はいくらか。（片落とし，円未満切り捨て）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "2,315,183円",
+    "answer_data_text": "2315183"
+  },
+  "ask": {
+    "text": "231万円を年1.26パーセントの単利で11月4日から翌年1月8日まで貸すと、片落とし、円未満切り捨てで元利合計は？",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。年をまたぐ貸付と元利合計。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "元金2310000円を年利率1.26パーセントの単利で11月4日から翌年1月8日まで貸し付けると、期日に受け取る元利合計はいくらか。片落とし、円未満切り捨て。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "231万円を年1.26パーセントの単利で11月4日から翌年1月8日まで貸すと、片落とし、円未満切り捨てで元利合計は？",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は2315183円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、2310000円を年利率1.26パーセントの単利で貸します。期間は11月4日から翌年の1月8日です。片落としで初日を除くと、11月が26日、12月が31日、1月が8日で、合計65日です。元金に0.0126と365分の65を掛けて利息にします。円未満を切り捨てて5183円です。元金に利息を足すと2315183円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "年をまたいでも、月ごとに日数を分けて数えれば、利息を掛ける期間が分かります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q12.05",
+      "kind": "calc",
+      "title": "年をまたぐ貸付と元利合計",
+      "rows": [
+        [
+          "貸付日数",
+          "26 + 31 + 8 = 65日"
+        ],
+        [
+          "利息",
+          "2,310,000 × 0.0126 × 65 ÷ 365 ≒ 5,183.26円"
+        ],
+        [
+          "元利合計",
+          "2,310,000 + 5,183 = 2,315,183円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "元金 2,310,000円",
+        "年利率 1.26%",
+        "期間 11月4日〜翌年1月8日",
+        "条件 片落とし、円未満を切り捨て"
+      ],
+      "caption": "年をまたぐ貸付と元利合計"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=4"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

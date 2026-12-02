@@ -1,0 +1,122 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "予定売価¥172,000の商品を値引きして販売したところ，実売価が¥138,460になった。 値引額は予定売価の何パーセントか。パーセントの小数第1位まで求めよ。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "19.5%",
+    "answer_data_text": "19.5"
+  },
+  "ask": {
+    "text": "予定売価172000円、実売価138460円の値引率を、予定売価に対する百分率の小数第1位まで求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。予定売価に対する値引率。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "予定売価172000円の商品を値引きして販売したところ、実売価が138460円になった。値引額は予定売価の何パーセントか。パーセントの小数第1位まで求めよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "予定売価172000円、実売価138460円の値引率を、予定売価に対する百分率の小数第1位まで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は19.5パーセントです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、予定売価172000円で、実売価138460円です。引いた金額を求めるので、予定売価から実売価を引きます。値引額は33540円です。値引く前の値段を基準にするため、172000円で割ります。100を掛けて百分率にすると19.5パーセントです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q15.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "値引率は、値引額が値引き前の価格に対して占める割合です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q15.05",
+      "kind": "calc",
+      "title": "予定売価に対する値引率",
+      "rows": [
+        [
+          "値引額",
+          "172,000 − 138,460 = 33,540円"
+        ],
+        [
+          "値引率",
+          "33,540 ÷ 172,000 × 100 = 19.5%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "予定売価 172,000円",
+        "実売価 138,460円",
+        "指定 百分率で小数第1位まで"
+      ],
+      "caption": "予定売価に対する値引率"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=4"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    }
+  ]
+}

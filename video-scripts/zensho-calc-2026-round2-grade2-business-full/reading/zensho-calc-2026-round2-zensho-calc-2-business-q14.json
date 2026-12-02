@@ -1,0 +1,133 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "3月26日に発生した電子記録債権¥7,430,000を割り引くため，4月12日に電子債権 記録機関へ譲渡記録の請求を行うと，手取金はいくらか。ただし，支払期日は5月30日， 割引率年6.85％とする。(両端入れ，割引料の円未満切り捨て）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "7,361,675円",
+    "answer_data_text": "7361675"
+  },
+  "ask": {
+    "text": "743万円を4月12日から5月30日まで年6.85パーセントで割引。両端入れ、割引料円未満切り捨てで手取金は？",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。電子記録債権の割引手取額。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "3月26日に発生した電子記録債権7430000円を割り引くため、4月12日に電子債権記録機関へ譲渡記録の請求を行うと、手取金はいくらか。ただし、支払期日は5月30日、割引率年6.85パーセントとする。両端入れ、割引料の円未満切り捨て。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "743万円を4月12日から5月30日まで年6.85パーセントで割引。両端入れ、割引料円未満切り捨てで手取金は？",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は7361675円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、3月26日発生の7430000円の債権を、4月12日に年6.85パーセントで割引請求します。支払期日は5月30日です。早く受け取る期間は、割引を請求した日から期日までです。両端入れなので両日を数え、4月19日分と5月30日分で49日です。7430000円に0.0685と365分の49を掛けます。割引料の円未満を切り捨てると68325円です。額面から引いて、手取金は7361675円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電子記録債権の手取金は、割引を請求する日からの割引料を額面から引いて求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q14.05",
+      "kind": "calc",
+      "title": "電子記録債権の割引手取額",
+      "rows": [
+        [
+          "割引日数",
+          "19 + 30 = 49日"
+        ],
+        [
+          "日割り割引料",
+          "7,430,000 × 0.0685 × 49 ÷ 365 ≒ 68,325.47円"
+        ],
+        [
+          "手取金",
+          "7,430,000 − 68,325 = 7,361,675円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "額面 7,430,000円",
+        "発生日 3月26日",
+        "請求日と期日 4月12日〜5月30日",
+        "年割引率 6.85%",
+        "条件 両端入れ、割引料の円未満切り捨て"
+      ],
+      "caption": "電子記録債権の割引手取額"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=4"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

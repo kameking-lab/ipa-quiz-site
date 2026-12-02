@@ -1,0 +1,151 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=5",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "50Ｌにつき￡37.14の商品を650Ｌ仕入れた。仕入代金は円でいくらか。ただし， ￡1＝¥205とする。（計算の最終で円未満4捨5入）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "98,978円",
+    "answer_data_text": "98978"
+  },
+  "ask": {
+    "text": "50リットル37.14ポンドを650リットル仕入れ、1ポンド205円なら何円ですか。最後に円未満を四捨五入します。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。仕入数量とポンド換算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "50リットルにつき37.14ポンドの商品を650リットル仕入れた。仕入代金は円でいくらか。ただし、1ポンドは205円とする。計算の最終で円未満四捨五入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "50リットル37.14ポンドを650リットル仕入れ、1ポンド205円なら何円ですか。最後に円未満を四捨五入します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は98978円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、50リットルで37.14ポンドの商品を650リットル仕入れます。1ポンドは205円です。650を50で割ると、50リットルの組が13個です。37.14ポンドの13組分は482.82ポンドです。これに205を掛けて円にし、最後に円未満を四捨五入します。98978円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "仕入数量の比で外国通貨の代金を出し、その後に円へ換算して丸めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q19.05",
+      "kind": "calc",
+      "title": "仕入数量とポンド換算",
+      "rows": [
+        [
+          "50Lの組数",
+          "650 ÷ 50 = 13"
+        ],
+        [
+          "ポンドの代金",
+          "37.14 × 13 = 482.82ポンド"
+        ],
+        [
+          "円の代金",
+          "482.82 × 205 = 98,978.10円"
+        ],
+        [
+          "円未満を四捨五入",
+          "98,978円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "50L当たりの代金 37.14ポンド",
+        "仕入量 650L",
+        "換算率 205円/ポンド",
+        "丸め 最後に円未満を四捨五入"
+      ],
+      "caption": "仕入数量とポンド換算"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=5"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "￡",
+      "meaning": "英ポンドの通貨記号",
+      "reading": "数字の後ろにポンド"
+    },
+    {
+      "literal": "＝",
+      "meaning": "両辺が等しい",
+      "reading": "は"
+    },
+    {
+      "literal": "Ｌ",
+      "meaning": "リットル",
+      "reading": "リットル"
+    },
+    {
+      "literal": "4捨5入",
+      "meaning": "指定単位未満を丸める",
+      "reading": "四捨五入"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "原価¥420,000の商品に原価の34％の利益をみて予定売価をつけたが，予定売価の 5％引きで販売した。実売価はいくらか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "534,660円",
+    "answer_data_text": "534660"
+  },
+  "ask": {
+    "text": "原価420000円に34パーセントの利益を見込んだ予定売価から5パーセント引くと、実売価はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。予定売価と実売価。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "原価420000円の商品に原価の34パーセントの利益をみて予定売価をつけたが、予定売価の5パーセント引きで販売した。実売価はいくらか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "原価420000円に34パーセントの利益を見込んだ予定売価から5パーセント引くと、実売価はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は534660円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、原価420000円に34パーセントの利益を見込み、予定売価から5パーセント引くことです。420000円に、利益を含めた1.34を掛けて予定売価562800円です。5パーセント引くと予定売価の95パーセントが残ります。562800円に0.95を掛けると、実売価は534660円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "利益率と値引率が別々の金額を基準にするときは、基準が変わるたびに計算を分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q13.05",
+      "kind": "calc",
+      "title": "予定売価と実売価",
+      "rows": [
+        [
+          "予定売価",
+          "420,000 × 1.34 = 562,800円"
+        ],
+        [
+          "実売価",
+          "562,800 × 0.95 = 534,660円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "原価 420,000円",
+        "予定利益率 原価の34%",
+        "値引率 予定売価の5%"
+      ],
+      "caption": "予定売価と実売価"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=4"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

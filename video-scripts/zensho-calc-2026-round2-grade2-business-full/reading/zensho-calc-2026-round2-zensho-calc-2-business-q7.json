@@ -1,0 +1,126 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "ある商品を¥832,150で販売したところ，原価の11％の損失となった。この商品の 原価はいくらか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "935,000円",
+    "answer_data_text": "935000"
+  },
+  "ask": {
+    "text": "原価の11パーセントの損失が出た商品を832150円で売りました。原価はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q7.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。損失と原価。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q7.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある商品を832150円で販売したところ、原価の11パーセントの損失となった。この商品の原価はいくらか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "原価の11パーセントの損失が出た商品を832150円で売りました。原価はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は935000円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、売価832150円、損失が原価の11パーセントです。原価は、商品を用意するのにかかった金額です。原価の11パーセントを失うと、売価は原価の89パーセントです。832150円を0.89で割ると、原価は935000円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q7.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "損失が原価に対する割合で出ていれば、残った割合を使って売価から原価を逆算できます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q7.05",
+      "kind": "calc",
+      "title": "損失と原価",
+      "rows": [
+        [
+          "原価に対する売価の割合",
+          "1 − 0.11 = 0.89"
+        ],
+        [
+          "原価",
+          "832,150 ÷ 0.89 = 935,000円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "実売価 832,150円",
+        "原価に対する損失率 11%"
+      ],
+      "caption": "損失と原価"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

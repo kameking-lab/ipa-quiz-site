@@ -1,0 +1,132 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "元金¥6,980,000を年利率4.63％の単利で1月23日から4月25日まで借り入れると， 期日に支払う利息はいくらか。（平年，片落とし，円未満切り捨て）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "81,457円",
+    "answer_data_text": "81457"
+  },
+  "ask": {
+    "text": "平年の1月23日から4月25日、698万円を年4.63パーセントの単利で借りた利息は？片落とし、円未満切り捨て。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。借入日数と単利。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "元金6980000円を年利率4.63パーセントの単利で1月23日から4月25日まで借り入れると、期日に支払う利息はいくらか。平年、片落とし、円未満切り捨て。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "平年の1月23日から4月25日、698万円を年4.63パーセントの単利で借りた利息は？片落とし、円未満切り捨て。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は81457円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、元金6980000円で、年利率は4.63パーセントの単利です。借入日は1月23日、返す日は4月25日です。単利では、元の金額だけに利息が付きます。片落としなので初日を除きます。1月は8日、平年の2月は28日、3月は31日、4月は25日です。合計92日なので、元金に0.0463と365分の92を掛けます。円未満を切り捨てて81457円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "日割りの単利は、日付の数え方と1年に対する貸借期間の割合を先に決めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q1.05",
+      "kind": "calc",
+      "title": "借入日数と単利",
+      "rows": [
+        [
+          "経過日数",
+          "8 + 28 + 31 + 25 = 92日"
+        ],
+        [
+          "92日分の利息",
+          "6,980,000 × 0.0463 × 92 ÷ 365 ≒ 81,457.56円"
+        ],
+        [
+          "円未満を切り捨て",
+          "81,457円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "元金 6,980,000円",
+        "年利率 4.63%",
+        "期間 1月23日〜4月25日",
+        "条件 平年、片落とし、円未満切り捨て"
+      ],
+      "caption": "借入日数と単利"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

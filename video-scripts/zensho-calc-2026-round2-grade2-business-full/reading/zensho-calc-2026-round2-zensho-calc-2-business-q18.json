@@ -1,0 +1,131 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=5",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "¥7,720,000を年利率0.81％の単利で貸し付け，期日に利息¥57,321を受け取った。 貸付期間は何か月間か。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "11か月間",
+    "answer_data_text": "11"
+  },
+  "ask": {
+    "text": "7720000円を年利率0.81パーセントの単利で貸し、利息57321円を受け取ったとき、期間は何か月ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。単利と貸付月数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "7720000円を年利率0.81パーセントの単利で貸し付け、期日に利息57321円を受け取った。貸付期間は何か月間か。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "7720000円を年利率0.81パーセントの単利で貸し、利息57321円を受け取ったとき、期間は何か月ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は11か月間です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、7720000円を年利率0.81パーセントの単利で貸して、利息57321円を受け取ったことです。元金に0.0081を掛けると、1年分の利息は62532円です。それを12で割ると、1か月分は5211円です。57321円に5211円が何回分あるかを計算して、11か月間です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q18.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "利息から月数を求めるには、受け取った利息を1か月分の利息で割ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q18.05",
+      "kind": "calc",
+      "title": "単利と貸付月数",
+      "rows": [
+        [
+          "1年分の利息",
+          "7,720,000 × 0.0081 = 62,532円"
+        ],
+        [
+          "1か月分の利息",
+          "62,532 ÷ 12 = 5,211円"
+        ],
+        [
+          "貸付期間",
+          "57,321 ÷ 5,211 = 11か月"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "元金 7,720,000円",
+        "年利率 0.81%",
+        "利息 57,321円"
+      ],
+      "caption": "単利と貸付月数"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=5"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=5",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "仲立人が売り主から3.2％，買い主から2.9％の手数料を受け取る約束で¥6,510,000の 商品の売買を仲介した。仲立人が得た手数料の合計額はいくらか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "397,110円",
+    "answer_data_text": "397110"
+  },
+  "ask": {
+    "text": "6510000円の取引を仲介し、売り主から3.2パーセント、買い主から2.9パーセント得ると、手数料は合計何円ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。売り主と買い主の手数料。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "仲立人が売り主から3.2パーセント、買い主から2.9パーセントの手数料を受け取る約束で6510000円の商品の売買を仲介した。仲立人が得た手数料の合計額はいくらか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "6510000円の取引を仲介し、売り主から3.2パーセント、買い主から2.9パーセント得ると、手数料は合計何円ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は397110円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、売買価格が6510000円です。売り主の手数料率は3.2パーセント、買い主は2.9パーセントです。仲立人は、売る人と買う人の間に入って取引を成立させる人です。どちらの手数料も同じ売買価格が基準です。率を足した6.1パーセントを価格に掛けると397110円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "複数の手数料が同じ金額を基準とするときは、率の合計から手数料の合計を計算できます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q17.05",
+      "kind": "calc",
+      "title": "売り主と買い主の手数料",
+      "rows": [
+        [
+          "手数料率の合計",
+          "3.2 + 2.9 = 6.1%"
+        ],
+        [
+          "手数料の合計",
+          "6,510,000 × 0.061 = 397,110円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "売買価格 6,510,000円",
+        "売り主の手数料率 3.2%",
+        "買い主の手数料率 2.9%"
+      ],
+      "caption": "売り主と買い主の手数料"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=5"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

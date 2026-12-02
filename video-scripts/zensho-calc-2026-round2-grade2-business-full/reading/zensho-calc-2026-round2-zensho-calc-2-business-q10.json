@@ -1,0 +1,118 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-2-business-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+  },
+  "original": {
+    "prompt": "ある動画配信サービスの昨年の新規契約件数は281,000件で，今年の新規契約件数は 410,260件であった。今年の新規契約件数は昨年に比べて何割何分増加したか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "4割6分（増加）",
+    "answer_data_text": "4割6分（増加）"
+  },
+  "ask": {
+    "text": "新規契約が昨年281000件、今年410260件でした。昨年に比べ何割何分増えましたか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。新規契約の増加率。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある動画配信サービスの昨年の新規契約件数は281000件で、今年の新規契約件数は410260件であった。今年の新規契約件数は昨年に比べて何割何分増加したか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "新規契約が昨年281000件、今年410260件でした。昨年に比べ何割何分増えましたか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は4割6分増加です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、昨年281000件、今年410260件です。今年から昨年を引くと、増加は129260件です。昨年に比べる問題なので、この増加分を昨年の281000件で割ります。0.46なので、4割6分の増加です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "増加率を求めるときは、増えた分だけを変化前の値で割ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q10.05",
+      "kind": "calc",
+      "title": "新規契約の増加率",
+      "rows": [
+        [
+          "増加件数",
+          "410,260 − 281,000 = 129,260件"
+        ],
+        [
+          "昨年に対する増加の割合",
+          "129,260 ÷ 281,000 = 0.46"
+        ],
+        [
+          "割と分で表す",
+          "4割6分"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "昨年の件数 281,000件",
+        "今年の件数 410,260件"
+      ],
+      "caption": "新規契約の増加率"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_2_cou_d.pdf#page=4"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=4"
+    }
+  ]
+}
