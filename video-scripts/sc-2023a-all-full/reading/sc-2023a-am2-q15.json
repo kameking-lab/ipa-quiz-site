@@ -79,9 +79,10 @@
       "id": "q15.05",
       "role": "choice",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウ。RADIUS。",
+      "say": "選択肢ウ。ラディウス。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "ウ",
       "pause_after_sec": 0.8
@@ -90,9 +91,10 @@
       "id": "q15.06",
       "role": "choice",
       "source_ref": "choices[エ]",
-      "say": "選択肢エ。SSH。",
+      "say": "選択肢エ。エスエスエイチ。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "エ",
       "pause_after_sec": 0.8
@@ -111,9 +113,10 @@
       "id": "q15.08",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解は選択肢エ、SSHです。",
+      "say": "正解は選択肢エ、エスエスエイチです。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "エ"
     },
@@ -121,7 +124,7 @@
       "id": "q15.09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エは、SSHという内容でした。認証。相手が本当に本人かを確かめることです。SSHは通信を暗号化し、接続先や利用者の認証を行って安全な遠隔操作を可能にします。平文の遠隔ログインと異なり、認証情報や操作内容の盗聴を防ぐために使います。",
+      "say": "選択肢エは、エスエスエイチという内容でした。認証。相手が本当に本人かを確かめることです。エスエスエイチは通信を暗号化し、接続先や利用者の認証を行って安全な遠隔操作を可能にします。平文の遠隔ログインと異なり、認証情報や操作内容の盗聴を防ぐために使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +134,7 @@
       "id": "q15.10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢アは、L 2 TPという内容でした。認証。相手が本当に本人かを確かめることです。L 2 TPはレイヤ2の通信をトンネル化するためのプロトコルです。単独で安全な遠隔ログインの認証と暗号化を提供するSSHとは、目的と機能が異なります。",
+      "say": "選択肢アは、L 2 TPという内容でした。認証。相手が本当に本人かを確かめることです。L 2 TPはレイヤ2の通信をトンネル化するためのプロトコルです。単独で安全な遠隔ログインの認証と暗号化を提供するエスエスエイチとは、目的と機能が異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -152,7 +155,7 @@
       "id": "q15.12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウは、RADIUSという内容でした。RADIUSはネットワークアクセス時の認証・認可や利用記録の情報交換に使います。遠隔コンピュータ上の操作を暗号化して行うログインプロトコルではありません。",
+      "say": "選択肢ウは、ラディウスという内容でした。ラディウスはネットワークアクセス時の認証・認可や利用記録の情報交換に使います。遠隔コンピュータ上の操作を暗号化して行うログインプロトコルではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +165,7 @@
       "id": "q15.13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "SSH、Secure Shell、は、通信の暗号化と強力な利用者認証の機能を持つプロトコルです。",
+      "say": "エスエスエイチ、Secure Shell、は、通信の暗号化と強力な利用者認証の機能を持つプロトコルです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -239,6 +242,18 @@
         "q15.12": 2,
         "q15.09": 3
       }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "RADIUS",
+      "meaning": "利用者の認証などを一か所で扱う規約",
+      "reading": "ラディウス"
+    },
+    {
+      "literal": "SSH",
+      "meaning": "離れたコンピュータとの操作や通信を暗号化する規約",
+      "reading": "エスエスエイチ"
     }
   ]
 }

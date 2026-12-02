@@ -36,7 +36,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "DBサーバ移設時の通信制御について、条件に合うものを1つ選んでください。",
+    "text": "DBサーバをDMZから内部ネットワークへ移すとき、必要な通信に絞るためのファイアウォールの変更を1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -45,9 +45,10 @@
       "id": "q17.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問17。DBサーバ移設時の通信制御。",
+      "say": "問17。ディービーサーバ移設時の通信制御。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -63,9 +64,10 @@
       "id": "q17.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "セキュリティ対策として、次の条件の下でデータベース、DB、サーバをDMZから内部ネットワークに移動するような次のネットワーク構成の変更を計画している。このとき、ステートフルパケットフィルタリング型のファイアウォール、FW、において、必要となるフィルタリングルールの変更のうちの一つはどれか。",
+      "say": "セキュリティ対策として、次の条件の下でデータベース、ディービー、サーバをディーエムゼットから内部ネットワークに移動するような次のネットワーク構成の変更を計画している。このとき、ステートフルパケットフィルタリング型のファイアウォール、FW、において、必要となるフィルタリングルールの変更のうちの一つはどれか。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -85,9 +87,10 @@
       "id": "q17.05",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "1、Web アプリケーション、WebAP、サーバを、インターネットに公開し、HTTPS でアクセスできるようにする。",
+      "say": "1、Web アプリケーション、WebAP、サーバを、インターネットに公開し、エイチティーティーピーエス でアクセスできるようにする。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -96,9 +99,10 @@
       "id": "q17.06",
       "role": "condition",
       "source_ref": "conditions[2]",
-      "say": "2、WebAP サーバ上のプログラムだけが DB サーバ上の DB に接続でき、ODBC、Open Database Connectivity、を使用して特定のポート間で通信する。",
+      "say": "2、WebAP サーバ上のプログラムだけが ディービー サーバ上の ディービー に接続でき、ODBC、Open Database Connectivity、を使用して特定のポート間で通信する。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -107,9 +111,10 @@
       "id": "q17.07",
       "role": "condition",
       "source_ref": "conditions[3]",
-      "say": "3、SSHを使用して各サーバに接続できるのは、運用管理PCだけである。",
+      "say": "3、エスエスエイチを使用して各サーバに接続できるのは、運用管理ピーシーだけである。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -129,10 +134,11 @@
       "id": "q17.09",
       "role": "condition",
       "source_ref": "conditions[5]",
-      "say": "構成変更、変更前はWebAP、DBがDMZのL 2スイッチ配下、運用管理PCが内部ネットワークのL 3スイッチ配下にある。FWはインターネット・DMZ・内部ネットワークの間にある。変更後はDBを運用管理PCと同じ内部ネットワークのL 3スイッチ配下へ移す。",
+      "say": "構成変更、変更前はWebAP、ディービーがディーエムゼットのL 2スイッチ配下、運用管理ピーシーが内部ネットワークのL 3スイッチ配下にある。FWはインターネット・ディーエムゼット・内部ネットワークの間にある。変更後はディービーを運用管理ピーシーと同じ内部ネットワークのL 3スイッチ配下へ移す。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -140,9 +146,10 @@
       "id": "q17.10",
       "role": "figure_overview",
       "source_ref": "fig1",
-      "say": "インターネット、DMZ、内部ネットワークをファイアウォールでつないだ構成図です。データベースサーバの移設前後を比べます。",
+      "say": "インターネット、ディーエムゼット、内部ネットワークをファイアウォールでつないだ構成図です。データベースサーバの移設前後を比べます。",
       "transform_codes": [
-        "figure"
+        "figure",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -150,9 +157,10 @@
       "id": "q17.11",
       "role": "choice",
       "source_ref": "choices[ア]",
-      "say": "選択肢ア。削除 インターネット WebAP サーバ HTTPS 許可。",
+      "say": "選択肢ア。削除 インターネット WebAP サーバ エイチティーティーピーエス 許可。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "ア",
       "pause_after_sec": 0.8
@@ -161,9 +169,10 @@
       "id": "q17.12",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "選択肢イ。削除 運用管理 PC 変更前のDBサーバ SSH 許可。",
+      "say": "選択肢イ。削除 運用管理 ピーシー 変更前のディービーサーバ エスエスエイチ 許可。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "イ",
       "pause_after_sec": 0.8
@@ -172,9 +181,10 @@
       "id": "q17.13",
       "role": "choice",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウ。追加 WebAP サーバ 変更後のDBサーバ SSH 許可。",
+      "say": "選択肢ウ。追加 WebAP サーバ 変更後のディービーサーバ エスエスエイチ 許可。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "ウ",
       "pause_after_sec": 0.8
@@ -194,7 +204,7 @@
       "id": "q17.15",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "DBサーバ移設時の通信制御について、条件に合うものを1つ選んでください。",
+      "say": "ディービーサーバをディーエムゼットから内部へ移すとき、必要な通信を通すファイアウォールの変更を1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,9 +214,10 @@
       "id": "q17.16",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は選択肢イ、削除 運用管理 PC 変更前のDBサーバ SSH 許可です。",
+      "say": "正解は選択肢イ、削除 運用管理 ピーシー 変更前のディービーサーバ エスエスエイチ 許可です。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "イ"
     },
@@ -214,7 +225,7 @@
       "id": "q17.17",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イは、削除 運用管理 PC 変更前のDBサーバ SSH 許可という内容でした。DBがDMZから内部網へ移るので、旧配置のDBへSSH接続するルールは不要になります。必要な通信だけを許可する方針に従い、旧宛先への許可を削除します。",
+      "say": "選択肢イは、削除 運用管理 ピーシー 変更前のディービーサーバ エスエスエイチ 許可という内容でした。ディービーがディーエムゼットから内部網へ移るので、旧配置のディービーへエスエスエイチ接続するルールは不要になります。必要な通信だけを許可する方針に従い、旧宛先への許可を削除します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -224,7 +235,7 @@
       "id": "q17.18",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢アは、削除 インターネット WebAP サーバ HTTPS 許可という内容でした。インターネットからWebAPへのHTTPSは、公開サービスの提供に引き続き必要です。DBの移動を理由にこの許可を消すと、WebAPへアクセスできなくなります。",
+      "say": "選択肢アは、削除 インターネット WebAP サーバ エイチティーティーピーエス 許可という内容でした。インターネットからWebAPへのエイチティーティーピーエスは、公開サービスの提供に引き続き必要です。ディービーの移動を理由にこの許可を消すと、WebAPへアクセスできなくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -234,7 +245,7 @@
       "id": "q17.19",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウは、追加 WebAP サーバ 変更後のDBサーバ SSH 許可という内容でした。SSH接続は運用管理PCだけに許すという条件に反します。WebAPが必要とするのはDBへのODBC接続なので、WebAPからSSHを許可するルールは追加しません。",
+      "say": "選択肢ウは、追加 WebAP サーバ 変更後のディービーサーバ エスエスエイチ 許可という内容でした。エスエスエイチ接続は運用管理ピーシーだけに許すという条件に反します。WebAPが必要とするのはディービーへのODBC接続なので、WebAPからエスエスエイチを許可するルールは追加しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -244,7 +255,7 @@
       "id": "q17.20",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エは、追加 インターネット WebAP サーバ ODBC 許可という内容でした。インターネットからWebAPへ必要なのはHTTPSであり、ODBCではありません。DB接続はWebAP上のプログラムからDBへ行うという条件に従って制限します。",
+      "say": "選択肢エは、追加 インターネット WebAP サーバ ODBC 許可という内容でした。インターネットからWebAPへ必要なのはエイチティーティーピーエスであり、ODBCではありません。ディービー接続はWebAP上のプログラムからディービーへ行うという条件に従って制限します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -254,7 +265,7 @@
       "id": "q17.21",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "DBサーバを内部ネットワークへ移すと、運用管理PCとDBサーバのSSH通信はFWを通らなくなります。",
+      "say": "ディービーサーバを内部ネットワークへ移すと、運用管理ピーシーとディービーサーバのエスエスエイチ通信はFWを通らなくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -300,6 +311,31 @@
       "literal": "・",
       "meaning": "数式の積または記号の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "DB",
+      "meaning": "情報を検索・更新しやすいよう整理したデータベース",
+      "reading": "ディービー"
+    },
+    {
+      "literal": "DMZ",
+      "meaning": "外部と内部の間に置く分離されたネットワーク",
+      "reading": "ディーエムゼット"
+    },
+    {
+      "literal": "HTTPS",
+      "meaning": "暗号化を加えて安全にウェブの情報をやり取りする通信",
+      "reading": "エイチティーティーピーエス"
+    },
+    {
+      "literal": "SSH",
+      "meaning": "離れたコンピュータとの操作や通信を暗号化する規約",
+      "reading": "エスエスエイチ"
+    },
+    {
+      "literal": "PC",
+      "meaning": "パソコン",
+      "reading": "ピーシー"
     }
   ],
   "original_pages": [

@@ -29,7 +29,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "電子メールをスマートフォンについて、条件に合うものを1つ選んでください。",
+    "text": "メール受信時に、スマートフォンとメールサーバの通信を本文も含めて暗号化するプロトコルを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -90,9 +90,10 @@
       "id": "q16.06",
       "role": "choice",
       "source_ref": "choices[エ]",
-      "say": "選択肢エ。SMTP Submission。",
+      "say": "選択肢エ。エスエムティーピー Submission。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "エ",
       "pause_after_sec": 0.8
@@ -101,7 +102,7 @@
       "id": "q16.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "電子メールをスマートフォンについて、条件に合うものを1つ選んでください。",
+      "say": "メール受信時に、スマートフォンとメールサーバの通信を本文も含めて暗号化するプロトコルを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -121,7 +122,7 @@
       "id": "q16.09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イは、IMAPSという内容でした。認証。相手が本当に本人かを確かめることです。IMAPSはIMAPの通信をTLSで保護する方式です。スマートフォンとメールサーバの間で、認証情報だけでなく取得するメール本文も含めた通信を暗号化できます。",
+      "say": "選択肢イは、IMAPSという内容でした。認証。相手が本当に本人かを確かめることです。IMAPSはIMAPの通信をティーエルエスで保護する方式です。スマートフォンとメールサーバの間で、認証情報だけでなく取得するメール本文も含めた通信を暗号化できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -141,7 +142,7 @@
       "id": "q16.11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウは、POP 3という内容でした。POP 3はメールを取得するプロトコルですが、POP 3自体が本文の暗号化を行うわけではありません。通信内容を保護するにはTLSなどの仕組みを組み合わせる必要があります。",
+      "say": "選択肢ウは、POP 3という内容でした。POP 3はメールを取得するプロトコルですが、POP 3自体が本文の暗号化を行うわけではありません。通信内容を保護するにはティーエルエスなどの仕組みを組み合わせる必要があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -152,7 +153,7 @@
       "id": "q16.12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エは、SMTP Submissionという内容でした。SMTP Submissionはクライアントからサーバへメールを送信するための仕組みです。受信するメールの取得を目的とする設問では、TLSで保護したIMAPSを選びます。",
+      "say": "選択肢エは、エスエムティーピー Submissionという内容でした。エスエムティーピー Submissionはクライアントからサーバへメールを送信するための仕組みです。受信するメールの取得を目的とする設問では、ティーエルエスで保護したIMAPSを選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +163,7 @@
       "id": "q16.13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "IMAPSは、電子メール受信プロトコルであるIMAPをSSL スラッシュ TLSで保護したものです。",
+      "say": "IMAPSは、電子メール受信プロトコルであるIMAPをSSL スラッシュ ティーエルエスで保護したものです。",
       "transform_codes": [
         "label",
         "format",
@@ -210,6 +211,16 @@
       "literal": "/",
       "meaning": "式の演算・関係",
       "reading": "スラッシュ"
+    },
+    {
+      "literal": "SMTP",
+      "meaning": "電子メールを送るための規約",
+      "reading": "エスエムティーピー"
+    },
+    {
+      "literal": "TLS",
+      "meaning": "相手を確認し、通信内容を暗号化するための規約",
+      "reading": "ティーエルエス"
     }
   ],
   "visuals": [

@@ -29,7 +29,7 @@
     "answer_official_label": "ア"
   },
   "ask": {
-    "text": "この確認に使用するプロトコルとして、適切なものはどれか。1つ選んでください。",
+    "text": "この確認に使用するプロトコルとして、適切なものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -58,9 +58,10 @@
       "id": "q20.03",
       "role": "choice",
       "source_ref": "choices[ア]",
-      "say": "選択肢ア。ARP。",
+      "say": "選択肢ア。アープ。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "ア",
       "pause_after_sec": 0.8
@@ -69,9 +70,10 @@
       "id": "q20.04",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "選択肢イ。DNS。",
+      "say": "選択肢イ。ディーエヌエス。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "イ",
       "pause_after_sec": 0.8
@@ -80,9 +82,10 @@
       "id": "q20.05",
       "role": "choice",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウ。ICMP。",
+      "say": "選択肢ウ。アイシーエムピー。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "ウ",
       "pause_after_sec": 0.8
@@ -102,7 +105,7 @@
       "id": "q20.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "この確認に使用するプロトコルとして、適切なものはどれか。1つ選んでください。",
+      "say": "この確認に使用するプロトコルとして、適切なものを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -112,9 +115,10 @@
       "id": "q20.08",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解は選択肢ア、ARPです。",
+      "say": "正解は選択肢ア、アープです。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "ア"
     },
@@ -122,7 +126,7 @@
       "id": "q20.09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢アは、ARPという内容でした。ARPを使って、設定予定のIPv 4アドレスを既に使う端末がないか同一リンク内で調べます。サーバによる割当てだけに依存せず、クライアント側でも競合を確認します。",
+      "say": "選択肢アは、アープという内容でした。アープを使って、設定予定のIPv 4アドレスを既に使う端末がないか同一リンク内で調べます。サーバによる割当てだけに依存せず、クライアント側でも競合を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -133,7 +137,7 @@
       "id": "q20.10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イは、DNSという内容でした。DNSは名前とIPアドレスの対応を問い合わせる仕組みです。候補アドレスが同じリンク上で実際に使われているかを確認するARPの競合検出とは異なります。",
+      "say": "選択肢イは、ディーエヌエスという内容でした。ディーエヌエスは名前とアイピーアドレスの対応を問い合わせる仕組みです。候補アドレスが同じリンク上で実際に使われているかを確認するアープの競合検出とは異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +147,7 @@
       "id": "q20.11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウは、ICMPという内容でした。ICMPの応答が返らなくても、フィルタなどによって応答しない端末が存在し得ます。設問の設定時のIPv 4アドレス競合確認に用いる方式はARPです。",
+      "say": "選択肢ウは、アイシーエムピーという内容でした。アイシーエムピーの応答が返らなくても、フィルタなどによって応答しない端末が存在し得ます。設問の設定時のIPv 4アドレス競合確認に用いる方式はアープです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +158,7 @@
       "id": "q20.12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エは、RARPという内容でした。RARPはMACアドレスから自分のIPアドレスを得るための仕組みです。DHCPで得たアドレスについて、同一リンクでの重複利用を確認するARPとは目的が異なります。",
+      "say": "選択肢エは、RARPという内容でした。RARPはマックアドレスから自分のアイピーアドレスを得るための仕組みです。DHCPで得たアドレスについて、同一リンクでの重複利用を確認するアープとは目的が異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +168,7 @@
       "id": "q20.13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "DHCPクライアントがサーバから割り当てられたIPv 4アドレスの重複を確認する際には、ARP、Address Resolution Protocol、が使用されます。",
+      "say": "DHCPクライアントがサーバから割り当てられたIPv 4アドレスの重複を確認する際には、アープ、Address Resolution Protocol、が使用されます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -241,6 +245,33 @@
         "q20.11": 2,
         "q20.12": 3
       }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ARP",
+      "meaning": "同一ネットワークでIPアドレスに対応する機器のアドレスを調べる規約",
+      "reading": "アープ"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "名前からIPアドレスなどを調べる仕組み",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "ICMP",
+      "meaning": "ネットワークのエラーなどを知らせる規約",
+      "reading": "アイシーエムピー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "ネットワークでデータを届けるための通信規約",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "MAC",
+      "meaning": "ネットワーク機器のアドレスを指すときの略称",
+      "reading": "マック"
     }
   ]
 }
