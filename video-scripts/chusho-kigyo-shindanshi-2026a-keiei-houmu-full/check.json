@@ -1634,21 +1634,22 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:10:10+09:00",
+    "checked_at": "2026-12-02T16:15:43+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
     "checked_questions": 25,
     "changed_questions": 3,
     "held_questions": 0,
-    "mechanical_status": "PASS_WITH_EXISTING_WARNINGS",
+    "mechanical_status": "PASS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
@@ -1659,11 +1660,8 @@
       },
       {
         "question_id": "chusho-kigyo-shindanshi-2026-annual-keiei-houmu-q2",
-        "status": "WARN",
-        "sha256": "bdb967a60e40b47dad62aec0240729960cc5b7d567a7754add0596e39d9b145e",
-        "existing_warnings": [
-          "choice_segment_order"
-        ]
+        "status": "PASS",
+        "sha256": "bdb967a60e40b47dad62aec0240729960cc5b7d567a7754add0596e39d9b145e"
       },
       {
         "question_id": "chusho-kigyo-shindanshi-2026-annual-keiei-houmu-q3",
@@ -1693,7 +1691,7 @@
       {
         "question_id": "chusho-kigyo-shindanshi-2026-annual-keiei-houmu-q8",
         "status": "PASS",
-        "sha256": "27e05ffa5bf5698484cd9a137b4e64a061e5b73fae31a7a756b7696fb4838f51",
+        "sha256": "d929d4b48dbbb5ee60fb2528663689e0ccb9362d52ceed14e3b91dddcd8883ed",
         "changes": [
           "choice_recap"
         ]
@@ -1705,11 +1703,8 @@
       },
       {
         "question_id": "chusho-kigyo-shindanshi-2026-annual-keiei-houmu-q10-p1",
-        "status": "WARN",
-        "sha256": "8edecd96b2126b494bebb886f2bb7d201c89b239b2d40a81eac38c7b811a4147",
-        "existing_warnings": [
-          "choice_segment_order"
-        ]
+        "status": "PASS",
+        "sha256": "8edecd96b2126b494bebb886f2bb7d201c89b239b2d40a81eac38c7b811a4147"
       },
       {
         "question_id": "chusho-kigyo-shindanshi-2026-annual-keiei-houmu-q10-p2",
@@ -1733,16 +1728,13 @@
       },
       {
         "question_id": "chusho-kigyo-shindanshi-2026-annual-keiei-houmu-q14",
-        "status": "WARN",
-        "sha256": "aeb22d71ef230223664915cf8d32b5d5a414046af667e07b2c4d1bdb3d98881d",
-        "existing_warnings": [
-          "choice_segment_order"
-        ]
+        "status": "PASS",
+        "sha256": "aeb22d71ef230223664915cf8d32b5d5a414046af667e07b2c4d1bdb3d98881d"
       },
       {
         "question_id": "chusho-kigyo-shindanshi-2026-annual-keiei-houmu-q15",
         "status": "PASS",
-        "sha256": "3e029eabd0a95b2819e6a230e1b1fbff3c43390a27798f438ff49dc904117948",
+        "sha256": "b709287112757ff16901dcc6483a001c7ed421436e6604d95605bc7b6fbb9750",
         "changes": [
           "choice_recap"
         ]
@@ -1760,7 +1752,7 @@
       {
         "question_id": "chusho-kigyo-shindanshi-2026-annual-keiei-houmu-q18",
         "status": "PASS",
-        "sha256": "3ae054ba2193418ec8e0c881ba7c0401c228a0147e3ce5a34428920a231c64ab",
+        "sha256": "d0a888a67a0a046a18fbdbc3f344083ad5641d4c24cb9df47555070f3b888e62",
         "changes": [
           "ask",
           "word_break"
@@ -1796,6 +1788,13 @@
         "status": "PASS",
         "sha256": "868d1042ce9489b57020a92d549533c5ba9ebae5a791c03cca7b1e9ab971322e"
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": true,
+      "as_written": "PRE_EDIT_TEXT_OR_SYMBOLS_REQUIRED",
+      "comparison_copy": "PASS",
+      "comparison_copy_matches": "askのsayとsymbolsだけをaud10の値に戻した一時コピー"
+    }
   }
 }
