@@ -1,0 +1,456 @@
+{
+  "question_id": "radio21-land-special1-2026-02-kogaku-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/land-special1/2026-02/riku-toku-1-kogaku-a.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/land-special1/2026-02/riku-toku-1-kogaku-a-kaito.pdf"
+  },
+  "original": {
+    "prompt": "図に示すマイクロ波回線において、A局から送信機出力電力0.5〔W〕で送信したときのB局の受信機入力電力の値として、最も近いものを下の番号から選べ。ただし、自由空間基本伝送損失を135〔dB〕、送信及び受信アンテナの絶対利得をそれぞれ40〔dB〕、送信及び受信帯域フィルタ（BPF）の損失をそれぞれ1〔dB〕、送信及び受信給電線の長さをそれぞれ15〔m〕とし、給電線損失を0.2〔dB/m〕とする。また、log₁₀2＝0.3とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "－27〔dBm〕"
+      },
+      {
+        "label_official": "2",
+        "text": "－30〔dBm〕"
+      },
+      {
+        "label_official": "3",
+        "text": "－33〔dBm〕"
+      },
+      {
+        "label_official": "4",
+        "text": "－36〔dBm〕"
+      },
+      {
+        "label_official": "5",
+        "text": "－39〔dBm〕"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "送信電力0.5ワットのマイクロ波回線で、受信機入力電力に最も近いものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。マイクロ波回線の受信電力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null,
+      "caption": "問20。マイクロ波回線の受信電力。"
+    },
+    {
+      "id": "q20.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のマイクロ波回線で、エー局が送信機の出力電力0.5ワットで送信するとき、ビー局の受信機入力電力に最も近い値を番号から選んでください。ただし、自由空間基本伝送損失は135デシベル、送信と受信のアンテナの絶対利得はそれぞれ40デシベルです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q20.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "送信と受信の帯域フィルタ、ビーピーエフの損失はそれぞれ1デシベルです。送信と受信の給電線はそれぞれ15メートルで、給電線の損失は1メートルにつき0.2デシベルです。また、10を底とする2の対数は0.3とします。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q20.05",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "信号はエー局の送信機、帯域フィルタ、給電線、送信アンテナの順に進みます。空間を通った後、ビー局の受信アンテナ、給電線、帯域フィルタ、受信機の順に入ります。",
+      "transform_codes": [
+        "figure",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。マイナス27ディービーエム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8,
+      "caption": "－27〔dBm〕"
+    },
+    {
+      "id": "q20.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。マイナス30ディービーエム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8,
+      "caption": "－30〔dBm〕"
+    },
+    {
+      "id": "q20.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。マイナス33ディービーエム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8,
+      "caption": "－33〔dBm〕"
+    },
+    {
+      "id": "q20.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。マイナス36ディービーエム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8,
+      "caption": "－36〔dBm〕"
+    },
+    {
+      "id": "q20.10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。マイナス39ディービーエム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8,
+      "caption": "－39〔dBm〕"
+    },
+    {
+      "id": "q20.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "送信電力0.5ワットのマイクロ波回線で、受信機入力電力に最も近いものを1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。マイナス36ディービーエム。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q20.13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "利得は信号を強める分、損失は弱める分です。送信電力は0.5ワット。空間で135デシベル弱まります。両局とも利得40、フィルタ損失1デシベル。給電線は両局とも15メートルで、1メートル当たり0.2デシベルの損失です。2の常用対数は0.3です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。マイナス36ディービーエムという値でした。0.5ワットは500ミリワットです。500は1000の半分なので、常用対数は3から0.3を引いた2.7です。10倍して27ディービーエム。給電線は1本で15かける0.2、つまり3デシベル失います。27に両側の利得40ずつを足します。空間の135と、両側のフィルタ1と給電線3を引きます。結果はマイナス36ディービーエムです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q20.15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。マイナス27ディービーエムという内容でした。回線計算値はマイナス36ディービーエムであり、マイナス27ディービーエムではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q20.16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。マイナス30ディービーエムという内容でした。回線計算値はマイナス36ディービーエムであり、マイナス30ディービーエムではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q20.17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。マイナス33ディービーエムという内容でした。回線計算値はマイナス36ディービーエムであり、マイナス33ディービーエムではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q20.18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。マイナス39ディービーエムという内容でした。回線計算値はマイナス36ディービーエムであり、マイナス39ディービーエムではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q20.19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "受信電力は、送信電力に利得を足し、経路ごとの損失を引きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "－27〔dBm〕",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q20.15"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "－30〔dBm〕",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q20.16"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "－33〔dBm〕",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q20.17"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "－36〔dBm〕",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "－39〔dBm〕",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q20.18"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.13",
+        "q20.14"
+      ],
+      "kind": "calc",
+      "title": "マイクロ波回線の電力",
+      "pinned_numbers": [
+        {
+          "label": "送信機出力",
+          "value": "0.5 W"
+        },
+        {
+          "label": "自由空間損失",
+          "value": "135 dB"
+        },
+        {
+          "label": "アンテナ利得",
+          "value": "送受とも40 dB"
+        },
+        {
+          "label": "フィルタ損失",
+          "value": "送受とも1 dB"
+        },
+        {
+          "label": "給電線",
+          "value": "送受とも15 m、0.2 dB/m"
+        },
+        {
+          "label": "log₁₀ 2",
+          "value": "0.3"
+        }
+      ],
+      "rows": [
+        [
+          "送信機出力",
+          "0.5 W = 500 mW → 27 dBm"
+        ],
+        [
+          "給電線1本",
+          "15 m × 0.2 dB/m = 3 dB"
+        ],
+        [
+          "受信機入力",
+          "27 − 1 − 3 + 40 − 135 + 40 − 3 − 1 = −36 dBm"
+        ]
+      ],
+      "progressive": true,
+      "caption": "受信電力は、送信電力に利得を足し、経路ごとの損失を引きます。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〔W〕",
+      "reading": "ワット",
+      "meaning": "単位"
+    },
+    {
+      "literal": "〔m〕",
+      "reading": "メートル",
+      "meaning": "単位"
+    },
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "設問中の表記"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "設問中の表記"
+    },
+    {
+      "literal": "dB",
+      "reading": "デシベル",
+      "meaning": "設問中の表記"
+    },
+    {
+      "literal": "BPF",
+      "reading": "ビーピーエフ",
+      "meaning": "決まった範囲の周波数を通すフィルター"
+    },
+    {
+      "literal": "dB/m",
+      "reading": "デシベル毎メートル",
+      "meaning": "設問中の表記"
+    },
+    {
+      "literal": "dBm",
+      "reading": "ディービーエム",
+      "meaning": "1ミリワットを基準にした電力の表し方"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "信号はエー局の送信機、帯域フィルタ、給電線、送信アンテナの順に進みます。空間を通った後、ビー局の受信アンテナ、給電線、帯域フィルタ、受信機の順に入ります。",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/images/questions/land-special1/2026-02-kogaku-q20.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/land-special1/2026-02-kogaku-q20.png"
+  ],
+  "pinned_numbers": [
+    {
+      "label": "送信機出力",
+      "value": "0.5 W"
+    },
+    {
+      "label": "自由空間損失",
+      "value": "135 dB"
+    },
+    {
+      "label": "アンテナ利得",
+      "value": "送受とも40 dB"
+    },
+    {
+      "label": "フィルタ損失",
+      "value": "送受とも1 dB"
+    },
+    {
+      "label": "給電線",
+      "value": "送受とも15 m、0.2 dB/m"
+    },
+    {
+      "label": "log₁₀ 2",
+      "value": "0.3"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "計算条件は出題資料と図表。結果の選択肢は正答表と照合。",
+      "source": "https://www.kakomon-ai.jp/exam-library/nichimu/land-special1/2026-02/riku-toku-1-kogaku-a.pdf"
+    }
+  ]
+}
