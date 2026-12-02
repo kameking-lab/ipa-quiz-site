@@ -1,6 +1,7 @@
 import parallelOverlay from "@/data/questions/ap/choice-explanations-cx-k4.json";
 import { describe, expect, it } from "vitest";
 import { AP_QUESTIONS } from "@/data/questions/ap";
+import { publishedQuestions } from "@/data/questions/published";
 import { AP_BY_YEAR_QUESTIONS } from "@/data/questions/ap/by-year";
 import previousOverlay from "@/data/questions/ap/choice-explanations-cx-k3.json";
 import overlay from "@/data/questions/ap/choice-explanations-e-ap-1.json";
@@ -46,6 +47,6 @@ describe("AP e-ap-1 choice explanations", () => {
   });
 
   it("serves the same explanations through the lazy exam loader", async () => {
-    expect(await getQuestionsForExam("ap")).toEqual(AP_QUESTIONS);
+    expect(await getQuestionsForExam("ap")).toEqual(publishedQuestions(AP_QUESTIONS));
   });
 });
