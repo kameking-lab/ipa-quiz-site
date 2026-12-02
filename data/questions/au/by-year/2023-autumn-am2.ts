@@ -288,9 +288,9 @@ export const AU_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
     "qNumber": 12,
     "type": "multiple-choice",
     "category": "ITガバナンス",
-    "topicTags": [],
+    "topicTags": ["TCO", "費用比較"],
     "difficulty": 3,
-    "question": "新システムの開発を計画している。提案された 4 案の中で、TCO(総所有費用)が最小のものはどれか。ここで、このシステムは開発後、3年間使用するものとする。",
+    "question": "新システムの開発を計画している。提案された4案の中で、TCO（総所有費用）が最小のものはどれか。ここで、このシステムは開発後、3年間使用するものとする。\n\n単位 百万円\n| 費用 | A案 | B案 | C案 | D案 |\n| --- | ---: | ---: | ---: | ---: |\n| ハードウェア導入費用 | 30 | 30 | 40 | 40 |\n| システム開発費用 | 30 | 50 | 30 | 40 |\n| 導入教育費用 | 5 | 5 | 5 | 5 |\n| ネットワーク通信費用／年 | 20 | 20 | 15 | 15 |\n| 保守費用／年 | 6 | 5 | 5 | 5 |\n| システム運用費用／年 | 6 | 4 | 6 | 4 |",
     "choices": {
       "ア": "A案",
       "イ": "B案",
@@ -306,9 +306,13 @@ export const AU_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
       "エ": "誤りです。D案の年間費用24百万円は最小ですが、初期費用は85百万円です。3年分を足した157百万円は、C案より4百万円高くなります。"
     },
     "explanationCoverage": "full",
-    "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_au_am2_qs.pdf",
-    "license": "IPA-public"
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_am2_qs.pdf#page=8",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_am2_ans.pdf#page=1",
+    "officialAnswerNumber": "ウ",
+    "sourceAttribution": "出典：IPA 令和5年度秋期 システム監査技術者試験 午前Ⅱ 問12。選択肢や表をテキストで整形。解説は過去問AI独自作成。",
+    "isCalculation": true
   },
   {
     "id": "au-2023a-am2-q13",
@@ -519,7 +523,7 @@ export const AU_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
     "qNumber": 21,
     "type": "multiple-choice",
     "category": "ITガバナンス",
-    "topicTags": [],
+    "topicTags": ["UML", "参照制約"],
     "difficulty": 3,
     "question": "UML を用いて表した図のデータモデルを関係データベース上に実装する際の解釈のうち、適切なものはどれか。",
     "choices": {
@@ -538,8 +542,17 @@ export const AU_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
     },
     "explanationCoverage": "full",
     "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_au_am2_qs.pdf",
-    "license": "IPA-public"
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_am2_qs.pdf#page=12",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_am2_ans.pdf#page=1",
+    "officialAnswerNumber": "ウ",
+    "sourceAttribution": "出典：IPA 令和5年度秋期 システム監査技術者試験 午前Ⅱ 問21。図は公式PDFに基づき再描画。解説は過去問AI独自作成。",
+    "imageUrls": [
+      "/questions/ipa-official/au/2023-autumn-am2/q21.webp"
+    ],
+    "imageAltTexts": [
+      "UMLのデータモデル。顧客1に注文＊、品目1に注文＊、注文主である顧客1に付加情報＊。指定送付先である付加情報0..1に注文＊。指定送付先がある場合、その注文主は注文の顧客と一致し、顧客の主送付先に代えて付加情報の副送付先を用いる。"
+    ]
   },
   {
     "id": "au-2023a-am2-q22",
@@ -575,9 +588,9 @@ export const AU_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
     "qNumber": 23,
     "type": "multiple-choice",
     "category": "監査手続",
-    "topicTags": [],
+    "topicTags": ["レビュー", "ソフトウェア品質"],
     "difficulty": 3,
-    "question": "a~cの説明に対応するレビューの名称として、適切な組合せはどれか。",
+    "question": "a～cの説明に対応するレビューの名称として、適切な組合せはどれか。\n\na　参加者全員が持ち回りでレビュー責任者を務めながらレビューを行うので、参加者全員の参画意欲が高まる。\nb　レビュー対象物の作成者が説明者になって、参加者は質問をし、かつ、要検討事項となり得るものについてコメントしてレビューを行う。\nc　資料を事前に準備し、進行役の議長や読み上げ係といった、参加者の役割をあらかじめ決めておくとともに、焦点を絞って厳密にレビューし、結果を分析して、レビュー対象物を公式に評価する。",
     "choices": {
       "ア": "a:インスペクション, b:ウォークスルー, c:ラウンドロビン",
       "イ": "a:ウォークスルー, b:インスペクション, c:ラウンドロビン",
@@ -593,9 +606,12 @@ export const AU_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
       "エ": "正しいです。責任者の持ち回りがaのラウンドロビン、作成者の説明が中心のbがウォークスルー、役割を定め正式に評価するcがインスペクションです。"
     },
     "explanationCoverage": "full",
-    "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_au_am2_qs.pdf",
-    "license": "IPA-public"
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_am2_qs.pdf#page=13",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_am2_ans.pdf#page=1",
+    "officialAnswerNumber": "エ",
+    "sourceAttribution": "出典：IPA 令和5年度秋期 システム監査技術者試験 午前Ⅱ 問23。選択肢や表をテキストで整形。解説は過去問AI独自作成。"
   },
   {
     "id": "au-2023a-am2-q24",
@@ -606,9 +622,9 @@ export const AU_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
     "qNumber": 24,
     "type": "multiple-choice",
     "category": "ITガバナンス",
-    "topicTags": [],
+    "topicTags": ["ファイブフォース分析", "業界構造"],
     "difficulty": 3,
-    "question": "ファイブフォース分析は、業界構造を、業界内で競争が激化する五つの要因を用いて図のように説明している。図中のaに入る要因はどれか。",
+    "question": "ファイブフォース分析は、業界構造を、業界内で競争が激化する五つの要因を用いて図のように説明している。図中の a に入る要因はどれか。",
     "choices": {
       "ア": "規模の経済性",
       "イ": "業者間の敵対関係",
@@ -625,8 +641,17 @@ export const AU_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
     },
     "explanationCoverage": "full",
     "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_au_am2_qs.pdf",
-    "license": "IPA-public"
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_am2_qs.pdf#page=13",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_am2_ans.pdf#page=1",
+    "officialAnswerNumber": "イ",
+    "sourceAttribution": "出典：IPA 令和5年度秋期 システム監査技術者試験 午前Ⅱ 問24。図は公式PDFに基づき再描画。解説は過去問AI独自作成。",
+    "imageUrls": [
+      "/questions/ipa-official/au/2023-autumn-am2/q24.webp"
+    ],
+    "imageAltTexts": [
+      "中央の a に向けて、上の新規参入の脅威、右の買い手の交渉力、下の代替品の脅威、左の売り手の交渉力から矢印が伸びる図。"
+    ]
   },
   {
     "id": "au-2023a-am2-q25",
