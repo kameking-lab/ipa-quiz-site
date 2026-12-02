@@ -32,7 +32,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "正しいものはいくつあるか。",
+    "text": "サブリースについて、正しい記述はいくつありますか。",
     "direction": "correct",
     "selection": "count"
   },
@@ -175,7 +175,7 @@
       "id": "ask-11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "正しいものはいくつあるか。",
+      "say": "サブリースについて、正しい記述はいくつありますか。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -252,6 +252,14 @@
       "choice_label": null
     },
     {
+      "id": "pol09-reason-choices",
+      "role": "reason",
+      "source_ref": null,
+      "say": "1番は、正しいものが1つです。所有者が元の家賃の範囲で直接請求できるというイだけが正しいです。ア、ウ、エを数えないので、2番の2つ、3番の3つ、4番の4つはいずれも多すぎます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
       "id": "summary-18",
       "role": "summary",
       "source_ref": null,
@@ -270,7 +278,10 @@
       "judgement_span": "１つ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "reason-13"
+      "covered_by": [
+        "reason-13",
+        "pol09-reason-choices"
+      ]
     },
     {
       "choice_label": "2",
@@ -278,7 +289,10 @@
       "judgement_span": "２つ",
       "error_span": "２つ",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-13"
+      "covered_by": [
+        "reason-13",
+        "pol09-reason-choices"
+      ]
     },
     {
       "choice_label": "3",
@@ -286,7 +300,10 @@
       "judgement_span": "３つ",
       "error_span": "３つ",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-13"
+      "covered_by": [
+        "reason-13",
+        "pol09-reason-choices"
+      ]
     },
     {
       "choice_label": "4",
@@ -294,7 +311,10 @@
       "judgement_span": "４つ",
       "error_span": "４つ",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-13"
+      "covered_by": [
+        "reason-13",
+        "pol09-reason-choices"
+      ]
     }
   ],
   "label_mapping": {

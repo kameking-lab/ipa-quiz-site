@@ -32,7 +32,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "誤っているものの組合せはどれか。",
+    "text": "賃貸住宅の入居者募集について、誤っている記述の組合せを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -172,7 +172,7 @@
       "id": "ask-11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "誤っているものの組合せはどれか。",
+      "say": "賃貸住宅の入居者募集について、誤っている記述の組合せを一つ選んでください。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -248,6 +248,14 @@
       "choice_label": null
     },
     {
+      "id": "pol09-reason-choices",
+      "role": "reason",
+      "source_ref": null,
+      "say": "3番はイとウの組合せです。イはおとり広告が宅地建物取引業法に違反しないという点、ウは仲介報酬を双方から上限まで取れるという点が誤りです。1番と2番には正しいアが、4番には正しいエが入るため、誤りだけがそろうのは3番です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
       "id": "summary-18",
       "role": "summary",
       "source_ref": null,
@@ -266,7 +274,10 @@
       "judgement_span": "ア、イ",
       "error_span": "ア、イ",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-13"
+      "covered_by": [
+        "reason-13",
+        "pol09-reason-choices"
+      ]
     },
     {
       "choice_label": "2",
@@ -274,7 +285,10 @@
       "judgement_span": "ア、エ",
       "error_span": "ア、エ",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-13"
+      "covered_by": [
+        "reason-13",
+        "pol09-reason-choices"
+      ]
     },
     {
       "choice_label": "3",
@@ -282,7 +296,10 @@
       "judgement_span": "イ、ウ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "reason-13"
+      "covered_by": [
+        "reason-13",
+        "pol09-reason-choices"
+      ]
     },
     {
       "choice_label": "4",
@@ -290,7 +307,10 @@
       "judgement_span": "ウ、エ",
       "error_span": "ウ、エ",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-13"
+      "covered_by": [
+        "reason-13",
+        "pol09-reason-choices"
+      ]
     }
   ],
   "label_mapping": {
