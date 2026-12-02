@@ -58,3 +58,12 @@ describe("独立レビューで指摘された9問の公式正答", () => {
     expect(matches[0].answer, id).toBe(answer);
   });
 });
+
+it("ネットワークスペシャリスト令和6年春午前Iの問7は公式図・選択肢とウのNANDがそろう", async () => {
+  const questions = await getQuestionsForExam("nw");
+  const question = questions.find((q) => q.id === "nw-2024h-am1-q7");
+  expect(question?.choices).toEqual({ ア: "XORゲート", イ: "XNORゲート", ウ: "NANDゲート", エ: "NORゲート" });
+  expect(question?.answer).toBe("ウ");
+  expect(question?.imageUrls).toContain("/questions/ipa-audit-20260924/st-2024h-am1-q7.png");
+  expect(question?.choiceExplanations?.ウ).toContain("NAND");
+});
