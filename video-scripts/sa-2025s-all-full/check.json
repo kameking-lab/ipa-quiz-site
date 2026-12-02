@@ -1360,28 +1360,29 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:03:20+09:00",
+    "checked_at": "2026-12-02T16:19:47+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
     "checked_questions": 53,
-    "changed_questions": 16,
+    "changed_questions": 23,
     "held_questions": 0,
     "mechanical_status": "PASS_WITH_EXISTING_WARNINGS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
       {
         "question_id": "sa-2025h-am1-q1",
         "status": "PASS",
-        "sha256": "b241bfb514eeecf300f4dacc708f24eab9927c28321c11efe2c97b1c98b6b01a",
+        "sha256": "088401592d109c37868e373abdc6da03f97914b9f820ddb69b605ea8e72ee91b",
         "changes": [
           "ask"
         ]
@@ -1394,7 +1395,7 @@
       {
         "question_id": "sa-2025h-am1-q3",
         "status": "PASS",
-        "sha256": "b24e2b7ceaa4dce6113117e55d0e6df415e5adafdb8e433d092aa32423442e20",
+        "sha256": "218104e832e16b0c0dc52253a5efdcf82485e9e79983271dab97b8766a65f66b",
         "changes": [
           "ask"
         ]
@@ -1402,7 +1403,7 @@
       {
         "question_id": "sa-2025h-am1-q4",
         "status": "PASS",
-        "sha256": "717b68f0cd5392aef0e20f0a0a4cfdc706fd685988bdbbdf07c191833f61949b",
+        "sha256": "abb043311ed1fcf9c3af04995eafc724794f5c0d9eb4e4220cde1290bf57baba",
         "changes": [
           "ask"
         ]
@@ -1410,17 +1411,20 @@
       {
         "question_id": "sa-2025h-am1-q5",
         "status": "PASS",
-        "sha256": "a3177cbbf67c94de5df86c46e7c03f32b1f6b801195391bcb614dbe774e4897a",
+        "sha256": "1204bd4bda542a86e74b79a2f36ab92c2054743331499ca3254f8a43fd4026e7",
         "changes": [
           "ask"
         ]
       },
       {
         "question_id": "sa-2025h-am1-q6",
-        "status": "PASS",
-        "sha256": "f8f0736f0f27b78fffeab606b326eeb9736fe2b339c4ca55e6e3f5ba8443f5b6",
+        "status": "WARN",
+        "sha256": "29e7e31c4d566916674decca18920bdedf5c95faca002a7266ff1ae73481174c",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1430,10 +1434,13 @@
       },
       {
         "question_id": "sa-2025h-am1-q8",
-        "status": "PASS",
-        "sha256": "c6fd9b57e82ace86a0dfbc4385606616a5978558d75d11278facfd22c7fe8d30",
+        "status": "WARN",
+        "sha256": "696263105a0186c5426d1aa1423d54cf9c6ee559cb5762cec080145c5a0fbdd9",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1443,10 +1450,13 @@
       },
       {
         "question_id": "sa-2025h-am1-q10",
-        "status": "PASS",
-        "sha256": "1aae9b634a967ec906c11da3116d8cc86b3dccf0cadcdc09c771077233e52f4f",
+        "status": "WARN",
+        "sha256": "ea847513d9cef7db56af42afc176c115597df1bad5f5131d1b05f5feadf7c719",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1456,18 +1466,24 @@
       },
       {
         "question_id": "sa-2025h-am1-q12",
-        "status": "PASS",
-        "sha256": "145c127a90e915ba36dbffad7525f37776b25446dcb5e18c338f1523e1f3df1a",
+        "status": "WARN",
+        "sha256": "444d082cad76c1c52f3f5a97538ca1de6d4795a4bf94275cbf664c745f3f11d2",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
         "question_id": "sa-2025h-am1-q13",
-        "status": "PASS",
-        "sha256": "d6ed8ebf489de2fc67da572a1ddba2d590b2253e5ca8dd16da3566fefc597f44",
+        "status": "WARN",
+        "sha256": "fcac1597455857d036789cf25dac6910d59510dddf36656cbd8a8a141f85bc33",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1477,10 +1493,13 @@
       },
       {
         "question_id": "sa-2025h-am1-q15",
-        "status": "PASS",
-        "sha256": "da10ea8e34f60bba59fcb8f74f1be26076a6c9f0f87e0d28f54c51b6335ecfa7",
+        "status": "WARN",
+        "sha256": "b832107c872c988cafc8d6117b5c2c760223f61d95326a744d011839cf4beac9",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1490,16 +1509,19 @@
       },
       {
         "question_id": "sa-2025h-am1-q17",
-        "status": "PASS",
-        "sha256": "ad596fef0ca1fe073290bb9866db2eef35ed0ba0353305e0c44b928c3c93e5eb",
+        "status": "WARN",
+        "sha256": "3660f4f9458863c1ff3106d4e887a147434e1b47151152d060f39c0f2830d53b",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
         "question_id": "sa-2025h-am1-q18",
         "status": "PASS",
-        "sha256": "70dd10daaa57ca0901e159e9e7417ff8b1df7468b30e5ad6548de290720d2971",
+        "sha256": "f8aa0bf3beafe6a1828e0a04d976a8faf8195ffc1c872670aacabf0f8091bc29",
         "changes": [
           "ask"
         ]
@@ -1512,7 +1534,7 @@
       {
         "question_id": "sa-2025h-am1-q20",
         "status": "PASS",
-        "sha256": "4e6e12da78c8d417d747bc622bcea2028410197ed8e90a612befd0f6b221c63a",
+        "sha256": "3e91e7709aa3b567c3f54f4312b5f86de8908fdf53fc539f88ffb65329e476d9",
         "changes": [
           "ask"
         ]
@@ -1544,18 +1566,24 @@
       },
       {
         "question_id": "sa-2025h-am1-q26",
-        "status": "PASS",
-        "sha256": "0ba0644a3815c0ee73199cd82f611298d7e75ae8ff736c06760d11b6ab988327",
+        "status": "WARN",
+        "sha256": "93126d68234c0deb2d5d2c331ac47ef93dc6baf8d80ceccb27c9a4ffaae37279",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
         "question_id": "sa-2025h-am1-q27",
-        "status": "PASS",
-        "sha256": "19f2b148c13dd5cf4e31d0c71dff0512a3de082ad0637b80ed87b44a87bc2cf0",
+        "status": "WARN",
+        "sha256": "c81e2a39cece679aa2ba519fc40e20f2b5ddaecaf42c5e42cd404ea79b07fc51",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1570,10 +1598,13 @@
       },
       {
         "question_id": "sa-2025h-am1-q30",
-        "status": "PASS",
-        "sha256": "c40b93761e18c57b1945682af2be302b8560fdfad3852cf3682eeb5036bf506a",
+        "status": "WARN",
+        "sha256": "e411128b6b2a2d9af292282681f315507434e2e30547dad961edcc770b25b475",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1589,14 +1620,20 @@
       {
         "question_id": "sa-2025h-am2-q3",
         "status": "PASS",
-        "sha256": "cef74bef3eb6d79d49a60d3695fdd67a24142cb41e262ac941f77d68329afd02"
+        "sha256": "46038163878da58bf9c77749f7a79aa117045e04a3bb98c57fadf7a7644f5cea",
+        "changes": [
+          "ask"
+        ]
       },
       {
         "question_id": "sa-2025h-am2-q4",
         "status": "WARN",
-        "sha256": "d71a69c0b5609125af37614c0d7ef3ad3f7206174cc1482291c5180c7f6eb58a",
+        "sha256": "d81e30255a322c9528347a9910c176ecbac93105d4ca5f14e5e6a1856d5b5f83",
+        "changes": [
+          "ask"
+        ],
         "existing_warnings": [
-          "ask_over_60"
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1612,22 +1649,31 @@
       {
         "question_id": "sa-2025h-am2-q7",
         "status": "PASS",
-        "sha256": "990dca76b82d0e6acf38b7a608880636f1929356c6be7ade398d307fbc250817"
+        "sha256": "5150f7a799073cbe3396abb59508067c2bfce7af855c24aed744afc1971481a3",
+        "changes": [
+          "ask"
+        ]
       },
       {
         "question_id": "sa-2025h-am2-q9",
         "status": "WARN",
-        "sha256": "40b9158f1a61e55bad2debaa7577387c4d3bf6c885d8b907939078832b5285a7",
+        "sha256": "4844968affc16f912b9af2f6b2868909c54d04ad4a9763bdf5d94a3e66819c5b",
+        "changes": [
+          "ask"
+        ],
         "existing_warnings": [
-          "ask_over_60"
+          "original_ask_excerpt_over_60"
         ]
       },
       {
         "question_id": "sa-2025h-am2-q10",
         "status": "WARN",
-        "sha256": "c005d7067353df3850340a6a929a81ebf68481625e5c91f0b6a24bcc21ce4bf4",
+        "sha256": "284b116b5d91503b2392fe3da4e02d6dd30b70b13c0197739e9339f06159954c",
+        "changes": [
+          "ask"
+        ],
         "existing_warnings": [
-          "ask_over_60"
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1643,9 +1689,12 @@
       {
         "question_id": "sa-2025h-am2-q13",
         "status": "WARN",
-        "sha256": "6110a0ad82f48b752b07759170a7057714ba37365f988d6c66fef61ee6ebc4e8",
+        "sha256": "5948091a97b0f9e1a537a33a2b1be61d6d0d0ae6ba2124d951658e29f16d524d",
+        "changes": [
+          "ask"
+        ],
         "existing_warnings": [
-          "ask_over_60"
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1701,8 +1750,15 @@
       {
         "question_id": "sa-2025h-am2-q25",
         "status": "PASS",
-        "sha256": "6f099669e20a025faff71e5830be553edd4dee654cc3953a67612faa5fe629f8"
+        "sha256": "8f42892b122828896955bb6c16a057aa138a5e54c752ac886254ca97598e335a",
+        "changes": [
+          "ask"
+        ]
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": false
+    }
   }
 }
