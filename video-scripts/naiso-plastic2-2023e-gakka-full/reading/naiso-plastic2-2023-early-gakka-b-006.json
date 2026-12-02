@@ -149,7 +149,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロの記号では、厚さの異なる断面に右上がりの斜線を引いています。建築製図では、切った断面に材料を示す模様を入れます。材料を図面で見分けるために、規格がこの模様を定めています。",
+      "say": "ロの記号では、厚さの異なる断面に右上がりの斜線を引いています。建築製図では、切った断面に材料を示す模様を入れます。材料を図面で見分けるために、規格がこの模様を定めています。イは、厚さが一定の帯に、斜線が2本ずつ並びます。ハは、縦線で区切ってから斜線を入れます。ニは広い区画に斜線を3本ずつ入れます。この3つは、厚さが変わっても同じ向きの斜線が続くロの模様と異なります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "図イ",
       "error_span": "図イ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-answer"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "図ハ",
       "error_span": "図ハ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-answer"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "図ニ",
       "error_span": "図ニ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-answer"
     }
   ],
@@ -212,5 +212,30 @@
   ],
   "imageUrls": [
     "https://www.kakomon-ai.jp/questions/naiso-plastic2/naiso-plastic2-2023-early-031.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "断面の模様を比較",
+      "rows": [
+        [
+          "イ",
+          "一定の厚さに斜線2本ずつ"
+        ],
+        [
+          "ロ",
+          "厚さの異なる断面に右上がりの斜線"
+        ],
+        [
+          "ハ",
+          "縦線で区切り、区画に斜線"
+        ],
+        [
+          "ニ",
+          "広い区画に斜線3本ずつ"
+        ]
+      ]
+    }
   ]
 }
