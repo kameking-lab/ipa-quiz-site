@@ -42,7 +42,7 @@
     "answer_data_label": "オ"
   },
   "ask": {
-    "text": "誤っているものの組合せは、後記1から5までのうち、どれか。",
+    "text": "労働基本権について、判例の趣旨に照らして誤っている記述の組合せを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -231,7 +231,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "誤っているものの組合せは、後記一から五までのうち、どれか。",
+      "say": "労働基本権について、判例の趣旨に照らして誤っている記述の組合せを一つ選んでください。",
       "transform_codes": [
         "format",
         "label",
@@ -332,6 +332,14 @@
       "choice_label": null
     },
     {
+      "id": "pol09-reason-choices",
+      "role": "reason",
+      "source_ref": null,
+      "say": "5番のエとオは、どちらも判例に照らして誤りです。エは組合の政治活動への協力を強制できるとした点、オは公務員の争議の禁止を違憲とした点で外れます。誤りだけをそろえた5番を選びます。1番と3番は正しい記述だけで、2番と4番には正しい記述が1つずつ入ります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
@@ -354,7 +362,8 @@
       "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-イ"
+        "reason-statement-イ",
+        "pol09-reason-choices"
       ]
     },
     {
@@ -365,7 +374,8 @@
       "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-オ"
+        "reason-statement-オ",
+        "pol09-reason-choices"
       ]
     },
     {
@@ -376,7 +386,8 @@
       "reason_mode": "brief",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-ウ"
+        "reason-statement-ウ",
+        "pol09-reason-choices"
       ]
     },
     {
@@ -387,7 +398,8 @@
       "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-エ",
+        "pol09-reason-choices"
       ]
     },
     {
@@ -398,7 +410,8 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-オ",
+        "pol09-reason-choices"
       ]
     }
   ],
