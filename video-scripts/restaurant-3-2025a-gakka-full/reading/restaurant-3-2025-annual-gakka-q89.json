@@ -23,7 +23,7 @@
     "question_official_label": "89"
   },
   "ask": {
-    "text": "客席への誘導についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "客席へ案内するときは客の2から3メートル先を歩くという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q89.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q89.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q89.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "客席への誘導についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "客席へ案内するときは客の2から3メートル先を歩くという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q89.reveal1",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、誤、記述は誤りです。",
+      "say": "正解はご。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q89.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、客席への誘導において、お客の歩行の妨げになる近さではなく、また離れすぎないよう、2から3メートル先に立って歩き、歩調は常にお客に合わせるという内容でした。案内の歩行では客に合わせることはよいが、2から3メートル先という距離設定が本問では誤り。離れすぎず、客の歩行を妨げない位置を保ち、振り返ってついて来られるか確認します。",
+      "say": "ご。客席へ案内するときは客の2から3メートル先を歩くという記述でした。案内の歩行では客に合わせることはよいが、2から3メートル先という距離設定が本問では誤り。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,7 @@
           "離れすぎず、客の歩行を妨げない位置を保ち、振り返ってついて来られるか確認する"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "symbols": [
@@ -172,6 +171,16 @@
       "literal": "~",
       "meaning": "式・約物・記号の読み",
       "reading": "から"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

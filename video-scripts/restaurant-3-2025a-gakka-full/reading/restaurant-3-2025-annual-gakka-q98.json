@@ -23,7 +23,7 @@
     "question_official_label": "98"
   },
   "ask": {
-    "text": "ボージョレ、ヌーヴォーについての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "ボージョレ・ヌーヴォーはフランスのボルドー地方で造るという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q98.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q98.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q98.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ボージョレ、ヌーヴォーについての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "ボージョレ・ヌーヴォーはフランスのボルドー地方で造るという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q98.reveal1",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、誤、記述は誤りです。",
+      "say": "正解はご。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q98.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、ボージョレ、ヌーヴォーとは、フランスのボルドー地方で造られるワインであるという内容でした。ボージョレ、ヌーヴォーをボルドー地方のワインとした点が誤り。ボージョレという地域の新酒を示す名称であり、同じフランスでも産地名を取り違えないようにします。",
+      "say": "ご。ボージョレ・ヌーヴォーはフランスのボルドー地方で造るという記述でした。ボージョレ、ヌーヴォーをボルドー地方のワインとした点が誤り。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,7 @@
           "ボージョレという地域の新酒を示す名称であり、同じフランスでも産地名を取り違えないようにする"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "symbols": [
@@ -167,6 +166,16 @@
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

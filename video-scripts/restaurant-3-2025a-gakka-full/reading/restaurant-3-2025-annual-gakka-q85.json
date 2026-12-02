@@ -23,7 +23,7 @@
     "question_official_label": "85"
   },
   "ask": {
-    "text": "電子レンジについての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "電子レンジは電磁波で食品中の水分を加熱するという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q85.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q85.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q85.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "電子レンジについての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "電子レンジは電磁波で食品中の水分を加熱するという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q85.reveal1",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解は、正、記述は正しいです。",
+      "say": "正解はせい。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q85.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、電子レンジは、電磁波、電波により水分を加熱することで冷凍の食品や料理等を調理する機器であるという内容でした。電子レンジは電磁波を利用し、食品中の水分などを介して加熱する機器。外側の熱風だけで温めるオーブンとは加熱の仕組みが異なり、本問はその基本を述べている。",
+      "say": "せい。電子レンジは電磁波で食品中の水分を加熱するという記述でした。電子レンジは電磁波を利用し、食品中の水分などを介して加熱する機器。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,19 @@
           "外側の熱風だけで温めるオーブンとは加熱の仕組みが異なり、本問はその基本を述べている"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

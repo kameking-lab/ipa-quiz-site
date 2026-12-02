@@ -23,7 +23,7 @@
     "question_official_label": "59"
   },
   "ask": {
-    "text": "消防用設備についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "屋内消火栓は人が操作して建物の内部での火災を消す設備であるという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q59.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q59.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q59.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "消防用設備についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "屋内消火栓は人が操作して建物の内部での火災を消す設備であるという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q59.reveal1",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解は、正、記述は正しいです。",
+      "say": "正解はせい。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q59.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、消防用設備において、屋内消火栓設備は、屋内に設置し、建物の内部に及んだ火災を人の操作によって消火する消火設備であるという内容でした。屋内消火栓は、人がホースなどを操作して放水する消火設備。自動的に作動する設備とは区別し、実際に扱えるよう、設置位置や操作方法を日頃から確認しておく。",
+      "say": "せい。屋内消火栓は人が操作して建物の内部での火災を消す設備であるという記述でした。屋内消火栓は、人がホースなどを操作して放水する消火設備。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,19 @@
           "自動的に作動する設備とは区別し、実際に扱えるよう、設置位置や操作方法を日頃から確認しておく"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

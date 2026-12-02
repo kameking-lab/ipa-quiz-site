@@ -23,7 +23,7 @@
     "question_official_label": "99"
   },
   "ask": {
-    "text": "法令、安全衛生についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "床が水や油で濡れて滑った件数は転倒による労災の約3割であるという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q99.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q99.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q99.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "法令、安全衛生についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "床が水や油で濡れて滑った件数は転倒による労災の約3割であるという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q99.reveal1",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、誤、記述は誤りです。",
+      "say": "正解はご。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q99.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、転倒による労働災害のうち、水や油で床が濡れていて滑って転倒という滑りによるものが約3割となっているという内容でした。滑りによる転倒の割合を約3割とした説明は、公式正答では誤。転倒災害全体と、その中の滑り、つまずきなどの原因別内訳を区別し、対象をそろえて数字を読む。",
+      "say": "ご。床が水や油で濡れて滑った件数は転倒による労災の約3割であるという記述でした。滑りによる転倒の割合を約3割とした説明は、公式正答では誤。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,7 @@
           "転倒災害全体と、その中の滑り・つまずきなどの原因別内訳を区別し、対象をそろえて数字を読む"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "symbols": [
@@ -167,6 +166,16 @@
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

@@ -23,7 +23,7 @@
     "question_official_label": "20"
   },
   "ask": {
-    "text": "飲料サービスについての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "よく売れるビールやワインなどの銘柄は必ず覚えるという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q20.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q20.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q20.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "飲料サービスについての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "よく売れるビールやワインなどの銘柄は必ず覚えるという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q20.reveal1",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解は、正、記述は正しいです。",
+      "say": "正解はせい。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q20.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、料理、飲物に応じたテーブルサービスの方法において、ビール、ウイスキー、ハウスワイン等よく売れる飲物の銘柄、ブランド名、は必ず記憶しておくことが大切であるという内容でした。よく注文される飲み物の銘柄を覚えておくと、注文の確認や客への説明を円滑にできます。品目名だけでなくブランド名まで把握し、調理場、バーとの伝達ミスを減らす。",
+      "say": "せい。よく売れるビールやワインなどの銘柄は必ず覚えるという記述でした。よく注文される飲み物の銘柄を覚えておくと、注文の確認や客への説明を円滑にできます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,7 @@
           "品目名だけでなくブランド名まで把握し、調理場・バーとの伝達ミスを減らす"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "symbols": [
@@ -167,6 +166,16 @@
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

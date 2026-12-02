@@ -23,7 +23,7 @@
     "question_official_label": "11"
   },
   "ask": {
-    "text": "サービス上での事故対処についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "接客中に事故が起きたら原因を話し合ってから応急処置をするという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q11.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q11.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q11.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "サービス上での事故対処についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "接客中に事故が起きたら原因を話し合ってから応急処置をするという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q11.reveal1",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、誤、記述は誤りです。",
+      "say": "正解はご。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q11.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、サービス上での事故対処において、事故が発生したら直ちになにが原因かを議論した後に、応急処置を施すことが重要であるという内容でした。事故の原因を議論してから応急処置を行うという順序が誤り。まず人の安全と被害の拡大防止を優先し、責任者への報告を行う。原因の調査や再発防止は、その後に進める。",
+      "say": "ご。接客中に事故が起きたら原因を話し合ってから応急処置をするという記述でした。事故の原因を議論してから応急処置を行うという順序が誤り。まず人の安全と被害の拡大防止を優先し、責任者への報告を行う。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,19 @@
           "まず人の安全と被害の拡大防止を優先し、責任者への報告を行う"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

@@ -23,7 +23,7 @@
     "question_official_label": "66"
   },
   "ask": {
-    "text": "感染症の予防についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "汚染された食器やつり革を介した感染を直接接触感染と呼ぶという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q66.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q66.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q66.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "感染症の予防についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "汚染された食器やつり革を介した感染を直接接触感染と呼ぶという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q66.reveal1",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、誤、記述は誤りです。",
+      "say": "正解はご。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q66.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、感染症の予防において、感染経路の1つに接触感染があるが、患者ないし保菌者によって汚染された食器、ハンカチ、器具、電車のつり革などを介して起こる感染を、直接接触感染というという内容でした。汚染された食器や器具などの物を介するものは、間接接触感染です。直接接触感染は人同士などが直接触れて起こるもので、間に物が入っているかを見分ける。",
+      "say": "ご。汚染された食器やつり革を介した感染を直接接触感染と呼ぶという記述でした。汚染された食器や器具などの物を介するものは、間接接触感染です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,19 @@
           "直接接触感染は人同士などが直接触れて起こるもので、間に物が入っているかを見分ける"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

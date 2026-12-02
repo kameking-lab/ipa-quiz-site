@@ -23,7 +23,7 @@
     "question_official_label": "37"
   },
   "ask": {
-    "text": "食環境についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "日本の食料自給率は世界的に見てかなり低いという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q37.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q37.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q37.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "食環境についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "日本の食料自給率は世界的に見てかなり低いという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q37.reveal1",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解は、正、記述は正しいです。",
+      "say": "正解はせい。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q37.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、食環境において、日本の食料自給率は、世界的水準から見てもかなり低いのが現状であるという内容でした。本問は日本の食料自給率が低いという特徴を問うもので、公式正答は正。自給率にはカロリーベースや生産額ベースがあるため、具体的な数値を比較する際は指標と年度をそろえる。",
+      "say": "せい。日本の食料自給率は世界的に見てかなり低いという記述でした。本問は日本の食料自給率が低いという特徴を問うもので、公式正答は正。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,14 +158,25 @@
           "自給率にはカロリーベースや生産額ベースがあるため、具体的な数値を比較する際は指標と年度をそろえる"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "evidence": [
     {
       "claim": "判定に使用した資料",
       "source": "https://www.maff.go.jp/j/press/kanbo/anpo/260807.html"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

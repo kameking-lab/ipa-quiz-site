@@ -23,7 +23,7 @@
     "question_official_label": "36"
   },
   "ask": {
-    "text": "予約、解約についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "予約を受けるときは4ダブリューと1エイチが基本であるという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -42,7 +42,7 @@
       "id": "q36.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "予約、解約において、予約を受けるときの確認事項として、4ワット、1エイチが基本である。",
+      "say": "予約や解約のうち、予約を受けるときに確認する項目は、4ダブリューと1エイチが基本である。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -54,7 +54,7 @@
       "id": "q36.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q36.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q36.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "予約、解約についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "予約を受けるときは4ダブリューと1エイチが基本であるという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q36.reveal1",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、誤、記述は誤りです。",
+      "say": "正解はご。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q36.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、予約、解約において、予約を受けるときの確認事項として、4ワット、1エイチが基本であるという内容でした。予約の確認事項を4ワット、1エイチとした点が本問では誤り。予約者、日時、人数、内容、連絡先など、必要な事項を漏れなく確かめることが要点で、一つの略号だけで確認を済ませない。",
+      "say": "ご。予約を受けるときは4ダブリューと1エイチが基本であるという記述でした。ダブリューはいつ、どこで、誰が、何をなどの英語の頭文字です。エイチは方法や人数などをたずねる語です。試験では4ダブリューと1エイチだけを基本とする説明は誤りです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -107,7 +107,7 @@
       "id": "q36.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "予約者、日時、人数、内容、連絡先など、必要な事項を漏れなく確かめることが要点で、一つの略号だけで確認を済ませない。",
+      "say": "予約は英字の数だけで済ませず、日時や人数など必要な内容を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,32 +151,36 @@
         ],
         [
           "判断の根拠",
-          "予約の確認事項を4W・1Hとした点が本問では誤り"
+          "ダブリューはいつ、どこで、誰が、何をなどの英語の頭文字です"
         ],
         [
           "補足",
-          "予約者、日時、人数、内容、連絡先など、必要な事項を漏れなく確かめることが要点で、1つの略号だけで確認を済ませない"
+          "エイチは方法や人数などをたずねる語です"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "symbols": [
     {
-      "literal": "W",
-      "meaning": "数値の単位",
-      "reading": "ワット"
-    },
-    {
-      "literal": "H",
-      "meaning": "英字・識別記号",
-      "reading": "エイチ"
-    },
-    {
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
+    },
+    {
+      "literal": "４Ｗ・１Ｈ",
+      "meaning": "予約時に覚えておく確認項目の数",
+      "reading": "4ダブリューと1エイチ"
     }
   ]
 }
