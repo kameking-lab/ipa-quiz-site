@@ -29,7 +29,7 @@
     "answer_official_label": "4"
   },
   "ask": {
-    "text": "英語の会話について、空欄に当てはまる最も適切なものを選んでください。",
+    "text": "「私は誰かに話しかけられた」という受け身の英文で、空欄に入る最も適切な語句を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -114,7 +114,7 @@
       "id": "q14.08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "英語の会話について、空欄に当てはまる最も適切なものを選んでください。",
+      "say": "「私は誰かに話しかけられた」という受け身の英文で、空欄に入る最も適切な語句を1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference"
@@ -137,7 +137,7 @@
       "id": "q14.10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番の内容は、spoken to byです。能動態Someone spoke to me.を受動態にすると、I was spoken to by someone. となります。speak toのtoに続いて、動作主を示すbyを用います。",
+      "say": "4番はスポウクン トゥー バイです。相手に話しかける動詞はトゥーと一緒に使います。話しかけられたという受け身でもトゥーを残します。続く「誰か」が話しかけた側なので、さらにバイを入れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "q14.11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番の内容は、spokenです。人に話しかける、はspeak to someoneと表す。受動態でも動詞の後のtoが残るため、spokenだけでは不足する。",
+      "say": "1番はスポウクンだけです。人に話しかけるという意味を保つには、受け身でもトゥーが必要です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -158,7 +158,7 @@
       "id": "q14.12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番の内容は、spoken byです。byは動作主を示すが、私に話しかける、はspeak to meなので、受動態にもtoが必要です。",
+      "say": "2番のスポウクン バイには、話した人を示すバイがあります。ただし、話しかける動詞に付くトゥーが足りません。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -169,7 +169,7 @@
       "id": "q14.13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番の内容は、spoken toです。I was spoken toだけなら、私は話しかけられた、となります。続くsomeoneを動作主としてつなぐためにbyを補う。",
+      "say": "3番のスポウクン トゥーなら、話しかけられた、までは言えます。その相手を文末に置くためには、動作をした人を導くバイが必要です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -180,7 +180,7 @@
       "id": "q14.14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "speak toのtoに続いて、動作主を示すbyを用います。",
+      "say": "受け身にしても動詞と組になる前置詞は残し、動作をした人を後から示す前置詞と区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -246,6 +246,26 @@
       "literal": "by",
       "meaning": "数式や図の変数・ラベル",
       "reading": "ビー、ワイ"
+    },
+    {
+      "literal": "spoken",
+      "reading": "スポウクン",
+      "meaning": "英語の選択肢"
+    },
+    {
+      "literal": "spoken by",
+      "reading": "スポウクン バイ",
+      "meaning": "英語の選択肢"
+    },
+    {
+      "literal": "spoken to",
+      "reading": "スポウクン トゥー",
+      "meaning": "英語の選択肢"
+    },
+    {
+      "literal": "spoken to by",
+      "reading": "スポウクン トゥー バイ",
+      "meaning": "英語の選択肢"
     }
   ],
   "visuals": [

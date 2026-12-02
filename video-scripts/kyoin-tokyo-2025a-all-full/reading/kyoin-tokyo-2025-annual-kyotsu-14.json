@@ -33,8 +33,8 @@
     "answer_official_label": "5"
   },
   "ask": {
-    "text": "不登校対策について、当てはまるものを一つ選んでください。",
-    "direction": "other",
+    "text": "文部科学省のCOCOLOプランに照らし、不登校対策として適切でない記述を1つ選んでください。",
+    "direction": "incorrect",
     "selection": "one"
   },
   "segments": [
@@ -134,7 +134,7 @@
       "id": "q14.09",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "不登校対策について、当てはまるものを一つ選んでください。",
+      "say": "文部科学省のココロプランに照らし、不登校対策として適切でない記述を1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference"
@@ -157,7 +157,7 @@
       "id": "q14.11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番では、エヌ、ピー、オーやフリースクール等との連携を強化しますと述べていました。不登校とは、さまざまな理由で学校に行けない状態が続くことです。プランで取り入れるとしているのはエヌ、ピー、オーやフリースクール等のノウハウであり、公立学校のノウハウとした記述が異なる。",
+      "say": "5番は、不登校の支援に公立学校の経験や方法を取り入れるという記述です。ココロプランは、不登校の子どもの学びを支える方針です。取り入れるのは、フリースクールや、利益を分配せず社会のために活動するエヌピーオーなどの経験です。取り入れる相手が違うので、選ぶ答えは5番です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -178,7 +178,7 @@
       "id": "q14.13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番の内容は、1人1台端末を活用してです。端末で自宅などと在籍校をつなぎ、オンライン指導やテストの結果を成績に反映できるようにする取組が示されている。",
+      "say": "2番は、1人1台の端末で学校と自宅などをつなぐという記述です。端末で自宅などと在籍校をつなぎ、オンライン指導やテストの結果を成績に反映できるようにする取組が示されている。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "id": "q14.14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番の文を振り返ります。スクリーニング会議やケース会議の開催方法、支援方法を確立します。エス、オー、エスを把握した後の支援では、専門職が連携するための会議や支援方法を確立するとしている。",
+      "say": "3番の文を振り返ります。スクリーニング会議やケース会議の開催方法、支援方法を確立します。エスオーエスを把握した後の支援では、専門職が連携するための会議や支援方法を確立するとしている。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -199,7 +199,7 @@
       "id": "q14.15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番の内容は、自分のクラスに入りづらい児童生徒がです。学校内に、自分の学級に入りづらい児童生徒が落ち着いて学習、生活できる居場所を設ける取組が示されている。",
+      "say": "4番は、学級に入りづらい児童生徒のために校内に居場所をつくるという記述です。学校内に、自分の学級に入りづらい児童生徒が落ち着いて学習、生活できる居場所を設ける取組が示されている。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -210,7 +210,7 @@
       "id": "q14.16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "プランで取り入れるとしているのはエヌ、ピー、オーやフリースクール等のノウハウであり、公立学校のノウハウとした記述が異なる。",
+      "say": "連携の内容を照合するときは、誰が誰の経験や方法を取り入れるか、向きを確認します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -221,7 +221,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "地域の拠点としての教育支援センターに求められる機能や役割を明確化します",
       "error_span": null,
       "reason_mode": "detailed",
@@ -229,7 +229,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "１人１台端末を活用して",
       "error_span": null,
       "reason_mode": "detailed",
@@ -237,7 +237,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "スクリーニング会議やケース会議の開催方法・支援方法を確立します",
       "error_span": null,
       "reason_mode": "detailed",
@@ -245,7 +245,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "自分のクラスに入りづらい児童生徒が",
       "error_span": null,
       "reason_mode": "detailed",
@@ -253,7 +253,7 @@
     },
     {
       "choice_label": "5",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ＮＰＯやフリースクール等との連携を強化します",
       "error_span": null,
       "reason_mode": "detailed",
@@ -268,13 +268,23 @@
     },
     {
       "literal": "SOS",
-      "meaning": "数式や図の変数・ラベル",
-      "reading": "エス、オー、エス"
+      "meaning": "助けを求める合図",
+      "reading": "エスオーエス"
     },
     {
       "literal": "NPO",
-      "meaning": "数式や図の変数・ラベル",
-      "reading": "エヌ、ピー、オー"
+      "meaning": "利益を分配せず、社会のために活動する組織",
+      "reading": "エヌピーオー"
+    },
+    {
+      "literal": "COCOLO",
+      "reading": "ココロ",
+      "meaning": "不登校対策の名称"
+    },
+    {
+      "literal": "ＣＯＣＯＬＯ",
+      "reading": "ココロ",
+      "meaning": "不登校対策の名称"
     }
   ]
 }
