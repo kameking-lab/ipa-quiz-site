@@ -1,0 +1,450 @@
+{
+  "question_id": "ip-2022cbt-am-q96",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "関数 calcX と関数calcYは、引数 inData を用いて計算を行い、その結果を戻り値とする。関数 calcXをcalcX (1)として呼び出すと、関数calcXの変数 num の値が、1→3→7→13と変化し、戻り値は13となった。関数calcYをcalcY (1)として呼び出すと、関数 calcY の変数 num の値が、1→5→13→25 と変化し、戻り値は25となった。プログラム中のa, bに入れる字句の適切な組合せはどれか。",
+    "conditions": [
+      "〔プログラム1〕",
+      "○整数型:calcX(整数型: inData)",
+      "整数型:num, i",
+      "num ← inData",
+      "for (iを1から3まで1ずつ増やす)",
+      "num ← a",
+      "endfor",
+      "return num",
+      "〔プログラム2)",
+      "○整数型:calcY(整数型: inData)",
+      "整数型:num, i",
+      "num ← inData",
+      "for ( b )",
+      "num ← a",
+      "endfor",
+      "return num"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a: 2 × num + i, b: iを1から7まで3ずつ増やす"
+      },
+      {
+        "label_official": "イ",
+        "text": "a: 2 × num + i, b: iを2から6まで2ずつ増やす"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a: num + 2 × i, b: iを1から7まで3ずつ増やす"
+      },
+      {
+        "label_official": "エ",
+        "text": "a: num + 2 × i, b: iを2から6まで2ずつ増やす"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "プログラム中のa, bに入れる字句の適切な組合せはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q96.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問96。変数の更新と繰返し。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関数 calcX と関数calcYは、引数 inData を用いて計算を行い、その結果を戻り値とする。関数 calcXをcalcX 、1、として呼び出すと、関数calcXの変数 num の値が、1から3から7から13と変化し、戻り値は13となった。関数calcYをcalcY 、1、として呼び出すと、関数 calcY の変数 num の値が、1から5から13から25と変化し、戻り値は25となった。プログラム中のa, bに入れる字句の適切な組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "プログラム1です。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "関数カルクエックスは、整数型の引数インデータを受け取り、整数型を返します。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "整数型の変数ナムとアイを使います。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ナムにインデータを入れます。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "アイを1から3まで1ずつ増やして繰り返します。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "空欄エーの値をナムに入れます。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "繰返しはここまでです。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "ナムの値を返します。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.11",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "プログラム2です。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.12",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "関数カルクワイは、整数型の引数インデータを受け取り、整数型を返します。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.13",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "整数型の変数ナムとアイを使います。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.14",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "ナムにインデータを入れます。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.15",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "空欄ビーの条件で繰り返します。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.16",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "空欄エーの値をナムに入れます。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.17",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "繰返しはここまでです。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.18",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "ナムの値を返します。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q96.19",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、空欄エーは、2にナムを掛けてアイを足す。空欄ビーは、アイを1から7まで3ずつ増やす。",
+      "transform_codes": [
+        "format",
+        "label",
+        "figure"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q96.20",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、空欄エーは、2にナムを掛けてアイを足す。空欄ビーは、アイを2から6まで2ずつ増やす。",
+      "transform_codes": [
+        "format",
+        "label",
+        "figure"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q96.21",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、空欄エーは、2にアイを掛け、その積をナムに足す。空欄ビーは、アイを1から7まで3ずつ増やす。",
+      "transform_codes": [
+        "format",
+        "label",
+        "figure"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q96.22",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、空欄エーは、2にアイを掛け、その積をナムに足す。空欄ビーは、アイを2から6まで2ずつ増やす。",
+      "transform_codes": [
+        "format",
+        "label",
+        "figure"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q96.23",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プログラム中のa, bに入れる字句の適切な組合せはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q96.24",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。空欄エーは、2にアイを掛け、その積をナムに足す。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q96.25",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、空欄エーは、2にアイを掛け、その積をナムに足す、という内容でした。calcXでは2iを足すと増分が2、4、6になります。同じ式でcalcYのiを2、4、6とすれば増分が4、8、12となり、最後は25です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q96.26",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、空欄エーは、2にナムを掛けてアイを足す、という内容でした。2掛けるnum+iをcalcXで使うと、1回目は3ですが、2回目は2掛ける3+2イコール8です。求める途中の値7になりません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q96.27",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、空欄エーは、2にナムを掛けてアイを足す、という内容でした。calcYでこの式にiイコール2を入れると最初の計算は2掛ける1+2イコール4です。求める値は5なので、反復の範囲が合っていても式を修正する必要があります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q96.28",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、空欄エーは、2にアイを掛け、その積をナムに足す、という内容でした。calcXの式としては合っています。ただし、calcYの最初がiイコール1では1+2掛ける1イコール3となります。最初に5を得るにはiイコール2から始めます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q96.29",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "関数calcXの変数numが1から3から7から13と変化する数列は、`num へ num + 2掛けるアイ` の計算式にiを1から順に適用した場合に一致します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a: 2 × num + i, b: iを1から7まで3ずつ増やす",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q96.26"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a: 2 × num + i, b: iを2から6まで2ずつ増やす",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q96.27"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a: num + 2 × i, b: iを1から7まで3ずつ増やす",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q96.28"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "a: num + 2 × i, b: iを2から6まで2ずつ増やす",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q96.25"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "→",
+      "meaning": "原文の表記「→」",
+      "reading": "から"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "i",
+      "meaning": "原文の表記「i」",
+      "reading": "アイ"
+    },
+    {
+      "literal": "←",
+      "meaning": "原文の表記「←」",
+      "reading": "へ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q96.25",
+        "q96.27",
+        "q96.28"
+      ],
+      "kind": "compare",
+      "title": "変数の更新と繰返し",
+      "rows": [
+        [
+          "エ",
+          "calcXでは2iを足すと増分が2、4、6になります"
+        ],
+        [
+          "イ",
+          "calcYでこの式にi＝2を入れると最初の計算は2×1＋2＝4です"
+        ],
+        [
+          "ウ",
+          "calcXの式としては合っています"
+        ]
+      ],
+      "active": {
+        "q96.25": 0,
+        "q96.27": 1,
+        "q96.28": 2
+      }
+    }
+  ]
+}

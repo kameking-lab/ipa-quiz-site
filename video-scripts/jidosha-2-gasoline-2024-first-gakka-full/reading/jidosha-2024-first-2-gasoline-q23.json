@@ -1,0 +1,248 @@
+{
+  "question_id": "jidosha-2024-first-2-gasoline-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_2g.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "ツイスト・ペア線を用いたCAN通信に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "複数のECUが同時に送信を始めてしまった場合には、データ・フレーム同士が衝突してしまうため、各ECUは、アイデンティファイヤ・フィールドにより優先度が高いデータ・フレームを優先して送信する。"
+      },
+      {
+        "label_official": "2",
+        "text": "一端の終端抵抗が断線していても通信はそのまま継続されるが、耐ノイズ性は低下する。"
+      },
+      {
+        "label_official": "3",
+        "text": "CAN通信は、一つのECUが複数のデータ・フレームを送信したり、バス・ライン上のデータを必要とする複数のECUが同時にデータ・フレームを受信することができない。"
+      },
+      {
+        "label_official": "4",
+        "text": "各ECUは、各センサの情報などをデータ・フレームとして、バス・ライン上に送信（定期送信データ）している。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ツイスト・ペア線を用いたCAN通信について。不適切なものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q23.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。ツイスト、ペア線を用いたCAN通信。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ツイスト、ペア線を用いたCAN通信に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、複数のECUが同時に送信を始めてしまった場合には、データ、フレーム同士が衝突してしまうため、各ECUは、アイデンティファイヤ、フィールドにより優先度が高いデータ、フレームを優先して送信する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、一端の終端抵抗が断線していても通信はそのまま継続されるが、耐ノイズ性は低下する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、CAN通信は、一つのECUが複数のデータ、フレームを送信したり、バス、ライン上のデータを必要とする複数のECUが同時にデータ、フレームを受信することができない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、各ECUは、各センサの情報などをデータ、フレームとして、バス、ライン上に送信、定期送信データ、している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ツイスト、ペア線を用いたCAN通信について。不適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。バス、ライン上のデータを必要とする複数のECUが同時にデータ、フレームを受信することができない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、バス、ライン上のデータを必要とする複数のECUが同時にデータ、フレームを受信することができない、という内容でした。一つのECUは複数のフレームを順次送信できる。また、同じバスに接続した複数のECUが同一のフレームを受信できる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アイデンティファイヤ、フィールドにより優先度が高いデータ、フレームを優先して送信する、という内容でした。識別子による調停で支配ビットを出す優先フレームが残り、他の送信側は待機する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、一端の終端抵抗が断線していても通信はそのまま継続されるが、耐ノイズ性は低下する、という内容でした。片端で終端できなくなると信号の反射が起きやすくなり、通信が継続する場合でもノイズに対する余裕が減る。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、バス、ライン上に送信、定期送信データ、している、という内容でした。各制御装置はセンサ等の情報をフレーム化し、バスに定期送信して他のECUとの間で共有できる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "また、同じバスに接続した複数のECUが同一のフレームを受信できる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アイデンティファイヤ・フィールドにより優先度が高いデータ・フレームを優先して送信する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "一端の終端抵抗が断線していても通信はそのまま継続されるが、耐ノイズ性は低下する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "バス・ライン上のデータを必要とする複数のECUが同時にデータ・フレームを受信することができない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "バス・ライン上に送信（定期送信データ）している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q23.09",
+        "q23.10"
+      ],
+      "kind": "compare",
+      "title": "ツイスト・ペア線を用いたCAN通信",
+      "rows": [
+        [
+          "3",
+          "1つのECUは複数のフレームを順次送信できる"
+        ],
+        [
+          "1",
+          "識別子による調停で支配ビットを出す優先フレームが残り、他の送信側は待機する"
+        ]
+      ],
+      "active": {
+        "q23.09": 0,
+        "q23.10": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "question_id": "ip-2024cbt-am-q72",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "次の記述のうち、バイオメトリクス認証の例だけを全て挙げたものはどれか。",
+    "conditions": [
+      "a Web ページに歪んだ文字の列から成る画像を表示し、読み取った文字列を利用者に入力させることによって、認証を行う。",
+      "b キーボードで特定文字列を入力させ、そのときの打鍵の速度やタイミングの変化によって、認証を行う。",
+      "c タッチパネルに手書きで氏名を入力させ、そのときの筆跡,筆圧,運筆速度などによって、認証を行う。",
+      "d タッチパネルに表示された複数の点をあらかじめ決められた順になぞらせることによって、認証を行う。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a, b"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, d"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b, c"
+      },
+      {
+        "label_official": "エ",
+        "text": "c, d"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "セキュリティについて。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q72.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問72。セキュリティ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q72.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、バイオメトリクス認証の例だけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q72.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、ウェブページに歪んだ文字の列から成る画像を表示し、読み取った文字列を利用者に入力させることによって、認証を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q72.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、キーボードで特定文字列を入力させ、そのときの打鍵の速度やタイミングの変化によって、認証を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q72.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、タッチパネルに手書きで氏名を入力させ、そのときの筆跡,筆圧,運筆速度などによって、認証を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q72.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー、タッチパネルに表示された複数の点をあらかじめ決められた順になぞらせることによって、認証を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q72.07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー, ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q72.08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q72.09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ビー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q72.10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、シー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q72.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セキュリティについて。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q72.12",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。ビー, シー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q72.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビー, シー、という内容でした。bはキーを押す速さや間隔、cは筆跡や筆圧を利用します。入力内容が同じでも現れる本人固有の行動的特徴を照合するので、両方とも該当します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q72.14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー, ビー、という内容でした。bの打鍵の癖は個人の行動的特徴です。aは画像の文字を読めるかを調べるCAPTCHAで、個人固有の特徴と照合するものではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q72.15",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エー, ディー、という内容でした。aは人と自動プログラムを見分けるためのテストです。dは決められた順序を知っているかで確認する方式で、いずれも個人の身体や行動の特徴を使いません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q72.16",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、シー, ディー、という内容でした。cは筆圧や書く速さを測るため該当します。dで評価するのは点を通る順を知っているかであり、なぞり方の個人差は条件にありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q72.17",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "バイオメトリクス認証は、個人の身体的特徴、指紋、虹彩など、や行動的特徴、声紋、筆跡、打鍵の癖など、を利用して本人を確認する認証方式です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q72.14"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q72.15"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q72.13"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "c, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q72.16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "Web",
+      "meaning": "原文の表記「Web」",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "原文の表記「d」",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q72.13",
+        "q72.14",
+        "q72.15",
+        "q72.16"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "ウ",
+          "bはキーを押す速さや間隔、cは筆跡や筆圧を利用します"
+        ],
+        [
+          "ア",
+          "bの打鍵の癖は個人の行動的特徴です"
+        ],
+        [
+          "イ",
+          "aは人と自動プログラムを見分けるためのテストです"
+        ],
+        [
+          "エ",
+          "cは筆圧や書く速さを測るため該当します"
+        ]
+      ],
+      "active": {
+        "q72.13": 0,
+        "q72.14": 1,
+        "q72.15": 2,
+        "q72.16": 3
+      }
+    }
+  ]
+}

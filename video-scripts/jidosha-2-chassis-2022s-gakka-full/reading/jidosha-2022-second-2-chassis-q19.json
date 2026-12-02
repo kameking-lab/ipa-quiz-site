@@ -1,0 +1,257 @@
+{
+  "question_id": "jidosha-2022-second-2-chassis-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_2c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_ka1.pdf"
+  },
+  "original": {
+    "prompt": "カー・ナビゲーションに関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "自立航法とは、車両自体に搭載された方位センサと車速センサ（車輪速センサ）を組み合わせ、自車位置を検出する航法をいう。"
+      },
+      {
+        "label_official": "2",
+        "text": "マップ・マッチングとは、自車位置検出方法で算出した車両の走行軌跡と、電子地図上の道路形状を比較することにより、画面に表示する自車位置を補正するものである。"
+      },
+      {
+        "label_official": "3",
+        "text": "電波航法（GPS航法）とは、3個以上の人工衛星からの電波を受信し、三角測量の原理を利用して電波受信地点の位置を検出する航法をいう。"
+      },
+      {
+        "label_official": "4",
+        "text": "ジャイロ・センサは、車輪速度の変化をもとに進行方向を検出している。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "カー・ナビゲーションについて。不適切なものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。カー、ナビゲーション。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "カー、ナビゲーションに関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、自立航法とは、車両自体に搭載された方位センサと車速センサ、車輪速センサ、を組み合わせ、自車位置を検出する航法をいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、マップ、マッチングとは、自車位置検出方法で算出した車両の走行軌跡と、電子地図上の道路形状を比較することにより、画面に表示する自車位置を補正するものである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、電波航法、GPS航法、とは、3個以上の人工衛星からの電波を受信し、三角測量の原理を利用して電波受信地点の位置を検出する航法をいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ジャイロ、センサは、車輪速度の変化をもとに進行方向を検出している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "カー、ナビゲーションについて。不適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ジャイロ、センサは、車輪速度の変化をもとに進行方向を検出している。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ジャイロ、センサは、車輪速度の変化をもとに進行方向を検出している、という内容でした。ジャイロ、センサが測るのは車両の回転の角速度で、車輪速度は車輪速センサで測る。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、自車位置を検出する航法をいう、という内容でした。車載センサから進行方向と移動距離を求め、既知の位置から現在位置を推定する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、画面に表示する自車位置を補正するものである、という内容でした。推定した走行軌跡を地図上の道路の形と照合し、位置推定のずれを補正する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、三角測量の原理を利用して電波受信地点の位置を検出する航法をいう、という内容でした。衛星信号から複数衛星との距離を求め、位置を測定する。高さの制約がない三次元測位では、受信機の時計のずれも解くため通常4衛星以上を使う。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "ジャイロ、センサが測るのは車両の回転の角速度で、車輪速度は車輪速センサで測る。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "自車位置を検出する航法をいう",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "画面に表示する自車位置を補正するものである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "三角測量の原理を利用して電波受信地点の位置を検出する航法をいう",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ジャイロ・センサは、車輪速度の変化をもとに進行方向を検出している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.09",
+        "q19.10",
+        "q19.11",
+        "q19.12"
+      ],
+      "kind": "compare",
+      "title": "カー・ナビゲーション",
+      "rows": [
+        [
+          "4",
+          "ジャイロ・センサが測るのは車両の回転の角速度で、車輪速度は車輪速センサで測る"
+        ],
+        [
+          "1",
+          "車載センサから進行方向と移動距離を求め、既知の位置から現在位置を推定する"
+        ],
+        [
+          "2",
+          "推定した走行軌跡を地図上の道路の形と照合し、位置推定のずれを補正する"
+        ],
+        [
+          "3",
+          "衛星信号から複数衛星との距離を求め、位置を測定する"
+        ]
+      ],
+      "active": {
+        "q19.09": 0,
+        "q19.10": 1,
+        "q19.11": 2,
+        "q19.12": 3
+      }
+    }
+  ]
+}

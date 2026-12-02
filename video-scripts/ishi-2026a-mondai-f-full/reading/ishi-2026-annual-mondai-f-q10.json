@@ -1,0 +1,273 @@
+{
+  "question_id": "ishi-2026-annual-mondai-f-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01f_01.pdf#page=10",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "国勢調査で把握されるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "婚　姻"
+      },
+      {
+        "label_official": "B",
+        "text": "死　産"
+      },
+      {
+        "label_official": "C",
+        "text": "死　亡"
+      },
+      {
+        "label_official": "D",
+        "text": "出　生"
+      },
+      {
+        "label_official": "E",
+        "text": "人　口"
+      }
+    ],
+    "answer_official_label": "E"
+  },
+  "ask": {
+    "text": "国勢調査で把握されるのはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。国勢調査で把握されるの。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "国勢調査で把握されるのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー、婚姻。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q10.04",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー、死産。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q10.05",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー、死亡。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー、出生。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q10.07",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー、人口。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q10.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "国勢調査で把握されるのはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.09",
+      "role": "reveal",
+      "source_ref": "choices[E]",
+      "say": "正解はイー。人口。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q10.10",
+      "role": "reason",
+      "source_ref": "choices[E]",
+      "say": "イーは、人口、という内容でした。国勢調査では、調査時点を基準として人口と世帯の実態を把握する。",
+      "transform_codes": [],
+      "choice_label": "E"
+    },
+    {
+      "id": "q10.11",
+      "role": "reason",
+      "source_ref": "choices[A]",
+      "say": "エーは、婚姻、という内容でした。婚姻の発生件数は人口動態統計で把握する。",
+      "transform_codes": [],
+      "choice_label": "A"
+    },
+    {
+      "id": "q10.12",
+      "role": "reason",
+      "source_ref": "choices[B]",
+      "say": "ビーは、死産、という内容でした。死産件数は人口動態統計で把握する。",
+      "transform_codes": [],
+      "choice_label": "B"
+    },
+    {
+      "id": "q10.13",
+      "role": "reason",
+      "source_ref": "choices[C]",
+      "say": "シーは、死亡、という内容でした。死亡件数は人口動態統計で把握する。",
+      "transform_codes": [],
+      "choice_label": "C"
+    },
+    {
+      "id": "q10.14",
+      "role": "reason",
+      "source_ref": "choices[D]",
+      "say": "ディーは、出生、という内容でした。出生件数は人口動態統計で把握する。",
+      "transform_codes": [],
+      "choice_label": "D"
+    },
+    {
+      "id": "q10.15",
+      "role": "summary",
+      "source_ref": "choices[E]",
+      "say": "国勢調査では、調査時点を基準として人口と世帯の実態を把握する。",
+      "transform_codes": [],
+      "choice_label": "E"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "incorrect",
+      "judgement_span": "婚　姻",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q10.11"
+      ]
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "死　産",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q10.12"
+      ]
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "死　亡",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q10.13"
+      ]
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "出　生",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q10.14"
+      ]
+    },
+    {
+      "choice_label": "E",
+      "verdict": "correct",
+      "judgement_span": "人　口",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.10"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.10",
+        "q10.11",
+        "q10.12",
+        "q10.13",
+        "q10.14"
+      ],
+      "kind": "compare",
+      "title": "国勢調査で把握されるの",
+      "rows": [
+        [
+          "E",
+          "国勢調査では、調査時点を基準として人口と世帯の実態を把握する"
+        ],
+        [
+          "A",
+          "婚姻の発生件数は人口動態統計で把握する"
+        ],
+        [
+          "B",
+          "死産件数は人口動態統計で把握する"
+        ],
+        [
+          "C",
+          "死亡件数は人口動態統計で把握する"
+        ]
+      ],
+      "active": {
+        "q10.10": 0,
+        "q10.11": 1,
+        "q10.12": 2,
+        "q10.13": 3
+      }
+    }
+  ]
+}

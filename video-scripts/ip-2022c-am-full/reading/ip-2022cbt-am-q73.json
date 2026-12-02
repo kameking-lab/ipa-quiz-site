@@ -1,0 +1,252 @@
+{
+  "question_id": "ip-2022cbt-am-q73",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "膨大な数の IoT デバイスをインターネットに接続するために大量の IP アドレスが必要となり、IP アドレスの長さが128ビットで構成されているインターネットプロトコルを使用することにした。このプロトコルはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "IPv4"
+      },
+      {
+        "label_official": "イ",
+        "text": "IPv5"
+      },
+      {
+        "label_official": "ウ",
+        "text": "IPv6"
+      },
+      {
+        "label_official": "エ",
+        "text": "IPv8"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "このプロトコルはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q73.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問73。ネットワーク。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q73.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "膨大な数のアイオーティーデバイスをインターネットに接続するために大量のアイピーアドレスが必要となり、アイピーアドレスの長さが128ビットで構成されているインターネットプロトコルを使用することにした。このプロトコルはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q73.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、IPv4。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q73.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、IPv5。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q73.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、IPv6。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q73.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、IPv8。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q73.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このプロトコルはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q73.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。IPv6。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q73.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、IPv6、という内容でした。IPv6のIPアドレスは128ビットです。IPv4の32ビットに比べて、接続する機器に割り当てられるアドレスの数が大きく増えます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q73.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、IPv4、という内容でした。IPv4では、IPアドレスの長さは32ビットです。設問のように128ビットのアドレスを採用したのは、その後継のIPv6です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q73.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、IPv5、という内容でした。IPv5は、設問で扱う128ビットのIPアドレスを持つ標準の名称ではありません。IPv4に続くこの仕様はIPv6と呼ばれます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q73.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、IPv8、という内容でした。設問の128ビットは、仕様でIPv6と定められたアドレスの長さです。名前により大きな数字を付ければよいわけではありません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q73.13",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "IPv6は、IPアドレスの長さを128ビットに拡張したインターネットプロトコルです。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "IPv4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q73.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "IPv5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q73.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "IPv6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q73.09"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "IPv8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q73.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IoT",
+      "meaning": "原文の表記「IoT」",
+      "reading": "アイオーティー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "原文の表記「IP」",
+      "reading": "アイピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q73.09",
+        "q73.10",
+        "q73.11",
+        "q73.12"
+      ],
+      "kind": "compare",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "ウ",
+          "IPv6のIPアドレスは128ビットです"
+        ],
+        [
+          "ア",
+          "IPv4では、IPアドレスの長さは32ビットです"
+        ],
+        [
+          "イ",
+          "IPv5は、設問で扱う128ビットのIPアドレスを持つ標準の名称ではありません"
+        ],
+        [
+          "エ",
+          "設問の128ビットは、仕様でIPv6と定められたアドレスの長さです"
+        ]
+      ],
+      "active": {
+        "q73.09": 0,
+        "q73.10": 1,
+        "q73.11": 2,
+        "q73.12": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "question_id": "ip-2023cbt-am-q97",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "サブネットマスクの役割として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "IP アドレスから、利用している LAN上のMACアドレスを導き出す。"
+      },
+      {
+        "label_official": "イ",
+        "text": "IP アドレスの先頭から何ビットをネットワークアドレスに使用するかを定義する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "コンピュータを LAN に接続するだけで、TCP/IP の設定情報を自動的に取得する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "通信相手のドメイン名とIPアドレスを対応付ける。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "サブネットマスクの役割として、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q97.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問97。サブネットマスクの役割。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q97.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サブネットマスクの役割として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q97.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、アイピーアドレスから、利用している LAN上のMACアドレスを導き出す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q97.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、アイピーアドレスの先頭から何ビットをネットワークアドレスに使用するかを定義する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q97.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、コンピュータをエルエーエヌに接続するだけで、ティーシーピー、または、アイピーの設定情報を自動的に取得する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q97.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、通信相手のドメイン名とIPアドレスを対応付ける。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q97.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サブネットマスクの役割として、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q97.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。アイピーアドレスの先頭から何ビットをネットワークアドレスに使用するかを定義する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q97.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、アイピーアドレスの先頭から何ビットをネットワークアドレスに使用するかを定義する、という内容でした。サブネットマスクの先頭から続く1のビットがネットワーク部を表し、残りがホスト部です。この境目により所属するネットワークを判断できます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q97.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、アイピーアドレスから、利用している LAN上のMACアドレスを導き出す、という内容でした。同じLANでIPv4アドレスに対応するMACアドレスを調べるのはARPの役割です。サブネットマスクは、IPアドレス内部の区分を示します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q97.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、コンピュータをエルエーエヌに接続するだけで、ティーシーピー、または、アイピーの設定情報を自動的に取得する、という内容でした。IPアドレスやサブネットマスクなどの設定を自動で受け取るには、通常DHCPを使います。マスクそのものが設定を配布するわけではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q97.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、通信相手のドメイン名とIPアドレスを対応付ける、という内容でした。ドメイン名に対応するIPアドレスなどを調べるのはDNSです。サブネットマスクは、IPアドレスのどの部分がネットワークを表すかを指定します。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q97.13",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "これにより、IPアドレスがどのネットワークに属するかが判別され、適切なルーティングが可能になります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "IP アドレスから、利用している LAN上のMACアドレスを導き出す",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q97.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "IP アドレスの先頭から何ビットをネットワークアドレスに使用するかを定義する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q97.09"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "コンピュータを LAN に接続するだけで、TCP/IP の設定情報を自動的に取得する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q97.11"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "通信相手のドメイン名とIPアドレスを対応付ける",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q97.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IP",
+      "meaning": "原文の表記「IP」",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "LAN",
+      "meaning": "原文の表記「LAN」",
+      "reading": "エルエーエヌ"
+    },
+    {
+      "literal": "TCP",
+      "meaning": "原文の表記「TCP」",
+      "reading": "ティーシーピー"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列表記",
+      "reading": "、または、"
+    }
+  ]
+}

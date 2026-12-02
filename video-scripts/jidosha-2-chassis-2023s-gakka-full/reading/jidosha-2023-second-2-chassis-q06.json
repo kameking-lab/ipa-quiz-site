@@ -1,0 +1,313 @@
+{
+  "question_id": "jidosha-2023-second-2-chassis-q06",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_2c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf"
+  },
+  "original": {
+    "prompt": "図に示す特性のトルク・コンバータにおいて、ポンプ・インペラが回転速度2,000 min⁻¹、トルク100 N·mで回転し、タービン・ランナが600 min⁻¹で回転しているときの記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "トルク比は2.0である。"
+      },
+      {
+        "label_official": "2",
+        "text": "伝達効率は60％である。"
+      },
+      {
+        "label_official": "3",
+        "text": "速度比は0.4である。"
+      },
+      {
+        "label_official": "4",
+        "text": "タービン軸トルクは200 N·mである。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "トルク・コンバータの特性について。不適切なものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。トルク、コンバータの特性。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図で説明する特性のトルク、コンバータにおいて、ポンプ、インペラが回転速度2000毎分回転、トルク100ニュートンメートルで回転し、タービン、ランナが600毎分回転で回転しているときの記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "グラフの横軸は速度比です。縦軸はトルク比と伝達効率です。速度比が上がるとトルク比は下がり、伝達効率は最初急に上がります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、トルク比は2.0である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、伝達効率は60パーセントである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q6.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、速度比は0.4である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、タービン軸トルクは200ニュートンメートルである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q6.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "トルク、コンバータの特性について。不適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。速度比は0.4である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "条件は、入力2000回転毎分、出力600回転毎分、入力トルク100ニュートンメートルです。速度比は出力が入力の何倍の速さかを表します。600を2000で割ると0.3です。グラフはこの速度比からトルク比と伝達効率を調べるために使います。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、速度比は0.4である、という内容でした。速度比は出力回転速度割る入力回転速度なので、600割る2000イコール0.3です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、トルク比は2.0である、という内容でした。速度比0.3に対応するトルク比の曲線の読みは2.0です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、伝達効率は60パーセントである、という内容でした。伝達効率は速度比0.3とトルク比2.0の積で0.6、すなわち60パーセントとなる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q6.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、タービン軸トルクは200ニュートンメートルである、という内容でした。入力の100ニュートンメートルに、速度比0.3でのトルク比2.0を掛けると200ニュートンメートルになる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q6.16",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "速度比は出力回転速度割る入力回転速度なので、600割る2000イコール0.3です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "トルク比は2.0である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "伝達効率は60％である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "速度比は0.4である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "タービン軸トルクは200 N·mである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "N·m",
+      "meaning": "トルクの単位",
+      "reading": "ニュートンメートル"
+    },
+    {
+      "literal": "%",
+      "meaning": "原文の表記「%」",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/automotive/jidosha-2023-second-2-chassis-q06.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/automotive/jidosha-2023-second-2-chassis-q06.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.11",
+        "q6.12"
+      ],
+      "kind": "calc",
+      "title": "トルク・コンバータの特性",
+      "rows": [
+        [
+          "速度比",
+          "600 ÷ 2,000 ＝ 0.3"
+        ],
+        [
+          "グラフ",
+          "横軸0.3の位置で2本の曲線を確認"
+        ]
+      ],
+      "pinned_numbers": [
+        "入力2,000回転/分",
+        "出力600回転/分",
+        "入力トルク100 N·m"
+      ],
+      "progressive": true
+    }
+  ]
+}

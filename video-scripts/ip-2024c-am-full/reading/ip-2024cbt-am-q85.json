@@ -1,0 +1,325 @@
+{
+  "question_id": "ip-2024cbt-am-q85",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "関数 binaryToInteger は、1桁以上の符号なし2進数を文字列で表した値を引数binaryStr で受け取り、その値を整数に変換した結果を戻り値とする。例えば、引数として“100”を受け取ると、4を返す。プログラム中の a, b に入れる字句の適切な組合せはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a: (2のi乗) - 1, b: integerNum × digitNum × exponent"
+      },
+      {
+        "label_official": "イ",
+        "text": "a: (2のi乗) - 1, b: integerNum + digitNum × exponent"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a: 2の (i - 1)乗, b: integerNum × digitNum × exponent"
+      },
+      {
+        "label_official": "エ",
+        "text": "a: 2の (i - 1)乗, b: integerNum + digitNum × exponent"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "プログラム中の a, b に入れる字句の適切な組合せはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q85.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問85。2進数から整数への変換。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q85.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q85.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関数 binaryToInteger は、1桁以上の符号なし2進数を文字列で表した値を引数binaryStr で受け取り、その値を整数に変換した結果を戻り値とする。例えば、引数として、100、を受け取ると、4を返す。プログラム中のエー, ビーに入れる字句の適切な組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q85.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "関数は文字列を受け取り、整数を返します。整数を入れる変数はインテジャー、ナム、ディジット、ナム、エクスポーネント、アイです。最初にインテジャー、ナムを0にします。アイを1から入力文字列の文字数まで1ずつ増やします。各回、末尾からアイ番目の文字を整数に直してディジット、ナムに入れます。例えば文字の1は整数の1になります。エクスポーネントに空欄エーの値を入れ、インテジャー、ナムに空欄ビーの値を入れます。繰返しが終わるとインテジャー、ナムを返します。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q85.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、空欄エーは、2のアイ乗から1を引く。空欄ビーは、インテジャー、ナムに、ディジット、ナムとエクスポーネントを順に掛ける。",
+      "transform_codes": [
+        "format",
+        "label",
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q85.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、空欄エーは、2のアイ乗から1を引く。空欄ビーは、ディジット、ナムとエクスポーネントを掛けて、その積をインテジャー、ナムに足す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q85.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、空欄エーは、2を、アイから1を引いた数だけ累乗する。空欄ビーは、インテジャー、ナムに、ディジット、ナムとエクスポーネントを順に掛ける。",
+      "transform_codes": [
+        "format",
+        "label",
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q85.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、空欄エーは、2を、アイから1を引いた数だけ累乗する。空欄ビーは、ディジット、ナムとエクスポーネントを掛けて、その積をインテジャー、ナムに足す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q85.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プログラム中のエー, ビーに入れる字句の適切な組合せはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q85.10",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。空欄エーは、2を、アイから1を引いた数だけ累乗する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q85.11",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、空欄エーは、2を、アイから1を引いた数だけ累乗する、という内容でした。右端をiイコール1として、各桁の重みを2の、iマイナス1、乗とします。桁の値と重みの積を合計に足すので、100、は4になります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q85.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、空欄エーは、2のアイ乗から1を引く、という内容でした。桁の重みが1、3、7と進み、二進数の重みと合いません。合計値も初期値の0に掛け算を続けるため、どの入力でも0になります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q85.13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、空欄エーは、2のアイ乗から1を引く、という内容でした。各桁の寄与を足す点は合っていますが、重みが1、3、7となります。例えば、100、は4ではなく7と計算されます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q85.14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、空欄エーは、2を、アイから1を引いた数だけ累乗する、という内容でした。右端からの重みは1、2、4となり合っています。しかし、合計値を0で初期化して掛け続けるので、1の桁があっても0のままです。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q85.15",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "bでは、その桁の値に重みを掛けた値を、それまでの合計に足します。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a: (2のi乗) - 1, b: integerNum × digitNum × exponent",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q85.12"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a: (2のi乗) - 1, b: integerNum + digitNum × exponent",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q85.13"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a: 2の (i - 1)乗, b: integerNum × digitNum × exponent",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q85.14"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "a: 2の (i - 1)乗, b: integerNum + digitNum × exponent",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q85.11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "“",
+      "meaning": "原文の表記「“」",
+      "reading": "、"
+    },
+    {
+      "literal": "”",
+      "meaning": "原文の表記「”」",
+      "reading": "、"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "負の値",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "https://www.itpassportsiken.com/kakomon/06_haru/img/85_1.png",
+        "https://www.itpassportsiken.com/kakomon/06_haru/img/85_2.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.itpassportsiken.com/kakomon/06_haru/img/85_1.png",
+    "https://www.itpassportsiken.com/kakomon/06_haru/img/85_2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q85.11",
+        "q85.12",
+        "q85.13",
+        "q85.14"
+      ],
+      "kind": "compare",
+      "title": "2進数から整数への変換",
+      "rows": [
+        [
+          "エ",
+          "右端をi＝1として、各桁の重みを2の（i－1）乗とします"
+        ],
+        [
+          "ア",
+          "桁の重みが1、3、7と進み、二進数の重みと合いません"
+        ],
+        [
+          "イ",
+          "各桁の寄与を足す点は合っていますが、重みが1、3、7となります"
+        ],
+        [
+          "ウ",
+          "右端からの重みは1、2、4となり合っています"
+        ]
+      ],
+      "active": {
+        "q85.11": 0,
+        "q85.12": 1,
+        "q85.13": 2,
+        "q85.14": 3
+      }
+    }
+  ]
+}

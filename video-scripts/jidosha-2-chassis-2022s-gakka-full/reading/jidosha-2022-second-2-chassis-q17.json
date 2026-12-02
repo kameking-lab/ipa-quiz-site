@@ -1,0 +1,281 @@
+{
+  "question_id": "jidosha-2022-second-2-chassis-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_2c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_ka1.pdf"
+  },
+  "original": {
+    "prompt": "検査用機器のサイド・スリップ・テスタに関する次の文章の（イ）と（ロ）に当てはまるものとして、下の組み合わせのうち、適切なものはどれか。",
+    "conditions": [
+      "サイド・スリップ・テスタは、自動車の走行によって生じるホイールの（イ）を踏み板の（ロ）によって測定するものである。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "荷重変化／移動量"
+      },
+      {
+        "label_official": "2",
+        "text": "横滑り量／ひずみ量"
+      },
+      {
+        "label_official": "3",
+        "text": "荷重変化／ひずみ量"
+      },
+      {
+        "label_official": "4",
+        "text": "横滑り量／移動量"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "検査用機器のサイド・スリップ・テスタについて。当てはまるものの組合せはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。検査用機器のサイド、スリップ、テスタ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "検査用機器のサイド、スリップ、テスタに関する次の文章の、イ、と、ロ、に当てはまるものとして、下の組み合わせのうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "サイド、スリップ、テスタは、自動車の走行によって生じるホイールの、イ、を踏み板の、ロ、によって測定するものである。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、荷重変化、または、移動量。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、横滑り量、または、ひずみ量。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、荷重変化、または、ひずみ量。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、横滑り量、または、移動量。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q17.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "検査用機器のサイド、スリップ、テスタについて。当てはまるものの組合せはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。横滑り量、または、移動量。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q17.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、横滑り量、または、移動量、という内容でした。車輪の横滑りが踏み板を横に動かすので、その移動量から横滑り量を求める。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q17.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、荷重変化、または、移動量、という内容でした。踏み板の移動を読む点は合うが、測定対象はホイールの横滑り量です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、横滑り量、または、ひずみ量、という内容でした。横滑り量を測るが、測定に使う値は踏み板の横方向への移動量です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、荷重変化、または、ひずみ量、という内容でした。このテスタは横滑りを横方向への変位で測り、荷重の変化を求める機器ではない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17.14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "車輪の横滑りが踏み板を横に動かすので、その移動量から横滑り量を求める。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "荷重変化／移動量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "横滑り量／ひずみ量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "荷重変化／ひずみ量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "横滑り量／移動量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17.10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列表記",
+      "reading": "、または、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q17.10",
+        "q17.11",
+        "q17.12",
+        "q17.13"
+      ],
+      "kind": "compare",
+      "title": "検査用機器のサイド・スリップ・テスタ",
+      "rows": [
+        [
+          "4",
+          "車輪の横滑りが踏み板を横に動かすので、その移動量から横滑り量を求める"
+        ],
+        [
+          "1",
+          "踏み板の移動を読む点は合うが、測定対象はホイールの横滑り量です"
+        ],
+        [
+          "2",
+          "横滑り量を測るが、測定に使う値は踏み板の横方向への移動量です"
+        ],
+        [
+          "3",
+          "このテスタは横滑りを横方向への変位で測り、荷重の変化を求める機器ではない"
+        ]
+      ],
+      "active": {
+        "q17.10": 0,
+        "q17.11": 1,
+        "q17.12": 2,
+        "q17.13": 3
+      }
+    }
+  ]
+}

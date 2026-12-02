@@ -1,0 +1,154 @@
+{
+  "question_id": "ishi-2025-annual-mondai-f-q75",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01f_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2025/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "10 か月の男児。嘔吐と下痢を主訴に母親に連れられて来院した。診察時の体重は10 kg。血清Na 濃度は132 mEq/L であった。正常血清Na 濃度を140 mEq/L として、Na の欠乏量を求めよ。ただし、患児の体重に対する細胞内液の割合を30 %、細胞外液の割合を20 % とする。また小数点以下の数値が得られた場合には、小数第1 位を四捨五入すること。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "40"
+  },
+  "ask": {
+    "text": "体液のナトリウム欠乏について、指定された値を求めよ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q75.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問75。体液のナトリウム欠乏。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q75.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "10か月の男児。嘔吐と下痢を主訴に母親に連れられて来院した。診察時の体重は10キログラム。血清ナトリウム濃度は132ミリ当量リットル当たりであった。正常血清ナトリウム濃度を140ミリ当量リットル当たりとして、ナトリウムの欠乏量を求めよ。ただし、患児の体重に対する細胞内液の割合を30パーセント、細胞外液の割合を20パーセントとする。また小数点以下の数値が得られた場合には、小数第1位を四捨五入すること。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q75.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "体液のナトリウム欠乏について、指定された値を求めよ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q75.04",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解は、40です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q75.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "体重は10キログラムです。設問の体液は体重の30パーセントが細胞内、20パーセントが細胞外です。ナトリウムの濃度は、1リットルあたり132ミリ当量、正常では140ミリ当量とします。この設問では2つの体液の割合を足します。体重の50パーセントなので体液は5リットルです。濃度の差は140から132を引いた8ミリ当量毎リットルです。8に5リットルを掛けて40ミリ当量です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q75.06",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "設問の体液割合を足すと50パーセントなので、体液量は10キログラム掛ける0.50イコール5Lになる。ナトリウム濃度差8ミリ当量リットル当たりに5Lを掛けると、欠乏量は40ミリ当量です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q75.07",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この設問の条件では、体液5リットルと1リットルあたり8ミリ当量の差から、欠乏量は40ミリ当量です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "mEq",
+      "meaning": "単位",
+      "reading": "ミリ当量"
+    },
+    {
+      "literal": "/L",
+      "meaning": "単位量",
+      "reading": "リットル当たり"
+    },
+    {
+      "literal": "Na",
+      "meaning": "原文の表記「Na」",
+      "reading": "ナトリウム"
+    },
+    {
+      "literal": "%",
+      "meaning": "原文の表記「%」",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q75.05"
+      ],
+      "kind": "calc",
+      "title": "体液のナトリウム欠乏",
+      "rows": [
+        [
+          "体液量",
+          "10 × (0.30 ＋ 0.20) ＝ 5 L"
+        ],
+        [
+          "濃度差",
+          "140 − 132 ＝ 8 mEq/L"
+        ],
+        [
+          "欠乏量",
+          "8 × 5 ＝ 40 mEq"
+        ]
+      ],
+      "pinned_numbers": [
+        "体重10 kg",
+        "細胞内液30%",
+        "細胞外液20%",
+        "血清Na 132 mEq/L",
+        "正常のNa 140 mEq/L"
+      ],
+      "progressive": true
+    }
+  ]
+}

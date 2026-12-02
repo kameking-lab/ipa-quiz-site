@@ -1,0 +1,319 @@
+{
+  "question_id": "ip-2024cbt-am-q42",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "システム監査人の役割として、適切なものだけを全て挙げたものはどれか。",
+    "conditions": [
+      "a 監査手続の種類、実施時期,適用範囲などについて、監査計画を立案する。",
+      "b 監査の目的に応じた監査報告書を作成し、社内に公開する。",
+      "c 監査報告書にある改善提案に基づく改善の実施を監査対象部門に指示する。",
+      "d 監査報告書にある改善提案に基づく改善の実施状況をモニタリングする。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a, b"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, d"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b, c"
+      },
+      {
+        "label_official": "エ",
+        "text": "c, d"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "システム監査人の役割として、適切なものだけを全て挙げたものはどれか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q42.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。システム監査人の役割。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "システム監査人の役割として、適切なものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、監査手続の種類、実施時期,適用範囲などについて、監査計画を立案する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、監査の目的に応じた監査報告書を作成し、社内に公開する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、監査報告書にある改善提案に基づく改善の実施を監査対象部門に指示する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー、監査報告書にある改善提案に基づく改善の実施状況をモニタリングする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー, ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q42.08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q42.09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ビー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q42.10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、シー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q42.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "システム監査人の役割として、適切なものだけを全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q42.12",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。エー, ディー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q42.13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エー, ディー、という内容でした。監査人は、実施時期や範囲を定めて監査を計画します。監査後は提案した改善がどう実施されたかをフォローアップします。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q42.14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー, ビー、という内容でした。aの監査計画は監査人の担当です。bの監査報告書の作成も担当しますが、監査の依頼者などに報告するのであって、社内全体への公開が役割ではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q42.15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビー, シー、という内容でした。bの報告書は依頼者などに報告するもので、監査人が社内全体に公開するとは限りません。cのように改善の実施そのものを指示する権限も役割に含まれません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q42.16",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、シー, ディー、という内容でした。dの改善状況の確認は監査人の役割です。cの改善を実施する責任は対象部門にあり、監査人は独立した立場から提案と確認を行います。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q42.17",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "しかし、監査対象部門による改善の実施状況をモニタリングし、ディー、適切に行われているかを確認する役割はあります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.14"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "a, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.13"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.15"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "c, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "原文の表記「d」",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q42.13",
+        "q42.14",
+        "q42.16"
+      ],
+      "kind": "compare",
+      "title": "システム監査人の役割",
+      "rows": [
+        [
+          "イ",
+          "監査人は、実施時期や範囲を定めて監査を計画します"
+        ],
+        [
+          "ア",
+          "aの監査計画は監査人の担当です"
+        ],
+        [
+          "エ",
+          "dの改善状況の確認は監査人の役割です"
+        ]
+      ],
+      "active": {
+        "q42.13": 0,
+        "q42.14": 1,
+        "q42.16": 2
+      }
+    }
+  ]
+}

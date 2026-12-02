@@ -1,0 +1,269 @@
+{
+  "question_id": "jidosha-2023-second-2-diesel-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf"
+  },
+  "original": {
+    "prompt": "尿素SCRでは、触媒に吸着したどの物質でNOxを還元し、窒素と何に変えるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アンモニア／H₂O"
+      },
+      {
+        "label_official": "2",
+        "text": "セラミック／H₂O"
+      },
+      {
+        "label_official": "3",
+        "text": "アンモニア／CO₂"
+      },
+      {
+        "label_official": "4",
+        "text": "セラミック／CO₂"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "尿素SCRについて。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。尿素SCR。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "尿素SCRでは、触媒に吸着したどの物質でNOxを還元し、窒素と何に変えるか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、アンモニア、または、エイチ2オー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、セラミック、または、エイチ2オー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、アンモニア二酸化炭素当たり。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、セラミック二酸化炭素当たり。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "尿素SCRについて。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。アンモニア、または、エイチ2オー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アンモニア、または、エイチ2オー、という内容でした。尿素水から生じたアンモニアが触媒上でNOxと反応する。主な反応生成物は窒素と水です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、セラミック、または、エイチ2オー、という内容でした。生成物に水が含まれる点は合っている。還元剤は触媒の担体であるセラミックではなくアンモニアです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、アンモニア二酸化炭素当たり、という内容でした。アンモニアは合っているが、NOxの還元で窒素とともに生成するのは水です。尿素からアンモニアができる過程に由来する二酸化炭素とは区別する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、セラミック二酸化炭素当たり、という内容でした。セラミックは反応を助ける触媒の担体になり得る。NOxを実際に還元するのはアンモニアであり、生成物は窒素と水です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "主な反応生成物は窒素と水です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "アンモニア／H₂O",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "セラミック／H₂O",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "アンモニア／CO₂",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "セラミック／CO₂",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "H2O",
+      "meaning": "原文の表記「H2O」",
+      "reading": "エイチ2オー"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列表記",
+      "reading": "、または、"
+    },
+    {
+      "literal": "/CO2",
+      "meaning": "単位量",
+      "reading": "二酸化炭素当たり"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.09",
+        "q12.10",
+        "q12.11",
+        "q12.12"
+      ],
+      "kind": "compare",
+      "title": "尿素SCR",
+      "rows": [
+        [
+          "1",
+          "尿素水から生じたアンモニアが触媒上でNOxと反応する"
+        ],
+        [
+          "2",
+          "生成物に水が含まれる点は合っている"
+        ],
+        [
+          "3",
+          "アンモニアは合っているが、NOxの還元で窒素とともに生成するのは水です"
+        ],
+        [
+          "4",
+          "セラミックは反応を助ける触媒の担体になり得る"
+        ]
+      ],
+      "active": {
+        "q12.09": 0,
+        "q12.10": 1,
+        "q12.11": 2,
+        "q12.12": 3
+      }
+    }
+  ]
+}

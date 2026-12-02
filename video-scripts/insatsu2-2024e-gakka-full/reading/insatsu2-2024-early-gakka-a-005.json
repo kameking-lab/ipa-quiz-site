@@ -1,0 +1,171 @@
+{
+  "question_id": "insatsu2-2024-early-gakka-a-005",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B50-%E5%8D%B0%E5%88%B7%EF%BC%88%E3%82%AA%E3%83%95%E3%82%BB%E3%83%83%E3%83%88%E5%8D%B0%E5%88%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B50-%E5%8D%B0%E5%88%B7%EF%BC%88%E3%82%AA%E3%83%95%E3%82%BB%E3%83%83%E3%83%88%E5%8D%B0%E5%88%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格（JIS）において、紙加工仕上寸法の許容差は、一辺が150mm以下の場合には±3mmである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。用紙の仕上寸法。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジェイアイエス、において、紙加工仕上寸法の許容差は、一辺が150ミリメートル以下の場合にはプラスマイナス3ミリメートルである。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q5.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q5.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。この記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q5.07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述は、一辺が150ミリメートル以下の場合にはプラスマイナス3ミリメートルである、という内容でした。本問の150ミリメートル以下という寸法区分に対し、プラスマイナス3ミリメートルという許容差は誤りです。紙寸法の許容差は、対象となる辺の長さの区分と対応させます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q5.08",
+      "role": "summary",
+      "source_ref": "choices[×]",
+      "say": "紙寸法の許容差は、対象となる辺の長さの区分と対応させます。",
+      "transform_codes": [],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "一辺が150mm以下の場合には±3mmである",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q5.07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "一辺が150mm以下の場合には±3mmである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.07"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "原文の表記「mm」",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "原文の表記「JIS」",
+      "reading": "ジェイアイエス"
+    },
+    {
+      "literal": "±",
+      "meaning": "原文の表記「±」",
+      "reading": "プラスマイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q5.07"
+      ],
+      "kind": "table",
+      "title": "用紙の仕上寸法",
+      "rows": [
+        [
+          "仕組み",
+          "本問の150mm以下という寸法区分に対し、±3mmという許容差は誤りです"
+        ],
+        [
+          "判断の理由",
+          "紙寸法の許容差は、対象となる辺の長さの区分と対応させます"
+        ]
+      ],
+      "active": {
+        "q5.07": 0
+      }
+    }
+  ]
+}

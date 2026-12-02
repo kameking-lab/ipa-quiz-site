@@ -1,0 +1,310 @@
+{
+  "question_id": "ip-2023cbt-am-q79",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "PDCA モデルに基づいて ISMS を運用している組織の活動において、次のような調査報告があった。この調査はPDCA モデルのどのプロセスで実施されるか。",
+    "conditions": [
+      "社外からの電子メールの受信に対しては、情報セキュリティポリシーに従ってマルウェア検知システムを導入し、維持運用されており、日々数十件のマルウェア付き電子メールの受信を検知し、破棄するという効果を上げている。しかし、社外への電子メールの送信に関するセキュリティ対策のための規定や明確な運用手順がなく、社外秘の資料を添付した電子メールの社外への誤送信などが発生するリスクがある。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "P"
+      },
+      {
+        "label_official": "イ",
+        "text": "D"
+      },
+      {
+        "label_official": "ウ",
+        "text": "C"
+      },
+      {
+        "label_official": "エ",
+        "text": "A"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "セキュリティについて。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q79.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問79。セキュリティ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q79.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ピーディーシーエーモデルに基づいてアイエスエムエスを運用している組織の活動において、次のような調査報告があった。この調査はPDCA モデルのどのプロセスで実施されるか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q79.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "社外からの電子メールの受信に対しては、情報セキュリティポリシーに従ってマルウェア検知システムを導入し、維持運用されており、日々数十件のマルウェア付き電子メールの受信を検知し、破棄するという効果を上げている。しかし、社外への電子メールの送信に関するセキュリティ対策のための規定や明確な運用手順がなく、社外秘の資料を添付した電子メールの社外への誤送信などが発生するリスクがある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q79.04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、ピー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q79.05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q79.06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q79.07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、エー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q79.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セキュリティについて。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q79.09",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。シー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q79.10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "情報セキュリティは、情報が漏れたり、書き換えられたりするのを防ぎ、必要なとき使えるようにすることです。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q79.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、シー、という内容でした。受信対策が効果を上げているか確かめ、送信対策の不足を見つけています。実施結果を点検し評価するCheckの活動です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q79.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ピー、という内容でした。Planは、リスクを踏まえて目標や対策を計画する段階です。設問の報告は、既に運用している対策の効果と現状の不足を評価しています。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q79.13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ディー、という内容でした。Doは、決めた受信対策を導入し、メールの検知、破棄などを実施する段階です。設問は、その活動の実績と未対策のリスクを調査しています。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q79.14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、エー、という内容でした。Actは、評価結果を受けて規定や手順を見直し、対策を改善する段階です。この報告は問題点を把握した段階で、改定した事例ではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q79.15",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "この調査は、導入済みのマルウェア検知システムの効果を確認しつつ、社外への電子メール送信に関する新たなセキュリティ対策の不足を発見しています。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "P",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q79.12"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "D",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q79.13"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q79.11"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q79.14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PDCA",
+      "meaning": "原文の表記「PDCA」",
+      "reading": "ピーディーシーエー"
+    },
+    {
+      "literal": "ISMS",
+      "meaning": "原文の表記「ISMS」",
+      "reading": "アイエスエムエス"
+    },
+    {
+      "literal": "P",
+      "meaning": "原文の表記「P」",
+      "reading": "ピー"
+    },
+    {
+      "literal": "D",
+      "meaning": "原文の表記「D」",
+      "reading": "ディー"
+    },
+    {
+      "literal": "C",
+      "meaning": "原文の表記「C」",
+      "reading": "シー"
+    },
+    {
+      "literal": "A",
+      "meaning": "原文の表記「A」",
+      "reading": "エー"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q79.11",
+        "q79.12",
+        "q79.13",
+        "q79.14"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "ウ",
+          "受信対策が効果を上げているか確かめ、送信対策の不足を見つけています"
+        ],
+        [
+          "ア",
+          "Planは、リスクを踏まえて目標や対策を計画する段階です"
+        ],
+        [
+          "イ",
+          "Doは、決めた受信対策を導入し、メールの検知・破棄などを実施する段階です"
+        ],
+        [
+          "エ",
+          "Actは、評価結果を受けて規定や手順を見直し、対策を改善する段階です"
+        ]
+      ],
+      "active": {
+        "q79.11": 0,
+        "q79.12": 1,
+        "q79.13": 2,
+        "q79.14": 3
+      }
+    }
+  ]
+}

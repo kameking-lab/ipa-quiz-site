@@ -1,0 +1,312 @@
+{
+  "question_id": "ip-2022cbt-am-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "自社開発した技術の特許化に関する記述a~cのうち、直接的に得られることが期待できる効果として、適切なものだけを全て挙げたものはどれか。",
+    "conditions": [
+      "a 当該技術に関連した他社とのアライアンスの際に、有利な条件を設定できる。",
+      "b 当該技術の開発費用の一部をライセンスによって回収できる。",
+      "c 当該技術を用いた商品や事業に対して、他社の参入を阻止できる。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, b"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a, b, c"
+      },
+      {
+        "label_official": "エ",
+        "text": "b, c"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "自社開発した技術の特許化について。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。自社開発した技術の特許化。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自社開発した技術の特許化に関する記述aからcのうち、直接的に得られることが期待できる効果として、適切なものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、当該技術に関連した他社とのアライアンスの際に、有利な条件を設定できる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、当該技術の開発費用の一部をライセンスによって回収できる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、当該技術を用いた商品や事業に対して、他社の参入を阻止できる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q6.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー, ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エー, ビー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q6.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ビー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q6.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "自社開発した技術の特許化について。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q6.11",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。エー, ビー, シー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q6.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、エー, ビー, シー、という内容でした。保有特許は協業の交渉材料にでき、実施を許諾した対価は開発費の回収に使えます。無断実施を防ぎ、当該技術による参入を抑えることもできます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q6.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー、という内容でした。aは、特許を持つことで協業の交渉を有利にできる例です。実施の許諾で対価を得るbと、無断実施を防ぐcも特許の活用に当たります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q6.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エー, ビー、という内容でした。協業の交渉やライセンス収益というaとbは該当します。保護範囲内の発明を他社が無断で実施することを防ぐcも期待できます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ビー, シー、という内容でした。bとcは、実施の許諾で対価を得ることと、無断実施を防げることを述べています。協業の際に条件を交渉する材料になるaも該当します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q6.16",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "特許化によって、その技術を独占的に利用する権利が得られ、他社の参入を法的に阻止できます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.13"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.14"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "a, b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "原文の表記「~」",
+      "reading": "から"
+    },
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.12",
+        "q6.13",
+        "q6.14",
+        "q6.15"
+      ],
+      "kind": "compare",
+      "title": "自社開発した技術の特許化",
+      "rows": [
+        [
+          "ウ",
+          "保有特許は協業の交渉材料にでき、実施を許諾した対価は開発費の回収に使えます"
+        ],
+        [
+          "ア",
+          "aは、特許を持つことで協業の交渉を有利にできる例です"
+        ],
+        [
+          "イ",
+          "協業の交渉やライセンス収益というaとbは該当します"
+        ],
+        [
+          "エ",
+          "bとcは、実施の許諾で対価を得ることと、無断実施を防げることを述べています"
+        ]
+      ],
+      "active": {
+        "q6.12": 0,
+        "q6.13": 1,
+        "q6.14": 2,
+        "q6.15": 3
+      }
+    }
+  ]
+}

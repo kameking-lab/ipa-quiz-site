@@ -1,0 +1,251 @@
+{
+  "question_id": "jidosha-2024-first-2-gasoline-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_2g.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "スタータのトルクが10 N・m、回転速度が1,800 min⁻¹のときのスタータの出力として、適切なものは次のうちどれか。ただし、円周率（π）＝3.14として計算しなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.884 kW"
+      },
+      {
+        "label_official": "2",
+        "text": "2.456 kW"
+      },
+      {
+        "label_official": "3",
+        "text": "4.826 kW"
+      },
+      {
+        "label_official": "4",
+        "text": "6.653 kW"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "自動車整備について。適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。自動車整備。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スタータのトルクが10ニュートンメートル、回転速度が1800毎分回転のときのスタータの出力として、適切なものは次のうちどれか。ただし、円周率、パイ、イコール3.14として計算しなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1.884キロワット。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2.456キロワット。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、4.826キロワット。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、6.653キロワット。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "自動車整備について。適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。1.884キロワット。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1.884キロワット、という内容でした。1800毎分回転は毎秒30回転なので、角速度は2掛ける3.14掛ける30イコール188.4rad秒当たりです。トルク10ニュートンメートルを掛けると1884Wになる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、2.456キロワット、という内容でした。出力はトルクと角速度の積であり、毎秒30回転を角速度に換算すると188.4rad秒当たりとなる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、4.826キロワット、という内容でした。回転速度は分当たりの回転数なので、毎秒に直してから角速度を求める。トルクを掛けると1.884キロワットです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、6.653キロワット、という内容でした。1回転は2パイラジアンであり、毎秒30回転から得る角速度に10ニュートンメートルを掛けてもこの値にはならない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "トルク10ニュートンメートルを掛けると1884Wになる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "1.884 kW",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2.456 kW",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "4.826 kW",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "6.653 kW",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "N・m",
+      "meaning": "トルクの単位",
+      "reading": "ニュートンメートル"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "π",
+      "meaning": "原文の表記「π」",
+      "reading": "パイ"
+    },
+    {
+      "literal": "kW",
+      "meaning": "単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "/s",
+      "meaning": "単位量",
+      "reading": "秒当たり"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    }
+  ]
+}

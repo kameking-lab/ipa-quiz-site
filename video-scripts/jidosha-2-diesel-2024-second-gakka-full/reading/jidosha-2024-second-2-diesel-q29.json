@@ -1,0 +1,252 @@
+{
+  "question_id": "jidosha-2024-second-2-diesel-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_kai.pdf"
+  },
+  "original": {
+    "prompt": "鉛バッテリに関する記述として、不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "バッテリの容量は、放電電流が大きいほど小さくなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "電解液温度が50℃未満においては、電解液温度が高くなると、容量は減少する。"
+      },
+      {
+        "label_official": "3",
+        "text": "電解液の比重は、電解液温度が高いと電解液容積が増加するため小さく（低く）なる。"
+      },
+      {
+        "label_official": "4",
+        "text": "電解液の比重を測定することによって、放電量を知ることができる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "鉛バッテリに関する記述として、不適切なものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q29.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。鉛バッテリ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉛バッテリに関する記述として、不適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、バッテリの容量は、放電電流が大きいほど小さくなる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q29.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、電解液温度が50度未満においては、電解液温度が高くなると、容量は減少する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、電解液の比重は、電解液温度が高いと電解液容積が増加するため小さく、低く、なる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、電解液の比重を測定することによって、放電量を知ることができる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q29.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉛バッテリに関する記述として、不適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q29.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。電解液温度が50度未満においては、電解液温度が高くなると、容量は減少する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、電解液温度が50度未満においては、電解液温度が高くなると、容量は減少する、という内容でした。温度上昇で容量は増加する方向で、減少しない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、バッテリの容量は、放電電流が大きいほど小さくなる、という内容でした。大電流放電では有効容量が低下する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q29.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、電解液の比重は、電解液温度が高いと電解液容積が増加するため小さく、低く、なる、という内容でした。高温で液が膨張すると測定比重は低下する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、電解液の比重を測定することによって、放電量を知ることができる、という内容でした。比重と充電状態の関係から放電量を推定できる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q29.13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "50度未満の通常範囲では電解液温度の上昇により化学反応が進みやすく、取り出せる容量は増加する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "バッテリの容量は、放電電流が大きいほど小さくなる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q29.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "電解液温度が50℃未満においては、電解液温度が高くなると、容量は減少する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q29.09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "電解液の比重は、電解液温度が高いと電解液容積が増加するため小さく（低く）なる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q29.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "電解液の比重を測定することによって、放電量を知ることができる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q29.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°C",
+      "meaning": "原文の表記「°C」",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q29.09",
+        "q29.10",
+        "q29.11",
+        "q29.12"
+      ],
+      "kind": "compare",
+      "title": "鉛バッテリ",
+      "rows": [
+        [
+          "2",
+          "温度上昇で容量は増加する方向で、減少しない"
+        ],
+        [
+          "1",
+          "大電流放電では有効容量が低下する"
+        ],
+        [
+          "3",
+          "高温で液が膨張すると測定比重は低下する"
+        ],
+        [
+          "4",
+          "比重と充電状態の関係から放電量を推定できる"
+        ]
+      ],
+      "active": {
+        "q29.09": 0,
+        "q29.10": 1,
+        "q29.11": 2,
+        "q29.12": 3
+      }
+    }
+  ]
+}

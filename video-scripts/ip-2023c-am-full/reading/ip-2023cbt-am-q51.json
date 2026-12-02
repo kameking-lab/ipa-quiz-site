@@ -1,0 +1,324 @@
+{
+  "question_id": "ip-2023cbt-am-q51",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "IT サービスマネジメントにおいて、過去のインシデントの内容を FAQ としてデータベース化した。それによって改善が期待できる項目に関する記述 a~c のうち、適切なものだけを全て挙げたものはどれか。",
+    "conditions": [
+      "a ITサービスに関連する構成要素の情報を必要な場合にいつでも確認できる。",
+      "b 要員候補の業務経歴を確認し,適切な要員配置計画を立案できる。",
+      "c 利用者からの問合せに対する一次回答率が高まる。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, b"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a, c"
+      },
+      {
+        "label_official": "エ",
+        "text": "c"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "マネジメントについて。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q51.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問51。マネジメント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q51.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイティーサービスマネジメントにおいて、過去のインシデントの内容をエフエーキューとしてデータベース化した。それによって改善が期待できる項目に関する記述エーからシーのうち、適切なものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q51.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、アイティーサービスに関連する構成要素の情報を必要な場合にいつでも確認できる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q51.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、要員候補の業務経歴を確認し,適切な要員配置計画を立案できる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q51.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、利用者からの問合せに対する一次回答率が高まる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q51.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q51.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー, ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q51.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q51.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q51.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マネジメントについて。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q51.11",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。シー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q51.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "データベースは、後から探したり更新したりしやすく整理したデータの集まりです。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q51.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、シー、という内容でした。サービスデスクで過去の類似事例と回答を探せれば、担当者は別の部署に聞く前に利用者へ答えやすくなります。一次回答率の向上につながります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q51.14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー、という内容でした。機器やソフトウェアなどの構成情報を確認する用途では、構成管理の記録を使います。過去の問合せと回答を蓄積するFAQとは内容が異なります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q51.15",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エー, ビー、という内容でした。aに必要なのは機器などの構成情報で、bに必要なのは担当者の経験や技能の情報です。いずれもインシデントへの回答を集めたFAQの主な用途ではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q51.16",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、エー, シー、という内容でした。cのように、過去の回答を使うと初回に回答できる件数は増えます。aの構成要素の参照は、構成管理の記録が担う機能です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q51.17",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "構成要素情報や要員配置計画とは直接関連しません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q51.14"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q51.15"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q51.16"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q51.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IT",
+      "meaning": "原文の表記「IT」",
+      "reading": "アイティー"
+    },
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    },
+    {
+      "literal": "FAQ",
+      "meaning": "原文の表記「FAQ」",
+      "reading": "エフエーキュー"
+    },
+    {
+      "literal": "~",
+      "meaning": "原文の表記「~」",
+      "reading": "から"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q51.14",
+        "q51.15",
+        "q51.16"
+      ],
+      "kind": "compare",
+      "title": "マネジメント",
+      "rows": [
+        [
+          "ア",
+          "機器やソフトウェアなどの構成情報を確認する用途では、構成管理の記録を使います"
+        ],
+        [
+          "イ",
+          "aに必要なのは機器などの構成情報で、bに必要なのは担当者の経験や技能の情報です"
+        ],
+        [
+          "ウ",
+          "cのように、過去の回答を使うと初回に回答できる件数は増えます"
+        ]
+      ],
+      "active": {
+        "q51.14": 0,
+        "q51.15": 1,
+        "q51.16": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "question_id": "jidosha-2023-second-2-diesel-q09",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf"
+  },
+  "original": {
+    "prompt": "着火順序1－5－3－6－2－4の直列6シリンダ4サイクル・エンジンで、第5シリンダの圧縮上死点から300°回転させた。燃焼行程下死点にあるシリンダと、その後に第6シリンダが排気上死点に達するまでの回転角を選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "第3シリンダ／300°"
+      },
+      {
+        "label_official": "2",
+        "text": "第3シリンダ／360°"
+      },
+      {
+        "label_official": "3",
+        "text": "第6シリンダ／300°"
+      },
+      {
+        "label_official": "4",
+        "text": "第6シリンダ／360°"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "着火順序・行程について。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。着火順序、行程。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "着火順序1、5、3、6、2から4の直列6シリンダ4サイクル、エンジンで、第5シリンダの圧縮上死点から300度回転させた。燃焼行程下死点にあるシリンダと、その後に第6シリンダが排気上死点に達するまでの回転角を選べ。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、第3シリンダ、または、300度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q9.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、第3シリンダ、または、360度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、第6シリンダ、または、300度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、第6シリンダ、または、360度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "着火順序、行程について。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。第3シリンダ、または、300度。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q9.09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "条件は、1、5、3、6、2、4です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q9.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、第3シリンダ、または、300度、という内容でした。第3シリンダの圧縮上死点は120度なので、燃焼行程下死点は300度です。第6シリンダの排気上死点は240+360イコール600度なので、さらに300度回す。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q9.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、第3シリンダ、または、360度、という内容でした。第3シリンダは合うが、第6シリンダは基準から600度で排気上死点となる。追加回転角は360度ではなく300度です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、第6シリンダ、または、300度、という内容でした。第6シリンダの燃焼行程下死点は240+180イコール420度です。300度のときは第3シリンダが下死点にある。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、第6シリンダ、または、360度、という内容でした。第6シリンダの燃焼行程下死点は420度、排気上死点は600度です。問いの二つの条件にいずれも合わない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "第6シリンダの排気上死点は240+360イコール600度なので、さらに300度回す。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "第3シリンダ／300°",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "第3シリンダ／360°",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "第6シリンダ／300°",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "第6シリンダ／360°",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "°",
+      "meaning": "原文の表記「°」",
+      "reading": "度"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列表記",
+      "reading": "、または、"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.09",
+        "q9.10"
+      ],
+      "kind": "calc",
+      "title": "着火順序・行程",
+      "rows": [
+        [
+          "1段階",
+          "第6シリンダの排気上死点は240＋360＝600°なので、さらに300°回す"
+        ]
+      ],
+      "pinned_numbers": [
+        "1",
+        "5",
+        "3",
+        "6",
+        "2",
+        "4"
+      ],
+      "progressive": true
+    }
+  ]
+}

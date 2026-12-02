@@ -1,0 +1,218 @@
+{
+  "question_id": "ip-2023cbt-am-q58",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "Web サイトなどに不正なソフトウェアを潜ませておき、PCやスマートフォンなどのWeb ブラウザからこのサイトにアクセスしたとき、利用者が気付かないうちに Web ブラウザなどの脆弱性を突いてマルウェアを送り込む攻撃はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DDoS 攻撃"
+      },
+      {
+        "label_official": "イ",
+        "text": "SQLインジェクション"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ドライブバイダウンロード"
+      },
+      {
+        "label_official": "エ",
+        "text": "フィッシング攻撃"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "セキュリティについて。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q58.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問58。セキュリティ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q58.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ウェブサイトなどに不正なソフトウェアを潜ませておき、ピーシーやスマートフォンなどのウェブブラウザからこのサイトにアクセスしたとき、利用者が気付かないうちにウェブブラウザなどの脆弱性を突いてマルウェアを送り込む攻撃はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q58.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、DDoS 攻撃。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q58.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、SQLインジェクション。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q58.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ドライブバイダウンロード。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q58.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、フィッシング攻撃。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q58.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セキュリティについて。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q58.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。ドライブバイダウンロード。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q58.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ドライブバイダウンロード、という内容でした。ウェブページを閲覧した際に、利用者が意図しない不正なダウンロードが起こる攻撃です。ブラウザなどを更新し、既知の脆弱性を修正して備えます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q58.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、DDoS 攻撃、という内容でした。DDoSは、多数の送信元からの通信などでサービスを利用しづらくする攻撃を指します。ページ閲覧時に端末へ不正なソフトウェアを送り込む現象とは異なります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q58.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、SQLインジェクション、という内容でした。SQLインジェクションは、データベースに問い合わせる処理に関わる攻撃です。設問で影響を受けるのは、サイトを閲覧する利用者の端末です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q58.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、フィッシング攻撃、という内容でした。フィッシングでは、正規の通知やサイトを装い、利用者から認証情報などをだまし取ります。設問は端末が意図せずダウンロードする攻撃を問うています。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q58.13",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "他の選択肢はそれぞれDDoS攻撃、SQLインジェクション、フィッシング攻撃の説明であり、異なります。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DDoS 攻撃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q58.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "SQLインジェクション",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q58.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "ドライブバイダウンロード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q58.09"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "フィッシング攻撃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q58.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Web",
+      "meaning": "原文の表記「Web」",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "PC",
+      "meaning": "原文の表記「PC」",
+      "reading": "ピーシー"
+    }
+  ]
+}

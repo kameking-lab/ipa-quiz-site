@@ -1,0 +1,282 @@
+{
+  "question_id": "ishi-2026-annual-mondai-b-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01b_01.pdf#page=13",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "医療面接における解釈モデルに該当するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "症状の時系列を聴取する。"
+      },
+      {
+        "label_official": "B",
+        "text": "患者の病態を適切に推定する。"
+      },
+      {
+        "label_official": "C",
+        "text": "心理・社会的な情報を聞き取る。"
+      },
+      {
+        "label_official": "D",
+        "text": "診断名をわかりやすく患者に説明する。"
+      },
+      {
+        "label_official": "E",
+        "text": "なぜこの症状が起こったと思うかを患者に聞く。"
+      }
+    ],
+    "answer_official_label": "E"
+  },
+  "ask": {
+    "text": "医療面接における解釈モデルに該当するのはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。医療面接の解釈モデル。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医療面接における解釈モデルに該当するのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.03",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー、症状の時系列を聴取する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q24.04",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー、患者の病態を適切に推定する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q24.05",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー、心理、社会的な情報を聞き取る。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q24.06",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー、診断名をわかりやすく患者に説明する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q24.07",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー、なぜこの症状が起こったと思うかを患者に聞く。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q24.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医療面接における解釈モデルに該当するのはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q24.09",
+      "role": "reveal",
+      "source_ref": "choices[E]",
+      "say": "正解はイー。なぜこの症状が起こったと思うかを患者に聞く。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q24.10",
+      "role": "reason",
+      "source_ref": "choices[E]",
+      "say": "イーは、なぜこの症状が起こったと思うかを患者に聞く、という内容でした。解釈モデルは、病気について患者が持っている見方です。なぜ症状が起きたと思うかという問いなら、その考えを聞けます。",
+      "transform_codes": [],
+      "choice_label": "E"
+    },
+    {
+      "id": "q24.11",
+      "role": "reason",
+      "source_ref": "choices[A]",
+      "say": "エーは、症状の時系列を聴取する、という内容でした。いつ何が起こったかは症状の経過です。患者自身の原因の考え方とは違います。",
+      "transform_codes": [],
+      "choice_label": "A"
+    },
+    {
+      "id": "q24.12",
+      "role": "reason",
+      "source_ref": "choices[B]",
+      "say": "ビーは、患者の病態を適切に推定する、という内容でした。病態を医学的に推定するのは医療者の役割です。",
+      "transform_codes": [],
+      "choice_label": "B"
+    },
+    {
+      "id": "q24.13",
+      "role": "reason",
+      "source_ref": "choices[C]",
+      "say": "シーは、心理、社会的な情報を聞き取る、という内容でした。生活や心理の背景を聞くと患者を理解できますが、ここでは症状の意味について本人の見方を聞きます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q24.14",
+      "role": "reason",
+      "source_ref": "choices[D]",
+      "say": "ディーは、診断名をわかりやすく患者に説明する、という内容でした。診断を説明することは医療者から患者への情報提供です。",
+      "transform_codes": [],
+      "choice_label": "D"
+    },
+    {
+      "id": "q24.15",
+      "role": "summary",
+      "source_ref": "choices[E]",
+      "say": "解釈モデルを知るには、原因や意味を患者がどう考えているかを聞きます。",
+      "transform_codes": [],
+      "choice_label": "E"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "incorrect",
+      "judgement_span": "症状の時系列を聴取する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.11"
+      ]
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "患者の病態を適切に推定する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q24.12"
+      ]
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "心理・社会的な情報を聞き取る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.13"
+      ]
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "診断名をわかりやすく患者に説明する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q24.14"
+      ]
+    },
+    {
+      "choice_label": "E",
+      "verdict": "correct",
+      "judgement_span": "なぜこの症状が起こったと思うかを患者に聞く",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q24.10",
+        "q24.11",
+        "q24.12",
+        "q24.14"
+      ],
+      "kind": "compare",
+      "title": "医療面接の解釈モデル",
+      "rows": [
+        [
+          "E",
+          "解釈モデルは、病気について患者が持っている見方です"
+        ],
+        [
+          "A",
+          "いつ何が起こったかは症状の経過です"
+        ],
+        [
+          "B",
+          "病態を医学的に推定するのは医療者の役割です"
+        ],
+        [
+          "D",
+          "診断を説明することは医療者から患者への情報提供です"
+        ]
+      ],
+      "active": {
+        "q24.10": 0,
+        "q24.11": 1,
+        "q24.12": 2,
+        "q24.14": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "question_id": "ishi-2026-annual-mondai-b-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01b_01.pdf#page=5",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "診療所開設の届出先はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "市町村長"
+      },
+      {
+        "label_official": "B",
+        "text": "厚生労働大臣"
+      },
+      {
+        "label_official": "C",
+        "text": "地区医師会長"
+      },
+      {
+        "label_official": "D",
+        "text": "都道府県知事"
+      },
+      {
+        "label_official": "E",
+        "text": "地域医療支援病院長"
+      }
+    ],
+    "answer_official_label": "D"
+  },
+  "ask": {
+    "text": "診療所開設の届出先はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。診療所開設の届出先。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "診療所開設の届出先はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー、市町村長。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q2.04",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー、厚生労働大臣。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q2.05",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー、地区医師会長。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー、都道府県知事。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q2.07",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー、地域医療支援病院長。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q2.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "診療所開設の届出先はどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q2.09",
+      "role": "reveal",
+      "source_ref": "choices[D]",
+      "say": "正解はディー。都道府県知事。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q2.10",
+      "role": "reason",
+      "source_ref": "choices[D]",
+      "say": "ディーは、都道府県知事、という内容でした。医療法では、医師や歯科医師が診療所を開いた場合の届出先を都道府県知事としています。",
+      "transform_codes": [],
+      "choice_label": "D"
+    },
+    {
+      "id": "q2.11",
+      "role": "reason",
+      "source_ref": "choices[A]",
+      "say": "エーは、市町村長、という内容でした。市町村長は、この届出について医療法に定められた宛先ではありません。",
+      "transform_codes": [],
+      "choice_label": "A"
+    },
+    {
+      "id": "q2.12",
+      "role": "reason",
+      "source_ref": "choices[B]",
+      "say": "ビーは、厚生労働大臣、という内容でした。厚生労働大臣は国の行政機関の長です。この届出の宛先は都道府県の知事です。",
+      "transform_codes": [],
+      "choice_label": "B"
+    },
+    {
+      "id": "q2.13",
+      "role": "reason",
+      "source_ref": "choices[C]",
+      "say": "シーは、地区医師会長、という内容でした。地区医師会は医師の団体で、法律の定める届出先ではありません。",
+      "transform_codes": [],
+      "choice_label": "C"
+    },
+    {
+      "id": "q2.14",
+      "role": "reason",
+      "source_ref": "choices[E]",
+      "say": "イーは、地域医療支援病院長、という内容でした。地域医療支援病院は診療所などを支援する病院で、この届出を受ける機関ではありません。",
+      "transform_codes": [],
+      "choice_label": "E"
+    },
+    {
+      "id": "q2.15",
+      "role": "summary",
+      "source_ref": "choices[D]",
+      "say": "医療法で定める診療所開設の届出先は都道府県知事です。",
+      "transform_codes": [],
+      "choice_label": "D"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "incorrect",
+      "judgement_span": "市町村長",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.11"
+      ]
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "厚生労働大臣",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.12"
+      ]
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "地区医師会長",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q2.13"
+      ]
+    },
+    {
+      "choice_label": "D",
+      "verdict": "correct",
+      "judgement_span": "都道府県知事",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.10"
+      ]
+    },
+    {
+      "choice_label": "E",
+      "verdict": "incorrect",
+      "judgement_span": "地域医療支援病院長",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.14"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.11",
+        "q2.12",
+        "q2.13"
+      ],
+      "kind": "compare",
+      "title": "診療所開設の届出先",
+      "rows": [
+        [
+          "A",
+          "市町村長は、この届出について医療法に定められた宛先ではありません"
+        ],
+        [
+          "B",
+          "厚生労働大臣は国の行政機関の長です"
+        ],
+        [
+          "C",
+          "地区医師会は医師の団体で、法律の定める届出先ではありません"
+        ]
+      ],
+      "active": {
+        "q2.11": 0,
+        "q2.12": 1,
+        "q2.13": 2
+      }
+    }
+  ]
+}

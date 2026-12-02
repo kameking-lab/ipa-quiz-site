@@ -1,0 +1,233 @@
+{
+  "question_id": "ip-2022cbt-am-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "あるデータを表現するために、1個のJANコードか1個のQRコードのどちらかの利用を検討する。表現できる最大のデータ量の大きい方を採用する場合、検討結果として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "JANコードを採用する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "QRコードを採用する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "表現する内容によって最大のデータ量は変化するので決められない。"
+      },
+      {
+        "label_official": "エ",
+        "text": "表現できる最大のデータ量は同じなので決められない。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ストラテジについて。適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。ストラテジ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるデータを表現するために、1個のJANコードか1個のQRコードのどちらかの利用を検討する。表現できる最大のデータ量の大きい方を採用する場合、検討結果として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、JANコードを採用する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q20.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、QRコードを採用する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、表現する内容によって最大のデータ量は変化するので決められない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q20.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、表現できる最大のデータ量は同じなので決められない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q20.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ストラテジについて。適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。QRコードを採用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、QRコードを採用する、という内容でした。QRコードは情報を縦と横の両方向に配置する二次元コードで、JANコードの定められた桁数より多くのデータを表現できます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、JANコードを採用する、という内容でした。JANコードは商品を識別する数字を決まった桁数で表します。最大のデータ量で比べる場合、より多くの情報を収められるのはQRコードです。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q20.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、表現する内容によって最大のデータ量は変化するので決められない、という内容でした。QRコードの上限は文字の種類や誤り訂正の設定などで異なります。それでも、規格で許される最大量を比較するとQRコードの方が大きくなります。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q20.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、表現できる最大のデータ量は同じなので決められない、という内容でした。JANコードの桁数は決まっています。QRコードはコードの大きさなどを変えてより多くの情報を収められるため、最大量は同じではありません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q20.13",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "JANコードは主に数字を表現する一次元バーコードであり、表現できるデータ量は非常に限られています。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "JANコードを採用する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "QRコードを採用する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.09"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "表現する内容によって最大のデータ量は変化するので決められない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.11"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "表現できる最大のデータ量は同じなので決められない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.10",
+        "q20.11",
+        "q20.12"
+      ],
+      "kind": "compare",
+      "title": "ストラテジ",
+      "rows": [
+        [
+          "ア",
+          "JANコードは商品を識別する数字を決まった桁数で表します"
+        ],
+        [
+          "ウ",
+          "QRコードの上限は文字の種類や誤り訂正の設定などで異なります"
+        ],
+        [
+          "エ",
+          "JANコードの桁数は決まっています"
+        ]
+      ],
+      "active": {
+        "q20.10": 0,
+        "q20.11": 1,
+        "q20.12": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "question_id": "ip-2022cbt-am-q65",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "条件①~⑤によって、関係データベースで管理する“従業員”表と“部門”表を作成した。“従業員”表の主キーとして、最も適切なものはどれか。",
+    "conditions": [
+      "[条件]",
+      "① 各従業員は重複のない従業員番号を一つもつ。",
+      "② 同姓同名の従業員がいてもよい。",
+      "③ 各部門は重複のない部門コードを一つもつ。",
+      "④ 一つの部門には複数名の従業員が所属する。",
+      "⑤ 1人の従業員が所属する部門は一つだけである。",
+      "従業員",
+      "従業員番号 | 従業員名 | 部門コード | 生年月日 | 住所",
+      "部門",
+      "部門コード | 部門名 | 所在地"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "“従業員番号”"
+      },
+      {
+        "label_official": "イ",
+        "text": "“従業員番号”と“部門コード”"
+      },
+      {
+        "label_official": "ウ",
+        "text": "“従業員名”"
+      },
+      {
+        "label_official": "エ",
+        "text": "“部門コード”"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "“従業員”表の主キーとして、最も適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q65.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問65。データベース。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q65.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "条件1から5によって、関係データベースで管理する、従業員、表と、部門、表を作成した。、従業員、表の主キーとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q65.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q65.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "1各従業員は重複のない従業員番号を一つもつ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q65.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "2同姓同名の従業員がいてもよい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q65.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "3各部門は重複のない部門コードを一つもつ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q65.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "4一つの部門には複数名の従業員が所属する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q65.08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "51人の従業員が所属する部門は一つだけである。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q65.09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "従業員。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q65.10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "従業員番号、従業員名、部門コード、生年月日、住所。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q65.11",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "部門。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q65.12",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "部門コード、部門名、所在地。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q65.13",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、従業員番号。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q65.14",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、従業員番号、と、部門コード。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q65.15",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、従業員名。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q65.16",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、部門コード。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q65.17",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "従業員、表の主キーとして、最も適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q65.18",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。、従業員番号。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q65.19",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "データベースは、後から探したり更新したりしやすく整理したデータの集まりです。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q65.20",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、従業員番号、という内容でした。従業員番号は条件1で重複しないと決まっているため、一つの項目で従業員を識別できます。部門コードなどを足す必要はありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q65.21",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、従業員番号、と、部門コード、という内容でした。組合せでも識別はできますが、従業員番号だけで一意に決まります。主キーの構成には、識別に不要な部門コードを含めない方が適切です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q65.22",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、従業員名、という内容でした。条件2では同姓同名の従業員が認められます。従業員名を主キーにすると、同じ名前の二人を別の行として識別できません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q65.23",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、部門コード、という内容でした。部門コードは部門を一意に識別しますが、同じ部門に複数の従業員が所属します。同一部門の従業員を区別する項目にはできません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q65.24",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "条件1に、各従業員は重複のない従業員番号を一つもつ、とあるため、従業員番号、が従業員を一意に特定できます。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "“従業員番号”",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q65.20"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "“従業員番号”と“部門コード”",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q65.21"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "“従業員名”",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q65.22"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "“部門コード”",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q65.23"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "原文の表記「~」",
+      "reading": "から"
+    },
+    {
+      "literal": "“",
+      "meaning": "原文の表記「“」",
+      "reading": "、"
+    },
+    {
+      "literal": "”",
+      "meaning": "原文の表記「”」",
+      "reading": "、"
+    },
+    {
+      "literal": " | ",
+      "meaning": "表の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q65.21",
+        "q65.22",
+        "q65.23"
+      ],
+      "kind": "compare",
+      "title": "データベース",
+      "rows": [
+        [
+          "イ",
+          "組合せでも識別はできますが、従業員番号だけで一意に決まります"
+        ],
+        [
+          "ウ",
+          "条件②では同姓同名の従業員が認められます"
+        ],
+        [
+          "エ",
+          "部門コードは部門を一意に識別しますが、同じ部門に複数の従業員が所属します"
+        ]
+      ],
+      "active": {
+        "q65.21": 0,
+        "q65.22": 1,
+        "q65.23": 2
+      }
+    }
+  ]
+}

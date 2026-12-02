@@ -1,0 +1,233 @@
+{
+  "question_id": "ip-2022cbt-am-q71",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "文書作成ソフトがもつ機能である禁則処理が行われた例はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "改行後の先頭文字が、指定した文字数分だけ右へ移動した。"
+      },
+      {
+        "label_official": "イ",
+        "text": "行頭に置こうとした句読点や閉じ括弧が、前の行の行末に移動した。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "行頭の英字が、小文字から大文字に変換された。"
+      },
+      {
+        "label_official": "エ",
+        "text": "文字列の文字が、指定した幅の中に等間隔に配置された。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "文書作成ソフトがもつ機能である禁則処理が行われた例はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q71.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問71。コンピュータシステム。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q71.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文書作成ソフトがもつ機能である禁則処理が行われた例はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q71.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、改行後の先頭文字が、指定した文字数分だけ右へ移動した。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q71.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、行頭に置こうとした句読点や閉じ括弧が、前の行の行末に移動した。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q71.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、行頭の英字が、小文字から大文字に変換された。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q71.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、文字列の文字が、指定した幅の中に等間隔に配置された。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q71.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "文書作成ソフトがもつ機能である禁則処理が行われた例はどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q71.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。行頭に置こうとした句読点や閉じ括弧が、前の行の行末に移動した。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q71.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、行頭に置こうとした句読点や閉じ括弧が、前の行の行末に移動した、という内容でした。句読点や閉じ括弧が行頭に来ると読みづらいため、行の境目を調整して前の行の末尾へ回します。文字の配置に関する禁則処理の例です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q71.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、改行後の先頭文字が、指定した文字数分だけ右へ移動した、という内容でした。指定した文字数分だけ行の始まりを右にずらすのは字下げです。行頭に置いてよい文字といけない文字を調整する禁則処理とは異なります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q71.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、行頭の英字が、小文字から大文字に変換された、という内容でした。小文字から大文字への変換は、英文入力などを助ける自動修正の例です。行頭や行末に置けない文字を調整することとは異なります。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q71.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、文字列の文字が、指定した幅の中に等間隔に配置された、という内容でした。決めた幅に文字列がそろうように間隔を調整するのは均等割付けです。特定の文字が行頭などに来ないようにする処理ではありません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q71.13",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "句読点や閉じ括弧などが行頭に来ることを避けるために、前の行の行末に移動させるのが典型的な例です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "改行後の先頭文字が、指定した文字数分だけ右へ移動した",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q71.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "行頭に置こうとした句読点や閉じ括弧が、前の行の行末に移動した",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q71.09"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "行頭の英字が、小文字から大文字に変換された",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q71.11"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "文字列の文字が、指定した幅の中に等間隔に配置された",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q71.12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q71.10",
+        "q71.11",
+        "q71.12"
+      ],
+      "kind": "compare",
+      "title": "コンピュータシステム",
+      "rows": [
+        [
+          "ア",
+          "指定した文字数分だけ行の始まりを右にずらすのは字下げです"
+        ],
+        [
+          "ウ",
+          "小文字から大文字への変換は、英文入力などを助ける自動修正の例です"
+        ],
+        [
+          "エ",
+          "決めた幅に文字列がそろうように間隔を調整するのは均等割付けです"
+        ]
+      ],
+      "active": {
+        "q71.10": 0,
+        "q71.11": 1,
+        "q71.12": 2
+      }
+    }
+  ]
+}

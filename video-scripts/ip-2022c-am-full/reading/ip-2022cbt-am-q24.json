@@ -1,0 +1,227 @@
+{
+  "question_id": "ip-2022cbt-am-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "教師あり学習の事例に関する記述として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "衣料品を販売するサイトで、利用者が気に入った服の画像を送信すると、画像の特徴から利用者の好みを自動的に把握し、好みに合った商品を提案する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "気温,天候,積雪,風などの条件を与えて、あらかじめ準備しておいたルールベースのプログラムによって、ゲレンデの状態がスキーに適しているか判断する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "麺類の山からアームを使って一人分を取り、容器に盛り付ける動作の訓練を繰り返したロボットが、弁当の盛り付けを上手に行う。"
+      },
+      {
+        "label_official": "エ",
+        "text": "録音された乳児の泣き声と、泣いている原因から成るデータを収集して入力することによって、乳児が泣いている原因を泣き声から推測する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "教師あり学習の事例に関する記述として、最も適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。教師あり学習の事例。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "教師あり学習の事例に関する記述として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、衣料品を販売するサイトで、利用者が気に入った服の画像を送信すると、画像の特徴から利用者の好みを自動的に把握し、好みに合った商品を提案する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q24.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、気温,天候,積雪,風などの条件を与えて、あらかじめ準備しておいたルールベースのプログラムによって、ゲレンデの状態がスキーに適しているか判断する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q24.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、麺類の山からアームを使って一人分を取り、容器に盛り付ける動作の訓練を繰り返したロボットが、弁当の盛り付けを上手に行う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q24.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、録音された乳児の泣き声と、泣いている原因から成るデータを収集して入力することによって、乳児が泣いている原因を泣き声から推測する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q24.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "教師あり学習の事例に関する記述として、最も適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q24.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。乳児が泣いている原因を泣き声から推測する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q24.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、乳児が泣いている原因を泣き声から推測する、という内容でした。泣き声を入力データとし、その原因を正解ラベルとして組にして与えます。学習したモデルは、まだ原因が分からない泣き声について推定できます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q24.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、好みに合った商品を提案する、という内容でした。画像の特徴から好みに近い商品を探していることは分かりますが、学習の際に画像と正解を組にして与えたとは書かれていません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q24.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ゲレンデの状態がスキーに適しているか判断する、という内容でした。あらかじめ人が定めた判定ルールに従って処理しています。正解付きのデータを使って、判定に必要な関係を学習させた例ではありません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q24.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、弁当の盛り付けを上手に行う、という内容でした。動作を繰り返して上達することは示されていますが、入力ごとの正解を与えて学習させたとは示されていません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q24.13",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "教師あり学習は、入力データとそれに対応する正解、教師データ、のペアを用いてモデルを学習させる手法です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "好みに合った商品を提案する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ゲレンデの状態がスキーに適しているか判断する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "弁当の盛り付けを上手に行う",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "乳児が泣いている原因を泣き声から推測する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q24.09",
+        "q24.11"
+      ],
+      "kind": "compare",
+      "title": "教師あり学習の事例",
+      "rows": [
+        [
+          "エ",
+          "泣き声を入力データとし、その原因を正解ラベルとして組にして与えます"
+        ],
+        [
+          "イ",
+          "あらかじめ人が定めた判定ルールに従って処理しています"
+        ]
+      ],
+      "active": {
+        "q24.09": 0,
+        "q24.11": 1
+      }
+    }
+  ]
+}

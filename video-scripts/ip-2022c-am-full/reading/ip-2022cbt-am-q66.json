@@ -1,0 +1,269 @@
+{
+  "question_id": "ip-2022cbt-am-q66",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "IoT 機器やスマートフォンなどに内蔵されているバッテリの容量の表記において,“100mAh”の意味として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "100mAの電流を1時間放電できる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "100分間の充電で、電流を1時間放電できる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "1Aの電流を100分間放電できる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "1時間の充電で、電流を100分間放電できる。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "コンピュータシステムについて。適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q66.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問66。コンピュータシステム。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q66.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイオーティー機器やスマートフォンなどに内蔵されているバッテリの容量の表記において、100mAh、の意味として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q66.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、100mAの電流を1時間放電できる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q66.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、100分間の充電で、電流を1時間放電できる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q66.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、1Aの電流を100分間放電できる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q66.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、1時間の充電で、電流を100分間放電できる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q66.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンピュータシステムについて。適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q66.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。100mAの電流を1時間放電できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q66.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、100mAの電流を1時間放電できる、という内容でした。mAhは、放電電流をmAで表した値に、時間を時間単位で掛けた容量の単位です。100mAを1時間流すと100mAhに相当します。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q66.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、100分間の充電で、電流を1時間放電できる、という内容でした。mAhは放電できる電気の量を表し、充電にかかる時間を含みません。放電する電流が示されていないので、この説明から容量は求まりません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q66.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、1Aの電流を100分間放電できる、という内容でした。1エーは1000mAです。これを100分、つまり100割る60時間流すと約1667mAhとなり、100mAhを超えます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q66.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、1時間の充電で、電流を100分間放電できる、という内容でした。充電に要する時間と放電できる時間だけでは、放電する電気の量は決まりません。電流の大きさと放電時間の積を使います。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q66.13",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "mAh、ミリアンペア時、は、電流と時間の積で表される電池容量の単位です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "100mAの電流を1時間放電できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q66.09"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "100分間の充電で、電流を1時間放電できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q66.10"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "1Aの電流を100分間放電できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q66.11"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "1時間の充電で、電流を100分間放電できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q66.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IoT",
+      "meaning": "原文の表記「IoT」",
+      "reading": "アイオーティー"
+    },
+    {
+      "literal": "“",
+      "meaning": "原文の表記「“」",
+      "reading": "、"
+    },
+    {
+      "literal": "”",
+      "meaning": "原文の表記「”」",
+      "reading": "、"
+    },
+    {
+      "literal": "A",
+      "meaning": "原文の表記「A」",
+      "reading": "エー"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q66.09",
+        "q66.10",
+        "q66.11",
+        "q66.12"
+      ],
+      "kind": "compare",
+      "title": "コンピュータシステム",
+      "rows": [
+        [
+          "ア",
+          "mAhは、放電電流をmAで表した値に、時間を時間単位で掛けた容量の単位です"
+        ],
+        [
+          "イ",
+          "mAhは放電できる電気の量を表し、充電にかかる時間を含みません"
+        ],
+        [
+          "ウ",
+          "1Aは1,000mAです"
+        ],
+        [
+          "エ",
+          "充電に要する時間と放電できる時間だけでは、放電する電気の量は決まりません"
+        ]
+      ],
+      "active": {
+        "q66.09": 0,
+        "q66.10": 1,
+        "q66.11": 2,
+        "q66.12": 3
+      }
+    }
+  ]
+}

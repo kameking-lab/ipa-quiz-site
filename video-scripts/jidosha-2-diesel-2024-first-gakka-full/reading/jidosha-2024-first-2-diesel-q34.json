@@ -1,0 +1,321 @@
+{
+  "question_id": "jidosha-2024-first-2-diesel-q34",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "図と表のとおりにレッカー車で乗用車をつり上げたとき、レッカー車の後軸荷重はいくらか。つり上げで重心は移動しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "575 N"
+      },
+      {
+        "label_official": "2",
+        "text": "1,200 N"
+      },
+      {
+        "label_official": "3",
+        "text": "1,275 N"
+      },
+      {
+        "label_official": "4",
+        "text": "1,300 N"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "けん引時の後軸荷重について。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q34.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。けん引時の後軸荷重。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q34.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q34.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図と表のとおりにレッカー車で乗用車をつり上げたとき、レッカー車の後軸荷重はいくらか。つり上げで重心は移動しないものとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q34.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "空車時のレッカー車は前軸950、後軸700ニュートンです。乗用車は前軸600、後軸350ニュートンです。レッカー車の軸間は2800ミリメートルで、後軸からつり上げ点までは420ミリメートルです。つり上げ点から乗用車の前軸まで500ミリメートル、乗用車の軸間は2500ミリメートルです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q34.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、575ニュートン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q34.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1200ニュートン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q34.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、1275ニュートン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q34.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、1300ニュートン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q34.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "けん引時の後軸荷重について。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q34.10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。1275ニュートン。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q34.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "条件は、レッカー車の軸間2800ミリメートル、後軸から420ミリメートル、レッカー車後軸700ニュートン、乗用車前軸600ニュートン、乗用車の軸間2500ミリメートル、つり上げ位置500ミリメートル先です。乗用車の後軸を支点にすると、乗用車の前軸には600ニュートンが2500ミリメートルの位置でかかっていました。つり上げ点はそこからさらに500ミリメートル離れます。回そうとする力がつり合うので、つり荷重は500ニュートンです。レッカー車の前軸からつり上げ点までの距離は3220ミリメートル。後軸の増分は575ニュートンです。空車の700に足して1275ニュートンです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q34.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1275ニュートン、という内容でした。乗用車後軸まわりのモーメントからつり荷重は600掛ける2500割る3000イコール500ニュートン。レッカー車前軸まわりで求める後軸の増分は500掛ける3220割る2800イコール575Nで、合計1275Nとなる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q34.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、575ニュートン、という内容でした。575Nはつり上げによって増える後軸荷重です。空車時の後軸荷重700Nも加える。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q34.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1200ニュートン、という内容でした。1200Nはつり荷重500Nをそのまま700Nに加えた値です。フックは後軸より420ミリメートル後ろなので、後軸荷重の増加は500Nより大きい。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q34.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、1300ニュートン、という内容でした。つり荷重500Nの後軸側の分担増加は、図の寸法から575Nと求まる。700Nを加えても1300Nにはならない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q34.16",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "レッカー車前軸まわりで求める後軸の増分は500掛ける3220割る2800イコール575Nで、合計1275Nとなる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "575 N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q34.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1,200 N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q34.14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1,275 N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q34.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1,300 N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q34.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "N",
+      "meaning": "単位",
+      "reading": "ニュートン"
+    },
+    {
+      "literal": "mm",
+      "meaning": "原文の表記「mm」",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "table",
+      "audio_mode": "full",
+      "imageUrls": [
+        "/images/questions/jidosha/2024-first-2-diesel/q34.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/jidosha/2024-first-2-diesel/q34.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q34.11",
+        "q34.12"
+      ],
+      "kind": "calc",
+      "title": "けん引時の後軸荷重",
+      "rows": [
+        [
+          "つり荷重",
+          "600 × 2,500 ÷ (2,500 ＋ 500) ＝ 500 N"
+        ],
+        [
+          "後軸の増分",
+          "500 × (2,800 ＋ 420) ÷ 2,800 ＝ 575 N"
+        ],
+        [
+          "後軸荷重",
+          "700 ＋ 575 ＝ 1,275 N"
+        ]
+      ],
+      "pinned_numbers": [
+        "レッカー車の軸間2,800 mm",
+        "後軸から420 mm",
+        "レッカー車後軸700 N",
+        "乗用車前軸600 N",
+        "乗用車の軸間2,500 mm",
+        "つり上げ位置500 mm先"
+      ],
+      "progressive": true
+    }
+  ]
+}

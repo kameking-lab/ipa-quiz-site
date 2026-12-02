@@ -1,0 +1,266 @@
+{
+  "question_id": "ip-2023cbt-am-q85",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "IoT 機器におけるソフトウェアの改ざん対策にも用いられ、OSやファームウェアなどの起動時に、それらのデジタル署名を検証し、正当であるとみなされた場合にだけそのソフトウェアを実行する技術はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "GPU"
+      },
+      {
+        "label_official": "イ",
+        "text": "RAID"
+      },
+      {
+        "label_official": "ウ",
+        "text": "セキュアブート"
+      },
+      {
+        "label_official": "エ",
+        "text": "リブート"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "IoT 機器について。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q85.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問85。アイオーティー機器。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q85.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイオーティー機器におけるソフトウェアの改ざん対策にも用いられ、OSやファームウェアなどの起動時に、それらのデジタル署名を検証し、正当であるとみなされた場合にだけそのソフトウェアを実行する技術はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q85.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、ジーピーユー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q85.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、アールエーアイディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q85.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、セキュアブート。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q85.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、リブート。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q85.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイオーティー機器について。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q85.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。セキュアブート。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q85.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、セキュアブート、という内容でした。起動時に信頼できる鍵で署名を検証し、検証に合格したソフトウェアだけを実行します。この仕組みがセキュアブートです。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q85.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ジーピーユー、という内容でした。GPUは画像を描画する処理などを高速に実行します。OSやファームウェアの署名を検証して、起動を許可するための技術ではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q85.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、アールエーアイディー、という内容でした。RAIDは複数の記憶装置をまとめて扱う技術です。構成により可用性や性能を高められますが、起動するソフトウェアの署名は確認しません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q85.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、リブート、という内容でした。リブートはコンピュータなどを再起動することです。再起動という操作自体には、ソフトウェアの正当性を検証する意味は含まれません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q85.13",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "GPUは画像処理、RAIDはデータ冗長化、リブートは再起動であり、起動時のソフトウェア改ざん対策とは異なります。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "GPU",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q85.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "RAID",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q85.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "セキュアブート",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q85.09"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "リブート",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q85.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IoT",
+      "meaning": "原文の表記「IoT」",
+      "reading": "アイオーティー"
+    },
+    {
+      "literal": "GPU",
+      "meaning": "原文の表記「GPU」",
+      "reading": "ジーピーユー"
+    },
+    {
+      "literal": "RAID",
+      "meaning": "原文の表記「RAID」",
+      "reading": "アールエーアイディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q85.09",
+        "q85.10",
+        "q85.11",
+        "q85.12"
+      ],
+      "kind": "compare",
+      "title": "IoT 機器",
+      "rows": [
+        [
+          "ウ",
+          "起動時に信頼できる鍵で署名を検証し、検証に合格したソフトウェアだけを実行します"
+        ],
+        [
+          "ア",
+          "GPUは画像を描画する処理などを高速に実行します"
+        ],
+        [
+          "イ",
+          "RAIDは複数の記憶装置をまとめて扱う技術です"
+        ],
+        [
+          "エ",
+          "リブートはコンピュータなどを再起動することです"
+        ]
+      ],
+      "active": {
+        "q85.09": 0,
+        "q85.10": 1,
+        "q85.11": 2,
+        "q85.12": 3
+      }
+    }
+  ]
+}

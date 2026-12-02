@@ -1,0 +1,341 @@
+{
+  "question_id": "ip-2023cbt-am-q77",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "受験者10,000人の4教科の試験結果は表のとおりであり、いずれの教科の得点分布も正規分布に従っていたとする。ある受験者の4教科の得点が全て71点であったとき,この受験者が最も高い偏差値を得た教科はどれか。",
+    "conditions": [
+      "単位点",
+      "| 平均点 | 標準偏差",
+      "国語 | 62 | 5",
+      "社会 | 55 | 9",
+      "数学 | 58 | 6",
+      "理科 | 60 | 7"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "国語"
+      },
+      {
+        "label_official": "イ",
+        "text": "社会"
+      },
+      {
+        "label_official": "ウ",
+        "text": "数学"
+      },
+      {
+        "label_official": "エ",
+        "text": "理科"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "基礎理論について。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q77.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問77。基礎理論。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q77.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "受験者10000人の4教科の試験結果は表のとおりであり、いずれの教科の得点分布も正規分布に従っていたとする。ある受験者の4教科の得点が全て71点であったとき,この受験者が最も高い偏差値を得た教科はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q77.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "単位点。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q77.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "平均点、標準偏差。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q77.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "国語、62、5。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q77.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "社会、55、9。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q77.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "数学、58、6。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q77.08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "理科、60、7。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q77.09",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、国語。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q77.10",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、社会。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q77.11",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、数学。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q77.12",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、理科。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q77.13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "基礎理論について。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q77.14",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。数学。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q77.15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、数学、という内容でした。数学は、71から58、割る6が約2.17で、四教科で最大です。この値を10倍して50を足すので、偏差値は約71.7です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q77.16",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、国語、という内容でした。国語では平均点より9点高く、その差は標準偏差5の1.8倍です。偏差値は68で、数学の約71.7より低くなります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q77.17",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、社会、という内容でした。社会は平均との差が16点で四教科中最大ですが、標準偏差も9と大きいので、偏差値は約67.8です。平均との差だけでは決まりません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q77.18",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、理科、という内容でした。理科では平均との差が11点で、標準偏差7で割ると約1.57です。偏差値は約65.7なので、最も高くはなりません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q77.19",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "偏差値は 、得点 - 平均点、または、標準偏差掛ける 10+ 50の式で計算されます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "国語",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q77.16"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "社会",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q77.17"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "数学",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q77.15"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "理科",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q77.18"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "| ",
+      "meaning": "表の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " | ",
+      "meaning": "表の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    },
+    {
+      "literal": " / ",
+      "meaning": "並列表記",
+      "reading": "、または、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q77.15",
+        "q77.16",
+        "q77.18"
+      ],
+      "kind": "compare",
+      "title": "基礎理論",
+      "rows": [
+        [
+          "ウ",
+          "数学は（71－58）÷6が約2.17で、四教科で最大です"
+        ],
+        [
+          "ア",
+          "国語では平均点より9点高く、その差は標準偏差5の1.8倍です"
+        ],
+        [
+          "エ",
+          "理科では平均との差が11点で、標準偏差7で割ると約1.57です"
+        ]
+      ],
+      "active": {
+        "q77.15": 0,
+        "q77.16": 1,
+        "q77.18": 2
+      }
+    }
+  ]
+}

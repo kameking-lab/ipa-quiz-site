@@ -1,0 +1,256 @@
+{
+  "question_id": "jidosha-2023-second-2-chassis-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_2c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf"
+  },
+  "original": {
+    "prompt": "ホイール及びタイヤに関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "パターン・ノイズは、タイヤのトレッド部が路面に対してスリップして局部的に振動を起こすことによって発生する。"
+      },
+      {
+        "label_official": "2",
+        "text": "アルミ・ホイールは、マグネシウム・ホイールに比べて軽量、かつ、寸法安定性に優れている。"
+      },
+      {
+        "label_official": "3",
+        "text": "タイヤの静的縦ばね定数の値が大きいほど、路面から受ける衝撃を吸収しやすい。"
+      },
+      {
+        "label_official": "4",
+        "text": "アルミ・ホイールは、スチール・ホイールに比べてリム幅を大きく取ることができるので、リム幅の増加分がコーナリング・フォースの増大につながる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ホイール及びタイヤについて。適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。ホイール及びタイヤ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ホイール及びタイヤに関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、パターン、ノイズは、タイヤのトレッド部が路面に対してスリップして局部的に振動を起こすことによって発生する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、アルミ、ホイールは、マグネシウム、ホイールに比べて軽量、かつ、寸法安定性に優れている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、タイヤの静的縦ばね定数の値が大きいほど、路面から受ける衝撃を吸収しやすい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、アルミ、ホイールは、スチール、ホイールに比べてリム幅を大きく取ることができるので、リム幅の増加分がコーナリング、フォースの増大につながる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ホイール及びタイヤについて。適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。リム幅の増加分がコーナリング、フォースの増大につながる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、リム幅の増加分がコーナリング、フォースの増大につながる、という内容でした。幅の広いリムでタイヤを支持すると、旋回時の横力が増す。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、タイヤのトレッド部が路面に対してスリップして局部的に振動を起こすことによって発生する、という内容でした。局所的な滑りによる振動はスキール、ノイズの原因になる。パターン、ノイズはトレッド溝内の空気が接地時に押し出されることなどで生じる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、アルミ、ホイールは、マグネシウム、ホイールに比べて軽量、かつ、寸法安定性に優れている、という内容でした。軽さの比較が逆で、マグネシウム合金はアルミニウム合金より密度が小さい。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、タイヤの静的縦ばね定数の値が大きいほど、路面から受ける衝撃を吸収しやすい、という内容でした。縦ばね定数が大きいほど上下に変形しにくく、路面からの衝撃を吸収しにくい。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "幅の広いリムでタイヤを支持すると、旋回時の横力が増す。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "タイヤのトレッド部が路面に対してスリップして局部的に振動を起こすことによって発生する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "アルミ・ホイールは、マグネシウム・ホイールに比べて軽量、かつ、寸法安定性に優れている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "タイヤの静的縦ばね定数の値が大きいほど、路面から受ける衝撃を吸収しやすい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "リム幅の増加分がコーナリング・フォースの増大につながる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.09",
+        "q16.10",
+        "q16.11",
+        "q16.12"
+      ],
+      "kind": "compare",
+      "title": "ホイール及びタイヤ",
+      "rows": [
+        [
+          "4",
+          "幅の広いリムでタイヤを支持すると、旋回時の横力が増す"
+        ],
+        [
+          "1",
+          "局所的な滑りによる振動はスキール・ノイズの原因になる"
+        ],
+        [
+          "2",
+          "軽さの比較が逆で、マグネシウム合金はアルミニウム合金より密度が小さい"
+        ],
+        [
+          "3",
+          "縦ばね定数が大きいほど上下に変形しにくく、路面からの衝撃を吸収しにくい"
+        ]
+      ],
+      "active": {
+        "q16.09": 0,
+        "q16.10": 1,
+        "q16.11": 2,
+        "q16.12": 3
+      }
+    }
+  ]
+}

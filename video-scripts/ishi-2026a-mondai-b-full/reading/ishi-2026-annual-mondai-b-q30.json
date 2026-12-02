@@ -1,0 +1,227 @@
+{
+  "question_id": "ishi-2026-annual-mondai-b-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01b_01.pdf#page=17",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "30 歳の女性。昨日からの鼻汁と咽頭痛を主訴に来院した。咳嗽および呼吸困難 はない。食事は摂れている。生来健康。意識は清明。体温37.3 ℃。脈拍76/分、 整。血圧116/70 mmHg。呼吸数18/分。咽頭に軽度の発赤を認めるが白苔は認め ない。心音と呼吸音とに異常を認めない。5 歳の長男に4 日前から同様の症状があ る。 患者への説明で適切でないのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "「十分な栄養、水分を摂って休んでください」"
+      },
+      {
+        "label_official": "B",
+        "text": "「通常、症状は1 週間程度でだんだん良くなっていきます」"
+      },
+      {
+        "label_official": "C",
+        "text": "「あとから肺炎になることがあるので抗菌薬を処方します」"
+      },
+      {
+        "label_official": "D",
+        "text": "「症状が悪くなっていく場合、もう一度受診してください」"
+      },
+      {
+        "label_official": "E",
+        "text": "「食事や水分が摂れなくなった場合、もう一度受診してください」"
+      }
+    ],
+    "answer_official_label": "C"
+  },
+  "ask": {
+    "text": "患者への説明で適切でないのはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。臨床問題。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "30歳の女性。昨日からの鼻汁と咽頭痛を主訴に来院した。咳嗽および呼吸困難はない。食事は摂れている。生来健康。意識は清明。体温37.3度シー。脈拍76毎分、 整。血圧70分の116ミリメートル水銀柱。呼吸数18毎分。咽頭に軽度の発赤を認めるが白苔は認めない。心音と呼吸音とに異常を認めない。5歳の長男に4日前から同様の症状がある。 患者への説明で適切でないのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.03",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー、十分な栄養、水分を摂って休んでください。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q30.04",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー、通常、症状は1週間程度でだんだん良くなっていきます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q30.05",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー、あとから肺炎になることがあるので抗菌薬を処方します。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q30.06",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー、症状が悪くなっていく場合、もう一度受診してください。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q30.07",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー、食事や水分が摂れなくなった場合、もう一度受診してください。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q30.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "患者への説明で適切でないのはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q30.09",
+      "role": "reveal",
+      "source_ref": "choices[C]",
+      "say": "正解はシー。、あとから肺炎になることがあるので抗菌薬を処方します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q30.10",
+      "role": "reason",
+      "source_ref": "choices[C]",
+      "say": "シーは、あとから肺炎になることがあるので抗菌薬を処方します、という内容でした。鼻汁と咽頭痛が中心で、原問の所見から細菌性肺炎を裏付ける根拠は乏しい。予防目的の抗菌薬処方は適切ではない。",
+      "transform_codes": [],
+      "choice_label": "C"
+    },
+    {
+      "id": "q30.11",
+      "role": "summary",
+      "source_ref": "choices[C]",
+      "say": "予防目的の抗菌薬処方は適切ではない。",
+      "transform_codes": [],
+      "choice_label": "C"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "incorrect",
+      "judgement_span": "「十分な栄養、水分を摂って休んでください」",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q30.10"
+      ]
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "「通常、症状は1 週間程度でだんだん良くなっていきます」",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q30.10"
+      ]
+    },
+    {
+      "choice_label": "C",
+      "verdict": "correct",
+      "judgement_span": "「あとから肺炎になることがあるので抗菌薬を処方します」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.10"
+      ]
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "「症状が悪くなっていく場合、もう一度受診してください」",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q30.10"
+      ]
+    },
+    {
+      "choice_label": "E",
+      "verdict": "incorrect",
+      "judgement_span": "「食事や水分が摂れなくなった場合、もう一度受診してください」",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q30.10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mmHg",
+      "meaning": "圧力の単位",
+      "reading": "ミリメートル水銀柱"
+    },
+    {
+      "literal": "116/70",
+      "meaning": "分数",
+      "reading": "70分の116"
+    },
+    {
+      "literal": "C",
+      "meaning": "原文の表記「C」",
+      "reading": "シー"
+    },
+    {
+      "literal": "°",
+      "meaning": "原文の表記「°」",
+      "reading": "度"
+    }
+  ]
+}

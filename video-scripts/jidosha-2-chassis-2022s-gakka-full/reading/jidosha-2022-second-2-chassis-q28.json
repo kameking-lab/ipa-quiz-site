@@ -1,0 +1,267 @@
+{
+  "question_id": "jidosha-2022-second-2-chassis-q28",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_2c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_ka1.pdf"
+  },
+  "original": {
+    "prompt": "「道路運送車両の保安基準」及び「道路運送車両の保安基準の細目を定める告示」に照らし、最高速度が100 km/hであり、車両総重量が車両重量の1.2倍を超え、積車状態における車両の重心の高さが空車状態における車両の重心の高さを超える四輪小型自動車に関する次の文章の（ ）に当てはまるものとして、適切なものはどれか。",
+    "conditions": [
+      "空車状態において、自動車を左側及び右側に、それぞれ（ ）まで傾けた場合に転覆しないこと。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "25°"
+      },
+      {
+        "label_official": "2",
+        "text": "30°"
+      },
+      {
+        "label_official": "3",
+        "text": "35°"
+      },
+      {
+        "label_official": "4",
+        "text": "40°"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "最大安定傾斜角について。当てはまるものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q28.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。最大安定傾斜角。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準、及び、道路運送車両の保安基準の細目を定める告示、に照らし、最高速度が100キロメートル毎時であり、車両総重量が車両重量の1.2倍を超え、積車状態における車両の重心の高さが空車状態における車両の重心の高さを超える四輪小型自動車に関する次の文章の空欄に当てはまるものとして、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "空車状態において、自動車を左側及び右側に、それぞれ空欄まで傾けた場合に転覆しないこと。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、25度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q28.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、30度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q28.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、35度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q28.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、40度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q28.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最大安定傾斜角について。当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q28.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。35度。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q28.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、35度、という内容でした。設問の条件の車両は、空車状態で左右それぞれ35度まで傾けても転覆しないことが必要です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q28.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、25度、という内容でした。25度はこの条件に適用される35度より小さく、基準の傾斜角ではない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q28.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、30度、という内容でした。30度は対象条件に定められた35度に達しない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q28.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、40度、という内容でした。この条件に適用される基準は左右それぞれ35度で、40度までは求めていない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q28.14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "設問の条件の車両は、空車状態で左右それぞれ35度まで傾けても転覆しないことが必要です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "25°",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "30°",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q28.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "35°",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "40°",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°",
+      "meaning": "原文の表記「°」",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q28.11",
+        "q28.12",
+        "q28.13"
+      ],
+      "kind": "compare",
+      "title": "最大安定傾斜角",
+      "rows": [
+        [
+          "1",
+          "25°はこの条件に適用される35°より小さく、基準の傾斜角ではない"
+        ],
+        [
+          "2",
+          "30°は対象条件に定められた35°に達しない"
+        ],
+        [
+          "4",
+          "この条件に適用される基準は左右それぞれ35°で、40°までは求めていない"
+        ]
+      ],
+      "active": {
+        "q28.11": 0,
+        "q28.12": 1,
+        "q28.13": 2
+      }
+    }
+  ]
+}

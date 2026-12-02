@@ -1,0 +1,280 @@
+{
+  "question_id": "ip-2022cbt-am-q52",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "A社がB社にシステム開発を発注し、システム開発プロジェクトを開始した。プロジェクトの関係者①~④のうち、プロジェクトのステークホルダとなるものだけを全て挙げたものはどれか。",
+    "conditions": [
+      "① A社の経営者",
+      "② A社の利用部門",
+      "③ B社のプロジェクトマネージャ",
+      "④ B社を技術支援する協力会社"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "①, ②, ④"
+      },
+      {
+        "label_official": "イ",
+        "text": "①, ②, ③, ④"
+      },
+      {
+        "label_official": "ウ",
+        "text": "②, ③, ④"
+      },
+      {
+        "label_official": "エ",
+        "text": "②, ④"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "マネジメントについて。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q52.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問52。マネジメント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q52.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "A社がB社にシステム開発を発注し、システム開発プロジェクトを開始した。プロジェクトの関係者1から4のうち、プロジェクトのステークホルダとなるものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q52.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "1A社の経営者。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q52.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "2A社の利用部門。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q52.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "3B社のプロジェクトマネージャ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q52.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "4B社を技術支援する協力会社。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q52.07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、1, 2, 4。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q52.08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、1, 2, 3, 4。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q52.09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、2, 3, 4。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q52.10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、2, 4。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q52.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マネジメントについて。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q52.12",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。1, 2, 3, 4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q52.13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、1, 2, 3, 4、という内容でした。1は経営上の判断に関わり、2は成果を利用し、3は開発を管理し、4は技術支援を行います。四者とも開発への関与や影響があります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q52.14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、1, 2, 4、という内容でした。1、2、4に加え、3のプロジェクトマネージャも計画や実行に関与し、プロジェクトの結果に責任を持つ関係者なので該当します。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q52.15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、2, 3, 4、という内容でした。2、3、4だけでなく、発注側の1も該当します。開発の成否や成果は、A社の投資や事業上の目標に影響を与えます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q52.16",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、2, 4、という内容でした。利用部門や協力会社も関係者ですが、それだけではありません。投資や事業に影響を受ける1と、開発を管理する3も該当します。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q52.17",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "利用者やプロジェクト外の人だけに限定せず、プロジェクトチーム自身も含めます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "①, ②, ④",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q52.14"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "①, ②, ③, ④",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q52.13"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "②, ③, ④",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q52.15"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "②, ④",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q52.16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "原文の表記「~」",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q52.15",
+        "q52.16"
+      ],
+      "kind": "compare",
+      "title": "マネジメント",
+      "rows": [
+        [
+          "ウ",
+          "②、③、④だけでなく、発注側の①も該当します"
+        ],
+        [
+          "エ",
+          "利用部門や協力会社も関係者ですが、それだけではありません"
+        ]
+      ],
+      "active": {
+        "q52.15": 0,
+        "q52.16": 1
+      }
+    }
+  ]
+}
