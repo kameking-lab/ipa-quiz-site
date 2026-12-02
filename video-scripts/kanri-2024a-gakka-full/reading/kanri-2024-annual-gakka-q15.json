@@ -1,0 +1,211 @@
+{
+  "question_id": "kanri-2024-annual-gakka-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r06.pdf",
+    "answer_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r06.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "次に掲げる機器のうち、消防法第9条の2において、住宅の関係者が設置し、及び維持しなければならないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "住宅用スプリンクラー"
+      },
+      {
+        "label_official": "2",
+        "text": "住宅用防災機器"
+      },
+      {
+        "label_official": "3",
+        "text": "消火器"
+      },
+      {
+        "label_official": "4",
+        "text": "漏電ブレーカー（漏電遮断機）"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "消防法によれば、及び維持しなければならないものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。住宅用防災機器。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に掲げる機器のうち、消防法第9条の2において、住宅の関係者が設置し、及び維持しなければならないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、住宅用スプリンクラー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、住宅用防災機器。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、消火器。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、漏電ブレーカー、漏電遮断機。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防法によれば、及び維持しなければならないものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。住宅用防災機器です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「住宅用防災機器」という内容でした。消防法第9条の2において、住宅の用途に供する防火対象物の関係者に対し、設置および維持が義務付けられているのは「住宅用防災機器」です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「住宅用スプリンクラー」という内容でした。住宅用スプリンクラーは有効な消火設備ですが、消防法第9条の2において住宅の関係者に一律に設置・維持が義務付けられているものではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「消火器」という内容でした。消火器は一定の防火対象物において設置が義務付けられますが、消防法第9条の2に基づく一般住宅への設置義務対象ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「漏電ブレーカー、漏電遮断機」という内容でした。漏電ブレーカーの設置は電気設備に関する基準等で求められますが、消防法第9条の2で設置・維持が義務付けられている機器ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "消防法第9条の2において、住宅の用途に供する防火対象物の関係者に対し、設置および維持が義務付けられているのは「住宅用防災機器」です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "住宅用スプリンクラー",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "住宅用防災機器",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "消火器",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "漏電ブレーカー（漏電遮断機）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ]
+}

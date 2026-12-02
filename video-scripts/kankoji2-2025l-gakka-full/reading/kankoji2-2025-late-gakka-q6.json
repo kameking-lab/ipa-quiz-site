@@ -1,0 +1,254 @@
+{
+  "question_id": "kankoji2-2025-late-gakka-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2025/11/20251117k_mondaia.pdf#page=4",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2025/11/20251117k_seitou.pdf"
+  },
+  "original": {
+    "prompt": "鉄筋コンクリート構造に関する記述のうち、適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉄筋コンクリートは、主に、鉄筋が引張応力を、コンクリートが圧縮応力を負担する。"
+      },
+      {
+        "label_official": "2",
+        "text": "鉄筋とコンクリートの線膨張係数は、常温においてほぼ等しい。"
+      },
+      {
+        "label_official": "3",
+        "text": "鉄筋の継手の位置は、応力の大きい部分に設ける。"
+      },
+      {
+        "label_official": "4",
+        "text": "構造体に作用する外力として、風圧力も考慮する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "鉄筋コンクリート構造に関する記述のうち、適当でないものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。鉄筋コンクリート。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉄筋コンクリート構造に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、鉄筋コンクリートは、主に、鉄筋が引張応力を、コンクリートが圧縮応力を負担する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、鉄筋とコンクリートの線膨張係数は、常温においてほぼ等しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、鉄筋の継手の位置は、応力の大きい部分に設ける。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、構造体に作用する外力として、風圧力も考慮する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉄筋コンクリート構造に関する記述のうち、適当でないものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。鉄筋の継手の位置は、応力の大きい部分に設けるという内容です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "コンクリートは押す力に強く、鉄筋は引く力を受け持ちます。組み合わせて両方の力に耐えるのが鉄筋コンクリートです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「鉄筋の継手の位置は、応力の大きい部分に設ける」という内容でした。継手部分は応力の伝達上の弱点になりやすい。継手の位置は、応力の小さい部分に設けるのが原則です。応力の大きい部分に設けるとする記述は誤っている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「鉄筋コンクリートは、主に、鉄筋が引張応力を、コンクリートが圧縮応力を負担する」という内容でした。コンクリートは圧縮に強く引張に弱い。鉄筋は引張に強い。このため鉄筋コンクリートでは、主に鉄筋が引張応力を、コンクリートが圧縮応力を負担する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「鉄筋とコンクリートの線膨張係数は、常温においてほぼ等しい」という内容でした。常温では鉄筋とコンクリートの線膨張係数がほぼ等しい。そのため温度変化による両者のずれが生じにくく、一体の構造として成り立つ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「構造体に作用する外力として、風圧力も考慮する」という内容でした。構造体には、固定荷重・積載荷重に加え、積雪・地震力・風圧力などの外力が作用する。構造計算では風圧力も考慮する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "応力の大きい部分に設けるとする記述は誤っている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋コンクリートは、主に、鉄筋が引張応力を、コンクリートが圧縮応力を負担する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋とコンクリートの線膨張係数は、常温においてほぼ等しい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "鉄筋の継手の位置は、応力の大きい部分に設ける。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "構造体に作用する外力として、風圧力も考慮する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "compare",
+      "title": "鉄筋コンクリート",
+      "rows": [
+        [
+          "3番",
+          "継手部分は応力の伝達上の弱点になりやすい"
+        ],
+        [
+          "1番",
+          "コンクリートは圧縮に強く引張に弱い"
+        ],
+        [
+          "2番",
+          "常温では鉄筋とコンクリートの線膨張係数がほぼ等しい"
+        ],
+        [
+          "4番",
+          "構造体には、固定荷重・積載荷重に加え、積雪・地震力・風圧力などの外力が作用する"
+        ]
+      ],
+      "active": {
+        "reason-10": 0,
+        "reason-11": 1,
+        "reason-12": 2,
+        "reason-13": 3
+      }
+    }
+  ]
+}

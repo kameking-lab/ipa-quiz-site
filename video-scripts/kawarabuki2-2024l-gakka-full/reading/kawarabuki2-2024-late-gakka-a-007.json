@@ -1,0 +1,147 @@
+{
+  "question_id": "kawarabuki2-2024-late-gakka-a-007",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B43-かわらぶき（かわらぶき作業）-2級-学科試験問題.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B43-かわらぶき（かわらぶき作業）-2級-学科試験正解表.pdf"
+  },
+  "original": {
+    "prompt": "メートル法のさしがねは、一般に、尺貫法のさしがねよりも寸法精度が低い。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。メートル法のさしがね。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "メートル法のさしがねは、一般に、尺貫法のさしがねよりも寸法精度が低い。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-5",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-6",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-7",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述は「メートル法のさしがねは、一般に、尺貫法のさしがねよりも寸法精度が低い」という内容でした。目盛の単位の違いだけで寸法精度の優劣は決まらない。メートル法のさしがねの方が精度が低いとする説明は誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-8",
+      "role": "summary",
+      "source_ref": "choices[×]",
+      "say": "メートル法のさしがねの方が精度が低いとする説明は誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "メートル法のさしがねは、一般に、尺貫法のさしがねよりも寸法精度が低い。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-7"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "メートル法のさしがねは、一般に、尺貫法のさしがねよりも寸法精度が低い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "table",
+      "title": "メートル法のさしがね",
+      "rows": [
+        [
+          "判定",
+          "誤り"
+        ],
+        [
+          "判断のポイント",
+          "目盛の単位の違いだけで寸法精度の優劣は決まらない"
+        ]
+      ]
+    }
+  ]
+}

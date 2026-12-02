@@ -1,0 +1,160 @@
+{
+  "question_id": "kawarabuki1-2024-late-gakka-a-016",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B43-%E3%81%8B%E3%82%8F%E3%82%89%E3%81%B6%E3%81%8D%EF%BC%88%E3%81%8B%E3%82%8F%E3%82%89%E3%81%B6%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B43-%E3%81%8B%E3%82%8F%E3%82%89%E3%81%B6%E3%81%8D%EF%BC%88%E3%81%8B%E3%82%8F%E3%82%89%E3%81%B6%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "労働安全衛生法関係法令によれば、単管足場における建地間の積載荷重は、原則として、500kgを限度とすることと規定されている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "労働安全衛生法関係法令によれば、この記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。単管足場における建地間の積載荷重。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法関係法令によれば、単管足場における建地間の積載荷重は、原則として、500キログラムを限度とすることと規定されている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-5",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法関係法令によれば、この記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-6",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-7",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述は「労働安全衛生法関係法令によれば、単管足場における建地間の積載荷重は、原則として」という内容でした。単管足場の建地間の積載荷重の原則的な限度は400キログラムです。設問の500キログラムではありません。足場に定める最大積載荷重の管理と併せて確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-8",
+      "role": "summary",
+      "source_ref": "choices[×]",
+      "say": "足場に定める最大積載荷重の管理と併せて確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "労働安全衛生法関係法令によれば、単管足場における建地間の積載荷重は、原則として、500kgを限度とすることと規定されている。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-7"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "労働安全衛生法関係法令によれば、単管足場における建地間の積載荷重は、原則として、500kgを限度とすることと規定されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-7"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg",
+      "meaning": "数値の単位",
+      "reading": "キログラム"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "単管足場における建地間の積載荷重の判定根拠",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "table",
+      "title": "単管足場における建地間の積載荷重",
+      "rows": [
+        [
+          "判定",
+          "誤り"
+        ],
+        [
+          "判断のポイント",
+          "単管足場の建地間の積載荷重の原則的な限度は400kgです"
+        ]
+      ]
+    }
+  ]
+}

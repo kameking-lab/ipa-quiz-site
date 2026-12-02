@@ -1,0 +1,268 @@
+{
+  "question_id": "kanri-2022-annual-gakka-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r04.pdf",
+    "answer_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r04.pdf#page=39",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "竣工後25年の時点で、コア採取によりコンクリートの中性化深さを測定したところ20mmであった場合に、この中性化が、かぶり厚さ40mmの鉄筋に到達するまで、竣工後25年時点から要する年数として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "中性化深さは経過年数（t）に比例するので、鉄筋に到達するまで約25年かかる。"
+      },
+      {
+        "label_official": "2",
+        "text": "中性化深さは経過年数の二乗（t²）に比例するので、鉄筋に到達するまで約10年かかる。"
+      },
+      {
+        "label_official": "3",
+        "text": "中性化深さは経過年数の平方根（t）に比例するので、鉄筋に到達するまで約75年かかる。"
+      },
+      {
+        "label_official": "4",
+        "text": "中性化深さは経過年数の立方根（∛t）に比例するので、鉄筋に到達するまで約175年かかる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "最も適切なものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。中性化と到達年数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "竣工後25年の時点で、コア採取によりコンクリートの中性化深さを測定したところ20ミリメートルであった場合に、この中性化が、かぶり厚さ40ミリメートルの鉄筋に到達するまで、竣工後25年時点から要する年数として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、中性化深さは経過年数空欄ティーに比例するので、鉄筋に到達するまで約25年かかる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、中性化深さは経過年数の二乗、ティーの2乗、に比例するので、鉄筋に到達するまで約10年かかる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、中性化深さは経過年数ティーの平方根に比例するので、鉄筋に到達するまで約75年かかる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、中性化深さは経過年数ティーの立方根に比例するので、鉄筋に到達するまで約175年かかる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も適切なものはどれですか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。中性化深さは経過年数ティーの平方根に比例するので、鉄筋に到達するまで約75年かかるという内容です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "中性化は、コンクリートが空気中の二酸化炭素と反応して、アルカリ性を失う変化です。深さは時間の平方根に比例すると考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「中性化深さは経過年数ティーの平方根に比例するので、鉄筋に到達するまで約75年かかる」という内容でした。条件は、完成後25年で中性化20ミリメートル、鉄筋まで40ミリメートルです。深さは40を20で割って2倍です。時間はその2乗の4倍で、25年掛ける4は100年です。100年からすでに経過した25年を引くと、残り75年です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「中性化深さは経過年数空欄ティーに比例するので、鉄筋に到達するまで約25年かかる」という内容でした。深さが時間に比例すると25年の追加になるが、これは中性化深さの平方根則に合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「中性化深さは経過年数の二乗、ティーの2乗、に比例するので、鉄筋に到達するまで約10年かかる」という内容でした。時間の二乗に比例すると深さ2倍に必要な経過年数も異なる。本問の中性化のモデルには当てはまらない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「中性化深さは経過年数ティーの立方根に比例するので、鉄筋に到達するまで約175年かかる」という内容でした。立方根則なら25年の8倍から差し引いて175年となるが、中性化の計算には平方根則を用いる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "深さが2倍になるのは完成後100年なので、測定の時点からはあと75年です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "中性化深さは経過年数（t）に比例するので、鉄筋に到達するまで約25年かかる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "中性化深さは経過年数の二乗（t²）に比例するので、鉄筋に到達するまで約10年かかる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "中性化深さは経過年数の平方根（t）に比例するので、鉄筋に到達するまで約75年かかる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "中性化深さは経過年数の立方根（∛t）に比例するので、鉄筋に到達するまで約175年かかる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "数値の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "(t)",
+      "meaning": "空欄の記号",
+      "reading": "空欄ティー"
+    },
+    {
+      "literal": "t²",
+      "meaning": "累乗",
+      "reading": "tの2乗"
+    },
+    {
+      "literal": "t",
+      "meaning": "アルファベットの記号",
+      "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "中性化と到達年数",
+      "rows": [
+        [
+          "深さの倍率",
+          "40 mm ÷ 20 mm ＝ 2"
+        ],
+        [
+          "完成からの年数",
+          "25年 × 2² ＝ 100年"
+        ],
+        [
+          "測定後の残り",
+          "100年 − 25年 ＝ 75年"
+        ]
+      ],
+      "pinned_numbers": [
+        "測定時 25年",
+        "中性化 20 mm",
+        "鉄筋まで 40 mm"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
+    }
+  ]
+}

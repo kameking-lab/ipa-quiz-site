@@ -1,0 +1,260 @@
+{
+  "question_id": "kankoji2-2025-late-gakka-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2025/11/20251117k_mondaia.pdf#page=2",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2025/11/20251117k_seitou.pdf"
+  },
+  "original": {
+    "prompt": "水平な円管の直管部を流れる流体について、全圧、静圧及び動圧の関係を表す式として、適当なものはどれか。",
+    "conditions": [
+      "ただし、Pt：全圧（Pa）、Ps：静圧（Pa）、ρ：流体の密度（kg/m³）、v：流速（m/s）とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Pt ＝ Ps ＋ ρv"
+      },
+      {
+        "label_official": "2",
+        "text": "Ps ＝ Pt ＋ ρv"
+      },
+      {
+        "label_official": "3",
+        "text": "Pt ＝ Ps ＋ ρv²／2"
+      },
+      {
+        "label_official": "4",
+        "text": "Ps ＝ Pt ＋ ρv²／2"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "適当なものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。ベルヌーイの定理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水平な円管の直管部を流れる流体について、全圧、静圧及び動圧の関係を表す式として、適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、ピー ティーは全圧、単位はパスカル。ピー エスは静圧、単位はパスカル。ローは流体の密度、単位はキログラム毎立方メートル。ブイは流速、単位はメートル毎秒とします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、全圧は、静圧に、密度かける流速を足した値です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、静圧は、全圧に、密度かける流速を足した値です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、全圧は、静圧に、密度かける流速の2乗を2で割った値を足したものです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、静圧は、全圧に、密度かける流速の2乗を2で割った値を足したものです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適当なものはどれですか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。全圧は、静圧に、密度かける流速の2乗を2で割った値を足したものです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "静圧は管の壁を押す圧力です。動圧は流れの速さによるエネルギーを、圧力と同じ単位で表したものです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「全圧は、静圧に、密度かける流速の2乗を2で割った値を足したものです」という内容でした。全圧は静圧と動圧を足した値です。動圧は、密度に流速の2乗を掛けて、2で割った値です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「全圧は、静圧に、密度かける流速を足した値です」という内容でした。動圧は流速の2乗に比例します。流速をそのまま掛けると、圧力と同じ単位にもなりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「静圧は、全圧に、密度かける流速を足した値です」という内容でした。静圧は全圧から動圧を引いて求めます。全圧に足すと、大小関係が逆です。掛ける流速も2乗にします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「静圧は、全圧に、密度かける流速の2乗を2で割った値を足したものです」という内容でした。動圧の形は合っています。全圧より静圧の方が小さいので、全圧に動圧を足して静圧を出せません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "水平な管では、全圧は静圧と動圧の合計です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Pt ＝ Ps ＋ ρv",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ps ＝ Pt ＋ ρv",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Pt ＝ Ps ＋ ρv²／2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Ps ＝ Pt ＋ ρv²／2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ρv",
+      "meaning": "密度と流速の積",
+      "reading": "密度かける流速"
+    },
+    {
+      "literal": "ρv²／2",
+      "meaning": "密度に流速の2乗を掛けて2で割る",
+      "reading": "密度かける流速の2乗を2で割った値"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "after_segment": "reason-11",
+      "title": "水平な管の圧力",
+      "rows": [
+        [
+          "動圧",
+          "ρ × v² ÷ 2"
+        ],
+        [
+          "全圧",
+          "静圧 ＋ 動圧"
+        ]
+      ],
+      "caption": "ρは密度、vは流速"
+    }
+  ]
+}

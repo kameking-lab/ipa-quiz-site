@@ -1,0 +1,195 @@
+{
+  "question_id": "katawaku1-2023-late-gakka-a-021",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B49-%E5%9E%8B%E6%9E%A0%E6%96%BD%E5%B7%A5%EF%BC%88%E5%9E%8B%E6%9E%A0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B49-%E5%9E%8B%E6%9E%A0%E6%96%BD%E5%B7%A5%EF%BC%88%E5%9E%8B%E6%9E%A0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%91%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次図に示す同じ厚さのスラブの型枠において、根太パイプの間隔を2倍にした場合のスラブせき板のたわみ量は、一般に、8倍となる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。せき板のたわみ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "同じ厚さのスラブの型枠において、根太パイプの間隔を2倍にした場合のスラブせき板のたわみ量は、一般に、8倍となる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "同じ厚さの床版を支える2通りの断面です。せき板を下から支えるパイプの間隔は、一方が長さエル、もう一方が長さエルの2倍です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "せき板は、流し込んだコンクリートに触れる型枠の板です。荷重で板が曲がった量を、たわみと呼びます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述は「次図に示す同じ厚さのスラブの型枠において、根太パイプの間隔を2倍にした場合のスラブせき板のたわみ量は、一般に、8倍となる」という内容でした。条件では、せき板を支えるパイプの間隔だけを2倍にします。同じ板に同じ分布荷重をかけると、たわみは間隔の4乗に比例します。2を4回掛けて16倍です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[×]",
+      "say": "間隔が2倍になれば、同じ条件でのたわみは16倍になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "次図に示す同じ厚さのスラブの型枠において、根太パイプの間隔を2倍にした場合のスラブせき板のたわみ量は、一般に、8倍となる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "次図に示す同じ厚さのスラブの型枠において、根太パイプの間隔を2倍にした場合のスラブせき板のたわみ量は、一般に、8倍となる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/katawaku1/katawaku1-2023-late-021.png",
+      "id": "figure-1"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "間隔とたわみの関係",
+      "rows": [
+        [
+          "間隔",
+          "L → 2L"
+        ],
+        [
+          "たわみ",
+          "2 × 2 × 2 × 2 ＝ 16倍"
+        ]
+      ],
+      "pinned_numbers": [
+        "間隔 2倍",
+        "指数 4"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
+    }
+  ]
+}
