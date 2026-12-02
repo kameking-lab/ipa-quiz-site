@@ -29,7 +29,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "配管の平面図を最もよく表す等角投影図はどれか。1つ。1つ選べ。",
+    "text": "配管の平面図を最もよく表す等角投影図はどれか。1つ選べ。",
     "direction": "other",
     "selection": "one"
   },
@@ -120,7 +120,7 @@
       "id": "09-ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "配管の平面図を最もよく表す等角投影図はどれか。一つ。1つ選べ。",
+      "say": "配管の平面図を最もよく表す等角投影図はどれか。1つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イでは、途中に高さが変わる部分があり、左端は縦向き、右端は横向きです。等角投影図は、平面図で重なって見える高さと奥行きも一枚に示します。管を端から順にたどり、曲がり方と高さを照らし合わせます。",
+      "say": "イでは、途中に高さが変わる部分があり、左端は縦向き、右端は横向きです。等角投影図は、平面図で重なって見える高さと奥行きも一枚に示します。管を端から順にたどり、曲がり方と高さを照らし合わせます。ロは、左端が横向きで右端が縦向きです。平面図の両端の向きと逆です。ハとニは途中で2回立ち上がります。平面図の水平な経路と照らすと、立ち上がりは中央の1回です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "図のロ",
       "error_span": "図のロ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "図のハ",
       "error_span": "図のハ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "図のニ",
       "error_span": "図のニ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     }
   ],
@@ -198,23 +198,26 @@
   "visuals": [
     {
       "after_segment": "11-reason",
-      "kind": "steps",
-      "title": "配管の投影図を照合する",
+      "kind": "compare",
+      "title": "両端の向きと途中の立ち上がり",
       "rows": [
         [
-          "出発点",
-          "左端の管の向き"
+          "イ",
+          "左は縦、右は横、立ち上がり1回"
         ],
         [
-          "途中",
-          "高さが何回変わるか"
+          "ロ",
+          "左は横、右は縦、立ち上がり1回"
         ],
         [
-          "終点",
-          "右端の管の向き"
+          "ハ",
+          "左に斜線部なし、右は縦、立ち上がり2回"
+        ],
+        [
+          "ニ",
+          "左は縦、右は横、立ち上がり2回"
         ]
-      ],
-      "progressive": true
+      ]
     }
   ],
   "imageUrls": [
