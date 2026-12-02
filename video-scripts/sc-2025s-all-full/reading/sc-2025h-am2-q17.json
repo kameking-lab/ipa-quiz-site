@@ -29,7 +29,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "ISPが、 OP25Bを導入する目的の一つはどれですか。",
+    "text": "インターネット接続事業者がOP25Bを導入する目的を一つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -105,7 +105,7 @@
       "id": "07-ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ISPが、 OP25Bを導入する目的の一つはどれですか。",
+      "say": "インターネット接続事業者がオーピー25ビーを導入する目的を一つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference"
@@ -127,7 +127,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、内側から外に出るICMPの通信妨害対策です。出ていく向きは合っています。OP25Bが扱うのは、メール送信の通信です。",
+      "say": "アは、内側から外に出るアイシーエムピーの通信妨害対策です。出ていく向きは合っています。オーピー25ビーが扱うのは、メール送信の通信です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、外から内に来るICMPを止める説明です。通信の方向も、扱う通信の種類も違います。",
+      "say": "ウは、外から内に来るアイシーエムピーを止める説明です。通信の方向も、扱う通信の種類も違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、外から中へ届く迷惑メールを減らす話です。OP25Bの対象は、内側から外側へ直接出るメール送信です。",
+      "say": "エは、外から中へ届く迷惑メールを減らす話です。オーピー25ビーの対象は、内側から外側へ直接出るメール送信です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "OP25BのOは外向きです。メールがどちらに向かうかを確かめます。",
+      "say": "メールを止める対策を比べるときは、自分のネットワークから外へ向かう送信か、外から届く受信かを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,5 +212,17 @@
       "covered_by": "12-reason"
     }
   ],
-  "visuals": []
+  "visuals": [],
+  "symbols": [
+    {
+      "literal": "OP25B",
+      "meaning": "外向きのメール通信を制御する迷惑メール対策",
+      "reading": "オーピー25ビー"
+    },
+    {
+      "literal": "ICMP",
+      "meaning": "ネットワークで異常や状態を通知するための規則",
+      "reading": "アイシーエムピー"
+    }
+  ]
 }
