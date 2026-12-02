@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { Compass, FileCheck, HelpCircle, HomeIcon, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WEB_ADS_ERROR_PAGE_ID } from "@/lib/ads/web-ads";

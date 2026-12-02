@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ComponentProps } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { currentReferral, isTsuginoReferral } from "@/lib/analytics/referral";
 import { LS_KEYS } from "@/lib/storage/keys";
 import { posthogCapture } from "@/lib/posthog";

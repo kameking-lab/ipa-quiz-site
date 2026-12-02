@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { Hash, Tag } from "lucide-react";
 
 import { JsonLd } from "@/components/seo/JsonLd";

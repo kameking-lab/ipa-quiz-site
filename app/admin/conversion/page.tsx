@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { readConversions } from "@/lib/billing/conversion";
 import { CONVERSION_CHANNELS, CONVERSION_LABELS, CONVERSION_METRICS, CONVERSION_STEPS, conversionRate } from "@/lib/billing/conversion-contract";
 

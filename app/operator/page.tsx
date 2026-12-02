@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SellerDisclosureLine } from "@/components/billing/SellerDisclosureLine";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import {
   AlertTriangle,
   ArrowLeft,

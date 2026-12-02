@@ -2,7 +2,7 @@ import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLin
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import { practiceSessionLabel } from "@/lib/questions/practice-session";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 

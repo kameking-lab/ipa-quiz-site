@@ -1,7 +1,7 @@
 import { publicBlogDates } from "@/lib/blog/editorial";
 import { Rss } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getAllBlogSummaries } from "@/data/blog";

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import type { Question } from "@/lib/questions/types";
 import { shuffleChoices } from "@/lib/questions/filter";
 import { StreamQuizPlayer } from "./StreamQuizPlayer";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useId, cloneElement, isValidElement } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import {
   AlertCircle,
   CheckCircle2,

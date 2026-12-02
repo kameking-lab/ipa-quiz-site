@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { getMockExamHistory, type MockExamResult } from "@/lib/mock-exam/storage";
 import { mockReviewHref } from "@/lib/mock-exam/review";
 import { examLabel } from "@/lib/utils";

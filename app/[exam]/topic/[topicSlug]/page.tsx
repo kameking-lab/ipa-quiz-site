@@ -3,7 +3,7 @@ import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import { questionNumberLabel } from "@/lib/questions/display";
 import { practiceCategoryLabel, practiceSessionLabel } from "@/lib/questions/practice-session";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 

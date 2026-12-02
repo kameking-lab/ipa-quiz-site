@@ -2,7 +2,7 @@
 
 import { WeakMark } from "@/components/quiz/WeakMark";
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/IntentLink";
 import { Bookmark, X } from "lucide-react";
 import {
   getAllBookmarks,
