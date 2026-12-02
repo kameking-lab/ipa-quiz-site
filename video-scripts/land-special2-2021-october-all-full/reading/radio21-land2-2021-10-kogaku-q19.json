@@ -1,0 +1,329 @@
+{
+  "question_id": "radio21-land2-2021-10-kogaku-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/riku-toku-2-kogaku.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/riku-toku-2-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "図のベースバンド信号で搬送波をデジタル変調したとき、示された変調波形は何の一例か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "FSK"
+      },
+      {
+        "label_official": "2",
+        "text": "PWM"
+      },
+      {
+        "label_official": "3",
+        "text": "PSK"
+      },
+      {
+        "label_official": "4",
+        "text": "PAM"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ベースバンド信号で搬送波を変調した波形について、デジタル変調の方式を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。デジタル変調の波形。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null,
+      "caption": "問19。デジタル変調の波形。"
+    },
+    {
+      "id": "q19.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "搬送波を図に示すベースバンド信号でデジタル変調したときの波形についてです。空欄に入る字句を番号から選んでください。図の変調波形は、空欄の一例です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "図の上の段は、2値のベースバンド信号です。左からゼロ、1、1、ゼロ、1、ゼロです。下の段は変調した波形です。どの区間も波の高さと山どうしの間隔はほぼ同じです。ゼロと1が入れ替わる境界では、波の上下の向きが反転します。",
+      "transform_codes": [
+        "figure",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エフエスケー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8,
+      "caption": "FSK"
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ピーダブリューエム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8,
+      "caption": "PWM"
+    },
+    {
+      "id": "q19.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ピーエスケー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8,
+      "caption": "PSK"
+    },
+    {
+      "id": "q19.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ピーエーエム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8,
+      "caption": "PAM"
+    },
+    {
+      "id": "q19.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ベースバンド信号で搬送波を変調した波形について、デジタル変調の方式を1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ピーエスケー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "搬送波は情報をのせる波です。ベースバンド信号はのせる前の情報の信号です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。ピーエスケーという方式でした。これは位相、つまり波が始まるタイミングを切り替える方式です。図の信号が入れ替わる境界で波の上下が反転します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。エフエスケーという方式でした。これは周波数を変える方式です。図では区間ごとの山の間隔がほぼ同じです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。ピーダブリューエムという方式でした。これはパルスが出ている時間を変える方式です。図では連続する波の山と谷が描かれています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。ピーエーエムという方式でした。これはパルスの高さを変える方式です。図の波の高さは区間ごとに変わっていません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "波形は高さ、波の間隔、切り替わるときの波のずれを別々に比べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "FSK",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q19.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "PWM",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q19.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "PSK",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "PAM",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q19.15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.12",
+        "q19.13",
+        "q19.14",
+        "q19.15",
+        "q19.16"
+      ],
+      "kind": "compare",
+      "title": "デジタル変調で切り替えるもの",
+      "rows": [
+        [
+          "FSK",
+          "周波数"
+        ],
+        [
+          "PWM",
+          "パルス幅"
+        ],
+        [
+          "PSK",
+          "位相"
+        ],
+        [
+          "PAM",
+          "パルスの高さ"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "FSK",
+      "reading": "エフエスケー",
+      "meaning": "周波数を切り替える変調"
+    },
+    {
+      "literal": "PWM",
+      "reading": "ピーダブリューエム",
+      "meaning": "設問中の表記"
+    },
+    {
+      "literal": "PSK",
+      "reading": "ピーエスケー",
+      "meaning": "位相を切り替える変調"
+    },
+    {
+      "literal": "PAM",
+      "reading": "ピーエーエム",
+      "meaning": "設問中の表記"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図の上の段は、2値のベースバンド信号です。左からゼロ、1、1、ゼロ、1、ゼロです。下の段は変調した波形です。どの区間も波の高さと山どうしの間隔はほぼ同じです。ゼロと1が入れ替わる境界では、波の上下の向きが反転します。",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/images/questions/land-special2/radio21-land2-2021-10-kogaku-q19-original.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/land-special2/radio21-land2-2021-10-kogaku-q19-original.png"
+  ]
+}
