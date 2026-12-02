@@ -53,11 +53,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "A、B、C、D、Eの5人は現在、医師、教師、作家、会社員、画家のいずれかの職業に就いていて、5人の職業は異なっている。また、彼らについて次のア~ウのことがわかっている。アの記述、5人のうちAと教師の2人が女性であり、ほかの3人は男性である。イの記述、画家は会社員をしている娘と2人で暮らしている。画家には兄のBがいる。ウの記述、CとDと医師は3人でよく山に登る。Dはかつて教師をしていたが、現在は別の職業に就いている。CとDは2人とも子どもはいない。このとき、確実にいえるのは次のうちどれか。",
+      "say": "エー、ビー、シー、ディー、イーの5人は現在、医師、教師、作家、会社員、画家のいずれかの職業に就いていて、5人の職業は異なっている。また、彼らについて次のアからウのことがわかっている。アの記述、5人のうちエーと教師の2人が女性であり、ほかの3人は男性である。イの記述、画家は会社員をしている娘と2人で暮らしている。画家には兄のビーがいる。ウの記述、シーとディーと医師は3人でよく山に登る。ディーはかつて教師をしていたが、現在は別の職業に就いている。シーとディーは2人とも子どもはいない。このとき、確実にいえるのは次のうちどれか。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -65,7 +66,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。Aは医師のめいにあたる。",
+      "say": "1番。エーは医師のめいにあたる。",
       "transform_codes": [
         "label",
         "format"
@@ -76,7 +77,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。作家はAのおじにあたる。",
+      "say": "2番。作家はエーのおじにあたる。",
       "transform_codes": [
         "label",
         "format"
@@ -87,7 +88,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。男性はB、C、Eの3人である。",
+      "say": "3番。男性はビー、シー、イーの3人である。",
       "transform_codes": [
         "label",
         "format",
@@ -99,7 +100,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。Dは画家である。",
+      "say": "4番。ディーは画家である。",
       "transform_codes": [
         "label",
         "format"
@@ -110,7 +111,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。Eは医師である。",
+      "say": "5番。イーは医師である。",
       "transform_codes": [
         "label",
         "format"
@@ -131,7 +132,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。Aは医師のめいにあたるです。",
+      "say": "正解は1番。エーは医師のめいにあたるです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「Aは医師のめいにあたる」という内容でした。会社員で画家の娘なのは女性のAであり、画家の兄BはC、Dと別人で医師になる。したがってAは医師Bのめいです。",
+      "say": "1番は「エーは医師のめいにあたる」という内容でした。会社員で画家の娘なのは女性のエーであり、画家の兄ビーはシー、ディーと別人で医師になる。したがってエーは医師ビーのめいです。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +155,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「作家はAのおじにあたる」という内容でした。Aのおじは画家の兄Bであり、C、Dと一緒に登山する医師でもあるため、作家ではない。",
+      "say": "2番は「作家はエーのおじにあたる」という内容でした。エーのおじは画家の兄ビーであり、シー、ディーと一緒に登山する医師でもあるため、作家ではない。",
       "transform_codes": [
         "label",
         "format",
@@ -166,7 +167,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「男性はB、C、Eの3人である」という内容でした。Aは会社員、C、Dは子どもがいないため画家でなく、Bは画家の兄です。画家はEになり、もう一人の女性である教師はCなので、男性はB、D、Eです。",
+      "say": "3番は「男性はビー、シー、イーの3人である」という内容でした。エーは会社員、シー、ディーは子どもがいないため画家でなく、ビーは画家の兄です。画家はイーになり、もう一人の女性である教師はシーなので、男性はビー、ディー、イーです。",
       "transform_codes": [
         "label",
         "format",
@@ -178,7 +179,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「Dは画家である」という内容でした。Dには子どもがいないため、会社員の娘と同居する画家にはなれない。",
+      "say": "4番は「ディーは画家である」という内容でした。ディーには子どもがいないため、会社員の娘と同居する画家にはなれない。",
       "transform_codes": [
         "label",
         "format"
@@ -189,7 +190,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「Eは医師である」という内容でした。Eは画家で、C、D本人ではなくC、Dと登山する医師は、会社員Aを除くとBになる。",
+      "say": "5番は「イーは医師である」という内容でした。イーは画家で、シー、ディー本人ではなくシー、ディーと登山する医師は、会社員エーを除くとビーになる。",
       "transform_codes": [
         "label",
         "format",
@@ -201,9 +202,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "要点は、会社員で画家の娘なのは女性のAであり、画家の兄BはC、Dと別人で医師になる。",
+      "say": "要点は、会社員で画家の娘なのは女性のエーであり、画家の兄ビーはシー、ディーと別人で医師になる。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -215,7 +217,7 @@
       "judgement_span": "Ａは医師のめいにあたる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -223,7 +225,7 @@
       "judgement_span": "作家はＡのおじにあたる。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "3",
@@ -231,7 +233,7 @@
       "judgement_span": "男性はＢ、Ｃ、Ｅの３人である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -239,7 +241,7 @@
       "judgement_span": "Ｄは画家である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -247,7 +249,7 @@
       "judgement_span": "Ｅは医師である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -270,6 +272,36 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲・数値・数式の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
     }
   ],
   "visuals": [

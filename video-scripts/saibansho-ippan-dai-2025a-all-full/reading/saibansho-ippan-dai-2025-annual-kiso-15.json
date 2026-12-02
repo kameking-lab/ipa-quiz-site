@@ -53,11 +53,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "A、B、C、D、Eの5人がある選挙に立候補した。選挙戦の最中に予想されていたア~ウの予想はすべて的中し、5人のうちの3人が当選した。このとき、確実に当選した者をすべて挙げているのは次のうちどれか。アの記述、Aが当選するならCは落選するだろう。イの記述、Cが落選するなら、BとEの片方だけが当選するだろう。ウの記述、AとDの少なくとも1人が当選するならBも当選するだろう。",
+      "say": "エー、ビー、シー、ディー、イーの5人がある選挙に立候補した。選挙戦の最中に予想されていたアからウの予想はすべて的中し、5人のうちの3人が当選した。このとき、確実に当選した者をすべて挙げているのは次のうちどれか。アの記述、エーが当選するならシーは落選するだろう。イの記述、シーが落選するなら、ビーとイーの片方だけが当選するだろう。ウの記述、エーとディーの少なくとも1人が当選するならビーも当選するだろう。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -65,7 +66,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。AとD。",
+      "say": "1番。エーとディー。",
       "transform_codes": [
         "label",
         "format"
@@ -76,7 +77,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。B。",
+      "say": "2番。ビー。",
       "transform_codes": [
         "label",
         "format"
@@ -87,7 +88,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。BとC。",
+      "say": "3番。ビーとシー。",
       "transform_codes": [
         "label",
         "format"
@@ -98,7 +99,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。CとD。",
+      "say": "4番。シーとディー。",
       "transform_codes": [
         "label",
         "format"
@@ -109,7 +110,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。D。",
+      "say": "5番。ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -130,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。Bです。",
+      "say": "正解は2番。ビーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +142,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「B」という内容でした。Bが落選ならウによりA、Dも落選してしまい、3人が当選できない。B、C、EとA、B、Dのどちらも可能なので、確実なのはBだけです。",
+      "say": "2番は「ビー」という内容でした。ビーが落選ならウによりエー、ディーも落選してしまい、3人が当選できない。ビー、シー、イーとエー、ビー、ディーのどちらも可能なので、確実なのはビーだけです。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +155,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「AとD」という内容でした。B、C、Eが当選した場合も三つの予想が成り立つ。その場合AもDも落選します。",
+      "say": "1番は「エーとディー」という内容でした。ビー、シー、イーが当選した場合も三つの予想が成り立つ。その場合エーもディーも落選します。",
       "transform_codes": [
         "label",
         "format",
@@ -166,7 +167,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「BとC」という内容でした。A、B、Dが当選する組合せでは、三つの予想を満たしながらCが落選します。",
+      "say": "3番は「ビーとシー」という内容でした。エー、ビー、ディーが当選する組合せでは、三つの予想を満たしながらシーが落選します。",
       "transform_codes": [
         "label",
         "format",
@@ -178,7 +179,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「CとD」という内容でした。A、B、DならCが落選し、B、C、EならDが落選する場合があります。CもDも当選確実ではない。",
+      "say": "4番は「シーとディー」という内容でした。エー、ビー、ディーならシーが落選し、ビー、シー、イーならディーが落選する場合があります。シーもディーも当選確実ではない。",
       "transform_codes": [
         "label",
         "format",
@@ -190,7 +191,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「D」という内容でした。B、C、Eが当選し、A、Dが落選しても、ア~ウに反しない。",
+      "say": "5番は「ディー」という内容でした。ビー、シー、イーが当選し、エー、ディーが落選しても、アからウに反しない。",
       "transform_codes": [
         "label",
         "format",
@@ -202,9 +203,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "要点は、Bが落選ならウによりA、Dも落選してしまい、3人が当選できない。",
+      "say": "要点は、ビーが落選ならウによりエー、ディーも落選してしまい、3人が当選できない。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -216,7 +218,7 @@
       "judgement_span": "ＡとＤ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -224,7 +226,7 @@
       "judgement_span": "Ｂ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -232,7 +234,7 @@
       "judgement_span": "ＢとＣ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -240,7 +242,7 @@
       "judgement_span": "ＣとＤ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -248,7 +250,7 @@
       "judgement_span": "Ｄ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -271,6 +273,36 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲・数値・数式の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
     }
   ],
   "visuals": [

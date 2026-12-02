@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ある作業をAとBが2人で行うと一定の日数で終了させることができるが、Aだけで行うと2人で行うときよりも9日多くかかり、Bだけで行うと2人で行うときよりも16日多くかかることがわかっている。この作業をAとBの2人で行うと何日で終了させることができるか。ただし、AとBそれぞれの1日当たりの仕事量は一定とする。",
+      "say": "ある作業をエーとビーが2人で行うと一定の日数で終了させることができるが、エーだけで行うと2人で行うときよりも9日多くかかり、ビーだけで行うと2人で行うときよりも16日多くかかることがわかっている。この作業をエーとビーの2人で行うと何日で終了させることができるか。ただし、エーとビーそれぞれの1日当たりの仕事量は一定とする。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -124,9 +125,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "この作業をAとBの2人で行うと何日で終了させることができるか。1つ選んでください。",
+      "say": "この作業をエーとビーの2人で行うと何日で終了させることができるか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -197,7 +199,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「16日」という内容でした。16日はB単独の場合に増える日数で、共同作業日数そのものではない。",
+      "say": "5番は「16日」という内容でした。16日はビー単独の場合に増える日数で、共同作業日数そのものではない。",
       "transform_codes": [
         "label",
         "format",
@@ -223,7 +225,7 @@
       "judgement_span": "12 日",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -231,7 +233,7 @@
       "judgement_span": "13 日",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "3",
@@ -239,7 +241,7 @@
       "judgement_span": "14 日",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -247,7 +249,7 @@
       "judgement_span": "15 日",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -255,7 +257,7 @@
       "judgement_span": "16 日",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -288,6 +290,16 @@
       "literal": "1/14",
       "meaning": "分数",
       "reading": "14分の1"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
     }
   ],
   "visuals": [

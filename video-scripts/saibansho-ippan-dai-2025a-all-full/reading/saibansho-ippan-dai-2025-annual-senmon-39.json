@@ -53,9 +53,10 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "次の事案における甲の罪責について最も妥当なものはどれか、争いのあるときは、判例の見解による。「事案」食品会社であるV社の事務職である甲は、従業員としての任務に違反して、V社の商品の管理権限を有するWに対し、職務上必要だから商品が欲しい旨の虚偽の説明をして、Wを錯誤に陥らせ、Wに商品を交付させた上、同商品を売却して金員を得た。",
+      "say": "次の事案における甲の罪責について最も妥当なものはどれか、争いのあるときは、判例の見解による。「事案」食品会社であるブイ社の事務職である甲は、従業員としての任務に違反して、ブイ社の商品の管理権限を有するダブリューに対し、職務上必要だから商品が欲しい旨の虚偽の説明をして、ダブリューを錯誤に陥らせ、ダブリューに商品を交付させた上、同商品を売却して金員を得た。",
       "transform_codes": [
-        "format"
+        "format",
+        "label"
       ],
       "choice_label": null
     },
@@ -139,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「詐欺罪」という内容でした。管理権限を持つWが虚偽の説明によって錯誤に陥り、商品を交付した時に詐欺罪が成立します。その商品の後の売却は、原則として侵害を重ねる横領にはならない。",
+      "say": "3番は「詐欺罪」という内容でした。管理権限を持つダブリューが虚偽の説明によって錯誤に陥り、商品を交付した時に詐欺罪が成立します。その商品の後の売却は、原則として侵害を重ねる横領にはならない。",
       "transform_codes": [
         "label",
         "format"
@@ -183,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「横領罪及び背任罪」という内容でした。商品は甲が委託を受けて占有していたものではなく、Wの錯誤により交付されたものです。",
+      "say": "5番は「横領罪及び背任罪」という内容でした。商品は甲が委託を受けて占有していたものではなく、ダブリューの錯誤により交付されたものです。",
       "transform_codes": [
         "label",
         "format"
@@ -194,9 +195,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "管理権限を持つWが虚偽の説明によって錯誤に陥り、商品を交付した時に詐欺罪が成立します。",
+      "say": "管理権限を持つダブリューが虚偽の説明によって錯誤に陥り、商品を交付した時に詐欺罪が成立します。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -208,7 +210,7 @@
       "judgement_span": "横領罪",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -216,7 +218,7 @@
       "judgement_span": "背任罪",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -224,7 +226,7 @@
       "judgement_span": "詐欺罪",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -232,7 +234,7 @@
       "judgement_span": "詐欺罪及び横領罪",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -240,7 +242,7 @@
       "judgement_span": "横領罪及び背任罪",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "visuals": [
@@ -258,6 +260,18 @@
           "管理権限を持つWが虚偽の説明によって錯誤に陥り、商品を交付した時に詐欺罪が成立します"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "W",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ダブリュー"
     }
   ]
 }

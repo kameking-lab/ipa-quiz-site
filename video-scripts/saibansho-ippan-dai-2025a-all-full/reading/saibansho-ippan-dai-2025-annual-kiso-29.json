@@ -53,11 +53,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "環境、科学に関する次のA~Dの記述のうち、妥当なもののみを全て挙げているものはどれか。Aの記述、2024年9月、環境省は、鹿児島県奄美大島で駆除を進めてきた特定外来生物のアライグマの根絶を宣言した。Bの記述、2024年12月、和歌山県串本町の発射場から民間ロケットの「カイロス」2号機が打ち上げられ、ロケットに積まれた実験用衛星を地球周回軌道に投入することに民間単独として初めて成功した。Cの記述、2024年には太陽フレアの影響で地球の磁場が大きく乱れる磁気嵐が発生したことにより、日本でも低緯度オーロラが観測された。Dの記述、2024年の国連環境計画、UNEP、の発表によると、2023年の世界の温室効果ガスの排出量は571億トン、二酸化炭素換算、に及び、前年から1.3パーセント増加して過去最多になった。",
+      "say": "環境、科学に関する次のエーからディーの記述のうち、妥当なもののみを全て挙げているものはどれか。エーの記述、2024年9月、環境省は、鹿児島県奄美大島で駆除を進めてきた特定外来生物のアライグマの根絶を宣言した。ビーの記述、2024年12月、和歌山県串本町の発射場から民間ロケットの「カイロス」2号機が打ち上げられ、ロケットに積まれた実験用衛星を地球周回軌道に投入することに民間単独として初めて成功した。シーの記述、2024年には太陽フレアの影響で地球の磁場が大きく乱れる磁気嵐が発生したことにより、日本でも低緯度オーロラが観測された。ディーの記述、2024年の国連環境計画、UNEP、の発表によると、2023年の世界の温室効果ガスの排出量は571億トン、二酸化炭素換算、に及び、前年から1.3パーセント増加して過去最多になった。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -65,7 +66,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。A、B。",
+      "say": "1番。エー、ビー。",
       "transform_codes": [
         "label",
         "format"
@@ -76,7 +77,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。A、C。",
+      "say": "2番。エー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -87,7 +88,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。A、D。",
+      "say": "3番。エー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -98,7 +99,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。B、C。",
+      "say": "4番。ビー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -109,7 +110,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。C、D。",
+      "say": "5番。シー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -120,9 +121,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "環境、科学に関する次のA~Dの記述のうち、妥当なもののみを全て挙げているものはどれですか。1つ選んでください。",
+      "say": "環境、科学に関する次のエーからディーの記述のうち、妥当なもののみを全て挙げているものはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -130,7 +132,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。C、Dです。",
+      "say": "正解は5番。シー、ディーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「C、D」という内容でした。太陽活動に伴う磁気嵐で日本でも低緯度オーロラが観測され、UNEPは2023年の世界の温室効果ガス排出量が571億トン相当で過去最大となったと報告している。",
+      "say": "5番は「シー、ディー」という内容でした。太陽活動に伴う磁気嵐で日本でも低緯度オーロラが観測され、UNEPは2023年の世界の温室効果ガス排出量が571億トン相当で過去最大となったと報告している。",
       "transform_codes": [
         "label",
         "format",
@@ -153,7 +155,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「A、B」という内容でした。奄美大島で根絶が宣言されたのはアライグマではなくマングースです。カイロス2号機も人工衛星の軌道投入には成功していない。",
+      "say": "1番は「エー、ビー」という内容でした。奄美大島で根絶が宣言されたのはアライグマではなくマングースです。カイロス2号機も人工衛星の軌道投入には成功していない。",
       "transform_codes": [
         "label",
         "format",
@@ -165,7 +167,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「A、C」という内容でした。Cは適切だが、奄美大島で環境省が根絶を宣言した対象はマングースです。",
+      "say": "2番は「エー、シー」という内容でした。シーは適切だが、奄美大島で環境省が根絶を宣言した対象はマングースです。",
       "transform_codes": [
         "label",
         "format"
@@ -176,7 +178,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「A、D」という内容でした。Dは適切だが、Aは奄美大島で駆除を進めた外来種を取り違えている。",
+      "say": "3番は「エー、ディー」という内容でした。ディーは適切だが、エーは奄美大島で駆除を進めた外来種を取り違えている。",
       "transform_codes": [
         "label",
         "format"
@@ -187,7 +189,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「B、C」という内容でした。低緯度オーロラは観測された一方で、カイロス2号機は衛星の投入に成功していない。",
+      "say": "4番は「ビー、シー」という内容でした。低緯度オーロラは観測された一方で、カイロス2号機は衛星の投入に成功していない。",
       "transform_codes": [
         "label",
         "format",
@@ -213,7 +215,7 @@
       "judgement_span": "Ａ、Ｂ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -221,7 +223,7 @@
       "judgement_span": "Ａ、Ｃ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -229,7 +231,7 @@
       "judgement_span": "Ａ、Ｄ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -237,7 +239,7 @@
       "judgement_span": "Ｂ、Ｃ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "5",
@@ -245,7 +247,7 @@
       "judgement_span": "Ｃ、Ｄ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     }
   ],
   "symbols": [
@@ -278,6 +280,31 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲・数値・数式の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
     }
   ]
 }

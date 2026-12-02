@@ -145,7 +145,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「時速108キロメートル」という内容でした。条件は、24キロメートル毎時、自転車の速さ、7分、電車の出発間隔、9分、追い越し間隔です。電車の時速をVとします。7分の間に電車が進む距離が、前後の電車の間隔です。追い越しまでの9分間で、電車と自転車の差の距離がこの間隔と同じになります。両方の時間を分でそろえると、7かけるVと、9かける、Vひく24が等しくなります。式を整理するとVの2倍は216なので、時速108キロメートルです。",
+      "say": "4番は「時速108キロメートル」という内容でした。条件は、24キロメートル毎時、自転車の速さ、7分、電車の出発間隔、9分、追い越し間隔です。電車の時速をブイとします。7分の間に電車が進む距離が、前後の電車の間隔です。追い越しまでの9分間で、電車と自転車の差の距離がこの間隔と同じになります。両方の時間を分でそろえると、7かけるブイと、9かける、ブイひく24が等しくなります。式を整理するとブイの2倍は216なので、時速108キロメートルです。",
       "transform_codes": [
         "label",
         "format",
@@ -206,9 +206,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電車の時速をVとします。",
+      "say": "電車の時速をブイとします。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -220,7 +221,7 @@
       "judgement_span": "時速 102km",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -228,7 +229,7 @@
       "judgement_span": "時速 104km",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -236,7 +237,7 @@
       "judgement_span": "時速 106km",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -244,7 +245,7 @@
       "judgement_span": "時速 108km",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "5",
@@ -252,7 +253,7 @@
       "judgement_span": "時速 110km",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -280,6 +281,11 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    },
+    {
+      "literal": "V",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ブイ"
     }
   ],
   "visuals": [
