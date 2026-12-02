@@ -34,7 +34,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "容器保安規則上正しいものを1つ選んでください。",
+    "text": "容器保安規則上、再充塡禁止容器を除く高圧ガス充塡用の容器について、正しい記述だけの組合せを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -130,7 +130,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "容器保安規則上正しいものを1つ選んでください。",
+      "say": "容器保安規則上、再充塡禁止容器を除く高圧ガス充塡用の容器について、正しい記述だけの組合せを1つ選んでください。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番の内容を振り返ります。イ。ティーピーは耐圧試験圧力、エムはMPaを示します。液化酸素の容器について黒色塗色を義務とする設問のロは不適切です。再検査期間は容器の種類・経過年数等によって異なります。",
+      "say": "1番の内容を振り返ります。イ。ティーピーは耐圧試験圧力、エムはメガパスカルを示します。液化酸素の容器について黒色塗色を義務とする設問のロは不適切です。再検査期間は容器の種類・経過年数等によって異なります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -213,7 +213,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ティーピーは耐圧試験圧力、エムはMPaを示します。",
+      "say": "ティーピーは耐圧試験圧力、エムはメガパスカルを示します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -306,6 +306,11 @@
       "literal": "M",
       "meaning": "原文の英字",
       "reading": "エム"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "圧力の単位",
+      "reading": "メガパスカル"
     }
   ]
 }
