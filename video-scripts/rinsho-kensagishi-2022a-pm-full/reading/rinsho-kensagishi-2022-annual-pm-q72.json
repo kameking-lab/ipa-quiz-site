@@ -38,7 +38,7 @@
     "question_official_label": "72"
   },
   "ask": {
-    "text": "5パーセント炭酸ガス培養下について、当てはまるものを2つ選んでください。",
+    "text": "5%炭酸ガス培養下について、当てはまるものを2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -69,7 +69,7 @@
       "id": "q72.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エフusobacterium nucleatum。",
+      "say": "1番。フソバクテリウム ヌクレアツム。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -80,7 +80,7 @@
       "id": "q72.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。エイチaemophilus influenzae。",
+      "say": "2番。ヘモフィルス インフルエンザエ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -91,7 +91,7 @@
       "id": "q72.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。エルegionella pneumophila。",
+      "say": "3番。レジオネラ ニューモフィラ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -102,7 +102,7 @@
       "id": "q72.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。エムoraxella catarrhalis。",
+      "say": "4番。モラクセラ カタラーリス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -113,7 +113,7 @@
       "id": "q72.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。エスtreptococcus pneumoniae。",
+      "say": "5番。ストレプトコッカス ニューモニエ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -134,7 +134,7 @@
       "id": "q72.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、エムoraxella catarrhalis。5番、エスtreptococcus pneumoniae。",
+      "say": "正解は、4番、モラクセラ カタラーリス。5番、ストレプトコッカス ニューモニエ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "q72.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エムoraxella catarrhalisという内容でした。この条件のヒツジ血液寒天培地で発育するのはエムoraxella catarrhalisとエスtreptococcus pneumoniaeです。培養条件の判定では、炭酸ガス濃度だけでなく、培地の栄養条件や菌の発育要求性を合わせて考える。",
+      "say": "4番は、モラクセラ カタラーリスという内容でした。この条件のヒツジ血液寒天培地で発育するのはモラクセラ カタラーリスとストレプトコッカス ニューモニエです。培養条件の判定では、炭酸ガス濃度だけでなく、培地の栄養条件や菌の発育要求性を合わせて考える。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -160,7 +160,7 @@
       "id": "q72.reason2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エスtreptococcus pneumoniaeという内容でした。この条件のヒツジ血液寒天培地で発育するのはエムoraxella catarrhalisとエスtreptococcus pneumoniaeです。培養条件の判定では、炭酸ガス濃度だけでなく、培地の栄養条件や菌の発育要求性を合わせて考える。",
+      "say": "5番は、ストレプトコッカス ニューモニエという内容でした。この条件のヒツジ血液寒天培地で発育するのはモラクセラ カタラーリスとストレプトコッカス ニューモニエです。培養条件の判定では、炭酸ガス濃度だけでなく、培地の栄養条件や菌の発育要求性を合わせて考える。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -254,7 +254,10 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q72.reason1": 0,
+        "q72.reason2": 1
+      }
     }
   ],
   "symbols": [
@@ -287,6 +290,56 @@
       "literal": "S",
       "meaning": "英字・識別記号",
       "reading": "エス"
+    },
+    {
+      "literal": "Streptococcus",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ストレプトコッカス"
+    },
+    {
+      "literal": "Haemophilus",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ヘモフィルス"
+    },
+    {
+      "literal": "catarrhalis",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "カタラーリス"
+    },
+    {
+      "literal": "pneumophila",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ニューモフィラ"
+    },
+    {
+      "literal": "Legionella",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "レジオネラ"
+    },
+    {
+      "literal": "influenzae",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "インフルエンザエ"
+    },
+    {
+      "literal": "pneumoniae",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ニューモニエ"
+    },
+    {
+      "literal": "Moraxella",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "モラクセラ"
+    },
+    {
+      "literal": "Fusobacterium",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "フソバクテリウム"
+    },
+    {
+      "literal": "nucleatum",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ヌクレアツム"
     }
   ]
 }

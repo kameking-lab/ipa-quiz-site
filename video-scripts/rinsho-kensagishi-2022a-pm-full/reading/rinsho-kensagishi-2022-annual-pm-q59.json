@@ -35,7 +35,7 @@
     "question_official_label": "59"
   },
   "ask": {
-    "text": "細胞形態について、誤っているものを1つ選んでください。",
+    "text": "細胞形態の特徴と疾患の組合せで誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -88,7 +88,7 @@
       "id": "q59.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。巨大血小板エムay、エイチegglin 異常症。",
+      "say": "3番。巨大血小板メイ、ヘグリン 異常症。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q59.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "細胞形態について、誤っているものを1つ選んでください。",
+      "say": "細胞形態の特徴と疾患の組合せで誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q59.reveal1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は、2番、環状鉄芽球サラセミア。",
+      "say": "選ぶ答えは、2番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「環状鉄芽球サラセミア」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q59.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、環状鉄芽球サラセミアという内容でした。誤った組合せは環状鉄芽球とサラセミアです。環状鉄芽球は核の周囲に鉄顆粒が環状に分布する赤芽球で、鉄芽球性貧血などで問題となる所見です。他の形態所見も、関連する病態との対応を整理します。",
+      "say": "2番は、環状鉄芽球サラセミアという内容でした。この記述は誤りです。誤った組合せは環状鉄芽球とサラセミアです。環状鉄芽球は核の周囲に鉄顆粒が環状に分布する赤芽球で、鉄芽球性貧血などで問題となる所見です。他の形態所見も、関連する病態との対応を整理します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -239,8 +239,7 @@
           "他の形態所見も、関連する病態との対応を整理する"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "symbols": [
@@ -253,6 +252,16 @@
       "literal": "H",
       "meaning": "英字・識別記号",
       "reading": "エイチ"
+    },
+    {
+      "literal": "Hegglin",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ヘグリン"
+    },
+    {
+      "literal": "May",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "メイ"
     }
   ]
 }

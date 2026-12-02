@@ -38,7 +38,7 @@
     "question_official_label": "31"
   },
   "ask": {
-    "text": "呈色反応について、当てはまるものを2つ選んでください。",
+    "text": "過酸化水素、ペルオキシダーゼ系呈色反応に必要な試薬を2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -69,7 +69,7 @@
       "id": "q31.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エー、ディー、ピー。",
+      "say": "1番。エーディーピー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "q31.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "呈色反応について、当てはまるものを2つ選んでください。",
+      "say": "過酸化水素、ペルオキシダーゼ系呈色反応に必要な試薬を2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -254,7 +254,10 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q31.reason1": 0,
+        "q31.reason2": 1
+      }
     }
   ],
   "symbols": [
@@ -265,18 +268,18 @@
     },
     {
       "literal": "ADP",
-      "meaning": "英字・識別記号",
-      "reading": "エー、ディー、ピー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーディーピー"
     },
     {
       "literal": "(P)",
       "meaning": "演算の括弧",
-      "reading": "、かっこ、\\1、かっこ閉じ、"
+      "reading": "ピー"
     },
     {
       "literal": "NAD",
-      "meaning": "英字・識別記号",
-      "reading": "エヌ、エー、ディー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エヌエーディー"
     },
     {
       "literal": "H",

@@ -35,7 +35,7 @@
     "question_official_label": "70"
   },
   "ask": {
-    "text": "微生物検査結果について、必要でないものを1つ選んでください。",
+    "text": "微生物検査結果について緊急報告が必要でないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q70.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。静脈血からイーscherichia coli が検出された場合。",
+      "say": "1番。静脈血からエシェリキア コリ が検出された場合。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -77,7 +77,7 @@
       "id": "q70.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。髄液からシーryptococcus neoformans が検出された場合。",
+      "say": "2番。髄液からクリプトコッカス ネオフォルマンス が検出された場合。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -88,7 +88,7 @@
       "id": "q70.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。皮膚からエスtaphylococcus epidermidis が検出された場合。",
+      "say": "3番。皮膚からスタフィロコッカス エピデルミディス が検出された場合。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q70.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。喀痰からエムycobacterium tuberculosis が検出された場合。",
+      "say": "4番。喀痰からマイコバクテリウム ツベルクローシス が検出された場合。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q70.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "微生物検査結果について、必要でないものを1つ選んでください。",
+      "say": "微生物検査結果について緊急報告が必要でないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q70.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、皮膚からエスtaphylococcus epidermidis が検出された場合。",
+      "say": "選ぶ答えは、3番。条件に当てはまらないものを選ぶ問題です。該当する記述は、「皮膚からスタフィロコッカス エピデルミディス が検出された場合」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q70.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、皮膚からエスtaphylococcus epidermidis が検出された場合という内容でした。皮膚からエスtaphylococcus epidermidisが検出された場合が、この設問で緊急報告を必要としない選択肢です。通常は無菌の部位からの病原体検出や、感染対策上重要な菌の検出と、皮膚常在菌の検出を区別します。",
+      "say": "3番は、皮膚からスタフィロコッカス エピデルミディス が検出された場合という内容でした。皮膚からスタフィロコッカス エピデルミディスが検出された場合が、この設問で緊急報告を必要としない選択肢です。通常は無菌の部位からの病原体検出や、感染対策上重要な菌の検出と、皮膚常在菌の検出を区別します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -235,8 +235,7 @@
           "通常は無菌の部位からの病原体検出や、感染対策上重要な菌の検出と、皮膚常在菌の検出を区別する"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "symbols": [
@@ -259,6 +258,46 @@
       "literal": "M",
       "meaning": "英字・識別記号",
       "reading": "エム"
+    },
+    {
+      "literal": "Staphylococcus",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "スタフィロコッカス"
+    },
+    {
+      "literal": "Mycobacterium",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "マイコバクテリウム"
+    },
+    {
+      "literal": "Cryptococcus",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "クリプトコッカス"
+    },
+    {
+      "literal": "tuberculosis",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "チュベルクローシス"
+    },
+    {
+      "literal": "Escherichia",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エシェリキア"
+    },
+    {
+      "literal": "epidermidis",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エピデルミディス"
+    },
+    {
+      "literal": "neoformans",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ネオフォルマンス"
+    },
+    {
+      "literal": "coli",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "コリ"
     }
   ]
 }

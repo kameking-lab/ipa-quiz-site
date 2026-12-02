@@ -35,7 +35,7 @@
     "question_official_label": "3"
   },
   "ask": {
-    "text": "尿沈渣について、当てはまるものを1つ選んでください。",
+    "text": "染色の有無にかかわらず尿沈渣に見える、内部に粒のある円柱状の構造物を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q3.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "尿沈渣の無染色標本、別冊エヌオー。 1アンペア、及びエスternheimer 染色標本、別冊エヌオー。 1ビー、を別に示す。矢印が示す構造物はどれか。",
+      "say": "尿沈渣の無染色標本、別冊1番のエー、及びスタンハイマー 染色標本、別冊1番のビーを別に示す。矢印が示す構造物はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -76,7 +76,7 @@
       "id": "q3.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "午後問3の別冊図、ピー、ディー、エフ 5ページ。",
+      "say": "別冊1番のエーが無染色で、ビーが染色した尿沈渣です。どちらの矢印も、細長い円柱状で内部に粒の見える構造を指します。",
       "transform_codes": [
         "figure"
       ],
@@ -141,7 +141,7 @@
       "id": "q3.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "尿沈渣について、当てはまるものを1つ選んでください。",
+      "say": "染色の有無にかかわらず尿沈渣に見える、内部に粒のある円柱状の構造物を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -162,7 +162,7 @@
       "id": "q3.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、顆粒円柱という内容でした。矢印の構造物は顆粒円柱です。円柱は尿細管内で形成され、その内部に顆粒状の成分を含むものを顆粒円柱といいます。無染色標本とエスternheimer染色標本の両方で、円柱状の輪郭と内部の顆粒を確認して判断します。",
+      "say": "1番は、顆粒円柱という内容でした。矢印の構造物は顆粒円柱です。円柱は尿細管内で形成され、その内部に顆粒状の成分を含むものを顆粒円柱といいます。無染色標本とスタンハイマー染色標本の両方で、円柱状の輪郭と内部の顆粒を確認して判断します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -174,7 +174,7 @@
       "id": "q3.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "無染色標本とエスternheimer染色標本の両方で、円柱状の輪郭と内部の顆粒を確認して判断します。",
+      "say": "無染色標本とスタンハイマー染色標本の両方で、円柱状の輪郭と内部の顆粒を確認して判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -259,8 +259,7 @@
           "無染色標本とSternheimer染色標本の両方で、円柱状の輪郭と内部の顆粒を確認して判断する"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "symbols": [
@@ -287,7 +286,12 @@
     {
       "literal": "PDF",
       "meaning": "英字・識別記号",
-      "reading": "ピー、ディー、エフ"
+      "reading": "ピーディーエフ"
+    },
+    {
+      "literal": "Sternheimer",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ステルンハイマー"
     }
   ],
   "figures": [
