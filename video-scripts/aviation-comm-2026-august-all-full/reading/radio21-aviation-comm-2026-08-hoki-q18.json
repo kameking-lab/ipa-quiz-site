@@ -34,7 +34,7 @@
     }
   },
   "ask": {
-    "text": "無線局運用規則の安全運航に該当するものを一番、正常運航に該当するものを二番として解答せよ。",
+    "text": "無線局運用規則で航空機の各通報を分類せよ。安全運航に該当するなら1番、正常運航に該当するなら2番。",
     "direction": "other",
     "selection": "all"
   },
@@ -137,7 +137,7 @@
       "id": "ask-10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "無線局運用規則の安全運航に該当するものを一番、正常運航に該当するものを二番として解答せよ。",
+      "say": "無線局運用規則で航空機の各通報を分類せよ。安全運航に該当するなら1番、正常運航に該当するなら2番。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -257,7 +257,7 @@
       "id": "summary-21",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "日常の言葉だけで区別しづらいときは、別表がどちらに列挙しているかで判断します。",
+      "say": "ア、エ、オは、安全運航の通報なので1番です。イの運航計画の変更と、ウの予定にない着陸は、正常運航の通報なので2番です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -272,7 +272,11 @@
       "judgement_span": "航空機の安全運航に関する通信",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-16"
+      "covered_by": [
+        "reason-16",
+        "reason-19",
+        "reason-20"
+      ]
     },
     {
       "choice_label": "2",
@@ -280,7 +284,10 @@
       "judgement_span": "航空機の正常運航に関する通信",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-17"
+      "covered_by": [
+        "reason-17",
+        "reason-18"
+      ]
     }
   ],
   "symbols": [
