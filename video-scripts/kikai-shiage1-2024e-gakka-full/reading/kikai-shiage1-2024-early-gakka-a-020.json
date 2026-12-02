@@ -1,0 +1,161 @@
+{
+  "question_id": "kikai-shiage1-2024-early-gakka-a-020",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B32-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B32-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "労働安全衛生法関係法令によれば、両頭研削盤の研削といしの直径が100mm以下の場合には、研削といしに覆いをつけなくてもよい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×",
+    "question_official_label": "A群 20"
+  },
+  "ask": {
+    "text": "労働安全衛生法関係法令では、研削といしの覆いに関する記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。研削といしの覆い。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法関係法令によれば、両頭研削盤の研削といしの直径が100ミリメートル以下の場合には、研削といしに覆いをつけなくてもよい。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q20.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q20.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法関係法令では、研削といしの覆いに関する記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q20.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "直径100ミリメートル以下なら研削といしに覆いをつけなくてもよいという記述でした。覆いは破片の飛散などから作業者を守ります。労働安全衛生規則のこの例外は、直径が50ミリメートル未満の場合です。100ミリメートル以下とは範囲が異なります。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q20.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "例外の境界は50ミリメートル未満なので、50ミリメートルは含みません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q20.reason1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.reason1"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "例外の境界は50ミリメートル未満なので、50ミリメートルは含みません。",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000032#Mp-At_117"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "100mm",
+      "meaning": "値と単位",
+      "reading": "100ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.reason1",
+        "q20.summary1"
+      ],
+      "kind": "compare",
+      "title": "研削といしの覆い",
+      "rows": [
+        [
+          "設問の条件",
+          "100 mm以下"
+        ],
+        [
+          "規則の例外",
+          "50 mm未満"
+        ]
+      ],
+      "progressive": false,
+      "caption": "規則の例外を確認"
+    }
+  ]
+}
