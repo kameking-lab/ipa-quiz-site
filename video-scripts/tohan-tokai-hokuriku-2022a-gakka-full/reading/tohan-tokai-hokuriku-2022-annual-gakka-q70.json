@@ -38,7 +38,7 @@
     "answer_official_label": "5"
   },
   "ask": {
-    "text": "脳や神経系の働きに関する記述の正誤について、正しい組み合わせはどれか。",
+    "text": "脳や神経系の働きに関する記述の正誤について、正しい組み合わせはどれか、1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -206,7 +206,7 @@
       "id": "q70.12",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "脳や神経系の働きに関する記述の正誤について、正しい組み合わせはどれか。",
+      "say": "脳や神経系の働きに関する記述の正誤について、正しい組み合わせはどれか、1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -238,7 +238,7 @@
       "id": "q70.15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「エー誤ビー誤シー正ディー誤」という組合せでした。",
+      "say": "5番は「エーは誤、ビーは誤、シーは正、ディーは誤」という組合せでした。",
       "transform_codes": [
         "label"
       ],
@@ -285,10 +285,54 @@
       "choice_label": null
     },
     {
+      "id": "q70.a401",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーは正しい、ビーは誤り、シーは誤り、ディーは正しい」の組合せでした。同じ記述を使って各選択肢を照合します。選びません。記述エーは誤りと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q70.a402",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エーは誤り、ビーは正しい、シーは誤り、ディーは誤り」の組合せでした。選びません。記述ビーは誤りと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q70.a403",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エーは正しい、ビーは誤り、シーは正しい、ディーは誤り」の組合せでした。選びません。記述エーは誤りと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q70.a404",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エーは誤り、ビーは正しい、シーは誤り、ディーは正しい」の組合せでした。選びません。記述ビーは誤りと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q70.20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "5番、エー誤ビー誤シー正ディー誤が、この問いで選ぶ内容です。",
+      "say": "先に記述を1つずつ判定し、その判定が全部そろう組合せを探します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -301,12 +345,13 @@
       "verdict": "incorrect",
       "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ正",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q70.16",
         "q70.17",
         "q70.18",
-        "q70.19"
+        "q70.19",
+        "q70.a401"
       ]
     },
     {
@@ -314,12 +359,13 @@
       "verdict": "incorrect",
       "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ誤",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q70.16",
         "q70.17",
         "q70.18",
-        "q70.19"
+        "q70.19",
+        "q70.a402"
       ]
     },
     {
@@ -327,12 +373,13 @@
       "verdict": "incorrect",
       "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q70.16",
         "q70.17",
         "q70.18",
-        "q70.19"
+        "q70.19",
+        "q70.a403"
       ]
     },
     {
@@ -340,12 +387,13 @@
       "verdict": "incorrect",
       "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q70.16",
         "q70.17",
         "q70.18",
-        "q70.19"
+        "q70.19",
+        "q70.a404"
       ]
     },
     {

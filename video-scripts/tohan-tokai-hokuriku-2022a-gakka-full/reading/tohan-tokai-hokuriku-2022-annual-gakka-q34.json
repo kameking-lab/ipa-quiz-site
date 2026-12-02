@@ -34,7 +34,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "止瀉薬及びその配合成分に関する記述のうち、正しいものの組み合わせはどれか。",
+    "text": "止瀉薬及びその配合成分に関する記述のうち、正しいものの組み合わせはどれか、1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -187,7 +187,7 @@
       "id": "q34.11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "止瀉薬及びその配合成分に関する記述のうち、正しいものの組み合わせはどれか。",
+      "say": "止瀉薬及びその配合成分に関する記述のうち、正しいものの組み合わせはどれか、1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -266,10 +266,43 @@
       "choice_label": null
     },
     {
+      "id": "q34.a401",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ビーとシー」の組合せでした。同じ記述の判定で各組合せを比べます。記述シーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q34.a402",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「シーとディー」の組合せでした。記述シーとディーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q34.a403",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エーとディー」の組合せでした。記述ディーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q34.19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "1番、エー、ビーが、この問いで選ぶ内容です。",
+      "say": "先に選ぶべき記述を決め、必要な記述が過不足なく入っている組合せを探します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -295,12 +328,13 @@
       "verdict": "incorrect",
       "judgement_span": "ｂ、ｃ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q34.15",
         "q34.16",
         "q34.17",
-        "q34.18"
+        "q34.18",
+        "q34.a401"
       ]
     },
     {
@@ -308,12 +342,13 @@
       "verdict": "incorrect",
       "judgement_span": "ｃ、ｄ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q34.15",
         "q34.16",
         "q34.17",
-        "q34.18"
+        "q34.18",
+        "q34.a402"
       ]
     },
     {
@@ -321,12 +356,13 @@
       "verdict": "incorrect",
       "judgement_span": "ａ、ｄ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q34.15",
         "q34.16",
         "q34.17",
-        "q34.18"
+        "q34.18",
+        "q34.a403"
       ]
     }
   ],

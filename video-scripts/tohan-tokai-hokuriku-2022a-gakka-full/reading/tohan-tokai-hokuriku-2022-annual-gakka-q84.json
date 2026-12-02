@@ -34,7 +34,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "一般用医薬品及び要指導医薬品に関する記述のうち、正しいものの組み合わせはどれか。",
+    "text": "一般用医薬品及び要指導医薬品に関する記述のうち、正しいものの組み合わせはどれか、1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -187,7 +187,7 @@
       "id": "q84.11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "一般用医薬品及び要指導医薬品に関する記述のうち、正しいものの組み合わせはどれか。",
+      "say": "一般用医薬品及び要指導医薬品に関する記述のうち、正しいものの組み合わせはどれか、1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -266,10 +266,43 @@
       "choice_label": null
     },
     {
+      "id": "q84.a401",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーとビー」の組合せでした。同じ記述の判定で各組合せを比べます。記述エーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q84.a402",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エーとシー」の組合せでした。記述エーとシーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q84.a403",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「シーとディー」の組合せでした。記述シーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q84.19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "3番、ビー、ディーが、この問いで選ぶ内容です。",
+      "say": "先に選ぶべき記述を決め、必要な記述が過不足なく入っている組合せを探します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -282,12 +315,13 @@
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q84.15",
         "q84.16",
         "q84.17",
-        "q84.18"
+        "q84.18",
+        "q84.a401"
       ]
     },
     {
@@ -295,12 +329,13 @@
       "verdict": "incorrect",
       "judgement_span": "ａ、ｃ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q84.15",
         "q84.16",
         "q84.17",
-        "q84.18"
+        "q84.18",
+        "q84.a402"
       ]
     },
     {
@@ -321,12 +356,13 @@
       "verdict": "incorrect",
       "judgement_span": "ｃ、ｄ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q84.15",
         "q84.16",
         "q84.17",
-        "q84.18"
+        "q84.18",
+        "q84.a403"
       ]
     }
   ],

@@ -33,7 +33,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "目の充血に関する記述について、( )の中に入れるべき字句の正しい組み合わせはどれか。",
+    "text": "目の充血に関する記述について、( )の中に入れるべき字句の正しい組み合わせはどれか、1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -183,7 +183,7 @@
       "id": "q67.11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "目の充血に関する記述について、空欄の中に入れるべき字句の正しい組み合わせはどれか。",
+      "say": "目の充血に関する記述について、空欄の中に入れるべき字句の正しい組み合わせはどれか、1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -246,6 +246,17 @@
       "choice_label": "4"
     },
     {
+      "id": "q67.a401",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「エー、破裂ビー、強膜シー、結膜」でした。ａには「拡張」が入ります、ｂには「結膜」が入ります、ｃには「強膜」が入ります。充血は血管が拡張して血液が多く流れ、赤く見える状態である。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q67.17",
       "role": "summary",
       "source_ref": "prompt",
@@ -294,8 +305,8 @@
       "verdict": "incorrect",
       "judgement_span": "ａ：破裂　ｂ：強膜　ｃ：結膜",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q67.13"
+      "reason_mode": "brief",
+      "covered_by": "q67.a401"
     }
   ],
   "visuals": [
