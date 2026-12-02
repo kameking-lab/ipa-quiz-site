@@ -385,6 +385,17 @@
       "choice_label": "10"
     },
     {
+      "id": "q25.27-distractors",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "1番の識別器出力では、信号を判定する前の波形が見られません。7番の「できない」は、波形から信号の状態を確認できる点に反します。8番の識別時刻と9番のクロック周波数は、縦や横の開きの大きさそのものではありません。5番の「小さく」では、読み取りに余裕を持たせる調整と逆になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "q25.27",
       "role": "summary",
       "source_ref": "answer_slots",
@@ -440,6 +451,46 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "q25.26"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "識別器出力",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q25.27-distractors"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "小さく",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q25.27-distractors"
+    },
+    {
+      "choice_label": "7",
+      "verdict": "incorrect",
+      "judgement_span": "できない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q25.27-distractors"
+    },
+    {
+      "choice_label": "8",
+      "verdict": "incorrect",
+      "judgement_span": "識別時刻",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q25.27-distractors"
+    },
+    {
+      "choice_label": "9",
+      "verdict": "incorrect",
+      "judgement_span": "クロック周波数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q25.27-distractors"
     }
   ],
   "figures": [

@@ -164,7 +164,7 @@
       "id": "q24.10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "SSB通信の特徴について、各記述が正しいなら1、誤っているなら2です。",
+      "say": "エスエスビー通信の特徴について、各記述が正しいなら1、誤っているなら2です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "q24.12",
       "role": "reason",
       "source_ref": "answer_slots[ア]",
-      "say": "アの記述は「SSB、J3E、波は、変調信号の有るときだけ放射される」という内容でした。搬送波抑圧のため変調信号がない時に送る成分がありません。",
+      "say": "アの記述は「エスエスビー、J3E、波は、変調信号の有るときだけ放射される」という内容でした。搬送波抑圧のため変調信号がない時に送る成分がありません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -196,7 +196,7 @@
       "id": "q24.13",
       "role": "reason",
       "source_ref": "answer_slots[イ]",
-      "say": "イの記述は「SSB、J3E、波は、AM、A3E、波に比べて選択性フェージングの影響を受けやすい」という内容でした。SSBは搬送波と両側波帯の選択性フェージングによるひずみを軽減する。",
+      "say": "イの記述は「エスエスビー、J3E、波は、エーエム、A3E、波に比べて選択性フェージングの影響を受けやすい」という内容でした。エスエスビーは搬送波と両側波帯の選択性フェージングによるひずみを軽減する。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -207,7 +207,7 @@
       "id": "q24.14",
       "role": "reason",
       "source_ref": "answer_slots[ウ]",
-      "say": "ウの記述は「SSB、J3E、通信方式は、AM、A3E、波の二つの側波帯を伝送して、変調信号を受信側で再現させる方式である」という内容でした。J3Eは二側波帯でなく一側波帯だけを伝送する。",
+      "say": "ウの記述は「エスエスビー、J3E、通信方式は、エーエム、A3E、波の二つの側波帯を伝送して、変調信号を受信側で再現させる方式である」という内容でした。J3Eは二側波帯でなく一側波帯だけを伝送する。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -218,7 +218,7 @@
       "id": "q24.15",
       "role": "reason",
       "source_ref": "answer_slots[エ]",
-      "say": "エの記述は「SSB、J3E、波の占有周波数帯幅は、変調信号が同じとき、AM、A3E、波のほぼ4分の1 である」という内容でした。同一音声帯域ならAMの両側波帯幅に対しSSBはほぼ半分で、4分の1ではない。",
+      "say": "エの記述は「エスエスビー、J3E、波の占有周波数帯幅は、変調信号が同じとき、エーエム、A3E、波のほぼ4分の1 である」という内容でした。同一音声帯域ならエーエムの両側波帯幅に対しエスエスビーはほぼ半分で、4分の1ではない。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -229,7 +229,7 @@
       "id": "q24.16",
       "role": "reason",
       "source_ref": "answer_slots[オ]",
-      "say": "オの記述は「SSB、J3E、波は、搬送波が抑圧されているため、他のSSB 波の混信時にビート妨害を生じない」という内容でした。J3Eでは搬送波が抑圧されるので、他のJ3E波が混信してもAMの搬送波同士の差周波によるビート妨害を生じない。これは混信による音声妨害全般がないという意味ではない。",
+      "say": "オの記述は「エスエスビー、J3E、波は、搬送波が抑圧されているため、他のエスエスビー 波の混信時にビート妨害を生じない」という内容でした。J3Eでは搬送波が抑圧されるので、他のJ3E波が混信してもエーエムの搬送波同士の差周波によるビート妨害を生じない。これは混信による音声妨害全般がないという意味ではない。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -292,6 +292,51 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "q24.16"
+    },
+    {
+      "choice_label": "2",
+      "slot_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.12"
+    },
+    {
+      "choice_label": "1",
+      "slot_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.13"
+    },
+    {
+      "choice_label": "1",
+      "slot_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.14"
+    },
+    {
+      "choice_label": "1",
+      "slot_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.15"
+    },
+    {
+      "choice_label": "2",
+      "slot_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.16"
     }
   ],
   "visuals": [
@@ -334,6 +379,18 @@
           "正しい"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AM",
+      "meaning": "電波の振幅を変えて伝える変調",
+      "reading": "エーエム"
+    },
+    {
+      "literal": "SSB",
+      "meaning": "2つの側波帯の片方を使う通信方式",
+      "reading": "エスエスビー"
     }
   ]
 }

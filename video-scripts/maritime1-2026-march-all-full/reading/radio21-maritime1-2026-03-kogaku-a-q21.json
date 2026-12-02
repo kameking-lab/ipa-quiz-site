@@ -289,7 +289,7 @@
       "id": "q21.18",
       "role": "reason",
       "source_ref": "answer_slots[ア]",
-      "say": "空欄アは「300海里」です。国際NAVTEXの対象は日本沿岸から約300海里なので6。",
+      "say": "空欄アは「300海里」です。国際ナブテックスの対象は日本沿岸から約300海里なので6。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -339,6 +339,17 @@
         "number_unit"
       ],
       "choice_label": "10"
+    },
+    {
+      "id": "q21.23-distractors",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "1番の800海里は対象とする距離より長いです。7番の418キロヘルツは国際放送の周波数と違います。8番は振幅を変える方式ですが、この問の方式は周波数を変えます。4番の毎秒400ビットは伝送速度に合いません。5番の放送内容は、局ごとに割り当てる放送時間とは別です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
     },
     {
       "id": "q21.23",
@@ -396,6 +407,46 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "q21.22"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "800海里",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.23-distractors"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "毎秒400ビット",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.23-distractors"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "放送内容",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.23-distractors"
+    },
+    {
+      "choice_label": "7",
+      "verdict": "incorrect",
+      "judgement_span": "418キロヘルツ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.23-distractors"
+    },
+    {
+      "choice_label": "8",
+      "verdict": "incorrect",
+      "judgement_span": "振幅偏移、エーエス変調方式",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.23-distractors"
     }
   ],
   "visuals": [
@@ -438,6 +489,13 @@
           "放送時間"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "NAVTEX",
+      "meaning": "船舶に航行警報などの文字情報を放送する仕組み",
+      "reading": "ナブテックス"
     }
   ]
 }

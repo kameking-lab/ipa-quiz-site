@@ -373,6 +373,17 @@
       "choice_label": "5"
     },
     {
+      "id": "q22.26-distractors",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "6番は、電流の式に余分な抵抗をかけています。7番は電源の電圧をそのまま使っていますが、端子間の電圧はその半分です。8番の開放では端子間をつなげません。4番の3分の2を使うと、並列の抵抗が合いません。10番も最後の回路の電流を求める分母が違います。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "q22.26",
       "role": "summary",
       "source_ref": "answer_slots",
@@ -428,6 +439,46 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "q22.25"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Rの3分の2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q22.26-distractors"
+    },
+    {
+      "choice_label": "6",
+      "verdict": "incorrect",
+      "judgement_span": "Rab×VabをRab足すR0で割る",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q22.26-distractors"
+    },
+    {
+      "choice_label": "7",
+      "verdict": "incorrect",
+      "judgement_span": "V",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q22.26-distractors"
+    },
+    {
+      "choice_label": "8",
+      "verdict": "incorrect",
+      "judgement_span": "開放",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q22.26-distractors"
+    },
+    {
+      "choice_label": "10",
+      "verdict": "incorrect",
+      "judgement_span": "2×Vを3×R1足すRで割る",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q22.26-distractors"
     }
   ],
   "figures": [
