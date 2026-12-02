@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { GLOSSARY } from "@/data/glossary";
 import { KEYWORD_PAGES } from "@/data/keywords";
 import {
@@ -49,7 +50,7 @@ describe("topicLinkHref — no dead /topics links from curated relatedTopics", (
     // これらは過去に 404 を出していた代表例（問題に未付与のタグ）
     for (const tag of ["AI", "OWASP", "XSS", "サブネット"]) {
       // データ上に存在する前提（存在しなければこのアサーションはスキップ的に真）
-      if (!findTopicByAnySlug(topicTagToSlug(tag))) {
+      if (!mergedTopic("topics", topicTagToSlug(tag)) && !findTopicByAnySlug(topicTagToSlug(tag))) {
         expect(topicLinkHref(tag)).toMatch(/^\/search\?q=/);
       }
     }

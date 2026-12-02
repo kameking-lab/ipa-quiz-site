@@ -9,7 +9,7 @@ import { publicBlogDates } from "@/lib/blog/editorial";
 import { getAllBlogSummaries } from "@/data/blog";
 import { getLastUpdatedISO } from "@/lib/questions/last-updated";
 import { SITE_BASE_URL } from "./config";
-import { isIndexableCategoryCollection } from "./collection-policy";
+import { mergedTopic } from "./topic-destinations";
 import {
   getAvailableExams,
   getQuestionsByExamStrict,
@@ -23,7 +23,7 @@ import {
   getSitemapQuestions,
   getSitemapChunkCount,
 } from "./sitemap-pagination";
-import { getHubTopics } from "./topics";
+import { getAllTopics } from "./topics";
 import { KEYWORD_PAGES } from "@/data/keywords";
 import { FEATURE_LANDING_PAGES } from "@/data/features";
 import { getAllEssayQuestions } from "@/lib/essay/load";
@@ -203,7 +203,7 @@ function getExamHubRoutes(): UrlEntry[] {
       });
     }
     for (const c of groupByCategory(questions)) {
-      if (!isIndexableCategoryCollection(c.count)) continue;
+      if (mergedTopic(exam, c.category)) continue;
       entries.push({
         url: `${SITE_BASE_URL}/${exam}/topic/${encodeURIComponent(c.category)}`,
         lastModified: CONTENT_LAST_UPDATED,
@@ -252,7 +252,7 @@ function getFpPracticalRoutes(): UrlEntry[] {
 }
 
 function getTopicHubRoutes(): UrlEntry[] {
-  return getHubTopics(80, 4).map((t) => ({
+  return getAllTopics().map((t) => ({
     url: `${SITE_BASE_URL}/topics/${encodeURIComponent(t.slug)}`,
     changeFrequency: "weekly",
     priority: 0.7,

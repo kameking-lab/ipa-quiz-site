@@ -38,6 +38,7 @@ import {
   questionPagePath,
   type QuestionRouteParams,
 } from "@/lib/seo/question-url";
+import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { examTopicPageExists } from "@/lib/seo/exam-meta";
 import { buildQuestionJsonLd, questionBreadcrumbItems, sessionLabel, withQuotaPaywall } from "@/lib/seo/question-jsonld";
 import { questionHeadingContext, questionSnippet, questionTitle } from "@/lib/seo/question-meta";
@@ -183,7 +184,7 @@ export default async function QuestionPage({
   // プレースホルダ/needsReview の場合、リンク先は 404 になる（例:
   // ap-2013a-am-q75 の「品質管理」）。strict プールに同分野の問題が一つも
   // 無ければリンクを張らずプレーンテキスト表示にして死リンクを防ぐ。
-  const topicPageExists = examTopicPageExists(q.exam, q.category);
+  const topicPageExists = !mergedTopic(q.exam, q.category) && examTopicPageExists(q.exam, q.category);
   const categoryLabel = practiceCategoryLabel(q.category, q.exam);
 
   // Sequential prev/next nav skips needsReview questions: their pages

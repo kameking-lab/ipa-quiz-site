@@ -4,7 +4,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getHomeDirectory, type HomeDirectoryItem } from "@/lib/home/home-directory";
 import { groupHomeDirectory } from "@/lib/home/grouped-directory";
-import { isIndexableCategoryCollection } from "@/lib/seo/collection-policy";
+import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { getAvailableExams, getQuestionsByExamStrict, groupByCategory, groupByYearSeason } from "@/lib/seo/exam-meta";
 import { SITE_BASE_URL } from "@/lib/seo/config";
 import type { ExamCode } from "@/lib/questions/types";
@@ -42,7 +42,7 @@ function examLinks(key: string, available: ReadonlySet<string>): SitemapExam | n
     code,
     years: groupByYearSeason(questions).map((g) => ({ href: `/${code}/${g.key}`, label: g.label })),
     topics: groupByCategory(questions)
-      .filter((c) => isIndexableCategoryCollection(c.count))
+      .filter((c) => !mergedTopic(code, c.category))
       .map((c) => ({ href: `/${code}/topic/${encodeURIComponent(c.category)}`, label: c.category })),
   };
 }
