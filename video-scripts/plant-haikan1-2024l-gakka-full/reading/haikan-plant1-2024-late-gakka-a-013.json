@@ -1,0 +1,148 @@
+{
+  "question_id": "haikan-plant1-2024-late-gakka-a-013",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B45-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B45-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "title": "問13。自動溶接の開先。",
+  "original": {
+    "prompt": "配管をサブマージアーク自動溶接で接続する場合、管の開先加工は、一般に、必要ない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×",
+    "question_official_label": "A群 13"
+  },
+  "ask": {
+    "text": "配管のサブマージアーク自動溶接では、一般に開先加工は不要であるという記述は正しいですか。まるかばつで答えてください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。自動溶接の開先。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "配管をサブマージアーク自動溶接で接続する場合、管の開先加工は、一般に、必要ない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q13.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q13.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "配管のサブマージアーク自動溶接では、一般に開先加工は不要であるという記述は正しいですか。まるかばつで答えてください。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解は、ばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q13.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "開先の形は管の厚さや継手に必要な溶込みで決まります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.reason1",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述を誤りとする選択です。記述の要点は、配管のサブマージアーク自動溶接では、一般に開先加工は不要である。自動溶接で溶込みが深くても、管端を必要な開先形状に整える工程は省けるとは限りません。この理由は、まるを選べない理由でもあります。実際は記述と合いません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "溶接の自動化と継手の事前加工は別の条件です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "配管をサブマージアーク自動溶接で接続する場合、管の開先加工は、一般に、必要ない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q13.reason1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "配管をサブマージアーク自動溶接で接続する場合、管の開先加工は、一般に、必要ない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason1"
+      ]
+    }
+  ]
+}

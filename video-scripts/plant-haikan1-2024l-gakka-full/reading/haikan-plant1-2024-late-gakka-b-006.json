@@ -1,0 +1,316 @@
+{
+  "question_id": "haikan-plant1-2024-late-gakka-b-006",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B45-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B45-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "title": "問31。圧力の単位換算。",
+  "original": {
+    "prompt": "次の単位換算率として、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "1気圧＝760mmHg"
+      },
+      {
+        "label_official": "ロ",
+        "text": "1hPa＝0.010197kgf/cm²"
+      },
+      {
+        "label_official": "ハ",
+        "text": "1MPa＝10.197kgf/cm²"
+      },
+      {
+        "label_official": "ニ",
+        "text": "1atm＝760mmHg"
+      }
+    ],
+    "answer_official_label": "ロ",
+    "question_official_label": "B群 6"
+  },
+  "ask": {
+    "text": "圧力の単位換算として誤っているものを1つ選ぶ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q31.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。圧力の単位換算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の単位換算率として、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.choice1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。一気圧は、水銀柱七百六十ミリメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q31.choice2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。一ヘクトパスカルは、一平方センチメートル当たり〇、〇一〇一九七重量キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q31.choice3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。一メガパスカルは、一平方センチメートル当たり一〇、一九七重量キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q31.choice4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。一気圧を表す一アトムは、水銀柱七百六十ミリメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q31.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "圧力の単位換算として誤っているものを1つ選ぶ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解は、ロ。1エイチピーエーと0.010197ケージーエフ割るシーエム2。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q31.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "1ヘクトパスカルは100パスカル、1メガパスカルは100万パスカルです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q31.reason2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。要点は、1エイチピーエーと0.010197ケージーエフ割るシーエム2。この記述が条件に合わないので、この肢を選びます。100を98066.5で割ると約0.0010197で、提示値は10倍です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q31.reason1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、1気圧と760エムエムエイチジー。この記述は条件に合います。標準大気圧は水銀柱で約760ミリメートルに相当します。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q31.reason3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。要点は、1メガパスカルと10.197ケージーエフ割るシーエム2。この記述は条件に合います。100万を98066.5で割ると約10.197です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q31.reason4",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。要点は、1エーティーエムと760エムエムエイチジー。この記述は条件に合います。エーティーエムは標準大気圧の単位なので、イと同じ換算です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q31.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一ヘクトパスカルの百パスカルを、九万八千六十六、五で割ると、約〇、〇〇一〇一九七重量キログラム毎平方センチメートルです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1気圧＝760mmHg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q31.reason1"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "1hPa＝0.010197kgf/cm²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q31.reason2"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "1MPa＝10.197kgf/cm²",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q31.reason3"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "1atm＝760mmHg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q31.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "hPa",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "エイチピーエー"
+    },
+    {
+      "literal": "kgf",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "ケージーエフ"
+    },
+    {
+      "literal": "cm",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "シーエム"
+    },
+    {
+      "literal": "mmHg",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "エムエムエイチジー"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "メガパスカルの単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "atm",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "エーティーエム"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "圧力の単位換算",
+      "rows": [
+        [
+          "1気圧と760 mmHg",
+          "標準大気圧は水銀柱で約760ミリメートルに相当します。"
+        ],
+        [
+          "1 hPaと0.010197 kgf/cm²",
+          "100を98066.5で割ると約0.0010197で、提示値は10倍です。"
+        ],
+        [
+          "1 MPaと10.197 kgf/cm²",
+          "100万を98066.5で割ると約10.197です。"
+        ],
+        [
+          "1 atmと760 mmHg",
+          "atmは標準大気圧の単位なので、イと同じ換算です。"
+        ]
+      ],
+      "caption": "単位をパスカルにそろえてから比を取ると、桁のずれを見つけられます。",
+      "pinned_numbers": [
+        [
+          "1 kgf/cm²",
+          "98 066.5 Pa"
+        ],
+        [
+          "1 hPa",
+          "100 Pa"
+        ],
+        [
+          "1 MPa",
+          "1 000 000 Pa"
+        ]
+      ],
+      "after_segment": [
+        "q31.axis",
+        "q31.reason2",
+        "q31.reason1",
+        "q31.reason3",
+        "q31.reason4",
+        "q31.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}
