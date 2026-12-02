@@ -1,0 +1,293 @@
+{
+  "question_id": "katei-hifuku-2025-annual-gakka-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7hifuku2_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7hifuku2_kaito.pdf#page=1"
+  },
+  "original": {
+    "prompt": "ウエスト60cmのアウターパンツに幅広のゴムテープを通す場合、どれくらいの長さが適当か。最も適するものを選びなさい。ただし、両端の重なり分は含まないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "46cm"
+      },
+      {
+        "label_official": "イ",
+        "text": "60cm"
+      },
+      {
+        "label_official": "ウ",
+        "text": "54cm"
+      },
+      {
+        "label_official": "エ",
+        "text": "68cm"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "ウエスト60センチのパンツに通す幅広のゴムは何センチですか。両端の重なり分を除いて一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。ウエストのゴムの長さ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ウエスト60センチメートルのアウターパンツに幅広のゴムテープを通す場合、どれくらいの長さが適当か。最も適するものを選びなさい。ただし、両端の重なり分は含まないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。46センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.c04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。60センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.c05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。54センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.c06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。68センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ウエスト60センチのパンツに通す幅広のゴムは何センチですか。両端の重なり分を除いて一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c08",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "正解はウ。54センチメートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.c09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件はウエスト60センチです。両端の重なりは足しません。この問題では、伸びるゴムをウエストの9割にします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。54センチメートル。9割を小数にすると0.9です。60に0.9をかけると54センチになります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.c11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。46センチメートル。46センチは、60センチの9割より短くなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.c12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。60センチメートル。60センチはウエストと同じ長さで、9割にした長さではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.c13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。68センチメートル。68センチはウエストより長くなり、9割という目安に合いません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.c14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ゴム本体の長さを求めてから、必要な場合だけ重なり分を足します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "46cm",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q19.c11"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "60cm",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q19.c12"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "54cm",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c10"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "68cm",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q19.c13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "長さの単位",
+      "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.c09",
+        "q19.c10"
+      ],
+      "kind": "calc",
+      "title": "計算の手順",
+      "rows": [
+        [
+          "ウエスト寸法",
+          "60 cm"
+        ],
+        [
+          "ゴムの目安",
+          "90% = 0.9"
+        ],
+        [
+          "重なり分を除く長さ",
+          "60 × 0.9 = 54 cm"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "ウエスト",
+          "60 cm"
+        ],
+        [
+          "両端の重なり",
+          "含めない"
+        ],
+        [
+          "本文に基づく計算の目安",
+          "90%"
+        ]
+      ]
+    }
+  ]
+}
