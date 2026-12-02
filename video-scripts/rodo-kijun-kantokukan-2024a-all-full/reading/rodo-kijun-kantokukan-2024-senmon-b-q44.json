@@ -54,10 +54,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "アルデヒドとケトンに関する記述A〜Eのうち、妥当なもののみを挙げているのはどれか。Aの記述、アルデヒドをアンモニア性硝酸銀水溶液に加えて静かに加熱すると、銀が析出する。Bの記述、エタノールを二クロム酸カリウムの硫酸酸性溶液で酸化すると、ホルムアルデヒドが生じる。Cの記述、アセトアルデヒドを酸化すると、酢酸が生じる。Dの記述、第一級アルコールを酸化すると、ケトンが生じる。Eの記述、アセトンの水溶液に、ヨウ素と水酸化ナトリウム水溶液を加えて温めると、特異臭をもつヨー。ドホルムが沈殿する。",
+      "say": "アルデヒドとケトンに関する記述エーからイーのうち、妥当なもののみを挙げているのはどれか。エーの記述、アルデヒドをアンモニア性硝酸銀水溶液に加えて静かに加熱すると、銀が析出する。ビーの記述、エタノールを二クロム酸カリウムの硫酸酸性溶液で酸化すると、ホルムアルデヒドが生じる。シーの記述、アセトアルデヒドを酸化すると、酢酸が生じる。ディーの記述、第一級アルコールを酸化すると、ケトンが生じる。イーの記述、アセトンの水溶液に、ヨウ素と水酸化ナトリウム水溶液を加えて温めると、特異臭をもつヨー。ドホルムが沈殿する。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -65,7 +66,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。A、B、C。",
+      "say": "1番。エー、ビー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -76,7 +77,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。A、C、E。",
+      "say": "2番。エー、シー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -87,7 +88,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。A、D、E。",
+      "say": "3番。エー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -98,7 +99,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。B、C、D。",
+      "say": "4番。ビー、シー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -109,7 +110,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。B、D、E。",
+      "say": "5番。ビー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -120,9 +121,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "アルデヒドとケトンに関する記述A〜Eのうち、妥当なもののみを挙げているのはどれですか。1つ選んでください。",
+      "say": "アルデヒドとケトンに関する記述エーからイーのうち、妥当なもののみを挙げているのはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -130,7 +132,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。A、C、Eです。",
+      "say": "正解は2番。エー、シー、イーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「A、C、E」という内容でした。Aは銀鏡反応、Cはアセトアルデヒドが酢酸へ酸化される反応です。Eはメチルケトンのヨードホルム反応です。",
+      "say": "2番は「エー、シー、イー」という内容でした。エーは銀鏡反応、シーはアセトアルデヒドが酢酸へ酸化される反応です。イーはメチルケトンのヨードホルム反応です。",
       "transform_codes": [
         "label",
         "format"
@@ -152,7 +154,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「A、B、C」という内容でした。Aの銀鏡反応とCの酢酸の生成は正しい。Bのエタノールの酸化ではアセトアルデヒドが生じる。",
+      "say": "1番は「エー、ビー、シー」という内容でした。エーの銀鏡反応とシーの酢酸の生成は正しい。ビーのエタノールの酸化ではアセトアルデヒドが生じる。",
       "transform_codes": [
         "label",
         "format"
@@ -163,7 +165,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「A、D、E」という内容でした。AとEは正しい。第一級アルコールの酸化で直接得られるのはアルデヒドなのでDが誤りです。",
+      "say": "3番は「エー、ディー、イー」という内容でした。エーとイーは正しい。第一級アルコールの酸化で直接得られるのはアルデヒドなのでディーが誤りです。",
       "transform_codes": [
         "label",
         "format"
@@ -174,7 +176,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「B、C、D」という内容でした。Cは正しいが、エタノールからホルムアルデヒドになるB、第一級アルコールからケトンになるDは誤りです。",
+      "say": "4番は「ビー、シー、ディー」という内容でした。シーは正しいが、エタノールからホルムアルデヒドになるビー、第一級アルコールからケトンになるディーは誤りです。",
       "transform_codes": [
         "label",
         "format"
@@ -185,7 +187,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「B、D、E」という内容でした。Eのヨードホルム反応は正しい。Bの生成物はアセトアルデヒドであり、Dの第一級アルコールもケトンにはならない。",
+      "say": "5番は「ビー、ディー、イー」という内容でした。イーのヨードホルム反応は正しい。ビーの生成物はアセトアルデヒドであり、ディーの第一級アルコールもケトンにはならない。",
       "transform_codes": [
         "label",
         "format"
@@ -196,9 +198,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "Aは銀鏡反応、Cはアセトアルデヒドが酢酸へ酸化される反応です。",
+      "say": "エーは銀鏡反応、シーはアセトアルデヒドが酢酸へ酸化される反応です。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -210,7 +213,7 @@
       "judgement_span": "Ａ、Ｂ、Ｃ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -218,7 +221,7 @@
       "judgement_span": "Ａ、Ｃ、Ｅ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -226,7 +229,7 @@
       "judgement_span": "Ａ、Ｄ、Ｅ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -234,7 +237,7 @@
       "judgement_span": "Ｂ、Ｃ、Ｄ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -242,7 +245,7 @@
       "judgement_span": "Ｂ、Ｄ、Ｅ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -270,6 +273,36 @@
       "literal": "E.",
       "meaning": "記述ラベル",
       "reading": "Eの記述、"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲・数値・数式の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "E",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
     }
   ],
   "visuals": [

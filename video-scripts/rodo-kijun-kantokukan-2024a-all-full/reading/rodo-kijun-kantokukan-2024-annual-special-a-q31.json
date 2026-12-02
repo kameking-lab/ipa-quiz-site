@@ -53,12 +53,13 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ある企業は労働と資本を用いて生産する。生産関数では、生産量xは労働投入量Lの3分の1乗と、資本投入量Kの3分の1乗の積である。また、生産物価格p、労働の価格である名目賃金率w、資本価格rは、どれも0より大きい。この企業が長期で労働と資本を調整して利潤を最大化するとき、労働需要として最も妥当なのはどれか。",
+      "say": "ある企業は労働と資本を用いて生産する。生産関数では、生産量xは労働投入量エルの3分の1乗と、資本投入量ケーの3分の1乗の積である。また、生産物価格p、労働の価格である名目賃金率w、資本価格rは、どれも0より大きい。この企業が長期で労働と資本を調整して利潤を最大化するとき、労働需要として最も妥当なのはどれか。",
       "transform_codes": [
         "format",
         "formula",
         "number_unit",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -175,7 +176,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「pの三乗をwとrの積で割る」という内容でした。二つの一階条件からK割るLイコールw割るrを得る。代入後の労働需要では、賃金率wは分母で2乗になる。",
+      "say": "2番は「pの三乗をwとrの積で割る」という内容でした。二つの一階条件からケー割るエルイコールw割るrを得る。代入後の労働需要では、賃金率wは分母で2乗になる。",
       "transform_codes": [
         "label",
         "format",
@@ -188,7 +189,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「pの三乗をwとrの二乗の積で割る」という内容でした。資本投入を労働投入で表すとKイコールwL割るrです。この関係を労働の限界生産物価値に代入すると、資本価格rは分母で1乗になる。",
+      "say": "3番は「pの三乗をwとrの二乗の積で割る」という内容でした。資本投入を労働投入で表すとケーイコールwL割るrです。この関係を労働の限界生産物価値に代入すると、資本価格rは分母で1乗になる。",
       "transform_codes": [
         "label",
         "format",
@@ -228,7 +229,7 @@
       "judgement_span": "pwr",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -236,7 +237,7 @@
       "judgement_span": "p³/(wr)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -244,7 +245,7 @@
       "judgement_span": "p³/(wr²)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -252,7 +253,7 @@
       "judgement_span": "p³/(27w²r)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "5",
@@ -260,7 +261,7 @@
       "judgement_span": "p³/(w²r)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -298,6 +299,16 @@
       "literal": "/",
       "meaning": "分子を分母で割る",
       "reading": "割る"
+    },
+    {
+      "literal": "L",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エル"
+    },
+    {
+      "literal": "K",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ケー"
     }
   ],
   "visuals": [

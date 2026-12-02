@@ -54,10 +54,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "カルシウム及びその化合物に関する記述A〜Eのうち、妥当なもののみを挙げているのはどれか。Aの記述、カルシウムの単体は、常温の水とは反応しない。Bの記述、水酸化カルシウムは生石灰と呼ばれ、この飽和水溶液に二酸化炭素を吹き込むと炭酸カルシウムの白色沈殿を生じる。Cの記述、塩化カルシウムは、凝固点降下の効果が大きいため、凍結防止剤に使用される。Dの記述、炭化カルシウムと水が反応すると、アセチレンが発生する。Eの記述、酸化カルシウムは、水と反応すると発熱する。",
+      "say": "カルシウム及びその化合物に関する記述エーからイーのうち、妥当なもののみを挙げているのはどれか。エーの記述、カルシウムの単体は、常温の水とは反応しない。ビーの記述、水酸化カルシウムは生石灰と呼ばれ、この飽和水溶液に二酸化炭素を吹き込むと炭酸カルシウムの白色沈殿を生じる。シーの記述、塩化カルシウムは、凝固点降下の効果が大きいため、凍結防止剤に使用される。ディーの記述、炭化カルシウムと水が反応すると、アセチレンが発生する。イーの記述、酸化カルシウムは、水と反応すると発熱する。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -65,7 +66,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。A、B、C。",
+      "say": "1番。エー、ビー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -76,7 +77,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。A、B、E。",
+      "say": "2番。エー、ビー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -87,7 +88,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。A、D、E。",
+      "say": "3番。エー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -98,7 +99,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。B、C、D。",
+      "say": "4番。ビー、シー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -109,7 +110,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。C、D、E。",
+      "say": "5番。シー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -120,9 +121,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "カルシウム及びその化合物に関する記述A〜Eのうち、妥当なもののみを挙げているのはどれですか。1つ選んでください。",
+      "say": "カルシウム及びその化合物に関する記述エーからイーのうち、妥当なもののみを挙げているのはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -130,7 +132,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。C、D、Eです。",
+      "say": "正解は5番。シー、ディー、イーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「C、D、E」という内容でした。塩化カルシウムは氷点を下げ、炭化カルシウムは水でアセチレンを生じる。酸化カルシウムの水和は発熱します。",
+      "say": "5番は「シー、ディー、イー」という内容でした。塩化カルシウムは氷点を下げ、炭化カルシウムは水でアセチレンを生じる。酸化カルシウムの水和は発熱します。",
       "transform_codes": [
         "label",
         "format"
@@ -152,7 +154,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「A、B、C」という内容でした。塩化カルシウムの用途を述べるCは正しい。カルシウムは水と反応し、また生石灰は酸化カルシウムです。",
+      "say": "1番は「エー、ビー、シー」という内容でした。塩化カルシウムの用途を述べるシーは正しい。カルシウムは水と反応し、また生石灰は酸化カルシウムです。",
       "transform_codes": [
         "label",
         "format"
@@ -163,7 +165,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「A、B、E」という内容でした。酸化カルシウムの水和を述べるEは正しい。Aの水と反応しない説明、Bの生石灰の名称は誤りです。",
+      "say": "2番は「エー、ビー、イー」という内容でした。酸化カルシウムの水和を述べるイーは正しい。エーの水と反応しない説明、ビーの生石灰の名称は誤りです。",
       "transform_codes": [
         "label",
         "format"
@@ -174,7 +176,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「A、D、E」という内容でした。炭化カルシウムからアセチレンが生じるDと、水和が発熱するEは正しい。単体のカルシウムは常温の水とも反応します。",
+      "say": "3番は「エー、ディー、イー」という内容でした。炭化カルシウムからアセチレンが生じるディーと、水和が発熱するイーは正しい。単体のカルシウムは常温の水とも反応します。",
       "transform_codes": [
         "label",
         "format"
@@ -185,7 +187,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「B、C、D」という内容でした。CとDは正しい。水酸化カルシウムは消石灰であり、生石灰ではない。",
+      "say": "4番は「ビー、シー、ディー」という内容でした。シーとディーは正しい。水酸化カルシウムは消石灰であり、生石灰ではない。",
       "transform_codes": [
         "label",
         "format"
@@ -210,7 +212,7 @@
       "judgement_span": "Ａ、Ｂ、Ｃ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -218,7 +220,7 @@
       "judgement_span": "Ａ、Ｂ、Ｅ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -226,7 +228,7 @@
       "judgement_span": "Ａ、Ｄ、Ｅ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -234,7 +236,7 @@
       "judgement_span": "Ｂ、Ｃ、Ｄ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "5",
@@ -242,7 +244,7 @@
       "judgement_span": "Ｃ、Ｄ、Ｅ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     }
   ],
   "symbols": [
@@ -270,6 +272,36 @@
       "literal": "E.",
       "meaning": "記述ラベル",
       "reading": "Eの記述、"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲・数値・数式の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "E",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
     }
   ],
   "visuals": [

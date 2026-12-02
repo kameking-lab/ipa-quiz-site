@@ -54,7 +54,7 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "実数全体で定義された連続関数f、x、が次の等式を満たすとき、f、x、として正しいのはどれか。f、x、イコール3xの2乗プラス∫マイナス1の2乗f、t、dt。",
+      "say": "実数全体で定義された連続関数、エフのエックスが次の等式を満たすとき、エフのエックスとして正しいのはどれか。エフのエックスは、3掛けるエックスの2乗に、エフのティーをマイナス1から2までティーで積分した値を足したものです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -152,7 +152,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「3xの2乗マイナス2分の9」という内容でした。積分の値はxによらない定数Kです。Kイコール9プラス3KからKイコールマイナス2分の9となります。",
+      "say": "2番は「3掛けるエックスの2乗から、2分の9を引く」です。積分は、ここでは関数の値を指定区間で足し合わせる計算です。条件の区間はマイナス1から2です。積分の値はエックスを含まないので、定数ケーと置きます。式から、エフのティーは3掛けるティーの2乗にケーを足したものです。3掛けるティーの2乗を積分すると、ティーの3乗の端での差です。8からマイナス1を引いて9です。定数ケーの部分は区間の幅3を掛けます。ケーは9足す3ケーに等しいので、ケーはマイナス2分の9です。",
       "transform_codes": [
         "label",
         "format",
@@ -165,7 +165,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「3xの2乗マイナス3」という内容でした。定積分をKとすると、Kイコール∫マイナス1の2乗、3tの2乗プラスK、dtイコール9プラス3Kです。Kイコールマイナス3ではこの等式が成り立たない。",
+      "say": "1番は「3掛けるエックスの2乗から3を引く」です。定数をマイナス3にすると、式の右辺に出る9足す3ケーは0です。左辺のマイナス3と一致しません。",
       "transform_codes": [
         "label",
         "format",
@@ -178,7 +178,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「3xの2乗マイナス2分の7」という内容でした。∫マイナス1の2乗3tの2乗dtイコール2の3乗マイナス、マイナス1、の3乗イコール9です。定数項はマイナス2分の7ではなくマイナス2分の9となります。",
+      "say": "3番は「3掛けるエックスの2乗から2分の7を引く」です。ティーの3乗は2で8、マイナス1でマイナス1です。端での差は7ではなく9です。",
       "transform_codes": [
         "label",
         "format",
@@ -191,7 +191,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「3xの2乗プラス3」という内容でした。積分区間の長さは3なので、Kイコール9プラス3Kの解は負になる。正の定数3ではない。",
+      "say": "4番は「3xの2乗プラス3」という内容でした。積分区間の長さは3なので、ケーイコール9プラス3ケーの解は負になる。正の定数3ではない。",
       "transform_codes": [
         "label",
         "format",
@@ -204,7 +204,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「3xの2乗プラス2分の9」という内容でした。定数を左辺にまとめるとマイナス2Kイコール9になる。符号を落としたプラス2分の9は合わない。",
+      "say": "5番は「3xの2乗プラス2分の9」という内容でした。定数を左辺にまとめるとマイナス2ケーイコール9になる。符号を落としたプラス2分の9は合わない。",
       "transform_codes": [
         "label",
         "format",
@@ -217,7 +217,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "積分の値はxによらない定数Kです。",
+      "say": "積分の区間と変数が固定されていれば、式の残りの変数に関係しない定数として扱えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -231,7 +231,7 @@
       "judgement_span": "3x²−3",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -239,7 +239,7 @@
       "judgement_span": "3x²−9/2",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -247,7 +247,7 @@
       "judgement_span": "3x²−7/2",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -255,7 +255,7 @@
       "judgement_span": "3x²＋3",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -263,7 +263,7 @@
       "judgement_span": "3x²＋9/2",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -311,23 +311,47 @@
       "literal": "³",
       "meaning": "上付き数字は指数",
       "reading": "の3乗"
+    },
+    {
+      "literal": "f(x)",
+      "meaning": "変数xについての関数",
+      "reading": "エフのエックス"
+    },
+    {
+      "literal": "∫₋₁² f(t) dt",
+      "meaning": "変数tについて区間を指定した定積分",
+      "reading": "エフのティーをマイナス1から2までティーで積分した値"
+    },
+    {
+      "literal": "K",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ケー"
     }
   ],
   "visuals": [
     {
       "after_segment": "s10",
-      "kind": "compare",
-      "title": "専門B",
+      "kind": "calc",
+      "title": "定積分を定数に置いて求める",
       "rows": [
         [
-          "選ぶ記述",
-          "3x2−9/2"
+          "積分をKと置く",
+          "f(t) ＝ 3t² + K"
         ],
         [
-          "判断の理由",
-          "積分の値はxによらない定数Kです"
+          "−1から2まで積分",
+          "K ＝ 2³ − (−1)³ + 3K ＝ 9 + 3K"
+        ],
+        [
+          "定数を解く",
+          "−2K ＝ 9 → K ＝ −9/2"
         ]
-      ]
+      ],
+      "pinned_numbers": [
+        "積分区間：−1〜2",
+        "関数の項：3x²"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -34,7 +34,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "指数関数の極限について、条件に当てはまるのはどれですか。1つ選んでください。",
+    "text": "エックスが0に近づくとき、指数関数と1次式の差をエックスの2乗で割った極限を1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,12 +54,13 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "xが0に近づくときの次の式の極限値はいくらか。分子は、eの2x乗から、2xたす1を引いた値です。分母はxの二乗です。",
+      "say": "xが0に近づくときの次の式の極限値はいくらか。分子は、イーの2x乗から、2xたす1を引いた値です。分母はxの二乗です。",
       "transform_codes": [
         "format",
         "formula",
         "number_unit",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -106,7 +107,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。自然対数の底e。",
+      "say": "4番。自然対数の底イー。",
       "transform_codes": [
         "label",
         "formula",
@@ -132,7 +133,7 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指数関数の極限について、条件に当てはまるのはどれですか。1つ選んでください。",
+      "say": "エックスが0に近づくとき、指数関数と1次式の差をエックスの2乗で割った極限を1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +154,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「2」という内容でした。条件は、xの記述、ならば0、eの指数は2x、分母xの2乗です。指数関数を0の近くで表すと、最初は1、次が2x、その次が2xの二乗を2で割った項です。分子から1と2xが消えます。残った二次の項は2かけるxの二乗です。分母のxの二乗で割ると2が残ります。より高い次数の項は0に近づきます。",
+      "say": "3番は「2」という内容でした。条件は、xの記述、ならば0、イーの指数は2x、分母xの2乗です。指数関数を0の近くで表すと、最初は1、次が2x、その次が2xの二乗を2で割った項です。分子から1と2xが消えます。残った二次の項は2かけるxの二乗です。分母のxの二乗で割ると2が残ります。より高い次数の項は0に近づきます。1番の「0」と2番の「1」は、同じ理由で当てはまりません。",
       "transform_codes": [
         "label",
         "format",
@@ -165,7 +166,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「自然対数の底e」という内容でした。指数関数のxイコール0での値は1であり、それも分子で引かれている。求める値は2次項の係数なのでeは残らない。",
+      "say": "4番は「自然対数の底e」という内容でした。指数関数のxイコール0での値は1であり、それも分子で引かれている。求める値は2次項の係数なのでイーは残らない。",
       "transform_codes": [
         "label",
         "format",
@@ -221,7 +222,7 @@
       "judgement_span": "2",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -229,7 +230,7 @@
       "judgement_span": "e",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "5",
@@ -237,7 +238,7 @@
       "judgement_span": "∞",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -280,6 +281,11 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    },
+    {
+      "literal": "e",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
     }
   ],
   "visuals": [

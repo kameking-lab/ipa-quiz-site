@@ -64,10 +64,11 @@
       "id": "s03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "図のように、頂点Oにおいて中心軸とのなす角度が30度の滑らかな円錐面が、中心軸を鉛直に、Oを下にして置かれている。Oとの距離l1の点Aから、質量mの小球を速さvで滑らせたところ、小球は円錐面に沿って運動し、Oとの距離l2の点Bを通過した。Bにおける小球の速さとして最も妥当なのはどれか。ただし、重力加速度の大きさをgとする。",
+      "say": "図のように、頂点オーにおいて中心軸とのなす角度が30度の滑らかな円錐面が、中心軸を鉛直に、オーを下にして置かれている。オーとの距離l1の点エーから、質量mの小球を速さvで滑らせたところ、小球は円錐面に沿って運動し、オーとの距離l2の点ビーを通過した。ビーにおける小球の速さとして最も妥当なのはどれか。ただし、重力加速度の大きさをgとする。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -151,9 +152,10 @@
       "id": "s10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "Bにおける小球の速さとして最も妥当なのはどれですか。1つ選んでください。",
+      "say": "ビーにおける小球の速さとして最も妥当なのはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -172,7 +174,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「vの二乗に、ルート3とgと、l1ひくl2の積を足した値の平方根」という内容でした。条件は、30度、円錐面と中心軸の角、l1、OとAの距離、l2、OとBの距離です。点Aの高さは、Oからの距離l1に30度の余弦をかけた値です。Bも同じように求めます。位置エネルギーが減った分だけ、運動エネルギーが増えます。速さの二乗に加えるのは、高さの差に重力加速度の2倍をかけた値です。30度の余弦はルート3の半分なので、係数はルート3になります。",
+      "say": "4番は「vの二乗に、ルート3とgと、l1ひくl2の積を足した値の平方根」という内容でした。条件は、30度、円錐面と中心軸の角、l1、オーとエーの距離、l2、オーとビーの距離です。点エーの高さは、オーからの距離l1に30度の余弦をかけた値です。ビーも同じように求めます。位置エネルギーが減った分だけ、運動エネルギーが増えます。速さの二乗に加えるのは、高さの差に重力加速度の2倍をかけた値です。30度の余弦はルート3の半分なので、係数はルート3になります。",
       "transform_codes": [
         "label",
         "format",
@@ -184,7 +186,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「vの二乗から、ルート3とgと、l1たすl2の積を引いた値の平方根」という内容でした。Bの方が低いため、小球は速くなる。運動エネルギーの差には高さの差を使い、二つの距離を足さない。",
+      "say": "1番は「vの二乗から、ルート3とgと、l1たすl2の積を引いた値の平方根」という内容でした。ビーの方が低いため、小球は速くなる。運動エネルギーの差には高さの差を使い、二つの距離を足さない。",
       "transform_codes": [
         "label",
         "format"
@@ -208,7 +210,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「vの二乗に、gと、l1たすl2の積を足した値の平方根」という内容でした。同じ頂点Oから測った二つの高さの差を使う。l1とl2を足すと位置エネルギーの差にならない。",
+      "say": "3番は「vの二乗に、gと、l1たすl2の積を足した値の平方根」という内容でした。同じ頂点オーから測った二つの高さの差を使う。l1とl2を足すと位置エネルギーの差にならない。",
       "transform_codes": [
         "label",
         "format"
@@ -232,9 +234,10 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "点Aの高さは、Oからの距離l1に30度の余弦をかけた値です。",
+      "say": "点エーの高さは、オーからの距離l1に30度の余弦をかけた値です。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -246,7 +249,7 @@
       "judgement_span": "√[v²−√3g(l₁＋l₂)]",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "2",
@@ -254,7 +257,7 @@
       "judgement_span": "√[v²＋g(l₁−l₂)]",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "3",
@@ -262,7 +265,7 @@
       "judgement_span": "√[v²＋g(l₁＋l₂)]",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s15"
     },
     {
       "choice_label": "4",
@@ -270,7 +273,7 @@
       "judgement_span": "√[v²＋√3g(l₁−l₂)]",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "5",
@@ -278,7 +281,7 @@
       "judgement_span": "√[v²＋√3g(l₁＋l₂)]",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s16"
     }
   ],
   "figures": [
@@ -356,6 +359,21 @@
       "literal": "g",
       "meaning": "単位",
       "reading": "グラム"
+    },
+    {
+      "literal": "O",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "オー"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
     }
   ],
   "visuals": [

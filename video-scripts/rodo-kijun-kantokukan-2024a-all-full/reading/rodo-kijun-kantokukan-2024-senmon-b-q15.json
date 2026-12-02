@@ -54,12 +54,13 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "次の行列Aの逆行列の2行目の成分として正しいのはどれか。行列Aの1行目は4、0、1。2行目は0、マイナス1、2。3行目は3、0、1です。",
+      "say": "次の行列エーの逆行列の2行目の成分として正しいのはどれか。行列エーの1行目は4、0、1。2行目は0、マイナス1、2。3行目は3、0、1です。",
       "transform_codes": [
         "format",
         "formula",
         "number_unit",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -132,9 +133,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "次の行列Aの逆行列の2行目の成分として正しいのはどれですか。1つ選んでください。",
+      "say": "次の行列エーの逆行列の2行目の成分として正しいのはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -230,7 +232,7 @@
       "judgement_span": "(−6, −1, 8)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -238,7 +240,7 @@
       "judgement_span": "(−3, −1, 2)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "3",
@@ -246,7 +248,7 @@
       "judgement_span": "(−3, 0, 4)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -254,7 +256,7 @@
       "judgement_span": "(−2, −1, 8)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -262,7 +264,7 @@
       "judgement_span": "(6, −1, 8)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -300,6 +302,11 @@
       "literal": "+",
       "meaning": "加算または正の符号",
       "reading": "プラス"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
     }
   ],
   "visuals": [

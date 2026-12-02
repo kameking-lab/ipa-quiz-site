@@ -34,7 +34,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "専門Bについて、条件に当てはまるのはどれですか。1つ選んでください。",
+    "text": "酸化還元反応の前後で、指定された原子の酸化数が最も大きく変化する反応を1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。2H2SプラスSO2ならば3Sプラス2H2O、H2SとSの硫黄。",
+      "say": "1番。2H2SプラスSO2ならば3エスプラス2H2O、H2Sとエスの硫黄。",
       "transform_codes": [
         "label",
         "format",
@@ -129,7 +129,7 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "専門Bについて、条件に当てはまるのはどれですか。1つ選んでください。",
+      "say": "酸化還元反応の前後で、指定された原子の酸化数が最も大きく変化する反応を1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「4NH3プラス5O2ならば4NOプラス6H2O、窒素」という内容でした。アンモニアのNはマイナス3、NOのNはプラス2です。変化の大きさ5が選択肢中で最も大きい。",
+      "say": "2番は「4NH3プラス5O2ならば4NOプラス6H2O、窒素」という内容でした。アンモニアのエヌはマイナス3、NOのエヌはプラス2です。変化の大きさ5が選択肢中で最も大きい。",
       "transform_codes": [
         "label",
         "format",
@@ -163,7 +163,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「2H2SプラスSO2ならば3Sプラス2H2O、H2SとSの硫黄」という内容でした。下線の硫化水素中のSはマイナス2から単体の0へ変わる。変化の大きさは2です。",
+      "say": "1番は「2H2SプラスSO2ならば3エスプラス2H2O、H2Sとエスの硫黄」という内容でした。下線の硫化水素中のエスはマイナス2から単体の0へ変わる。変化の大きさは2です。",
       "transform_codes": [
         "label",
         "format",
@@ -176,7 +176,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「SO2プラスI2プラス2H2OならばH2SO4プラス2HI、硫黄」という内容でした。SO2のSはプラス4、硫酸のSはプラス6です。酸化数の変化は2です。",
+      "say": "3番は「SO2プラスI2プラス2H2OならばH2SO4プラス2HI、硫黄」という内容でした。SO2のエスはプラス4、硫酸のエスはプラス6です。酸化数の変化は2です。",
       "transform_codes": [
         "label",
         "format",
@@ -215,9 +215,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アンモニアのNはマイナス3、NOのNはプラス2です。",
+      "say": "アンモニアのエヌはマイナス3、NOのエヌはプラス2です。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -229,7 +230,7 @@
       "judgement_span": "2H₂S ＋ SO₂ → 3S ＋ 2H₂O（H₂SとSの硫黄）",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -237,7 +238,7 @@
       "judgement_span": "4NH₃ ＋ 5O₂ → 4NO ＋ 6H₂O（窒素）",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -245,7 +246,7 @@
       "judgement_span": "SO₂ ＋ I₂ ＋ 2H₂O → H₂SO₄ ＋ 2HI（硫黄）",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -253,7 +254,7 @@
       "judgement_span": "MnO₂ ＋ 4HCl → MnCl₂ ＋ 2H₂O ＋ Cl₂（マンガン）",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -261,7 +262,7 @@
       "judgement_span": "2Al ＋ 6HCl → 2AlCl₃ ＋ 3H₂（アルミニウム）",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -279,6 +280,16 @@
       "literal": "−",
       "meaning": "負の符号",
       "reading": "マイナス"
+    },
+    {
+      "literal": "S",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エス"
+    },
+    {
+      "literal": "N",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エヌ"
     }
   ]
 }

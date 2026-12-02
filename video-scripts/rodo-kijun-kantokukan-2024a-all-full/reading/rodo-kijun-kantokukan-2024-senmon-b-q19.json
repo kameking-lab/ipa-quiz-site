@@ -64,10 +64,11 @@
       "id": "s03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "図のように、ばね定数がそれぞれk、2kの軽いばねP、Qを直列につなぎ、Pの一端を天井に取り付け、質量mの物体を静かにつるしたところ、ばねは伸びて静止した。このとき、P、Qそれぞれの自然長からの伸びを合わせたものとして最も妥当なのはどれか。ただし、重力加速度の大きさをgとする。",
+      "say": "図のように、ばね定数がそれぞれk、2kの軽いばねピー、キューを直列につなぎ、ピーの一端を天井に取り付け、質量mの物体を静かにつるしたところ、ばねは伸びて静止した。このとき、ピー、キューそれぞれの自然長からの伸びを合わせたものとして最も妥当なのはどれか。ただし、重力加速度の大きさをgとする。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -151,9 +152,10 @@
       "id": "s10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "このとき、P、Qそれぞれの自然長からの伸びを合わせたものとして最も妥当なのはどれですか。1つ選んでください。",
+      "say": "このとき、ピー、キューそれぞれの自然長からの伸びを合わせたものとして最も妥当なのはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -172,7 +174,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「3とmとgの積を2kで割る」という内容でした。条件は、k、ばねP、2k、ばねQ、m、物体の質量、g、重力加速度です。直列につないだ2本のばねには、物体の重さと同じ大きさの力がかかります。伸びは力をばね定数で割ります。Pではmgをkで割り、Qではmgを2kで割ります。足すと3ミリグラムを2kで割った値です。",
+      "say": "3番は「3とmとgの積を2kで割る」という内容でした。条件は、k、ばねピー、2k、ばねキュー、m、物体の質量、g、重力加速度です。直列につないだ2本のばねには、物体の重さと同じ大きさの力がかかります。伸びは力をばね定数で割ります。ピーではmgをkで割り、キューではmgを2kで割ります。足すと3ミリグラムを2kで割った値です。",
       "transform_codes": [
         "label",
         "format",
@@ -208,7 +210,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「3とmとgの積をkで割る」という内容でした。硬いQはPの半分しか伸びません。2本を合わせた伸びはPの1.5倍です。",
+      "say": "4番は「3とmとgの積をkで割る」という内容でした。硬いキューはピーの半分しか伸びません。2本を合わせた伸びはピーの1.5倍です。",
       "transform_codes": [
         "label",
         "format",
@@ -220,7 +222,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「5とmとgの積をkで割る」という内容でした。伸びを足すときは、ばね定数が大きいQの伸びを小さく数えます。",
+      "say": "5番は「5とmとgの積をkで割る」という内容でした。伸びを足すときは、ばね定数が大きいキューの伸びを小さく数えます。",
       "transform_codes": [
         "label",
         "format"
@@ -245,7 +247,7 @@
       "judgement_span": "mg/(2k)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "2",
@@ -253,7 +255,7 @@
       "judgement_span": "mg/k",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "3",
@@ -261,7 +263,7 @@
       "judgement_span": "3mg/(2k)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -269,7 +271,7 @@
       "judgement_span": "3mg/k",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s15"
     },
     {
       "choice_label": "5",
@@ -277,7 +279,7 @@
       "judgement_span": "5mg/k",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s16"
     }
   ],
   "figures": [
@@ -305,6 +307,16 @@
       "literal": "mg",
       "meaning": "単位",
       "reading": "ミリグラム"
+    },
+    {
+      "literal": "P",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "Q",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "キュー"
     }
   ],
   "visuals": [

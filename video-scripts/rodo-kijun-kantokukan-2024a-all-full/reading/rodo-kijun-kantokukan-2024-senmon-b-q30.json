@@ -146,7 +146,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「Heは次の値より大きい。H2Oは次の値より大きい。N2」という内容でした。分子の平均速さは括弧の中のT割るM、全体の平方根に比例します。絶対温度を使うとHe、H2O、N2のT割るMはそれぞれ125、50、25です。",
+      "say": "2番は「Heは次の値より大きい。H2Oは次の値より大きい。N2」という内容でした。分子の平均速さは括弧の中のティー割るエム、全体の平方根に比例します。絶対温度を使うとHe、H2O、N2のティー割るエムはそれぞれ125、50、25です。",
       "transform_codes": [
         "label",
         "format",
@@ -159,7 +159,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「Heは次の値より大きい。N2は次の値より大きい。H2O」という内容でした。H2OのT割るMは18分の900イコール50で、N2の28分の700イコール25を上回る。N2よりH2Oが速い。",
+      "say": "1番は「Heは次の値より大きい。N2は次の値より大きい。H2O」という内容でした。H2Oのティー割るエムは18分の900イコール50で、N2の28分の700イコール25を上回る。N2よりH2Oが速い。",
       "transform_codes": [
         "label",
         "format",
@@ -172,7 +172,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「N2は次の値より大きい。Heは次の値より大きい。H2O」という内容でした。N2の分子量はHeより大きく、T割るMも小さい。N2がHeより速くなる条件ではない。",
+      "say": "3番は「N2は次の値より大きい。Heは次の値より大きい。H2O」という内容でした。N2の分子量はHeより大きく、ティー割るエムも小さい。N2がHeより速くなる条件ではない。",
       "transform_codes": [
         "label",
         "format",
@@ -184,7 +184,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「N2は次の値より大きい。H2Oは次の値より大きい。He」という内容でした。N2は比較した三つのうちT割るMが最小です。温度だけで順位は決まらない。",
+      "say": "4番は「N2は次の値より大きい。H2Oは次の値より大きい。He」という内容でした。N2は比較した三つのうちティー割るエムが最小です。温度だけで順位は決まらない。",
       "transform_codes": [
         "label",
         "format",
@@ -196,7 +196,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「H2Oは次の値より大きい。Heは次の値より大きい。N2」という内容でした。H2Oの絶対温度は高いが分子量も大きい。T割るMで比較するとHeの方が速い。",
+      "say": "5番は「H2Oは次の値より大きい。Heは次の値より大きい。N2」という内容でした。H2Oの絶対温度は高いが分子量も大きい。ティー割るエムで比較するとHeの方が速い。",
       "transform_codes": [
         "label",
         "format",
@@ -208,9 +208,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "分子の平均速さは括弧の中のT割るM、全体の平方根に比例します。",
+      "say": "分子の平均速さは括弧の中のティー割るエム、全体の平方根に比例します。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -222,7 +223,7 @@
       "judgement_span": "He＞N₂＞H₂O",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -230,7 +231,7 @@
       "judgement_span": "He＞H₂O＞N₂",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -238,7 +239,7 @@
       "judgement_span": "N₂＞He＞H₂O",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -246,7 +247,7 @@
       "judgement_span": "N₂＞H₂O＞He",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -254,7 +255,7 @@
       "judgement_span": "H₂O＞He＞N₂",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -292,6 +293,16 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    },
+    {
+      "literal": "T",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ティー"
+    },
+    {
+      "literal": "M",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エム"
     }
   ],
   "visuals": [

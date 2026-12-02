@@ -64,10 +64,11 @@
       "id": "s03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "図のように、質量が2メートルで長さが5リットルの一様な棒の端点Aに糸で物体をつなぎ、Aから2リットルだけ離れた点Oで棒をつるすと、棒は水平に静止した。このとき、物体の質量として最も妥当なのはどれか。",
+      "say": "図のように、質量がエムの2倍で長さがエルの5倍の一様な棒の端点エーに糸で物体をつなぎ、エーからエルの2倍だけ離れた点オーで棒をつるすと、棒は水平に静止した。このとき、物体の質量として最も妥当なのはどれか。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -86,7 +87,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。m。",
+      "say": "1番。エム。",
       "transform_codes": [
         "label",
         "format"
@@ -97,7 +98,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。m割る2。",
+      "say": "2番。エム割る2。",
       "transform_codes": [
         "label",
         "format",
@@ -110,7 +111,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。m割る3。",
+      "say": "3番。エム割る3。",
       "transform_codes": [
         "label",
         "format",
@@ -123,7 +124,7 @@
       "id": "s08",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。m割る4。",
+      "say": "4番。エム割る4。",
       "transform_codes": [
         "label",
         "format",
@@ -136,7 +137,7 @@
       "id": "s09",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。m割る5。",
+      "say": "5番。エム割る5。",
       "transform_codes": [
         "label",
         "format",
@@ -159,7 +160,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。m割る2です。",
+      "say": "正解は2番。エム割る2です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +171,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「m割る2」という内容でした。棒の重心はOから0.5リットルであり、棒のモーメントは2ミリグラムかける0.5リットルです。Aの腕は2リットルなので物体の質量はm割る2になる。",
+      "say": "2番は「エムの半分」です。棒は質量がエムの2倍で、長さがエルの5倍です。端のエーからエルの2倍の位置、オーでつるします。均一な棒の重心は、真ん中のエルの2.5倍の位置です。支点から重心までは、エルの0.5倍です。棒の重さにエルの0.5倍を掛けて、棒を回そうとする力の効果が出ます。物体までの距離はエルの2倍です。棒の側と釣り合うように逆算すると、物体の質量はエムの半分になります。",
       "transform_codes": [
         "label",
         "format",
@@ -183,7 +184,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「m」という内容でした。棒の重心はAから2.5リットル、Oから0.5リットルの位置です。質量mを腕2リットルのAに置くと、物体側のモーメントが大きすぎる。",
+      "say": "1番は「m」という内容でした。棒の重心はエーからエルの2.5倍、オーからエルの0.5倍の位置です。質量mを腕エルの2倍のエーに置くと、物体側のモーメントが大きすぎる。",
       "transform_codes": [
         "label",
         "format",
@@ -195,7 +196,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「m割る3」という内容でした。m割る3の物体のモーメントは、3分の2、mglで、棒のmglに届かない。",
+      "say": "3番は「エム割る3」という内容でした。エム割る3の物体のモーメントは、3分の2、エム掛けるジー掛けるエルで、棒のエム掛けるジー掛けるエルに届かない。",
       "transform_codes": [
         "label",
         "format",
@@ -208,7 +209,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「m割る4」という内容でした。m割る4を腕2リットルの位置に置くと、物体のモーメントはmgl割る2です。棒のmglと釣り合わない。",
+      "say": "4番は「エム割る4」という内容でした。エム割る4を腕エルの2倍の位置に置くと、物体のモーメントはエム掛けるジー掛けるエル割る2です。棒のエム掛けるジー掛けるエルと釣り合わない。",
       "transform_codes": [
         "label",
         "format",
@@ -221,7 +222,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「m割る5」という内容でした。m割る5の物体のモーメントは、5分の2、mglです。棒の重心によるmglより小さい。",
+      "say": "5番は「エム割る5」という内容でした。エム割る5の物体のモーメントは、5分の2、エム掛けるジー掛けるエルです。棒の重心によるエム掛けるジー掛けるエルより小さい。",
       "transform_codes": [
         "label",
         "format",
@@ -234,7 +235,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "棒の重心はOから0.5リットルであり、棒のモーメントは2ミリグラムかける0.5リットルです。",
+      "say": "棒が水平に釣り合うときは、左右それぞれで重さに支点からの距離を掛けて比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -248,7 +249,7 @@
       "judgement_span": "m",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "2",
@@ -256,7 +257,7 @@
       "judgement_span": "m/2",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -264,7 +265,7 @@
       "judgement_span": "m/3",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "4",
@@ -272,7 +273,7 @@
       "judgement_span": "m/4",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s15"
     },
     {
       "choice_label": "5",
@@ -280,7 +281,7 @@
       "judgement_span": "m/5",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s16"
     }
   ],
   "figures": [
@@ -300,24 +301,9 @@
   ],
   "symbols": [
     {
-      "literal": "m",
-      "meaning": "単位",
-      "reading": "メートル"
-    },
-    {
-      "literal": "l",
-      "meaning": "単位",
-      "reading": "リットル"
-    },
-    {
       "literal": "/",
       "meaning": "分子を分母で割る",
       "reading": "割る"
-    },
-    {
-      "literal": "mg",
-      "meaning": "単位",
-      "reading": "ミリグラム"
     },
     {
       "literal": "×",
@@ -333,6 +319,48 @@
       "literal": "2/5",
       "meaning": "分数",
       "reading": "5分の2"
+    },
+    {
+      "literal": "m",
+      "meaning": "質量を表す変数",
+      "reading": "エム"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "O",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "オー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "棒の重心とつるす位置",
+      "rows": [
+        [
+          "棒の重心までの距離",
+          "2.5l − 2l ＝ 0.5l"
+        ],
+        [
+          "支点で釣り合う条件",
+          "(物体の質量) × 2l ＝ 2m × 0.5l"
+        ],
+        [
+          "物体の質量",
+          "m/2"
+        ]
+      ],
+      "pinned_numbers": [
+        "棒の質量：2m",
+        "棒の長さ：5l",
+        "Aから支点O：2l"
+      ],
+      "progressive": true
     }
   ]
 }

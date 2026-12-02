@@ -53,11 +53,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ある経済において、公衆の保有する現金通貨をC、預金通貨をD、市中銀行の預金準備をRとする。今、現金、預金比率、C割るD、が0.4、預金準備率、R割るD、が0.1で、いずれも一定であるとした場合、ハイパワード、マネーを20兆円増加させたときに増加するマネー、サプライとして最も妥当なのはどれか。",
+      "say": "ある経済において、公衆の保有する現金通貨をシー、預金通貨をディー、市中銀行の預金準備をアールとする。今、現金、預金比率、シー割るディー、が0.4、預金準備率、アール割るディー、が0.1で、いずれも一定であるとした場合、ハイパワード、マネーを20兆円増加させたときに増加するマネー、サプライとして最も妥当なのはどれか。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -146,7 +147,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「56兆円」という内容でした。貨幣乗数は、C割るDプラス1、割る、C割るDプラスR割るD、イコール0.5分の1.4イコール2.8です。ハイパワード、マネーの増加20兆円に掛けると56兆円となります。",
+      "say": "5番は「56兆円」という内容でした。貨幣乗数は、シー割るディープラス1、割る、シー割るディープラスアール割るディー、イコール0.5分の1.4イコール2.8です。ハイパワード、マネーの増加20兆円に掛けると56兆円となります。",
       "transform_codes": [
         "label",
         "format",
@@ -159,7 +160,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「20兆円」という内容でした。ハイパワード、マネーはCプラスRであり、マネー、サプライのCプラスDとは異なります。増加分を対応させるには貨幣乗数を掛ける。",
+      "say": "1番は「20兆円」という内容でした。ハイパワード、マネーはシープラスアールであり、マネー、サプライのシープラスディーとは異なります。増加分を対応させるには貨幣乗数を掛ける。",
       "transform_codes": [
         "label",
         "format",
@@ -171,7 +172,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「28兆円」という内容でした。1.4はマネー、サプライを預金Dで割った値です。ハイパワード、マネーも預金Dで割り、その値0.5でさらに割る必要があります。",
+      "say": "2番は「28兆円」という内容でした。1.4はマネー、サプライを預金ディーで割った値です。ハイパワード、マネーも預金ディーで割り、その値0.5でさらに割る必要があります。",
       "transform_codes": [
         "label",
         "format",
@@ -197,7 +198,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「44兆円」という内容でした。与えられた比率の下では、ハイパワード、マネーは0.5D、マネー、サプライは1.4Dです。20兆円の増加に対応するマネー、サプライは44兆円より大きい。",
+      "say": "4番は「44兆円」という内容でした。与えられた比率の下では、ハイパワード、マネーは0.5ディー、マネー、サプライは1.4ディーです。20兆円の増加に対応するマネー、サプライは44兆円より大きい。",
       "transform_codes": [
         "label",
         "format",
@@ -210,9 +211,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "貨幣乗数は、C割るDプラス1、割る、C割るDプラスR割るD、イコール0.5分の1.4イコール2.8です。",
+      "say": "貨幣乗数は、シー割るディープラス1、割る、シー割るディープラスアール割るディー、イコール0.5分の1.4イコール2.8です。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -224,7 +226,7 @@
       "judgement_span": "20兆円",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -232,7 +234,7 @@
       "judgement_span": "28兆円",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -240,7 +242,7 @@
       "judgement_span": "30兆円",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -248,7 +250,7 @@
       "judgement_span": "44兆円",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "5",
@@ -256,7 +258,7 @@
       "judgement_span": "56兆円",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     }
   ],
   "symbols": [
@@ -284,6 +286,21 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "R",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "アール"
     }
   ]
 }

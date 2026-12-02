@@ -54,10 +54,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "図Iのように、熱をよく伝える材料でできたシリンダーの端に断面積Sの滑らかに動くピストンがあり、同じばね定数の2本のばねが自然の長さで平行に接続されている。次に、栓を開いて、シリンダー内部に物質量nの理想気体を入れて再び密閉したところ、図IIのように、温度、絶対温度、が外の温度と同じTになった。この状態で、ばね1本当たりに蓄えられたエネルギーとして最も妥当なのはどれか。ただし、ピストンの右側は常に真空になっているものとし、気体定数をRとする。",
+      "say": "図アイのように、熱をよく伝える材料でできたシリンダーの端に断面積エスの滑らかに動くピストンがあり、同じばね定数の2本のばねが自然の長さで平行に接続されている。次に、栓を開いて、シリンダー内部に物質量nの理想気体を入れて再び密閉したところ、図IIのように、温度、絶対温度、が外の温度と同じティーになった。この状態で、ばね1本当たりに蓄えられたエネルギーとして最も妥当なのはどれか。ただし、ピストンの右側は常に真空になっているものとし、気体定数をアールとする。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -149,7 +150,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「nRT割る4」という内容でした。条件は、2本、1本です。気体が押す力は、伸びた2本のばねの力に等しくなります。同じばね2本が同じ距離だけ伸びます。気体の圧力と体積の積は、物質量n、気体定数R、温度Tの積です。この値は、1本のばねが蓄えるエネルギーの4倍です。したがって1本分は、nとRとTの積を4で割った量です。",
+      "say": "1番は「nRT割る4」という内容でした。条件は、2本、1本です。気体が押す力は、伸びた2本のばねの力に等しくなります。同じばね2本が同じ距離だけ伸びます。気体の圧力と体積の積は、物質量n、気体定数アール、温度ティーの積です。この値は、1本のばねが蓄えるエネルギーの4倍です。したがって1本分は、nとアールとティーの積を4で割った量です。",
       "transform_codes": [
         "label",
         "format",
@@ -185,7 +186,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「nRT」という内容でした。nとRとTを掛けた値は気体の圧力と体積の積です。ばね1本が蓄えるエネルギーとは大きさが異なります。",
+      "say": "4番は「nRT」という内容でした。nとアールとティーを掛けた値は気体の圧力と体積の積です。ばね1本が蓄えるエネルギーとは大きさが異なります。",
       "transform_codes": [
         "label",
         "format",
@@ -223,7 +224,7 @@
       "judgement_span": "nRT/4",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -231,7 +232,7 @@
       "judgement_span": "nRT/2",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "3",
@@ -239,7 +240,7 @@
       "judgement_span": "3nRT/4",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -247,7 +248,7 @@
       "judgement_span": "nRT",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -255,7 +256,7 @@
       "judgement_span": "5nRT/4",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -263,6 +264,26 @@
       "literal": "/",
       "meaning": "分子を分母で割る",
       "reading": "割る"
+    },
+    {
+      "literal": "I",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "アイ"
+    },
+    {
+      "literal": "S",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エス"
+    },
+    {
+      "literal": "T",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ティー"
+    },
+    {
+      "literal": "R",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "アール"
     }
   ],
   "visuals": [
