@@ -22,8 +22,8 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "国会の運営について、正しいものを1つ選んでください。",
-    "direction": "correct",
+    "text": "ウの記述が正しい場合は1番、誤っている場合は2番を選んでください。",
+    "direction": "other",
     "selection": "one"
   },
   "segments": [
@@ -81,7 +81,7 @@
       "id": "q9.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "国会の運営について、正しいものを1つ選んでください。",
+      "say": "ウの記述が正しい場合は1番、誤っている場合は2番を選んでください。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -92,7 +92,7 @@
       "id": "q9.c06",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、正しいです。",
+      "say": "正解は1番です。記述は正しいと判断します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -104,7 +104,7 @@
       "id": "q9.c07",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "この記述の論点は、正しい。憲法53条は臨時会の召集の決定を内閣に委ねつつ、いずれかの議院の総議員の4分の1以上が要求したときは召集の決定を義務付ける。",
+      "say": "1番は「正しい」です。ウの記述は正しいと判断します。憲法53条は臨時会の召集の決定を内閣に委ねつつ、いずれかの議院の総議員の4分の1以上が要求したときは召集の決定を義務付ける。",
       "transform_codes": [
         "label",
         "format",
@@ -117,7 +117,7 @@
       "id": "q9.c08",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番の内容は、誤っている。正しいと判断します。憲法53条は臨時会の召集の決定を内閣に委ねつつ、いずれかの議院の総議員の4分の1以上が要求したときは召集の決定を義務付ける。",
+      "say": "2番は「誤っている」です。同じ根拠から、ウの記述は正しいと判断するので、2番は選びません。",
       "transform_codes": [
         "label",
         "format",
@@ -146,7 +146,7 @@
       "judgement_span": "正しい",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "q9.c07"
     },
     {
       "choice_label": "2",
@@ -154,7 +154,7 @@
       "judgement_span": "誤っている",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "q9.c08"
     }
   ]
 }
