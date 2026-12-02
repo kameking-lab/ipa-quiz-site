@@ -12,7 +12,7 @@
     "answer_official_label": "```sql\nSELECT uriage.u_id, uriage.uriagebi, SUM(syouhin.tanka) AS uriage\nFROM syouhin, uriage\nWHERE syouhin.hinban = uriage.hinban\nGROUP BY uriage.u_id, uriage.uriagebi\nORDER BY SUM(syouhin.tanka) ASC;\n```"
   },
   "ask": {
-    "text": "指定された作業の手順と結果を考えてください。",
+    "text": "売上番号、売上日、売上番号ごとの売上合計を、合計が低い順で表示するエスキューエル文を作ってください。",
     "direction": "other",
     "selection": "one"
   },
@@ -71,7 +71,7 @@
       "id": "q5.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された作業の手順と結果を考えてください。",
+      "say": "売上番号、売上日、売上番号ごとの売上合計を、合計が低い順で表示するエスキューエル文を作ってください。",
       "transform_codes": [
         "format",
         "number_unit",

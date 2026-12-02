@@ -12,7 +12,7 @@
     "answer_official_label": "0.97"
   },
   "ask": {
-    "text": "問題の条件で求めた値を答えてください。",
+    "text": "平均故障間隔12時間、平均修理時間20分の稼働率を、小数第3位を四捨五入して求めてください。",
     "direction": "other",
     "selection": "one"
   },
@@ -45,7 +45,7 @@
       "id": "q18.c03",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "問題の条件で求めた値を答えてください。",
+      "say": "平均故障間隔12時間、平均修理時間20分の稼働率を、小数第3位を四捨五入して求めてください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -73,6 +73,16 @@
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "動く時間と修理する時間を同じ単位にそろえます。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null

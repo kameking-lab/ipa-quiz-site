@@ -12,7 +12,7 @@
     "answer_official_label": "```sql\nSELECT *\nFROM syouhin\nORDER BY genka DESC;\n```"
   },
   "ask": {
-    "text": "指定された作業の手順と結果を考えてください。",
+    "text": "商品表の全項目を、原価が高い順に並べて表示するエスキューエル文を作ってください。",
     "direction": "other",
     "selection": "one"
   },
@@ -71,7 +71,7 @@
       "id": "q2.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された作業の手順と結果を考えてください。",
+      "say": "商品表の全項目を、原価が高い順に並べて表示するエスキューエル文を作ってください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -95,7 +95,7 @@
       "id": "q2.c07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "エス・イー・エル・イー・シー・ティー アスタリスク、で商品表の全列を取得し、原価を表す、ジー・イー・エヌ・ケー・エー の降順に並べる。販売時の単価は、ティー・エー・エヌ・ケー・エー にある。",
+      "say": "セレクト アスタリスク、で商品表の全列を取得し、原価を表す、ジー・イー・エヌ・ケー・エー の降順に並べる。販売時の単価は、ティー・エー・エヌ・ケー・エー にある。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -138,5 +138,12 @@
   "imageUrls": [
     "/question-assets/zenkou-pc/45-practical-1-schema.webp",
     "/question-assets/zenkou-pc/45-practical-1-question-2.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "SELECT",
+      "meaning": "取り出す列などを指定するSQLの命令",
+      "reading": "セレクト"
+    }
   ]
 }

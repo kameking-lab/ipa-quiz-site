@@ -45,7 +45,7 @@
     "answer_official_label": "ウ"
   },
   "ask": {
-    "text": "当てはまるものを1つ選んでください。",
+    "text": "150ワットのパソコン10台と800ワットのプリンタ1台を同時に使う、最小の電流容量を1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -182,7 +182,7 @@
       "id": "q17.c11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "当てはまるものを1つ選んでください。",
+      "say": "150ワットのパソコン10台と800ワットのプリンタ1台を同時に使う、最小の電流容量を1つ選んでください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -206,7 +206,7 @@
       "id": "q17.c13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、30エー、という内容です。合計は150かける10プラス800イコール2300ワット。100ボルトを前提とすると23エーを必要とするので、20エー以下では足りず、選択肢では30エーとなります。",
+      "say": "ウは30アンペアです。条件は150ワットの機器が10台と、800ワットが1台です。150に10を掛けて800を足すと2300ワットです。100ボルトを前提に2300を100で割ると23アンペアです。必要な量を下回らない候補は30アンペアです。",
       "transform_codes": [
         "label",
         "format",
@@ -271,7 +271,7 @@
       "id": "q17.c18",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カは、20エー、という内容です。100ボルトを前提とすると2000ワットに対応し、2300ワットの負荷には足りない。",
+      "say": "カは20アンペアです。全台を使うと23アンペア必要なので、足りません。",
       "transform_codes": [
         "label",
         "format",
@@ -284,7 +284,7 @@
       "id": "q17.c19",
       "role": "reason",
       "source_ref": "choices[キ]",
-      "say": "キは、15エー、という内容です。100ボルトで1500ワットに対応する容量で、選択肢の中では950ワットを賄える最小のものとなります。",
+      "say": "キは15アンペアです。これも必要な23アンペアを下回ります。",
       "transform_codes": [
         "label",
         "format",
@@ -305,6 +305,16 @@
         "oral_syntax"
       ],
       "choice_label": "ク"
+    },
+    {
+      "id": "q17.c21",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同時に使う条件では、すべての機器を足した電力から必要な電流を求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [
@@ -429,7 +439,29 @@
         "q17.c15": 2,
         "q17.c16": 3
       },
-      "progressive": false
+      "progressive": false,
+      "pinned_numbers": [
+        "PC 150 W×10台",
+        "プリンタ 800 W×1台",
+        "計算上の前提 100 V"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "電流を示す単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "W",
+      "meaning": "消費電力を示す単位",
+      "reading": "ワット"
+    },
+    {
+      "literal": "V",
+      "meaning": "電圧を示す単位",
+      "reading": "ボルト"
     }
   ]
 }

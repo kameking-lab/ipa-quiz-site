@@ -12,7 +12,7 @@
     "answer_official_label": "```sql\nSELECT syouhin.hinmei, syouhin.tanka, zaiko.zaiko - zaiko.tekisei_zaiko AS sabun\nFROM syouhin, zaiko\nWHERE syouhin.hinban = zaiko.id AND zaiko.zaiko - zaiko.tekisei_zaiko <=0\nORDER BY zaiko.zaiko - zaiko.tekisei_zaiko DESC;\n```"
   },
   "ask": {
-    "text": "指定された作業の手順と結果を考えてください。",
+    "text": "在庫から適正在庫を引き、差がゼロ以下の商品の品名、単価、差を、差が大きい順で表示してください。",
     "direction": "other",
     "selection": "one"
   },
@@ -71,7 +71,7 @@
       "id": "q4.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された作業の手順と結果を考えてください。",
+      "say": "在庫から適正在庫を引き、差がゼロ以下の商品の品名、単価、差を、差が大きい順で表示してください。",
       "transform_codes": [
         "format",
         "number_unit",
