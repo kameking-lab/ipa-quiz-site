@@ -1,0 +1,204 @@
+{
+  "question_id": "zenkou-keisan-gijutsu-2026-early-keisan-2-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=23",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/94kei_kekka.pdf#page=36"
+  },
+  "original": {
+    "prompt": "次の連立不等式について、(1) 式①をみたす x の範囲、(2) 式②をみたす x の範囲、(3) 両方を同時にみたす x の範囲を求めよ。解答欄に適する値は小数第2位まで求めること。\n① x² − 1.25x − 6.09 < 0\n② (7.02x − 4.08)/3.19 > x",
+    "conditions": [
+      "答は指定されたもの以外は、四捨五入により小数第2位まで求めること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "(1) −1.92、3.17\n(2) 1.07\n(3) 1.07、3.17",
+    "question_official_label": "2－4"
+  },
+  "ask": {
+    "text": "式1と式2の範囲と共通の範囲を、小数第2位まで求めてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。2本の不等式の共通範囲。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "連立不等式です。式一。エックスの二乗ひく一点にごかけるエックス、ひく六点ゼロきゅうは、ゼロより小さい。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "式二。分子が七点ゼロにかけるエックスひく四点ゼロはち、分母が三点いちきゅう。この分数はエックスより大きい。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "小問一は式一の範囲を求めます。空欄の下限以上、上限以下の形です。小問二は式二の範囲です。答えは、エックスが空欄以上の形です。小問三は両方を同時に満たす範囲です。下限以上、上限以下の形で、いずれも解答欄に適する値を小数第二位まで求めてください。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定されたもの以外は、四捨五入で小数第二位まで求めます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "式一と式二の範囲と共通の範囲を、小数第二位まで求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c07",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は、一番はマイナス一点きゅうに以上、三点いちなな以下。二番は一点ゼロなな以上。三番は一点ゼロなな以上、三点いちなな以下です。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "式一では、一点にごと六点ゼロきゅうを使います。左辺は上向きに開く放物線です。ゼロになる二点を求めると、左辺が負になるのはその間です。根は約マイナス一点きゅうにゼロななと、三点いちななゼロななです。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "式二の両辺に正の三点いちきゅうをかけます。エックスの係数は、七点ゼロにから三点いちきゅうを引いた三点はちさんです。四点ゼロはちをその係数でわると、約一点ゼロろくごにより大きい範囲です。答えの桁で両方を満たす範囲は、一点ゼロなな以上で、三点いちなな以下です。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "連立不等式は、個別の範囲を出して、両方に入る部分を取ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "減法または負の符号",
+      "reading": "ひく、またはマイナス"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数または除法",
+      "reading": "分子と分母に分けて読む"
+    },
+    {
+      "literal": "²",
+      "meaning": "2乗",
+      "reading": "二乗"
+    },
+    {
+      "literal": "()",
+      "meaning": "囲んだ式をまとめる",
+      "reading": "括弧、括弧閉じ"
+    },
+    {
+      "literal": ">",
+      "meaning": "右辺より厳密に大きい",
+      "reading": "より大きい"
+    },
+    {
+      "literal": "<",
+      "meaning": "右辺より厳密に小さい",
+      "reading": "より小さい"
+    },
+    {
+      "literal": "x",
+      "meaning": "式または表の文字",
+      "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.c08",
+        "q12.c09",
+        "q12.c10"
+      ],
+      "kind": "calc",
+      "title": "2本の不等式の共通範囲",
+      "rows": [
+        [
+          "①の根",
+          "約−1.920707、3.170707 → −1.92 ≤ x ≤ 3.17"
+        ],
+        [
+          "②の範囲",
+          "x > 4.08 ÷ 3.83 → x ≥ 1.07"
+        ],
+        [
+          "共通の範囲",
+          "1.07 ≤ x ≤ 3.17"
+        ]
+      ],
+      "progressive": true,
+      "caption": "途中の値を保ち、指定の桁で答える。",
+      "pinned_numbers": [
+        "式①　x² − 1.25x − 6.09 < 0",
+        "式②　(7.02x − 4.08) ÷ 3.19 > x",
+        "解答欄　小数第2位"
+      ]
+    }
+  ]
+}
