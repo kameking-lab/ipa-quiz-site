@@ -30,7 +30,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "この場合に関する次の記述のうち、民法の規定及び判例によれば、誤っているものはどれか。",
+    "text": "AがBに土地を売った場合の権利について、民法の規定及び判例によれば、誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -137,7 +137,7 @@
       "id": "q1.08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "この場合に関する次の記述のうち、民法の規定及び判例によれば、誤っているものはどれか。",
+      "say": "エーがビーに土地を売った場合の権利について、民法の規定及び判例によれば、誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -169,7 +169,7 @@
       "id": "q1.11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「甲土地の所有権移転登記を備えなければならない」という内容でした。不法占有とは、権利がないのに土地を占めることです。不法占有者は、登記がないことを正当に主張できる第三者ではありません。したがって、ビーは未登記でも、シーに土地の明渡しを請求できます。",
+      "say": "1番は「ビーが不法占有者のシーに土地を明け渡すよう求めるには、登記が必要」という記述でした。この記述が誤りです。そのため、1番を選びます。これは誤りなので、1番を選びます。シーには土地を使う権利がありません。ビーの登記がないことを理由に、明渡しを拒む立場ではありません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -177,10 +177,43 @@
       "choice_label": "1"
     },
     {
+      "id": "q1.a401",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「登記していないビーは、建物を登記した借主ディーに所有権を主張できない」という記述でした。ディーの借地権は建物の登記で新しい地主にも主張できます。この記述は正しいです。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.a402",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ビーから土地を買ったイーは、登記なしで最初の売主エーに所有権を主張できる」という記述でした。エーは最初の売買の当事者で、登記の有無を争える第三者に当たりません。この記述は正しいです。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.a403",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ビーの登記後に取得時効が完成したエフは、ビーに登記なしで所有権を主張できる」という記述でした。ビーは時効が完成した時点の所有者です。そのビーには登記なしで時効を主張できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q1.12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "不法占有とは、権利がないのに土地を占めることです。",
+      "say": "登記が必要かは、権利を主張する相手が登記の欠けを争える立場かを先に確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,24 +234,24 @@
       "verdict": "incorrect",
       "judgement_span": "Ｂが甲土地の所有権移転登記を備えていない場合には、Ａから建物所有目的で甲土地を賃借して甲土地上にＤ名義の登記ある建物を有するＤに対して、Ｂは自らが甲土地の所有者であることを主張することができない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q1.11"
+      "reason_mode": "brief",
+      "covered_by": "q1.a401"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ｂが甲土地の所有権移転登記を備えないまま甲土地をＥに売却した場合、Ｅは、甲土地の所有権移転登記なくして、Ａに対して甲土地の所有権を主張することができる。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q1.11"
+      "reason_mode": "brief",
+      "covered_by": "q1.a402"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｂが甲土地の所有権移転登記を備えた後に甲土地につき取得時効が完成したＦは、甲土地の所有権移転登記を備えていなくても、Ｂに対して甲土地の所有権を主張することができる。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q1.11"
+      "reason_mode": "brief",
+      "covered_by": "q1.a403"
     }
   ],
   "visuals": [
@@ -243,6 +276,18 @@
     {
       "claim": "不動産の物権変動と登記の出題時点の制度・数値の参照資料",
       "source": "https://www.retio.or.jp/exam/past_ques_ans/other/"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "設問中の人物、地点または方向の記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "設問中の人物、地点または方向の記号",
+      "reading": "ビー"
     }
   ]
 }
