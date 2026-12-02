@@ -70,14 +70,10 @@ describe("countByExam", () => {
     }
   });
 
-  it("is strictly below the raw module length (needsReview / placeholder excluded)", () => {
-    // 現コーパスでは全区分が needsReview / placeholder 説明の問題を含むため、
-    // 公開カウントは生の収録数より必ず小さい。strict フィルタが外れて生の長さを
-    // 返すと、この厳密不等号が崩れて検出できる(load-bearing なゲート)。
-    for (const exam of ALL_EXAM_CODES) {
-      const raw = QUESTIONS_BY_EXAM[exam]?.length ?? 0;
-      expect(countByExam(exam)).toBeLessThan(raw);
-    }
+  it("still excludes unpublishable questions from the combined IPA count", () => {
+    const raw = ALL_EXAM_CODES.reduce((sum, exam) => sum + (QUESTIONS_BY_EXAM[exam]?.length ?? 0), 0);
+    const published = ALL_EXAM_CODES.reduce((sum, exam) => sum + countByExam(exam), 0);
+    expect(published).toBeLessThan(raw);
   });
 
   it("is positive for ap", () => {

@@ -242,7 +242,7 @@ export default async function QuestionPage({
   const nextHref = next ? questionPagePath(next) : breadcrumbItems[2].href;
   const nextLabel = next ? "次の問題へ" : "年度の問題一覧へ戻る";
   const gateEnabled = questionPracticeGate();
-  const jsonLd = questionSearchGraph(breadcrumbItems, canonicalPageUrlAbs, !hasPublicAnswer(q, gateEnabled));
+  const jsonLd = questionSearchGraph(breadcrumbItems, canonicalPageUrlAbs, gateEnabled === true && !hasPublicAnswer(q, gateEnabled));
 
   const explanation = (
     <section id="explanation" aria-label="解説" className="p3-listed mt-4 scroll-mt-20 p-3.5">

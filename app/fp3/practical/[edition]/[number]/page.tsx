@@ -5,6 +5,7 @@ import { Fp3PracticalView } from "@/components/quiz/Fp3PracticalView";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FP3_PRACTICAL_EDITIONS, getPracticalEdition, practicalSourceUrls } from "@/lib/fp3/practical";
+import { searchExcerpt } from "@/lib/seo/question-search-text";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -16,8 +17,13 @@ export async function generateMetadata({ params }: { params: Promise<{ edition: 
   const { edition, number } = await params;
   const data = getPracticalEdition(edition);
   const q = data?.questions.find((item) => item.number === Number(number));
-  if (!q) return { title: "問題が見つかりません", robots: { index: false } };
-  return withCanonicalSocialMetadata({ title: `FP3級 実技 ${data!.label} 問${q.number} 解答`, description: q.stem.replace(/\s+/g, " ").slice(0, 140), alternates: { canonical: `/fp3/practical/${edition}/${q.number}` } });
+  if (!data || !q) return { title: "問題が見つかりません", robots: { index: false } };
+  const source = `FP3級 実技 ${data.label} 問${q.number}`;
+  return withCanonicalSocialMetadata({
+    title: `${source} 解答`,
+    description: `${source}。 ${searchExcerpt(q.stem.replace(/\s+/g, " "), 150 - source.length)}`,
+    alternates: { canonical: `/fp3/practical/${edition}/${q.number}` },
+  });
 }
 
 export default async function Fp3PracticalQuestion({ params }: { params: Promise<{ edition: string; number: string }> }) {

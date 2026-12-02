@@ -5,6 +5,7 @@ import { Fp2PracticalView } from "@/components/quiz/Fp2PracticalView";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FP2_PRACTICAL_EDITIONS, getPracticalEdition, practicalSourceUrls } from "@/lib/fp2/practical";
+import { searchExcerpt } from "@/lib/seo/question-search-text";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -16,8 +17,13 @@ export async function generateMetadata({ params }: { params: Promise<{ edition: 
   const { edition, number } = await params;
   const data = getPracticalEdition(edition);
   const q = data?.questions.find((item) => item.number === Number(number));
-  if (!q) return { title: "問題が見つかりません", robots: { index: false } };
-  return withCanonicalSocialMetadata({ title: `FP2級 実技 ${data!.label} 問${q.number} 模範解答`, description: q.body.replace(/\s+/g, " ").slice(0, 140), alternates: { canonical: `/fp2/practical/${edition}/${q.number}` } });
+  if (!data || !q) return { title: "問題が見つかりません", robots: { index: false } };
+  const source = `FP2級 実技 ${data.label} 問${q.number}`;
+  return withCanonicalSocialMetadata({
+    title: `${source} 模範解答`,
+    description: `${source}。 ${searchExcerpt(q.body.replace(/\s+/g, " "), 150 - source.length)}`,
+    alternates: { canonical: `/fp2/practical/${edition}/${q.number}` },
+  });
 }
 
 export default async function Fp2PracticalQuestion({ params }: { params: Promise<{ edition: string; number: string }> }) {

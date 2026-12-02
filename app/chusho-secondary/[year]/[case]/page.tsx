@@ -11,7 +11,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const paramsValue = await params;
   const p = getChushoCase(Number(paramsValue.year), paramsValue.case);
   if (!p) return {};
-  return { title: `${p.year}年度 中小企業診断士二次 ${p.caseTitle}｜原問と独自解答例`, alternates: { canonical: chushoCasePath(p.year, p.case) } };
+  return {
+    title: `${p.year}年度 中小企業診断士二次 ${p.caseTitle}｜原問と独自解答例`,
+    description: `中小企業診断士二次試験 ${p.year}年度 ${p.caseTitle}（${p.domain}）。原問${p.questions.length}問の配点と独自解答例を確認できます。`,
+    alternates: { canonical: chushoCasePath(p.year, p.case) },
+  };
 }
 export default async function ChushoCasePage({ params }: Props) {
   const value = await params;

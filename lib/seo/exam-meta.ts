@@ -462,7 +462,7 @@ export function getQuestionsByExamStrict(exam: ExamCode): Question[] {
 
 /** A known category has practice-ready questions, including categories served by a permanent redirect. */
 export function examTopicPageExists(exam: ExamCode, category: string): boolean {
-    return getQuestionsByExamStrict(exam).some(q => q.category === category);
+    return (QUESTIONS_BY_EXAM[exam] ?? []).some(q => q.category === category && isPracticeReadyQuestion(q));
 }
 
 export interface YearSeasonGroup {

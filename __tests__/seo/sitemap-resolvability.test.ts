@@ -1,8 +1,12 @@
 import { questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
 import { describe, expect, it } from "vitest";
+import type { Metadata } from "next";
 
 import { ALL_QUESTIONS } from "@/data/questions";
+import { generateMetadata as editionMetadata } from "@/app/[exam]/[yearSeason]/page";
+import { generateMetadata as categoryMetadata } from "@/app/[exam]/topic/[topicSlug]/page";
 import { generateMetadata as questionMetadata } from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
+import { generateMetadata as topicMetadata } from "@/app/topics/[slug]/page";
 import { loadExamPaper } from "@/lib/exam-library-papers";
 import { getAllBlogSummaries } from "@/data/blog";
 import { getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
@@ -148,6 +152,38 @@ describe("sitemap data-driven URLs all resolve (no 404s emitted)", () => {
   it("every exam hub / year-season / category URL resolves", () => {
     const bad = locs(renderExamsSitemapXml()).filter((p) => !isResolvable(p));
     expect(bad).toEqual([]);
+  });
+
+  it("gives every published annual and topic collection unique metadata and a self canonical", async () => {
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+    const paths = [...locs(renderExamsSitemapXml()), ...locs(renderTopicsSitemapXml())];
+    for (const path of paths) {
+      const [, segment, slug, detail] = path.split("/");
+      let metadata: Metadata;
+      if (segment === "topics" && slug) {
+        metadata = await topicMetadata({ params: Promise.resolve({ slug: decodeURIComponent(slug) }) });
+      } else if (slug === "topic" && detail) {
+        metadata = await categoryMetadata({ params: Promise.resolve({ exam: segment, topicSlug: decodeURIComponent(detail) }) });
+      } else if (slug && !detail && parseQuestionYearSeason(slug)) {
+        metadata = await editionMetadata({ params: Promise.resolve({ exam: segment, yearSeason: slug }) });
+      } else {
+        continue;
+      }
+      expect(metadata.alternates?.canonical, path).toBe(path);
+      const indexable = typeof metadata.robots === "string"
+        ? !metadata.robots.includes("noindex")
+        : metadata.robots?.index !== false;
+      expect(indexable, path).toBe(true);
+      const { title, description } = metadata;
+      expect(title, path).toEqual(expect.any(String));
+      expect(description, path).toEqual(expect.any(String));
+      expect(titles.has(String(title)), path).toBe(false);
+      expect(descriptions.has(String(description)), path).toBe(false);
+      titles.add(String(title));
+      descriptions.add(String(description));
+    }
+    expect(titles.size).toBeGreaterThan(6_000);
   });
 
   it("every FP practical hub, edition and question URL resolves", () => {
