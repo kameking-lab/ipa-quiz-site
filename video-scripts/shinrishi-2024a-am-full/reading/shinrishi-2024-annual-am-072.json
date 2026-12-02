@@ -35,7 +35,7 @@
     "answer_official_label": "4"
   },
   "ask": {
-    "text": "面接者が面接の過程で行うエーへの対応として、不適切なものを1つ選べ。",
+    "text": "虐待が疑われる10歳女児への3機関の協同面接で、面接者の不適切な対応を1つ選べ。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -135,7 +135,7 @@
       "id": "q72.09",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "面接者が面接の過程で行うエーへの対応として、不適切なものを1つ選べ。",
+      "say": "虐待が疑われる10歳女児への3機関の協同面接で、面接者の不適切な対応を1つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "q72.10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "不適切ものとして選ぶ答えは、4番、途中で面接者を交代して、補充質問をする。",
+      "say": "不適切な対応として選ぶのは、4番です。途中で面接者を交代して、補充質問をする。",
       "transform_codes": [
         "label"
       ],
@@ -161,6 +161,50 @@
         "oral_syntax"
       ],
       "choice_label": "4"
+    },
+    {
+      "id": "q72.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、知らなければ知らないと言ってよいと伝える、という案でした。無理に答えを考えたり推測したりするのを防ぐ約束です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q72.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、身近な出来事を思い出して話す練習をする、という案でした。本題に入る前に、自分の言葉で話すことに慣れてもらいます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q72.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、本題を自由に話してもらう、という案でした。聞き手の言葉で答えを誘導せず、子どもが覚えていることを話せるようにします。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q72.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、終わる前に他に話したいことがあるか尋ねる、という案でした。本人が伝え残したことを自分から話せる機会です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
     },
     {
       "id": "q72.12",
@@ -179,24 +223,24 @@
       "verdict": "incorrect",
       "judgement_span": "「質問の答えを知らなければ、知らないと言ってください」と面接のルールを伝える。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q72.11"
+      "reason_mode": "brief",
+      "covered_by": "q72.13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "本題と関係ない最近の身近な出来事を、思い出して話す練習をさせる。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q72.11"
+      "reason_mode": "brief",
+      "covered_by": "q72.14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "本題について、自由報告を求める。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q72.11"
+      "reason_mode": "brief",
+      "covered_by": "q72.15"
     },
     {
       "choice_label": "4",
@@ -211,8 +255,8 @@
       "verdict": "incorrect",
       "judgement_span": "終了前に、他に話しておきたいことはないか尋ねる。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q72.11"
+      "reason_mode": "brief",
+      "covered_by": "q72.16"
     }
   ],
   "visuals": [

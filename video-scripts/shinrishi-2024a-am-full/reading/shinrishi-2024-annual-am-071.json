@@ -35,7 +35,7 @@
     "answer_official_label": "4"
   },
   "ask": {
-    "text": "校内委員会が進めることとして、不適切なものを1つ選べ。",
+    "text": "部活動での暴力を訴えて登校できなくなった生徒について、校内委員会の不適切な対応を1つ選べ。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -144,7 +144,7 @@
       "id": "q71.09",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "校内委員会が進めることとして、不適切なものを1つ選べ。",
+      "say": "部活動での暴力を訴えて登校できなくなった生徒について、校内委員会の不適切な対応を1つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "q71.10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "不適切ものとして選ぶ答えは、4番、加害が疑われる生徒への聞き取りを優先的に実施する。",
+      "say": "不適切な対応として選ぶのは、4番です。加害が疑われる生徒への聞き取りを優先的に実施する。",
       "transform_codes": [
         "label"
       ],
@@ -170,6 +170,50 @@
         "oral_syntax"
       ],
       "choice_label": "4"
+    },
+    {
+      "id": "q71.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、本人と保護者に調査の経過を伝える、という対応でした。被害を訴えた側が状況を知れるように、適宜説明します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q71.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、本人が学習できるようにする、という対応でした。学校に行けない状況でも学びが続くよう支援します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q71.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、必要に応じて医療機関につなぐ、という対応でした。心身の状態を見て、校外の専門的な支援も使います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q71.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、学校や教職員がどう対応したかの情報も集める、という対応でした。いじめそのものと、学校の対応の経過も調査します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
     },
     {
       "id": "q71.12",
@@ -188,24 +232,24 @@
       "verdict": "incorrect",
       "judgement_span": "ＡとＡの保護者に調査の経過報告を適宜行う。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q71.11"
+      "reason_mode": "brief",
+      "covered_by": "q71.13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ａの学習の機会を保障するように支援を行う。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q71.11"
+      "reason_mode": "brief",
+      "covered_by": "q71.14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "必要に応じてＡを医療機関につなげる支援を行う。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q71.11"
+      "reason_mode": "brief",
+      "covered_by": "q71.15"
     },
     {
       "choice_label": "4",
@@ -220,8 +264,8 @@
       "verdict": "incorrect",
       "judgement_span": "学校・教職員の対応に関する情報を可能な限り網羅的に収集する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q71.11"
+      "reason_mode": "brief",
+      "covered_by": "q71.16"
     }
   ],
   "visuals": [

@@ -38,7 +38,7 @@
     ]
   },
   "ask": {
-    "text": "現時点におけるシーの対応として、適切なものを2つ選べ。",
+    "text": "夫から暴力を受け、夫に話さないでほしいと求める女性に、公認心理師が行う適切な対応を2つ選べ。",
     "direction": "correct",
     "selection": "all"
   },
@@ -153,7 +153,7 @@
       "id": "q77.09",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "現時点におけるシーの対応として、適切なものを2つ選べ。",
+      "say": "夫から暴力を受け、夫に話さないでほしいと求める女性に、公認心理師が行う適切な対応を2つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,6 +192,39 @@
       "choice_label": "5"
     },
     {
+      "id": "q77.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、仕事のミスを減らす方法を助言する、という案でした。今は家庭で受けている暴力が背景にあるので、まず本人の安全を確認します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q77.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、本人が夫に暴力をやめるよう伝える方法を考える、という案でした。直接伝えることで暴力が強まる可能性があるため、先に安全な支援先を検討します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q77.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、本人から聞いたと明かさず夫に事情を聞く、という案でした。相談が相手に知られて危険が増すことがあるため、本人の希望と安全を優先します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "q77.13",
       "role": "summary",
       "source_ref": "prompt",
@@ -208,24 +241,24 @@
       "verdict": "incorrect",
       "judgement_span": "Ａに仕事のミスを減らす方法を助言する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q77.11"
+      "reason_mode": "brief",
+      "covered_by": "q77.14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ＡがＢに暴力をやめるように伝える方法を一緒に考える。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q77.11"
+      "reason_mode": "brief",
+      "covered_by": "q77.15"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ａからの話であることは伝えずに、Ｂに事情や考えを確認する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q77.11"
+      "reason_mode": "brief",
+      "covered_by": "q77.16"
     },
     {
       "choice_label": "4",

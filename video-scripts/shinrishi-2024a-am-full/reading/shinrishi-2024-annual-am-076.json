@@ -38,7 +38,7 @@
     ]
   },
   "ask": {
-    "text": "シーのエーへのコンサルテーションにおいて、最初に含めるべき内容として、適切なものを2つ選べ。",
+    "text": "自傷が見つかった生徒について、スクールカウンセラーが担任への助言に最初に含める内容を2つ選べ。",
     "direction": "correct",
     "selection": "all"
   },
@@ -147,7 +147,7 @@
       "id": "q76.09",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "シーのエーへのコンサルテーションにおいて、最初に含めるべき内容として、適切なものを2つ選べ。",
+      "say": "自傷が見つかった生徒について、スクールカウンセラーが担任への助言に最初に含める内容を2つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,6 +186,39 @@
       "choice_label": "5"
     },
     {
+      "id": "q76.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、クラス作りのために全体への心理教育を提案する、という案でした。最初は本人の気持ちと安全、支える教員の関わり方を確かめます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q76.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、自傷しない約束を取る、という案でした。約束だけでは、つらくなったときの対処や誰に助けを求めるかが決まりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q76.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、学校生活に適応するよう更に努力を促す、という案でした。既に努力していた本人に負担を重ねず、悩みや自傷の背景を理解することを優先します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q76.13",
       "role": "summary",
       "source_ref": "prompt",
@@ -210,24 +243,24 @@
       "verdict": "incorrect",
       "judgement_span": "クラス集団作りのための心理教育プログラムの実施を提案する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q76.11"
+      "reason_mode": "brief",
+      "covered_by": "q76.14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "自傷行為をしない約束を取りつけるよう、Ｂとよく話し合ってもらう。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q76.11"
+      "reason_mode": "brief",
+      "covered_by": "q76.15"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ＡからＢに、学校生活に適応するため、引き続き努力するように伝えてもらう。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q76.11"
+      "reason_mode": "brief",
+      "covered_by": "q76.16"
     },
     {
       "choice_label": "5",

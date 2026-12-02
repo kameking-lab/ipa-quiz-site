@@ -35,7 +35,7 @@
     "answer_official_label": "4"
   },
   "ask": {
-    "text": "シーが実施するアセスメント・フィードバックとして、最も適切なものを1つ選べ。",
+    "text": "8歳男児の心理検査の結果を伝えるとき、公認心理師Cが行う最も適切な対応を1つ選べ。",
     "direction": "correct",
     "selection": "one"
   },
@@ -144,7 +144,7 @@
       "id": "q61.09",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "シーが実施するアセスメント・フィードバックとして、最も適切なものを1つ選べ。",
+      "say": "8歳男児の心理検査の結果を伝えるとき、公認心理師シーが行う最も適切な対応を1つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,6 +172,50 @@
       "choice_label": "4"
     },
     {
+      "id": "q61.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、紹介元のビーにまず検査結果を送る、という案でした。まず本人や保護者に説明し、共有する範囲を確認します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q61.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、年齢を理由に本人のエーへ説明しない、という案でした。本人にも理解できる言葉で得意なことや支援の受け方を伝えます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q61.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、誰にも同じ内容で伝える、という案でした。子どもと保護者、学校では理解や必要な情報が異なるので、内容と伝え方を調整します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q61.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、保護者に検査記録用紙の複写を渡す、という案でした。必要な結果を分かりやすくまとめて説明します。検査を行う際の用紙まで複写して渡す必要はありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q61.12",
       "role": "summary",
       "source_ref": "prompt",
@@ -188,24 +232,24 @@
       "verdict": "incorrect",
       "judgement_span": "アセスメントの結果は、まず紹介元であるＢに送付する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q61.11"
+      "reason_mode": "brief",
+      "covered_by": "q61.13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "年齢を考慮し、Ａ自身へのアセスメント・フィードバックは避ける。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q61.11"
+      "reason_mode": "brief",
+      "covered_by": "q61.14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "アセスメント・フィードバックの内容は、伝える相手によって変えず、同一にする。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q61.11"
+      "reason_mode": "brief",
+      "covered_by": "q61.15"
     },
     {
       "choice_label": "4",
@@ -220,8 +264,8 @@
       "verdict": "incorrect",
       "judgement_span": "保護者にアセスメント・フィードバックを行う際は、Ａの検査記録用紙の複写を資料として付ける。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q61.11"
+      "reason_mode": "brief",
+      "covered_by": "q61.16"
     }
   ],
   "visuals": [

@@ -29,7 +29,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "義務教育の段階について、当てはまるものを1つ選べ。",
+    "text": "教育機会確保法に記載されているものを1つ選べ。",
     "direction": "other",
     "selection": "one"
   },
@@ -112,7 +112,7 @@
       "id": "q48.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "義務教育の段階について、当てはまるものを1つ選べ。",
+      "say": "教育機会確保法に記載されているものを1つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,6 +140,39 @@
       "choice_label": "1"
     },
     {
+      "id": "q48.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、経済的な理由で学べない人に奨学の措置を取る、という記述でした。これは教育基本法の教育の機会均等に関する内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、障害に応じて必要な教育上の支援を行う、という記述でした。これは教育基本法の教育の機会均等に関する内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q48.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、能力に応じた教育の機会を与え、差別をしない、という記述でした。これは教育基本法の教育の機会均等の規定です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q48.10",
       "role": "summary",
       "source_ref": "prompt",
@@ -164,24 +197,24 @@
       "verdict": "incorrect",
       "judgement_span": "能力があるにもかかわらず、経済的理由によって修学が困難な者に対して、奨学の措置を講ずるようにすること",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q48.09"
+      "reason_mode": "brief",
+      "covered_by": "q48.11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "障害のある者が、その障害の状態に応じ、十分な教育を受けられるよう、教育上必要な支援を講ずるようにすること",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q48.09"
+      "reason_mode": "brief",
+      "covered_by": "q48.12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "すべて国民は、ひとしく、その能力に応じた教育を受ける機会を与えられなければならず、教育上差別されないようにすること",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q48.09"
+      "reason_mode": "brief",
+      "covered_by": "q48.13"
     }
   ],
   "visuals": [
