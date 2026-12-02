@@ -29,7 +29,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "市町村に勤務する保健師が、業務上知り得た人の秘密を、他に漏らしてはならないことを規定しているのはどれか。",
+    "text": "市町村に勤める保健師が、仕事で知った秘密を他に漏らしてはならないと定める法律を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -138,7 +138,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "市町村に勤務する保健師が、業務上知り得た人の秘密を、他に漏らしてはならないことを規定しているのはどれか。",
+      "say": "市町村に勤める保健師が、仕事で知った秘密を他に漏らしてはならないと定める法律を1つ選んでください。",
       "transform_codes": [
         "format",
         "label",
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「地方公務員法」という内容でした。設問は市町村に勤務する保健師を想定する。職務上知り得た秘密について、公務員としての守秘義務を問う。",
+      "say": "3番は地方公務員法です。市町村で働く保健師には、地方公務員としての約束が適用されます。その1つが、働く中で知った秘密を漏らしてはならないという守秘義務です。1番の医療法は、主に病院などが医療を提供する仕組みを定めます。2番の地域保健法は、保健所などが地域の健康を支える仕組みを定めます。4番の基本的な指針は、地域保健対策を進める方向を示します。残りの3つはどれも、市町村職員としての守秘義務を定める根拠にはなりません。",
       "transform_codes": [
         "format",
         "label",
@@ -173,6 +173,16 @@
         "oral_syntax"
       ],
       "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ職種でも、働く先や立場によって、義務の根拠になる法律が変わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [
@@ -189,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "医療法",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -197,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "地域保健法",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -205,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "地域保健対策の推進に関する基本的な指針",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     }
   ],
