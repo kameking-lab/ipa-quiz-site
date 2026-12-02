@@ -12,7 +12,7 @@
     "answer_official_label": "18.5 n秒"
   },
   "ask": {
-    "text": "指定された解答欄に入る内容を答えてください。",
+    "text": "クロックが4ギガヘルツのとき、表にある命令を実行し終えるまで何ナノ秒か答えてください。",
     "direction": "other",
     "selection": "one"
   },
@@ -71,7 +71,7 @@
       "id": "q13.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された解答欄に入る内容を答えてください。",
+      "say": "クロックが4ギガヘルツのとき、表にある命令を実行し終えるまで何ナノ秒か答えてください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -95,10 +95,20 @@
       "id": "q13.c07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "条件はエー、ビー、シー、ディーのクロック数が3、8、10、2。命令回数は6、4、2、2です。各組の積を足すと74クロックです。4ギガヘルツでは1ナノ秒に4クロックです。74を4で割って18.5ナノ秒です。",
+      "say": "条件は4ギガヘルツで、1ナノ秒にクロックが4回動きます。各命令1回にかかるクロックは、エーから順に3、8、10、2です。実行回数は6、4、2、2です。各組を掛けて、18、32、20、4クロックです。合計74を、1ナノ秒当たりの4で割ると18.5ナノ秒です。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "命令ごとの回数と所要クロックを掛けて足し、最後に時間へ直します。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -146,5 +156,22 @@
   ],
   "imageUrls": [
     "/question-assets/zenkou-joho/70-joho-hardware-p24-q03-12.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "GHz",
+      "meaning": "毎秒10億回を表す周波数の単位",
+      "reading": "ギガヘルツ"
+    },
+    {
+      "literal": "CPI",
+      "meaning": "命令1回当たりのクロック数",
+      "reading": "シーピーアイ"
+    },
+    {
+      "literal": "ns",
+      "meaning": "10億分の1秒",
+      "reading": "ナノ秒"
+    }
   ]
 }

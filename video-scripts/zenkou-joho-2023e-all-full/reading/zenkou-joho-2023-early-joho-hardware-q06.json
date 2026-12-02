@@ -12,7 +12,7 @@
     "answer_official_label": "① 1\n② 0"
   },
   "ask": {
-    "text": "指定された解答欄に入る内容を答えてください。",
+    "text": "エックスとワイの各4ビットを比べる回路で、表の2つの出力はゼロと1のどちらですか。",
     "direction": "other",
     "selection": "one"
   },
@@ -71,7 +71,7 @@
       "id": "q6.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された解答欄に入る内容を答えてください。",
+      "say": "エックスとワイの各4ビットを比べる回路で、表の2つの出力はゼロと1のどちらですか。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -95,10 +95,20 @@
       "id": "q6.c07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "イー・エックス、オー・アールは対応する2ビットが異なると1になる。1011と0110では異なる組があり、そのオー・アールは1。1001同士では全イー・エックス、オー・アール出力が0なのでオー・アールも0。",
+      "say": "レジスタは、ビットを一時的に覚える場所です。片方ずつ対応する桁を比べます。排他的論理和は、2つが違うときだけ1を出します。空欄1はエックスが1011、ワイが0110です。違う桁があるので、4つの比較の論理和は1です。空欄2ではエックスもワイも1001です。違う桁がないため、論理和はゼロです。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "対応する桁に1つでも違いがあるかを見ます。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -137,5 +147,17 @@
   ],
   "imageUrls": [
     "/question-assets/zenkou-joho/70-joho-hardware-p22-q02-1.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "EX-OR",
+      "meaning": "2つの入力が異なる場合に1を出す排他的論理和",
+      "reading": "エックスオーアール"
+    },
+    {
+      "literal": "OR",
+      "meaning": "少なくとも1つの入力が1なら1を出す論理和",
+      "reading": "オア"
+    }
   ]
 }

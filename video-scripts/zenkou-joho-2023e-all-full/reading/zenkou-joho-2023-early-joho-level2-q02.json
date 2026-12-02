@@ -12,7 +12,7 @@
     "answer_official_label": "① 0\n② 0\n③ 0\n④ 1\n⑤ 1\n⑥ 0\n⑦ 1\n⑧ 1"
   },
   "ask": {
-    "text": "指定された解答欄に入る内容を答えてください。",
+    "text": "4本の入力線のうち1本だけが1になる4通りについて、2本の出力線の値を答えてください。",
     "direction": "other",
     "selection": "one"
   },
@@ -71,7 +71,7 @@
       "id": "q2.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された解答欄に入る内容を答えてください。",
+      "say": "4本の入力線のうち1本だけが1になる4通りについて、2本の出力線の値を答えてください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -95,10 +95,20 @@
       "id": "q2.c07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "上のオー・アール回路はワイ3とワイ1からエックス1を、下はワイ3とワイ2からエックス2を作る。したがって、1である入力がワイ0、ワイ1、ワイ2、ワイ3の順に移ると、出力エックス2エックス1は00、01、10、11になる。",
+      "say": "論理和は、入力がどれか1つでも1なら1を出します。出力エックス1にはワイ1とワイ3、エックス2にはワイ2とワイ3がつながります。ワイ0だけが1なら、出力は両方ゼロです。ワイ1だけならエックス1、ワイ2だけならエックス2が1です。ワイ3だけなら、2本とも1です。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "表の各行で1になっている入力線が、どの出力につながるかを追います。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -137,5 +147,12 @@
   ],
   "imageUrls": [
     "/question-assets/zenkou-joho/70-joho-level2-p37-q02.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "OR",
+      "meaning": "どちらか片方でも1なら1になる論理和",
+      "reading": "オア"
+    }
   ]
 }
