@@ -1,0 +1,196 @@
+{
+  "question_id": "pan-seizo1-2023-late-gakka-a-006",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B39-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B39-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%91%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "生地中に含まれるβアミラーゼは、タンパク質を軟化し、伸展性を増加させる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "βアミラーゼがタンパク質を軟化させるという記述は、正しいですか。誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。生地に働く酵素。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "生地中に含まれるベータアミラーゼは、タンパク質を軟化し、伸展性を増加させる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ベータアミラーゼがタンパク質を軟化させるという記述は、正しいですか。誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤り。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q6.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "酵素は、特定の成分の変化を助けるものです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.08",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述は誤りとする答えです。記述のポイントは、ベータアミラーゼがタンパク質を軟化させるという記述です。アミラーゼの作用対象はデンプンです。タンパク質を分解して生地を軟化する酵素との取り違えです。 酵素名と作用する成分を組にして覚えます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q6.09",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まる。記述は正しいとする答えです。同じ記述については、ばつの理由が当てはまります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q6.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "酵素を見分けるには、まず何を分解するかを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい（○）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.09"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.08"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "β",
+      "meaning": "文字・単位の読み",
+      "reading": "ベータ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.08",
+        "q6.10"
+      ],
+      "kind": "table",
+      "title": "生地に働く酵素",
+      "rows": [
+        [
+          "判定する記述",
+          "βアミラーゼがタンパク質を軟化させるという記述"
+        ],
+        [
+          "判定の手掛かり",
+          "酵素を見分けるには、まず何を分解するかを確かめます"
+        ]
+      ]
+    }
+  ]
+}

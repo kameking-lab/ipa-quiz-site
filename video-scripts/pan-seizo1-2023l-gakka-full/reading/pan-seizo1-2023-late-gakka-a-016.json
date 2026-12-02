@@ -1,0 +1,169 @@
+{
+  "question_id": "pan-seizo1-2023-late-gakka-a-016",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B39-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B39-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%91%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "フォンダンは、砂糖の細かい結晶が飽和砂糖蜜の中に懸濁したもので、パン表面の仕上げに利用される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "細かい砂糖の結晶を含むフォンダンをパンの仕上げに使うという記述は、正しいですか。誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。フォンダンの構造。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "フォンダンは、砂糖の細かい結晶が飽和砂糖蜜の中に懸濁したもので、パン表面の仕上げに利用される。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q16.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "細かい砂糖の結晶を含むフォンダンをパンの仕上げに使うという記述は、正しいですか。誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q16.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "飽和砂糖蜜は、砂糖がそれ以上溶けにくい濃い砂糖液です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.08",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まる。記述は正しいとする答えです。記述のポイントは、細かい砂糖の結晶を含むフォンダンをパンの仕上げに使うという記述です。微細な砂糖結晶を含むため、滑らかな白い仕上げになります。砂糖を完全に溶かしただけの透明なシロップとは異なります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q16.09",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述は誤りとする答えです。同じ記述については、まるの理由が当てはまります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q16.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "砂糖がすべて溶けているか、細かい結晶が残るかを区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "正しい（○）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q16.09"
+    }
+  ]
+}
