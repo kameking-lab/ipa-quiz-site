@@ -1,0 +1,159 @@
+{
+  "question_id": "kyoka-plastic2-2025-early-gakka-a-023",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B59-%E5%BC%B7%E5%8C%96%E3%83%97%E3%83%A9%E3%82%B9%E3%83%81%E3%83%83%E3%82%AF%E6%88%90%E5%BD%A2%EF%BC%88%E6%89%8B%E7%A9%8D%E3%81%BF%E7%A9%8D%E5%B1%A4%E6%88%90%E5%BD%A2%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B59-%E5%BC%B7%E5%8C%96%E3%83%97%E3%83%A9%E3%82%B9%E3%83%81%E3%83%83%E3%82%AF%E6%88%90%E5%BD%A2%EF%BC%88%E6%89%8B%E7%A9%8D%E3%81%BF%E7%A9%8D%E5%B1%A4%E6%88%90%E5%BD%A2%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "official_question_label": "A群 23"
+  },
+  "original": {
+    "prompt": "成形型を雄型にするか雌型にするかを決めるのは、アンダーカットの有無によって行うのがよい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "雄型か雌型かは、アンダーカットの有無によって決めるのがよいですか？",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。成形型の形状。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null,
+      "subtitle": "問23。成形型の形状。"
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "成形型を雄型にするか雌型にするかを決めるのは、アンダーカットの有無によって行うのがよい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "雄型か雌型かは、アンダーカットの有無によって決めるのがよいですか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解は、ばつ。記述は誤りです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ばつ。判断するのは「アンダーカットの有無によって行う」という記述です。まるとばつは、同じ根拠で判断できます。雄型は出っ張る型、雌型はくぼむ型です。どちらを使うかは、仕上げたい面などで決めます。型に引っ掛かるアンダーカットは、型の分割や外し方に関係します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "重視する仕上げ面と、引っ掛からずに外す方法を分けて考えましょう。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "アンダーカットの有無によって行う",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-axis"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "アンダーカットの有無によって行う",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-axis"
+    }
+  ],
+  "title": "問23。成形型の形状。",
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "成形型の形状",
+      "rows": [
+        [
+          "雄型・雌型",
+          "重視する面や寸法で選ぶ"
+        ],
+        [
+          "アンダーカット",
+          "型の抜き方や分割を検討"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}

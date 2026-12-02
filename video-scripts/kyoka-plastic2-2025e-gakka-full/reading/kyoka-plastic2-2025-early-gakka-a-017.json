@@ -1,0 +1,169 @@
+{
+  "question_id": "kyoka-plastic2-2025-early-gakka-a-017",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B59-%E5%BC%B7%E5%8C%96%E3%83%97%E3%83%A9%E3%82%B9%E3%83%81%E3%83%83%E3%82%AF%E6%88%90%E5%BD%A2%EF%BC%88%E6%89%8B%E7%A9%8D%E3%81%BF%E7%A9%8D%E5%B1%A4%E6%88%90%E5%BD%A2%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B59-%E5%BC%B7%E5%8C%96%E3%83%97%E3%83%A9%E3%82%B9%E3%83%81%E3%83%83%E3%82%AF%E6%88%90%E5%BD%A2%EF%BC%88%E6%89%8B%E7%A9%8D%E3%81%BF%E7%A9%8D%E5%B1%A4%E6%88%90%E5%BD%A2%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "official_question_label": "A群 17"
+  },
+  "original": {
+    "prompt": "フィラメントワインディング(FW)成形法は、強化繊維をマンドレルに巻きつけた後、樹脂を表面から含浸させる成形法である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "フィラメントワインディング成形は、繊維を巻きつけた後に樹脂を含浸させる方法ですか？",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。繊維を巻く成形。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null,
+      "subtitle": "問17。繊維を巻く成形。"
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "フィラメントワインディング、略してエフダブリューの成形法は、強化繊維をマンドレルに巻きつけた後、樹脂を表面から含浸させる成形法である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null,
+      "subtitle": "フィラメントワインディング、略してFWの成形法は、強化繊維をマンドレルに巻きつけた後、樹脂を表面から含浸させる成形法である。"
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "フィラメントワインディング成形は、繊維を巻きつけた後に樹脂を含浸させる方法ですか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解は、ばつ。記述は誤りです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ばつ。判断するのは「巻きつけた後、樹脂を表面から含浸させる」という記述です。まるとばつは、同じ根拠で判断できます。マンドレルとは、製品の内側の形を作る芯型です。一般的な湿式では、繊維に樹脂をしみ込ませてから、その芯に巻き付けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "湿式の工程では、樹脂をしみ込ませるのが先です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "巻きつけた後、樹脂を表面から含浸させる",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-axis"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "巻きつけた後、樹脂を表面から含浸させる",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-axis"
+    }
+  ],
+  "title": "問17。繊維を巻く成形。",
+  "symbols": [
+    {
+      "literal": "FW",
+      "meaning": "連続繊維を芯に巻き付ける成形法",
+      "reading": "エフダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "summary"
+      ],
+      "kind": "steps",
+      "title": "繊維を巻く成形",
+      "rows": [
+        [
+          "先",
+          "連続繊維に樹脂を含ませる"
+        ],
+        [
+          "後",
+          "芯型へ巻き付ける"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
