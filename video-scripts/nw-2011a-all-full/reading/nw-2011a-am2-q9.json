@@ -1,0 +1,317 @@
+{
+  "question_id": "nw-2011a-am2-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_nw_am2_qs.pdf#page=6",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "図のようなルータ1とルータ2及び負荷分散装置を使ったマルチホーミングが可能な構成において、クライアントから接続先サーバ宛のパケットに対する負荷分散装置の処理として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "宛先IPアドレスはそのままで、宛先 MAC アドレスを接続先サーバの MAC アドレスに置き換える。"
+      },
+      {
+        "label_official": "イ",
+        "text": "宛先IPアドレスはそのままで、宛先 MAC アドレスをルータ 1又はルータ2のMACアドレスに置き換える。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "宛先 MAC アドレスはそのままで、宛先 IP アドレスを接続先ルータの IP アドレスに置き換える。"
+      },
+      {
+        "label_official": "エ",
+        "text": "宛先 MACアドレスはそのままで、宛先IPアドレスをルータ1又はルータ2の IP アドレスに置き換える。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "負荷分散装置は、接続先サーバへ向かう通信の宛先IPとMACをどう扱いますか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。負荷分散装置の宛先処理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のようなルータ1とルータ2及び負荷分散装置を使ったマルチホーミングが可能な構成において、クライアントから接続先サーバ宛のパケットに対する負荷分散装置の処理として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "左から利用者端末、負荷分散装置、ルータ1とルータ2、インターネット、接続先サーバの順です。負荷分散装置の次は、ルータ1とルータ2へ分かれます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。宛先アイピーアドレスはそのままで、宛先 マック アドレスを接続先サーバの マック アドレスに置き換える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。宛先アイピーアドレスはそのままで、宛先 マック アドレスをルータ 1又はルータ2のマックアドレスに置き換える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。宛先 マック アドレスはそのままで、宛先 アイピー アドレスを接続先ルータの アイピー アドレスに置き換える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。宛先 マックアドレスはそのままで、宛先アイピーアドレスをルータ1又はルータ2の アイピー アドレスに置き換える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "負荷分散装置は、接続先サーバへ向かう通信の宛先アイピーとマックをどう扱いますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ番。宛先アイピーアドレスはそのままで、宛先 マック アドレスをルータ 1又はルータ2のマックアドレスに置き換える。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "アイピーアドレスは最終宛先、マックアドレスは隣の機器への配送先を示します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。宛先アイピーアドレスはそのままで、宛先 マック アドレスをルータ 1又はルータ2のマックアドレスに置き換えるという内容です。最終宛先のアイピーアドレスを維持しつつ、次に渡すルータのマックアドレスをフレームの宛先に設定すれば、選んだアイエスピー側へ転送できます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。宛先アイピーアドレスはそのままで、宛先 マック アドレスを接続先サーバの マック アドレスに置き換えるという内容です。接続先サーバは異なるネットワーク上にあるため、サーバのマックアドレスをこの区間の宛先にしても、選んだルータに転送できません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9.14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。宛先 マック アドレスはそのままで、宛先 アイピー アドレスを接続先ルータの アイピー アドレスに置き換えるという内容です。接続先ルータを宛先アイピーアドレスにすると、最終的な宛先がサーバを示さなくなります。経由先の選択はこの区間の宛先マックに反映します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。宛先 マックアドレスはそのままで、宛先アイピーアドレスをルータ1又はルータ2の アイピー アドレスに置き換えるという内容です。ルータ1や2のアイピーアドレスをパケットの宛先にすると、ルータ自体が最終宛先になってしまいます。変更するのはフレームの宛先マックです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q9.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最終宛先を変えることと、次に渡すルータを選ぶことは別です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "宛先IPアドレスはそのままで、宛先 MAC アドレスを接続先サーバの MAC アドレスに置き換える",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "宛先IPアドレスはそのままで、宛先 MAC アドレスをルータ 1又はルータ2のMACアドレスに置き換える",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "宛先 MAC アドレスはそのままで、宛先 IP アドレスを接続先ルータの IP アドレスに置き換える",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.14"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "宛先 MACアドレスはそのままで、宛先IPアドレスをルータ1又はルータ2の IP アドレスに置き換える",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IP",
+      "meaning": "ネットワークを越えてデータを届ける規則",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "MAC",
+      "meaning": "隣り合うネットワーク機器の宛先を示す識別子",
+      "reading": "マック"
+    },
+    {
+      "literal": "ISP",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "アイエスピー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "左から利用者端末、負荷分散装置、ルータ1とルータ2、インターネット、接続先サーバの順です。負荷分散装置の次は、ルータ1とルータ2へ分かれます。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "assets/2011-am2-9.png",
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_nw_am2_qs.pdf#page=6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.12",
+        "q9.16"
+      ],
+      "kind": "table",
+      "title": "負荷分散装置の宛先処理",
+      "rows": [
+        [
+          "着目点",
+          "最終宛先を変えることと、次に渡すルータを選ぶことは別です"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "question_id": "nw-2011a-am1-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_koudo_am1_qs.pdf#page=6",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "価格設定年月日に NULL を含む“商品”表に対して、次の問合せを行った。この検索結果の行数は幾つか。\n\n商品\n商品コード | 商品名 | 価格 | 価格設定年月日\n---|---|---|---\nS001 | ボールペン | 150 | 2009-12-31\nS002 | 消しゴム | 80 | 2008-03-31\nS003 | 蛍光ペン | 0 | NULL\nS004 | 定規 | 300 | 2011-12-01\n\nSELECT 商品コード FROM 商品 WHERE 価格設定年月日<'2011-12-01'",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1"
+      },
+      {
+        "label_official": "イ",
+        "text": "2"
+      },
+      {
+        "label_official": "ウ",
+        "text": "3"
+      },
+      {
+        "label_official": "エ",
+        "text": "4"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "商品表で、価格設定日が2011年12月1日より前という検索結果は何行ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。表の検索と空の値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "価格設定年月日にヌルを含む商品表に対して、次の問い合わせを行った。この検索結果の行数は幾つか。問い合わせは、商品表から、価格設定年月日が2011年12月1日より前の商品コードを選ぶというものです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q10.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "商品表です。コード、商品名、価格、価格設定日の順です。エス001、ボールペン、150、2009年12月31日。エス002、消しゴム、80、2008年3月31日。エス003、蛍光ペン、0、ヌル。エス004、定規、300、2011年12月1日です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。1行。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。2行。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。3行。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。4行。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "商品表で、価格設定日が2011年12月1日より前という検索結果は何行ですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ番。2行。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ヌルは値がない、または不明であることを示す印です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。2行という内容です。2011年12月1日より前なのは、エス001とエス002です。値が不明なエス003と、当日であるエス004は入りません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。1行という内容です。2008年と2009年の日付がそれぞれ条件を満たすので、1行ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。3行という内容です。日付不明と指定日当日の両方を外します。4行から2行が残ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。4行という内容です。指定日当日も、不明な値も条件を満たさないので、全行は戻りません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "より前は当日を含まず、日付が不明な行も条件を満たしません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q10.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q10.14"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q10.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "NULL",
+      "meaning": "値がない・不明であることを示す印",
+      "reading": "ヌル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "商品表です。コード、商品名、価格、価格設定日の順です。エス001、ボールペン、150、2009年12月31日。エス002、消しゴム、80、2008年3月31日。エス003、蛍光ペン、0、ヌル。エス004、定規、300、2011年12月1日です。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "assets/2011-am1-10.png",
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_koudo_am1_qs.pdf#page=6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.11",
+        "q10.12",
+        "q10.16"
+      ],
+      "kind": "calc",
+      "title": "表の検索と空の値",
+      "rows": [
+        [
+          "S001・S002",
+          "どちらも指定日より前"
+        ],
+        [
+          "S003",
+          "NULLのため対象外"
+        ],
+        [
+          "S004",
+          "指定日当日のため対象外"
+        ],
+        [
+          "検索結果",
+          "2行"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "価格設定日 < 2011-12-01",
+        "NULLは不明"
+      ]
+    }
+  ]
+}

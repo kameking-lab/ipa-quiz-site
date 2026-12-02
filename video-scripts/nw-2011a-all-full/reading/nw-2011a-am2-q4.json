@@ -1,0 +1,310 @@
+{
+  "question_id": "nw-2011a-am2-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "日本国内での無線通信で、割り当てられた周波数帯が重複しているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Bluetooth と GPS"
+      },
+      {
+        "label_official": "イ",
+        "text": "Bluetooth と IEEE 802.11 無線 LAN"
+      },
+      {
+        "label_official": "ウ",
+        "text": "GPSと第3世代携帯電話"
+      },
+      {
+        "label_official": "エ",
+        "text": "IEEE 802.11 無線LAN と第3世代携帯電話"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "日本国内の無線通信で、周波数帯が重複するものはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。無線の周波数帯。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本国内での無線通信で、割り当てられた周波数帯が重複しているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q4.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。ブルートゥース と ジーピーエス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。ブルートゥース と アイトリプルイー 802.11 無線 ラン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ジーピーエスと第3世代携帯電話。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。アイトリプルイー 802.11 無線ラン と第3世代携帯電話。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本国内の無線通信で、周波数帯が重複するものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ番。ブルートゥース と アイトリプルイー 802.11 無線 ラン。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "周波数帯は電波が使う周波数の範囲です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。ブルートゥース と アイトリプルイー 802.11 無線 ランという内容です。ブルートゥースと2.4ギガヘルツ帯の無線ランは帯域が重なります。同じ場所で使う場合は相互の干渉が起こり得ます。出題当時の国内の周波数利用に基づく説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。ブルートゥース と ジーピーエスという内容です。ブルートゥースは2.4ギガヘルツ帯を使いますが、ジーピーエスの測位信号とは帯域が異なります。どちらも無線だからと同じ帯域とは判断せず、実際に使用する周波数を区別します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ジーピーエスと第3世代携帯電話という内容です。ジーピーエスの測位信号と第3世代携帯電話の使用帯域は異なります。無線を使う点は共通でも、割り当てられた周波数帯が重複する組合せとしては適切ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。アイトリプルイー 802.11 無線ラン と第3世代携帯電話という内容です。この無線ランと第3世代携帯電話は、ブルートゥースと2.4ギガヘルツ帯の無線ランのように帯域が重なる組合せではありません。規格と周波数の対応を確認します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "用途が違う機器でも、同じ周波数帯を使う場合があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "Bluetooth と GPS",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "Bluetooth と IEEE 802.11 無線 LAN",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "GPSと第3世代携帯電話",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "IEEE 802.11 無線LAN と第3世代携帯電話",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Bluetooth",
+      "meaning": "原文の表記",
+      "reading": "ブルートゥース"
+    },
+    {
+      "literal": "GPS",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ジーピーエス"
+    },
+    {
+      "literal": "IEEE",
+      "meaning": "原文の表記",
+      "reading": "アイトリプルイー"
+    },
+    {
+      "literal": "LAN",
+      "meaning": "建物などの範囲のネットワーク",
+      "reading": "ラン"
+    },
+    {
+      "literal": "GHz",
+      "meaning": "原文の表記",
+      "reading": "ギガヘルツ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.10",
+        "q4.11",
+        "q4.12",
+        "q4.13"
+      ],
+      "kind": "compare",
+      "title": "無線の周波数帯",
+      "rows": [
+        [
+          "イ",
+          "Bluetooth と IEEE 802.11 無線 LAN"
+        ],
+        [
+          "ア",
+          "Bluetooth と GPS"
+        ],
+        [
+          "ウ",
+          "GPSと第3世代携帯電話"
+        ],
+        [
+          "エ",
+          "IEEE 802.11 無線LAN と第3世代携帯電話"
+        ]
+      ],
+      "active": {
+        "q4.10": 0,
+        "q4.11": 1,
+        "q4.12": 2,
+        "q4.13": 3
+      }
+    }
+  ]
+}

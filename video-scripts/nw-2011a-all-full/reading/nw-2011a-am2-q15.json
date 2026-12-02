@@ -1,0 +1,305 @@
+{
+  "question_id": "nw-2011a-am2-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "BGP-4 では、BGP ルータは AS 内の全ての BGP ルータとの間で IBGP セッションを張る必要がある。このときに生じるスケーラビリティ問題を回避するための方法はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "カットスルー"
+      },
+      {
+        "label_official": "イ",
+        "text": "ファストリルート"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ラベルスイッチング"
+      },
+      {
+        "label_official": "エ",
+        "text": "ルートリフレクション"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "BGP-4で、同じAS内の全ルータの接続が増えすぎる問題を避ける方法はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。ルータ間の接続数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビージーピー バージョン4 では、ビージーピー ルータは エーエス 内の全ての ビージーピー ルータとの間で アイビージーピー セッションを張る必要がある。このときに生じるスケーラビリティ問題を回避するための方法はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。カットスルー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。ファストリルート。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ラベルスイッチング。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。ルートリフレクション。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビージーピー バージョン4で、同じエーエス内の全ルータの接続が増えすぎる問題を避ける方法はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ番。ルートリフレクション。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エーエスは共通の方針で管理するネットワークのまとまりです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。ルートリフレクションという内容です。ルートリフレクションはリフレクタがクライアント間の経路情報を反射して伝えます。全ルータ同士の直接セッションを減らし、アイビージーピーの大規模化に対応できます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。カットスルーという内容です。カットスルーはフレーム全体の受信完了前に転送するなど、遅延を減らす方式です。アイビージーピーで全ルータ間に必要となるセッション数を減らす仕組みではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q15.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。ファストリルートという内容です。ファストリルートは障害時に代替経路へ素早く切り替える技術です。アイビージーピーで多数のルータ間にセッションを張るという、情報配布構成の問題への対策ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q15.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ラベルスイッチングという内容です。ラベルスイッチングはラベルに基づいてパケットを転送します。アイビージーピーで経路を交換する相手の数を減らす方式ではなく、データ転送と制御情報の配布を区別します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q15.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全員が互いに知らせる構成と、代表が情報を中継する構成を比べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "カットスルー",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ファストリルート",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ラベルスイッチング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ルートリフレクション",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "BGP-4",
+      "meaning": "原文の表記",
+      "reading": "ビージーピー バージョン4"
+    },
+    {
+      "literal": "BGP",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ビージーピー"
+    },
+    {
+      "literal": "AS",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エーエス"
+    },
+    {
+      "literal": "IBGP",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "アイビージーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.10",
+        "q15.11",
+        "q15.12",
+        "q15.13"
+      ],
+      "kind": "compare",
+      "title": "ルータ間の接続数",
+      "rows": [
+        [
+          "エ",
+          "ルートリフレクション"
+        ],
+        [
+          "ア",
+          "カットスルー"
+        ],
+        [
+          "イ",
+          "ファストリルート"
+        ],
+        [
+          "ウ",
+          "ラベルスイッチング"
+        ]
+      ],
+      "active": {
+        "q15.10": 0,
+        "q15.11": 1,
+        "q15.12": 2,
+        "q15.13": 3
+      }
+    }
+  ]
+}

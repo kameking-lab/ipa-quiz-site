@@ -1,0 +1,342 @@
+{
+  "question_id": "nw-2011a-am1-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_koudo_am1_qs.pdf#page=5",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "図の論理回路において, S=1, R=1, X=0, Y=1 のとき,S を一旦0 にした後、再び1に戻した。この操作を行った後のX,Yの値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "X=0, Y=0"
+      },
+      {
+        "label_official": "イ",
+        "text": "X=0, Y=1"
+      },
+      {
+        "label_official": "ウ",
+        "text": "X=1, Y=0"
+      },
+      {
+        "label_official": "エ",
+        "text": "X=1, Y=1"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "SとRが1、Xが0、Yが1の回路で、Sだけを0にして1へ戻した後のXとYはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。入力操作と回路出力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の論理回路において エスイコール1 アールイコール1 エックスイコール0 ワイイコール1 のときエス を一旦0 にした後、再び1に戻した。この操作を行った後のエックスワイの値はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "上下2個のナンドゲートの回路です。上はエスと下の出力ワイを入力に取り、エックスを出します。下はアールと上の出力エックスを入力に取り、ワイを出します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。エックスイコール0 ワイイコール0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。エックスイコール0 ワイイコール1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。エックスイコール1 ワイイコール0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。エックスイコール1 ワイイコール1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エスとアールが1、エックスが0、ワイが1の回路で、エスだけを0にして1へ戻した後のエックスとワイはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ番。エックスイコール1 ワイイコール0。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ナンドゲートは、2つの入力がともに1のときだけ出力が0になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。エックスイコール1 ワイイコール0という内容です。エスが0の間に、上のナンドの出力エックスが1です。アールもエックスも1なので下の出力ワイは0です。エスを1へ戻しても、ワイが0なのでエックスは1のままです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。エックスイコール0 ワイイコール0という内容です。2つの出力がともに0だと、戻した後のゲートの条件を満たしません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q8.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。エックスイコール0 ワイイコール1という内容です。これは操作前の値です。エスを0にしたときにエックスが1へ変わります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。エックスイコール1 ワイイコール1という内容です。エックスとアールが両方1なら、下のナンドの出力ワイは0になります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q8.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "出力が次の入力へ戻る回路では、操作を順番に追います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "X=0, Y=0",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q8.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "X=0, Y=1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q8.14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "X=1, Y=0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "X=1, Y=1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q8.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "S",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エス"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "アール"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "イコール"
+    },
+    {
+      "literal": "NAND",
+      "meaning": "原文の表記",
+      "reading": "ナンド"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "上下2個のナンドゲートの回路です。上はエスと下の出力ワイを入力に取り、エックスを出します。下はアールと上の出力エックスを入力に取り、ワイを出します。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "assets/2011-am1-8.png",
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_koudo_am1_qs.pdf#page=5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.12",
+        "q8.13",
+        "q8.14",
+        "q8.15"
+      ],
+      "kind": "steps",
+      "title": "入力操作と回路出力",
+      "rows": [
+        [
+          "操作前",
+          "S = 1、R = 1、X = 0、Y = 1"
+        ],
+        [
+          "Sを0にする",
+          "Xは1、Yは0"
+        ],
+        [
+          "Sを1へ戻す",
+          "Xは1、Yは0を保持"
+        ]
+      ]
+    }
+  ]
+}

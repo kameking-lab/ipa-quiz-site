@@ -1,0 +1,300 @@
+{
+  "question_id": "nw-2011a-am1-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "アプリケーションにおける外部入力, 外部出力, 内部論理ファイル、外部インタフェースファイル、外部照会の五つの要素の個数を求め、それぞれを重み付けして集計する。集計した値がソフトウェア開発の規模に相関するという考え方に基づいて、開発規模の見積りに利用されるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "COCOMO"
+      },
+      {
+        "label_official": "イ",
+        "text": "Doty モデル"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Putnam モデル"
+      },
+      {
+        "label_official": "エ",
+        "text": "ファンクションポイント法"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "入力や出力など5種類を数え、重み付けして開発規模を見積もる手法はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。ソフトの開発規模。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アプリケーションにおける外部入力 外部出力 内部論理ファイル、外部インタフェースファイル、外部照会の五つの要素の個数を求め、それぞれを重み付けして集計する。集計した値がソフトウェア開発の規模に相関するという考え方に基づいて、開発規模の見積りに利用されるものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。ココモ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。ディーオーティーワイ モデル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ピーユーティーエヌエーエム モデル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。ファンクションポイント法。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "入力や出力など5種類を数え、重み付けして開発規模を見積もる手法はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ番。ファンクションポイント法。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "重み付けは、種類によって1件の点数を変えることです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。ファンクションポイント法という内容です。ファンクションポイント法は、ソフトウェアの外部から見た機能に着目し、外部入力、外部出力、内部論理ファイル、外部インタフェースファイル、外部照会の5つの要素の数を数え、それぞれを複雑度に応じた重み付けで集計する手法です。この集計値が開発規模を示す指標として利用されます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。ココモという内容です。ココモは規模やコスト要因などから開発工数を推定するモデルです。五つの機能要素を数えて重み付けし、機能に基づく規模を求める方法はファンクションポイント法です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。ディーオーティーワイ モデルという内容です。ディーオーティーワイモデルは規模などに基づく開発工数の見積りモデルです。設問の外部入力や外部出力などの五要素を集計する規模の測り方は、ファンクションポイント法に当たります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ピーユーティーエヌエーエム モデルという内容です。ピーユーティーエヌエーエムモデルは開発規模、工数、期間などの関係を用いた見積りモデルです。五種類の機能要素の個数を重み付けして機能規模を求める方法ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "プログラムの行数でなく、利用者が使う機能の量を数える手法です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "COCOMO",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "Doty モデル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "Putnam モデル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ファンクションポイント法",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "COCOMO",
+      "meaning": "原文の表記",
+      "reading": "ココモ"
+    },
+    {
+      "literal": "Doty",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ディーオーティーワイ"
+    },
+    {
+      "literal": "Putnam",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ピーユーティーエヌエーエム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.10",
+        "q19.11",
+        "q19.12",
+        "q19.13"
+      ],
+      "kind": "compare",
+      "title": "ソフトの開発規模",
+      "rows": [
+        [
+          "エ",
+          "ファンクションポイント法"
+        ],
+        [
+          "ア",
+          "COCOMO"
+        ],
+        [
+          "イ",
+          "Doty モデル"
+        ],
+        [
+          "ウ",
+          "Putnam モデル"
+        ]
+      ],
+      "active": {
+        "q19.10": 0,
+        "q19.11": 1,
+        "q19.12": 2,
+        "q19.13": 3
+      }
+    }
+  ]
+}

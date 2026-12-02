@@ -1,0 +1,335 @@
+{
+  "question_id": "nw-2011a-am2-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "IPv6 のマルチキャストアドレスのプレフィックスはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2000::/3"
+      },
+      {
+        "label_official": "イ",
+        "text": "FC00::/7"
+      },
+      {
+        "label_official": "ウ",
+        "text": "FE80::/10"
+      },
+      {
+        "label_official": "エ",
+        "text": "FF00::/8"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "IPv6のマルチキャストアドレスのプレフィックスはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。グループ宛てのアドレス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイピーブイシックス のマルチキャストアドレスのプレフィックスはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q10.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。2000ダブルコロン、プレフィックス長3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。エフシー00ダブルコロン、プレフィックス長7。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。エフイー80ダブルコロン、プレフィックス長10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。エフエフ00ダブルコロン、プレフィックス長8。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイピーブイシックスのマルチキャストアドレスのプレフィックスはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ番。エフエフ00ダブルコロン、プレフィックス長8。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "プレフィックスは、アドレスの先頭の決まった部分です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。エフエフ00ダブルコロン、プレフィックス長8という内容です。アイピーブイシックスマルチキャストは先頭8ビットが全て1で、エフエフ00は、は、わる8と表します。その後ろのビットでフラグやスコープ、グループなどの識別情報を指定します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。2000ダブルコロン、プレフィックス長3という内容です。2000は、は、わる3はグローバルユニキャストに用いる範囲です。一つの宛先へ届けるアドレスと、参加した複数の受信者へ届けるマルチキャストの範囲を区別します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。エフシー00ダブルコロン、プレフィックス長7という内容です。エフシー00は、は、わる7はユニークローカルアドレスの範囲です。ローカル用途のユニキャストであり、複数の受信者からなるグループを表すマルチキャストではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。エフイー80ダブルコロン、プレフィックス長10という内容です。エフイー80は、は、わる10はリンクローカルユニキャストの範囲です。同じリンク内だけで使う性質と、グループ宛てに通信するマルチキャストの性質は別です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "先頭の値から、機器1台向けかグループ向けかを見分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "2000::/3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "FC00::/7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "FE80::/10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "FF00::/8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IPv6",
+      "meaning": "原文の表記",
+      "reading": "アイピーブイシックス"
+    },
+    {
+      "literal": "2000::/3",
+      "meaning": "IPv6のプレフィックス",
+      "reading": "2000ダブルコロン、プレフィックス長3"
+    },
+    {
+      "literal": "FC00::/7",
+      "meaning": "IPv6のプレフィックス",
+      "reading": "エフシー00ダブルコロン、プレフィックス長7"
+    },
+    {
+      "literal": "FE80::/10",
+      "meaning": "IPv6のプレフィックス",
+      "reading": "エフイー80ダブルコロン、プレフィックス長10"
+    },
+    {
+      "literal": "FF00::/8",
+      "meaning": "IPv6のプレフィックス",
+      "reading": "エフエフ00ダブルコロン、プレフィックス長8"
+    },
+    {
+      "literal": "FF00",
+      "meaning": "種類や番号を示す英数字",
+      "reading": "エフエフ00"
+    },
+    {
+      "literal": ":",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "は、"
+    },
+    {
+      "literal": "/",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "わる"
+    },
+    {
+      "literal": "FC00",
+      "meaning": "種類や番号を示す英数字",
+      "reading": "エフシー00"
+    },
+    {
+      "literal": "FE80",
+      "meaning": "種類や番号を示す英数字",
+      "reading": "エフイー80"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.10",
+        "q10.11",
+        "q10.12",
+        "q10.13"
+      ],
+      "kind": "compare",
+      "title": "グループ宛てのアドレス",
+      "rows": [
+        [
+          "エ",
+          "FF00::/8"
+        ],
+        [
+          "ア",
+          "2000::/3"
+        ],
+        [
+          "イ",
+          "FC00::/7"
+        ],
+        [
+          "ウ",
+          "FE80::/10"
+        ]
+      ],
+      "active": {
+        "q10.10": 0,
+        "q10.11": 1,
+        "q10.12": 2,
+        "q10.13": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "question_id": "nw-2011a-am1-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "元のデータベースと同じ内容の複製データベースをあらかじめ用意しておき、元のデータベースの更新に対し、非同期にその内容を複製データベースに反映する手法はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2相コミットメント"
+      },
+      {
+        "label_official": "イ",
+        "text": "クラスタリング"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ミラーリング"
+      },
+      {
+        "label_official": "エ",
+        "text": "レプリケーション"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "元のデータベースを更新した後、非同期にその変更を複製へ反映する手法はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。データの非同期複製。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "元のデータベースと同じ内容の複製データベースをあらかじめ用意しておき、元のデータベースの更新に対し、非同期にその内容を複製データベースに反映する手法はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。2相コミットメント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。クラスタリング。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ミラーリング。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。レプリケーション。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "元のデータベースを更新した後、非同期にその変更を複製へ反映する手法はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ番。レプリケーション。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q11.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "非同期は、元の作業とコピー先の作業を同時に完了させなくてもよいという意味です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。レプリケーションという内容です。レプリケーションとは、元のデータベースと同じ内容の複製、レプリカ、を別の場所に作成し、元のデータベースの更新内容を複製データベースに反映させる技術です。特に非同期に反映することで、元のデータベースの性能に影響を与えずにデータの冗長性や可用性を高めることができます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q11.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。2相コミットメントという内容です。2相コミットは複数の参加者が同じコミット、中止の決定を行うための手続です。元のデータベースの更新を非同期に複製へ反映する仕組みの名称ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q11.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。クラスタリングという内容です。クラスタリングは複数の計算機を連携させて可用性や処理性能を高める構成などを指します。更新を非同期に別データベースへ反映するレプリケーションとは異なります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q11.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ミラーリングという内容です。ミラーリングはデータを同じ内容で複製して保持する仕組みですが、設問の元データベースの更新を非同期に複製データベースへ反映する手法はレプリケーションです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q11.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "別のデータベースを用意し、元の変更をそこへ届けるかを見ます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "2相コミットメント",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "クラスタリング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ミラーリング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "レプリケーション",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.10",
+        "q11.11",
+        "q11.12",
+        "q11.13"
+      ],
+      "kind": "compare",
+      "title": "データの非同期複製",
+      "rows": [
+        [
+          "エ",
+          "レプリケーション"
+        ],
+        [
+          "ア",
+          "2相コミットメント"
+        ],
+        [
+          "イ",
+          "クラスタリング"
+        ],
+        [
+          "ウ",
+          "ミラーリング"
+        ]
+      ],
+      "active": {
+        "q11.10": 0,
+        "q11.11": 1,
+        "q11.12": 2,
+        "q11.13": 3
+      }
+    }
+  ]
+}

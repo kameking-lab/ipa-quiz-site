@@ -1,0 +1,305 @@
+{
+  "question_id": "nw-2011a-am2-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "LANケーブルに関する説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "LAN ケーブル内の対になった導線がより線となっているのは、導線に発生する外来ノイズを減らすためであり、ケーブル内の全ての対のピッチは均一の方が効果が高い。"
+      },
+      {
+        "label_official": "イ",
+        "text": "カテゴリ 5E の UTP ケーブルは 1000BASE-T で利用される非シールドより対線であり、2本の導線が4対収められている。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "カテゴリ6の UTP ケーブルを使用する 1000BASE-TX では、1対のより線で 250 M ビット/秒のデータを上り下り同時に送り、4対合計で1G ビット/秒の全二重通信を実現している。"
+      },
+      {
+        "label_official": "エ",
+        "text": "対線は2本の導線の電位差で情報を伝え、この対線に発生する外来ノイズの大きさは2本の導線の間隔に反比例する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "LANケーブルについて、適切な説明はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。ランケーブルの種類。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ランケーブルに関する説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。ラン ケーブル内の対になった導線がより線となっているのは、導線に発生する外来ノイズを減らすためであり、ケーブル内の全ての対のピッチは均一の方が効果が高い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。カテゴリ 5イー の ユーティーピー ケーブルは 1000ベースティー で利用される非シールドより対線であり、2本の導線が4対収められている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。カテゴリ6の ユーティーピー ケーブルを使用する 1000ビーエーエスイーハイフンティーエックス では、1対のより線で 250 メガ ビット毎秒のデータを上り下り同時に送り、4対合計で1ジー ビット毎秒の全二重通信を実現している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。対線は2本の導線の電位差で情報を伝え、この対線に発生する外来ノイズの大きさは2本の導線の間隔に反比例する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ランケーブルについて、適切な説明はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ番。カテゴリ 5イー の ユーティーピー ケーブルは 1000ベースティー で利用される非シールドより対線であり、2本の導線が4対収められている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "より対線は2本の線をねじった組で、外からの電気的な影響を減らせます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。カテゴリ 5イー の ユーティーピー ケーブルは 1000ベースティー で利用される非シールドより対線であり、2本の導線が4対収められているという内容です。カテゴリ5イーのユーティーピーはシールドのないより対線で、2本一組が4対入っています。1000ベースティーで利用できるため、用途とケーブルの構造が両方一致します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。ラン ケーブル内の対になった導線がより線となっているのは、導線に発生する外来ノイズを減らすためであり、ケーブル内の全ての対のピッチは均一の方が効果が高いという内容です。対をより合わせることはノイズを減らしますが、全ての対を同じピッチにするわけではありません。対ごとのピッチを変えることで、対同士の漏話も抑える工夫をします。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。カテゴリ6の ユーティーピー ケーブルを使用する 1000ビーエーエスイーハイフンティーエックス では、1対のより線で 250 メガ ビット毎秒のデータを上り下り同時に送り、4対合計で1ジー ビット毎秒の全二重通信を実現しているという内容です。4対で上り下りを同時に送るのは1000ベースティーの構成です。1000ビーエーエスイーハイフンティーエックスは送信用と受信用の対を分けるため、二つの規格の対線の使い方を混同しています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。対線は2本の導線の電位差で情報を伝え、この対線に発生する外来ノイズの大きさは2本の導線の間隔に反比例するという内容です。電位差で情報を伝える点は正しいものの、外来ノイズが間隔に単純に反比例するとはいえません。近接する2本が同様に受けるノイズを差動で打ち消すことが重要です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ケーブルの種類、線の組数、規格を対応させて考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "LAN ケーブル内の対になった導線がより線となっているのは、導線に発生する外来ノイズを減らすためであり、ケーブル内の全ての対のピッチは均一の方が効果が高い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "カテゴリ 5E の UTP ケーブルは 1000BASE-T で利用される非シールドより対線であり、2本の導線が4対収められている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "カテゴリ6の UTP ケーブルを使用する 1000BASE-TX では、1対のより線で 250 M ビット/秒のデータを上り下り同時に送り、4対合計で1G ビット/秒の全二重通信を実現している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "対線は2本の導線の電位差で情報を伝え、この対線に発生する外来ノイズの大きさは2本の導線の間隔に反比例する",
+      "error_span": "対線は2本の導線の電位差で情報を伝え、この対線に発生する外来ノイズの大きさは2本の導線の間隔に反比例する",
+      "reason_mode": "detailed",
+      "covered_by": "q1.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "LAN",
+      "meaning": "建物などの範囲のネットワーク",
+      "reading": "ラン"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "UTP",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ユーティーピー"
+    },
+    {
+      "literal": "1000BASE-T",
+      "meaning": "原文の表記",
+      "reading": "1000ベースティー"
+    },
+    {
+      "literal": "ビット/秒",
+      "meaning": "転送速度の単位",
+      "reading": "ビット毎秒"
+    },
+    {
+      "literal": "BASE-TX",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ビーエーエスイーハイフンティーエックス"
+    },
+    {
+      "literal": "M",
+      "meaning": "原文の表記",
+      "reading": "メガ"
+    },
+    {
+      "literal": "G",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ジー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.10",
+        "q1.14"
+      ],
+      "kind": "table",
+      "title": "LANケーブルの種類",
+      "rows": [
+        [
+          "着目点",
+          "ケーブルの種類、線の組数、規格を対応させて考えます"
+        ]
+      ]
+    }
+  ]
+}

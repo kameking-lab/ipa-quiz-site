@@ -1,0 +1,305 @@
+{
+  "question_id": "nw-2011a-am1-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "MTBF が x 時間,MTTR がy 時間のシステムがある。使用条件が変わったので、MTBF, MTTR がともに従来の1.5倍になった。新しい使用条件での稼働率はどうなるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "x、yの値によって変化するが,従来の稼働率よりは大きい値になる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "従来の稼働率と同じ値である。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "従来の稼働率の1.5倍になる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "従来の稼働率の2/3倍になる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "平均故障間隔と平均修復時間がともに1.5倍になると、稼働率はどうなりますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。稼働率と時間の倍率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エムティービーエフ が エックス 時間エムティーティーアール がワイ 時間のシステムがある。使用条件が変わったので、エムティービーエフ エムティーティーアール がともに従来の1.5倍になった。新しい使用条件での稼働率はどうなるか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。エックス、ワイの値によって変化するが従来の稼働率よりは大きい値になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。従来の稼働率と同じ値である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。従来の稼働率の1.5倍になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。従来の稼働率の3分の2倍になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "平均故障間隔と平均修復時間がともに1.5倍になると、稼働率はどうなりますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ番。従来の稼働率と同じ値である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "平均故障間隔は動く時間の目安、平均修復時間は直す時間の目安です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。従来の稼働率と同じ値であるという内容です。条件は平均故障間隔と平均修復時間が1.5倍です。稼働率は、動く時間エックスを、動く時間と直す時間の合計で割った値です。変更後は分子にも分母にも1.5が掛かるので、約分すると元の割合になります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。エックス、ワイの値によって変化するが従来の稼働率よりは大きい値になるという内容です。どんなエックスとワイでも、分子と分母に同じ倍率が掛かれば約分できます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q6.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。従来の稼働率の1.5倍になるという内容です。動く時間だけでなく故障から回復する時間も1.5倍なので、稼働の割合は増えません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q6.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。従来の稼働率の3分の2倍になるという内容です。動く時間も直す時間も1.5倍になります。割合だけが逆数の倍率になるわけではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q6.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "動く時間と止まる時間が同じ割合で伸びれば、全体に占める割合は変わりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "x、yの値によって変化するが,従来の稼働率よりは大きい値になる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "従来の稼働率と同じ値である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "従来の稼働率の1.5倍になる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "従来の稼働率の2/3倍になる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MTBF",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エムティービーエフ"
+    },
+    {
+      "literal": "x",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "MTTR",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エムティーティーアール"
+    },
+    {
+      "literal": "y",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "2/3",
+      "meaning": "分数",
+      "reading": "3分の2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.09",
+        "q6.10",
+        "q6.14"
+      ],
+      "kind": "calc",
+      "title": "稼働率と時間の倍率",
+      "rows": [
+        [
+          "従来の稼働率",
+          "x ÷ (x + y)"
+        ],
+        [
+          "変更後",
+          "1.5x ÷ (1.5x + 1.5y)"
+        ],
+        [
+          "共通の倍率を消す",
+          "x ÷ (x + y)"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "平均故障間隔 x時間",
+        "平均修復時間 y時間",
+        "両方とも1.5倍"
+      ]
+    }
+  ]
+}

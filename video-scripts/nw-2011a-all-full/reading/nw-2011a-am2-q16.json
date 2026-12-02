@@ -1,0 +1,300 @@
+{
+  "question_id": "nw-2011a-am2-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "IP 電話の音声品質を表す指標のうち、ノイズ、エコー、遅延などから算出されるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "MOS値"
+      },
+      {
+        "label_official": "イ",
+        "text": "R値"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ジッタ"
+      },
+      {
+        "label_official": "エ",
+        "text": "パケット損失率"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "IP電話で、ノイズ、エコー、遅延などから算出する音声品質の指標はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。電話の音声品質。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイピー 電話の音声品質を表す指標のうち、ノイズ、エコー、遅延などから算出されるものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q16.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。エムオーエス値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。アール値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ジッタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。パケット損失率。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイピー電話で、ノイズ、エコー、遅延などから算出する音声品質の指標はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ番。アール値。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エコーは音が遅れて返る現象で、遅延は声が相手へ届くまでの時間です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。アール値という内容です。アール値はノイズやエコー、遅延などの品質を劣化させる要因をモデル化して求めます。単独の測定値ではなく、複数の影響を総合した音声品質の指標です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。エムオーエス値という内容です。エムオーエス値は主観評価を基に音声品質を表す指標です。本問はノイズ、エコー、遅延などをモデルに入力して算出する指標なので、アール値が該当します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ジッタという内容です。ジッタはパケットの到着間隔のばらつきです。品質に影響する一つの要因ですが、ノイズやエコー、遅延を組み合わせて求めた総合的な指標ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。パケット損失率という内容です。パケット損失率は送信したパケットのうち失われた割合です。品質を評価する一つの要因にはなりますが、複数の劣化要因から算出するアール値とは異なります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "機器の条件などから計算する指標と、人が聞いて評価する指標を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "MOS値",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "R値",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ジッタ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "パケット損失率",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IP",
+      "meaning": "ネットワークを越えてデータを届ける規則",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "MOS",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エムオーエス"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.10",
+        "q16.11",
+        "q16.12",
+        "q16.13"
+      ],
+      "kind": "compare",
+      "title": "電話の音声品質",
+      "rows": [
+        [
+          "イ",
+          "R値"
+        ],
+        [
+          "ア",
+          "MOS値"
+        ],
+        [
+          "ウ",
+          "ジッタ"
+        ],
+        [
+          "エ",
+          "パケット損失率"
+        ]
+      ],
+      "active": {
+        "q16.10": 0,
+        "q16.11": 1,
+        "q16.12": 2,
+        "q16.13": 3
+      }
+    }
+  ]
+}
