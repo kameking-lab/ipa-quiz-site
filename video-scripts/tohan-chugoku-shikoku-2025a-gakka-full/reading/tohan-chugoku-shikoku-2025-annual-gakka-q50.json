@@ -195,7 +195,7 @@
       "id": "q50.15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーは正しい、ビーは正しい、シーは正しい、ディーは正しいの組合せでした。記述ごとに確認します。",
+      "say": "1番は、エーは正しい、ビーは正しい、シーは正しい、ディーは正しいの組合せでした。同じ記述の判定を、ほかの組合せにも使います。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -247,10 +247,54 @@
       "choice_label": null
     },
     {
+      "id": "q50.a419",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ビーを誤りとする組合せです。ビーの記述は正しいので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q50.a420",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エーを誤りとする組合せです。エーの記述は正しいので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q50.a421",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エーを誤りとする組合せです。エーの記述は正しいので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q50.a422",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、エーを誤りとする組合せです。エーの記述は正しいので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q50.20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "薬局は、医療用医薬品のほか、要指導医薬品や一般用医薬品も扱える。",
+      "say": "組合せは、記述ごとに正誤を決めてから、判定の一致する行を選びます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -265,7 +309,13 @@
       "judgement_span": "ａ正　ｂ正　ｃ正　ｄ正",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q50.15"
+      "covered_by": [
+        "q50.15",
+        "q50.16",
+        "q50.17",
+        "q50.18",
+        "q50.19"
+      ]
     },
     {
       "choice_label": "2",
@@ -274,10 +324,8 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q50.16",
         "q50.17",
-        "q50.18",
-        "q50.19"
+        "q50.a419"
       ]
     },
     {
@@ -288,9 +336,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q50.16",
-        "q50.17",
-        "q50.18",
-        "q50.19"
+        "q50.a420"
       ]
     },
     {
@@ -301,9 +347,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q50.16",
-        "q50.17",
-        "q50.18",
-        "q50.19"
+        "q50.a421"
       ]
     },
     {
@@ -314,22 +358,20 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q50.16",
-        "q50.17",
-        "q50.18",
-        "q50.19"
+        "q50.a422"
       ]
     }
   ],
   "symbols": [
     {
-      "literal": "a ",
+      "literal": "a",
       "meaning": "記述のラベル",
-      "reading": "エー。"
+      "reading": "エー"
     },
     {
-      "literal": "b ",
+      "literal": "b",
       "meaning": "記述のラベル",
-      "reading": "ビー。"
+      "reading": "ビー"
     },
     {
       "literal": "(",
@@ -342,14 +384,14 @@
       "reading": "、"
     },
     {
-      "literal": "c ",
+      "literal": "c",
       "meaning": "記述のラベル",
-      "reading": "シー。"
+      "reading": "シー"
     },
     {
-      "literal": "d ",
+      "literal": "d",
       "meaning": "記述のラベル",
-      "reading": "ディー。"
+      "reading": "ディー"
     },
     {
       "literal": "a正",
@@ -410,19 +452,19 @@
       "title": "薬局",
       "rows": [
         [
-          "エー",
+          "a",
           "薬局は、医療用医薬品のほか、要指導医薬品や一般用医薬品も扱える"
         ],
         [
-          "ビー",
+          "b",
           "調剤を行う薬局は医療法に定める医療提供施設に含まれる"
         ],
         [
-          "シー",
+          "c",
           "開設許可のない施設は病院・診療所の調剤所を除き、薬局と称することができない"
         ],
         [
-          "ディー",
+          "d",
           "開設者が薬剤師でなければ、当該薬局で薬事実務に従事する薬剤師を管理者として指定し"
         ]
       ],
