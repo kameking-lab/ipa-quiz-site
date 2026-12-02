@@ -49,10 +49,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "理容師試験に関する次の記述のうち、正しいものの組合せはどれか。aの記述、理容師試験に合格しても、理容師名簿に登録されなければ理容を業としてはならない。bの記述、理容師試験は、都道府県知事が行うこととなっている。cの記述、外国の理容師試験に合格した者については、日本の理容師試験が一部免除される。dの記述、理容師試験に合格しても、かつて無免許で理容の業務を行った者には理容師の免許が与えられないことがある。",
+      "say": "理容師試験に関する次の記述のうち、正しいものの組合せはどれか。エーの記述、理容師試験に合格しても、理容師名簿に登録されなければ理容を業としてはならない。ビーの記述、理容師試験は、都道府県知事が行うこととなっている。シーの記述、外国の理容師試験に合格した者については、日本の理容師試験が一部免除される。ディーの記述、理容師試験に合格しても、かつて無免許で理容の業務を行った者には理容師の免許が与えられないことがある。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -60,7 +61,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。aとb。",
+      "say": "1番。エーとビー。",
       "transform_codes": [
         "label",
         "format"
@@ -71,7 +72,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。bとc。",
+      "say": "2番。ビーとシー。",
       "transform_codes": [
         "label",
         "format"
@@ -82,7 +83,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。cとd。",
+      "say": "3番。シーとディー。",
       "transform_codes": [
         "label",
         "format"
@@ -93,7 +94,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。aとd。",
+      "say": "4番。エーとディー。",
       "transform_codes": [
         "label",
         "format"
@@ -114,7 +115,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。aとdです。",
+      "say": "正解は4番。エーとディーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +126,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「aとd」という内容でした。名簿登録によって免許を受け、無免許で業を行った履歴は免許を与えないことがある事由に当たります。",
+      "say": "4番は、エーの名簿登録と、ディーの無免許で働いた経歴です。試験は知識や技術を確認します。業として働くための免許は名簿に登録して受けます。無免許で働いたことがあると、免許が与えられない場合があります。",
       "transform_codes": [
         "label",
         "format"
@@ -136,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「aとb」という内容でした。aは正しいが、bの試験は厚生労働大臣の所管で、指定試験機関が実施します。",
+      "say": "1番は、エーの名簿登録と、ビーの知事が試験を行うという組合せです。試験を行うのは厚生労働大臣です。指定を受けた機関に試験の事務を任せられます。",
       "transform_codes": [
         "label",
         "format"
@@ -147,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「bとc」という内容でした。bは実施主体が誤りで、cのように外国試験の合格だけで日本の試験を一部免除する制度もない。",
+      "say": "2番は、ビーの知事が行う試験と、シーの外国での合格による一部免除です。試験を行うのは国の役割です。外国で合格しただけで一部免除される制度もありません。",
       "transform_codes": [
         "label",
         "format"
@@ -158,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「cとd」という内容でした。dは正しいが、外国の試験に合格しただけでは一部免除されない。",
+      "say": "3番は、シーの外国での合格による一部免除と、ディーの無免許の経歴です。外国で合格しただけで試験が一部免除されることはありません。",
       "transform_codes": [
         "label",
         "format"
@@ -169,7 +170,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "名簿登録によって免許を受け、無免許で業を行った履歴は免許を与えないことがある事由に当たります。",
+      "say": "制度を見分けるには、試験に合格することと、名簿に登録して働けるようになることを分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +184,7 @@
       "judgement_span": "aとb",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -191,7 +192,7 @@
       "judgement_span": "bとc",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "3",
@@ -199,7 +200,7 @@
       "judgement_span": "cとd",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -207,7 +208,7 @@
       "judgement_span": "aとd",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     }
   ],
   "symbols": [
@@ -230,6 +231,47 @@
       "literal": "d ",
       "meaning": "記述ラベル",
       "reading": "dの記述、"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "理容師の試験と免許",
+      "rows": [
+        [
+          "試験合格",
+          "技術や知識を確認"
+        ],
+        [
+          "名簿への登録",
+          "免許を受ける手続き"
+        ],
+        [
+          "無免許で働いた経歴",
+          "免許を与えられない場合がある"
+        ]
+      ]
     }
   ]
 }
