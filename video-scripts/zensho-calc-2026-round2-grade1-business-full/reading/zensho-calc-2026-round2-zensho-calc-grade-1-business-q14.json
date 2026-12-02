@@ -1,0 +1,183 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-grade-1-business-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+  },
+  "original": {
+    "prompt": "7年6か月後に支払う負債¥78,640,000を年利率4％、半年1期の複利で割り引いて、いま支払うとすればその金額はいくらか。（¥100未満切り上げ）",
+    "conditions": [
+      "複利の計算については、別紙の数表を用いること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "58,430,700円",
+    "answer_data_text": "¥58,430,700",
+    "data_prompt": "第14問　半年複利での負債の現価"
+  },
+  "ask": {
+    "text": "7年6か月後の78640000円を年利4パーセントの半年複利で今払うと、100円未満切り上げで何円ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。半年複利の現在価額。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "7年6か月後に支払う負債78640000円を年利率4パーセント、半年1期の複利で割り引いて、いま支払うとすればその金額はいくらか。100円未満切り上げ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "複利の計算については、別紙の数表を用いること。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.05",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "複利現価表の行は期数、列は1期分の利率です。交わる欄の値を将来の支払い額に掛けると、現在の価額になります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "7年6か月後の78640000円を年利4パーセントの半年複利で今払うと、100円未満切り上げで何円ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.07",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は58430700円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、7年6か月後の支払い78640000円、年利率4パーセント、半年が1期です。現価は、将来払う金額を今の価額に直したものです。半年分の利率は2パーセントで、期間は15期です。複利現価表の15期と2パーセントが交わる値は0.74301473です。将来の金額に掛けて、約58430678.37円です。100円未満を切り上げると58430700円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "現価の係数を探すときは、年利を1期分に直し、将来までの期数と組み合わせます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q14.08",
+      "kind": "calc",
+      "title": "半年複利の現在価額",
+      "rows": [
+        [
+          "期数と1期の利率",
+          "15期、2%"
+        ],
+        [
+          "複利現価表",
+          "15期の行・2%の列 → 0.74301473"
+        ],
+        [
+          "現在価額",
+          "78,640,000 × 0.74301473 ≒ 58,430,678.37円"
+        ],
+        [
+          "100円未満を切り上げ",
+          "58,430,700円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "将来の負債 78,640,000円",
+        "期間 7年6か月",
+        "年利率 4%",
+        "1期 半年",
+        "丸め 100円未満を切り上げ"
+      ],
+      "caption": "半年複利の現在価額"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=4"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/zensho-calc/2026-153-1-business/table-2.webp"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/zensho-calc/2026-153-1-business/table-2.webp"
+      ]
+    }
+  ]
+}

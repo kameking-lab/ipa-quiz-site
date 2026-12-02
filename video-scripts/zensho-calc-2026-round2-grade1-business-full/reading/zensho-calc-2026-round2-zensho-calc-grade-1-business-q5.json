@@ -1,0 +1,202 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-grade-1-business-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+  },
+  "original": {
+    "prompt": "株式を次のとおり買い入れた。支払総額はいくらか。（それぞれの手数料の円未満切り捨て）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "48,813,210円",
+    "answer_data_text": "¥48,813,210",
+    "data_prompt": "第5問　株式購入の支払総額"
+  },
+  "ask": {
+    "text": "銘柄ディーとイーの購入代金に、個別に円未満を切り捨てた手数料を加えた支払総額はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。株式代金と購入手数料。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "株式を次のとおり買い入れた。支払総額はいくらか。それぞれの手数料の円未満切り捨て。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "表は銘柄ディーとイーの2行です。ディーの約定値段は1株627円、株数は3000株。手数料は約定代金の0.6776パーセントに2079円を加えた額です。イーの約定値段は1株5193円、株数は9000株。手数料は約定代金の0.2310パーセントに72424円を加えた額です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "銘柄ディーとイーの購入代金に、個別に円未満を切り捨てた手数料を加えた支払総額はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.06",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は48813210円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、ディーが1株627円で3000株です。手数料は約定代金の0.6776パーセントと2079円です。イーは1株5193円で9000株、手数料は0.2310パーセントと72424円です。約定代金は、取引が成立した単価に株数を掛けた金額です。ディーの約定代金は1881000円です。0.006776を掛けて2079円を足し、手数料は円未満切り捨てで14824円です。イーの約定代金は46737000円です。0.002310を掛けて72424円を足して、手数料は180386円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ディーの支払いは1881000円と14824円を足し、1895824円です。イーは46737000円と180386円を足し、46917386円です。この2つの支払いを足すと、48813210円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "銘柄ごとに手数料の端数を処理する指定があるときは、手数料を丸めてから支払いを合計します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q5.07",
+      "kind": "calc",
+      "title": "株式代金と購入手数料",
+      "rows": [
+        [
+          "Dの約定代金",
+          "627 × 3,000 = 1,881,000円"
+        ],
+        [
+          "Dの手数料",
+          "1,881,000 × 0.006776 + 2,079 ≒ 14,824.66円 → 14,824円"
+        ],
+        [
+          "Eの約定代金",
+          "5,193 × 9,000 = 46,737,000円"
+        ],
+        [
+          "Eの手数料",
+          "46,737,000 × 0.002310 + 72,424 = 180,386.47円 → 180,386円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "D株 627円×3,000株、手数料率0.6776%、定額2,079円",
+        "E株 5,193円×9,000株、手数料率0.2310%、定額72,424円",
+        "丸め 銘柄ごとに手数料の円未満を切り捨て"
+      ],
+      "caption": "株式代金と購入手数料"
+    },
+    {
+      "after_segment": "q5.08",
+      "kind": "table",
+      "title": "2銘柄の支払総額",
+      "rows": [
+        [
+          "Dの支払い",
+          "1,881,000 + 14,824 = 1,895,824円"
+        ],
+        [
+          "Eの支払い",
+          "46,737,000 + 180,386 = 46,917,386円"
+        ],
+        [
+          "支払総額",
+          "1,895,824 + 46,917,386 = 48,813,210円"
+        ]
+      ],
+      "progressive": false,
+      "pinned_numbers": [
+        "D株 627円×3,000株、手数料率0.6776%、定額2,079円",
+        "E株 5,193円×9,000株、手数料率0.2310%、定額72,424円",
+        "丸め 銘柄ごとに手数料の円未満を切り捨て"
+      ],
+      "caption": "銘柄別の支払いを合計"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "D",
+      "meaning": "株の銘柄",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "株の銘柄",
+      "reading": "イー"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/zensho-calc/2026-153-1-business/q05-p3.webp"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/zensho-calc/2026-153-1-business/q05-p3.webp"
+      ]
+    }
+  ]
+}

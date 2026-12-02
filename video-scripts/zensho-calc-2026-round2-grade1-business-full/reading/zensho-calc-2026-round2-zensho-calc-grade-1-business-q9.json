@@ -1,0 +1,185 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-grade-1-business-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+  },
+  "original": {
+    "prompt": "毎年末に¥689,000ずつ8年間支払う負債を、いま一時に支払えば、その金額はいくらか。ただし、年利率5.5％、1年1期の複利とする。（円未満4捨5入）",
+    "conditions": [
+      "複利年金の計算については、別紙の数表を用いること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "4,364,516円",
+    "answer_data_text": "¥4,364,516",
+    "data_prompt": "第9問　複利年金の現価"
+  },
+  "ask": {
+    "text": "毎年末689000円を8年間払う負債を年5.5パーセントの年複利で一括払いすると、円未満四捨五入で何円ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。期末払い年金の現価。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "毎年末に689000円ずつ8年間支払う負債を、いま一時に支払えば、その金額はいくらか。ただし、年利率5.5パーセント、1年1期の複利とする。円未満四捨五入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "複利年金の計算については、別紙の数表を用いること。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.05",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "複利年金現価表の行は期数、列は1期分の利率です。交わる欄には、毎期末の支払いをまとめて今の価額に直す倍率が入っています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "毎年末689000円を8年間払う負債を年5.5パーセントの年複利で一括払いすると、円未満四捨五入で何円ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.07",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は4364516円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、毎年末に689000円を8年払い、年利率は5.5パーセントです。1年が1期です。現価は、将来の支払いを今の価額で表したものです。年金現価表は、毎期同額の支払いを今の価額に直す表です。8期と5.5パーセントが交わる値は6.33456599です。689000円にこの値を掛けます。円未満を四捨五入すると4364516円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同額を何回も支払う契約を今の価額に直すときは、複利年金現価表の期数と利率を合わせます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q9.08",
+      "kind": "calc",
+      "title": "期末払い年金の現価",
+      "rows": [
+        [
+          "複利年金現価表",
+          "8期の行・5.5%の列 → 6.33456599"
+        ],
+        [
+          "一括払い額",
+          "689,000 × 6.33456599 ≒ 4,364,515.97円"
+        ],
+        [
+          "円未満を四捨五入",
+          "4,364,516円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "毎年の支払額 689,000円",
+        "支払時点 毎年末",
+        "期間 8年",
+        "年利率 5.5%",
+        "1期 1年",
+        "丸め 円未満を四捨五入"
+      ],
+      "caption": "期末払い年金の現価"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=4"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "4捨5入",
+      "meaning": "指定単位未満を丸める",
+      "reading": "四捨五入"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/zensho-calc/2026-153-1-business/table-7.webp"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/zensho-calc/2026-153-1-business/table-7.webp"
+      ]
+    }
+  ]
+}

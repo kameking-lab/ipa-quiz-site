@@ -1,0 +1,174 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-grade-1-business-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=5",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+  },
+  "original": {
+    "prompt": "1枚につき¥3,510の商品を200ダース仕入れ、仕入諸掛¥456,000を支払った。この商品に諸掛込原価の2割6分の利益を見込んで予定売価をつけたが、全体の3/4は予定売価の1割2分引きで販売し、残り全部は1枚につき¥739値引きして販売した。利益の総額はいくらか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "858,408円",
+    "answer_data_text": "¥858,408",
+    "data_prompt": "第19問　諸掛と売価"
+  },
+  "ask": {
+    "text": "200ダース仕入れた商品を、4分の3は予定売価の1割2分引き、残りは1枚739円引きで売ると、利益はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。異なる値引きと販売利益。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1枚につき3510円の商品を200ダース仕入れ、仕入諸掛456000円を支払った。この商品に諸掛込原価の2割6分の利益を見込んで予定売価をつけたが、全体の4分の3は予定売価の1割2分引きで販売し、残り全部は1枚につき739円値引きして販売した。利益の総額はいくらか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "200ダース仕入れた商品を、4分の3は予定売価の1割2分引き、残りは1枚739円引きで売ると、利益はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は858408円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、1枚3510円を200ダース、仕入諸掛456000円です。予定利益は諸掛込原価の2割6分です。諸掛は、商品代以外の仕入れ費用です。1ダースは12枚なので、200ダースで2400枚です。3510円の2400枚分に諸掛を足すと8880000円です。2400で割り、1枚の原価は3700円です。予定利益を加えるため1.26を掛け、1枚の予定売価は4662円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.06",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "2400枚の4分の3は1800枚です。この分は予定売価の1割2分引きです。4662円に0.88と1800枚を掛けると、7384608円です。残り600枚は1枚につき739円引くので、1枚3923円です。600枚分は2353800円です。両方の売上から、諸掛を含む総原価8880000円を引きます。利益の総額は858408円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.07",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "値引きの仕方がグループごとに異なるときは、同じ基準の予定売価から各グループの売上を出します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q19.05",
+      "kind": "calc",
+      "title": "異なる値引きと販売利益",
+      "rows": [
+        [
+          "仕入数量",
+          "200 × 12 = 2,400枚"
+        ],
+        [
+          "諸掛込原価",
+          "3,510 × 2,400 + 456,000 = 8,880,000円"
+        ],
+        [
+          "1枚の原価",
+          "8,880,000 ÷ 2,400 = 3,700円"
+        ],
+        [
+          "1枚の予定売価",
+          "3,700 × 1.26 = 4,662円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "仕入単価 3,510円/枚",
+        "数量 200ダース",
+        "諸掛 456,000円",
+        "予定利益率 諸掛込原価の2割6分",
+        "販売条件 3/4は1割2分引き、残りは739円/枚引き"
+      ],
+      "caption": "異なる値引きと販売利益"
+    },
+    {
+      "after_segment": "q19.06",
+      "kind": "table",
+      "title": "値引き別の売上と総利益",
+      "rows": [
+        [
+          "1割2分引きの1800枚",
+          "4,662 × 0.88 × 1,800 = 7,384,608円"
+        ],
+        [
+          "739円引きの600枚",
+          "(4,662 − 739) × 600 = 2,353,800円"
+        ],
+        [
+          "総利益",
+          "7,384,608 + 2,353,800 − 8,880,000 = 858,408円"
+        ]
+      ],
+      "progressive": false,
+      "pinned_numbers": [
+        "仕入単価 3,510円/枚",
+        "数量 200ダース",
+        "諸掛 456,000円",
+        "予定利益率 諸掛込原価の2割6分",
+        "販売条件 3/4は1割2分引き、残りは739円/枚引き"
+      ],
+      "caption": "売上を合算して仕入費用を引く"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=5"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "3/4",
+      "meaning": "販売数量の分け方",
+      "reading": "4分の3"
+    },
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    }
+  ]
+}

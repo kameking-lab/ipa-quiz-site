@@ -1,0 +1,188 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-grade-1-business-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=5",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+  },
+  "original": {
+    "prompt": "¥40,650,000を年利率6％、1年1期の複利で10年9か月間借り入れると、期日に支払う元利合計はいくらか。ただし、端数期間は単利法による。（計算の最終で円未満4捨5入）",
+    "conditions": [
+      "複利の計算については、別紙の数表を用いること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "76,073,867円",
+    "answer_data_text": "¥76,073,867",
+    "data_prompt": "第18問　年複利の元利合計"
+  },
+  "ask": {
+    "text": "4065万円を年6パーセントで10年9か月借ります。年複利、端数期間は単利、最後に円未満四捨五入で元利合計は？",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。年複利と端数期間の単利。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "40650000円を年利率6パーセント、1年1期の複利で10年9か月間借り入れると、期日に支払う元利合計はいくらか。ただし、端数期間は単利法による。計算の最終で円未満四捨五入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "複利の計算については、別紙の数表を用いること。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.05",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "複利終価表の行は期数、列は1期分の利率です。交わる欄に、元金をその期数だけ運用したときの倍率が並んでいます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "4065万円を年6パーセントで10年9か月借ります。年複利、端数期間は単利、最後に円未満四捨五入で元利合計は？",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.07",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は76073867円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、借入40650000円、年利率6パーセント、1年が1期です。期間は10年9か月で、年に満たない9か月は単利です。まず複利終価表で10期と6パーセントの交点を探します。係数は1.79084770です。借入額に掛けると10年後の元利合計は72797959.005円です。その額に対する9か月分の利息の割合は、6パーセントの12分の9で4.5パーセントです。元利合計に1.045を掛けます。最後に円未満を四捨五入して76073867円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q18.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "年複利と端数期間の単利が混ざるときは、整数年の終価を出してから残りの期間を加えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q18.08",
+      "kind": "calc",
+      "title": "年複利と端数期間の単利",
+      "rows": [
+        [
+          "10期の複利終価係数",
+          "1.79084770"
+        ],
+        [
+          "10年後の元利",
+          "40,650,000 × 1.79084770 = 72,797,959.005円"
+        ],
+        [
+          "端数期間の倍率",
+          "1 + 0.06 × 9 ÷ 12 = 1.045"
+        ],
+        [
+          "10年9か月後",
+          "72,797,959.005 × 1.045 ≒ 76,073,867.16円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "元金 40,650,000円",
+        "年利率 6%",
+        "1期 1年",
+        "期間 10年9か月",
+        "条件 端数期間は単利、最後に円未満を四捨五入"
+      ],
+      "caption": "年複利と端数期間の単利"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=5"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "4捨5入",
+      "meaning": "指定単位未満を丸める",
+      "reading": "四捨五入"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/zensho-calc/2026-153-1-business/table-2.webp"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/zensho-calc/2026-153-1-business/table-2.webp"
+      ]
+    }
+  ]
+}

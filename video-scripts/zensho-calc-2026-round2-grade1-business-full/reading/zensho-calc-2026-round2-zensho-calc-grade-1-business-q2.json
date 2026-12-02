@@ -1,0 +1,158 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-grade-1-business-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+  },
+  "original": {
+    "prompt": "100ydにつき￡4,176.50の商品を30m建にすると円でいくらか。ただし、1yd＝0.9144m、￡1＝¥213.40とする。（計算の最終で円未満4捨5入）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "292,410円",
+    "answer_data_text": "¥292,410",
+    "data_prompt": "第2問　ヤードからメートル・円への換算"
+  },
+  "ask": {
+    "text": "100ヤード4176.50ポンドの商品を30メートル建てにすると何円ですか。最後に円未満を四捨五入します。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。長さと通貨の換算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "100ヤードにつき4176.50ポンドの商品を30メートル建にすると円でいくらか。ただし、1ヤードは0.9144メートル、1ポンドは213.40円とする。計算の最終で円未満四捨五入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "100ヤード4176.50ポンドの商品を30メートル建てにすると何円ですか。最後に円未満を四捨五入します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は292410円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、100ヤードで4176.50ポンド。1ヤードは0.9144メートル、1ポンドは213.40円です。30メートル建てとは、30メートル当たりの値段です。100ヤードは91.44メートルです。30を91.44で割った割合を、4176.50ポンドに掛けます。途中は丸めず、そのまま213.40を掛けて円にします。約292409.81円です。最後に円未満を四捨五入して292410円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q2.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "長さと通貨の単位が混ざるときは、先に長さをそろえて値段を比例させます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q2.05",
+      "kind": "calc",
+      "title": "長さと通貨の換算",
+      "rows": [
+        [
+          "100ydの長さ",
+          "100 × 0.9144 = 91.44m"
+        ],
+        [
+          "30mのポンド価格",
+          "4,176.50 × 30 ÷ 91.44 ≒ 1,370.2428ポンド"
+        ],
+        [
+          "円に換算",
+          "4,176.50 × 30 ÷ 91.44 × 213.40 ≒ 292,409.81円"
+        ],
+        [
+          "円未満を四捨五入",
+          "292,410円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "100ydの値段 4,176.50ポンド",
+        "長さの換算 0.9144m/yd",
+        "求める長さ 30m",
+        "通貨の換算 213.40円/ポンド",
+        "丸め 最後に円未満を四捨五入"
+      ],
+      "caption": "長さと通貨の換算"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "￡",
+      "meaning": "英ポンドの通貨記号",
+      "reading": "数字の後ろにポンド"
+    },
+    {
+      "literal": "＝",
+      "meaning": "両辺が等しい",
+      "reading": "は"
+    },
+    {
+      "literal": "yd",
+      "meaning": "ヤード",
+      "reading": "ヤード"
+    },
+    {
+      "literal": "m",
+      "meaning": "メートル",
+      "reading": "メートル"
+    },
+    {
+      "literal": "4捨5入",
+      "meaning": "指定単位未満を丸める",
+      "reading": "四捨五入"
+    }
+  ]
+}

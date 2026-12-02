@@ -1,0 +1,203 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-grade-1-business-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=5",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+  },
+  "original": {
+    "prompt": "次の3口の貸付金の利息を積数法によって計算すると、利息合計はいくらか。ただし、いずれも期日は10月30日、利率は年2.94％とする。（片落とし、円未満切り捨て）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "1,012,855円",
+    "answer_data_text": "¥1,012,855",
+    "data_prompt": "第16問　積数法の利息"
+  },
+  "ask": {
+    "text": "3口の貸付金を年2.94パーセント、10月30日期日、片落としで計算すると、円未満切り捨てで積数法の利息は何円？",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。積数法の利息合計。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の3口の貸付金の利息を積数法によって計算すると、利息合計はいくらか。ただし、いずれも期日は10月30日、利率は年2.94パーセントとする。片落とし、円未満切り捨て。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "表の3行は貸付金額と貸付日の組です。順に、57690000円が7月15日、26380000円が8月23日、83780000円が9月5日です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "3口の貸付金を年2.94パーセント、10月30日期日、片落としで計算すると、円未満切り捨てで積数法の利息は何円？",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.06",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は1012855円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、57690000円を7月15日、26380000円を8月23日、83780000円を9月5日に貸します。どれも期日は10月30日、年利率は2.94パーセントです。片落としで貸付日を除くと、それぞれ107日、68日、55日です。積数は貸付額に日数を掛けた値です。各金額に各日数を掛けると、6172830000円日、1793840000円日、4607900000円日です。円日は、何円を何日分貸したかを表す単位です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "それぞれの積数を足すと12574570000円日です。共通の年利率2.94パーセントを小数にした0.0294を掛けます。1年分の利率なので、365で割ります。約1012855.78円です。円未満を切り捨て、利息の合計は1012855円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "積数法では、金額と日数の組を最初に合わせ、積数をまとめてから共通の利率を使います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q16.07",
+      "kind": "calc",
+      "title": "積数法の利息合計",
+      "rows": [
+        [
+          "1口目の積数",
+          "57,690,000 × 107 = 6,172,830,000円日"
+        ],
+        [
+          "2口目の積数",
+          "26,380,000 × 68 = 1,793,840,000円日"
+        ],
+        [
+          "3口目の積数",
+          "83,780,000 × 55 = 4,607,900,000円日"
+        ],
+        [
+          "積数の合計",
+          "6,172,830,000 + 1,793,840,000 + 4,607,900,000 = 12,574,570,000円日"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "貸付1 57,690,000円、7月15日",
+        "貸付2 26,380,000円、8月23日",
+        "貸付3 83,780,000円、9月5日",
+        "期日 10月30日",
+        "年利率 2.94%",
+        "条件 片落とし、円未満を切り捨て"
+      ],
+      "caption": "積数法の利息合計"
+    },
+    {
+      "after_segment": "q16.08",
+      "kind": "table",
+      "title": "積数の合計から利息へ",
+      "rows": [
+        [
+          "積数の合計",
+          "12,574,570,000円日"
+        ],
+        [
+          "日割り利息",
+          "12,574,570,000 × 0.0294 ÷ 365 ≒ 1,012,855.78円"
+        ],
+        [
+          "円未満を切り捨て",
+          "1,012,855円"
+        ]
+      ],
+      "progressive": false,
+      "pinned_numbers": [
+        "貸付1 57,690,000円、7月15日",
+        "貸付2 26,380,000円、8月23日",
+        "貸付3 83,780,000円、9月5日",
+        "期日 10月30日",
+        "年利率 2.94%",
+        "条件 片落とし、円未満を切り捨て"
+      ],
+      "caption": "共通の年利率を掛けて日割り"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=5"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/zensho-calc/2026-153-1-business/q16-p5.webp"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/zensho-calc/2026-153-1-business/q16-p5.webp"
+      ]
+    }
+  ]
+}

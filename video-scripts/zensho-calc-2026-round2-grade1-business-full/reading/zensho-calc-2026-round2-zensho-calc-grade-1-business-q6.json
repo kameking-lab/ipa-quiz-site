@@ -1,0 +1,131 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-grade-1-business-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+  },
+  "original": {
+    "prompt": "原価¥9,800,000の商品に原価の3割1分の利益を見込んで予定売価をつけたが、予定売価から¥4,253,200値引きして販売した。損失額は原価の何割何分何厘か。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "1割2分4厘",
+    "answer_data_text": "1割2分4厘",
+    "data_prompt": "第6問　値引き販売と利益率"
+  },
+  "ask": {
+    "text": "原価980万円に3割1分の利益を見込んだ売価から4253200円引くと、損失は原価の何割何分何厘ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。値引き後の損失率。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "原価9800000円の商品に原価の3割1分の利益を見込んで予定売価をつけたが、予定売価から4253200円値引きして販売した。損失額は原価の何割何分何厘か。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "原価980万円に3割1分の利益を見込んだ売価から4253200円引くと、損失は原価の何割何分何厘ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は1割2分4厘です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、原価9800000円、予定利益は原価の3割1分です。値引額は4253200円です。原価に1.31を掛けて、予定売価は12838000円です。値引額を引くと、実売価は8584800円です。原価から実売価を引いた1215200円が損失です。これを原価9800000円で割って0.124。1割は0.1、1分は0.01、1厘は0.001なので、1割2分4厘です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q6.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "売価が原価を下回ったら、その差額を原価で割って損失率を出します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q6.05",
+      "kind": "calc",
+      "title": "値引き後の損失率",
+      "rows": [
+        [
+          "予定売価",
+          "9,800,000 × 1.31 = 12,838,000円"
+        ],
+        [
+          "実売価",
+          "12,838,000 − 4,253,200 = 8,584,800円"
+        ],
+        [
+          "損失額",
+          "9,800,000 − 8,584,800 = 1,215,200円"
+        ],
+        [
+          "原価に対する損失割合",
+          "1,215,200 ÷ 9,800,000 = 0.124"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "原価 9,800,000円",
+        "予定利益率 原価の3割1分",
+        "値引き 4,253,200円"
+      ],
+      "caption": "値引き後の損失率"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    }
+  ]
+}

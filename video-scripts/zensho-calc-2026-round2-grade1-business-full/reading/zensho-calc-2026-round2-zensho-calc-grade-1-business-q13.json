@@ -1,0 +1,137 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-grade-1-business-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+  },
+  "original": {
+    "prompt": "8年後に償還される2.7％利付社債の買入価格が¥98.15のとき、単利最終利回りは何パーセントか。（パーセントの小数第3位未満切り捨て）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "2.986%",
+    "answer_data_text": "2.986%",
+    "data_prompt": "第13問　単利最終利回り"
+  },
+  "ask": {
+    "text": "8年後償還、利率2.7パーセントの社債を98.15円で買うと、単利最終利回りは？小数第3位未満切り捨て。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。単利最終利回り。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "8年後に償還される2.7パーセント利付社債の買入価格が98.15円のとき、単利最終利回りは何パーセントか。パーセントの小数第3位未満切り捨て。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "8年後償還、利率2.7パーセントの社債を98.15円で買うと、単利最終利回りは？小数第3位未満切り捨て。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は2.986パーセントです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、8年で償還、利率2.7パーセント、買入価格98.15円です。社債は、会社がお金を借りるために出す証券です。償還は、満期に額面を返すことです。額面を100円当たりで考えると、年利息は2.7円です。満期に戻る100円と買入価格との差は1.85円です。これを8年で割り、1年当たり0.23125円の値上がり分とします。利息と足して2.93125円です。買入価格98.15円で割って百分率にします。小数第3位未満を切り捨てると、2.986パーセントです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "単利最終利回りは、年利息と満期までの価格差を年当たりに直した分を合わせて求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q13.05",
+      "kind": "calc",
+      "title": "単利最終利回り",
+      "rows": [
+        [
+          "償還差益の年平均",
+          "(100 − 98.15) ÷ 8 = 0.23125円"
+        ],
+        [
+          "年当たりの利益",
+          "2.7 + 0.23125 = 2.93125円"
+        ],
+        [
+          "買入価格に対する年利益",
+          "2.93125 ÷ 98.15 × 100 ≒ 2.98650%"
+        ],
+        [
+          "小数第3位未満を切り捨て",
+          "2.986%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "期間 8年",
+        "表面利率 2.7%",
+        "買入価格 98.15円",
+        "丸め 百分率で小数第3位未満切り捨て"
+      ],
+      "caption": "単利最終利回り"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=4"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

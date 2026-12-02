@@ -1,0 +1,136 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-grade-1-business-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+  },
+  "original": {
+    "prompt": "仲立人が売り主から3.46％、買い主から3.13％の手数料を受け取る約束で商品の売買を仲介したところ、売り主の手取金が¥35,719,800となった。買い主の支払総額はいくらか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "38,158,100円",
+    "answer_data_text": "¥38,158,100",
+    "data_prompt": "第10問　仲介手数料と売主の手取金"
+  },
+  "ask": {
+    "text": "売り主の手取り35719800円。手数料率は売り主3.46パーセント、買い主3.13パーセント。買い主は何円払いますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。売主の手取金と買主の支払総額。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "仲立人が売り主から3.46パーセント、買い主から3.13パーセントの手数料を受け取る約束で商品の売買を仲介したところ、売り主の手取金が35719800円となった。買い主の支払総額はいくらか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "売り主の手取り35719800円。手数料率は売り主3.46パーセント、買い主3.13パーセント。買い主は何円払いますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は38158100円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、売り主の手取り35719800円です。仲立人の手数料は売り主が3.46パーセント、買い主が3.13パーセントです。仲立人は、売り主と買い主の間に入って取引を成立させる人です。売り主の手取りは、代金から手数料を引いた96.54パーセントです。手取りを0.9654で割ると、売買代金は37000000円です。買い主の手数料はその3.13パーセントで、1158100円です。売買代金にこれを足すと38158100円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "手取りから取引価格を戻してから、手数料を加える側の支払総額を求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q10.05",
+      "kind": "calc",
+      "title": "売主の手取金と買主の支払総額",
+      "rows": [
+        [
+          "売買価格に対する手取り率",
+          "1 − 0.0346 = 0.9654"
+        ],
+        [
+          "売買価格",
+          "35,719,800 ÷ 0.9654 = 37,000,000円"
+        ],
+        [
+          "買い主の手数料",
+          "37,000,000 × 0.0313 = 1,158,100円"
+        ],
+        [
+          "買い主の支払総額",
+          "37,000,000 + 1,158,100 = 38,158,100円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "売り主の手取金 35,719,800円",
+        "売り主の手数料率 3.46%",
+        "買い主の手数料率 3.13%"
+      ],
+      "caption": "売主の手取金と買主の支払総額"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=4"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

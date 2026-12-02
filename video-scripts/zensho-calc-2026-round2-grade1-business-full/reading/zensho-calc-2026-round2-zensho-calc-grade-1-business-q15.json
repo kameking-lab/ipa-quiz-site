@@ -1,0 +1,132 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-grade-1-business-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+  },
+  "original": {
+    "prompt": "ある商品に原価の21％の利益をみて予定売価をつけたが、予定売価から¥1,764,000値引きして販売したので、原価の1.4％の利益となった。実売価はいくらか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "9,126,000円",
+    "answer_data_text": "¥9,126,000",
+    "data_prompt": "第15問　予定売価と実売価から原価"
+  },
+  "ask": {
+    "text": "原価の21パーセントの利益を見込む予定売価を1764000円値引きし、利益が1.4パーセントなら実売価は何円ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。予定利益率と値引き後の売価。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある商品に原価の21パーセントの利益をみて予定売価をつけたが、予定売価から1764000円値引きして販売したので、原価の1.4パーセントの利益となった。実売価はいくらか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "原価の21パーセントの利益を見込む予定売価を1764000円値引きし、利益が1.4パーセントなら実売価は何円ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は9126000円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、予定の利益が原価の21パーセント、実際の利益が原価の1.4パーセントです。値引額は1764000円です。売価から引いた金額だけ、利益も減ります。利益の差は原価の19.6パーセントです。1764000円を0.196で割ると、原価は9000000円です。原価に実際の利益を含む1.014を掛けると、実売価は9126000円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q15.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "値引額が分かり、2つの利益率が同じ原価を基準にするときは、利益率の差から原価を逆算します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q15.05",
+      "kind": "calc",
+      "title": "予定利益率と値引き後の売価",
+      "rows": [
+        [
+          "利益率の差",
+          "21 − 1.4 = 19.6%"
+        ],
+        [
+          "原価",
+          "1,764,000 ÷ 0.196 = 9,000,000円"
+        ],
+        [
+          "実売価",
+          "9,000,000 × 1.014 = 9,126,000円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "予定利益率 原価の21%",
+        "値引額 1,764,000円",
+        "実際の利益率 原価の1.4%"
+      ],
+      "caption": "予定利益率と値引き後の売価"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=4"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-grade-1-business-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+  },
+  "original": {
+    "prompt": "次の株式の指値はそれぞれいくらか。（銘柄A・Bは円未満切り捨て、Cは¥5未満は切り捨て・¥5以上¥10未満は¥5とする）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "A 362円、B 633円、C 2,925円",
+    "answer_data_text": "A：¥362　B：¥633　C：¥2,925",
+    "data_prompt": "第8問　配当と希望利回りから指値"
+  },
+  "ask": {
+    "text": "エーとビーは円未満切り捨て。シーは10円未満の端数が5円未満なら0円、それ以外は5円。各指値を求めなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。配当と希望利回り。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "これから読む3つの株式の指値はそれぞれいくらか。銘柄エーとビーは円未満を切り捨てます。銘柄シーは、10円未満の端数のうち、5円未満は切り捨て、5円以上10円未満は5円とします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "表は銘柄エー、ビー、シーの3行です。エーは1株当たりの年配当2.90円、希望利回り0.8パーセント。ビーは年配当9.50円、希望利回り1.5パーセント。シーは年配当82.00円、希望利回り2.8パーセントです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーとビーは円未満切り捨て。シーは10円未満の端数が5円未満なら0円、それ以外は5円。各指値を求めなさい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.06",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解はエーが362円、ビーが633円、シーが2925円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、年1株当たりの配当と希望利回りです。エーが2.90円と0.8パーセント、ビーが9.50円と1.5パーセント、シーが82円と2.8パーセントです。配当は、株を持つ人に会社が支払うお金です。利回りは、株を買う値段に対する年の配当の割合です。指値は、ここでは希望の利回りになるように買う値段です。そこで配当を、利回りを小数にした値で割ります。エーは362.5円、ビーは約633.33円です。円未満切り捨てで362円と633円です。シーは約2928.57円です。10円未満の端数が8円余りなので、指定どおり5円を残して2925円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "配当と希望利回りから指値を求めたら、銘柄ごとの端数処理を最後に行います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q8.07",
+      "kind": "calc",
+      "title": "配当と希望利回り",
+      "rows": [
+        [
+          "Aの指値",
+          "2.90 ÷ 0.008 = 362.5円 → 362円"
+        ],
+        [
+          "Bの指値",
+          "9.50 ÷ 0.015 ≒ 633.33円 → 633円"
+        ],
+        [
+          "Cの指値",
+          "82.00 ÷ 0.028 ≒ 2,928.57円 → 2,925円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "A 年2.90円、利回り0.8%",
+        "B 年9.50円、利回り1.5%",
+        "C 年82.00円、利回り2.8%",
+        "丸め A・Bは円未満切り捨て、Cは5円刻みで切り捨て"
+      ],
+      "caption": "配当と希望利回り"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=4"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "A",
+      "meaning": "表の銘柄または区分",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "表の銘柄または区分",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "表の銘柄または区分",
+      "reading": "シー"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/zensho-calc/2026-153-1-business/q08-p4.webp"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/zensho-calc/2026-153-1-business/q08-p4.webp"
+      ]
+    }
+  ]
+}

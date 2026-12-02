@@ -1,0 +1,138 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-grade-1-business-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=5",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+  },
+  "original": {
+    "prompt": "11月12日支払期日¥28,943,240の電子記録債権を割り引くため、10月5日に割引率年2.38％で電子債権記録機関へ譲渡記録の請求を行うと、手取金はいくらか。ただし、債権金額の¥100未満には割引料を計算しないものとする。（両端入れ、割引料の円未満切り捨て）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "28,869,638円",
+    "answer_data_text": "¥28,869,638",
+    "data_prompt": "第17問　電子記録債権の割引手取額"
+  },
+  "ask": {
+    "text": "両端入れで債権を割り引き、額面の100円未満は対象外、割引料の円未満切り捨てなら手取金はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。割引対象額と債権の手取金。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "11月12日支払期日28943240円の電子記録債権を割り引くため、10月5日に割引率年2.38パーセントで電子債権記録機関へ譲渡記録の請求を行うと、手取金はいくらか。ただし、債権金額の100円未満には割引料を計算しないものとする。両端入れ、割引料の円未満切り捨て。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "両端入れで債権を割り引き、額面の100円未満は対象外、割引料の円未満切り捨てなら手取金はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は28869638円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、債権28943240円。割引請求は10月5日、支払期日は11月12日です。割引率は年2.38パーセントです。100円未満の40円に割引料は掛けません。計算の対象は28943200円です。両端入れなので、10月は27日分、11月は12日分、合計39日です。対象額に0.0238と365分の39を掛けます。割引料は円未満を切り捨てて73602円です。受け取るときには、元の債権全額からその料を引きます。手取金は28869638円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "割引料を計算する対象額と、最後に割引料を差し引く額面をそれぞれ確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q17.05",
+      "kind": "calc",
+      "title": "割引対象額と債権の手取金",
+      "rows": [
+        [
+          "割引対象額",
+          "28,943,200円"
+        ],
+        [
+          "両端入れの日数",
+          "27 + 12 = 39日"
+        ],
+        [
+          "割引料",
+          "28,943,200 × 0.0238 × 39 ÷ 365 ≒ 73,602.95円"
+        ],
+        [
+          "手取金",
+          "28,943,240 − 73,602 = 28,869,638円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "額面 28,943,240円",
+        "割引請求日 10月5日",
+        "支払期日 11月12日",
+        "年割引率 2.38%",
+        "条件 両端入れ、額面の100円未満には割引料を計算せず、割引料の円未満切り捨て"
+      ],
+      "caption": "割引対象額と債権の手取金"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=5"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-grade-1-business-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+  },
+  "original": {
+    "prompt": "毎半年末に等額ずつ積み立てて、3年6か月後に¥7,300,000を得たい。年利率5％、半年1期の複利とすれば、毎期の積立金はいくらか。（円未満4捨5入）",
+    "conditions": [
+      "複利年金の計算については、別紙の数表を用いること。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "967,217円",
+    "answer_data_text": "¥967,217",
+    "data_prompt": "第12問　期末払い積立金の逆算"
+  },
+  "ask": {
+    "text": "年5パーセントの半年複利で3年6か月後に730万円を得るには、半年末ごとに円未満四捨五入で何円積み立てますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。期末積立金と目標額。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "毎半年末に等額ずつ積み立てて、3年6か月後に7300000円を得たい。年利率5パーセント、半年1期の複利とすれば、毎期の積立金はいくらか。円未満四捨五入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "複利年金の計算については、別紙の数表を用いること。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.05",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "複利年金終価表は期数を行に、1期分の利率を列に並べています。交わる欄には、毎期末同額を積み立てたときの終価の倍率が入っています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "年5パーセントの半年複利で3年6か月後に730万円を得るには、半年末ごとに円未満四捨五入で何円積み立てますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.07",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は967217円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、半年末ごとに積み立て、3年6か月後に7300000円を得ることです。年利率5パーセントで、半年が1期です。半年分の利率は2.5パーセント、期間は7期です。年金終価の係数は、毎回1円積み立てたときに最後にいくらになるかです。7期の行と2.5パーセントの列が交わる値は7.54743015です。目標の7300000円をその値で割り、円未満を四捨五入します。967217円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "目標額から毎回の積立額を逆算するときは、目標額を指定の年金終価係数で割ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q12.08",
+      "kind": "calc",
+      "title": "期末積立金と目標額",
+      "rows": [
+        [
+          "期数と1期の利率",
+          "7期、2.5%"
+        ],
+        [
+          "複利年金終価表",
+          "7期の行・2.5%の列 → 7.54743015"
+        ],
+        [
+          "積立額",
+          "7,300,000 ÷ 7.54743015 ≒ 967,216.64円"
+        ],
+        [
+          "円未満を四捨五入",
+          "967,217円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "目標額 7,300,000円",
+        "期間 3年6か月",
+        "年利率 5%",
+        "支払時点と1期 半年末と半年",
+        "丸め 円未満を四捨五入"
+      ],
+      "caption": "期末積立金と目標額"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=4"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "4捨5入",
+      "meaning": "指定単位未満を丸める",
+      "reading": "四捨五入"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/zensho-calc/2026-153-1-business/table-2.webp"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/zensho-calc/2026-153-1-business/table-2.webp"
+      ]
+    }
+  ]
+}

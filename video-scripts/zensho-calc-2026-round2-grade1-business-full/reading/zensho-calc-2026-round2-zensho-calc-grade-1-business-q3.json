@@ -1,0 +1,139 @@
+{
+  "question_id": "zensho-calc-2026-round2-zensho-calc-grade-1-business-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=3",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+  },
+  "original": {
+    "prompt": "6月28日支払期日の電子記録債権¥96,000,000のうち、¥58,570,000は4月29日に仕入代金の支払いのため仕入先へ譲渡し、残額は5月7日に電子債権記録機関へ譲渡記録の請求を行い割り引くと、割引料はいくらか。ただし、割引率年5.82％とする。（両端入れ、円未満切り捨て）",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "316,319円",
+    "answer_data_text": "¥316,319",
+    "data_prompt": "第3問　電子記録債権の割引料"
+  },
+  "ask": {
+    "text": "債権の譲渡残額を5月7日から6月28日まで年5.82パーセントで割り引くと、両端入れ、円未満切り捨てで割引料は？",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。電子記録債権の残額と割引料。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "6月28日支払期日の電子記録債権96000000円のうち、58570000円は4月29日に仕入代金の支払いのため仕入先へ譲渡し、残額は5月7日に電子債権記録機関へ譲渡記録の請求を行い割り引くと、割引料はいくらか。ただし、割引率年5.82パーセントとする。両端入れ、円未満切り捨て。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "債権の譲渡残額を5月7日から6月28日まで年5.82パーセントで割り引くと、両端入れ、円未満切り捨てで割引料は？",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.04",
+      "role": "reveal",
+      "source_ref": "answer_official_text",
+      "say": "正解は316319円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、債権96000000円のうち、4月29日に58570000円を譲渡したことです。電子記録債権は、後で代金を受け取る権利です。譲渡とは、その権利を別の相手に渡すことです。先に渡した金額を引くと、割引対象は37430000円です。割引請求は5月7日、支払期日は6月28日、年割引率は5.82パーセントです。両端入れで請求日と期日の両方を数えます。5月25日分と6月28日分で53日です。残額に0.0582と365分の53を掛け、円未満を切り捨てます。割引料は316319円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "割引料の計算では、割り引く対象額と、割引請求日からの期間を先に確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "q3.05",
+      "kind": "calc",
+      "title": "電子記録債権の残額と割引料",
+      "rows": [
+        [
+          "割引対象の残額",
+          "96,000,000 − 58,570,000 = 37,430,000円"
+        ],
+        [
+          "割引日数",
+          "25 + 28 = 53日"
+        ],
+        [
+          "割引料",
+          "37,430,000 × 0.0582 × 53 ÷ 365 ≒ 316,319.39円"
+        ],
+        [
+          "円未満を切り捨て",
+          "316,319円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "債権額 96,000,000円",
+        "4月29日の譲渡額 58,570,000円",
+        "割引請求日 5月7日",
+        "支払期日 6月28日",
+        "年割引率 5.82%",
+        "条件 両端入れ、円未満を切り捨て"
+      ],
+      "caption": "電子記録債権の残額と割引料"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件、付表、および公式正答。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1_cou_d.pdf#page=3"
+    },
+    {
+      "claim": "公式正答表。",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2026/cal_153_1to3_ans.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¥",
+      "meaning": "円の通貨記号",
+      "reading": "数字の後ろに円"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}
