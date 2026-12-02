@@ -1,0 +1,312 @@
+{
+  "question_id": "nw-2009a-am1-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_qs.pdf#page=11",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "期間10日のプロジェクトを5日目の終了時にアーンドバリュー分析したところ、表のとおりであった。現在のコスト効率が今後も続く場合,完成時総コスト見積り(EAC)は何万円か。\n\n〔管理項目／金額（万円）〕\n完成時総予算BAC／100\nプランドバリューPV／50\nアーンドバリューEV／40\n実コストAC／60",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "110"
+      },
+      {
+        "label_official": "イ",
+        "text": "120"
+      },
+      {
+        "label_official": "ウ",
+        "text": "135"
+      },
+      {
+        "label_official": "エ",
+        "text": "150"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "10日の計画で5日目のコスト効率が続くとき、完成時総コストは何万円ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。完成時の費用見積り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "期間10日のプロジェクトを5日目の終了時にアーンドバリュー分析したところ、表のとおりであった。現在のコスト効率が今後も続く場合、完成時総コスト見積り、イーエーシーは何万円か。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q18.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "金額の単位は万円です。完成時総予算は100、プランドバリューは50、アーンドバリューは40、実コストは60です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。110万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。120万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。135万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。150万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "10日の計画で5日目のコスト効率が続くとき、完成時総コストは何万円ですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.10",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ番。150万円。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q18.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "出来高は、実際に終わった作業を計画上の金額で表した値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。150万円という内容です。条件は、完成予算100万円、計画価値50万円、出来高40万円、実コスト60万円です。出来高40を実コスト60で割ると、コスト効率は3分の2です。同じ効率で全体を終えると、100を3分の2で割って150万円です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q18.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。110万円という内容です。実際の費用が計画の進み具合に比べて多いので、当初の予算との差は10万円だけでは足りません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q18.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。120万円という内容です。現在の実コスト60万円に、残りの計画価値60万円をそのまま足した値です。残りにも現在のコスト効率を掛け合わせます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q18.15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。135万円という内容です。完成時の予算100万円を、出来高40万円と実コスト60万円の比で割ると150万円です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q18.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "計画全体の金額を、出来高を実コストで割った効率で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "110",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "120",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "135",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.15"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "150",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "金額の単位は万円です。完成時総予算は100、プランドバリューは50、アーンドバリューは40、実コストは60です。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "assets/2009-am1-18.png",
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_qs.pdf#page=11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18.11",
+        "q18.12",
+        "q18.16"
+      ],
+      "kind": "calc",
+      "title": "完成時の費用見積り",
+      "rows": [
+        [
+          "コスト効率",
+          "40 ÷ 60 = 2/3"
+        ],
+        [
+          "完成見積り",
+          "100 ÷ (2/3) = 150万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "完成時総予算100万円",
+        "計画価値50万円",
+        "出来高40万円",
+        "実コスト60万円"
+      ]
+    }
+  ]
+}

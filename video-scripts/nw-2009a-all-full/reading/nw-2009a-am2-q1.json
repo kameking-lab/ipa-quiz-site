@@ -1,0 +1,306 @@
+{
+  "question_id": "nw-2009a-am2-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "100Mビット/秒のLANを使用し、1件のレコード長が1,000 バイトの電文を1,000件連続して伝送するとき、伝送時間は何秒か。ここで、LANの伝送効率は50%とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0.02"
+      },
+      {
+        "label_official": "イ",
+        "text": "0.08"
+      },
+      {
+        "label_official": "ウ",
+        "text": "0.16"
+      },
+      {
+        "label_official": "エ",
+        "text": "1.6"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "100Mビット毎秒、効率50%のLANで、1,000バイトを1,000件送るには何秒かかりますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。データの伝送時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "100メガビット毎秒のランを使用し、1件のレコード長が1000バイトの電文を1000件連続して伝送するとき、伝送時間は何秒か。ここで、ランの伝送効率は50パーセントとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。0.02秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。0.08秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。0.16秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。1.6秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "100メガビット毎秒、効率50パーセントのランで、1000バイトを1000件送るには何秒かかりますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ番。0.16秒。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "バイトとビットはデータ量の単位で、1バイトは8ビットです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。0.16秒という内容です。条件は毎秒100メガビットで効率50パーセント、1件1000バイトを1000件です。1000に1000と8を掛けて、800万ビットです。速度は効率を掛け、毎秒50メガビットです。800万ビットを毎秒5000万ビットで割ると0.16秒です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。0.02秒という内容です。0.02秒では実効速度50メガビット、秒で100万ビットしか送れません。データは100万バイトなので、8倍の800万ビットを送る時間が必要です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。0.08秒という内容です。0.08秒は伝送効率を無視し、100メガビット、秒で計算した値です。効率50パーセントなら実効速度は半分なので、必要な時間はこの2倍になります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。1.6秒という内容です。1.6秒は正しい時間の10倍です。データ量800万ビットを実効速度5000万ビット、秒で割るため、メガの換算と小数点の位置を確認します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "総データ量と実際の速度の単位をそろえてから割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "0.02",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "0.08",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "0.16",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "1.6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ビット/秒",
+      "meaning": "転送速度の単位",
+      "reading": "ビット毎秒"
+    },
+    {
+      "literal": "M",
+      "meaning": "単位の接頭辞",
+      "reading": "メガ"
+    },
+    {
+      "literal": "LAN",
+      "meaning": "建物などの範囲のネットワーク",
+      "reading": "ラン"
+    },
+    {
+      "literal": "%",
+      "meaning": "文字・単位の読み",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "％",
+      "meaning": "文字・単位の読み",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.09",
+        "q1.10",
+        "q1.14"
+      ],
+      "kind": "calc",
+      "title": "データの伝送時間",
+      "rows": [
+        [
+          "総データ量",
+          "1,000 × 1,000 × 8 = 8,000,000ビット"
+        ],
+        [
+          "実効速度",
+          "100 × 0.5 = 50 Mbit/秒"
+        ],
+        [
+          "伝送時間",
+          "8,000,000 ÷ 50,000,000 = 0.16秒"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "100 Mbit/秒",
+        "効率50%",
+        "1,000バイト/件",
+        "1,000件"
+      ]
+    }
+  ]
+}

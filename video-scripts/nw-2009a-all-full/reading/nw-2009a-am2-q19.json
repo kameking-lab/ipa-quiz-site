@@ -1,0 +1,290 @@
+{
+  "question_id": "nw-2009a-am2-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "企業の DMZ上で1台の DNS サーバをインターネット公開用と社内用で共用している。この DNS サーバが、DNS キャッシュポイズニングの被害を受けた結果、引き起こされ得る現象はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DNS サーバで設定された自社の公開 Web サーバの FQDN 情報が書き換えられ、外部からの参照者が、本来とは異なる Web サーバに誘導される。"
+      },
+      {
+        "label_official": "イ",
+        "text": "DNS サーバのメモリ上にワームが常駐し、DNS 参照元に対して不正プログラムを送り込む。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "社内の利用者が、インターネット上の特定の Web サーバを参照する場合に、本来とは異なる Web サーバに誘導される。"
+      },
+      {
+        "label_official": "エ",
+        "text": "電子メールの不正中継対策をした自社のメールサーバが、不正中継の踏み台にされる。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "公開用と社内用のDNSを共用し、キャッシュポイズニングを受けると、何が起こり得ますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。名前の記録の汚染。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "企業の ディーエムゼット上で1台の ディーエヌエス サーバをインターネット公開用と社内用で共用している。この ディーエヌエス サーバが、ディーエヌエス キャッシュポイズニングの被害を受けた結果、引き起こされ得る現象はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。ディーエヌエス サーバで設定された自社の公開 ウェブ サーバの エフキューディーエヌ 情報が書き換えられ、外部からの参照者が、本来とは異なる ウェブ サーバに誘導される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。ディーエヌエス サーバのメモリ上にワームが常駐し、ディーエヌエス 参照元に対して不正プログラムを送り込む。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。社内の利用者が、インターネット上の特定の ウェブ サーバを参照する場合に、本来とは異なる ウェブ サーバに誘導される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。電子メールの不正中継対策をした自社のメールサーバが、不正中継の踏み台にされる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "公開用と社内用のディーエヌエスを共用し、キャッシュポイズニングを受けると、何が起こり得ますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ番。社内の利用者が、インターネット上の特定の ウェブ サーバを参照する場合に、本来とは異なる ウェブ サーバに誘導される。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ディーエヌエスキャッシュは、名前と通信先の対応をしばらく保存する記録です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。社内の利用者が、インターネット上の特定の ウェブ サーバを参照する場合に、本来とは異なる ウェブ サーバに誘導されるという内容です。キャッシュに偽のアイピーアドレスが入ると、社内利用者が正しい名前を指定しても別サーバへ誘導されます。自社ゾーンの権威情報と、外部名を調べて蓄えた情報を区別します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。ディーエヌエス サーバで設定された自社の公開 ウェブ サーバの エフキューディーエヌ 情報が書き換えられ、外部からの参照者が、本来とは異なる ウェブ サーバに誘導されるという内容です。権威を持つゾーンの設定を書き換える攻撃と、問い合わせ結果のキャッシュへ偽情報を混ぜる攻撃を取り違えています。キャッシュポイズニングは権威データの直接の書換えではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。ディーエヌエス サーバのメモリ上にワームが常駐し、ディーエヌエス 参照元に対して不正プログラムを送り込むという内容です。キャッシュポイズニングは名前解決結果へ偽の情報を混入する攻撃です。サーバ上にワームを常駐させ、問い合わせ元へプログラムを配るという動作とは異なります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。電子メールの不正中継対策をした自社のメールサーバが、不正中継の踏み台にされるという内容です。メールの中継許可はメールサーバの設定などで制御します。ディーエヌエスキャッシュが汚染されたことだけで、中継を拒否する設定が解除されるわけではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "名前の記録だけが偽られても、利用者は別のサーバへ案内されることがあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DNS サーバで設定された自社の公開 Web サーバの FQDN 情報が書き換えられ、外部からの参照者が、本来とは異なる Web サーバに誘導される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "DNS サーバのメモリ上にワームが常駐し、DNS 参照元に対して不正プログラムを送り込む",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "社内の利用者が、インターネット上の特定の Web サーバを参照する場合に、本来とは異なる Web サーバに誘導される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "電子メールの不正中継対策をした自社のメールサーバが、不正中継の踏み台にされる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DMZ",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ディーエムゼット"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "名前とIPアドレスを対応させる仕組み",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "Web",
+      "meaning": "原文の表記",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "FQDN",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エフキューディーエヌ"
+    },
+    {
+      "literal": "IP",
+      "meaning": "ネットワークを越えてデータを届ける規則",
+      "reading": "アイピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.10",
+        "q19.14"
+      ],
+      "kind": "table",
+      "title": "名前の記録の汚染",
+      "rows": [
+        [
+          "着目点",
+          "名前の記録だけが偽られても、利用者は別のサーバへ案内されることがあります"
+        ]
+      ]
+    }
+  ]
+}

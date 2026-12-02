@@ -1,0 +1,278 @@
+{
+  "question_id": "nw-2009a-am1-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "2台のプリンタがあり、それぞれの稼働率が0.7と0.6である。この2台のいずれか一方が稼働していて、他方が故障している確率は幾らか。ここで、2台のプリンタの稼働状態は独立であり、プリンタ以外の要因は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0.18"
+      },
+      {
+        "label_official": "イ",
+        "text": "0.28"
+      },
+      {
+        "label_official": "ウ",
+        "text": "0.42"
+      },
+      {
+        "label_official": "エ",
+        "text": "0.46"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "稼働率0.7と0.6の独立したプリンタで、片方だけが稼働する確率はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。プリンタの稼働確率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2台のプリンタがあり、それぞれの稼働率が0.7と0.6である。この2台のいずれか一方が稼働していて、他方が故障している確率は幾らか。ここで、2台のプリンタの稼働状態は独立であり、プリンタ以外の要因は考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。0.18。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。0.28。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。0.42。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。0.46。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "稼働率0.7と0.6の独立したプリンタで、片方だけが稼働する確率はいくらですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ番。0.46。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q6.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "それぞれのプリンタは、稼働か故障のどちらかです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。0.46という内容です。条件は稼働率0.7と0.6で、2台の状態は独立です。1台目だけ動くときは0.7に0.4を掛けて0.28です。2台目だけ動くときは0.3に0.6を掛けて0.18です。2つを足して0.46です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q6.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。0.18という内容です。0.18は、1台目が故障し2台目が稼働する片方の場合だけです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q6.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。0.28という内容です。0.28は、1台目が稼働し2台目が故障する片方の場合だけです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。0.42という内容です。0.42は2台がともに動く確率です。片方だけの条件から外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q6.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "片方だけの確率は、稼働する機械を入れ替えた2通りを足します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "0.18",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "0.28",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "0.42",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "0.46",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.09",
+        "q6.10",
+        "q6.14"
+      ],
+      "kind": "calc",
+      "title": "プリンタの稼働確率",
+      "rows": [
+        [
+          "1台目だけ",
+          "0.7 × 0.4 = 0.28"
+        ],
+        [
+          "2台目だけ",
+          "0.3 × 0.6 = 0.18"
+        ],
+        [
+          "合計",
+          "0.28 + 0.18 = 0.46"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "1台目の稼働率0.7",
+        "2台目の稼働率0.6",
+        "稼働状態は独立"
+      ]
+    }
+  ]
+}

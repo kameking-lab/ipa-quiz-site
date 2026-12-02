@@ -1,0 +1,323 @@
+{
+  "question_id": "nw-2009a-am1-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_qs.pdf#page=4",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_ans.pdf",
+    "transcription_reference": "data/questions/corrections/sc-st-transcriptions-20261119.ts"
+  },
+  "original": {
+    "prompt": "n個の要素x₁、x₂、…、xₙから成る連結リストに対して、新たな要素xₙ₊₁の末尾への追加に要する時間をf(n)とし、末尾の要素xₙの削除に要する時間をg(n)とする。nが非常に大きいとき、実装方法1と実装方法2におけるg(n)／f(n)の挙動として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "実装方法1: ほぼ1になる。 実装方法2: ほぼ1になる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "実装方法1: ほぼ1になる。 実装方法2: ほぼnに比例する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "実装方法1: ほぼnに比例する。 実装方法2: ほぼ1になる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "実装方法1: ほぼnに比例する。 実装方法2: ほぼnに比例する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "実装方法1と2で、連結リスト末尾の削除時間と追加時間の比はどうなりますか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。連結リストの処理時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エヌ個の要素、エックス添え字1、エックス添え字2、からエックス添え字エヌまでから成る連結リストを考える。新たな要素、エックス添え字エヌたす1を末尾へ追加する時間を、エフかっこエヌとする。末尾の要素、エックス添え字エヌを削除する時間を、ジーかっこエヌとする。エヌが非常に大きいとき、ジーかっこエヌをエフかっこエヌで割った値について、実装方法1と実装方法2での挙動として適切なものはどれか。方法1では、先頭のセルを指すポインタ型の変数フロントだけをもつ。方法2では、同じフロントと、末尾のセルを指すポインタ型の変数リアの両方をもつ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "方法1は先頭のセルだけを指します。方法2は先頭と末尾の両方を直接指します。各セルからは、その次のセルにつながっています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。実装方法1は、 ほぼ1になる。 実装方法2は、 ほぼ1になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。実装方法1は、 ほぼ1になる。 実装方法2は、 ほぼエヌに比例する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。実装方法1は、 ほぼエヌに比例する。 実装方法2は、 ほぼ1になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。実装方法1は、 ほぼエヌに比例する。 実装方法2は、 ほぼエヌに比例する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "実装方法1と2で、連結リスト末尾の削除時間と追加時間の比はどうなりますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ番。実装方法1は、 ほぼ1になる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "連結リストは、1つ前の場所が自動では分からない、矢印でつないだデータの列です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。実装方法1は、 ほぼ1になるという内容です。方法1は追加も削除も列をたどるので、時間の比はおおむね1です。方法2では追加の時間は一定です。削除だけは列をたどるので、比は要素数に比例します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。実装方法1は、 ほぼ1になるという内容です。方法2は末尾を直接指せますが、その前の場所は分かりません。削除には先頭から進むので、この比は増えます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3.14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。実装方法1は、 ほぼエヌに比例するという内容です。方法1では追加も削除も先頭から末尾近くまで進みます。片方だけが長くなるという関係ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。実装方法1は、 ほぼエヌに比例するという内容です。要素数に比例するのは、追加だけを短くできる方法2の比です。方法1の2つの時間は、同じように長くなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q3.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最後の場所が分かることと、最後の1つ前が分かることは別です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "実装方法1: ほぼ1になる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "実装方法1: ほぼ1になる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "実装方法1: ほぼnに比例する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.14"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "実装方法1: ほぼnに比例する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ":",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "は、"
+    },
+    {
+      "literal": "n",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エヌ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "方法1は先頭のセルだけを指します。方法2は先頭と末尾の両方を直接指します。各セルからは、その次のセルにつながっています。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "assets/2009-am1-3.png",
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_qs.pdf#page=4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.12",
+        "q3.13",
+        "q3.14",
+        "q3.15"
+      ],
+      "kind": "compare",
+      "title": "連結リストの処理時間",
+      "rows": [
+        [
+          "方法1",
+          "追加も削除も末尾近くまでたどる"
+        ],
+        [
+          "方法2",
+          "追加は直接、削除は列をたどる"
+        ],
+        [
+          "削除時間 ÷ 追加時間",
+          "方法1はほぼ1、方法2はnに比例"
+        ]
+      ]
+    }
+  ]
+}

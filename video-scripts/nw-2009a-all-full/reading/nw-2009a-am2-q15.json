@@ -1,0 +1,275 @@
+{
+  "question_id": "nw-2009a-am2-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ネットワークの制御に関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "TCPでは、ウィンドウサイズが固定で輻輳回避ができないので、輻輳が起きると、データに対してタイムアウト処理が必要になる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "誤り制御方式の一つであるフォワード誤り訂正方式は、受信側で誤りを検出し、送信側にデータの再送を要求する方式である。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ウィンドウによるフロー制御では、応答確認のあったブロック数だけウィンドウをずらすことによって、複数のデータをまとめて送ることができる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "データグラム方式では、両端を結ぶ仮想の通信路を確立し、以降はすべてその経路を通すことによって、経路選択のオーバヘッドを小さくしている。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "ネットワークの制御について、適切な記述はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。データの流れの制御。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ネットワークの制御に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。ティーシーピーでは、ウィンドウサイズが固定で輻輳回避ができないので、輻輳が起きると、データに対してタイムアウト処理が必要になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。誤り制御方式の一つであるフォワード誤り訂正方式は、受信側で誤りを検出し、送信側にデータの再送を要求する方式である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ウィンドウによるフロー制御では、応答確認のあったブロック数だけウィンドウをずらすことによって、複数のデータをまとめて送ることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。データグラム方式では、両端を結ぶ仮想の通信路を確立し、以降はすべてその経路を通すことによって、経路選択のオーバヘッドを小さくしている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネットワークの制御について、適切な記述はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ番。ウィンドウによるフロー制御では、応答確認のあったブロック数だけウィンドウをずらすことによって、複数のデータをまとめて送ることができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q15.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "フロー制御は、受け取る側が処理できる範囲で送信する調整です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ウィンドウによるフロー制御では、応答確認のあったブロック数だけウィンドウをずらすことによって、複数のデータをまとめて送ることができるという内容です。スライディングウィンドウでは確認されたデータの分だけ送信可能な範囲を先へ進めます。各データの応答を一つずつ待たず、ウィンドウ内の複数データを続けて送れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q15.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。ティーシーピーでは、ウィンドウサイズが固定で輻輳回避ができないので、輻輳が起きると、データに対してタイムアウト処理が必要になるという内容です。ティーシーピーの送信量は固定ではなく、受信側の空き容量や輻輳の状態に応じて調整します。ウィンドウが固定なので輻輳回避ができないという前提が誤っています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q15.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。誤り制御方式の一つであるフォワード誤り訂正方式は、受信側で誤りを検出し、送信側にデータの再送を要求する方式であるという内容です。誤りを検出して送信側へ再送を要求するのはエーアールキュー方式です。フォワード誤り訂正は、あらかじめ付加した冗長な情報を使い、受信側で誤りを訂正します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q15.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。データグラム方式では、両端を結ぶ仮想の通信路を確立し、以降はすべてその経路を通すことによって、経路選択のオーバヘッドを小さくしているという内容です。あらかじめ仮想の通信路を確立して同じ経路を通すのは仮想回線方式です。データグラム方式では各パケットを独立に扱い、その宛先に基づいて中継します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "受信確認を待つ上限を決めれば、複数のデータを続けて送れます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "TCPでは、ウィンドウサイズが固定で輻輳回避ができないので、輻輳が起きると、データに対してタイムアウト処理が必要になる",
+      "error_span": "TCPでは、ウィンドウサイズが固定で輻輳回避ができないので、輻輳が起きると、データに対してタイムアウト処理が必要になる",
+      "reason_mode": "detailed",
+      "covered_by": "q15.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "誤り制御方式の一つであるフォワード誤り訂正方式は、受信側で誤りを検出し、送信側にデータの再送を要求する方式である",
+      "error_span": "誤り制御方式の一つであるフォワード誤り訂正方式は、受信側で誤りを検出し、送信側にデータの再送を要求する方式である",
+      "reason_mode": "detailed",
+      "covered_by": "q15.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "ウィンドウによるフロー制御では、応答確認のあったブロック数だけウィンドウをずらすことによって、複数のデータをまとめて送ることができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "データグラム方式では、両端を結ぶ仮想の通信路を確立し、以降はすべてその経路を通すことによって、経路選択のオーバヘッドを小さくしている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "TCP",
+      "meaning": "相手へ確実にデータを届ける通信の規則",
+      "reading": "ティーシーピー"
+    },
+    {
+      "literal": "ARQ",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エーアールキュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.10",
+        "q15.14"
+      ],
+      "kind": "table",
+      "title": "データの流れの制御",
+      "rows": [
+        [
+          "着目点",
+          "受信確認を待つ上限を決めれば、複数のデータを続けて送れます"
+        ]
+      ]
+    }
+  ]
+}

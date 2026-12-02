@@ -1,0 +1,284 @@
+{
+  "question_id": "nw-2009a-am2-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ネットワークに接続されているホストの IP アドレスが 212.62.31.90で、サブネットマスクが 255.255.255.224のとき、ホストアドレスはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "10"
+      },
+      {
+        "label_official": "イ",
+        "text": "26"
+      },
+      {
+        "label_official": "ウ",
+        "text": "90"
+      },
+      {
+        "label_official": "エ",
+        "text": "212"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "IPアドレス212.62.31.90、マスク255.255.255.224のとき、ホストアドレスはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。サブネット内の番号。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ネットワークに接続されているホストの アイピー アドレスが 212.62.31.90で、サブネットマスクが 255.255.255.224のとき、ホストアドレスはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q13.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。26。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。90。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。212。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイピーアドレス212.62.31.90、マスク255.255.255.224のとき、ホストアドレスはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ番。26。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q13.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "アイピーアドレスには、所属するネットワークと、その中の機器を示す部分があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。26という内容です。条件は、アイピーアドレス末尾が90、マスク末尾が224です。マスクの下位5桁が0なので、アイピーの末尾の下位5ビットを取り出します。いち いち ゼロ いち ゼロ、です。16と8と2を足し、26になります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q13.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。10という内容です。マスク末尾224は2進数で11100000なので、ホスト部は下位5ビットです。90の下位5ビットは11010であり、10進数では10ではなく26になります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q13.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。90という内容です。90は第4オクテット全体の値です。本問のマスクではその上位3ビットもネットワーク部なので、下位5ビットだけを取り出してホストアドレスを求めます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q13.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。212という内容です。212は第1オクテットの値であり、本問のマスクでは全てネットワーク部です。ホスト部として取り出すのは、第4オクテットの下位5ビットの値です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q13.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "マスクでネットワーク部を見分けて、残りを機器の番号として読みます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "26",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "90",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "212",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IP",
+      "meaning": "ネットワークを越えてデータを届ける規則",
+      "reading": "アイピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.09",
+        "q13.10",
+        "q13.14"
+      ],
+      "kind": "calc",
+      "title": "サブネット内の番号",
+      "rows": [
+        [
+          "末尾の8ビット",
+          "IP：01011010、マスク：11100000"
+        ],
+        [
+          "マスクが0の桁",
+          "下位5ビットは11010"
+        ],
+        [
+          "10進に直す",
+          "16 + 8 + 2 = 26"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "IP 212.62.31.90",
+        "マスク 255.255.255.224"
+      ]
+    }
+  ]
+}

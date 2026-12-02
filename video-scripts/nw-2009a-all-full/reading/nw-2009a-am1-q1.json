@@ -1,0 +1,283 @@
+{
+  "question_id": "nw-2009a-am1-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "2進数の表現で、2の補数を使用する理由はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "値が1のビット数を数えることで、ビット誤りを検出できる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "減算を、負数の作成と加算処理で行うことができる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "除算を、減算の組合せで行うことができる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ビットの反転だけで、負数を求めることができる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "2進数で2の補数を使う理由はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。2進数の補数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2進数の表現で、2の補数を使用する理由はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。値が1のビット数を数えることで、ビット誤りを検出できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。減算を、負数の作成と加算処理で行うことができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。除算を、減算の組合せで行うことができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。ビットの反転だけで、負数を求めることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2進数で2の補数を使う理由はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ番。減算を、負数の作成と加算処理で行うことができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "補数は、決まった桁数で負の数を表す方法です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。減算を、負数の作成と加算処理で行うことができるという内容です。2の補数表現を用いることで、負数を加算処理として扱うことが可能になる。これにより、減算器を別途用意する必要がなくなり、コンピュータの演算回路設計を簡素化できます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。値が1のビット数を数えることで、ビット誤りを検出できるという内容です。1のビット数に基づく検査はパリティなどに関わります。2の補数は符号付き整数の表現であり、負数を加えることによって減算を加算器で実行できる利点があります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。除算を、減算の組合せで行うことができるという内容です。除算を繰り返し減算で行うことは2の補数を採用する直接の理由ではありません。2の補数により、引く値の負数を作り、通常の加算として減算を処理できます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。ビットの反転だけで、負数を求めることができるという内容です。ビットを反転するだけでは1の補数になります。2の補数で負数を作るには、固定のビット幅で反転した後に1を加えるので、反転だけという説明は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "引き算は、引く数の負の値を作って足すことで行えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "値が1のビット数を数えることで、ビット誤りを検出できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "減算を、負数の作成と加算処理で行うことができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "除算を、減算の組合せで行うことができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ビットの反転だけで、負数を求めることができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.10",
+        "q1.11",
+        "q1.12",
+        "q1.13"
+      ],
+      "kind": "compare",
+      "title": "2進数の補数",
+      "rows": [
+        [
+          "イ",
+          "減算を、負数の作成と加算処理で行うことができる"
+        ],
+        [
+          "ア",
+          "値が1のビット数を数えることで、ビット誤りを検出できる"
+        ],
+        [
+          "ウ",
+          "除算を、減算の組合せで行うことができる"
+        ],
+        [
+          "エ",
+          "ビットの反転だけで、負数を求めることができる"
+        ]
+      ],
+      "active": {
+        "q1.10": 0,
+        "q1.11": 1,
+        "q1.12": 2,
+        "q1.13": 3
+      }
+    }
+  ]
+}

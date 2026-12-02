@@ -1,0 +1,311 @@
+{
+  "question_id": "nw-2009a-am1-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "パイプラインの深さをD、パイプラインピッチをP秒とすると、I個の命令をパイプラインで実行するのに要する時間を表す式はどれか。ここで、パイプラインの各ステージは 1 ピッチで処理されるものとし、パイプラインハザードについては、考慮しなくてよい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "(I+D) × P"
+      },
+      {
+        "label_official": "イ",
+        "text": "(I+D-1) × P"
+      },
+      {
+        "label_official": "ウ",
+        "text": "(I×D) + P"
+      },
+      {
+        "label_official": "エ",
+        "text": "(I×D-1) + P"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "深さD、ピッチP秒のパイプラインで、I個の命令を処理する時間を表す式はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。命令の処理時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パイプラインの深さをディー、パイプラインピッチをピー秒とすると、アイ個の命令をパイプラインで実行するのに要する時間を表す式はどれか。ここで、パイプラインの各ステージは 1 ピッチで処理されるものとし、パイプラインハザードについては、考慮しなくてよい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q4.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。かっこ、アイたすディー、かっこ閉じ かける ピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。かっこ、アイたすディーハイフン1、かっこ閉じ かける ピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。かっこ、アイかけるディー、かっこ閉じ たす ピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。かっこ、アイかけるディーハイフン1、かっこ閉じ たす ピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "深さディー、ピッチピー秒のパイプラインで、アイ個の命令を処理する時間を表す式はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ番。かっこ、アイたすディーハイフン1、かっこ閉じ かける ピー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "パイプラインは、流れ作業のように処理をいくつかの段に分けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。かっこ、アイたすディーハイフン1、かっこ閉じ かける ピーという内容です。条件はディー段、1ピッチがピー秒、命令アイ個です。最初の命令はディーピッチで終わります。後のアイ引く1個は、1ピッチごとに終わります。合計ディー足すアイ引く1ピッチに、ピー秒を掛けます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。かっこ、アイたすディー、かっこ閉じ かける ピーという内容です。最初の命令の所要時間に加えるのは、残りのアイ引く1個分です。アイ個分を丸ごと足すと1ピッチ多くなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。かっこ、アイかけるディー、かっこ閉じ たす ピーという内容です。アイとディーを掛けると、全命令が直列に全段を通過する考え方になります。段をずらして同時に進むことが抜けています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。かっこ、アイかけるディーハイフン1、かっこ閉じ たす ピーという内容です。ピッチは1段当たりの秒数です。段数に掛けるので、足し合わせる式では単位がそろいません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最初の結果を出す時間と、それ以降を出す間隔を分けて数えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "(I+D) × P",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "(I+D-1) × P",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "(I×D) + P",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "(I×D-1) + P",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q4.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "D",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "I",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "アイ"
+    },
+    {
+      "literal": "+",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "たす"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "かける"
+    },
+    {
+      "literal": "D-1",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ディーハイフン1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.09",
+        "q4.10",
+        "q4.14"
+      ],
+      "kind": "calc",
+      "title": "命令の処理時間",
+      "rows": [
+        [
+          "最初の命令",
+          "Dピッチ"
+        ],
+        [
+          "残りの命令",
+          "I − 1ピッチ"
+        ],
+        [
+          "合計",
+          "(D + I − 1) × P秒"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "深さD段",
+        "ピッチP秒",
+        "命令I個",
+        "1段あたり1ピッチ"
+      ]
+    }
+  ]
+}

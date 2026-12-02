@@ -1,0 +1,283 @@
+{
+  "question_id": "nw-2009a-am2-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "開発した製品で利用している新規技術に関して特許の出願を行った。日本において特許権の取得が可能なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "学会で技術内容を発表した日から11か月目に出願した。"
+      },
+      {
+        "label_official": "イ",
+        "text": "顧客と守秘義務の確認を取った上で技術内容を説明した後、製品発表前に出願した。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "製品に使用した暗号の生成式を出願した。"
+      },
+      {
+        "label_official": "エ",
+        "text": "製品を販売した後に出願した。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "製品に使う新規技術について、日本で特許権の取得が可能な場合はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q25.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。発明の公開と出願。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "開発した製品で利用している新規技術に関して特許の出願を行った。日本において特許権の取得が可能なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q25.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。学会で技術内容を発表した日から11か月目に出願した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。顧客と守秘義務の確認を取った上で技術内容を説明した後、製品発表前に出願した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。製品に使用した暗号の生成式を出願した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。製品を販売した後に出願した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "製品に使う新規技術について、日本で特許権の取得が可能な場合はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ番。顧客と守秘義務の確認を取った上で技術内容を説明した後、製品発表前に出願した。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q25.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "特許では、出願した技術に新しさがあるかが問われます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。顧客と守秘義務の確認を取った上で技術内容を説明した後、製品発表前に出願したという内容です。守秘義務のある相手への説明は、そのことだけで一般への公開にはなりません。秘密を保持して出願し、新規性を保つ点が適切です。出題当時の特許法に基づく説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q25.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。学会で技術内容を発表した日から11か月目に出願したという内容です。学会発表後11か月では、当時の新規性喪失の例外期間6か月を超えます。現在の1年への延長と混同しないようにします。出題当時の特許法に基づく説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q25.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。製品に使用した暗号の生成式を出願したという内容です。数学的な生成式それ自体と、それを利用した具体的な装置や方法の発明は区別します。式だけでは自然法則を利用した技術的思想とはいえません。出題当時の特許法に基づく説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q25.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。製品を販売した後に出願したという内容です。製品販売で発明が公に知られると新規性が問題になります。当時は販売を学会発表と同じ例外として当然に扱うこともできません。出題当時の特許法に基づく説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q25.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "誰でも知り得る状態になったかを、出願の時期と合わせて確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "学会で技術内容を発表した日から11か月目に出願した",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "顧客と守秘義務の確認を取った上で技術内容を説明した後、製品発表前に出願した",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "製品に使用した暗号の生成式を出願した",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "製品を販売した後に出願した",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q25.10",
+        "q25.11",
+        "q25.12",
+        "q25.13"
+      ],
+      "kind": "compare",
+      "title": "発明の公開と出願",
+      "rows": [
+        [
+          "イ",
+          "顧客と守秘義務の確認を取った上で技術内容を説明した後、製品発表前に出願した"
+        ],
+        [
+          "ア",
+          "学会で技術内容を発表した日から11か月目に出願した"
+        ],
+        [
+          "ウ",
+          "製品に使用した暗号の生成式を出願した"
+        ],
+        [
+          "エ",
+          "製品を販売した後に出願した"
+        ]
+      ],
+      "active": {
+        "q25.10": 0,
+        "q25.11": 1,
+        "q25.12": 2,
+        "q25.13": 3
+      }
+    }
+  ]
+}

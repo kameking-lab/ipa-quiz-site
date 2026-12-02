@@ -1,0 +1,275 @@
+{
+  "question_id": "nw-2009a-am1-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "分散トランザクション処理で利用される2 相コミットプロトコルでは、コミット処理を開始する調停者 (coordinator)と、調停者からの指示を受信してから必要なアクションを開始する参加者 (participant)がいる。この2相コミットプロトコルに関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "参加者は、フェーズ1で調停者にコミット了承の応答を返してしまえば、フェーズ2のコミット要求を受信していなくても、ローカルにコミット処理が進められる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "調停者に障害が発生するタイミングによっては、その回復処理が終わらない限り、参加者全員がコミットもロールバックも行えない事態が起こる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "一つの分散トランザクションに複数の調停者及び参加者が存在し得る。例えば、5個のシステム(プログラム)が関与している場合、調停者の数が2、参加者の数が3となり得る。"
+      },
+      {
+        "label_official": "エ",
+        "text": "フェーズ1で返答のない参加者が存在しても、調停者は強制的にそのトランザクションをコミットすることができる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "2相コミットで、調停者と参加者の動きについて適切な記述はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。分散した更新の確定。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "分散トランザクション処理で利用される2 相コミットプロトコルでは、コミット処理を開始する調停者 、コーディネーター、と、調停者からの指示を受信してから必要なアクションを開始する参加者 、パーティシパント、がいる。この2相コミットプロトコルに関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。参加者は、フェーズ1で調停者にコミット了承の応答を返してしまえば、フェーズ2のコミット要求を受信していなくても、ローカルにコミット処理が進められる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。調停者に障害が発生するタイミングによっては、その回復処理が終わらない限り、参加者全員がコミットもロールバックも行えない事態が起こる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。一つの分散トランザクションに複数の調停者及び参加者が存在し得る。例えば、5個のシステム、プログラム、が関与している場合、調停者の数が2、参加者の数が3となり得る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。フェーズ1で返答のない参加者が存在しても、調停者は強制的にそのトランザクションをコミットすることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2相コミットで、調停者と参加者の動きについて適切な記述はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ番。調停者に障害が発生するタイミングによっては、その回復処理が終わらない限り、参加者全員がコミットもロールバックも行えない事態が起こる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q11.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "コミットとは、データを変更した結果を確定することです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。調停者に障害が発生するタイミングによっては、その回復処理が終わらない限り、参加者全員がコミットもロールバックも行えない事態が起こるという内容です。2相コミットプロトコルでは、参加者がフェーズ1でコミット可能と回答した後に、調停者がコミットまたはロールバックの指示を出す前に障害が発生すると、参加者はその指示を待つ状態、ブロック状態、になる。このため、調停者が回復するまで、トランザクションの進展が停止する可能性がある。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q11.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。参加者は、フェーズ1で調停者にコミット了承の応答を返してしまえば、フェーズ2のコミット要求を受信していなくても、ローカルにコミット処理が進められるという内容です。参加者が準備完了を返した後も、調停者の最終決定を待つ必要があります。勝手にローカルでコミットすると、他の参加者がロールバックした場合に原子性を守れません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q11.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。一つの分散トランザクションに複数の調停者及び参加者が存在し得るという内容です。この2相コミットでは一つの分散トランザクションに対して最終判断をまとめる調停者を置きます。参加システムの数に応じて複数の調停者へ最終判断を分割する説明は不適切です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q11.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。フェーズ1で返答のない参加者が存在しても、調停者は強制的にそのトランザクションをコミットすることができるという内容です。全参加者がコミット可能であると確認することが必要です。返答のない参加者を無視して強制コミットすれば、全てが同じ結果になるという分散トランザクションの原子性を守れません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q11.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "合意を作る段階と、確定や取り消しを伝える段階を分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "参加者は、フェーズ1で調停者にコミット了承の応答を返してしまえば、フェーズ2のコミット要求を受信していなくても、ローカルにコミット処理が進められる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "調停者に障害が発生するタイミングによっては、その回復処理が終わらない限り、参加者全員がコミットもロールバックも行えない事態が起こる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "一つの分散トランザクションに複数の調停者及び参加者が存在し得る",
+      "error_span": "一つの分散トランザクションに複数の調停者及び参加者が存在し得る",
+      "reason_mode": "detailed",
+      "covered_by": "q11.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "フェーズ1で返答のない参加者が存在しても、調停者は強制的にそのトランザクションをコミットすることができる",
+      "error_span": "フェーズ1で返答のない参加者が存在しても、調停者は強制的にそのトランザクションをコミットすることができる",
+      "reason_mode": "detailed",
+      "covered_by": "q11.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "coordinator",
+      "meaning": "原文の表記",
+      "reading": "コーディネーター"
+    },
+    {
+      "literal": "participant",
+      "meaning": "原文の表記",
+      "reading": "パーティシパント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.10",
+        "q11.14"
+      ],
+      "kind": "table",
+      "title": "分散した更新の確定",
+      "rows": [
+        [
+          "着目点",
+          "合意を作る段階と、確定や取り消しを伝える段階を分けます"
+        ]
+      ]
+    }
+  ]
+}

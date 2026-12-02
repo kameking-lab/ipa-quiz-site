@@ -1,0 +1,283 @@
+{
+  "question_id": "nw-2009a-am1-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "システム監査人が行った監査業務の実施記録であり、監査意見表明の根拠となるべき監査証拠、その他関連資料などをまとめたものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "監査チェックリスト"
+      },
+      {
+        "label_official": "イ",
+        "text": "監査調書"
+      },
+      {
+        "label_official": "ウ",
+        "text": "監査手続書"
+      },
+      {
+        "label_official": "エ",
+        "text": "監査報告書"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "監査証拠や関連資料をまとめた、監査人の実施記録はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。監査の実施記録。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "システム監査人が行った監査業務の実施記録であり、監査意見表明の根拠となるべき監査証拠、その他関連資料などをまとめたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q22.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。監査チェックリスト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。監査調書。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。監査手続書。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。監査報告書。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "監査証拠や関連資料をまとめた、監査人の実施記録はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ番。監査調書。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q22.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "監査は、決められたことが守られたかを証拠に基づいて確かめる仕事です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。監査調書という内容です。監査調書は、システム監査人が監査業務の実施過程で収集した監査証拠、分析結果、結論などを記録した詳細な文書です。これは監査意見の表明の根拠となり、監査の品質と信頼性を保証するために不可欠な資料です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q22.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。監査チェックリストという内容です。監査チェックリストは確認事項を一覧化して漏れを防ぐためのものです。実施した手続、得た証拠、判断などをまとめて監査意見の根拠とするのは監査調書です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q22.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。監査手続書という内容です。監査手続書は実施する監査の手順や方法を定める文書です。監査を実際に行った記録と証拠をまとめた文書という設問の説明は、監査調書に当たります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q22.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。監査報告書という内容です。監査報告書は監査の結論や指摘などを依頼者へ報告する文書です。その監査意見を支える実施記録や証拠をまとめる監査調書とは役割が異なります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q22.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "監査人が証拠をまとめる記録と、正式な結果を伝える報告書を分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "監査チェックリスト",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "監査調書",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "監査手続書",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "監査報告書",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.10",
+        "q22.11",
+        "q22.12",
+        "q22.13"
+      ],
+      "kind": "compare",
+      "title": "監査の実施記録",
+      "rows": [
+        [
+          "イ",
+          "監査調書"
+        ],
+        [
+          "ア",
+          "監査チェックリスト"
+        ],
+        [
+          "ウ",
+          "監査手続書"
+        ],
+        [
+          "エ",
+          "監査報告書"
+        ]
+      ],
+      "active": {
+        "q22.10": 0,
+        "q22.11": 1,
+        "q22.12": 2,
+        "q22.13": 3
+      }
+    }
+  ]
+}

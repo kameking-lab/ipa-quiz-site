@@ -1,0 +1,275 @@
+{
+  "question_id": "nw-2009a-am1-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "誤り検出方式である CRC に関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "検査用のデータは、検査対象のデータを生成多項式で処理して得られる1ビットの値である。"
+      },
+      {
+        "label_official": "イ",
+        "text": "受信側では、付加されてきた検査用のデータで検査対象のデータを割り、余りがなければ送信が正しかったと判断する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "送信側では、生成多項式を用いて検査対象のデータから検査用のデータを作り、これを検査対象のデータに付けて送信する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "送信側と受信側では、異なる生成多項式が用いられる。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "誤り検出方式のCRCについて、適切な記述はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。誤り検出の仕組み。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "誤り検出方式である シーアールシー に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。検査用のデータは、検査対象のデータを生成多項式で処理して得られる1ビットの値である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。受信側では、付加されてきた検査用のデータで検査対象のデータを割り、余りがなければ送信が正しかったと判断する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。送信側では、生成多項式を用いて検査対象のデータから検査用のデータを作り、これを検査対象のデータに付けて送信する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。送信側と受信側では、異なる生成多項式が用いられる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "誤り検出方式のシーアールシーについて、適切な記述はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ番。送信側では、生成多項式を用いて検査対象のデータから検査用のデータを作り、これを検査対象のデータに付けて送信する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q2.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "通信では、元のデータに検査用の情報を付けると途中の変化に気付けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。送信側では、生成多項式を用いて検査対象のデータから検査用のデータを作り、これを検査対象のデータに付けて送信するという内容です。シーアールシーは、送信側で検査対象のデータと生成多項式を用いて検査用のデータ、エフシーエス、を算出し、これを元のデータに付加して送信する方式です。受信側では、受信したデータ全体を同じ生成多項式で割り、余りが0であれば誤りがないと判断する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q2.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。検査用のデータは、検査対象のデータを生成多項式で処理して得られる1ビットの値であるという内容です。シーアールシーの検査値は通常1ビットに限られず、生成多項式の次数に応じた複数ビットの余りです。1ビットの検査値とする点はシーアールシーの計算を正しく表していません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q2.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。受信側では、付加されてきた検査用のデータで検査対象のデータを割り、余りがなければ送信が正しかったと判断するという内容です。受信側も送信側と同じ生成多項式を用いて検査します。受け取った検査値そのものを除数にして対象データを割るのではないため、説明が誤っています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q2.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。送信側と受信側では、異なる生成多項式が用いられるという内容です。送信側と受信側は同じ生成多項式を用います。異なる多項式では送信側で作成した余りとの整合性を正しく検査できず、シーアールシーの検査方式が成立しません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q2.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "検査するデータから送信側で検査値を作り、同じ規則で受信側が確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "検査用のデータは、検査対象のデータを生成多項式で処理して得られる1ビットの値である",
+      "error_span": "検査用のデータは、検査対象のデータを生成多項式で処理して得られる1ビットの値である",
+      "reason_mode": "detailed",
+      "covered_by": "q2.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "受信側では、付加されてきた検査用のデータで検査対象のデータを割り、余りがなければ送信が正しかったと判断する",
+      "error_span": "受信側では、付加されてきた検査用のデータで検査対象のデータを割り、余りがなければ送信が正しかったと判断する",
+      "reason_mode": "detailed",
+      "covered_by": "q2.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "送信側では、生成多項式を用いて検査対象のデータから検査用のデータを作り、これを検査対象のデータに付けて送信する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "送信側と受信側では、異なる生成多項式が用いられる",
+      "error_span": "送信側と受信側では、異なる生成多項式が用いられる",
+      "reason_mode": "detailed",
+      "covered_by": "q2.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CRC",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "シーアールシー"
+    },
+    {
+      "literal": "FCS",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エフシーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.10",
+        "q2.14"
+      ],
+      "kind": "table",
+      "title": "誤り検出の仕組み",
+      "rows": [
+        [
+          "着目点",
+          "検査するデータから送信側で検査値を作り、同じ規則で受信側が確認します"
+        ]
+      ]
+    }
+  ]
+}

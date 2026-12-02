@@ -1,0 +1,325 @@
+{
+  "question_id": "nw-2009a-am2-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "電源オフ時にIPアドレスを保持することができない装置が、電源オン時に自装置のMACアドレスから自装置に割り当てられている IP アドレスを知るために用いるデータリンク層のプロトコルで、ブロードキャストを利用するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ARP"
+      },
+      {
+        "label_official": "イ",
+        "text": "DHCP"
+      },
+      {
+        "label_official": "ウ",
+        "text": "DNS"
+      },
+      {
+        "label_official": "エ",
+        "text": "RARP"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "起動時に、自分のMACアドレスから自分のIPアドレスを知るプロトコルはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。機器の識別子とアドレス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電源オフ時にアイピーアドレスを保持することができない装置が、電源オン時に自装置のマックアドレスから自装置に割り当てられている アイピー アドレスを知るために用いるデータリンク層のプロトコルで、ブロードキャストを利用するものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。アープ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。ディーエイチシーピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ディーエヌエス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。ラープ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "起動時に、自分のマックアドレスから自分のアイピーアドレスを知るプロトコルはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ番。ラープ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q11.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "マックアドレスは機器に付く識別子で、アイピーアドレスはネット上の宛先を表します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。ラープという内容です。ラープはマックアドレスを基に対応するアイピーアドレスを問い合わせます。起動時に自分のアイピーアドレスを保持できない装置が、ブロードキャストでサーバへ問い合わせる用途です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q11.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。アープという内容です。アープは既知のアイピーブイフォーアドレスからマックアドレスを調べる方式です。自分のマックアドレスを手掛かりに自装置のアイピーアドレスを取得する本問とは、解決の方向が逆です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q11.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。ディーエイチシーピーという内容です。ディーエイチシーピーも起動時のアイピーアドレス取得に使えますが、ユーディーピー上で動作します。本問はデータリンク層でマックアドレスから求める方式を指定するため、ラープが該当します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q11.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ディーエヌエスという内容です。ディーエヌエスはドメイン名からアイピーアドレスなどを求める仕組みです。自装置のマックアドレスを使い、データリンク層のブロードキャストでアイピーアドレスを取得するものではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q11.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "マックからアイピーを求めるので、アープとは調べる向きが逆です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ARP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "DHCP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "DNS",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "RARP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IP",
+      "meaning": "ネットワークを越えてデータを届ける規則",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "MAC",
+      "meaning": "隣り合うネットワーク機器の宛先を示す識別子",
+      "reading": "マック"
+    },
+    {
+      "literal": "ARP",
+      "meaning": "原文の表記",
+      "reading": "アープ"
+    },
+    {
+      "literal": "DHCP",
+      "meaning": "通信に必要な設定を自動で配る仕組み",
+      "reading": "ディーエイチシーピー"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "名前とIPアドレスを対応させる仕組み",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "RARP",
+      "meaning": "原文の表記",
+      "reading": "ラープ"
+    },
+    {
+      "literal": "IPv4",
+      "meaning": "原文の表記",
+      "reading": "アイピーブイフォー"
+    },
+    {
+      "literal": "UDP",
+      "meaning": "原文の表記",
+      "reading": "ユーディーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.10",
+        "q11.11",
+        "q11.12",
+        "q11.13"
+      ],
+      "kind": "compare",
+      "title": "機器の識別子とアドレス",
+      "rows": [
+        [
+          "エ",
+          "RARP"
+        ],
+        [
+          "ア",
+          "ARP"
+        ],
+        [
+          "イ",
+          "DHCP"
+        ],
+        [
+          "ウ",
+          "DNS"
+        ]
+      ],
+      "active": {
+        "q11.10": 0,
+        "q11.11": 1,
+        "q11.12": 2,
+        "q11.13": 3
+      }
+    }
+  ]
+}
