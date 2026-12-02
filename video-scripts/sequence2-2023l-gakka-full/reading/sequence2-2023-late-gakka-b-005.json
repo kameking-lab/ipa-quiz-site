@@ -29,7 +29,7 @@
     "answer_official_label": "ロ"
   },
   "ask": {
-    "text": "PLCの入出力機器の配線に関する記述として、適切でないものはどれか。1つ選んでください。",
+    "text": "PLCの入出力機器の配線に関する記述として、適切でないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -38,9 +38,10 @@
       "id": "q5.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問5。PLCの入出力機器の配線。",
+      "say": "問5。ピーエルシーの入出力機器の配線。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -48,8 +49,10 @@
       "id": "q5.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "PLCの入出力機器の配線に関する記述として、適切でないものはどれか。",
-      "transform_codes": [],
+      "say": "ピーエルシーの入出力機器の配線に関する記述として、適切でないものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": null
     },
     {
@@ -102,7 +105,7 @@
       "id": "q5.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "PLCの入出力機器の配線に関する記述として、適切でないものはどれか。1つ選んでください。",
+      "say": "ピーエルシーの入出力機器の配線に関する記述として、適切でないものを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -112,9 +115,10 @@
       "id": "q5.08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は選択肢ロ、出力信号線は動力線と結束するです。",
+      "say": "正解は選択肢ロ。選ぶのは適切でない記述です。出力信号線は動力線と結束するです。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "ロ"
     },
@@ -226,6 +230,11 @@
       "literal": "/",
       "meaning": "式の演算・関係",
       "reading": "スラッシュ"
+    },
+    {
+      "literal": "PLC",
+      "meaning": "機械の動作をプログラムで制御する装置",
+      "reading": "ピーエルシー"
     }
   ],
   "visuals": [
