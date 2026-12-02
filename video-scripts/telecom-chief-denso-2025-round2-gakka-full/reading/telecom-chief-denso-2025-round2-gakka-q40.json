@@ -80,7 +80,7 @@
     "answer_official_label": "10"
   },
   "ask": {
-    "text": "5日短縮する総費用の空欄エに最も適したものを1つ選べ。",
+    "text": "最長経路の所要日数を当初から5日短縮するための最小費用を1つ選べ。",
     "direction": "correct",
     "selection": "one"
   },
@@ -157,9 +157,10 @@
       "id": "q40.08",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "また、それぞれの作業を1日短縮するために必要な費用、以下、費用勾配という。は、総短縮費用を短縮可能日数で除した値とする。",
+      "say": "それぞれの作業を1日短縮するために必要な費用を、費用勾配といいます。費用勾配は、総短縮費用を短縮可能日数で割った値とします。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -180,10 +181,11 @@
       "id": "q40.10",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "このときの短縮費用は、空欄ア、となる。",
+      "say": "このときの短縮費用は空欄アとなる。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -192,10 +194,11 @@
       "id": "q40.11",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "ビー、次にクリティカルパス上で、エーの手順で作業日数を短縮した作業以外で短縮可能な作業のうち、費用勾配が最も小さい作業、空欄イ、の作業日数を2日だけ短縮する。",
+      "say": "ビー、次にクリティカルパス上で、エーの手順で作業日数を短縮した作業以外で短縮可能な作業のうち、費用勾配が最も小さい作業空欄イの作業日数を2日だけ短縮する。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -204,10 +207,11 @@
       "id": "q40.12",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "このときのクリティカルパスの所要日数は、空欄ウ、である。",
+      "say": "このときのクリティカルパスの所要日数は空欄ウである。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -228,11 +232,12 @@
       "id": "q40.14",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "ディー、上記エーからシーより、当初のクリティカルパスの所要日数を5日間短縮するために必要となる短縮費用は、空欄エ、と求められる。",
+      "say": "ディー、上記エーからシーより、当初のクリティカルパスの所要日数を5日間短縮するために必要となる短縮費用は空欄エと求められる。",
       "transform_codes": [
         "label",
         "formula",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -408,8 +413,10 @@
       "id": "q40.33",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "5日短縮する総費用の空欄エに最も適したものを1つ選べ。",
-      "transform_codes": [],
+      "say": "最長経路の所要日数を当初から5日短縮するための最小費用を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": null
     },
     {
@@ -424,11 +431,19 @@
       "id": "q40.35",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "10番の、60万円、についてです。開始時点で33日なので、5日短くして28日を目指します。作業エーを2日で10万円、ディーを2日で30万円かけて短縮しました。まだ29日の経路が2つ残っています。両方に入る作業ジーを1日短縮すると、20万円で両方を28日にできます。別々に短縮するなら、ディーの15万円と、もう一方の最も安いシーの10万円で、少なくとも25万円かかります。ですから、短縮費用は10たす30たす20で60万円です。",
+      "say": "10番。60万円。開始時点で33日なので、5日短くして28日を目指します。作業エーを2日で10万円、ディーを2日で30万円かけて短縮しました。まだ29日の経路が2つ残っています。両方に入る作業ジーを1日短縮すると、20万円で両方を28日にできます。別々に短縮するなら、ディーの15万円と、もう一方の最も安いシーの10万円で、少なくとも25万円かかります。ですから、短縮費用は10たす30たす20で60万円です。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "10"
+    },
+    {
+      "id": "q40.alt",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "これらは同じ理由で外れるので、まとめます。1番の5万円、2番の50万円、3番の28日。4番のエー、5番の10万円、6番の55万円。7番の29日、8番のビー、9番の15万円。11番の30日、12番のシー、13番の20万円。14番の65万円、15番の31日、16番のディー。これらの選択肢は、条件を使った今の計算結果に合いません。",
+      "transform_codes": [],
+      "choice_label": null
     },
     {
       "id": "q40.36",
@@ -446,7 +461,7 @@
       "judgement_span": "5万円",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q40.35"
+      "covered_by": "q40.alt"
     },
     {
       "choice_label": "2",
@@ -454,7 +469,7 @@
       "judgement_span": "50万円",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q40.35"
+      "covered_by": "q40.alt"
     },
     {
       "choice_label": "3",
@@ -462,7 +477,7 @@
       "judgement_span": "28日",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q40.35"
+      "covered_by": "q40.alt"
     },
     {
       "choice_label": "4",
@@ -470,7 +485,7 @@
       "judgement_span": "A",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q40.35"
+      "covered_by": "q40.alt"
     },
     {
       "choice_label": "5",
@@ -478,7 +493,7 @@
       "judgement_span": "10万円",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q40.35"
+      "covered_by": "q40.alt"
     },
     {
       "choice_label": "6",
@@ -486,7 +501,7 @@
       "judgement_span": "55万円",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q40.35"
+      "covered_by": "q40.alt"
     },
     {
       "choice_label": "7",
@@ -494,7 +509,7 @@
       "judgement_span": "29日",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q40.35"
+      "covered_by": "q40.alt"
     },
     {
       "choice_label": "8",
@@ -502,7 +517,7 @@
       "judgement_span": "B",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q40.35"
+      "covered_by": "q40.alt"
     },
     {
       "choice_label": "9",
@@ -510,7 +525,7 @@
       "judgement_span": "15万円",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q40.35"
+      "covered_by": "q40.alt"
     },
     {
       "choice_label": "10",
@@ -526,7 +541,7 @@
       "judgement_span": "30日",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q40.35"
+      "covered_by": "q40.alt"
     },
     {
       "choice_label": "12",
@@ -534,7 +549,7 @@
       "judgement_span": "C",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q40.35"
+      "covered_by": "q40.alt"
     },
     {
       "choice_label": "13",
@@ -542,7 +557,7 @@
       "judgement_span": "20万円",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q40.35"
+      "covered_by": "q40.alt"
     },
     {
       "choice_label": "14",
@@ -550,7 +565,7 @@
       "judgement_span": "65万円",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q40.35"
+      "covered_by": "q40.alt"
     },
     {
       "choice_label": "15",
@@ -558,7 +573,7 @@
       "judgement_span": "31日",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q40.35"
+      "covered_by": "q40.alt"
     },
     {
       "choice_label": "16",
@@ -566,7 +581,7 @@
       "judgement_span": "D",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q40.35"
+      "covered_by": "q40.alt"
     }
   ],
   "symbols": [
@@ -574,11 +589,6 @@
       "literal": "(エ)",
       "meaning": "空欄または項目ラベル",
       "reading": "空欄エ"
-    },
-    {
-      "literal": "空欄空欄",
-      "meaning": "空欄",
-      "reading": "空欄"
     },
     {
       "literal": "問7(1)",

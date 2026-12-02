@@ -50,7 +50,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "稼働開始後の信頼度の空欄ケに最も適したものを1つ選べ。",
+    "text": "動作3,000時間で故障12回の設備が、稼働開始から100時間故障しない割合を1つ選べ。",
     "direction": "correct",
     "selection": "one"
   },
@@ -220,8 +220,10 @@
       "id": "q45.18",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "稼働開始後の信頼度の空欄ケに最も適したものを1つ選べ。",
-      "transform_codes": [],
+      "say": "動作3,000時間で故障12回の設備が、稼働開始から100時間故障しない割合を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": null
     },
     {
@@ -238,12 +240,20 @@
       "id": "q45.20",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番の、67パーセント、についてです。条件は、動作時間3000時間、故障12回、考える時点は運転開始から100時間後です。故障が起きるまでに動いた時間の平均は、3000割る12で250時間です。故障率を一定とみなすこの問題では、故障せずに動く確率は、イーのマイナス100割る250乗です。100割る250は0.4です。イーの0.4乗は1.49と指定されているので、その逆数は約0.671です。百分率にして四捨五入すると67パーセントです。",
+      "say": "1番。67パーセント。条件は、動作時間3000時間、故障12回、考える時点は運転開始から100時間後です。故障が起きるまでに動いた時間の平均は、3000割る12で250時間です。故障率を一定とみなすこの問題では、故障せずに動く確率は、イーのマイナス100割る250乗です。100割る250は0.4です。イーの0.4乗は1.49と指定されているので、その逆数は約0.671です。百分率にして四捨五入すると67パーセントです。",
       "transform_codes": [
         "number_unit",
         "format"
       ],
       "choice_label": "1"
+    },
+    {
+      "id": "q45.alt",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "これらは同じ理由で外れるので、まとめます。2番の72、3番の77、4番の82。5番の88、6番の89、7番の90。8番の91。これらの選択肢は、条件を使った今の計算結果に合いません。",
+      "transform_codes": [],
+      "choice_label": null
     },
     {
       "id": "q45.21",
@@ -269,7 +279,7 @@
       "judgement_span": "72",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q45.20"
+      "covered_by": "q45.alt"
     },
     {
       "choice_label": "3",
@@ -277,7 +287,7 @@
       "judgement_span": "77",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q45.20"
+      "covered_by": "q45.alt"
     },
     {
       "choice_label": "4",
@@ -285,7 +295,7 @@
       "judgement_span": "82",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q45.20"
+      "covered_by": "q45.alt"
     },
     {
       "choice_label": "5",
@@ -293,7 +303,7 @@
       "judgement_span": "88",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q45.20"
+      "covered_by": "q45.alt"
     },
     {
       "choice_label": "6",
@@ -301,7 +311,7 @@
       "judgement_span": "89",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q45.20"
+      "covered_by": "q45.alt"
     },
     {
       "choice_label": "7",
@@ -309,7 +319,7 @@
       "judgement_span": "90",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q45.20"
+      "covered_by": "q45.alt"
     },
     {
       "choice_label": "8",
@@ -317,7 +327,7 @@
       "judgement_span": "91",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q45.20"
+      "covered_by": "q45.alt"
     }
   ],
   "symbols": [
@@ -325,11 +335,6 @@
       "literal": "(ケ)",
       "meaning": "空欄または項目ラベル",
       "reading": "空欄ケ"
-    },
-    {
-      "literal": "空欄空欄",
-      "meaning": "空欄",
-      "reading": "空欄"
     },
     {
       "literal": "問7(6)",

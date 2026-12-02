@@ -123,10 +123,11 @@
       "id": "q3.06",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "中継光伝送は、等化増幅、リタイミング及び、空欄ア、を行う再生中継と、光信号の等化増幅のみを行う線形中継の二つの方式に大別される。",
+      "say": "中継光伝送は、等化増幅、リタイミング及び空欄アを行う再生中継と、光信号の等化増幅のみを行う線形中継の二つの方式に大別される。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -147,10 +148,11 @@
       "id": "q3.08",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "ただし、再生中継器を通過するたびに、空欄ア、で生ずるビット誤りの累積、リタイミングによって抽出される出力波の位相のずれに起因する、空欄イ、の増大などが生じ、これらが伝送品質を劣化させる要因となる。",
+      "say": "ただし、再生中継器を通過するたびに空欄アで生ずるビット誤りの累積、リタイミングによって抽出される出力波の位相のずれに起因する空欄イの増大などが生じ、これらが伝送品質を劣化させる要因となる。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -168,10 +170,11 @@
       "id": "q3.10",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "ただし、線形中継器での光信号増幅に伴い発生する、空欄ウ、の累積、中継区間で生ずる光信号波形の劣化などにより受信特性が悪くなるため、伝送距離が制限される。",
+      "say": "ただし、線形中継器での光信号増幅に伴い発生する空欄ウの累積、中継区間で生ずる光信号波形の劣化などにより受信特性が悪くなるため、伝送距離が制限される。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -290,7 +293,9 @@
       "role": "ask",
       "source_ref": "prompt",
       "say": "光増幅で生じる雑音の空欄ウに最も適したものを1つ選べ。",
-      "transform_codes": [],
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": null
     },
     {
@@ -307,7 +312,7 @@
       "id": "q3.25",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "9番の、エーエスイー雑音、についてです。光増幅器は、入力された光を強める装置です。内部では信号と関係なく光が生まれることもあります。それを自然放出光と呼びます。その光まで増幅されて残る雑音が、エーエスイー雑音です。",
+      "say": "9番。エーエスイー雑音。光増幅器は、入力された光を強める装置です。内部では信号と関係なく光が生まれることもあります。それを自然放出光と呼びます。その光まで増幅されて残る雑音が、エーエスイー雑音です。",
       "transform_codes": [
         "label",
         "format"
@@ -318,17 +323,25 @@
       "id": "q3.26",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番の、符号間干渉、についてです。続く信号同士が重なって読みにくくなることです。光増幅器で自然に生じる光の雑音とは違います。",
+      "say": "1番。符号間干渉。続く信号同士が重なって読みにくくなることです。光増幅器で自然に生じる光の雑音とは違います。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "1"
     },
     {
+      "id": "q3.alt",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "これらは同じ理由で外れるので、まとめます。2番の補間雑音、3番のジッタ、4番のフィルタリング。5番の量子化雑音、6番の識別再生、7番のリターンロス。8番のキャリア再生、10番の保留時間、11番のマイクロベンディングロス。12番のクロック生成。この空欄は、光を増幅したときに自然に生じた光まで増幅されることで発生する雑音を指します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
       "id": "q3.27",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "その光まで増幅されて残る雑音が、エーエスイー雑音です。",
+      "say": "光を増幅する機器では、信号そのものと、一緒に強まる雑音を分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -348,7 +361,7 @@
       "judgement_span": "補間雑音",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.25"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "3",
@@ -356,7 +369,7 @@
       "judgement_span": "ジッタ",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.25"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "4",
@@ -364,7 +377,7 @@
       "judgement_span": "フィルタリング",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.25"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "5",
@@ -372,7 +385,7 @@
       "judgement_span": "量子化雑音",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.25"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "6",
@@ -380,7 +393,7 @@
       "judgement_span": "識別再生",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.25"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "7",
@@ -388,7 +401,7 @@
       "judgement_span": "リターンロス",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.25"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "8",
@@ -396,7 +409,7 @@
       "judgement_span": "キャリア再生",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.25"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "9",
@@ -412,7 +425,7 @@
       "judgement_span": "保留時間",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.25"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "11",
@@ -420,7 +433,7 @@
       "judgement_span": "マイクロベンディングロス",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.25"
+      "covered_by": "q3.alt"
     },
     {
       "choice_label": "12",
@@ -428,7 +441,7 @@
       "judgement_span": "クロック生成",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.25"
+      "covered_by": "q3.alt"
     }
   ],
   "symbols": [
@@ -436,11 +449,6 @@
       "literal": "(ウ)",
       "meaning": "空欄または項目ラベル",
       "reading": "空欄ウ"
-    },
-    {
-      "literal": "空欄空欄",
-      "meaning": "空欄",
-      "reading": "空欄"
     },
     {
       "literal": "問1(1)",
@@ -474,7 +482,7 @@
     },
     {
       "literal": "ASE",
-      "meaning": "英字をそのまま読む",
+      "meaning": "光を増幅するとき自然に生じる光も増幅された雑音",
       "reading": "エーエスイー"
     }
   ],

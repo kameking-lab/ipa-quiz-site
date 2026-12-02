@@ -50,7 +50,7 @@
     "answer_official_label": "8"
   },
   "ask": {
-    "text": "設備の固有アベイラビリティの空欄コに最も適したものを1つ選べ。",
+    "text": "動作3,000時間、休止300時間、故障12回の設備の固有アベイラビリティを1つ選べ。",
     "direction": "correct",
     "selection": "one"
   },
@@ -220,8 +220,10 @@
       "id": "q46.18",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "設備の固有アベイラビリティの空欄コに最も適したものを1つ選べ。",
-      "transform_codes": [],
+      "say": "動作3,000時間、休止300時間、故障12回の設備の固有アベイラビリティを1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": null
     },
     {
@@ -238,12 +240,20 @@
       "id": "q46.20",
       "role": "reason",
       "source_ref": "choices[8]",
-      "say": "8番の、91パーセント、についてです。条件は、動作時間3000時間、故障による休止時間300時間、故障12回です。動作時間を故障回数で割ると、1回当たり平均で250時間動きました。休止時間も12で割ると、平均で25時間かかって修理しています。使える時間は、動作の250時間を、動作と修理を合わせた275時間で割ります。百分率で整数に丸めて、91パーセントです。",
+      "say": "8番。91パーセント。条件は、動作時間3000時間、故障による休止時間300時間、故障12回です。動作時間を故障回数で割ると、1回当たり平均で250時間動きました。休止時間も12で割ると、平均で25時間かかって修理しています。使える時間は、動作の250時間を、動作と修理を合わせた275時間で割ります。百分率で整数に丸めて、91パーセントです。",
       "transform_codes": [
         "number_unit",
         "format"
       ],
       "choice_label": "8"
+    },
+    {
+      "id": "q46.alt",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "これらは同じ理由で外れるので、まとめます。1番の67、2番の72、3番の77。4番の82、5番の88、6番の89。7番の90。これらの選択肢は、条件を使った今の計算結果に合いません。",
+      "transform_codes": [],
+      "choice_label": null
     },
     {
       "id": "q46.21",
@@ -261,7 +271,7 @@
       "judgement_span": "67",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q46.20"
+      "covered_by": "q46.alt"
     },
     {
       "choice_label": "2",
@@ -269,7 +279,7 @@
       "judgement_span": "72",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q46.20"
+      "covered_by": "q46.alt"
     },
     {
       "choice_label": "3",
@@ -277,7 +287,7 @@
       "judgement_span": "77",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q46.20"
+      "covered_by": "q46.alt"
     },
     {
       "choice_label": "4",
@@ -285,7 +295,7 @@
       "judgement_span": "82",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q46.20"
+      "covered_by": "q46.alt"
     },
     {
       "choice_label": "5",
@@ -293,7 +303,7 @@
       "judgement_span": "88",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q46.20"
+      "covered_by": "q46.alt"
     },
     {
       "choice_label": "6",
@@ -301,7 +311,7 @@
       "judgement_span": "89",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q46.20"
+      "covered_by": "q46.alt"
     },
     {
       "choice_label": "7",
@@ -309,7 +319,7 @@
       "judgement_span": "90",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q46.20"
+      "covered_by": "q46.alt"
     },
     {
       "choice_label": "8",
@@ -325,11 +335,6 @@
       "literal": "(コ)",
       "meaning": "空欄または項目ラベル",
       "reading": "空欄コ"
-    },
-    {
-      "literal": "空欄空欄",
-      "meaning": "空欄",
-      "reading": "空欄"
     },
     {
       "literal": "問7(6)",

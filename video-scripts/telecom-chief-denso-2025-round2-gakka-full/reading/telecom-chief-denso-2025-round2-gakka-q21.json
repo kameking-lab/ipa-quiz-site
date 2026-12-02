@@ -169,10 +169,11 @@
       "id": "q21.10",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "また、受電線の引込経路として地下引込方式を採用した場合は、他需要家への波及事故の防止などを目的に、地中線用高圧負荷開閉器である、空欄ウ、を設置することになるため、その設置場所、設置方法、機器容量などについて電気事業者との協議により決定する必要がある。",
+      "say": "また、受電線の引込経路として地下引込方式を採用した場合は、他需要家への波及事故の防止などを目的に、地中線用高圧負荷開閉器である空欄ウを設置することになるため、その設置場所、設置方法、機器容量などについて電気事業者との協議により決定する必要がある。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -297,7 +298,9 @@
       "role": "ask",
       "source_ref": "prompt",
       "say": "高圧の引込設備の空欄ウに最も適したものを1つ選べ。",
-      "transform_codes": [],
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": null
     },
     {
@@ -314,7 +317,7 @@
       "id": "q21.25",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番の、ユージーエス、についてです。地下引込方式の地中線用高圧負荷開閉器はユージーエス。架空引込用のピーエーエスなどと区別します。",
+      "say": "5番。ユージーエス。地下引込方式の地中線用高圧負荷開閉器はユージーエス。架空引込用のピーエーエスなどと区別します。",
       "transform_codes": [
         "label",
         "format"
@@ -325,7 +328,7 @@
       "id": "q21.26",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "9番の、進相コンデンサ、についてです。この空欄は、ユージーエス、を選びます。地下引込方式の地中線用高圧負荷開閉器はユージーエス。架空引込用のピーエーエスなどと区別します。進相コンデンサ、は該当しません。",
+      "say": "9番。進相コンデンサ。この空欄は、ユージーエス、を選びます。地下引込方式の地中線用高圧負荷開閉器はユージーエス。架空引込用のピーエーエスなどと区別します。進相コンデンサ、は該当しません。",
       "transform_codes": [
         "label",
         "format"
@@ -336,7 +339,7 @@
       "id": "q21.27",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "10番の、デマンド制御装置、についてです。この空欄は、ユージーエス、を選びます。地下引込方式の地中線用高圧負荷開閉器はユージーエス。架空引込用のピーエーエスなどと区別します。デマンド制御装置、は該当しません。",
+      "say": "10番。デマンド制御装置。この空欄は、ユージーエス、を選びます。地下引込方式の地中線用高圧負荷開閉器はユージーエス。架空引込用のピーエーエスなどと区別します。デマンド制御装置、は該当しません。",
       "transform_codes": [
         "label",
         "format"
@@ -347,7 +350,7 @@
       "id": "q21.28",
       "role": "reason",
       "source_ref": "choices[11]",
-      "say": "11番の、パワーコンディショナ、についてです。この空欄は、ユージーエス、を選びます。地下引込方式の地中線用高圧負荷開閉器はユージーエス。架空引込用のピーエーエスなどと区別します。パワーコンディショナ、は該当しません。",
+      "say": "11番。パワーコンディショナ。この空欄は、ユージーエス、を選びます。地下引込方式の地中線用高圧負荷開閉器はユージーエス。架空引込用のピーエーエスなどと区別します。パワーコンディショナ、は該当しません。",
       "transform_codes": [
         "label",
         "format"
@@ -358,12 +361,20 @@
       "id": "q21.29",
       "role": "reason",
       "source_ref": "choices[12]",
-      "say": "12番の、スイッチングレギュレータ、についてです。この空欄は、ユージーエス、を選びます。地下引込方式の地中線用高圧負荷開閉器はユージーエス。架空引込用のピーエーエスなどと区別します。スイッチングレギュレータ、は該当しません。",
+      "say": "12番。スイッチングレギュレータ。この空欄は、ユージーエス、を選びます。地下引込方式の地中線用高圧負荷開閉器はユージーエス。架空引込用のピーエーエスなどと区別します。スイッチングレギュレータ、は該当しません。",
       "transform_codes": [
         "label",
         "format"
       ],
       "choice_label": "12"
+    },
+    {
+      "id": "q21.alt",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "これらは同じ理由で外れるので、まとめます。1番の6000、2番の6600、3番の7000。4番の7500、6番のエルビーエス、7番のピーエーエス。8番のブイシービー。空欄では、地中の引込線に設ける高圧の開閉器を選びます。",
+      "transform_codes": [],
+      "choice_label": null
     },
     {
       "id": "q21.30",
@@ -383,7 +394,7 @@
       "judgement_span": "6,000",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q21.25"
+      "covered_by": "q21.alt"
     },
     {
       "choice_label": "2",
@@ -391,7 +402,7 @@
       "judgement_span": "6,600",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q21.25"
+      "covered_by": "q21.alt"
     },
     {
       "choice_label": "3",
@@ -399,7 +410,7 @@
       "judgement_span": "7,000",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q21.25"
+      "covered_by": "q21.alt"
     },
     {
       "choice_label": "4",
@@ -407,7 +418,7 @@
       "judgement_span": "7,500",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q21.25"
+      "covered_by": "q21.alt"
     },
     {
       "choice_label": "5",
@@ -423,7 +434,7 @@
       "judgement_span": "LBS",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q21.25"
+      "covered_by": "q21.alt"
     },
     {
       "choice_label": "7",
@@ -431,7 +442,7 @@
       "judgement_span": "PAS",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q21.25"
+      "covered_by": "q21.alt"
     },
     {
       "choice_label": "8",
@@ -439,7 +450,7 @@
       "judgement_span": "VCB",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q21.25"
+      "covered_by": "q21.alt"
     },
     {
       "choice_label": "9",
@@ -479,11 +490,6 @@
       "literal": "(ウ)",
       "meaning": "空欄または項目ラベル",
       "reading": "空欄ウ"
-    },
-    {
-      "literal": "空欄空欄",
-      "meaning": "空欄",
-      "reading": "空欄"
     },
     {
       "literal": "問4(1)",
