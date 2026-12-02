@@ -12,7 +12,7 @@
     "answer_official_label": "254"
   },
   "ask": {
-    "text": "問題の条件で求めた値を答えてください。",
+    "text": "アイピーブイ4で、マスクが255、255、255、0のとき、最大何台にアドレスを割り当てられますか。",
     "direction": "other",
     "selection": "one"
   },
@@ -45,7 +45,7 @@
       "id": "q17.c03",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "問題の条件で求めた値を答えてください。",
+      "say": "アイピーブイ4で、マスクが255、255、255、0のとき、最大何台にアドレスを割り当てられますか。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -69,10 +69,20 @@
       "id": "q17.c05",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "条件はサブネットマスク255、255、255、0です。最後の8ビットが機器に割り当てる部分です。256通りから、ネットワーク自身と一斉送信用の2つを除くと254です。",
+      "say": "条件はアイピーブイ4のマスクが255、255、255、ゼロです。マスクとは、住所のどこまでがネットワークの番号かを示す数です。最後のゼロは、末尾の8ビットが機器用であることを示します。各ビットはゼロか1なので、2の8乗で256通りです。ネットワーク自身と一斉送信用の2つを除き、254台です。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "機器用の桁から全パターンを数え、用途が決まった番号を除きます。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -107,6 +117,13 @@
         "ホスト部8ビット"
       ],
       "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IPv4",
+      "meaning": "32ビットの住所で通信先を表す規約",
+      "reading": "アイピーブイフォー"
     }
   ]
 }

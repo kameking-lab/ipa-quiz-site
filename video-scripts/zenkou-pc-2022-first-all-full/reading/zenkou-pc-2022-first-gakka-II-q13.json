@@ -12,7 +12,7 @@
     "answer_official_label": "256 色"
   },
   "ask": {
-    "text": "問題で指定された内容を答えてください。",
+    "text": "横1024、縦600画素で、614.4キロバイトの画像は、1画素で何色を区別できますか。",
     "direction": "other",
     "selection": "one"
   },
@@ -45,7 +45,7 @@
       "id": "q13.c03",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "問題で指定された内容を答えてください。",
+      "say": "横1024、縦600画素で、614.4キロバイトの画像は、1画素で何色を区別できますか。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -73,6 +73,16 @@
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "データ量を画素数で割って1画素のビット数に直し、その組み合わせを数えます。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null

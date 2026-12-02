@@ -12,7 +12,7 @@
     "answer_official_label": "(1) ×\n(2) ×\n(3) ○\n(4) ○\n(5) ○"
   },
   "ask": {
-    "text": "5つの記述を、まるかばつで答えてください。",
+    "text": "録音、画面の取り込み、演奏情報と動画の保存の5つの記述を、まるかばつで答えてください。",
     "direction": "other",
     "selection": "all"
   },
@@ -45,7 +45,7 @@
       "id": "q13.c03",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "5つの記述を、まるかばつで答えてください。",
+      "say": "録音、画面の取り込み、演奏情報と動画の保存の5つの記述を、まるかばつで答えてください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -69,10 +69,20 @@
       "id": "q13.c05",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "番号1、 マイクのないウェブカメラだけでは音声を収録できません。番号2、 ピーシー上で音声の切り出しや結合ができます。番号3、 画面キャプチャは画像として文書へ貼り付けられる。番号4、 エム・アイ・ディー・アイは楽器や音源に演奏情報を伝える。番号5、 一般的な片面ディー・ブイ・ディー、アールの容量に2 ジー・ビーのデータは収まる。",
+      "say": "1のマイクがないカメラだけでは音を録れないので、ばつです。2はパソコンでも音を切ったりつないだりできるので、ばつです。3は画面を画像として文書に貼れるので、まるです。4のミディは楽器などに演奏の情報を伝えるので、まるです。5の2ギガバイトの動画は、一般的な片面ディーブイディーアールに収まるので、まるです。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "画像と音を別々に扱い、保存するときは媒体の容量を比べます。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -115,6 +125,23 @@
         ]
       ],
       "progressive": false
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MIDI",
+      "meaning": "演奏の指示を楽器などに伝える規格",
+      "reading": "ミディ"
+    },
+    {
+      "literal": "DVD-R",
+      "meaning": "1回書けるDVD",
+      "reading": "ディーブイディーアール"
+    },
+    {
+      "literal": "GB",
+      "meaning": "記憶容量の単位",
+      "reading": "ギガバイト"
     }
   ]
 }

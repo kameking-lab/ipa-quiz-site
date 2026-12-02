@@ -12,7 +12,7 @@
     "answer_official_label": "(1) ○\n(2) ×\n(3) ○\n(4) ×\n(5) ×"
   },
   "ask": {
-    "text": "5つの記述を、まるかばつで答えてください。",
+    "text": "ネットでの発言、他人のアカウント、不審なメール、撮影と公開の5つを、まるかばつで答えてください。",
     "direction": "other",
     "selection": "all"
   },
@@ -45,7 +45,7 @@
       "id": "q20.c03",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "5つの記述を、まるかばつで答えてください。",
+      "say": "ネットでの発言、他人のアカウント、不審なメール、撮影と公開の5つを、まるかばつで答えてください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -69,10 +69,20 @@
       "id": "q20.c05",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "番号1、 丁寧で誤解の生じにくい表現が適切。番号2、 他人のアイ・ディーを使ったログインと成りすましは不適切。番号3、 心当たりのないメールを開かず処理する判断は適切。番号4、 本人の承諾なしの撮影と公開は不適切。番号5、 侮辱で応酬する行為も不適切。",
+      "say": "1は誤解を招きにくい丁寧な文を書くので、まるです。2は他人のアカウントを使って本人のふりをするので、ばつです。3は心当たりのないメールを開かないので、まるです。4は相手に断らず撮影し公開するので、ばつです。5は侮辱されたときに侮辱で返すので、ばつです。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "相手の同意があるかと、不審な連絡にどう対応するかを考えます。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null

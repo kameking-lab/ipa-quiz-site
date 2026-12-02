@@ -12,7 +12,7 @@
     "answer_official_label": "SELECT sentaku.kamoku_id, kamoku.kamokumei, AVG( sentaku.tokuten ) AS ave_kamoku\nFROM sentaku, kamoku\nWHERE sentaku.kamoku_id = kamoku.kamoku_id\nGROUP BY sentaku.kamoku_id, kamoku.kamokumei\nORDER BY AVG( sentaku.tokuten ) DESC;"
   },
   "ask": {
-    "text": "指定された作業の手順と結果を考えてください。",
+    "text": "科目番号と科目名と平均点を、科目ごとに平均点の高い順で表示する指示を書いてください。",
     "direction": "other",
     "selection": "one"
   },
@@ -71,7 +71,7 @@
       "id": "q5.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された作業の手順と結果を考えてください。",
+      "say": "科目番号と科目名と平均点を、科目ごとに平均点の高い順で表示する指示を書いてください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -95,10 +95,20 @@
       "id": "q5.c07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "ケー・エー・エム・オー・ケー・ユーアンダースコアアイ・ディーで科目名を結び、アイ・ディーと名前でグループ化すると、科目単位でエー・ブイ・ジーを計算できます。ディー・イー・エス・シーは計算後の平均点に掛かる。原本の実行結果では先頭が数学アイ・アイで75、次がハードウェアで72。",
+      "say": "選択科目の表にある科目番号を、科目表の同じ番号と結びます。グループバイで科目番号と科目名が同じ行をまとめます。各組のトクテンをアベレージで平均し、表示名をエーブイイー、アンダースコア、カモクとします。ディセンドで平均点の大きい順にします。公式例の先頭は数学2の75点です。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "科目ごとにまとめてから平均を求め、求めた平均値で並べます。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -138,5 +148,47 @@
   "imageUrls": [
     "/question-assets/zenkou-pc/43-1-practical-question-5.webp",
     "/question-assets/zenkou-pc/43-1-practical-schema.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "SQL",
+      "meaning": "データベースに取り出し方を指示する言語",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "sentaku",
+      "meaning": "受講科目や得点を記録した表",
+      "reading": "センタク"
+    },
+    {
+      "literal": "tokuten",
+      "meaning": "選択した科目の得点を記録する列",
+      "reading": "トクテン"
+    },
+    {
+      "literal": "AVG",
+      "meaning": "指定した列の平均を計算する関数",
+      "reading": "アベレージ"
+    },
+    {
+      "literal": "DESC",
+      "meaning": "大きい値から小さい値へ並べる指定",
+      "reading": "ディセンド"
+    },
+    {
+      "literal": "GROUP BY",
+      "meaning": "指定した列の値で行をまとめる",
+      "reading": "グループバイ"
+    },
+    {
+      "literal": "ave_kamoku",
+      "meaning": "科目ごとの平均点の表示名",
+      "reading": "エーブイイー アンダースコア カモク"
+    },
+    {
+      "literal": "kamoku_id",
+      "meaning": "科目を識別する番号の列",
+      "reading": "カモクアイディー"
+    }
   ]
 }

@@ -21,7 +21,7 @@
     "answer_official_label": "(1) キ\n(2) エ\n(3) オ\n(4) ウ\n(5) カ"
   },
   "ask": {
-    "text": "各記述または空欄に合う語句の記号を答えてください。",
+    "text": "空白、削除、取り消し、入力方法の切り替え、確定に使うキーをそれぞれ選んでください。",
     "direction": "other",
     "selection": "all"
   },
@@ -150,7 +150,7 @@
       "id": "q2.c11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "各記述または空欄に合う語句の記号を答えてください。",
+      "say": "空白、削除、取り消し、入力方法の切り替え、確定に使うキーをそれぞれ選んでください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -174,10 +174,20 @@
       "id": "q2.c13",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "エス・ピー・エー・シー・イーで空白を入れ、ディー・イー・エルでカーソル直後を消す。イー・エス・シーは取り消し、アイ・エヌ・エスは対応ソフトで挿入と上書きを切り替え、イー・エヌ・ティー・イー・アールは確定や改行。ティー・エー・ビーは入力位置や選択項目を移し、エス・エイチ・アイ・エフ・ティーは別の入力や選択を補助し、ビー・エー・シー・ケー エス・ピー・エー・シー・イーは直前の文字を削除する。",
+      "say": "キのスペースは空白を入れます。エのデリートは入力位置のすぐ後の文字を消します。オのエスケープは操作を取り消します。ウのインサートは対応するソフトで挿入と上書きを切り替えます。カのエンターは確定や改行です。タブは入力位置や選択項目を移します。シフトは別の文字入力などを助けます。バックスペースは入力位置の直前を消します。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "デリートとバックスペースは、消す場所が入力位置の前か後かで区別します。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -220,6 +230,33 @@
         ]
       ],
       "progressive": false
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Space",
+      "meaning": "空白を入れるキー",
+      "reading": "スペース"
+    },
+    {
+      "literal": "Del",
+      "meaning": "カーソルの直後を削除するキー",
+      "reading": "デリート"
+    },
+    {
+      "literal": "Esc",
+      "meaning": "取り消しキー",
+      "reading": "エスケープ"
+    },
+    {
+      "literal": "Ins",
+      "meaning": "挿入と上書きを切り替えるキー",
+      "reading": "インサート"
+    },
+    {
+      "literal": "Enter",
+      "meaning": "確定や改行のキー",
+      "reading": "エンター"
     }
   ]
 }

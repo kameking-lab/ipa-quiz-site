@@ -12,7 +12,7 @@
     "answer_official_label": "SELECT meibo.seito_id, meibo.seitomei, sentaku.tokuten\nFROM meibo, sentaku\nWHERE meibo.seito_id = sentaku.id\nORDER BY sentaku.tokuten DESC;"
   },
   "ask": {
-    "text": "指定された作業の手順と結果を考えてください。",
+    "text": "生徒番号、氏名、得点を取り出し、得点が高い順に表示する指示を書いてください。",
     "direction": "other",
     "selection": "one"
   },
@@ -71,7 +71,7 @@
       "id": "q3.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された作業の手順と結果を考えてください。",
+      "say": "生徒番号、氏名、得点を取り出し、得点が高い順に表示する指示を書いてください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -95,10 +95,20 @@
       "id": "q3.c07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "生徒アイ・ディーを一致させて名簿と選択の行を結ぶ。名簿の生徒アイ・ディー・氏名と選択の得点を取り出し、高い得点が先になるようディー・イー・エス・シーを指定する。同点行の順序は設問で指定されていない。",
+      "say": "生徒番号が一致する行を結ぶと、名簿の氏名と選択科目の得点が対応します。名簿から番号と氏名、選択科目から得点を取り出します。最後に、得点の列トクテンをオーダーバイに渡します。ディセンドは大きい順です。同じ得点の人の順番は設問で指定されていません。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "違う表の列を一緒に出すときは、同じ人の行を結んでから並べます。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -138,5 +148,42 @@
   "imageUrls": [
     "/question-assets/zenkou-pc/43-1-practical-question-3.webp",
     "/question-assets/zenkou-pc/43-1-practical-schema.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "SQL",
+      "meaning": "データベースに取り出し方を指示する言語",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "seito_id",
+      "meaning": "生徒番号を記録する名簿の列",
+      "reading": "セイトアイディー"
+    },
+    {
+      "literal": "meibo",
+      "meaning": "生徒の名簿を記録した表",
+      "reading": "メイボ"
+    },
+    {
+      "literal": "sentaku",
+      "meaning": "受講科目や得点を記録した表",
+      "reading": "センタク"
+    },
+    {
+      "literal": "tokuten",
+      "meaning": "選択した科目の得点を記録する列",
+      "reading": "トクテン"
+    },
+    {
+      "literal": "DESC",
+      "meaning": "大きい値から小さい値へ並べる指定",
+      "reading": "ディセンド"
+    },
+    {
+      "literal": "seitomei",
+      "meaning": "名簿の氏名の列",
+      "reading": "セイトメイ"
+    }
   ]
 }

@@ -12,7 +12,7 @@
     "answer_official_label": "12.8 GB/s"
   },
   "ask": {
-    "text": "問題の条件で求めた値を答えてください。",
+    "text": "バス幅64ビット、200メガヘルツ、4ビットプリフェッチ、2チャネルの転送速度は毎秒何ギガバイトですか。",
     "direction": "other",
     "selection": "one"
   },
@@ -45,7 +45,7 @@
       "id": "q9.c03",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "問題の条件で求めた値を答えてください。",
+      "say": "バス幅64ビット、200メガヘルツ、4ビットプリフェッチ、2チャネルの転送速度は毎秒何ギガバイトですか。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -69,10 +69,20 @@
       "id": "q9.c05",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "条件はバス幅64ビット、クロック200メガヘルツ、1クロックで4回分、2チャネルです。64ビットは8バイト。8に1秒2億回、4、2を掛けます。1秒128億バイト、12.8ギガバイトです。",
+      "say": "条件はデータの通り道が64ビット、クロックが200メガヘルツです。1クロックで4回分を扱い、通り道は2チャネルです。64ビットは8バイトです。200メガヘルツは1秒に2億回です。8バイトに、2億回と、1回分に対する4倍と、2チャネルを掛けます。1秒128億バイト、毎秒12.8ギガバイトです。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1回分の量をバイトに直し、回数と並列の本数を掛けます。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -109,6 +119,18 @@
         "2チャネル"
       ],
       "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MHz",
+      "meaning": "1秒当たり100万回を表す周波数の単位",
+      "reading": "メガヘルツ"
+    },
+    {
+      "literal": "GB/s",
+      "meaning": "1秒当たりのデータ量の単位",
+      "reading": "ギガバイトまいびょう"
     }
   ]
 }

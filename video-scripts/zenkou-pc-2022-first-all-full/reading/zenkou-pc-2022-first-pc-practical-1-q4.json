@@ -12,7 +12,7 @@
     "answer_official_label": "SELECT AVG( tokuten ) AS ave_all\nFROM sentaku;"
   },
   "ask": {
-    "text": "指定された作業の手順と結果を考えてください。",
+    "text": "全選択科目の得点から平均を1つ求め、指定の列名で表示する指示を書いてください。",
     "direction": "other",
     "selection": "one"
   },
@@ -71,7 +71,7 @@
       "id": "q4.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された作業の手順と結果を考えてください。",
+      "say": "全選択科目の得点から平均を1つ求め、指定の列名で表示する指示を書いてください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -95,10 +95,20 @@
       "id": "q4.c07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "エス・イー・エヌ・ティー・エー・ケー・ユーの全行のティー・オー・ケー・ユー・ティー・イー・エヌをエー・ブイ・ジーに渡し、結果列をエー・ブイ・イーアンダースコアエー・エル・エルとします。科目ごとに平均してから再度平均すると科目別件数が異なる場合に値が変わる。公式データの全20行の得点は合計1393で、平均は69.65。",
+      "say": "アベレージは、指定した列の平均を求める関数です。選択科目の表センタクにある得点の列、トクテンを渡します。結果の列名はエーブイイー、アンダースコア、オールです。全20件の合計1393点を20で割ると69.65点です。科目別の平均をまた平均すると、科目の人数に差がある場合にずれます。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1件ずつを同じ重さで平均するには、全ての行をそのまま平均します。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -138,5 +148,32 @@
   "imageUrls": [
     "/question-assets/zenkou-pc/43-1-practical-question-4.webp",
     "/question-assets/zenkou-pc/43-1-practical-schema.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "SQL",
+      "meaning": "データベースに取り出し方を指示する言語",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "sentaku",
+      "meaning": "受講科目や得点を記録した表",
+      "reading": "センタク"
+    },
+    {
+      "literal": "tokuten",
+      "meaning": "選択した科目の得点を記録する列",
+      "reading": "トクテン"
+    },
+    {
+      "literal": "AVG",
+      "meaning": "指定した列の平均を計算する関数",
+      "reading": "アベレージ"
+    },
+    {
+      "literal": "ave_all",
+      "meaning": "全選択科目の平均点の表示名",
+      "reading": "エーブイイー アンダースコア オール"
+    }
   ]
 }

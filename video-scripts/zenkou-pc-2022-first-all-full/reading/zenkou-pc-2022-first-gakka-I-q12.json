@@ -12,7 +12,7 @@
     "answer_official_label": "1.5 TB"
   },
   "ask": {
-    "text": "問題の条件で求めた値を答えてください。",
+    "text": "750ギガバイトのディスク3台をレイド5にすると、データ容量は何テラバイトですか。",
     "direction": "other",
     "selection": "one"
   },
@@ -45,7 +45,7 @@
       "id": "q12.c03",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "問題の条件で求めた値を答えてください。",
+      "say": "750ギガバイトのディスク3台をレイド5にすると、データ容量は何テラバイトですか。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -69,10 +69,20 @@
       "id": "q12.c05",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "条件は750ギガバイトのディスク3台です。復元用の情報が1台分を使います。残る2台分は1500ギガバイト、1.5テラバイトです。",
+      "say": "条件は750ギガバイトのディスク3台です。レイド5は、1台が故障しても復元できる情報を複数台に分けて記録します。その情報が合計でディスク1台分を使います。データに使える2台分は、750に2を掛けて1500ギガバイトです。1テラバイトは1000ギガバイトなので、1.5テラバイトです。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ディスクの合計から、復元情報に使う分を引きます。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -107,6 +117,23 @@
         "RAID 5"
       ],
       "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "RAID 5",
+      "meaning": "復元情報を分散して記録する方式",
+      "reading": "レイドファイブ"
+    },
+    {
+      "literal": "GB",
+      "meaning": "データ容量の単位",
+      "reading": "ギガバイト"
+    },
+    {
+      "literal": "TB",
+      "meaning": "この設問では1,000 GBに当たる単位",
+      "reading": "テラバイト"
     }
   ]
 }
