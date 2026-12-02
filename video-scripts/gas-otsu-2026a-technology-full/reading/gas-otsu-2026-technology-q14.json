@@ -1,0 +1,294 @@
+{
+  "question_id": "gas-otsu-2026-technology-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_otsu_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_otsu_R8.pdf",
+    "question_path": "data/questions/gas/otsu/ready.json"
+  },
+  "original": {
+    "prompt": "防食と腐食に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "露出管の塗覆装は、光や熱の影響を考慮し、耐候性に優れた塗装や屋外防食テープ等を使用する。"
+      },
+      {
+        "label_official": "2",
+        "text": "土壌中に埋設された金属材料の表面は、表面状態、組成、環境等のわずかな違いにより、ミクロセルが多数形成され、比較的均一な腐食を引き起こす。"
+      },
+      {
+        "label_official": "3",
+        "text": "管対地電位とは、土壌、コンクリート等の電解質に設置した照合電極に対する導管の電位である。"
+      },
+      {
+        "label_official": "4",
+        "text": "鋼管の場合、管対地電位が−1000 mV（飽和硫酸銅電極基準）以下になると過防食といわれている。"
+      },
+      {
+        "label_official": "5",
+        "text": "防食設備の点検は、雨季等の土壌の湿潤期や電気鉄道の運行時等、防食状況の最も悪い時期や時間帯を選んで行うことが望ましい。"
+      }
+    ],
+    "answer_official_label": "4",
+    "question_label_official": "14"
+  },
+  "ask": {
+    "text": "導管の腐食と防食について、誤っているものはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。導管の腐食と防食。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "防食と腐食に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。露出管の塗覆装は、光や熱の影響を考慮し、耐候性に優れた塗装や屋外防食テープ等を使用する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。土壌中に埋設された金属材料の表面は、表面状態、組成、環境等のわずかな違いにより、ミクロセルが多数形成され、比較的均一な腐食を引き起こす。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。管対地電位とは、土壌、コンクリート等の電解質に設置した照合電極に対する導管の電位である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。鋼管の場合、管対地電位がマイナス1000ミリボルト、飽和硫酸銅電極基準、以下になると過防食といわれている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。防食設備の点検は、雨季等の土壌の湿潤期や電気鉄道の運行時等、防食状況の最も悪い時期や時間帯を選んで行うことが望ましい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "導管の腐食と防食について、誤っているものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。鋼管の場合、管対地電位がマイナス1000ミリボルト、飽和硫酸銅電極基準、以下になると過防食といわれている、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "cov-reason-basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "腐食は、金属が周囲と反応して傷むことです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "cov-reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、鋼管の場合、管対地電位がマイナス1000ミリボルト、飽和硫酸銅電極基準、以下になると過防食といわれているという記述です。この記述が誤っているので、選ぶ答えです。飽和硫酸銅電極基準のマイナス1000ミリボルトは防食側の電位であり、その値以下を直ちに過防食とする境界ではありません。過防食はさらに負側へ過度に電位を下げ、塗覆装損傷や水素発生を招く状態です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "cov-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、露出管の塗覆装は、光や熱の影響を考慮し、耐候性に優れた塗装や屋外防食テープ等を使用するという記述です。露出管では紫外線と熱を受けるため耐候性のある塗覆装を選ぶ。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "cov-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、土壌中に埋設された金属材料の表面は、表面状態、組成、環境等のわずかな違いにより、ミクロセルが多数形成されという記述です。埋設金属の微視的な電位差により多数の腐食電池ができ、面全体に腐食が進み得る。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "cov-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、管対地電位とは、土壌、コンクリート等の電解質に設置した照合電極に対する導管の電位であるという記述です。照合電極を基準に管の電位を測る定義です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "cov-reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、防食設備の点検は、雨季等の土壌の湿潤期や電気鉄道の運行時等、防食状況の最も悪い時期や時間帯を選んで行うことが望ましいという記述です。防食が最も不利になる条件で確認すると不足を見つけやすい。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "cov-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "腐食が何をするものかを軸に、記述を比べましょう。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "露出管の塗覆装は、光や熱の影響を考慮し、耐候性に優れた塗装や屋外防食テープ等を使用する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "土壌中に埋設された金属材料の表面は、表面状態、組成、環境等のわずかな違いにより、ミクロセルが多数形成され、比較的均一な腐食を引き起こす。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "管対地電位とは、土壌、コンクリート等の電解質に設置した照合電極に対する導管の電位である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "鋼管の場合、管対地電位が−1000 mV（飽和硫酸銅電極基準）以下になると過防食といわれている。",
+      "error_span": "鋼管の場合、管対地電位が−1000 mV（飽和硫酸銅電極基準）以下になると過防食といわれている。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "cov-reason-4"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "防食設備の点検は、雨季等の土壌の湿潤期や電気鉄道の運行時等、防食状況の最も悪い時期や時間帯を選んで行うことが望ましい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "cov-reason-5"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mV",
+      "meaning": "数値の単位",
+      "reading": "ミリボルト"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・比較または範囲",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "（",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "）",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "cov-reason-4",
+        "cov-summary"
+      ],
+      "kind": "table",
+      "title": "導管の腐食と防食",
+      "rows": [
+        [
+          "判断の基準",
+          "腐食"
+        ],
+        [
+          "該当する記述",
+          "鋼管の場合、管対地電位が−1000 mV（飽和硫酸銅電極基準）以下になると過防食といわれている。"
+        ]
+      ],
+      "caption": "誤っている記述を選ぶ"
+    }
+  ]
+}
