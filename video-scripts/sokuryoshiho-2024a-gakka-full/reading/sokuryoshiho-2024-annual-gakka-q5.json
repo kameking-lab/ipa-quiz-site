@@ -1,0 +1,351 @@
+{
+  "question_id": "sokuryoshiho-2024-annual-gakka-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.gsi.go.jp/common/000257605.pdf#page=7",
+    "answer_url": "https://www.gsi.go.jp/common/000258686.pdf"
+  },
+  "original": {
+    "prompt": "公共測量における3級基準点測量において，トータルステーションを用いて既知点から新点A，新点Bの鉛直角を観測し，表5の結果を得た。新点A，新点Bの高低角及び高度定数の較差の組合せとして最も適当なものはどれか。次の1～5の中から選べ。",
+    "conditions": [
+      "なお，関数の値が必要な場合は，巻末の関数表を使用すること。",
+      "表5\n望遠鏡｜視準点（測点，測標）｜鉛直角観測値\nr｜A，目標板｜65°41′50″\nl｜A，目標板｜294°18′10″\nl｜B，目標板｜312°33′30″\nr｜B，目標板｜47°26′40″\nr：望遠鏡正方向での観測\nl：望遠鏡反方向での観測"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "−24°18′10″　−42°33′25″　5″"
+      },
+      {
+        "label_official": "2",
+        "text": "＋24°18′10″　＋42°33′25″　5″"
+      },
+      {
+        "label_official": "3",
+        "text": "＋24°18′10″　＋42°33′25″　10″"
+      },
+      {
+        "label_official": "4",
+        "text": "＋65°41′50″　＋47°26′35″　5″"
+      },
+      {
+        "label_official": "5",
+        "text": "＋65°41′50″　＋47°26′35″　10″"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "表5の鉛直角から求める2点の高低角と、高度定数の較差の組合せとして最も適当なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。鉛直角の正反観測。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "公共測量における3級基準点測量において、トータルステーションを用いて既知点から新点エー、新点ビーの鉛直角を観測し、表5の結果を得た。新点エー、新点ビーの高低角及び高度定数の較差の組合せとして最も適当なものはどれか。次の1から5の中から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、関数の値が必要な場合は、問題冊子の巻末の関数表を使用すること。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "表5では、アールが望遠鏡の正方向で、エルが反方向です。新点エーとビーは、どちらも目標板を観測します。上の新点エーは、正方向が65度41分50秒、反方向が294度18分10秒です。下の新点ビーは、反方向が312度33分30秒、正方向が47度26分40秒です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーはマイナス24度18分10秒、ビーはマイナス42度33分25秒、較差は5秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q5.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーはプラス24度18分10秒、ビーはプラス42度33分25秒、較差は5秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーはプラス24度18分10秒、ビーはプラス42度33分25秒、較差は10秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーはプラス65度41分50秒、ビーはプラス47度26分35秒、較差は5秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q5.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーはプラス65度41分50秒、ビーはプラス47度26分35秒、較差は10秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q5.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "表5の鉛直角から求める2点の高低角と、高度定数の較差の組合せとして最も適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。エーはプラス24度18分10秒、ビーはプラス42度33分25秒、較差は10秒です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "高低角は水平から測ります。鉛直角はこの表では真上から測っています。反方向で読んだ角は、360度から引くと正方向と比べられます。エーは正が65度41分50秒、反が294度18分10秒。ビーは正が47度26分40秒、反が312度33分30秒です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エーがプラス24度18分10秒、ビーがプラス42度33分25秒、較差は10秒でした。反方向の値を360度から引きます。エーは65度41分50秒なので正方向の値と同じです。ビーは47度26分30秒となります。正方向の47度26分40秒と平均すると47度26分35秒です。それぞれ90度から引いて水平からの角に変えます。高度定数の較差は、正方向と反方向を足した値を2点で比べます。エーは360度、ビーは360度と10秒です。差は10秒です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、高低角が両方ともマイナスでした。真上から測った角が90度より小さいので、両点とも水平より上です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q5.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、高低角は正しく、較差を5秒としています。5秒はビーの2つの読みを平均するときの半分のずれです。較差は10秒です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エーが65度台、ビーが47度台で、較差は5秒でした。前の2つは真上を基準にした値です。水平を基準にするには90度から引きます。較差も10秒です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q5.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、エーが65度台、ビーが47度台で、較差は10秒でした。較差は合います。水平から測る高低角へ直す必要があります。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "q5.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "角度の基準を同じ向きにそろえ、真上からの角と水平からの角を分けて求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "−24°18′10″　−42°33′25″　5″",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q5.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "＋24°18′10″　＋42°33′25″　5″",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q5.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "＋24°18′10″　＋42°33′25″　10″",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "＋65°41′50″　＋47°26′35″　5″",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q5.16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "＋65°41′50″　＋47°26′35″　10″",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q5.17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "r",
+      "meaning": "正方向の観測",
+      "reading": "アール"
+    },
+    {
+      "literal": "l",
+      "meaning": "反方向の観測",
+      "reading": "エル"
+    },
+    {
+      "literal": "A",
+      "meaning": "新点の記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "新点の記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "°",
+      "meaning": "角度の度",
+      "reading": "度"
+    },
+    {
+      "literal": "′",
+      "meaning": "1度の1/60",
+      "reading": "分"
+    },
+    {
+      "literal": "″",
+      "meaning": "1分の1/60",
+      "reading": "秒"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "表5の正反の観測値と選択肢",
+      "source": "https://www.gsi.go.jp/common/000257605.pdf#page=7"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "鉛直角から高低角へ",
+      "pinned_numbers": [
+        "A 正 65°41′50″・反 294°18′10″",
+        "B 正 47°26′40″・反 312°33′30″"
+      ],
+      "rows": [
+        [
+          "Aの高低角",
+          "90° − 65°41′50″ ＝ ＋24°18′10″"
+        ],
+        [
+          "Bの反方向を換算",
+          "360° − 312°33′30″ ＝ 47°26′30″"
+        ],
+        [
+          "Bの高低角",
+          "90° − (47°26′40″ ＋ 47°26′30″) ÷ 2 ＝ ＋42°33′25″"
+        ],
+        [
+          "高度定数の較差",
+          "Bの正反の合計 − Aの正反の合計 ＝ 10″"
+        ]
+      ],
+      "progressive": true,
+      "after_segment": [
+        "q5.12",
+        "q5.13"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "table1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表5の4観測値と注記、選択肢の全3列を読み上げる。"
+    }
+  ]
+}
