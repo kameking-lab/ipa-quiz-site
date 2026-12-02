@@ -4,6 +4,7 @@ import Denken3Page from "@/app/denken3/page";
 import Denken2Page from "@/app/denken2/page";
 import Denken1Page from "@/app/denken1/page";
 import YearPage, { generateStaticParams, generateMetadata } from "@/app/[exam]/[yearSeason]/page";
+import { DENKEN2_QUESTIONS } from "@/data/questions/denken2";
 import { getQuestionsByExamStrict, groupByYearSeason } from "@/lib/seo/exam-meta";
 
 const search = vi.hoisted(() => ({ value: new URLSearchParams() }));
@@ -60,7 +61,8 @@ describe("dedicated electrical-exam hubs link to existing year archives", () => 
 
   it.each(["denken2", "denken1"] as const)("keeps %s empty-slot units and subject quizzes for the 2026 sitting", (exam) => {
     const doc = documentFor(renderToStaticMarkup(exam === "denken2" ? Denken2Page() : Denken1Page()));
-    const primary = getQuestionsByExamStrict(exam).filter(q => q.year === 2026 && q.season === "primary");
+    const hubQuestions = exam === "denken2" ? DENKEN2_QUESTIONS : getQuestionsByExamStrict(exam);
+    const primary = hubQuestions.filter(q => q.year === 2026 && q.season === "primary");
     if (exam === "denken2") {
       expect(doc.body.textContent).toContain(`14原問・${primary.length}空欄`);
       expect(doc.body.textContent).toContain("計30原問");

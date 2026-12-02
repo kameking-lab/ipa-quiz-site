@@ -47,7 +47,6 @@ export const DENKEN2_QUESTIONS = [
   ...official2018PrimaryHouki,
   ...official2023SecondPowerManagement,
   ...launch,
-  ...DENKEN2_2026_PRIMARY_PRACTICE,
   ...power2024,
   ...power2016,
   ...official2020PrimaryMachine,
@@ -61,4 +60,6 @@ export const DENKEN2_QUESTIONS = [
   ...official2019PrimaryKikai,
 ] as Question[];
 
-export const DENKEN2_PRACTICE_QUESTIONS = DENKEN2_QUESTIONS;
+// The exam hub counts theory and machine from their native original-question reader.
+// The shared practice registry also includes their individual answer slots.
+export const DENKEN2_PRACTICE_QUESTIONS = [...DENKEN2_QUESTIONS, ...DENKEN2_2026_PRIMARY_PRACTICE];
