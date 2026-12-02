@@ -35,7 +35,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "成分について、該当するものはどれか。",
+    "text": "成分について、該当するものはどれか、1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -189,7 +189,7 @@
       "id": "q48.11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "成分について、該当するものはどれか。",
+      "say": "成分について、該当するものはどれか、1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -258,6 +258,39 @@
       "choice_label": null
     },
     {
+      "id": "q48.a401",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「ア、イ」でした。アは誤。アスコルビン酸はビタミンシーで、この妊娠中の使用禁止に該当する成分ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q48.a402",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ア、エ」でした。アは誤。アスコルビン酸はビタミンシーで、この妊娠中の使用禁止に該当する成分ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.a403",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ウ、エ」でした。イは正。ヒマシ油類は刺激性瀉下成分で、妊婦または妊娠している可能性がある人は使用を避ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q48.18",
       "role": "summary",
       "source_ref": "prompt",
@@ -274,26 +307,16 @@
       "verdict": "incorrect",
       "judgement_span": "（ア、イ）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": [
-        "q48.14",
-        "q48.15",
-        "q48.16",
-        "q48.17"
-      ]
+      "reason_mode": "brief",
+      "covered_by": "q48.a401"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "（ア、エ）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": [
-        "q48.14",
-        "q48.15",
-        "q48.16",
-        "q48.17"
-      ]
+      "reason_mode": "brief",
+      "covered_by": "q48.a402"
     },
     {
       "choice_label": "3",
@@ -313,13 +336,8 @@
       "verdict": "incorrect",
       "judgement_span": "（ウ、エ）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": [
-        "q48.14",
-        "q48.15",
-        "q48.16",
-        "q48.17"
-      ]
+      "reason_mode": "brief",
+      "covered_by": "q48.a403"
     }
   ],
   "visuals": [
@@ -366,6 +384,13 @@
     {
       "claim": "成分の出題時点の制度・数値の参照資料",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ビタミンC",
+      "meaning": "設問で対粉濃度を求める成分",
+      "reading": "ビタミンシー"
     }
   ]
 }

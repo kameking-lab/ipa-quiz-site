@@ -267,6 +267,39 @@
       "choice_label": null
     },
     {
+      "id": "q107.a401",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「ア、イ」でした。アは誤。配置販売品目ではない一般用医薬品に「店舗専用」と表示する。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q107.a402",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ア、ウ」でした。アは誤。配置販売品目ではない一般用医薬品に「店舗専用」と表示する。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q107.a403",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ウ、エ」でした。イは正。製造番号または製造記号は、製品の追跡に必要な法定表示事項である。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q107.19",
       "role": "summary",
       "source_ref": "prompt",
@@ -283,26 +316,16 @@
       "verdict": "incorrect",
       "judgement_span": "（ア、イ）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": [
-        "q107.15",
-        "q107.16",
-        "q107.17",
-        "q107.18"
-      ]
+      "reason_mode": "brief",
+      "covered_by": "q107.a401"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "（ア、ウ）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": [
-        "q107.15",
-        "q107.16",
-        "q107.17",
-        "q107.18"
-      ]
+      "reason_mode": "brief",
+      "covered_by": "q107.a402"
     },
     {
       "choice_label": "3",
@@ -322,13 +345,8 @@
       "verdict": "incorrect",
       "judgement_span": "（ウ、エ）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": [
-        "q107.15",
-        "q107.16",
-        "q107.17",
-        "q107.18"
-      ]
+      "reason_mode": "brief",
+      "covered_by": "q107.a403"
     }
   ],
   "visuals": [

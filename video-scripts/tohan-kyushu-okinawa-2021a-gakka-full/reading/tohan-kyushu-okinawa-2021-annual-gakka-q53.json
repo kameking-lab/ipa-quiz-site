@@ -36,7 +36,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "以下の記述について、( )の中に入れるべき字句の正しい組み合わせを下から1つ選びなさい。",
+    "text": "副作用被害救済制度の対象外で、製造元に賠償責任があるときの相談先を、空欄に入る語句から1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -187,7 +187,7 @@
       "id": "q53.11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "以下の記述について、空欄の中に入れるべき字句の正しい組み合わせを下から1つ選びなさい。",
+      "say": "副作用被害救済制度の対象外で、製造元に賠償責任があるときの相談先を、空欄に入る語句から1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -250,6 +250,17 @@
       "choice_label": "4"
     },
     {
+      "id": "q53.a401",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「アくすりの情報ステーションイ消費者側の立場ウ裁判により」でした。アは「医薬品ＰＬセンター」。製品の欠陥などで製造販売元との交渉が必要なときは、医薬品PLセンターが相談窓口になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q53.17",
       "role": "summary",
       "source_ref": "prompt",
@@ -298,8 +309,8 @@
       "verdict": "incorrect",
       "judgement_span": "ア くすりの情報ステーション　イ 消費者側の立場　ウ 裁判により",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q53.13"
+      "reason_mode": "brief",
+      "covered_by": "q53.a401"
     }
   ],
   "visuals": [

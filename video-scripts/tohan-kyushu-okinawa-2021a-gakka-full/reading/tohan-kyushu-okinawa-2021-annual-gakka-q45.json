@@ -35,7 +35,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "成分について、該当するものはどれか。",
+    "text": "成分について、該当するものはどれか、1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -189,7 +189,7 @@
       "id": "q45.11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "成分について、該当するものはどれか。",
+      "say": "成分について、該当するものはどれか、1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -258,6 +258,39 @@
       "choice_label": null
     },
     {
+      "id": "q45.a401",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ア、ウ」でした。イは正。ケトプロフェン配合の外用薬にも喘息の既往がある人への使用禁止の注意がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q45.a402",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「イ、エ」でした。アは正。インドメタシン配合の外用鎮痛消炎薬では、喘息を起こしたことがある人は使用を避ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q45.a403",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ウ、エ」でした。アは正。インドメタシン配合の外用鎮痛消炎薬では、喘息を起こしたことがある人は使用を避ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q45.18",
       "role": "summary",
       "source_ref": "prompt",
@@ -287,39 +320,24 @@
       "verdict": "incorrect",
       "judgement_span": "（ア、ウ）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": [
-        "q45.14",
-        "q45.15",
-        "q45.16",
-        "q45.17"
-      ]
+      "reason_mode": "brief",
+      "covered_by": "q45.a401"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "（イ、エ）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": [
-        "q45.14",
-        "q45.15",
-        "q45.16",
-        "q45.17"
-      ]
+      "reason_mode": "brief",
+      "covered_by": "q45.a402"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "（ウ、エ）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": [
-        "q45.14",
-        "q45.15",
-        "q45.16",
-        "q45.17"
-      ]
+      "reason_mode": "brief",
+      "covered_by": "q45.a403"
     }
   ],
   "visuals": [
