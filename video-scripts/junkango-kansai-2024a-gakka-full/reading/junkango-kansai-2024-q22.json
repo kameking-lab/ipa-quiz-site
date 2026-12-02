@@ -1,0 +1,218 @@
+{
+  "question_id": "junkango-kansai-2024-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/R5shikenmondai.pdf#page=8",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R5kaitou.pdf"
+  },
+  "original": {
+    "prompt": "糖尿病について、正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1 型は高齢者に多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "1 型はインスリンの絶対的欠乏により起こる。"
+      },
+      {
+        "label_official": "3",
+        "text": "2 型よりも 1 型の患者が多い。"
+      },
+      {
+        "label_official": "4",
+        "text": "脂肪肝は重要な合併症(三大合併症)である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "糖尿病について、正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。糖尿病。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "糖尿病について、正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1型は高齢者に多い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1型はインスリンの絶対的欠乏により起こる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2型よりも1型の患者が多い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。脂肪肝は重要な合併症、三大合併症、である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "糖尿病について、正しいものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。1型はインスリンの絶対的欠乏により起こる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「1型はインスリンの絶対的欠乏により起こる」という内容でした。膵ベータ細胞が破壊されてインスリンの分泌が著しく減少することで発症します。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「1型は高齢者に多い」という内容でした。1型は小児や若年者に多く発症するが、成人にも起こる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「2型よりも1型の患者が多い」という内容でした。糖尿病患者の多くは2型です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「脂肪肝は重要な合併症、三大合併症、である」という内容でした。糖尿病の三大合併症は神経障害、網膜症、腎症です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "膵ベータ細胞が破壊されてインスリンの分泌が著しく減少することで発症します。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1 型は高齢者に多い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q22.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1 型はインスリンの絶対的欠乏により起こる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2 型よりも 1 型の患者が多い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q22.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "脂肪肝は重要な合併症(三大合併症)である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q22.c12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "β",
+      "meaning": "ベータ",
+      "reading": "ベータ"
+    }
+  ]
+}

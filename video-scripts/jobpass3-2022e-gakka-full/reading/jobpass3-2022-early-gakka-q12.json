@@ -1,0 +1,203 @@
+{
+  "question_id": "jobpass3-2022-early-gakka-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_04first-3.pdf",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_04first-ans.pdf"
+  },
+  "original": {
+    "prompt": "次の用語の説明として適切なものを選択肢から選べ。\n\n食品ロス",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "食品を小売りや飲食店で提供するときに、生産地・原材料・添加物・製造年月日などを事実と異なる表示や宣伝をすること。"
+      },
+      {
+        "label_official": "イ",
+        "text": "食品の袋や容器を開封せず、指定された方法で保存した場合に安全に食べられる期限のこと。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "食べ残し・売れ残り・期限切れなどの理由によって、本来食べられたのに廃棄されてしまう食品のこと。"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_label_official": "問題3（2）"
+  },
+  "ask": {
+    "text": "食品ロスの説明として、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。食品ロス。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の用語の説明として適切なものを選択肢から選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食品ロス。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。食品を小売りや飲食店で提供するときに、生産地、原材料、添加物、製造年月日などを事実と異なる表示や宣伝をすること。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q12.c05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。食品の袋や容器を開封せず、指定された方法で保存した場合に安全に食べられる期限のこと。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12.c06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。食べ残し、売れ残り、期限切れなどの理由によって、本来食べられたのに廃棄されてしまう食品のこと。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品ロスの説明として、適切なものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。まだ食べられるのに捨てられる食品。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12.c09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの内容は、まだ食べられるのに捨てられる食品。まだ食べられるのに食べ残し、売れ残りなどで捨てられる食品を食品ロスという。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12.c10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの内容は、産地や原材料を事実と違う内容で表示する。産地などを事実と違う内容で表示することは食品表示の偽装に当たる。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q12.c11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの内容は、未開封で安全に食べられる期限。指定方法で未開封のまま保存したとき、安全に食べられる期限を示すのは消費期限です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12.c12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "食品ロスで問われるのは、まだ食べられる食品が捨てられることです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "食品を小売りや飲食店で提供するときに、生産地・原材料・添加物・製造年月日などを事実と異なる表示や宣伝をすること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.c10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "食品の袋や容器を開封せず、指定された方法で保存した場合に安全に食べられる期限のこと",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.c11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "食べ残し・売れ残り・期限切れなどの理由によって、本来食べられたのに廃棄されてしまう食品のこと",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.c09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.c09",
+        "q12.c10",
+        "q12.c11"
+      ],
+      "kind": "compare",
+      "title": "食品ロス",
+      "rows": [
+        [
+          "ア",
+          "産地や原材料を事実と違う内容で表示する"
+        ],
+        [
+          "イ",
+          "未開封で安全に食べられる期限"
+        ],
+        [
+          "ウ",
+          "まだ食べられるのに捨てられる食品"
+        ]
+      ],
+      "active": {
+        "q12.c09": 2,
+        "q12.c10": 0,
+        "q12.c11": 1
+      }
+    }
+  ]
+}

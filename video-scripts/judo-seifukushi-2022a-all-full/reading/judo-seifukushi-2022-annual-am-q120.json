@@ -1,0 +1,200 @@
+{
+  "question_id": "judo-seifukushi-2022-annual-am-q120",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zaijusei.com/doc/2023_31_gozen.pdf#page=39",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2023/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "肺うっ血の原因となるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "肝硬変"
+      },
+      {
+        "label_official": "2",
+        "text": "左心不全"
+      },
+      {
+        "label_official": "3",
+        "text": "下肢静脈瘤"
+      },
+      {
+        "label_official": "4",
+        "text": "心タンポナーデ"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午前 問120"
+  },
+  "ask": {
+    "text": "肺うっ血の原因となるを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq120.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問120。肺うっ血の原因。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq120.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "肺うっ血の原因となるのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq120.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。肝硬変。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq120.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。左心不全。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq120.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。下肢静脈瘤。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq120.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。心タンポナーデ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq120.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "肺うっ血の原因となるを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq120.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、左心不全。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq120.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「左心不全」という内容でした。うっ血は、血液が主に静脈側で流れにくくなり、たまることです。左心室の拍出が低下すると肺静脈圧が上がり、肺循環に血液がうっ滞する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq120.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「肝硬変」という内容でした。肝硬変では門脈圧亢進などが問題となる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq120.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「下肢静脈瘤」という内容でした。下肢の表在静脈の拡張であり、肺静脈圧を上げる病態ではない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq120.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「心タンポナーデ」という内容でした。心膜内圧の上昇で心室の拡張が妨げられ、典型的には体静脈圧が上昇する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "肝硬変",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq120.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "左心不全",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq120.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "下肢静脈瘤",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq120.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "心タンポナーデ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq120.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "amq120.c09",
+      "kind": "term_list",
+      "title": "うっ血",
+      "rows": [
+        [
+          "うっ血",
+          "血液が主に静脈側で流れにくくなり、たまること"
+        ]
+      ]
+    }
+  ]
+}

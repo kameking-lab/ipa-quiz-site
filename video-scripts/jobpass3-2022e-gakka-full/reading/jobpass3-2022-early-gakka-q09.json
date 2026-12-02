@@ -1,0 +1,201 @@
+{
+  "question_id": "jobpass3-2022-early-gakka-q09",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_04first-3.pdf",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_04first-ans.pdf"
+  },
+  "original": {
+    "prompt": "パソコンを使った仕事の仕方に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。\n\nａ．仕事で大切な文書や動画、図面などを共有するため、貸与されたパソコンではなく、会社で割り当てられたクラウド上のフォルダに保存した。ｂ．会社にグループウエアなどの情報管理ツールを導入して、テレワークやＷｅｂ会議に活用することで業務の効率化を図った。ｃ．社内の受発注システムにアクセスするためのＩＤとパスワードは頻繁に使うので、すぐに確認できるようメモに書き、パソコンに貼っておくことにした。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ａ：誤、ｂ：正、ｃ：誤"
+      },
+      {
+        "label_official": "イ",
+        "text": "ａ：正、ｂ：誤、ｃ：正"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ａ：正、ｂ：正、ｃ：誤"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_label_official": "問題2（4）"
+  },
+  "ask": {
+    "text": "パソコンでの仕事に関する正誤の組み合わせとして、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。パソコンでの情報共有。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パソコンを使った仕事の仕方に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー、仕事で大切な文書や動画、図面などを共有するため、貸与されたパソコンではなく、会社で割り当てられたクラウド上のフォルダに保存した。ビー、会社にグループウエアなどの情報管理ツールを導入して、テレワークやウェブ会議に活用することで業務の効率化を図った。シー、社内の受発注システムにアクセスするためのアイディーとパスワードは頻繁に使うので、すぐに確認できるようメモに書き、パソコンに貼っておくことにした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー、誤り、ビー、正しい、シー、誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9.c05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー、正しい、ビー、誤り、シー、正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9.c06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エー、正しい、ビー、正しい、シー、誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "パソコンでの仕事に関する正誤の組み合わせとして、適切なものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。エー、正しい、ビー、正しい、シー、誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.c09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの内容は、エー、正しい、ビー、正しい、シー、誤。エーは会社のクラウドに保存する話です。クラウドはネット経由で使う保存場所です。指定された場所なら関係者が資料を取り出せます。ビーは共同作業のためのツールで会議などを進める話です。シーは、パスワードをメモで貼っておく話です。第三者が読み取れるため適切ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "共有するデータは決められた場所に置き、ログイン情報は見える場所に出さないようにします。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：誤、ｂ：正、ｃ：誤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q9.c09"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正、ｂ：誤、ｃ：正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q9.c09"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "ａ：正、ｂ：正、ｃ：誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.c09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.c09"
+      ],
+      "kind": "compare",
+      "title": "パソコンでの情報共有",
+      "rows": [
+        [
+          "ア",
+          "ａ：誤、ｂ：正、ｃ：誤"
+        ],
+        [
+          "イ",
+          "ａ：正、ｂ：誤、ｃ：正"
+        ],
+        [
+          "ウ",
+          "ａ：正、ｂ：正、ｃ：誤"
+        ]
+      ],
+      "active": {
+        "q9.c09": 2
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Web",
+      "meaning": "ウェブ",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "ID",
+      "meaning": "アイディー",
+      "reading": "アイディー"
+    }
+  ]
+}

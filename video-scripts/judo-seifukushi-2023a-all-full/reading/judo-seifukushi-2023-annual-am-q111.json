@@ -1,0 +1,223 @@
+{
+  "question_id": "judo-seifukushi-2023-annual-am-q111",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2024_32_gozen.pdf#page=34",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2024/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "正常吸気に関与するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "肋骨挙筋"
+      },
+      {
+        "label_official": "2",
+        "text": "胸横筋"
+      },
+      {
+        "label_official": "3",
+        "text": "横隔膜"
+      },
+      {
+        "label_official": "4",
+        "text": "腹横筋"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午前 問111"
+  },
+  "ask": {
+    "text": "正常吸気に関与するを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq111.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問111。正常吸気に関与。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq111.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "正常吸気に関与するのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq111.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。肋骨挙筋。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq111.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。胸横筋。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq111.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。横隔膜。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq111.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。腹横筋。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq111.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正常吸気に関与するを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq111.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、横隔膜。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq111.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「横隔膜」という内容でした。横隔膜が収縮して下がると胸腔が広がり、安静時の吸気が起こる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq111.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「肋骨挙筋」という内容でした。肋骨挙筋も肋骨を持ち上げて吸気を補助します。この設問の正答は安静吸気の主働筋である横隔膜。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq111.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「胸横筋」という内容でした。胸横筋は肋軟骨を引き下げ、胸郭を縮める方向に働く。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq111.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「腹横筋」という内容でした。腹横筋の収縮は腹圧を上げ、主に努力性呼息を助ける。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "肋骨挙筋",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq111.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "胸横筋",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq111.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "横隔膜",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq111.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "腹横筋",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq111.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq111.c09",
+        "amq111.c10",
+        "amq111.c11",
+        "amq111.c12"
+      ],
+      "kind": "compare",
+      "title": "正常吸気に関与",
+      "rows": [
+        [
+          "1番",
+          "肋骨挙筋"
+        ],
+        [
+          "2番",
+          "胸横筋"
+        ],
+        [
+          "3番",
+          "横隔膜"
+        ],
+        [
+          "4番",
+          "腹横筋"
+        ]
+      ],
+      "active": {
+        "amq111.c09": 2,
+        "amq111.c10": 0,
+        "amq111.c11": 1,
+        "amq111.c12": 3
+      }
+    }
+  ]
+}

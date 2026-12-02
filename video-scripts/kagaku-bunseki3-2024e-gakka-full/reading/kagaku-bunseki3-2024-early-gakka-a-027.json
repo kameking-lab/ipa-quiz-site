@@ -1,0 +1,142 @@
+{
+  "question_id": "kagaku-bunseki3-2024-early-gakka-a-027",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "不揮発性の溶質を含む溶媒の沸点は、それを含まない溶媒の沸点よりも低い。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。溶媒の沸点。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "不揮発性の溶質を含む溶媒の沸点は、それを含まない溶媒の沸点よりも低い。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q27.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q27.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q27.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "蒸発しにくい溶質を加えると沸点が下がるという記述でした。溶質とは、液に溶けている成分です。溶けた成分が蒸発しにくい場合は、液から蒸気ができにくくなります。沸騰させるには高い温度が要ります。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q27.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "蒸発しにくい物質が溶けると、溶媒の沸点は上がります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "沸点よりも低い",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q27.c07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "沸点よりも低い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.c07"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q27.c07",
+        "q27.c08"
+      ],
+      "kind": "compare",
+      "title": "溶媒の沸点",
+      "rows": [
+        [
+          "純粋な溶媒",
+          "基準の沸点"
+        ],
+        [
+          "不揮発性の溶質を含む溶媒",
+          "沸点が高い"
+        ]
+      ]
+    }
+  ]
+}

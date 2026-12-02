@@ -1,0 +1,193 @@
+{
+  "question_id": "kagaku-bunseki3-2024-early-gakka-a-006",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "1.0 mol/Lの水酸化ナトリウム溶液250 mLを調製するには、水酸化ナトリウム(NaOH 式量40.0)10 gを、水250 mLに溶解させればよい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。水酸化ナトリウムの濃度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一リットル当たり一点ゼロモルの水酸化ナトリウム溶液、二百五十ミリリットルを調製するには、水酸化ナトリウム、エヌエー、オーエイチ、式量四十点ゼロを十グラム、水二百五十ミリリットルに溶解させればよい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q6.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q6.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q6.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "十グラムを水二百五十ミリリットルに溶かせばよいという記述でした。条件は濃度が一リットル当たり一点ゼロモル、でき上がりが二百五十ミリリットルです。式量は四十点ゼロです。二百五十ミリリットルは、〇点二五〇リットルです。濃度にこの体積を掛けると、〇点二五モルです。一モル当たり四十点ゼログラムなので、質量は十グラムになります。量る二百五十ミリリットルは、水だけの量ではなく、溶液全体の体積です。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q6.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "濃度の分母に入る体積は、でき上がった溶液全体です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "水250 mL",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q6.c07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "水250 mL",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.c07"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mol/L",
+      "meaning": "モル毎リットル",
+      "reading": "モル毎リットル"
+    },
+    {
+      "literal": "mL",
+      "meaning": "ミリリットル",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "NaOH",
+      "meaning": "水酸化ナトリウムの化学式",
+      "reading": "エヌエー、オーエイチ"
+    },
+    {
+      "literal": "g",
+      "meaning": "グラム",
+      "reading": "グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.c07",
+        "q6.c08"
+      ],
+      "kind": "calc",
+      "title": "水酸化ナトリウムの濃度",
+      "rows": [
+        [
+          "溶液の体積",
+          "250 mL = 0.250 L"
+        ],
+        [
+          "物質量",
+          "1.0 × 0.250 = 0.25 mol"
+        ],
+        [
+          "質量",
+          "0.25 × 40.0 = 10 g"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "濃度",
+          "1.0 mol/L"
+        ],
+        [
+          "溶液の体積",
+          "250 mL"
+        ],
+        [
+          "式量",
+          "40.0"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文の条件を使った計算と判定",
+      "source": "https://www.kentei.javada.or.jp/pdf/R06-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2"
+    }
+  ]
+}

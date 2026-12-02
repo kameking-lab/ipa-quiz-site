@@ -1,0 +1,142 @@
+{
+  "question_id": "kagaku-bunseki3-2023-early-gakka-a-021",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "水酸化カルシウム水溶液に二酸化炭素を通じると白色沈殿を生じるが、さらに二酸化炭素を通じ続けると、沈殿が消えて透明な溶液になる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。石灰水と二酸化炭素。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水酸化カルシウム水溶液に二酸化炭素を通じると白色沈殿を生じるが、さらに二酸化炭素を通じ続けると、沈殿が消えて透明な溶液になる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q21.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q21.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q21.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "石灰水に二酸化炭素を通すと白くなり、通し続けると透明になるという記述でした。最初は、溶けにくい炭酸カルシウムの粒ができます。さらに二酸化炭素が増えると、水に溶ける炭酸水素カルシウムに変わります。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "q21.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最初の白さは沈殿、続けたあとの透明さは溶け直したしるしです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "沈殿が消えて透明な溶液になる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.c07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "沈殿が消えて透明な溶液になる",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q21.c07"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.c07",
+        "q21.c08"
+      ],
+      "kind": "compare",
+      "title": "石灰水と二酸化炭素",
+      "rows": [
+        [
+          "通し始め",
+          "炭酸カルシウムが沈殿"
+        ],
+        [
+          "通し続ける",
+          "炭酸水素カルシウムとして溶解"
+        ]
+      ]
+    }
+  ]
+}

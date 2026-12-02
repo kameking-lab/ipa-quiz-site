@@ -1,0 +1,232 @@
+{
+  "question_id": "jokaso-setsubishi-2025-annual-gakka-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/3225/20250714163125381.pdf#page=5",
+    "answer_url": "https://www.jeces.or.jp/files/libs/3227/202507151134224870.pdf"
+  },
+  "original": {
+    "prompt": "5人槽の小型浄化槽の循環水量（L/分）として、最も近い値は次のうちどれか。\nただし、1日当たりの流入汚水量を0.8m³、循環比を3とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.7"
+      },
+      {
+        "label_official": "2",
+        "text": "2.1"
+      },
+      {
+        "label_official": "3",
+        "text": "3.4"
+      },
+      {
+        "label_official": "4",
+        "text": "4.2"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "小型浄化槽の循環水量について、最も近い値を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。小型浄化槽の循環水量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "5人槽の小型浄化槽の循環水量、リットル毎分、として、最も近い値は次のうちどれか。ただし、1日当たりの流入汚水量を0点はち立方メートル、循環比を3とする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1点ななリットル毎分。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2点いちリットル毎分。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3点よんリットル毎分。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4点にリットル毎分。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "小型浄化槽の循環水量について、最も近い値を一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。1点ななリットル毎分。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、1点ななリットル毎分。条件は、流入が一日〇点八立方メートル、循環比が三です。循環比は、入る水に対して何倍の水を戻すかを示します。〇点八を三倍して、一日二点四立方メートルです。リットルにすると二千四百です。一日の千四百四十分で割ると、毎分約一点六七リットルです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一日の千四百四十分で割ると、毎分約一点六七リットルです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "1.7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.c09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2.1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q13.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3.4",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q13.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4.2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q13.c09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L/分",
+      "meaning": "リットル毎分",
+      "reading": "リットル毎分"
+    },
+    {
+      "literal": "m3",
+      "meaning": "立方メートル",
+      "reading": "立方メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.c09",
+        "q13.c10"
+      ],
+      "kind": "calc",
+      "title": "小型浄化槽の循環水量",
+      "rows": [
+        [
+          "1日の循環量",
+          "0.8 × 3 = 2.4 m³"
+        ],
+        [
+          "1分当たり",
+          "2,400 ÷ 1,440 ≈ 1.67 L"
+        ],
+        [
+          "最も近い値",
+          "1.7 L/分"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "流入",
+          "0.8 m³/日"
+        ],
+        [
+          "循環比",
+          "3"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題の条件と途中計算",
+      "source": "https://www.jeces.or.jp/files/libs/3225/20250714163125381.pdf#page=5"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "question_id": "jobpass3-2022-early-gakka-q03",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_04first-3.pdf",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_04first-ans.pdf"
+  },
+  "original": {
+    "prompt": "次の空欄に入れるべき適切な語句を選択肢から選べ。\n\n世界の主要な国の首脳が、貿易や環境など世界経済に大きな影響がある課題について討議する会議のことを（　）という。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "インフルエンサー"
+      },
+      {
+        "label_official": "イ",
+        "text": "ユネスコ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "サミット"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_label_official": "問題1（3）"
+  },
+  "ask": {
+    "text": "空欄に入る適切な語句を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。主要国の会議。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の空欄に入れるべき適切な語句を選択肢から選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "世界の主要な国の首脳が、貿易や環境など世界経済に大きな影響がある課題について討議する会議のことを空欄という。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。インフルエンサー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3.c05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ユネスコ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.c06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。サミット。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄に入る適切な語句を一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。サミット。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3.c09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの内容は、サミット。主要国の首脳が集まり、経済や環境などの世界的な課題を協議する会議をサミットという。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3.c10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの内容は、インフルエンサー。インフルエンサーは情報発信を通じて、他の人の行動などに影響を与える人を指します。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3.c11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの内容は、ユネスコ。ユネスコは教育、科学、文化などを扱う国際連合の専門機関です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.c12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "サミットでは、主な国のトップが共通の課題を話し合います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "インフルエンサー",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.c10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ユネスコ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.c11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "サミット",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.c09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.c09",
+        "q3.c10",
+        "q3.c11"
+      ],
+      "kind": "compare",
+      "title": "主要国の会議",
+      "rows": [
+        [
+          "ア",
+          "インフルエンサー"
+        ],
+        [
+          "イ",
+          "ユネスコ"
+        ],
+        [
+          "ウ",
+          "サミット"
+        ]
+      ],
+      "active": {
+        "q3.c09": 2,
+        "q3.c10": 0,
+        "q3.c11": 1
+      }
+    }
+  ]
+}

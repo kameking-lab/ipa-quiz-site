@@ -1,0 +1,245 @@
+{
+  "question_id": "josanshi-2021-annual-am-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-04a_01.pdf#page=11",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-04seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "在胎38 週3日、正常分娩で出生した女児。Apgar〈アプガー〉スコア9点、体重3,000 g。出生後20 時間、直腸温は36.8 ℃、呼吸数40/分、心拍数145/分。このときの児の胎外生活への適応状態として異常所見はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "胎便の排出がない。"
+      },
+      {
+        "label_official": "2",
+        "text": "体重が90 g 減少した。"
+      },
+      {
+        "label_official": "3",
+        "text": "レンガ色の排尿があった。"
+      },
+      {
+        "label_official": "4",
+        "text": "体幹にチアノーゼが見られる。"
+      }
+    ],
+    "answer_official_label": "4",
+    "question_label_official": "午前 問14"
+  },
+  "ask": {
+    "text": "児の胎外生活への適応状態として異常所見を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。新生児の胎外生活への適応。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq14.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "在胎38週3日、正常分娩で出生した女児。アプガースコア9点、体重3,000グラム。出生後20時間、直腸温は36点はち度、呼吸数40回毎分、心拍数145回毎分。このときの児の胎外生活への適応状態として異常所見はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "amq14.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。胎便の排出がない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq14.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。体重が90グラム減少した。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq14.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。レンガ色の排尿があった。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq14.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。体幹にチアノーゼが見られる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq14.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "児の胎外生活への適応状態として異常所見を1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq14.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番です。4番、体幹にチアノーゼが見られる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq14.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「体幹にチアノーゼが見られる」という内容でした。条件を確認します。出生時は3000グラムで、減った量は90グラムです。90を3000で割って、100を掛けると3パーセントです。この体重減少は生まれた直後の自然な変化でもみられます。体幹が青紫色に見えるチアノーゼは、酸素が足りない可能性を考えます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq14.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「胎便の排出がない」という内容でした。生後20時間で胎便がまだ出ていないことだけでは、直ちに異常とはいえない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq14.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「体重が90グラム減少した」という内容でした。90割る3000イコール3パーセントの体重減少で、出生早期にみられる生理的変化の範囲で考える。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq14.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「レンガ色の排尿があった」という内容でした。レンガ色の尿は尿酸塩によることがあり、出生早期にみられる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "胎便の排出がない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq14.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "体重が90 g 減少した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq14.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "レンガ色の排尿があった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq14.c12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "体幹にチアノーゼが見られる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq14.c09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "スコア",
+      "meaning": "スコア",
+      "reading": "スコア"
+    },
+    {
+      "literal": "°C",
+      "meaning": "度",
+      "reading": "度"
+    },
+    {
+      "literal": "÷",
+      "meaning": "÷",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "=",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "amq14.c09",
+      "kind": "calc",
+      "title": "新生児の胎外生活への適応",
+      "rows": [
+        [
+          "体重減少率",
+          "90 ÷ 3000 × 100 = 3%"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "出生時の体重",
+          "3000 g"
+        ],
+        [
+          "減った体重",
+          "90 g"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問のデータ、図表または計算に用いる条件",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-04a_01.pdf#page=11"
+    }
+  ]
+}

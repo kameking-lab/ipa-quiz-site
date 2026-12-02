@@ -1,0 +1,204 @@
+{
+  "question_id": "judo-seifukushi-2023-annual-am-q40",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2024_32_gozen.pdf#page=14",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2024/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "介護保険制度で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "要介護認定は保健所に申請する。"
+      },
+      {
+        "label_official": "2",
+        "text": "被保険者は40歳以上である。"
+      },
+      {
+        "label_official": "3",
+        "text": "保険者は都道府県である。"
+      },
+      {
+        "label_official": "4",
+        "text": "自己負担は一律3割である。"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午前 問40"
+  },
+  "ask": {
+    "text": "介護保険制度で正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq40.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。介護保険制度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq40.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "介護保険制度で正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq40.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。要介護認定は保健所に申請する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq40.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。被保険者は40歳以上である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq40.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。保険者は都道府県である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq40.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。自己負担は一律3割である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq40.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "介護保険制度で正しいものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq40.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、被保険者は40歳以上である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq40.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「被保険者は40歳以上である」という内容でした。介護保険は、介護が必要なときにサービスなどを受けられる制度です。65歳以上が第1号、40から64歳の医療保険加入者が第2号被保険者である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq40.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「要介護認定は保健所に申請する」という内容でした。要介護認定は市町村等の介護保険窓口に申請する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq40.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「保険者は都道府県である」という内容でした。原則として市町村、特別区が保険者であり、都道府県が一律に保険者となる制度ではない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq40.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「自己負担は一律3割である」という内容でした。利用者負担は原則1割で、所得に応じて2割または3割となる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "要介護認定は保健所に申請する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq40.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "被保険者は40歳以上である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq40.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "保険者は都道府県である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq40.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "自己負担は一律3割である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq40.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "amq40.c09",
+      "kind": "term_list",
+      "title": "介護保険",
+      "rows": [
+        [
+          "介護保険",
+          "介護が必要なときにサービスなどを受けられる制度"
+        ]
+      ]
+    }
+  ]
+}

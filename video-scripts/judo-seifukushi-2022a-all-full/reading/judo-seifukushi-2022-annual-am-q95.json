@@ -1,0 +1,247 @@
+{
+  "question_id": "judo-seifukushi-2022-annual-am-q95",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zaijusei.com/doc/2023_31_gozen.pdf#page=32",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2023/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "収縮期血圧130 mmHg、拡張期血圧70 mmHgのときの平均血圧はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "80 mmHg"
+      },
+      {
+        "label_official": "2",
+        "text": "90 mmHg"
+      },
+      {
+        "label_official": "3",
+        "text": "100 mmHg"
+      },
+      {
+        "label_official": "4",
+        "text": "110 mmHg"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午前 問95"
+  },
+  "ask": {
+    "text": "この血圧の条件での平均血圧を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq95.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問95。平均血圧。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq95.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "収縮期血圧130ミリメートル水銀柱、拡張期血圧70ミリメートル水銀柱のときの平均血圧はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "amq95.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。80ミリメートル水銀柱。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq95.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。90ミリメートル水銀柱。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq95.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。100ミリメートル水銀柱。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq95.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。110ミリメートル水銀柱。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq95.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この血圧の条件での平均血圧を1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq95.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、90ミリメートル水銀柱。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq95.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「90ミリメートル水銀柱」という内容でした。条件は上の血圧が130、下の血圧が70ミリメートル水銀柱です。二つの差を脈圧と呼びます。130から70を引くと60です。60を3で割ると20です。この20を下の血圧70に足すと、平均血圧は90ミリメートル水銀柱です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq95.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「80ミリメートル水銀柱」という内容でした。拡張期血圧に脈圧の3分の1を加えると、80ミリメートル水銀柱より高くなる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq95.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「100ミリメートル水銀柱」という内容でした。収縮期と拡張期の単純平均で、拡張期のほうが長いことを反映していない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq95.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「110ミリメートル水銀柱」という内容でした。拡張期に脈圧の3分の2を足すと110になるが、本問の近似は3分の1を加える。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "80 mmHg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq95.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "90 mmHg",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq95.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "100 mmHg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq95.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "110 mmHg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq95.c12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mmHg",
+      "meaning": "ミリメートル水銀柱",
+      "reading": "ミリメートル水銀柱"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "amq95.c09",
+      "kind": "calc",
+      "title": "平均血圧",
+      "rows": [
+        [
+          "脈圧",
+          "130 − 70 = 60 mmHg"
+        ],
+        [
+          "脈圧の1/3",
+          "60 ÷ 3 = 20 mmHg"
+        ],
+        [
+          "平均血圧",
+          "70 + 20 = 90 mmHg"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "収縮期血圧",
+          "130 mmHg"
+        ],
+        [
+          "拡張期血圧",
+          "70 mmHg"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問に記載された図表または計算条件",
+      "source": "https://zaijusei.com/doc/2023_31_gozen.pdf#page=32"
+    }
+  ]
+}

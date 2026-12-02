@@ -1,0 +1,202 @@
+{
+  "question_id": "junkango-b-2025-q129",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/205237.pdf#page=29",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/205238.pdf"
+  },
+  "original": {
+    "prompt": "分娩第2 期のはじまりはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "排 臨"
+      },
+      {
+        "label_official": "2",
+        "text": "発 露"
+      },
+      {
+        "label_official": "3",
+        "text": "子宮口全開"
+      },
+      {
+        "label_official": "4",
+        "text": "児頭の娩出"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "分娩第2期のはじまりを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q129.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問129。分娩第2期。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q129.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "分娩第2期のはじまりはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q129.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。排臨。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q129.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。発露。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q129.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。子宮口全開。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q129.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。児頭の娩出。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q129.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "分娩第2期のはじまりを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q129.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。子宮口全開。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q129.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「子宮口全開」という内容でした。子宮口が全開大した時点から児が娩出されるまでが分娩第2期です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q129.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「排臨」という内容でした。排臨は陣痛発作時に児頭が外から見え、間欠時に引っ込む状態で、分娩第2期が進んでから起こる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q129.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「発露」という内容でした。発露は陣痛間欠時も児頭が見えたままの状態で、第2期の後半にみられる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q129.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「児頭の娩出」という内容でした。児頭の娩出は第2期の終盤であり、児の全身が娩出されると第3期に移る。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q129.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "子宮口が全開大した時点から児が娩出されるまでが分娩第2期です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "排 臨",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q129.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "発 露",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q129.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "子宮口全開",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q129.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "児頭の娩出",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q129.c12"
+      ]
+    }
+  ]
+}

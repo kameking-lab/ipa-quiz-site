@@ -1,0 +1,157 @@
+{
+  "question_id": "kagaku-bunseki3-2023-early-gakka-a-019",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "酸化還元反応では、しゅう酸(H₂C₂O₄)は、主に酸化剤として働く。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。しゅう酸の働き。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "酸化還元反応では、化学式がエイチに、シーに、オーよんのしゅう酸は、主に酸化剤として働く。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q19.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q19.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q19.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "しゅう酸が主に酸化剤として働くという記述でした。酸化剤は相手から電子を受け取ります。還元剤はその逆で、相手に電子を渡します。しゅう酸は二酸化炭素になるときに相手へ電子を渡すので、還元剤として働きます。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q19.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "酸化剤と還元剤は、電子を受け取る側か渡す側かで判断します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "酸化剤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q19.c07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "酸化剤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c07"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "H₂C₂O₄",
+      "meaning": "しゅう酸の化学式",
+      "reading": "エイチに、シーに、オーよん"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.c07",
+        "q19.c08"
+      ],
+      "kind": "compare",
+      "title": "しゅう酸の働き",
+      "rows": [
+        [
+          "酸化剤",
+          "電子を受け取る"
+        ],
+        [
+          "還元剤",
+          "電子を渡す"
+        ],
+        [
+          "しゅう酸",
+          "電子を渡す側"
+        ]
+      ]
+    }
+  ]
+}

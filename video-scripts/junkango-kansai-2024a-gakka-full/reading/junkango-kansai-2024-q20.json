@@ -1,0 +1,204 @@
+{
+  "question_id": "junkango-kansai-2024-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/R5shikenmondai.pdf#page=7",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R5kaitou.pdf"
+  },
+  "original": {
+    "prompt": "出血について、正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "喀血は消化管からの出血である。"
+      },
+      {
+        "label_official": "2",
+        "text": "吐血は呼吸器系からの出血である。"
+      },
+      {
+        "label_official": "3",
+        "text": "タール便は下血の一種である。"
+      },
+      {
+        "label_official": "4",
+        "text": "点状出血は 10~20 mm の内出血である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "出血について、正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。出血。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "出血について、正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。喀血は消化管からの出血である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q20.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。吐血は呼吸器系からの出血である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q20.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。タール便は下血の一種である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q20.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。点状出血は10から20ミリメートルの内出血である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q20.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "出血について、正しいものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。タール便は下血の一種である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q20.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「タール便は下血の一種である」という内容でした。上部消化管からの血液が消化されると、黒色でタール状の便として排泄される。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q20.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「喀血は消化管からの出血である」という内容でした。喀血は気道や肺などから出た血液をせきとともに口外へ出すことです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q20.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「吐血は呼吸器系からの出血である」という内容でした。吐血は上部消化管などからの血液を嘔吐することです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q20.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「点状出血は10から20ミリメートルの内出血である」という内容でした。点状出血はおおむね数ミリメートル以下の小さな出血斑を指します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q20.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "上部消化管からの血液が消化されると、黒色でタール状の便として排泄される。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "喀血は消化管からの出血である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q20.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "吐血は呼吸器系からの出血である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q20.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "タール便は下血の一種である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "点状出血は 10~20 mm の内出血である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q20.c12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "ミリメートル",
+      "reading": "ミリメートル"
+    }
+  ]
+}

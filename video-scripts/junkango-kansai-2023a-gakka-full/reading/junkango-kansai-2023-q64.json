@@ -1,0 +1,236 @@
+{
+  "question_id": "junkango-kansai-2023-q64",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/R4jyunkanshikenmondai.pdf#page=16",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R4jyunkanshikenkaitou.pdf"
+  },
+  "original": {
+    "prompt": "ヒュー・ジョーンズの分類は、どの評価に用いられるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "運動能力"
+      },
+      {
+        "label_official": "2",
+        "text": "嚥下困難"
+      },
+      {
+        "label_official": "3",
+        "text": "呼吸困難"
+      },
+      {
+        "label_official": "4",
+        "text": "聴覚障害"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ヒュー、ジョーンズ分類について、該当するものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q64.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問64。ヒュー・ジョーンズ分類。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q64.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ヒュー、ジョーンズの分類は、どの評価に用いられるか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q64.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。運動能力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q64.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。嚥下困難。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q64.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。呼吸困難。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q64.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。聴覚障害。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q64.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ヒュー、ジョーンズ分類について、該当するものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q64.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。呼吸困難。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q64.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「呼吸困難」という内容でした。ヒュー、ジョーンズ分類は活動に伴う息切れの程度を段階で表す。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q64.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「運動能力」という内容でした。運動能力そのものではなく、動作時などの息切れによる生活上の制限を評価します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q64.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「嚥下困難」という内容でした。嚥下困難の評価には嚥下スクリーニングや造影検査などを用います。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q64.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「聴覚障害」という内容でした。聴覚障害の程度は聴力検査などで評価します。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q64.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ヒュー、ジョーンズ分類は活動に伴う息切れの程度を段階で表す。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "運動能力",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q64.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "嚥下困難",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q64.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "呼吸困難",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q64.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "聴覚障害",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q64.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q64.c09",
+        "q64.c10",
+        "q64.c11",
+        "q64.c12"
+      ],
+      "kind": "compare",
+      "title": "ヒュー・ジョーンズ分類",
+      "rows": [
+        [
+          "1番",
+          "運動能力"
+        ],
+        [
+          "2番",
+          "嚥下困難"
+        ],
+        [
+          "3番",
+          "呼吸困難"
+        ],
+        [
+          "4番",
+          "聴覚障害"
+        ]
+      ],
+      "active": {
+        "q64.c09": 2,
+        "q64.c10": 0,
+        "q64.c11": 1,
+        "q64.c12": 3
+      }
+    }
+  ]
+}

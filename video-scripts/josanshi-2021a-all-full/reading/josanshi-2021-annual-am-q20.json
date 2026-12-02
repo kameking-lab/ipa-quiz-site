@@ -1,0 +1,230 @@
+{
+  "question_id": "josanshi-2021-annual-am-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-04a_01.pdf#page=13",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-04seitou.pdf#page=1",
+    "law_reference_date": "2022-02-10"
+  },
+  "original": {
+    "prompt": "出生届について正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "母子保健法に規定されている。"
+      },
+      {
+        "label_official": "2",
+        "text": "出生の年月日時分及び場所を記入する欄がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "子の両親以外の代理人が届け出ることはできない。"
+      },
+      {
+        "label_official": "4",
+        "text": "出生の日から7日以内に届け出るよう規定されている。"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午前 問20"
+  },
+  "ask": {
+    "text": "出生届について正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq20.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。出生届。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq20.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "出生届について正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq20.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。母子保健法に規定されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq20.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。出生の年月日時分及び場所を記入する欄がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq20.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。子の両親以外の代理人が届け出ることはできない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq20.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。出生の日から7日以内に届け出るよう規定されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq20.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "出生届について正しいものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq20.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、出生の年月日時分及び場所を記入する欄がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq20.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「出生の年月日時分及び場所を記入する欄がある」という内容でした。出生届は戸籍法に基づく届出で、出生の年月日時分と場所を記載します。日本国内で出生した場合の届出期間は出生の日から14日以内である。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq20.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「母子保健法に規定されている」という内容でした。根拠法は母子保健法ではなく戸籍法である。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq20.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「子の両親以外の代理人が届け出ることはできない」という内容でした。父母以外にも届出義務者となる者の規定があり、提出を使者に依頼することとも区別する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq20.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「出生の日から7日以内に届け出るよう規定されている」という内容でした。国内で出生した場合は14日以内であり、7日以内ではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "母子保健法に規定されている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq20.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "出生の年月日時分及び場所を記入する欄がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq20.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "子の両親以外の代理人が届け出ることはできない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq20.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "出生の日から7日以内に届け出るよう規定されている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq20.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq20.c09",
+        "amq20.c10",
+        "amq20.c11",
+        "amq20.c12"
+      ],
+      "kind": "compare",
+      "title": "出生届",
+      "rows": [
+        [
+          "1番",
+          "母子保健法に規定されている"
+        ],
+        [
+          "2番",
+          "出生の年月日時分及び場所を記入する欄がある"
+        ],
+        [
+          "3番",
+          "子の両親以外の代理人が届け出ることはできない"
+        ],
+        [
+          "4番",
+          "出生の日から7日以内に届け出るよう規定されている"
+        ]
+      ],
+      "active": {
+        "amq20.c09": 1,
+        "amq20.c10": 0,
+        "amq20.c11": 2,
+        "amq20.c12": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の法令または制度の内容",
+      "source": "https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-1.html"
+    }
+  ]
+}

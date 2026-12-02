@@ -1,0 +1,200 @@
+{
+  "question_id": "judo-seifukushi-2023-annual-pm-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2024_32_gogo.pdf#page=5",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2024/siken16/dl/seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "三次予防はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "健康増進"
+      },
+      {
+        "label_official": "2",
+        "text": "早期治療"
+      },
+      {
+        "label_official": "3",
+        "text": "社会復帰"
+      },
+      {
+        "label_official": "4",
+        "text": "予防接種"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午後 問1"
+  },
+  "ask": {
+    "text": "三次予防を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pmq1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。三次予防。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "三次予防はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq1.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。健康増進。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq1.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。早期治療。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq1.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。社会復帰。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq1.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。予防接種。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq1.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "三次予防を1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq1.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、社会復帰。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq1.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「社会復帰」という内容でした。三次予防は、すでに起きた病気の影響を減らす取り組みです。社会復帰を支援して障害の影響を小さくする取り組みは、発病後の三次予防に当たる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq1.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「健康増進」という内容でした。健康増進は、発病を防ぐ一次予防に当たる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq1.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「早期治療」という内容でした。早期治療は、早期発見と組み合わせる二次予防に当たる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq1.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「予防接種」という内容でした。予防接種は発病前に行う一次予防に当たる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "健康増進",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq1.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "早期治療",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq1.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "社会復帰",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq1.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "予防接種",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq1.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "pmq1.c09",
+      "kind": "term_list",
+      "title": "三次予防",
+      "rows": [
+        [
+          "三次予防",
+          "すでに起きた病気の影響を減らす取り組み"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "question_id": "judo-seifukushi-2021-annual-am-q48",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2022_30_gozen.pdf#page=16",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2022/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "施術所が広告できるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "開設届出済みである旨"
+      },
+      {
+        "label_official": "2",
+        "text": "認定柔道整復師の称号"
+      },
+      {
+        "label_official": "3",
+        "text": "入会する保険請求団体の名称"
+      },
+      {
+        "label_official": "4",
+        "text": "連携する保険医療機関の名称"
+      }
+    ],
+    "answer_official_label": "1",
+    "question_label_official": "午前 問48"
+  },
+  "ask": {
+    "text": "施術所が広告できるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq48.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。施術所の広告。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq48.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "施術所が広告できるのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq48.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。開設届出済みである旨。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq48.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。認定柔道整復師の称号。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq48.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。入会する保険請求団体の名称。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq48.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。連携する保険医療機関の名称。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq48.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "施術所が広告できるものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq48.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。1番、開設届出済みである旨。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq48.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「開設届出済みである旨」という内容でした。施術所について、開設届を提出済みである旨は広告できる事項に含まれる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq48.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「認定柔道整復師の称号」という内容でした。認定柔道整復師の称号は、広告可能事項として挙げられていない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq48.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「入会する保険請求団体の名称」という内容でした。加入する保険請求団体の名称は、広告可能事項として挙げられていない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq48.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「連携する保険医療機関の名称」という内容でした。連携する保険医療機関の名称は、施術所の広告可能事項として挙げられていない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "開設届出済みである旨",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq48.c09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "認定柔道整復師の称号",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq48.c10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "入会する保険請求団体の名称",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq48.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "連携する保険医療機関の名称",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq48.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq48.c09",
+        "amq48.c10",
+        "amq48.c11",
+        "amq48.c12"
+      ],
+      "kind": "compare",
+      "title": "施術所の広告",
+      "rows": [
+        [
+          "1番",
+          "開設届出済みである旨"
+        ],
+        [
+          "2番",
+          "認定柔道整復師の称号"
+        ],
+        [
+          "3番",
+          "入会する保険請求団体の名称"
+        ],
+        [
+          "4番",
+          "連携する保険医療機関の名称"
+        ]
+      ],
+      "active": {
+        "amq48.c09": 0,
+        "amq48.c10": 1,
+        "amq48.c11": 2,
+        "amq48.c12": 3
+      }
+    }
+  ]
+}

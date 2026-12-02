@@ -1,0 +1,142 @@
+{
+  "question_id": "kagaku-bunseki3-2024-early-gakka-a-028",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "食塩水が純水よりも凍りにくいのは、凝固点降下によるものである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q28.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。食塩水の凍結。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食塩水が純水よりも凍りにくいのは、凝固点降下によるものである。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q28.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q28.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q28.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "食塩水が純水より凍りにくいのは凝固点降下によるという記述でした。凝固点とは、液が凍り始める温度です。食塩が溶けていると、水が氷になるには、純水より低い温度まで冷やす必要があります。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "q28.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "凝固点降下とは、物質が溶けることで凍り始める温度が下がることです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "凝固点降下",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.c07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "凝固点降下",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q28.c07"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q28.c07",
+        "q28.c08"
+      ],
+      "kind": "compare",
+      "title": "食塩水の凍結",
+      "rows": [
+        [
+          "純水",
+          "0℃で凍り始める"
+        ],
+        [
+          "食塩水",
+          "0℃より低い温度で凍り始める"
+        ]
+      ]
+    }
+  ]
+}

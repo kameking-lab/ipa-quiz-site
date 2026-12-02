@@ -1,0 +1,261 @@
+{
+  "question_id": "judo-seifukushi-2022-annual-pm-q38",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2023_31_gogo.pdf#page=14",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2023/siken16/dl/seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "糖尿病の診断基準で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "HbA1c 6.5 %以上"
+      },
+      {
+        "label_official": "2",
+        "text": "随時血糖値126 mg/dL以上"
+      },
+      {
+        "label_official": "3",
+        "text": "空腹時血糖値110 mg/dL以上"
+      },
+      {
+        "label_official": "4",
+        "text": "75 g経口ブドウ糖負荷試験で1時間後血糖値200 mg/dL以上"
+      }
+    ],
+    "answer_official_label": "1",
+    "question_label_official": "午後 問38"
+  },
+  "ask": {
+    "text": "糖尿病の診断基準で正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pmq38.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。糖尿病の診断基準。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq38.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "糖尿病の診断基準で正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq38.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ヘモグロビンエーワンシー6点ごパーセント以上。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq38.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。随時血糖値126ミリグラム毎デシリットル以上。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq38.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空腹時血糖値110ミリグラム毎デシリットル以上。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq38.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。75グラム経口ブドウ糖負荷試験で1時間後血糖値200ミリグラム毎デシリットル以上。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq38.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "糖尿病の診断基準で正しいものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq38.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。1番、ヘモグロビンエーワンシー6点ごパーセント以上。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq38.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「ヘモグロビンエーワンシー6点ごパーセント以上」という内容でした。ヘモグロビンエーワンシー6点ごパーセント以上は糖尿病型の閾値。糖尿病の確定診断は、血糖値や再検査の所見も含めて判断する。エヌ、ジー、エス、ピー値6点ごパーセント以上が糖尿病型に当たる。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq38.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「随時血糖値126ミリグラム毎デシリットル以上」という内容でした。随時血糖の糖尿病型の閾値は200ミリグラム毎デシリットル以上。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq38.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「空腹時血糖値110ミリグラム毎デシリットル以上」という内容でした。空腹時血糖の糖尿病型の閾値は126ミリグラム毎デシリットル以上。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq38.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「75グラム経口ブドウ糖負荷試験で1時間後血糖値200ミリグラム毎デシリットル以上」という内容でした。糖尿病型の判定に使うのは、負荷後2時間値200ミリグラム毎デシリットル以上である。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "HbA1c 6.5 %以上",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq38.c09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "随時血糖値126 mg/dL以上",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq38.c10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "空腹時血糖値110 mg/dL以上",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq38.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "75 g経口ブドウ糖負荷試験で1時間後血糖値200 mg/dL以上",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq38.c12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "HbA1c",
+      "meaning": "ヘモグロビンエーワンシー",
+      "reading": "ヘモグロビンエーワンシー"
+    },
+    {
+      "literal": "mg/dL",
+      "meaning": "ミリグラム毎デシリットル",
+      "reading": "ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "g",
+      "meaning": "グラム",
+      "reading": "グラム"
+    },
+    {
+      "literal": "NGSP",
+      "meaning": "NGSP",
+      "reading": "エヌ、ジー、エス、ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pmq38.c09",
+        "pmq38.c10",
+        "pmq38.c11",
+        "pmq38.c12"
+      ],
+      "kind": "compare",
+      "title": "糖尿病の診断基準",
+      "rows": [
+        [
+          "1番",
+          "HbA1c 6.5 %以上"
+        ],
+        [
+          "2番",
+          "随時血糖値126 mg/dL以上"
+        ],
+        [
+          "3番",
+          "空腹時血糖値110 mg/dL以上"
+        ],
+        [
+          "4番",
+          "75 g経口ブドウ糖負荷試験で1時間後血糖値200 mg/dL以上"
+        ]
+      ],
+      "active": {
+        "pmq38.c09": 0,
+        "pmq38.c10": 1,
+        "pmq38.c11": 2,
+        "pmq38.c12": 3
+      }
+    }
+  ]
+}

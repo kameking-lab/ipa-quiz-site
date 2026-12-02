@@ -1,0 +1,223 @@
+{
+  "question_id": "judo-seifukushi-2023-annual-am-q65",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2024_32_gozen.pdf#page=21",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2024/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "グリソン鞘を有するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "咽頭"
+      },
+      {
+        "label_official": "2",
+        "text": "食道"
+      },
+      {
+        "label_official": "3",
+        "text": "肝"
+      },
+      {
+        "label_official": "4",
+        "text": "膵"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午前 問65"
+  },
+  "ask": {
+    "text": "グリソン鞘を有するを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq65.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問65。グリソン鞘。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq65.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "グリソン鞘を有するのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq65.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。咽頭。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq65.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。食道。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq65.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。肝。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq65.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。膵。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq65.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "グリソン鞘を有するを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq65.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、肝。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq65.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「肝」という内容でした。グリソン鞘は肝内の門脈、肝動脈、胆管の枝をまとめて包む結合組織である。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq65.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「咽頭」という内容でした。咽頭の壁は筋や粘膜で構成され、グリソン鞘を持たない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq65.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「食道」という内容でした。食道壁の筋層や外膜は、肝内で門脈などを包むグリソン鞘とは異なる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq65.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「膵」という内容でした。膵臓にも血管や膵管はあるが、グリソン鞘は肝臓の構造である。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "咽頭",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq65.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "食道",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq65.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "肝",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq65.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "膵",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq65.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq65.c09",
+        "amq65.c10",
+        "amq65.c11",
+        "amq65.c12"
+      ],
+      "kind": "compare",
+      "title": "グリソン鞘",
+      "rows": [
+        [
+          "1番",
+          "咽頭"
+        ],
+        [
+          "2番",
+          "食道"
+        ],
+        [
+          "3番",
+          "肝"
+        ],
+        [
+          "4番",
+          "膵"
+        ]
+      ],
+      "active": {
+        "amq65.c09": 2,
+        "amq65.c10": 0,
+        "amq65.c11": 1,
+        "amq65.c12": 3
+      }
+    }
+  ]
+}

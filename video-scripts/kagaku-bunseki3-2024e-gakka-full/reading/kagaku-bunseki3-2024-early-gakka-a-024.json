@@ -1,0 +1,152 @@
+{
+  "question_id": "kagaku-bunseki3-2024-early-gakka-a-024",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "アルミニウム(Al)は、塩酸や水酸化ナトリウム水溶液に溶けて、水素を発生する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。アルミニウムの溶解。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "元素記号エーエルのアルミニウムは、塩酸や水酸化ナトリウム水溶液に溶けて、水素を発生する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q24.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q24.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q24.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "アルミニウムは塩酸にも水酸化ナトリウム水溶液にも溶け、水素を発生するという記述でした。塩酸は酸、水酸化ナトリウムは強い塩基です。アルミニウムは両方と反応する両性金属です。どちらの反応でも水素の気体が発生します。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "q24.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アルミニウムの両性は、酸にも強い塩基にも反応することです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "水素を発生する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.c07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "水素を発生する",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q24.c07"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Al",
+      "meaning": "アルミニウムの元素記号",
+      "reading": "エーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q24.c07",
+        "q24.c08"
+      ],
+      "kind": "compare",
+      "title": "アルミニウムの溶解",
+      "rows": [
+        [
+          "塩酸",
+          "酸と反応して水素"
+        ],
+        [
+          "水酸化ナトリウム水溶液",
+          "強い塩基と反応して水素"
+        ]
+      ]
+    }
+  ]
+}

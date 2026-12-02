@@ -1,0 +1,283 @@
+{
+  "question_id": "josanshi-2022-annual-am-q53",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-04a_01.pdf#page=30",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-04seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "Aさん（38歳、初産婦）は他院で体外受精治療にて妊娠が成立し、本日X年11月5日に受診した。治療経過は、最終月経X年9月12日から体外受精治療のために排卵誘発薬の投与を開始しX年10月1日に採卵。体外受精で3個の胚を得て、10月6日に新鮮胚を1個移植した。\n\n本日（11月5日）の妊娠週数で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "まだ決定できない"
+      },
+      {
+        "label_official": "2",
+        "text": "4週2日"
+      },
+      {
+        "label_official": "3",
+        "text": "6週2日"
+      },
+      {
+        "label_official": "4",
+        "text": "7週0日"
+      },
+      {
+        "label_official": "5",
+        "text": "7週5日"
+      }
+    ],
+    "answer_official_label": "4",
+    "question_label_official": "午前 問53"
+  },
+  "ask": {
+    "text": "本日、11月5日、の妊娠週数で正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq53.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問53。体外受精後の妊娠週数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq53.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさん、38歳、初産婦、は他院で体外受精治療にて妊娠が成立し、本日エックス年11月5日に受診した。治療経過は、最終月経エックス年9月12日から体外受精治療のために排卵誘発薬の投与を開始しエックス年10月1日に採卵。体外受精で3個の胚を得て、10月6日に新鮮胚を1個移植した。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "amq53.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "本日、11月5日、の妊娠週数で正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "amq53.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。まだ決定できない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq53.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4週2日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq53.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6週2日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq53.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。7週0日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq53.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。7週5日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "amq53.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本日、11月5日、の妊娠週数で正しいものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq53.c10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番です。4番、7週0日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq53.c11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「7週0日」という内容でした。条件は採卵が10月1日で、診察が11月5日です。体外受精では採卵日を妊娠2週0日として数えます。10月1日から11月5日までは35日で、5週間です。2週に5週を足すと7週0日になります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq53.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「まだ決定できない」という内容でした。採卵日が明らかなので、この情報から妊娠週数を計算できます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq53.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「4週2日」という内容でした。採卵日を妊娠2週0日とする計算に合わず、4週2日ではありません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq53.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「6週2日」という内容でした。採卵日から35日経過しているため、6週2日ではありません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq53.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「7週5日」という内容でした。最終月経日から単純に計算するのではなく、採卵日を基準にすると7週0日です。",
+      "transform_codes": [],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "まだ決定できない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq53.c12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "4週2日",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq53.c13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "6週2日",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq53.c14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "7週0日",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq53.c11"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "7週5日",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq53.c15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "A",
+      "reading": "エー"
+    },
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "amq53.c11",
+      "kind": "calc",
+      "title": "体外受精後の妊娠週数",
+      "rows": [
+        [
+          "日数の差",
+          "35日 ÷ 7 = 5週"
+        ],
+        [
+          "妊娠週数",
+          "2週0日 + 5週 = 7週0日"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "採卵日",
+          "10月1日"
+        ],
+        [
+          "診察日",
+          "11月5日"
+        ],
+        [
+          "採卵日の妊娠週数",
+          "2週0日"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問のデータ、図表または計算に用いる条件",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-04a_01.pdf#page=30"
+    }
+  ]
+}

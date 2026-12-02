@@ -1,0 +1,200 @@
+{
+  "question_id": "judo-seifukushi-2023-annual-pm-q90",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2024_32_gogo.pdf#page=29",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2024/siken16/dl/seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "月状骨脱臼で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "腫脹は軽度である。"
+      },
+      {
+        "label_official": "2",
+        "text": "手関節は尺屈位をとる。"
+      },
+      {
+        "label_official": "3",
+        "text": "月状骨は有頭骨の背側に位置する。"
+      },
+      {
+        "label_official": "4",
+        "text": "月状骨と橈骨は正常の位置を維持する。"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午後 問90"
+  },
+  "ask": {
+    "text": "月状骨脱臼で正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pmq90.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問90。月状骨脱臼。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq90.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "月状骨脱臼で正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq90.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。腫脹は軽度である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq90.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。手関節は尺屈位をとる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq90.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。月状骨は有頭骨の背側に位置する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq90.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。月状骨と橈骨は正常の位置を維持する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq90.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "月状骨脱臼で正しいものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq90.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、手関節は尺屈位をとる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq90.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「手関節は尺屈位をとる」という内容でした。脱臼は、関節をつくる骨の先どうしが外れることです。月状骨脱臼では、痛みにより手関節を尺屈位に保つ所見がみられる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq90.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「腫脹は軽度である」という内容でした。月状骨脱臼では手関節周囲に強い腫れや痛みがみられる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq90.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「月状骨は有頭骨の背側に位置する」という内容でした。月状骨は通常掌側に脱臼するため、有頭骨の背側に位置するとはいえない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq90.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「月状骨と橈骨は正常の位置を維持する」という内容でした。月状骨が橈骨遠位端との位置関係を失うのが月状骨脱臼である。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "腫脹は軽度である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq90.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "手関節は尺屈位をとる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq90.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "月状骨は有頭骨の背側に位置する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq90.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "月状骨と橈骨は正常の位置を維持する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq90.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "pmq90.c09",
+      "kind": "term_list",
+      "title": "脱臼",
+      "rows": [
+        [
+          "脱臼",
+          "関節をつくる骨の先どうしが外れること"
+        ]
+      ]
+    }
+  ]
+}

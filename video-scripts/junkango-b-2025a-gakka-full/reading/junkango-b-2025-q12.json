@@ -1,0 +1,194 @@
+{
+  "question_id": "junkango-b-2025-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/205237.pdf#page=6",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/205238.pdf"
+  },
+  "original": {
+    "prompt": "消費者庁によって許可されるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "特定保健用食品"
+      },
+      {
+        "label_official": "2",
+        "text": "栄養機能食品"
+      },
+      {
+        "label_official": "3",
+        "text": "機能性表示食品"
+      },
+      {
+        "label_official": "4",
+        "text": "医薬部外品"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "消費者庁によって許可されるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。食品と表示制度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消費者庁によって許可されるのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。特定保健用食品。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。栄養機能食品。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。機能性表示食品。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。医薬部外品。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消費者庁によって許可されるものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。特定保健用食品。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「特定保健用食品」という内容でした。特定保健用食品は、食品ごとに審査を受けて特定の保健用途を表示する許可を得る。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「栄養機能食品」という内容でした。栄養機能食品では定められた基準を満たせば、個別の許可を受けずに栄養機能を表示できます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「機能性表示食品」という内容でした。機能性表示食品では、事業者が科学的根拠などを消費者庁に事前に届け出る。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「医薬部外品」という内容でした。医薬部外品は医薬品医療機器等法に基づく製品区分で、消費者庁の食品表示許可制度とは異なります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "特定保健用食品は、食品ごとに審査を受けて特定の保健用途を表示する許可を得る。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "特定保健用食品",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.c09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "栄養機能食品",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.c10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "機能性表示食品",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "医薬部外品",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.c12"
+      ]
+    }
+  ]
+}

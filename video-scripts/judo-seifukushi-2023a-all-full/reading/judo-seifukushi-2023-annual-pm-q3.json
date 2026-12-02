@@ -1,0 +1,223 @@
+{
+  "question_id": "judo-seifukushi-2023-annual-pm-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2024_32_gogo.pdf#page=5",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2024/siken16/dl/seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "学校保健で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "養護教諭が学校保健の総括責任者である。"
+      },
+      {
+        "label_official": "2",
+        "text": "学校教職員は学校健康診断の対象である。"
+      },
+      {
+        "label_official": "3",
+        "text": "学校保健行政を主管するのは厚生労働省である。"
+      },
+      {
+        "label_official": "4",
+        "text": "学校医は学校感染症に罹患した児童生徒の出席を停止できる。"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午後 問3"
+  },
+  "ask": {
+    "text": "学校保健で正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pmq3.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。学校保健。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq3.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "学校保健で正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq3.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。養護教諭が学校保健の総括責任者である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq3.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。学校教職員は学校健康診断の対象である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq3.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。学校保健行政を主管するのは厚生労働省である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq3.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。学校医は学校感染症に罹患した児童生徒の出席を停止できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq3.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "学校保健で正しいものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq3.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、学校教職員は学校健康診断の対象である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq3.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「学校教職員は学校健康診断の対象である」という内容でした。学校保健安全法は児童生徒等だけでなく、職員についても健康診断を定めている。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq3.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「養護教諭が学校保健の総括責任者である」という内容でした。養護教諭は学校保健を担うが、学校全体の管理は校長が行う。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq3.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「学校保健行政を主管するのは厚生労働省である」という内容でした。学校保健は学校教育行政の一部で、文部科学省が所管する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq3.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「学校医は学校感染症に罹患した児童生徒の出席を停止できる」という内容でした。感染症による出席停止を指示するのは学校医ではなく校長である。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "養護教諭が学校保健の総括責任者である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq3.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "学校教職員は学校健康診断の対象である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq3.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "学校保健行政を主管するのは厚生労働省である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq3.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "学校医は学校感染症に罹患した児童生徒の出席を停止できる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq3.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pmq3.c09",
+        "pmq3.c10",
+        "pmq3.c11",
+        "pmq3.c12"
+      ],
+      "kind": "compare",
+      "title": "学校保健",
+      "rows": [
+        [
+          "1番",
+          "養護教諭が学校保健の総括責任者である"
+        ],
+        [
+          "2番",
+          "学校教職員は学校健康診断の対象である"
+        ],
+        [
+          "3番",
+          "学校保健行政を主管するのは厚生労働省である"
+        ],
+        [
+          "4番",
+          "学校医は学校感染症に罹患した児童生徒の出席を停止できる"
+        ]
+      ],
+      "active": {
+        "pmq3.c09": 1,
+        "pmq3.c10": 0,
+        "pmq3.c11": 2,
+        "pmq3.c12": 3
+      }
+    }
+  ]
+}

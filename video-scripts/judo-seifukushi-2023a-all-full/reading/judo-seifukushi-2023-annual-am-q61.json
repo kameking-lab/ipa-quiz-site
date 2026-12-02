@@ -1,0 +1,223 @@
+{
+  "question_id": "judo-seifukushi-2023-annual-am-q61",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2024_32_gozen.pdf#page=20",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2024/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "全身の静脈血が最初に通過するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "大動脈弁"
+      },
+      {
+        "label_official": "2",
+        "text": "肺動脈弁"
+      },
+      {
+        "label_official": "3",
+        "text": "三尖弁"
+      },
+      {
+        "label_official": "4",
+        "text": "僧帽弁"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午前 問61"
+  },
+  "ask": {
+    "text": "全身の静脈血が最初に通過するを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq61.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問61。静脈血の心臓内の流れ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq61.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "全身の静脈血が最初に通過するのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq61.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。大動脈弁。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq61.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。肺動脈弁。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq61.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。三尖弁。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq61.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。僧帽弁。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq61.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "全身の静脈血が最初に通過するを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq61.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、三尖弁。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq61.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「三尖弁」という内容でした。全身からの静脈血は右房へ戻り、最初に三尖弁を通って右室へ入る。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq61.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「大動脈弁」という内容でした。大動脈弁は左室と大動脈の間にあり、肺を経た血液が通る。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq61.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「肺動脈弁」という内容でした。肺動脈弁は右室の出口にあり、静脈血は三尖弁を通った後で通る。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq61.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「僧帽弁」という内容でした。僧帽弁は左房と左室の間にあり、肺から戻った血液が通る。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "大動脈弁",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq61.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "肺動脈弁",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq61.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "三尖弁",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq61.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "僧帽弁",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq61.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq61.c09",
+        "amq61.c10",
+        "amq61.c11",
+        "amq61.c12"
+      ],
+      "kind": "compare",
+      "title": "静脈血の心臓内の流れ",
+      "rows": [
+        [
+          "1番",
+          "大動脈弁"
+        ],
+        [
+          "2番",
+          "肺動脈弁"
+        ],
+        [
+          "3番",
+          "三尖弁"
+        ],
+        [
+          "4番",
+          "僧帽弁"
+        ]
+      ],
+      "active": {
+        "amq61.c09": 2,
+        "amq61.c10": 0,
+        "amq61.c11": 1,
+        "amq61.c12": 3
+      }
+    }
+  ]
+}
