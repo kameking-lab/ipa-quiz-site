@@ -21,7 +21,7 @@
     "answer_official_label": "○"
   },
   "ask": {
-    "text": "この記述は正しいですか。まるかばつを1つ選んでください。",
+    "text": "数値制御旋盤のX軸とZ軸は、サーボモータが動かしますか。○か×か。",
     "direction": "other",
     "selection": "one"
   },
@@ -68,7 +68,7 @@
       "id": "ask-5",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "この記述は正しいですか。まるかばつを1つ選んでください。",
+      "say": "数値制御旋盤のエックス軸とゼット軸は、サーボモータが動かしますか。まるかばつか。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -86,7 +86,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "問題の記述は、数値制御旋盤、NC旋盤、のX軸、Z軸の動力は、サーボモータであるという内容でした。",
+      "say": "問題の記述は、数値制御旋盤、エヌシー旋盤、のエックス軸、ゼット軸の動力は、サーボモータであるという内容でした。",
       "transform_codes": [
         "format"
       ],
@@ -96,7 +96,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "NC旋盤では各軸の位置や送りを制御するためにサーボモータを用います。X軸とZ軸の送り駆動についての記述です。",
+      "say": "エヌシー旋盤では各軸の位置や送りを制御するためにサーボモータを用います。エックス軸とゼット軸の送り駆動についての記述です。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -104,7 +104,7 @@
       "id": "summary-9",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "X軸とZ軸の送り駆動についての記述です。",
+      "say": "エックス軸とゼット軸の送り駆動についての記述です。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -152,6 +152,23 @@
         ]
       ],
       "caption": "真偽を分けるポイント"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "NC",
+      "meaning": "数値制御",
+      "reading": "エヌシー"
+    },
+    {
+      "literal": "X",
+      "meaning": "設問中の記号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Z",
+      "meaning": "設問中の記号",
+      "reading": "ゼット"
     }
   ]
 }
