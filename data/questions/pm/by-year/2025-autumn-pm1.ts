@@ -41,7 +41,7 @@ export const PM_QUESTIONS_2025_AUTUMN_PM1: Question[] = [
     "answerImageAltTexts": [
       "IPA公式解答例 問1（公式PDF 1ページ）"
     ],
-    "explanation": "SaaS導入時の作業をそのまま当てはめず、学習データの整備と正確性の担保、運用後の改善を計画に含める。講師の参加体制や役員への働きかけは、技術導入と組織の合意形成をつなぐ対策として読む。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_ans.pdf)",
+    "explanation": "**設問1　導入の価値**\nAIを使うこと自体を目標にせず、授業で何が良くなるかを考えます。この案件では、生徒が内容を理解しやすくなることが効果です。\n\n**設問2　計画を案件に合わせる**\nテーラリングとは、以前の計画を新しい案件の作業に合わせて調整することです。既製のオンラインサービスを導入するときと違い、生成AIには学習に使う情報の準備と確認が要ります。内容を知る講師が正確さを確かめます。全講師が運用と保守に関われれば、導入後にも内容を見直せます。一部の役員が時期尚早と考えているなら、その見方を変える働きかけも必要です。\n\n**設問3　改善するデータを選ぶ**\nAIの回答が弱い領域が分かったら、その領域の例を足します。数を増やすだけでは誤りまで学びかねないため、講師が確かめた新しい情報を使います。長年同じやり方で授業をしてきた人が、従来の方法にこだわる可能性も計画に入れます。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_ans.pdf)",
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_qs.pdf",
     "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_ans.pdf",
     "sourceAttribution": "出典：IPA（独立行政法人情報処理推進機構）2025年秋期 プロジェクトマネージャ 午後I",
@@ -88,7 +88,7 @@ export const PM_QUESTIONS_2025_AUTUMN_PM1: Question[] = [
     "answerImageAltTexts": [
       "IPA公式解答例 問2（公式PDF 1ページ）"
     ],
-    "explanation": "影響度が高い相手について、支持しない理由と期待する利益を把握して関与策を選ぶ。ワークショップ、問合せ対応、トレーニング、データ移行は、それぞれの遅延リスクと必要な準備を対応させて考える。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_ans.pdf)",
+    "explanation": "**設問1　誰の何を変えるか**\nステークホルダは、プロジェクトに関係する人や組織です。K役員は支持していないだけでなく、意思決定への影響度が高いので重視します。懸念は、標準機能に合わせることで営業の柔軟さや対応の速さが落ちることです。一方、W社にとっては、新しい顧客管理システムの導入が開発・保守をさらに受注する機会になります。相手ごとに関心が違うので、伝える内容も変えます。\n\n**設問2　準備の目的を説明する**\n全国の営業所から質問が来るので、滞りなく答えられる体制を作ります。機能が営業の仕事に合うかを事前に検討してもらえば、話合いの場で具体的な説明ができ、要件を決める作業の遅れを減らせます。トレーニングとデータ移行は別の山場です。答えには、研修が予定どおり始まること、旧システムのデータが新システムに滞りなく移ることを、違う目的として書き分けます。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_ans.pdf)",
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_qs.pdf",
     "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_ans.pdf",
     "sourceAttribution": "出典：IPA（独立行政法人情報処理推進機構）2025年秋期 プロジェクトマネージャ 午後I",
@@ -133,7 +133,7 @@ export const PM_QUESTIONS_2025_AUTUMN_PM1: Question[] = [
     "answerImageAltTexts": [
       "IPA公式解答例 問3（公式PDF 2ページ）"
     ],
-    "explanation": "法改正への対応を顧客価値と定量効果につなげて、業務部門と開発側の役割を整理する。先行着手の手戻りや追加要員の品質リスクを評価し、個別作業の余裕とプロジェクト全体のバッファを区別する。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_ans.pdf)",
+    "explanation": "**設問1・2　規制緩和をどう生かすか**\n規制が緩くなってできるようになったことを、顧客が使いやすくなる機能へ結び付けます。効果は、例えば事務時間や扱える件数の変化など、数字で比べられる形にします。顧客の仕事と要望を知る業務部門が責任を持ち、開発側はその目的を満たすシステムを作ります。答えではC部長に何を理解してもらうかまで示します。\n\n**設問3　短縮策と副作用**\n仕様が決まる前に開発すれば早く始められますが、決まった内容と違えば作り直しになります。人を増やしても、追加メンバーの業務知識が不足すれば品質が落ちるおそれがあります。余裕時間は作業ごとに配る方法と、全体の末尾にまとめる方法があります。本問では後者を使って全体の遅れに備えます。それでも間に合わなければ、規制緩和に対応する部分の公開時期を延期します。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_ans.pdf)",
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_qs.pdf",
     "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_ans.pdf",
     "sourceAttribution": "出典：IPA（独立行政法人情報処理推進機構）2025年秋期 プロジェクトマネージャ 午後I",

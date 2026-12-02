@@ -123,7 +123,7 @@ export const PM_QUESTIONS_2022_AUTUMN_AM2: Question[] = [
       "エ": "動乱期(Storming)"
     },
     "answer": "エ",
-    "explanation": "タックマンモデルの「動乱期 (Storming)」は、チームメンバー間で意見の相違や対立が生じる段階です。メンバーの異なる考え方や価値観が明確になり、それぞれの意見を主張し合うことが特徴です。",
+    "explanation": "チームができたばかりの成立期には、メンバーが互いを知り始めます。その後、進め方や役割について各自の考えが出て、意見がぶつかることがあります。この段階を動乱期と呼びます。協力のやり方がそろい始める安定期や、共通の目標に向けて働ける遂行期より前です。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2022h04_2/2022h04a_pm_am2_qs.pdf",
