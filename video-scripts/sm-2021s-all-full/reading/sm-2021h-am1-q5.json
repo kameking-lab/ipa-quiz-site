@@ -31,7 +31,7 @@
     "answer_official_label": "エ"
   },
   "ask": {
-    "text": "区間0≦x≦1におけるy = f(x) の傾向を表すグラフはどれか。",
+    "text": "2台を直列にした枝を2本並列にすると、1台の稼働率と全体の稼働率はどう関係しますか。グラフを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -193,7 +193,7 @@
       "id": "q5.10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "区間0以下エックス以下1におけるワイイコールエフ、エックス、 の傾向を表すグラフはどれか。",
+      "say": "2台を直列にした枝を2本並列にすると、1台の稼働率と全体の稼働率はどう関係しますか。グラフを1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -215,7 +215,7 @@
       "id": "q5.12",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "条件を整理します。1台の稼働率はエックス、2台を直列、同じ枝を2本並列、0以下エックス以下1。",
+      "say": "条件を確認します。1台の稼働率はエックスです。0以上1以下です。2台を直列につないだ枝を2本作り、その2本を並列につなぎます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -243,10 +243,43 @@
       "choice_label": "エ"
     },
     {
+      "id": "q5.a401",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「途中で常に、全体の稼働率が1台より高い」というグラフでした。1台が0.5のとき、全体は0.4375なので合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q5.a402",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「途中で常に、全体の稼働率が1台より低い」というグラフでした。1台が0.9のとき、全体は0.9639なので合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.a403",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「左では全体が1台より高く、右では低い」というグラフでした。1台が0.5と0.9のときの比較は、その逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
       "id": "q5.15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "稼働率はまず直列の枝ごとに求め、並列では両方が止まる場合を引きます。",
+      "say": "直列では全部が動く場合を掛け算し、並列では全部が止まる場合を1から引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -259,24 +292,24 @@
       "verdict": "incorrect",
       "judgement_span": "(0,0)から(1,1)へ増加し、途中は直線y＝xより上にある曲線。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q5.14"
+      "reason_mode": "brief",
+      "covered_by": "q5.a401"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "(0,0)から(1,1)へ増加し、途中は直線y＝xより下にある曲線。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q5.14"
+      "reason_mode": "brief",
+      "covered_by": "q5.a402"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "(0,0)から(1,1)へ増加し、左側で直線y＝xより上、途中で交差し右側で下になる曲線。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q5.14"
+      "reason_mode": "brief",
+      "covered_by": "q5.a403"
     },
     {
       "choice_label": "エ",

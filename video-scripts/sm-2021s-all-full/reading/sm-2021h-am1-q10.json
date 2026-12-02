@@ -167,10 +167,43 @@
       "choice_label": "ウ"
     },
     {
+      "id": "q10.a401",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「アドレスを反転し、反転していないマスクと論理積を取る」式でした。このマスクでは、取り出したい機器の部分が0のままです。論理積を取ると、その部分が消えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.a402",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「アドレスとマスクの論理和を取り、その結果を反転する」式でした。マスクが0のところでも、最後に反転してしまい、機器を表す元の数字が残りません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.a403",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「アドレスと、反転したマスクの論理和を取る」式でした。機器を表す部分で、反転したマスクは1です。論理和ではその部分がすべて1になり、元の数字が残りません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
       "id": "q10.11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ホスト部はマスクで0だったビットなので、マスクを反転してから論理積を取ります。",
+      "say": "必要な桁を残すには、その桁だけが1のマスクを作り、元の数字と論理積を取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,16 +216,16 @@
       "verdict": "incorrect",
       "judgement_span": "~a&m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q10.10"
+      "reason_mode": "brief",
+      "covered_by": "q10.a401"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "~(a|m)",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q10.10"
+      "reason_mode": "brief",
+      "covered_by": "q10.a402"
     },
     {
       "choice_label": "ウ",
@@ -207,8 +240,8 @@
       "verdict": "incorrect",
       "judgement_span": "a|~m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q10.10"
+      "reason_mode": "brief",
+      "covered_by": "q10.a403"
     }
   ],
   "visuals": [
@@ -239,6 +272,16 @@
       "literal": "&",
       "meaning": "アンド",
       "reading": "アンド"
+    },
+    {
+      "literal": "IPv4",
+      "meaning": "32ビットで宛先の住所を表す通信規格",
+      "reading": "アイピーバージョン4"
+    },
+    {
+      "literal": "IP",
+      "meaning": "ネットワークをまたいでデータを届けるための取り決め",
+      "reading": "アイピー"
     }
   ]
 }
