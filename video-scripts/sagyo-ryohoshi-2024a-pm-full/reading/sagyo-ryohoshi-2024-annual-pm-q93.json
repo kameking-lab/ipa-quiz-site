@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。遺伝性疾患であるです。",
+      "say": "正解は1番。遺伝性疾患であるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「遺伝性疾患である」という内容でした。Xの記述、連鎖劣性遺伝形式をとる遺伝性疾患で、ジストロフィン遺伝子の異常により筋線維が壊れやすくなります。",
+      "say": "1番は「遺伝性疾患である」という内容でした。エックスの記述、連鎖劣性遺伝形式をとる遺伝性疾患で、ジストロフィン遺伝子の異常により筋線維が壊れやすくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -152,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「女性に多く発症する」という内容でした。Xの記述、連鎖劣性遺伝のため、発症するのはほぼ男児です。女性は多くが保因者にとどまります。",
+      "say": "2番は「女性に多く発症する」という内容でした。エックスの記述、連鎖劣性遺伝のため、発症するのはほぼ男児です。女性は多くが保因者にとどまります。",
       "transform_codes": [
         "label",
         "format",
@@ -201,9 +201,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "Xの記述、連鎖劣性遺伝形式をとる遺伝性疾患で、ジストロフィン遺伝子の異常により筋線維が壊れやすくなります。",
+      "say": "エックスの記述、連鎖劣性遺伝形式をとる遺伝性疾患で、ジストロフィン遺伝子の異常により筋線維が壊れやすくなります。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -215,7 +216,7 @@
       "judgement_span": "遺伝性疾患である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -223,7 +224,7 @@
       "judgement_span": "女性に多く発症する。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "3",
@@ -231,7 +232,7 @@
       "judgement_span": "主に成人後に発症する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -239,7 +240,7 @@
       "judgement_span": "感染が発症の契機となる。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -247,7 +248,7 @@
       "judgement_span": "平均寿命は約60 歳である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -265,6 +266,11 @@
       "literal": "30〜40",
       "meaning": "数値の範囲",
       "reading": "30から40"
+    },
+    {
+      "literal": "X",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エックス"
     }
   ]
 }

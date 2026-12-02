@@ -63,10 +63,11 @@
       "id": "s03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "52歳の男性。右利き。脳梗塞による右片麻痺。発症後14日目に回復期リハビリテーション病棟へ転棟した。意識は清明で、認知機能に問題はない。Brunnstrom法ステージ上肢III、手指III、下肢V。疼痛や浮腫はない。機能回復を目的とした作業療法を図に示す。現時点でこの患者の右上肢に行う訓練で最も適切なのはどれか。",
+      "say": "52歳の男性。右利き。脳梗塞による右片麻痺。発症後14日目に回復期リハビリテーション病棟へ転棟した。意識は清明で、認知機能に問題はない。Brunnstrom法ステージ上肢III、手指III、下肢ブイ。疼痛や浮腫はない。機能回復を目的とした作業療法を図に示す。現時点でこの患者の右上肢に行う訓練で最も適切なのはどれか。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -199,7 +200,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「立位での輪投げ。立った状態で輪を台の棒に向けて投げています」という内容でした。輪投げには上肢を狙った方向へ動かすことと、適切な時点で輪を離すことが必要です。立位保持ができる下肢Vであっても、上肢、手指IIIの課題としてその操作能力まで確保されるわけではない。",
+      "say": "2番は「立位での輪投げ。立った状態で輪を台の棒に向けて投げています」という内容でした。輪投げには上肢を狙った方向へ動かすことと、適切な時点で輪を離すことが必要です。立位保持ができる下肢ブイであっても、上肢、手指IIIの課題としてその操作能力まで確保されるわけではない。",
       "transform_codes": [
         "label",
         "format",
@@ -248,7 +249,7 @@
       "judgement_span": "ペグ差し",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "2",
@@ -256,7 +257,7 @@
       "judgement_span": "立位での輪投げ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "3",
@@ -264,7 +265,7 @@
       "judgement_span": "両手でボールを受ける",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s15"
     },
     {
       "choice_label": "4",
@@ -272,7 +273,7 @@
       "judgement_span": "輪を背中で持ち替え",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "5",
@@ -280,7 +281,7 @@
       "judgement_span": "肘伸展位での窓拭き",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s16"
     }
   ],
   "figures": [
@@ -347,6 +348,11 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "V",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ブイ"
     }
   ],
   "visuals": [

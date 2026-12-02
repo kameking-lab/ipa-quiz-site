@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「嘔吐」という内容でした。胃液、H⁺とCl⁻、の喪失により、代謝性アルカローシスをきたします。",
+      "say": "1番は「嘔吐」という内容でした。胃液、エイチ⁺とCl⁻、の喪失により、代謝性アルカローシスをきたします。",
       "transform_codes": [
         "label",
         "format"
@@ -197,9 +197,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "胃液、H⁺とCl⁻、の喪失により、代謝性アルカローシスをきたします。",
+      "say": "胃液、エイチ⁺とCl⁻、の喪失により、代謝性アルカローシスをきたします。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -211,7 +212,7 @@
       "judgement_span": "嘔　吐",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -219,7 +220,7 @@
       "judgement_span": "飢　餓",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "3",
@@ -227,7 +228,7 @@
       "judgement_span": "下　痢",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -235,7 +236,7 @@
       "judgement_span": "重症の喘息",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -243,7 +244,7 @@
       "judgement_span": "CO2 ナルコーシス",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "visuals": [
@@ -261,6 +262,13 @@
           "胃液、H+とCl−、の喪失により、代謝性アルカローシスをきたします"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "H",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エイチ"
     }
   ]
 }
