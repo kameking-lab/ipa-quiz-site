@@ -119,7 +119,13 @@ export function questionSnippet(q: Question): string {
   const cta = q.exam === "khk-reito-1" && isSelfReviewedDescriptiveQuestion(q)
     ? "公式解答例と独自解説で、記述・作図を無料で自己確認できます。"
     : q.explanationCoverage === "official-summary" ? "公式正答と一般解説を確認し、無料で演習できます。" : CTA;
-  const identity = context.length > 43 || q.session === "am1" ? questionSearchIdentity(q) : context;
+  let identity = context;
+  if (context.length > 43 || q.session === "am1") {
+    identity = questionSearchIdentity(q);
+    if (category && !identity.includes(category) && identity.length + category.length < 50) {
+      identity += "・" + category;
+    }
+  }
   const source = "【" + identity + "】";
   const lead = truncate(searchableStem(q), DESCRIPTION_MAX - source.length - cta.length - 1);
   const description = lead + " " + cta + source;
