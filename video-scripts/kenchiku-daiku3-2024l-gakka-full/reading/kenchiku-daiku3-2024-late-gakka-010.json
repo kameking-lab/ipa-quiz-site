@@ -21,7 +21,7 @@
     "answer_official_label": "×"
   },
   "ask": {
-    "text": "記述の内容は正しいですか、誤っていますか。",
+    "text": "さしがねの裏目は、表目を√3倍した目盛りですか。",
     "direction": "other",
     "selection": "one"
   },
@@ -79,7 +79,7 @@
       "id": "q10.05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "記述の内容は正しいですか、誤っていますか。",
+      "say": "さしがねの裏目は、表目をルート3倍した目盛りですか。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -101,7 +101,7 @@
       "id": "q10.07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "記述は、さしがねの裏目は、表目の ルート 3倍した目盛りとなる、という内容でした。さしがねの裏目は、表目を ルート 2倍した目盛りに対応します。ルート 3倍としている点が誤りです。正方形の一辺と対角線の関係で理解できます。",
+      "say": "ばつ。さしがねの裏目を表目のルート3倍とする記述は誤りです。さしがねは、木材に直角の線を引くためのエル字形の定規です。裏側の目盛りでは、正方形の対角線を測って、1辺の長さを読み取れます。対角線が1辺のルート2倍なので、裏目の間隔も表目のルート2倍です。まるのルート3倍とは違います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -113,7 +113,7 @@
       "id": "q10.08",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "正方形の一辺と対角線の関係で理解できます。",
+      "say": "さしがねの裏目は、正方形の対角線と1辺をつなぐ目盛りです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -128,7 +128,7 @@
       "verdict": "correct",
       "judgement_span": "正しい（○）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q10.07"
       ]
@@ -159,6 +159,16 @@
       "literal": "」",
       "meaning": "書式",
       "reading": ""
+    },
+    {
+      "literal": "√3",
+      "meaning": "設問の目盛りの倍率を表す平方根",
+      "reading": "ルート3"
+    },
+    {
+      "literal": "√2",
+      "meaning": "正方形の対角線と一辺の比",
+      "reading": "ルート2"
     }
   ],
   "visuals": [
