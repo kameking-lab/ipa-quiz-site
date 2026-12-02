@@ -36,7 +36,7 @@
     "answer_official_label": "b"
   },
   "ask": {
-    "text": "主訴の改善のためにまず行うのはどれか。 1 つ選べ。",
+    "text": "主訴の改善のためにまず行うのはどれか。 1つ選べ。",
     "direction": "other",
     "selection": "one"
   },
@@ -78,7 +78,7 @@
       "id": "q60.04",
       "role": "condition",
       "source_ref": "conditions[0]",
-      "say": "表で示された歯種は、原表の順に3、2、1、1、2、3番です。 唇側の深さはミリメートルで、3番は、2、3、3。2番は、3、2、3。1番は、4、4、5、出血あり。1番は、4、出血あり、4、5。2番は、3、2、3。3番は、3、3、2。 口蓋側の深さはミリメートルで、3番は、3、3、3。2番は、3、3、3。1番は、5、出血あり、4、5、出血あり。1番は、5、出血あり、4、5、出血あり。2番は、3、2、3。3番は、3、3、3。 動揺度は原表の順に、1、1、2、2、1、1。 プロービング深さ、mm。 丸印 、プロービング時の出血。 Miller の判定基準。",
+      "say": "表で示された歯種は、原表の順に3、2、1、1、2、3番です。 唇側の深さはミリメートルで、3番は、2、3、3。2番は、3、2、3。1番は、4、4、5、出血あり。1番は、4、出血あり、4、5。2番は、3、2、3。3番は、3、3、2。 口蓋側の深さはミリメートルで、3番は、3、3、3。2番は、3、3、3。1番は、5、出血あり、4、5、出血あり。1番は、5、出血あり、4、5、出血あり。2番は、3、2、3。3番は、3、3、3。 動揺度は原表の順に、1、1、2、2、1、1。 プロービング深さ、ミリメートル。 丸印 、プロービング時の出血。 Miller の判定基準。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -100,7 +100,7 @@
       "id": "q60.06",
       "role": "figure_overview",
       "source_ref": "figure[1]",
-      "say": "資料は、口腔内写真とエックス線画像と表です。各項目と、それに対応する値や条件を比べます。",
+      "say": "別冊22エーは初診時の口腔内写真、22 ビーは義歯装着時の口腔内写真、22シーはエックス線画像です。",
       "transform_codes": [
         "figure"
       ],
@@ -175,7 +175,7 @@
       "id": "q60.12",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "主訴の改善のためにまず行うのはどれか。 1 つ選べ。",
+      "say": "主訴の改善のためにまず行うのはどれか。 1つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,6 +213,17 @@
       "choice_label": "b"
     },
     {
+      "id": "q60.17",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エー番の下顎前歯部の削合、シー番の上顎左側側切歯の歯冠補綴、ディー番の所有している義歯を用いた咬合挙上、イー番のスケーリング・ルートプレーニングは、今の条件に当てはまりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "q60.16",
       "role": "summary",
       "source_ref": "prompt",
@@ -230,7 +241,7 @@
       "judgement_span": "下顎前歯部の削合",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q60.15"
+      "covered_by": "q60.17"
     },
     {
       "choice_label": "b",
@@ -246,7 +257,7 @@
       "judgement_span": "上顎左側側切歯の歯冠補綴",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q60.15"
+      "covered_by": "q60.17"
     },
     {
       "choice_label": "d",
@@ -254,7 +265,7 @@
       "judgement_span": "所有している義歯を用いた咬合挙上",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q60.15"
+      "covered_by": "q60.17"
     },
     {
       "choice_label": "e",
@@ -262,7 +273,7 @@
       "judgement_span": "スケーリング・ルートプレーニング",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q60.15"
+      "covered_by": "q60.17"
     }
   ],
   "imageUrls": [
@@ -316,6 +327,41 @@
       "literal": "④",
       "meaning": "問題中のラベル・演算・単位の表記",
       "reading": "丸4番"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "B",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "a",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "イー"
     }
   ]
 }

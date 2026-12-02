@@ -33,7 +33,7 @@
     "answer_official_label": "a"
   },
   "ask": {
-    "text": "適切な対応はどれか。 1 つ選べ。",
+    "text": "左上顎洞にエックス線不透過像があり、左上の大臼歯は生活反応を示す場合、適切な対応を1つ選べ。",
     "direction": "correct",
     "selection": "one"
   },
@@ -62,7 +62,7 @@
       "id": "q61.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "左側上顎洞内のエックス線不透過像を指摘された患者のエックス線画像、別冊番号23エー、と歯科用コーンビームCT、別冊番号23ビー、を別に示す。上顎左側大臼歯はすべて歯髄電気診で生活反応を示し、動揺や打診痛も認めない。 適切な対応はどれか。1 つ選べ。",
+      "say": "左側上顎洞内のエックス線不透過像を指摘された患者のエックス線画像、別冊番号23エー、と歯科用コーンビームシーティー、別冊番号23ビー、を別に示す。上顎左側大臼歯はすべて歯髄電気診で生活反応を示し、動揺や打診痛も認めない。 適切な対応はどれか。1 つ選べ。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -74,7 +74,7 @@
       "id": "q61.04",
       "role": "figure_overview",
       "source_ref": "figure[1]",
-      "say": "資料は、エックス線画像とCTです。",
+      "say": "別冊23エーは上顎洞内のエックス線不透過像を指摘された患者のエックス線画像、23ビーは歯科用コーンビームシーティーです。",
       "transform_codes": [
         "figure"
       ],
@@ -149,7 +149,7 @@
       "id": "q61.10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "適切な対応はどれか。 1 つ選べ。",
+      "say": "左上顎洞にエックス線不透過像があり、左上の大臼歯は生活反応を示す場合、適切な対応を1つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,6 +187,17 @@
       "choice_label": "a"
     },
     {
+      "id": "q61.15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ビー番の穿刺吸引、シー番の開窓、ディー番の摘出、イー番の上顎洞根治術は、今の条件に当てはまりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "q61.14",
       "role": "summary",
       "source_ref": "prompt",
@@ -212,7 +223,7 @@
       "judgement_span": "穿刺吸引",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q61.13"
+      "covered_by": "q61.15"
     },
     {
       "choice_label": "c",
@@ -220,7 +231,7 @@
       "judgement_span": "開　窓",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q61.13"
+      "covered_by": "q61.15"
     },
     {
       "choice_label": "d",
@@ -228,7 +239,7 @@
       "judgement_span": "摘　出",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q61.13"
+      "covered_by": "q61.15"
     },
     {
       "choice_label": "e",
@@ -236,7 +247,7 @@
       "judgement_span": "上顎洞根治術",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q61.13"
+      "covered_by": "q61.15"
     }
   ],
   "imageUrls": [
@@ -278,6 +289,38 @@
     {
       "claim": "設問と解説の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-02seitou.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CT",
+      "meaning": "エックス線で体の断面を見る検査",
+      "reading": "シーティー"
+    },
+    {
+      "literal": "a",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "イー"
     }
   ]
 }

@@ -33,7 +33,7 @@
     "answer_official_label": "e"
   },
   "ask": {
-    "text": "健康日本21、第二次、で認知度の向上が目標に掲げられているのはどれか。 1 つ選べ。",
+    "text": "健康日本21、第二次、で認知度の向上が目標に掲げられているのはどれか。 1つ選べ。",
     "direction": "other",
     "selection": "one"
   },
@@ -132,7 +132,7 @@
       "id": "q15.08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "健康日本21、第二次、で認知度の向上が目標に掲げられているのはどれか。 1 つ選べ。",
+      "say": "健康日本21、第二次、で認知度の向上が目標に掲げられているのはどれか。 1つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "q15.10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー番は、慢性閉塞性肺疾患、シーオーピーディー、という内容でした。健康日本21、第二次、で認知度の向上が目標とされたのはCOPDです。本問が対象とする第二次の目標を確認し、別の計画期間の目標と混同しない。",
+      "say": "イー番は、慢性閉塞性肺疾患、シーオーピーディー、という内容でした。健康日本21、第二次、で認知度の向上が目標とされたのはシーオーピーディーです。本問が対象とする第二次の目標を確認し、別の計画期間の目標と混同しない。",
       "transform_codes": [
         "oral_reference",
         "oral_syntax"
@@ -160,10 +160,21 @@
       "choice_label": "e"
     },
     {
+      "id": "q15.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エー番のエーアイディーエス、ビー番のビー、型肝炎、シー番のフレイル、ディー番の誤嚥性肺炎は、今の条件に当てはまりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "q15.11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "健康日本21、第二次、で認知度の向上が目標とされたのはCOPDです。",
+      "say": "健康日本21、第二次、で認知度の向上が目標とされたのはシーオーピーディーです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +188,7 @@
       "judgement_span": "AIDS",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q15.10"
+      "covered_by": "q15.12"
     },
     {
       "choice_label": "b",
@@ -185,7 +196,7 @@
       "judgement_span": "B 型肝炎",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q15.10"
+      "covered_by": "q15.12"
     },
     {
       "choice_label": "c",
@@ -193,7 +204,7 @@
       "judgement_span": "フレイル",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q15.10"
+      "covered_by": "q15.12"
     },
     {
       "choice_label": "d",
@@ -201,7 +212,7 @@
       "judgement_span": "誤嚥性肺炎",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q15.10"
+      "covered_by": "q15.12"
     },
     {
       "choice_label": "e",
@@ -235,6 +246,43 @@
     {
       "claim": "設問と解説の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-02seitou.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "COPD",
+      "meaning": "慢性閉塞性肺疾患",
+      "reading": "シーオーピーディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "a",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "イー"
     }
   ]
 }

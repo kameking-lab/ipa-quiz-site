@@ -33,7 +33,7 @@
     "answer_official_label": "a"
   },
   "ask": {
-    "text": "転倒時に強打したと考えられる部位はどれか。 1 つ選べ。",
+    "text": "転倒時に強打したと考えられる部位はどれか。 1つ選べ。",
     "direction": "other",
     "selection": "one"
   },
@@ -62,7 +62,7 @@
       "id": "q45.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "48 歳の男性。咬合異常を主訴として来院した。歩道で転倒し、顔面裂傷の処置を受けたという。初診時のパノラマエックス線画像、別冊番号13エー、後頭前頭方向エックス線画像、別冊番号13ビー、及びCT、別冊番号13シー、を別に示す。 転倒時に強打したと考えられる部位はどれか。1 つ選べ。",
+      "say": "48 歳の男性。咬合異常を主訴として来院した。歩道で転倒し、顔面裂傷の処置を受けたという。初診時のパノラマエックス線画像、別冊番号13エー、後頭前頭方向エックス線画像、別冊番号13ビー、及びシーティー、別冊番号13シー、を別に示す。 転倒時に強打したと考えられる部位はどれか。1 つ選べ。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -74,7 +74,7 @@
       "id": "q45.04",
       "role": "figure_overview",
       "source_ref": "figure[1]",
-      "say": "資料は、エックス線画像とCTです。",
+      "say": "別冊13エーは初診時のパノラマエックス線画像、13ビーは後頭前頭方 向エックス線画像、13シーはシーティーです。",
       "transform_codes": [
         "figure"
       ],
@@ -149,7 +149,7 @@
       "id": "q45.10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "転倒時に強打したと考えられる部位はどれか。 1 つ選べ。",
+      "say": "転倒時に強打したと考えられる部位はどれか。 1つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,6 +187,17 @@
       "choice_label": "a"
     },
     {
+      "id": "q45.15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ビー番の右側下顎角部、シー番の右側顎関節部、ディー番の左側下顎角部、イー番の左側顎関節部は、今の条件に当てはまりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "q45.14",
       "role": "summary",
       "source_ref": "prompt",
@@ -212,7 +223,7 @@
       "judgement_span": "右側下顎角部",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q45.13"
+      "covered_by": "q45.15"
     },
     {
       "choice_label": "c",
@@ -220,7 +231,7 @@
       "judgement_span": "右側顎関節部",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q45.13"
+      "covered_by": "q45.15"
     },
     {
       "choice_label": "d",
@@ -228,7 +239,7 @@
       "judgement_span": "左側下顎角部",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q45.13"
+      "covered_by": "q45.15"
     },
     {
       "choice_label": "e",
@@ -236,7 +247,7 @@
       "judgement_span": "左側顎関節部",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q45.13"
+      "covered_by": "q45.15"
     }
   ],
   "imageUrls": [
@@ -279,6 +290,38 @@
     {
       "claim": "設問と解説の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-02seitou.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CT",
+      "meaning": "エックス線で体の断面を見る検査",
+      "reading": "シーティー"
+    },
+    {
+      "literal": "a",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "イー"
     }
   ]
 }

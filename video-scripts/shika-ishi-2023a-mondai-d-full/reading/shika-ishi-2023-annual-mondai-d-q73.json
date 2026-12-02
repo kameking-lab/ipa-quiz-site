@@ -33,7 +33,7 @@
     "answer_official_label": "c"
   },
   "ask": {
-    "text": "適切な対応はどれか。 1 つ選べ。",
+    "text": "上顎前歯部の腫瘤を訴える患者で、適切な対応はどれか。 1つ選べ。",
     "direction": "correct",
     "selection": "one"
   },
@@ -74,7 +74,7 @@
       "id": "q73.04",
       "role": "figure_overview",
       "source_ref": "figure[1]",
-      "say": "資料は、口腔内写真と病理組織像とエックス線画像です。",
+      "say": "別冊26エーは初診時の口腔内写真、26ビーはエックス線画像、26シーは生検時のヘマトキシリンエオジン 染色病理組織像です。",
       "transform_codes": [
         "figure"
       ],
@@ -149,7 +149,7 @@
       "id": "q73.10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "適切な対応はどれか。 1 つ選べ。",
+      "say": "上顎前歯部の腫瘤を訴える患者で、適切な対応はどれか。 1つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,6 +187,17 @@
       "choice_label": "c"
     },
     {
+      "id": "q73.15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エー番の経過観察、ビー番の抗菌薬投与、ディー番の上顎部分切除、イー番の放射線療法は、今の条件に当てはまりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "q73.14",
       "role": "summary",
       "source_ref": "prompt",
@@ -204,7 +215,7 @@
       "judgement_span": "経過観察",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q73.13"
+      "covered_by": "q73.15"
     },
     {
       "choice_label": "b",
@@ -212,7 +223,7 @@
       "judgement_span": "抗菌薬投与",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q73.13"
+      "covered_by": "q73.15"
     },
     {
       "choice_label": "c",
@@ -228,7 +239,7 @@
       "judgement_span": "上顎部分切除",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q73.13"
+      "covered_by": "q73.15"
     },
     {
       "choice_label": "e",
@@ -236,7 +247,7 @@
       "judgement_span": "放射線療法",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q73.13"
+      "covered_by": "q73.15"
     }
   ],
   "imageUrls": [
@@ -279,6 +290,48 @@
     {
       "claim": "設問と解説の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-02seitou.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "H-E",
+      "meaning": "病理組織を観察するための染色に使う色素",
+      "reading": "ヘマトキシリンエオジン"
+    },
+    {
+      "literal": "E",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "H",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "a",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "イー"
     }
   ]
 }

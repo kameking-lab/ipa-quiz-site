@@ -36,7 +36,7 @@
     ]
   },
   "ask": {
-    "text": "歯科治療に際して留意すべき事項はどれか。 2 つ選べ。",
+    "text": "歯科治療に際して留意すべき事項はどれか。 2つ選べ。",
     "direction": "other",
     "selection": "all"
   },
@@ -77,7 +77,7 @@
       "id": "q52.04",
       "role": "figure_overview",
       "source_ref": "figure[1]",
-      "say": "資料は、口腔内写真です。",
+      "say": "別冊16エーは初診時の口腔内写真です。",
       "transform_codes": [
         "figure"
       ],
@@ -142,7 +142,7 @@
       "id": "q52.10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "歯科治療に際して留意すべき事項はどれか。 2 つ選べ。",
+      "say": "歯科治療に際して留意すべき事項はどれか。 2つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,6 +191,17 @@
       "choice_label": "e"
     },
     {
+      "id": "q52.16",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エー番の局所麻酔は使用しない、ビー番の全身麻酔が推奨される、ディー番のハンドオーバーマウス法で対応するは、今の条件に当てはまりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "q52.15",
       "role": "summary",
       "source_ref": "prompt",
@@ -208,7 +219,7 @@
       "judgement_span": "局所麻酔は使用しない。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q52.13"
+      "covered_by": "q52.16"
     },
     {
       "choice_label": "b",
@@ -216,7 +227,7 @@
       "judgement_span": "全身麻酔が推奨される。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q52.13"
+      "covered_by": "q52.16"
     },
     {
       "choice_label": "c",
@@ -232,7 +243,7 @@
       "judgement_span": "ハンドオーバーマウス法で対応する。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q52.13"
+      "covered_by": "q52.16"
     },
     {
       "choice_label": "e",
@@ -291,6 +302,33 @@
     {
       "claim": "設問と解説の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-02seitou.pdf#page=2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "イー"
     }
   ]
 }

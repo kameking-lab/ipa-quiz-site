@@ -39,7 +39,7 @@
     ]
   },
   "ask": {
-    "text": "術中の所見を踏まえ、次に行う処置はどれか。 2 つ選べ。",
+    "text": "術中の所見を踏まえ、次に行う処置はどれか。 2つ選べ。",
     "direction": "other",
     "selection": "all"
   },
@@ -81,7 +81,7 @@
       "id": "q39.04",
       "role": "condition",
       "source_ref": "conditions[0]",
-      "say": "表で示された歯種は、原表の順に3、2、1番です。 頰側の深さはミリメートルで、3番は、3、3、4。2番は、4、3、4。1番は、4、3、3。 口蓋側の深さはミリメートルで、3番は、3、3、4。2番は、5、出血あり、8、出血あり、5、出血あり。1番は、4、3、4。 動揺度は原表の順に、0、2、0。 プロービング深さ、mm。 丸印 、プロービング時の出血。 Miller の判定基準。",
+      "say": "表で示された歯種は、原表の順に3、2、1番です。 頰側の深さはミリメートルで、3番は、3、3、4。2番は、4、3、4。1番は、4、3、3。 口蓋側の深さはミリメートルで、3番は、3、3、4。2番は、5、出血あり、8、出血あり、5、出血あり。1番は、4、3、4。 動揺度は原表の順に、0、2、0。 プロービング深さ、ミリメートル。 丸印 、プロービング時の出血。 Miller の判定基準。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q39.12",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "術中の所見を踏まえ、次に行う処置はどれか。 2 つ選べ。",
+      "say": "術中の所見を踏まえ、次に行う処置はどれか。 2つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -227,6 +227,17 @@
       "choice_label": "e"
     },
     {
+      "id": "q39.18",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エー番の根面処理、ビー番の歯肉整形、シー番の自家骨移植は、今の条件に当てはまりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "q39.17",
       "role": "summary",
       "source_ref": "prompt",
@@ -244,7 +255,7 @@
       "judgement_span": "根面処理",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q39.15"
+      "covered_by": "q39.18"
     },
     {
       "choice_label": "b",
@@ -252,7 +263,7 @@
       "judgement_span": "歯肉整形",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q39.15"
+      "covered_by": "q39.18"
     },
     {
       "choice_label": "c",
@@ -260,7 +271,7 @@
       "judgement_span": "自家骨移植",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q39.15"
+      "covered_by": "q39.18"
     },
     {
       "choice_label": "d",
@@ -339,6 +350,36 @@
       "literal": "⑧",
       "meaning": "問題中のラベル・演算・単位の表記",
       "reading": "丸8番"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "a",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "選択肢または本文中の識別記号",
+      "reading": "イー"
     }
   ]
 }
