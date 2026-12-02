@@ -49,10 +49,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "保健所に関する次の記述のうち、正しいものの組合せはどれか。aの記述、保健所は、国が直轄する出先機関として全国に配置されている。bの記述、保健所の所長は、原則として医師が任命されることとなっている。cの記述、保健所は、地域保健法に基づき、住宅、水道、下水道、廃棄物の処理、清掃その他の環境の衛生に関する業務を行う。dの記述、保健所は、地域保健法に基づき、介護老人保健施設の許可に関する業務を行う。",
+      "say": "保健所に関する次の記述のうち、正しいものの組合せはどれか。エーの記述、保健所は、国が直轄する出先機関として全国に配置されている。ビーの記述、保健所の所長は、原則として医師が任命されることとなっている。シーの記述、保健所は、地域保健法に基づき、住宅、水道、下水道、廃棄物の処理、清掃その他の環境の衛生に関する業務を行う。ディーの記述、保健所は、地域保健法に基づき、介護老人保健施設の許可に関する業務を行う。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -60,7 +61,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。aとb。",
+      "say": "1番。エーとビー。",
       "transform_codes": [
         "label",
         "format"
@@ -71,7 +72,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。bとc。",
+      "say": "2番。ビーとシー。",
       "transform_codes": [
         "label",
         "format"
@@ -82,7 +83,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。cとd。",
+      "say": "3番。シーとディー。",
       "transform_codes": [
         "label",
         "format"
@@ -93,7 +94,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。aとd。",
+      "say": "4番。エーとディー。",
       "transform_codes": [
         "label",
         "format"
@@ -114,7 +115,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。bとcです。",
+      "say": "正解は2番。ビーとシーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +126,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「bとc」という内容でした。正しい選択肢です。bについて、地域保健法施行令第4条第1項は保健所の所長を医師と定めています。医師を充てることが著しく困難な場合に限り、同条第2項で医師でない者を期間を限って充てる例外があるため、「原則として医師」といえます。cについて、地域保健法第6条第4号は、住宅、水道、下水道、廃棄物の処理、清掃その他の環境の衛生に関する事項を保健所の業務に挙げています。どちらも正しいので、この組合せが公式の正答です。",
+      "say": "2番は「ビーとc」という内容でした。正しい選択肢です。ビーについて、地域保健法施行令第4条第1項は保健所の所長を医師と定めています。医師を充てることが著しく困難な場合に限り、同条第2項で医師でない者を期間を限って充てる例外があるため、「原則として医師」といえます。シーについて、地域保健法第6条第4号は、住宅、水道、下水道、廃棄物の処理、清掃その他の環境の衛生に関する事項を保健所の業務に挙げています。どちらも正しいので、この組合せが公式の正答です。",
       "transform_codes": [
         "label",
         "format",
@@ -137,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「aとb」という内容でした。誤りです。aは保健所を国が直轄する出先機関としていますが、保健所は都道府県等が設置するものです。bは正しいものの、aが誤りなので組合せとして成立しません。",
+      "say": "1番は「エーとb」という内容でした。誤りです。エーは保健所を国が直轄する出先機関としていますが、保健所は都道府県等が設置するものです。ビーは正しいものの、エーが誤りなので組合せとして成立しません。",
       "transform_codes": [
         "label",
         "format"
@@ -148,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「cとd」という内容でした。誤りです。cは正しいですが、dの介護老人保健施設の許可を地域保健法に基づく保健所の業務としている点が誤りです。",
+      "say": "3番は「シーとd」という内容でした。誤りです。シーは正しいですが、ディーの介護老人保健施設の許可を地域保健法に基づく保健所の業務としている点が誤りです。",
       "transform_codes": [
         "label",
         "format"
@@ -159,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「aとd」という内容でした。誤りです。aもdも誤りの記述なので、どちらも正しい組合せにはなりません。",
+      "say": "4番は「エーとd」という内容でした。誤りです。aもdも誤りの記述なので、どちらも正しい組合せにはなりません。",
       "transform_codes": [
         "label",
         "format"
@@ -184,7 +185,7 @@
       "judgement_span": "aとb",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -192,7 +193,7 @@
       "judgement_span": "bとc",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     },
     {
       "choice_label": "3",
@@ -200,7 +201,7 @@
       "judgement_span": "cとd",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "4",
@@ -208,7 +209,7 @@
       "judgement_span": "aとd",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -231,6 +232,26 @@
       "literal": "d ",
       "meaning": "記述ラベル",
       "reading": "dの記述、"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
     }
   ],
   "evidence": [

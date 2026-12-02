@@ -49,10 +49,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "皮膚付属器官に関する次の記述のうち、正しいものの組合せはどれか。aの記述、脂腺孔は、毛隆起の部位より下方に開いている。bの記述、毛髄質は、胎生毛や軟毛を含むすべての毛にある。cの記述、眉毛や鼻毛は、高齢になるとその成長期が長くなる。dの記述、思春期になり、性ホルモンの影響で変化する毛を性毛という。",
+      "say": "皮膚付属器官に関する次の記述のうち、正しいものの組合せはどれか。エーの記述、脂腺孔は、毛隆起の部位より下方に開いている。ビーの記述、毛髄質は、胎生毛や軟毛を含むすべての毛にある。シーの記述、眉毛や鼻毛は、高齢になるとその成長期が長くなる。ディーの記述、思春期になり、性ホルモンの影響で変化する毛を性毛という。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -60,7 +61,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。aとb。",
+      "say": "1番。エーとビー。",
       "transform_codes": [
         "label",
         "format"
@@ -71,7 +72,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。bとc。",
+      "say": "2番。ビーとシー。",
       "transform_codes": [
         "label",
         "format"
@@ -82,7 +83,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。cとd。",
+      "say": "3番。シーとディー。",
       "transform_codes": [
         "label",
         "format"
@@ -93,7 +94,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。aとd。",
+      "say": "4番。エーとディー。",
       "transform_codes": [
         "label",
         "format"
@@ -114,7 +115,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。cとdです。",
+      "say": "正解は3番。シーとディーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +126,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「cとd」という内容でした。正しいです。cとdはどちらも正しい記述です。眉毛や鼻毛は高齢になると成長期が長くなります。思春期に性ホルモンの影響で変化する毛は性毛です。",
+      "say": "3番は「シーとd」という内容でした。正しいです。シーとディーはどちらも正しい記述です。眉毛や鼻毛は高齢になると成長期が長くなります。思春期に性ホルモンの影響で変化する毛は性毛です。",
       "transform_codes": [
         "label",
         "format"
@@ -136,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「aとb」という内容でした。誤りです。aもbも誤りの記述なので、この組合せは成り立ちません。",
+      "say": "1番は「エーとb」という内容でした。誤りです。aもbも誤りの記述なので、この組合せは成り立ちません。",
       "transform_codes": [
         "label",
         "format"
@@ -147,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「bとc」という内容でした。誤りです。bは誤りです。胎生毛や軟毛には毛髄質がないことが多く、すべての毛にあるわけではありません。cは正しいですが、組合せとしては不適切です。",
+      "say": "2番は「ビーとc」という内容でした。誤りです。ビーは誤りです。胎生毛や軟毛には毛髄質がないことが多く、すべての毛にあるわけではありません。シーは正しいですが、組合せとしては不適切です。",
       "transform_codes": [
         "label",
         "format"
@@ -158,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「aとd」という内容でした。誤りです。dは正しいですが、aは誤りです。脂腺は毛包の上部に開口し、脂腺孔は毛隆起より上方にあります。",
+      "say": "4番は「エーとd」という内容でした。誤りです。ディーは正しいですが、エーは誤りです。脂腺は毛包の上部に開口し、脂腺孔は毛隆起より上方にあります。",
       "transform_codes": [
         "label",
         "format"
@@ -183,7 +184,7 @@
       "judgement_span": "aとb",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -191,7 +192,7 @@
       "judgement_span": "bとc",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "3",
@@ -199,7 +200,7 @@
       "judgement_span": "cとd",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     },
     {
       "choice_label": "4",
@@ -207,7 +208,7 @@
       "judgement_span": "aとd",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -230,6 +231,26 @@
       "literal": "d ",
       "meaning": "記述ラベル",
       "reading": "dの記述、"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
     }
   ],
   "visuals": [

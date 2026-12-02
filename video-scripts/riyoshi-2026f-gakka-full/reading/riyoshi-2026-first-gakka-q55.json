@@ -49,10 +49,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "シャンプーイングに関する次の記述のうち、正しいものの組合せはどれか。aの記述、シャンプー剤は、手のひらに取ってよくのばし毛髪全体につける。bの記述、泡立ちが悪いときはシャンプー剤をつけ足す。cの記述、薬液処理の前には頭皮の汚れを落とすために強くしっかり洗う。dの記述、リンシングは、シャンプー剤が残らないよう十分洗い流す。",
+      "say": "シャンプーイングに関する次の記述のうち、正しいものの組合せはどれか。エーの記述、シャンプー剤は、手のひらに取ってよくのばし毛髪全体につける。ビーの記述、泡立ちが悪いときはシャンプー剤をつけ足す。シーの記述、薬液処理の前には頭皮の汚れを落とすために強くしっかり洗う。ディーの記述、リンシングは、シャンプー剤が残らないよう十分洗い流す。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -60,7 +61,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。aの記述、とb。",
+      "say": "1番。エーの記述、とビー。",
       "transform_codes": [
         "label",
         "format",
@@ -72,7 +73,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。bの記述、とc。",
+      "say": "2番。ビーの記述、とシー。",
       "transform_codes": [
         "label",
         "format",
@@ -84,7 +85,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。cの記述、とd。",
+      "say": "3番。シーの記述、とディー。",
       "transform_codes": [
         "label",
         "format",
@@ -96,7 +97,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。aの記述、とd。",
+      "say": "4番。エーの記述、とディー。",
       "transform_codes": [
         "label",
         "format",
@@ -118,7 +119,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。aの記述、とdです。",
+      "say": "正解は4番。エーの記述、とディーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +130,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「aの記述、とd」という内容でした。aとdがともに正しく、bとcは誤りなので、この組合せが正解です。公式の赤丸の正解とも一致します。",
+      "say": "4番は「エーの記述、とd」という内容でした。エーとディーがともに正しく、ビーとシーは誤りなので、この組合せが正解です。公式の赤丸の正解とも一致します。",
       "transform_codes": [
         "label",
         "format"
@@ -140,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「aの記述、とb」という内容でした。aは正しいものの、bが誤りです。泡立ちが悪いときは、つけ足すのではなくいったん洗い流してから再度洗うのが適切です。そのためこの組合せは不適切です。",
+      "say": "1番は「エーの記述、とb」という内容でした。エーは正しいものの、ビーが誤りです。泡立ちが悪いときは、つけ足すのではなくいったん洗い流してから再度洗うのが適切です。そのためこの組合せは不適切です。",
       "transform_codes": [
         "label",
         "format"
@@ -151,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「bの記述、とc」という内容でした。bもcも誤りです。bは上記のとおり、つけ足しは適切ではありません。cは、薬液処理の前に頭皮を強く洗うと傷つけるおそれがあります。",
+      "say": "2番は「ビーの記述、とc」という内容でした。bもcも誤りです。ビーは上記のとおり、つけ足しは適切ではありません。シーは、薬液処理の前に頭皮を強く洗うと傷つけるおそれがあります。",
       "transform_codes": [
         "label",
         "format"
@@ -162,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「cの記述、とd」という内容でした。dは正しいものの、cが誤りです。薬液処理の前は、頭皮を強くこすらずやさしく洗います。そのためこの組合せは不適切です。",
+      "say": "3番は「シーの記述、とd」という内容でした。ディーは正しいものの、シーが誤りです。薬液処理の前は、頭皮を強くこすらずやさしく洗います。そのためこの組合せは不適切です。",
       "transform_codes": [
         "label",
         "format"
@@ -173,9 +174,10 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "aとdがともに正しく、bとcは誤りなので、この組合せが正解です。",
+      "say": "エーとディーがともに正しく、ビーとシーは誤りなので、この組合せが正解です。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -187,7 +189,7 @@
       "judgement_span": "a と b",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -195,7 +197,7 @@
       "judgement_span": "b と c",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "3",
@@ -203,7 +205,7 @@
       "judgement_span": "c と d",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -211,7 +213,7 @@
       "judgement_span": "a と d",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     }
   ],
   "symbols": [
@@ -234,6 +236,26 @@
       "literal": "d ",
       "meaning": "記述ラベル",
       "reading": "dの記述、"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
     }
   ],
   "visuals": [

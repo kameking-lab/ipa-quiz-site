@@ -49,11 +49,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "次の記述のうち、細菌とウイルスの両方にあてはまるものの組合せはどれか。aの記述、変異を起こすことがある。bの記述、芽胞をつくることがある。cの記述、2分裂によって増殖する。dの記述、日和見感染を起こすことがある。",
+      "say": "次の記述のうち、細菌とウイルスの両方にあてはまるものの組合せはどれか。エーの記述、変異を起こすことがある。ビーの記述、芽胞をつくることがある。シーの記述、2分裂によって増殖する。ディーの記述、日和見感染を起こすことがある。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -61,7 +62,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。aとb。",
+      "say": "1番。エーとビー。",
       "transform_codes": [
         "label",
         "format"
@@ -72,7 +73,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。bとc。",
+      "say": "2番。ビーとシー。",
       "transform_codes": [
         "label",
         "format"
@@ -83,7 +84,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。cとd。",
+      "say": "3番。シーとディー。",
       "transform_codes": [
         "label",
         "format"
@@ -94,7 +95,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。aとd。",
+      "say": "4番。エーとディー。",
       "transform_codes": [
         "label",
         "format"
@@ -115,7 +116,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。aとdです。",
+      "say": "正解は4番。エーとディーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +127,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「aとd」という内容でした。正しい選択肢です。a、変異、とd、日和見感染、は、細菌とウイルスの両方に当てはまります。",
+      "say": "4番は「エーとd」という内容でした。正しい選択肢です。エー、変異、とディー、日和見感染、は、細菌とウイルスの両方に当てはまります。",
       "transform_codes": [
         "label",
         "format"
@@ -137,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「aとb」という内容でした。誤りです。aは両方に当てはまりますが、bの芽胞は一部の細菌だけがつくります。",
+      "say": "1番は「エーとb」という内容でした。誤りです。エーは両方に当てはまりますが、ビーの芽胞は一部の細菌だけがつくります。",
       "transform_codes": [
         "label",
         "format"
@@ -148,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「bとc」という内容でした。誤りです。bとcはどちらも細菌のみに当てはまります。",
+      "say": "2番は「ビーとc」という内容でした。誤りです。ビーとシーはどちらも細菌のみに当てはまります。",
       "transform_codes": [
         "label",
         "format"
@@ -159,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「cとd」という内容でした。誤りです。cは細菌のみに当てはまります。dは両方に当てはまります。",
+      "say": "3番は「シーとd」という内容でした。誤りです。シーは細菌のみに当てはまります。ディーは両方に当てはまります。",
       "transform_codes": [
         "label",
         "format"
@@ -184,7 +185,7 @@
       "judgement_span": "aとb",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -192,7 +193,7 @@
       "judgement_span": "bとc",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "3",
@@ -200,7 +201,7 @@
       "judgement_span": "cとd",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -208,7 +209,7 @@
       "judgement_span": "aとd",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     }
   ],
   "symbols": [
@@ -231,6 +232,26 @@
       "literal": "d ",
       "meaning": "記述ラベル",
       "reading": "dの記述、"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
     }
   ],
   "visuals": [
