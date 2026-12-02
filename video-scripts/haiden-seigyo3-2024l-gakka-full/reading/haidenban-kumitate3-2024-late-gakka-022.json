@@ -106,7 +106,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "問題は、日本産業規格の交流電磁開閉器は、交流用電磁接触器と過電流保護装置を組み合わせますかと聞いていました。電磁接触器は、電磁石でスイッチを動かして回路を開け閉めする機器です。過電流保護装置は、大きな電流が流れすぎたときに機器を守ります。この2つを組み合わせると、開閉と保護の両方ができます。",
+      "say": "まる。交流電磁開閉器は、交流用電磁接触器と過電流保護装置を組み合わせます。電磁接触器は、電磁石でスイッチを動かします。過電流保護装置は、電流が流れすぎたときに機器を守ります。ばつを選ぶと、この2つを組み合わせて開閉と保護を行う点を見落とします。",
       "transform_codes": [
         "format",
         "label",
@@ -115,6 +115,16 @@
         "oral_syntax"
       ],
       "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電磁開閉器は、回路を開け閉めする部分と電流の流れすぎを防ぐ部分に分けて考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [
@@ -131,7 +141,7 @@
       "verdict": "incorrect",
       "judgement_span": "誤り（×）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     }
   ],

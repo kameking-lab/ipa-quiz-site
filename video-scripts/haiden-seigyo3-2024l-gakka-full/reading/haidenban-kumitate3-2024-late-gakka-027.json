@@ -106,7 +106,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "問題は、日本産業規格の十字ねじ回しには、呼び番号1番から5番の種類がありますかと聞いていました。呼び番号は、ねじ穴に合わせて工具の先端を選ぶための番号です。この規格の種類を1番から5番までとする点が誤りです。ねじ穴に合う番号を確認します。",
+      "say": "ばつ。十字ねじ回しの呼び番号が1番から5番まであるという記述は誤りです。呼び番号は、ねじ穴に合う工具の先端を選ぶための番号です。日本産業規格では1番から5番までという範囲になっていないので、まるは選べません。",
       "transform_codes": [
         "format",
         "label",
@@ -115,6 +115,16 @@
         "oral_syntax"
       ],
       "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "十字ねじ回しは、規格の呼び番号とねじ穴を照らして選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [
@@ -131,7 +141,7 @@
       "verdict": "incorrect",
       "judgement_span": "正しい（○）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     }
   ]

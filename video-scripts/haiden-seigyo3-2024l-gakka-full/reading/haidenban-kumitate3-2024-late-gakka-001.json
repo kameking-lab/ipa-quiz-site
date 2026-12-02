@@ -128,7 +128,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "問題は、変圧器の特性曲線の1番は銅損を示しますかと聞いていました。銅損はコイルの線が熱になって失う電力です。電流が2倍になると、銅損は4倍になります。1番は途中から下がるので効率です。2番は右に行くほど急に上がる銅損です。3番は鉄の芯で生じる、ほぼ一定の鉄損です。",
+      "say": "ばつ。特性曲線の1番が銅損だという記述は誤りです。銅損は、コイルの電線が熱になって失う電力です。負荷電流が増えるにつれて急に上がる2番が銅損です。1番は途中で頂点に達して下がる効率です。3番は鉄の芯で生じる鉄損で、ほぼ一定です。まるを選ぶと、曲線の番号が逆になります。",
       "transform_codes": [
         "format",
         "label",
@@ -137,6 +137,16 @@
         "oral_syntax"
       ],
       "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "損失の曲線は、何を増やしたときに値が変わるかで見分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [
@@ -153,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "正しい（○）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     }
   ],

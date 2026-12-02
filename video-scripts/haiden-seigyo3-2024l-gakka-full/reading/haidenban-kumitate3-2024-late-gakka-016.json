@@ -106,7 +106,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "問題は、日本電機工業会規格では、直流制御回路の定格使用電圧の標準値は36ボルトですかと聞いていました。定格使用電圧とは、機器を所定の条件で使うときの基準となる電圧です。直流は、電流が同じ方向に流れます。設計で選べる電圧と、規格が定める標準値は区別します。36ボルトは、この規格で定める標準値に入りません。",
+      "say": "ばつ。直流制御回路の定格使用電圧の標準値に36ボルトがあるという記述は誤りです。直流は、電流が同じ方向に流れるものです。定格使用電圧は、決められた条件で機器を使うときの基準電圧です。36ボルトは規格の標準値に含まれないので、まるは選べません。",
       "transform_codes": [
         "format",
         "label",
@@ -115,6 +115,16 @@
         "oral_syntax"
       ],
       "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "定格をたずねる問題では、使える値と規格が標準として挙げる値を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [
@@ -131,7 +141,7 @@
       "verdict": "incorrect",
       "judgement_span": "正しい（○）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     }
   ]

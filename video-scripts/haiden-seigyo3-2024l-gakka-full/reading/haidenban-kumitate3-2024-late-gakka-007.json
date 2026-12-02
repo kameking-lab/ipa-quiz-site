@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "問題は、アンペアの右ねじの法則で、ねじの回転方向が磁界の向きに一致しますかと聞いていました。まっすぐな電線に電流を流すと、周りに輪を描く磁界ができます。磁界は、磁石の力が及ぶ向きと広がりです。右ねじが進む向きを電流に合わせます。このとき、ねじを回す向きが磁界の向きです。",
+      "say": "まる。右ねじを回す向きは、電線の周りの磁界の向きと一致します。磁界は、磁石の力が及ぶ向きと広がりです。ねじが進む向きを、電流の向きに合わせます。すると、ねじを回す向きが、電線を囲む磁界と重なります。ばつは、ねじの進む向きと回る向きを取り違えています。",
       "transform_codes": [
         "format",
         "label",
@@ -137,6 +137,16 @@
         "oral_syntax"
       ],
       "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "右ねじでは、進む向きが電流、回る向きが周りの磁界です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [
@@ -153,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "誤り（×）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     }
   ],
