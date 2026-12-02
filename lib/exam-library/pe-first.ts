@@ -15,7 +15,7 @@ const cache = new Map<string, readonly ExamQuestion[] | null>();
 
 function restoreInformationQuestionGrading(question: ExamQuestion): ExamQuestion {
   const grading = informationGradingIndex.find(entry => entry.id === question.id);
-  if (!question.referenceOnly || !question.presentation || !grading || grading.answerAuthority !== "official"
+  if (!question.referenceOnly || !question.presentation || !question.referenceReasons || !question.originalPdf || !question.answerPdf || !grading || grading.answerAuthority !== "official"
     || grading.correctChoice === null || grading.correctChoice !== question.officialKey) return question;
 
   return {
@@ -25,6 +25,20 @@ function restoreInformationQuestionGrading(question: ExamQuestion): ExamQuestion
     choiceCount: grading.choiceCount,
     answerAuthority: "official",
     explanation: "③はカテゴリを親とし、カテゴリ要素である商品とカテゴリを子に持ちます。公式正答は③です。②の循環を排除できるかは、共有集約をこのモデルでどう定義するかによります。",
+    choiceExplanation: {
+      sourceHash: question.presentation.sourceHash,
+      correctChoice: grading.correctChoice,
+      summary: "③はカテゴリを親にして、商品とカテゴリを子に置く図です。",
+      choices: question.referenceReasons.map(({ number, reason }) => ({
+        number,
+        reason,
+        verdict: number === grading.correctChoice ? "correct" : "incorrect",
+      })),
+      sources: [
+        { title: "日本技術士会の問題冊子", url: question.originalPdf },
+        { title: "日本技術士会の公式正答表", url: question.answerPdf },
+      ],
+    },
     presentation: {
       ...question.presentation,
       choices: Array.from({ length: grading.choiceCount }, (_, index) => ({

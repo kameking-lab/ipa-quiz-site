@@ -13,7 +13,7 @@ import { loadExamPaper, listAvailableExamIds } from "@/lib/exam-library-papers";
 import { EXAM_GROUPS, gradeExamAnswer, isScorableQuestion } from "@/lib/exam-library-model";
 import { ExamCatalogBrowser } from "@/components/exam-library/exam-catalog-browser";
 import { ExamQuestionPlayer } from "@/components/exam-library/exam-question-player";
-import { createExamProgress, parseExamProgress, saveExamProgress, examProgressKey } from "@/lib/exam-library-progress";
+import { createExamProgress, parseExamProgress, summarizeExamProgress, saveExamProgress, examProgressKey } from "@/lib/exam-library-progress";
 import { listExamLearningSummaries } from "@/lib/exam-library-session";
 
 beforeEach(() => { localStorage.clear(); sessionStorage.clear(); });
@@ -34,7 +34,7 @@ describe("LQ3 existing manuscript adoption", () => {
     const reviewed = PE_FIRST_CATALOG.filter(entry => reviewedIds.has(entry.id));
     expect(reviewed).toHaveLength(reviewedIds.size);
     expect(reviewed.reduce((sum, entry) => sum + entry.questionCount!, 0)).toBe(595 + 35 * continuationCount);
-    expect(reviewed.reduce((sum, entry) => sum + entry.scoredCount!, 0)).toBe(594 + 35 * continuationCount);
+    expect(reviewed.reduce((sum, entry) => sum + entry.scoredCount!, 0)).toBe(595 + 35 * continuationCount);
     for (const entry of PE_FIRST_CATALOG) {
       expect(findExamEntry(entry.id)).toEqual(entry);
       expect(listAvailableExamIds()).toContain(entry.id);
@@ -102,11 +102,14 @@ describe("LQ3 existing manuscript adoption", () => {
     expect(q.presentation?.figures).toHaveLength(1);
     expect(gradeExamAnswer(q, 3)).toBe("correct");
     expect(gradeExamAnswer(q, 2)).toBe("incorrect");
-    const progress = createExamProgress(examId, { [q.id]: { choice: 3, submitted: true, memo: "" } }, q.id);
+    const answers = { [q.id]: { choice: 3, submitted: true, memo: "" } };
+    const summary = { ...summarizeExamProgress(questions, answers), examTitle: "情報工学" };
+    const progress = { ...createExamProgress(examId, answers, q.id), summary };
     expect(saveExamProgress(localStorage, progress)).toBe(true);
     expect(parseExamProgress(JSON.stringify(progress), examId, questions)?.answers[q.id]?.choice).toBe(3);
     expect(JSON.parse(localStorage.getItem(examProgressKey(examId))!).summary).toMatchObject({ total: 35, scorable: 35, answered: 1, correct: 1 });
     expect(listExamLearningSummaries()[0]).toMatchObject({ total: 35, scorable: 35, answered: 1, correct: 1 });
+    localStorage.clear();
     render(<ExamQuestionPlayer examId={examId} examTitle="情報工学" pdfUrl={q.originalPdf!} indexUrl={PE_FIRST_CATALOG[0].indexUrl} questions={questions} initialQuestionId={q.id} />);
     expect(screen.getAllByRole("radio")).toHaveLength(5);
     fireEvent.click(screen.getAllByRole("radio")[2]);

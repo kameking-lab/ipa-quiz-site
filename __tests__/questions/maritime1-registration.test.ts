@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { MARITIME1_ALL_QUESTIONS, MARITIME1_QUESTIONS } from "@/data/questions/maritime1";
 import { QUESTIONS_BY_EXAM } from "@/data/questions";
+import additional from "@/data/questions/maritime1/additional-papers.json";
 import { getQuestionsForExam } from "@/lib/questions/get-questions";
 import { gradeNativeB, nativeBQuestionIssue } from "@/lib/questions/native-b";
 import { getQualificationByExamCode } from "@/lib/qualifications/catalog";
@@ -46,7 +47,10 @@ describe("maritime1 accepted local registration", () => {
   it("connects all accepted originals to the local registry and route loader", async () => {
     expect(getQualificationByExamCode("maritime1")?.status).toBe("live");
     const loaded = await getQuestionsForExam("maritime1");
-    expect(loaded.filter(q => q.year === 2026)).toEqual(MARITIME1_QUESTIONS);
+    const english = additional.filter(q => q.year === 2026 && q.season === "september");
+    expect(english.filter(q => q.session === "eigo-hikki")).toHaveLength(24);
+    expect(english.filter(q => q.session === "eikaiwa")).toHaveLength(7);
+    expect(loaded.filter(q => q.year === 2026)).toEqual([...MARITIME1_QUESTIONS, ...english]);
     expect(QUESTIONS_BY_EXAM.maritime1).toEqual(loaded);
   });
 

@@ -24,9 +24,10 @@ const allReady = [...ready, ...restored];
 const allIds = new Set(allReady.map(q => q.id));
 
 describe("maritime2 registered original-only candidate", () => {
-  it("connects the 190 originals and 75 restored questions to eager, lazy and strict pools", async () => {
+  it("connects the 190 original and 99 additional questions to eager, lazy and strict pools", async () => {
     expect(ready).toHaveLength(190);
-    expect(restored).toHaveLength(75);
+    expect(restored).toHaveLength(99);
+    expect(restored.filter(q => q.year === 2026 && q.season === "september" && q.session === "eigo-hikki")).toHaveLength(24);
     expect(QUESTIONS_BY_EXAM[exam]).toEqual(allReady);
     expect(ALL_QUESTIONS.filter(q => q.exam === exam)).toEqual(allReady);
     expect(await getQuestionsForExam(exam)).toEqual(allReady);
@@ -87,9 +88,9 @@ describe("maritime2 registered original-only candidate", () => {
   it("shows the free past-paper scope and all three published sittings at home", () => {
     const catalog=getQualificationByExamCode(exam)!;
     expect(catalog.shortName).toBe("第二級海上無線通信士");
-    for(const text of ["無料","回数制限なく","190原問","英語","通信術"])expect(catalog.reuseSummary).toContain(text);
+    for(const text of ["無料","回数制限なく","190原問","英語筆記24解答"])expect(catalog.reuseSummary).toContain(text);
     const home=getHomeDirectory().flatMap(d=>[...d.featured,...d.compact]).find(q=>q.key===exam)!;
-    expect(home.href).toBe("/maritime2");expect(home.questionCount).toBe(265);expect(home.periodLabel).toBe("3期分");
+    expect(home.href).toBe("/maritime2");expect(home.questionCount).toBe(289);expect(home.periodLabel).toBe("3期分");
   });
   it("registers the canonical on actual year/topic/stream and search entrypoints", () => {
     for(const file of ["app/modes/year/page.tsx","app/modes/topic/page.tsx","app/quiz/stream/page.tsx","app/api/search/questions/route.ts","components/search/SearchClient.tsx"]){
