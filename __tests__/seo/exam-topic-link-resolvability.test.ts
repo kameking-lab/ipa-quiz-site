@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { ALL_QUESTIONS } from "@/data/questions";
 import {
   examTopicPageExists,
@@ -27,7 +28,7 @@ describe("examTopicPageExists gates /q topic links to resolvable pages", () => {
     const staticPairs = new Set<string>();
     for (const exam of getAvailableExams()) {
       for (const c of groupByCategory(getQuestionsByExamStrict(exam))) {
-        if (c.count > 1) staticPairs.add(`${exam}::${c.category}`);
+        if (!mergedTopic(exam, c.category)) staticPairs.add(`${exam}::${c.category}`);
       }
     }
 
@@ -37,7 +38,7 @@ describe("examTopicPageExists gates /q topic links to resolvable pages", () => {
       const pair = `${q.exam}::${q.category}`;
       if (checkedPairs.has(pair)) continue;
       checkedPairs.add(pair);
-      const pageLinks = examTopicPageExists(q.exam, q.category);
+      const pageLinks = !mergedTopic(q.exam, q.category) && examTopicPageExists(q.exam, q.category);
       const hasStatic = staticPairs.has(pair);
       if (pageLinks !== hasStatic) {
         mismatch.push(`${pair} link=${pageLinks} static=${hasStatic}`);

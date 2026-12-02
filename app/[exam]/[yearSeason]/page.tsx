@@ -8,6 +8,7 @@ import { ChevronRight } from "lucide-react";
 
 import type { ExamCode } from "@/lib/questions/types";
 import { examLabelAt, publicExamLabel as examLabel } from "@/lib/exam-naming/history";
+import { editionExamDates, sessionAnswerSource } from "@/lib/seo/edition-facts";
 import { questionSourceEdition } from "@/lib/questions/source-label";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import {
@@ -153,6 +154,7 @@ export default async function ExamYearSeasonPage({
     if (!sessionMap.has(q.session)) sessionMap.set(q.session, []);
     sessionMap.get(q.session)!.push(q);
   }
+  const examDates = editionExamDates(pool);
   const videos = listEditionVideos(code, parsed.year, parsed.season)
     .filter((video) => sessionMap.has(video.sessionCode));
   let sessionGroups: SessionGroup[] = [...sessionMap.entries()].map(
@@ -292,7 +294,7 @@ export default async function ExamYearSeasonPage({
             <P3Mascot exam={code} className="p3-year-mascot" />
           </div>
           <p className="mt-3 text-sm text-muted-foreground">
-            過去問一覧 — 問題と解説を確認して学習を進められます。
+            {examDates ? `収録問題の試験日：${examDates}` : `${label}の収録問題を、問題番号と問題文から選べます。`}
           </p>
           {code === "shakai" && (
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -351,7 +353,13 @@ export default async function ExamYearSeasonPage({
             </p>
           )}
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
-            {[...sessionMap.entries()].map(([session, items]) => <Badge key={session} variant="outline">{practiceSessionLabel(session as typeof pool[number]["session"], code)} {items.length}問</Badge>)}
+            {[...sessionMap.entries()].map(([session, items]) => {
+              const answer = sessionAnswerSource(items);
+              const label = `${practiceSessionLabel(session as typeof pool[number]["session"], code)} ${items.length}問`;
+              return <Badge key={session} variant="outline">{answer
+                ? <a href={answer.href} className="underline">{label}・{answer.label}</a>
+                : label}</Badge>;
+            })}
             {commonOnly && <p className="w-full text-muted-foreground">{examLabel(code)}の学習に使える共通の午前I問題です。この一覧には午前IIの問題は含まれません。</p>}
           </div>
         </header>

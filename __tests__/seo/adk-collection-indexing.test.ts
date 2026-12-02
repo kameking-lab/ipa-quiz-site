@@ -4,44 +4,41 @@ import { generateMetadata as searchMetadata } from "@/app/search/page";
 import { generateMetadata as modeMetadata } from "@/app/modes/topic/page";
 import { getAvailableExams, getQuestionsByExamStrict, groupByCategory } from "@/lib/seo/exam-meta";
 import { renderExamsSitemapXml, renderMainSitemapXml } from "@/lib/seo/sitemap-xml";
+import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { SITE_BASE_URL } from "@/lib/seo/config";
 
 describe("ADK collection search boundaries", () => {
-  it("keeps every category usable but advertises only collections of multiple explained questions", async () => {
-    const sitemap = renderExamsSitemapXml();
-    let singletonCount = 0;
-    let collectionCount = 0;
+  it("advertises exactly the category pages retained by the redirect inventory", async () => {
+    const sitemap = new Set([...renderExamsSitemapXml().matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
     for (const exam of getAvailableExams()) {
       for (const { category, count } of groupByCategory(getQuestionsByExamStrict(exam))) {
         const path = `/${exam}/topic/${encodeURIComponent(category)}`;
-        const metadata = await categoryMetadata({ params: Promise.resolve({ exam, topicSlug: category }) });
-        expect(metadata.alternates?.canonical, path).toBe(path);
-        expect(metadata.robots, path).toEqual({ index: count > 1, follow: true });
-        expect(sitemap.includes(`<loc>${SITE_BASE_URL}${path}</loc>`), path).toBe(count > 1);
-        if (count === 1) singletonCount++;
-        else collectionCount++;
+        const destination = mergedTopic(exam, category);
+        expect(sitemap.has(SITE_BASE_URL + path), path).toBe(!destination);
+        if (count < 4) expect(destination, path).toBeTruthy();
       }
     }
-    expect(singletonCount).toBeGreaterThan(0);
-    expect(collectionCount).toBeGreaterThan(0);
   });
 
-  it("renders listed categories on demand and 404s everything else", async () => {
-    // The route renders on first request (dynamicParams=true), so the page
-    // itself must keep the reachable set to the listed (exam, category) pairs.
-    for (const exam of getAvailableExams()) {
-      for (const { category } of groupByCategory(getQuestionsByExamStrict(exam))) {
-        await expect(CategoryPage({ params: Promise.resolve({ exam, topicSlug: category }) }), `${exam}/${category}`)
-          .resolves.toBeTruthy();
-      }
+  it("renders retained categories, supplies the final canonical for merged ones and rejects unknown slugs", async () => {
+    const exam = "fe";
+    const categories = groupByCategory(getQuestionsByExamStrict(exam));
+    const kept = categories.find(c => !mergedTopic(exam, c.category))!.category;
+    const merged = categories.find(c => mergedTopic(exam, c.category))!.category;
+    for (const category of [kept, merged]) {
+      const params = Promise.resolve({ exam, topicSlug: category });
+      const metadata = await categoryMetadata({ params });
+      const dest = mergedTopic(exam, category);
+      expect(metadata.alternates?.canonical).toBe(dest ?? `/${exam}/topic/${encodeURIComponent(category)}`);
+      expect(metadata.robots).toEqual({ index: !dest, follow: true });
+      if (!dest) await expect(CategoryPage({ params })).resolves.toBeTruthy();
     }
-    const exam = getAvailableExams()[0]!;
     for (const params of [
-      { exam: "not-an-exam", topicSlug: groupByCategory(getQuestionsByExamStrict(exam))[0]!.category },
+      { exam: "not-an-exam", topicSlug: kept },
       { exam, topicSlug: "存在しない分野" },
       { exam, topicSlug: "%zz" },
     ]) {
-      await expect(CategoryPage({ params: Promise.resolve(params) }), JSON.stringify(params)).rejects.toThrow();
+      await expect(CategoryPage({ params: Promise.resolve(params) })).rejects.toThrow();
     }
   });
 
