@@ -33,7 +33,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "マトリクスサイズ 2,048 × 2,048 で 1,024 階調の RAW の画像ファイル容量 [MB]はどれか。",
+    "text": "縦横2,048画素、1,024階調のRAW画像の容量は、ヘッダを除くと何MBか、1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -180,7 +180,7 @@
       "id": "q48.11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "マトリクスサイズ 2,048 かける 2,048 で 1,024 階調のアールエーダブリューの画像ファイル容量エムビーはどれか。",
+      "say": "縦横2,048画素、1,024階調のロー画像の容量は、ヘッダを除くと何メガバイトか、1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -212,7 +212,7 @@
       "id": "q48.14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「8」という内容でした。公式正答は8メガバイト。2048かける2048画素を1画素2byteで保存すると、容量は8MiBとなる。10bitを隙間なく詰める場合の5MiBとは異なり、本問は2byte単位の保持として計算する。",
+      "say": "2番は「8」という内容でした。公式正答は8メガバイト。2048かける2048画素を1画素2バイトで保存すると、容量は8MiBとなる。10ビットを隙間なく詰める場合の5MiBとは異なり、本問は2バイト単位の保持として計算する。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -223,7 +223,7 @@
       "id": "q48.15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「4」という内容でした。全画素を1byteで保持した場合の容量である。",
+      "say": "1番は「4」という内容でした。全画素を1バイトで保持した場合の容量である。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -234,7 +234,7 @@
       "id": "q48.16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「20」という内容でした。画素数と2byteの積から得る容量とは一致しない。",
+      "say": "3番は「20」という内容でした。画素数と2バイトの積から得る容量とは一致しない。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -245,7 +245,7 @@
       "id": "q48.17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「40」という内容でした。bitからbyteへの換算を含めると、この値にはならない。",
+      "say": "4番は「40」という内容でした。ビットからバイトへの換算を含めると、この値にはならない。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -256,7 +256,7 @@
       "id": "q48.18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「60」という内容でした。画素数と格納byte数から得る容量を大きく見積もっている。",
+      "say": "5番は「60」という内容でした。画素数と格納バイト数から得る容量を大きく見積もっている。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -267,7 +267,7 @@
       "id": "q48.19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "2048かける2048画素を1画素2byteで保存すると、容量は8MiBとなる。",
+      "say": "2048かける2048画素を1画素2バイトで保存すると、容量は8MiBとなる。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -355,6 +355,21 @@
       "literal": "×",
       "meaning": "かける",
       "reading": "かける"
+    },
+    {
+      "literal": "RAW",
+      "meaning": "画像の画素データを記録する形式",
+      "reading": "ロー"
+    },
+    {
+      "literal": "byte",
+      "meaning": "設問の単位",
+      "reading": "バイト"
+    },
+    {
+      "literal": "bit",
+      "meaning": "設問の単位",
+      "reading": "ビット"
     }
   ],
   "figures": [

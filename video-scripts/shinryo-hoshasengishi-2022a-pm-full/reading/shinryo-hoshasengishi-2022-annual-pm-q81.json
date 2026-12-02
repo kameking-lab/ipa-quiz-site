@@ -33,7 +33,7 @@
     "answer_official_label": "5"
   },
   "ask": {
-    "text": "この計数の数え落としの割合[%]はどれか。",
+    "text": "この計数の数え落としの割合[%]はどれか、1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -155,7 +155,7 @@
       "id": "q81.09",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "この計数の数え落としの割合パーセントはどれか。",
+      "say": "この計数の数え落としの割合パーセントはどれか、1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -177,7 +177,7 @@
       "id": "q81.11",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "条件を整理します。分解時間200 マイクロエス、観測値15,000 cpm。",
+      "say": "条件を整理します。分解時間200 マイクロエス、観測値15,000カウント毎分。",
       "transform_codes": [
         "number_unit"
       ],
@@ -187,7 +187,7 @@
       "id": "q81.12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「5」という内容でした。15000cpmを毎秒に直すと250cps。観測計数率と分解時間の積は250かける200かける10のマイナス6乗イコール0.05で、数え落としの割合は5パーセントになる。秒と分の単位をそろえることが要点である。",
+      "say": "5番は「5」という内容でした。15000カウント毎分を毎秒に直すと250カウント毎秒。観測計数率と分解時間の積は250かける200かける10のマイナス6乗イコール0.05で、数え落としの割合は5パーセントになる。秒と分の単位をそろえることが要点である。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -220,7 +220,7 @@
       "id": "q81.15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「3」という内容でした。計数率250cpsと分解時間から得る値とは異なる。",
+      "say": "3番は「3」という内容でした。計数率250カウント毎秒と分解時間から得る値とは異なる。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -242,7 +242,7 @@
       "id": "q81.17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "15000cpmを毎秒に直すと250cps。",
+      "say": "15000カウント毎分を毎秒に直すと250カウント毎秒。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -334,6 +334,16 @@
       "literal": "μ",
       "meaning": "マイクロ",
       "reading": "マイクロ"
+    },
+    {
+      "literal": "cpm",
+      "meaning": "設問の単位",
+      "reading": "カウント毎分"
+    },
+    {
+      "literal": "cps",
+      "meaning": "設問の単位",
+      "reading": "カウント毎秒"
     }
   ]
 }
