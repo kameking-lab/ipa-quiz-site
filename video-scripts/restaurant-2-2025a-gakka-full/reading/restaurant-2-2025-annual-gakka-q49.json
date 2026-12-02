@@ -23,7 +23,7 @@
     "question_official_label": "49"
   },
   "ask": {
-    "text": "脳卒中で倒れた場合についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "脳卒中で倒れたときは顔が青白くなり、いびきをかくのですぐ分かるという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q49.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q49.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q49.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "脳卒中で倒れた場合についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "脳卒中で倒れたときは顔が青白くなり、いびきをかくのですぐ分かるという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q49.reveal1",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、誤、記述は誤りです。",
+      "say": "正解はご。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q49.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、脳卒中で倒れた場合は、顔が青白くなり、いびきをかくのですぐにわかるため、頭は動かさず、衣服をゆるめ、楽に呼吸ができるようにするという内容でした。顔色やいびきの有無だけで、脳卒中をすぐに見分けられるとした点が誤り。急な意識や言葉、動きの異常は、見た目だけで原因を決め付けず救急対応につなげる必要があります。",
+      "say": "ご。脳卒中で倒れたときは顔が青白くなり、いびきをかくのですぐ分かるという記述でした。顔色やいびきの有無だけで、脳卒中をすぐに見分けられるとした点が誤り。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,14 +158,25 @@
           "急な意識や言葉、動きの異常は、見た目だけで原因を決め付けず救急対応につなげる必要がある"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "evidence": [
     {
       "claim": "判定に使用した資料",
       "source": "https://www.jrc.or.jp/study/safety/brain/"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

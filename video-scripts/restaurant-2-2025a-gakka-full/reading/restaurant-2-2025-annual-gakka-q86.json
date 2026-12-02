@@ -23,7 +23,7 @@
     "question_official_label": "86"
   },
   "ask": {
-    "text": "レストランについての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "客を席へ案内するとき、混み方に応じてスタッフを配置するという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q86.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q86.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q86.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "レストランについての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "客を席へ案内するとき、混み方に応じてスタッフを配置するという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q86.reveal1",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解は、正、記述は正しいです。",
+      "say": "正解はせい。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q86.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、レストランにおける客席への誘導にあっては、繁閑の度合いをみて、特定のエリアに集中しないよう、スタッフを適切に配置し、サービスに支障がないようにするという内容でした。お客の案内とスタッフの配置を調整し、特定のエリアへ負担が集中しないようにします。空席がある所へ機械的に案内するだけでなく、サービスが届く状態を保ちます。",
+      "say": "せい。客を席へ案内するとき、混み方に応じてスタッフを配置するという記述でした。お客の案内とスタッフの配置を調整し、特定のエリアへ負担が集中しないようにします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,19 @@
           "空席がある所へ機械的に案内するだけでなく、サービスが届く状態を保つ"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

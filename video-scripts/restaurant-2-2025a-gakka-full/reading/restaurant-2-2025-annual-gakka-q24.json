@@ -23,7 +23,7 @@
     "question_official_label": "24"
   },
   "ask": {
-    "text": "労働安全衛生法についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "労働安全衛生法で屋内の通路面から2メートル以内には障害物を置かないという記述の正誤を1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q24.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q24.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q24.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "労働安全衛生法についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "労働安全衛生法で屋内の通路面から2メートル以内には障害物を置かないという記述の正誤を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q24.reveal1",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、誤、記述は誤りです。",
+      "say": "正解はご。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q24.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、労働安全衛生法では、屋内の通路は、つまずき、滑り、踏み抜きなどがないものとし、通路面から2.0メートル以内には障害物を置かないこととなっているという内容でした。屋内通路では、通路面から高さ1.8メートル以内に障害物を置かないという基準です。つまずきや滑り等を防ぐという部分は合っているが、2.0メートルという数値が誤りです。",
+      "say": "ご。労働安全衛生法で屋内の通路面から2メートル以内には障害物を置かないという記述でした。屋内通路では、通路面から高さ1.8メートル以内に障害物を置かないという基準です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,7 @@
           "つまずきや滑り等を防ぐという部分は合っているが、2.0mという数値が誤りである"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "symbols": [
@@ -167,6 +166,16 @@
       "literal": "m",
       "meaning": "数値の単位",
       "reading": "メートル"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ],
   "evidence": [

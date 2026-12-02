@@ -21,7 +21,7 @@
     "answer_official_label": "誤"
   },
   "ask": {
-    "text": "この記述は正しいか、誤っているか。どちらか1つ選んでください。",
+    "text": "魚のブレゼは野菜やだし汁などを使って蒸し焼きにするという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -29,7 +29,7 @@
     {
       "id": "s01",
       "role": "title",
-      "source_ref": null,
+      "source_ref": "prompt",
       "say": "問35。ブレゼの調理法。",
       "transform_codes": [
         "label"
@@ -40,7 +40,7 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "西洋料理の基本的料理法のブレゼ、ブレゼ、とは、魚の場合は、野菜と魚の出し汁やワインで蒸し焼きにする方法である。",
+      "say": "西洋料理の基本的な調理法であるブレゼは、魚の場合、野菜と魚のだし汁やワインで蒸し焼きにする方法です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -51,7 +51,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "まる。正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "format",
@@ -63,7 +63,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "ばつ。誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "format",
@@ -75,7 +75,7 @@
       "id": "s05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "この記述は正しいか、誤っているか。どちらか1つ選んでください。",
+      "say": "魚のブレゼは野菜やだし汁などを使って蒸し焼きにするという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference",
         "oral_syntax",
@@ -87,7 +87,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解はばつ。この記述には誤りがあります。",
+      "say": "正解はご。記述は誤りです。",
       "transform_codes": [
         "label",
         "format"
@@ -98,7 +98,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "「野菜と魚の出し汁やワインで蒸し焼きにする」という記述でした。ブレゼは、材料に少量の汁を合わせてふたをし、蒸し煮にする調理法です。この問の判断を分ける言葉は、蒸し焼きと蒸し煮です。",
+      "say": "ご。魚のブレゼは野菜やだし汁などを使って蒸し焼きにするという記述でした。ブレゼは、材料に少量の汁を合わせてふたをし、蒸し煮にする調理法です。この問の判断を分ける言葉は、蒸し焼きと蒸し煮です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -154,8 +154,18 @@
   ],
   "symbols": [
     {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
+    },
+    {
       "literal": "braisé",
-      "meaning": "個別の読み",
+      "meaning": "蓋をして加熱する料理法",
       "reading": "ブレゼ"
     }
   ],

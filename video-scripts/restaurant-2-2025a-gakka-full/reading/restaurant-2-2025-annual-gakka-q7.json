@@ -23,7 +23,7 @@
     "question_official_label": "7"
   },
   "ask": {
-    "text": "パーティについての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "長テーブルの夫婦は隣にしないが向かい合わせは構わないという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q7.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q7.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q7.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "パーティについての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "長テーブルの夫婦は隣にしないが向かい合わせは構わないという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q7.reveal1",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、誤、記述は誤りです。",
+      "say": "正解はご。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q7.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、パーティにおけるテーブルプランと配席において、長テーブルの場合、夫婦が隣り合わせにならないようにするが、向かい合わせは構わないという内容でした。長テーブルでは、夫婦を隣り合わせにしないだけでなく、向かい合わせにすることにも配慮します。向かい合わせなら構わないと単純に判断する記述が誤りです。",
+      "say": "ご。長テーブルの夫婦は隣にしないが向かい合わせは構わないという記述でした。長テーブルでは、夫婦を隣り合わせにしないだけでなく、向かい合わせにすることにも配慮します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,19 @@
           "「向かい合わせなら構わない」と単純に判断する記述が誤りである"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }

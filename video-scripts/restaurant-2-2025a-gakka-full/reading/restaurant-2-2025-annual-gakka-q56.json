@@ -23,7 +23,7 @@
     "question_official_label": "56"
   },
   "ask": {
-    "text": "消防法についての記述です。正しいか誤りか、1つ選んでください。",
+    "text": "消防法で客の避難誘導訓練は少なくとも年1回行うという記述は正しいですか、誤りですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q56.choice1",
       "role": "choice",
       "source_ref": "choices[正]",
-      "say": "正、記述は正しい。",
+      "say": "せい。記述は正しい。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -65,7 +65,7 @@
       "id": "q56.choice2",
       "role": "choice",
       "source_ref": "choices[誤]",
-      "say": "誤、記述は誤り。",
+      "say": "ご。記述は誤り。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -76,7 +76,7 @@
       "id": "q56.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "消防法についての記述です。正しいか誤りか、1つ選んでください。",
+      "say": "消防法で客の避難誘導訓練は少なくとも年1回行うという記述は正しいですか、誤りですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -86,7 +86,7 @@
       "id": "q56.reveal1",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、誤、記述は誤りです。",
+      "say": "正解はご。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "q56.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述は、消防法では、従業員は火災発生時など緊急時の初期消火や、お客の避難誘導を行わなければならないので、平素から消火器などの使用方法を熟知し、少なくとも年に1回はお客の避難誘導訓練を行う必要があるという内容でした。飲食店などの特定防火対象物では、消火訓練及び避難訓練を年2回以上行うことが必要です。年1回行えば足りるとする記述は、必要な頻度を満たしていない。",
+      "say": "ご。消防法で客の避難誘導訓練は少なくとも年1回行うという記述でした。飲食店などの特定防火対象物では、消火訓練及び避難訓練を年2回以上行うことが必要です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,8 +158,7 @@
           "年1回行えば足りるとする記述は、必要な頻度を満たしていない"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "evidence": [
@@ -170,6 +169,18 @@
     {
       "claim": "判定に使用した資料",
       "source": "https://www.fdma.go.jp/laws/tutatsu/assets/170119yo5.pdf"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述が正しい選択肢",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述が誤っている選択肢",
+      "reading": "ご"
     }
   ]
 }
