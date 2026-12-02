@@ -31,7 +31,7 @@
     "question_official_label": "B群 23"
   },
   "ask": {
-    "text": "日本産業規格について、当てはまるものを1つ選んでください。",
+    "text": "日本産業規格の冷凍用図記号で、枠にOPRとある弁の種類を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -60,7 +60,7 @@
       "id": "q48.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "日本産業規格、ジス、の冷凍用図記号によれば、次の冷凍用図記号で示すバルブの種類として、正しいものはどれか。",
+      "say": "日本産業規格、ジスの冷凍用図記号によれば、次の冷凍用図記号で示すバルブの種類として、正しいものはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -126,7 +126,7 @@
       "id": "q48.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "日本産業規格について、当てはまるものを1つ選んでください。",
+      "say": "日本産業規格の冷凍用図記号で、枠にオーピーアールとある弁の種類を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -246,8 +246,28 @@
   ],
   "visuals": [
     {
+      "after_segment": "q48.reason1",
+      "kind": "figure_marks",
+      "title": "日本産業規格(JIS)",
+      "marks": [
+        {
+          "box": [
+            0.24,
+            0.04,
+            0.82,
+            0.37
+          ]
+        }
+      ],
+      "rows": [
+        [
+          "調整弁の表示",
+          "上の四角い枠にOPR"
+        ]
+      ]
+    },
+    {
       "after_segment": [
-        "q48.reason1",
         "q48.reason2",
         "q48.reason3",
         "q48.reason4",
@@ -257,24 +277,28 @@
       "title": "日本産業規格(JIS)",
       "rows": [
         [
-          "ハ",
-          "OPRは油圧圧力調整弁を示します"
-        ],
-        [
           "イ",
-          "図にあるOPRの識別は、この選択肢の名称を表すものではありません"
+          "定圧圧力調整弁"
         ],
         [
           "ロ",
-          "容量を調整する弁ではなく、油圧を調整する弁を示しています"
+          "容量調整弁"
+        ],
+        [
+          "ハ",
+          "油圧圧力調整弁"
         ],
         [
           "ニ",
-          "凝縮器の冷却水量などを制御する制水弁とは異なります"
+          "圧力式制水弁"
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q48.reason2": 0,
+        "q48.reason3": 1,
+        "q48.reason4": 3
+      }
     }
   ],
   "symbols": [
@@ -286,7 +310,7 @@
     {
       "literal": "OPR",
       "meaning": "英字・識別記号",
-      "reading": "オー、ピー、アール"
+      "reading": "オーピーアール"
     }
   ],
   "figures": [

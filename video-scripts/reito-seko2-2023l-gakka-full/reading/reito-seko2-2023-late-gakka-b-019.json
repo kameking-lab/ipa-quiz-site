@@ -31,7 +31,7 @@
     "question_official_label": "B群 19"
   },
   "ask": {
-    "text": "以下の冷媒を使用した冷凍装置について、当てはまるものを1つ選んでください。",
+    "text": "蒸発温度、凝縮温度、スーパーヒートが同じとき、吐出しガス温度が最も高い冷媒を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -62,7 +62,7 @@
       "id": "q44.choice1",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "イ。アール134エー。",
+      "say": "イ。冷媒アールいちさんよんエー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -73,7 +73,7 @@
       "id": "q44.choice2",
       "role": "choice",
       "source_ref": "choices[ロ]",
-      "say": "ロ。アール407シー。",
+      "say": "ロ。アールよんゼロななシー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -84,7 +84,7 @@
       "id": "q44.choice3",
       "role": "choice",
       "source_ref": "choices[ハ]",
-      "say": "ハ。アール410アンペア。",
+      "say": "ハ。冷媒アールよんいちゼロエー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -95,7 +95,7 @@
       "id": "q44.choice4",
       "role": "choice",
       "source_ref": "choices[ニ]",
-      "say": "ニ。アール717、アンモニア。",
+      "say": "ニ。アールなないちなな、アンモニア。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -106,7 +106,7 @@
       "id": "q44.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "以下の冷媒を使用した冷凍装置について、当てはまるものを1つ選んでください。",
+      "say": "蒸発温度、凝縮温度、スーパーヒートが同じとき、吐出しガス温度が最も高い冷媒を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -116,7 +116,7 @@
       "id": "q44.reveal1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、ニ、アール717、アンモニア。",
+      "say": "正解は、ニ、アールなないちなな、アンモニア。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -127,7 +127,7 @@
       "id": "q44.reason1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、アール717、アンモニアという内容でした。アンモニアは圧縮による温度上昇が大きくなりやすく、同じ条件の比較ではこの選択肢が該当します。",
+      "say": "ニは、アールなないちなな、アンモニアという内容でした。アンモニアは圧縮による温度上昇が大きくなりやすく、同じ条件の比較ではこの選択肢が該当します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -139,7 +139,7 @@
       "id": "q44.reason2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、アール134エーという内容でした。同じ運転温度条件での比較では、選択肢のアンモニアより吐出しガス温度は低くなります。",
+      "say": "イは、冷媒アールいちさんよんエーという内容でした。同じ運転温度条件での比較では、選択肢のアンモニアより吐出しガス温度は低くなります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -151,7 +151,7 @@
       "id": "q44.reason3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、アール407シーという内容でした。この設問の比較で最も高いのはアール717で、アール407シーではありません。",
+      "say": "ロは、アールよんゼロななシーという内容でした。この設問の比較で最も高いのはアールなないちななで、アールよんゼロななシーではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -163,7 +163,7 @@
       "id": "q44.reason4",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、アール410アンペアという内容でした。アール410アンペアではなくアール717が最も高いという公式判定です。",
+      "say": "ハは、冷媒アールよんいちゼロエーという内容でした。冷媒アールよんいちゼロエーではなくアールなないちななが最も高いという公式判定です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -175,7 +175,7 @@
       "id": "q44.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ハ、アール410アンペアではなくアール717が最も高いという公式判定です。",
+      "say": "ハ、冷媒アールよんいちゼロエーではなくアールなないちななが最も高いという公式判定です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -253,8 +253,7 @@
           "R410AではなくR717が最も高いという公式判定です"
         ]
       ],
-      "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "progressive": true
     }
   ],
   "symbols": [
@@ -272,6 +271,26 @@
       "literal": "A",
       "meaning": "数値の単位",
       "reading": "アンペア"
+    },
+    {
+      "literal": "R410A",
+      "meaning": "冷媒の種類を識別する番号",
+      "reading": "アールよんいちゼロエー"
+    },
+    {
+      "literal": "R407C",
+      "meaning": "冷媒の種類を識別する番号",
+      "reading": "アールよんゼロななシー"
+    },
+    {
+      "literal": "R717",
+      "meaning": "冷媒の種類を識別する番号",
+      "reading": "アールなないちなな"
+    },
+    {
+      "literal": "R134a",
+      "meaning": "冷媒の種類を識別する番号",
+      "reading": "アールいちさんよんエー"
     }
   ]
 }
