@@ -22,13 +22,24 @@ describe("INT7 batch3 public release integration", () => {
   it.each(codes)("serves %s through eager/lazy registries, canonical routes, home and question API", async code => {
     const questions = QUESTIONS_BY_EXAM[code]!;
     const projection = JSON.parse(readFileSync(`data/questions/batch3/${code}.json`, "utf8")) as Question[];
-    const projectionIds = new Set(projection.map(q => q.id));
+    const exercises = code === "dojo-osen" ? projection.filter(q => !q.officialScoring) : projection;
+    const projectionIds = new Set(exercises.map(q => q.id));
     const original = questions.filter(q => projectionIds.has(q.id));
     expect(EXAM_CONFIGS[code].sessions.every(s => /[一-龯ぁ-んァ-ン]/.test(s.label))).toBe(true);
-    if (code === "dojo-osen") expect(EXAM_CONFIGS[code].sessions.find(s => s.session === "pm")?.label).toBe("午後（選択式）");
+    if (code === "dojo-osen") {
+      expect(EXAM_CONFIGS[code].sessions.find(s => s.session === "pm")?.label).toBe("午後（選択式）");
+      const creditForAll = projection.filter(q => q.officialScoring);
+      expect(creditForAll).toHaveLength(1);
+      expect(creditForAll[0]).toMatchObject({
+        id: "dojo-osen-2025-am-q30",
+        answer: [],
+        officialScoring: { kind: "credit-for-all" },
+      });
+      expect(questions.some(q => q.id === creditForAll[0].id)).toBe(false);
+    }
     if (code === "chiiki-ryoko") expect(original.every(q => /[一-龯ぁ-んァ-ン]/.test(q.category))).toBe(true);
-    expect(projection).toHaveLength(scope[code].exercises);
-    expect(original).toEqual(projection);
+    expect(exercises).toHaveLength(scope[code].exercises);
+    expect(original).toEqual(exercises);
     expect(await getQuestionsForExam(code)).toEqual(questions);
     expect(getRegisteredExamCodes()).toContain(code);
     expect(getQualificationByExamCode(code)?.status).toBe("live");
