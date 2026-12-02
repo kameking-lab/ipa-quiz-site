@@ -1,0 +1,299 @@
+{
+  "question_id": "denki2-2024-early-gakka-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r06_2dgz_mondai.pdf",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/ans2e06_4.pdf",
+    "official_question_label": "問4",
+    "attribution": "出典：一般財団法人建設業振興基金 令和6年度2級電気工事施工管理技術検定 第一次検定（前期） No.4（問題PDF 3ページ、正答 1ページ）。ふりがな・空白・改行を整理し、数式と表をテキスト化。数字の選択肢をア〜オに対応付け、図の選択肢に識別用テキストを付加。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "単相変圧器の二次側端子間に1 Ωの抵抗を接続して，一次側端子間に電圧100 V を加えたところ，一次電流は1 A となった。\nこの場合の一次側と二次側の電圧比(一次側電圧／二次側電圧)として，適当なものはどれか。\nただし，変圧器は理想変圧器とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1/10"
+      },
+      {
+        "label_official": "2",
+        "text": "1"
+      },
+      {
+        "label_official": "3",
+        "text": "10"
+      },
+      {
+        "label_official": "4",
+        "text": "100"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "理想変圧器の電圧比について、適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。理想変圧器の電圧比。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "単相変圧器の二次側端子間に1オームの抵抗を接続して、一次側端子間に電圧100ボルトを加えたところ、一次電流は1アンペアとなった。この場合の一次側と二次側の電圧比、一次側電圧わる二次側電圧、として、適当なものはどれか。ただし、変圧器は理想変圧器とする。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.figure",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "変圧器の左側の一次巻線に交流100ボルトを加え、上側の導線で変圧器へ向かう一次電流が1アンペア。右側の二次巻線の両端には1オームの抵抗が接続されている。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10分の1。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。10。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.choice4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。100。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "理想変圧器の電圧比について、適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。10。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、10、という内容でした。条件は1次側が100ボルトと1アンペア、2次側は1オームの抵抗です。理想的な変圧器では入った電力がそのまま出ます。電圧と電流を掛けて100ワットです。抵抗で使う電力は電圧の2乗を抵抗で割った値です。1オームで100ワットになる電圧は10ボルトです。100を10で割ると、電圧比は10です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、10分の1、という内容でした。求める比は一次側を分子に取る。10ボルトわる100ボルトは逆向きの比。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1、という内容でした。電圧比が1なら、二次側の1オームは一次側から見ても1オームとなり、一次電流1アンペアと合わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.reason4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、100、という内容でした。100は一次側から見た抵抗を二次負荷抵抗で割った比。電圧比はその平方根となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "100を10で割ると、電圧比は10です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1/10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason4"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "/questions/denki2/2024-early/q4-official-figure.png"
+      ],
+      "alt": "変圧器の左側の一次巻線に交流100 Vを加え、上側の導線で変圧器へ向かう一次電流が1 A。右側の二次巻線の両端には1 Ωの抵抗が接続されている。"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "理想変圧器の電圧比",
+      "after_segment": "q4.reason3",
+      "rows": [
+        [
+          "1次側の電力",
+          "100 V × 1 A ＝ 100 W"
+        ],
+        [
+          "2次側の電圧",
+          "√(100 W × 1 Ω) ＝ 10 V"
+        ],
+        [
+          "電圧比",
+          "100 V ÷ 10 V ＝ 10"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "1 Ω",
+        "100 V",
+        "1 A"
+      ]
+    }
+  ]
+}

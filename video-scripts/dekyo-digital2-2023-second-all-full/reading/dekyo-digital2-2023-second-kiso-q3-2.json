@@ -1,0 +1,222 @@
+{
+  "question_id": "dekyo-digital2-2023-second-kiso-q3-2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2447/files244765667595e48d8.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2447/files244765667642deeef.pdf",
+    "official_question_label": "問11",
+    "attribution": "出典：日本データ通信協会 2023年度第2回 第二級デジタル通信 電気通信技術の基礎 第3問（2）"
+  },
+  "original": {
+    "prompt": "2進数X₁＝110001100とX₂＝101010101について、各桁の論理和を取った結果を10進数に変換するといくつか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① 260"
+      },
+      {
+        "label_official": "2",
+        "text": "② 477"
+      },
+      {
+        "label_official": "3",
+        "text": "③ 737"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "2進数の論理演算について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。2進数の論理演算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q11.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2進数エックスの添字1イコール110001100とエックスの添字2イコール101010101について、各桁の論理和を取った結果を10進数に変換するといくつか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。260。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。477。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。737。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2進数の論理演算について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。477。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、477、という内容でした。桁ごとの論理和は111011101である。256たす128たす64たす16たす8たす4たす1イコール477となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、260、という内容でした。論理和ではどちらか一方が1なら1になる。両方が1の桁だけを残す論理積ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、737、という内容でした。論理和は桁を繰り上げて足す演算ではない。9桁の2進数を超えることもない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "256たす128たす64たす16たす8たす4たす1イコール477となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "① 260",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "② 477",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③ 737",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason3"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "2進数の論理演算",
+      "after_segment": [
+        "q11.reason2",
+        "q11.reason1",
+        "q11.reason3"
+      ],
+      "rows": [
+        [
+          "2番",
+          "桁ごとの論理和は111011101である"
+        ],
+        [
+          "1番",
+          "論理和ではどちらか一方が1なら1になる"
+        ],
+        [
+          "3番",
+          "論理和は桁を繰り上げて足す演算ではない"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}

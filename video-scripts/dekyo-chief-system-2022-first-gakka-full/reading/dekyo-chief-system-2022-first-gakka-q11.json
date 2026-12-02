@@ -1,0 +1,304 @@
+{
+  "question_id": "dekyo-chief-system-2022-first-gakka-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/1450/files145062cfc6cbf21d0.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/1450/files145062cfc70cebdb8.pdf",
+    "official_question_label": "問11",
+    "attribution": "出典：一般財団法人日本データ通信協会 電気通信主任技術者試験 電気通信システム（令和4年度第1回）。解説は過去問AI作成。"
+  },
+  "original": {
+    "prompt": "ある回線群を20分間調査した。1呼当たりの保留時間と呼数は、110秒が5呼、120秒が10呼、150秒が7呼だった。総呼量が3.0アーランであるとき、保留時間が200秒の呼数は何呼か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2"
+      },
+      {
+        "label_official": "2",
+        "text": "3"
+      },
+      {
+        "label_official": "3",
+        "text": "4"
+      },
+      {
+        "label_official": "4",
+        "text": "6"
+      },
+      {
+        "label_official": "5",
+        "text": "8"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "回線群の保留時間について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。回線群の保留時間。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q11.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある回線群を20分間調査した。1呼当たりの保留時間と呼数は、110秒が5呼、120秒が10呼、150秒が7呼だった。総呼量が3.0アーランであるとき、保留時間が200秒の呼数は何呼か。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。4。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.choice4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。6。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.choice5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。8。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q11.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "回線群の保留時間について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。4。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、4、という内容でした。条件は観測時間が20分、つまり1200秒で、総呼量が3アーランです。保留時間110秒が5件、120秒が10件、150秒が7件です。残りは1件200秒です。呼量3は、観測時間の3倍の合計通話時間という意味です。全体は3600秒です。既知の3種類の時間を件数分足すと2800秒です。残り800秒を1件の200秒で割ると4件です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、2、という内容でした。2呼なら既知の2800秒と合計して3200秒となり、総呼量は約2.67アーランにとどまる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、3、という内容でした。3呼なら累積保留時間は3400秒となり、必要な3600秒より少ない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.reason4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、6、という内容でした。6呼なら累積保留時間は4000秒となり、3.0アーランに対応する値を超える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.reason5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、8、という内容でした。8呼なら累積保留時間は4400秒となり、必要な3600秒より多い。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q11.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "残り800秒を1件の200秒で割ると4件です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason4"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason5"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "回線群の保留時間",
+      "after_segment": "q11.reason3",
+      "rows": [
+        [
+          "全通話の保留時間",
+          "3.0 × 1,200秒 ＝ 3,600秒"
+        ],
+        [
+          "既知の合計",
+          "110×5 ＋ 120×10 ＋ 150×7 ＝ 2,800秒"
+        ],
+        [
+          "残りの呼数",
+          "(3,600 − 2,800) ÷ 200 ＝ 4呼"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "20分",
+        "3.0アーラン",
+        "110秒×5呼",
+        "120秒×10呼",
+        "150秒×7呼",
+        "200秒"
+      ]
+    }
+  ]
+}

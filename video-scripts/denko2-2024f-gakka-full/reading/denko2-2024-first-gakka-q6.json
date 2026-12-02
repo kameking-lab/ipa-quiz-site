@@ -1,0 +1,305 @@
+{
+  "question_id": "denko2-2024-first-gakka-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/construction/upload/20240526_co_second_q01.pdf",
+    "answer_url": "https://www.shiken.or.jp/construction/upload/20240526_co_second_a01.pdf",
+    "official_question_label": "問6",
+    "attribution": "出典：令和6年度上期第二種電気工事士学科試験 問6（電気技術者試験センター）。原本のイ・ロ・ハ・ニをア・イ・ウ・エに置換。"
+  },
+  "original": {
+    "prompt": "図のように、電線のこう長8mの配線により、消費電力2000Wの抵抗負荷に電力を供給した結果、負荷の両端の電圧は100Vであった。配線における電圧降下[V]は。ただし、電線の電気抵抗は長さ1000m当たり3.2Ωとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "1"
+      },
+      {
+        "label_official": "ロ",
+        "text": "2"
+      },
+      {
+        "label_official": "ハ",
+        "text": "3"
+      },
+      {
+        "label_official": "ニ",
+        "text": "4"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "電気理論・配電について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。電気理論・配電。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q6.notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように、電線のこう長8メートルの配線により、消費電力2000ワットの抵抗負荷に電力を供給した結果、負荷の両端の電圧は100ボルトであった。配線における電圧降下、単位はボルト、は。ただし、電線の電気抵抗は長さ1000メートル当たり3.2オームとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.figure",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "単相2線式電源から抵抗負荷2000ワットへ往復2線で接続する回路。各線に電線抵抗を表す抵抗記号があり、それぞれに8メートルの寸法矢印が付く。負荷両端は100ボルト。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.choice1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。1。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6.choice2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。2。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q6.choice3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。3。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q6.choice4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。4。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q6.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電気理論・配電について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。1。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6.reason1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、1、という内容でした。条件を読み直します。8メートル。2000ワット。100ボルト。1000メートル。3.2オーム。単相2線式のため電線は往復2本、こう長8メートルなので電線総延長は16メートル。電線1本の抵抗は3.2オームわる1000メートルかける8メートルイコール0.ゼロ、2、5、6オーム、往復2本分で0.ゼロ、5、1、2オーム。負荷電流はアイイコールピーわるブイイコール2000ワットわる100ボルトイコール20アンペア。電圧降下ブイイコールアイかけるアールイコール20アンペアかける0.ゼロ、5、1、2オームイコール1.ゼロ、2、4ボルトおよそ1ボルト。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6.reason2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、2、という内容でした。2ボルトは正しい計算値1.ゼロ、2、4ボルトの約2倍であり、往復16メートル、20アンペアの正しい計算と一致しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q6.reason3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、3、という内容でした。3ボルトは正しい計算値1.ゼロ、2、4ボルトの約3倍で、電線の往復抵抗0.ゼロ、5、1、2オームと負荷電流20アンペアを掛けた結果に一致しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q6.reason4",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、4、という内容でした。4ボルトは正しい計算値1.ゼロ、2、4ボルトの約4倍で、単相2線式の電線2本分を数えた抵抗0.ゼロ、5、1、2オームからは得られない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q6.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電圧降下ブイイコールアイかけるアールイコール20アンペアかける0.ゼロ、5、1、2オームイコール1.ゼロ、2、4ボルトおよそ1ボルト。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.reason1"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.reason2"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.reason3"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.reason4"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "/images/denko2/2024-first/q6.png"
+      ],
+      "alt": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "電気理論・配電",
+      "after_segment": "q6.reason1",
+      "rows": [
+        [
+          "式1",
+          "電線1本の抵抗は3.2Ω/1000m×8m=0.0256Ω、往復2本分で0.0512Ω"
+        ],
+        [
+          "式2",
+          "負荷電流はI=P/V=2000W/100V=20A"
+        ],
+        [
+          "式3",
+          "電圧降下v=I×R=20A×0.0512Ω=1.024V≒1V"
+        ],
+        [
+          "求めた値",
+          "1"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "8m",
+        "2000W",
+        "100V",
+        "1000m",
+        "3.2Ω"
+      ]
+    }
+  ]
+}

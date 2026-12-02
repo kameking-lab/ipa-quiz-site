@@ -1,0 +1,196 @@
+{
+  "question_id": "dekyo-digital2-2023-first-senmon-q3-1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2385/files2385646d4a66a7407.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2385/files2385646d4c410babd.pdf",
+    "official_question_label": "問11",
+    "attribution": "出典：日本データ通信協会 2023年度第1回 第二級デジタル通信 端末設備の接続のための技術及び理論 第3問（1）"
+  },
+  "original": {
+    "prompt": "データベースを使うWebサイトで、入力が意図せずデータベースの命令として処理され、情報の漏えいや改ざんにつながる攻撃は何か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① SQLインジェクション"
+      },
+      {
+        "label_official": "2",
+        "text": "② クロスサイトスクリプティング"
+      },
+      {
+        "label_official": "3",
+        "text": "③ セッションハイジャック"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "情報セキュリティ用語について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q33.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。情報セキュリティ用語。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q33.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "データベースを使うWebサイトで、入力が意図せずデータベースの命令として処理され、情報の漏えいや改ざんにつながる攻撃は何か。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エスキューエルインジェクション。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q33.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。クロスサイトスクリプティング。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q33.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。セッションハイジャック。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q33.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "情報セキュリティ用語について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。エスキューエルインジェクション。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q33.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エスキューエルインジェクション、という内容でした。エスキューエルインジェクションは、アプリケーションが利用者の入力をデータベースへの命令の一部として扱ったときに起こり得る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q33.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、クロスサイトスクリプティング、という内容でした。クロスサイトスクリプティングは、主としてブラウザで信頼されていないスクリプトが実行される問題である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q33.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、セッションハイジャック、という内容でした。セッションハイジャックは、他人が確立したセッションを乗っ取る行為を指す。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q33.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エスキューエルインジェクションは、アプリケーションが利用者の入力をデータベースへの命令の一部として扱ったときに起こり得る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "① SQLインジェクション",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q33.reason1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "② クロスサイトスクリプティング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q33.reason2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③ セッションハイジャック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q33.reason3"
+      ]
+    }
+  ]
+}

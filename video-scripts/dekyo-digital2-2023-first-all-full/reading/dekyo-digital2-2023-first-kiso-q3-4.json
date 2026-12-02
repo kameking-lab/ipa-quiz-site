@@ -1,0 +1,222 @@
+{
+  "question_id": "dekyo-digital2-2023-first-kiso-q3-4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2385/files2385646d4a66a7407.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2385/files2385646d4c410babd.pdf",
+    "official_question_label": "問13",
+    "attribution": "出典：日本データ通信協会 2023年度第1回 第二級デジタル通信 電気通信技術の基礎 第3問（4）"
+  },
+  "original": {
+    "prompt": "論理関数X＝¬A＋B＋C＋¬(A·¬B)を簡単にするとどうなるか。¬は否定を表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① 1"
+      },
+      {
+        "label_official": "2",
+        "text": "② ¬A＋B＋C"
+      },
+      {
+        "label_official": "3",
+        "text": "③ ¬A·B＋C"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ブール代数について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。ブール代数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "論理関数エックスイコールエーの否定たすビーたすシーたすかっこエー·ビーの否定かっことじ、全体の否定を簡単にするとどうなるか。否定の記号は否定を表す。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーの否定たすビーたすシー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーの否定·ビーたすシー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ブール代数について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エーの否定たすビーたすシー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エーの否定たすビーたすシー、という内容でした。ド、モルガンの法則よりかっこエー·ビーの否定かっことじ、全体の否定イコールエーの否定たすビーとなる。既にあるエーの否定とビーが重複するので、全体はエーの否定たすビーたすシーに簡約できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1、という内容でした。エーイコール1、ビーイコール0、シーイコール0では元の式は0になるので、常に1になる式ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エーの否定·ビーたすシー、という内容でした。エーイコール0、ビーイコール0、シーイコール0では元の式は1だが、この式では0になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "既にあるエーの否定とビーが重複するので、全体はエーの否定たすビーたすシーに簡約できる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "① 1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "② ¬A＋B＋C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③ ¬A·B＋C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason3"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ブール代数",
+      "after_segment": [
+        "q13.reason2",
+        "q13.reason1",
+        "q13.reason3"
+      ],
+      "rows": [
+        [
+          "2番",
+          "ド・モルガンの法則より¬(A·¬B)=¬A+Bとなる"
+        ],
+        [
+          "1番",
+          "A=1、B=0、C=0では元の式は0になるので、常に1になる式ではない"
+        ],
+        [
+          "3番",
+          "A=0、B=0、C=0では元の式は1だが、この式では0になる"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}

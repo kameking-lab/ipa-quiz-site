@@ -1,0 +1,196 @@
+{
+  "question_id": "dekyo-digital2-2023-first-kiso-q2-4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2385/files2385646d4a66a7407.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2385/files2385646d4c410babd.pdf",
+    "official_question_label": "問8",
+    "attribution": "出典：日本データ通信協会 2023年度第1回 第二級デジタル通信 電気通信技術の基礎 第2問（4）"
+  },
+  "original": {
+    "prompt": "半導体メモリのうち、記録内容を維持するために繰り返し再書込みをしなければならないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① DRAM"
+      },
+      {
+        "label_official": "2",
+        "text": "② ROM"
+      },
+      {
+        "label_official": "3",
+        "text": "③ ASIC"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "半導体メモリについて、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。半導体メモリ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "半導体メモリのうち、記録内容を維持するために繰り返し再書込みをしなければならないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ディー、アール、エー、エム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アール、オー、エム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、エス、アイ、シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "半導体メモリについて、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。ディー、アール、エー、エム。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ディー、アール、エー、エム、という内容でした。ディー、アール、エー、エムはコンデンサにためた電荷で記憶する。電荷は時間とともに失われるので、定期的なリフレッシュが必要である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、アール、オー、エム、という内容でした。アール、オー、エムは電源を切っても多くの内容を保持する種類であり、動作中に定期的な再書込みをする必要はない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エー、エス、アイ、シー、という内容でした。エー、エス、アイ、シーは特定用途向けの集積回路の呼び方で、リフレッシュが必要なメモリ方式の名称ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電荷は時間とともに失われるので、定期的なリフレッシュが必要である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "① DRAM",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.reason1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "② ROM",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.reason2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③ ASIC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.reason3"
+      ]
+    }
+  ]
+}

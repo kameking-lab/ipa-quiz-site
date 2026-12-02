@@ -1,0 +1,222 @@
+{
+  "question_id": "dekyo-digital2-2024-first-kiso-q3-2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2473/files2473664d2e6d6dc13.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2473/files2473664d2ead9a89c.pdf",
+    "official_question_label": "問11",
+    "attribution": "出典：日本データ通信協会 2024年度第1回 第二級デジタル通信 電気通信技術の基礎 第3問（2）"
+  },
+  "original": {
+    "prompt": "2進数1111011を16進数で表すとどうなるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① F3"
+      },
+      {
+        "label_official": "2",
+        "text": "② 7A"
+      },
+      {
+        "label_official": "3",
+        "text": "③ 7B"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "基数変換について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。基数変換。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q11.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2進数1111011を16進数で表すとどうなるか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エフ3。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。7アンペア。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。7ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "基数変換について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。7ビー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、7ビー、という内容でした。右から4桁で区切るとゼロ、1、1、1と1011となる。それぞれ7、ビーなので16進数では7ビーである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エフ3、という内容でした。エフ3を2進数に戻すと1111ゼロ、ゼロ、1、1になり、与えられた数と一致しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、7アンペア、という内容でした。上位のゼロ、1、1、1は7だが、下位の1011はエーではなくビーになる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "それぞれ7、ビーなので16進数では7ビーである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "① F3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "② 7A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "③ 7B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason3"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "基数変換",
+      "after_segment": [
+        "q11.reason3",
+        "q11.reason1",
+        "q11.reason2"
+      ],
+      "rows": [
+        [
+          "3番",
+          "右から4桁で区切ると0111と1011となる"
+        ],
+        [
+          "1番",
+          "F3を2進数に戻すと1111 0011になり、与えられた数と一致しない"
+        ],
+        [
+          "2番",
+          "上位の0111は7だが、下位の1011はAではなくBになる"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}

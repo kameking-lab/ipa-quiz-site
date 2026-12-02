@@ -1,0 +1,218 @@
+{
+  "question_id": "dekyo-digital2-2023-first-kiso-q5-4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2385/files2385646d4a66a7407.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2385/files2385646d4c410babd.pdf",
+    "official_question_label": "問21",
+    "attribution": "出典：日本データ通信協会 2023年度第1回 第二級デジタル通信 電気通信技術の基礎 第5問（4）"
+  },
+  "original": {
+    "prompt": "デジタル伝送の再生中継で、中継区間で生じた雑音や波形ひずみは、通常、次の区間にどうなるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① そのまま伝達される"
+      },
+      {
+        "label_official": "2",
+        "text": "② 増幅されて伝達される"
+      },
+      {
+        "label_official": "3",
+        "text": "③ 伝達されない"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "再生中継について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。再生中継。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "デジタル伝送の再生中継で、中継区間で生じた雑音や波形ひずみは、通常、次の区間にどうなるか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。そのまま伝達される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。増幅されて伝達される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。伝達されない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "再生中継について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。伝達されない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、伝達されない、という内容でした。符号を正しく判定できれば、パルスのタイミングや形を再生して新たに送るので、前区間の雑音やひずみはそのまま伝わらない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、そのまま伝達される、という内容でした。再生中継では受信信号から符号を判定し、整った波形に作り直して送る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、増幅されて伝達される、という内容でした。単に入力信号を増幅すると雑音も増幅するが、再生中継では符号の判定と再生成を行う。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "符号を正しく判定できれば、パルスのタイミングや形を再生して新たに送るので、前区間の雑音やひずみはそのまま伝わらない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "① そのまま伝達される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "② 増幅されて伝達される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "③ 伝達されない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason3"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "再生中継",
+      "after_segment": [
+        "q21.reason3",
+        "q21.reason1",
+        "q21.reason2"
+      ],
+      "rows": [
+        [
+          "1番",
+          "再生中継では受信信号から符号を判定し、整った波形に作り直して送る"
+        ],
+        [
+          "2番",
+          "単に入力信号を増幅すると雑音も増幅するが、再生中継では符号の判定と再生成を行う"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}
