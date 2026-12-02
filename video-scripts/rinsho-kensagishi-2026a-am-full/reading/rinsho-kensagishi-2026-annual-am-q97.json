@@ -34,7 +34,7 @@
     "answer_official_label": "4"
   },
   "ask": {
-    "text": "この増幅器の利得、dB、はどれか。",
+    "text": "入力信号を1000倍にする増幅器の利得は、何dBですか。正しい値を一つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -113,7 +113,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "この増幅器の利得、dB、はどれか。",
+      "say": "入力信号を1000倍にする増幅器の利得は、何デシベルですか。正しい値を一つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、10デシベルは本問の振幅比1000に対応しません。20 log10、1000、の計算では20、掛ける、3となり、60デシベルです。",
+      "say": "1番は10デシベルです。入力と出力の振幅の比は1000で、10の3乗です。振幅の比はこの指数を20倍するので、60デシベルになります。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -284,6 +284,11 @@
       "literal": "80 dB",
       "meaning": "数値・単位",
       "reading": "80デシベル"
+    },
+    {
+      "literal": "dB",
+      "meaning": "信号の強さの比などを対数で表す単位",
+      "reading": "デシベル"
     }
   ],
   "visuals": [
