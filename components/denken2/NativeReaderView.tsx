@@ -1,10 +1,9 @@
 import {CachedImage} from "@/mobile/shared/CachedImage";
 import {NativeQuestionGate} from "@/mobile/shared/NativeQuestionGate";
 import Link from "next/link";
-import type { ElectricalNativeQuestion, ElectricalNativeReaderConfig } from "@/lib/electrical/native-types";
+import { electricalSubjectNames, type ElectricalNativeQuestion, type ElectricalNativeReaderConfig } from "@/lib/electrical/native-types";
 import { NativeAnswer } from "./NativeAnswer";
 
-const subjectName = { theory: "理論", power: "電力", machine: "機械", law: "法規" };
 type ChoiceGroups = ElectricalNativeQuestion["choiceGroups"];
 const flat = (groups: ChoiceGroups): groups is Record<string, string> =>
   Object.values(groups).every(value => typeof value === "string");
@@ -45,7 +44,7 @@ function NativeReaderViewBody({ question, readerConfig }: {
   const editionSlug = config.editionSlug ?? `${question.year}-primary`;
   const editionLabel = config.editionLabel ?? `${question.year}年度 一次試験`;
   const subjectPath = `${config.examPath}/${editionSlug}/${question.subject}`;
-  const name = subjectName[question.subject];
+  const name = electricalSubjectNames[question.subject];
   return <main data-study-presence-exam={config.examPath.slice(1)} className="mx-auto w-full min-w-0 max-w-4xl px-4 py-8 sm:py-12">
     <nav className="mb-6 flex flex-wrap gap-2 text-sm">
       <Link href={config.examPath} className="text-primary underline">{config.examName}</Link>
