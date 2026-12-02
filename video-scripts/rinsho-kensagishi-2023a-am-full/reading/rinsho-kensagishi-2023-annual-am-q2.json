@@ -35,7 +35,7 @@
     "question_official_label": "2"
   },
   "ask": {
-    "text": "パニック値として報告すべきなについて、当てはまるものを1つ選んでください。",
+    "text": "パニック値として報告すべきなものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q2.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。ケー 7.0 mmolスラッシュエル。",
+      "say": "1番。ケー 7.0 ミリモルスラッシュエル。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -77,7 +77,7 @@
       "id": "q2.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。エヌエー 130 mmolスラッシュエル。",
+      "say": "2番。エヌエー 130 ミリモルスラッシュエル。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -88,7 +88,7 @@
       "id": "q2.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。エル、ディー 300 ユースラッシュエル。",
+      "say": "3番。エルディー 300 ユースラッシュエル。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q2.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "パニック値として報告すべきなについて、当てはまるものを1つ選んでください。",
+      "say": "パニック値として報告すべきなものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q2.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、ケー 7.0 mmolスラッシュエル。",
+      "say": "正解は、1番、ケー 7.0 ミリモルスラッシュエル。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q2.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ケー 7.0 mmolスラッシュエルという内容でした。著明な高カリウム血症で、緊急に伝えるべき値です。",
+      "say": "1番は、ケー 7.0 ミリモルスラッシュエルという内容でした。著明な高カリウム血症で、緊急に伝えるべき値です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "q2.reason2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エヌエー 130 mmolスラッシュエルという内容でした。低ナトリウムですが、本問のケー値ほどの緊急性は示しません。",
+      "say": "2番は、エヌエー 130 ミリモルスラッシュエルという内容でした。低ナトリウムですが、本問のケー値ほどの緊急性は示しません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -166,7 +166,7 @@
       "id": "q2.reason3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エル、ディー 300 ユースラッシュエルという内容でした。このエル、ディー値は本問でパニック値を選ぶ根拠になりません。",
+      "say": "3番は、エルディー 300 ユースラッシュエルという内容でした。このエルディー値は本問でパニック値を選ぶ根拠になりません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q2.reason1": 0,
+        "q2.reason2": 1,
+        "q2.reason3": 2,
+        "q2.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "このヘモグロビン値は著しい貧血や多血を示しません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -332,8 +336,8 @@
     },
     {
       "literal": "LD",
-      "meaning": "英字・識別記号",
-      "reading": "エル、ディー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エルディー"
     },
     {
       "literal": "U",
@@ -349,6 +353,11 @@
       "literal": " g/dL",
       "meaning": "数値の単位",
       "reading": "グラム毎デシリットル"
+    },
+    {
+      "literal": "mmol",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ミリモル"
     }
   ]
 }

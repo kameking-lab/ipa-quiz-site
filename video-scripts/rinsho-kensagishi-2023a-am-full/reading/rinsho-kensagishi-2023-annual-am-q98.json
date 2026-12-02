@@ -35,7 +35,7 @@
     "question_official_label": "98"
   },
   "ask": {
-    "text": "医療情報システムで保健医療情報交換について、当てはまるものを1つ選んでください。",
+    "text": "医療情報システムで保健医療情報交換の標準規格はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q98.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。ディー、アイ、シー、オー、エム。",
+      "say": "1番。ダイコム。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "q98.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ピー、エー、シー、エス。",
+      "say": "5番。パックス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q98.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "医療情報システムで保健医療情報交換について、当てはまるものを1つ選んでください。",
+      "say": "医療情報システムで保健医療情報交換の標準規格はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -154,7 +154,7 @@
       "id": "q98.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ディー、アイ、シー、オー、エムという内容でした。ディー、アイ、シー、オー、エムは主に医用画像と関連情報の規格です。",
+      "say": "1番は、ダイコムという内容でした。ダイコムは主に医用画像と関連情報の規格です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q98.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ピー、エー、シー、エスという内容でした。ピー、エー、シー、エスは医用画像を保存、管理するシステムです。",
+      "say": "5番は、パックスという内容でした。パックスは医用画像を保存、管理するシステムです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q98.reason1": 0,
+        "q98.reason2": 1,
+        "q98.reason3": 2,
+        "q98.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,25 +310,24 @@
           "PACSは医用画像を保存・管理するシステムです"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "DICOM",
-      "meaning": "英字・識別記号",
-      "reading": "ディー、アイ、シー、オー、エム"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ダイコム"
     },
     {
       "literal": "HL",
       "meaning": "英字・識別記号",
-      "reading": "エイチ、エル"
+      "reading": "エイチエル"
     },
     {
       "literal": "ICD",
       "meaning": "英字・識別記号",
-      "reading": "アイ、シー、ディー"
+      "reading": "アイシーディー"
     },
     {
       "literal": "10/11",
@@ -333,12 +337,12 @@
     {
       "literal": "JLAC",
       "meaning": "英字・識別記号",
-      "reading": "ジェー、エル、エー、シー"
+      "reading": "ジェーエルエーシー"
     },
     {
       "literal": "PACS",
-      "meaning": "英字・識別記号",
-      "reading": "ピー、エー、シー、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "パックス"
     },
     {
       "literal": "・",

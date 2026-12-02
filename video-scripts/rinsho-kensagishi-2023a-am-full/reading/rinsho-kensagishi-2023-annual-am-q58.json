@@ -35,8 +35,8 @@
     "question_official_label": "58"
   },
   "ask": {
-    "text": "縦隔に含まれない臓器について、当てはまるものを1つ選んでください。",
-    "direction": "correct",
+    "text": "縦隔に含まれない臓器はどれですか。1つ選んでください。",
+    "direction": "incorrect",
     "selection": "one"
   },
   "segments": [
@@ -121,7 +121,7 @@
       "id": "q58.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "縦隔に含まれない臓器について、当てはまるものを1つ選んでください。",
+      "say": "縦隔に含まれない臓器はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q58.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、肺。",
+      "say": "選ぶ答えは、1番。該当するのは「肺」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q58.reason1": 0,
+        "q58.reason2": 1,
+        "q58.reason3": 2,
+        "q58.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "心臓は心膜に囲まれ、縦隔内に位置します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ]
 }

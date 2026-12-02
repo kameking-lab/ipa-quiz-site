@@ -35,7 +35,7 @@
     "question_official_label": "53"
   },
   "ask": {
-    "text": "遺伝子解析について、当てはまるものを1つ選んでください。",
+    "text": "遺伝子解析の際に推奨される脱灰液はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -99,7 +99,7 @@
       "id": "q53.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。エチレンジアミン四酢酸、イー、ディー、ティー、エー、液。",
+      "say": "4番。エチレンジアミン四酢酸、イーディーティーエー、液。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "q53.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。プランク、リクロ、ピーlank、アールychlo、液。",
+      "say": "5番。プランク、リクロ、プランク、リュクロ、液。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q53.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "遺伝子解析について、当てはまるものを1つ選んでください。",
+      "say": "遺伝子解析の際に推奨される脱灰液はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q53.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、エチレンジアミン四酢酸、イー、ディー、ティー、エー、液。",
+      "say": "正解は、4番、エチレンジアミン四酢酸、イーディーティーエー、液。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q53.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エチレンジアミン四酢酸、イー、ディー、ティー、エー、液という内容でした。キレート作用で脱灰し、核酸の保存に適します。",
+      "say": "4番は、エチレンジアミン四酢酸、イーディーティーエー、液という内容でした。キレート作用で脱灰し、核酸の保存に適します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q53.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、プランク、リクロ、ピーlank、アールychlo、液という内容でした。ピーlank、アールychlo液は酸を含む迅速脱灰液です。",
+      "say": "5番は、プランク、リクロ、プランク、リュクロ、液という内容でした。プランク、リュクロ液は酸を含む迅速脱灰液です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q53.reason1": 0,
+        "q53.reason2": 1,
+        "q53.reason3": 2,
+        "q53.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "Plank-Rychlo液は酸を含む迅速脱灰液です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -317,8 +321,8 @@
     },
     {
       "literal": "EDTA",
-      "meaning": "英字・識別記号",
-      "reading": "イー、ディー、ティー、エー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "イーディーティーエー"
     },
     {
       "literal": "P",
@@ -334,6 +338,16 @@
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "Rychlo",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "リュクロ"
+    },
+    {
+      "literal": "Plank",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "プランク"
     }
   ]
 }

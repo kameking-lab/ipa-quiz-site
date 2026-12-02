@@ -35,7 +35,7 @@
     "question_official_label": "74"
   },
   "ask": {
-    "text": "ダブリューエイチオーについて、含まれないものを1つ選んでください。",
+    "text": "WHO が提唱している手指衛生のタイミングに含まれないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q74.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ダブリューエイチオーについて、含まれないものを1つ選んでください。",
+      "say": "ダブリューエイチオー が提唱している手指衛生のタイミングに含まれないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q74.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、患者周辺の物品に触れる前。",
+      "say": "選ぶ答えは、4番。対象に含まれないものを選ぶ問題です。該当する記述は、「患者周辺の物品に触れる前」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q74.reason1": 0,
+        "q74.reason2": 1,
+        "q74.reason3": 2,
+        "q74.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,14 +310,13 @@
           "体液曝露リスクの後は手指衛生を行う場面です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "WHO",
-      "meaning": "略称または単位",
+      "meaning": "出典の英字表記に対する読み",
       "reading": "ダブリューエイチオー"
     },
     {

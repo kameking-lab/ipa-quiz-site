@@ -35,7 +35,7 @@
     "question_official_label": "93"
   },
   "ask": {
-    "text": "公的医療保険について、含まれないものを1つ選んでください。",
+    "text": "公的医療保険の給付対象に含まれないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q93.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "公的医療保険について、含まれないものを1つ選んでください。",
+      "say": "公的医療保険の給付対象に含まれないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q93.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、予防接種。",
+      "say": "選ぶ答えは、5番。対象に含まれないものを選ぶ問題です。該当する記述は、「予防接種」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q93.reason1": 0,
+        "q93.reason2": 1,
+        "q93.reason3": 2,
+        "q93.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "訪問看護は要件に応じて医療保険等の対象になります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ]
 }

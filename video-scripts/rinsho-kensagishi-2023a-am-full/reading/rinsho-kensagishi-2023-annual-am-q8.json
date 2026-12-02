@@ -35,7 +35,7 @@
     "question_official_label": "8"
   },
   "ask": {
-    "text": "標準予防策に追加について、当てはまるものを1つ選んでください。",
+    "text": "標準予防策に追加の感染予防策が必要な感染症はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q8.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。エイチ、アイ、ブイ感染症。",
+      "say": "5番。エイチアイブイ感染症。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q8.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "標準予防策に追加について、当てはまるものを1つ選んでください。",
+      "say": "標準予防策に追加の感染予防策が必要な感染症はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q8.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エイチ、アイ、ブイ感染症という内容でした。エイチ、アイ、ブイ感染だけを理由に追加の隔離予防策を設けません。",
+      "say": "5番は、エイチアイブイ感染症という内容でした。エイチアイブイ感染だけを理由に追加の隔離予防策を設けません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q8.reason1": 0,
+        "q8.reason2": 1,
+        "q8.reason3": 2,
+        "q8.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "HIV感染だけを理由に追加の隔離予防策を設けません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -322,8 +326,8 @@
     },
     {
       "literal": "HIV",
-      "meaning": "英字・識別記号",
-      "reading": "エイチ、アイ、ブイ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エイチアイブイ"
     }
   ]
 }

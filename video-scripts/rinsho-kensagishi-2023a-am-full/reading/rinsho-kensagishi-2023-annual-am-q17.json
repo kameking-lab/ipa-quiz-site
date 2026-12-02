@@ -35,7 +35,7 @@
     "question_official_label": "17"
   },
   "ask": {
-    "text": "心電図波形、別冊エヌオー。 3について、当てはまるものを1つ選んでください。",
+    "text": "鋭い波の間に不ぞろいな細かい揺れが重なる心電図に対し、試みるべき正しい対処を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q17.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "心電図波形、別冊エヌオー。 3、を別に示す。試みるべき対処法として正しいのはどれか。",
+      "say": "心電図波形、別冊3番を別に示す。試みるべき対処法として正しいのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -76,7 +76,7 @@
       "id": "q17.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "午前問17の別冊エヌオー。3。公式別冊ピー、ディー、エフ 7ページ。",
+      "say": "心電図では、鋭い大きな波がおおむね一定間隔で並びます。その間の線には、間隔や高さが不ぞろいな細かい揺れが重なっています。",
       "transform_codes": [
         "figure"
       ],
@@ -141,7 +141,7 @@
       "id": "q17.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "心電図波形、別冊エヌオー。 3について、当てはまるものを1つ選んでください。",
+      "say": "鋭い波の間に不ぞろいな細かい揺れが重なる心電図に対し、試みるべき正しい対処を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q17.reason1": 0,
+        "q17.reason2": 1,
+        "q17.reason3": 2,
+        "q17.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "呼吸に伴う基線動揺への対処で、筋電図混入とは異なります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -338,7 +342,7 @@
     {
       "literal": "PDF",
       "meaning": "英字・識別記号",
-      "reading": "ピー、ディー、エフ"
+      "reading": "ピーディーエフ"
     }
   ],
   "figures": [

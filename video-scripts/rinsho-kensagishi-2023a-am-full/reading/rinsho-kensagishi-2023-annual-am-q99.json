@@ -35,7 +35,7 @@
     "question_official_label": "99"
   },
   "ask": {
-    "text": "37 度の媒質中について、誤っているものを1つ選んでください。",
+    "text": "37 度の媒質中における音速、エムスラッシュエス、として誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -88,7 +88,7 @@
       "id": "q99.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。水、 1,480。",
+      "say": "3番。水、 1480。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q99.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。血液、1,570。",
+      "say": "4番。血液、1570。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "q99.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。頭蓋骨、4,080。",
+      "say": "5番。頭蓋骨、4080。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q99.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "37 度の媒質中について、誤っているものを1つ選んでください。",
+      "say": "37 度の媒質中における音速、エムスラッシュエス、として誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q99.reveal1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は、2番、脂肪、 900。",
+      "say": "選ぶ答えは、2番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「脂肪、 900」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q99.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、脂肪、 900という内容でした。脂肪の音速を900メートル毎秒とする記述が誤りです。",
+      "say": "2番は、脂肪、 900という内容でした。この記述は誤りです。脂肪の音速を900メートル毎秒とする記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -166,7 +166,7 @@
       "id": "q99.reason3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、水、 1,480という内容でした。水の1、480メートル毎秒は本問の誤りではありません。",
+      "say": "3番は、水、 1,480という内容でした。水の1480メートル毎秒は本問の誤りではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q99.reason4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、血液、1,570という内容でした。血液の1、570メートル毎秒は本問の誤りではありません。",
+      "say": "4番は、血液、1,570という内容でした。血液の1570メートル毎秒は本問の誤りではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q99.reason1": 0,
+        "q99.reason2": 1,
+        "q99.reason3": 2,
+        "q99.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "骨は音速が高く、提示値は本問の誤りではありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

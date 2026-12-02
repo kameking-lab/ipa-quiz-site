@@ -69,7 +69,7 @@
       "id": "q72.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。シーhlamydia trachomatis。",
+      "say": "1番。クラミジア トラコマティス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -80,7 +80,7 @@
       "id": "q72.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。シーryptococcus neoformans。",
+      "say": "2番。クリプトコッカス ネオフォルマンス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -91,7 +91,7 @@
       "id": "q72.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。エヌocardia asteroides。",
+      "say": "3番。ノカルジア アステロイデス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -102,7 +102,7 @@
       "id": "q72.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。ピーneumocystis jirovecii。",
+      "say": "4番。ニューモシスチス イロベチイ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -113,7 +113,7 @@
       "id": "q72.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ティーreponema pallidum。",
+      "say": "5番。トレポネーマ パリダム。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -134,7 +134,7 @@
       "id": "q72.reveal1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は、2番、シーryptococcus neoformans。4番、ピーneumocystis jirovecii。",
+      "say": "正解は、2番、クリプトコッカス ネオフォルマンス。4番、ニューモシスチス イロベチイ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "q72.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、シーryptococcus neoformansという内容でした。シーryptococcusは酵母様真菌です。",
+      "say": "2番は、クリプトコッカス ネオフォルマンスという内容でした。クリプトコッカスは酵母様真菌です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -160,7 +160,7 @@
       "id": "q72.reason2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ピーneumocystis jiroveciiという内容でした。ピーneumocystisは真菌に分類されます。",
+      "say": "4番は、ニューモシスチス イロベチイという内容でした。ニューモシスチスは真菌に分類されます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "q72.reason3",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、シーhlamydia trachomatisという内容でした。シーhlamydiaは細胞内で増殖する細菌です。",
+      "say": "1番は、クラミジア トラコマティスという内容でした。クラミジアは細胞内で増殖する細菌です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "q72.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エヌocardia asteroidesという内容でした。エヌocardiaは分岐状の菌体を持つ細菌です。",
+      "say": "3番は、ノカルジア アステロイデスという内容でした。ノカルジアは分岐状の菌体を持つ細菌です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q72.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ティーreponema pallidumという内容でした。ティーreponemaはスピロヘータに分類される細菌です。",
+      "say": "5番は、トレポネーマ パリダムという内容でした。トレポネーマはスピロヘータに分類される細菌です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q72.reason1": 0,
+        "q72.reason2": 1,
+        "q72.reason3": 2,
+        "q72.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,8 +316,7 @@
           "Treponemaはスピロヘータに分類される細菌です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -335,6 +339,56 @@
       "literal": "T",
       "meaning": "英字・識別記号",
       "reading": "ティー"
+    },
+    {
+      "literal": "Cryptococcus",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "クリプトコッカス"
+    },
+    {
+      "literal": "Pneumocystis",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ニューモシスチス"
+    },
+    {
+      "literal": "trachomatis",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "トラコマチス"
+    },
+    {
+      "literal": "neoformans",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ネオフォルマンス"
+    },
+    {
+      "literal": "Chlamydia",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "クラミジア"
+    },
+    {
+      "literal": "jirovecii",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "イロベチー"
+    },
+    {
+      "literal": "Nocardia",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ノカルジア"
+    },
+    {
+      "literal": "asteroides",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "アステロイデス"
+    },
+    {
+      "literal": "Treponema",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "トレポネーマ"
+    },
+    {
+      "literal": "pallidum",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "パリダム"
     }
   ]
 }

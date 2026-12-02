@@ -35,7 +35,7 @@
     "question_official_label": "33"
   },
   "ask": {
-    "text": "血中濃度について、当てはまるものを1つ選んでください。",
+    "text": "血中濃度が低下するとテタニーを生じるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -99,7 +99,7 @@
       "id": "q33.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。エイチ、シー、オー、添え字3、のマイナス乗。",
+      "say": "4番。重炭酸イオン。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "q33.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。エイチ、添え字2、ピー、オー、添え字4、のマイナス乗。",
+      "say": "5番。エイチ、添え字2、ピー、オー、添え字4のマイナス乗。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q33.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "血中濃度について、当てはまるものを1つ選んでください。",
+      "say": "血中濃度が低下するとテタニーを生じるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -178,7 +178,7 @@
       "id": "q33.reason4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エイチ、シー、オー、添え字3、のマイナス乗という内容でした。重炭酸イオンは主に酸塩基平衡に関わります。",
+      "say": "4番は、重炭酸イオンという内容でした。重炭酸イオンは主に酸塩基平衡に関わります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q33.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エイチ、添え字2、ピー、オー、添え字4、のマイナス乗という内容でした。リン酸イオン自体の低下を本問の直接原因として選びません。",
+      "say": "5番は、エイチ、添え字2、ピー、オー、添え字4のマイナス乗という内容でした。リン酸イオン自体の低下を本問の直接原因として選びません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q33.reason1": 0,
+        "q33.reason2": 1,
+        "q33.reason3": 2,
+        "q33.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "リン酸イオン自体の低下を本問の直接原因として選びません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -343,7 +347,7 @@
     {
       "literal": "HCO",
       "meaning": "英字・識別記号",
-      "reading": "エイチ、シー、オー"
+      "reading": "エイチシーオー"
     },
     {
       "literal": "₂",
@@ -363,7 +367,7 @@
     {
       "literal": "PO",
       "meaning": "英字・識別記号",
-      "reading": "ピー、オー"
+      "reading": "ピーオー"
     }
   ]
 }

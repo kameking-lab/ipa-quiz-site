@@ -35,7 +35,7 @@
     "question_official_label": "83"
   },
   "ask": {
-    "text": "抗ミトコンドリア抗体について、当てはまるものを1つ選んでください。",
+    "text": "抗ミトコンドリア抗体が検出されるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -88,7 +88,7 @@
       "id": "q83.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。ジーoodpasture 症候群。",
+      "say": "3番。グッドパスチャー 症候群。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q83.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "抗ミトコンドリア抗体について、当てはまるものを1つ選んでください。",
+      "say": "抗ミトコンドリア抗体が検出されるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -178,7 +178,7 @@
       "id": "q83.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ジーoodpasture 症候群という内容でした。ジーoodpasture症候群では抗糸球体基底膜抗体を考えます。",
+      "say": "3番は、グッドパスチャー 症候群という内容でした。グッドパスチャー症候群では抗糸球体基底膜抗体を考えます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q83.reason1": 0,
+        "q83.reason2": 1,
+        "q83.reason3": 2,
+        "q83.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "免疫性血小板減少症では血小板に対する免疫反応が問題です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -318,7 +322,12 @@
     {
       "literal": "TPO",
       "meaning": "英字・識別記号",
-      "reading": "ティー、ピー、オー"
+      "reading": "ティーピーオー"
+    },
+    {
+      "literal": "Goodpasture",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "グッドパスチャー"
     }
   ]
 }

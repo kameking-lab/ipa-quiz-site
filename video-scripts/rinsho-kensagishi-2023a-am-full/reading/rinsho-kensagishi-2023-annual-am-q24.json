@@ -35,7 +35,7 @@
     "question_official_label": "24"
   },
   "ask": {
-    "text": "78歳について、当てはまるものを1つ選んでください。",
+    "text": "心不全患者の左室に流入する血液の速さを記録した超音波の方法を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q24.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問24。78歳。",
+      "say": "問24。左室流入血流の記録。",
       "transform_codes": [
         "label"
       ],
@@ -64,7 +64,7 @@
       "id": "q24.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "78歳の男性。心不全患者の左室流入血流速波形と計測値、別冊エヌオー。5、を別に示す。この波形の記録に用いたのはどれか。",
+      "say": "78歳の男性。心不全患者の左室流入血流速波形と計測値、別冊5番を別に示す。この波形の記録に用いたのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -76,7 +76,7 @@
       "id": "q24.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "午前問24の別冊エヌオー。5。公式別冊ピー、ディー、エフ 9ページ。",
+      "say": "左心室へ流れ込む血液の速さを並べた波形です。各拍に大きなイー波と小さなエー波があります。高さは毎秒150センチメートルと34センチメートルで、イー波の減速時間は128ミリ秒です。",
       "transform_codes": [
         "figure"
       ],
@@ -141,7 +141,7 @@
       "id": "q24.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "78歳について、当てはまるものを1つ選んでください。",
+      "say": "心不全患者の左室に流入する血液の速さを記録した超音波の方法を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,7 @@
         "q24.reason4"
       ],
       "kind": "compare",
-      "title": "78歳",
+      "title": "左室流入血流の記録",
       "rows": [
         [
           "3番",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q24.reason1": 0,
+        "q24.reason2": 1,
+        "q24.reason3": 2,
+        "q24.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -318,15 +323,14 @@
         "q24.summary1"
       ],
       "kind": "compare",
-      "title": "78歳",
+      "title": "左室流入血流の記録",
       "rows": [
         [
           "5番",
           "連続波ドプラ法は送受信経路上の速度を測り、距離を限定しません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -338,7 +342,7 @@
     {
       "literal": "PDF",
       "meaning": "英字・識別記号",
-      "reading": "ピー、ディー、エフ"
+      "reading": "ピーディーエフ"
     },
     {
       "literal": "E",

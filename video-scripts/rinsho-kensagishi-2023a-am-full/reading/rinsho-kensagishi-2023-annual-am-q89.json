@@ -38,7 +38,7 @@
     "question_official_label": "89"
   },
   "ask": {
-    "text": "ティーエイチ2 細胞について、当てはまるものを2つ選んでください。",
+    "text": "ティーエイチ2 細胞が産生するサイトカインはどれですか。2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -124,7 +124,7 @@
       "id": "q89.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ティーエイチ2 細胞について、当てはまるものを2つ選んでください。",
+      "say": "ティーエイチ2 細胞が産生するサイトカインはどれですか。2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q89.reason1": 0,
+        "q89.reason2": 1,
+        "q89.reason3": 2,
+        "q89.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,8 +316,7 @@
           "IFN-γはTh1細胞などによる細胞性免疫に関わります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -329,12 +333,12 @@
     {
       "literal": "IL",
       "meaning": "英字・識別記号",
-      "reading": "アイ、エル"
+      "reading": "アイエル"
     },
     {
       "literal": "IFN",
       "meaning": "英字・識別記号",
-      "reading": "アイ、エフ、エヌ"
+      "reading": "アイエフエヌ"
     }
   ]
 }

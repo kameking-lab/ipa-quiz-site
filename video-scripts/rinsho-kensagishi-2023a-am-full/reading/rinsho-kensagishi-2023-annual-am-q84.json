@@ -35,7 +35,7 @@
     "question_official_label": "84"
   },
   "ask": {
-    "text": "抗体について、でないものを1つ選んでください。",
+    "text": "抗体を精製する方法でないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q84.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "抗体について、でないものを1つ選んでください。",
+      "say": "抗体を精製する方法でないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q84.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、塩化セシウム密度勾配遠心分離法。",
+      "say": "選ぶ答えは、4番。条件に当てはまらないものを選ぶ問題です。該当する記述は、「塩化セシウム密度勾配遠心分離法」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -190,7 +190,7 @@
       "id": "q84.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アフィニティカラムクロマトグラフィという内容でした。抗原やピーrotein エーなどへの結合特異性を利用します。",
+      "say": "5番は、アフィニティカラムクロマトグラフィという内容でした。抗原やプロテインエーなどへの結合特異性を利用します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q84.reason1": 0,
+        "q84.reason2": 1,
+        "q84.reason3": 2,
+        "q84.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "抗原やProtein Aなどへの結合特異性を利用します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

@@ -35,7 +35,7 @@
     "question_official_label": "26"
   },
   "ask": {
-    "text": "頸動脈超音波検査について、当てはまるものを1つ選んでください。",
+    "text": "右総頸動脈の長軸超音波像で、内中膜複合体厚を測る正しい方法を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q26.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "頸動脈超音波検査の右総頸動脈長軸像、別冊エヌオー。 6、を別に示す。内中膜複合体厚、アイ、エム、ティー、の計測方法として正しいのはどれか。",
+      "say": "頸動脈超音波検査の右総頸動脈長軸像、別冊6番を別に示す。内中膜複合体厚、アイエムティーの計測方法として正しいのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -76,7 +76,7 @@
       "id": "q26.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "午前問26の別冊エヌオー。6。公式別冊ピー、ディー、エフ 10ページ。",
+      "say": "右総頸動脈の奥の壁を拡大した図です。上から明るい帯、暗い帯、次の明るい帯の順です。1番は最初の明るい帯だけ。2番はその下端から次の明るい帯の上端まで。3番は最初の帯の上端から次の帯の上端まで。4番は最初の帯の下端から次の帯の下端まで。5番は最初の帯の上端から次の帯の下端までです。",
       "transform_codes": [
         "figure"
       ],
@@ -141,7 +141,7 @@
       "id": "q26.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "頸動脈超音波検査について、当てはまるものを1つ選んでください。",
+      "say": "右総頸動脈の長軸超音波像で、内中膜複合体厚を測る正しい方法を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -210,7 +210,7 @@
       "id": "q26.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、5という内容でした。5はアイ、エム、ティーより外側まで含んだ範囲です。",
+      "say": "5番は、5という内容でした。5はアイエムティーより外側まで含んだ範囲です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q26.reason1": 0,
+        "q26.reason2": 1,
+        "q26.reason3": 2,
+        "q26.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "5はIMTより外側まで含んだ範囲です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -337,13 +341,13 @@
     },
     {
       "literal": "IMT",
-      "meaning": "英字・識別記号",
-      "reading": "アイ、エム、ティー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "アイエムティー"
     },
     {
       "literal": "PDF",
       "meaning": "英字・識別記号",
-      "reading": "ピー、ディー、エフ"
+      "reading": "ピーディーエフ"
     }
   ],
   "figures": [

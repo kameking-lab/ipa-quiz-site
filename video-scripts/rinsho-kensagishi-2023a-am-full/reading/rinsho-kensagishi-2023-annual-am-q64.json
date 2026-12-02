@@ -35,7 +35,7 @@
     "question_official_label": "64"
   },
   "ask": {
-    "text": "末梢血細胞について、当てはまるものを1つ選んでください。",
+    "text": "末梢血細胞の形と、CD5とCD23がともに陽性の細胞が多い所見から、考えられるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q64.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "末梢血細胞のエムay、ジーiemsa 染色標本、別冊エヌオー。 11アンペア、とフローサイトメトリの所見、別冊エヌオー。 11ビー、を別に示す。考えられるのはどれか。",
+      "say": "末梢血細胞のメイギムザ 染色標本、別冊11番のエー、とフローサイトメトリの所見、別冊11番のビーを別に示す。考えられるのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -76,7 +76,7 @@
       "id": "q64.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "午前問64の別冊エヌオー。11。公式別冊ピー、ディー、エフ 15ページ。",
+      "say": "上の血液標本には濃い紫色の細胞が見えます。下には細胞の目印を測る散布図が4つあります。右上の図では、シーディー5とシーディー23がともに陽性の区画に細胞が多く集まります。",
       "transform_codes": [
         "figure"
       ],
@@ -141,7 +141,7 @@
       "id": "q64.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "末梢血細胞について、当てはまるものを1つ選んでください。",
+      "say": "末梢血細胞の形と、シーディー5とシーディー23がともに陽性の細胞が多い所見から、考えられるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q64.reason1": 0,
+        "q64.reason2": 1,
+        "q64.reason3": 2,
+        "q64.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "慢性骨髄単球性白血病の単球系所見とは異なります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -358,7 +362,7 @@
     {
       "literal": "PDF",
       "meaning": "英字・識別記号",
-      "reading": "ピー、ディー、エフ"
+      "reading": "ピーディーエフ"
     },
     {
       "literal": "T",
@@ -368,12 +372,27 @@
     {
       "literal": "CD",
       "meaning": "英字・識別記号",
-      "reading": "シー、ディー"
+      "reading": "シーディー"
     },
     {
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "May-Giemsa",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "メイ、ギムザ"
+    },
+    {
+      "literal": "Giemsa",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ギムザ"
+    },
+    {
+      "literal": "May",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "メイ"
     }
   ],
   "figures": [

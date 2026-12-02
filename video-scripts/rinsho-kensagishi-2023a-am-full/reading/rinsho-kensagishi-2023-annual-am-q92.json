@@ -38,7 +38,7 @@
     "question_official_label": "92"
   },
   "ask": {
-    "text": "保健所について、当てはまるものを2つ選んでください。",
+    "text": "保健所の業務はどれですか。2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -124,7 +124,7 @@
       "id": "q92.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "保健所について、当てはまるものを2つ選んでください。",
+      "say": "保健所の業務はどれですか。2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q92.reason1": 0,
+        "q92.reason2": 1,
+        "q92.reason3": 2,
+        "q92.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,8 +316,7 @@
           "障害者手帳の交付は本問の保健所業務の正答ではありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ]
 }

@@ -35,7 +35,7 @@
     "question_official_label": "42"
   },
   "ask": {
-    "text": "血中エル、ディースラッシュエー、エス、ティー 比が1について、当てはまるものを1つ選んでください。",
+    "text": "血中エル、ディースラッシュエー、エス、ティー 比が1 のとき、最も考えられるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q42.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問42。血液検査のLDとAST。",
+      "say": "問42。血液検査のエルディーとエーエスティー。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "q42.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "血中エル、ディースラッシュエー、エス、ティー 比が1について、当てはまるものを1つ選んでください。",
+      "say": "血中エル、ディースラッシュエー、エス、ティー 比が1 のとき、最も考えられるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q42.reason1": 0,
+        "q42.reason2": 1,
+        "q42.reason3": 2,
+        "q42.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,20 +310,19 @@
           "溶血性貧血では赤血球由来LDの上昇が目立ちます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "LD",
       "meaning": "英字・識別記号",
-      "reading": "エル、ディー"
+      "reading": "エルディー"
     },
     {
       "literal": "AST",
       "meaning": "英字・識別記号",
-      "reading": "エー、エス、ティー"
+      "reading": "エーエスティー"
     },
     {
       "literal": "/",

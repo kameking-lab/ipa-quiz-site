@@ -35,7 +35,7 @@
     "question_official_label": "63"
   },
   "ask": {
-    "text": "引きガラス、ウェッジ、法でについて、誤っているものを1つ選んでください。",
+    "text": "引きガラス、ウェッジ、法での末梢血液塗抹標本の作製について誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q63.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "引きガラス、ウェッジ、法でについて、誤っているものを1つ選んでください。",
+      "say": "引きガラス、ウェッジ、法での末梢血液塗抹標本の作製について誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q63.reveal1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は、2番、塗抹後は速やかに温風で十分に乾燥させる。",
+      "say": "選ぶ答えは、2番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「塗抹後は速やかに温風で十分に乾燥させる」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q63.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、塗抹後は速やかに温風で十分に乾燥させるという内容でした。温風による加熱を避け、速やかに乾燥させます。",
+      "say": "2番は、塗抹後は速やかに温風で十分に乾燥させるという内容でした。この記述は誤りです。温風による加熱を避け、速やかに乾燥させます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q63.reason1": 0,
+        "q63.reason2": 1,
+        "q63.reason3": 2,
+        "q63.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "採血後の時間経過による血球変性を避けます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ]
 }

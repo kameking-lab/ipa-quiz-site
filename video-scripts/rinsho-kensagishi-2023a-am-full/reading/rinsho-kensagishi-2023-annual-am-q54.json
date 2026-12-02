@@ -35,7 +35,7 @@
     "question_official_label": "54"
   },
   "ask": {
-    "text": "細胞診検査材料について、当てはまるものを1つ選んでください。",
+    "text": "細胞診検査材料のうち、最も低速遠心で集細胞法を行うものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q54.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "細胞診検査材料について、当てはまるものを1つ選んでください。",
+      "say": "細胞診検査材料のうち、最も低速遠心で集細胞法を行うものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q54.reason1": 0,
+        "q54.reason2": 1,
+        "q54.reason3": 2,
+        "q54.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "胆汁では検体特性に応じた処理が必要です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ]
 }

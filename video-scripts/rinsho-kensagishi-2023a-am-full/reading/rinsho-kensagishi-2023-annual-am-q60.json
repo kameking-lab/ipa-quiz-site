@@ -35,7 +35,7 @@
     "question_official_label": "60"
   },
   "ask": {
-    "text": "血液塗抹標本の染色法について、誤っているものを1つ選んでください。",
+    "text": "血液塗抹標本の染色法について誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q60.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。正常赤芽球はピー、エー、エス染色で陰性となる。",
+      "say": "1番。正常赤芽球はパス染色で陰性となる。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -88,7 +88,7 @@
       "id": "q60.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。エムay、ジーiemsa 染色は細胞形態の観察に適する。",
+      "say": "3番。メイギムザ 染色は細胞形態の観察に適する。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q60.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "血液塗抹標本の染色法について、誤っているものを1つ選んでください。",
+      "say": "血液塗抹標本の染色法について誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q60.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、特異的エステラーゼ染色はフッ化ナトリウムで阻害される。",
+      "say": "選ぶ答えは、5番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「特異的エステラーゼ染色はフッ化ナトリウムで阻害される」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q60.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、特異的エステラーゼ染色はフッ化ナトリウムで阻害されるという内容でした。エヌエーエフ阻害を示すのは単球系の非特異的エステラーゼです。",
+      "say": "5番は、特異的エステラーゼ染色はフッ化ナトリウムで阻害されるという内容でした。この記述は誤りです。エヌエーエフ阻害を示すのは単球系の非特異的エステラーゼです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "q60.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、正常赤芽球はピー、エー、エス染色で陰性となるという内容でした。正常赤芽球は通常ピー、エー、エス陰性です。",
+      "say": "1番は、正常赤芽球はパス染色で陰性となるという内容でした。正常赤芽球は通常パス陰性です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q60.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エムay、ジーiemsa 染色は細胞形態の観察に適するという内容でした。エムay、ジーiemsa染色は血球の形態観察に適します。",
+      "say": "3番は、メイギムザ 染色は細胞形態の観察に適するという内容でした。メイギムザ染色は血球の形態観察に適します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q60.reason1": 0,
+        "q60.reason2": 1,
+        "q60.reason3": 2,
+        "q60.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "成熟好中球は顆粒内のペルオキシダーゼ反応を示します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "PAS",
-      "meaning": "英字・識別記号",
-      "reading": "ピー、エー、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "パス"
     },
     {
       "literal": "M",
@@ -334,6 +338,21 @@
       "literal": "F",
       "meaning": "英字・識別記号",
       "reading": "エフ"
+    },
+    {
+      "literal": "May-Giemsa",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "メイ、ギムザ"
+    },
+    {
+      "literal": "Giemsa",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ギムザ"
+    },
+    {
+      "literal": "May",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "メイ"
     }
   ]
 }

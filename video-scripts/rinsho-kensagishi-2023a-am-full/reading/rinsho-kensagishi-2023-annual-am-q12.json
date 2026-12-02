@@ -35,7 +35,7 @@
     "question_official_label": "12"
   },
   "ask": {
-    "text": "ビー、アール、シー、エー2分の1について、当てはまるものを1つ選んでください。",
+    "text": "ビー、アール、シー、エー2分の1 の病的変異が検出されるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q12.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エルynch 症候群。",
+      "say": "1番。リンチ 症候群。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -88,7 +88,7 @@
       "id": "q12.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。エルアイ、エフraumeni 症候群。",
+      "say": "3番。エルアイ、フラウメニ 症候群。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q12.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。von エイチippel、エルindau 病。",
+      "say": "4番。フォン ヒッペル、リンドウ 病。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q12.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ビー、アール、シー、エー2分の1について、当てはまるものを1つ選んでください。",
+      "say": "ビー、アール、シー、エー2分の1 の病的変異が検出されるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -154,7 +154,7 @@
       "id": "q12.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エルynch 症候群という内容でした。エルynch症候群ではミスマッチ修復関連遺伝子を考えます。",
+      "say": "1番は、リンチ 症候群という内容でした。リンチ症候群ではミスマッチ修復関連遺伝子を考えます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q12.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エルアイ、エフraumeni 症候群という内容でした。エルアイ、エフraumeni症候群ではティー、ピー53を考えます。",
+      "say": "3番は、エルアイ、フラウメニ 症候群という内容でした。エルアイ、フラウメニ症候群ではティー、ピー53を考えます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q12.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、von エイチippel、エルindau 病という内容でした。von エイチippel、エルindau病ではブイ、エイチ、エルを考えます。",
+      "say": "4番は、フォン ヒッペル、リンドウ 病という内容でした。フォン ヒッペル、リンドウ病ではブイ、エイチ、エルを考えます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q12.reason1": 0,
+        "q12.reason2": 1,
+        "q12.reason3": 2,
+        "q12.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "von Hippel-Lindau病ではVHLを考えます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -318,7 +322,7 @@
     {
       "literal": "BRCA",
       "meaning": "英字・識別記号",
-      "reading": "ビー、アール、シー、エー"
+      "reading": "ビーアールシーエー"
     },
     {
       "literal": "L",
@@ -338,17 +342,42 @@
     {
       "literal": "APC",
       "meaning": "英字・識別記号",
-      "reading": "エー、ピー、シー"
+      "reading": "エーピーシー"
     },
     {
       "literal": "TP",
       "meaning": "英字・識別記号",
-      "reading": "ティー、ピー"
+      "reading": "ティーピー"
     },
     {
       "literal": "VHL",
       "meaning": "英字・識別記号",
-      "reading": "ブイ、エイチ、エル"
+      "reading": "ブイエイチエル"
+    },
+    {
+      "literal": "von",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "フォン"
+    },
+    {
+      "literal": "Fraumeni",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "フラウメニ"
+    },
+    {
+      "literal": "Hippel",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ヒッペル"
+    },
+    {
+      "literal": "Lindau",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "リンドウ"
+    },
+    {
+      "literal": "Lynch",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "リンチ"
     }
   ]
 }

@@ -35,7 +35,7 @@
     "question_official_label": "96"
   },
   "ask": {
-    "text": "医用電気機器について、当てはまるものを1つ選んでください。",
+    "text": "医用電気機器のクラス別分類で正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q96.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "医用電気機器について、当てはまるものを1つ選んでください。",
+      "say": "医用電気機器のクラス別分類で正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q96.reason1": 0,
+        "q96.reason2": 1,
+        "q96.reason3": 2,
+        "q96.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "内部電源機器でも外部電源との接続を備えるものがあります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -323,12 +327,12 @@
     {
       "literal": "BF",
       "meaning": "英字・識別記号",
-      "reading": "ビー、エフ"
+      "reading": "ビーエフ"
     },
     {
       "literal": "CF",
       "meaning": "英字・識別記号",
-      "reading": "シー、エフ"
+      "reading": "シーエフ"
     },
     {
       "literal": "・",

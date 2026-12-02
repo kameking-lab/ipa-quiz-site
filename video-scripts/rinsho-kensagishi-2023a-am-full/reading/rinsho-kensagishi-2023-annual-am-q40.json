@@ -35,7 +35,7 @@
     "question_official_label": "40"
   },
   "ask": {
-    "text": "エー、エル、ピー アイソザイムについて、誤っているものを1つ選んでください。",
+    "text": "ALP アイソザイムについて誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q40.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問40。エー、エル、ピー アイソザイム。",
+      "say": "問40。エーエルピー アイソザイム。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q40.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エー、エル、ピー アイソザイムについて誤っているのはどれか。",
+      "say": "エーエルピー アイソザイムについて誤っているのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q40.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エー、エル、ピー アイソザイムについて、誤っているものを1つ選んでください。",
+      "say": "エーエルピー アイソザイムについて誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q40.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、免疫グロブリン結合型は電気泳動で最も陽極側に検出される。",
+      "say": "選ぶ答えは、5番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「免疫グロブリン結合型は電気泳動で最も陽極側に検出される」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q40.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、免疫グロブリン結合型は電気泳動で最も陽極側に検出されるという内容でした。免疫グロブリン結合型の位置を最陽極側と固定できません。",
+      "say": "5番は、免疫グロブリン結合型は電気泳動で最も陽極側に検出されるという内容でした。この記述は誤りです。免疫グロブリン結合型の位置を最陽極側と固定できません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "q40.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、胎盤型は耐熱性であるという内容でした。胎盤型エー、エル、ピーは比較的熱に安定です。",
+      "say": "1番は、胎盤型は耐熱性であるという内容でした。胎盤型エーエルピーは比較的熱に安定です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -166,7 +166,7 @@
       "id": "q40.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、骨型は成人よりも小児で高いという内容でした。成長期の骨形成により小児の骨型エー、エル、ピーは高くなります。",
+      "say": "2番は、骨型は成人よりも小児で高いという内容でした。成長期の骨形成により小児の骨型エーエルピーは高くなります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q40.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、小腸型は高脂肪食で上昇するという内容でした。小腸型エー、エル、ピーは高脂肪食後に上昇することがあります。",
+      "say": "3番は、小腸型は高脂肪食で上昇するという内容でした。小腸型エーエルピーは高脂肪食後に上昇することがあります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q40.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、高分子肝型は閉塞性黄疸で上昇するという内容でした。胆汁うっ滞では高分子肝型エー、エル、ピーが増加します。",
+      "say": "4番は、高分子肝型は閉塞性黄疸で上昇するという内容でした。胆汁うっ滞では高分子肝型エーエルピーが増加します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q40.reason1": 0,
+        "q40.reason2": 1,
+        "q40.reason3": 2,
+        "q40.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "胆汁うっ滞では高分子肝型ALPが増加します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "ALP",
-      "meaning": "英字・識別記号",
-      "reading": "エー、エル、ピー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーエルピー"
     }
   ]
 }

@@ -35,7 +35,7 @@
     "question_official_label": "34"
   },
   "ask": {
-    "text": "誤っているについて、誤っているものを1つ選んでください。",
+    "text": "糖の代謝や検査に関する記述で、誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q34.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。エス、ジー、エル、ティー2、エスodium、glucose co、transporter 2、は近位尿細管に存在する。",
+      "say": "5番。エス、ジー、エル、ティー2、ソジウム、グルコースコトランスポーター 2、は近位尿細管に存在する。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q34.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "誤っているについて、誤っているものを1つ選んでください。",
+      "say": "糖の代謝や検査に関する記述で、誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q34.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、妊娠糖尿病ではインスリン抵抗性が低い。",
+      "say": "選ぶ答えは、1番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「妊娠糖尿病ではインスリン抵抗性が低い」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q34.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、妊娠糖尿病ではインスリン抵抗性が低いという内容でした。抵抗性は低いのではなく増大する方向です。",
+      "say": "1番は、妊娠糖尿病ではインスリン抵抗性が低いという内容でした。この記述は誤りです。抵抗性は低いのではなく増大する方向です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q34.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エス、ジー、エル、ティー2、エスodium、glucose co、transporter 2、は近位尿細管に存在するという内容でした。エス、ジー、エル、ティー2は近位尿細管でグルコース再吸収に関与します。",
+      "say": "5番は、エス、ジー、エル、ティー2、ソジウム、グルコースコトランスポーター 2、は近位尿細管に存在するという内容でした。エス、ジー、エル、ティー2は近位尿細管でグルコース再吸収に関与します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q34.reason1": 0,
+        "q34.reason2": 1,
+        "q34.reason3": 2,
+        "q34.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "SGLT2は近位尿細管でグルコース再吸収に関与します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -343,7 +347,7 @@
     {
       "literal": "SGLT",
       "meaning": "英字・識別記号",
-      "reading": "エス、ジー、エル、ティー"
+      "reading": "エスジーエルティー"
     },
     {
       "literal": "S",
@@ -354,6 +358,16 @@
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "Sodium",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ソジウム"
+    },
+    {
+      "literal": "glucose co-transporter",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "グルコースコトランスポーター"
     }
   ]
 }

@@ -35,7 +35,7 @@
     "question_official_label": "86"
   },
   "ask": {
-    "text": "緊急輸血について、当てはまるものを1つ選んでください。",
+    "text": "血液型の確定ができない状況下で使用する輸血用血液製剤と血液型の組合せで正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -88,7 +88,7 @@
       "id": "q86.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。赤血球製剤エー、ビー 型アールエイチディー 陽性。",
+      "say": "3番。赤血球製剤エービー 型アールエイチディー 陽性。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q86.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "緊急輸血について、当てはまるものを1つ選んでください。",
+      "say": "血液型の確定ができない状況下で使用する輸血用血液製剤と血液型の組合せで正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -142,7 +142,7 @@
       "id": "q86.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、赤血球製剤オー 型アールエイチディー 陽性という内容でした。エー、ビー抗原を持たないオー型赤血球を選びます。",
+      "say": "2番は、赤血球製剤オー 型アールエイチディー 陽性という内容でした。エービー抗原を持たないオー型赤血球を選びます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -166,7 +166,7 @@
       "id": "q86.reason3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、赤血球製剤エー、ビー 型アールエイチディー 陽性という内容でした。エー、ビー型赤血球はエー、ビー両抗原を持ちます。",
+      "say": "3番は、赤血球製剤エービー 型アールエイチディー 陽性という内容でした。エービー型赤血球はエービー両抗原を持ちます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "q86.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "血漿製剤を選ぶ場合とはエー、ビー、オーの考え方が異なります。",
+      "say": "血漿製剤を選ぶ場合とはエービー、オーの考え方が異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q86.reason1": 0,
+        "q86.reason2": 1,
+        "q86.reason3": 2,
+        "q86.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "O型血漿は抗A・抗Bを含み、赤血球製剤と同じ扱いにしません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -332,8 +336,8 @@
     },
     {
       "literal": "AB",
-      "meaning": "英字・識別記号",
-      "reading": "エー、ビー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エービー"
     },
     {
       "literal": "B",
@@ -348,7 +352,7 @@
     {
       "literal": "ABO",
       "meaning": "英字・識別記号",
-      "reading": "エー、ビー、オー"
+      "reading": "エービーオー"
     }
   ]
 }
