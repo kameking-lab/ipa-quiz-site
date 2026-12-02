@@ -54,10 +54,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "財市場と貨幣市場を示した式について、政府支出のみを15増加させたとき、国民所得Yはどう変化するか。",
+      "say": "財市場と貨幣市場を示した式について、政府支出のみを15増加させたとき、国民所得ワイはどう変化するか。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -145,7 +146,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「50増加」という内容でした。実質貨幣供給一定の下、貨幣市場よりデルタrイコール0.05デルタYです。これを財市場のデルタYイコール0.8デルタY引く2デルタrプラス15に代入するとデルタYイコール50となります。",
+      "say": "3番は「50増加」という内容でした。実質貨幣供給一定の下、貨幣市場よりデルタrイコール0.05デルタワイです。これを財市場のデルタワイイコール0.8デルタワイ引く2デルタrプラス15に代入するとデルタワイイコール50となります。",
       "transform_codes": [
         "label",
         "format",
@@ -207,9 +208,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "実質貨幣供給一定の下、貨幣市場よりデルタrイコール0.05デルタYです。",
+      "say": "実質貨幣供給一定の下、貨幣市場よりデルタrイコール0.05デルタワイです。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -221,7 +223,7 @@
       "judgement_span": "30増加",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -229,7 +231,7 @@
       "judgement_span": "50減少",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -237,7 +239,7 @@
       "judgement_span": "50増加",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -245,7 +247,7 @@
       "judgement_span": "100減少",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -253,7 +255,7 @@
       "judgement_span": "変化なし",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -281,6 +283,11 @@
       "literal": "10/3",
       "meaning": "分数",
       "reading": "3分の10"
+    },
+    {
+      "literal": "Y",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ワイ"
     }
   ],
   "visuals": [

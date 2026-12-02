@@ -64,12 +64,13 @@
       "id": "s03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "45度線分析の枠組みで考える。ある国のマクロ経済が次のように示されている。Yは国民所得、Cは消費、Iは投資、Gは政府支出、Xは輸出、Mは輸入、Tは税収である。また、この経済の完全雇用国民所得は200である。これに関する記述として最も妥当なのはどれか。",
+      "say": "45度線分析の枠組みで考える。ある国のマクロ経済が次のように示されている。ワイは国民所得、シーは消費、アイは投資、ジーは政府支出、エックスは輸出、エムは輸入、ティーは税収である。また、この経済の完全雇用国民所得は200である。これに関する記述として最も妥当なのはどれか。",
       "transform_codes": [
         "format",
         "formula",
         "number_unit",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -77,10 +78,11 @@
       "id": "s04",
       "role": "figure_overview",
       "source_ref": "figure[0]",
-      "say": "Yは、C、I、G、Xを足し、Mを引いた値です。Cは、YからTを引いた値の0.8倍に30を足した値です。Iは20、Gは20、TはYの0.1倍、Xは30です。MはYの0.12倍に30を足した値です。",
+      "say": "ワイは、シー、アイ、ジー、エックスを足し、エムを引いた値です。シーは、ワイからティーを引いた値の0.8倍に30を足した値です。アイは20、ジーは20、ティーはワイの0.1倍、エックスは30です。エムはワイの0.12倍に30を足した値です。",
       "transform_codes": [
         "figure",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -243,7 +245,7 @@
       "judgement_span": "10のデフレギャップ、財政収支は均衡",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "2",
@@ -251,7 +253,7 @@
       "judgement_span": "10のデフレギャップ、10の赤字",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -259,7 +261,7 @@
       "judgement_span": "20のデフレギャップ、財政収支は均衡",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "4",
@@ -267,7 +269,7 @@
       "judgement_span": "20のデフレギャップ、10の赤字",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s15"
     },
     {
       "choice_label": "5",
@@ -275,7 +277,7 @@
       "judgement_span": "20のデフレギャップ、20の赤字",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s16"
     }
   ],
   "figures": [
@@ -318,6 +320,43 @@
       ],
       "progressive": true,
       "after_segment": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Y",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "I",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "アイ"
+    },
+    {
+      "literal": "G",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ジー"
+    },
+    {
+      "literal": "X",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "M",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エム"
+    },
+    {
+      "literal": "T",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ティー"
     }
   ]
 }

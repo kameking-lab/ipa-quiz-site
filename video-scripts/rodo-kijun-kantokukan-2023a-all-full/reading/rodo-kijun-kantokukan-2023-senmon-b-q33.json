@@ -54,9 +54,10 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "同じ抵抗値rの抵抗で構成した無限のはしご形回路において、AとBの間の合成抵抗はどれか。",
+      "say": "同じ抵抗値rの抵抗で構成した無限のはしご形回路において、エーとビーの間の合成抵抗はどれか。",
       "transform_codes": [
-        "format"
+        "format",
+        "label"
       ],
       "choice_label": null
     },
@@ -127,9 +128,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "同じ抵抗値rの抵抗で構成した無限のはしご形回路において、AとBの間の合成抵抗はどれですか。1つ選んでください。",
+      "say": "同じ抵抗値rの抵抗で構成した無限のはしご形回路において、エーとビーの間の合成抵抗はどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -148,7 +150,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「ルート5から1、r割る2」という内容でした。全体をRとするとRイコールr、rプラスR、割る、2rプラスR、です。整理したRの2乗プラスrR引くrの2乗イコール0の正の解は、ルート5から1、r割る2となります。",
+      "say": "2番は「ルート5から1、r割る2」という内容でした。全体をアールとするとアールイコールr、rプラスアール、割る、2rプラスアール、です。整理したアールの2乗プラスrR引くrの2乗イコール0の正の解は、ルート5から1、r割る2となります。",
       "transform_codes": [
         "label",
         "format",
@@ -211,9 +213,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全体をRとするとRイコールr、rプラスR、割る、2rプラスR、です。",
+      "say": "全体をアールとするとアールイコールr、rプラスアール、割る、2rプラスアール、です。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -225,7 +228,7 @@
       "judgement_span": "(√2−1)r",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -233,7 +236,7 @@
       "judgement_span": "(√5−1)r/2",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -241,7 +244,7 @@
       "judgement_span": "(√3−1)r",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -249,7 +252,7 @@
       "judgement_span": "r",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -257,7 +260,7 @@
       "judgement_span": "(√2＋1)r",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -315,6 +318,21 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "R",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "アール"
     }
   ],
   "visuals": [

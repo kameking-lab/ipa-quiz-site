@@ -34,7 +34,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "3人目が取り終えたとき、過不足なくなくなる出目は何通りか。1つ選んでください。",
+    "text": "8枚のピザを3人が順に出目の枚数ずつ取ります。3人目で過不足なくなくなる出目は何通りですか。",
     "direction": "other",
     "selection": "one"
   },
@@ -125,7 +125,7 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "3人目が取り終えたとき、過不足なくなくなる出目は何通りか。1つ選んでください。",
+      "say": "8枚のピザを3人が順に出目の枚数ずつ取ります。3人目で過不足なくなくなる出目は何通りですか。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「21通り」という内容でした。三人の出目をa、b、cとし、それぞれから1を引くと三つの非負整数の和は5になる。各値は5以下なので上限条件も満たし、場合の数は7個から仕切り2個を選ぶ21通りです。",
+      "say": "2番は「21通り」です。ピザは8枚で、3人が順に出目の枚数だけ取ります。出目は1から6です。最初が1なら残りは7枚です。残る2人の組は、1と6から6と1までの6通りです。最初の出目を2、3と増やすと、残る組は5通り、4通りと減ります。最初が6のとき、残りは1と1の1通りです。6から1までの個数を足すと21通りです。",
       "transform_codes": [
         "label",
         "format",
@@ -207,7 +207,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "要点は、三人の出目をa、b、cとし、それぞれから1を引くと三つの非負整数の和は5になる。",
+      "say": "合計に条件がある組合せは、最初の値を固定して、残りの組を数え上げます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -221,7 +221,7 @@
       "judgement_span": "18通り",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -229,7 +229,7 @@
       "judgement_span": "21通り",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -237,7 +237,7 @@
       "judgement_span": "24通り",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -245,7 +245,7 @@
       "judgement_span": "27通り",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -253,7 +253,7 @@
       "judgement_span": "30通り",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -266,18 +266,28 @@
   "visuals": [
     {
       "after_segment": "s10",
-      "kind": "compare",
-      "title": "基礎能力",
+      "kind": "calc",
+      "title": "3人目でピザを取り切る出目",
       "rows": [
         [
-          "選ぶ記述",
-          "21通り"
+          "最初の出目が1・2・3",
+          "残りの組は6・5・4通り"
         ],
         [
-          "判断の理由",
-          "3人の出目をa、b、cとし、それぞれから1を引くと3つの非負整数の和は5になる"
+          "最初の出目が4・5・6",
+          "残りの組は3・2・1通り"
+        ],
+        [
+          "合計",
+          "6 + 5 + 4 + 3 + 2 + 1 ＝ 21通り"
         ]
-      ]
+      ],
+      "pinned_numbers": [
+        "ピザ：8枚",
+        "人数：3人",
+        "サイコロの目：1〜6"
+      ],
+      "progressive": true
     }
   ]
 }

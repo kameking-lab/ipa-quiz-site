@@ -54,11 +54,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "効用関数UイコールYを、括弧の中の2分の1乗Cの労働者は、所与の時間Tを余暇Yと労働に配分し、賃金を全て消費に充てる。時給と財の価格が所与のとき、最適な労働時間はどれか。",
+      "say": "効用関数ユーイコールワイを、括弧の中の2分の1乗シーの労働者は、所与の時間ティーを余暇ワイと労働に配分し、賃金を全て消費に充てる。時給と財の価格が所与のとき、最適な労働時間はどれか。",
       "transform_codes": [
         "format",
         "formula",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -66,7 +67,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。T割る4。",
+      "say": "1番。ティー割る4。",
       "transform_codes": [
         "label",
         "format",
@@ -79,7 +80,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。T割る3。",
+      "say": "2番。ティー割る3。",
       "transform_codes": [
         "label",
         "format",
@@ -92,7 +93,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。T割る2。",
+      "say": "3番。ティー割る2。",
       "transform_codes": [
         "label",
         "format",
@@ -105,7 +106,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。2T割る3。",
+      "say": "4番。2ティー割る3。",
       "transform_codes": [
         "label",
         "format",
@@ -118,7 +119,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。3T割る4。",
+      "say": "5番。3ティー割る4。",
       "transform_codes": [
         "label",
         "format",
@@ -141,7 +142,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。2T割る3です。",
+      "say": "正解は4番。2ティー割る3です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +153,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「2T割る3」という内容でした。余暇をYとすると消費量はw、T引くY、割るpです。Yを、括弧の中の2分の1乗、T引くY、を最大にするYはT割る3なので、労働時間は2T割る3となります。",
+      "say": "4番は「2ティー割る3」という内容でした。余暇をワイとすると消費量はw、ティー引くワイ、割るpです。ワイを、括弧の中の2分の1乗、ティー引くワイ、を最大にするワイはティー割る3なので、労働時間は2ティー割る3となります。",
       "transform_codes": [
         "label",
         "format",
@@ -165,7 +166,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「T割る4」という内容でした。この配分では余暇が3T割る4になり、余暇を労働に振り替えると効用が上がる。",
+      "say": "1番は「ティー割る4」という内容でした。この配分では余暇が3ティー割る4になり、余暇を労働に振り替えると効用が上がる。",
       "transform_codes": [
         "label",
         "format",
@@ -178,7 +179,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「T割る3」という内容でした。労働時間がT割る3のとき、追加の労働による消費増加の効果が余暇減少の効果を上回る。",
+      "say": "2番は「ティー割る3」という内容でした。労働時間がティー割る3のとき、追加の労働による消費増加の効果が余暇減少の効果を上回る。",
       "transform_codes": [
         "label",
         "format",
@@ -191,7 +192,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「T割る2」という内容でした。労働と余暇を等しく配分しても最適にはならない。効用関数では消費の指数が1、余暇の指数が2分の1です。",
+      "say": "3番は「ティー割る2」という内容でした。労働と余暇を等しく配分しても最適にはならない。効用関数では消費の指数が1、余暇の指数が2分の1です。",
       "transform_codes": [
         "label",
         "format",
@@ -204,7 +205,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「3T割る4」という内容でした。労働時間が3T割る4のとき、余暇はT割る4まで減っている。労働時間を減らして余暇を増やすと効用は上がる。",
+      "say": "5番は「3ティー割る4」という内容でした。労働時間が3ティー割る4のとき、余暇はティー割る4まで減っている。労働時間を減らして余暇を増やすと効用は上がる。",
       "transform_codes": [
         "label",
         "format",
@@ -217,9 +218,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "余暇をYとすると消費量はw、T引くY、割るpです。",
+      "say": "余暇をワイとすると消費量はw、ティー引くワイ、割るpです。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -231,7 +233,7 @@
       "judgement_span": "T/4",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -239,7 +241,7 @@
       "judgement_span": "T/3",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -247,7 +249,7 @@
       "judgement_span": "T/2",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -255,7 +257,7 @@
       "judgement_span": "2T/3",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "5",
@@ -263,7 +265,7 @@
       "judgement_span": "3T/4",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -291,6 +293,26 @@
       "literal": "−",
       "meaning": "減算",
       "reading": "引く"
+    },
+    {
+      "literal": "U",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ユー"
+    },
+    {
+      "literal": "Y",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "T",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ティー"
     }
   ],
   "visuals": [

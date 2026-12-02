@@ -54,11 +54,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "aは次の値より大きい。1、xは次の値より大きい。0とし、aのx乗プラスaを、括弧の中のマイナスx乗イコール4とする。aのx乗マイナスaを、括弧の中のマイナスx乗の値はどれか。",
+      "say": "エーは次の値より大きい。1、xは次の値より大きい。0とし、エーのx乗プラスエーを、括弧の中のマイナスx乗イコール4とする。エーのx乗マイナスエーを、括弧の中のマイナスx乗の値はどれか。",
       "transform_codes": [
         "format",
         "formula",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -129,9 +130,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "aのx乗マイナスaを、括弧の中のマイナスx乗の値はどれですか。1つ選んでください。",
+      "say": "エーのx乗マイナスエーを、括弧の中のマイナスx乗の値はどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -150,7 +152,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「2ルート3」という内容でした。aのx乗とaを、括弧の中のマイナスx乗の積は1で、和は4です。差の二乗は4の2乗マイナス4イコール12となり、差は正なので2ルート3です。",
+      "say": "3番は「2ルート3」という内容でした。エーのx乗とエーを、括弧の中のマイナスx乗の積は1で、和は4です。差の二乗は4の2乗マイナス4イコール12となり、差は正なので2ルート3です。",
       "transform_codes": [
         "label",
         "format",
@@ -163,7 +165,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「マイナス4」という内容でした。aは次の値より大きい。1かつxは次の値より大きい。0からaのx乗は次の値より大きい。aを、括弧の中のマイナスx乗であり、差は正です。",
+      "say": "1番は「マイナス4」という内容でした。エーは次の値より大きい。1かつxは次の値より大きい。0からエーのx乗は次の値より大きい。エーを、括弧の中のマイナスx乗であり、差は正です。",
       "transform_codes": [
         "label",
         "format",
@@ -188,7 +190,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「4」という内容でした。4は和であり、差は正のaを、括弧の中のマイナスx乗の2倍だけ和より小さい。",
+      "say": "4番は「4」という内容でした。4は和であり、差は正のエーを、括弧の中のマイナスx乗の2倍だけ和より小さい。",
       "transform_codes": [
         "label",
         "format",
@@ -214,9 +216,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "aのx乗とaを、括弧の中のマイナスx乗の積は1で、和は4です。",
+      "say": "エーのx乗とエーを、括弧の中のマイナスx乗の積は1で、和は4です。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -228,7 +231,7 @@
       "judgement_span": "−4",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -236,7 +239,7 @@
       "judgement_span": "2",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -244,7 +247,7 @@
       "judgement_span": "2√3",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -252,7 +255,7 @@
       "judgement_span": "4",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -260,7 +263,7 @@
       "judgement_span": "3√2",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -308,6 +311,11 @@
       "literal": "²",
       "meaning": "上付き数字は指数",
       "reading": "の2乗"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
     }
   ],
   "visuals": [

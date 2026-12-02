@@ -54,12 +54,13 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "生産量Yは、労働Lのアルファ乗と、資本Kの、1ひくアルファ乗をかけた値です。アルファは0より大きく1より小さいとします。この企業が完全競争市場で利潤を最大化するとき、労働1単位当たりの平均生産量YをLで割った値と、実質賃金の関係として妥当なのはどれか。",
+      "say": "生産量ワイは、労働エルのアルファ乗と、資本ケーの、1ひくアルファ乗をかけた値です。アルファは0より大きく1より小さいとします。この企業が完全競争市場で利潤を最大化するとき、労働1単位当たりの平均生産量ワイをエルで割った値と、実質賃金の関係として妥当なのはどれか。",
       "transform_codes": [
         "format",
         "formula",
         "number_unit",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -164,7 +165,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「実質賃金を、1ひくアルファで割った値」という内容でした。1引くアルファは資本Kの指数です。労働の限界生産性を計算すると、平均労働生産性に掛かる係数はアルファとなります。",
+      "say": "2番は「実質賃金を、1ひくアルファで割った値」という内容でした。1引くアルファは資本ケーの指数です。労働の限界生産性を計算すると、平均労働生産性に掛かる係数はアルファとなります。",
       "transform_codes": [
         "label",
         "format",
@@ -228,7 +229,7 @@
       "judgement_span": "実質賃金の1/α倍",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -236,7 +237,7 @@
       "judgement_span": "実質賃金の1/(1−α)倍",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "3",
@@ -244,7 +245,7 @@
       "judgement_span": "実質賃金のα倍",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -252,7 +253,7 @@
       "judgement_span": "実質賃金の(1−α)倍",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -260,7 +261,7 @@
       "judgement_span": "実質賃金と等しい",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -298,6 +299,21 @@
       "literal": "α",
       "meaning": "ギリシャ文字",
       "reading": "アルファ"
+    },
+    {
+      "literal": "Y",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "L",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エル"
+    },
+    {
+      "literal": "K",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ケー"
     }
   ],
   "visuals": [

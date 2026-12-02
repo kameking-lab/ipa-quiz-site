@@ -54,10 +54,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "800 Kで理想気体の反応前後の物質量が0.3 mol減り、内部エネルギーが52 kJ増えた。エンタルピー変化はどれか。",
+      "say": "800 ケーで理想気体の反応前後の物質量が0.3 mol減り、内部エネルギーが52 kJ増えた。エンタルピー変化はどれか。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -146,7 +147,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「50 kJ」という内容でした。理想気体のpVイコールnRTより、デルタHイコールデルタUプラスデルタnRTです。52 kJプラス、マイナス0.3、かける8.3かける1000分の800 kJはおよそ50 kJとなります。",
+      "say": "3番は「50 kJ」という内容でした。理想気体のpVイコールnRTより、デルタエイチイコールデルタユープラスデルタnRTです。52 kJプラス、マイナス0.3、かける8.3かける1000分の800 kJはおよそ50 kJとなります。",
       "transform_codes": [
         "label",
         "format",
@@ -198,7 +199,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「129 kJ」という内容でした。点検すべきは気体の前後差マイナス0.3 molです。温度800 Kの下でも補正は約2 kJにとどまる。",
+      "say": "5番は「129 kJ」という内容でした。点検すべきは気体の前後差マイナス0.3 molです。温度800 ケーの下でも補正は約2 kJにとどまる。",
       "transform_codes": [
         "label",
         "format",
@@ -211,9 +212,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "理想気体のpVイコールnRTより、デルタHイコールデルタUプラスデルタnRTです。",
+      "say": "理想気体のpVイコールnRTより、デルタエイチイコールデルタユープラスデルタnRTです。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -225,7 +227,7 @@
       "judgement_span": "0.16 kJ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -233,7 +235,7 @@
       "judgement_span": "16 kJ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -241,7 +243,7 @@
       "judgement_span": "50 kJ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -249,7 +251,7 @@
       "judgement_span": "54 kJ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -257,7 +259,7 @@
       "judgement_span": "129 kJ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -295,6 +297,21 @@
       "literal": "Δ",
       "meaning": "変化量の記号",
       "reading": "デルタ"
+    },
+    {
+      "literal": "K",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ケー"
+    },
+    {
+      "literal": "H",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "U",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ユー"
     }
   ],
   "visuals": [

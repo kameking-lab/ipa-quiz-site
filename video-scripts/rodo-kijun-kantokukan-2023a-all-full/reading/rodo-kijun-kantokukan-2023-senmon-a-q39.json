@@ -54,10 +54,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "令和4年版経済財政白書による、我が国の経済に関するA~Dの記述のうち、妥当なもののみを挙げているのはどれか。",
+      "say": "令和4年版経済財政白書による、我が国の経済に関するエーからディーの記述のうち、妥当なもののみを挙げているのはどれか。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -65,7 +66,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。A、B。",
+      "say": "1番。エー、ビー。",
       "transform_codes": [
         "label",
         "format"
@@ -76,7 +77,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。A、C。",
+      "say": "2番。エー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -87,7 +88,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。B、C。",
+      "say": "3番。ビー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -98,7 +99,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。B、D。",
+      "say": "4番。ビー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -109,7 +110,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。C、D。",
+      "say": "5番。シー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -130,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。B、Dです。",
+      "say": "正解は4番。ビー、ディーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +142,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「B、D」という内容でした。家計貯蓄や企業部門の貯蓄超過を背景に、当時の日本は総貯蓄が総投資を上回っていた。需要回復で半導体が不足し、電気、情報通信機械の生産にも影響が出た。",
+      "say": "4番は「ビー、ディー」という内容でした。家計貯蓄や企業部門の貯蓄超過を背景に、当時の日本は総貯蓄が総投資を上回っていた。需要回復で半導体が不足し、電気、情報通信機械の生産にも影響が出た。",
       "transform_codes": [
         "label",
         "format",
@@ -153,7 +154,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「A、B」という内容でした。貯蓄超過に関するBは正しいが、感染拡大前より個人消費と設備投資が大きく増えたとするAは当時の水準に合わない。",
+      "say": "1番は「エー、ビー」という内容でした。貯蓄超過に関するビーは正しいが、感染拡大前より個人消費と設備投資が大きく増えたとするエーは当時の水準に合わない。",
       "transform_codes": [
         "label",
         "format"
@@ -164,7 +165,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「A、C」という内容でした。Aは個人消費、設備投資の回復を過大に述べている。Cは円安方向の為替の推移を逆にしている。",
+      "say": "2番は「エー、シー」という内容でした。エーは個人消費、設備投資の回復を過大に述べている。シーは円安方向の為替の推移を逆にしている。",
       "transform_codes": [
         "label",
         "format",
@@ -176,7 +177,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「B、C」という内容でした。長期の貯蓄超過を述べたBは正しい。2021年9月から2022年6月にかけては円安であり、Cの円高とは逆です。",
+      "say": "3番は「ビー、シー」という内容でした。長期の貯蓄超過を述べたビーは正しい。2021年9月から2022年6月にかけては円安であり、シーの円高とは逆です。",
       "transform_codes": [
         "label",
         "format",
@@ -188,7 +189,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「C、D」という内容でした。電気、情報通信機械の生産低下に関するDは正しい。Cが示す1ドル90円台の円高は、同時期に観測された円安と合わない。",
+      "say": "5番は「シー、ディー」という内容でした。電気、情報通信機械の生産低下に関するディーは正しい。シーが示す1ドル90円台の円高は、同時期に観測された円安と合わない。",
       "transform_codes": [
         "label",
         "format",
@@ -215,7 +216,7 @@
       "judgement_span": "A、B",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -223,7 +224,7 @@
       "judgement_span": "A、C",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -231,7 +232,7 @@
       "judgement_span": "B、C",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -239,7 +240,7 @@
       "judgement_span": "B、D",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "5",
@@ -247,7 +248,7 @@
       "judgement_span": "C、D",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -255,6 +256,31 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲・数値・数式の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
     }
   ],
   "visuals": [

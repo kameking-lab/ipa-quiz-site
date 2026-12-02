@@ -54,9 +54,10 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "合成高分子化合物A~Eのうち、付加重合によって生成されるものを全て挙げているのはどれか。",
+      "say": "合成高分子化合物エーからイーのうち、付加重合によって生成されるものを全て挙げているのはどれか。",
       "transform_codes": [
-        "format"
+        "format",
+        "label"
       ],
       "choice_label": null
     },
@@ -64,7 +65,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。A、B。",
+      "say": "1番。エー、ビー。",
       "transform_codes": [
         "label",
         "format"
@@ -75,7 +76,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。A、C、E。",
+      "say": "2番。エー、シー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -86,7 +87,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。B、C。",
+      "say": "3番。ビー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -97,7 +98,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。B、D。",
+      "say": "4番。ビー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -108,7 +109,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。C、D、E。",
+      "say": "5番。シー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -119,9 +120,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "合成高分子化合物A~Eのうち、付加重合によって生成されるものを全て挙げているのはどれですか。1つ選んでください。",
+      "say": "合成高分子化合物エーからイーのうち、付加重合によって生成されるものを全て挙げているのはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -129,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。A、Bです。",
+      "say": "正解は1番。エー、ビーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +142,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「A、B」という内容でした。塩化ビニルとメタクリル酸メチルはいずれも炭素間二重結合をもつ。二重結合が開いて、低分子を脱離することなく連鎖的に重合します。",
+      "say": "1番は「エー、ビー」という内容でした。塩化ビニルとメタクリル酸メチルはいずれも炭素間二重結合をもつ。二重結合が開いて、低分子を脱離することなく連鎖的に重合します。",
       "transform_codes": [
         "label",
         "format"
@@ -151,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「A、C、E」という内容でした。Aは付加重合するが、フェノール樹脂はフェノールとホルムアルデヒドの縮合でできます。ポリカーボネートにも選択肢が問うビニル型の付加重合は用いない。",
+      "say": "2番は「エー、シー、イー」という内容でした。エーは付加重合するが、フェノール樹脂はフェノールとホルムアルデヒドの縮合でできます。ポリカーボネートにも選択肢が問うビニル型の付加重合は用いない。",
       "transform_codes": [
         "label",
         "format"
@@ -162,7 +164,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「B、C」という内容でした。メタクリル酸メチルの付加重合は正しい。フェノール樹脂は縮合型なので、Cを含めることはできない。",
+      "say": "3番は「ビー、シー」という内容でした。メタクリル酸メチルの付加重合は正しい。フェノール樹脂は縮合型なので、シーを含めることはできない。",
       "transform_codes": [
         "label",
         "format"
@@ -173,7 +175,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「B、D」という内容でした。Bは付加重合です。ナイロン6は通常、ε-カプロラクタムの開環重合で得られるので、この組合せには含めない。",
+      "say": "4番は「ビー、ディー」という内容でした。ビーは付加重合です。ナイロン6は通常、ε-カプロラクタムの開環重合で得られるので、この組合せには含めない。",
       "transform_codes": [
         "label",
         "format",
@@ -185,7 +187,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「C、D、E」という内容でした。フェノール樹脂とポリカーボネートは縮合型で、ナイロン6は通常は開環重合で得られる。選択肢の中でビニル型の付加重合に該当するのはAとBです。",
+      "say": "5番は「シー、ディー、イー」という内容でした。フェノール樹脂とポリカーボネートは縮合型で、ナイロン6は通常は開環重合で得られる。選択肢の中でビニル型の付加重合に該当するのはエーとビーです。",
       "transform_codes": [
         "label",
         "format",
@@ -211,7 +213,7 @@
       "judgement_span": "A、B",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -219,7 +221,7 @@
       "judgement_span": "A、C、E",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "3",
@@ -227,7 +229,7 @@
       "judgement_span": "B、C",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -235,7 +237,7 @@
       "judgement_span": "B、D",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -243,7 +245,7 @@
       "judgement_span": "C、D、E",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "visuals": [
@@ -261,6 +263,38 @@
           "塩化ビニルとメタクリル酸メチルはいずれも炭素間二重結合をもつ"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "範囲・数値・数式の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "E",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
     }
   ]
 }

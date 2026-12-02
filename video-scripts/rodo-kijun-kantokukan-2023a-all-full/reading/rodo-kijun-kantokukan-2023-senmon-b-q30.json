@@ -64,12 +64,13 @@
       "id": "s03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "図のように、滑らかなピストンが付いたシリンダーに一定量の理想気体を封じ込め、圧力pと体積VをA、B、C、D、Aの順に変化させた。A、B、C、Dの温度をそれぞれTのA、TのB、TのC、TのDとする。B、C、Dの温度をAの温度で表した組合せとして最も妥当なのはどれか。",
+      "say": "図のように、滑らかなピストンが付いたシリンダーに一定量の理想気体を封じ込め、圧力pと体積ブイをエー、ビー、シー、ディー、エーの順に変化させた。エー、ビー、シー、ディーの温度をそれぞれティーのエー、ティーのビー、ティーのシー、ティーのディーとする。ビー、シー、ディーの温度をエーの温度で表した組合せとして最も妥当なのはどれか。",
       "transform_codes": [
         "format",
         "formula",
         "number_unit",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -77,10 +78,11 @@
       "id": "s04",
       "role": "figure_overview",
       "source_ref": "figure[0]",
-      "say": "横軸は体積、縦軸は圧力です。Aの体積はVの1、圧力はpの1の3倍です。Bの体積はVの1の3倍、圧力もpの1の3倍。Cの体積はVの1の3倍、圧力はpの1です。Dの体積はVの1、圧力はpの1です。",
+      "say": "横軸は体積、縦軸は圧力です。エーの体積はブイの1、圧力はpの1の3倍です。ビーの体積はブイの1の3倍、圧力もpの1の3倍。シーの体積はブイの1の3倍、圧力はpの1です。ディーの体積はブイの1、圧力はpの1です。",
       "transform_codes": [
         "figure",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -88,7 +90,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。BはAと同じ、CはAの3分の1、DはAの9分の1。",
+      "say": "1番。ビーはエーと同じ、シーはエーの3分の1、ディーはエーの9分の1。",
       "transform_codes": [
         "label",
         "formula",
@@ -101,7 +103,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。BはAと同じ、CもAと同じ、DはAの9分の1。",
+      "say": "2番。ビーはエーと同じ、シーもエーと同じ、ディーはエーの9分の1。",
       "transform_codes": [
         "label",
         "formula",
@@ -114,7 +116,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。BはAの3倍、CとDはともにAの3分の1。",
+      "say": "3番。ビーはエーの3倍、シーとディーはともにエーの3分の1。",
       "transform_codes": [
         "label",
         "formula",
@@ -127,7 +129,7 @@
       "id": "s08",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。BはAの4倍、CはAと同じ、DはAの9分の1。",
+      "say": "4番。ビーはエーの4倍、シーはエーと同じ、ディーはエーの9分の1。",
       "transform_codes": [
         "label",
         "formula",
@@ -140,7 +142,7 @@
       "id": "s09",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。BはAの3倍、CはAと同じ、DはAの3分の1。",
+      "say": "5番。ビーはエーの3倍、シーはエーと同じ、ディーはエーの3分の1。",
       "transform_codes": [
         "label",
         "formula",
@@ -153,9 +155,10 @@
       "id": "s10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "B、C、Dの温度をAの温度で表した組合せとして最も妥当なのはどれですか。1つ選んでください。",
+      "say": "ビー、シー、ディーの温度をエーの温度で表した組合せとして最も妥当なのはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -163,7 +166,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。BはAの3倍、CはAと同じ、DはAの3分の1です。",
+      "say": "正解は5番。ビーはエーの3倍、シーはエーと同じ、ディーはエーの3分の1です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +177,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「BはAの3倍、CはAと同じ、DはAの3分の1」という内容でした。条件は、V1、3ボルト1、体積、p1、3p1、圧力です。一定量の理想気体では温度はpVに比例します。Aを基準としたpVの比はBで3、Cで1、Dで3分の1となります。",
+      "say": "5番は「ビーはエーの3倍、シーはエーと同じ、ディーはエーの3分の1」という内容でした。条件は、V1、3ボルト1、体積、p1、3p1、圧力です。一定量の理想気体では温度はpVに比例します。エーを基準としたpVの比はビーで3、シーで1、ディーで3分の1となります。",
       "transform_codes": [
         "label",
         "format",
@@ -187,7 +190,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「BはAと同じ、CはAの3分の1、DはAの9分の1」という内容でした。AからBへは圧力が一定で体積が3倍に増えるので、Tの添字BはTの添字Aと同じにはならない。",
+      "say": "1番は「ビーはエーと同じ、シーはエーの3分の1、ディーはエーの9分の1」という内容でした。エーからビーへは圧力が一定で体積が3倍に増えるので、ティーの添字ビーはティーの添字エーと同じにはならない。",
       "transform_codes": [
         "label",
         "format",
@@ -200,7 +203,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「BはAと同じ、CもAと同じ、DはAの9分の1」という内容でした。Bの圧力はAと同じだが、Bの体積はAの3倍です。よってTの添字Bは3Tの添字Aです。",
+      "say": "2番は「ビーはエーと同じ、シーもエーと同じ、ディーはエーの9分の1」という内容でした。ビーの圧力はエーと同じだが、ビーの体積はエーの3倍です。よってティーの添字ビーは3ティーの添字エーです。",
       "transform_codes": [
         "label",
         "format",
@@ -213,7 +216,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「BはAの3倍、CとDはともにAの3分の1」という内容でした。CではAに比べて圧力が3分の1、体積が3倍なので、pVはAと同じです。Tの添字CイコールTの添字A割る3ではない。",
+      "say": "3番は「ビーはエーの3倍、シーとディーはともにエーの3分の1」という内容でした。シーではエーに比べて圧力が3分の1、体積が3倍なので、pVはエーと同じです。ティーの添字シーイコールティーの添字エー割る3ではない。",
       "transform_codes": [
         "label",
         "format",
@@ -226,7 +229,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「BはAの4倍、CはAと同じ、DはAの9分の1」という内容でした。Bは圧力一定で体積が3倍なので、温度は4倍ではない。DはAと同体積で圧力3分の1だからTの添字DイコールTの添字A割る3です。",
+      "say": "4番は「ビーはエーの4倍、シーはエーと同じ、ディーはエーの9分の1」という内容でした。ビーは圧力一定で体積が3倍なので、温度は4倍ではない。ディーはエーと同体積で圧力3分の1だからティーの添字ディーイコールティーの添字エー割る3です。",
       "transform_codes": [
         "label",
         "format",
@@ -253,7 +256,7 @@
       "judgement_span": "T_A、T_A/3、T_A/9",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "2",
@@ -261,7 +264,7 @@
       "judgement_span": "T_A、T_A、T_A/9",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "3",
@@ -269,7 +272,7 @@
       "judgement_span": "3T_A、T_A/3、T_A/3",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s15"
     },
     {
       "choice_label": "4",
@@ -277,7 +280,7 @@
       "judgement_span": "4T_A、T_A、T_A/9",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s16"
     },
     {
       "choice_label": "5",
@@ -285,7 +288,7 @@
       "judgement_span": "3T_A、T_A、T_A/3",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     }
   ],
   "figures": [
@@ -333,6 +336,36 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    },
+    {
+      "literal": "V",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "T",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ティー"
     }
   ],
   "visuals": [

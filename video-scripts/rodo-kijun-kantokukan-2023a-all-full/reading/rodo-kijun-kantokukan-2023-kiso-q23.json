@@ -34,7 +34,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "基礎能力について、条件に当てはまるのはどれですか。1つ選んでください。",
+    "text": "3軒の家賃に設問の関係が成り立つとき、Aのアパートの家賃はいくらですか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -54,11 +54,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "A、B、Cのアパートの家賃が、AイコールBプラスC割る3、BイコールCプラスA割る3、Cイコール20000円プラスB割る3を満たすとき、Aの家賃はいくらか。",
+      "say": "エー、ビー、シーのアパートの家賃が、エーイコールビープラスシー割る3、ビーイコールシープラスエー割る3、シーイコール20000円プラスビー割る3を満たすとき、エーの家賃はいくらか。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -131,9 +132,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "基礎能力について、条件に当てはまるのはどれですか。1つ選んでください。",
+      "say": "3軒の家賃に設問の関係が成り立つとき、エーのアパートの家賃はいくらですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -152,7 +154,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「90000円」という内容でした。条件は、20000円です。AイコールBプラスC割る3とBイコールCプラスA割る3からAイコール2C、Bイコール5C割る3です。Cイコール20000プラスB割る3に入れるとCイコール45000円となり、Aは90000円です。",
+      "say": "3番は「90000円」という内容でした。条件は、20000円です。エーイコールビープラスシー割る3とビーイコールシープラスエー割る3からエーイコール2シー、ビーイコール5シー割る3です。シーイコール20000プラスビー割る3に入れるとシーイコール45000円となり、エーは90000円です。理由は残りの選択肢にも共通します。1番の「78000円」と2番の「84000円」。4番の「96000円」と5番の「102000円」も、同じ条件で外れます。",
       "transform_codes": [
         "label",
         "format",
@@ -165,9 +167,10 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "AイコールBプラスC割る3とBイコールCプラスA割る3からAイコール2C、Bイコール5C割る3です。",
+      "say": "エーイコールビープラスシー割る3とビーイコールシープラスエー割る3からエーイコール2シー、ビーイコール5シー割る3です。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -195,7 +198,7 @@
       "judgement_span": "90,000円",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -234,6 +237,21 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
     }
   ],
   "visuals": [

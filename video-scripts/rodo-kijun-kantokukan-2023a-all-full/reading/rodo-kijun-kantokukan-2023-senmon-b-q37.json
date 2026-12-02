@@ -54,12 +54,13 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "X及びYは、それぞれ0又は1の値を取る論理変数である。また、XとYの否定論理積、XナンドYは、XとYの論理積を否定した値として定義される。次のうち、XとYの論理積をナンドだけで表した式として正しいのはどれか。",
+      "say": "エックス及びワイは、それぞれ0又は1の値を取る論理変数である。また、エックスとワイの否定論理積、エックスナンドワイは、エックスとワイの論理積を否定した値として定義される。次のうち、エックスとワイの論理積をナンドだけで表した式として正しいのはどれか。",
       "transform_codes": [
         "format",
         "formula",
         "number_unit",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -67,7 +68,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。XとXのナンドを計算し、次にその結果とYのナンドを取り、さらにその結果とYのナンドを取る。",
+      "say": "1番。エックスとエックスのナンドを計算し、次にその結果とワイのナンドを取り、さらにその結果とワイのナンドを取る。",
       "transform_codes": [
         "label",
         "formula",
@@ -80,7 +81,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。XとYのナンドを取り、その結果とXのナンドを取り、さらにその結果とYのナンドを取る。",
+      "say": "2番。エックスとワイのナンドを取り、その結果とエックスのナンドを取り、さらにその結果とワイのナンドを取る。",
       "transform_codes": [
         "label",
         "formula",
@@ -93,7 +94,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。XとXのナンド、YとYのナンドをそれぞれ求め、この2つの結果のナンドを取る。",
+      "say": "3番。エックスとエックスのナンド、ワイとワイのナンドをそれぞれ求め、この2つの結果のナンドを取る。",
       "transform_codes": [
         "label",
         "formula",
@@ -106,7 +107,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。XとYのナンドを求め、その結果を同じナンド演算の両方の入力に入れる。",
+      "say": "4番。エックスとワイのナンドを求め、その結果を同じナンド演算の両方の入力に入れる。",
       "transform_codes": [
         "label",
         "formula",
@@ -119,7 +120,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。XとYのナンドを取り、Yとその結果のナンドを取り、最後にXとその結果のナンドを取る。",
+      "say": "5番。エックスとワイのナンドを取り、ワイとその結果のナンドを取り、最後にエックスとその結果のナンドを取る。",
       "transform_codes": [
         "label",
         "formula",
@@ -132,9 +133,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "次のうち、XとYの論理積をナンドだけで表した式として正しいのはどれですか。1つ選んでください。",
+      "say": "次のうち、エックスとワイの論理積をナンドだけで表した式として正しいのはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -142,7 +144,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。XとYのナンドを求め、その結果を同じナンド演算の両方の入力に入れるです。",
+      "say": "正解は4番。エックスとワイのナンドを求め、その結果を同じナンド演算の両方の入力に入れるです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +155,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「XとYのナンドを求め、その結果を同じナンド演算の両方の入力に入れる」という内容でした。ナンドは、両方が1のときだけ0となります。同じ値を両方の入力に入れると、その値の否定になります。最初のナンドで論理積を否定し、同じ結果を次のナンドの両方に入れます。もう一度否定するので、論理積が得られます。",
+      "say": "4番は「エックスとワイのナンドを求め、その結果を同じナンド演算の両方の入力に入れる」という内容でした。ナンドは、両方が1のときだけ0となります。同じ値を両方の入力に入れると、その値の否定になります。最初のナンドで論理積を否定し、同じ結果を次のナンドの両方に入れます。もう一度否定するので、論理積が得られます。",
       "transform_codes": [
         "label",
         "format",
@@ -165,7 +167,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「XとXのナンドを計算し、次にその結果とYのナンドを取り、さらにその結果とYのナンドを取る」という内容でした。XイコールYイコール1とすると、内側は0 NAND 1イコール1で、最後は1 NAND 1イコール0になる。X AND Yなら1でなければなりません。",
+      "say": "1番は「エックスとエックスのナンドを計算し、次にその結果とワイのナンドを取り、さらにその結果とワイのナンドを取る」という内容でした。エックスイコールワイイコール1とすると、内側は0 ナンド 1イコール1で、最後は1 ナンド 1イコール0になる。エックス アンド ワイなら1でなければなりません。",
       "transform_codes": [
         "label",
         "format",
@@ -178,7 +180,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「XとYのナンドを取り、その結果とXのナンドを取り、さらにその結果とYのナンドを取る」という内容でした。XイコールYイコール1を入れると最後のNANDの入力がともに1なので0となります。論理積の値1とは異なります。",
+      "say": "2番は「エックスとワイのナンドを取り、その結果とエックスのナンドを取り、さらにその結果とワイのナンドを取る」という内容でした。エックスイコールワイイコール1を入れると最後のナンドの入力がともに1なので0となります。論理積の値1とは異なります。",
       "transform_codes": [
         "label",
         "format",
@@ -191,7 +193,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「XとXのナンド、YとYのナンドをそれぞれ求め、この2つの結果のナンドを取る」という内容でした。Xの記述、NAND XイコールNOT X、Y NAND YイコールNOT Yです。これらのNANDはド、モルガンの法則によりX OR Yとなります。",
+      "say": "3番は「エックスとエックスのナンド、ワイとワイのナンドをそれぞれ求め、この2つの結果のナンドを取る」という内容でした。エックスの記述、ナンド エックスイコールNOT エックス、ワイ ナンド ワイイコールNOT ワイです。これらのナンドはド、モルガンの法則によりエックス オア ワイとなります。",
       "transform_codes": [
         "label",
         "format",
@@ -203,7 +205,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「XとYのナンドを取り、Yとその結果のナンドを取り、最後にXとその結果のナンドを取る」という内容でした。XイコールYイコール1の場合、内側から計算すると最外側は1 NAND 1となり0です。論理積の値1と一致しない。",
+      "say": "5番は「エックスとワイのナンドを取り、ワイとその結果のナンドを取り、最後にエックスとその結果のナンドを取る」という内容でした。エックスイコールワイイコール1の場合、内側から計算すると最外側は1 ナンド 1となり0です。論理積の値1と一致しない。",
       "transform_codes": [
         "label",
         "format",
@@ -230,7 +232,7 @@
       "judgement_span": "((X NAND Y) NAND Y) NAND Y",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -238,7 +240,7 @@
       "judgement_span": "((X NAND Y) NAND X) NAND Y",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -246,7 +248,7 @@
       "judgement_span": "(X NAND X) NAND (Y NAND Y)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -254,7 +256,7 @@
       "judgement_span": "(X NAND Y) NAND (X NAND Y)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "5",
@@ -262,7 +264,7 @@
       "judgement_span": "X NAND (Y NAND (X NAND Y))",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -280,6 +282,31 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "X",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "NAND",
+      "meaning": "略語の読み",
+      "reading": "ナンド"
+    },
+    {
+      "literal": "AND",
+      "meaning": "略語の読み",
+      "reading": "アンド"
+    },
+    {
+      "literal": "OR",
+      "meaning": "略語の読み",
+      "reading": "オア"
     }
   ],
   "visuals": [

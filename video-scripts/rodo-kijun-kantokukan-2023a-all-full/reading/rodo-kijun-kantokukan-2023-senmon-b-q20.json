@@ -54,12 +54,13 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "糸の一端に質量mの小物体Aを付け、他端を天井に固定した振り子がある。最初、Aは最下点にあり、水平面に置いた質量2mの小物体Bと接して静止していた。糸がたるまないようにAを高さhまで持ち上げ、静かに放し、最下点でBと衝突させた。衝突と同時に糸を切ると、AとBは一体で動き出し、水平面を移動して止まった。衝突した点から止まるまでの距離として最も妥当なのはどれか。ただし、衝突は完全非弾性衝突で、一体となった物体と水平面の動摩擦係数をミュープライムとする。",
+      "say": "糸の一端に質量mの小物体エーを付け、他端を天井に固定した振り子がある。最初、エーは最下点にあり、水平面に置いた質量2メートルの小物体ビーと接して静止していた。糸がたるまないようにエーを高さhまで持ち上げ、静かに放し、最下点でビーと衝突させた。衝突と同時に糸を切ると、エーとビーは一体で動き出し、水平面を移動して止まった。衝突した点から止まるまでの距離として最も妥当なのはどれか。ただし、衝突は完全非弾性衝突で、一体となった物体と水平面の動摩擦係数をミュープライムとする。",
       "transform_codes": [
         "format",
         "formula",
         "number_unit",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -153,7 +154,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「hを、9とミュープライムの積で割る」という内容でした。条件は、m、Aの質量、2m、Bの質量、h、持ち上げる高さです。Aは高さhから落ち、衝突直前の速さの二乗は2ghです。衝突では、質量と速さを掛けた運動量が保たれます。一体になる質量は3メートルなので、速さは衝突前の3分の1です。速さを二乗すると9分の1です。その運動エネルギーを摩擦が使い切る距離は、hを、9と動摩擦係数の積で割った値です。",
+      "say": "1番は「hを、9とミュープライムの積で割る」という内容でした。条件は、m、エーの質量、2メートル、ビーの質量、h、持ち上げる高さです。エーは高さhから落ち、衝突直前の速さの二乗は2ghです。衝突では、質量と速さを掛けた運動量が保たれます。一体になる質量は3メートルなので、速さは衝突前の3分の1です。速さを二乗すると9分の1です。その運動エネルギーを摩擦が使い切る距離は、hを、9と動摩擦係数の積で割った値です。",
       "transform_codes": [
         "label",
         "format",
@@ -216,9 +217,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "Aは高さhから落ち、衝突直前の速さの二乗は2ghです。",
+      "say": "エーは高さhから落ち、衝突直前の速さの二乗は2ghです。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -230,7 +232,7 @@
       "judgement_span": "h/(9μ′)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -238,7 +240,7 @@
       "judgement_span": "2h/(9μ′)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "3",
@@ -246,7 +248,7 @@
       "judgement_span": "h/(3μ′)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -254,7 +256,7 @@
       "judgement_span": "4h/(9μ′)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -262,7 +264,7 @@
       "judgement_span": "2h/(3μ′)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -295,6 +297,16 @@
       "literal": "1/9",
       "meaning": "分数",
       "reading": "9分の1"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
     }
   ],
   "visuals": [

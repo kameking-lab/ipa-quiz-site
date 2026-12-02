@@ -54,12 +54,13 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "滑らかな斜面上の点Aに質量mの小物体を置き、静かに放した。小物体は斜面を滑り、点Bから水平に飛び出して、Bから水平距離lだけ離れた点Cに落下した。点A、Bの高さをそれぞれhのA、hのBとする。点Bと落下点Cとの水平距離lとして最も妥当なのはどれか。ただしA、B、Cは同じ鉛直面内にある。",
+      "say": "滑らかな斜面上の点エーに質量mの小物体を置き、静かに放した。小物体は斜面を滑り、点ビーから水平に飛び出して、ビーから水平距離lだけ離れた点シーに落下した。点エー、ビーの高さをそれぞれhのエー、hのビーとする。点ビーと落下点シーとの水平距離lとして最も妥当なのはどれか。ただしエー、ビー、シーは同じ鉛直面内にある。",
       "transform_codes": [
         "format",
         "formula",
         "number_unit",
-        "oral_reference"
+        "oral_reference",
+        "label"
       ],
       "choice_label": null
     },
@@ -67,7 +68,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。2と、hのAひくhのBと、hのAをかけた値の平方根。",
+      "say": "1番。2と、hのエーひくhのビーと、hのエーをかけた値の平方根。",
       "transform_codes": [
         "label",
         "formula",
@@ -80,7 +81,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。2と、hのAひくhのBと、hのBをかけた値の平方根。",
+      "say": "2番。2と、hのエーひくhのビーと、hのビーをかけた値の平方根。",
       "transform_codes": [
         "label",
         "formula",
@@ -93,7 +94,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。hのAひくhのBとhのAをかけた値の平方根の2倍。",
+      "say": "3番。hのエーひくhのビーとhのエーをかけた値の平方根の2倍。",
       "transform_codes": [
         "label",
         "formula",
@@ -106,7 +107,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。hのAひくhのBとhのBをかけた値の平方根の2倍。",
+      "say": "4番。hのエーひくhのビーとhのビーをかけた値の平方根の2倍。",
       "transform_codes": [
         "label",
         "formula",
@@ -119,7 +120,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。hのAひくhのBの2倍。",
+      "say": "5番。hのエーひくhのビーの2倍。",
       "transform_codes": [
         "label",
         "formula",
@@ -132,9 +133,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "点Bと落下点Cとの水平距離lとして最も妥当なのはどれですか。1つ選んでください。",
+      "say": "点ビーと落下点シーとの水平距離lとして最も妥当なのはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -142,7 +144,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。hのAひくhのBとhのBをかけた値の平方根の2倍です。",
+      "say": "正解は4番。hのエーひくhのビーとhのビーをかけた値の平方根の2倍です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +155,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「hのAひくhのBとhのBをかけた値の平方根の2倍」という内容でした。斜面を滑ってBまで下がった高さは、hのAひくhのBです。下がった分の位置エネルギーが、Bでの水平の運動エネルギーになります。空中に出た後、地面まで落ちる時間はBの高さで決まります。Bでの速さと落下の時間を掛けると、hのAひくhのBとhのBの積の平方根の2倍です。",
+      "say": "4番は「hのエーひくhのビーとhのビーをかけた値の平方根の2倍」という内容でした。斜面を滑ってビーまで下がった高さは、hのエーひくhのビーです。下がった分の位置エネルギーが、ビーでの水平の運動エネルギーになります。空中に出た後、地面まで落ちる時間はビーの高さで決まります。ビーでの速さと落下の時間を掛けると、hのエーひくhのビーとhのビーの積の平方根の2倍です。",
       "transform_codes": [
         "label",
         "format",
@@ -165,7 +167,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「2と、hのAひくhのBと、hのAをかけた値の平方根」という内容でした。地面に着くまでに落ちるのはBからです。自由落下の高さはAの高さではありません。",
+      "say": "1番は「2と、hのエーひくhのビーと、hのエーをかけた値の平方根」という内容でした。地面に着くまでに落ちるのはビーからです。自由落下の高さはエーの高さではありません。",
       "transform_codes": [
         "label",
         "format"
@@ -176,7 +178,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「2と、hのAひくhのBと、hのBをかけた値の平方根」という内容でした。Bでの速さの式と、自由落下の時間の式に、それぞれ平方根の中の2があります。掛けると根号の外の2です。",
+      "say": "2番は「2と、hのエーひくhのビーと、hのビーをかけた値の平方根」という内容でした。ビーでの速さの式と、自由落下の時間の式に、それぞれ平方根の中の2があります。掛けると根号の外の2です。",
       "transform_codes": [
         "label",
         "format",
@@ -188,7 +190,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「hのAひくhのBとhのAをかけた値の平方根の2倍」という内容でした。自由落下の時間にはBの高さを使います。Aの高さを掛ける式にはなりません。",
+      "say": "3番は「hのエーひくhのビーとhのエーをかけた値の平方根の2倍」という内容でした。自由落下の時間にはビーの高さを使います。エーの高さを掛ける式にはなりません。",
       "transform_codes": [
         "label",
         "format"
@@ -199,7 +201,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「hのAひくhのBの2倍」という内容でした。Bまでの下り幅だけでは、Bから地面までの落下時間が分かりません。",
+      "say": "5番は「hのエーひくhのビーの2倍」という内容でした。ビーまでの下り幅だけでは、ビーから地面までの落下時間が分かりません。",
       "transform_codes": [
         "label",
         "format"
@@ -210,9 +212,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "斜面を滑ってBまで下がった高さは、hのAひくhのBです。",
+      "say": "斜面を滑ってビーまで下がった高さは、hのエーひくhのビーです。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -224,7 +227,7 @@
       "judgement_span": "√[2(h_A−h_B)h_A]",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -232,7 +235,7 @@
       "judgement_span": "√[2(h_A−h_B)h_B]",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -240,7 +243,7 @@
       "judgement_span": "2√[(h_A−h_B)h_A]",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -248,7 +251,7 @@
       "judgement_span": "2√[(h_A−h_B)h_B]",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "5",
@@ -256,7 +259,7 @@
       "judgement_span": "2(h_A−h_B)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -289,6 +292,21 @@
       "literal": "[(h_A引くh_B)h_B]",
       "meaning": "括弧で括った範囲",
       "reading": "、(h_A引くh_B)h_B、"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
     }
   ],
   "visuals": [
