@@ -30,7 +30,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "ジュールの法則について、適切なものを一つ選べ。",
+    "text": "電流をアイ、抵抗をアール、通電時間をティーとしたとき、発熱量を求める式を一つ選べ。",
     "direction": "correct",
     "selection": "one"
   },
@@ -116,7 +116,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ジュールの法則について、適切なものを一つ選べ。",
+      "say": "電流をアイ、抵抗をアール、通電時間をティーとしたとき、発熱量を求める式を一つ選べ。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エイチに等しいアイの2乗Rt、という内容でした。抵抗で消費する電力アイの2乗アールに通電時間tを掛けると、発熱量エイチに等しいアイの2乗Rtになります。電流は二乗し、時間は一乗で掛けるため、この式では指数が入れ替わっている。",
+      "say": "2番は、発熱量エイチを、アイの2乗かけるアールかけるティーとしています。電流アイの2乗に抵抗アールを掛けると、1秒当たりに生まれる熱の量です。通電時間ティーを掛けると、その時間に出た熱の合計になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エイチに等しいアイRtの2乗、という内容でした。電流は二乗し、時間は一乗で掛けるため、この式では指数が入れ替わっている。",
+      "say": "1番は、通電時間ティーを2乗する式です。同じ電力なら、時間が2倍で熱の量も2倍です。時間はそのまま掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エイチに等しい、アイアール、の2乗t、という内容でした。括弧内全体を二乗すると抵抗アールも二乗されるが、発熱量は抵抗に比例する。",
+      "say": "3番は、アイとアールの積をまとめて2乗する式です。抵抗アールまで2乗されるため合いません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エイチに等しいアイアールの2乗t、という内容でした。二乗するのは抵抗アールではなく電流アイです。",
+      "say": "4番は、抵抗アールを2乗する式です。2乗するのは電流アイです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "電流は二乗し、時間は一乗で掛けるため、この式では指数が入れ替わっている。",
+      "say": "ジュールの法則では、電流だけを2乗し、抵抗と通電時間はそのまま掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,17 +227,17 @@
   "symbols": [
     {
       "literal": "R",
-      "meaning": "英字または略語",
+      "meaning": "抵抗",
       "reading": "アール"
     },
     {
       "literal": "I",
-      "meaning": "英字または略語",
+      "meaning": "電流",
       "reading": "アイ"
     },
     {
       "literal": "H",
-      "meaning": "英字または略語",
+      "meaning": "発熱量",
       "reading": "エイチ"
     },
     {
@@ -264,6 +264,11 @@
       "literal": "IR",
       "meaning": "英字または略語",
       "reading": "アイアール"
+    },
+    {
+      "literal": "t",
+      "meaning": "通電時間",
+      "reading": "ティー"
     }
   ],
   "visuals": [
