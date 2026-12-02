@@ -33,7 +33,7 @@
     "answer_official_label": "5"
   },
   "ask": {
-    "text": "医薬品の副作用情報等の評価及び措置に関する次の記述について、( )の中に入れるべき字句の正しい組合せはどれか。",
+    "text": "医薬品の副作用情報を調べ、必要な措置をとる手続について、空欄に入る役割の正しい組合せを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -170,7 +170,7 @@
       "id": "q115.10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "医薬品の副作用情報等の評価及び措置に関する次の記述について、空欄の中に入れるべき字句の正しい組合せはどれか。",
+      "say": "医薬品の副作用情報を調べ、必要な措置をとる手続について、空欄に入る役割の正しい組合せを1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -202,7 +202,7 @@
       "id": "q115.13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「エー. 独立行政法人医薬品医療機器総合機構、ビー厚生労働大臣、シー薬事・食品衛生審議会」という内容でした。公式正答は選択肢5。選択肢の語句は「 エー. 独立行政法人医薬品医療機器総合機構、ビー厚生労働大臣、シー薬事・食品衛生審議会」。",
+      "say": "5番は「エーが医薬品医療機器総合機構、ビーが厚生労働大臣、シーが薬事・食品衛生審議会」でした。機構が専門家の意見を聞いて調べます。その結果を受けて、大臣が審議会の意見を聞き、必要な措置をとります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -210,10 +210,54 @@
       "choice_label": "5"
     },
     {
+      "id": "q115.a401",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーが日本製薬団体連合会」でした。情報を調査するのは製薬会社の団体ではなく、医薬品医療機器総合機構です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q115.a402",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ビーが都道府県知事」でした。調査の結果を受けて全国の製品の安全対策を指示する立場は、厚生労働大臣です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q115.a403",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エーが都道府県」でした。各制度から集められた情報を調査する機関は、医薬品医療機器総合機構です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q115.a404",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「シーが消費者委員会」でした。この手順で大臣に意見を伝えるのは、薬事・食品衛生審議会です。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "q115.14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公式正答は選択肢5。",
+      "say": "副作用への対応では、情報を調査する機関、意見を伝える審議会、措置を決める大臣を順に分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,32 +270,32 @@
       "verdict": "incorrect",
       "judgement_span": "\na. 日本製薬団体連合会、b 厚生労働大臣、c 消費者委員会",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q115.13"
+      "reason_mode": "brief",
+      "covered_by": "q115.a401"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "\na. 日本製薬団体連合会、b 都道府県知事、c 薬事・食品衛生審議会",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q115.13"
+      "reason_mode": "brief",
+      "covered_by": "q115.a402"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "\na. 都道府県、b 都道府県知事、c 薬事・食品衛生審議会",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q115.13"
+      "reason_mode": "brief",
+      "covered_by": "q115.a403"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "\na. 独立行政法人医薬品医療機器総合機構、b 都道府県知事、c 消費者委員会",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q115.13"
+      "reason_mode": "brief",
+      "covered_by": "q115.a404"
     },
     {
       "choice_label": "5",

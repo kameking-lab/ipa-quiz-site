@@ -38,7 +38,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "呼吸器系に関する次の記述の正誤について、正しい組合せはどれか。",
+    "text": "呼吸器系に関する次の記述の正誤について、正しい組合せはどれか、1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -206,7 +206,7 @@
       "id": "q23.12",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "呼吸器系に関する次の記述の正誤について、正しい組合せはどれか。",
+      "say": "呼吸器系に関する次の記述の正誤について、正しい組合せはどれか、1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -228,7 +228,7 @@
       "id": "q23.14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「エー正ビー正シー誤ディー正」という内容でした。鼻粘膜を湿潤に保つ鼻汁の働きや、気道が異物を除く仕組みを確認します。設問で誤りなのはシーです。",
+      "say": "2番は「エーは正、ビーは正、シーは誤、ディーは正」という内容でした。鼻粘膜を湿潤に保つ鼻汁の働きや、気道が異物を除く仕組みを確認します。設問で誤りなのはシーです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -239,12 +239,45 @@
       "id": "q23.15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「エー正ビー正シー誤ディー誤」という内容でした。設問の条件に合う肢を、次の要点で判別します。鼻粘膜を湿潤に保つ鼻汁の働きや、気道が異物を除く仕組みを確認します。設問で誤りなのはシーです。",
+      "say": "1番は「エーは正、ビーは正、シーは誤、ディーは誤」という内容でした。設問の条件に合う肢を、次の要点で判別します。鼻粘膜を湿潤に保つ鼻汁の働きや、気道が異物を除く仕組みを確認します。設問で誤りなのはシーです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "1"
+    },
+    {
+      "id": "q23.a401",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エーは正しい、ビーは誤り、シーは正しい、ディーは誤り」の組合せでした。同じ記述を使って各選択肢を照合します。選びません。記述ビーは正しいと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.a402",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エーは誤り、ビーは誤り、シーは誤り、ディーは正しい」の組合せでした。選びません。記述エーは正しいと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.a403",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「エーは誤り、ビーは正しい、シーは正しい、ディーは誤り」の組合せでした。選びません。記述エーは正しいと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "5"
     },
     {
       "id": "q23.16",
@@ -279,24 +312,33 @@
       "verdict": "incorrect",
       "judgement_span": "a 正　b 誤　c 正　d 誤",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q23.14"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q23.14",
+        "q23.a401"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "a 誤　b 誤　c 誤　d 正",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q23.14"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q23.14",
+        "q23.a402"
+      ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "a 誤　b 正　c 正　d 誤",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q23.14"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q23.14",
+        "q23.a403"
+      ]
     }
   ],
   "visuals": [

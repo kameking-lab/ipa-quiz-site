@@ -38,7 +38,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "漢方処方製剤に関する次の記述の正誤について、正しい組合せはどれか。",
+    "text": "漢方処方製剤に関する次の記述の正誤について、正しい組合せはどれか、1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -206,7 +206,7 @@
       "id": "q96.12",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "漢方処方製剤に関する次の記述の正誤について、正しい組合せはどれか。",
+      "say": "漢方処方製剤に関する次の記述の正誤について、正しい組合せはどれか、1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -228,12 +228,56 @@
       "id": "q96.14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「エー. 誤、ビー誤、シー正、ディー誤」という内容でした。公式正答は選択肢1。選択肢の語句は「 エー. 誤、ビー誤、シー正、ディー誤」。",
+      "say": "1番は「エー. 誤、ビーは誤、シーは正、ディーは誤」という内容でした。公式正答は選択肢1。選択肢の語句は「 エー. 誤、ビーは誤、シーは正、ディーは誤」。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "1"
+    },
+    {
+      "id": "q96.a401",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エーは正しい、ビーは正しい、シーは正しい、ディーは誤り」の組合せでした。同じ記述を使って各選択肢を照合します。選びません。記述エーは誤りと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q96.a402",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エーは誤り、ビーは正しい、シーは誤り、ディーは正しい」の組合せでした。選びません。記述ビーは誤りと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q96.a403",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エーは正しい、ビーは誤り、シーは正しい、ディーは正しい」の組合せでした。選びません。記述エーは誤りと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q96.a404",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「エーは誤り、ビーは誤り、シーは誤り、ディーは正しい」の組合せでした。選びません。記述シーは正しいと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "5"
     },
     {
       "id": "q96.15",
@@ -260,32 +304,44 @@
       "verdict": "incorrect",
       "judgement_span": "\na. 正、b 正、c 正、d 誤",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q96.14"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q96.14",
+        "q96.a401"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "\na. 誤、b 正、c 誤、d 正",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q96.14"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q96.14",
+        "q96.a402"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "\na. 正、b 誤、c 正、d 正",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q96.14"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q96.14",
+        "q96.a403"
+      ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "\na. 誤、b 誤、c 誤、d 正",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q96.14"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q96.14",
+        "q96.a404"
+      ]
     }
   ],
   "visuals": [

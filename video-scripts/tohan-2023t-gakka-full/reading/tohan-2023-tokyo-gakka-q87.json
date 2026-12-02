@@ -37,7 +37,7 @@
     "answer_official_label": "4"
   },
   "ask": {
-    "text": "眼科用薬に関する次の記述の正誤について、正しい組合せはどれか。",
+    "text": "眼科用薬に関する次の記述の正誤について、正しい組合せはどれか、1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -190,7 +190,7 @@
       "id": "q87.11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "眼科用薬に関する次の記述の正誤について、正しい組合せはどれか。",
+      "say": "眼科用薬に関する次の記述の正誤について、正しい組合せはどれか、1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -212,12 +212,56 @@
       "id": "q87.13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「エー. 誤、ビー正、シー誤」という内容でした。公式正答は選択肢4。選択肢の語句は「 エー. 誤、ビー正、シー誤」。",
+      "say": "4番は「エー. 誤、ビーは正、シーは誤」という内容でした。公式正答は選択肢4。選択肢の語句は「 エー. 誤、ビーは正、シーは誤」。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "4"
+    },
+    {
+      "id": "q87.a401",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーは正しい、ビーは正しい、シーは正しい」の組合せでした。同じ記述を使って各選択肢を照合します。選びません。記述エーは誤りと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q87.a402",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エーは誤り、ビーは誤り、シーは正しい」の組合せでした。選びません。記述ビーは正しいと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q87.a403",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エーは正しい、ビーは正しい、シーは誤り」の組合せでした。選びません。記述エーは誤りと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q87.a404",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「エーは正しい、ビーは誤り、シーは誤り」の組合せでした。選びません。記述エーは誤りと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "5"
     },
     {
       "id": "q87.14",
@@ -236,24 +280,33 @@
       "verdict": "incorrect",
       "judgement_span": "\na. 正、b 正、c 正",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q87.13"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q87.13",
+        "q87.a401"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "\na. 誤、b 誤、c 正",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q87.13"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q87.13",
+        "q87.a402"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "\na. 正、b 正、c 誤",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q87.13"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q87.13",
+        "q87.a403"
+      ]
     },
     {
       "choice_label": "4",
@@ -268,8 +321,11 @@
       "verdict": "incorrect",
       "judgement_span": "\na. 正、b 誤、c 誤",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q87.13"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q87.13",
+        "q87.a404"
+      ]
     }
   ],
   "visuals": [
