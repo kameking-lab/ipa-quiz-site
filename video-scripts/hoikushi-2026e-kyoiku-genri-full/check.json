@@ -318,7 +318,7 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:00:04+09:00",
+    "checked_at": "2026-12-02T16:15:45+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
@@ -328,18 +328,19 @@
     "mechanical_status": "PASS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
       {
         "question_id": "hoikushi-2026-early-kyoiku-genri-q1",
         "status": "PASS",
-        "sha256": "5c4dbd2bd581eecd492b4cc4cf47f9929d28560e046beb7da868e46581eb8a54",
+        "sha256": "b6237db21edb15d0ee15126152a7440bb261630eb354ea1020ed75f9917fef00",
         "changes": [
           "ask",
           "choice_recap"
@@ -348,7 +349,7 @@
       {
         "question_id": "hoikushi-2026-early-kyoiku-genri-q2",
         "status": "PASS",
-        "sha256": "33d00e9b68492ddc60448443780b3eeca6100e1d64d214df05bf9a9b2c6b9466",
+        "sha256": "0fff8afca9a80b6233ac25f06c733d4faee5c770b768f24f087d67c45314f743",
         "changes": [
           "ask",
           "choice_recap"
@@ -357,7 +358,7 @@
       {
         "question_id": "hoikushi-2026-early-kyoiku-genri-q3",
         "status": "PASS",
-        "sha256": "a9e985a94b443465efb40e72bc740687e36411468c468260db99554dec8be415",
+        "sha256": "358c7329610eaf1d7156ede381931bc4abf862ac6c4e303068d4dec2e43c3422",
         "changes": [
           "ask"
         ]
@@ -365,7 +366,7 @@
       {
         "question_id": "hoikushi-2026-early-kyoiku-genri-q4",
         "status": "PASS",
-        "sha256": "ff73ca77d7b70087785ebf94d8907231128f92109350a6e1976a893c9a19e56f",
+        "sha256": "b1a96f9a8e91f67366f9066d7ed55be9c289838e7e159b7e46d8ac188cf9906e",
         "changes": [
           "ask"
         ]
@@ -373,7 +374,7 @@
       {
         "question_id": "hoikushi-2026-early-kyoiku-genri-q5",
         "status": "PASS",
-        "sha256": "55e8abcf774415b2a0b06eec8d4c3180184aa5ed10a10354b41d9015bb99e1d5",
+        "sha256": "fe1fdf4765a7061e2a138b336040124037f9e53224826e8f6dbccf2d7b190c17",
         "changes": [
           "ask"
         ]
@@ -381,7 +382,7 @@
       {
         "question_id": "hoikushi-2026-early-kyoiku-genri-q6",
         "status": "PASS",
-        "sha256": "d2d0b6474a009db5349f11ca298a2ea412bcb83beb1bad5a688b31adb8df2c51",
+        "sha256": "18748ae3beb3d0e714e8573a523aa61d8862d83d3a0d2eb29e4b6a6b525373dd",
         "changes": [
           "ask"
         ]
@@ -389,7 +390,7 @@
       {
         "question_id": "hoikushi-2026-early-kyoiku-genri-q7",
         "status": "PASS",
-        "sha256": "c4a7bd3d1cdf734d8361b74bfde4a23d0a608c769871f7c98d42fc0b6ec79d51",
+        "sha256": "0ff2e676484b9419886bb205cff8b2dbec799db06aa94e8413021b01fc48b6f5",
         "changes": [
           "ask",
           "choice_recap",
@@ -399,7 +400,7 @@
       {
         "question_id": "hoikushi-2026-early-kyoiku-genri-q8",
         "status": "PASS",
-        "sha256": "3a170ec907b59d4d24badb1e9080b7d08497b81ba106bd804b0ad705a2bba29b",
+        "sha256": "040c033b080988dddcd4ee15e4d76b2ae9b4c4a9daa2e9e33acea7649cd30f28",
         "changes": [
           "ask",
           "choice_recap"
@@ -408,7 +409,7 @@
       {
         "question_id": "hoikushi-2026-early-kyoiku-genri-q9",
         "status": "PASS",
-        "sha256": "880b0fce60cfe2e56f4628f4082e989d1ddf432e89597bf2044440e38eebc773",
+        "sha256": "fae22b24f76aa27085a1a0de7cd456e2a78923d3d111fe232c57fed74c0c1f0a",
         "changes": [
           "ask",
           "choice_recap"
@@ -417,12 +418,16 @@
       {
         "question_id": "hoikushi-2026-early-kyoiku-genri-q10",
         "status": "PASS",
-        "sha256": "4ffd58e5cbb1f6bbb958906c3ff4ea53e27cfe32479efb4053fec2023f9a3eee",
+        "sha256": "03c5f3de3237caf5dda16dc35593d2c61836bd6f08884ee4909620d2b4a169b1",
         "changes": [
           "ask",
           "choice_recap"
         ]
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": false
+    }
   }
 }
