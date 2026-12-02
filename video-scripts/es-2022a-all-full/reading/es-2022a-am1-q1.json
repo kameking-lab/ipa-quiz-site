@@ -29,7 +29,7 @@
     "answer_official_label": "エ"
   },
   "ask": {
-    "text": "当てはまるものを一つ選んでください。",
+    "text": "論理変数エー、ビー、シー、ディーのカルノー図と等価な論理式を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -112,7 +112,7 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "当てはまるものを一つ選んでください。",
+      "say": "論理変数エー、ビー、シー、ディーのカルノー図と等価な論理式を1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは「否定 エー、否定 ビー、否定 ディー足すビー、ディー」という内容でした。カルノー図の中央の4個の1は、行エービーイコール01、11、列シーディーイコール01、11にあります。この範囲ではビーイコール1、ディーイコール1が共通で、エーとシーは変化するため、項はビー、ディーです。残る上段の左右端の1は端同士が隣接しており、エーイコール0、ビーイコール0、ディーイコール0が共通でシーが変化するので、項は否定 エー、否定 ビー、否定 ディーです。両者の論理和を取ると否定 エー、否定 ビー、否定 ディー足すビー、ディーとなり、エが正解です。列の順序が00、01、11、10であることと、否定記号の付く変数に注意します。",
+      "say": "エは、ビーとディーが1の場合と、エー、ビー、ディーがすべて0の場合を拾う式です。カルノー図は、出力が1になる条件をまとめる表です。行はエーとビー、列はシーとディーの組です。中央の1は、ビーとディーが1のときに並びます。上の行の左端と右端も、表を巻くと隣り合います。この2か所ではエー、ビー、ディーがすべて0です。アとウの後半は、エーが1の行まで拾うので外れます。イの前半はシーを0に限るので、上の行の右端を拾えません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -144,7 +144,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "カルノー図の中央の4個の1は、行エービーイコール01、11、列シーディーイコール01、11にあります。",
+      "say": "カルノー図で1をまとめたら、グループ内で値が変わらない変数だけを式に残します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "A・B・¬C・D＋¬B・¬D",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "¬A・¬B・¬C・¬D＋B・D",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "A・B・D＋¬B・¬D",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "s09"
     }
   ],
