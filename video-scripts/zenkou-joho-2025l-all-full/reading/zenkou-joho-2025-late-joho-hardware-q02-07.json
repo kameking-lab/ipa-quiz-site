@@ -1,0 +1,166 @@
+{
+  "question_id": "zenkou-joho-2025-late-joho-hardware-q02-07",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/75joho_kekka.pdf#page=23",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/75joho_kekka.pdf#page=60"
+  },
+  "original": {
+    "prompt": "図の論理回路で、XレジスタとYレジスタが① X＝1011、Y＝1011、② X＝1001、Y＝1011 のとき、出力を0または1で答えなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "① 0\n② 1"
+  },
+  "ask": {
+    "text": "エックスとワイがイチゼロイチイチで同じ場合と、エックスだけがイチゼロゼロイチの場合の出力を求めなさい。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q7.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。レジスタの値の比較。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この論理回路で、条件1はエックスがイチゼロイチイチ、ワイがイチゼロイチイチです。条件2はエックスがイチゼロゼロイチ、ワイがイチゼロイチイチです。それぞれの出力をゼロまたは1で答えなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "レジスタは、ゼロか1の列を覚える回路です。エックスとワイはそれぞれ4桁です。同じ位置の桁を1組にして、4つの論理回路に入れます。その4つの出力が、最後の論理和の入力になります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックスとワイがイチゼロイチイチで同じ場合と、エックスだけがイチゼロゼロイチの場合の出力を求めなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.06",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答です。条件1の出力はゼロ。条件2の出力は1です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "最初の4つの回路は、2つの入力が違うときだけ1を出します。条件1は、エックスとワイが全桁で同じです。4つともゼロが出ます。条件2は左から3桁目で、エックスがゼロ、ワイが1です。そこで1が出ます。最後の論理和は、入力に1が1つでもあれば1を出します。したがって条件1はゼロ、条件2は1です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2つの数字の列を比べるときは、同じ位置の桁を組にして違いを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "4桁の値を覚えるレジスタ",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "4桁の値を覚えるレジスタ",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "XOR",
+      "meaning": "入力が異なる場合だけ1を出す回路",
+      "reading": "エックスオア"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "public/images/questions/zenkou-joho/75-joho-hardware-p23-01.webp"
+    }
+  ],
+  "figure_regions": [
+    [
+      0.02,
+      0.02,
+      0.51,
+      0.98
+    ],
+    [
+      0.46,
+      0.33,
+      0.98,
+      0.98
+    ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "q7.07",
+      "kind": "table",
+      "title": "レジスタの値の比較",
+      "rows": [
+        [
+          "条件1",
+          "X＝1011、Y＝1011 → 出力0"
+        ],
+        [
+          "条件2",
+          "X＝1001、Y＝1011 → 出力1"
+        ]
+      ],
+      "progressive": true,
+      "caption": "2つの数字の列を比べるときは、同じ位置の桁を組にして違いを確かめます"
+    }
+  ]
+}
