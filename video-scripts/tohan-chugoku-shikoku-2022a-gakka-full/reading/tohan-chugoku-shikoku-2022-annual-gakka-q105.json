@@ -38,7 +38,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "一般用医薬品の添付文書における使用上の注意の記載に関する記述のうち、正しいものの組み合わせはどれか。",
+    "text": "一般用医薬品の添付文書における使用上の注意の記載に関する記述のうち、正しいものの組み合わせはどれか、1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -206,7 +206,7 @@
       "id": "q105.12",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "一般用医薬品の添付文書における使用上の注意の記載に関する記述のうち、正しいものの組み合わせはどれか。",
+      "say": "一般用医薬品の添付文書における使用上の注意の記載に関する記述のうち、正しいものの組み合わせはどれか、1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -295,10 +295,54 @@
       "choice_label": null
     },
     {
+      "id": "q105.a401",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーとビー」の組合せでした。同じ記述の判定で各組合せを比べます。記述ビーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q105.a402",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ビーとシー」の組合せでした。記述ビーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q105.a403",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ビーとディー」の組合せでした。記述ビーとディーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q105.a404",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「シーとディー」の組合せでした。記述ディーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q105.21",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "2番、エー、シーが、この問いで選ぶ内容です。",
+      "say": "先に選ぶべき記述を決め、必要な記述が過不足なく入っている組合せを探します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -311,12 +355,13 @@
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q105.17",
         "q105.18",
         "q105.19",
-        "q105.20"
+        "q105.20",
+        "q105.a401"
       ]
     },
     {
@@ -337,12 +382,13 @@
       "verdict": "incorrect",
       "judgement_span": "ｂ、ｃ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q105.17",
         "q105.18",
         "q105.19",
-        "q105.20"
+        "q105.20",
+        "q105.a402"
       ]
     },
     {
@@ -350,12 +396,13 @@
       "verdict": "incorrect",
       "judgement_span": "ｂ、ｄ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q105.17",
         "q105.18",
         "q105.19",
-        "q105.20"
+        "q105.20",
+        "q105.a403"
       ]
     },
     {
@@ -363,12 +410,13 @@
       "verdict": "incorrect",
       "judgement_span": "ｃ、ｄ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q105.17",
         "q105.18",
         "q105.19",
-        "q105.20"
+        "q105.20",
+        "q105.a404"
       ]
     }
   ],
