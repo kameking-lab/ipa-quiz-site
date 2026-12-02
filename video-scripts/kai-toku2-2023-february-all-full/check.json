@@ -616,7 +616,7 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:10:10+09:00",
+    "checked_at": "2026-12-02T16:15:46+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
@@ -626,11 +626,12 @@
     "mechanical_status": "PASS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
@@ -697,7 +698,7 @@
       {
         "question_id": "radio21-sea2-2023-02-kogaku-q13",
         "status": "PASS",
-        "sha256": "e0491d1af2847c31bc88b3d252cba3d3f49e41a1a8b1deca86d6506ae0914990",
+        "sha256": "b15f28f49276174ecfb07a117f686ee98e167075f98cc0ef084899c7d47d2447",
         "changes": [
           "ask"
         ]
@@ -715,7 +716,7 @@
       {
         "question_id": "radio21-sea2-2023-02-kogaku-q16",
         "status": "PASS",
-        "sha256": "c3b60740eced2f4aa9a4a3fc67640166f8dd65dfb558469eeb291530d0c00ea4",
+        "sha256": "ce5f53cc8049bfbb585f1848626fd8ffc94b7f0e8db42f8b0a5deab9b1bde5cd",
         "changes": [
           "ask"
         ]
@@ -748,7 +749,7 @@
       {
         "question_id": "radio21-sea2-2023-02-kogaku-q22",
         "status": "PASS",
-        "sha256": "17a4fce011a1d41da3b33e5e93fcccd16d2bc755dc17ae8d5d9533e4b59e26c9",
+        "sha256": "da927ea2024cc1b2c56bd224b8941fc65280dedb288cfb505e4eec7722890600",
         "changes": [
           "ask"
         ]
@@ -763,6 +764,10 @@
         "status": "PASS",
         "sha256": "59448f00294dfbd05505b5721439a73a4abef5d7f7f67667813b6a02b69dab28"
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": false
+    }
   }
 }
