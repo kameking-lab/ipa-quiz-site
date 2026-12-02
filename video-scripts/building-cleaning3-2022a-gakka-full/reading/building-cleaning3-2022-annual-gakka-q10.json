@@ -1,0 +1,173 @@
+{
+  "question_id": "building-cleaning3-2022-annual-gakka-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2022/11/3%E7%B4%9A%E5%AD%A6%E7%A7%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%E3%81%A8%E6%AD%A3%E8%A7%A3_HP%E5%85%AC%E9%96%8B%E7%94%A8.pdf",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2022/11/3%E7%B4%9A%E5%AD%A6%E7%A7%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%E3%81%A8%E6%AD%A3%E8%A7%A3_HP%E5%85%AC%E9%96%8B%E7%94%A8.pdf",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "トイレの便器で使用するタオルなどの清掃用具は、他の場所で使用するものと区別する。\nこの記述は正しいか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤"
+      }
+    ],
+    "answer_official_label": "正",
+    "official_question_label": "A群 10"
+  },
+  "ask": {
+    "text": "便器用の清掃用具について、記述は正しいですか。正か誤かで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。便器用の清掃用具。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "トイレの便器で使用するタオルなどの清掃用具は、他の場所で使用するものと区別する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正しいなら、せい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤りなら、ご。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "便器用の清掃用具について、記述は正しいですか。正か誤かで答えてください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解はせい。記述は正しいです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問題では、便器に使う用具は他の場所用と分けると述べていました。同じタオルで便器とほかの場所を拭くと、便器の汚れを移すおそれがあります。最初から用具を分けておきます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "便器用のタオルなどをほかと分けると、汚れや微生物を別の場所に運びにくくなります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "トイレの便器で使用するタオルなどの清掃用具は、他の場所で使用するものと区別する。\nこの記述は正しいか。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "トイレの便器で使用するタオルなどの清掃用具は、他の場所で使用するものと区別する。\nこの記述は正しいか。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "ご"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "清掃用具の使い分け",
+      "rows": [
+        [
+          "便器用",
+          "専用のタオルや用具を使う"
+        ],
+        [
+          "ほかの場所",
+          "別の用具で汚れの移動を防ぐ"
+        ]
+      ],
+      "after_segment": "reason-1"
+    }
+  ]
+}

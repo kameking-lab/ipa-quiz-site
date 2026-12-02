@@ -1,0 +1,166 @@
+{
+  "question_id": "building-cleaning3-2024-annual-gakka-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2025/02/12093031/2024%E5%B9%B4%E5%BA%A63%E7%B4%9A%E5%AD%A6%E7%A7%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%E3%81%A8%E6%AD%A3%E8%A7%A3_%E5%85%AC%E9%96%8B%E7%94%A8.pdf#page=1",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2025/02/12093031/2024%E5%B9%B4%E5%BA%A63%E7%B4%9A%E5%AD%A6%E7%A7%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%E3%81%A8%E6%AD%A3%E8%A7%A3_%E5%85%AC%E9%96%8B%E7%94%A8.pdf#page=3"
+  },
+  "original": {
+    "prompt": "成分内容が不明な薬品は、みだりに処分しない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい（正）"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り（誤）"
+      }
+    ],
+    "answer_official_label": "正",
+    "official_question_label": "A群 7"
+  },
+  "ask": {
+    "text": "成分不明の薬品について、記述は正しいですか。正か誤かで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。成分不明の薬品。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "成分内容が不明な薬品は、みだりに処分しない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正しいなら、せい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤りなら、ご。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "成分不明の薬品について、記述は正しいですか。正か誤かで答えてください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解はせい。記述は正しいです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問題では、成分内容が不明な薬品をみだりに処分しないと述べていました。薬品の成分が不明なら、捨てた先で危険な反応が起きるか判断できません。まず管理者へ知らせて、処分方法を確認します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "成分が分からない薬品の処理は、自己判断で行わず、管理者に報告して確認します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "成分内容が不明な薬品は、みだりに処分しない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "成分内容が不明な薬品は、みだりに処分しない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "ご"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "成分が分からない薬品の扱い",
+      "rows": [
+        [
+          "発見時",
+          "自分で判断して捨てない"
+        ],
+        [
+          "連絡",
+          "管理者へ報告"
+        ],
+        [
+          "処理",
+          "指定された方法を確認"
+        ]
+      ],
+      "after_segment": "reason-1"
+    }
+  ]
+}

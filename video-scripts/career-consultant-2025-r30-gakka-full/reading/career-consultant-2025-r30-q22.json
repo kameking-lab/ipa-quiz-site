@@ -1,0 +1,229 @@
+{
+  "question_id": "career-consultant-2025-r30-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jcda-careerex.org/wp-content/uploads/2025/11/30_gakka_mondai.pdf",
+    "answer_url": "https://www.jcda-careerex.org/wp-content/uploads/2025/11/30_gakka_seito.pdf",
+    "law_reference_date": "2025-04-01"
+  },
+  "original": {
+    "prompt": "雇用保険制度に関する次の記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "雇用保険の適用事業で新たに雇用される労働者のうち、65 歳を超える者は雇用保険の適用除外となる。"
+      },
+      {
+        "label_official": "2",
+        "text": "求職者給付の基本手当における所定給付日数は、雇用保険の被保険者であった期間および離職の日における年齢によって決定され、離職の理由は影響しない。"
+      },
+      {
+        "label_official": "3",
+        "text": "教育訓練給付は、労働者の主体的な能力開発を支援する事業主に対して、教育訓練経費等を助成する制度である。"
+      },
+      {
+        "label_official": "4",
+        "text": "離職者が離職後に事業を開始等した場合、事業を行っている期間等は、最大 3 年間基本手当の受給期間に算入しない特例が設けられている。"
+      }
+    ],
+    "answer_official_label": "4",
+    "official_question_label": "問22"
+  },
+  "ask": {
+    "text": "雇用保険制度について、正しいものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。雇用保険制度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "雇用保険制度に関する次の記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。雇用保険の適用事業で新たに雇用される労働者のうち、65歳を超える者は雇用保険の適用除外となる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。求職者給付の基本手当における所定給付日数は、雇用保険の被保険者であった期間および離職の日における年齢によって決定され、離職の理由は影響しない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。教育訓練給付は、労働者の主体的な能力開発を支援する事業主に対して、教育訓練経費等を助成する制度である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。離職者が離職後に事業を開始等した場合、事業を行っている期間等は、最大3年間基本手当の受給期間に算入しない特例が設けられている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "雇用保険制度について、正しいものはどれですか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。離職者が離職後に事業を開始等した場合、事業を行っている期間等は、最大3年間基本手当の受給期間に算入しない特例が設けられている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容です。最大3年間基本手当の受給期間に算入しない特例が設けられている。離職後に事業を開始した場合などには、事業期間を最大3年間、基本手当の受給期間に算入しない特例があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容です。雇用保険の適用事業で新たに雇用される労働者のうち、65歳を超える者は雇用保険の適用除外となる。65歳以上でも適用要件を満たせば高年齢被保険者となり得る。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容です。離職の理由は影響しない。基本手当の所定給付日数は、年齢と被保険者期間に加え、離職理由による区分などによって異なる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容です。教育訓練給付は、労働者の主体的な能力開発を支援する事業主に対して、教育訓練経費等を助成する制度である。事業主は、労働者を雇って事業を行う人や会社です。教育訓練給付は所定の講座を受講・修了した労働者や離職者などへの給付です。事業主向けの助成とは制度が異なる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "離職後に事業を開始した場合などには、事業期間を最大3年間、基本手当の受給期間に算入しない特例があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "雇用保険の適用事業で新たに雇用される労働者のうち、65 歳を超える者は雇用保険の適用除外となる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "求職者給付の基本手当における所定給付日数は、雇用保険の被保険者であった期間および離職の日における年齢によって決定され、離職の理由は影響しない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "教育訓練給付は、労働者の主体的な能力開発を支援する事業主に対して、教育訓練経費等を助成する制度である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "離職者が離職後に事業を開始等した場合、事業を行っている期間等は、最大 3 年間基本手当の受給期間に算入しない特例が設けられている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "雇用保険の給付",
+      "rows": [
+        [
+          "基本手当",
+          "求職期間中の生活を支える"
+        ],
+        [
+          "教育訓練給付",
+          "本人の指定講座の受講費用を支える"
+        ]
+      ],
+      "after_segment": "reason-4"
+    }
+  ]
+}
