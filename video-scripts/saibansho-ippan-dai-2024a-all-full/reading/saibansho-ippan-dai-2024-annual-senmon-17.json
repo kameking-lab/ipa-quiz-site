@@ -33,7 +33,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "民法について、条件に当てはまるのはどれですか。1つ選んでください。",
+    "text": "判例の見解に従い、各事例で指定の契約が有効に成立しているものを全て挙げた組合せを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -53,11 +53,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "次のア~エの記述のうち、それぞれ「」内の契約が有効に成立しているものを全て挙げているものはどれか、争いのあるときは、判例の見解による。アの記述、XがYに対し「無償で自転車をあげる」と言い、Yは「自転車をもらう」と言った。「贈与」。イの記述、XとYは、XがYに対し5万円で自転車を売却する旨の契約書を作成したが、契約書の作成当時、Xは自転車を所有していなかった。「売買」。ウの記述、YがXに対し、「1か月後に必ず返すから、明日、10万円を貸してほしい」と言い、Xはそれを承諾したが、まだ10万円をYに手渡してはいない。「消費貸借」。エの記述、YがXに対し、「明日からDVDを無償で貸してほしい。1週間後に返す」と言い、Xはそれを承諾したが、まだDVDをYに手渡してはいない。「使用貸借」。",
+      "say": "次のアからエの記述のうち、それぞれ「」内の契約が有効に成立しているものを全て挙げているものはどれか、争いのあるときは、判例の見解による。アの記述、エックスがワイに対し「無償で自転車をあげる」と言い、ワイは「自転車をもらう」と言った。「贈与」。イの記述、エックスとワイは、エックスがワイに対し5万円で自転車を売却する旨の契約書を作成したが、契約書の作成当時、エックスは自転車を所有していなかった。「売買」。ウの記述、ワイがエックスに対し、「1か月後に必ず返すから、明日、10万円を貸してほしい」と言い、エックスはそれを承諾したが、まだ10万円をワイに手渡してはいない。「消費貸借」。エの記述、ワイがエックスに対し、「明日からDVDを無償で貸してほしい。1週間後に返す」と言い、エックスはそれを承諾したが、まだDVDをワイに手渡してはいない。「使用貸借」。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -120,7 +121,7 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "民法について、条件に当てはまるのはどれですか。1つ選んでください。",
+      "say": "判例の見解に従い、各事例で指定の契約が有効に成立しているものを全て挙げた組合せを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +177,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「ア、ウ、エ」という内容でした。アとエは成立し、イもXが目的物を所有していないことだけで無効にはならない。書面なしで金銭未交付のウは成立しない。",
+      "say": "4番は「ア、ウ、エ」という内容でした。アとエは成立し、イもエックスが目的物を所有していないことだけで無効にはならない。書面なしで金銭未交付のウは成立しない。",
       "transform_codes": [
         "label",
         "format"
@@ -213,7 +214,7 @@
       "judgement_span": "ア、イ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -221,7 +222,7 @@
       "judgement_span": "イ、ウ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -229,7 +230,7 @@
       "judgement_span": "ア、イ、エ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -237,7 +238,7 @@
       "judgement_span": "ア、ウ、エ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -245,7 +246,7 @@
       "judgement_span": "ア、イ、ウ、エ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -273,6 +274,21 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲・数値・数式の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "X",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ワイ"
     }
   ],
   "visuals": [

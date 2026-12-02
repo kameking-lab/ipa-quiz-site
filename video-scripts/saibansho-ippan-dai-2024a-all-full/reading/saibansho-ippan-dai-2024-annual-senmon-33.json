@@ -33,7 +33,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "経済理論について、条件に当てはまるのはどれですか。1つ選んでください。",
+    "text": "均衡財政を保ったまま政府支出を40増やす場合、国民所得の変化を表すものを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -53,11 +53,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "海外部門を除いたマクロ経済モデルが以下のように与えられているとする。YイコールCプラスIプラスG。Cイコール250プラス0.7、Y引くT、Iイコール120から10r。M割るPイコール0.4Yプラス40から20r。Yの記述、国民所得、C、消費、I、投資、G、政府支出、T、租税、M、名目貨幣供給、P、物価水準、r、利子率。均衡財政を保ちつつ政府支出Gを40増加させたときの国民所得の増加分はいくらか。ただし、物価水準はPイコール1、名目貨幣供給はMイコール200であるとする。",
+      "say": "海外部門を除いたマクロ経済モデルが以下のように与えられているとする。ワイイコールシープラスアイプラスジー。シーイコール250プラス0.7、ワイ引くティー、アイイコール120から10r。エム割るピーイコール0.4ワイプラス40から20r。ワイの記述、国民所得、シー、消費、アイ、投資、ジー、政府支出、ティー、租税、エム、名目貨幣供給、ピー、物価水準、r、利子率。均衡財政を保ちつつ政府支出ジーを40増加させたときの国民所得の増加分はいくらか。ただし、物価水準はピーイコール1、名目貨幣供給はエムイコール200であるとする。",
       "transform_codes": [
         "format",
         "formula",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -125,7 +126,7 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "経済理論について、条件に当てはまるのはどれですか。1つ選んでください。",
+      "say": "均衡財政を保ったまま政府支出を40増やす場合、国民所得の変化を表すものを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +147,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「24」という内容でした。貨幣供給が一定なのでデルタrイコール0.02デルタYであり、財市場は0.3デルタYイコール40から0.7かける40から10デルタrとなります。代入すると0.5デルタYイコール12、よってデルタYイコール24です。",
+      "say": "2番は「24」という内容でした。貨幣供給が一定なのでデルタrイコール0.02デルタワイであり、財市場は0.3デルタワイイコール40から0.7かける40から10デルタrとなります。代入すると0.5デルタワイイコール12、よってデルタワイイコール24です。",
       "transform_codes": [
         "label",
         "format",
@@ -184,7 +185,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「96」という内容でした。政府支出の効果を求めるときは、同額の増税による消費減と、所得増に伴う利子率上昇による投資減も含める。0.3デルタYプラス0.2デルタYイコール12よりデルタYイコール24となります。",
+      "say": "4番は「96」という内容でした。政府支出の効果を求めるときは、同額の増税による消費減と、所得増に伴う利子率上昇による投資減も含める。0.3デルタワイプラス0.2デルタワイイコール12よりデルタワイイコール24となります。",
       "transform_codes": [
         "label",
         "format",
@@ -209,9 +210,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "貨幣供給が一定なのでデルタrイコール0.02デルタYであり、財市場は0.3デルタYイコール40から0.7かける40から10デルタrとなります。",
+      "say": "貨幣供給が一定なのでデルタrイコール0.02デルタワイであり、財市場は0.3デルタワイイコール40から0.7かける40から10デルタrとなります。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -223,7 +225,7 @@
       "judgement_span": "12",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -231,7 +233,7 @@
       "judgement_span": "24",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -239,7 +241,7 @@
       "judgement_span": "48",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -247,7 +249,7 @@
       "judgement_span": "96",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -255,7 +257,7 @@
       "judgement_span": "120",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -318,6 +320,41 @@
       "literal": "Δ",
       "meaning": "変化量の記号",
       "reading": "デルタ"
+    },
+    {
+      "literal": "Y",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "C",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "I",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "アイ"
+    },
+    {
+      "literal": "G",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ジー"
+    },
+    {
+      "literal": "T",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ティー"
+    },
+    {
+      "literal": "M",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エム"
+    },
+    {
+      "literal": "P",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ピー"
     }
   ]
 }
