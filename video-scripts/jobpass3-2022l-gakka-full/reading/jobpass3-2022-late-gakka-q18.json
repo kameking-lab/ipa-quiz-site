@@ -117,7 +117,7 @@
       "id": "q18.c09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。エー:プラン、ビー:エー、シー、ティー、アイ、オー、エヌ、シー:ディー、オー、ディー:シー、エイチイーシーケー。目標に向けた計画がプラン、販売の実施がドゥー、結果の分析がチェック、分析に応じた販売強化がアクションです。",
+      "say": "イは、エーをプラン、ビーをアクション、シーをドゥー、ディーをチェックとしています。計画がプラン、実際の販売がドゥーです。売れ方の分析がチェック、分析を踏まえた販売強化がアクションです。",
       "transform_codes": [
         "format",
         "formula"
@@ -128,7 +128,7 @@
       "id": "q18.c10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。エー:プラン、ビー:ディー、オー、シー:エー、シー、ティー、アイ、オー、エヌ、ディー:シー、エイチイーシーケー。ビーは実績や天候の分析を踏まえた改善なのでアクションであり、キャンペーンを実際に実施したシーがドゥーです。",
+      "say": "アは、販売を強化したビーをドゥー、実施したシーをアクションとしています。ビーは改善、シーは計画の実施なので、順が逆です。",
       "transform_codes": [
         "format",
         "formula",
@@ -140,13 +140,23 @@
       "id": "q18.c11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。エー:ディー、オー、ビー:シー、エイチイーシーケー、シー:プラン、ディー:エー、シー、ティー、アイ、オー、エヌ。エーではキャンペーンを計画した段階なのでプランです。品切れや余りの理由を分析するディーはチェックです。",
+      "say": "ウは、計画を立てたエーをドゥー、販売結果を分析したディーをアクションとしています。エーはプラン、ディーはチェックです。",
       "transform_codes": [
         "format",
         "formula",
         "label"
       ],
       "choice_label": "ウ"
+    },
+    {
+      "id": "summary-a4",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "計画、実施、結果の確認、改善のどこに当たる仕事かを、実際の動作で見分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [
@@ -184,13 +194,13 @@
   "symbols": [
     {
       "literal": "DO",
-      "meaning": "DO",
-      "reading": "ディー、オー"
+      "meaning": "計画の実施",
+      "reading": "ドゥー"
     },
     {
       "literal": "ACTION",
-      "meaning": "ACTION",
-      "reading": "エー、シー、ティー、アイ、オー、エヌ"
+      "meaning": "結果を踏まえた改善",
+      "reading": "アクション"
     },
     {
       "literal": "CH",
@@ -211,6 +221,21 @@
       "literal": "a",
       "meaning": "エー",
       "reading": "エー"
+    },
+    {
+      "literal": "PLAN",
+      "meaning": "仕事の計画",
+      "reading": "プラン"
+    },
+    {
+      "literal": "CHECK",
+      "meaning": "結果の確認",
+      "reading": "チェック"
+    },
+    {
+      "literal": "PDCA",
+      "meaning": "計画、実施、確認、改善の繰り返し",
+      "reading": "ピーディーシーエー"
     }
   ],
   "visuals": [
