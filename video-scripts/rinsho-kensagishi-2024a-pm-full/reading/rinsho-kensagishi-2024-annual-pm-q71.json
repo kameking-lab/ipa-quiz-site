@@ -38,7 +38,7 @@
     "question_official_label": "71"
   },
   "ask": {
-    "text": "単毛菌について、当てはまるものを2つ選んでください。",
+    "text": "単毛菌はどれですか。2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -69,7 +69,7 @@
       "id": "q71.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。ビーurkholderia cepacia。",
+      "say": "1番。バークホルデリア セパシア。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -80,7 +80,7 @@
       "id": "q71.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。シーampylobacter jejuni。",
+      "say": "2番。カンピロバクター ジェジュニ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -91,7 +91,7 @@
       "id": "q71.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。ケーlebsiella pneumoniae。",
+      "say": "3番。クレブシエラ ニューモニエ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -102,7 +102,7 @@
       "id": "q71.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。ピーseudomonas aeruginosa。",
+      "say": "4番。シュードモナス エルギノーサ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -113,7 +113,7 @@
       "id": "q71.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ブイibrio cholerae。",
+      "say": "5番。ビブリオ コレラエ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "q71.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "単毛菌について、当てはまるものを2つ選んでください。",
+      "say": "単毛菌はどれですか。2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -134,7 +134,7 @@
       "id": "q71.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、ピーseudomonas aeruginosa。5番、ブイibrio cholerae。",
+      "say": "正解は、4番、シュードモナス エルギノーサ。5番、ビブリオ コレラエ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "q71.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ピーseudomonas aeruginosaという内容でした。一端の単極鞭毛による運動性を示します。",
+      "say": "4番は、シュードモナス エルギノーサという内容でした。一端の単極鞭毛による運動性を示します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -160,7 +160,7 @@
       "id": "q71.reason2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ブイibrio choleraeという内容でした。一端に鞭毛が1本あります。",
+      "say": "5番は、ビブリオ コレラエという内容でした。一端に鞭毛が1本あります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "q71.reason3",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビーurkholderia cepaciaという内容でした。この設問の単一の極鞭毛を示す代表例には当たりません。",
+      "say": "1番は、バークホルデリア セパシアという内容でした。この設問の単一の極鞭毛を示す代表例には当たりません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "q71.reason4",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、シーampylobacter jejuniという内容でした。菌体の両極に鞭毛を持つ形がみられます。",
+      "say": "2番は、カンピロバクター ジェジュニという内容でした。菌体の両極に鞭毛を持つ形がみられます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q71.reason5",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ケーlebsiella pneumoniaeという内容でした。通常は無鞭毛で運動性がありません。",
+      "say": "3番は、クレブシエラ ニューモニエという内容でした。通常は無鞭毛で運動性がありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q71.reason1": 0,
+        "q71.reason2": 1,
+        "q71.reason3": 2,
+        "q71.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,8 +316,7 @@
           "通常は無鞭毛で運動性がありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -340,6 +344,56 @@
       "literal": "V",
       "meaning": "英字・識別記号",
       "reading": "ブイ"
+    },
+    {
+      "literal": "Campylobacter",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "カンピロバクター"
+    },
+    {
+      "literal": "Burkholderia",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "バークホルデリア"
+    },
+    {
+      "literal": "Pseudomonas",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "シュードモナス"
+    },
+    {
+      "literal": "Klebsiella",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "クレブシエラ"
+    },
+    {
+      "literal": "aeruginosa",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エルギノーサ"
+    },
+    {
+      "literal": "pneumoniae",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ニューモニエ"
+    },
+    {
+      "literal": "cepacia",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "セパシア"
+    },
+    {
+      "literal": "Vibrio",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ビブリオ"
+    },
+    {
+      "literal": "jejuni",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ジェジュニ"
+    },
+    {
+      "literal": "cholerae",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "コレラエ"
     }
   ]
 }

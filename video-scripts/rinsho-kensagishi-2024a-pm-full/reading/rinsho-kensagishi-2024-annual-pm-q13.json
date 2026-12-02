@@ -35,7 +35,7 @@
     "question_official_label": "13"
   },
   "ask": {
-    "text": "診断について、当てはまるものを1つ選んでください。",
+    "text": "診断の根拠になる自己抗体と疾患の組合せを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -88,7 +88,7 @@
       "id": "q13.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。抗シー、シー、ピー 抗体 、 ビーehçet 病。",
+      "say": "3番。抗シーシーピー 抗体 、 ベーチェット 病。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q13.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。抗アール、エヌ、ピー 抗体 、 混合性結合組織病、エム、シー、ティー、ディー。",
+      "say": "4番。抗アールエヌピー 抗体 、 混合性結合組織病、エムシーティーディー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "q13.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。抗ティー、エス、エイチ受容体抗体 、 エスジェーögren 症候群。",
+      "say": "5番。抗ティーエスエイチ受容体抗体 、 シェーグレン 症候群。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q13.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "診断について、当てはまるものを1つ選んでください。",
+      "say": "診断の根拠になる自己抗体と疾患の組合せを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q13.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、抗アール、エヌ、ピー 抗体 、 混合性結合組織病、エム、シー、ティー、ディー。",
+      "say": "正解は、4番、抗アールエヌピー 抗体 、 混合性結合組織病、エムシーティーディー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q13.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、抗アール、エヌ、ピー 抗体 、 混合性結合組織病、エム、シー、ティー、ディーという内容でした。抗ユー1、アール、エヌ、ピー抗体が混合性結合組織病の診断の根拠になります。",
+      "say": "4番は、抗アールエヌピー 抗体 、 混合性結合組織病、エムシーティーディーという内容でした。抗ユー1、アールエヌピー抗体が混合性結合組織病の診断の根拠になります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q13.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、抗シー、シー、ピー 抗体 、 ビーehçet 病という内容でした。抗シー、シー、ピー抗体は関節リウマチに関連します。",
+      "say": "3番は、抗シーシーピー 抗体 、 ベーチェット 病という内容でした。抗シーシーピー抗体は関節リウマチに関連します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q13.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、抗ティー、エス、エイチ受容体抗体 、 エスジェーögren 症候群という内容でした。抗ティー、エス、エイチ受容体抗体はバセドウ病に関連します。",
+      "say": "5番は、抗ティーエスエイチ受容体抗体 、 シェーグレン 症候群という内容でした。抗ティーエスエイチ受容体抗体はバセドウ病に関連します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q13.reason1": 0,
+        "q13.reason2": 1,
+        "q13.reason3": 2,
+        "q13.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "抗TSH受容体抗体はバセドウ病に関連します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "CCP",
-      "meaning": "英字・識別記号",
-      "reading": "シー、シー、ピー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "シーシーピー"
     },
     {
       "literal": "B",
@@ -322,18 +326,18 @@
     },
     {
       "literal": "RNP",
-      "meaning": "英字・識別記号",
-      "reading": "アール、エヌ、ピー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "アールエヌピー"
     },
     {
       "literal": "MCTD",
-      "meaning": "英字・識別記号",
-      "reading": "エム、シー、ティー、ディー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エムシーティーディー"
     },
     {
       "literal": "TSH",
-      "meaning": "英字・識別記号",
-      "reading": "ティー、エス、エイチ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ティーエスエイチ"
     },
     {
       "literal": "S",
@@ -344,6 +348,16 @@
       "literal": "U",
       "meaning": "英字・識別記号",
       "reading": "ユー"
+    },
+    {
+      "literal": "Behçet",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ベーチェット"
+    },
+    {
+      "literal": "Sjögren",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "シェーグレン"
     }
   ]
 }

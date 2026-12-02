@@ -35,7 +35,7 @@
     "question_official_label": "22"
   },
   "ask": {
-    "text": "検査部位について、当てはまるものを1つ選んでください。",
+    "text": "検査部位の皮膚温度が30 度と低い状態で検査を行う場合、神経伝導検査への影響で正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q22.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "検査部位について、当てはまるものを1つ選んでください。",
+      "say": "検査部位の皮膚温度が30 度と低い状態で検査を行う場合、神経伝導検査への影響で正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q22.reason1": 0,
+        "q22.reason2": 1,
+        "q22.reason3": 2,
+        "q22.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "低温により波形の持続時間は延長する方向です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ]
 }

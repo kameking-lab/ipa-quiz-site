@@ -35,7 +35,7 @@
     "question_official_label": "42"
   },
   "ask": {
-    "text": "尿細管機能について、用いられないものを1つ選んでください。",
+    "text": "尿細管機能の評価に用いられないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q42.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。エヌ、アセチルグルコサミニダーゼ、エヌ、エー、ジー。",
+      "say": "5番。エヌ、アセチルグルコサミニダーゼ、エヌエージー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q42.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "尿細管機能について、用いられないものを1つ選んでください。",
+      "say": "尿細管機能の評価に用いられないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q42.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、シスタチンシー。",
+      "say": "選ぶ答えは、1番。条件に当てはまらないものを選ぶ問題です。該当する記述は、「シスタチンシー」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -190,7 +190,7 @@
       "id": "q42.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エヌ、アセチルグルコサミニダーゼ、エヌ、エー、ジーという内容でした。近位尿細管由来の酵素で、尿中活性を評価します。",
+      "say": "5番は、エヌ、アセチルグルコサミニダーゼ、エヌエージーという内容でした。近位尿細管由来の酵素で、尿中活性を評価します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q42.reason1": 0,
+        "q42.reason2": 1,
+        "q42.reason3": 2,
+        "q42.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "近位尿細管由来の酵素で、尿中活性を評価します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -333,7 +337,7 @@
     {
       "literal": "FABP",
       "meaning": "英字・識別記号",
-      "reading": "エフ、エー、ビー、ピー"
+      "reading": "エフエービーピー"
     },
     {
       "literal": "N",
@@ -342,8 +346,8 @@
     },
     {
       "literal": "NAG",
-      "meaning": "英字・識別記号",
-      "reading": "エヌ、エー、ジー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エヌエージー"
     }
   ]
 }

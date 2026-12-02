@@ -35,7 +35,7 @@
     "question_official_label": "18"
   },
   "ask": {
-    "text": "健康成人について、当てはまるものを1つ選んでください。",
+    "text": "肺胞気、動脈血酸素分圧較差はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q18.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "健康成人の大気からミトコンドリアまでの酸素カスケード、別冊エヌオー。 4、を別に示す。肺胞気、動脈血酸素分圧較差はどれか。",
+      "say": "健康成人の大気からミトコンドリアまでの酸素カスケード、別冊4番を別に示す。肺胞気、動脈血酸素分圧較差はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -141,7 +141,7 @@
       "id": "q18.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "健康成人について、当てはまるものを1つ選んでください。",
+      "say": "肺胞気、動脈血酸素分圧較差はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -162,7 +162,7 @@
       "id": "q18.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、2という内容でした。条件の値を確認します。4です。肺胞気と動脈血の二つの段の差を示します。",
+      "say": "2番は、2という内容でした。肺胞気と動脈血の二つの段の差を示します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -287,13 +287,9 @@
         "q18.reason1",
         "q18.summary1"
       ],
-      "kind": "calc",
+      "kind": "compare",
       "title": "健康成人",
       "rows": [
-        [
-          "条件",
-          "4"
-        ],
         [
           "手順1",
           "酸素カスケードの肺胞気は酸素分圧が約100 mmHgの段、動脈血はその直後のやや低い段です"
@@ -304,10 +300,7 @@
         ]
       ],
       "progressive": true,
-      "caption": "条件と計算結果",
-      "pinned_numbers": [
-        "4"
-      ]
+      "caption": "条件と計算結果"
     }
   ],
   "symbols": [

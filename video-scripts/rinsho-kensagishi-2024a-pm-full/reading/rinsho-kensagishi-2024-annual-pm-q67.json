@@ -35,7 +35,7 @@
     "question_official_label": "67"
   },
   "ask": {
-    "text": "3 種類について、誤っているものを1つ選んでください。",
+    "text": "3 種類の濃度のADP を用いた血小板凝集能検査、透過光法の結果。誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q67.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "3 種類の濃度のエー、ディー、ピー を用いた血小板凝集能検査、透過光法、の結果、別冊エヌオー。 14、を別に示す。誤っているのはどれか。",
+      "say": "3 種類の濃度のエーディーピー を用いた血小板凝集能検査、透過光法の結果、別冊14番を別に示す。誤っているのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -76,7 +76,7 @@
       "id": "q67.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "エー、ディー、ピー添加後の凝集率の時間変化。1 ミューエムがエー、2 ミューエムがビー、5 ミューエムがシーの曲線。",
+      "say": "エーディーピー添加後の凝集率の時間変化。1 ミューエムがエー、2 ミューエムがビー、5 ミューエムがシーの曲線。",
       "transform_codes": [
         "figure"
       ],
@@ -141,7 +141,7 @@
       "id": "q67.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "3 種類について、誤っているものを1つ選んでください。",
+      "say": "3 種類の濃度のエーディーピー を用いた血小板凝集能検査、透過光法の結果。誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -151,7 +151,7 @@
       "id": "q67.reveal1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は、2番、エー では、プロスタサイクリンが放出されている。",
+      "say": "選ぶ答えは、2番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「エー では、プロスタサイクリンが放出されている」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -162,7 +162,7 @@
       "id": "q67.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エー では、プロスタサイクリンが放出されているという内容でした。プロスタサイクリンは主に血管内皮に由来し、凝集を抑えます。",
+      "say": "2番は、エー では、プロスタサイクリンが放出されているという内容でした。この記述は誤りです。プロスタサイクリンは主に血管内皮に由来し、凝集を抑えます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q67.reason1": 0,
+        "q67.reason2": 1,
+        "q67.reason3": 2,
+        "q67.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,15 +330,14 @@
           "活性化した血小板の受容体同士をフィブリノゲンが架橋します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "ADP",
-      "meaning": "英字・識別記号",
-      "reading": "エー、ディー、ピー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーディーピー"
     },
     {
       "literal": "N",

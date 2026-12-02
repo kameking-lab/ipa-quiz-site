@@ -35,7 +35,7 @@
     "question_official_label": "97"
   },
   "ask": {
-    "text": "電気工学について、誤っているものを1つ選んでください。",
+    "text": "電気工学に関する関係式で誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q97.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "電気工学について、誤っているものを1つ選んでください。",
+      "say": "電気工学に関する関係式で誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q97.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、電流イコール電気量かける時間。",
+      "say": "選ぶ答えは、4番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「電流イコール電気量かける時間」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q97.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、電流イコール電気量かける時間という内容でした。電気量を時間で割ったものが電流です。",
+      "say": "4番は、電流イコール電気量かける時間という内容でした。この記述は誤りです。電気量を時間で割ったものが電流です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q97.reason1": 0,
+        "q97.reason2": 1,
+        "q97.reason3": 2,
+        "q97.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "コンデンサの電気量はQ=CVです"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -328,7 +332,7 @@
     {
       "literal": "VI",
       "meaning": "英字・識別記号",
-      "reading": "ブイ、アイ"
+      "reading": "ブイアイ"
     },
     {
       "literal": "V",
@@ -338,7 +342,7 @@
     {
       "literal": "IR",
       "meaning": "英字・識別記号",
-      "reading": "アイ、アール"
+      "reading": "アイアール"
     },
     {
       "literal": "Q",
@@ -348,7 +352,7 @@
     {
       "literal": "CV",
       "meaning": "英字・識別記号",
-      "reading": "シー、ブイ"
+      "reading": "シーブイ"
     },
     {
       "literal": "I",

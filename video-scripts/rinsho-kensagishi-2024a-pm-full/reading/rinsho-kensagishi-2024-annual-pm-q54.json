@@ -35,7 +35,7 @@
     "question_official_label": "54"
   },
   "ask": {
-    "text": "エイチ、イー 染色標本、別冊エヌオー。 10について、当てはまるものを1つ選んでください。",
+    "text": "エイチ、イー 染色標本。この臓器はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q54.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エイチ、イー 染色標本、別冊エヌオー。 10、を別に示す。この臓器はどれか。",
+      "say": "エイチ、イー 染色標本、別冊10番を別に示す。この臓器はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -141,7 +141,7 @@
       "id": "q54.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エイチ、イー 染色標本、別冊エヌオー。 10について、当てはまるものを1つ選んでください。",
+      "say": "エイチ、イー 染色標本。この臓器はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q54.reason1": 0,
+        "q54.reason2": 1,
+        "q54.reason3": 2,
+        "q54.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "膀胱粘膜は尿路上皮で覆われます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

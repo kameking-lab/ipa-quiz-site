@@ -38,7 +38,7 @@
     "question_official_label": "48"
   },
   "ask": {
-    "text": "中和処理について、当てはまるものを2つ選んでください。",
+    "text": "中和処理が必要な脱灰液はどれですか。2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -69,7 +69,7 @@
       "id": "q48.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エチレンジアミン四酢酸、イー、ディー、ティー、エー。",
+      "say": "1番。エチレンジアミン四酢酸、イーディーティーエー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "q48.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "中和処理について、当てはまるものを2つ選んでください。",
+      "say": "中和処理が必要な脱灰液はどれですか。2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -172,7 +172,7 @@
       "id": "q48.reason3",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エチレンジアミン四酢酸、イー、ディー、ティー、エーという内容でした。カルシウムを捕捉するキレート剤で、鉱酸の残留に対する中和とは異なります。",
+      "say": "1番は、エチレンジアミン四酢酸、イーディーティーエーという内容でした。カルシウムを捕捉するキレート剤で、鉱酸の残留に対する中和とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q48.reason1": 0,
+        "q48.reason2": 1,
+        "q48.reason3": 2,
+        "q48.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,15 +316,14 @@
           "有機酸で、設問が対象とする鉱酸系ではありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "EDTA",
-      "meaning": "英字・識別記号",
-      "reading": "イー、ディー、ティー、エー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "イーディーティーエー"
     }
   ]
 }

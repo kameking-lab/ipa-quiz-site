@@ -35,7 +35,7 @@
     "question_official_label": "11"
   },
   "ask": {
-    "text": "臨床検査医学総論について、含まれないものを1つ選んでください。",
+    "text": "一次救命処置、basic life support、BLS、に含まれないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -54,7 +54,7 @@
       "id": "q11.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "一次救命処置、basic life support、ビー、エル、エス、に含まれないのはどれか。",
+      "say": "一次救命処置、ベーシックライフサポート、ビーエルエス、に含まれないのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -88,7 +88,7 @@
       "id": "q11.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。自動体外式除細動器、エー、イー、ディー、の使用。",
+      "say": "3番。自動体外式除細動器、エーイーディーの使用。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q11.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "臨床検査医学総論について、含まれないものを1つ選んでください。",
+      "say": "一次救命処置、ベーシックライフサポート、ビーエルエス、に含まれないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q11.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、静脈路確保。",
+      "say": "選ぶ答えは、4番。対象に含まれないものを選ぶ問題です。該当する記述は、「静脈路確保」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -154,7 +154,7 @@
       "id": "q11.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、気道確保という内容でした。換気のための気道確保はビー、エル、エスに含まれます。",
+      "say": "1番は、気道確保という内容でした。ビーエルエスは、救急隊に引き継ぐまでの一次救命処置です。換気のための気道確保はビーエルエスに含まれます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q11.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、自動体外式除細動器、エー、イー、ディー、の使用という内容でした。エー、イー、ディーによる電気ショックはビー、エル、エスに含まれます。",
+      "say": "3番は、自動体外式除細動器、エーイーディーの使用という内容でした。エーイーディーによる電気ショックはビーエルエスに含まれます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q11.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、人工呼吸という内容でした。人工呼吸はビー、エル、エスの換気手段です。",
+      "say": "5番は、人工呼吸という内容でした。人工呼吸はビーエルエスの換気手段です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q11.reason1": 0,
+        "q11.reason2": 1,
+        "q11.reason3": 2,
+        "q11.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,20 +310,24 @@
           "人工呼吸はBLSの換気手段です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "BLS",
-      "meaning": "英字・識別記号",
-      "reading": "ビー、エル、エス"
+      "meaning": "救急隊に引き継ぐまでの一次救命処置",
+      "reading": "ビーエルエス"
     },
     {
       "literal": "AED",
-      "meaning": "英字・識別記号",
-      "reading": "エー、イー、ディー"
+      "meaning": "心臓の電気ショックが必要かを判断する装置",
+      "reading": "エーイーディー"
+    },
+    {
+      "literal": "basic life support",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "ベーシックライフサポート"
     }
   ]
 }

@@ -36,8 +36,8 @@
     "question_official_label": "5"
   },
   "ask": {
-    "text": "病院内について、当てはまるものを1つ選んでください。",
-    "direction": "correct",
+    "text": "病院内において不適切な行為はどれですか。1つ選んでください。",
+    "direction": "incorrect",
     "selection": "one"
   },
   "segments": [
@@ -122,7 +122,7 @@
       "id": "q5.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "病院内について、当てはまるものを1つ選んでください。",
+      "say": "病院内において不適切な行為はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -132,7 +132,7 @@
       "id": "q5.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、医師の電話指示により、臨床検査技師が医師名で電子カルテを開いて検査オーダーを入力した。",
+      "say": "選ぶ答えは、5番。この記述が、設問で問われている誤りです。該当するのは「医師の電話指示により、臨床検査技師が医師名で電子カルテを開いて検査オーダーを入力した」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -143,7 +143,7 @@
       "id": "q5.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、医師の電話指示により、臨床検査技師が医師名で電子カルテを開いて検査オーダーを入力したという内容でした。代理入力は入力者が特定できる権限と記録で行います。",
+      "say": "5番は、医師の電話指示により、臨床検査技師が医師名で電子カルテを開いて検査オーダーを入力したという内容でした。この記述は誤りです。代理入力は入力者が特定できる権限と記録で行います。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -291,7 +291,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q5.reason1": 0,
+        "q5.reason2": 1,
+        "q5.reason3": 2,
+        "q5.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -306,8 +311,7 @@
           "施設の管理手順に沿った患者確認用資料の利用です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "evidence": [

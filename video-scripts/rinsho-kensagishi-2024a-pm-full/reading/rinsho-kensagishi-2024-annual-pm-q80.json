@@ -35,7 +35,7 @@
     "question_official_label": "80"
   },
   "ask": {
-    "text": "エー、ビー、オー 血液型について、当てはまるものを1つ選んでください。",
+    "text": "ABO 血液型が後天的変化を示す原因を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q80.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問80。エー、ビー、オー 血液型。",
+      "say": "問80。エービーオー 血液型。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q80.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エー、ビー、オー 血液型が後天的変化を示す原因はどれか。",
+      "say": "エービーオー 血液型が後天的変化を示す原因はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q80.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エー、ビー、オー 血液型について、当てはまるものを1つ選んでください。",
+      "say": "エービーオー 血液型が後天的変化を示す原因を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -142,7 +142,7 @@
       "id": "q80.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、急性骨髄性白血病という内容でした。白血病に伴って赤血球のエー、ビー、オー抗原発現が弱くなることがあります。",
+      "say": "4番は、急性骨髄性白血病という内容でした。白血病に伴って赤血球のエービーオー抗原発現が弱くなることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q80.reason1": 0,
+        "q80.reason2": 1,
+        "q80.reason3": 2,
+        "q80.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "自己抗体により血液型検査に干渉する場合はありますが、設問が問う抗原発現の後天的変化とは異なります"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "ABO",
-      "meaning": "英字・識別記号",
-      "reading": "エー、ビー、オー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エービーオー"
     }
   ]
 }

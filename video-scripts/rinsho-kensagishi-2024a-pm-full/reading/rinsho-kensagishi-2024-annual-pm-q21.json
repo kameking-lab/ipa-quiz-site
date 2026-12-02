@@ -38,7 +38,7 @@
     "question_official_label": "21"
   },
   "ask": {
-    "text": "筋萎縮性側索硬化症患者の萎縮が明らかな筋について、当てはまるものを2つ選んでください。",
+    "text": "筋萎縮性側索硬化症患者の萎縮が明らかな筋における針筋電図検査で認める所見を2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -124,7 +124,7 @@
       "id": "q21.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "筋萎縮性側索硬化症患者の萎縮が明らかな筋について、当てはまるものを2つ選んでください。",
+      "say": "筋萎縮性側索硬化症患者の萎縮が明らかな筋における針筋電図検査で認める所見を2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q21.reason1": 0,
+        "q21.reason2": 1,
+        "q21.reason3": 2,
+        "q21.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,15 +316,14 @@
           "主に筋原性変化でみられる運動単位電位です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "ALS",
       "meaning": "英字・識別記号",
-      "reading": "エー、エル、エス"
+      "reading": "エーエルエス"
     }
   ]
 }

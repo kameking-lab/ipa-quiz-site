@@ -35,7 +35,7 @@
     "question_official_label": "86"
   },
   "ask": {
-    "text": "腫瘍マーカーと疾患について、当てはまるものを1つ選んでください。",
+    "text": "腫瘍マーカーと疾患の組合せで正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q86.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エー、エフ、ピー 、 大腸癌。",
+      "say": "1番。エーエフピー 、 大腸癌。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q86.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。ピー、アイ、ブイ、ケー、エー、2 、 卵巣癌。",
+      "say": "4番。ピブカ、2 、 卵巣癌。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "q86.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ピーroジー、アール、ピー 、 肺小細胞癌。",
+      "say": "5番。プロジーアールピー 、 肺小細胞癌。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q86.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "腫瘍マーカーと疾患について、当てはまるものを1つ選んでください。",
+      "say": "腫瘍マーカーと疾患の組合せで正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q86.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、ピーroジー、アール、ピー 、 肺小細胞癌。",
+      "say": "正解は、5番、プロジーアールピー 、 肺小細胞癌。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q86.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ピーroジー、アール、ピー 、 肺小細胞癌という内容でした。ピーroジー、アール、ピーは小細胞肺癌の補助診断や経過観察に使われます。",
+      "say": "5番は、プロジーアールピー 、 肺小細胞癌という内容でした。プロジーアールピーは小細胞肺癌の補助診断や経過観察に使われます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "q86.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エー、エフ、ピー 、 大腸癌という内容でした。エー、エフ、ピーは肝細胞癌や一部の胚細胞腫瘍に関連します。",
+      "say": "1番は、エーエフピー 、 大腸癌という内容でした。エーエフピーは肝細胞癌や一部の胚細胞腫瘍に関連します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q86.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ピー、アイ、ブイ、ケー、エー、2 、 卵巣癌という内容でした。ピー、アイ、ブイ、ケー、エー、アイ、アイは肝細胞癌のマーカーです。",
+      "say": "4番は、ピブカ、2 、 卵巣癌という内容でした。ピブカ、アイ、アイは肝細胞癌のマーカーです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "q86.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ピーroジー、アール、ピーはガストリン放出ペプチドの前駆体に由来し、神経内分泌の性質をもつ小細胞肺癌で上昇する腫瘍マーカーです。",
+      "say": "プロジーアールピーはガストリン放出ペプチドの前駆体に由来し、神経内分泌の性質をもつ小細胞肺癌で上昇する腫瘍マーカーです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q86.reason1": 0,
+        "q86.reason2": 1,
+        "q86.reason3": 2,
+        "q86.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,20 +310,19 @@
           "PIVKA-IIは肝細胞癌のマーカーです"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "AFP",
-      "meaning": "英字・識別記号",
-      "reading": "エー、エフ、ピー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーエフピー"
     },
     {
       "literal": "CA",
       "meaning": "英字・識別記号",
-      "reading": "シー、エー"
+      "reading": "シーエー"
     },
     {
       "literal": "-",
@@ -328,7 +332,7 @@
     {
       "literal": "PIVKA",
       "meaning": "英字・識別記号",
-      "reading": "ピー、アイ、ブイ、ケー、エー"
+      "reading": "ピブカ"
     },
     {
       "literal": "P",
@@ -338,12 +342,17 @@
     {
       "literal": "GRP",
       "meaning": "英字・識別記号",
-      "reading": "ジー、アール、ピー"
+      "reading": "ジーアールピー"
     },
     {
       "literal": "II",
       "meaning": "英字・識別記号",
-      "reading": "アイ、アイ"
+      "reading": "アイアイ"
+    },
+    {
+      "literal": "ProGRP",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "プロジーアールピー"
     }
   ]
 }

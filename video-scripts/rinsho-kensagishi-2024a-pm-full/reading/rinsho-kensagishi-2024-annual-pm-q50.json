@@ -35,7 +35,7 @@
     "question_official_label": "50"
   },
   "ask": {
-    "text": "最も感度について、当てはまるものを1つ選んでください。",
+    "text": "染色標本について、最も感度が高い免疫組織化学染色法はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -99,7 +99,7 @@
       "id": "q50.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。エー、ビー、シー 法、アビジン、ビオチン、酵素複合体法。",
+      "say": "4番。エービーシー 法、アビジン、ビオチン、酵素複合体法。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "q50.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ピー、エー、ピー 法、ペルオキシダーゼ、抗ペルオキシダーゼ法。",
+      "say": "5番。ピーエーピー 法、ペルオキシダーゼ、抗ペルオキシダーゼ法。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q50.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "最も感度について、当てはまるものを1つ選んでください。",
+      "say": "染色標本について、最も感度が高い免疫組織化学染色法はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -178,7 +178,7 @@
       "id": "q50.reason4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エー、ビー、シー 法、アビジン、ビオチン、酵素複合体法という内容でした。アビジンとビオチンの結合を利用して検出します。",
+      "say": "4番は、エービーシー 法、アビジン、ビオチン、酵素複合体法という内容でした。アビジンとビオチンの結合を利用して検出します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q50.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ピー、エー、ピー 法、ペルオキシダーゼ、抗ペルオキシダーゼ法という内容でした。ペルオキシダーゼとその抗体の複合体を利用します。",
+      "say": "5番は、ピーエーピー 法、ペルオキシダーゼ、抗ペルオキシダーゼ法という内容でした。ペルオキシダーゼとその抗体の複合体を利用します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q50.reason1": 0,
+        "q50.reason2": 1,
+        "q50.reason3": 2,
+        "q50.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "ペルオキシダーゼとその抗体の複合体を利用します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "ABC",
-      "meaning": "英字・識別記号",
-      "reading": "エー、ビー、シー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エービーシー"
     },
     {
       "literal": "・",
@@ -322,8 +326,8 @@
     },
     {
       "literal": "PAP",
-      "meaning": "英字・識別記号",
-      "reading": "ピー、エー、ピー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ピーエーピー"
     }
   ]
 }

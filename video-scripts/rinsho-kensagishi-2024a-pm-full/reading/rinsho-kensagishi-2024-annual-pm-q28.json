@@ -35,7 +35,7 @@
     "question_official_label": "28"
   },
   "ask": {
-    "text": "エム、アール、アイ検査で誤っているについて、誤っているものを1つ選んでください。",
+    "text": "MRI検査で誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q28.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問28。エム、アール、アイ検査で誤っている。",
+      "say": "問28。エムアールアイ検査で誤っている。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q28.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エム、アール、アイ検査で誤っているのはどれか。",
+      "say": "エムアールアイ検査で誤っているのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -88,7 +88,7 @@
       "id": "q28.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。エム、アールアンジオグラフィ、エム、アール、エー、には造影剤を要する。",
+      "say": "3番。エムアールアンジオグラフィ、エムアールエー、には造影剤を要する。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q28.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エム、アール、アイ検査で誤っているについて、誤っているものを1つ選んでください。",
+      "say": "エムアールアイ検査で誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q28.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、エム、アールアンジオグラフィ、エム、アール、エー、には造影剤を要する。",
+      "say": "選ぶ答えは、3番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「エムアールアンジオグラフィ、エムアールエー、には造影剤を要する」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q28.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エム、アールアンジオグラフィ、エム、アール、エー、には造影剤を要するという内容でした。非造影のエム、アール、エーがあるため、造影剤は必須ではありません。",
+      "say": "3番は、エムアールアンジオグラフィ、エムアールエー、には造影剤を要するという内容でした。この記述は誤りです。非造影のエムアールエーがあるため、造影剤は必須ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q28.reason1": 0,
+        "q28.reason2": 1,
+        "q28.reason3": 2,
+        "q28.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "磁化率の変化を強く反映します"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "MRI",
-      "meaning": "英字・識別記号",
-      "reading": "エム、アール、アイ"
+      "meaning": "公式問題で使われる略語",
+      "reading": "エムアールアイ"
     },
     {
       "literal": "T",
@@ -322,13 +326,13 @@
     },
     {
       "literal": "MR",
-      "meaning": "英字・識別記号",
-      "reading": "エム、アール"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エムアール"
     },
     {
       "literal": "MRA",
-      "meaning": "英字・識別記号",
-      "reading": "エム、アール、エー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エムアールエー"
     },
     {
       "literal": "*",
@@ -343,7 +347,7 @@
     {
       "literal": "TOF",
       "meaning": "英字・識別記号",
-      "reading": "ティー、オー、エフ"
+      "reading": "ティーオーエフ"
     }
   ]
 }

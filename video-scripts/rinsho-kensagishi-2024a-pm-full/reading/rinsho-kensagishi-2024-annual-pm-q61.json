@@ -35,7 +35,7 @@
     "question_official_label": "61"
   },
   "ask": {
-    "text": "臨床血液学について、当てはまるものを1つ選んでください。",
+    "text": "矢印の方向に曲線が移動したとき患者の状態で正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q61.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ヘモグロビン酸素解離曲線、別冊エヌオー。 12、を別に示す。矢印の方向に曲線が移動したとき患者の状態で正しいのはどれか。",
+      "say": "ヘモグロビン酸素解離曲線、別冊12番を別に示す。矢印の方向に曲線が移動したとき患者の状態で正しいのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -130,7 +130,7 @@
       "id": "q61.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。2、3、ジフォスフォグリセリン酸、ディー、ピー、ジー、濃度低下。",
+      "say": "5番。2、3、ジフォスフォグリセリン酸、ディーピージー、濃度低下。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "q61.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "臨床血液学について、当てはまるものを1つ選んでください。",
+      "say": "矢印の方向に曲線が移動したとき患者の状態で正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -151,7 +151,7 @@
       "id": "q61.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、2、3、ジフォスフォグリセリン酸、ディー、ピー、ジー、濃度低下。",
+      "say": "正解は、5番、2、3、ジフォスフォグリセリン酸、ディーピージー、濃度低下。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -162,7 +162,7 @@
       "id": "q61.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、2、3、ジフォスフォグリセリン酸、ディー、ピー、ジー、濃度低下という内容でした。ディー、ピー、ジー低下で酸素親和性は高まり、曲線が左に移動します。",
+      "say": "5番は、2、3、ジフォスフォグリセリン酸、ディーピージー、濃度低下という内容でした。ディーピージー低下で酸素親和性は高まり、曲線が左に移動します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -222,7 +222,7 @@
       "id": "q61.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "2、3、ディー、ピー、ジーが減少すると、脱酸素型ヘモグロビンが安定化しにくくなり、酸素親和性が高まります。",
+      "say": "2、3、ディーピージーが減少すると、脱酸素型ヘモグロビンが安定化しにくくなり、酸素親和性が高まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -306,11 +306,16 @@
         ],
         [
           "3番",
-          "二酸化炭素分圧上昇は右方移動につながります"
+          "2酸化炭素分圧上昇は右方移動につながります"
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q61.reason1": 0,
+        "q61.reason2": 1,
+        "q61.reason3": 2,
+        "q61.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "pH低下は酸素親和性を下げ、右方移動を起こします"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -348,12 +352,12 @@
     {
       "literal": "CO",
       "meaning": "英字・識別記号",
-      "reading": "シー、オー"
+      "reading": "シーオー"
     },
     {
       "literal": "DPG",
-      "meaning": "英字・識別記号",
-      "reading": "ディー、ピー、ジー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ディーピージー"
     },
     {
       "literal": "H",

@@ -35,7 +35,7 @@
     "question_official_label": "9"
   },
   "ask": {
-    "text": "遺伝子、染色体検査について、当てはまるものを1つ選んでください。",
+    "text": "染色体で正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -88,7 +88,7 @@
       "id": "q9.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。染色体中心部のくびれたディー、エヌ、エー 領域をテロメアという。",
+      "say": "3番。染色体中心部のくびれたディーエヌエー 領域をテロメアという。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q9.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。ヌクレオソームはディー、エヌ、エー 鎖とヒストン8 量体から成る。",
+      "say": "4番。ヌクレオソームはディーエヌエー 鎖とヒストン8 量体から成る。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q9.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "遺伝子、染色体検査について、当てはまるものを1つ選んでください。",
+      "say": "染色体で正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q9.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、ヌクレオソームはディー、エヌ、エー 鎖とヒストン8 量体から成る。",
+      "say": "正解は、4番、ヌクレオソームはディーエヌエー 鎖とヒストン8 量体から成る。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q9.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ヌクレオソームはディー、エヌ、エー 鎖とヒストン8 量体から成るという内容でした。ディー、エヌ、エーとエイチ2アンペア、エイチ2ビー、エイチ3、エイチ4各2分子のコアから成ります。",
+      "say": "4番は、ヌクレオソームはディーエヌエー 鎖とヒストン8 量体から成るという内容でした。ディーエヌエーとエイチ2エー、エイチ2ビー、エイチ3、エイチ4各2分子のコアから成ります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q9.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、染色体中心部のくびれたディー、エヌ、エー 領域をテロメアというという内容でした。くびれの領域はセントロメアです。",
+      "say": "3番は、染色体中心部のくびれたディーエヌエー 領域をテロメアというという内容でした。くびれの領域はセントロメアです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q9.reason1": 0,
+        "q9.reason2": 1,
+        "q9.reason3": 2,
+        "q9.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "複製された対は姉妹染色分体です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -317,8 +321,8 @@
     },
     {
       "literal": "DNA",
-      "meaning": "英字・識別記号",
-      "reading": "ディー、エヌ、エー"
+      "meaning": "遺伝情報を記録する物質",
+      "reading": "ディーエヌエー"
     },
     {
       "literal": "A",

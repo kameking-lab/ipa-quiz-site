@@ -35,7 +35,7 @@
     "question_official_label": "59"
   },
   "ask": {
-    "text": "臨床血液学について、当てはまるものを1つ選んでください。",
+    "text": "診断に有用な表面抗原はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q59.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "骨髄血塗抹エムay、ジーiemsa 染色標本、別冊エヌオー。 11、を別に示す。診断に有用な表面抗原はどれか。",
+      "say": "骨髄血塗抹メイギムザ 染色標本、別冊11番を別に示す。診断に有用な表面抗原はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -76,7 +76,7 @@
       "id": "q59.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "骨髄血のメイ、ギムザ染色標本。青紫色の核をもつ細胞が集まる。スケールは10マイクロメートル。",
+      "say": "骨髄血のメイギムザ染色標本。青紫色の核をもつ細胞が集まる。スケールは10マイクロメートル。",
       "transform_codes": [
         "figure"
       ],
@@ -141,7 +141,7 @@
       "id": "q59.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "臨床血液学について、当てはまるものを1つ選んでください。",
+      "say": "診断に有用な表面抗原はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q59.reason1": 0,
+        "q59.reason2": 1,
+        "q59.reason3": 2,
+        "q59.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "造血幹・前駆細胞や一部の芽球の指標です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -358,7 +362,7 @@
     {
       "literal": "CD",
       "meaning": "英字・識別記号",
-      "reading": "シー、ディー"
+      "reading": "シーディー"
     },
     {
       "literal": "T",
@@ -368,12 +372,27 @@
     {
       "literal": "IL",
       "meaning": "英字・識別記号",
-      "reading": "アイ、エル"
+      "reading": "アイエル"
     },
     {
       "literal": "α",
       "meaning": "式・約物・記号の読み",
       "reading": "アルファ"
+    },
+    {
+      "literal": "May-Giemsa",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "メイ、ギムザ"
+    },
+    {
+      "literal": "Giemsa",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ギムザ"
+    },
+    {
+      "literal": "May",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "メイ"
     }
   ],
   "figures": [

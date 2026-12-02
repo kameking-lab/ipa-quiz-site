@@ -35,7 +35,7 @@
     "question_official_label": "64"
   },
   "ask": {
-    "text": "緩衝食塩溶液について、当てはまるものを1つ選んでください。",
+    "text": "緩衝食塩溶液の希釈系列に検体エー、ヘパリン血を滴下後37 度で2 時間静置した。考えられるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q64.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "緩衝食塩溶液の希釈系列に検体エー、ヘパリン血、を滴下後37 度で2 時間静置した。その溶血度、パーセント、と食塩濃度、パーセント、の関係、別冊エヌオー。 13、を別に示す。考えられるのはどれか。",
+      "say": "緩衝食塩溶液の希釈系列に検体エー、ヘパリン血を滴下後37 度で2 時間静置した。その溶血度、パーセント、と食塩濃度、パーセントの関係、別冊13番を別に示す。考えられるのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -141,7 +141,7 @@
       "id": "q64.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "緩衝食塩溶液について、当てはまるものを1つ選んでください。",
+      "say": "緩衝食塩溶液の希釈系列に検体エー、ヘパリン血を滴下後37 度で2 時間静置した。考えられるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q64.reason1": 0,
+        "q64.reason2": 1,
+        "q64.reason3": 2,
+        "q64.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "球状赤血球を伴う場合は浸透圧脆弱性が増す方向です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

@@ -57,7 +57,7 @@
       "id": "q38.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "シーhild、ピーugh スコアに使用されるのはどれか。2つ選べ。",
+      "say": "チャイルドピュー スコアに使用されるのはどれか。2つ選べ。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -69,7 +69,7 @@
       "id": "q38.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エー、エル、ティー。",
+      "say": "1番。エーエルティー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -80,7 +80,7 @@
       "id": "q38.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。ガンマ、ジー、ティー。",
+      "say": "2番。ガンマ、ジーティー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -172,7 +172,7 @@
       "id": "q38.reason3",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エー、エル、ティーという内容でした。肝細胞の障害を反映しますが、採点項目は別にあります。",
+      "say": "1番は、エーエルティーという内容でした。肝細胞の障害を反映しますが、採点項目は別にあります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "q38.reason4",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ガンマ、ジー、ティーという内容でした。胆道系酵素で、採点項目には含まれません。",
+      "say": "2番は、ガンマ、ジーティーという内容でした。胆道系酵素で、採点項目には含まれません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q38.reason1": 0,
+        "q38.reason2": 1,
+        "q38.reason3": 2,
+        "q38.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,8 +316,7 @@
           "肝合成能の指標の1つですが、この分類の項目ではありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -328,18 +332,28 @@
     },
     {
       "literal": "ALT",
-      "meaning": "英字・識別記号",
-      "reading": "エー、エル、ティー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーエルティー"
     },
     {
       "literal": "GT",
-      "meaning": "英字・識別記号",
-      "reading": "ジー、ティー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ジーティー"
     },
     {
       "literal": "γ",
       "meaning": "式・約物・記号の読み",
       "reading": "ガンマ"
+    },
+    {
+      "literal": "Child",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "チャイルド"
+    },
+    {
+      "literal": "Pugh",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ピュー"
     }
   ]
 }

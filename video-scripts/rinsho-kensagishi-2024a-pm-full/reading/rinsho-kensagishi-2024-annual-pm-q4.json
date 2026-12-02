@@ -35,7 +35,7 @@
     "question_official_label": "4"
   },
   "ask": {
-    "text": "パニック値で誤っているについて、誤っているものを1つ選んでください。",
+    "text": "パニック値で誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q4.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "パニック値で誤っているについて、誤っているものを1つ選んでください。",
+      "say": "パニック値で誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q4.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、対応不可能な値のことである。",
+      "say": "選ぶ答えは、3番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「対応不可能な値のことである」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q4.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、対応不可能な値のことであるという内容でした。迅速な臨床対応が必要な値です。",
+      "say": "3番は、対応不可能な値のことであるという内容でした。この記述は誤りです。迅速な臨床対応が必要な値です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q4.reason1": 0,
+        "q4.reason2": 1,
+        "q4.reason3": 2,
+        "q4.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "即時に連絡できるよう報告手順を定めておきます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ]
 }

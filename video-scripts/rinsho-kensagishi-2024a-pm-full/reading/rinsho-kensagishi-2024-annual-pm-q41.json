@@ -35,7 +35,7 @@
     "question_official_label": "41"
   },
   "ask": {
-    "text": "酵素活性測定について、当てはまるものを1つ選んでください。",
+    "text": "酵素活性測定の酵素と基質の組合せで正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q41.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エー、エル、ピー 、 4、ニトロフェノール。",
+      "say": "1番。エーエルピー 、 4、ニトロフェノール。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -77,7 +77,7 @@
       "id": "q41.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。エー、エル、ティー 、 エル、グルタミン。",
+      "say": "2番。エーエルティー 、 エル、グルタミン。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -88,7 +88,7 @@
       "id": "q41.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。エー、エス、ティー 、 ピリドキサルリン酸。",
+      "say": "3番。エーエスティー 、 ピリドキサルリン酸。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q41.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。シー、ケー 、 エヌ、アセチルシステイン。",
+      "say": "4番。シーケー 、 エヌ、アセチルシステイン。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q41.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "酵素活性測定について、当てはまるものを1つ選んでください。",
+      "say": "酵素活性測定の酵素と基質の組合せで正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -154,7 +154,7 @@
       "id": "q41.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エー、エル、ピー 、 4、ニトロフェノールという内容でした。4、ニトロフェノールは代表的な測定系で生じる生成物です。",
+      "say": "1番は、エーエルピー 、 4、ニトロフェノールという内容でした。4、ニトロフェノールは代表的な測定系で生じる生成物です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -166,7 +166,7 @@
       "id": "q41.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エー、エル、ティー 、 エル、グルタミンという内容でした。エー、エル、ティーのアミノ基供与基質はエル、アラニンです。",
+      "say": "2番は、エーエルティー 、 エル、グルタミンという内容でした。エーエルティーのアミノ基供与基質はエル、アラニンです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q41.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エー、エス、ティー 、 ピリドキサルリン酸という内容でした。ピリドキサルリン酸は補酵素です。",
+      "say": "3番は、エーエスティー 、 ピリドキサルリン酸という内容でした。ピリドキサルリン酸は補酵素です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q41.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、シー、ケー 、 エヌ、アセチルシステインという内容でした。エヌ、アセチルシステインはシー、ケーの活性化に用いられます。",
+      "say": "4番は、シーケー 、 エヌ、アセチルシステインという内容でした。エヌ、アセチルシステインはシーケーの活性化に用いられます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q41.reason1": 0,
+        "q41.reason2": 1,
+        "q41.reason3": 2,
+        "q41.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,20 +310,19 @@
           "N-アセチルシステインはCKの活性化に用いられます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "ALP",
-      "meaning": "英字・識別記号",
-      "reading": "エー、エル、ピー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーエルピー"
     },
     {
       "literal": "ALT",
-      "meaning": "英字・識別記号",
-      "reading": "エー、エル、ティー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーエルティー"
     },
     {
       "literal": "L",
@@ -327,13 +331,13 @@
     },
     {
       "literal": "AST",
-      "meaning": "英字・識別記号",
-      "reading": "エー、エス、ティー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーエスティー"
     },
     {
       "literal": "CK",
-      "meaning": "英字・識別記号",
-      "reading": "シー、ケー"
+      "meaning": "筋肉などの細胞に含まれる酵素",
+      "reading": "シーケー"
     },
     {
       "literal": "N",

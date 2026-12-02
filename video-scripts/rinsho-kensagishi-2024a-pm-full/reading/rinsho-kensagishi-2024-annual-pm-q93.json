@@ -36,7 +36,7 @@
     "question_official_label": "93"
   },
   "ask": {
-    "text": "感染症法に基づく入院勧告について、当てはまるものを1つ選んでください。",
+    "text": "感染症法に基づく入院勧告の対象となるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -111,7 +111,7 @@
       "id": "q93.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。後天性免疫不全症候群、エー、アイ、ディー、エス。",
+      "say": "5番。後天性免疫不全症候群、エイズ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -122,7 +122,7 @@
       "id": "q93.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "感染症法に基づく入院勧告について、当てはまるものを1つ選んでください。",
+      "say": "感染症法に基づく入院勧告の対象となるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -191,7 +191,7 @@
       "id": "q93.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、後天性免疫不全症候群、エー、アイ、ディー、エスという内容でした。後天性免疫不全症候群は五類感染症です。",
+      "say": "5番は、後天性免疫不全症候群、エイズという内容でした。後天性免疫不全症候群は五類感染症です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -291,7 +291,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q93.reason1": 0,
+        "q93.reason2": 1,
+        "q93.reason3": 2,
+        "q93.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -306,15 +311,14 @@
           "後天性免疫不全症候群は五類感染症です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "AIDS",
-      "meaning": "英字・識別記号",
-      "reading": "エー、アイ、ディー、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エイズ"
     }
   ],
   "evidence": [

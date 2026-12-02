@@ -47,7 +47,7 @@
       "id": "q66.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問66。BCR-ABL1融合遺伝子。",
+      "say": "問66。染色体の融合遺伝子。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "q66.reason3",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、原発性骨髄線維症という内容でした。主にジェー、エー、ケー2、シー、エー、エル、アール、エム、ピー、エルなどの変異が関係します。",
+      "say": "1番は、原発性骨髄線維症という内容でした。主にジェー、エー、ケー2、カルアール、エム、ピー、エルなどの変異が関係します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q66.reason1": 0,
+        "q66.reason2": 1,
+        "q66.reason3": 2,
+        "q66.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,20 +316,19 @@
           "典型例はBCR-ABL1陰性の骨髄増殖性腫瘍です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "BCR",
       "meaning": "英字・識別記号",
-      "reading": "ビー、シー、アール"
+      "reading": "ビーシーアール"
     },
     {
       "literal": "ABL",
       "meaning": "英字・識別記号",
-      "reading": "エー、ビー、エル"
+      "reading": "エービーエル"
     },
     {
       "literal": "B",
@@ -334,22 +338,27 @@
     {
       "literal": "ALL",
       "meaning": "英字・識別記号",
-      "reading": "エー、エル、エル"
+      "reading": "エーエルエル"
     },
     {
       "literal": "JAK",
       "meaning": "英字・識別記号",
-      "reading": "ジェー、エー、ケー"
+      "reading": "ジェーエーケー"
     },
     {
       "literal": "CALR",
       "meaning": "英字・識別記号",
-      "reading": "シー、エー、エル、アール"
+      "reading": "カルアール"
     },
     {
       "literal": "MPL",
       "meaning": "英字・識別記号",
-      "reading": "エム、ピー、エル"
+      "reading": "エムピーエル"
+    },
+    {
+      "literal": "BCR-ABL1",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "ビーシーアール、エービーエルワン"
     }
   ]
 }

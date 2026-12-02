@@ -35,7 +35,7 @@
     "question_official_label": "88"
   },
   "ask": {
-    "text": "貯血式自己血採血について、ならないものを1つ選んでください。",
+    "text": "貯血式自己血採血の対象とならないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q88.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "貯血式自己血採血について、ならないものを1つ選んでください。",
+      "say": "貯血式自己血採血の対象とならないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q88.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、エイチビー 値9.5グラム毎デシリットル。",
+      "say": "選ぶ答えは、5番。条件に当てはまらないものを選ぶ問題です。該当する記述は、「エイチビー 値9.5グラム毎デシリットル」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q88.reason1": 0,
+        "q88.reason2": 1,
+        "q88.reason3": 2,
+        "q88.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "感染対策と区別した保管が必要ですが、陽性だけで一律に自己血の対象外ではありません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -318,7 +322,7 @@
     {
       "literal": "HB",
       "meaning": "英字・識別記号",
-      "reading": "エイチ、ビー"
+      "reading": "エイチビー"
     },
     {
       "literal": " g/dL",

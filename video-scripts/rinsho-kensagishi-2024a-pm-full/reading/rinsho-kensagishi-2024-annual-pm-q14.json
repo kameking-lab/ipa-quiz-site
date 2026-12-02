@@ -35,7 +35,7 @@
     "question_official_label": "14"
   },
   "ask": {
-    "text": "急性心筋梗塞発症時に血中濃度について、当てはまるものを1つ選んでください。",
+    "text": "急性心筋梗塞発症時に血中濃度が上昇しないものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q14.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エー、エル、ピー。",
+      "say": "1番。エーエルピー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -88,7 +88,7 @@
       "id": "q14.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。エル、ディー。",
+      "say": "3番。エルディー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q14.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "急性心筋梗塞発症時に血中濃度について、当てはまるものを1つ選んでください。",
+      "say": "急性心筋梗塞発症時に血中濃度が上昇しないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q14.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、エー、エル、ピー。",
+      "say": "正解は、1番、エーエルピー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q14.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エー、エル、ピーという内容でした。胆汁うっ滞や骨形成亢進などで上がる酵素です。",
+      "say": "1番は、エーエルピーという内容でした。胆汁うっ滞や骨形成亢進などで上がる酵素です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -166,7 +166,7 @@
       "id": "q14.reason3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エル、ディーという内容でした。心筋を含む組織に存在し、心筋梗塞後に上昇し得ます。",
+      "say": "3番は、エルディーという内容でした。心筋を含む組織に存在し、心筋梗塞後に上昇し得ます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "q14.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エー、エル、ピーは主として肝、胆道や骨に由来し、心筋梗塞での心筋障害を示す指標に含まれません。",
+      "say": "エーエルピーは主として肝、胆道や骨に由来し、心筋梗塞での心筋障害を示す指標に含まれません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q14.reason1": 0,
+        "q14.reason2": 1,
+        "q14.reason3": 2,
+        "q14.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,30 +310,29 @@
           "心筋障害の早期に上昇し得る細胞質蛋白です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "ALP",
-      "meaning": "英字・識別記号",
-      "reading": "エー、エル、ピー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エーエルピー"
     },
     {
       "literal": "CK",
       "meaning": "英字・識別記号",
-      "reading": "シー、ケー"
+      "reading": "シーケー"
     },
     {
       "literal": "MB",
       "meaning": "英字・識別記号",
-      "reading": "エム、ビー"
+      "reading": "エムビー"
     },
     {
       "literal": "LD",
-      "meaning": "英字・識別記号",
-      "reading": "エル、ディー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エルディー"
     },
     {
       "literal": "T",
@@ -343,7 +347,7 @@
     {
       "literal": "FABP",
       "meaning": "英字・識別記号",
-      "reading": "エフ、エー、ビー、ピー"
+      "reading": "エフエービーピー"
     },
     {
       "literal": "・",

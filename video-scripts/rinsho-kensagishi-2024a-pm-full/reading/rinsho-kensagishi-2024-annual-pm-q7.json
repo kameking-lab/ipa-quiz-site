@@ -35,7 +35,7 @@
     "question_official_label": "7"
   },
   "ask": {
-    "text": "結核性髄膜炎でみられる脳脊髄液所見について、当てはまるものを1つ選んでください。",
+    "text": "結核性髄膜炎でみられる脳脊髄液所見を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q7.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "結核性髄膜炎でみられる脳脊髄液所見について、当てはまるものを1つ選んでください。",
+      "say": "結核性髄膜炎でみられる脳脊髄液所見を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -166,7 +166,7 @@
       "id": "q7.reason3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、蛋白細胞解離という内容でした。蛋白上昇に比べて細胞増多が乏しい所見はギラン、バレー症候群などにみられます。",
+      "say": "3番は、蛋白細胞解離という内容でした。蛋白上昇に比べて細胞増多が乏しい所見はギランバレー症候群などにみられます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q7.reason1": 0,
+        "q7.reason2": 1,
+        "q7.reason3": 2,
+        "q7.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "典型的にはリンパ球優位です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [

@@ -35,8 +35,8 @@
     "question_official_label": "56"
   },
   "ask": {
-    "text": "うっ血と関係ないについて、当てはまるものを1つ選んでください。",
-    "direction": "correct",
+    "text": "うっ血と関係ないものを1つ選んでください。",
+    "direction": "incorrect",
     "selection": "one"
   },
   "segments": [
@@ -110,7 +110,7 @@
       "id": "q56.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ガムナ、ガンディ、ジーamna、ジーandy、結節。",
+      "say": "5番。ガムナガンディ、ガムナガンディ、結節。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q56.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "うっ血と関係ないについて、当てはまるものを1つ選んでください。",
+      "say": "うっ血と関係ないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q56.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、偽膜。",
+      "say": "選ぶ答えは、1番。該当するのは「偽膜」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -190,7 +190,7 @@
       "id": "q56.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ガムナ、ガンディ、ジーamna、ジーandy、結節という内容でした。慢性脾うっ血に伴う出血と線維化で生じる鉄を含む結節です。",
+      "say": "5番は、ガムナガンディ、ガムナガンディ、結節という内容でした。慢性脾うっ血に伴う出血と線維化で生じる鉄を含む結節です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q56.reason1": 0,
+        "q56.reason2": 1,
+        "q56.reason3": 2,
+        "q56.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "慢性脾うっ血に伴う出血と線維化で生じる鉄を含む結節です"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -319,6 +323,16 @@
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "Gamna",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ガムナ"
+    },
+    {
+      "literal": "Gandy",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ガンディ"
     }
   ]
 }

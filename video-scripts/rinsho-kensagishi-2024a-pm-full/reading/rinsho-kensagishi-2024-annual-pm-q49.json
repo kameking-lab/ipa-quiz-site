@@ -35,7 +35,7 @@
     "question_official_label": "49"
   },
   "ask": {
-    "text": "エヌissl 小体について、当てはまるものを1つ選んでください。",
+    "text": "Nissl 小体が染まる色素はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q49.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問49。エヌissl 小体。",
+      "say": "問49。ニッスル 小体。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q49.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エヌissl 小体が染まる色素はどれか。",
+      "say": "ニッスル 小体が染まる色素はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q49.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エヌissl 小体について、当てはまるものを1つ選んでください。",
+      "say": "ニッスル 小体が染まる色素はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -142,7 +142,7 @@
       "id": "q49.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、クレシル紫という内容でした。アール、エヌ、エーに富むエヌissl小体を染める代表的な色素です。",
+      "say": "2番は、クレシル紫という内容でした。アール、エヌ、エーに富むニッスル小体を染める代表的な色素です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q49.reason1": 0,
+        "q49.reason2": 1,
+        "q49.reason3": 2,
+        "q49.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "神経組織では主に髄鞘を染める目的で用います"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -328,7 +332,12 @@
     {
       "literal": "RNA",
       "meaning": "英字・識別記号",
-      "reading": "アール、エヌ、エー"
+      "reading": "アールエヌエー"
+    },
+    {
+      "literal": "Nissl",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ニッスル"
     }
   ]
 }

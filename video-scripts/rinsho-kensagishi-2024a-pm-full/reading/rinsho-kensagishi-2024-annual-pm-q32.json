@@ -35,7 +35,7 @@
     "question_official_label": "32"
   },
   "ask": {
-    "text": "高エネルギー化合物で最も高いエネルギーについて、当てはまるものを1つ選んでください。",
+    "text": "高エネルギー化合物で最も高いエネルギーをもつものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q32.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エー、ティー、ピー。",
+      "say": "1番。エーティーピー。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q32.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "高エネルギー化合物で最も高いエネルギーについて、当てはまるものを1つ選んでください。",
+      "say": "高エネルギー化合物で最も高いエネルギーをもつものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -154,7 +154,7 @@
       "id": "q32.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エー、ティー、ピーという内容でした。エー、ティー、ピーは高エネルギー化合物ですが、標準加水分解の自由エネルギー変化はピー、イー、ピーより小さいです。",
+      "say": "1番は、エーティーピーという内容でした。エーティーピーは、細胞がエネルギーを受け渡す物質です。エーティーピーは高エネルギー化合物ですが、標準加水分解の自由エネルギー変化はピー、イー、ピーより小さいです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q32.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、クレアチンリン酸という内容でした。エー、ティー、ピー再生に利用できる高エネルギーリン酸化合物ですが、ピー、イー、ピーには及びません。",
+      "say": "4番は、クレアチンリン酸という内容でした。エーティーピー再生に利用できる高エネルギーリン酸化合物ですが、ピー、イー、ピーには及びません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q32.reason1": 0,
+        "q32.reason2": 1,
+        "q32.reason3": 2,
+        "q32.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "ATP再生に利用できる高エネルギーリン酸化合物ですが、PEPには及びません"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "ATP",
-      "meaning": "英字・識別記号",
-      "reading": "エー、ティー、ピー"
+      "meaning": "細胞がエネルギーを受け渡す物質",
+      "reading": "エーティーピー"
     },
     {
       "literal": "C",
@@ -328,7 +332,7 @@
     {
       "literal": "PEP",
       "meaning": "英字・識別記号",
-      "reading": "ピー、イー、ピー"
+      "reading": "ピーイーピー"
     }
   ]
 }

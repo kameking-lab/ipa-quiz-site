@@ -35,7 +35,7 @@
     "question_official_label": "24"
   },
   "ask": {
-    "text": "臨床生理学について、当てはまるものを1つ選んでください。",
+    "text": "意識障害が出現し記録した脳波。所見を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -64,7 +64,7 @@
       "id": "q24.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "62歳女性。慢性肝疾患のため通院中である。意識障害が出現し記録した脳波、別冊エヌオー。 5、を別に示す。所見はどれか。",
+      "say": "62歳女性。慢性肝疾患のため通院中である。意識障害が出現し記録した脳波、別冊5番を別に示す。所見はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -141,7 +141,7 @@
       "id": "q24.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "臨床生理学について、当てはまるものを1つ選んでください。",
+      "say": "意識障害が出現し記録した脳波。所見を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q24.reason1": 0,
+        "q24.reason2": 1,
+        "q24.reason3": 2,
+        "q24.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,8 +330,7 @@
           "高振幅で不規則な波形で、乳児のてんかん性脳症にみられます"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
