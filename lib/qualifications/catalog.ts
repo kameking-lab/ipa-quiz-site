@@ -885,7 +885,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第二級海上無線通信士試験 ○年○月 ○科目 A/B問○（問題・正答）。解説と原図の切出しは過去問AIが作成・加工。",
 
-    remainingWork: ["英語・通信術は未収録", "現行法令との違いを学習時に確認"],
+    remainingWork: ["通信術は未収録", "現行法令との違いを学習時に確認"],
 
 },
   {
@@ -902,7 +902,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第一級海上無線通信士試験 科目別過去問。解説は過去問AIが作成・校閲。",
 
-    remainingWork: ["英語・通信術は未収録"],
+    remainingWork: ["通信術は未収録"],
 
 },
   {
@@ -936,7 +936,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第二級総合無線通信士試験 ○年○月 無線工学の基礎・無線工学A・無線工学B・法規・地理 A/B問○（問題・正答）。原問題画像の切出しと解説は過去問AIが作成・加工。",
 
-    remainingWork: ["英語の筆記・通信術（実技）は未収録", "現行法令との差を学習時に確認"],
+    remainingWork: ["通信術は未収録", "現行法令との差を学習時に確認"],
 
 },
   {
@@ -953,7 +953,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第三級総合無線通信士試験 ○年○月 無線工学の基礎・無線工学・法規 A/B問○（問題・正答）。原問題画像の切出しと解説は過去問AIが作成・加工。",
 
-    remainingWork: ["英語の筆記・通信術は未収録", "現行法令との差を学習時に確認"],
+    remainingWork: ["通信術は未収録", "現行法令との差を学習時に確認"],
 
 },
   {
@@ -970,7 +970,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第三級海上無線通信士試験 ○年○月 ○科目 問○（問題・正答）。解説と原図の切出しは過去問AIが作成・加工。",
 
-    remainingWork: ["英語・通信術は未収録", "現行法令との差を学習時に確認"],
+    remainingWork: ["通信術は未収録", "現行法令との差を学習時に確認"],
 
 },
   {

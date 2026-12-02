@@ -24,8 +24,8 @@ import { buildQuestionJsonLd } from '@/lib/seo/question-jsonld';
 const pools={maritime3:MARITIME3_QUESTIONS,'land-special2':LAND_SPECIAL2_QUESTIONS,'land-special3':LAND_SPECIAL3_QUESTIONS} as const;
 const all=Object.values(pools).flat();
 describe('separate next166 local candidate integration',()=>{
- it('connects exactly166 original accepted questions through all current loaders and strict practice pools',async()=>{
-  expect(all).toHaveLength(166);expect(new Set(all.map(q=>q.id)).size).toBe(166);expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));
+ it('connects 197 accepted questions through all current loaders and strict practice pools',async()=>{
+  expect(all).toHaveLength(197);expect(new Set(all.map(q=>q.id)).size).toBe(197);expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));
   for(const [exam,qs] of Object.entries(pools)){
    const code=exam as keyof typeof pools;
    const current=await getQuestionsForExam(code);
@@ -43,15 +43,17 @@ describe('separate next166 local candidate integration',()=>{
    }
    expect(getQualificationByExamCode(exam)?.reuseSummary).toContain('歴史筆記2回');expect(getQualificationByExamCode(exam)?.reuseSummary).toContain('現在のCBT例題は含みません');
   }
-  expect(EXAM_CONFIGS.maritime3.sessions.map(s=>[s.session,s.expectedQuestions])).toEqual([['kogaku',15],['houki',20],['eigo',12],['eikaiwa',7]]);
+  expect(EXAM_CONFIGS.maritime3.sessions.map(s=>[s.session,s.expectedQuestions])).toEqual([['kogaku',15],['houki',20],['eigo-hikki',24],['eikaiwa',7]]);
   for(const season of ['march','september']){
-   expect(MARITIME3_QUESTIONS.filter(q=>q.season===season)).toHaveLength(35);
+   expect(MARITIME3_QUESTIONS.filter(q=>q.season===season)).toHaveLength(season==='march'?35:66);
    expect(MARITIME3_QUESTIONS.filter(q=>q.season===season&&q.session==='houki')).toHaveLength(20);expect(MARITIME3_QUESTIONS.filter(q=>q.season===season&&q.session==='kogaku')).toHaveLength(15);
   }
-  expect(getQualificationByExamCode('maritime3')?.reuseSummary).toContain('英語の筆記・会話と通信術は含みません');
+  expect(MARITIME3_QUESTIONS.filter(q=>q.season==='september'&&q.session==='eigo-hikki')).toHaveLength(24);
+  expect(MARITIME3_QUESTIONS.filter(q=>q.season==='september'&&q.session==='eikaiwa')).toHaveLength(7);
+  expect(getQualificationByExamCode('maritime3')?.reuseSummary).toContain('英語筆記24解答・英会話7問');
  });
  it('keeps every canonical route including march and A/B part collisions distinct',async()=>{
-  expect(new Set(all.map(questionPagePath)).size).toBe(166);
+  expect(new Set(all.map(questionPagePath)).size).toBe(197);
   for(const q of all){const [,,,yearSeason,section,qnum]=questionPagePath(q).split('/');const p={exam:q.exam,yearSeason:yearSeason!,section:section!,qnum:qnum!};expect(parseQuestionRoute(p)).not.toBeNull();expect(findQuestionByRoute(all,p)?.id).toBe(q.id);}
   expect(questionPagePath(MARITIME3_QUESTIONS.find(q=>q.part==='a')!)).toContain('q1a');expect(questionPagePath(MARITIME3_QUESTIONS.find(q=>q.part==='b')!)).toContain('q1b');expect(formatYearSeason(2026,'march')).toBe('2026年3月試験');expect(questionSourceEdition(MARITIME3_QUESTIONS.find(q=>q.season==='march')!)).toBe('2026年3月試験');
   const response=await searchGET(new Request('http://localhost/api/search/questions?exam=maritime3&season=march&limit=50'));
@@ -59,7 +61,7 @@ describe('separate next166 local candidate integration',()=>{
   const search=await searchQuestions({exam:'land-special2',limit:100});expect(search.total).toBe(48);
  });
  it('uses the existing five-slot grader for18 originals and90 cells without flattening or uniqueness restrictions',()=>{
-  const native=all.filter(q=>q.nativeB);expect(native).toHaveLength(18);expect(all.filter(q=>q.type==='multiple-choice')).toHaveLength(148);let slots=0;let repeats=0;
+  const native=all.filter(q=>q.nativeB);expect(native).toHaveLength(18);expect(all.filter(q=>q.type==='multiple-choice')).toHaveLength(179);let slots=0;let repeats=0;
   for(const q of native){const b=q.nativeB!;slots+=b.slots.length;expect(q.answer).toBe('');expect(q.choices).toBeUndefined();expect(questionNumberLabel(q)).toBe(b.officialLabel);const selected=Object.fromEntries(b.slots.map(s=>[s.label,s.answer]));expect(gradeNativeB(b,selected).correctSlots).toBe(5);delete selected[b.slots[0]!.label];expect(gradeNativeB(b,selected).correctSlots).toBe(4);selected[b.slots[0]!.label]='invalid';expect(gradeNativeB(b,selected).isCorrect).toBe(false);if(new Set(b.slots.map(s=>s.answer)).size<5)repeats++;}
   expect(slots).toBe(90);expect(repeats).toBeGreaterThan(0);
  });

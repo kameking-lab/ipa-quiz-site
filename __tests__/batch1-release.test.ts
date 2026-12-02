@@ -24,7 +24,9 @@ describe("batch 1 complete public registry", () => {
       const additions: Record<string, number> = { "biru-kan": 180, "yamaguchi-seika": 66 };
       const replenished = row.codes.reduce((sum, code) => sum + (additions[code] ?? 0), 0);
       if (row.nativePapers.length) {
-        expect(actual, row.name).toBe(row.expected);
+        // 情報工学2025問25は公式正答が確認され、採点対象に復帰した。
+        const restoredScoring = Number(row.nativePapers.some(id => id === "pe-first-information-2025"));
+        expect(actual, row.name).toBe(row.expected + restoredScoring);
       } else {
         expect(actual, row.name).toBeGreaterThanOrEqual(row.expected + replenished);
       }

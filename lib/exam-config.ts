@@ -2678,6 +2678,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
         { session: "houki", urlSlug: "houki", expectedQuestions: 20, label: "法規", categories: ["法規"] },
 
+        { session: "eigo-hikki", urlSlug: "eigo-hikki", expectedQuestions: 24, label: "英語（筆記）", categories: ["英語（筆記）"] },
     ],
 
     seasons: ["march", "september"], yearRange: { start: 2022, end: 2026 },
@@ -2697,6 +2698,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
         { session: "hoki", urlSlug: "hoki", expectedQuestions: 20, label: "法規", categories: ["法規"] },
 
+        { session: "eigo-hikki", urlSlug: "eigo-hikki", expectedQuestions: 24, label: "英語（筆記）", categories: ["英語（筆記）"] },
+        { session: "eikaiwa", urlSlug: "eikaiwa", expectedQuestions: 7, label: "英会話", categories: ["英会話"] },
     ],
 
     seasons: ["march", "september"], yearRange: { start: 2022, end: 2026 },
@@ -2743,7 +2746,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
 
       { session: "eigo-hikki", urlSlug: "eigo-hikki", expectedQuestions: 24, label: "英語（筆記）", categories: ["英語"] },
-      { session: "eigo-kaiwa", urlSlug: "eigo-kaiwa", expectedQuestions: 7, label: "英会話（公式設問文）", categories: ["英語"] },
+      { session: "eikaiwa", urlSlug: "eikaiwa", expectedQuestions: 7, label: "英会話（公式設問文）", categories: ["英語"] },
     ],
 
     seasons: ["march", "september"], yearRange: { start: 2022, end: 2026 },
@@ -2761,6 +2764,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
         { session: "houki", urlSlug: "houki", expectedQuestions: 20, label: "法規", categories: ["法規"] },
 
+        { session: "eigo-hikki", urlSlug: "eigo-hikki", expectedQuestions: 24, label: "英語（筆記）", categories: ["英語（筆記）"] },
     ],
 
     seasons: ["march", "september"], yearRange: { start: 2026, end: 2026 },
@@ -2775,7 +2779,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "kogaku", urlSlug: "kogaku", expectedQuestions: 15, label: "無線工学", categories: ["無線工学"] },
 
         { session: "houki", urlSlug: "houki", expectedQuestions: 20, label: "法規", categories: ["法規"] },
-  { session: "eigo", urlSlug: "eigo", expectedQuestions: 12, label: "英語（筆記）", categories: ["英語（筆記）"] },
+  { session: "eigo-hikki", urlSlug: "eigo-hikki", expectedQuestions: 24, label: "英語（筆記）", categories: ["英語（筆記）"] },
   { session: "eikaiwa", urlSlug: "eikaiwa", expectedQuestions: 7, label: "英語（会話・原稿）", categories: ["英語（会話）"] },
 
     ],

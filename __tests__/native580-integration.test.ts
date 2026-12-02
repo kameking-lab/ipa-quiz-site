@@ -34,8 +34,8 @@ const cases = [
   { exam: 'amateur2', qs: am2, stored: 110, ready: 109, restored: 264, periodCounts: [54, 55] },
   { exam: 'maritime-radar', qs: radar, stored: 48, ready: 48, restored: 0, periodCounts: [24, 24] },
 ] as const;
-describe('581-ready combined candidate integration',()=>{
- it('retains584 originals/581 ready, three exact HOLDs and1000 raw versus993 ready grading cells',()=>{expect(all).toHaveLength(584);expect(new Set(all.map(q=>q.id)).size).toBe(584);const ready=all.filter(isPracticeReadyQuestion);expect(ready).toHaveLength(581);expect(new Set(all.filter(q=>!isPracticeReadyQuestion(q)).map(q=>q.id))).toEqual(holds);expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));expect(all.reduce((n,q)=>n+(q.nativeB?.slots.length??1),0)).toBe(1000);expect(ready.reduce((n,q)=>n+(q.nativeB?.slots.length??1),0)).toBe(993);});
+describe('combined native question integration',()=>{
+ it('retains 591 originals, 588 ready, three exact HOLDs and 1007 raw versus 1000 ready grading cells',()=>{expect(all).toHaveLength(591);expect(new Set(all.map(q=>q.id)).size).toBe(591);const ready=all.filter(isPracticeReadyQuestion);expect(ready).toHaveLength(588);expect(new Set(all.filter(q=>!isPracticeReadyQuestion(q)).map(q=>q.id))).toEqual(holds);expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));expect(all.reduce((n,q)=>n+(q.nativeB?.slots.length??1),0)).toBe(1007);expect(ready.reduce((n,q)=>n+(q.nativeB?.slots.length??1),0)).toBe(1000);});
  for(const {exam,qs,stored,ready,restored,periodCounts} of cases){
   const reviewedIds = new Set(qs.map(q => q.id));
   it(`${exam}: preserves exact normalized final data and every source asset`,async()=>{
