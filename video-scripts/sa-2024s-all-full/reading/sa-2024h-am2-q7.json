@@ -29,7 +29,7 @@
     "answer_official_label": "ア"
   },
   "ask": {
-    "text": "ソフトウェア設計について、条件に当てはまるのはどれですか。1つ選んでください。",
+    "text": "更新ログを出す共通処理の呼出し方を、個々のプログラムとは別の場所で宣言する技法を1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -49,10 +49,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "現在のプログラムA、Bに、在庫テーブルを更新した後に更新ログを出力する機能を追加する。この機能は共通モジュールで実装し、どのプログラムからも利用できるようにする。図は、プログラムの実装案である。案1も案2も、在庫テーブルを更新した後に更新ログが出力される。更新ログを出力する共通モジュールを呼び出す処理を、案1のように各プログラム中に直接記述するのではなく、案2のように呼び出し方の宣言を共通プログラムなどに記述することによって、開発の効率を高めたり、保守性を高めたりするプログラミング技法はどれか。",
+      "say": "現在のプログラムエー、ビーに、在庫テーブルを更新した後に更新ログを出力する機能を追加する。この機能は共通モジュールで実装し、どのプログラムからも利用できるようにする。図は、プログラムの実装案である。案1も案2も、在庫テーブルを更新した後に更新ログが出力される。更新ログを出力する共通モジュールを呼び出す処理を、案1のように各プログラム中に直接記述するのではなく、案2のように呼び出し方の宣言を共通プログラムなどに記述することによって、開発の効率を高めたり、保守性を高めたりするプログラミング技法はどれか。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -104,7 +105,7 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ソフトウェア設計について、条件に当てはまるのはどれですか。1つ選んでください。",
+      "say": "更新ログを出す共通処理の呼出し方を、個々のプログラムとは別の場所で宣言する技法を1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +185,7 @@
       "judgement_span": "アスペクト指向プログラミング",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     },
     {
       "choice_label": "イ",
@@ -192,7 +193,7 @@
       "judgement_span": "オブジェクト指向プログラミング",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "ウ",
@@ -200,7 +201,7 @@
       "judgement_span": "関数型プログラミング",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "エ",
@@ -208,7 +209,7 @@
       "judgement_span": "構造化プログラミング",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -216,6 +217,16 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
     }
   ],
   "visuals": [

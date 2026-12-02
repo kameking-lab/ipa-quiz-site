@@ -70,7 +70,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "イ。LDAP。",
+      "say": "イ。エルダップ。",
       "transform_codes": [
         "label",
         "format"
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは「LDAP」という内容でした。誤りです。LDAPはディレクトリ情報にアクセスするためのプロトコルです。証明書などの情報を格納することはあっても、失効状態の照会専用の仕組みとは異なります。",
+      "say": "イは「エルダップ」という内容でした。誤りです。エルダップはディレクトリ情報にアクセスするためのプロトコルです。証明書などの情報を格納することはあっても、失効状態の照会専用の仕組みとは異なります。",
       "transform_codes": [
         "label",
         "format"
@@ -183,7 +183,7 @@
       "judgement_span": "CHAP",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "イ",
@@ -191,7 +191,7 @@
       "judgement_span": "LDAP",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "ウ",
@@ -199,7 +199,7 @@
       "judgement_span": "OCSP",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     },
     {
       "choice_label": "エ",
@@ -207,7 +207,7 @@
       "judgement_span": "SNMP",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -215,6 +215,11 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "LDAP",
+      "meaning": "略語の読み",
+      "reading": "エルダップ"
     }
   ],
   "visuals": [

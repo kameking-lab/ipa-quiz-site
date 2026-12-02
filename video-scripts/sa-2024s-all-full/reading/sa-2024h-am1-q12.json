@@ -49,10 +49,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "3Dセキュア2.0 、EMV 3-Dセキュア、は、オンラインショッピングにおけるクレジットカード決済時に、不正取引を防止するための本人認証サービスである。3Dセキュア2.0で利用される本人認証の特徴はどれか。",
+      "say": "3ディーセキュア2.0 、EMV 3-ディーセキュア、は、オンラインショッピングにおけるクレジットカード決済時に、不正取引を防止するための本人認証サービスである。3ディーセキュア2.0で利用される本人認証の特徴はどれか。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -104,9 +105,10 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "3Dセキュア2.0で利用される本人認証の特徴はどれですか。1つ選んでください。",
+      "say": "3ディーセキュア2.0で利用される本人認証の特徴はどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -183,7 +185,7 @@
       "judgement_span": "利用者がカード会社による本人認証に用いるパスワードを忘れた場合でも、安全にパスワードを再発行することができる。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "イ",
@@ -191,7 +193,7 @@
       "judgement_span": "利用者の過去の取引履歴や決済に用いているデバイスの情報から不正利用や高リスクと判断される場合に、カード会社が追加の本人認証を行う。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     },
     {
       "choice_label": "ウ",
@@ -199,7 +201,7 @@
       "judgement_span": "利用者の過去の取引履歴や決済に用いているデバイスの情報にかかわらず、カード会社がパスワードと生体認証を併用した本人認証を行う。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "エ",
@@ -207,7 +209,31 @@
       "judgement_span": "利用者の過去の取引履歴や決済に用いているデバイスの情報に加えて、操作しているのが人間であることを確認した上で、カード会社が追加の本人認証を行う。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "3Dセキュア 2.0 の本人認証",
+      "rows": [
+        [
+          "判断材料",
+          "取引履歴や端末の情報"
+        ],
+        [
+          "高リスクと判断",
+          "カード会社が追加の本人認証"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "D",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
     }
   ]
 }

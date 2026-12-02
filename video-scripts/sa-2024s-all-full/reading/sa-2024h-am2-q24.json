@@ -49,9 +49,10 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "DBMSにおいて、デッドロックを検出するために使われるデータ構造はどれか。",
+      "say": "ディービーエムエスにおいて、デッドロックを検出するために使われるデータ構造はどれか。",
       "transform_codes": [
-        "format"
+        "format",
+        "label"
       ],
       "choice_label": null
     },
@@ -103,9 +104,10 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "DBMSにおいて、デッドロックを検出するために使われるデータ構造はどれですか。1つ選んでください。",
+      "say": "ディービーエムエスにおいて、デッドロックを検出するために使われるデータ構造はどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -182,7 +184,7 @@
       "judgement_span": "資源割当表",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "イ",
@@ -190,7 +192,7 @@
       "judgement_span": "時刻印順管理表",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "ウ",
@@ -198,7 +200,7 @@
       "judgement_span": "トランザクションの優先順管理表",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "エ",
@@ -206,7 +208,7 @@
       "judgement_span": "待ちグラフ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     }
   ],
   "visuals": [
@@ -220,6 +222,13 @@
           "互いが使う資源の解放を待って処理が進まなくなる状態"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DBMS",
+      "meaning": "略語の読み",
+      "reading": "ディービーエムエス"
     }
   ]
 }

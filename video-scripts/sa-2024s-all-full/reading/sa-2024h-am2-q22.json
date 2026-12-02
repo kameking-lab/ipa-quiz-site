@@ -70,7 +70,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "イ。サーバのOSが利用するボリュームとして、複数のストレージにまたがる大きな容量のボリュームを作成しておくこと。",
+      "say": "イ。サーバのオーエスが利用するボリュームとして、複数のストレージにまたがる大きな容量のボリュームを作成しておくこと。",
       "transform_codes": [
         "label",
         "format"
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは「サーバのOSが利用するボリュームとして、複数のストレージにまたがる大きな容量のボリュームを作成しておくこと」という内容でした。誤りです。複数の装置をまとめて大きな論理ボリュームを作るストレージ仮想化の説明です。利用に応じて物理領域を後から割り当てるシンプロビジョニングとは観点が異なります。",
+      "say": "イは「サーバのオーエスが利用するボリュームとして、複数のストレージにまたがる大きな容量のボリュームを作成しておくこと」という内容でした。誤りです。複数の装置をまとめて大きな論理ボリュームを作るストレージ仮想化の説明です。利用に応じて物理領域を後から割り当てるシンプロビジョニングとは観点が異なります。",
       "transform_codes": [
         "label",
         "format"
@@ -182,7 +182,7 @@
       "judgement_span": "アプリケーションに対して、物理ストレージの容量を実際よりも大きく見せかけること",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     },
     {
       "choice_label": "イ",
@@ -190,7 +190,7 @@
       "judgement_span": "サーバの OS が利用するボリュームとして、複数のストレージにまたがる大きな容量のボリュームを作成しておくこと",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "ウ",
@@ -198,7 +198,7 @@
       "judgement_span": "複数の利用者が仮想化されたストレージを共有しているときに、利用者ごとに利用できる容量の上限を定めて割り当てておくこと",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "エ",
@@ -206,7 +206,14 @@
       "judgement_span": "利用者には意識させることなく、利用者間で重複しているデータを削除することによって、ストレージの使用効率を高めること",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "OS",
+      "meaning": "略語の読み",
+      "reading": "オーエス"
     }
   ]
 }

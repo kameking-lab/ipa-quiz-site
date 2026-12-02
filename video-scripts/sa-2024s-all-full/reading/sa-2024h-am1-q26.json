@@ -29,7 +29,7 @@
     "answer_official_label": "エ"
   },
   "ask": {
-    "text": "経営戦略について、条件に当てはまるのはどれですか。1つ選んでください。",
+    "text": "新規参入の脅威など5つの要素で、業界の競争と収益の構造を調べる枠組みを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -104,7 +104,7 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "経営戦略について、条件に当てはまるのはどれですか。1つ選んでください。",
+      "say": "新規参入の脅威など5つの要素で、業界の競争と収益の構造を調べる枠組みを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは「ファイブフォース分析」という内容でした。ファイブフォース分析は、M.E.ポーターが提唱したフレームワークです。新規参入の脅威、供給者の支配力、買い手の交渉力、代替製品、サービスの脅威、既存競合者同士の敵対関係の5つの競争要因から、業界の競争状態と収益性を分析します。",
+      "say": "エは「ファイブフォース分析」という内容でした。ファイブフォース分析は、エム.イー.ポーターが提唱したフレームワークです。新規参入の脅威、供給者の支配力、買い手の交渉力、代替製品、サービスの脅威、既存競合者同士の敵対関係の5つの競争要因から、業界の競争状態と収益性を分析します。",
       "transform_codes": [
         "label",
         "format",
@@ -172,9 +172,10 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ファイブフォース分析は、M.E.ポーターが提唱したフレームワークです。",
+      "say": "ファイブフォース分析は、エム.イー.ポーターが提唱したフレームワークです。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -186,7 +187,7 @@
       "judgement_span": "PEST 分析",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "イ",
@@ -194,7 +195,7 @@
       "judgement_span": "VRIO 分析",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "ウ",
@@ -202,7 +203,7 @@
       "judgement_span": "バリューチェーン分析",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "エ",
@@ -210,7 +211,7 @@
       "judgement_span": "ファイブフォース分析",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     }
   ],
   "symbols": [
@@ -218,6 +219,16 @@
       "literal": "・",
       "meaning": "語句の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "M",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エム"
+    },
+    {
+      "literal": "E",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
     }
   ],
   "visuals": [
