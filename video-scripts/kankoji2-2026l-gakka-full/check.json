@@ -964,21 +964,22 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:12:49+09:00",
+    "checked_at": "2026-12-02T16:18:45+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
     "checked_questions": 52,
-    "changed_questions": 9,
+    "changed_questions": 11,
     "held_questions": 1,
     "mechanical_status": "PASS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
@@ -990,15 +991,19 @@
       {
         "question_id": "kankoji2-2026-late-gakka-q2",
         "status": "PASS",
-        "sha256": "250465734991e19bd731595f406f26e1d2d7c37ab23b2159f84a7777efb40067",
+        "sha256": "f7240404c8d1310fdbb36e95f39fda8761e32a441f549572a5f2c4517d6e0250",
         "changes": [
-          "ask"
+          "ask",
+          "choice_recap"
         ]
       },
       {
         "question_id": "kankoji2-2026-late-gakka-q3",
         "status": "PASS",
-        "sha256": "3ace81fb2e77d61da8773d93397d579ae130ad91dc33d865b21b0bec76486391"
+        "sha256": "5da8482414db8929955c4d7066216d98491a23977dc1745f0837431e62ff75db",
+        "changes": [
+          "ask"
+        ]
       },
       {
         "question_id": "kankoji2-2026-late-gakka-q4",
@@ -1022,7 +1027,10 @@
       {
         "question_id": "kankoji2-2026-late-gakka-q8",
         "status": "PASS",
-        "sha256": "e4286711bceb9b9587a0bec524d3585feb23047494c2d4f683664dc6226be923"
+        "sha256": "001f19720431ef3a850848506bb32744122519a60a56a0ccc1961a8dd2586549",
+        "changes": [
+          "ask"
+        ]
       },
       {
         "question_id": "kankoji2-2026-late-gakka-q9",
@@ -1132,9 +1140,10 @@
       {
         "question_id": "kankoji2-2026-late-gakka-q30",
         "status": "PASS",
-        "sha256": "66da1bb01afc7140472e04af27dbb6eaf130752d92a85cd613ebfaed60c54e8b",
+        "sha256": "1c02b514125cee6c32917deb953328c6b292dcb1d6723dda35d713b108a8c42b",
         "changes": [
-          "ask"
+          "ask",
+          "choice_recap"
         ]
       },
       {
@@ -1185,7 +1194,7 @@
       {
         "question_id": "kankoji2-2026-late-gakka-q40",
         "status": "PASS",
-        "sha256": "d27f3c31b93b0a3e27ddfdad38a0966d2d5dbab8505ab69779be1d28a6607edb",
+        "sha256": "68f69a27072d6a6049c637365350dc1cf117814f22afd0f062e4686be07a953d",
         "changes": [
           "ask"
         ]
@@ -1193,7 +1202,7 @@
       {
         "question_id": "kankoji2-2026-late-gakka-q41",
         "status": "PASS",
-        "sha256": "ef9d95add952435625381112734788f228accaede5b6120dc557b35e1ea4432c",
+        "sha256": "ad17c08b92f1c66a979ed73c15fdb2f37247fd42632c53f9eb5a5d9cbd385b06",
         "changes": [
           "ask"
         ]
@@ -1201,7 +1210,7 @@
       {
         "question_id": "kankoji2-2026-late-gakka-q42",
         "status": "PASS",
-        "sha256": "ffa68c2ed749bdfbfb486ccb15ddfd32c0416fb51ce07df3dc156fad2015270e",
+        "sha256": "81570250d8c7f33657ad10e00f966c0006021b6678c83e973afb53e965bf25e5",
         "changes": [
           "ask"
         ]
@@ -1209,7 +1218,7 @@
       {
         "question_id": "kankoji2-2026-late-gakka-q43",
         "status": "PASS",
-        "sha256": "a824e37dd6bf3eea58dfba6cfd981775951f06f90cceec5d36efb8aec42004b7",
+        "sha256": "d69744f87a6e813ccee64214f1bde1ef068f4f7840d01da29ce30593d34eda9c",
         "changes": [
           "ask"
         ]
@@ -1217,7 +1226,7 @@
       {
         "question_id": "kankoji2-2026-late-gakka-q44",
         "status": "PASS",
-        "sha256": "b08251f29a411da7a88b521edcc01bccccdee1eb294b69960f4971f47aac1cd2",
+        "sha256": "4cd97d78c4cf4de920b415fb0382f46ed895f8bf90d140c6172dd0c6837a555a",
         "changes": [
           "ask"
         ]
@@ -1235,7 +1244,7 @@
       {
         "question_id": "kankoji2-2026-late-gakka-q47",
         "status": "PASS",
-        "sha256": "a59f9b851c42411adb46235e35aac2944da862ae010512f72336b0a4b0dce6a3",
+        "sha256": "b00d0ca2a1203126eadcfab01c30fed40ec552a9ea54b409114c1dc48b5ab764",
         "changes": [
           "ask"
         ]
@@ -1243,7 +1252,7 @@
       {
         "question_id": "kankoji2-2026-late-gakka-q48",
         "status": "PASS",
-        "sha256": "44863a8c8730e58742783b9d6fe673a5910bf86c560b727a88119b64569beae5",
+        "sha256": "7584a808274a1cb384f4e99e530ec61ba7ec90f888c04a7cd5ee245867243a55",
         "changes": [
           "ask"
         ]
@@ -1268,6 +1277,10 @@
         "status": "PASS",
         "sha256": "581862f14885b1f35255cfa929677bc55b60073ef3964c6fd80320cda442f10d"
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": false
+    }
   }
 }
