@@ -1,0 +1,270 @@
+{
+  "question_id": "nw-2010a-am1-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "コンピュータグラフィックスに関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "テクスチャマッピングは、すべてのピクセルについて、視線とすべての物体との交点を計算し、その中から視点に最も近い交点を選択することによって、隠面消去を行う。"
+      },
+      {
+        "label_official": "イ",
+        "text": "メタボールは、反射・透過方向への視線追跡を行わず、与えられた空間中のデータから輝度を計算する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ラジオシティ法は、拡散反射面間の相互反射による効果を考慮して拡散反射面の輝度を決める。"
+      },
+      {
+        "label_official": "エ",
+        "text": "レイトレーシング法は、形状が定義された物体の表面に、別に定義された模様を張り付けて画像を作成する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "コンピュータグラフィックスについて、適切な記述はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。シージーの光の表現。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンピュータグラフィックスに関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q10.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。テクスチャマッピングは、すべてのピクセルについて、視線とすべての物体との交点を計算し、その中から視点に最も近い交点を選択することによって、隠面消去を行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。メタボールは、反射、透過方向への視線追跡を行わず、与えられた空間中のデータから輝度を計算する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ラジオシティ法は、拡散反射面間の相互反射による効果を考慮して拡散反射面の輝度を決める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。レイトレーシング法は、形状が定義された物体の表面に、別に定義された模様を張り付けて画像を作成する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンピュータグラフィックスについて、適切な記述はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ番。ラジオシティ法は、拡散反射面間の相互反射による効果を考慮して拡散反射面の輝度を決める。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "光が当たる面だけでなく、反射した光を受ける面も明るくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ラジオシティ法は、拡散反射面間の相互反射による効果を考慮して拡散反射面の輝度を決めるという内容です。ラジオシティ法は、特に拡散反射面における光の相互反射効果を物理的に正確にシミュレーションする手法です。これにより、光が直接当たらない面にも間接光による輝度が生じる様子を表現し、より写実的な画像を生成できます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。テクスチャマッピングは、すべてのピクセルについて、視線とすべての物体との交点を計算し、その中から視点に最も近い交点を選択することによって、隠面消去を行うという内容です。視線と物体の交点を求める説明はレイトレーシングに関わります。テクスチャマッピングは、物体の表面に画像などの模様を対応付けて外観を表現します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。メタボールは、反射、透過方向への視線追跡を行わず、与えられた空間中のデータから輝度を計算するという内容です。メタボールは球状の場などを組み合わせて滑らかな曲面を表現する形状モデルです。与えられたデータから輝度を計算するという説明は、その定義ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。レイトレーシング法は、形状が定義された物体の表面に、別に定義された模様を張り付けて画像を作成するという内容です。表面に別の模様を貼り付けるのはテクスチャマッピングです。レイトレーシングは光線を追跡し、物体との交差や反射、透過などを計算する描画方法です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "何を計算して画像を作る技術かを確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "テクスチャマッピングは、すべてのピクセルについて、視線とすべての物体との交点を計算し、その中から視点に最も近い交点を選択することによって、隠面消去を行う",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "メタボールは、反射・透過方向への視線追跡を行わず、与えられた空間中のデータから輝度を計算する",
+      "error_span": "メタボールは、反射・透過方向への視線追跡を行わず、与えられた空間中のデータから輝度を計算する",
+      "reason_mode": "detailed",
+      "covered_by": "q10.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "ラジオシティ法は、拡散反射面間の相互反射による効果を考慮して拡散反射面の輝度を決める",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "レイトレーシング法は、形状が定義された物体の表面に、別に定義された模様を張り付けて画像を作成する",
+      "error_span": "レイトレーシング法は、形状が定義された物体の表面に、別に定義された模様を張り付けて画像を作成する",
+      "reason_mode": "detailed",
+      "covered_by": "q10.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CG",
+      "meaning": "原文の表記",
+      "reading": "シージー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.10",
+        "q10.14"
+      ],
+      "kind": "table",
+      "title": "CGの光の表現",
+      "rows": [
+        [
+          "着目点",
+          "何を計算して画像を作る技術かを確認します"
+        ]
+      ]
+    }
+  ]
+}

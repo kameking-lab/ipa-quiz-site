@@ -1,0 +1,325 @@
+{
+  "question_id": "nw-2010a-am2-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "PPP のリンク確立後、チャレンジメッセージを繰り返し送ることができ, それに対して相手がハッシュ関数による計算で得た値を返信する。このようにして相手を認証するプロトコルはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ARP"
+      },
+      {
+        "label_official": "イ",
+        "text": "CHAP"
+      },
+      {
+        "label_official": "ウ",
+        "text": "PAP"
+      },
+      {
+        "label_official": "エ",
+        "text": "PPTP"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "PPPでチャレンジに対してハッシュ計算した値を返す認証プロトコルはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。通信相手の認証。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ピーピーピー のリンク確立後、チャレンジメッセージを繰り返し送ることができ それに対して相手がハッシュ関数による計算で得た値を返信する。このようにして相手を認証するプロトコルはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。アープ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。チャップ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ピーエーピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。ピーピーティーピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピーピーピーでチャレンジに対してハッシュ計算した値を返す認証プロトコルはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ番。チャップ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ハッシュはデータから短い検査用の値を作る計算です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。チャップという内容です。チャップはチャレンジと共有の秘密情報などから計算した応答を検証します。リンク確立後もチャレンジを送り、秘密情報をそのまま送信せず相手を確認できます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。アープという内容です。アープはアイピーブイフォーアドレスからマックアドレスを調べる方式です。ピーピーピーの相手へチャレンジを送り、秘密情報を使ったハッシュ応答で本人を確認する機能ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ピーエーピーという内容です。ピーエーピーは利用者名とパスワードを送って認証する方式です。チャレンジへのハッシュ値を返すチャップと違い、ピーピーピーの認証でも情報のやり取りの方法が異なります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。ピーピーティーピーという内容です。ピーピーティーピーはピーピーピーの通信をアイピーネットワークへ通すトンネリング方式です。相手をチャレンジとハッシュ応答で認証する手順そのものはチャップであり、役割が違います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q9.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "毎回異なる問いに答える仕組みか、固定の情報を送る仕組みかで見分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ARP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "CHAP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "PAP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "PPTP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PPP",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ピーピーピー"
+    },
+    {
+      "literal": "ARP",
+      "meaning": "原文の表記",
+      "reading": "アープ"
+    },
+    {
+      "literal": "CHAP",
+      "meaning": "原文の表記",
+      "reading": "チャップ"
+    },
+    {
+      "literal": "PAP",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ピーエーピー"
+    },
+    {
+      "literal": "PPTP",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ピーピーティーピー"
+    },
+    {
+      "literal": "IPv4",
+      "meaning": "原文の表記",
+      "reading": "アイピーブイフォー"
+    },
+    {
+      "literal": "MAC",
+      "meaning": "隣り合うネットワーク機器の宛先を示す識別子",
+      "reading": "マック"
+    },
+    {
+      "literal": "IP",
+      "meaning": "ネットワークを越えてデータを届ける規則",
+      "reading": "アイピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.10",
+        "q9.11",
+        "q9.12",
+        "q9.13"
+      ],
+      "kind": "compare",
+      "title": "通信相手の認証",
+      "rows": [
+        [
+          "イ",
+          "CHAP"
+        ],
+        [
+          "ア",
+          "ARP"
+        ],
+        [
+          "ウ",
+          "PAP"
+        ],
+        [
+          "エ",
+          "PPTP"
+        ]
+      ],
+      "active": {
+        "q9.10": 0,
+        "q9.11": 1,
+        "q9.12": 2,
+        "q9.13": 3
+      }
+    }
+  ]
+}

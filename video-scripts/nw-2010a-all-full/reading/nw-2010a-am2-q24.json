@@ -1,0 +1,337 @@
+{
+  "question_id": "nw-2010a-am2-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_qs.pdf#page=11",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "オブジェクト指向におけるオブジェクト間の代表的な関係には、is-a と part-of の二つがある。表に示すオブジェクト間の関係の組合せのうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "タイヤと自動車：is-a、人間と動物：part-of、辞書と書物：is-a"
+      },
+      {
+        "label_official": "イ",
+        "text": "タイヤと自動車：is-a、人間と動物：part-of、辞書と書物：part-of"
+      },
+      {
+        "label_official": "ウ",
+        "text": "タイヤと自動車：part-of、人間と動物：is-a、辞書と書物：is-a"
+      },
+      {
+        "label_official": "エ",
+        "text": "タイヤと自動車：part-of、人間と動物：is-a、辞書と書物：part-of"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "オブジェクト間のis-aとpart-ofについて、適切な組み合わせはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。種類と部品の関係。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "オブジェクト指向におけるオブジェクト間の代表的な関係には、イズア と パートオブ の二つがある。表に示すオブジェクト間の関係の組合せのうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q24.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "表の列は、タイヤと自動車、人間と動物、辞書と書物です。各選択肢では、その3組がどの関係になるか、順に読みます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。タイヤと自動車は、イズア、人間と動物は、パートオブ、辞書と書物は、イズア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。タイヤと自動車は、イズア、人間と動物は、パートオブ、辞書と書物は、パートオブ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。タイヤと自動車は、パートオブ、人間と動物は、イズア、辞書と書物は、イズア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。タイヤと自動車は、パートオブ、人間と動物は、イズア、辞書と書物は、パートオブ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "オブジェクト間のイズアとパートオブについて、適切な組み合わせはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ番。タイヤと自動車は、パートオブ、人間と動物は、イズア、辞書と書物は、イズア。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q24.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "オブジェクトとは、仕組みの中で扱う人や物などを表したものです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。タイヤと自動車は、パートオブ、人間と動物は、イズア、辞書と書物は、イズアという内容です。タイヤは自動車の部品でパートオブ、人間は動物の一種でイズア、辞書も書物の一種でイズアです。全体と部分の関係と、種類を分類する関係を区別できます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q24.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。タイヤと自動車は、イズア、人間と動物は、パートオブ、辞書と書物は、イズアという内容です。タイヤは自動車の一種でなく構成部品なのでパートオブです。人間は動物の一種なのでイズアであり、最初の二つが誤りです。辞書と書物の関係だけ合っています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q24.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。タイヤと自動車は、イズア、人間と動物は、パートオブ、辞書と書物は、パートオブという内容です。タイヤは自動車の部分なのでパートオブ、人間は動物の一種なのでイズアです。辞書も書物の一種なのでイズアとなり、三つとも関係の捉え方が違います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q24.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。タイヤと自動車は、パートオブ、人間と動物は、イズア、辞書と書物は、パートオブという内容です。タイヤと自動車、人間と動物の関係は正しいものの、辞書は書物の部品ではありません。書物の一種という分類なので、最後はパートオブでなくイズアです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q24.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "何の一種かを言えるか、全体を作る部品かで区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "タイヤと自動車：is-a、人間と動物：part-of、辞書と書物：is-a",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "タイヤと自動車：is-a、人間と動物：part-of、辞書と書物：part-of",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "タイヤと自動車：part-of、人間と動物：is-a、辞書と書物：is-a",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "タイヤと自動車：part-of、人間と動物：is-a、辞書と書物：part-of",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "is-a",
+      "meaning": "原文の表記",
+      "reading": "イズア"
+    },
+    {
+      "literal": "part-of",
+      "meaning": "原文の表記",
+      "reading": "パートオブ"
+    },
+    {
+      "literal": "：",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "は、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の列は、タイヤと自動車、人間と動物、辞書と書物です。各選択肢では、その3組がどの関係になるか、順に読みます。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "assets/2010-am2-24.png",
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_qs.pdf#page=11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q24.12",
+        "q24.13",
+        "q24.14",
+        "q24.15"
+      ],
+      "kind": "compare",
+      "title": "種類と部品の関係",
+      "rows": [
+        [
+          "ウ",
+          "タイヤと自動車：part-of、人間と動物：is-a、辞書と書物：is-a"
+        ],
+        [
+          "ア",
+          "タイヤと自動車：is-a、人間と動物：part-of、辞書と書物：is-a"
+        ],
+        [
+          "イ",
+          "タイヤと自動車：is-a、人間と動物：part-of、辞書と書物：part-of"
+        ],
+        [
+          "エ",
+          "タイヤと自動車：part-of、人間と動物：is-a、辞書と書物：part-of"
+        ]
+      ],
+      "active": {
+        "q24.12": 0,
+        "q24.13": 1,
+        "q24.14": 2,
+        "q24.15": 3
+      }
+    }
+  ]
+}

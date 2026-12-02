@@ -1,0 +1,322 @@
+{
+  "question_id": "nw-2010a-am2-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_qs.pdf#page=9",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "社内とインターネットの接続点にパケットフィルタリング型ファイアウォールを設置したネットワーク構成において、社内のPCからインターネット上の SMTP サーバに電子メールを送信するとき、ファイアウォールで通過許可とする TCP パケットのポート番号の組合せはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "発信：PCの25→SMTPサーバの1024以上。応答：SMTPサーバの1024以上→PCの25。"
+      },
+      {
+        "label_official": "イ",
+        "text": "発信：PCの1024以上→SMTPサーバの25。応答：SMTPサーバの25→PCの1024以上。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "発信：SMTPサーバの110→PCの1024以上。応答：PCの1024以上→SMTPサーバの110。"
+      },
+      {
+        "label_official": "エ",
+        "text": "発信：SMTPサーバの1024以上→PCの110。応答：PCの110→SMTPサーバの1024以上。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "社内PCから外部SMTPサーバへ送信するとき、通過を許可するTCPポートの組み合わせはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。メール通信のポート。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "社内とインターネットの接続点にパケットフィルタリング型ファイアウォールを設置したネットワーク構成において、社内のピーシーからインターネット上の エスエムティーピー サーバに電子メールを送信するとき、ファイアウォールで通過許可とする ティーシーピー パケットのポート番号の組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "表は、発信と応答について、送信元の機器、宛先の機器、送信元ポート、宛先ポートを並べています。各選択肢で送信元から宛先への順に読みます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。発信は、ピーシーの25からエスエムティーピーサーバの1024以上へ。応答は、エスエムティーピーサーバの1024以上からピーシーの25へ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。発信は、ピーシーの1024以上からエスエムティーピーサーバの25へ。応答は、エスエムティーピーサーバの25からピーシーの1024以上へ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。発信は、エスエムティーピーサーバの110からピーシーの1024以上へ。応答は、ピーシーの1024以上からエスエムティーピーサーバの110へ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。発信は、エスエムティーピーサーバの1024以上からピーシーの110へ。応答は、ピーシーの110からエスエムティーピーサーバの1024以上へ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "社内ピーシーから外部エスエムティーピーサーバへ送信するとき、通過を許可するティーシーピーポートの組み合わせはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ番。発信は、ピーシーの1024以上からエスエムティーピーサーバの25へ。応答は、エスエムティーピーサーバの25からピーシーの1024以上へ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ポート番号は、機器内のどのサービスへ渡すかを示す番号です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。発信は、ピーシーの1024以上からエスエムティーピーサーバの25へ。応答は、エスエムティーピーサーバの25からピーシーの1024以上へ。という内容です。ピーシーの1024以上のポートからサーバの25番へ接続する想定です。応答は送信元と宛先が逆になるため、両方向で対応するポートの組を許可します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。発信は、ピーシーの25からエスエムティーピーサーバの1024以上へ。応答は、エスエムティーピーサーバの1024以上からピーシーの25へ。という内容です。クライアントとサーバのポートが逆です。本問のピーシーは動的ポートからサーバの25番へ接続し、応答はサーバの25番からピーシーの同じ動的ポートへ返ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。発信は、エスエムティーピーサーバの110からピーシーの1024以上へ。応答は、ピーシーの1024以上からエスエムティーピーサーバの110へ。という内容です。110番はポップ3で使うポートで、エスエムティーピーの25番ではありません。また最初の発信元もピーシーではないため、本問のピーシーから電子メールを送る通信と異なります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。発信は、エスエムティーピーサーバの1024以上からピーシーの110へ。応答は、ピーシーの110からエスエムティーピーサーバの1024以上へ。という内容です。ピーシーの110番へサーバ側から接続する形であり、本問のエスエムティーピー送信と方向も違います。ピーシーの動的ポートからサーバの25番へ接続する組合せが必要です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "送信と応答で、送り元と送り先の番号が入れ替わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "発信：PCの25→SMTPサーバの1024以上。応答：SMTPサーバの1024以上→PCの25。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "発信：PCの1024以上→SMTPサーバの25。応答：SMTPサーバの25→PCの1024以上。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "発信：SMTPサーバの110→PCの1024以上。応答：PCの1024以上→SMTPサーバの110。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.14"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "発信：SMTPサーバの1024以上→PCの110。応答：PCの110→SMTPサーバの1024以上。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PC",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "SMTP",
+      "meaning": "メールを送る通信規則",
+      "reading": "エスエムティーピー"
+    },
+    {
+      "literal": "TCP",
+      "meaning": "相手へ確実にデータを届ける通信の規則",
+      "reading": "ティーシーピー"
+    },
+    {
+      "literal": "POP3",
+      "meaning": "種類や番号を示す英数字",
+      "reading": "ポップ3"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表は、発信と応答について、送信元の機器、宛先の機器、送信元ポート、宛先ポートを並べています。各選択肢で送信元から宛先への順に読みます。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "assets/2010-am2-19.png",
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_qs.pdf#page=9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.12",
+        "q19.16"
+      ],
+      "kind": "table",
+      "title": "メール通信のポート",
+      "rows": [
+        [
+          "着目点",
+          "送信と応答で、送り元と送り先の番号が入れ替わります"
+        ]
+      ]
+    }
+  ]
+}

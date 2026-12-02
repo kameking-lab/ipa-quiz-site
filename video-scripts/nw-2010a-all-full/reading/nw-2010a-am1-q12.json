@@ -1,0 +1,373 @@
+{
+  "question_id": "nw-2010a-am1-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_koudo_am1_qs.pdf#page=8",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "図のような IP ネットワークのLAN 環境で、ホストAからホストBにパケットを送信する。LAN1 において、パケット内のイーサネットフレームのあて先と IP データグラムのあて先の組合せとして、適切なものはどれか。ここで、図中の MACn/IPm はホスト又はルータがもつインタフェースの MAC アドレスとIPアドレスを示す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "MAC2 IP2"
+      },
+      {
+        "label_official": "イ",
+        "text": "MAC2 IP3"
+      },
+      {
+        "label_official": "ウ",
+        "text": "MAC3 IP2"
+      },
+      {
+        "label_official": "エ",
+        "text": "MAC3 IP3"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "ホストAからBへ送るとき、LAN1でのフレームとIPデータグラムの宛先はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。通信先のアドレス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような アイピー ネットワークのラン 環境で、ホストエーからホストビーにパケットを送信する。ラン1 において、パケット内のイーサネットフレームのあて先と アイピー データグラムのあて先の組合せとして、適切なものはどれか。ここで、図中の エムエーシーエヌわるアイピーエム はホスト又はルータがもつインタフェースの マック アドレスとアイピーアドレスを示す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q12.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "上にラン1、下にラン2があります。ラン1はホストエーのマック1とアイピー1、ルータのマック3とアイピー3をつなぎます。ラン2はホストビーのマック2とアイピー2、ルータのマック4とアイピー4をつなぎます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。フレームの宛先はマック2。アイピーデータグラムの宛先はアイピー2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。フレームの宛先はマック2。アイピーデータグラムの宛先はアイピー3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。フレームの宛先はマック3。アイピーデータグラムの宛先はアイピー2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。フレームの宛先はマック3。アイピーデータグラムの宛先はアイピー3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ホストエーからビーへ送るとき、ラン1でのフレームとアイピーデータグラムの宛先はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ番。フレームの宛先はマック3。アイピーデータグラムの宛先はアイピー2。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "フレームは直近の機器まで運ぶ入れ物で、中に最終宛先を持つアイピーデータが入ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。フレームの宛先はマック3。アイピーデータグラムの宛先はアイピー2。という内容です。ラン1で最初に届ける相手は、マック3を持つルータです。アイピーの最終宛先はホストビーのアイピー2です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。フレームの宛先はマック2。アイピーデータグラムの宛先はアイピー2。という内容です。アイピー2は最終宛先で合います。しかしマック2はラン2側で、ラン1では直接届きません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q12.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。フレームの宛先はマック2。アイピーデータグラムの宛先はアイピー3。という内容です。マック2のホストはラン2側です。アイピー3も最終宛先のホストの番号ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。フレームの宛先はマック3。アイピーデータグラムの宛先はアイピー3。という内容です。マック3はラン1のルータで合います。アイピーの方は最終宛先の番号2が必要です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q12.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "隣の装置の宛先と、最後に届く相手の宛先を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "MAC2 IP2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q12.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "MAC2 IP3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q12.14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "MAC3 IP2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "MAC3 IP3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q12.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "LAN1",
+      "meaning": "種類や番号を示す英数字",
+      "reading": "ラン1"
+    },
+    {
+      "literal": "IP",
+      "meaning": "ネットワークを越えてデータを届ける規則",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "LAN",
+      "meaning": "建物などの範囲のネットワーク",
+      "reading": "ラン"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "MACn",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エムエーシーエヌ"
+    },
+    {
+      "literal": "IPm",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "アイピーエム"
+    },
+    {
+      "literal": "MAC",
+      "meaning": "隣り合うネットワーク機器の宛先を示す識別子",
+      "reading": "マック"
+    },
+    {
+      "literal": "/",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "わる"
+    },
+    {
+      "literal": "MAC2",
+      "meaning": "種類や番号を示す英数字",
+      "reading": "マック2"
+    },
+    {
+      "literal": "IP2",
+      "meaning": "種類や番号を示す英数字",
+      "reading": "アイピー2"
+    },
+    {
+      "literal": "IP3",
+      "meaning": "種類や番号を示す英数字",
+      "reading": "アイピー3"
+    },
+    {
+      "literal": "MAC3",
+      "meaning": "種類や番号を示す英数字",
+      "reading": "マック3"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "上にラン1、下にラン2があります。ラン1はホストエーのマック1とアイピー1、ルータのマック3とアイピー3をつなぎます。ラン2はホストビーのマック2とアイピー2、ルータのマック4とアイピー4をつなぎます。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "assets/2010-am1-12.png",
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_koudo_am1_qs.pdf#page=8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.12",
+        "q12.13",
+        "q12.14",
+        "q12.15"
+      ],
+      "kind": "compare",
+      "title": "通信先のアドレス",
+      "rows": [
+        [
+          "LAN1内で次に渡す相手",
+          "ルータのMAC3"
+        ],
+        [
+          "通信の最終宛先",
+          "ホストBのIP2"
+        ]
+      ]
+    }
+  ]
+}

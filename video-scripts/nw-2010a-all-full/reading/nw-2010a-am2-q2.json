@@ -1,0 +1,382 @@
+{
+  "question_id": "nw-2010a-am2-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_qs.pdf#page=3",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "図のネットワークで、数字は二つの地点間で同時に使用できる論理回線の多重度を示している。X 地点から Y 地点までには同時に最大幾つの論理回線を使用することができるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "8"
+      },
+      {
+        "label_official": "イ",
+        "text": "9"
+      },
+      {
+        "label_official": "ウ",
+        "text": "10"
+      },
+      {
+        "label_official": "エ",
+        "text": "11"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "区間ごとの多重度が示された網で、XからYまで同時に最大何回線使えますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。同時に使える回線数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のネットワークで、数字は二つの地点間で同時に使用できる論理回線の多重度を示している。エックス 地点から ワイ 地点までには同時に最大幾つの論理回線を使用することができるか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "エックスからエー、ビー、シーへは順に4、4、3回線。エーとビーは2、ビーとシーは1。エーとディーは1、ビーとディーは2、ビーとイーは3。シーとエフは4、エフとイーは2、エフとジーは3。ディーとイーは2、イーとジーは4。ディー、イー、ジーからワイへは順に3、3、6です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。8回線。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。9回線。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。10回線。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。11回線。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "区間ごとの多重度が示された網で、エックスからワイまで同時に最大何回線使えますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ番。10回線。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q2.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "多重度は、1つの区間で同時に使える回線の数です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。10回線という内容です。エックスとエーだけを左側に置くと、境界の多重度は4、3、2、1なので合計10です。エックスからエー、ビー、シーへ3、4、3本を送ります。エーはビーへ2本、ディーへ1本。ビーはディーへ2、イーへ3、シーへ1本です。シーからエフへ4本。エフはイーへ1本とジーへ3本を送り、イーはジーへ1本回します。ディー、イー、ジーからワイへ3、3、4本、合計10本届きます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q2.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。8回線という内容です。エックスかけるエー側からビーかけるシーかけるディー側へ抜ける4本の容量を合計すると10です。例えばディーからワイを3本、イーからワイを3本、ジーからワイを4本使えます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q2.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。9回線という内容です。ディーからワイとイーからワイの各3本に加え、ジーからワイはエフからの3本とイーからの1本を通せます。ジーを経由する分を3本で止めると不足します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q2.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。11回線という内容です。エックスから直接出る回線容量だけなら4たす4たす3イコール11です。ただしエーから先に進めるのはエーからビーの2本とエーからディーの1本までです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q2.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "出発点や到着点の近くだけでなく、途中で詰まる区間も確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "9",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "11",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "G",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ジー"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "かける"
+    },
+    {
+      "literal": "→",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "から"
+    },
+    {
+      "literal": "F",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エフ"
+    },
+    {
+      "literal": "＋",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "たす"
+    },
+    {
+      "literal": "＝",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "エックスからエー、ビー、シーへは順に4、4、3回線。エーとビーは2、ビーとシーは1。エーとディーは1、ビーとディーは2、ビーとイーは3。シーとエフは4、エフとイーは2、エフとジーは3。ディーとイーは2、イーとジーは4。ディー、イー、ジーからワイへは順に3、3、6です。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "assets/2010-am2-2.png",
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_qs.pdf#page=3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.11",
+        "q2.12",
+        "q2.16"
+      ],
+      "kind": "calc",
+      "title": "同時に使える回線数",
+      "rows": [
+        [
+          "上限",
+          "X・Aから残りへ 4 + 3 + 2 + 1 = 10"
+        ],
+        [
+          "途中の振り分け",
+          "BからD・E・Cへ2、3、1"
+        ],
+        [
+          "到着",
+          "D・E・GからYへ計10回線"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "XからA・B・C：4、4、3回線",
+        "AからB・D：2、1回線",
+        "図の各回線の多重度"
+      ]
+    }
+  ]
+}

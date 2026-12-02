@@ -1,0 +1,310 @@
+{
+  "question_id": "nw-2010a-am2-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ネットワーク管理プロトコルである SNMP バージョン1のメッセージタイプのうち、異常や事象の発生を自発的にエージェント自身がマネージャに知らせるために使用するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "get-request"
+      },
+      {
+        "label_official": "イ",
+        "text": "get-response"
+      },
+      {
+        "label_official": "ウ",
+        "text": "set-request"
+      },
+      {
+        "label_official": "エ",
+        "text": "trap"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "SNMPの第1版で、機器側が異常などを自発的に管理側へ知らせるメッセージはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。管理システムへの通知。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ネットワーク管理プロトコルである エスエヌエムピー バージョン1のメッセージタイプのうち、異常や事象の発生を自発的にエージェント自身がマネージャに知らせるために使用するものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q17.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。ゲットリクエスト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。ゲットレスポンス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。セットリクエスト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。トラップ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エスエヌエムピーの第1版で、機器側が異常などを自発的に管理側へ知らせるメッセージはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ番。トラップ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q17.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "管理側から質問する通信と、機器側から異常を伝える通信があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。トラップという内容です。トラップはエージェントが異常や事象を自発的に通知するメッセージです。マネージャが値を定期取得する監視に加え、発生を契機とした通知に利用できます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q17.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。ゲットリクエストという内容です。ゲットリクエストはマネージャからエージェントへの情報取得要求です。エージェントが異常を契機に自発的に知らせる通知とは、起点と目的が異なります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q17.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。ゲットレスポンスという内容です。ゲットレスポンスは要求に対してエージェントが結果を返す応答です。要求を待たず、異常や事象が発生したことを知らせる通知にはトラップを用います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q17.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。セットリクエストという内容です。セットリクエストはマネージャが管理対象の値の変更を要求するメッセージです。エージェント側で起きた事象を自発的に知らせるものではなく、通信の起点も逆です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q17.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "どちらが先に送るメッセージかを確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "get-request",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "get-response",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "set-request",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "trap",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SNMP",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エスエヌエムピー"
+    },
+    {
+      "literal": "get-request",
+      "meaning": "原文の表記",
+      "reading": "ゲットリクエスト"
+    },
+    {
+      "literal": "get-response",
+      "meaning": "原文の表記",
+      "reading": "ゲットレスポンス"
+    },
+    {
+      "literal": "set-request",
+      "meaning": "原文の表記",
+      "reading": "セットリクエスト"
+    },
+    {
+      "literal": "trap",
+      "meaning": "原文の表記",
+      "reading": "トラップ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q17.10",
+        "q17.11",
+        "q17.12",
+        "q17.13"
+      ],
+      "kind": "compare",
+      "title": "管理システムへの通知",
+      "rows": [
+        [
+          "エ",
+          "trap"
+        ],
+        [
+          "ア",
+          "get-request"
+        ],
+        [
+          "イ",
+          "get-response"
+        ],
+        [
+          "ウ",
+          "set-request"
+        ]
+      ],
+      "active": {
+        "q17.10": 0,
+        "q17.11": 1,
+        "q17.12": 2,
+        "q17.13": 3
+      }
+    }
+  ]
+}

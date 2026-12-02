@@ -1,0 +1,336 @@
+{
+  "question_id": "nw-2010a-am2-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_qs.pdf#page=10",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ノード N₁ とノード N₂ の間をノードNを介して通信路で結んだデータ伝送網がある。N₁ と N₂の間の構成について A~Cの三つの案を考えた。ノードは故障しないものとし、各ノード間の通信路が故障する確率は、すべて等しく F(0<F<1)とする。三つの案を、稼働率が高い順に並べたものはどれか。\n\n【構成図の内容】A案：N₁→上側N→N₂とN₁→下側N→N₂の2経路が並列。各経路は2本の通信路が直列。B案：A案に、上側Nと下側Nを結ぶ通信路を1本追加。C案：N₁と一つの中間Nの間を2本の並列通信路、中間NとN₂の間も2本の並列通信路で結ぶ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "B案>A案>C案"
+      },
+      {
+        "label_official": "イ",
+        "text": "B案>C案>A案"
+      },
+      {
+        "label_official": "ウ",
+        "text": "C案>A案>B案"
+      },
+      {
+        "label_official": "エ",
+        "text": "C案>B案>A案"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "各通信路の故障確率が同じとき、接続案AからCの稼働率が高い順はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q23.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。通信路と稼働率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ノード、エヌ1とエヌ2の間を、中間のノード、エヌを介して通信路で結んだデータ伝送網がある。エヌ1とエヌ2の間の構成について、エーからシーまでの3つの案を考えた。ノードは故障しないものとし、各ノード間の通信路が故障する確率はすべて等しく、エフとする。エフは0より大きく1より小さい。3つの案を稼働率が高い順に並べたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q23.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "エー案は上と下に2本ずつの直列の区間があり、別々の2経路です。ビー案は上と下の中間を1本の回線で結びます。シー案は中間が1か所で、前半と後半にそれぞれ2本の並列回線があります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。ビー案、エー案、シー案の順。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。ビー案、シー案、エー案の順。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。シー案、エー案、ビー案の順。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。シー案、ビー案、エー案の順。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "各通信路の故障確率が同じとき、接続案エーからシーの稼働率が高い順はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.10",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ番。シー案、ビー案、エー案の順。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q23.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "直列は経路のすべてが必要で、並列は片方が通れば通信できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。シー案、ビー案、エー案の順。という内容です。条件は、ノードが壊れず、各回線の故障確率が等しいことです。ビー案はエー案に中間を結ぶ線を足すので、途中で切り替えられます。シー案は中間が1か所なので、中間を結ぶ線が必ず使える場合と同じです。中間で切り替えやすい順に、シー、ビー、エーとなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q23.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。ビー案、エー案、シー案の順。という内容です。ビーがエーより高い点は合っていますが、シーは最も高くなります。シーは中間の二経路を自由に組み合わせられ、ビーにある追加リンクの故障による制約もないためです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q23.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。ビー案、シー案、エー案の順。という内容です。ビーの中間リンクが故障したときに使えない経路の組合せも、シーなら利用できます。シーはビーより高くなるため、ビーを最上位にする順序が不適切です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q23.15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。シー案、エー案、ビー案の順。という内容です。シーが最も高い点は合っていますが、ビーはエーに中間リンクを加えて経路を乗り換えられます。エーで通信できる状態を失わず、利用できる状態が増えるのでビーが上です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q23.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "並列の予備がどこにあるかを見て、それぞれの区間が独立に残るかを比べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "B案>A案>C案",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "B案>C案>A案",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "C案>A案>B案",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.15"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "C案>B案>A案",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ビー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "エー案は上と下に2本ずつの直列の区間があり、別々の2経路です。ビー案は上と下の中間を1本の回線で結びます。シー案は中間が1か所で、前半と後半にそれぞれ2本の並列回線があります。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "assets/2010-am2-23.png",
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_qs.pdf#page=10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q23.11",
+        "q23.12",
+        "q23.16"
+      ],
+      "kind": "calc",
+      "title": "通信路と稼働率",
+      "rows": [
+        [
+          "A案",
+          "上下を切り替えられない"
+        ],
+        [
+          "B案",
+          "連絡路が使えれば途中で切り替え"
+        ],
+        [
+          "C案",
+          "途中で常に切り替えられる"
+        ],
+        [
+          "稼働率",
+          "C > B > A"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "故障確率 0 < F < 1",
+        "各通信路で同じF",
+        "中継ノードは故障しない"
+      ]
+    }
+  ]
+}

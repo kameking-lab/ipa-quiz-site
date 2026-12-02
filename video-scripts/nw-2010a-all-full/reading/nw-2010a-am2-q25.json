@@ -1,0 +1,295 @@
+{
+  "question_id": "nw-2010a-am2-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "SOA(Service Oriented Architecture)でサービスを設計する際の注意点のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "可用性を高めるために、ステートフルなインタフェースとする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "業務からの独立性を確保するために、サービスの命名は役割を表すものとする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "業務の変化に対応しやすくするために、サービス間の関係は疎結合にする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "セキュリティを高めるために、一度開発したサービスは再利用しない方がよい。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "SOAでサービスを設計する際の注意点で、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q25.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。サービス同士の依存。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エスオーエー、サービス オリエンテッド アーキテクチャ、でサービスを設計する際の注意点のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q25.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。可用性を高めるために、ステートフルなインタフェースとする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。業務からの独立性を確保するために、サービスの命名は役割を表すものとする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。業務の変化に対応しやすくするために、サービス間の関係は疎結合にする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。セキュリティを高めるために、一度開発したサービスは再利用しない方がよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エスオーエーでサービスを設計する際の注意点で、適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ番。業務の変化に対応しやすくするために、サービス間の関係は疎結合にする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q25.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "サービスは、外から利用できる単位に切り出した機能です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。業務の変化に対応しやすくするために、サービス間の関係は疎結合にするという内容です。サービス間の依存を弱め、公開インタフェースで連携すれば、一つの変更が他へ与える影響を抑えられます。業務変更へ対応しやすくする疎結合の考え方です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q25.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。可用性を高めるために、ステートフルなインタフェースとするという内容です。状態をサービス側に保持すると、障害時に別サーバへその状態を引き継ぐ必要が生じます。ステートフルにすれば可用性が高くなるという一般的な関係はありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q25.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。業務からの独立性を確保するために、サービスの命名は役割を表すものとするという内容です。エスオーエーでは業務の機能と意味を明確にした責務や粒度の設計が重要です。名称を役割に合わせただけで業務から独立できるわけではなく、命名だけでは不十分です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q25.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。セキュリティを高めるために、一度開発したサービスは再利用しない方がよいという内容です。再利用はエスオーエーの利点の一つです。再利用を避けるだけで安全になるわけではなく、認証、認可や公開範囲を適切に設計して、安全に再利用する必要があります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q25.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1つの機能を変えたときに、周りをまとめて変えずに済むかを考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "可用性を高めるために、ステートフルなインタフェースとする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "業務からの独立性を確保するために、サービスの命名は役割を表すものとする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "業務の変化に対応しやすくするために、サービス間の関係は疎結合にする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "セキュリティを高めるために、一度開発したサービスは再利用しない方がよい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SOA",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エスオーエー"
+    },
+    {
+      "literal": "Service Oriented Architecture",
+      "meaning": "原文の表記",
+      "reading": "サービス オリエンテッド アーキテクチャ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q25.10",
+        "q25.11",
+        "q25.12",
+        "q25.13"
+      ],
+      "kind": "compare",
+      "title": "サービス同士の依存",
+      "rows": [
+        [
+          "ウ",
+          "業務の変化に対応しやすくするために、サービス間の関係は疎結合にする"
+        ],
+        [
+          "ア",
+          "可用性を高めるために、ステートフルなインタフェースとする"
+        ],
+        [
+          "イ",
+          "業務からの独立性を確保するために、サービスの命名は役割を表すものとする"
+        ],
+        [
+          "エ",
+          "セキュリティを高めるために、一度開発したサービスは再利用しない方がよい"
+        ]
+      ],
+      "active": {
+        "q25.10": 0,
+        "q25.11": 1,
+        "q25.12": 2,
+        "q25.13": 3
+      }
+    }
+  ]
+}

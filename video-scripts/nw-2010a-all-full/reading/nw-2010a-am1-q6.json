@@ -1,0 +1,283 @@
+{
+  "question_id": "nw-2010a-am1-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "ほとんどのプログラムの大きさがページサイズの半分以下のシステムにおいて、ページサイズを半分にしたときに予想されるものはどれか。ここで、このシステムは主記憶が不足しがちで、多重度やスループットなどはシステム性能の限界で運用しているものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ページサイズが小さくなるので、領域管理などのオーバヘッドが減少する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "ページ内に余裕がなくなるので、ページ置換えによってシステム性能が低下する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ページ内の無駄な空き領域が減少するので、主記憶不足が緩和される。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ページフォールトの回数が増加するので、システム性能が低下する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "プログラムがほぼ半ページ以下のとき、ページサイズを半分にすると何が予想されますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。主記憶の分割単位。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ほとんどのプログラムの大きさがページサイズの半分以下のシステムにおいて、ページサイズを半分にしたときに予想されるものはどれか。ここで、このシステムは主記憶が不足しがちで、多重度やスループットなどはシステム性能の限界で運用しているものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。ページサイズが小さくなるので、領域管理などのオーバヘッドが減少する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。ページ内に余裕がなくなるので、ページ置換えによってシステム性能が低下する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ページ内の無駄な空き領域が減少するので、主記憶不足が緩和される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。ページフォールトの回数が増加するので、システム性能が低下する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プログラムがほぼ半ページ以下のとき、ページサイズを半分にすると何が予想されますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ番。ページ内の無駄な空き領域が減少するので、主記憶不足が緩和される。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q6.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ページは、主記憶を管理するために分けた枠です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。ページ内の無駄な空き領域が減少するので、主記憶不足が緩和されるという内容です。ページサイズを半分にすると、各ページに割り当てられる主記憶領域が小さくなります。これにより、プログラムが必要とするデータ量に対してページ内の無駄な空き領域、内部断片化、が減少し、主記憶の利用効率が向上します。結果として、システムが抱える主記憶不足の状況が緩和されることが期待できます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q6.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。ページサイズが小さくなるので、領域管理などのオーバヘッドが減少するという内容です。小さく分けると、ページの管理項目が増える場合があります。管理の手間が必ず減るとは言えません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q6.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。ページ内に余裕がなくなるので、ページ置換えによってシステム性能が低下するという内容です。ほとんどのプログラムは半分以下です。小さくしても1ページに収まるので、余りが減ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。ページフォールトの回数が増加するので、システム性能が低下するという内容です。ほとんどのプログラムは半分でも1ページに収まります。ページを追加で読み込む回数が増えるとは言えません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q6.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "枠に小さなデータを置くときに、枠内に残る使えない部分を考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ページサイズが小さくなるので、領域管理などのオーバヘッドが減少する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ページ内に余裕がなくなるので、ページ置換えによってシステム性能が低下する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "ページ内の無駄な空き領域が減少するので、主記憶不足が緩和される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ページフォールトの回数が増加するので、システム性能が低下する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.10",
+        "q6.11",
+        "q6.12",
+        "q6.13"
+      ],
+      "kind": "compare",
+      "title": "主記憶の分割単位",
+      "rows": [
+        [
+          "ウ",
+          "ページ内の無駄な空き領域が減少するので、主記憶不足が緩和される"
+        ],
+        [
+          "ア",
+          "ページサイズが小さくなるので、領域管理などのオーバヘッドが減少する"
+        ],
+        [
+          "イ",
+          "ページ内に余裕がなくなるので、ページ置換えによってシステム性能が低下する"
+        ],
+        [
+          "エ",
+          "ページフォールトの回数が増加するので、システム性能が低下する"
+        ]
+      ],
+      "active": {
+        "q6.10": 0,
+        "q6.11": 1,
+        "q6.12": 2,
+        "q6.13": 3
+      }
+    }
+  ]
+}

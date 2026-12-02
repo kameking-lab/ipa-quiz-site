@@ -1,0 +1,316 @@
+{
+  "question_id": "nw-2010a-am2-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_nw_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "表示解像度が1,000×800 ドットで、色数が65,536色 (2^16色)を表示するのに最低限必要なビデオメモリ容量は何Mバイトか。ここで,1M バイト=1,000k バイト,1k バイト=1,000 バイトとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1.6"
+      },
+      {
+        "label_official": "イ",
+        "text": "3.2"
+      },
+      {
+        "label_official": "ウ",
+        "text": "6.4"
+      },
+      {
+        "label_official": "エ",
+        "text": "12.8"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "1,000×800ドットで65,536色を表示するのに、最低何MBのビデオメモリが必要ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。映像用の記憶容量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表示解像度が1000かける800 ドットで、色数が65536色 かっこ、2のべき乗16色、かっこ閉じを表示するのに最低限必要なビデオメモリ容量は何メガバイトか。ここで1メガ バイトイコール1000ケー バイト1ケー バイトイコール1000バイトとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q22.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。1.6メガバイト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。3.2メガバイト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。6.4メガバイト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。12.8メガバイト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1000かける800ドットで65536色を表示するのに、最低何メガバイトのビデオメモリが必要ですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア番。1.6メガバイト。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q22.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "1画素の色を見分けるには、色の種類に応じたビット数が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。1.6メガバイトという内容です。条件は横1000、縦800ドット、65536色です。2の16乗が65536なので、1画素に16ビット、つまり2バイトを使います。1000に800と2を掛けると160万バイトです。設問では100万バイトを1メガバイトとするので、1.6メガバイトです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q22.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。3.2メガバイトという内容です。3.2メガバイトは1画素4バイトとして数えた値です。指定の65536色は16ビットで表せるため、1画素2バイトとして800000画素分を計算します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q22.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。6.4メガバイトという内容です。6.4メガバイトは1画素8バイトを見込む容量です。本問の色数では16ビットイコール2バイトで足りるため、最低限の容量は800000かける2で求めます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q22.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。12.8メガバイトという内容です。12.8メガバイトは16ビットを16バイトとして掛けた値です。ビットを8で割ってバイトへ換算し、1画素2バイトにしてから画素数を掛ける必要があります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q22.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1画素のビット数を求め、画素数を掛けてからバイトへ直します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "1.6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "3.2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "6.4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "12.8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "M",
+      "meaning": "原文の表記",
+      "reading": "メガ"
+    },
+    {
+      "literal": "k",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ケー"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "かける"
+    },
+    {
+      "literal": "^",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "のべき乗"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "イコール"
+    },
+    {
+      "literal": "MB",
+      "meaning": "データ量の単位",
+      "reading": "メガバイト"
+    },
+    {
+      "literal": "＝",
+      "meaning": "原文の式・順序・項目の区切り",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.09",
+        "q22.10",
+        "q22.14"
+      ],
+      "kind": "calc",
+      "title": "映像用の記憶容量",
+      "rows": [
+        [
+          "1画素のデータ量",
+          "65,536 = 2¹⁶ → 16ビット = 2バイト"
+        ],
+        [
+          "総バイト数",
+          "1,000 × 800 × 2 = 1,600,000 B"
+        ],
+        [
+          "MBに換算",
+          "1.6 MB"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "1,000 × 800ドット",
+        "65,536色",
+        "1 MB = 1,000 kB",
+        "1 kB = 1,000 B"
+      ]
+    }
+  ]
+}

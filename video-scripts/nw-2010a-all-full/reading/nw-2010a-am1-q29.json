@@ -1,0 +1,320 @@
+{
+  "question_id": "nw-2010a-am1-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_koudo_am1_qs.pdf#page=14",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "表の事業計画案に対して、新規設備投資に伴う減価償却費(固定費)の増加 1,000万円を織り込み,かつ,売上総利益を 3,000 万円とするようにしたい。変動費率に変化がないとすると、売上高の増加を何万円にすればよいか。\n\n〔事業計画案：単位万円〕\n売上高20,000。\n売上原価：変動費10,000、固定費8,000、計18,000。\n売上総利益2,000。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2,000"
+      },
+      {
+        "label_official": "イ",
+        "text": "3,000"
+      },
+      {
+        "label_official": "ウ",
+        "text": "4,000"
+      },
+      {
+        "label_official": "エ",
+        "text": "5,000"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "固定費が1,000万円増え、売上総利益を3,000万円にするには売上を何万円増やしますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q29.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。必要な売上高の増加。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表の事業計画案に、新規設備投資に伴う減価償却費、つまり固定費の増加1000万円を織り込み、かつ、売上総利益を3000万円にしたい。変動費率に変化がないとすると、売上高の増加を何万円にすればよいか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q29.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "単位は万円です。売上高20000、変動費10000、固定費8000。売上原価の計は18000、売上総利益は2000です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。2000万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。3000万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。4000万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。5000万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "固定費が1000万円増え、売上総利益を3000万円にするには売上を何万円増やしますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ番。4000万円。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q29.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "変動費は売上とともに変わり、固定費はここでは売上にかかわらず掛かります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。4000万円という内容です。条件は売上20000万円、変動費10000万円、固定費8000万円、固定費の増加1000万円、目標利益3000万円です。10000を20000で割ると変動費率は0.5です。増加後の固定費9000に目標利益3000を足します。売上の半分がこれを賄うので、12000を0.5で割り、24000万円です。現在の20000万円を引き、4000万円の増収です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q29.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。2000万円という内容です。2000万円の増収では、変動費が半分掛かり、増えた固定費1000万円と相殺されます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q29.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。3000万円という内容です。3000万円の増収なら変動費が1500万円増えます。固定費の増加も引くと利益は2500万円です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q29.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。5000万円という内容です。5000万円の増収では利益が3500万円になり、3000万円を超えます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q29.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "必要な売上高を逆算し、現在の売上高を引きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "2,000",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q29.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "3,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "4,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "5,000",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q29.15"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "単位は万円です。売上高20000、変動費10000、固定費8000。売上原価の計は18000、売上総利益は2000です。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "assets/2010-am1-29.png",
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_koudo_am1_qs.pdf#page=14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q29.11",
+        "q29.12",
+        "q29.16"
+      ],
+      "kind": "calc",
+      "title": "必要な売上高の増加",
+      "rows": [
+        [
+          "変動費率",
+          "10,000 ÷ 20,000 = 0.5"
+        ],
+        [
+          "投資後の固定費",
+          "8,000 + 1,000 = 9,000万円"
+        ],
+        [
+          "必要な売上",
+          "(3,000 + 9,000) ÷ 0.5 = 24,000万円"
+        ],
+        [
+          "増収の額",
+          "24,000 − 20,000 = 4,000万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "売上20,000万円",
+        "変動費10,000万円",
+        "固定費8,000万円から1,000万円増",
+        "目標利益3,000万円"
+      ]
+    }
+  ]
+}

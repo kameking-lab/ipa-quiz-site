@@ -1,0 +1,316 @@
+{
+  "question_id": "nw-2010a-am1-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004d6f-att/2010h22a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "容量がa Mバイトでアクセス時間がxナノ秒のキャッシュメモリと、容量がb Mバイトでアクセス時間がy ナノ秒の主記憶をもつシステムにおいて、CPUからみた、主記憶とキャッシュメモリとを合わせた平均アクセス時間を表す式はどれか。ここで、読み込みたいデータがキャッシュメモリに存在しない確率をrとし、キャッシュメモリ管理に関するオーバヘッドは無視できるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "(1-r)・a/(a+b)・x + r・b/(a+b)・y"
+      },
+      {
+        "label_official": "イ",
+        "text": "(1-r)・x+r・y"
+      },
+      {
+        "label_official": "ウ",
+        "text": "r・a/(a+b)・x + (1-r)・b/(a+b)・y"
+      },
+      {
+        "label_official": "エ",
+        "text": "r・x + (1-r)・y"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "キャッシュにない確率がrのとき、キャッシュと主記憶を合わせた平均アクセス時間の式はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。平均アクセス時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "容量がエー メガバイトでアクセス時間がエックスナノ秒のキャッシュメモリと、容量がビー メガバイトでアクセス時間がワイ ナノ秒の主記憶をもつシステムにおいて、シーピーユーからみた、主記憶とキャッシュメモリとを合わせた平均アクセス時間を表す式はどれか。ここで、読み込みたいデータがキャッシュメモリに存在しない確率をアールとし、キャッシュメモリ管理に関するオーバヘッドは無視できるものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q4.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番。かっこ1ひくアール、かっこ閉じ、と、エーをかっこエーたすビーかっこ閉じで割った値と、エックスを掛ける。それに、アールと、ビーをかっこエーたすビーかっこ閉じで割った値と、ワイを掛けた値を足す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番。かっこ1ひくアール、かっこ閉じ、掛けるエックス。これにアール掛けるワイを足す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。アールと、エーをかっこエーたすビーかっこ閉じで割った値と、エックスを掛ける。それに、かっこ1ひくアールかっこ閉じと、ビーをかっこエーたすビーかっこ閉じで割った値と、ワイを掛けた値を足す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番。アール掛けるエックス。これに、かっこ1ひくアールかっこ閉じ、掛けるワイを足す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "キャッシュにない確率がアールのとき、キャッシュと主記憶を合わせた平均アクセス時間の式はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ番。かっこ1ひくアール、かっこ閉じ、掛けるエックス。これにアール掛けるワイを足す。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "キャッシュはよく使うデータを速く取り出す保存場所です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番。かっこ1ひくアール、かっこ閉じ、掛けるエックス。これにアール掛けるワイを足す。という内容です。キャッシュにない確率がアールなら、ある確率は1からアールを引いた値です。前者に主記憶の時間、後者にキャッシュの時間を掛け、足します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番。かっこ1ひくアール、かっこ閉じ、と、エーをかっこエーたすビーかっこ閉じで割った値と、エックスを掛ける。それに、アールと、ビーをかっこエーたすビーかっこ閉じで割った値と、ワイを掛けた値を足す。という内容です。アクセス時間に掛ける重みは読み出す確率です。2つの記憶装置の容量の比は掛けません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番。アールと、エーをかっこエーたすビーかっこ閉じで割った値と、エックスを掛ける。それに、かっこ1ひくアールかっこ閉じと、ビーをかっこエーたすビーかっこ閉じで割った値と、ワイを掛けた値を足す。という内容です。確率とアクセス先が入れ替わっています。記憶装置全体の容量比も不要です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番。アール掛けるエックス。これに、かっこ1ひくアールかっこ閉じ、掛けるワイを足す。という内容です。アールはキャッシュにない確率です。キャッシュの時間に掛けると読み出す場所が逆になります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "各場所を読む時間にそこを選ぶ確率を掛け、足します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "(1-r)・a/(a+b)・x + r・b/(a+b)・y",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q4.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "(1-r)・x+r・y",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "r・a/(a+b)・x + (1-r)・b/(a+b)・y",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q4.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "r・x + (1-r)・y",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q4.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "M",
+      "meaning": "原文の表記",
+      "reading": "メガ"
+    },
+    {
+      "literal": "x",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "y",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "CPU",
+      "meaning": "命令を実行する装置",
+      "reading": "シーピーユー"
+    },
+    {
+      "literal": "r",
+      "meaning": "英字の略称・変数・記号",
+      "reading": "アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.09",
+        "q4.10",
+        "q4.14"
+      ],
+      "kind": "calc",
+      "title": "平均アクセス時間",
+      "rows": [
+        [
+          "キャッシュ側",
+          "(1 − r) × x"
+        ],
+        [
+          "主記憶側",
+          "r × y"
+        ],
+        [
+          "平均時間",
+          "(1 − r) × x + r × y"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "キャッシュ x ns",
+        "主記憶 y ns",
+        "キャッシュミス率 r",
+        "管理の追加時間なし"
+      ]
+    }
+  ]
+}
