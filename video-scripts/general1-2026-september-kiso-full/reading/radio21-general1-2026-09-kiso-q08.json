@@ -33,7 +33,7 @@
     "answer_official_label": "4"
   },
   "ask": {
-    "text": "抵抗とコイルとコンデンサの直列共振について、誤っている記述はどれですか。",
+    "text": "抵抗、コイル、コンデンサを直列につないで共振するとき、各部の電圧や電流で誤っている記述を1つ選べ。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -144,7 +144,7 @@
       "id": "ask-10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "抵抗とコイルとコンデンサの直列共振について、誤っている記述はどれですか。",
+      "say": "抵抗、コイル、コンデンサを直列につないで共振するとき、各部の電圧や電流で誤っている記述を一つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "交流では、各電圧の大きさに加えて位相、つまり波のずれを考えます。四番が問う二点間には、コイルとコンデンサがあります。共振時、この二つの電圧は大きさが同じで半周期ずれます。向きが逆の二本の矢印を足すのと同じで、合計はゼロです。抵抗には電源の電圧がかかるので、一番の電流は電源電圧を抵抗で割ります。",
+      "say": "4番は、コイルとコンデンサの両端を合わせた電圧が電源電圧と同じだとしています。直列共振では、これら2つの電圧の大きさは同じです。波の山と谷の時刻が半周期ずれるので、足すとゼロです。よって4番の記述は誤りです。5番の位相差パイラジアンは、その半周期を表します。1番は、抵抗だけが残るので電源電圧を抵抗で割ります。2番は、コンデンサの電圧が抵抗の電圧より4分の1周期遅れます。3番は、1番の電流にコイルでの電流の流れにくさを掛ける式です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "V̇/R",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "V̇_R と V̇_C の位相差は π/2〔rad〕。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "V̇_L の大きさは V̇ の大きさの X_L/R 倍。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "π",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
