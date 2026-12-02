@@ -29,7 +29,7 @@
     "answer_official_label": "ア"
   },
   "ask": {
-    "text": "条件①〜④を全て満たすとき、出版社と著者と本の関係を示すE-R図はどれか。ここで、E-R図の表記法は次のとおりとする。",
+    "text": "出版社に著者が複数、著者に出版社が1社、本が複数、本に著者が1人。この関係を表すE-R図を選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -138,7 +138,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "条件番号1、から番号4、を全て満たすとき、出版社と著者と本の関係を示すイーひくアール図はどれか。ここで、イーひくアール図の表記法は次のとおりとする。",
+      "say": "出版社に著者が複数、著者に出版社が1社、本が複数、本に著者が1人。この関係を表す図を1つ選んでください。",
       "transform_codes": [
         "format",
         "label",
@@ -164,7 +164,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは「出版社 から、次に、 著者 から、次に、 本」という内容でした。矢印は1側から多側へ向きます。出版社1社に対して著者は複数なので「出版社から、次に、著者」、著者1人に対して本は複数なので「著者から、次に、本」です。この二つをつなげたアが条件を満たします。矢印を逆にすると、複数の出版社と契約する著者や、複数の著者が書く1冊の本という関係になってしまいます。",
+      "say": "アは、出版社から著者に矢印が向き、著者から本にも矢印が向きます。イーアール図は、ものとものの関係を示す図です。この問の矢印は、1つの側から複数の側へ向きます。出版社1社に著者が複数いて、著者1人に本が複数あるので、どちらもアの向きになります。イは本から著者へ向きます。1冊を複数の著者が書く関係になってしまいます。ウは著者から出版社へ向きます。著者1人が何社とも契約することになり、条件と合いません。エは著者から出版社へ、本から著者へ向きます。2本ともアとは反対なので、契約と執筆の両方で条件を外れます。",
       "transform_codes": [
         "format",
         "label",
@@ -173,6 +173,16 @@
         "oral_syntax"
       ],
       "choice_label": "ア"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "矢印を読むときは、1つの側がどこかを関係ごとに確かめましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [
@@ -189,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "出版社 → 著者 ← 本",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -197,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "出版社 ← 著者 → 本",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -205,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "出版社 ← 著者 ← 本",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     }
   ],
@@ -214,14 +224,28 @@
       "after_segment": [
         "reason-1"
       ],
-      "kind": "table",
-      "title": "条件①〜④",
+      "kind": "compare",
+      "title": "出版社・著者・本の関係",
       "rows": [
         [
-          "出版社 → 著者 → 本",
-          "矢印は1側から多側へ向きます"
+          "ア",
+          "出版社 → 著者 → 本"
+        ],
+        [
+          "イ",
+          "出版社 → 著者 ← 本"
+        ],
+        [
+          "ウ",
+          "出版社 ← 著者 → 本"
+        ],
+        [
+          "エ",
+          "出版社 ← 著者 ← 本"
         ]
-      ]
+      ],
+      "progressive": true,
+      "caption": "矢印は1の側から複数の側へ向く"
     }
   ],
   "figures": [
@@ -243,5 +267,12 @@
     "/questions/ip/2021-cbt-qc14/q70-choice-イ.webp",
     "/questions/ip/2021-cbt-qc14/q70-choice-ウ.webp",
     "/questions/ip/2021-cbt-qc14/q70-choice-エ.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "E-R図",
+      "meaning": "対象ごとに相手とつながる数を図にする方法",
+      "reading": "イーアール図"
+    }
   ]
 }
