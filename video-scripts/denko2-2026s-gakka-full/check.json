@@ -944,28 +944,29 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:10:10+09:00",
+    "checked_at": "2026-12-02T16:15:44+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
     "checked_questions": 50,
     "changed_questions": 15,
     "held_questions": 0,
-    "mechanical_status": "PASS",
+    "mechanical_status": "PASS_WITH_EXISTING_WARNINGS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
       {
         "question_id": "denko2-2026-second-gakka-q1",
         "status": "PASS",
-        "sha256": "e77acdb017647a79335fc677250c1e833500081accdb61a417fec67ccbaf97a7",
+        "sha256": "cbe4fdaad214e8f2d6776f56585627964e64f8c630b176540ccb2040df1412ce",
         "changes": [
           "ask",
           "choice_recap"
@@ -989,7 +990,7 @@
       {
         "question_id": "denko2-2026-second-gakka-q5",
         "status": "PASS",
-        "sha256": "775afa69675e873042fbc241f518cea2e9bf3dcf35277b038bdc6aac8854c53f",
+        "sha256": "00cb7be0151b6b48a50b543d590c39c3a6497ae69f46093de61210344f3cf956",
         "changes": [
           "ask"
         ]
@@ -997,7 +998,7 @@
       {
         "question_id": "denko2-2026-second-gakka-q6",
         "status": "PASS",
-        "sha256": "dae7967c1b423d621a0771ad94bb18e92e6a9e7c7328100d6ee9d6aa17522e5c",
+        "sha256": "7c548eb2402001f0292f3fec521bfd99329846ba1634c1eaf0baf86b4765bb0c",
         "changes": [
           "ask"
         ]
@@ -1005,7 +1006,7 @@
       {
         "question_id": "denko2-2026-second-gakka-q7",
         "status": "PASS",
-        "sha256": "07709a84793c07a461809df65203d40883c969360748ed8e4886ae76505ed071",
+        "sha256": "688e4c2a9658b984e9bf2bf330118dd190f8199cc01350e75fe04f4f42b721d3",
         "changes": [
           "ask",
           "choice_recap"
@@ -1018,10 +1019,13 @@
       },
       {
         "question_id": "denko2-2026-second-gakka-q9",
-        "status": "PASS",
-        "sha256": "9e99985faacdfbeef2a0917b396ee76c8895d77fa2c3aec85d2838ab0427f029",
+        "status": "WARN",
+        "sha256": "d44c44447e5091b8fe23673b23c9cb86c204fd2771b09a5c7c3efe2055b58842",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1051,10 +1055,13 @@
       },
       {
         "question_id": "denko2-2026-second-gakka-q15",
-        "status": "PASS",
-        "sha256": "b811c600f19fc89868cfb33a447ba96471f68696dc1469a5b75790221baefe0e",
+        "status": "WARN",
+        "sha256": "cc1fac5069b2157e44f51526da773a3dd734b657f1f956ccd281b9cb43f8f90e",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1105,7 +1112,7 @@
       {
         "question_id": "denko2-2026-second-gakka-q25",
         "status": "PASS",
-        "sha256": "fd5597afd55b232f2c25463e37dcaf0241e5b58c6b24a49131774fa4c0c47e09",
+        "sha256": "66d60cf928e9abf6e27a9b1f29be96fc69860269be6da6d6e14a5ca437ac3d4c",
         "changes": [
           "ask"
         ]
@@ -1113,7 +1120,7 @@
       {
         "question_id": "denko2-2026-second-gakka-q26",
         "status": "PASS",
-        "sha256": "b4656f1073b1f2100d2550c7415d3e9dfcc674c6666c7831898f99bd52b10d6f",
+        "sha256": "c5033fc611448c4ec153307becdf41aca4cfc29d96ec7530c3ba219634b8b4be",
         "changes": [
           "ask"
         ]
@@ -1126,7 +1133,7 @@
       {
         "question_id": "denko2-2026-second-gakka-q28",
         "status": "PASS",
-        "sha256": "aa6744c8b0464f46eb96b37bfc8184d04005938c725cccf69a0f5501ee9847bd",
+        "sha256": "7003c1e79b4cb6b43c63c1e5afab40a7dbe42d7a346d4430cebe3b3e8b10cf74",
         "changes": [
           "ask"
         ]
@@ -1179,7 +1186,7 @@
       {
         "question_id": "denko2-2026-second-gakka-q38",
         "status": "PASS",
-        "sha256": "f45f974bf1446817b10d65bc3752bfa4bb7568c5b9576c1c5118c50ce47d2550",
+        "sha256": "75d1f469a2096bd4cacf0034886da1c03ecd74d8a43accf07a188ed55452ad97",
         "changes": [
           "ask",
           "word_break",
@@ -1189,7 +1196,7 @@
       {
         "question_id": "denko2-2026-second-gakka-q39",
         "status": "PASS",
-        "sha256": "eb7778c442aba040d129c5472516ca7ac730a71134b0dd2eabe3001edd3356be",
+        "sha256": "918d1ea78c96057336b3489df0bef0d32f4b7de3b05de84f2a4ce6651cb94d60",
         "changes": [
           "ask"
         ]
@@ -1212,7 +1219,7 @@
       {
         "question_id": "denko2-2026-second-gakka-q43",
         "status": "PASS",
-        "sha256": "424cd8d179dd1b9d5dfc489a0bb20ea245ec63bb817646a26a35fd95631ede84",
+        "sha256": "88aca361affebb5bb849a44fa2c8bc686b8fd09dbad16b350a5ae27d00f2f03e",
         "changes": [
           "ask"
         ]
@@ -1224,10 +1231,13 @@
       },
       {
         "question_id": "denko2-2026-second-gakka-q45",
-        "status": "PASS",
-        "sha256": "0f2e0bf649fe6ff8da33f69379bc1d46aa95030833e109753f87e273766d6398",
+        "status": "WARN",
+        "sha256": "a2db74481bfa4c527fcb2e2493368abe3bb94c1c6aac998c9ebad3ace1c55a91",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1242,10 +1252,13 @@
       },
       {
         "question_id": "denko2-2026-second-gakka-q48",
-        "status": "PASS",
-        "sha256": "3f401192cdf6ee4e5f97e430fefdb35118cca3e55f2f8394f63a882dd7f23f34",
+        "status": "WARN",
+        "sha256": "04771369e439c94f5083fb1140d6d0e24e9498d55fa6cf9d980f89cf1aae06db",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1256,11 +1269,15 @@
       {
         "question_id": "denko2-2026-second-gakka-q50",
         "status": "PASS",
-        "sha256": "a7e5a6f76b1c9e92299218d977b81d2f37149d9bb3d080f6a09673974b8b3d9b",
+        "sha256": "f11927eb76c55b21e67aab9b7970a4a981dfe1457e88e2b23112c1dc5f097f7a",
         "changes": [
           "ask"
         ]
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": false
+    }
   }
 }
