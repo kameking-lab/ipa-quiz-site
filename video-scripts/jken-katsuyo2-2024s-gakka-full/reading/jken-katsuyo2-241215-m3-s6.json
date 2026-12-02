@@ -31,7 +31,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "問題3の解答欄6に当てはまる選択肢を一つ選べ。",
+    "text": "大文字I、小文字o、大文字Tを表す、16進数の文字コードの組み合わせを一つ選べ。",
     "direction": "correct",
     "selection": "one"
   },
@@ -149,7 +149,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "問題3の解答欄6に当てはまる選択肢を一つ選べ。",
+      "say": "大文字アイ、小文字オー、大文字ティーを表す、16進数の文字コードの組み合わせを一つ選べ。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、496エフ54、という内容でした。条件は、8ビット、16ビット、7ビット、1ビット、2バイトです。表の列を16進数の上位桁、行を下位桁として読む。アイ、o、ティーはそれぞれ49、6ファラド、54になる。4ファラドは大文字のオーなので、これはアイオーティーを表します。",
+      "say": "イは、16進数の49、6エフ、54です。文字コード表で、列を上の桁、行を下の桁として読みます。大文字アイは49、小文字オーは6エフ、大文字ティーは54です。3文字分を順に並べるとイに合います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "4ファラドは大文字のオーなので、これはアイオーティーを表します。",
+      "say": "16進数の文字コードを読むときは、同じ文字でも大文字と小文字で別の値になることを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -262,8 +262,8 @@
     },
     {
       "literal": "IoT",
-      "meaning": "略語の読み",
-      "reading": "アイオーティー"
+      "meaning": "大文字I、小文字o、大文字Tの順",
+      "reading": "大文字アイ、小文字オー、大文字ティー"
     },
     {
       "literal": "JIS",
@@ -359,6 +359,16 @@
       "literal": "IOT",
       "meaning": "英字または略語",
       "reading": "アイオーティー"
+    },
+    {
+      "literal": "6F",
+      "meaning": "小文字oに対応する16進数の文字コード",
+      "reading": "6エフ"
+    },
+    {
+      "literal": "4F",
+      "meaning": "大文字Oに対応する16進数の文字コード",
+      "reading": "4エフ"
     }
   ],
   "figures": [
