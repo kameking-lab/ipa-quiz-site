@@ -57,11 +57,12 @@
       "id": "q44.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "日本産業規格、ジス、では、多管円筒形熱交換器のクラスアイ及びアイアイの拡管の長さについて、伝熱管の拡管の長さは伝熱管径の2倍若しくは50ミリメートル、又は管板の厚さから空欄を減じた値のうちのいずれか小さい値以上とする。",
+      "say": "日本産業規格、ジス、では、多管円筒形熱交換器のクラスアイ及び2の拡管の長さについて、伝熱管の拡管の長さは伝熱管径の2倍若しくは50ミリメートル、又は管板の厚さから空欄を減じた値のうちのいずれか小さい値以上とする。",
       "transform_codes": [
         "label",
         "number_unit",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -125,7 +126,9 @@
       "role": "ask",
       "source_ref": "prompt",
       "say": "日本産業規格によれば、熱交換器の拡管長さについて、適切なものを1つ選べ。",
-      "transform_codes": [],
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": null
     },
     {
@@ -142,12 +145,20 @@
       "id": "q44.11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロの、3ミリメートル、についてです。設問の管板厚さから差し引く寸法は3ミリメートルです。伝熱管径の2倍、50ミリメートル、管板厚さから3ミリメートルを引いた値という三つの条件を対応させます。",
+      "say": "ロ。3ミリメートル。設問の管板厚さから差し引く寸法は3ミリメートルです。伝熱管径の2倍、50ミリメートル、管板厚さから3ミリメートルを引いた値という三つの条件を対応させます。",
       "transform_codes": [
         "number_unit",
         "format"
       ],
       "choice_label": "ロ"
+    },
+    {
+      "id": "q44.alt",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "これらは同じ理由で外れるので、まとめます。イの1ミリメートル、ハの5ミリメートル、ニの7ミリメートル。この問いで必要な値や条件は、先ほど確かめた3ミリメートルです。",
+      "transform_codes": [],
+      "choice_label": null
     },
     {
       "id": "q44.12",
@@ -167,7 +178,7 @@
       "judgement_span": "1mm",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q44.11"
+      "covered_by": "q44.alt"
     },
     {
       "choice_label": "ロ",
@@ -183,7 +194,7 @@
       "judgement_span": "5mm",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q44.11"
+      "covered_by": "q44.alt"
     },
     {
       "choice_label": "ニ",
@@ -191,7 +202,7 @@
       "judgement_span": "7mm",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q44.11"
+      "covered_by": "q44.alt"
     }
   ],
   "symbols": [
@@ -217,8 +228,8 @@
     },
     {
       "literal": "II",
-      "meaning": "英字をそのまま読む",
-      "reading": "アイアイ"
+      "meaning": "ローマ数字の2",
+      "reading": "2"
     },
     {
       "literal": " mm",
