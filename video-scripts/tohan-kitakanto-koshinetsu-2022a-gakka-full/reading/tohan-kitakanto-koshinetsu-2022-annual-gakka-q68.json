@@ -37,7 +37,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "この小児鎮静薬に関する次の記述の正誤について、正しい組合せはどれか。",
+    "text": "この小児鎮静薬に関する次の記述の正誤について、正しい組合せはどれか、1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -358,7 +358,7 @@
       "id": "q68.23",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "この小児鎮静薬に関する次の記述の正誤について、正しい組合せはどれか。",
+      "say": "この小児鎮静薬に関する次の記述の正誤について、正しい組合せはどれか、1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -380,7 +380,7 @@
       "id": "q68.25",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「エー正ビー正シー正」という組合せでした。",
+      "say": "1番は「エーは正、ビーは正、シーは正」という組合せでした。",
       "transform_codes": [
         "label"
       ],
@@ -417,10 +417,54 @@
       "choice_label": null
     },
     {
+      "id": "q68.a401",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エーは誤り、ビーは誤り、シーは正しい」の組合せでした。同じ記述を使って各選択肢を照合します。選びません。記述エーは正しいと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q68.a402",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エーは正しい、ビーは誤り、シーは正しい」の組合せでした。選びません。記述ビーは正しいと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q68.a403",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エーは正しい、ビーは誤り、シーは誤り」の組合せでした。選びません。記述ビーは正しいと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q68.a404",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「エーは誤り、ビーは正しい、シーは誤り」の組合せでした。選びません。記述エーは正しいと判定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q68.29",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "1番、エー正ビー正シー正が、この問いで選ぶ内容です。",
+      "say": "先に記述を1つずつ判定し、その判定が全部そろう組合せを探します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -445,11 +489,12 @@
       "verdict": "incorrect",
       "judgement_span": "ａ誤　ｂ誤　ｃ正",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q68.26",
         "q68.27",
-        "q68.28"
+        "q68.28",
+        "q68.a401"
       ]
     },
     {
@@ -457,11 +502,12 @@
       "verdict": "incorrect",
       "judgement_span": "ａ正　ｂ誤　ｃ正",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q68.26",
         "q68.27",
-        "q68.28"
+        "q68.28",
+        "q68.a402"
       ]
     },
     {
@@ -469,11 +515,12 @@
       "verdict": "incorrect",
       "judgement_span": "ａ正　ｂ誤　ｃ誤",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q68.26",
         "q68.27",
-        "q68.28"
+        "q68.28",
+        "q68.a403"
       ]
     },
     {
@@ -481,11 +528,12 @@
       "verdict": "incorrect",
       "judgement_span": "ａ誤　ｂ正　ｃ誤",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q68.26",
         "q68.27",
-        "q68.28"
+        "q68.28",
+        "q68.a404"
       ]
     }
   ],

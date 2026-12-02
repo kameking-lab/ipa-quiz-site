@@ -38,7 +38,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "医薬品の相互作用に関する次の記述のうち、正しいものの組合せはどれか。",
+    "text": "医薬品の相互作用に関する次の記述のうち、正しいものの組合せはどれか、1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -206,7 +206,7 @@
       "id": "q27.12",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "医薬品の相互作用に関する次の記述のうち、正しいものの組合せはどれか。",
+      "say": "医薬品の相互作用に関する次の記述のうち、正しいものの組合せはどれか、1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -285,10 +285,54 @@
       "choice_label": null
     },
     {
+      "id": "q27.a401",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エーとシー」の組合せでした。同じ記述の判定で各組合せを比べます。記述シーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.a402",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ビーとシー」の組合せでした。記述シーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.a403",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ビーとディー」の組合せでした。記述ディーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.a404",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「シーとディー」の組合せでした。記述シーとディーを含める点が合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q27.20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "1番、エー、ビーが、この問いで選ぶ内容です。",
+      "say": "先に選ぶべき記述を決め、必要な記述が過不足なく入っている組合せを探します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -314,12 +358,13 @@
       "verdict": "incorrect",
       "judgement_span": "ａ、ｃ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q27.16",
         "q27.17",
         "q27.18",
-        "q27.19"
+        "q27.19",
+        "q27.a401"
       ]
     },
     {
@@ -327,12 +372,13 @@
       "verdict": "incorrect",
       "judgement_span": "ｂ、ｃ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q27.16",
         "q27.17",
         "q27.18",
-        "q27.19"
+        "q27.19",
+        "q27.a402"
       ]
     },
     {
@@ -340,12 +386,13 @@
       "verdict": "incorrect",
       "judgement_span": "ｂ、ｄ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q27.16",
         "q27.17",
         "q27.18",
-        "q27.19"
+        "q27.19",
+        "q27.a403"
       ]
     },
     {
@@ -353,12 +400,13 @@
       "verdict": "incorrect",
       "judgement_span": "ｃ、ｄ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q27.16",
         "q27.17",
         "q27.18",
-        "q27.19"
+        "q27.19",
+        "q27.a404"
       ]
     }
   ],
