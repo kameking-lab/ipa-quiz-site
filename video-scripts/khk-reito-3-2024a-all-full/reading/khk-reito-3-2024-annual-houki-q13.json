@@ -39,7 +39,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "事業所の帳簿について、正しいものを一つ選んでください。",
+    "text": "冷凍のための第一種製造者の事業所の帳簿について、正しい記述の組合せを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -166,7 +166,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "事業所の帳簿について、正しいものを一つ選んでください。",
+      "say": "冷凍のための第一種製造者の事業所の帳簿について、正しい記述の組合せを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "選択肢3番は「記述ハ」でした。保安検査は、施設の安全基準への適合を確かめる検査です。記述イは「異常があった年月日及びそれに対してとった措置を記載した帳簿を事業所ごとに備え、これを記載の日から次回の保安検査の実施日まで保存しなければならない」という内容でした。誤りです。施設の異常と措置の帳簿は10年保存であり、次回保安検査までではない。記述ロは「その容器を喪失した場合は、その旨を届け出る必要はない」という内容でした。誤りです。容器の盗難だけでなく喪失も届け出る。記述ハは「直ちに、その旨を都道府県知事等又は警察官、消防吏員若しくは消防団員若しくは海上保安官に届け出なければならない」という内容でした。正しいです。危険状態では応急措置が必要であり、その発見者には直ちに通報する義務がある。",
+      "say": "保安検査は、施設の安全基準への適合を確かめる検査です。イは、異常があった年月日及びそれに対してとった措置を記載した帳簿を事業所ごとに備え、これを記載の日から次回の保安検査の実施日まで保存しなければならないという記述でした。誤りです。施設の異常と措置の帳簿は10年保存であり、次回保安検査までではない。ロは、その容器を喪失した場合は、その旨を届け出る必要はないという記述でした。誤りです。容器の盗難だけでなく喪失も届け出る。ハは、直ちに、その旨を都道府県知事等又は警察官、消防吏員若しくは消防団員若しくは海上保安官に届け出なければならないという記述でした。正しいです。危険状態では応急措置が必要であり、その発見者には直ちに通報する義務がある。3番の記述ハが、正しい記述の組合せです。1番の記述イと、4番の記述イ、記述ハはいずれも、記述イを含むので外れます。2番の記述ロは、記述ロを含むので外れます。5番の記述イ、記述ロ、記述ハは、記述イ、記述ロを含むので外れます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "ロ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],

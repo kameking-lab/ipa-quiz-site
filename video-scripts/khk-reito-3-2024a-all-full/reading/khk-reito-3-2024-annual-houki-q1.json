@@ -39,7 +39,7 @@
     "answer_official_label": "4"
   },
   "ask": {
-    "text": "高圧ガスの定義について、正しいものを一つ選んでください。",
+    "text": "高圧ガス保安法で、高圧ガスの定義について、正しい記述の組合せを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -176,7 +176,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "高圧ガスの定義について、正しいものを一つ選んでください。",
+      "say": "高圧ガス保安法で、高圧ガスの定義について、正しい記述の組合せを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "選択肢4番は「記述ロ、記述ハ」でした。液化ガスは、圧力や冷却によって液体になっているガスです。記述イは「高圧ガス保安法は、高圧ガスによる災害を防止して公共の安全を確保する目的のために、高圧ガスの製造及び販売のみを規制している」という内容でした。誤りです。法の規制は製造、販売だけでなく貯蔵、移動、消費、容器等も含む。記述ロは「温度35度以下で圧力が0.2メガパスカルとなる液化ガスは、高圧ガスである」という内容でした。正しいです。0.2メガパスカルになる温度が35度以下の液化ガスは高圧ガスです。記述ハは「1日の冷凍能力が3トン以上5トン未満の冷凍設備内における高圧ガスであっても、そのガスの種類によっては、高圧ガス保安法の適用を受けないものがある」という内容でした。正しいです。3から5トンの設備では所定の種類の冷媒に適用除外がある。",
+      "say": "液化ガスは、圧力や冷却によって液体になっているガスです。イは、高圧ガス保安法は、高圧ガスによる災害を防止して公共の安全を確保する目的のために、高圧ガスの製造及び販売のみを規制しているという記述でした。誤りです。法の規制は製造、販売だけでなく貯蔵、移動、消費、容器等も含む。ロは、温度35度以下で圧力が0.2メガパスカルとなる液化ガスは、高圧ガスであるという記述でした。正しいです。0.2メガパスカルになる温度が35度以下の液化ガスは高圧ガスです。ハは、1日の冷凍能力が3トン以上5トン未満の冷凍設備内における高圧ガスであっても、そのガスの種類によっては、高圧ガス保安法の適用を受けないものがあるという記述でした。正しいです。3から5トンの設備では所定の種類の冷媒に適用除外がある。4番の記述ロ、記述ハが、正しい記述の組合せです。1番の記述イと、3番の記述イ、記述ロと、5番の記述イ、記述ロ、記述ハはいずれも、記述イを含むので外れます。2番の記述ロは、記述ハが抜けているので外れます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "ロ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],

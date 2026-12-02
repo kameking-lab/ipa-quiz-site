@@ -39,7 +39,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "冷媒ガスの販売について、正しいものを一つ選んでください。",
+    "text": "高圧ガス保安法で、冷媒ガスの販売について、正しい記述の組合せを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -166,7 +166,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "冷媒ガスの販売について、正しいものを一つ選んでください。",
+      "say": "高圧ガス保安法で、冷媒ガスの販売について、正しい記述の組合せを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "選択肢2番は「記述イ、記述ロ」でした。冷媒は、温度や圧力を変えながら熱を運ぶ物質です。記述イは「事業開始の日の20日前までに、その旨を都道府県知事等に届け出なければならない」という内容でした。正しいです。容器入り高圧ガスの販売事業は原則開始20日前までの届出を要する。記述ロは「「機器製造業者」とは、専ら冷凍設備に用いる機器であって、所定の機器の製造の事業を行う者である」という内容でした。正しいです。機器製造業者は専ら冷凍設備用の所定の機器の製造事業を行う者です。記述ハは「冷凍のための製造施設の冷媒設備内の高圧ガスであるアンモニアを廃棄するときには、高圧ガスの廃棄に係る技術上の基準は適用されない」という内容でした。誤りです。アンモニアの廃棄にも技術基準が適用されます。",
+      "say": "冷媒は、温度や圧力を変えながら熱を運ぶ物質です。イは、事業開始の日の20日前までに、その旨を都道府県知事等に届け出なければならないという記述でした。正しいです。容器入り高圧ガスの販売事業は原則開始20日前までの届出を要する。ロは、「機器製造業者」とは、専ら冷凍設備に用いる機器であって、所定の機器の製造の事業を行う者であるという記述でした。正しいです。機器製造業者は専ら冷凍設備用の所定の機器の製造事業を行う者です。ハは、冷凍のための製造施設の冷媒設備内の高圧ガスであるアンモニアを廃棄するときには、高圧ガスの廃棄に係る技術上の基準は適用されないという記述でした。誤りです。アンモニアの廃棄にも技術基準が適用されます。2番の記述イ、記述ロが、正しい記述の組合せです。1番の記述イは、記述ロが抜けているので外れます。3番の記述イ、記述ハと、4番の記述ロ、記述ハと、5番の記述イ、記述ロ、記述ハはいずれも、記述ハを含むので外れます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],

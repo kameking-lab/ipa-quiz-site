@@ -39,7 +39,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "冷凍保安責任者について、正しいものを一つ選んでください。",
+    "text": "冷凍保安責任者とその代理者について、正しい記述の組合せを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -166,7 +166,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "冷凍保安責任者について、正しいものを一つ選んでください。",
+      "say": "冷凍保安責任者とその代理者について、正しい記述の組合せを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "選択肢3番は「記述イ、記述ロ」でした。記述イは「かつ、高圧ガスの製造に関する所定の経験を有する者を選任することができる」という内容でした。正しいです。第三種免状と所定の経験があれば設問の50トンの施設の責任者に選任できる。記述ロは「また、その代理者の選任又は解任についても同様である」という内容でした。正しいです。責任者と代理者の選任、解任はそれぞれ届出を要する。記述ハは「高圧ガスの製造に関する経験を有しない者を選任することができる」という内容でした。誤りです。代理者にも免状だけでなく製造に関する所定の経験が必要です。",
+      "say": "イは、かつ、高圧ガスの製造に関する所定の経験を有する者を選任することができるという記述でした。正しいです。第三種免状と所定の経験があれば設問の50トンの施設の責任者に選任できる。ロは、また、その代理者の選任又は解任についても同様であるという記述でした。正しいです。責任者と代理者の選任、解任はそれぞれ届出を要する。ハは、高圧ガスの製造に関する経験を有しない者を選任することができるという記述でした。誤りです。代理者にも免状だけでなく製造に関する所定の経験が必要です。3番の記述イ、記述ロが、正しい記述の組合せです。1番の記述イは、記述ロが抜けているので外れます。2番の記述ロは、記述イが抜けているので外れます。4番の記述イ、記述ハと、5番の記述イ、記述ロ、記述ハはいずれも、記述ハを含むので外れます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "ロ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
