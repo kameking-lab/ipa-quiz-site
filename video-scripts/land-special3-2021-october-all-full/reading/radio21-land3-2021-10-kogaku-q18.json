@@ -1,0 +1,283 @@
+{
+  "question_id": "radio21-land3-2021-10-kogaku-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/riku-toku-3-kogaku.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/riku-toku-3-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "アナログ方式の回路計（テスタ）のゼロオーム調 整つまみは、何を測定するときに必要となるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "静電容量"
+      },
+      {
+        "label_official": "2",
+        "text": "抵抗"
+      },
+      {
+        "label_official": "3",
+        "text": "電流"
+      },
+      {
+        "label_official": "4",
+        "text": "電圧"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "アナログ回路計で、ゼロオーム調整つまみを使う測定を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。回路計のゼロオーム調整。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null,
+      "caption": "問18。回路計のゼロオーム調整。"
+    },
+    {
+      "id": "q18.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アナログ方式の回路計、テスタ、のゼロオーム調整つまみは、何を測定するときに必要となるか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。静電容量。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8,
+      "caption": "静電容量"
+    },
+    {
+      "id": "q18.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。抵抗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8,
+      "caption": "抵抗"
+    },
+    {
+      "id": "q18.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。電流。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8,
+      "caption": "電流"
+    },
+    {
+      "id": "q18.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。電圧。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8,
+      "caption": "電圧"
+    },
+    {
+      "id": "q18.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アナログ回路計で、ゼロオーム調整つまみを使う測定を1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。抵抗。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q18.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "オームは電気抵抗の単位です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。抵抗という内容でした。抵抗測定ではリード短絡時を0オームに合わせる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q18.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。静電容量という内容でした。静電容量の調整ではなく抵抗レンジの零オーム調整。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q18.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。電流という内容でした。電流レンジは測定電流を読み、零オーム合わせとは異なる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q18.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。電圧という内容でした。電圧レンジも零オーム合わせを使わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q18.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "測定の前に2本の測定棒をつないで、抵抗がゼロのときの針を合わせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "静電容量",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "抵抗",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "電流",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "電圧",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18.10",
+        "q18.11",
+        "q18.12",
+        "q18.13"
+      ],
+      "kind": "compare",
+      "title": "回路計のゼロオーム調整",
+      "rows": [
+        [
+          "2番",
+          "抵抗測定ではリード短絡時を0Ωに合わせる"
+        ],
+        [
+          "1番",
+          "静電容量の調整ではなく抵抗レンジの零オーム調整"
+        ],
+        [
+          "3番",
+          "電流レンジは測定電流を読み、零オーム合わせとは異なる"
+        ],
+        [
+          "4番",
+          "電圧レンジも零オーム合わせを使わない"
+        ]
+      ],
+      "active": {
+        "q18.10": 0,
+        "q18.11": 1,
+        "q18.12": 2,
+        "q18.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ω",
+      "reading": "オーム",
+      "meaning": "設問中の表記"
+    }
+  ]
+}
