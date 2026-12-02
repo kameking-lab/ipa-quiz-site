@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 import { QUESTIONS_BY_EXAM } from "@/data/questions";
-import duplicates from "@/data/questions/corrections/ipa-archive-duplicates.json";
+import duplicates from "@/lib/seo/ipa-archive-duplicates.json";
 import figures from "@/data/questions/corrections/ipa-archive-figures.json";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { IPA_TOP_CODES } from "@/lib/seo/ipa-top";
