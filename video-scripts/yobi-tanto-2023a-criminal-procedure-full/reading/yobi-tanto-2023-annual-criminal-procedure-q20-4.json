@@ -21,8 +21,8 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "公判手続について、誤っているものを1つ選んでください。",
-    "direction": "incorrect",
+    "text": "エの記述が正しい場合は1番、誤っている場合は2番を選んでください。",
+    "direction": "other",
     "selection": "one"
   },
   "segments": [
@@ -80,7 +80,7 @@
       "id": "q20.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "公判手続について、誤っているものを1つ選んでください。",
+      "say": "エの記述が正しい場合は1番、誤っている場合は2番を選んでください。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -91,7 +91,7 @@
       "id": "q20.c06",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、誤っているです。",
+      "say": "正解は2番です。記述は誤っていると判断します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -103,7 +103,7 @@
       "id": "q20.c07",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番の内容は、誤っている。検察官は公益の代表者として証拠に基づく意見を述べるので、審理の結果、犯罪の証明ができないと考えれば無罪の意見を述べられます。",
+      "say": "2番は「誤っている」です。エの記述は誤っていると判断します。検察官は公益の代表者として証拠に基づく意見を述べるので、審理の結果、犯罪の証明ができないと考えれば無罪の意見を述べられます。",
       "transform_codes": [
         "label",
         "format",
@@ -116,7 +116,7 @@
       "id": "q20.c08",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "この記述の論点は、正しい。誤っていると判断します。検察官は公益の代表者として証拠に基づく意見を述べるので、審理の結果、犯罪の証明ができないと考えれば無罪の意見を述べられます。",
+      "say": "1番は「正しい」です。同じ根拠から、エの記述は誤っていると判断するので、1番は選びません。",
       "transform_codes": [
         "label",
         "format",
@@ -145,7 +145,7 @@
       "judgement_span": "正しい",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "q20.c08"
     },
     {
       "choice_label": "2",
@@ -153,7 +153,7 @@
       "judgement_span": "誤っている",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "q20.c07"
     }
   ],
   "visuals": [
