@@ -53,9 +53,10 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "COPDについて誤っているのはどれか。",
+      "say": "シーオーピーディーについて誤っているのはどれか。",
       "transform_codes": [
-        "format"
+        "format",
+        "label"
       ],
       "choice_label": null
     },
@@ -121,9 +122,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "COPDについて誤っているのはどれですか。1つ選んでください。",
+      "say": "シーオーピーディーについて誤っているのはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -142,7 +144,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「喫煙者の80パーセント以上に発症する」という内容でした。喫煙者のうちCOPDを発症するのは約15から20パーセント程度です。80パーセント以上というのは過大です。",
+      "say": "2番は「喫煙者の80パーセント以上に発症する」という内容でした。喫煙者のうちシーオーピーディーを発症するのは約15から20パーセント程度です。80パーセント以上というのは過大です。",
       "transform_codes": [
         "label",
         "format",
@@ -166,7 +168,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「スパイロメトリーでFEV1割るFVC、1秒率、が70パーセント未満である」という内容でした。気管支拡張薬投与後のFEV1割るFVCが70パーセント未満であることが、COPDの診断基準です。",
+      "say": "3番は「スパイロメトリーでFEV1割るFVC、1秒率、が70パーセント未満である」という内容でした。気管支拡張薬投与後のFEV1割るFVCが70パーセント未満であることが、シーオーピーディーの診断基準です。",
       "transform_codes": [
         "label",
         "format",
@@ -179,7 +181,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「呼吸リハビリテーションを行う」という内容でした。呼吸リハビリテーションは運動耐容能やQOLを改善するため、COPDの管理に含まれます。",
+      "say": "4番は「呼吸リハビリテーションを行う」という内容でした。呼吸リハビリテーションは運動耐容能やQOLを改善するため、シーオーピーディーの管理に含まれます。",
       "transform_codes": [
         "label",
         "format"
@@ -201,9 +203,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "喫煙者のうちCOPDを発症するのは約15から20パーセント程度です。",
+      "say": "喫煙者のうちシーオーピーディーを発症するのは約15から20パーセント程度です。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -215,7 +218,7 @@
       "judgement_span": "男性に多い。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -223,7 +226,7 @@
       "judgement_span": "喫煙者の80％以上に発症する。",
       "error_span": "喫煙者の80％以上に発症する。",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -231,7 +234,7 @@
       "judgement_span": "スパイロメトリーでFEV1/FVC（1 秒率）が70％未満である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -239,7 +242,7 @@
       "judgement_span": "呼吸リハビリテーションを行う。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -247,7 +250,7 @@
       "judgement_span": "インフルエンザワクチン接種が推奨される。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -265,6 +268,11 @@
       "literal": "15〜20",
       "meaning": "数値の範囲",
       "reading": "15から20"
+    },
+    {
+      "literal": "COPD",
+      "meaning": "略語の読み",
+      "reading": "シーオーピーディー"
     }
   ],
   "visuals": [

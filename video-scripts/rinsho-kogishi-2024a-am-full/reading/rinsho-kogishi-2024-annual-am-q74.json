@@ -63,10 +63,11 @@
       "id": "s03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "図のAの動脈圧波形を示す補助循環装置について正しいのはどれか。図、心電図と動脈圧波形。A駆動時、B非駆動時。",
+      "say": "図のエーの動脈圧波形を示す補助循環装置について正しいのはどれか。図、心電図と動脈圧波形。エー駆動時、ビー非駆動時。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -141,9 +142,10 @@
       "id": "s10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "図のAの動脈圧波形を示す補助循環装置について正しいのはどれですか。1つ選んでください。",
+      "say": "図のエーの動脈圧波形を示す補助循環装置について正しいのはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -173,7 +175,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「流量補助の装置である」という内容でした。IABPは圧補助が主体で、補助できる流量は小さい装置です。流量補助装置はVAD、PCPSなどです。",
+      "say": "1番は「流量補助の装置である」という内容でした。アイエービーピーは圧補助が主体で、補助できる流量は小さい装置です。流量補助装置はVAD、PCPSなどです。",
       "transform_codes": [
         "label",
         "format"
@@ -184,7 +186,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「ACTを400秒以上で管理する」という内容でした。IABP管理のACTは一般に150から200秒程度で、400秒以上は体外循環などの高用量ヘパリン管理の値です。",
+      "say": "3番は「ACTを400秒以上で管理する」という内容でした。アイエービーピー管理のACTは一般に150から200秒程度で、400秒以上は体外循環などの高用量ヘパリン管理の値です。",
       "transform_codes": [
         "label",
         "format",
@@ -197,7 +199,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「大動脈弁狭窄症には禁忌である」という内容でした。IABPの禁忌として明確なのは大動脈弁閉鎖不全などです。大動脈弁狭窄症は絶対禁忌とはされません。",
+      "say": "4番は「大動脈弁狭窄症には禁忌である」という内容でした。アイエービーピーの禁忌として明確なのは大動脈弁閉鎖不全などです。大動脈弁狭窄症は絶対禁忌とはされません。",
       "transform_codes": [
         "label",
         "format"
@@ -208,7 +210,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「心内留置型ポンプカテーテルと併用する」という内容でした。心内留置型ポンプカテーテル、Impella、は別の補助循環装置です。IABPと併用するという記述は一般的ではなく、公式正答にもなっていません。",
+      "say": "5番は「心内留置型ポンプカテーテルと併用する」という内容でした。心内留置型ポンプカテーテル、Impella、は別の補助循環装置です。アイエービーピーと併用するという記述は一般的ではなく、公式正答にもなっていません。",
       "transform_codes": [
         "label",
         "format"
@@ -233,7 +235,7 @@
       "judgement_span": "流量補助の装置である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "2",
@@ -241,7 +243,7 @@
       "judgement_span": "心筋酸素消費量を減少させる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -249,7 +251,7 @@
       "judgement_span": "ACT を400 秒以上で管理する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "4",
@@ -257,7 +259,7 @@
       "judgement_span": "大動脈弁狭窄症には禁忌である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s15"
     },
     {
       "choice_label": "5",
@@ -265,7 +267,7 @@
       "judgement_span": "心内留置型ポンプカテーテルと併用する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s16"
     }
   ],
   "figures": [
@@ -298,6 +300,21 @@
       "literal": "150~200",
       "meaning": "数値の範囲",
       "reading": "150から200"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "IABP",
+      "meaning": "略語の読み",
+      "reading": "アイエービーピー"
     }
   ],
   "visuals": [

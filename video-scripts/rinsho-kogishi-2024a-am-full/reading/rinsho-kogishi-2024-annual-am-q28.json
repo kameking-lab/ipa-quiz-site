@@ -53,11 +53,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ディジタル心電計において、I引くII割る2。によって求められる誘導はどれか。ただし、Iは第I誘導、IIは第II誘導を示す。",
+      "say": "ディジタル心電計において、アイ引くII割る2。によって求められる誘導はどれか。ただし、アイは第アイ誘導、IIは第II誘導を示す。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -142,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「aVL誘導」という内容でした。aVLイコール、I引くIII、割る2イコールI引くII割る2です。",
+      "say": "3番は「aVL誘導」という内容でした。aVLイコール、アイ引くIII、割る2イコールアイ引くII割る2です。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +156,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「第III誘導」という内容でした。第III誘導はII引くIです。式I引くII割る2とは一致しない。",
+      "say": "1番は「第III誘導」という内容でした。第III誘導はII引くアイです。式アイ引くII割る2とは一致しない。",
       "transform_codes": [
         "label",
         "format",
@@ -168,7 +169,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「aVR誘導」という内容でした。aVRはマイナス、IプラスII、割る2です。I引くII割る2とは異なります。",
+      "say": "2番は「aVR誘導」という内容でした。aVRはマイナス、アイプラスII、割る2です。アイ引くII割る2とは異なります。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +182,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「aVF誘導」という内容でした。aVFは、IIプラスIII、割る2イコールII引くI割る2です。式とは一致しない。",
+      "say": "4番は「aVF誘導」という内容でした。aVFは、IIプラスIII、割る2イコールII引くアイ割る2です。式とは一致しない。",
       "transform_codes": [
         "label",
         "format",
@@ -206,9 +207,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "aVLイコール、I引くIII、割る2イコールI引くII割る2です。",
+      "say": "aVLイコール、アイ引くIII、割る2イコールアイ引くII割る2です。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -220,7 +222,7 @@
       "judgement_span": "第Ⅲ誘導",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -228,7 +230,7 @@
       "judgement_span": "aVR 誘導",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -236,7 +238,7 @@
       "judgement_span": "aVL 誘導",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -244,7 +246,7 @@
       "judgement_span": "aVF 誘導",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -252,7 +254,7 @@
       "judgement_span": "V1 誘導",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -280,6 +282,11 @@
       "literal": "+",
       "meaning": "加算または正の符号",
       "reading": "プラス"
+    },
+    {
+      "literal": "I",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "アイ"
     }
   ],
   "visuals": [

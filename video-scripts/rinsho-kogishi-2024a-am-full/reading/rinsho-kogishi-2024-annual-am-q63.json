@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "eを、括弧の中のマイナスat乗をラプラス変換したものはどれか。ただし、sはラプラス変数である。",
+      "say": "イーを、括弧の中のマイナスat乗をラプラス変換したものはどれか。ただし、sはラプラス変数である。",
       "transform_codes": [
         "format",
-        "formula"
+        "formula",
+        "label"
       ],
       "choice_label": null
     },
@@ -64,7 +65,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。sプラスa。",
+      "say": "1番。sプラスエー。",
       "transform_codes": [
         "label",
         "format",
@@ -87,7 +88,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。s割るa。",
+      "say": "3番。s割るエー。",
       "transform_codes": [
         "label",
         "format",
@@ -112,7 +113,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。1割る、sプラスa。",
+      "say": "5番。1割る、sプラスエー。",
       "transform_codes": [
         "label",
         "format",
@@ -125,9 +126,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "eを、括弧の中のマイナスat乗をラプラス変換したものはどれですか。1つ選んでください。",
+      "say": "イーを、括弧の中のマイナスat乗をラプラス変換したものはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -135,7 +137,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。1割る、sプラスaです。",
+      "say": "正解は5番。1割る、sプラスエーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +148,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「1割る、sプラスa」という内容でした。定義に従って積分すると1割る、sプラスa、になります。",
+      "say": "5番は「1割る、sプラスa」という内容でした。定義に従って積分すると1割る、sプラスエー、になります。",
       "transform_codes": [
         "label",
         "format",
@@ -159,7 +161,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「sプラスa」という内容でした。sプラスaは多項式で、指数関数のラプラス変換にはなりません。1割る、sプラスa、の分母にあたる部分だけです。",
+      "say": "1番は「sプラスa」という内容でした。sプラスエーは多項式で、指数関数のラプラス変換にはなりません。1割る、sプラスエー、の分母にあたる部分だけです。",
       "transform_codes": [
         "label",
         "format",
@@ -172,7 +174,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「as」という内容でした。asは微分の係数に似た形ですが、eを、括弧の中のマイナスat乗の変換結果ではありません。",
+      "say": "2番は「as」という内容でした。asは微分の係数に似た形ですが、イーを、括弧の中のマイナスat乗の変換結果ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -184,7 +186,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「s割るa」という内容でした。s割るaはeを、括弧の中のマイナスat乗の変換結果ではありません。cos型の変換s割る、sの2乗プラスωの二乗、とも別の式です。",
+      "say": "3番は「s割るa」という内容でした。s割るエーはイーを、括弧の中のマイナスat乗の変換結果ではありません。cos型の変換s割る、sの2乗プラスωの二乗、とも別の式です。",
       "transform_codes": [
         "label",
         "format",
@@ -196,7 +198,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「a割る、sプラス1」という内容でした。分子がa、分母がsプラス1となっており、aと1が入れ替わっています。正しくは1割る、sプラスa、です。",
+      "say": "4番は「a割る、sプラス1」という内容でした。分子がエー、分母がsプラス1となっており、エーと1が入れ替わっています。正しくは1割る、sプラスエー、です。",
       "transform_codes": [
         "label",
         "format",
@@ -209,9 +211,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "定義に従って積分すると1割る、sプラスa、になります。",
+      "say": "定義に従って積分すると1割る、sプラスエー、になります。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -223,7 +226,7 @@
       "judgement_span": "s + a",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -231,7 +234,7 @@
       "judgement_span": "as",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -239,7 +242,7 @@
       "judgement_span": "s/a",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -247,7 +250,7 @@
       "judgement_span": "a/(s + 1)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "5",
@@ -255,7 +258,7 @@
       "judgement_span": "1/(s + a)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     }
   ],
   "symbols": [
@@ -288,6 +291,16 @@
       "literal": "²",
       "meaning": "二乗",
       "reading": "の二乗"
+    },
+    {
+      "literal": "e",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
     }
   ],
   "visuals": [

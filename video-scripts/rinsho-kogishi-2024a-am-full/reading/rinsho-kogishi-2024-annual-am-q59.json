@@ -146,7 +146,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「1 Gbps」という内容でした。条件は、1枚、1秒、10枚です。必要量は800 Mbpsであり、これを満たす最小の選択肢は1 Gbpsです。",
+      "say": "4番は「毎秒1ギガビット」です。条件は画像1枚が10メガバイト、毎秒10枚です。10と10を掛けて、毎秒100メガバイトになります。1バイトは8ビットなので、毎秒800メガビットです。毎秒1ギガビットは毎秒1,000メガビットです。800以上のなかで、これが最も低い速度です。",
       "transform_codes": [
         "label",
         "format",
@@ -206,7 +206,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "必要量は800 Mbpsであり、これを満たす最小の選択肢は1 Gbpsです。",
+      "say": "必要な通信速度を比べる前に、データ量のバイトをビットにそろえます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -220,7 +220,7 @@
       "judgement_span": "1 Mbps",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -228,7 +228,7 @@
       "judgement_span": "10 Mbps",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -236,7 +236,7 @@
       "judgement_span": "100 Mbps",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -244,7 +244,7 @@
       "judgement_span": "1 Gbps",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "5",
@@ -252,7 +252,7 @@
       "judgement_span": "10 Gbps",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -266,29 +266,24 @@
     {
       "after_segment": "s10",
       "kind": "calc",
-      "title": "計算の条件と答え",
+      "title": "毎秒10枚を送る速度",
       "rows": [
         [
-          "条件",
-          "1 枚、1 秒、10 枚"
+          "1秒の画像データ",
+          "10 MB × 10枚 ＝ 100 MB"
         ],
         [
-          "途中式",
-          "1秒あたりのデータ量は 10 Mbyte×10 枚 = 100 Mbyte です"
+          "バイトをビットに換算",
+          "100 MB/s × 8 ＝ 800 Mbps"
         ],
         [
-          "途中式",
-          "1 byte = 8 bit なので 100 Mbyte/s = 800 Mbps となります"
-        ],
-        [
-          "答え",
-          "1 Gbps"
+          "満たす最小の選択肢",
+          "1 Gbps ＝ 1,000 Mbps"
         ]
       ],
       "pinned_numbers": [
-        "1 枚",
-        "1 秒",
-        "10 枚"
+        "1枚：10 MB",
+        "1秒：10枚"
       ],
       "progressive": true
     }

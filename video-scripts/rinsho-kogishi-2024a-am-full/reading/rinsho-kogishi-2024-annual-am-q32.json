@@ -53,11 +53,12 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "Xの記述、線による撮像について正しいのはどれか。aの記述、神経の走行方向の観察に適している。bの記述、臓器の動きの撮影が可能である。cの記述、組織を透過したX線を画像化する。dの記述、造影剤は空間分解能の改善のために使用する。eの記述、得られる画像の空間分解能は5ミリメートル程度である。",
+      "say": "エックスの記述、線による撮像について正しいのはどれか。エーの記述、神経の走行方向の観察に適している。ビーの記述、臓器の動きの撮影が可能である。シーの記述、組織を透過したエックス線を画像化する。ディーの記述、造影剤は空間分解能の改善のために使用する。イーの記述、得られる画像の空間分解能は5ミリメートル程度である。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -65,7 +66,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。a、b。",
+      "say": "1番。エー、ビー。",
       "transform_codes": [
         "label",
         "format"
@@ -76,7 +77,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。a、e。",
+      "say": "2番。エー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -87,7 +88,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。b、c。",
+      "say": "3番。ビー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -98,7 +99,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。c、d。",
+      "say": "4番。シー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -109,7 +110,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。d、e。",
+      "say": "5番。ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -120,9 +121,10 @@
       "id": "s08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "Xの記述、線による撮像について正しいのはどれですか。1つ選んでください。",
+      "say": "エックスの記述、線による撮像について正しいのはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -130,7 +132,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。b、cです。",
+      "say": "正解は3番。ビー、シーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「b、c」という内容でした。b、透視、血管造影で臓器の動きを撮影できる、とc、透過X線を画像化する、が正しい組合せです。",
+      "say": "3番は「ビー、c」という内容でした。ビー、透視、血管造影で臓器の動きを撮影できる、とシー、透過エックス線を画像化する、が正しい組合せです。",
       "transform_codes": [
         "label",
         "format",
@@ -153,7 +155,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「a、b」という内容でした。aの記述、は誤りです。神経線維の走行方向の観察には、拡散テンソル画像などのMRIが用いられる。X線は神経をほとんど描出できない。",
+      "say": "1番は「エー、b」という内容でした。エーの記述、は誤りです。神経線維の走行方向の観察には、拡散テンソル画像などのエムアールアイが用いられる。エックス線は神経をほとんど描出できない。",
       "transform_codes": [
         "label",
         "format",
@@ -165,7 +167,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「a、e」という内容でした。aの記述、は上記の理由で誤り。eも誤りで、X線画像の空間分解能は5ミリメートル程度ではなく、1ミリメートル未満から0.1ミリメートル前後と高い。",
+      "say": "2番は「エー、e」という内容でした。エーの記述、は上記の理由で誤り。eも誤りで、エックス線画像の空間分解能は5ミリメートル程度ではなく、1ミリメートル未満から0.1ミリメートル前後と高い。",
       "transform_codes": [
         "label",
         "format",
@@ -178,7 +180,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「c、d」という内容でした。cの記述、は正しい。dは誤りで、造影剤はX線吸収差を作ってコントラストを高めるために使う。空間分解能の改善が目的ではない。",
+      "say": "4番は「シー、d」という内容でした。シーの記述、は正しい。ディーは誤りで、造影剤はエックス線吸収差を作ってコントラストを高めるために使う。空間分解能の改善が目的ではない。",
       "transform_codes": [
         "label",
         "format",
@@ -190,7 +192,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「d、e」という内容でした。dの記述、とeはいずれも誤りです。造影剤の目的はコントラスト向上で、空間分解能は5ミリメートル程度より遙かに高い。",
+      "say": "5番は「ディー、e」という内容でした。ディーの記述、とイーはいずれも誤りです。造影剤の目的はコントラスト向上で、空間分解能は5ミリメートル程度より遙かに高い。",
       "transform_codes": [
         "label",
         "format",
@@ -203,9 +205,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "b、透視、血管造影で臓器の動きを撮影できる、とc、透過X線を画像化する、が正しい組合せです。",
+      "say": "ビー、透視、血管造影で臓器の動きを撮影できる、とシー、透過エックス線を画像化する、が正しい組合せです。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -217,7 +220,7 @@
       "judgement_span": "ａ、ｂ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -225,7 +228,7 @@
       "judgement_span": "ａ、ｅ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -233,7 +236,7 @@
       "judgement_span": "ｂ、ｃ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -241,7 +244,7 @@
       "judgement_span": "ｃ、ｄ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -249,7 +252,7 @@
       "judgement_span": "ｄ、ｅ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -307,6 +310,41 @@
       "literal": "d ",
       "meaning": "記述ラベル",
       "reading": "dの記述、"
+    },
+    {
+      "literal": "X",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "MRI",
+      "meaning": "略語の読み",
+      "reading": "エムアールアイ"
     }
   ]
 }

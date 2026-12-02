@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "電気メスによる熱傷の原因として考えられるのはどれか。aの記述、高周波非接地、フローティング、形電気メスの使用。bの記述、消毒液の貯留。cの記述、対極板の接触不良。dの記述、身体の部分同士の接触。eの記述、ディスポーザブル対極板の使用。",
+      "say": "電気メスによる熱傷の原因として考えられるのはどれか。エーの記述、高周波非接地、フローティング、形電気メスの使用。ビーの記述、消毒液の貯留。シーの記述、対極板の接触不良。ディーの記述、身体の部分同士の接触。イーの記述、ディスポーザブル対極板の使用。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -64,7 +65,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。a、b、c。",
+      "say": "1番。エー、ビー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -75,7 +76,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。a、b、e。",
+      "say": "2番。エー、ビー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -86,7 +87,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。a、d、e。",
+      "say": "3番。エー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -97,7 +98,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。b、c、d。",
+      "say": "4番。ビー、シー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -108,7 +109,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。c、d、e。",
+      "say": "5番。シー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -129,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。b、c、dです。",
+      "say": "正解は4番。ビー、シー、ディーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「b、c、d」という内容でした。消毒は、感染の原因となる微生物を減らすことです。消毒液の貯留、b、対極板の接触不良、c、身体の部分同士の接触、d、はいずれも熱傷の原因になる。",
+      "say": "4番は「ビー、シー、d」という内容でした。消毒は、感染の原因となる微生物を減らすことです。消毒液の貯留、ビー、対極板の接触不良、シー、身体の部分同士の接触、ディー、はいずれも熱傷の原因になる。",
       "transform_codes": [
         "label",
         "format",
@@ -152,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「a、b、c」という内容でした。aの記述、が原因として誤っている。高周波非接地形、フローティング形、は、対極板以外の経路への高周波分流による熱傷を減らすための構造です。",
+      "say": "1番は「エー、ビー、c」という内容でした。エーの記述、が原因として誤っている。高周波非接地形、フローティング形、は、対極板以外の経路への高周波分流による熱傷を減らすための構造です。",
       "transform_codes": [
         "label",
         "format",
@@ -164,7 +165,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「a、b、e」という内容でした。aの記述、に加えてeも誤っている。ディスポーザブル対極板は、適切に貼付すれば熱傷の原因にならない。",
+      "say": "2番は「エー、ビー、e」という内容でした。エーの記述、に加えてeも誤っている。ディスポーザブル対極板は、適切に貼付すれば熱傷の原因にならない。",
       "transform_codes": [
         "label",
         "format",
@@ -176,7 +177,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「a、d、e」という内容でした。aの記述、とeは熱傷の原因ではない。dだけが原因です。",
+      "say": "3番は「エー、ディー、e」という内容でした。エーの記述、とイーは熱傷の原因ではない。dだけが原因です。",
       "transform_codes": [
         "label",
         "format",
@@ -188,7 +189,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「c、d、e」という内容でした。cの記述、とdは原因だが、eのディスポーザブル対極板の使用そのものは原因にならない。bが欠けている。",
+      "say": "5番は「シー、ディー、e」という内容でした。シーの記述、とディーは原因だが、イーのディスポーザブル対極板の使用そのものは原因にならない。ビーが欠けている。",
       "transform_codes": [
         "label",
         "format",
@@ -200,9 +201,10 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "要点は、消毒液の貯留、b、対極板の接触不良、c、身体の部分同士の接触、d、はいずれも熱傷の原因になる。",
+      "say": "要点は、消毒液の貯留、ビー、対極板の接触不良、シー、身体の部分同士の接触、ディー、はいずれも熱傷の原因になる。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -214,7 +216,7 @@
       "judgement_span": "ａ、ｂ、ｃ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -222,7 +224,7 @@
       "judgement_span": "ａ、ｂ、ｅ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -230,7 +232,7 @@
       "judgement_span": "ａ、ｄ、ｅ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -238,7 +240,7 @@
       "judgement_span": "ｂ、ｃ、ｄ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "5",
@@ -246,7 +248,7 @@
       "judgement_span": "ｃ、ｄ、ｅ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -299,6 +301,31 @@
       "literal": "c ",
       "meaning": "記述ラベル",
       "reading": "cの記述、"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
     }
   ],
   "visuals": [

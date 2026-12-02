@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "人工心肺による体外循環中の生体反応において血中で上昇するのはどれか。aの記述、レニン活性。bの記述、血清カリウム。cの記述、血清カルシウム。dの記述、プロスタグランジン。eの記述、心房性ナトリウム利尿ペプチド。",
+      "say": "人工心肺による体外循環中の生体反応において血中で上昇するのはどれか。エーの記述、レニン活性。ビーの記述、血清カリウム。シーの記述、血清カルシウム。ディーの記述、プロスタグランジン。イーの記述、心房性ナトリウム利尿ペプチド。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -64,7 +65,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。a、b、c。",
+      "say": "1番。エー、ビー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -75,7 +76,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。a、b、e。",
+      "say": "2番。エー、ビー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -86,7 +87,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。a、d、e。",
+      "say": "3番。エー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -97,7 +98,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。b、c、d。",
+      "say": "4番。ビー、シー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -108,7 +109,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。c、d、e。",
+      "say": "5番。シー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -129,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。a、d、eです。",
+      "say": "正解は3番。エー、ディー、イーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「a、d、e」という内容でした。人工心肺は、手術中などに心臓と肺の働きを助ける装置です。希釈は、液体に水などを加えて濃度を下げることです。体外循環では、血管や腎臓などが循環の変化に反応します。血圧を調節するレニンの活性、体内の情報を伝えるプロスタグランジン、塩分と水分の排出に関わる心房性ナトリウム利尿ペプチドが上がる組です。",
+      "say": "3番は「エー、ディー、e」という内容でした。人工心肺は、手術中などに心臓と肺の働きを助ける装置です。希釈は、液体に水などを加えて濃度を下げることです。体外循環では、血管や腎臓などが循環の変化に反応します。血圧を調節するレニンの活性、体内の情報を伝えるプロスタグランジン、塩分と水分の排出に関わる心房性ナトリウム利尿ペプチドが上がる組です。",
       "transform_codes": [
         "label",
         "format"
@@ -151,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「a、b、c」という内容でした。レニンの活性は上がる項目です。血液中のカリウムとカルシウムは、血液を薄める液などの条件で変わります。",
+      "say": "1番は「エー、ビー、c」という内容でした。レニンの活性は上がる項目です。血液中のカリウムとカルシウムは、血液を薄める液などの条件で変わります。",
       "transform_codes": [
         "label",
         "format"
@@ -162,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「a、b、e」という内容でした。レニンと心房性ナトリウム利尿ペプチドは含まれます。カリウムを必ず上がる成分として含める点が合いません。",
+      "say": "2番は「エー、ビー、e」という内容でした。レニンと心房性ナトリウム利尿ペプチドは含まれます。カリウムを必ず上がる成分として含める点が合いません。",
       "transform_codes": [
         "label",
         "format"
@@ -173,7 +174,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「b、c、d」という内容でした。プロスタグランジンは該当します。カリウムとカルシウムの濃度は、使う液や血液を薄める度合いにも左右されます。",
+      "say": "4番は「ビー、シー、d」という内容でした。プロスタグランジンは該当します。カリウムとカルシウムの濃度は、使う液や血液を薄める度合いにも左右されます。",
       "transform_codes": [
         "label",
         "format"
@@ -184,7 +185,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「c、d、e」という内容でした。プロスタグランジンと利尿ペプチドは該当します。カルシウムを含める点が、選ぶ組と異なります。",
+      "say": "5番は「シー、ディー、e」という内容でした。プロスタグランジンと利尿ペプチドは該当します。カルシウムを含める点が、選ぶ組と異なります。",
       "transform_codes": [
         "label",
         "format"
@@ -209,7 +210,7 @@
       "judgement_span": "ａ、ｂ、ｃ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -217,7 +218,7 @@
       "judgement_span": "ａ、ｂ、ｅ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -225,7 +226,7 @@
       "judgement_span": "ａ、ｄ、ｅ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -233,7 +234,7 @@
       "judgement_span": "ｂ、ｃ、ｄ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -241,7 +242,7 @@
       "judgement_span": "ｃ、ｄ、ｅ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -269,6 +270,31 @@
       "literal": "e.",
       "meaning": "記述ラベル",
       "reading": "eの記述、"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
     }
   ],
   "visuals": [

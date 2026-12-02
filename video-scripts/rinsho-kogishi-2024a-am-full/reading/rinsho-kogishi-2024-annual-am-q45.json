@@ -63,7 +63,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。FMEA ―故障モード影響解析。",
+      "say": "1番。エフエムイーエー ―故障モード影響解析。",
       "transform_codes": [
         "label",
         "format"
@@ -85,7 +85,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。MTBF ―平均動作不能時間。",
+      "say": "3番。エムティービーエフ ―平均動作不能時間。",
       "transform_codes": [
         "label",
         "format"
@@ -96,7 +96,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。MTTR ―平均修復時間。",
+      "say": "4番。エムティーティーアール ―平均修復時間。",
       "transform_codes": [
         "label",
         "format"
@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。MTBF ―平均動作不能時間です。",
+      "say": "正解は3番。エムティービーエフ ―平均動作不能時間です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「MTBF ―平均動作不能時間」という内容でした。誤りの組合せです。MTBFは平均故障間隔で、平均動作不能時間ではありません。",
+      "say": "3番は「エムティービーエフ ―平均動作不能時間」という内容でした。誤りの組合せです。エムティービーエフは平均故障間隔で、平均動作不能時間ではありません。",
       "transform_codes": [
         "label",
         "format"
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「FMEA ―故障モード影響解析」という内容でした。FMEAはFailure Mode and Effects Analysis、故障モード影響解析、で、部品の故障モードがシステムに与える影響を下から上へ解析する手法です。正しい組合せです。",
+      "say": "1番は「エフエムイーエー ―故障モード影響解析」という内容でした。エフエムイーエーはFailure Mode and Effects Analysis、故障モード影響解析、で、部品の故障モードがシステムに与える影響を下から上へ解析する手法です。正しい組合せです。",
       "transform_codes": [
         "label",
         "format"
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「MTTR ―平均修復時間」という内容でした。MTTRはMean Time To Repair、平均修復時間、で、故障から修復完了までの平均時間です。正しい組合せです。",
+      "say": "4番は「エムティーティーアール ―平均修復時間」という内容でした。エムティーティーアールはMean Time To Repair、平均修復時間、で、故障から修復完了までの平均時間です。正しい組合せです。",
       "transform_codes": [
         "label",
         "format"
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「アベイラビリティ―機器の利用可能な確率」という内容でした。アベイラビリティ、可用性、は、機器が必要なときに使用できる確率です。MTBF割る、MTBFプラスMTTR、で表されます。正しい組合せです。",
+      "say": "5番は「アベイラビリティ―機器の利用可能な確率」という内容でした。アベイラビリティ、可用性、は、機器が必要なときに使用できる確率です。エムティービーエフ割る、エムティービーエフプラスエムティーティーアール、で表されます。正しい組合せです。",
       "transform_codes": [
         "label",
         "format",
@@ -209,7 +209,7 @@
       "judgement_span": "FMEA ― 故障モード影響解析",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -217,7 +217,7 @@
       "judgement_span": "FTA ― 故障の木解析",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -225,7 +225,7 @@
       "judgement_span": "MTBF ― 平均動作不能時間",
       "error_span": "MTBF ― 平均動作不能時間",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -233,7 +233,7 @@
       "judgement_span": "MTTR ― 平均修復時間",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -241,7 +241,7 @@
       "judgement_span": "アベイラビリティ ― 機器の利用可能な確率",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -254,6 +254,21 @@
       "literal": "+",
       "meaning": "加算または正の符号",
       "reading": "プラス"
+    },
+    {
+      "literal": "FMEA",
+      "meaning": "略語の読み",
+      "reading": "エフエムイーエー"
+    },
+    {
+      "literal": "MTBF",
+      "meaning": "略語の読み",
+      "reading": "エムティービーエフ"
+    },
+    {
+      "literal": "MTTR",
+      "meaning": "略語の読み",
+      "reading": "エムティーティーアール"
     }
   ],
   "visuals": [
