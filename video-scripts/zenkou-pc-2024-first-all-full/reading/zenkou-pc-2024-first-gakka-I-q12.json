@@ -1,0 +1,147 @@
+{
+  "question_id": "zenkou-pc-2024-first-gakka-I-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/47pc_kekka.pdf#page=22",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/47pc_kekka.pdf#page=28"
+  },
+  "original": {
+    "prompt": "平均シーク25 ms、3000 rpm、1トラック20 000 BのHDDに5000 Bを書くアクセス時間を求めなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "40"
+  },
+  "ask": {
+    "text": "毎分3000回転するハードディスクに5000バイトを書くアクセス時間を、ミリ秒で求めなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。磁気ディスクの書き込み時間。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ハードディスクの平均シーク時間は25ミリ秒、回転数は毎分3000回転です。1トラックの記憶容量は20000バイトです。5000バイトのデータを書き込む場合のアクセス時間をミリ秒で求めなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q12.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "毎分3000回転するハードディスクに5000バイトを書くアクセス時間を、ミリ秒で求めなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.04",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は40ミリ秒です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "アクセス時間は、位置まで移動する時間、回ってくるまで待つ時間、書き込む時間の合計です。最初のシークは25ミリ秒です。1分は60秒なので、毎分3000回転は毎秒50回転です。1回転は20ミリ秒です。回転待ちは平均で半周、10ミリ秒です。5000バイトは、1周の20000バイトの4分の1です。20ミリ秒の4分の1、5ミリ秒が書き込み時間です。25と10と5を足して40ミリ秒です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "磁気ディスクでは、移動、回転待ち、転送の時間を足します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "ms",
+      "meaning": "1000分の1秒",
+      "reading": "ミリ秒"
+    },
+    {
+      "literal": "rpm",
+      "meaning": "1分当たりの回転数",
+      "reading": "回転毎分"
+    },
+    {
+      "literal": "B",
+      "meaning": "バイト数",
+      "reading": "バイト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.05"
+      ],
+      "kind": "calc",
+      "title": "磁気ディスクの書き込み時間",
+      "rows": [
+        [
+          "1回転",
+          "1,000 ms ÷ (3,000 ÷ 60) = 20 ms"
+        ],
+        [
+          "平均回転待ち",
+          "20 ms ÷ 2 = 10 ms"
+        ],
+        [
+          "転送",
+          "20 ms × 5,000 ÷ 20,000 = 5 ms"
+        ],
+        [
+          "合計",
+          "25 ms + 10 ms + 5 ms = 40 ms"
+        ]
+      ],
+      "progressive": true,
+      "caption": "移動、回転待ち、転送を足す",
+      "pinned_numbers": [
+        [
+          "平均シーク時間",
+          "25 ms"
+        ],
+        [
+          "回転数",
+          "3,000 rpm"
+        ],
+        [
+          "1トラックの容量",
+          "20,000 B"
+        ],
+        [
+          "書く量",
+          "5,000 B"
+        ]
+      ]
+    }
+  ]
+}

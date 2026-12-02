@@ -1,0 +1,139 @@
+{
+  "question_id": "zenkou-pc-2024-first-gakka-I-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/47pc_kekka.pdf#page=21",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/47pc_kekka.pdf#page=28"
+  },
+  "original": {
+    "prompt": "キャッシュ20 ns、主記憶70 ns、ヒット率90%のとき、CPUの平均アクセス時間を求めなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "25"
+  },
+  "ask": {
+    "text": "キャッシュ20ナノ秒、主記憶70ナノ秒、ヒット率90パーセントのとき、平均アクセス時間は何ナノ秒ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。記憶装置の平均アクセス時間。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "シーピーユーがキャッシュメモリと主記憶装置にアクセスするとき、それぞれ20ナノ秒と70ナノ秒かかります。ヒット率が90パーセントのとき、シーピーユーの平均アクセス時間をナノ秒で求めなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q9.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "キャッシュ20ナノ秒、主記憶70ナノ秒、ヒット率90パーセントのとき、平均アクセス時間は何ナノ秒ですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.04",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は25ナノ秒です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "キャッシュは、よく使うデータをすぐ取り出せるように置く記憶です。ヒット率90パーセントは、100回のうち約90回がキャッシュで済むという意味です。試験の条件では、20ナノ秒を使う割合が0点9です。70ナノ秒を使う割合は残りの0点1です。20かける0点9は18です。70かける0点1は7です。足して25ナノ秒です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "時間の平均を求めるときは、それぞれの時間に、その時間になる割合をかけます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "CPU",
+      "meaning": "データを取り出して処理する装置",
+      "reading": "シーピーユー"
+    },
+    {
+      "literal": "ns",
+      "meaning": "10億分の1秒",
+      "reading": "ナノ秒"
+    },
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.05"
+      ],
+      "kind": "calc",
+      "title": "記憶装置の平均アクセス時間",
+      "rows": [
+        [
+          "キャッシュ",
+          "20 ns × 0.9 = 18 ns"
+        ],
+        [
+          "主記憶",
+          "70 ns × 0.1 = 7 ns"
+        ],
+        [
+          "平均",
+          "18 ns + 7 ns = 25 ns"
+        ]
+      ],
+      "progressive": true,
+      "caption": "それぞれの時間に割合をかけて足す",
+      "pinned_numbers": [
+        [
+          "キャッシュ",
+          "20 ns"
+        ],
+        [
+          "主記憶",
+          "70 ns"
+        ],
+        [
+          "ヒット率",
+          "90%"
+        ]
+      ]
+    }
+  ]
+}

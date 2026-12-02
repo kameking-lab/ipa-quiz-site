@@ -1,0 +1,143 @@
+{
+  "question_id": "zenkou-pc-2024-first-gakka-I-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/47pc_kekka.pdf#page=23",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/47pc_kekka.pdf#page=28"
+  },
+  "original": {
+    "prompt": "100 MBの写真を1 Gbpsの回線で送る。伝送効率0.5、1 G＝1000 Mとすると何秒か。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "1.6"
+  },
+  "ask": {
+    "text": "100メガバイトの写真を毎秒1ギガビットの回線で送ります。伝送効率0.5のとき何秒かかりますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。写真データの伝送時間。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "100メガバイトの写真データを、毎秒1ギガビットの光ケーブル接続で、クラウド上のファイルサーバーへ送信します。伝送効率を0点5とした場合の伝送時間を秒で求めなさい。ただし、1ギガは1000メガとします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q17.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "100メガバイトの写真を毎秒1ギガビットの回線で送ります。伝送効率0.5のとき何秒かかりますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.04",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は1点6秒です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "1バイトは8ビットです。100メガバイトを8倍して、800メガビットにします。1ギガビット毎秒は、1000メガビット毎秒です。伝送効率の0点5をかけると、実際に送れる速度は500メガビット毎秒です。800メガビットを、1秒当たり500メガビットで割って、1点6秒です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "伝送時間は、単位をビットにそろえ、データ量を実際に送れる速度で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "MB",
+      "meaning": "メガバイト",
+      "reading": "メガバイト"
+    },
+    {
+      "literal": "Gbps",
+      "meaning": "毎秒ギガビット",
+      "reading": "ギガビット毎秒"
+    },
+    {
+      "literal": "s",
+      "meaning": "時間の単位",
+      "reading": "秒"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q17.05"
+      ],
+      "kind": "calc",
+      "title": "写真データの伝送時間",
+      "rows": [
+        [
+          "写真データ",
+          "100 MB × 8 = 800 Mbit"
+        ],
+        [
+          "実際の回線速度",
+          "1,000 Mbit/s × 0.5 = 500 Mbit/s"
+        ],
+        [
+          "伝送時間",
+          "800 Mbit ÷ 500 Mbit/s = 1.6 s"
+        ]
+      ],
+      "progressive": true,
+      "caption": "データ量と速さのビット単位をそろえる",
+      "pinned_numbers": [
+        [
+          "写真データ",
+          "100 MB"
+        ],
+        [
+          "回線速度",
+          "1 Gbps"
+        ],
+        [
+          "伝送効率",
+          "0.5"
+        ],
+        [
+          "換算",
+          "1 G = 1,000 M"
+        ]
+      ]
+    }
+  ]
+}
