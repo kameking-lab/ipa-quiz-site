@@ -29,7 +29,7 @@
     "answer_official_label": "ハ"
   },
   "ask": {
-    "text": "冷房装置においての顕熱比(SHF)を求める計算式として、適切なものを1つ選んでください。",
+    "text": "冷房装置で顕熱量と潜熱量を使って顕熱比を求める適切な計算式を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -37,7 +37,7 @@
     {
       "id": "s01",
       "role": "title",
-      "source_ref": null,
+      "source_ref": "prompt",
       "say": "問26。顕熱比の計算式。",
       "transform_codes": [
         "label"
@@ -48,7 +48,7 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "冷房装置においての顕熱比、SHF、を求める計算式として、適切なものはどれか。。ただし顕熱量：qS kWとする。。潜熱量：qL kWとする。",
+      "say": "冷房装置で顕熱比、エスエイチエフを求める計算式として、適切なものはどれか。ただし、顕熱量はキューエス、潜熱量はキューエルとし、単位はいずれもキロワットです。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -107,7 +107,7 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "冷房装置においての顕熱比、SHF、を求める計算式として、適切なものを1つ選んでください。",
+      "say": "冷房装置で顕熱量と潜熱量を使って顕熱比を求める適切な計算式を1つ選んでください。",
       "transform_codes": [
         "oral_reference",
         "oral_syntax",
@@ -223,14 +223,40 @@
       "title": "顕熱比の計算式",
       "rows": [
         [
-          "正答の論点",
-          "SHF = qS / (qS + qL)"
+          "温度を変える熱量",
+          "qS kW"
         ],
         [
-          "判断の根拠",
-          "顕熱は温度の変化に使う熱です"
+          "状態を変える熱量",
+          "qL kW"
+        ],
+        [
+          "顕熱比",
+          "qS ÷ (qS + qL)"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SHF",
+      "meaning": "冷房で取り除く熱のうち温度を下げる熱の割合",
+      "reading": "エスエイチエフ"
+    },
+    {
+      "literal": "kW",
+      "meaning": "熱が移る速さを表す単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "qS",
+      "meaning": "顕熱量、温度を変える分の熱",
+      "reading": "キューエス"
+    },
+    {
+      "literal": "qL",
+      "meaning": "潜熱量、物質の状態を変える分の熱",
+      "reading": "キューエル"
     }
   ]
 }

@@ -31,7 +31,7 @@
     "question_official_label": "B群 23"
   },
   "ask": {
-    "text": "日本産業規格について、当てはまるものを1つ選んでください。",
+    "text": "日本産業規格の冷凍用図記号で、四角い枠にEPRとある調整弁の名前を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -60,7 +60,7 @@
       "id": "q48.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "日本産業規格、ジス、の冷凍用図記号によれば、問題の図記号が示す調整弁の名称はどれか。",
+      "say": "日本産業規格、ジスの冷凍用図記号によれば、問題の図記号が示す調整弁の名称はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -126,7 +126,7 @@
       "id": "q48.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "日本産業規格について、当てはまるものを1つ選んでください。",
+      "say": "日本産業規格の冷凍用図記号で、四角い枠にイーピーアールとある調整弁の名前を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -246,8 +246,28 @@
   ],
   "visuals": [
     {
+      "after_segment": "q48.reason1",
+      "kind": "figure_marks",
+      "title": "日本産業規格(JIS)",
+      "marks": [
+        {
+          "box": [
+            0.26,
+            0.1,
+            0.8,
+            0.44
+          ]
+        }
+      ],
+      "rows": [
+        [
+          "調整弁の表示",
+          "上の四角い枠にEPR"
+        ]
+      ]
+    },
+    {
       "after_segment": [
-        "q48.reason1",
         "q48.reason2",
         "q48.reason3",
         "q48.reason4",
@@ -257,24 +277,28 @@
       "title": "日本産業規格(JIS)",
       "rows": [
         [
-          "ニ",
-          "EPRは蒸発圧力調整弁を示します"
-        ],
-        [
           "イ",
-          "吸入圧力を制限する弁の識別とは異なります"
+          "吸入圧力調整弁"
         ],
         [
           "ロ",
-          "凝縮圧力を調整する弁の識別とは異なります"
+          "凝縮圧力調整弁"
         ],
         [
           "ハ",
-          "油圧用ではなく、冷媒回路の蒸発圧力を調整する弁です"
+          "油圧圧力調整弁"
+        ],
+        [
+          "ニ",
+          "蒸発圧力調整弁"
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q48.reason2": 0,
+        "q48.reason3": 1,
+        "q48.reason4": 2
+      }
     }
   ],
   "symbols": [
@@ -286,7 +310,7 @@
     {
       "literal": "EPR",
       "meaning": "英字・識別記号",
-      "reading": "イー、ピー、アール"
+      "reading": "イーピーアール"
     }
   ],
   "figures": [

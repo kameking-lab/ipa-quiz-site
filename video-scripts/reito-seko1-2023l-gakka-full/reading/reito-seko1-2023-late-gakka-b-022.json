@@ -31,7 +31,7 @@
     "question_official_label": "B群 22"
   },
   "ask": {
-    "text": "日本産業規格について、当てはまるものを1つ選んでください。",
+    "text": "日本産業規格の冷凍用図記号で、配管にRLを記した図が表す配管名を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -60,7 +60,7 @@
       "id": "q47.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "日本産業規格、ジス、の冷凍用図記号によれば、問題の図の配管の名称はどれか。",
+      "say": "日本産業規格、ジスの冷凍用図記号によれば、問題の図の配管の名称はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -126,7 +126,7 @@
       "id": "q47.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "日本産業規格について、当てはまるものを1つ選んでください。",
+      "say": "日本産業規格の冷凍用図記号で、配管にアールエルを記した図が表す配管名を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -246,8 +246,28 @@
   ],
   "visuals": [
     {
+      "after_segment": "q47.reason1",
+      "kind": "figure_marks",
+      "title": "日本産業規格(JIS)",
+      "marks": [
+        {
+          "box": [
+            0.44,
+            0.04,
+            0.7,
+            0.86
+          ]
+        }
+      ],
+      "rows": [
+        [
+          "配管の表示",
+          "RLを記した矢印"
+        ]
+      ]
+    },
+    {
       "after_segment": [
-        "q47.reason1",
         "q47.reason2",
         "q47.reason3",
         "q47.reason4",
@@ -258,23 +278,27 @@
       "rows": [
         [
           "イ",
-          "図中のRLは冷媒の液管を示す識別です"
+          "冷媒液管"
         ],
         [
           "ロ",
-          "一般の冷媒管というだけでなく、図では液管の識別が付いています"
+          "冷媒管(一般)"
         ],
         [
           "ハ",
-          "冷水を送る管ではなく冷媒液管を示します"
+          "冷水送り管"
         ],
         [
           "ニ",
-          "ガス管ではなく、液を表すRLの文字が付いています"
+          "冷媒ガス管"
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q47.reason2": 1,
+        "q47.reason3": 2,
+        "q47.reason4": 3
+      }
     }
   ],
   "symbols": [
@@ -286,7 +310,7 @@
     {
       "literal": "RL",
       "meaning": "英字・識別記号",
-      "reading": "アール、エル"
+      "reading": "アールエル"
     }
   ],
   "figures": [
