@@ -1,0 +1,296 @@
+{
+  "question_id": "haikan-plant2-2023-late-gakka-b-006",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B47-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B47-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%92%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "title": "問31。標準大気圧の換算。",
+  "original": {
+    "prompt": "標準大気圧(1気圧)を、SI単位で表すとどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "0.0101MPa"
+      },
+      {
+        "label_official": "ロ",
+        "text": "0.1013MPa"
+      },
+      {
+        "label_official": "ハ",
+        "text": "1MPa"
+      },
+      {
+        "label_official": "ニ",
+        "text": "1.013MPa"
+      }
+    ],
+    "answer_official_label": "ロ",
+    "question_official_label": "B群 6"
+  },
+  "ask": {
+    "text": "標準大気圧の1気圧に相当する圧力はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q31.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。標準大気圧の換算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "標準大気圧、1気圧、を、エスアイ単位で表すとどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.choice1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。れいてんぜろいちぜろいちメガパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q31.choice2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。れいてんいちぜろいちさんメガパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q31.choice3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。いちメガパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q31.choice4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。いってんぜろいちさんメガパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q31.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "標準大気圧の1気圧に相当する圧力はどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解は、ロ。0.1013メガパスカル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q31.axis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "1気圧は101325パスカル。百万で割ると0.101325メガパスカル。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q31.reason2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。要点は、0.1013メガパスカル。換算値を小数第4位に丸めた値。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q31.reason1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。要点は、0.0101メガパスカル。標準大気圧のおよそ10分の1。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q31.reason3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。要点は、1メガパスカル。百万パスカルに相当し、約10気圧。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q31.reason4",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。要点は、1.013メガパスカル。標準大気圧より小数点が一桁右にある。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q31.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "十万千三百二十五を百万で割ると、れいてんいちぜろいちさんにごメガパスカル。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "0.0101MPa",
+      "error_span": "0.0101MPa",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q31.reason1"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "0.1013MPa",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q31.reason2"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "1MPa",
+      "error_span": "1MPa",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q31.reason3"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "1.013MPa",
+      "error_span": "1.013MPa",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q31.reason4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SI",
+      "meaning": "本文または選択肢に記載された用語の表記",
+      "reading": "エスアイ"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "メガパスカルの単位",
+      "reading": "メガパスカル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "標準大気圧の換算",
+      "rows": [
+        [
+          "0.0101MPa",
+          "標準大気圧のおよそ10分の1。"
+        ],
+        [
+          "0.1013MPa",
+          "換算値を小数第4位に丸めた値。"
+        ],
+        [
+          "1MPa",
+          "百万パスカルに相当し、約10気圧。"
+        ],
+        [
+          "1.013MPa",
+          "標準大気圧より小数点が一桁右にある。"
+        ]
+      ],
+      "caption": "パスカルからメガパスカルへは数値を百万分の一にする。",
+      "pinned_numbers": [
+        [
+          "標準大気圧",
+          "101325 Pa"
+        ],
+        [
+          "換算",
+          "1 MPa＝1000000 Pa"
+        ],
+        [
+          "計算",
+          "101325÷1000000＝0.101325 MPa"
+        ]
+      ],
+      "after_segment": [
+        "q31.axis",
+        "q31.reason2",
+        "q31.reason1",
+        "q31.reason3",
+        "q31.reason4",
+        "q31.summary"
+      ],
+      "progressive": false
+    }
+  ]
+}
