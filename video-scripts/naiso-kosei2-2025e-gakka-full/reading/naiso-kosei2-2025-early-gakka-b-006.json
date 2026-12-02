@@ -29,7 +29,7 @@
     "answer_official_label": "ニ"
   },
   "ask": {
-    "text": "日本産業規格の建築製図通則によれば、両開きとびらを表す平面表示記号はどれか。1つ。1つ選べ。",
+    "text": "日本産業規格の建築製図通則によれば、両開きとびらを表す平面表示記号はどれか。1つ選べ。",
     "direction": "other",
     "selection": "one"
   },
@@ -122,7 +122,7 @@
       "id": "09-ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "日本産業規格の建築製図通則によれば、両開きとびらを表す平面表示記号はどれか。一つ。1つ選べ。",
+      "say": "日本産業規格の建築製図通則によれば、両開きとびらを表す平面表示記号はどれか。1つ選べ。",
       "transform_codes": [
         "format",
         "label",
@@ -144,7 +144,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニでは、二枚の戸がそれぞれ外側の軸を中心に回ります。平面図の二つの弧は、二枚が開くときに通る道です。弧が一つなら、開く戸は一枚です。",
+      "say": "ニでは、二枚の戸がそれぞれ外側の軸を中心に回ります。平面図の二つの弧は、二枚が開くときに通る道です。弧が一つなら、開く戸は一枚です。イは、左右に短い二重線があり、ロは横線で左右を結びます。どちらにも開閉を表す円弧がありません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "図イ",
       "error_span": "図イ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "図ロ",
       "error_span": "図ロ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -220,15 +220,23 @@
     {
       "after_segment": "11-reason",
       "kind": "compare",
-      "title": "開き戸の平面表示",
+      "title": "戸の開閉を示す円弧",
       "rows": [
         [
-          "片開き",
-          "戸1枚と弧1つ"
+          "イ",
+          "円弧なし、左右に短い2重線"
         ],
         [
-          "両開き",
-          "戸2枚と弧2つ"
+          "ロ",
+          "円弧なし、左右を横線で結ぶ"
+        ],
+        [
+          "ハ",
+          "円弧1つ、戸1枚"
+        ],
+        [
+          "ニ",
+          "円弧2つ、戸2枚"
         ]
       ]
     }
