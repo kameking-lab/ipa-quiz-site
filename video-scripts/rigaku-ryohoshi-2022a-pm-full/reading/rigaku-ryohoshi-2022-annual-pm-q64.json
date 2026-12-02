@@ -35,7 +35,7 @@
     "question_official_label": "64"
   },
   "ask": {
-    "text": "第57回について、当てはまるものを1つ選んでください。",
+    "text": "酸塩基平衡で正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q64.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問64。第57回。",
+      "say": "問64。酸塩基平衡。",
       "transform_codes": [
         "label"
       ],
@@ -110,7 +110,7 @@
       "id": "q64.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。代謝性アルカローシスではケーussmaul 呼吸がみられる。",
+      "say": "5番。代謝性アルカローシスではクスマウル 呼吸がみられる。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q64.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "第57回について、当てはまるものを1つ選んでください。",
+      "say": "酸塩基平衡で正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q64.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、代謝性アルカローシスではケーussmaul 呼吸がみられるという内容でした。ケーussmaul呼吸は代謝性アシドーシスに対する呼吸性代償です。",
+      "say": "5番は、代謝性アルカローシスではクスマウル 呼吸がみられるという内容でした。クスマウル呼吸は代謝性アシドーシスに対する呼吸性代償です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -270,11 +270,11 @@
         "q64.reason4"
       ],
       "kind": "compare",
-      "title": "第57回",
+      "title": "酸塩基平衡",
       "rows": [
         [
           "3番",
-          "過換気により血中の二酸化炭素が減り、pHが上昇する"
+          "過換気により血中の2酸化炭素が減り、pHが上昇する"
         ],
         [
           "1番",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q64.reason1": 0,
+        "q64.reason2": 1,
+        "q64.reason3": 2,
+        "q64.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -298,15 +303,14 @@
         "q64.summary1"
       ],
       "kind": "compare",
-      "title": "第57回",
+      "title": "酸塩基平衡",
       "rows": [
         [
           "5番",
           "Kussmaul呼吸は代謝性アシドーシスに対する呼吸性代償である"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -319,6 +323,11 @@
       "literal": "K",
       "meaning": "英字・識別記号",
       "reading": "ケー"
+    },
+    {
+      "literal": "Kussmaul",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "クスマウル"
     }
   ],
   "evidence": [

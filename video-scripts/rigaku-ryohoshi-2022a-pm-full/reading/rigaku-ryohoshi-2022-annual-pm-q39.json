@@ -35,7 +35,7 @@
     "question_official_label": "39"
   },
   "ask": {
-    "text": "視覚について、当てはまるものを1つ選んでください。",
+    "text": "視覚の代償を利用する運動療法はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q39.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。ピー、エヌ、エフ。",
+      "say": "1番。ピーエヌエフ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q39.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。エフrenkel 体操。",
+      "say": "4番。フレンケル 体操。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q39.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "視覚について、当てはまるものを1つ選んでください。",
+      "say": "視覚の代償を利用する運動療法はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q39.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番、エフrenkel 体操。",
+      "say": "正解は、4番、フレンケル 体操。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q39.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エフrenkel 体操という内容でした。手足を見ながら目標に合わせて運動を繰り返し、動きのずれを視覚で補正します。",
+      "say": "4番は、フレンケル 体操という内容でした。手足を見ながら目標に合わせて運動を繰り返し、動きのずれを視覚で補正します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "q39.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ピー、エヌ、エフという内容でした。ピー、エヌ、エフは固有受容器への刺激や抵抗、運動パターンを用いる手法です。",
+      "say": "1番は、ピーエヌエフという内容でした。ピーエヌエフは固有受容器への刺激や抵抗、運動パターンを用いる手法です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q39.reason1": 0,
+        "q39.reason2": 1,
+        "q39.reason3": 2,
+        "q39.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,20 +310,24 @@
           "不安定板は支持面を不安定にし、姿勢反応を引き出す課題である"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "PNF",
-      "meaning": "英字・識別記号",
-      "reading": "ピー、エヌ、エフ"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ピーエヌエフ"
     },
     {
       "literal": "F",
       "meaning": "英字・識別記号",
       "reading": "エフ"
+    },
+    {
+      "literal": "Frenkel",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "フレンケル"
     }
   ],
   "evidence": [

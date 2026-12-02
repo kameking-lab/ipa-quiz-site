@@ -35,7 +35,7 @@
     "question_official_label": "20"
   },
   "ask": {
-    "text": "60歳について、誤っているものを1つ選んでください。",
+    "text": "理学療法士が行う生活指導について誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q20.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問20。60歳。",
+      "say": "問20。理学療法士。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q20.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "60歳の女性。関節リウマチ。エスteinbrockerのステージ3、クラス3で寛解状態であり安定している。理学療法士が行う生活指導について誤っているのはどれか。",
+      "say": "60歳の女性。関節リウマチ。スタインブロッカーのステージ3、クラス3で寛解状態であり安定している。理学療法士が行う生活指導について誤っているのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q20.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "60歳について、誤っているものを1つ選んでください。",
+      "say": "理学療法士が行う生活指導について誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q20.reveal1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は、2番、頸椎の等張性抵抗運動を励行する。",
+      "say": "選ぶ答えは、2番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「頸椎の等張性抵抗運動を励行する」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q20.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、頸椎の等張性抵抗運動を励行するという内容でした。頸椎の不安定性を考慮せず、等張性の抵抗運動を励行するのは適切でない。",
+      "say": "2番は、頸椎の等張性抵抗運動を励行するという内容でした。この記述は誤りです。頸椎の不安定性を考慮せず、等張性の抵抗運動を励行するのは適切でない。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -270,7 +270,7 @@
         "q20.reason4"
       ],
       "kind": "compare",
-      "title": "60歳",
+      "title": "理学療法士",
       "rows": [
         [
           "2番",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q20.reason1": 0,
+        "q20.reason2": 1,
+        "q20.reason3": 2,
+        "q20.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -298,15 +303,14 @@
         "q20.summary1"
       ],
       "kind": "compare",
-      "title": "60歳",
+      "title": "理学療法士",
       "rows": [
         [
           "5番",
           "小関節に負荷が集中する動作を避け、より大きな関節へ負荷を分散する"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -314,6 +318,11 @@
       "literal": "S",
       "meaning": "英字・識別記号",
       "reading": "エス"
+    },
+    {
+      "literal": "Steinbrocker",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "スタインブロッカー"
     }
   ],
   "evidence": [

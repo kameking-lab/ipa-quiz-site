@@ -35,7 +35,7 @@
     "question_official_label": "45"
   },
   "ask": {
-    "text": "アイ、シー、エフコアセットについて、当てはまるものを1つ選んでください。",
+    "text": "ICFコアセットについて正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q45.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問45。アイ、シー、エフコアセット。",
+      "say": "問45。アイシーエフコアセット。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q45.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "アイ、シー、エフコアセットについて正しいのはどれか。",
+      "say": "アイシーエフコアセットについて正しいのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -88,7 +88,7 @@
       "id": "q45.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。包括セットはアイ、シー、エフの全コードを評価する。",
+      "say": "3番。包括セットはアイシーエフの全コードを評価する。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q45.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。国際疾病分類、アイ、シー、ディー、と同様の目的で使用される。",
+      "say": "4番。国際疾病分類、アイシーディー、と同様の目的で使用される。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q45.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "アイ、シー、エフコアセットについて、当てはまるものを1つ選んでください。",
+      "say": "アイシーエフコアセットについて正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -178,7 +178,7 @@
       "id": "q45.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、包括セットはアイ、シー、エフの全コードを評価するという内容でした。包括版も対象の疾患、状態に重要な分類を選んだ集合であり、アイ、シー、エフの全分類を含むわけではありません。",
+      "say": "3番は、包括セットはアイシーエフの全コードを評価するという内容でした。アイシーエフは、人の生活機能と環境を整理する国際分類です。包括版も対象の疾患、状態に重要な分類を選んだ集合であり、アイシーエフの全分類を含むわけではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q45.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、国際疾病分類、アイ、シー、ディー、と同様の目的で使用されるという内容でした。アイ、シー、エフは生活機能と障害の分類に用いる。疾病などを分類するアイ、シー、ディーと目的が異なる。",
+      "say": "4番は、国際疾病分類、アイシーディー、と同様の目的で使用されるという内容でした。アイシーエフは生活機能と障害の分類に用いる。疾病などを分類するアイシーディーと目的が異なる。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q45.reason1": 0,
+        "q45.reason2": 1,
+        "q45.reason3": 2,
+        "q45.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,20 +310,19 @@
           "ICFは生活機能と障害の分類に用いる"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "ICF",
-      "meaning": "英字・識別記号",
-      "reading": "アイ、シー、エフ"
+      "meaning": "人の生活機能と環境を整理する国際分類",
+      "reading": "アイシーエフ"
     },
     {
       "literal": "ICD",
-      "meaning": "英字・識別記号",
-      "reading": "アイ、シー、ディー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "アイシーディー"
     },
     {
       "literal": "・",

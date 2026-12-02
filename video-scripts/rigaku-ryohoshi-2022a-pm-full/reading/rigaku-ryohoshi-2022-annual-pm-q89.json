@@ -35,7 +35,7 @@
     "question_official_label": "89"
   },
   "ask": {
-    "text": "痛みとして灼熱感について、当てはまるものを1つ選んでください。",
+    "text": "痛みとして灼熱感を生じるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q89.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。エルhermitte 徴候。",
+      "say": "1番。レルミット 徴候。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -77,7 +77,7 @@
       "id": "q89.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。エムorley テスト。",
+      "say": "2番。モーリー テスト。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q89.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。ティーinel 徴候。",
+      "say": "4番。チネル 徴候。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q89.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "痛みとして灼熱感について、当てはまるものを1つ選んでください。",
+      "say": "痛みとして灼熱感を生じるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -154,7 +154,7 @@
       "id": "q89.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エルhermitte 徴候という内容でした。頸部を曲げたとき、脊柱や四肢に電気が走るように感じる徴候です。",
+      "say": "1番は、レルミット 徴候という内容でした。頸部を曲げたとき、脊柱や四肢に電気が走るように感じる徴候です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -166,7 +166,7 @@
       "id": "q89.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エムorley テストという内容でした。斜角筋部などの圧迫により症状を誘発して確認する検査です。",
+      "say": "2番は、モーリー テストという内容でした。斜角筋部などの圧迫により症状を誘発して確認する検査です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q89.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ティーinel 徴候という内容でした。神経を叩打してその支配領域にしびれなどを誘発します。",
+      "say": "4番は、チネル 徴候という内容でした。神経を叩打してその支配領域にしびれなどを誘発します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q89.reason1": 0,
+        "q89.reason2": 1,
+        "q89.reason3": 2,
+        "q89.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "神経を叩打してその支配領域にしびれなどを誘発する"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -324,6 +328,21 @@
       "literal": "T",
       "meaning": "英字・識別記号",
       "reading": "ティー"
+    },
+    {
+      "literal": "Lhermitte",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "レルミット"
+    },
+    {
+      "literal": "Tinel",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ティネル"
+    },
+    {
+      "literal": "Morley",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "モーリー"
     }
   ],
   "evidence": [

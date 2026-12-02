@@ -35,7 +35,7 @@
     "question_official_label": "42"
   },
   "ask": {
-    "text": "脳卒中片麻痺について、当てはまるものを1つ選んでください。",
+    "text": "脳卒中片麻痺の理学療法で正しいものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -77,7 +77,7 @@
       "id": "q42.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。シー、ピー、エムは下肢の分離運動を促通する。",
+      "say": "2番。シーピーエムは下肢の分離運動を促通する。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q42.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "脳卒中片麻痺について、当てはまるものを1つ選んでください。",
+      "say": "脳卒中片麻痺の理学療法で正しいものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -166,7 +166,7 @@
       "id": "q42.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、シー、ピー、エムは下肢の分離運動を促通するという内容でした。シー、ピー、エムは関節を持続的に他動で動かす。自分で関節を分離して動かす練習とは異なる。",
+      "say": "2番は、シーピーエムは下肢の分離運動を促通するという内容でした。シーピーエムは関節を持続的に他動で動かす。自分で関節を分離して動かす練習とは異なる。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q42.reason1": 0,
+        "q42.reason2": 1,
+        "q42.reason3": 2,
+        "q42.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "介助や装具の使用を含め、全身状態と安全性を評価して開始を決める"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "CPM",
-      "meaning": "英字・識別記号",
-      "reading": "シー、ピー、エム"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "シーピーエム"
     }
   ],
   "evidence": [

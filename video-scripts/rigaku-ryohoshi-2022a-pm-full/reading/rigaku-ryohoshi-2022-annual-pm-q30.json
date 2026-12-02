@@ -35,7 +35,7 @@
     "question_official_label": "30"
   },
   "ask": {
-    "text": "エフreiberg 病で障害されるについて、当てはまるものを1つ選んでください。",
+    "text": "エフreiberg 病で障害されるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q30.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問30。エフreiberg 病で障害される。",
+      "say": "問30。フライバーグ 病で障害される。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q30.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エフreiberg 病で障害されるのはどれか。",
+      "say": "フライバーグ 病で障害されるのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q30.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エフreiberg 病で障害されるについて、当てはまるものを1つ選んでください。",
+      "say": "フライバーグ 病で障害されるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -154,7 +154,7 @@
       "id": "q30.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、距骨という内容でした。距骨は足根骨であり、エフreiberg病で問われる中足骨頭とは位置が異なる。",
+      "say": "1番は、距骨という内容でした。距骨は足根骨であり、フライバーグ病で問われる中足骨頭とは位置が異なる。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q30.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、舟状骨という内容でした。小児の足舟状骨の骨軟骨障害はケーöhler病として知られる。",
+      "say": "3番は、舟状骨という内容でした。小児の足舟状骨の骨軟骨障害はケーラー病として知られる。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q30.reason1": 0,
+        "q30.reason2": 1,
+        "q30.reason3": 2,
+        "q30.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "立方骨は外側の足根骨であり、第2中足骨頭とは異なる"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -319,6 +323,16 @@
       "literal": "K",
       "meaning": "英字・識別記号",
       "reading": "ケー"
+    },
+    {
+      "literal": "Freiberg",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "フライバーグ"
+    },
+    {
+      "literal": "Köhler",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "ケーラー"
     }
   ],
   "evidence": [

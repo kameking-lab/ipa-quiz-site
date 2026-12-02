@@ -35,7 +35,7 @@
     "question_official_label": "19"
   },
   "ask": {
-    "text": "72歳について、誤っているものを1つ選んでください。",
+    "text": "理学療法として誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q19.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問19。72歳。",
+      "say": "問19。理学療法。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "q19.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "72歳について、誤っているものを1つ選んでください。",
+      "say": "理学療法として誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -151,7 +151,7 @@
       "id": "q19.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は、3番、車椅子の右側のブレーキレバーを延長する。",
+      "say": "選ぶ答えは、3番。この記述が、設問で問われている誤りです。誤っているものを選ぶ問題です。該当する記述は、「車椅子の右側のブレーキレバーを延長する」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -162,7 +162,7 @@
       "id": "q19.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、車椅子の右側のブレーキレバーを延長するという内容でした。右側のレバーを延長しても、図が示す左空間への注意低下には直接対応しない。",
+      "say": "3番は、車椅子の右側のブレーキレバーを延長するという内容でした。この記述は誤りです。右側のレバーを延長しても、図が示す左空間への注意低下には直接対応しない。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,7 @@
         "q19.reason4"
       ],
       "kind": "compare",
-      "title": "72 歳",
+      "title": "理学療法",
       "rows": [
         [
           "3番",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q19.reason1": 0,
+        "q19.reason2": 1,
+        "q19.reason3": 2,
+        "q19.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -318,15 +323,14 @@
         "q19.summary1"
       ],
       "kind": "compare",
-      "title": "72 歳",
+      "title": "理学療法",
       "rows": [
         [
           "5番",
           "車椅子での移動時に左側を探索することは、見落としの予防につながる"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "figures": [

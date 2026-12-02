@@ -35,7 +35,7 @@
     "question_official_label": "85"
   },
   "ask": {
-    "text": "発達評価について、当てはまるものを1つ選んでください。",
+    "text": "発達評価はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -66,7 +66,7 @@
       "id": "q85.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。ディー、ディー、エス、ティー 2。",
+      "say": "1番。ディーディーエスティー 2。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -88,7 +88,7 @@
       "id": "q85.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。ダブリュー、エー、アイ、エス、3。",
+      "say": "3番。ウェイス、3。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -99,7 +99,7 @@
       "id": "q85.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。ダブリュー、アイ、エス、シー、3。",
+      "say": "4番。ウィスク、3。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "q85.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ダブリュー、ピー、ピー、アイ、エス、アイ、3、ダブリューechsler ピーreschool and ピーrimary エスcale of アイntelligence、3。",
+      "say": "5番。ダブリュー、ピー、ピー、アイ、エス、アイ、3、ウェクスラー プリスクール アンド プライマリー スケール オブ インテリジェンス、3。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q85.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "発達評価について、当てはまるものを1つ選んでください。",
+      "say": "発達評価はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q85.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、ディー、ディー、エス、ティー 2。",
+      "say": "正解は、1番、ディーディーエスティー 2。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "q85.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ディー、ディー、エス、ティー 2という内容でした。乳幼児の発達を領域別に確認するスクリーニング検査です。",
+      "say": "1番は、ディーディーエスティー 2という内容でした。乳幼児の発達を領域別に確認するスクリーニング検査です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -166,7 +166,7 @@
       "id": "q85.reason3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ダブリュー、エー、アイ、エス、3という内容でした。成人を対象とする知能検査です。",
+      "say": "3番は、ウェイス、3という内容でした。成人を対象とする知能検査です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q85.reason4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ダブリュー、アイ、エス、シー、3という内容でした。学齢期を中心とする子どもの知能検査です。",
+      "say": "4番は、ウィスク、3という内容でした。学齢期を中心とする子どもの知能検査です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q85.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ダブリュー、ピー、ピー、アイ、エス、アイ、3、ダブリューechsler ピーreschool and ピーrimary エスcale of アイntelligence、3という内容でした。就学前の子どもの知能を評価する検査です。略称はダブリュー、ピー、ピー、エス、アイで、問題文にはダブリュー、ピー、ピー、アイ、エス、アイと印字されている。",
+      "say": "5番は、ダブリュー、ピー、ピー、アイ、エス、アイ、3、ウェクスラー プリスクール アンド プライマリー スケール オブ インテリジェンス、3という内容でした。就学前の子どもの知能を評価する検査です。略称はダブリュー、ピー、ピー、エス、アイで、問題文にはダブリュー、ピー、ピー、アイ、エス、アイと印字されている。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q85.reason1": 0,
+        "q85.reason2": 1,
+        "q85.reason3": 2,
+        "q85.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "就学前の子どもの知能を評価する検査である"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "DDST",
-      "meaning": "英字・識別記号",
-      "reading": "ディー、ディー、エス、ティー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ディーディーエスティー"
     },
     {
       "literal": "K",
@@ -323,22 +327,22 @@
     {
       "literal": "ABC",
       "meaning": "英字・識別記号",
-      "reading": "エー、ビー、シー"
+      "reading": "エービーシー"
     },
     {
       "literal": "WAIS",
       "meaning": "英字・識別記号",
-      "reading": "ダブリュー、エー、アイ、エス"
+      "reading": "ウェイス"
     },
     {
       "literal": "WISC",
       "meaning": "英字・識別記号",
-      "reading": "ダブリュー、アイ、エス、シー"
+      "reading": "ウィスク"
     },
     {
       "literal": "WPPISI",
       "meaning": "英字・識別記号",
-      "reading": "ダブリュー、ピー、ピー、アイ、エス、アイ"
+      "reading": "ダブリューピーピーアイエスアイ"
     },
     {
       "literal": "W",
@@ -363,7 +367,32 @@
     {
       "literal": "WPPSI",
       "meaning": "英字・識別記号",
-      "reading": "ダブリュー、ピー、ピー、エス、アイ"
+      "reading": "ダブリューピーピーエスアイ"
+    },
+    {
+      "literal": "Scale",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "スケール"
+    },
+    {
+      "literal": "Intelligence",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "インテリジェンス"
+    },
+    {
+      "literal": "Preschool",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "プリスクール"
+    },
+    {
+      "literal": "Wechsler",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ウェクスラー"
+    },
+    {
+      "literal": "Primary",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "プライマリー"
     }
   ],
   "evidence": [

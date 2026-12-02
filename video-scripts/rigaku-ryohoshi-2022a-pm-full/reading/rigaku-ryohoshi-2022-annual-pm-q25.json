@@ -38,7 +38,7 @@
     "question_official_label": "25"
   },
   "ask": {
-    "text": "開放性運動連鎖による運動について、当てはまるものを2つ選んでください。",
+    "text": "開放性運動連鎖による運動はどれですか。2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
@@ -91,7 +91,7 @@
       "id": "q25.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。背臥位でエス、エル、アール、下肢伸展挙上、運動。",
+      "say": "3番。背臥位でエスエルアール、下肢伸展挙上、運動。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "q25.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "開放性運動連鎖による運動について、当てはまるものを2つ選んでください。",
+      "say": "開放性運動連鎖による運動はどれですか。2つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -134,7 +134,7 @@
       "id": "q25.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、端座位で膝を伸展する運動。3番、背臥位でエス、エル、アール、下肢伸展挙上、運動。",
+      "say": "正解は、1番、端座位で膝を伸展する運動。3番、背臥位でエスエルアール、下肢伸展挙上、運動。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "q25.reason2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、背臥位でエス、エル、アール、下肢伸展挙上、運動という内容でした。伸ばした下肢を挙上する際、足部は外部に固定されていない。",
+      "say": "3番は、背臥位でエスエルアール、下肢伸展挙上、運動という内容でした。伸ばした下肢を挙上する際、足部は外部に固定されていない。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q25.reason1": 0,
+        "q25.reason2": 1,
+        "q25.reason3": 2,
+        "q25.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,15 +316,14 @@
           "立位で足部を接地したまま抵抗に対して膝を伸ばす運動では、遠位端に荷重した状態を保つ"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "SLR",
-      "meaning": "英字・識別記号",
-      "reading": "エス、エル、アール"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エスエルアール"
     }
   ],
   "evidence": [

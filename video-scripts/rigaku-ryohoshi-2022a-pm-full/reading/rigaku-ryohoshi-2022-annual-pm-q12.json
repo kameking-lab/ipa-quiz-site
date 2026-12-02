@@ -64,7 +64,7 @@
       "id": "q12.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "左側臥位の胸部シー、ティー、別冊エヌオー。 2、を別に示す。肺が拡張し、最も含気が多いと考えられるのはどれか。",
+      "say": "左側臥位の胸部シーティー、別冊2番を別に示す。肺が拡張し、最も含気が多いと考えられるのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -162,7 +162,7 @@
       "id": "q12.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、1という内容でした。非依存側の右肺で、図の位置と低いシー、ティー吸収値が最も多い含気を示します。",
+      "say": "1番は、1という内容でした。非依存側の右肺で、図の位置と低いシーティー吸収値が最も多い含気を示します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q12.reason1": 0,
+        "q12.reason2": 1,
+        "q12.reason3": 2,
+        "q12.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -325,15 +330,14 @@
           "重力方向で下側の左肺にあり、1より含気が少ないと読む"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "CT",
-      "meaning": "英字・識別記号",
-      "reading": "シー、ティー"
+      "meaning": "エックス線で体の断面を撮る検査",
+      "reading": "シーティー"
     },
     {
       "literal": "N",

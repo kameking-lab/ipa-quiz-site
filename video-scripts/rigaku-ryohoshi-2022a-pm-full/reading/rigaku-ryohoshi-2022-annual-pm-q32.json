@@ -35,7 +35,7 @@
     "question_official_label": "32"
   },
   "ask": {
-    "text": "エス、アイ、エー、エスに含まれるについて、当てはまるものを1つ選んでください。",
+    "text": "SIASに含まれるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q32.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問32。エス、アイ、エー、エスに含まれる。",
+      "say": "問32。サイアスに含まれる。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q32.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エス、アイ、エー、エスに含まれるのはどれか。",
+      "say": "サイアスに含まれるのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q32.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エス、アイ、エー、エスに含まれるについて、当てはまるものを1つ選んでください。",
+      "say": "サイアスに含まれるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -154,7 +154,7 @@
       "id": "q32.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、意識レベルという内容でした。意識レベルはエス、アイ、エー、エスの項目ではありません。",
+      "say": "1番は、意識レベルという内容でした。意識レベルはサイアスの項目ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -166,7 +166,7 @@
       "id": "q32.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、痛覚という内容でした。エス、アイ、エー、エスの感覚項目は触覚と位置覚であり、設問の痛覚とは異なる。",
+      "say": "2番は、痛覚という内容でした。サイアスの感覚項目は触覚と位置覚であり、設問の痛覚とは異なる。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q32.reason4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、病的反射という内容でした。腱反射や筋緊張を評価するが、ビーabinski徴候などの病的反射を独立した項目としていない。",
+      "say": "4番は、病的反射という内容でした。腱反射や筋緊張を評価するが、バビンスキー徴候などの病的反射を独立した項目としていない。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q32.reason1": 0,
+        "q32.reason2": 1,
+        "q32.reason3": 2,
+        "q32.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "麻痺側では上肢・下肢の運動課題の遂行を評価する"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "SIAS",
-      "meaning": "英字・識別記号",
-      "reading": "エス、アイ、エー、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "サイアス"
     },
     {
       "literal": "B",
@@ -324,6 +328,11 @@
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "Babinski",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "バビンスキー"
     }
   ],
   "evidence": [

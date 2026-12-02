@@ -35,7 +35,7 @@
     "question_official_label": "6"
   },
   "ask": {
-    "text": "28歳について、当てはまるものを1つ選んでください。",
+    "text": "ギラン・バレー症候群の右上肢の運動神経伝導検査から、最も障害されたと考えられる運動を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q6.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問6。28歳。",
+      "say": "問6。右上肢の運動神経。",
       "transform_codes": [
         "label"
       ],
@@ -64,7 +64,7 @@
       "id": "q6.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "28歳の男性。2週前にジーuillain、ビーarré症候群と診断された。ガンマグロブリン大量静注療法を実施され、症状の進行は停止した。本日実施した右上肢の運動神経伝導検査の結果を表に示す。最も障害されていると考えられる運動はどれか。",
+      "say": "28歳の男性。2週前にギランバレー症候群と診断された。ガンマグロブリン大量静注療法を実施され、症状の進行は停止した。本日実施した右上肢の運動神経伝導検査の結果を表に示す。最も障害されていると考えられる運動はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -97,7 +97,7 @@
       "id": "q6.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。示指エム、ピー 関節伸展。",
+      "say": "2番。示指エムピー 関節伸展。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -108,7 +108,7 @@
       "id": "q6.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。中指ディー、アイ、ピー 関節伸展。",
+      "say": "3番。中指ディーアイピー 関節伸展。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -119,7 +119,7 @@
       "id": "q6.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。環指ピー、アイ、ピー 関節屈曲。",
+      "say": "4番。環指ピーアイピー 関節屈曲。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "q6.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "28歳について、当てはまるものを1つ選んでください。",
+      "say": "ギランバレー症候群の右上肢の運動神経伝導検査から、最も障害されたと考えられる運動を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -186,7 +186,7 @@
       "id": "q6.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、示指エム、ピー 関節伸展という内容でした。伸展は、関節を伸ばす動きです。示指エム、ピー関節伸展の主働筋は橈骨神経系の支配を受ける。表で著しい低下があるのは尺骨神経です。",
+      "say": "2番は、示指エムピー 関節伸展という内容でした。伸展は、関節を伸ばす動きです。示指エムピー関節伸展の主働筋は橈骨神経系の支配を受ける。表で著しい低下があるのは尺骨神経です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -198,7 +198,7 @@
       "id": "q6.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、中指ディー、アイ、ピー 関節伸展という内容でした。中指ディー、アイ、ピー関節の伸展には指伸筋腱と手内筋が関与します。尺骨神経が主働筋を支配する小指外転のほうが障害を直接反映します。",
+      "say": "3番は、中指ディーアイピー 関節伸展という内容でした。中指ディーアイピー関節の伸展には指伸筋腱と手内筋が関与します。尺骨神経が主働筋を支配する小指外転のほうが障害を直接反映します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -210,7 +210,7 @@
       "id": "q6.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、環指ピー、アイ、ピー 関節屈曲という内容でした。屈曲は、関節を曲げる動きです。環指ピー、アイ、ピー関節の屈曲には正中神経支配の浅指屈筋が働く。",
+      "say": "4番は、環指ピーアイピー 関節屈曲という内容でした。屈曲は、関節を曲げる動きです。環指ピーアイピー関節の屈曲には正中神経支配の浅指屈筋が働く。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,7 @@
         "q6.reason4"
       ],
       "kind": "compare",
-      "title": "28歳",
+      "title": "右上肢の運動神経",
       "rows": [
         [
           "5番",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q6.reason1": 0,
+        "q6.reason2": 1,
+        "q6.reason3": 2,
+        "q6.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -318,15 +323,14 @@
         "q6.summary1"
       ],
       "kind": "compare",
-      "title": "28歳",
+      "title": "右上肢の運動神経",
       "rows": [
         [
           "4番",
           "環指PIP関節の屈曲には正中神経支配の浅指屈筋が働く"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -347,18 +351,33 @@
     },
     {
       "literal": "MP",
-      "meaning": "英字・識別記号",
-      "reading": "エム、ピー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エムピー"
     },
     {
       "literal": "DIP",
-      "meaning": "英字・識別記号",
-      "reading": "ディー、アイ、ピー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ディーアイピー"
     },
     {
       "literal": "PIP",
-      "meaning": "英字・識別記号",
-      "reading": "ピー、アイ、ピー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ピーアイピー"
+    },
+    {
+      "literal": "Guillain-Barré",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ギラン、バレー"
+    },
+    {
+      "literal": "Guillain",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ギラン"
+    },
+    {
+      "literal": "Barré",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "バレー"
     }
   ],
   "figures": [

@@ -35,7 +35,7 @@
     "question_official_label": "82"
   },
   "ask": {
-    "text": "リハビリテーション室で訓練中に意識について、当てはまるものを1つ選んでください。",
+    "text": "リハビリテーション室で訓練中に意識を失った患者への対応としてまず行うものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q82.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。自動体外式除細動器、エー、イー、ディー、を準備する。",
+      "say": "5番。自動体外式除細動器、エーイーディーを準備する。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q82.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "リハビリテーション室で訓練中に意識について、当てはまるものを1つ選んでください。",
+      "say": "リハビリテーション室で訓練中に意識を失った患者への対応としてまず行うものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q82.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、自動体外式除細動器、エー、イー、ディー、を準備するという内容でした。心停止が疑われれば速やかに手配します。設問はまず行う状態の確認を問う。",
+      "say": "5番は、自動体外式除細動器、エーイーディーを準備するという内容でした。心停止が疑われれば速やかに手配します。設問はまず行う状態の確認を問う。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q82.reason1": 0,
+        "q82.reason2": 1,
+        "q82.reason3": 2,
+        "q82.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,15 +310,14 @@
           "心停止が疑われれば速やかに手配する"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "AED",
-      "meaning": "英字・識別記号",
-      "reading": "エー、イー、ディー"
+      "meaning": "心臓の電気ショックが必要かを判断する装置",
+      "reading": "エーイーディー"
     },
     {
       "literal": "・",

@@ -35,7 +35,7 @@
     "question_official_label": "7"
   },
   "ask": {
-    "text": "28歳について、当てはまるものを1つ選んでください。",
+    "text": "現時点で最も導入を検討すべき装具はどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q7.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問7。28歳。",
+      "say": "問7。現時点。",
       "transform_codes": [
         "label"
       ],
@@ -64,7 +64,7 @@
       "id": "q7.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "28歳の男性。2週前にジーuillain、ビーarré症候群と診断された。ガンマグロブリン大量静注療法を実施され、症状の進行は停止した。本日実施した右上肢の運動神経伝導検査の結果を表に示す。現時点で最も導入を検討すべき装具はどれか。",
+      "say": "28歳の男性。2週前にギランバレー症候群と診断された。ガンマグロブリン大量静注療法を実施され、症状の進行は停止した。本日実施した右上肢の運動神経伝導検査の結果を表に示す。現時点で最も導入を検討すべき装具はどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -108,7 +108,7 @@
       "id": "q7.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。アイ、ピー 関節伸展補助装具。",
+      "say": "3番。アイピー 関節伸展補助装具。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "q7.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "28歳について、当てはまるものを1つ選んでください。",
+      "say": "現時点で最も導入を検討すべき装具はどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -186,7 +186,7 @@
       "id": "q7.reason3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アイ、ピー 関節伸展補助装具という内容でした。アイ、ピー関節の伸展補助は局所の伸展に着目します。鷲手に対してはエム、ピー関節の過伸展をまず抑える。",
+      "say": "3番は、アイピー 関節伸展補助装具という内容でした。アイピー関節の伸展補助は局所の伸展に着目します。鷲手に対してはエム、ピー関節の過伸展をまず抑える。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -198,7 +198,7 @@
       "id": "q7.reason4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、母指ゼット変形用スプリントという内容でした。母指エム、ピー関節とアイ、ピー関節に生じるゼット変形を補正するための装具です。",
+      "say": "4番は、母指ゼット変形用スプリントという内容でした。母指エム、ピー関節とアイピー関節に生じるゼット変形を補正するための装具です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,7 @@
         "q7.reason4"
       ],
       "kind": "compare",
-      "title": "28歳",
+      "title": "現時点",
       "rows": [
         [
           "2番",
@@ -310,7 +310,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q7.reason1": 0,
+        "q7.reason2": 1,
+        "q7.reason3": 2,
+        "q7.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -318,15 +323,14 @@
         "q7.summary1"
       ],
       "kind": "compare",
-      "title": "28歳",
+      "title": "現時点",
       "rows": [
         [
           "5番",
           "手関節を背屈方向に支持する装具であり、尺骨神経麻痺による手指MP関節の過伸展は直接補正しない"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -347,8 +351,8 @@
     },
     {
       "literal": "IP",
-      "meaning": "英字・識別記号",
-      "reading": "アイ、ピー"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "アイピー"
     },
     {
       "literal": "Z",
@@ -363,7 +367,22 @@
     {
       "literal": "MP",
       "meaning": "英字・識別記号",
-      "reading": "エム、ピー"
+      "reading": "エムピー"
+    },
+    {
+      "literal": "Guillain-Barré",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ギラン、バレー"
+    },
+    {
+      "literal": "Guillain",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "ギラン"
+    },
+    {
+      "literal": "Barré",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "バレー"
     }
   ],
   "figures": [

@@ -35,7 +35,7 @@
     "question_official_label": "66"
   },
   "ask": {
-    "text": "近位尿細管に分泌されるについて、当てはまるものを1つ選んでください。",
+    "text": "近位尿細管に分泌されるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -110,7 +110,7 @@
       "id": "q66.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。エイチ、シー、オー、添え字3、のマイナス乗、重炭酸イオン。",
+      "say": "5番。重炭酸イオン、重炭酸イオン。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q66.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "近位尿細管に分泌されるについて、当てはまるものを1つ選んでください。",
+      "say": "近位尿細管に分泌されるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q66.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エイチ、シー、オー、添え字3、のマイナス乗、重炭酸イオンという内容でした。濾過されたエイチ、シー、オー、添え字3、のマイナス乗は近位尿細管で多く回収されます。",
+      "say": "5番は、重炭酸イオン、重炭酸イオンという内容でした。濾過された重炭酸イオンは近位尿細管で多く回収されます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q66.reason1": 0,
+        "q66.reason2": 1,
+        "q66.reason3": 2,
+        "q66.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "濾過されたHCO3−は近位尿細管で多く回収される"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -353,7 +357,7 @@
     {
       "literal": "HCO",
       "meaning": "英字・識別記号",
-      "reading": "エイチ、シー、オー"
+      "reading": "エイチシーオー"
     }
   ],
   "evidence": [

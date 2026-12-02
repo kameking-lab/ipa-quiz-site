@@ -69,7 +69,7 @@
       "id": "q35.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。face scale。",
+      "say": "1番。フェイススケール。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -80,7 +80,7 @@
       "id": "q35.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。ジー、シー、エス。",
+      "say": "2番。ジーシーエス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -102,7 +102,7 @@
       "id": "q35.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。エム、ティー、エス、エムodified ティーardieu エスcale。",
+      "say": "4番。エムティーエス、モディファイド タルデュー スケール。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -113,7 +113,7 @@
       "id": "q35.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。エヌ、アール、エス。",
+      "say": "5番。エヌアールエス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -134,7 +134,7 @@
       "id": "q35.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は、1番、face scale。5番、エヌ、アール、エス。",
+      "say": "正解は、1番、フェイススケール。5番、エヌアールエス。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "q35.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、face scaleという内容でした。表情の図を使って痛みの程度を表す。",
+      "say": "1番は、フェイススケールという内容でした。表情の図を使って痛みの程度を表す。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -160,7 +160,7 @@
       "id": "q35.reason2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エヌ、アール、エスという内容でした。エヌ、アール、エスは数値を選んで痛みの強さを表す。",
+      "say": "5番は、エヌアールエスという内容でした。エヌアールエスは数値を選んで痛みの強さを表す。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "q35.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ジー、シー、エスという内容でした。ジー、シー、エスは開眼、言語、運動反応で意識レベルを評価します。",
+      "say": "2番は、ジーシーエスという内容でした。ジーシーエスは開眼、言語、運動反応で意識レベルを評価します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q35.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エム、ティー、エス、エムodified ティーardieu エスcaleという内容でした。エム、ティー、エスは異なる速度で筋を伸ばしたときの反応などから痙縮を評価します。",
+      "say": "4番は、エムティーエス、モディファイド タルデュー スケールという内容でした。エムティーエスは異なる速度で筋を伸ばしたときの反応などから痙縮を評価します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -296,7 +296,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q35.reason1": 0,
+        "q35.reason2": 1,
+        "q35.reason3": 2,
+        "q35.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -311,25 +316,24 @@
           "MTSは異なる速度で筋を伸ばしたときの反応などから痙縮を評価する"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "GCS",
-      "meaning": "英字・識別記号",
-      "reading": "ジー、シー、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "ジーシーエス"
     },
     {
       "literal": "RS",
       "meaning": "英字・識別記号",
-      "reading": "アール、エス"
+      "reading": "アールエス"
     },
     {
       "literal": "MTS",
-      "meaning": "英字・識別記号",
-      "reading": "エム、ティー、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エムティーエス"
     },
     {
       "literal": "M",
@@ -348,13 +352,38 @@
     },
     {
       "literal": "NRS",
-      "meaning": "英字・識別記号",
-      "reading": "エヌ、アール、エス"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "エヌアールエス"
     },
     {
       "literal": "・",
       "meaning": "式・約物・記号の読み",
       "reading": "、"
+    },
+    {
+      "literal": "Scale",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "スケール"
+    },
+    {
+      "literal": "scale",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "スケール"
+    },
+    {
+      "literal": "Modified",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "モディファイド"
+    },
+    {
+      "literal": "Tardieu",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "タルデュー"
+    },
+    {
+      "literal": "face scale",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "フェイススケール"
     }
   ],
   "evidence": [

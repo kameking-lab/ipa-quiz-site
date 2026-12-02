@@ -35,7 +35,7 @@
     "question_official_label": "67"
   },
   "ask": {
-    "text": "下垂体前葉から分泌されるホルモンについて、当てはまるものを1つ選んでください。",
+    "text": "下垂体前葉から分泌されるホルモンはどれですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q67.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "下垂体前葉から分泌されるホルモンについて、当てはまるものを1つ選んでください。",
+      "say": "下垂体前葉から分泌されるホルモンはどれですか。1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -190,7 +190,7 @@
       "id": "q67.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、テストステロンという内容でした。主に精巣のエルeydig細胞で産生されます。",
+      "say": "5番は、テストステロンという内容でした。主に精巣のライディッヒ細胞で産生されます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q67.reason1": 0,
+        "q67.reason2": 1,
+        "q67.reason3": 2,
+        "q67.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "主に精巣のLeydig細胞で産生される"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -319,6 +323,11 @@
       "literal": "L",
       "meaning": "英字・識別記号",
       "reading": "エル"
+    },
+    {
+      "literal": "Leydig",
+      "meaning": "公式の用語と読みの対応",
+      "reading": "ライディッヒ"
     }
   ],
   "evidence": [

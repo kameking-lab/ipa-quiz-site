@@ -35,7 +35,7 @@
     "question_official_label": "43"
   },
   "ask": {
-    "text": "温熱療法について、当てはまるものを1つ選んでください。",
+    "text": "温熱療法を避けるべき疾患を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -77,7 +77,7 @@
       "id": "q43.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。ピーarkinson 病。",
+      "say": "2番。パーキンソン 病。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "q43.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。シーharcot、エムarie、ティーooth 病。",
+      "say": "5番。シャルコー、マリー、トゥース 病。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "q43.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "温熱療法について、当てはまるものを1つ選んでください。",
+      "say": "温熱療法を避けるべき疾患を1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -166,7 +166,7 @@
       "id": "q43.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ピーarkinson 病という内容でした。ピーarkinson病の主な運動症状は動作緩慢や固縮です。温熱で視神経や脊髄の症状が一時的に増悪する病態ではありません。",
+      "say": "2番は、パーキンソン 病という内容でした。パーキンソン病の主な運動症状は動作緩慢や固縮です。温熱で視神経や脊髄の症状が一時的に増悪する病態ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "q43.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、シーharcot、エムarie、ティーooth 病という内容でした。遺伝性の末梢神経障害です。局所の感覚低下には注意するが、この設問の温度依存性の中枢神経症状とは異なる。",
+      "say": "5番は、シャルコー、マリー、トゥース 病という内容でした。遺伝性の末梢神経障害です。局所の感覚低下には注意するが、この設問の温度依存性の中枢神経症状とは異なる。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q43.reason1": 0,
+        "q43.reason2": 1,
+        "q43.reason3": 2,
+        "q43.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "遺伝性の末梢神経障害である"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
@@ -334,6 +338,26 @@
       "literal": "B",
       "meaning": "英字・識別記号",
       "reading": "ビー"
+    },
+    {
+      "literal": "Parkinson",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "パーキンソン"
+    },
+    {
+      "literal": "Charcot",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "シャルコー"
+    },
+    {
+      "literal": "Marie",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "マリー"
+    },
+    {
+      "literal": "Tooth",
+      "meaning": "試験の原表記と発話の読み",
+      "reading": "トゥース"
     }
   ],
   "evidence": [

@@ -35,7 +35,7 @@
     "question_official_label": "48"
   },
   "ask": {
-    "text": "発症について、関連しないものを1つ選んでください。",
+    "text": "発症が労働衛生環境に関連しないものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -121,7 +121,7 @@
       "id": "q48.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "発症について、関連しないものを1つ選んでください。",
+      "say": "発症が労働衛生環境に関連しないものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -131,7 +131,7 @@
       "id": "q48.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は、5番、大腿骨頭すべり症。",
+      "say": "選ぶ答えは、5番。条件に当てはまらないものを選ぶ問題です。該当する記述は、「大腿骨頭すべり症」です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q48.reason1": 0,
+        "q48.reason2": 1,
+        "q48.reason3": 2,
+        "q48.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,8 +310,7 @@
           "振動工具の使用に伴い、末梢循環障害としてレイノー症状が生じることがある"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
