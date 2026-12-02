@@ -12,7 +12,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "問題の条件に合う語句または数値を答えてください。",
+    "text": "定価5000円の商品を4000円で売るとき、定価から何割引きですか。数字で答えてください。",
     "direction": "other",
     "selection": "one"
   },
@@ -45,7 +45,7 @@
       "id": "q44.c03",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "問題の条件に合う語句または数値を答えてください。",
+      "say": "定価5000円の商品を4000円で売るとき、定価から何割引きですか。数字で答えてください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -73,6 +73,16 @@
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q44.c06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "割引率は値引き額を元の定価で割ります。実際に払った金額で割らないようにします。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
