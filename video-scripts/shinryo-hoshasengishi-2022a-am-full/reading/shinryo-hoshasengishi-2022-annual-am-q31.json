@@ -33,7 +33,7 @@
     "answer_official_label": "5"
   },
   "ask": {
-    "text": "放射性医薬品投与時に起こる副作用で最も頻度の高いのはどれか。",
+    "text": "放射性医薬品投与時に起こる副作用で最も頻度の高いのはどれか、1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -141,7 +141,7 @@
       "id": "q31.08",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "放射性医薬品投与時に起こる副作用で最も頻度の高いのはどれか。",
+      "say": "放射性医薬品投与時に起こる副作用で最も頻度の高いのはどれか、1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -214,6 +214,17 @@
       "choice_label": "4"
     },
     {
+      "id": "q31.a401",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「筋肉痛」でした。本問で最も頻度が高い反応としては選ばない。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "q31.15",
       "role": "summary",
       "source_ref": "prompt",
@@ -238,8 +249,8 @@
       "verdict": "incorrect",
       "judgement_span": "筋肉痛",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q31.11"
+      "reason_mode": "brief",
+      "covered_by": "q31.a401"
     },
     {
       "choice_label": "3",
