@@ -1,0 +1,353 @@
+{
+  "question_id": "kyusui-2023-annual-gakka-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyuukou.or.jp/shiken/file-r05/file-r05_gakka-01.pdf",
+    "answer_url": "https://www.kyuukou.or.jp/shiken/file-r05/file-r05_seitou-num.pdf"
+  },
+  "original": {
+    "prompt": "水道管の埋設深さ及び占用位置に関する次の記述の空欄内に入る語句の組み合わせのうち、正しいものはどれか。道路法施行令の第11条の3第1項第2号ロでは、埋設深さについて、「水管又はガス管の本線を埋設する場合においては、その頂部と路面との距離は［ア］m（工事実施上やむを得ない場合は［イ］m）を超えていること」と規定されている。しかし、他の埋設物との交差の関係等で、土被りを標準又は規定値までとれない場合は、［ウ］と協議することとし、必要な防護措置を施す。宅地部分における給水管の埋設深さは、荷重、衝撃等を考慮して［エ］m以上を標準とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：0.9 / イ：0.6 / ウ：水道事業者 / エ：0.3"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：0.9 / イ：0.6 / ウ：道路管理者 / エ：0.2"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：1.2 / イ：0.5 / ウ：水道事業者 / エ：0.3"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：1.2 / イ：0.6 / ウ：道路管理者 / エ：0.3"
+      },
+      {
+        "label_official": "5",
+        "text": "ア：1.2 / イ：0.5 / ウ：水道事業者 / エ：0.2"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "道路法施行令に基づく埋設深さと対処の空欄で、正しい組み合わせを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。水道管の埋設深さ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null,
+      "caption": "問12。水道管の埋設深さ。"
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水道管の埋設深さ及び占用位置に関する次の記述の空欄内に入る語句の組み合わせのうち、正しいものはどれか。道路法施行令の第11条の3、第1項第2号、ロでは、埋設深さについて、水管又はガス管の本線を埋設する場合においては、その頂部と路面との距離は空欄ア、単位はメートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q12.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "工事実施上やむを得ない場合は空欄イ、単位はメートル。これらの値を超えていること、と規定されている。しかし、他の埋設物との交差の関係等で、土被りを標準又は規定値までとれない場合は、空欄ウと協議することとし、必要な防護措置を施す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q12.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "宅地部分における給水管の埋設深さは、荷重、衝撃等を考慮して空欄エに入るメートル数以上を標準とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q12.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄アは0.9メートル。空欄イは0.6メートル。空欄ウは水道事業者。空欄エは0.3メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8,
+      "caption": "ア：0.9 / イ：0.6 / ウ：水道事業者 / エ：0.3"
+    },
+    {
+      "id": "q12.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄アは0.9メートル。空欄イは0.6メートル。空欄ウは道路管理者。空欄エは0.2メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8,
+      "caption": "ア：0.9 / イ：0.6 / ウ：道路管理者 / エ：0.2"
+    },
+    {
+      "id": "q12.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄アは1.2メートル。空欄イは0.5メートル。空欄ウは水道事業者。空欄エは0.3メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8,
+      "caption": "ア：1.2 / イ：0.5 / ウ：水道事業者 / エ：0.3"
+    },
+    {
+      "id": "q12.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄アは1.2メートル。空欄イは0.6メートル。空欄ウは道路管理者。空欄エは0.3メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8,
+      "caption": "ア：1.2 / イ：0.6 / ウ：道路管理者 / エ：0.3"
+    },
+    {
+      "id": "q12.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。空欄アは1.2メートル。空欄イは0.5メートル。空欄ウは水道事業者。空欄エは0.2メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8,
+      "caption": "ア：1.2 / イ：0.5 / ウ：水道事業者 / エ：0.2"
+    },
+    {
+      "id": "q12.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "道路法施行令に基づく埋設深さと対処の空欄で、正しい組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。空欄アは1.2メートル。空欄イは0.6メートル。空欄ウは道路管理者。空欄エは0.3メートル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "土被りとは、埋めた管の上端から路面までの土の厚さです。道路上と宅地内では基準が違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。原則は1.2メートル、やむを得ない場合は0.6メートルを超える深さとする組み合わせです。深さを確保できないときは道路管理者と協議します。宅地内は0.3メートル以上が標準です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。道路上の原則を0.9メートルとする組み合わせです。本線は原則として1.2メートルを超える深さにします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。宅地内を0.2メートルとする組み合わせです。設問の標準は0.3メートル以上です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。やむを得ない場合の深さを0.5メートルとする組み合わせです。その場合も0.6メートルを超えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。土被りが不足するときの協議先を水道事業者とする組み合わせです。道路上での協議先は道路管理者です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "埋設深さの数値は、道路上の原則、例外、宅地内の順に整理します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア：0.9 / イ：0.6 / ウ：水道事業者 / エ：0.3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q12.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア：0.9 / イ：0.6 / ウ：道路管理者 / エ：0.2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q12.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア：1.2 / イ：0.5 / ウ：水道事業者 / エ：0.3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q12.16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ア：1.2 / イ：0.6 / ウ：道路管理者 / エ：0.3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ア：1.2 / イ：0.5 / ウ：水道事業者 / エ：0.2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q12.17"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.12",
+        "q12.13",
+        "q12.18"
+      ],
+      "kind": "compare",
+      "title": "水道本線の埋設深さ",
+      "rows": [
+        [
+          "道路上の原則",
+          "1.2 m超"
+        ],
+        [
+          "やむを得ない場合",
+          "0.6 m超"
+        ],
+        [
+          "標準深さを確保できないとき",
+          "道路管理者と協議"
+        ],
+        [
+          "宅地内の標準",
+          "0.3 m以上"
+        ]
+      ],
+      "caption": "超える・以上の境界に注意"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "reading": "エム",
+      "meaning": "設問中の表記"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "埋設深さの数値は、道路上の原則、例外、宅地内の順に整理します。",
+      "source": "https://laws.e-gov.go.jp/law/327CO0000000479"
+    }
+  ]
+}

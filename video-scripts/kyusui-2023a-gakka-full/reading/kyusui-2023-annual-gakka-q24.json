@@ -1,0 +1,343 @@
+{
+  "question_id": "kyusui-2023-annual-gakka-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyuukou.or.jp/shiken/file-r05/file-r05_gakka-01.pdf",
+    "answer_url": "https://www.kyuukou.or.jp/shiken/file-r05/file-r05_seitou-num.pdf"
+  },
+  "original": {
+    "prompt": "給水用具の水撃防止に関する次の記述の空欄内に入る語句の組み合わせのうち、適当なものはどれか。水栓その他水撃作用を生じるおそれのある給水用具は、厚生労働大臣が定める水撃限界に関する試験により当該給水用具内の流速を［ア］毎秒又は当該給水用具内の動水圧を［イ］とする条件において給水用具の止水機構の急閉止（閉止する動作が自動的に行われる給水用具にあっては、自動閉止）をしたとき、その水撃作用により上昇する圧力が［ウ］以下である性能を有するものでなければならない。ただし、当該給水用具の［エ］に近接してエアチャンバーその他の水撃防止器具を設置すること等により適切な水撃防止のための措置が講じられているものにあっては、この限りでない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：2 m / イ：1.5 kPa / ウ：1.5 MPa / エ：上流側"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：3 m / イ：1.5 kPa / ウ：0.75 MPa / エ：下流側"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：2 m / イ：0.15 MPa / ウ：1.5 MPa / エ：上流側"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：2 m / イ：1.5 kPa / ウ：0.75 MPa / エ：下流側"
+      },
+      {
+        "label_official": "5",
+        "text": "ア：3 m / イ：0.15 MPa / ウ：1.5 MPa / エ：上流側"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "給水用具の水撃防止で、試験条件と防止器具の位置に合う組み合わせを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。急閉止による水撃。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null,
+      "caption": "問24。急閉止による水撃。"
+    },
+    {
+      "id": "q24.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給水用具の水撃防止に関する次の記述の空欄内に入る語句の組み合わせのうち、適当なものはどれか。水栓その他水撃作用を生じるおそれのある給水用具は、厚生労働大臣が定める水撃限界に関する試験により当該給水用具内の流速を空欄ア毎秒又は当該給水用具内の動水圧を空欄イとする条件において給水用具の止水機構の急閉止、閉止する動作が自動的に行われる給水用具にあっては、自動閉止、をしたとき、その水撃作用により上昇する圧力が空欄ウ以下である性能を有するものでなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q24.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ただし、当該給水用具の空欄エに近接してエアチャンバーその他の水撃防止器具を設置すること等により適切な水撃防止のための措置が講じられているものにあっては、この限りでない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q24.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄アは2メートル毎秒。空欄イは1.5キロパスカル。空欄ウは1.5メガパスカル。空欄エは上流側。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8,
+      "caption": "ア：2 m / イ：1.5 kPa / ウ：1.5 MPa / エ：上流側"
+    },
+    {
+      "id": "q24.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄アは3メートル毎秒。空欄イは1.5キロパスカル。空欄ウは0.75メガパスカル。空欄エは下流側。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8,
+      "caption": "ア：3 m / イ：1.5 kPa / ウ：0.75 MPa / エ：下流側"
+    },
+    {
+      "id": "q24.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄アは2メートル毎秒。空欄イは0.15メガパスカル。空欄ウは1.5メガパスカル。空欄エは上流側。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8,
+      "caption": "ア：2 m / イ：0.15 MPa / ウ：1.5 MPa / エ：上流側"
+    },
+    {
+      "id": "q24.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄アは2メートル毎秒。空欄イは1.5キロパスカル。空欄ウは0.75メガパスカル。空欄エは下流側。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8,
+      "caption": "ア：2 m / イ：1.5 kPa / ウ：0.75 MPa / エ：下流側"
+    },
+    {
+      "id": "q24.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。空欄アは3メートル毎秒。空欄イは0.15メガパスカル。空欄ウは1.5メガパスカル。空欄エは上流側。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8,
+      "caption": "ア：3 m / イ：0.15 MPa / ウ：1.5 MPa / エ：上流側"
+    },
+    {
+      "id": "q24.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給水用具の水撃防止で、試験条件と防止器具の位置に合う組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。空欄アは2メートル毎秒。空欄イは0.15メガパスカル。空欄ウは1.5メガパスカル。空欄エは上流側。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "水撃とは、流れていた水を急に止めたとき、管の中の圧力が跳ね上がる現象です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。毎秒2メートル、または0.15メガパスカルを試験の条件にする組み合わせです。弁を閉じた後に上がる圧力は1.5メガパスカル以下です。防止器具を使う場合は、給水用具の近くの上流側に置きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄イに1.5キロパスカルを入れる組み合わせです。流れているときの水圧の試験条件は0.15メガパスカルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q24.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄アに毎秒3メートルを入れる組み合わせです。試験の流速は毎秒2メートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。上がってよい圧力を0.75メガパスカルとする組み合わせです。基準の上限は1.5メガパスカルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q24.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。動水圧と上昇圧の条件は合っていますが、流速を毎秒3メートルとしています。基準は毎秒2メートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q24.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水撃の値は、試験を始める圧力と、弁を閉じた後に上がる圧力を分けて覚えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア：2 m / イ：1.5 kPa / ウ：1.5 MPa / エ：上流側",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q24.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア：3 m / イ：1.5 kPa / ウ：0.75 MPa / エ：下流側",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q24.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ア：2 m / イ：0.15 MPa / ウ：1.5 MPa / エ：上流側",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア：2 m / イ：1.5 kPa / ウ：0.75 MPa / エ：下流側",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q24.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ア：3 m / イ：0.15 MPa / ウ：1.5 MPa / エ：上流側",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q24.16"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q24.11",
+        "q24.12",
+        "q24.17"
+      ],
+      "kind": "compare",
+      "title": "水撃試験の条件",
+      "rows": [
+        [
+          "流速または動水圧",
+          "2 m/s または 0.15 MPa"
+        ],
+        [
+          "急閉止による上昇圧",
+          "1.5 MPa以下"
+        ],
+        [
+          "防止器具の位置",
+          "給水用具の近くの上流側"
+        ]
+      ],
+      "caption": "試験開始時と急閉止後の圧力を区別"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "reading": "メートル",
+      "meaning": "単位"
+    },
+    {
+      "literal": "kPa",
+      "reading": "キロパスカル",
+      "meaning": "設問中の表記"
+    },
+    {
+      "literal": "MPa",
+      "reading": "メガパスカル",
+      "meaning": "設問中の表記"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "水撃の値は、試験を始める圧力と、弁を閉じた後に上がる圧力を分けて覚えます。",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=79997334&dataType=0"
+    }
+  ]
+}
