@@ -1032,28 +1032,29 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:10:10+09:00",
+    "checked_at": "2026-12-02T16:16:45+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
     "checked_questions": 50,
     "changed_questions": 8,
     "held_questions": 0,
-    "mechanical_status": "PASS",
+    "mechanical_status": "PASS_WITH_EXISTING_WARNINGS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
       {
         "question_id": "denko1-2026-second-gakka-q1",
         "status": "PASS",
-        "sha256": "2222051da34a07723d363b84d43153684f1505c07e2a67b05b9726bdbee839a3",
+        "sha256": "78e4065070f2a61aa5d8283ed8a69a8978b0b0fde7f3baeb12eab7ed2bd80323",
         "changes": [
           "ask"
         ]
@@ -1066,7 +1067,7 @@
       {
         "question_id": "denko1-2026-second-gakka-q3",
         "status": "PASS",
-        "sha256": "6c1c0f76532d6bbba6c302ab1a4ed37f308e400aa37ecf0eadd10c7cc2ddde0d",
+        "sha256": "433c1a85e1fd132baac303fff0abaf8e02adfe85a247897ee0e5ee1dfce43a6b",
         "changes": [
           "ask"
         ]
@@ -1089,7 +1090,7 @@
       {
         "question_id": "denko1-2026-second-gakka-q7",
         "status": "PASS",
-        "sha256": "9c7aa88b22d9e84d8a56d21db5f56725ea0a8ddc0d5f9bbbade82a036ba82c04",
+        "sha256": "d3a3f0aa8fb927f2b97ae18dbf4bb51511d5eef43c225bf182a274e233a29931",
         "changes": [
           "ask"
         ]
@@ -1101,10 +1102,13 @@
       },
       {
         "question_id": "denko1-2026-second-gakka-q9",
-        "status": "PASS",
-        "sha256": "72161b7c089cec5af6ce1298af2c6fdc6c24453f995691cf68640c09c42f7845",
+        "status": "WARN",
+        "sha256": "62fb8ab8e90bea59dc3e4967eb692222643169498b05eb0e462f0e24e31d8d82",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -1130,7 +1134,7 @@
       {
         "question_id": "denko1-2026-second-gakka-q14",
         "status": "PASS",
-        "sha256": "9d7b45e5f51764d67445f57518aa9b60f93038564a90f9bffa1b5065c8600f40",
+        "sha256": "4e24458232666f582efbde2a1a63643e6e81ea4bb0dfcd2350ae0472fc690f6d",
         "changes": [
           "ask"
         ]
@@ -1168,11 +1172,12 @@
       {
         "question_id": "denko1-2026-second-gakka-q21",
         "status": "PASS",
-        "sha256": "cb30e950034582a0c159c47fb7b2035ad27b4af2fc0f07ae75323e9ecd7fab9a",
+        "sha256": "4f7dad36ba9a65b259e0ccb18da3089820a3ef53342a7860d4b7ba1af334da9d",
         "changes": [
           "ask",
           "word_break",
-          "letter_reading"
+          "letter_reading",
+          "summary"
         ]
       },
       {
@@ -1243,7 +1248,7 @@
       {
         "question_id": "denko1-2026-second-gakka-q35",
         "status": "PASS",
-        "sha256": "44db891bab8ed625b0385e9a3d7884a03f435e1118feea9609cc25705d4f60f5",
+        "sha256": "2c78ee1f285ab699602e9596acb821b948308c2deb054e1229c2b5ed76b0bc37",
         "changes": [
           "ask"
         ]
@@ -1276,7 +1281,7 @@
       {
         "question_id": "denko1-2026-second-gakka-q41",
         "status": "PASS",
-        "sha256": "8f39e4414c4063ecac161ad5c429d8d7fedab3c21d19ba998c0d36b735dfa67d",
+        "sha256": "6d459a609e79d1ff766ae942f5e676d79c8f629e6f43f470806adf1190429fe8",
         "changes": [
           "ask"
         ]
@@ -1326,6 +1331,10 @@
         "status": "PASS",
         "sha256": "6e4f945f254130a4397cbb60d455216be76152765b1af0de63af6763313f80c9"
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": false
+    }
   }
 }
