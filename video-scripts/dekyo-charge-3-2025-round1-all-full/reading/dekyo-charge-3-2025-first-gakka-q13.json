@@ -1,0 +1,271 @@
+{
+  "question_id": "dekyo-charge-3-2025-first-gakka-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683648f67b6d2.pdf#page=5",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683649d7a9676.pdf"
+  },
+  "original": {
+    "prompt": "次の論理関数Ｘは、ブール代数の公式等を利用して変形し、簡単にすると、 (エ) になる。X ＝ A·¬B＋¬A·(A·¬B＋¬A·¬B＋¬B·C)",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0"
+      },
+      {
+        "label_official": "2",
+        "text": "¬B"
+      },
+      {
+        "label_official": "3",
+        "text": "A·¬B"
+      },
+      {
+        "label_official": "4",
+        "text": "¬A·¬B"
+      },
+      {
+        "label_official": "5",
+        "text": "A·¬B＋¬B·C"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "与えられた論理関数を簡単にした式はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。ブール代数の式変形。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の論理関数エックスを、ブール代数の公式などで変形して簡単にすると、空欄エになります。エックスは、エーと反転したビーの論理積に、次の論理積を論理和で加えた式です。加える項は、反転したエーと、かっこの中の論理式の論理積です。かっこの中は、エーと反転したビー、反転したエーと反転したビー、反転したビーとシーの、3つの論理積を論理和でつなぎます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "13.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "13.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。反転したビー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "13.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーと反転したビーの論理積。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "13.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。反転したエーと反転したビーの論理積。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーと反転したビーの論理積、または、反転したビーとシーの論理積。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "13.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "与えられた論理関数を簡単にした式はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "13.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「反転したビー」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "13.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「反転したビー」という内容でした。かっこの外の反転したエーを、かっこの中の各項に掛けます。エーと反転したエーの積は0です。反転したエーと反転したビーの積があれば、さらにシーを掛けた項はその中に含まれます。エーの場合と反転したエーの場合のどちらも、反転したビーが残ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "13.11",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "エーが1でも0でも、反転したビーで出力が決まります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "13.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "¬B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A·¬B",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "13.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "¬A·¬B",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "13.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "A·¬B＋¬B·C",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "13.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "13.10",
+        "13.11"
+      ],
+      "kind": "steps",
+      "title": "ブール代数の式変形",
+      "rows": [
+        [
+          "分配",
+          "¬Aを各項に掛ける"
+        ],
+        [
+          "相反",
+          "A·¬A = 0"
+        ],
+        [
+          "吸収",
+          "¬A·¬Bが¬A·¬B·Cを含む"
+        ],
+        [
+          "結論",
+          "¬B"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¬",
+      "meaning": "論理否定",
+      "reading": "反転した"
+    },
+    {
+      "literal": "·",
+      "meaning": "ともに成立",
+      "reading": "論理積"
+    },
+    {
+      "literal": "＋",
+      "meaning": "少なくとも1つ成立",
+      "reading": "論理和"
+    }
+  ]
+}

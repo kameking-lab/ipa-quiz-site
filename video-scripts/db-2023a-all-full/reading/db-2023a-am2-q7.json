@@ -1,0 +1,437 @@
+{
+  "question_id": "db-2023a-am2-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "便名に対して、客室乗務員名の集合及び搭乗者名の集合が決まる関係“フライト”がある。関係“フライト”に関する説明のうち、適切なものはどれか。ここで、便名,客室乗務員名,搭乗者名の組が主キーになっているものとする。",
+    "conditions": [
+      "フライト（便名／客室乗務員名／搭乗者名）",
+      "BD501／東京建一／大阪一郎",
+      "BD501／東京建一／京都花子",
+      "BD501／横浜涼子／大阪一郎",
+      "BD501／横浜涼子／京都花子",
+      "BD702／東京建一／大阪一郎",
+      "BD702／東京建一／神戸順子",
+      "BD702／千葉建二／大阪一郎",
+      "BD702／千葉建二／神戸順子"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "関係“フライト”は、更新時異状が発生することはない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "関係“フライト”は,自明でない関数従属が存在する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "関係“フライト”は、情報無損失分解が可能である。"
+      },
+      {
+        "label_official": "エ",
+        "text": "関係“フライト”は、ボイス・コッド正規形の条件は満たしていない。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "便名、客室乗務員名、搭乗者名が主キーのフライトについて、適切な説明はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-07-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。フライト表の分解。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-07-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-07-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "便名に対して、客室乗務員名の集合及び搭乗者名の集合が決まる関係「フライト」がある。関係「フライト」に関する説明のうち、適切なものはどれか。ここで、便名、客室乗務員名、搭乗者名の組が主キーになっているものとする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-07-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "フライト表は、便名、客室乗務員名、搭乗者名の3列です。8行を順に読みます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-07-05-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "行は便名、客室乗務員名、搭乗者名の順です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-07-06-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビーディーごゼロいち、東京建一、大阪一郎。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-07-07-condition",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ビーディーごゼロいち、東京建一、京都花子。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-07-08-condition",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ビーディーごゼロいち、横浜涼子、大阪一郎。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-07-09-condition",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "ビーディーごゼロいち、横浜涼子、京都花子。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-07-10-condition",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "ビーディーななゼロに、東京建一、大阪一郎。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-07-11-condition",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "ビーディーななゼロに、東京建一、神戸順子。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-07-12-condition",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "ビーディーななゼロに、千葉建二、大阪一郎。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-07-13-condition",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "ビーディーななゼロに、千葉建二、神戸順子。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-07-14-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。関係「フライト」は、更新時異状が発生することはない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-07-15-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。関係「フライト」は、自明でない関数従属が存在する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-07-16-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。関係「フライト」は、情報無損失分解が可能である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-07-17-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。関係「フライト」は、ボイス、コッド正規形の条件は満たしていない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-07-18-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "便名、客室乗務員名、搭乗者名が主キーのフライトについて、適切な説明はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-07-19-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「関係「フライト」は、情報無損失分解が可能である」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-07-20-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "同じ便で、乗務員の集まりと搭乗者の集まりがそれぞれ決まります。両方を同じ表で持つと、名前を何度も書くことになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-07-21-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「関係「フライト」は、更新時異状が発生することはない」という内容でした。乗務員を一人追加するだけでも、同じ便の搭乗者全員との組を登録する必要があります。書き漏らすと、同じ便の組合せがそろいません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-07-22-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「関係「フライト」は、自明でない関数従属が存在する」という内容でした。便名が決めるのは乗務員名や搭乗者名の集合です。便名から個々の乗務員名や搭乗者名が一つに決まる関数従属とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-07-23-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「関係「フライト」は、情報無損失分解が可能である」という内容でした。ある便の乗務員は、搭乗者が誰かにかかわらず決まります。搭乗者の集合も同じ便なら乗務員にかかわらず決まります。便名ごとに別々の表に分け、便名を合わせて全ての組を作れば、元の関係に戻ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-07-24-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「関係「フライト」は、ボイス、コッド正規形の条件は満たしていない」という内容でした。同じ便に複数の乗務員と複数の搭乗者がいることは多値従属です。問題となる多値従属は第4正規形の論点です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-07-25-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "便ごとの乗務員と便ごとの搭乗者に分け、便名を使って結合すれば元に戻せます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "関係“フライト”は、更新時異状が発生することはない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-07-21-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "関係“フライト”は,自明でない関数従属が存在する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-07-22-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "関係“フライト”は、情報無損失分解が可能である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-07-23-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "関係“フライト”は、ボイス・コッド正規形の条件は満たしていない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-07-24-reason"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am2-q07.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-07-20-reason",
+        "am2-07-21-reason",
+        "am2-07-22-reason",
+        "am2-07-23-reason",
+        "am2-07-24-reason",
+        "am2-07-25-summary"
+      ],
+      "kind": "steps",
+      "title": "フライト表の分解",
+      "rows": [
+        [
+          "表1",
+          "便名と客室乗務員名"
+        ],
+        [
+          "表2",
+          "便名と搭乗者名"
+        ],
+        [
+          "両表を結合",
+          "その便の全組合せを再現"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "question_id": "db-2023a-am2-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "DRDoS (Distributed Reflection Denial of Service) 攻撃に該当するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "攻撃対象の Web サーバ1台に対して、多数のPCから一斉にリクエストを送ってサーバのリソースを枯渇させる攻撃と、大量のDNS クエリの送信によってネットワークの帯域を消費する攻撃を同時に行う。"
+      },
+      {
+        "label_official": "イ",
+        "text": "攻撃対象の Web サイトのログインパスワードを解読するために、ブルートフォースによるログイン試行を、多数のスマートフォン, IoT 機器などから成るボットネットを踏み台にして一斉に行う。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "攻撃対象のサーバに大量のレスポンスが同時に送り付けられるようにするために、多数のオープンリゾルバに対して,送信元 IPアドレスを攻撃対象のサーバの IP アドレスに偽装した名前解決のリクエストを一斉に送信する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "攻撃対象の組織内の多数の端末をマルウェアに感染させ、当該マルウェアを遠隔操作することによってデータの改ざんやファイルの消去を一斉に行う。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "ディーアールディーオーエス攻撃に該当するものはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-19-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。反射型のサービス妨害。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-19-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディーアールディーオーエス、かっこ、ディストリビューテッド、リフレクション、ディナイアル、オブ、サービス、かっこ閉じ、攻撃に該当するものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-19-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。攻撃対象のウェブサーバ1台に対して、多数のピーシーから一斉にリクエストを送ってサーバのリソースを枯渇させる攻撃と、大量のディーエヌエスクエリの送信によってネットワークの帯域を消費する攻撃を同時に行う。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-19-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。攻撃対象のウェブサイトのログインパスワードを解読するために、ブルートフォースによるログイン試行を、多数のスマートフォン、アイオーティー機器などから成るボットネットを踏み台にして一斉に行う。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-19-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。攻撃対象のサーバに大量のレスポンスが同時に送り付けられるようにするために、多数のオープンリゾルバに対して、送信元アイピーアドレスを攻撃対象のサーバのアイピーアドレスに偽装した名前解決のリクエストを一斉に送信する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-19-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。攻撃対象の組織内の多数の端末をマルウェアに感染させ、当該マルウェアを遠隔操作することによってデータの改ざんやファイルの消去を一斉に行う。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-19-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ディーアールディーオーエス攻撃に該当するものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-19-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「攻撃対象のサーバに大量のレスポンスが同時に送り付けられるようにするために、多数のオープンリゾルバに対して」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-19-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "反射型のサービス妨害では、第三者のサーバからの応答が被害側へ集まります。通常の利用者の通信が通りにくくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-19-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「攻撃対象のウェブサーバ1台に対して、多数のピーシーから一斉にリクエストを送ってサーバのリソースを枯渇させる攻撃と、大量のディーエヌエスクエリの送信によってネットワークの帯域を消費する攻撃を同時に行う」という内容でした。誤りです。ウェブ要求とディーエヌエス通信で二種類の資源を圧迫するのはマルチベクトル型ディードスの説明です。ディーアールディーオーエスで特徴となる、送信元を標的に偽装して第三者の応答を反射させる手順がありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-19-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「攻撃対象のウェブサイトのログインパスワードを解読するために、ブルートフォースによるログイン試行を、多数のスマートフォン、アイオーティー機器などから成るボットネットを踏み台にして一斉に行う」という内容でした。誤りです。多数の機器を踏み台にしたパスワードの総当たりです。認証情報の解読を狙うもので、第三者サーバの応答を標的へ集中させてサービスを妨害する反射型攻撃とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-19-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「攻撃対象のサーバに大量のレスポンスが同時に送り付けられるようにするために、多数のオープンリゾルバに対して、送信元アイピーアドレスを攻撃対象のサーバのアイピーアドレスに偽装した名前解決のリクエストを一斉に送信する」という内容でした。反射型という名前は、第三者の機器が返す応答が被害側に集まることを指します。応答の送信元が多数に分散するため、被害の軽減には通信の監視や送信元の詐称を防ぐ取り組みが役立ちます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-19-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「攻撃対象の組織内の多数の端末をマルウェアに感染させ、当該マルウェアを遠隔操作することによってデータの改ざんやファイルの消去を一斉に行う」という内容でした。誤りです。感染端末を遠隔操作してデータを改ざん、消去する攻撃です。第三者サービスからの応答を反射させて標的の通信帯域などを圧迫するディーアールディーオーエスとは、目的も通信の仕組みも異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-19-14-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "攻撃側以外の多数の機器から応答が集まる点が、反射型の特徴です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "攻撃対象の Web サーバ1台に対して、多数のPCから一斉にリクエストを送ってサーバのリソースを枯渇させる攻撃と、大量のDNS クエリの送信によってネットワークの帯域を消費する攻撃を同時に行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-19-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "攻撃対象の Web サイトのログインパスワードを解読するために、ブルートフォースによるログイン試行を、多数のスマートフォン, IoT 機器などから成るボットネットを踏み台にして一斉に行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-19-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "攻撃対象のサーバに大量のレスポンスが同時に送り付けられるようにするために、多数のオープンリゾルバに対して,送信元 IPアドレスを攻撃対象のサーバの IP アドレスに偽装した名前解決のリクエストを一斉に送信する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-19-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "攻撃対象の組織内の多数の端末をマルウェアに感染させ、当該マルウェアを遠隔操作することによってデータの改ざんやファイルの消去を一斉に行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-19-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Distributed Reflection Denial of Service",
+      "meaning": "記号、単位または略称",
+      "reading": "ディストリビューテッド・リフレクション・ディナイアル・オブ・サービス"
+    },
+    {
+      "literal": "DRDoS",
+      "meaning": "記号、単位または略称",
+      "reading": "ディーアールディーオーエス"
+    },
+    {
+      "literal": "Web",
+      "meaning": "記号、単位または略称",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "記号、単位または略称",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "PC",
+      "meaning": "記号、単位または略称",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "IoT",
+      "meaning": "記号、単位または略称",
+      "reading": "アイオーティー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "記号、単位または略称",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "DDoS",
+      "meaning": "記号、単位または略称",
+      "reading": "ディードス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-19-09-reason",
+        "am2-19-10-reason",
+        "am2-19-11-reason",
+        "am2-19-12-reason",
+        "am2-19-13-reason",
+        "am2-19-14-summary"
+      ],
+      "kind": "compare",
+      "title": "反射型のサービス妨害",
+      "rows": [
+        [
+          "発生する現象",
+          "第三者からの応答が被害側に集中"
+        ],
+        [
+          "防御の考え方",
+          "通信の詐称対策と不審な応答の監視"
+        ]
+      ]
+    }
+  ]
+}

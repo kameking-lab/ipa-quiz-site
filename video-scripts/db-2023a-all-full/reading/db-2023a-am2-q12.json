@@ -1,0 +1,279 @@
+{
+  "question_id": "db-2023a-am2-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "2 相ロック方式を用いたトランザクションの同時実行制御に関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "全てのトランザクションが直列に制御され、デッドロックが発生することはない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "トランザクションのコミット順序は、トランザクション開始の時刻順となるように制御される。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "トランザクションは、自身が獲得したロックを全て解除した後にだけ、コミット操作を実行できる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "トランザクションは、必要な全てのロックを獲得した後にだけ、ロックを解除できる。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "2相ロック方式による同時実行制御について、適切な記述はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-12-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。ロックの取得と解除。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-12-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2相ロック方式を用いたトランザクションの同時実行制御に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-12-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。全てのトランザクションが直列に制御され、デッドロックが発生することはない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-12-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。トランザクションのコミット順序は、トランザクション開始の時刻順となるように制御される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-12-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。トランザクションは、自身が獲得したロックを全て解除した後にだけ、コミット操作を実行できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-12-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。トランザクションは、必要な全てのロックを獲得した後にだけ、ロックを解除できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-12-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2相ロック方式による同時実行制御について、適切な記述はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-12-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。「トランザクションは、必要な全てのロックを獲得した後にだけ、ロックを解除できる」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-12-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ロックは、ほかの処理と同時に読んだり書いたりできる範囲を制御する約束です。2相とは段階を2つに分けることです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-12-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「全てのトランザクションが直列に制御され、デッドロックが発生することはない」という内容でした。誤りです。2相ロックは直列化可能な実行を実現する方式ですが、実際の処理をすべて逐次実行にするわけではありません。複数処理がロックを取り合い、デッドロックになることもあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-12-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「トランザクションのコミット順序は、トランザクション開始の時刻順となるように制御される」という内容でした。誤りです。ロックの獲得と解放の順序に条件を設ける方式であり、開始時刻の順にコミットさせる方式ではありません。開始が遅いトランザクションが先にコミットすることも可能です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-12-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「トランザクションは、自身が獲得したロックを全て解除した後にだけ、コミット操作を実行できる」という内容でした。誤りです。コミット前に全ロックを解放しなければならない、という規則ではありません。更新用のロックをコミットまで保持する厳密な方式もあり、コミットと解放の順序を取り違えています。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-12-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「トランザクションは、必要な全てのロックを獲得した後にだけ、ロックを解除できる」という内容でした。正しいです。必要なロックを獲得する成長相と、ロックを解放する縮退相に分けます。一度解放を始めた後は新たなロックを獲得しないため、すべての獲得を最初の解放より先に行います。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-12-14-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "必要なロックを取り終えてから、解除の段階に移ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "全てのトランザクションが直列に制御され、デッドロックが発生することはない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-12-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "トランザクションのコミット順序は、トランザクション開始の時刻順となるように制御される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-12-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "トランザクションは、自身が獲得したロックを全て解除した後にだけ、コミット操作を実行できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-12-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "トランザクションは、必要な全てのロックを獲得した後にだけ、ロックを解除できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-12-13-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-12-09-reason",
+        "am2-12-10-reason",
+        "am2-12-11-reason",
+        "am2-12-12-reason",
+        "am2-12-13-reason",
+        "am2-12-14-summary"
+      ],
+      "kind": "steps",
+      "title": "ロックの取得と解除",
+      "rows": [
+        [
+          "取得段階",
+          "必要なロックを取得"
+        ],
+        [
+          "解除段階",
+          "ロックを解放し、新しく取得しない"
+        ]
+      ]
+    }
+  ]
+}

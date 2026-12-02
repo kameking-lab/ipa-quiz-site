@@ -1,0 +1,210 @@
+{
+  "question_id": "dekyo-charge-2-2024-round2-dekyo-analog-q40",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files2482674654dcefe8f.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files248267465646c961f.pdf"
+  },
+  "original": {
+    "prompt": "ISDN基本ユーザ・網インタフェースのポイント・ツー・マルチポイント構成において、DSUとバス配線の終端間におけるインピーダンス不整合による［ウ］を防ぐため、終端抵抗を用いる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "誘導"
+      },
+      {
+        "label_official": "2",
+        "text": "反射"
+      },
+      {
+        "label_official": "3",
+        "text": "透過"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "インピーダンスの不整合による何を防ぐため、終端抵抗を使いますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "40.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。バス配線の終端抵抗。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "40.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイエスディーエヌ基本ユーザ、網インタフェースのポイント、ツー、マルチポイント構成において、ディーエスユーとバス配線の終端間におけるインピーダンス不整合による空欄ウを防ぐため、終端抵抗を用いる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "40.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。誘導。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "40.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。反射。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "40.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。透過。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "40.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "インピーダンスの不整合による何を防ぐため、終端抵抗を使いますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "40.07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「反射」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "40.08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「反射」という内容でした。信号が配線の端まで進んだとき、端の抵抗が線の特性に合っていないと、一部が信号の来た方へ戻ります。この反射を抑えるため、配線の特性インピーダンスに合う抵抗を端につなぎます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "40.09",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "線路と終端の値を合わせることで、信号が戻りにくくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "誘導",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "40.08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "反射",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "40.08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "透過",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "40.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "40.08",
+        "40.09"
+      ],
+      "kind": "steps",
+      "title": "バス配線の終端抵抗",
+      "rows": [
+        [
+          "端で不整合",
+          "一部の信号が戻る"
+        ],
+        [
+          "終端抵抗",
+          "線路と値を合わせる"
+        ],
+        [
+          "効果",
+          "反射を抑える"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ISDN",
+      "meaning": "記号、単位または略称",
+      "reading": "アイエスディーエヌ"
+    },
+    {
+      "literal": "DSU",
+      "meaning": "記号、単位または略称",
+      "reading": "ディーエスユー"
+    }
+  ]
+}

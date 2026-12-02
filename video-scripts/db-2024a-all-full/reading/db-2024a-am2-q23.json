@@ -1,0 +1,275 @@
+{
+  "question_id": "db-2024a-am2-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "Web アプリケーションサーバの可用性設計方式のうち、セッションを共有する負荷分散方式の説明はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "CPUやメモリなどの各装置を二重化した1台のサーバを使用し、各装置が処理を分担する。故障時には故障が発生していない装置がセッションを処理するので、サービスは継続される。"
+      },
+      {
+        "label_official": "イ",
+        "text": "稼働しているサーバと同一機能をもつサーバを待機系として用意し、故障時には待機系に手動で切り替えることによってセッションを引き継ぎ、サービスを復旧させる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "同一機能と共通のディスク領域をもつ複数台のサーバでクラスタを構成することによって処理を分担し、故障時には故障が発生していない他のサーバがセッションを引き継ぎ、サービスを継続させる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "同一機能をもつ複数台のサーバで処理を分担し、故障時には故障が発生したサーバを切り離す。故障時に行っていた処理は消失するが、新規にセッションを開始して、サービスを復旧させる。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "セッションを共有する負荷分散方式はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-23-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。セッション共有の負荷分散。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-23-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ウェブアプリケーションサーバの可用性設計方式のうち、セッションを共有する負荷分散方式の説明はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-23-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。シーピーユーやメモリなどの各装置を二重化した1台のサーバを使用し、各装置が処理を分担する。故障時には故障が発生していない装置がセッションを処理するので、サービスは継続される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-23-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。稼働しているサーバと同一機能をもつサーバを待機系として用意し、故障時には待機系に手動で切り替えることによってセッションを引き継ぎ、サービスを復旧させる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-23-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。同一機能と共通のディスク領域をもつ複数台のサーバでクラスタを構成することによって処理を分担し、故障時には故障が発生していない他のサーバがセッションを引き継ぎ、サービスを継続させる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-23-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。同一機能をもつ複数台のサーバで処理を分担し、故障時には故障が発生したサーバを切り離す。故障時に行っていた処理は消失するが、新規にセッションを開始して、サービスを復旧させる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-23-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セッションを共有する負荷分散方式はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-23-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「同一機能と共通のディスク領域をもつ複数台のサーバでクラスタを構成することによって処理を分担し」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-23-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "複数のサーバが処理を分け、利用者の状態を共有します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-23-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「シーピーユーやメモリなどの各装置を二重化した1台のサーバを使用し、各装置が処理を分担する」という内容でした。誤りです。一台のサーバの内部部品を二重化する方式であり、複数のウェブサーバへ負荷を分ける構成ではありません。サーバ間でセッションを共有して継続するという条件を示していません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-23-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「稼働しているサーバと同一機能をもつサーバを待機系として用意し、故障時には待機系に手動で切り替えることによってセッションを引き継ぎ、サービスを復旧させる」という内容でした。誤りです。待機系への手動切替は現用、待機構成の説明であり、複数の稼働サーバによる負荷分散ではありません。セッションを共有して自動的に他のサーバへ引き継ぐ方式とも異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-23-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「同一機能と共通のディスク領域をもつ複数台のサーバでクラスタを構成することによって処理を分担し、故障時には故障が発生していない他のサーバがセッションを引き継ぎ、サービスを継続させる」という内容でした。正しいです。複数サーバが同一の機能と共有領域を使い、故障したサーバのセッション情報を別サーバが引き継ぎます。処理の分散と、共有したセッションによるサービス継続を両立する説明です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-23-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「同一機能をもつ複数台のサーバで処理を分担し、故障時には故障が発生したサーバを切り離す」という内容でした。誤りです。新規のセッションでサービスを再開するだけでは、故障前のセッションを引き継いだことになりません。セッション共有なら、別サーバが既存セッションの状態を利用できることが要点です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-23-14-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "故障しても、別のサーバが共有領域の状態を使って処理を続けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "CPUやメモリなどの各装置を二重化した1台のサーバを使用し、各装置が処理を分担する。故障時には故障が発生していない装置がセッションを処理するので、サービスは継続される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-23-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "稼働しているサーバと同一機能をもつサーバを待機系として用意し、故障時には待機系に手動で切り替えることによってセッションを引き継ぎ、サービスを復旧させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-23-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "同一機能と共通のディスク領域をもつ複数台のサーバでクラスタを構成することによって処理を分担し、故障時には故障が発生していない他のサーバがセッションを引き継ぎ、サービスを継続させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-23-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "同一機能をもつ複数台のサーバで処理を分担し、故障時には故障が発生したサーバを切り離す。故障時に行っていた処理は消失するが、新規にセッションを開始して、サービスを復旧させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-23-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Web",
+      "meaning": "記号、単位または略称",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "CPU",
+      "meaning": "記号、単位または略称",
+      "reading": "シーピーユー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-23-09-reason",
+        "am2-23-10-reason",
+        "am2-23-11-reason",
+        "am2-23-12-reason",
+        "am2-23-13-reason",
+        "am2-23-14-summary"
+      ],
+      "kind": "table",
+      "title": "セッション共有の負荷分散",
+      "rows": [
+        [
+          "通常時",
+          "複数台で負荷を分散"
+        ],
+        [
+          "故障時",
+          "生存サーバが状態を引き継ぐ"
+        ]
+      ]
+    }
+  ]
+}

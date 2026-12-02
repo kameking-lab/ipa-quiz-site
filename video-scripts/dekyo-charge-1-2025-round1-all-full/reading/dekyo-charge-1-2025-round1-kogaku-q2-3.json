@@ -1,0 +1,286 @@
+{
+  "question_id": "dekyo-charge-1-2025-round1-kogaku-q2-3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683648881d9e8.pdf#page=9",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files249368364982e423d.pdf"
+  },
+  "original": {
+    "prompt": "ISDN基本ユーザ・網インタフェースにおいて、一つの物理コネクション上に複数のデー タリンクコネクションが設定されている場合、個々のデータリンクコネクションの識別を行う ための識別子は、 (ウ) といわれ、SAPI及びTEIから構成される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "VPI"
+      },
+      {
+        "label_official": "2",
+        "text": "HDLC"
+      },
+      {
+        "label_official": "3",
+        "text": "LAPB"
+      },
+      {
+        "label_official": "4",
+        "text": "ISUP"
+      },
+      {
+        "label_official": "5",
+        "text": "DLCI"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "同じ物理経路上で複数のデータリンクを識別するものは何ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "30.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。接続の識別子。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "30.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイエスディーエヌ基本ユーザ、網インタフェースにおいて、一つの物理コネクション上に複数のデータリンクコネクションが設定されている場合、個々のデータリンクコネクションの識別を行うための識別子は、空欄ウといわれ、エスエーピーアイ及びティーイーアイから構成される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "30.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ブイピーアイ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "30.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エイチディーエルシー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "30.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エルエーピービー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "30.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アイエスユーピー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "30.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ディーエルシーアイ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "30.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "同じ物理経路上で複数のデータリンクを識別するものは何ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "30.09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番です。「ディーエルシーアイ」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "30.10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「ディーエルシーアイ」という内容でした。1本の経路を複数の端末やサービスが使います。そのとき、どの通信かを見分けるため、サービスを示す値と端末を示す値を使います。2つを合わせた識別子がディーエルシーアイです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "30.11",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "サービス用と端末用の識別情報を組み合わせます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "VPI",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "30.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "HDLC",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "30.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "LAPB",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "30.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ISUP",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "30.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "DLCI",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "30.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "30.10",
+        "30.11"
+      ],
+      "kind": "table",
+      "title": "接続の識別子",
+      "rows": [
+        [
+          "DLCIの構成1",
+          "SAPI、サービスを識別"
+        ],
+        [
+          "構成2",
+          "TEI、端末を識別"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ISDN",
+      "meaning": "記号、単位または略称",
+      "reading": "アイエスディーエヌ"
+    },
+    {
+      "literal": "SAPI",
+      "meaning": "記号、単位または略称",
+      "reading": "エスエーピーアイ"
+    },
+    {
+      "literal": "TEI",
+      "meaning": "記号、単位または略称",
+      "reading": "ティーイーアイ"
+    },
+    {
+      "literal": "VPI",
+      "meaning": "記号、単位または略称",
+      "reading": "ブイピーアイ"
+    },
+    {
+      "literal": "HDLC",
+      "meaning": "記号、単位または略称",
+      "reading": "エイチディーエルシー"
+    },
+    {
+      "literal": "LAPB",
+      "meaning": "記号、単位または略称",
+      "reading": "エルエーピービー"
+    },
+    {
+      "literal": "ISUP",
+      "meaning": "記号、単位または略称",
+      "reading": "アイエスユーピー"
+    },
+    {
+      "literal": "DLCI",
+      "meaning": "記号、単位または略称",
+      "reading": "ディーエルシーアイ"
+    }
+  ]
+}

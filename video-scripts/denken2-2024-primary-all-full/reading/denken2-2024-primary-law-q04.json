@@ -1,0 +1,963 @@
+{
+  "question_id": "denken2-2024-primary-law-q04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/chief/upload/20240818_ch_second_q04.pdf",
+    "answer_url": "https://www.shiken.or.jp/chief/upload/20240818_ch_second_a01.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "次の文章は，変電所の設備容量の検討に必要な事項に関する記述である。文中の □ に当てはまる最も適切なものを解答群の中から選べ。",
+    "conditions": [
+      "ある変電所において図に示す日負荷曲線を有する三つの負荷 a，b 及び c に電力を供給している。この変電所の平均需要電力は 空欄1 MW で，総合負荷率は 空欄2 ％である。また，不等率は 空欄3 である。",
+      "ここで負荷 a，b 及び c の力率は時間によらず一定で，それぞれ60 ％，80 ％及び100 ％であるとすると，総合負荷が最大となる時刻における総合力率は 空欄4 ％であり，この変電所の変圧器に必要な最小容量は 空欄5 MV･A である。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "0.923"
+      },
+      {
+        "label_official": "ロ",
+        "text": "1.08"
+      },
+      {
+        "label_official": "ハ",
+        "text": "1.18"
+      },
+      {
+        "label_official": "ニ",
+        "text": "9.00"
+      },
+      {
+        "label_official": "ホ",
+        "text": "17.0"
+      },
+      {
+        "label_official": "ヘ",
+        "text": "18.7"
+      },
+      {
+        "label_official": "ト",
+        "text": "68.9"
+      },
+      {
+        "label_official": "チ",
+        "text": "73.3"
+      },
+      {
+        "label_official": "リ",
+        "text": "73.7"
+      },
+      {
+        "label_official": "ヌ",
+        "text": "75.0"
+      },
+      {
+        "label_official": "ル",
+        "text": "81.8"
+      },
+      {
+        "label_official": "ヲ",
+        "text": "133"
+      },
+      {
+        "label_official": "ワ",
+        "text": "216"
+      },
+      {
+        "label_official": "カ",
+        "text": "9 000"
+      },
+      {
+        "label_official": "ヨ",
+        "text": "17 000"
+      }
+    ],
+    "answer_official_label": {
+      "1": "ニ",
+      "2": "ヌ",
+      "3": "ロ",
+      "4": "リ",
+      "5": "ホ"
+    }
+  },
+  "ask": {
+    "text": "日負荷曲線と変圧器容量について、各空欄に最も適したものを1つずつ選んでください。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。日負荷曲線と変圧器容量。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure"
+      ]
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章は、変電所の設備容量の検討に必要な事項に関する記述である。文中の空欄に当てはまる最も適切なものを解答群の中から選べ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ]
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ある変電所において図に示す日負荷曲線を有する三つの負荷エー、ビー及びシーに電力を供給している。この変電所の平均需要電力は空欄1メガワットで、総合負荷率は空欄2パーセントである。また、不等率は空欄3である。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ここで負荷エー、ビー及びシーの力率は時間によらず一定で、それぞれ60パーセント、80パーセント及び100パーセントであるとすると、総合負荷が最大となる時刻における総合力率は空欄4パーセントであり、この変電所の変圧器に必要な最小容量は空欄5エムブイ･エーである。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "figure_overview-6",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "日負荷曲線、かっこ、かっこ閉じ、時刻0時から、2時間ごとの値かっこ閉じ。エーメガワットは3、3、3、5、6、5、7、6、6、6、5、3。ビーメガワットは2、2、2、2、4、4、3、4、4、4、2、2。シーメガワットは1、1、1、1、1、2、1、2、2、1、1、1。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ]
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。0.923。",
+      "choice_label": "イ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。1.08。",
+      "choice_label": "ロ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。1.18。",
+      "choice_label": "ハ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。9.00。",
+      "choice_label": "ニ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[ホ]",
+      "say": "ホ。17.0。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-12",
+      "role": "choice",
+      "source_ref": "choices[ヘ]",
+      "say": "ヘ。18.7。",
+      "choice_label": "ヘ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-13",
+      "role": "choice",
+      "source_ref": "choices[ト]",
+      "say": "ト。68.9。",
+      "choice_label": "ト",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-14",
+      "role": "choice",
+      "source_ref": "choices[チ]",
+      "say": "チ。73.3。",
+      "choice_label": "チ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-15",
+      "role": "choice",
+      "source_ref": "choices[リ]",
+      "say": "リ。73.7。",
+      "choice_label": "リ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-16",
+      "role": "choice",
+      "source_ref": "choices[ヌ]",
+      "say": "ヌ。75.0。",
+      "choice_label": "ヌ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-17",
+      "role": "choice",
+      "source_ref": "choices[ル]",
+      "say": "ル。81.8。",
+      "choice_label": "ル",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-18",
+      "role": "choice",
+      "source_ref": "choices[ヲ]",
+      "say": "ヲ。133。",
+      "choice_label": "ヲ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-19",
+      "role": "choice",
+      "source_ref": "choices[ワ]",
+      "say": "ワ。216。",
+      "choice_label": "ワ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-20",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。9000。",
+      "choice_label": "カ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-21",
+      "role": "choice",
+      "source_ref": "choices[ヨ]",
+      "say": "ヨ。17000。",
+      "choice_label": "ヨ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "ask-22",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日負荷曲線と変圧器容量について、各空欄に最も適したものを1つずつ選んでください。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "reveal-23",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "空欄1の正解はニです。9.00です。",
+      "choice_label": "ニ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 1
+    },
+    {
+      "id": "reveal-24",
+      "role": "reveal",
+      "source_ref": "choices[ヌ]",
+      "say": "空欄2の正解はヌです。75.0です。",
+      "choice_label": "ヌ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 2
+    },
+    {
+      "id": "reveal-25",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "空欄3の正解はロです。1.08です。",
+      "choice_label": "ロ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 3
+    },
+    {
+      "id": "reveal-26",
+      "role": "reveal",
+      "source_ref": "choices[リ]",
+      "say": "空欄4の正解はリです。73.7です。",
+      "choice_label": "リ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 4
+    },
+    {
+      "id": "reveal-27",
+      "role": "reveal",
+      "source_ref": "choices[ホ]",
+      "say": "空欄5の正解はホです。17.0です。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 5
+    },
+    {
+      "id": "reason-28",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "空欄1のニは、「9.00」という内容でした。日電力量は三つの負荷曲線の面積の和。図から2時間ごとの負荷を足すと、エーは116エムダブリューエイチ、ビーは70エムダブリューエイチ、シーは30エムダブリューエイチを消費する。合計216エムダブリューエイチを24時間で割ると9.00メガワット。",
+      "choice_label": "ニ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 1
+    },
+    {
+      "id": "reason-29",
+      "role": "reason",
+      "source_ref": "choices[ヌ]",
+      "say": "空欄2のヌは、「75.0」という内容でした。総合負荷率は平均需要電力を合成した最大需要電力で割る。14時から18時の同時負荷はエー、イコール、6メガワット、ビー、イコール、4メガワット、シー、イコール、2メガワットで最大12メガワット。9.00、割る、12、かける、100、イコール、75.0パーセント。",
+      "choice_label": "ヌ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 2
+    },
+    {
+      "id": "reason-30",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "空欄3のロは、「1.08」という内容でした。個々の最大需要電力の和と、同時に生じる最大値を比べる。各負荷の個別の最大値は7メガワット、4メガワット、2メガワットで、和は13メガワット。合成した最大需要電力は12メガワットなので、不等率は13、割る、12、およそ、1.08。",
+      "choice_label": "ロ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 3
+    },
+    {
+      "id": "reason-31",
+      "role": "reason",
+      "source_ref": "choices[リ]",
+      "say": "空欄4のリは、「73.7」という内容でした。力率を平均せず、有効電力と無効電力をそれぞれ合計する。問題文に力率の進み、遅れの指定はない。公式正答に沿い、エーとビーの無効電力は同じ向きとして合計する。総合負荷が最大のとき、エーの無効電力は6、かける、平方根、1、ひく、0.6の2乗、平方根の終わり、割る、0.6、イコール、8エムブイエーアール、ビーは4、かける、平方根、1、ひく、0.8の2乗、平方根の終わり、割る、0.8、イコール、3エムブイエーアール、シーは0エムブイエーアール。総合力率は12、割る、平方根、12の2乗、たす、11の2乗、平方根の終わり、かける、100、およそ、73.7パーセント。",
+      "choice_label": "リ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 4
+    },
+    {
+      "id": "reason-32",
+      "role": "reason",
+      "source_ref": "choices[ホ]",
+      "say": "空欄5のホは、「17.0」という内容でした。合成した皮相電力を満たす最小の選択肢を探す。最大負荷時の皮相電力は平方根、12の2乗、たす、11の2乗、平方根の終わり、およそ、16.28エムブイ･エー。図の他の時間帯の皮相電力もこれを超えない。16.28エムブイ･エー以上の選択肢で最小の17.0エムブイ･エーを選ぶ。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 5
+    },
+    {
+      "id": "summary-33",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "合成した皮相電力を満たす最小の選択肢を探す。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "0.923",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-28"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "1.08",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-30"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "1.18",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-28"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "9.00",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-28"
+    },
+    {
+      "choice_label": "ホ",
+      "verdict": "correct",
+      "judgement_span": "17.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-32"
+    },
+    {
+      "choice_label": "ヘ",
+      "verdict": "incorrect",
+      "judgement_span": "18.7",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-28"
+    },
+    {
+      "choice_label": "ト",
+      "verdict": "incorrect",
+      "judgement_span": "68.9",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-28"
+    },
+    {
+      "choice_label": "チ",
+      "verdict": "incorrect",
+      "judgement_span": "73.3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-28"
+    },
+    {
+      "choice_label": "リ",
+      "verdict": "correct",
+      "judgement_span": "73.7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-31"
+    },
+    {
+      "choice_label": "ヌ",
+      "verdict": "correct",
+      "judgement_span": "75.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-29"
+    },
+    {
+      "choice_label": "ル",
+      "verdict": "incorrect",
+      "judgement_span": "81.8",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-28"
+    },
+    {
+      "choice_label": "ヲ",
+      "verdict": "incorrect",
+      "judgement_span": "133",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-28"
+    },
+    {
+      "choice_label": "ワ",
+      "verdict": "incorrect",
+      "judgement_span": "216",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-28"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "9 000",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-28"
+    },
+    {
+      "choice_label": "ヨ",
+      "verdict": "incorrect",
+      "judgement_span": "17 000",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-28"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-28",
+        "r",
+        "e",
+        "a",
+        "s",
+        "o",
+        "n",
+        "-",
+        "2",
+        "9"
+      ],
+      "kind": "term_list",
+      "title": "日負荷曲線と変圧器容量",
+      "rows": [
+        [
+          "答え",
+          "9.00"
+        ],
+        [
+          "根拠",
+          "日電力量は三つの負荷曲線の面積の和"
+        ],
+        [
+          "答え",
+          "75.0"
+        ],
+        [
+          "根拠",
+          "総合負荷率は平均需要電力を合成した最大需要電力で割る"
+        ]
+      ]
+    },
+    {
+      "after_segment": [
+        "reason-30",
+        "r",
+        "e",
+        "a",
+        "s",
+        "o",
+        "n",
+        "-",
+        "3",
+        "1"
+      ],
+      "kind": "term_list",
+      "title": "日負荷曲線と変圧器容量",
+      "rows": [
+        [
+          "答え",
+          "1.08"
+        ],
+        [
+          "根拠",
+          "個々の最大需要電力の和と、同時に生じる最大値を比べる"
+        ],
+        [
+          "答え",
+          "73.7"
+        ],
+        [
+          "根拠",
+          "力率を平均せず、有効電力と無効電力をそれぞれ合計する"
+        ]
+      ]
+    },
+    {
+      "after_segment": [
+        "reason-32"
+      ],
+      "kind": "term_list",
+      "title": "空欄5の考え方",
+      "rows": [
+        [
+          "答え",
+          "17.0"
+        ],
+        [
+          "根拠",
+          "合成した皮相電力を満たす最小の選択肢を探す"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ",",
+      "meaning": "数式、略語または変数",
+      "reading": "、"
+    },
+    {
+      "literal": "1 MW",
+      "meaning": "単位または数式の読み",
+      "reading": "1メガワット"
+    },
+    {
+      "literal": "2 %",
+      "meaning": "単位または数式の読み",
+      "reading": "2パーセント"
+    },
+    {
+      "literal": "a,b",
+      "meaning": "数式、略語または変数",
+      "reading": "エー、ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "数式、略語または変数",
+      "reading": "シー"
+    },
+    {
+      "literal": "60 %",
+      "meaning": "単位または数式の読み",
+      "reading": "60パーセント"
+    },
+    {
+      "literal": "80 %",
+      "meaning": "単位または数式の読み",
+      "reading": "80パーセント"
+    },
+    {
+      "literal": "100 %",
+      "meaning": "単位または数式の読み",
+      "reading": "100パーセント"
+    },
+    {
+      "literal": "4 %",
+      "meaning": "単位または数式の読み",
+      "reading": "4パーセント"
+    },
+    {
+      "literal": "5 MV",
+      "meaning": "数式、略語または変数",
+      "reading": "5エムブイ"
+    },
+    {
+      "literal": "A",
+      "meaning": "数式、略語または変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "[MW]",
+      "meaning": "単位または数式の読み",
+      "reading": "メガワット"
+    },
+    {
+      "literal": "(",
+      "meaning": "数式、略語または変数",
+      "reading": "、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": ")",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ閉じ"
+    },
+    {
+      "literal": "a",
+      "meaning": "数式、略語または変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "数式、略語または変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "9.00 MW",
+      "meaning": "単位または数式の読み",
+      "reading": "9.00メガワット"
+    },
+    {
+      "literal": "116 MWh",
+      "meaning": "数式、略語または変数",
+      "reading": "116エムダブリューエイチ"
+    },
+    {
+      "literal": "70 MWh",
+      "meaning": "数式、略語または変数",
+      "reading": "70エムダブリューエイチ"
+    },
+    {
+      "literal": "30 MWh",
+      "meaning": "数式、略語または変数",
+      "reading": "30エムダブリューエイチ"
+    },
+    {
+      "literal": "216 MWh",
+      "meaning": "数式、略語または変数",
+      "reading": "216エムダブリューエイチ"
+    },
+    {
+      "literal": "6 MW",
+      "meaning": "単位または数式の読み",
+      "reading": "6メガワット"
+    },
+    {
+      "literal": "4 MW",
+      "meaning": "単位または数式の読み",
+      "reading": "4メガワット"
+    },
+    {
+      "literal": "2 MW",
+      "meaning": "単位または数式の読み",
+      "reading": "2メガワット"
+    },
+    {
+      "literal": "12 MW",
+      "meaning": "単位または数式の読み",
+      "reading": "12メガワット"
+    },
+    {
+      "literal": "75.0 %",
+      "meaning": "単位または数式の読み",
+      "reading": "75.0パーセント"
+    },
+    {
+      "literal": "a =",
+      "meaning": "数式、略語または変数",
+      "reading": "エー、イコール、"
+    },
+    {
+      "literal": "b =",
+      "meaning": "数式、略語または変数",
+      "reading": "ビー、イコール、"
+    },
+    {
+      "literal": "c =",
+      "meaning": "数式、略語または変数",
+      "reading": "シー、イコール、"
+    },
+    {
+      "literal": "9.00 ÷ 12 × 100 =",
+      "meaning": "数式、略語または変数",
+      "reading": "9.00、割る、12、かける、100、イコール、"
+    },
+    {
+      "literal": "7 MW",
+      "meaning": "単位または数式の読み",
+      "reading": "7メガワット"
+    },
+    {
+      "literal": "13 MW",
+      "meaning": "単位または数式の読み",
+      "reading": "13メガワット"
+    },
+    {
+      "literal": "13 ÷ 12 ≈ 1.08",
+      "meaning": "数式、略語または変数",
+      "reading": "13、割る、12、およそ、1.08"
+    },
+    {
+      "literal": "73.7 %",
+      "meaning": "単位または数式の読み",
+      "reading": "73.7パーセント"
+    },
+    {
+      "literal": "6 × √(1 − 0.6²) ÷ 0.6 = 8 Mvar",
+      "meaning": "数式、略語または変数",
+      "reading": "6、かける、平方根、1、ひく、0.6の2乗、平方根の終わり、、割る、0.6、イコール、8エムブイエーアール"
+    },
+    {
+      "literal": "4 × √(1 − 0.8²) ÷ 0.8 = 3 Mvar",
+      "meaning": "数式、略語または変数",
+      "reading": "4、かける、平方根、1、ひく、0.8の2乗、平方根の終わり、、割る、0.8、イコール、3エムブイエーアール"
+    },
+    {
+      "literal": "0 Mvar",
+      "meaning": "数式、略語または変数",
+      "reading": "0エムブイエーアール"
+    },
+    {
+      "literal": "12 ÷ √(12² + 11²) × 100 ≈",
+      "meaning": "数式、略語または変数",
+      "reading": "12、割る、平方根、12の2乗、たす、11の2乗、平方根の終わり、、かける、100、およそ、"
+    },
+    {
+      "literal": "√(12² + 11²) ≈ 16.28 MV",
+      "meaning": "数式、略語または変数",
+      "reading": "平方根、12の2乗、たす、11の2乗、平方根の終わり、、およそ、16.28エムブイ"
+    },
+    {
+      "literal": "16.28 MV",
+      "meaning": "数式、略語または変数",
+      "reading": "16.28エムブイ"
+    },
+    {
+      "literal": "17.0 MV",
+      "meaning": "数式、略語または変数",
+      "reading": "17.0エムブイ"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/law-q04-1.jpg"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

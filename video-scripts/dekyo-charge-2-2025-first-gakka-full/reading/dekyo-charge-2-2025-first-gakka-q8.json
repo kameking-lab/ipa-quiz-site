@@ -1,0 +1,210 @@
+{
+  "question_id": "dekyo-charge-2-2025-first-gakka-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683648b93cd2e.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683649aeee990.pdf"
+  },
+  "original": {
+    "prompt": "光が照射されると電気抵抗が小さくなる光導電素子の一つに、(エ)があり、光センサとして街灯の自動点滅器などに用いられている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "LED"
+      },
+      {
+        "label_official": "2",
+        "text": "サイリスタ"
+      },
+      {
+        "label_official": "3",
+        "text": "CdSセル"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "光が当たると抵抗が小さくなる光導電素子は何ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "08.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。光による抵抗の低下。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "光が照射されると電気抵抗が小さくなる光導電素子の一つに、空欄エがあり、光センサとして街灯の自動点滅器などに用いられている。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エルイーディー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "08.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。サイリスタ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "08.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シーディーエスセル。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "光が当たると抵抗が小さくなる光導電素子は何ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08.07",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。「シーディーエスセル」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08.08",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「シーディーエスセル」という内容でした。シーディーエスセルに光が当たると、電荷を運ぶ粒子が増えます。電流が流れやすくなり、抵抗が小さくなります。この変化を利用すると、明るさを検知できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08.09",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "光の強さを、抵抗の変化から調べます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "LED",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "08.08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "サイリスタ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "08.08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "CdSセル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "08.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "08.08",
+        "08.09"
+      ],
+      "kind": "steps",
+      "title": "光による抵抗の低下",
+      "rows": [
+        [
+          "入力",
+          "光"
+        ],
+        [
+          "素子",
+          "CdSセル"
+        ],
+        [
+          "出力",
+          "明るいほど抵抗が小さい"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "LED",
+      "meaning": "記号、単位または略称",
+      "reading": "エルイーディー"
+    },
+    {
+      "literal": "CdS",
+      "meaning": "記号、単位または略称",
+      "reading": "シーディーエス"
+    }
+  ]
+}

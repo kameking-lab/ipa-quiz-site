@@ -1,0 +1,313 @@
+{
+  "question_id": "db-2022a-am1-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "WAFによる防御が有効な攻撃として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DNSサーバに対するDNSキャッシュポイズニング"
+      },
+      {
+        "label_official": "イ",
+        "text": "REST APIサービスに対するAPIの脆弱性を狙った攻撃"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SMTPサーバの第三者不正中継の脆弱性を悪用したフィッシングメールの配信"
+      },
+      {
+        "label_official": "エ",
+        "text": "電子メールサービスに対する電子メール爆弾"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ワフによる防御が有効な攻撃として、最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1-14-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。ウェブアプリの防御。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-14-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ワフによる防御が有効な攻撃として、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-14-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディーエヌエスサーバに対するディーエヌエスキャッシュポイズニング。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-14-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。レストエーピーアイサービスに対するエーピーアイの脆弱性を狙った攻撃。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-14-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エスエムティーピーサーバの第三者不正中継の脆弱性を悪用したフィッシングメールの配信。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-14-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。電子メールサービスに対する電子メール爆弾。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-14-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ワフによる防御が有効な攻撃として、最も適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-14-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。「レストエーピーアイサービスに対するエーピーアイの脆弱性を狙った攻撃」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-14-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ワフは、ウェブアプリへ届く通信を調べ、危険と判断した要求を止める防御の仕組みです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-14-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「ディーエヌエスサーバに対するディーエヌエスキャッシュポイズニング」という内容でした。ディーエヌエスキャッシュの偽情報混入はディーエヌエスの仕組みを狙う攻撃です。ワフが主に検査するウェブアプリケーション向けのエイチティーティーピー要求とは、対象の層や通信が異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-14-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「レストエーピーアイサービスに対するエーピーアイの脆弱性を狙った攻撃」という内容でした。レストエーピーアイもウェブの通信で提供されるため、ワフが要求内容を検査して異常な入力などを遮断する対象になり得ます。ただし全てのエーピーアイの弱点を防ぐ保証ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-14-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「エスエムティーピーサーバの第三者不正中継の脆弱性を悪用したフィッシングメールの配信」という内容でした。メールサーバの不正中継はエスエムティーピーの設定や運用の問題です。ウェブ通信を調べるワフではなく、メールサーバの中継制限や認証などで対処します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-14-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「電子メールサービスに対する電子メール爆弾」という内容でした。大量のメールを送り付ける攻撃は電子メールの通信や処理を対象にします。ワフは主にウェブ向けの要求を検査するため、そのままメールの大量配送を防ぐものではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-14-14-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "ワフの守備範囲はウェブアプリへの要求です。ウェブの通信を使うサービスの保護にも役立ちます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DNSサーバに対するDNSキャッシュポイズニング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-14-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "REST APIサービスに対するAPIの脆弱性を狙った攻撃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-14-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "SMTPサーバの第三者不正中継の脆弱性を悪用したフィッシングメールの配信",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-14-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "電子メールサービスに対する電子メール爆弾",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-14-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "WAF",
+      "meaning": "記号、単位または略称",
+      "reading": "ワフ"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "記号、単位または略称",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "REST",
+      "meaning": "記号、単位または略称",
+      "reading": "レスト"
+    },
+    {
+      "literal": "API",
+      "meaning": "記号、単位または略称",
+      "reading": "エーピーアイ"
+    },
+    {
+      "literal": "S",
+      "meaning": "記号、単位または略称",
+      "reading": "エス"
+    },
+    {
+      "literal": "M",
+      "meaning": "記号、単位または略称",
+      "reading": "エム"
+    },
+    {
+      "literal": "T",
+      "meaning": "記号、単位または略称",
+      "reading": "ティー"
+    },
+    {
+      "literal": "P",
+      "meaning": "記号、単位または略称",
+      "reading": "ピー"
+    },
+    {
+      "literal": "HTTP",
+      "meaning": "記号、単位または略称",
+      "reading": "エイチティーティーピー"
+    },
+    {
+      "literal": "Web",
+      "meaning": "記号、単位または略称",
+      "reading": "ウェブ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1-14-09-reason",
+        "am1-14-10-reason",
+        "am1-14-11-reason",
+        "am1-14-12-reason",
+        "am1-14-13-reason",
+        "am1-14-14-summary"
+      ],
+      "kind": "compare",
+      "title": "ウェブアプリの防御",
+      "rows": [
+        [
+          "WAFが調べるもの",
+          "ウェブアプリへの要求"
+        ],
+        [
+          "アプリ側でも必要なこと",
+          "権限の確認や更新"
+        ]
+      ]
+    }
+  ]
+}

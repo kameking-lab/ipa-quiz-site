@@ -1,0 +1,305 @@
+{
+  "question_id": "dekyo-charge-1-2025-round2-kiso-q3-1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files25276926371c03d29.pdf#page=4",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692639569429b.pdf"
+  },
+  "original": {
+    "prompt": "図1、図2及び図3に示すベン図において、A、B及びCがそれぞれの円の内部を表すとき、図1、図2及び図3の斜線部分を示すそれぞれの論理式の論理積は、(ア)と表すことができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A·¬C"
+      },
+      {
+        "label_official": "2",
+        "text": "A·¬C＋B·¬C＋¬A·¬B·C"
+      },
+      {
+        "label_official": "3",
+        "text": "A·¬B·¬C＋A·B·C"
+      },
+      {
+        "label_official": "4",
+        "text": "A·¬B·¬C"
+      },
+      {
+        "label_official": "5",
+        "text": "A·¬B＋A·C＋B·C"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "3つの図で斜線が共通する領域はどの式ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。3つのベン図の論理積。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1、図2及び図3に示すベン図において、エー、ビー及びシーがそれぞれの円の内部を表すとき、図1、図2及び図3の斜線部分を示すそれぞれの論理式の論理積は、空欄アと表すことができる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "円はエーが上、ビーが左下、シーが右下です。図1はエーだけの領域、エーとシーの重なる領域、ビーとシーの重なる領域を塗ります。図2は3つの円のうち、それぞれ単独の領域だけを塗ります。図3は、それぞれ単独の領域に加え、3つすべてが重なる領域を塗ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーと反転したシーの論理積。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "10.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーと反転したシーの論理積、または、ビーと反転したシーの論理積、または、反転したエー、反転したビー、シーの論理積。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーと反転したビーと反転したシーの論理積、または、エーとビーとシーの論理積。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーと反転したビーと反転したシーの論理積。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "10.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーと反転したビーの論理積、または、エーとシーの論理積、または、ビーとシーの論理積。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "10.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "3つの図で斜線が共通する領域はどの式ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番です。「エーの内側で、ビーとシーの両方の外側の領域」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "10.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「エーの内側で、ビーとシーの両方の外側の領域」という内容でした。図2に斜線があるのは3つの円の単独部分だけです。そこに図1を重ねると、単独部分のうちエーだけが残ります。図3でもその部分が塗られているので、エーに含まれ、ビーにもシーにも含まれないという式になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "10.13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "図2で単独部分に絞り、図1と図3に共通するものを残します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A·¬C",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A·¬C＋B·¬C＋¬A·¬B·C",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A·¬B·¬C＋A·B·C",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "A·¬B·¬C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10.12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "A·¬B＋A·C＋B·C",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10.12",
+        "10.13"
+      ],
+      "kind": "steps",
+      "title": "3つのベン図の論理積",
+      "rows": [
+        [
+          "図2",
+          "各円の単独領域"
+        ],
+        [
+          "3図で共通",
+          "Aの単独領域"
+        ],
+        [
+          "式",
+          "A·¬B·¬C"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q10-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

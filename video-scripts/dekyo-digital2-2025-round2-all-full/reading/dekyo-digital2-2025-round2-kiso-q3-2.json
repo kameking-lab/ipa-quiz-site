@@ -1,0 +1,267 @@
+{
+  "question_id": "dekyo-digital2-2025-round2-kiso-q3-2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files25276926389821001.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files252769263ab23c335.pdf"
+  },
+  "original": {
+    "prompt": "表に示す2進数X1、X2について、各桁それぞれに論理和を求め2進数で表記した後、10進数に変換すると、(イ)になる。",
+    "conditions": [
+      "X₁＝110001100、X₂＝101010101"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "260"
+      },
+      {
+        "label_official": "2",
+        "text": "477"
+      },
+      {
+        "label_official": "3",
+        "text": "737"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "表の2進数に桁ごとの論理和を行い、10進数にするといくつですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。2進数の桁ごとの論理和。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表に示す2進数エックス1、エックス2について、各桁それぞれに論理和を求め2進数で表記した後、10進数に変換すると、空欄イになる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エックス1は、イチ、イチ、ゼロ、ゼロ、ゼロ、イチ、イチ、ゼロ、ゼロ。エックス2は、イチ、ゼロ、イチ、ゼロ、イチ、ゼロ、イチ、ゼロ、イチ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11.05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "エックス1とエックス2の2行の表です。各ビットを上の桁から読みます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。260。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。477。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。737。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "11.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "表の2進数に桁ごとの論理和を行い、10進数にするといくつですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11.10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「477」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「477」という内容でした。条件は、エックス1がイチイチゼロゼロゼロイチイチゼロゼロ、エックス2がイチゼロイチゼロイチゼロイチゼロイチです。どちらかがイチの桁を残します。結果はイチイチイチゼロイチイチイチゼロイチです。イチの桁の重みを足し、477になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11.12",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "桁ごとの論理和を先に求め、イチになった桁の重みを足します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "260",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "477",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "737",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "11.11",
+        "11.12"
+      ],
+      "kind": "calc",
+      "title": "2進数の桁ごとの論理和",
+      "rows": [
+        [
+          "論理和",
+          "111011101"
+        ],
+        [
+          "上の桁",
+          "256 + 128 + 64"
+        ],
+        [
+          "残り",
+          "16 + 8 + 4 + 1"
+        ],
+        [
+          "合計",
+          "477"
+        ]
+      ],
+      "pinned_numbers": [
+        "X₁ 110001100",
+        "X₂ 101010101"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "記号、単位または略称",
+      "reading": "エックス"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q11-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

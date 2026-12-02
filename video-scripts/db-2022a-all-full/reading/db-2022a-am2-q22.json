@@ -1,0 +1,268 @@
+{
+  "question_id": "db-2022a-am2-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ストレージ技術におけるシンプロビジョニングの説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "同じデータを複数台のハードディスクに書き込み、冗長化する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "一つのハードディスクを、OSをインストールする領域とデータを保存する領域とに分割する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ファイバチャネルなどを用いてストレージをネットワーク化する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "利用者の要求に対して仮想ボリュームを提供し、物理ディスクは実際の使用量に応じて割り当てる。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "シンプロビジョニングの説明として、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-22-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。保存領域の割り当て。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-22-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ストレージ技術におけるシンプロビジョニングの説明として、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-22-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。同じデータを複数台のハードディスクに書き込み、冗長化する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-22-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。一つのハードディスクを、オーエスをインストールする領域とデータを保存する領域とに分割する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-22-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ファイバチャネルなどを用いてストレージをネットワーク化する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-22-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。利用者の要求に対して仮想ボリュームを提供し、物理ディスクは実際の使用量に応じて割り当てる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-22-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "シンプロビジョニングの説明として、適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-22-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。「利用者の要求に対して仮想ボリュームを提供し、物理ディスクは実際の使用量に応じて割り当てる」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-22-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "見せかけの保存容量を大きく提示しておき、実際に書き込まれた量に応じて物理的な領域を使うことができます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-22-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「同じデータを複数台のハードディスクに書き込み、冗長化する」という内容でした。誤りです。同じデータを複数のディスクへ書くのはミラーリングです。シンプロビジョニングは冗長化ではなく、仮想的な容量を提示して実使用に応じて物理容量を割り当てる技術です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-22-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「一つのハードディスクを、オーエスをインストールする領域とデータを保存する領域とに分割する」という内容でした。誤りです。一台のディスクを用途ごとの領域に分割するのはパーティション分割です。シンプロビジョニングの、仮想容量と実際の物理容量の割当てを分ける考え方とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-22-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ファイバチャネルなどを用いてストレージをネットワーク化する」という内容でした。誤りです。ファイバチャネル等でストレージを接続するのは、ストレージネットワークに関する説明です。シンプロビジョニングは通信の接続方法ではなく、物理容量を割り当てる時点を調整します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-22-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「利用者の要求に対して仮想ボリュームを提供し、物理ディスクは実際の使用量に応じて割り当てる」という内容でした。正しいです。利用者には必要な論理容量の仮想ボリュームを提示し、データが実際に書かれた分だけ物理領域を割り当てます。未使用領域を先に確保しないことで、物理容量を効率的に利用できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-22-14-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "シンプロビジョニングは、仮想の容量を先に用意し、実際に必要となった分を物理ディスクから割り当てます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "同じデータを複数台のハードディスクに書き込み、冗長化する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-22-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "一つのハードディスクを、OSをインストールする領域とデータを保存する領域とに分割する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-22-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ファイバチャネルなどを用いてストレージをネットワーク化する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-22-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "利用者の要求に対して仮想ボリュームを提供し、物理ディスクは実際の使用量に応じて割り当てる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-22-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "OS",
+      "meaning": "記号、単位または略称",
+      "reading": "オーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-22-09-reason",
+        "am2-22-10-reason",
+        "am2-22-11-reason",
+        "am2-22-12-reason",
+        "am2-22-13-reason",
+        "am2-22-14-summary"
+      ],
+      "kind": "compare",
+      "title": "保存領域の割り当て",
+      "rows": [
+        [
+          "論理的な容量",
+          "利用者に先に提示"
+        ],
+        [
+          "物理的な保存領域",
+          "書込みが生じた分を使用"
+        ]
+      ]
+    }
+  ]
+}

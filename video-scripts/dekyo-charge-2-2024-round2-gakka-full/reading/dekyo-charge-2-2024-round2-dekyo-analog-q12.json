@@ -1,0 +1,304 @@
+{
+  "question_id": "dekyo-charge-2-2024-round2-dekyo-analog-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files2482674654dcefe8f.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files248267465646c961f.pdf"
+  },
+  "original": {
+    "prompt": "図4に示す論理回路において、Mの論理素子が［ウ］であるとき、入力a及びbと出力cとの関係は、表の真理値表で示される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ANDゲート"
+      },
+      {
+        "label_official": "2",
+        "text": "NANDゲート"
+      },
+      {
+        "label_official": "3",
+        "text": "ORゲート"
+      },
+      {
+        "label_official": "4",
+        "text": "NORゲート"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "指定の真理値表に一致するのは、エムがどの素子のときですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。真理値表と論理素子。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図4に示す論理回路において、エムの論理素子が空欄ウであるとき、入力エー及びビーと出力シーとの関係は、表の真理値表で示される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "入力エーとビーを、上ではオアに入れ、下ではアンドに入れた後で反転します。上下の結果を素子エムの2つの入力にします。真理値表では、入力エーとビーが0と0の場合、出力シーは0。0と1の場合は1。1と0の場合は1。1と1の場合は0です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アンドゲート。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "12.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ナンドゲート。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。オアゲート。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ノアゲート。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "12.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定の真理値表に一致するのは、エムがどの素子のときですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12.10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。「アンドゲート」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "12.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「アンドゲート」という内容でした。上段のオアは、どちらかが1なら1を出します。下段は、両方が1のときだけ0を出します。上下がともに1なのは、入力の片方だけが1のときです。最後にアンドで両方が1かを見れば、表どおりの出力になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "12.12",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "上段と下段が両方1の場合に、最後の出力を1にします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ANDゲート",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "NANDゲート",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ORゲート",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "NORゲート",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "12.11",
+        "12.12"
+      ],
+      "kind": "table",
+      "title": "真理値表と論理素子",
+      "rows": [
+        [
+          "上段",
+          "片方以上が1"
+        ],
+        [
+          "下段",
+          "両方1の場合だけ0"
+        ],
+        [
+          "最終段",
+          "上も下も1のとき1"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "M",
+      "meaning": "記号、単位または略称",
+      "reading": "エム"
+    },
+    {
+      "literal": "a",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    },
+    {
+      "literal": "AND",
+      "meaning": "記号、単位または略称",
+      "reading": "アンド"
+    },
+    {
+      "literal": "NAND",
+      "meaning": "記号、単位または略称",
+      "reading": "ナンド"
+    },
+    {
+      "literal": "OR",
+      "meaning": "記号、単位または略称",
+      "reading": "オア"
+    },
+    {
+      "literal": "NOR",
+      "meaning": "記号、単位または略称",
+      "reading": "ノア"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q12-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

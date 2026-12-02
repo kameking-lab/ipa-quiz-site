@@ -1,0 +1,762 @@
+{
+  "question_id": "denken2-2023-primary-machine-q08",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/chief/upload/20230819_ch_second_q03.pdf",
+    "answer_url": "https://www.shiken.or.jp/chief/upload/20230819_ch_second_a01.pdf"
+  },
+  "original": {
+    "prompt": "次の文章は，コンピュータの主記憶装置に関する記述である。文中の□に当てはまる最も適切なものを解答群の中から選べ。",
+    "conditions": [
+      "データやプログラムを記憶するための主記憶装置には，半導体メモリが用いられている。この中には，電源切断により記憶内容が保持できない【(1)】メモリがある。",
+      "【(2)】RAMは，トランジスタとコンデンサによりメモリセルが構成され，このコンデンサに蓄えられた電荷により1ビットを記憶する。ただし，この電荷は遮断状態のトランジスタを経由してわずかに漏れるため，電荷が失われて情報が消失してしまう前に一定時間間隔で再充電させる必要がある。この動作を【(3)】と呼ぶ。【(2)】RAMは，メモリセルの構造が簡単であるので，高密度に集積するのに有利である。",
+      "CPUの内部にあるレジスタ間のデータ転送時間と主記憶装置のアクセスタイムには大きな差があるため，主記憶装置よりもアクセスタイムが高速である小容量の記憶装置をCPUと主記憶装置との間に設ける場合がある。この装置を【(4)】という。CPUがデータをアクセスする際は，特定のアドレス空間を【(5)】参照することがあり，主記憶装置にあるプログラムやデータの一定量を【(4)】へ転送しておくことにより，コンピュータ全体の平均的な処理速度が向上する。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "保持性"
+      },
+      {
+        "label_official": "ロ",
+        "text": "ダイナミック"
+      },
+      {
+        "label_official": "ハ",
+        "text": "ワンタイムメモリ"
+      },
+      {
+        "label_official": "ニ",
+        "text": "バースト"
+      },
+      {
+        "label_official": "ホ",
+        "text": "排他的に"
+      },
+      {
+        "label_official": "ヘ",
+        "text": "スタティック"
+      },
+      {
+        "label_official": "ト",
+        "text": "キャッシュメモリ"
+      },
+      {
+        "label_official": "チ",
+        "text": "一時的に"
+      },
+      {
+        "label_official": "リ",
+        "text": "揮発性"
+      },
+      {
+        "label_official": "ヌ",
+        "text": "レジスタメモリ"
+      },
+      {
+        "label_official": "ル",
+        "text": "不揮発性"
+      },
+      {
+        "label_official": "ヲ",
+        "text": "反復的に"
+      },
+      {
+        "label_official": "ワ",
+        "text": "フラッシュ"
+      },
+      {
+        "label_official": "カ",
+        "text": "リフレッシュ"
+      },
+      {
+        "label_official": "ヨ",
+        "text": "ダイレクトメモリアクセス"
+      }
+    ],
+    "answer_official_label": {
+      "1": "リ",
+      "2": "ロ",
+      "3": "カ",
+      "4": "ト",
+      "5": "ヲ"
+    }
+  },
+  "ask": {
+    "text": "ディーラムとキャッシュメモリについて、各空欄に最も適したものを1つずつ選んでください。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。ディーラムとキャッシュメモリ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章は、コンピュータの主記憶装置に関する記述である。文中の空欄に当てはまる最も適切なものを解答群の中から選べ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ]
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "データやプログラムを記憶するための主記憶装置には、半導体メモリが用いられている。この中には、電源切断により記憶内容が保持できない。かっこ、1、かっこ閉じ。メモリがある。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "かっこ、2、かっこ閉じ。アールエーエムは、トランジスタとコンデンサによりメモリセルが構成され、このコンデンサに蓄えられた電荷により1ビットを記憶する。ただし、この電荷は遮断状態のトランジスタを経由してわずかに漏れるため、電荷が失われて情報が消失してしまう前に一定時間間隔で再充電させる必要がある。この動作を。かっこ、3、かっこ閉じ。と呼ぶ。かっこ、2、かっこ閉じ。アールエーエムは、メモリセルの構造が簡単であるので、高密度に集積するのに有利である。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シーピーユーの内部にあるレジスタ間のデータ転送時間と主記憶装置のアクセスタイムには大きな差があるため、主記憶装置よりもアクセスタイムが高速である小容量の記憶装置をシーピーユーと主記憶装置との間に設ける場合がある。この装置を。かっこ、4、かっこ閉じ。という。シーピーユーがデータをアクセスする際は、特定のアドレス空間を。かっこ、5、かっこ閉じ。参照することがあり、主記憶装置にあるプログラムやデータの一定量を。かっこ、4、かっこ閉じ。へ転送しておくことにより、コンピュータ全体の平均的な処理速度が向上する。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。保持性。",
+      "choice_label": "イ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。ダイナミック。",
+      "choice_label": "ロ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。ワンタイムメモリ。",
+      "choice_label": "ハ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。バースト。",
+      "choice_label": "ニ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[ホ]",
+      "say": "ホ。排他的に。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[ヘ]",
+      "say": "ヘ。スタティック。",
+      "choice_label": "ヘ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-12",
+      "role": "choice",
+      "source_ref": "choices[ト]",
+      "say": "ト。キャッシュメモリ。",
+      "choice_label": "ト",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-13",
+      "role": "choice",
+      "source_ref": "choices[チ]",
+      "say": "チ。一時的に。",
+      "choice_label": "チ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-14",
+      "role": "choice",
+      "source_ref": "choices[リ]",
+      "say": "リ。揮発性。",
+      "choice_label": "リ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-15",
+      "role": "choice",
+      "source_ref": "choices[ヌ]",
+      "say": "ヌ。レジスタメモリ。",
+      "choice_label": "ヌ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-16",
+      "role": "choice",
+      "source_ref": "choices[ル]",
+      "say": "ル。不揮発性。",
+      "choice_label": "ル",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-17",
+      "role": "choice",
+      "source_ref": "choices[ヲ]",
+      "say": "ヲ。反復的に。",
+      "choice_label": "ヲ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-18",
+      "role": "choice",
+      "source_ref": "choices[ワ]",
+      "say": "ワ。フラッシュ。",
+      "choice_label": "ワ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-19",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。リフレッシュ。",
+      "choice_label": "カ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-20",
+      "role": "choice",
+      "source_ref": "choices[ヨ]",
+      "say": "ヨ。ダイレクトメモリアクセス。",
+      "choice_label": "ヨ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "ask-21",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ディーラムとキャッシュメモリについて、各空欄に最も適したものを1つずつ選んでください。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "reveal-22",
+      "role": "reveal",
+      "source_ref": "choices[リ]",
+      "say": "空欄1の正解はリです。揮発性です。",
+      "choice_label": "リ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 1
+    },
+    {
+      "id": "reveal-23",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "空欄2の正解はロです。ダイナミックです。",
+      "choice_label": "ロ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 2
+    },
+    {
+      "id": "reveal-24",
+      "role": "reveal",
+      "source_ref": "choices[カ]",
+      "say": "空欄3の正解はカです。リフレッシュです。",
+      "choice_label": "カ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 3
+    },
+    {
+      "id": "reveal-25",
+      "role": "reveal",
+      "source_ref": "choices[ト]",
+      "say": "空欄4の正解はトです。キャッシュメモリです。",
+      "choice_label": "ト",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 4
+    },
+    {
+      "id": "reveal-26",
+      "role": "reveal",
+      "source_ref": "choices[ヲ]",
+      "say": "空欄5の正解はヲです。反復的にです。",
+      "choice_label": "ヲ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 5
+    },
+    {
+      "id": "reason-27",
+      "role": "reason",
+      "source_ref": "choices[リ]",
+      "say": "空欄1のリは、「揮発性」という内容でした。電源を切ると記憶内容を失う性質を揮発性という。ディーラムなどでは通電中の状態を使って情報を保持する。電源を切っても内容を保てるフラッシュメモリなどは不揮発性である。",
+      "choice_label": "リ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 1
+    },
+    {
+      "id": "reason-28",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "空欄2のロは、「ダイナミック」という内容でした。コンデンサに蓄えた電荷でビットを表すのはダイナミックアールエーエムである。典型的なディーラムセルは一つのトランジスタと一つのコンデンサで構成される。保持のために再充電が必要だが、セルは小さくできる。",
+      "choice_label": "ロ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 2
+    },
+    {
+      "id": "reason-29",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "空欄3のカは、「リフレッシュ」という内容でした。セルから漏れた電荷を周期的に回復させる動作をリフレッシュという。コンデンサの電荷は時間とともに減る。情報を失う前に読み出して元の状態を書き戻すことで、ビットを保持する。",
+      "choice_label": "カ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 3
+    },
+    {
+      "id": "reason-30",
+      "role": "reason",
+      "source_ref": "choices[ト]",
+      "say": "空欄4のトは、「キャッシュメモリ」という内容でした。主記憶より速い小容量の記憶をキャッシュメモリという。シーピーユーが直近に使った命令やデータなどを保持する。キャッシュに必要な内容がある場合、より遅い主記憶へ取りに行く必要が減る。",
+      "choice_label": "ト",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 4
+    },
+    {
+      "id": "reason-31",
+      "role": "reason",
+      "source_ref": "choices[ヲ]",
+      "say": "空欄5のヲは、「反復的に」という内容でした。同じアドレス範囲を反復的に参照する性質がキャッシュを有効にする。ループで同じ命令列やデータが繰り返し参照されると、キャッシュにある内容を再利用できる。これは参照の時間的局所性の例である。",
+      "choice_label": "ヲ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 5
+    },
+    {
+      "id": "summary-32",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じアドレス範囲を反復的に参照する性質がキャッシュを有効にする。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "保持性",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "ダイナミック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-28"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "ワンタイムメモリ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "バースト",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "ホ",
+      "verdict": "incorrect",
+      "judgement_span": "排他的に",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "ヘ",
+      "verdict": "incorrect",
+      "judgement_span": "スタティック",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "ト",
+      "verdict": "correct",
+      "judgement_span": "キャッシュメモリ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-30"
+    },
+    {
+      "choice_label": "チ",
+      "verdict": "incorrect",
+      "judgement_span": "一時的に",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "リ",
+      "verdict": "correct",
+      "judgement_span": "揮発性",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "ヌ",
+      "verdict": "incorrect",
+      "judgement_span": "レジスタメモリ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "ル",
+      "verdict": "incorrect",
+      "judgement_span": "不揮発性",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "ヲ",
+      "verdict": "correct",
+      "judgement_span": "反復的に",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-31"
+    },
+    {
+      "choice_label": "ワ",
+      "verdict": "incorrect",
+      "judgement_span": "フラッシュ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "correct",
+      "judgement_span": "リフレッシュ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-29"
+    },
+    {
+      "choice_label": "ヨ",
+      "verdict": "incorrect",
+      "judgement_span": "ダイレクトメモリアクセス",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-27",
+        "r",
+        "e",
+        "a",
+        "s",
+        "o",
+        "n",
+        "-",
+        "2",
+        "8"
+      ],
+      "kind": "term_list",
+      "title": "DRAMとキャッシュメモリ",
+      "rows": [
+        [
+          "答え",
+          "揮発性"
+        ],
+        [
+          "根拠",
+          "電源を切ると記憶内容を失う性質を揮発性という"
+        ],
+        [
+          "答え",
+          "ダイナミック"
+        ],
+        [
+          "根拠",
+          "コンデンサに蓄えた電荷でビットを表すのはダイナミックRAMである"
+        ]
+      ]
+    },
+    {
+      "after_segment": [
+        "reason-29",
+        "r",
+        "e",
+        "a",
+        "s",
+        "o",
+        "n",
+        "-",
+        "3",
+        "0"
+      ],
+      "kind": "term_list",
+      "title": "DRAMとキャッシュメモリ",
+      "rows": [
+        [
+          "答え",
+          "リフレッシュ"
+        ],
+        [
+          "根拠",
+          "セルから漏れた電荷を周期的に回復させる動作をリフレッシュという"
+        ],
+        [
+          "答え",
+          "キャッシュメモリ"
+        ],
+        [
+          "根拠",
+          "主記憶より速い小容量の記憶をキャッシュメモリという"
+        ]
+      ]
+    },
+    {
+      "after_segment": [
+        "reason-31"
+      ],
+      "kind": "term_list",
+      "title": "空欄5の考え方",
+      "rows": [
+        [
+          "答え",
+          "反復的に"
+        ],
+        [
+          "根拠",
+          "同じアドレス範囲を反復的に参照する性質がキャッシュを有効にする"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DRAM",
+      "meaning": "数式、略語または変数",
+      "reading": "ディーラム"
+    },
+    {
+      "literal": ",",
+      "meaning": "数式、略語または変数",
+      "reading": "、"
+    },
+    {
+      "literal": "(1)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、1、かっこ閉じ"
+    },
+    {
+      "literal": "(2)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、2、かっこ閉じ"
+    },
+    {
+      "literal": "RAM",
+      "meaning": "数式、略語または変数",
+      "reading": "アールエーエム"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、3、かっこ閉じ"
+    },
+    {
+      "literal": "CPU",
+      "meaning": "数式、略語または変数",
+      "reading": "シーピーユー"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、4、かっこ閉じ"
+    },
+    {
+      "literal": "(5)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、5、かっこ閉じ"
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "question_id": "dekyo-digital2-2025-round1-kiso-q1-1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files249368364923751aa.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files249368364a0adc803.pdf"
+  },
+  "original": {
+    "prompt": "図1に示す回路において、抵抗R1の両端に加わる電圧が20ボルトのとき、抵抗R3に流れる電流は、(ア)アンペアである。ただし、電池の内部抵抗は無視するものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4"
+      },
+      {
+        "label_official": "2",
+        "text": "5"
+      },
+      {
+        "label_official": "3",
+        "text": "8"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "アール1の両端が20ボルトのとき、アール3には何アンペア流れますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。分岐回路の電流。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "01.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "01.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1に示す回路において、抵抗アール1の両端に加わる電圧が20ボルトのとき、抵抗アール3に流れる電流は、空欄アアンペアである。ただし、電池の内部抵抗は無視するものとする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "01.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "電池と並列に、上の枝と中央の枝をつなぎます。上はアール1の5オーム、アール2の3オームの直列です。中央はアール3の4オームです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "01.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4アンペア。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "01.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。5アンペア。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "01.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。8アンペア。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "01.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アール1の両端が20ボルトのとき、アール3には何アンペア流れますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "01.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。「8アンペア」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "01.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「8アンペア」という内容でした。条件は上の抵抗が5と3オーム、中央が4オームです。5オームに20ボルトなので、上の枝に4アンペア流れます。この4アンペアが8オームを流れるので、枝全体は32ボルトです。並列の中央にも同じ32ボルトがかかります。4オームで割り、8アンペアです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "01.11",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "上の枝の電圧を求めると、並列の枝の電流も求まります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "01.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "01.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "01.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "01.10",
+        "01.11"
+      ],
+      "kind": "calc",
+      "title": "分岐回路の電流",
+      "rows": [
+        [
+          "上の電流",
+          "20 ÷ 5 = 4 A"
+        ],
+        [
+          "上の電圧",
+          "4 × (5 + 3) = 32 V"
+        ],
+        [
+          "中央の電流",
+          "32 ÷ 4 = 8 A"
+        ]
+      ],
+      "pinned_numbers": [
+        "R₁ 5 Ω・20 V",
+        "R₂ 3 Ω",
+        "R₃ 4 Ω"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R",
+      "meaning": "記号、単位または略称",
+      "reading": "アール"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q01-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

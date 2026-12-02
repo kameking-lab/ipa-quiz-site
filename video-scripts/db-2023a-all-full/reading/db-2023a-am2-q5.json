@@ -1,0 +1,277 @@
+{
+  "question_id": "db-2023a-am2-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "従業員番号と氏名と使用できるプログラム言語を管理するために、“従業員”表及び“プログラム言語”表を設計する。“プログラム言語を2種類以上使用できる従業員がいる。プログラム言語を全く使用できない従業員もいる。”という状況を管理する“プログラム言語”表の設計として、適切なものはどれか。ここで、実線の下線は主キーを表す。",
+    "conditions": [
+      "従業員表の列は、従業員番号と氏名です。主キーは従業員番号です。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "プログラム言語（氏名、プログラム言語）。主キーは氏名。"
+      },
+      {
+        "label_official": "イ",
+        "text": "プログラム言語（従業員番号、プログラム言語）。主キーはプログラム言語。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "プログラム言語（従業員番号、プログラム言語）。主キーは従業員番号。"
+      },
+      {
+        "label_official": "エ",
+        "text": "プログラム言語（従業員番号、プログラム言語）。主キーは従業員番号とプログラム言語。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "複数の言語を使う従業員と、全く使わない従業員を管理できる設計はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-05-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。プログラム言語表の主キー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-05-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "従業員番号と氏名と使用できるプログラム言語を管理するために、「従業員」表及び「プログラム言語」表を設計する。「プログラム言語を2種類以上使用できる従業員がいる。プログラム言語を全く使用できない従業員もいる。」という状況を管理する「プログラム言語」表の設計として、適切なものはどれか。ここで、実線の下線は主キーを表す。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-05-03-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "従業員表の列は、従業員番号と氏名です。主キーは従業員番号です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-05-04-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。プログラム言語、かっこ、氏名、プログラム言語、かっこ閉じ。主キーは氏名。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-05-05-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。プログラム言語、かっこ、従業員番号、プログラム言語、かっこ閉じ。主キーはプログラム言語。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-05-06-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。プログラム言語、かっこ、従業員番号、プログラム言語、かっこ閉じ。主キーは従業員番号。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-05-07-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。プログラム言語、かっこ、従業員番号、プログラム言語、かっこ閉じ。主キーは従業員番号とプログラム言語。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-05-08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "複数の言語を使う従業員と、全く使わない従業員を管理できる設計はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-05-09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。「プログラム言語、かっこ、従業員番号、プログラム言語、かっこ閉じ」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-05-10-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "主キーは表の1行を区別するための列です。同じ従業員でも言語が違えば、別の行に記録します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-05-11-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「プログラム言語、かっこ、氏名、プログラム言語、かっこ閉じ」という内容でした。原本では氏名だけに下線があります。同姓同名を識別できず、同じ氏名に対して二つの言語を別々の行に登録することもできません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-05-12-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「プログラム言語、かっこ、従業員番号、プログラム言語、かっこ閉じ」という内容でした。原本ではプログラム言語だけに下線があります。同じ言語の値が主キーで重複するので、複数の従業員が同じ言語を使えることを記録できません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-05-13-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「プログラム言語、かっこ、従業員番号、プログラム言語、かっこ閉じ」という内容でした。原本では従業員番号だけに下線があります。従業員番号は一行にしか現れないため、一人が使える複数の言語を別々に登録できません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-05-14-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「プログラム言語、かっこ、従業員番号、プログラム言語、かっこ閉じ」という内容でした。1人の従業員に複数言語を記録するので、従業員番号だけでは行を区別できません。同じ言語を複数の人が使えるので、言語だけでも区別できません。2列を組み合わせれば、どの人のどの言語かが一つに決まります。言語がない人は従業員表にだけ記録できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-05-15-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "従業員番号とプログラム言語を合わせて主キーにすれば、同じ人の複数の言語を記録できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "プログラム言語（氏名、プログラム言語）。主キーは氏名。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-05-11-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "プログラム言語（従業員番号、プログラム言語）。主キーはプログラム言語。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-05-12-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "プログラム言語（従業員番号、プログラム言語）。主キーは従業員番号。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-05-13-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "プログラム言語（従業員番号、プログラム言語）。主キーは従業員番号とプログラム言語。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-05-14-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-05-10-reason",
+        "am2-05-11-reason",
+        "am2-05-12-reason",
+        "am2-05-13-reason",
+        "am2-05-14-reason",
+        "am2-05-15-summary"
+      ],
+      "kind": "table",
+      "title": "プログラム言語表の主キー",
+      "rows": [
+        [
+          "従業員番号・言語の組",
+          "主キー"
+        ],
+        [
+          "言語が0件",
+          "従業員表にだけその人がいる"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "question_id": "dekyo-charge-1-2025-round1-kogaku-q1-3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683648881d9e8.pdf#page=8",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files249368364982e423d.pdf"
+  },
+  "original": {
+    "prompt": "デジタル式PBXにおけるアナログ式内線回路の機能について述べた次の二つの記述は、 (ウ) 。",
+    "conditions": [
+      "A 内線回路は、発呼、着信応答、通話中などの内線の状態を検出するために、内線側のA線 とB線とがループ状態にあるかどうかを監視する機能を有する。",
+      "B 内線回路は、内線側に接続されたアナログ電話機からのアナログ音声信号を時分割通話路 に送出するためのデコーダの機能を有する。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aのみ正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "Bのみ正しい"
+      },
+      {
+        "label_official": "3",
+        "text": "AもBも正しい"
+      },
+      {
+        "label_official": "4",
+        "text": "AもBも正しくない"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "デジタル式交換機のアナログ内線回路で、正しい組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "25.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。アナログ内線回路。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "25.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "デジタル式ピービーエックスにおけるアナログ式内線回路の機能について述べた次の二つの記述は、空欄ウ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "25.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述エー。内線回路は、発呼、着信応答、通話中などの内線の状態を検出するために、内線側のエー線とビー線とがループ状態にあるかどうかを監視する機能を有する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "25.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述ビー。内線回路は、内線側に接続されたアナログ電話機からのアナログ音声信号を時分割通話路に送出するためのデコーダの機能を有する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "25.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記述エーのみ正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "25.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記述ビーのみ正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "25.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記述エーもビーも正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "25.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記述エーもビーも正しくない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "25.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "デジタル式交換機のアナログ内線回路で、正しい組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "25.10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。「アナログ内線回路が線のループ状態を監視する、記述エーだけが正しい」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "25.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「アナログ内線回路が線のループ状態を監視する、記述エーだけが正しい」という内容でした。電話機が発信したり応答したりすると、2本の線で作る電流の通り道の状態が変わります。内線回路はこの状態を監視します。また、電話機からの音声をデジタルの通話路に入れるには、アナログを符号に変える符号器が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "25.12",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "電話機の状態の検出と、アナログ音声を符号にする処理を区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "Aのみ正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "25.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Bのみ正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "25.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "AもBも正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "25.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "AもBも正しくない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "25.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "25.11",
+        "25.12"
+      ],
+      "kind": "compare",
+      "title": "アナログ内線回路",
+      "rows": [
+        [
+          "状態検出",
+          "回線の直流ループを監視"
+        ],
+        [
+          "電話機から交換機へ",
+          "符号器で音声をデジタル化"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PBX",
+      "meaning": "記号、単位または略称",
+      "reading": "ピービーエックス"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    }
+  ]
+}

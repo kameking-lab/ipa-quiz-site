@@ -1,0 +1,1070 @@
+{
+  "question_id": "denken2-2023-primary-theory-q07",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/chief/upload/20230819_ch_second_q01.pdf",
+    "answer_url": "https://www.shiken.or.jp/chief/upload/20230819_ch_second_a01.pdf"
+  },
+  "original": {
+    "prompt": "次の文章は，MOSFET を用いた回路に関する記述である。文中の □ に当てはまる最も適切なものを解答群の中から選べ。",
+    "conditions": [
+      "図に n チャネル MOSFET 及び p チャネル MOSFET からなる回路を示す。本問では，MOSFET のゲート-ソース間電圧 V_gs [V] は図中に示す向きを正とし，n チャネル MOSFET 及び p チャネル MOSFET はいずれも V_gs により制御される理想的なスイッチとみなせるとする。V_gs > V_T を満たすときにスイッチは導通し，ドレイン-ソース間は短絡（ショート）となる。一方，V_gs ≦ V_T のときスイッチは非導通となり，ドレイン-ソース間は開放（オープン）になる。ただし，V_T [V] は正の定数であり，電源電圧 V_DD [V] は V_T より十分に大きいとする。また，回路には C_L [F] の負荷容量が接続されている。",
+      "まず，図の回路に入力電圧として V_in1 と V_in2 のいずれにも 0 V を加える。このとき各 MOSFET の状態は 空欄1 となるため，出力電圧 V_out [V] は 空欄2 となる。次に，V_in1 と V_in2 を V_DD 又は 0 V として回路の入出力電圧の関係を調べると，表 空欄3 が得られる。V_DD に 1（真），0 V に 0（偽）をそれぞれ割り当てると，回路の出力の論理式は 空欄4 となる。",
+      "図の回路にはいずれの状態でも定常的な電流は流れない。回路には負荷容量 C_L を充放電する電流のみが流れる。回路の出力が 0 V と V_DD を f [Hz] で繰り返しているとき，電源から回路に流れ込む平均電流は 空欄5 [A] となる。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "V_in1・V_in2"
+      },
+      {
+        "label_official": "ロ",
+        "text": "0"
+      },
+      {
+        "label_official": "ハ",
+        "text": "C_L V_DD²/2"
+      },
+      {
+        "label_official": "ニ",
+        "text": "¬(V_in1 + V_in2)"
+      },
+      {
+        "label_official": "ホ",
+        "text": "f C_L V_DD"
+      },
+      {
+        "label_official": "ヘ",
+        "text": "¬(V_in1・V_in2)"
+      },
+      {
+        "label_official": "ト",
+        "text": "V_DD"
+      },
+      {
+        "label_official": "チ",
+        "text": "V_DD/2"
+      },
+      {
+        "label_official": "リ",
+        "text": "f C_L V_DD²"
+      },
+      {
+        "label_official": "ヌ",
+        "text": "(A)"
+      },
+      {
+        "label_official": "ル",
+        "text": "(B)"
+      },
+      {
+        "label_official": "ヲ",
+        "text": "(C)"
+      },
+      {
+        "label_official": "ワ",
+        "text": "M₁ と M₂ がオンとなり M₃ と M₄ がオフ"
+      },
+      {
+        "label_official": "カ",
+        "text": "M₁ と M₃ がオンとなり M₂ と M₄ がオフ"
+      },
+      {
+        "label_official": "ヨ",
+        "text": "M₃ と M₄ がオンとなり M₁ と M₂ がオフ"
+      }
+    ],
+    "answer_official_label": {
+      "1": "ワ",
+      "2": "ト",
+      "3": "ル",
+      "4": "ヘ",
+      "5": "ホ"
+    }
+  },
+  "ask": {
+    "text": "シーモス回路と負荷容量について、各空欄に最も適したものを1つずつ選んでください。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。シーモス回路と負荷容量。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure"
+      ]
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章は、モスエフイーティーを用いた回路に関する記述である。文中の空欄に当てはまる最も適切なものを解答群の中から選べ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ]
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "図にエヌチャネルモスエフイーティー及びピーチャネルモスエフイーティーからなる回路を示す。本問では、モスエフイーティーのゲート、ひく、ソース間電圧ブイの添字ジーエスボルトは図中に示す向きを正とし、エヌチャネルモスエフイーティー及びピーチャネルモスエフイーティーはいずれもブイの添字ジーエスにより制御される理想的なスイッチとみなせるとする。ブイの添字ジーエスは、ブイの添字ティーより大きいを満たすときにスイッチは導通し、ドレイン、ひく、ソース間は短絡、かっこ、かっこ閉じ、ショートかっこ閉じとなる。一方、ブイの添字ジーエスは、ブイの添字ティー以下のときスイッチは非導通となり、ドレイン、ひく、ソース間は開放、かっこ、かっこ閉じ、オープンかっこ閉じになる。ただし、ブイの添字ティーボルトは正の定数であり、電源電圧ブイの添字ディーディーボルトはブイの添字ティーより十分に大きいとする。また、回路にはシーの添字エルファラドの負荷容量が接続されている。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ]
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "まず、図の回路に入力電圧としてブイの添字アイエヌ1とブイの添字アイエヌ2のいずれにも0ボルトを加える。このとき各モスエフイーティーの状態は空欄1となるため、出力電圧ブイの添字オーユーティーボルトは空欄2となる。次に、ブイの添字アイエヌ1とブイの添字アイエヌ2をブイの添字ディーディー又は0ボルトとして回路の入出力電圧の関係を調べると、表空欄3が得られる。ブイの添字ディーディーに1、かっこ、かっこ閉じ、真かっこ閉じ、0ボルトに0、かっこ、かっこ閉じ、偽かっこ閉じをそれぞれ割り当てると、回路の出力の論理式は空欄4となる。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "図の回路にはいずれの状態でも定常的な電流は流れない。回路には負荷容量シーの添字エルを充放電する電流のみが流れる。回路の出力が0ボルトとブイの添字ディーディーをエフヘルツで繰り返しているとき、電源から回路に流れ込む平均電流は空欄5アンペアとなる。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "figure_overview-7",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "上側のエムの添字1、エムの添字2は電源と出力の間に並列、下側のエムの添字3、エムの添字4は出力と接地の間に直列。出力端子から接地まで負荷容量シーの添字エルがつながる。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ]
+    },
+    {
+      "id": "figure_overview-8",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "入力かっこ、ブイの添字アイエヌ1、ブイの添字アイエヌ2、かっこ閉じの行順はかっこ、0、0、かっこ閉じ、かっこ、ブイの添字ディーディー、0、かっこ閉じ、かっこ、0、ブイの添字ディーディー、かっこ閉じ、かっこ、ブイの添字ディーディー、ブイの添字ディーディー、かっこ閉じ。出力の候補は、表かっこ、エー、かっこ閉じがブイの添字ディーディー、0、0、0、表かっこ、ビー、かっこ閉じがブイの添字ディーディー、ブイの添字ディーディー、ブイの添字ディーディー、0、表かっこ、シー、かっこ閉じが0、0、0、ブイの添字ディーディー。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ]
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ブイの添字アイエヌ1、ブイの添字アイエヌ2。",
+      "choice_label": "イ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。0。",
+      "choice_label": "ロ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。分子が、シーの添字エルブイの添字ディーディーの2乗、分母が、2、の分数。",
+      "choice_label": "ハ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-12",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。¬かっこ、ブイの添字アイエヌ1、たす、ブイの添字アイエヌ2、かっこ閉じ。",
+      "choice_label": "ニ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-13",
+      "role": "choice",
+      "source_ref": "choices[ホ]",
+      "say": "ホ。エフシーの添字エルブイの添字ディーディー。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-14",
+      "role": "choice",
+      "source_ref": "choices[ヘ]",
+      "say": "ヘ。¬、かっこ、ブイの添字アイエヌ1、かっこ閉じ、ブイの添字アイエヌ2かっこ閉じ。",
+      "choice_label": "ヘ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-15",
+      "role": "choice",
+      "source_ref": "choices[ト]",
+      "say": "ト。ブイの添字ディーディー。",
+      "choice_label": "ト",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-16",
+      "role": "choice",
+      "source_ref": "choices[チ]",
+      "say": "チ。分子が、ブイの添字ディーディー、分母が、2、の分数。",
+      "choice_label": "チ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-17",
+      "role": "choice",
+      "source_ref": "choices[リ]",
+      "say": "リ。エフシーの添字エルブイの添字ディーディーの2乗。",
+      "choice_label": "リ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-18",
+      "role": "choice",
+      "source_ref": "choices[ヌ]",
+      "say": "ヌ。かっこ、エー、かっこ閉じ。",
+      "choice_label": "ヌ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-19",
+      "role": "choice",
+      "source_ref": "choices[ル]",
+      "say": "ル。かっこ、ビー、かっこ閉じ。",
+      "choice_label": "ル",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-20",
+      "role": "choice",
+      "source_ref": "choices[ヲ]",
+      "say": "ヲ。かっこ、シー、かっこ閉じ。",
+      "choice_label": "ヲ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-21",
+      "role": "choice",
+      "source_ref": "choices[ワ]",
+      "say": "ワ。エムの添字1とエムの添字2がオンとなりエムの添字3とエムの添字4がオフ。",
+      "choice_label": "ワ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-22",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。エムの添字1とエムの添字3がオンとなりエムの添字2とエムの添字4がオフ。",
+      "choice_label": "カ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-23",
+      "role": "choice",
+      "source_ref": "choices[ヨ]",
+      "say": "ヨ。エムの添字3とエムの添字4がオンとなりエムの添字1とエムの添字2がオフ。",
+      "choice_label": "ヨ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "ask-24",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "シーモス回路と負荷容量について、各空欄に最も適したものを1つずつ選んでください。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "reveal-25",
+      "role": "reveal",
+      "source_ref": "choices[ワ]",
+      "say": "空欄1の正解はワです。エムの添字1とエムの添字2がオンとなりエムの添字3とエムの添字4がオフです。",
+      "choice_label": "ワ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 1
+    },
+    {
+      "id": "reveal-26",
+      "role": "reveal",
+      "source_ref": "choices[ト]",
+      "say": "空欄2の正解はトです。ブイの添字ディーディーです。",
+      "choice_label": "ト",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 2
+    },
+    {
+      "id": "reveal-27",
+      "role": "reveal",
+      "source_ref": "choices[ル]",
+      "say": "空欄3の正解はルです。かっこ、ビー、かっこ閉じです。",
+      "choice_label": "ル",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 3
+    },
+    {
+      "id": "reveal-28",
+      "role": "reveal",
+      "source_ref": "choices[ヘ]",
+      "say": "空欄4の正解はヘです。¬、かっこ、ブイの添字アイエヌ1、かっこ閉じ、ブイの添字アイエヌ2かっこ閉じです。",
+      "choice_label": "ヘ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 4
+    },
+    {
+      "id": "reveal-29",
+      "role": "reveal",
+      "source_ref": "choices[ホ]",
+      "say": "空欄5の正解はホです。エフシーの添字エルブイの添字ディーディーです。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 5
+    },
+    {
+      "id": "reason-30",
+      "role": "reason",
+      "source_ref": "choices[ワ]",
+      "say": "空欄1のワは、「エムの添字1とエムの添字2がオンとなりエムの添字3とエムの添字4がオフ」という内容でした。両入力が0ボルトでは、上側のピーチャネルが二つとも導通し、下側のエヌチャネルが二つとも遮断する。図の電圧の向きでは、上側のエムの添字1、エムの添字2のソースからゲートへの電位差はブイの添字ディーディーでしきい値を超える。下側のエムの添字3、エムの添字4はどちらもオンの条件を満たさない。",
+      "choice_label": "ワ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 1
+    },
+    {
+      "id": "reason-31",
+      "role": "reason",
+      "source_ref": "choices[ト]",
+      "say": "空欄2のトは、「ブイの添字ディーディー」という内容でした。条件は、0ボルトです。導通した上側の素子を通って、出力端子は電源に接続される。下側の接地までの経路は開いている。負荷容量は上側から充電され、定常状態でブイの添字オーユーティー、イコール、ブイの添字ディーディーになる。",
+      "choice_label": "ト",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 2
+    },
+    {
+      "id": "reason-32",
+      "role": "reason",
+      "source_ref": "choices[ル]",
+      "say": "空欄3のルは、「かっこ、ビー、かっこ閉じ」という内容でした。入力の一方でも0ボルトなら出力はブイの添字ディーディー。両方ともブイの添字ディーディーのときだけ出力は0ボルトになる。ピーチャネルは並列で、どちらか一方がオンなら電源につながる。エヌチャネルは直列で、二つともオンの場合だけ接地につながる。表かっこ、ビー、かっこ閉じがこの対応を示す。",
+      "choice_label": "ル",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 3
+    },
+    {
+      "id": "reason-33",
+      "role": "reason",
+      "source_ref": "choices[ヘ]",
+      "say": "空欄4のヘは、「¬、かっこ、ブイの添字アイエヌ1、かっこ閉じ、ブイの添字アイエヌ2かっこ閉じ」という内容でした。両入力が1のときだけ出力が0なので、アンドの否定である。入力をエックスの添字1、エックスの添字2とするとエックスの添字1、エックスの添字2は両方が1の行だけ1。出力はこれを反転した¬、かっこ、エックスの添字1、かっこ閉じ、エックスの添字2かっこ閉じとなる。",
+      "choice_label": "ヘ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 4
+    },
+    {
+      "id": "reason-34",
+      "role": "reason",
+      "source_ref": "choices[ホ]",
+      "say": "空欄5のホは、「エフシーの添字エルブイの添字ディーディー」という内容でした。各周期で電源が負荷容量へ供給する電荷はシーの添字エルブイの添字ディーディー。出力が0ボルトからブイの添字ディーディーに上がるときにキュー、イコール、シーの添字エルブイの添字ディーディーを供給する。放電時は接地へ流れる。毎秒エフ回の充電なので平均電流はエフキュー、イコール、エフシーの添字エルブイの添字ディーディー。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 5
+    },
+    {
+      "id": "summary-35",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "各周期で電源が負荷容量へ供給する電荷はシーの添字エルブイの添字ディーディー。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "V_in1・V_in2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-30"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-30"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "C_L V_DD²/2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-30"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "¬(V_in1 + V_in2)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-30"
+    },
+    {
+      "choice_label": "ホ",
+      "verdict": "correct",
+      "judgement_span": "f C_L V_DD",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-34"
+    },
+    {
+      "choice_label": "ヘ",
+      "verdict": "correct",
+      "judgement_span": "¬(V_in1・V_in2)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-33"
+    },
+    {
+      "choice_label": "ト",
+      "verdict": "correct",
+      "judgement_span": "V_DD",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-31"
+    },
+    {
+      "choice_label": "チ",
+      "verdict": "incorrect",
+      "judgement_span": "V_DD/2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-30"
+    },
+    {
+      "choice_label": "リ",
+      "verdict": "incorrect",
+      "judgement_span": "f C_L V_DD²",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-30"
+    },
+    {
+      "choice_label": "ヌ",
+      "verdict": "incorrect",
+      "judgement_span": "(A)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-30"
+    },
+    {
+      "choice_label": "ル",
+      "verdict": "correct",
+      "judgement_span": "(B)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-32"
+    },
+    {
+      "choice_label": "ヲ",
+      "verdict": "incorrect",
+      "judgement_span": "(C)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-30"
+    },
+    {
+      "choice_label": "ワ",
+      "verdict": "correct",
+      "judgement_span": "M₁ と M₂ がオンとなり M₃ と M₄ がオフ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-30"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "M₁ と M₃ がオンとなり M₂ と M₄ がオフ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-30"
+    },
+    {
+      "choice_label": "ヨ",
+      "verdict": "incorrect",
+      "judgement_span": "M₃ と M₄ がオンとなり M₁ と M₂ がオフ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-30"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-30"
+      ],
+      "kind": "term_list",
+      "title": "空欄1の考え方",
+      "rows": [
+        [
+          "答え",
+          "M₁ と M₂ がオンとなり M₃ と M₄ がオフ"
+        ],
+        [
+          "根拠",
+          "両入力が 0 V では、上側の p チャネルが二つとも導通し、下側の n チャネルが二つとも遮断する"
+        ]
+      ]
+    },
+    {
+      "after_segment": [
+        "reason-31"
+      ],
+      "kind": "calc",
+      "title": "空欄2の途中式",
+      "rows": [
+        [
+          "手順1",
+          "負荷容量は上側から充電され、定常状態で V_out = V_DD になる"
+        ]
+      ],
+      "pinned_numbers": [
+        "0 V"
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": [
+        "reason-32",
+        "r",
+        "e",
+        "a",
+        "s",
+        "o",
+        "n",
+        "-",
+        "3",
+        "3"
+      ],
+      "kind": "term_list",
+      "title": "シーモス回路と負荷容量",
+      "rows": [
+        [
+          "答え",
+          "(B)"
+        ],
+        [
+          "根拠",
+          "入力の一方でも 0 V なら出力は V_DD"
+        ],
+        [
+          "答え",
+          "¬(V_in1・V_in2)"
+        ],
+        [
+          "根拠",
+          "両入力が 1 のときだけ出力が 0 なので、AND の否定である"
+        ]
+      ]
+    },
+    {
+      "after_segment": [
+        "reason-34"
+      ],
+      "kind": "calc",
+      "title": "空欄5の途中式",
+      "rows": [
+        [
+          "手順1",
+          "出力が 0 V から V_DD に上がるときに Q = C_L V_DD を供給する"
+        ],
+        [
+          "手順2",
+          "毎秒 f 回の充電なので平均電流は fQ = f C_L V_DD"
+        ]
+      ],
+      "pinned_numbers": [
+        "0 V"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ",MOSFET",
+      "meaning": "数式、略語または変数",
+      "reading": "、モスエフイーティー"
+    },
+    {
+      "literal": "[V]",
+      "meaning": "単位または数式の読み",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "[F]",
+      "meaning": "単位または数式の読み",
+      "reading": "ファラド"
+    },
+    {
+      "literal": "n",
+      "meaning": "数式、略語または変数",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "MOSFET",
+      "meaning": "数式、略語または変数",
+      "reading": "モスエフイーティー"
+    },
+    {
+      "literal": "p",
+      "meaning": "数式、略語または変数",
+      "reading": "ピー"
+    },
+    {
+      "literal": "-",
+      "meaning": "数式、略語または変数",
+      "reading": "、ひく、"
+    },
+    {
+      "literal": "V_gs",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字ジーエス"
+    },
+    {
+      "literal": ",n",
+      "meaning": "数式、略語または変数",
+      "reading": "、エヌ"
+    },
+    {
+      "literal": "V_gs > V_T",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字ジーエスは、ブイの添字ティーより大きい"
+    },
+    {
+      "literal": ",",
+      "meaning": "数式、略語または変数",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "数式、略語または変数",
+      "reading": "、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": ")",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ閉じ"
+    },
+    {
+      "literal": ",V_gs ≦ V_T",
+      "meaning": "数式、略語または変数",
+      "reading": "、ブイの添字ジーエスは、ブイの添字ティー以下"
+    },
+    {
+      "literal": ",V_T",
+      "meaning": "数式、略語または変数",
+      "reading": "、ブイの添字ティー"
+    },
+    {
+      "literal": "V_DD",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字ディーディー"
+    },
+    {
+      "literal": "V_T",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字ティー"
+    },
+    {
+      "literal": "C_L",
+      "meaning": "数式、略語または変数",
+      "reading": "シーの添字エル"
+    },
+    {
+      "literal": "0 V",
+      "meaning": "単位または数式の読み",
+      "reading": "0ボルト"
+    },
+    {
+      "literal": "V_in1",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字アイエヌ1"
+    },
+    {
+      "literal": "V_in2",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字アイエヌ2"
+    },
+    {
+      "literal": "V_out",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字オーユーティー"
+    },
+    {
+      "literal": ",V_in1",
+      "meaning": "数式、略語または変数",
+      "reading": "、ブイの添字アイエヌ1"
+    },
+    {
+      "literal": "1(",
+      "meaning": "数式、略語または変数",
+      "reading": "1、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": "),",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ閉じ、"
+    },
+    {
+      "literal": "0(",
+      "meaning": "数式、略語または変数",
+      "reading": "0、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": "[Hz]",
+      "meaning": "単位または数式の読み",
+      "reading": "ヘルツ"
+    },
+    {
+      "literal": "[A]",
+      "meaning": "単位または数式の読み",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "f",
+      "meaning": "数式、略語または変数",
+      "reading": "エフ"
+    },
+    {
+      "literal": "M₁",
+      "meaning": "数式、略語または変数",
+      "reading": "エムの添字1"
+    },
+    {
+      "literal": "M₂",
+      "meaning": "数式、略語または変数",
+      "reading": "エムの添字2"
+    },
+    {
+      "literal": "M₃",
+      "meaning": "数式、略語または変数",
+      "reading": "エムの添字3"
+    },
+    {
+      "literal": "M₄",
+      "meaning": "数式、略語または変数",
+      "reading": "エムの添字4"
+    },
+    {
+      "literal": "(V_in1, V_in2)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、ブイの添字アイエヌ1、ブイの添字アイエヌ2、かっこ閉じ"
+    },
+    {
+      "literal": "(0, 0)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、0、0、かっこ閉じ"
+    },
+    {
+      "literal": "(V_DD, 0)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、ブイの添字ディーディー、0、かっこ閉じ"
+    },
+    {
+      "literal": "(0, V_DD)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、0、ブイの添字ディーディー、かっこ閉じ"
+    },
+    {
+      "literal": "(V_DD, V_DD)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、ブイの添字ディーディー、ブイの添字ディーディー、かっこ閉じ"
+    },
+    {
+      "literal": "(A)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、エー、かっこ閉じ"
+    },
+    {
+      "literal": "(B)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、ビー、かっこ閉じ"
+    },
+    {
+      "literal": "(C)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、シー、かっこ閉じ"
+    },
+    {
+      "literal": "C_L V_DD²/2",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、シーの添字エルブイの添字ディーディーの2乗、分母が、2、の分数"
+    },
+    {
+      "literal": "(V_in1 + V_in2)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、ブイの添字アイエヌ1、たす、ブイの添字アイエヌ2、かっこ閉じ"
+    },
+    {
+      "literal": "f C_L V_DD",
+      "meaning": "数式、略語または変数",
+      "reading": "エフシーの添字エルブイの添字ディーディー"
+    },
+    {
+      "literal": "(V_in1",
+      "meaning": "数式、略語または変数",
+      "reading": "、かっこ、ブイの添字アイエヌ1、かっこ閉じ、"
+    },
+    {
+      "literal": "V_in2)",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字アイエヌ2かっこ閉じ"
+    },
+    {
+      "literal": "V_DD/2",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、ブイの添字ディーディー、分母が、2、の分数"
+    },
+    {
+      "literal": "f C_L V_DD²",
+      "meaning": "数式、略語または変数",
+      "reading": "エフシーの添字エルブイの添字ディーディーの2乗"
+    },
+    {
+      "literal": "V_out = V_DD",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字オーユーティー、イコール、ブイの添字ディーディー"
+    },
+    {
+      "literal": "AND",
+      "meaning": "数式、略語または変数",
+      "reading": "アンド"
+    },
+    {
+      "literal": "x₁",
+      "meaning": "数式、略語または変数",
+      "reading": "エックスの添字1"
+    },
+    {
+      "literal": "x₂",
+      "meaning": "数式、略語または変数",
+      "reading": "エックスの添字2"
+    },
+    {
+      "literal": "(x₁",
+      "meaning": "数式、略語または変数",
+      "reading": "、かっこ、エックスの添字1、かっこ閉じ、"
+    },
+    {
+      "literal": "x₂)",
+      "meaning": "数式、略語または変数",
+      "reading": "エックスの添字2かっこ閉じ"
+    },
+    {
+      "literal": "C_L V_DD",
+      "meaning": "数式、略語または変数",
+      "reading": "シーの添字エルブイの添字ディーディー"
+    },
+    {
+      "literal": "Q = C_L V_DD",
+      "meaning": "数式、略語または変数",
+      "reading": "キュー、イコール、シーの添字エルブイの添字ディーディー"
+    },
+    {
+      "literal": "fQ = f C_L V_DD",
+      "meaning": "数式、略語または変数",
+      "reading": "エフキュー、イコール、エフシーの添字エルブイの添字ディーディー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/theory-q07-1.jpg"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/theory-q07-2.jpg"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

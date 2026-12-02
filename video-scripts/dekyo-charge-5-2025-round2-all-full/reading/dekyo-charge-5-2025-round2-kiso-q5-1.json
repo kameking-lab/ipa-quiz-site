@@ -1,0 +1,255 @@
+{
+  "question_id": "dekyo-charge-5-2025-round2-kiso-q5-1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692638fe67579.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files252769263ae8a61e0.pdf"
+  },
+  "original": {
+    "prompt": "デジタル変調方式として1シンボル当たり2ビットの情報を伝送することができるQPSKを用いたデジタル伝送システムにおいて、ビットレートがNビット/秒の場合、シンボルレートは(ア)シンボル/秒である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "N/4"
+      },
+      {
+        "label_official": "2",
+        "text": "N/2"
+      },
+      {
+        "label_official": "3",
+        "text": "N"
+      },
+      {
+        "label_official": "4",
+        "text": "2N"
+      },
+      {
+        "label_official": "5",
+        "text": "4N"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "毎秒エヌビットを送るとき、毎秒何シンボルですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。ビットとシンボルの速度。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "18.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1シンボル当たり2ビットを送れるキューピーエスケーを使います。ビットレートが毎秒エヌビットのとき、シンボルレートは毎秒、空欄アの数のシンボルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "18.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エヌを4で割った値シンボル毎秒。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "18.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エヌを2で割った値シンボル毎秒。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "18.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エヌシンボル毎秒。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "18.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エヌの2倍シンボル毎秒。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "18.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エヌの4倍シンボル毎秒。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "18.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "毎秒エヌビットを送るとき、毎秒何シンボルですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "18.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「エヌを2で割った値シンボル毎秒」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "18.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「エヌを2で割った値シンボル毎秒」という内容でした。毎秒エヌビットを送ります。キューピーエスケーの1シンボルには2ビットが入ります。1回の信号で2ビットをまとめて送るので、1秒間の信号の回数は、ビットの数を2で割った値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "18.11",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "毎秒のビット数を、1回に送るビット数で割ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "N/4",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "18.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "N/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "18.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "N",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "18.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2N",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "18.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "4N",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "18.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "18.10",
+        "18.11"
+      ],
+      "kind": "calc",
+      "title": "ビットとシンボルの速度",
+      "rows": [
+        [
+          "ビットレート",
+          "Nビット/秒"
+        ],
+        [
+          "1シンボル",
+          "2ビット"
+        ],
+        [
+          "シンボルレート",
+          "N/2シンボル/秒"
+        ]
+      ],
+      "pinned_numbers": [
+        "1シンボル2ビット",
+        "毎秒Nビット"
+      ],
+      "progressive": true
+    }
+  ]
+}

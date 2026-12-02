@@ -1,0 +1,1340 @@
+{
+  "question_id": "denken1-2025-primary-machine-q03",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/chief/upload/20250831_ch_first_q03.pdf",
+    "answer_url": "https://www.shiken.or.jp/chief/upload/20250831_ch_first_a01.pdf"
+  },
+  "original": {
+    "prompt": "次の文章は，三相誘導電動機の特性算定に関する記述である。文中の空欄(1)〜(5)に当てはまる最も適切なものを解答群の中から選べ。",
+    "conditions": [
+      "線間電圧 V [V] の交流電源に三相誘導電動機を接続した場合，星形1相一次換算のL形等価回路における一次側及び二次側の巻線抵抗をそれぞれ r1 [Ω] 及び r2' [Ω]，一次側及び二次側の漏れリアクタンスをそれぞれ x1 [Ω] 及び x2' [Ω]，励磁回路のコンダクタンスを g0 [S]，サセプタンスを b0 [S]，滑りを s とすれば，一次負荷電流 İ1' [A] は次式で表される。",
+      "İ1' = (V/√3) / { r1 + r2'/s + j(x1 + x2') }",
+      "また，励磁電流 İ0 [A] は電源電圧を基準とすると，İ0 = (V/√3)·( 空欄1 ) で表される。",
+      "よって，一次電流の大きさ I1 [A] は，",
+      "I1 = (V/√3)·√[ { g0 + (r1 + r2'/s)/Z² }² + { b0 + 空欄2 }² ]",
+      "となる。ただし，Z = √[ (r1 + r2'/s)² + (x1 + x2')² ] [Ω] とする。",
+      "力率 cosθ，及び一次入力 P1 [W] は，それぞれ，",
+      "cosθ = ( 空欄3 ) / √[ { g0 + (r1 + r2'/s)/Z² }² + { b0 + 空欄2 }² ]",
+      "P1 = { g0 + (r1 + r2'/s)/Z² } × ( 空欄4 )",
+      "となる。二次入力を P2 [W]，機械的出力を P0 [W]，機械損を無視すれば，効率 η は次式で表せる。",
+      "η = (P0/P1)×100 = ( 空欄5 ) × (P2/P1)×100 [%]"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "V²/3"
+      },
+      {
+        "label_official": "ロ",
+        "text": "g0 + (r1 + r2'/s)/(2Z²)"
+      },
+      {
+        "label_official": "ハ",
+        "text": "V²"
+      },
+      {
+        "label_official": "ニ",
+        "text": "3V²"
+      },
+      {
+        "label_official": "ホ",
+        "text": "g0 + (r1 + r2'/s)/Z²"
+      },
+      {
+        "label_official": "ヘ",
+        "text": "g0 − j b0"
+      },
+      {
+        "label_official": "ト",
+        "text": "(x1 + x2')/Z²"
+      },
+      {
+        "label_official": "チ",
+        "text": "(1 − s)/s"
+      },
+      {
+        "label_official": "リ",
+        "text": "(x1 + x2')/(2Z²)"
+      },
+      {
+        "label_official": "ヌ",
+        "text": "b0 + (r1 + r2'/s)/Z²"
+      },
+      {
+        "label_official": "ル",
+        "text": "1/g0 − j(1/b0)"
+      },
+      {
+        "label_official": "ヲ",
+        "text": "s/(1 − s)"
+      },
+      {
+        "label_official": "ワ",
+        "text": "g0 + j b0"
+      },
+      {
+        "label_official": "カ",
+        "text": "(x1 + 2x2')/Z²"
+      },
+      {
+        "label_official": "ヨ",
+        "text": "(1 − s)"
+      }
+    ],
+    "answer_official_label": {
+      "1": "ヘ",
+      "2": "ト",
+      "3": "ホ",
+      "4": "ハ",
+      "5": "ヨ"
+    }
+  },
+  "ask": {
+    "text": "誘導電動機の等価回路について、各空欄に最も適したものを1つずつ選んでください。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。誘導電動機の等価回路。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章は、三相誘導電動機の特性算定に関する記述である。文中の空欄1番から5番に当てはまる最も適切なものを解答群の中から選べ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "線間電圧ブイボルトの交流電源に三相誘導電動機を接続した場合、星形1相一次換算のエル形等価回路における一次側及び二次側の巻線抵抗をそれぞれアール1オーム及びアール2'オーム、一次側及び二次側の漏れリアクタンスをそれぞれエックス1オーム及びエックス2'オーム、励磁回路のコンダクタンスをジー0、かっこ、エス、かっこ閉じ、サセプタンスをビー0、かっこ、エス、かっこ閉じ、滑りをエスとすれば、一次負荷電流İ1'アンペアは次式で表される。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "İ1'、イコール、分子が、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、の分数、かっこ閉じ、分母が、かっこ、アール1、たす、アール2、かっこ閉じ、の分数'分子が、分母が、エス、の分数、たす、ジェー、かっこ、エックス1、たす、エックス2、かっこ閉じ、'かっこ閉じかっこ閉じ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "また、励磁電流İ0アンペアは電源電圧を基準とすると、İ0、イコール、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、の分数、かっこ閉じ、かける、かっこ、かっこ閉じ、空欄1かっこ閉じで表される。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "よって、一次電流の大きさアイ1アンペアは。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "アイ1、イコール、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、の分数、かっこ閉じ、かける、平方根、かっこ、かっこ閉じ、平方根の終わり、かっこ、ジー0、たす、かっこ、アール1、たす、アール2、かっこ閉じ、かっこ閉じ、'分子が、分母が、エスかっこ閉じ割るゼットの2乗かっこ閉じの2乗、たす、かっこ、ビー0、たす、かっこ閉じ、の分数空欄2かっこ閉じの2乗かっこ閉じ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-8",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "となる。ただし、ゼット、イコール、平方根、かっこ、かっこ閉じ、平方根の終わり、かっこ、アール1、たす、アール2、かっこ閉じ、'分子が、分母が、エスかっこ閉じの2乗、たす、かっこ、エックス1、かっこ閉じ、の分数、たす、エックス2'かっこ閉じの2乗かっこ閉じオームとする。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-9",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "力率コサインシータ、及び一次入力ピー1ワットは、それぞれ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "コサインシータ、イコール、かっこ、かっこ閉じ、空欄3かっこ閉じ割る平方根、かっこ、かっこ閉じ、平方根の終わり、かっこ、ジー0、たす、かっこ、アール1、たす、アール2、かっこ閉じ、かっこ閉じ、'分子が、分母が、エスかっこ閉じ割るゼットの2乗かっこ閉じの2乗、たす、かっこ、ビー0、たす、かっこ閉じ、の分数空欄2かっこ閉じの2乗かっこ閉じ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-11",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "ピー1、イコール、かっこ、ジー0、たす、かっこ、アール1、たす、アール2、かっこ閉じ、かっこ閉じ、'分子が、分母が、エスかっこ閉じ割るゼットの2乗かっこ閉じ、かける、かっこ、かっこ閉じ、の分数空欄4かっこ閉じ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-12",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "となる。二次入力をピー2ワット、機械的出力をピー0ワット、機械損を無視すれば、効率イータは次式で表せる。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-13",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "イータ、イコール、かっこ、分子が、ピー0、分母が、ピー1、の分数、かっこ閉じ、かける、100、イコール、かっこ、かっこ閉じ、空欄分子が、5かっこ閉じ、かける、かっこ、ピー2、かっこ閉じ、分母が、ピー1かっこ閉じ、かける、100、の分数パーセント。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "choice-14",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。分子が、ブイの2乗、分母が、3、の分数。",
+      "choice_label": "イ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-15",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。ジー0、たす、かっこ、アール1、たす、アール2、かっこ閉じ、'分子が、分母が、エスかっこ閉じ割る、かっこ、2ゼットの2乗、かっこ閉じ、の分数。",
+      "choice_label": "ロ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-16",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。ブイの2乗。",
+      "choice_label": "ハ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-17",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。3ボルトの2乗。",
+      "choice_label": "ニ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-18",
+      "role": "choice",
+      "source_ref": "choices[ホ]",
+      "say": "ホ。ジー0、たす、かっこ、アール1、たす、アール2、かっこ閉じ、'分子が、分母が、エスかっこ閉じ割るゼットの2乗、の分数。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-19",
+      "role": "choice",
+      "source_ref": "choices[ヘ]",
+      "say": "ヘ。ジー0、ひく、ジェービー0。",
+      "choice_label": "ヘ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-20",
+      "role": "choice",
+      "source_ref": "choices[ト]",
+      "say": "ト。かっこ、エックス1、たす、エックス2、かっこ閉じ、'かっこ閉じ割るゼットの2乗。",
+      "choice_label": "ト",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-21",
+      "role": "choice",
+      "source_ref": "choices[チ]",
+      "say": "チ。分子が、かっこ、1、ひく、エス、かっこ閉じ、分母が、エス、の分数。",
+      "choice_label": "チ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-22",
+      "role": "choice",
+      "source_ref": "choices[リ]",
+      "say": "リ。かっこ、エックス1、たす、エックス2、かっこ閉じ、'かっこ閉じ割る、かっこ、2ゼットの2乗、かっこ閉じ。",
+      "choice_label": "リ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-23",
+      "role": "choice",
+      "source_ref": "choices[ヌ]",
+      "say": "ヌ。ビー0、たす、かっこ、アール1、たす、アール2、かっこ閉じ、'分子が、分母が、エスかっこ閉じ割るゼットの2乗、の分数。",
+      "choice_label": "ヌ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-24",
+      "role": "choice",
+      "source_ref": "choices[ル]",
+      "say": "ル。分子が、1、分母が、ジー0、の分数、ひく、ジェー、かっこ、分子が、1、分母が、ビー0、の分数、かっこ閉じ。",
+      "choice_label": "ル",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-25",
+      "role": "choice",
+      "source_ref": "choices[ヲ]",
+      "say": "ヲ。分子が、エス、分母が、かっこ、1、ひく、エス、かっこ閉じ、の分数。",
+      "choice_label": "ヲ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-26",
+      "role": "choice",
+      "source_ref": "choices[ワ]",
+      "say": "ワ。ジー0、たす、ジェービー0。",
+      "choice_label": "ワ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-27",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。かっこ、エックス1、たす、2エックス2、かっこ閉じ、'かっこ閉じ割るゼットの2乗。",
+      "choice_label": "カ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-28",
+      "role": "choice",
+      "source_ref": "choices[ヨ]",
+      "say": "ヨ。かっこ、1、ひく、エス、かっこ閉じ。",
+      "choice_label": "ヨ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "ask-29",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "誘導電動機の等価回路について、各空欄に最も適したものを1つずつ選んでください。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "reveal-30",
+      "role": "reveal",
+      "source_ref": "choices[ヘ]",
+      "say": "空欄1の正解はヘです。ジー0、ひく、ジェービー0です。",
+      "choice_label": "ヘ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 1
+    },
+    {
+      "id": "reveal-31",
+      "role": "reveal",
+      "source_ref": "choices[ト]",
+      "say": "空欄2の正解はトです。かっこ、エックス1、たす、エックス2、かっこ閉じ、'かっこ閉じ割るゼットの2乗です。",
+      "choice_label": "ト",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 2
+    },
+    {
+      "id": "reveal-32",
+      "role": "reveal",
+      "source_ref": "choices[ホ]",
+      "say": "空欄3の正解はホです。ジー0、たす、かっこ、アール1、たす、アール2、かっこ閉じ、'分子が、分母が、エスかっこ閉じ割るゼットの2乗、の分数です。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 3
+    },
+    {
+      "id": "reveal-33",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "空欄4の正解はハです。ブイの2乗です。",
+      "choice_label": "ハ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 4
+    },
+    {
+      "id": "reveal-34",
+      "role": "reveal",
+      "source_ref": "choices[ヨ]",
+      "say": "空欄5の正解はヨです。かっこ、1、ひく、エス、かっこ閉じです。",
+      "choice_label": "ヨ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 5
+    },
+    {
+      "id": "reason-35",
+      "role": "reason",
+      "source_ref": "choices[ヘ]",
+      "say": "空欄1のヘは、「ジー0、ひく、ジェービー0」という内容でした。条件は、1相です。励磁回路は並列のコンダクタンスジー0とサセプタンスビー0、かっこ、かっこ閉じ、遅れ分かっこ閉じで表され、励磁アドミタンスはワイ0、イコール、ジー0、ひく、ジェービー0である。電源電圧、かっこ、かっこ閉じ、相電圧分子が、ブイ、分母が、平方根、3、平方根の終わり、かっこ閉じ、の分数を基準にすると励磁電流は相電圧にアドミタンスを掛けたものになり、ビー0は遅れ電流を作るので虚部が負になる。İ0、イコール、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、の分数、かっこ閉じ、かける、ワイ0、イコール、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、の分数、かっこ閉じ、かっこ、ジー0、ひく、ジェービー0、かっこ閉じ。したがってかっこ、1、かっこ閉じはジー0、ひく、ジェービー0、かっこ、かっこ閉じ、ヘかっこ閉じ。",
+      "choice_label": "ヘ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 1
+    },
+    {
+      "id": "reason-36",
+      "role": "reason",
+      "source_ref": "choices[ト]",
+      "say": "空欄2のトは、「かっこ、エックス1、たす、エックス2、かっこ閉じ、'かっこ閉じ割るゼットの2乗」という内容でした。一次負荷電流の分母アール、たす、ジェーエックス、かっこ、アール、イコール、アール1、たす、アール2、かっこ閉じ、'分子が、分母が、エス、エックス、の分数、イコール、エックス1、たす、エックス2'かっこ閉じを有理化すると、虚部に分子が、マイナスエックス、分母が、ゼットの2乗、の分数が現れる。励磁電流の虚部マイナスビー0と同相、かっこ、かっこ閉じ、ともに遅れかっこ閉じなので、足し合わせると虚部はマイナスかっこ、ビー0、たす、分子が、エックス、分母が、ゼットの2乗、の分数、かっこ閉じとなる。İ1'、イコール、分子が、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、の分数、かっこ閉じ、分母が、かっこ、アール、たす、ジェーエックス、かっこ閉じ、の分数、イコール、分子が、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、の分数、かっこ閉じ、かっこ、アール、ひく、ジェーエックス、かっこ閉じ、分母が、ゼットの2乗、かっこ、ゼットの2乗、イコール、アールの2乗、たす、エックスの2乗、かっこ閉じ、の分数。İ1、イコール、İ0、たす、İ1'、イコール、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、の分数、かっこ閉じ、かっこ、かっこ、ジー0、たす、分子が、アール、分母が、ゼットの2乗、の分数、かっこ閉じ、ひく、ジェー、かっこ、ビー0、たす、分子が、エックス、分母が、ゼットの2乗、の分数、かっこ閉じ、かっこ閉じ。大きさはアイ1、イコール、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、の分数、かっこ閉じ、平方根、かっこ、かっこ閉じ、平方根の終わり、かっこ、ジー0、たす、分子が、アール、分母が、ゼットの2乗、の分数、かっこ閉じ、の2乗、たす、かっこ、ビー0、たす、分子が、エックス、分母が、ゼットの2乗、の分数、かっこ閉じ、の2乗かっこ閉じ。よってかっこ、2、かっこ閉じは、かっこ、エックス1、たす、エックス2、かっこ閉じ、'かっこ閉じ割るゼットの2乗、かっこ、かっこ閉じ、トかっこ閉じ。",
+      "choice_label": "ト",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 2
+    },
+    {
+      "id": "reason-37",
+      "role": "reason",
+      "source_ref": "choices[ホ]",
+      "say": "空欄3のホは、「ジー0、たす、かっこ、アール1、たす、アール2、かっこ閉じ、'分子が、分母が、エスかっこ閉じ割るゼットの2乗、の分数」という内容でした。力率コサインシータは、一次電流の電圧と同相の成分、かっこ、かっこ閉じ、実部かっこ閉じを電流の大きさで割ったものである。実部はジー0、たす、かっこ、アール1、たす、アール2、かっこ閉じ、'分子が、分母が、エスかっこ閉じ割るゼットの2乗、の分数である。コサインシータ、イコール、アールイー、かっこ、かっこ閉じ、İ1かっこ閉じ割る絶対値の区切りİ1絶対値の区切り、イコール、分子が、かっこ、ジー0、たす、分子が、アール、分母が、ゼットの2乗、の分数、かっこ閉じ、分母が、平方根、かっこ、かっこ閉じ、平方根の終わり、かっこ、ジー0、たす、分子が、アール、分母が、ゼットの2乗、の分数、かっこ閉じ、の2乗、たす、かっこ、ビー0、たす、分子が、エックス、分母が、ゼットの2乗、の分数、かっこ閉じ、の2乗かっこ閉じ、の分数。よってかっこ、3、かっこ閉じはジー0、たす、かっこ、アール1、たす、アール2、かっこ閉じ、'分子が、分母が、エスかっこ閉じ割るゼットの2乗、かっこ、かっこ閉じ、の分数ホかっこ閉じ。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 3
+    },
+    {
+      "id": "reason-38",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "空欄4のハは、「ブイの2乗」という内容でした。三相の一次入力はピー1、イコール、平方根、3、平方根の終わり、かける、ブイ、かける、アイ1、かける、コサインシータである。アイ1、かける、コサインシータは電圧と同相の電流成分、すなわち、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、の分数、かっこ閉じ、かっこ、ジー0、たす、分子が、アール、分母が、ゼットの2乗、の分数、かっこ閉じ、に等しいので、ブイの2乗が掛かる形になる。ピー1、イコール、平方根、3、平方根の終わり、かける、ブイ、かける、アイ1、かける、コサインシータ、イコール、平方根、3、平方根の終わり、かける、ブイ、かける、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、の分数、かっこ閉じ、かっこ、ジー0、たす、分子が、アール、分母が、ゼットの2乗、の分数、かっこ閉じ、イコール、ブイの2乗、かける、かっこ、ジー0、たす、かっこ、アール1、たす、アール2、かっこ閉じ、かっこ閉じ、'分子が、分母が、エスかっこ閉じ割るゼットの2乗かっこ閉じ、の分数。よってかっこ、4、かっこ閉じはブイの2乗、かっこ、かっこ閉じ、ハかっこ閉じ。",
+      "choice_label": "ハ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 4
+    },
+    {
+      "id": "reason-39",
+      "role": "reason",
+      "source_ref": "choices[ヨ]",
+      "say": "空欄5のヨは、「かっこ、1、ひく、エス、かっこ閉じ」という内容でした。機械損を無視すると機械的出力ピー0は二次入力ピー2から二次銅損エス、かける、ピー2を引いたものになる。ピー0、イコール、ピー2、ひく、エス、かける、ピー2、イコール、かっこ、1、ひく、エス、かっこ閉じ、ピー2。イータ、イコール、分子が、ピー0、分母が、ピー1、の分数、かける、100、イコール、かっこ、1、ひく、エス、かっこ閉じ、かける、かっこ、分子が、ピー2、分母が、ピー1、の分数、かっこ閉じ、かける、100。よってかっこ、5、かっこ閉じは、かっこ、1、ひく、エス、かっこ閉じ、かっこ、かっこ閉じ、ヨかっこ閉じ。",
+      "choice_label": "ヨ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 5
+    },
+    {
+      "id": "summary-40",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "機械損を無視すると機械的出力ピー0は二次入力ピー2から二次銅損エス、かける、ピー2を引いたものになる。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "V²/3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-35"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "g0 + (r1 + r2'/s)/(2Z²)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-35"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "V²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-38"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "3V²",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-35"
+    },
+    {
+      "choice_label": "ホ",
+      "verdict": "correct",
+      "judgement_span": "g0 + (r1 + r2'/s)/Z²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-37"
+    },
+    {
+      "choice_label": "ヘ",
+      "verdict": "correct",
+      "judgement_span": "g0 − j b0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-35"
+    },
+    {
+      "choice_label": "ト",
+      "verdict": "correct",
+      "judgement_span": "(x1 + x2')/Z²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-36"
+    },
+    {
+      "choice_label": "チ",
+      "verdict": "incorrect",
+      "judgement_span": "(1 − s)/s",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-35"
+    },
+    {
+      "choice_label": "リ",
+      "verdict": "incorrect",
+      "judgement_span": "(x1 + x2')/(2Z²)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-35"
+    },
+    {
+      "choice_label": "ヌ",
+      "verdict": "incorrect",
+      "judgement_span": "b0 + (r1 + r2'/s)/Z²",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-35"
+    },
+    {
+      "choice_label": "ル",
+      "verdict": "incorrect",
+      "judgement_span": "1/g0 − j(1/b0)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-35"
+    },
+    {
+      "choice_label": "ヲ",
+      "verdict": "incorrect",
+      "judgement_span": "s/(1 − s)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-35"
+    },
+    {
+      "choice_label": "ワ",
+      "verdict": "incorrect",
+      "judgement_span": "g0 + j b0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-35"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "(x1 + 2x2')/Z²",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-35"
+    },
+    {
+      "choice_label": "ヨ",
+      "verdict": "correct",
+      "judgement_span": "(1 − s)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-39"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-35"
+      ],
+      "kind": "calc",
+      "title": "空欄1の途中式",
+      "rows": [
+        [
+          "手順1",
+          "İ0 = (V/√3)·Y0 = (V/√3)(g0 − j b0)"
+        ]
+      ],
+      "pinned_numbers": [
+        "1相"
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": [
+        "reason-36"
+      ],
+      "kind": "calc",
+      "title": "空欄2の途中式",
+      "rows": [
+        [
+          "手順1",
+          "İ1' = (V/√3)/(R + jX) = (V/√3)(R − jX)/Z²（Z² = R² + X²）"
+        ],
+        [
+          "手順2",
+          "İ1 = İ0 + İ1' = (V/√3)[ (g0 + R/Z²) − j(b0 + X/Z²) ]"
+        ],
+        [
+          "手順3",
+          "大きさは I1 = (V/√3)√[ (g0 + R/Z²)² + (b0 + X/Z²)² ]"
+        ]
+      ],
+      "pinned_numbers": [
+        "1相"
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": [
+        "reason-37"
+      ],
+      "kind": "calc",
+      "title": "空欄3の途中式",
+      "rows": [
+        [
+          "手順1",
+          "cosθ = Re(İ1)/|İ1| = (g0 + R/Z²) / √[ (g0 + R/Z²)² + (b0 + X/Z²)² ]"
+        ]
+      ],
+      "pinned_numbers": [
+        "1相"
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": [
+        "reason-38"
+      ],
+      "kind": "calc",
+      "title": "空欄4の途中式",
+      "rows": [
+        [
+          "手順1",
+          "P1 = √3·V·I1·cosθ = √3·V·(V/√3)(g0 + R/Z²) = V²·{ g0 + (r1 + r2'/s)/Z² }"
+        ]
+      ],
+      "pinned_numbers": [
+        "1相"
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": [
+        "reason-39"
+      ],
+      "kind": "calc",
+      "title": "空欄5の途中式",
+      "rows": [
+        [
+          "手順1",
+          "P0 = P2 − s·P2 = (1 − s)P2"
+        ],
+        [
+          "手順2",
+          "η = P0/P1  × 100 = (1 − s)·(P2/P1) × 100"
+        ]
+      ],
+      "pinned_numbers": [
+        "1相"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ",",
+      "meaning": "数式、略語または変数",
+      "reading": "、"
+    },
+    {
+      "literal": "[V]",
+      "meaning": "単位または数式の読み",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "[Ω]",
+      "meaning": "単位または数式の読み",
+      "reading": "オーム"
+    },
+    {
+      "literal": "[A]",
+      "meaning": "単位または数式の読み",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "V",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "L",
+      "meaning": "数式、略語または変数",
+      "reading": "エル"
+    },
+    {
+      "literal": "r1",
+      "meaning": "数式、略語または変数",
+      "reading": "アール1"
+    },
+    {
+      "literal": "r2",
+      "meaning": "数式、略語または変数",
+      "reading": "アール2"
+    },
+    {
+      "literal": "x1",
+      "meaning": "数式、略語または変数",
+      "reading": "エックス1"
+    },
+    {
+      "literal": "x2",
+      "meaning": "数式、略語または変数",
+      "reading": "エックス2"
+    },
+    {
+      "literal": "g0 [S],",
+      "meaning": "数式、略語または変数",
+      "reading": "ジー0、かっこ、エス、かっこ閉じ、、"
+    },
+    {
+      "literal": "b0 [S],",
+      "meaning": "数式、略語または変数",
+      "reading": "ビー0、かっこ、エス、かっこ閉じ、、"
+    },
+    {
+      "literal": "s",
+      "meaning": "数式、略語または変数",
+      "reading": "エス"
+    },
+    {
+      "literal": "= (V/√3) / { r1 + r2",
+      "meaning": "数式、略語または変数",
+      "reading": "、イコール、分子が、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、、の分数、かっこ閉じ、分母が、、かっこ、アール1、たす、アール2、かっこ閉じ、、の分数"
+    },
+    {
+      "literal": "/s + j(x1 + x2",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、、分母が、エス、の分数、たす、ジェー、かっこ、エックス1、たす、エックス2、かっこ閉じ、"
+    },
+    {
+      "literal": ") }",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ閉じかっこ閉じ"
+    },
+    {
+      "literal": "0 = (V/√3)·(",
+      "meaning": "数式、略語または変数",
+      "reading": "0、イコール、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、、の分数、かっこ閉じ、かける、、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": "1 )",
+      "meaning": "数式、略語または変数",
+      "reading": "1かっこ閉じ"
+    },
+    {
+      "literal": "I1",
+      "meaning": "数式、略語または変数",
+      "reading": "アイ1"
+    },
+    {
+      "literal": "I1 = (V/√3)·√[ { g0 + (r1 + r2",
+      "meaning": "数式、略語または変数",
+      "reading": "アイ1、イコール、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、、の分数、かっこ閉じ、かける、平方根、、かっこ、、かっこ閉じ、、平方根の終わり、、かっこ、ジー0、たす、、かっこ、アール1、たす、アール2、かっこ閉じ、、かっこ閉じ、"
+    },
+    {
+      "literal": "/s)/Z² }² + { b0 +",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、、分母が、エスかっこ閉じ割るゼットの2乗かっこ閉じの2乗、たす、、かっこ、ビー0、たす、、かっこ閉じ、、の分数"
+    },
+    {
+      "literal": "2 }² ]",
+      "meaning": "数式、略語または変数",
+      "reading": "2かっこ閉じの2乗かっこ閉じ"
+    },
+    {
+      "literal": ",Z = √[ (r1 + r2",
+      "meaning": "数式、略語または変数",
+      "reading": "、ゼット、イコール、平方根、、かっこ、、かっこ閉じ、、平方根の終わり、、かっこ、アール1、たす、アール2、かっこ閉じ、"
+    },
+    {
+      "literal": "/s)² + (x1 + x2",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、、分母が、エスかっこ閉じの2乗、たす、、かっこ、エックス1、かっこ閉じ、、の分数、たす、エックス2"
+    },
+    {
+      "literal": ")² ]",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ閉じの2乗かっこ閉じ"
+    },
+    {
+      "literal": "[W]",
+      "meaning": "単位または数式の読み",
+      "reading": "ワット"
+    },
+    {
+      "literal": "cosθ,",
+      "meaning": "数式、略語または変数",
+      "reading": "コサインシータ、"
+    },
+    {
+      "literal": "P1",
+      "meaning": "数式、略語または変数",
+      "reading": "ピー1"
+    },
+    {
+      "literal": "cosθ = (",
+      "meaning": "数式、略語または変数",
+      "reading": "コサインシータ、イコール、、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": "3 ) / √[ { g0 + (r1 + r2",
+      "meaning": "数式、略語または変数",
+      "reading": "3かっこ閉じ割る平方根、、かっこ、、かっこ閉じ、、平方根の終わり、、かっこ、ジー0、たす、、かっこ、アール1、たす、アール2、かっこ閉じ、、かっこ閉じ、"
+    },
+    {
+      "literal": "P1 = { g0 + (r1 + r2",
+      "meaning": "数式、略語または変数",
+      "reading": "ピー1、イコール、、かっこ、ジー0、たす、、かっこ、アール1、たす、アール2、かっこ閉じ、、かっこ閉じ、"
+    },
+    {
+      "literal": "/s)/Z² } × (",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、、分母が、エスかっこ閉じ割るゼットの2乗かっこ閉じ、かける、、かっこ、、かっこ閉じ、、の分数"
+    },
+    {
+      "literal": "4 )",
+      "meaning": "数式、略語または変数",
+      "reading": "4かっこ閉じ"
+    },
+    {
+      "literal": "P2",
+      "meaning": "数式、略語または変数",
+      "reading": "ピー2"
+    },
+    {
+      "literal": "P0",
+      "meaning": "数式、略語または変数",
+      "reading": "ピー0"
+    },
+    {
+      "literal": "η",
+      "meaning": "数式、略語または変数",
+      "reading": "イータ"
+    },
+    {
+      "literal": "[%]",
+      "meaning": "単位または数式の読み",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "η = (P0/P1)×100 = (",
+      "meaning": "数式、略語または変数",
+      "reading": "イータ、イコール、かっこ、分子が、ピー0、分母が、ピー1、の分数、かっこ閉じ、かける、100、イコール、、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": "5 ) × (P2/P1)×100",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、5かっこ閉じ、かける、、かっこ、ピー2、かっこ閉じ、、分母が、ピー1かっこ閉じ、かける、100、の分数"
+    },
+    {
+      "literal": "V²/3",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、ブイの2乗、分母が、3、の分数"
+    },
+    {
+      "literal": "g0 + (r1 + r2",
+      "meaning": "数式、略語または変数",
+      "reading": "ジー0、たす、、かっこ、アール1、たす、アール2、かっこ閉じ、"
+    },
+    {
+      "literal": "/s)/(2Z²)",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、、分母が、エスかっこ閉じ割る、かっこ、2ゼットの2乗、かっこ閉じ、、の分数"
+    },
+    {
+      "literal": "V²",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの2乗"
+    },
+    {
+      "literal": "3V",
+      "meaning": "単位または数式の読み",
+      "reading": "3ボルト"
+    },
+    {
+      "literal": "²",
+      "meaning": "数式、略語または変数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "/s)/Z²",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、、分母が、エスかっこ閉じ割るゼットの2乗、の分数"
+    },
+    {
+      "literal": "g0 − j b0",
+      "meaning": "数式、略語または変数",
+      "reading": "ジー0、ひく、ジェービー0"
+    },
+    {
+      "literal": "(x1 + x2",
+      "meaning": "数式、略語または変数",
+      "reading": "、かっこ、エックス1、たす、エックス2、かっこ閉じ、"
+    },
+    {
+      "literal": ")/Z²",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ閉じ割るゼットの2乗"
+    },
+    {
+      "literal": "(1 − s)/s",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、かっこ、1、ひく、エス、かっこ閉じ、分母が、エス、の分数"
+    },
+    {
+      "literal": ")/(2Z²)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ閉じ割る、かっこ、2ゼットの2乗、かっこ閉じ、"
+    },
+    {
+      "literal": "b0 + (r1 + r2",
+      "meaning": "数式、略語または変数",
+      "reading": "ビー0、たす、、かっこ、アール1、たす、アール2、かっこ閉じ、"
+    },
+    {
+      "literal": "1/g0 − j(1/b0)",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、1、分母が、ジー0、の分数、ひく、ジェー、かっこ、分子が、1、分母が、ビー0、の分数、かっこ閉じ、"
+    },
+    {
+      "literal": "s/(1 − s)",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、エス、分母が、かっこ、1、ひく、エス、かっこ閉じ、の分数"
+    },
+    {
+      "literal": "g0 + j b0",
+      "meaning": "数式、略語または変数",
+      "reading": "ジー0、たす、ジェービー0"
+    },
+    {
+      "literal": "(x1 + 2x2",
+      "meaning": "数式、略語または変数",
+      "reading": "、かっこ、エックス1、たす、2エックス2、かっこ閉じ、"
+    },
+    {
+      "literal": "(1 − s)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、1、ひく、エス、かっこ閉じ"
+    },
+    {
+      "literal": "g0",
+      "meaning": "数式、略語または変数",
+      "reading": "ジー0"
+    },
+    {
+      "literal": "b0(",
+      "meaning": "数式、略語または変数",
+      "reading": "ビー0、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": ")",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ閉じ"
+    },
+    {
+      "literal": "Y0 = g0 − j b0",
+      "meaning": "数式、略語または変数",
+      "reading": "ワイ0、イコール、ジー0、ひく、ジェービー0"
+    },
+    {
+      "literal": "(",
+      "meaning": "数式、略語または変数",
+      "reading": "、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": "V/√3)",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、ブイ、分母が、平方根、3、平方根の終わり、かっこ閉じ、の分数"
+    },
+    {
+      "literal": ",b0",
+      "meaning": "数式、略語または変数",
+      "reading": "、ビー0"
+    },
+    {
+      "literal": "0 = (V/√3)·Y0 = (V/√3)(g0 − j b0)",
+      "meaning": "数式、略語または変数",
+      "reading": "0、イコール、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、、の分数、かっこ閉じ、かける、ワイ0、イコール、、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、、の分数、かっこ閉じ、、かっこ、ジー0、ひく、ジェービー0、かっこ閉じ、"
+    },
+    {
+      "literal": "(1)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、1、かっこ閉じ"
+    },
+    {
+      "literal": "g0 − j b0(",
+      "meaning": "数式、略語または変数",
+      "reading": "ジー0、ひく、ジェービー0、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": "R + jX(R = r1 + r2",
+      "meaning": "数式、略語または変数",
+      "reading": "アール、たす、ジェーエックス、かっこ、アール、イコール、アール1、たす、アール2、かっこ閉じ、"
+    },
+    {
+      "literal": "/s,X = x1 + x2",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、、分母が、エス、エックス、の分数、イコール、エックス1、たす、エックス2"
+    },
+    {
+      "literal": "−X/Z²",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、マイナスエックス、分母が、ゼットの2乗、の分数"
+    },
+    {
+      "literal": "−b0",
+      "meaning": "数式、略語または変数",
+      "reading": "マイナスビー0"
+    },
+    {
+      "literal": "−(b0 + X/Z²)",
+      "meaning": "数式、略語または変数",
+      "reading": "マイナスかっこ、ビー0、たす、分子が、エックス、分母が、ゼットの2乗、の分数、かっこ閉じ"
+    },
+    {
+      "literal": "= (V/√3)/(R + jX) = (V/√3)(R − jX)/Z²(Z² = R² + X²)",
+      "meaning": "数式、略語または変数",
+      "reading": "、イコール、分子が、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、、の分数、かっこ閉じ、分母が、かっこ、アール、たす、ジェーエックス、かっこ閉じ、の分数、イコール、分子が、、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、、の分数、かっこ閉じ、、かっこ、アール、ひく、ジェーエックス、かっこ閉じ、、分母が、ゼットの2乗、かっこ、ゼットの2乗、イコール、アールの2乗、たす、エックスの2乗、かっこ閉じ、、の分数"
+    },
+    {
+      "literal": "1 =",
+      "meaning": "数式、略語または変数",
+      "reading": "1、イコール、"
+    },
+    {
+      "literal": "0 +",
+      "meaning": "数式、略語または変数",
+      "reading": "0、たす、"
+    },
+    {
+      "literal": "= (V/√3)[ (g0 + R/Z²) − j(b0 + X/Z²) ]",
+      "meaning": "数式、略語または変数",
+      "reading": "、イコール、、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、、の分数、かっこ閉じ、、かっこ、かっこ、ジー0、たす、分子が、アール、分母が、ゼットの2乗、の分数、かっこ閉じ、ひく、ジェー、かっこ、ビー0、たす、分子が、エックス、分母が、ゼットの2乗、の分数、かっこ閉じ、、かっこ閉じ、"
+    },
+    {
+      "literal": "I1 = (V/√3)√[ (g0 + R/Z²)² + (b0 + X/Z²)² ]",
+      "meaning": "数式、略語または変数",
+      "reading": "アイ1、イコール、、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、、の分数、かっこ閉じ、平方根、、かっこ、、かっこ閉じ、、平方根の終わり、、かっこ、ジー0、たす、分子が、アール、分母が、ゼットの2乗、の分数、かっこ閉じ、の2乗、たす、、かっこ、ビー0、たす、分子が、エックス、分母が、ゼットの2乗、の分数、かっこ閉じ、の2乗かっこ閉じ"
+    },
+    {
+      "literal": "(2)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、2、かっこ閉じ"
+    },
+    {
+      "literal": ")/Z²(",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ閉じ割るゼットの2乗、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": "cosθ",
+      "meaning": "数式、略語または変数",
+      "reading": "コサインシータ"
+    },
+    {
+      "literal": "cosθ = Re(",
+      "meaning": "数式、略語または変数",
+      "reading": "コサインシータ、イコール、アールイー、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": "1)/|",
+      "meaning": "数式、略語または変数",
+      "reading": "1かっこ閉じ割る絶対値の区切り"
+    },
+    {
+      "literal": "1| = (g0 + R/Z²) / √[ (g0 + R/Z²)² + (b0 + X/Z²)² ]",
+      "meaning": "数式、略語または変数",
+      "reading": "1絶対値の区切り、イコール、分子が、かっこ、ジー0、たす、分子が、アール、分母が、ゼットの2乗、の分数、かっこ閉じ、分母が、平方根、、かっこ、、かっこ閉じ、、平方根の終わり、、かっこ、ジー0、たす、分子が、アール、分母が、ゼットの2乗、の分数、かっこ閉じ、の2乗、たす、、かっこ、ビー0、たす、分子が、エックス、分母が、ゼットの2乗、の分数、かっこ閉じ、の2乗かっこ閉じ、の分数"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、3、かっこ閉じ"
+    },
+    {
+      "literal": "/s)/Z²(",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、、分母が、エスかっこ閉じ割るゼットの2乗、かっこ、、かっこ閉じ、、の分数"
+    },
+    {
+      "literal": "P1 = √3·V·I1·cosθ",
+      "meaning": "数式、略語または変数",
+      "reading": "ピー1、イコール、平方根、3、平方根の終わり、、かける、ブイ、かける、アイ1、かける、コサインシータ"
+    },
+    {
+      "literal": "I1·cosθ",
+      "meaning": "数式、略語または変数",
+      "reading": "アイ1、かける、コサインシータ"
+    },
+    {
+      "literal": "(V/√3)(g0 + R/Z²)",
+      "meaning": "数式、略語または変数",
+      "reading": "、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、、の分数、かっこ閉じ、、かっこ、ジー0、たす、分子が、アール、分母が、ゼットの2乗、の分数、かっこ閉じ、"
+    },
+    {
+      "literal": ",V²",
+      "meaning": "数式、略語または変数",
+      "reading": "、ブイの2乗"
+    },
+    {
+      "literal": "P1 = √3·V·I1·cosθ = √3·V·(V/√3)(g0 + R/Z²) = V²·{ g0 + (r1 + r2",
+      "meaning": "数式、略語または変数",
+      "reading": "ピー1、イコール、平方根、3、平方根の終わり、、かける、ブイ、かける、アイ1、かける、コサインシータ、イコール、平方根、3、平方根の終わり、、かける、ブイ、かける、、かっこ、分子が、ブイ、分母が、平方根、3、平方根の終わり、、の分数、かっこ閉じ、、かっこ、ジー0、たす、分子が、アール、分母が、ゼットの2乗、の分数、かっこ閉じ、、イコール、ブイの2乗、かける、、かっこ、ジー0、たす、、かっこ、アール1、たす、アール2、かっこ閉じ、、かっこ閉じ、"
+    },
+    {
+      "literal": "/s)/Z² }",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、、分母が、エスかっこ閉じ割るゼットの2乗かっこ閉じ、の分数"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、4、かっこ閉じ"
+    },
+    {
+      "literal": "V²(",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの2乗、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": "s·P2",
+      "meaning": "数式、略語または変数",
+      "reading": "エス、かける、ピー2"
+    },
+    {
+      "literal": "P0 = P2 − s·P2 = (1 − s)P2",
+      "meaning": "数式、略語または変数",
+      "reading": "ピー0、イコール、ピー2、ひく、エス、かける、ピー2、イコール、、かっこ、1、ひく、エス、かっこ閉じ、ピー2"
+    },
+    {
+      "literal": "η = P0/P1 ×100 = (1 − s)·(P2/P1)×100",
+      "meaning": "数式、略語または変数",
+      "reading": "イータ、イコール、分子が、ピー0、分母が、ピー1、の分数、かける、100、イコール、かっこ、1、ひく、エス、かっこ閉じ、かける、かっこ、分子が、ピー2、分母が、ピー1、の分数、かっこ閉じ、かける、100"
+    },
+    {
+      "literal": "(5)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、5、かっこ閉じ"
+    },
+    {
+      "literal": "(1 − s)(",
+      "meaning": "数式、略語または変数",
+      "reading": "、かっこ、1、ひく、エス、かっこ閉じ、、かっこ、、かっこ閉じ、"
+    }
+  ]
+}

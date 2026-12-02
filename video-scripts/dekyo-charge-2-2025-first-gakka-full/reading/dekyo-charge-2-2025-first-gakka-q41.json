@@ -1,0 +1,212 @@
+{
+  "question_id": "dekyo-charge-2-2025-first-gakka-q41",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683648b93cd2e.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683649aeee990.pdf"
+  },
+  "original": {
+    "prompt": "ISDN基本ユーザ・網インタフェースのポイント・ツー・ポイント構成において、商用電源が停電しても基本電話サービスを維持するため、一般に、DSUとTE間の(エ)の信号線を用いたファントムモードの給電により、TEへ給電する方法が採られている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1対"
+      },
+      {
+        "label_official": "2",
+        "text": "2対"
+      },
+      {
+        "label_official": "3",
+        "text": "4対"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ディーエスユーからティーイーに給電するには、信号線を何対使いますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "41.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。端末へのファントム給電。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "41.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイエスディーエヌ基本ユーザ、網インタフェースのポイント、ツー、ポイント構成において、商用電源が停電しても基本電話サービスを維持するため、一般に、ディーエスユーとティーイー間の空欄エの信号線を用いたファントムモードの給電により、ティーイーへ給電する方法が採られている。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "41.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1対。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "41.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2対。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "41.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。4対。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "41.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ディーエスユーからティーイーに給電するには、信号線を何対使いますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "41.07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「2対」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "41.08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「2対」という内容でした。送信用の対と受信用の対があり、合わせて2対です。この信号線を使い、電気の信号と同じ線に電力の成分を流して端末に届けます。これがファントム給電です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "41.09",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "送信1対と受信1対を使い、停電時にも端末に給電します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1対",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "41.08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2対",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "41.08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "4対",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "41.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "41.08",
+        "41.09"
+      ],
+      "kind": "table",
+      "title": "端末へのファントム給電",
+      "rows": [
+        [
+          "信号線",
+          "送信1対・受信1対"
+        ],
+        [
+          "給電に利用",
+          "計2対"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ISDN",
+      "meaning": "記号、単位または略称",
+      "reading": "アイエスディーエヌ"
+    },
+    {
+      "literal": "DSU",
+      "meaning": "記号、単位または略称",
+      "reading": "ディーエスユー"
+    },
+    {
+      "literal": "TE",
+      "meaning": "記号、単位または略称",
+      "reading": "ティーイー"
+    }
+  ]
+}

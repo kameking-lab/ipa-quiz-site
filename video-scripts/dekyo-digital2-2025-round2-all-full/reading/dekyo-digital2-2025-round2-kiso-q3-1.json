@@ -1,0 +1,236 @@
+{
+  "question_id": "dekyo-digital2-2025-round2-kiso-q3-1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files25276926389821001.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files252769263ab23c335.pdf"
+  },
+  "original": {
+    "prompt": "図1、図2及び図3に示すベン図において、A、B及びCが、それぞれの円の内部を表すとき、斜線部分を示す論理式が(A+C)・Bと表すことができるベン図は、(ア)である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図1"
+      },
+      {
+        "label_official": "2",
+        "text": "図2"
+      },
+      {
+        "label_official": "3",
+        "text": "図3"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "エーとシーの論理和にビーを掛けた範囲に斜線がある図はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。ベン図の論理和と論理積。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1、図2、図3のベン図では、エー、ビー、シーがそれぞれの円の内部です。エーとシーの論理和に、ビーを論理積で掛けた式で表されるベン図は、空欄アです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "円エーは上、ビーは左下、シーは右下です。各候補で斜線の範囲を読みます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。図1。ビーだけの部分が斜線。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "10.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。図2。エーとビーだけ、ビーとシーだけの重なりが斜線。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。図3。エーとビーの重なり、ビーとシーの重なりが斜線。真ん中の3つの重なりも含む。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーとシーの論理和にビーを掛けた範囲に斜線がある図はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。「図3」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「図3」という内容でした。最初にエー又はシーの円に入る範囲を取ります。そのうち、ビーの円の中にある部分だけを残します。エーとビー、ビーとシーが重なる部分が入ります。3つ全部が重なる場所も条件を満たすので、残ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10.11",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "2つの重なりに加え、3つ共通の場所も含めます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "図2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "図3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10.10",
+        "10.11"
+      ],
+      "kind": "steps",
+      "title": "ベン図の論理和と論理積",
+      "rows": [
+        [
+          "A＋C",
+          "AまたはCの内側"
+        ],
+        [
+          "Bとの積",
+          "Bの内側だけ残す"
+        ],
+        [
+          "斜線",
+          "ABとBCの重なり"
+        ]
+      ]
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q10-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

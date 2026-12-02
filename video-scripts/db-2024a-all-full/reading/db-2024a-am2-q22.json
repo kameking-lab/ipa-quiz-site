@@ -1,0 +1,315 @@
+{
+  "question_id": "db-2024a-am2-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "複数組のRAID5 をストライピング動作させることによって、一組のRAID5 と比べて性能を改善させたものを RAID5+0と呼ぶ。このRAID5+0を一組の RAID5 と比較した記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "RAID5+0の実効容量は一組のRAID5 と同様に、全体のHDD 台数より1台少ない台数分になる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "RAID5+0の耐障害性は一組の RAID5 よりも高く、故障台数が全体の HDD 台数の半分までならデータを復旧できる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "一組の RAID5には最小3台,二組のRAID5には最小6台のHDDが必要だが、二組のRAID5をストライピング動作させる RAID5+0にすれば最小5台のHDDでシステムを構成できる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "一組のRAID5 の転送速度に比べて、複数組のRAID5をストライピング動作させたRAID5+0 は転送速度を高速にできる。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "レイド5プラス0を1組のレイド5と比較した記述はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-22-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。レイド5プラス0の性能。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-22-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "複数組のレイド5をストライピング動作させることによって、一組のレイド5と比べて性能を改善させたものをレイド5プラス0と呼ぶ。このレイド5プラス0を一組のレイド5と比較した記述として、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-22-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。レイド5プラス0の実効容量は一組のレイド5と同様に、全体のエイチディーディー台数より1台少ない台数分になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-22-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。レイド5プラス0の耐障害性は一組のレイド5よりも高く、故障台数が全体のエイチディーディー台数の半分までならデータを復旧できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-22-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。一組のレイド5には最小3台、二組のレイド5には最小6台のエイチディーディーが必要だが、二組のレイド5をストライピング動作させるレイド5プラス0にすれば最小5台のエイチディーディーでシステムを構成できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-22-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。一組のレイド5の転送速度に比べて、複数組のレイド5をストライピング動作させたレイド5プラス0は転送速度を高速にできる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-22-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "レイド5プラス0を1組のレイド5と比較した記述はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-22-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。「一組のレイド5の転送速度に比べて、複数組のレイド5をストライピング動作させたレイド5プラス0は転送速度を高速にできる」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-22-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "レイド5の組をまたいで、データを分けて並列に転送します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-22-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「レイド5プラス0の実効容量は一組のレイド5と同様に、全体のエイチディーディー台数より1台少ない台数分になる」という内容でした。誤りです。レイド5の各組で一台分ずつの容量をパリティに使います。複数組を組み合わせてもパリティが全体で一台分になるわけではなく、組数分の冗長容量が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-22-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「レイド5プラス0の耐障害性は一組のレイド5よりも高く、故障台数が全体のエイチディーディー台数の半分までならデータを復旧できる」という内容でした。誤りです。故障への耐性は台数の合計だけでは決まりません。同じレイド5の組で二台故障すると、その組は復旧できなくなるため、全体の半数まで必ず復旧できるという保証はありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-22-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「一組のレイド5には最小3台、二組のレイド5には最小6台のエイチディーディーが必要だが、二組のレイド5をストライピング動作させるレイド5プラス0にすれば最小5台のエイチディーディーでシステムを構成できる」という内容でした。誤りです。レイド5は一組当たり最小三台なので、二組をストライピングする場合も最小六台が必要です。上位でアールエーアイディー0として組み合わせても、各組に必要な台数を減らすことはできません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-22-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「一組のレイド5の転送速度に比べて、複数組のレイド5をストライピング動作させたレイド5プラス0は転送速度を高速にできる」という内容でした。正しいです。レイド5の複数の組へ上位のストライピングでアクセスを分散します。組ごとに処理を並行できるため、一組だけの場合より転送処理の並列度を上げ、速度向上を図れます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-22-14-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "複数組が並列に働くので、転送速度を上げられます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "RAID5+0の実効容量は一組のRAID5 と同様に、全体のHDD 台数より1台少ない台数分になる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-22-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "RAID5+0の耐障害性は一組の RAID5 よりも高く、故障台数が全体の HDD 台数の半分までならデータを復旧できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-22-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "一組の RAID5には最小3台,二組のRAID5には最小6台のHDDが必要だが、二組のRAID5をストライピング動作させる RAID5+0にすれば最小5台のHDDでシステムを構成できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-22-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "一組のRAID5 の転送速度に比べて、複数組のRAID5をストライピング動作させたRAID5+0 は転送速度を高速にできる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-22-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "RAID5+0",
+      "meaning": "記号、単位または略称",
+      "reading": "レイド5プラス0"
+    },
+    {
+      "literal": "RAID5",
+      "meaning": "記号、単位または略称",
+      "reading": "レイド5"
+    },
+    {
+      "literal": "HDD",
+      "meaning": "記号、単位または略称",
+      "reading": "エイチディーディー"
+    },
+    {
+      "literal": "R",
+      "meaning": "記号、単位または略称",
+      "reading": "アール"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "I",
+      "meaning": "記号、単位または略称",
+      "reading": "アイ"
+    },
+    {
+      "literal": "D",
+      "meaning": "記号、単位または略称",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-22-09-reason",
+        "am2-22-10-reason",
+        "am2-22-11-reason",
+        "am2-22-12-reason",
+        "am2-22-13-reason",
+        "am2-22-14-summary"
+      ],
+      "kind": "compare",
+      "title": "レイド5プラス0の性能",
+      "rows": [
+        [
+          "RAID5",
+          "1組でパリティを分散"
+        ],
+        [
+          "RAID5+0",
+          "組をまたいでストライピング"
+        ],
+        [
+          "2組の最小構成",
+          "6台"
+        ]
+      ]
+    }
+  ]
+}

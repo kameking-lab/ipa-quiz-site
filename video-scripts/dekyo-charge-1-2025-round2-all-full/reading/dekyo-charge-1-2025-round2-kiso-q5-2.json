@@ -1,0 +1,256 @@
+{
+  "question_id": "dekyo-charge-1-2025-round2-kiso-q5-2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files25276926371c03d29.pdf#page=7",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692639569429b.pdf"
+  },
+  "original": {
+    "prompt": "PCM伝送の受信側では、パルス列から各パルス符号に対応するレベルの信号を生成し、サンプリング周波数の1/2を遮断周波数とする（イ）フィルタを通して信号を再生している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "帯域阻止"
+      },
+      {
+        "label_official": "2",
+        "text": "帯域通過"
+      },
+      {
+        "label_official": "3",
+        "text": "低域通過"
+      },
+      {
+        "label_official": "4",
+        "text": "高域通過"
+      },
+      {
+        "label_official": "5",
+        "text": "利得等化"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ピーシーエムから元の信号を再生するフィルタは何ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。ピーシーエム復号後のフィルタ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ピーシーエム伝送の受信側では、パルス列から各パルス符号に対応するレベルの信号を生成し、サンプリング周波数の1、2を遮断周波数とする空欄イフィルタを通して信号を再生している。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "19.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。帯域阻止。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "19.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。帯域通過。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "19.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。低域通過。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "19.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。高域通過。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "19.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。利得等化。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "19.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピーシーエムから元の信号を再生するフィルタは何ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "19.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。「低域通過」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "19.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「低域通過」という内容でした。ピーシーエムを復号すると、もとの信号の低い周波数の成分と、途中の標本化に伴う高い周波数の成分があります。低い方だけを通すフィルタで、音声などの連続した信号を取り出します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "19.11",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "低い周波数を通し、不要な高い周波数の成分を取り除きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "帯域阻止",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "19.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "帯域通過",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "19.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "低域通過",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "19.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "高域通過",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "19.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "利得等化",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "19.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "19.10",
+        "19.11"
+      ],
+      "kind": "steps",
+      "title": "PCM復号後のフィルタ",
+      "rows": [
+        [
+          "復号",
+          "量子化した信号のレベルを戻す"
+        ],
+        [
+          "低域通過",
+          "高い周波数を除去"
+        ],
+        [
+          "出力",
+          "連続した信号を再生"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PCM",
+      "meaning": "記号、単位または略称",
+      "reading": "ピーシーエム"
+    }
+  ]
+}

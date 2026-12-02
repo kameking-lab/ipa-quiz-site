@@ -1,0 +1,409 @@
+{
+  "question_id": "db-2024a-am2-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "図のツリー構造に対するデータを格納した“隣接リスト”表から、リーフノードを取得する SQL 文のaに入れる字句はどれか。ここで、図の丸はノードを表し、矢印は親ノードから子ノードへの関係を表す。",
+    "conditions": [
+      "ツリー：AからBとC、BからDとE、CからF、FからG。",
+      "隣接リスト（親ノード、子ノード）：(NULL,A)、(A,B)、(A,C)、(B,D)、(B,E)、(C,F)、(F,G)。",
+      "SELECT 子ノード FROM 隣接リスト 〔a〕 SELECT 親ノード FROM 隣接リスト"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "EXCEPT"
+      },
+      {
+        "label_official": "イ",
+        "text": "INTERSECT"
+      },
+      {
+        "label_official": "ウ",
+        "text": "UNION"
+      },
+      {
+        "label_official": "エ",
+        "text": "UNION ALL"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "リーフを取得するエスキューエル文の空欄エーはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-08-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。隣接リストのリーフ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のツリー構造に対するデータを格納した「隣接リスト」表から、リーフノードを取得するエスキューエル文のエーに入れる字句はどれか。ここで、図の丸はノードを表し、矢印は親ノードから子ノードへの関係を表す。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "左にツリー、右に隣接リスト表、下にエスキューエル文があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-05-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "木ではエーの子はビーとシー、ビーの子はディーとイー、シーの子はエフ、エフの子はジーです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-06-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "隣接リスト表は親、子の順です。ヌル、エー。エー、ビー。エー、シー。ビー、ディー。ビー、イー。シー、エフ。エフ、ジーです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-07-condition",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "先に、隣接リスト表から子ノードをセレクトします。次に空欄エーがあり、その後、隣接リスト表から親ノードをセレクトします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-08-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エクセプト。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-08-09-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。インターセクト。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-08-10-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ユニオン。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-08-11-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ユニオン、オール。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-08-12-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "リーフを取得するエスキューエル文の空欄エーはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-13-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。「エクセプト」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-08-14-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "リーフを探すには、子を持つノードを取り除きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-15-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エクセプト」という内容でした。子ノード列には根も含め、すべてのノードが出ます。親ノード列には子を持つノードが載っています。前者から後者を差し引くエクセプトを使うと、子を持たないディー、イー、ジーが残ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-08-16-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「インターセクト」という内容でした。インターセクトは二つの結果に共通する値を返します。親ノードの列にも出るエー、ビー、シー、エフが残るので、葉とは逆の結果です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-08-17-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ユニオン」という内容でした。ユニオンは重複を除いて二つの結果をまとめます。親ノードの値も残るため、子を持つエー、ビー、シー、エフを除外できません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-08-18-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ユニオン、オール」という内容でした。ユニオン、オールは親ノード列と子ノード列の行を重複も含めて連結します。親ノードに現れる値を取り除く処理にはなりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-08-19-summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "エクセプトで子ノード列から親ノード列を引き、ディー、イー、ジーを残します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "EXCEPT",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-08-15-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "INTERSECT",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-08-16-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "UNION",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-08-17-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "UNION ALL",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-08-18-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SQL",
+      "meaning": "記号、単位または略称",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "a",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "EXCEPT",
+      "meaning": "記号、単位または略称",
+      "reading": "エクセプト"
+    },
+    {
+      "literal": "INTERSECT",
+      "meaning": "記号、単位または略称",
+      "reading": "インターセクト"
+    },
+    {
+      "literal": "UNION",
+      "meaning": "記号、単位または略称",
+      "reading": "ユニオン"
+    },
+    {
+      "literal": "UNION ALL",
+      "meaning": "記号、単位または略称",
+      "reading": "ユニオン・オール"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    },
+    {
+      "literal": "F",
+      "meaning": "記号、単位または略称",
+      "reading": "エフ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am2-q08.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-08-14-reason",
+        "am2-08-15-reason",
+        "am2-08-16-reason",
+        "am2-08-17-reason",
+        "am2-08-18-reason",
+        "am2-08-19-summary"
+      ],
+      "kind": "compare",
+      "title": "隣接リストのリーフ",
+      "rows": [
+        [
+          "子ノード列",
+          "A・B・C・D・E・F・G"
+        ],
+        [
+          "親ノード列",
+          "NULL・A・B・C・F"
+        ],
+        [
+          "差集合",
+          "D・E・G"
+        ]
+      ]
+    }
+  ]
+}

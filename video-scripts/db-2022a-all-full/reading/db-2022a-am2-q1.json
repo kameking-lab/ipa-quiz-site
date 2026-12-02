@@ -1,0 +1,312 @@
+{
+  "question_id": "db-2022a-am2-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "BASE 特性を満たし、次の特徴をもつ NoSQL データベースシステムに関する記述のうち、適切なものはどれか。",
+    "conditions": [
+      "[NoSQL データベースシステムの特徴〕",
+      "・ネットワーク上に分散した複数のノードから構成される。",
+      "・一つのノードでデータを更新した後、他の全てのノードにその更新を反映する。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "クライアントからの更新要求を2相コミットによって全てのノードに反映する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "データの更新結果は、システムに障害がなければ、いつかは全てのノードに反映される。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "同一の主キーの値による同時の参照要求に対し、全てのノードは同じ結果を返す。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ノード間のネットワークが分断されると、クライアントからの処理要求を受け付けなくなる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ベース特性を満たすデータベースの記述で、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-01-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。分散データの整合。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-01-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ベース特性を満たし、次の特徴をもつノーエスキューエルデータベースシステムに関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-01-03-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ノーエスキューエルデータベースシステムの特徴。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-01-04-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ネットワーク上に分散した複数のノードから構成される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-01-05-condition",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "一つのノードでデータを更新した後、他の全てのノードにその更新を反映する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-01-06-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。クライアントからの更新要求を2相コミットによって全てのノードに反映する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-01-07-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。データの更新結果は、システムに障害がなければ、いつかは全てのノードに反映される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-01-08-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。同一の主キーの値による同時の参照要求に対し、全てのノードは同じ結果を返す。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-01-09-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ノード間のネットワークが分断されると、クライアントからの処理要求を受け付けなくなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-01-10-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ベース特性を満たすデータベースの記述で、適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-01-11-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。「データの更新結果は、システムに障害がなければ、いつかは全てのノードに反映される」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-01-12-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "分散データベースは、複数の機器にデータを持ちます。それぞれの機器に更新が伝わるまで、見える値が一時的に異なることがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-01-13-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「クライアントからの更新要求を2相コミットによって全てのノードに反映する」という内容でした。誤りです。2相コミットは、参加サイト全体で確定か取消しかをそろえる仕組みです。ベースの最終的整合性は更新の一時的な不一致を許すため、全更新を2相コミットで同期するという説明は必須ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-01-14-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「データの更新結果は、システムに障害がなければ、いつかは全てのノードに反映される」という内容でした。正しいです。ベースでは更新直後にノード間の値が異なっていても、更新の伝播が進めば最終的に同じ状態へ収束します。即時の一致ではなく、障害がなければいずれ反映されるという説明が適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-01-15-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「同一の主キーの値による同時の参照要求に対し、全てのノードは同じ結果を返す」という内容でした。誤りです。更新の反映に時間差がある間は、参照するノードによって異なる値が返る場合があります。ベースはすべてのノードが常に同一の結果を返すという強い整合性までは保証しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-01-16-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ノード間のネットワークが分断されると、クライアントからの処理要求を受け付けなくなる」という内容でした。誤りです。ベースは基本的な可用性を重視する考え方であり、ネットワーク分断時に必ずすべての要求を拒否するとは限りません。分断中の一時的不一致を許して処理を継続する設計もあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-01-17-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "障害がなければ、いずれ全てのノードへ更新の結果が届きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "クライアントからの更新要求を2相コミットによって全てのノードに反映する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-01-13-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "データの更新結果は、システムに障害がなければ、いつかは全てのノードに反映される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-01-14-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "同一の主キーの値による同時の参照要求に対し、全てのノードは同じ結果を返す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-01-15-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ノード間のネットワークが分断されると、クライアントからの処理要求を受け付けなくなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-01-16-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "NoSQL",
+      "meaning": "記号、単位または略称",
+      "reading": "ノーエスキューエル"
+    },
+    {
+      "literal": "BASE",
+      "meaning": "記号、単位または略称",
+      "reading": "ベース"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-01-12-reason",
+        "am2-01-13-reason",
+        "am2-01-14-reason",
+        "am2-01-15-reason",
+        "am2-01-16-reason",
+        "am2-01-17-summary"
+      ],
+      "kind": "timeline",
+      "title": "分散データの整合",
+      "rows": [
+        [
+          "更新直後",
+          "ノードによって値が異なることがある"
+        ],
+        [
+          "更新が伝わった後",
+          "全ノードが整合する"
+        ]
+      ]
+    }
+  ]
+}

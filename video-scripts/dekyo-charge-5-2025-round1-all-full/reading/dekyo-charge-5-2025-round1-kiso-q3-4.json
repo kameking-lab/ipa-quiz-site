@@ -1,0 +1,270 @@
+{
+  "question_id": "dekyo-charge-5-2025-round1-kiso-q3-4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683649516eeab.pdf#page=5",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files249368364a44e1cf7.pdf"
+  },
+  "original": {
+    "prompt": "次の論理関数Xは、ブール代数の公式等を利用して変形し、簡単にすると、(エ)になる。",
+    "conditions": [
+      "X＝¬((A＋B)・(A＋¬C))・¬((¬A＋B)・(¬A＋¬C))"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0"
+      },
+      {
+        "label_official": "2",
+        "text": "1"
+      },
+      {
+        "label_official": "3",
+        "text": "A・C＋B"
+      },
+      {
+        "label_official": "4",
+        "text": "B＋¬C"
+      },
+      {
+        "label_official": "5",
+        "text": "A・C＋¬A・¬C"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "論理関数エックスを簡単にした値はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。論理関数の簡約。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の論理関数エックスは、ブール代数の公式等を利用して変形し、簡単にすると、空欄エになる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "13.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エックスは2つの値の論理積です。第1の値は、エーとビーの論理和と、エーと反転したシーの論理和を掛けて、その全体を反転します。第2の値は、反転したエーとビーの論理和と、反転したエーと反転したシーの論理和を掛けて、その全体を反転します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "13.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ゼロ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "13.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イチ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "13.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーとシーの論理積にビーを論理和で加えた値。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "13.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビーと反転したシーの論理和。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーとシーの論理積と、反転したエーと反転したシーの論理積を、論理和で結んだ値。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "13.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "論理関数エックスを簡単にした値はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "13.10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。「ゼロ」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "13.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「ゼロ」という内容でした。最初の大きな反転の中身は、エー、またはビーと反転したシーの積です。次の反転の中身は、反転したエー、または同じ積です。エーと反転したエーのどちらかは必ずイチです。つまり少なくとも一方の中身はイチで、反転するとゼロです。2つの反転結果を掛けると、必ずゼロになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "13.12",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "論理積にゼロが1つあれば、積全体はゼロです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "13.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A・C＋B",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "13.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "B＋¬C",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "13.11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "A・C＋¬A・¬C",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "13.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "13.11",
+        "13.12"
+      ],
+      "kind": "steps",
+      "title": "論理関数の簡約",
+      "rows": [
+        [
+          "第1の反転の中",
+          "A＋共通項"
+        ],
+        [
+          "第2の反転の中",
+          "反転A＋共通項"
+        ],
+        [
+          "反転後の積",
+          "0"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "記号、単位または略称",
+      "reading": "エックス"
+    }
+  ]
+}

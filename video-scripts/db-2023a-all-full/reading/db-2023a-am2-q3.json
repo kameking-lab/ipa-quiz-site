@@ -1,0 +1,268 @@
+{
+  "question_id": "db-2023a-am2-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "概念データモデルの説明として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "階層モデル,ネットワークモデル、関係モデルがある。"
+      },
+      {
+        "label_official": "イ",
+        "text": "業務プロセスを抽象化して表現したものである。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "集中型 DBMS を導入するか、分散型 DBMSを導入するかによって内容が変わる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "対象世界の情報構造を抽象化して表現したものである。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "概念データモデルの説明として、最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-03-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。概念データモデルの役割。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-03-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "概念データモデルの説明として、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-03-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。階層モデル、ネットワークモデル、関係モデルがある。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-03-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。業務プロセスを抽象化して表現したものである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-03-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。集中型ディービーエムエスを導入するか、分散型ディービーエムエスを導入するかによって内容が変わる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-03-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。対象世界の情報構造を抽象化して表現したものである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-03-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "概念データモデルの説明として、最も適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-03-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。「対象世界の情報構造を抽象化して表現したものである」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-03-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "モデルを作るとき、まず顧客や商品など、何を記録するかと、その関係を整理します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-03-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「階層モデル、ネットワークモデル、関係モデルがある」という内容でした。誤りです。階層、ネットワーク、関係という分類は、データをディービーエムエスで扱う論理的な構造に関するものです。対象業務の実体と関係を実装方式によらず捉える概念データモデルの説明とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-03-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「業務プロセスを抽象化して表現したものである」という内容でした。誤りです。業務プロセスの抽象化は、作業の流れや処理を中心に表すプロセスモデルです。概念データモデルは処理の順序ではなく、対象世界にある情報の構造や関連を表します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-03-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「集中型ディービーエムエスを導入するか、分散型ディービーエムエスを導入するかによって内容が変わる」という内容でした。誤りです。集中型か分散型かはシステム実装上の構成に関する選択です。概念データモデルは特定のディービーエムエスや配置方式から独立して対象世界の情報を表すので、その選択で本質が変わるものではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-03-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「対象世界の情報構造を抽象化して表現したものである」という内容でした。正しいです。概念データモデルは、業務で扱う実体、その属性、実体間の関係を抽象化します。特定のディービーエムエスの格納方法や業務処理の流れによらず、対象世界の情報構造を表す点が要点です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-03-14-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "概念データモデルは、システムで扱う世界の情報の構造を、実装する方法から離れて表します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "階層モデル,ネットワークモデル、関係モデルがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-03-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "業務プロセスを抽象化して表現したものである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-03-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "集中型 DBMS を導入するか、分散型 DBMSを導入するかによって内容が変わる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-03-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "対象世界の情報構造を抽象化して表現したものである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-03-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DBMS",
+      "meaning": "記号、単位または略称",
+      "reading": "ディービーエムエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-03-09-reason",
+        "am2-03-10-reason",
+        "am2-03-11-reason",
+        "am2-03-12-reason",
+        "am2-03-13-reason",
+        "am2-03-14-summary"
+      ],
+      "kind": "table",
+      "title": "概念データモデルの役割",
+      "rows": [
+        [
+          "要素の例",
+          "顧客・注文・商品"
+        ],
+        [
+          "関係の例",
+          "顧客が注文を行う"
+        ]
+      ]
+    }
+  ]
+}

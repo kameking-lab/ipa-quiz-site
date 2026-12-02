@@ -1,0 +1,351 @@
+{
+  "question_id": "dekyo-charge-5-2024-round2-dekyo-general-q72",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files2482674655c45db55.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files24826746572bd74c3.pdf"
+  },
+  "original": {
+    "prompt": "あるプロジェクトを完了するために必要な作業の所要日数及び順序関係は次のとおりである。このプロジェクト全体を表すアローダイアグラムで、最初の作業開始時刻を0日としたとき、作業Gの最早開始時刻は［オ］日である。",
+    "conditions": [
+      "ⓐ 作業Aは所要日数が5日で最初に開始する。\nⓑ 作業Bは2日でAの終了後に開始できる。\nⓒ 作業Cは4日でAの終了後に開始できる。\nⓓ 作業Dは6日でB及びCの終了後に開始できる。\nⓔ 作業Eは5日でCの終了後に開始できる。\nⓕ 作業Fは4日でDの終了後に開始できる。\nⓖ 作業Gは3日でD及びEの終了後に開始できる。\nⓗ 作業Hは4日でF及びGの終了後に開始でき、Hが終了するとプロジェクトは完了する。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "14"
+      },
+      {
+        "label_official": "2",
+        "text": "15"
+      },
+      {
+        "label_official": "3",
+        "text": "16"
+      },
+      {
+        "label_official": "4",
+        "text": "18"
+      },
+      {
+        "label_official": "5",
+        "text": "23"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "作業ジーを最も早く始められるのは、開始から何日目ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "71.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問71。作業の最早開始日。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "71.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるプロジェクトを完了するために必要な作業の所要日数及び順序関係は次のとおりである。このプロジェクト全体を表すアローダイアグラムで、最初の作業開始時刻を0日としたとき、作業ジーの最早開始時刻は空欄オ日である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "71.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー作業エーは所要日数が5日で最初に開始する。ビー作業ビーは2日でエーの終了後に開始できる。シー作業シーは4日でエーの終了後に開始できる。ディー作業ディーは6日でビー及びシーの終了後に開始できる。イー作業イーは5日でシーの終了後に開始できる。エフ作業エフは4日でディーの終了後に開始できる。ジー作業ジーは3日でディー及びイーの終了後に開始できる。エイチ作業エイチは4日でエフ及びジーの終了後に開始でき、エイチが終了するとプロジェクトは完了する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "71.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。14日。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "71.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。15日。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "71.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。16日。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "71.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。18日。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "71.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。23日。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "71.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "作業ジーを最も早く始められるのは、開始から何日目ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "71.10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「15日」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "71.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「15日」という内容でした。条件は、エーが5日、次にビーが2日、シーが4日です。ディーはビーとシーが揃った9日目から6日かかり、15日目に終わります。イーはシーが終わった9日目から5日かかり、14日目に終わります。ジーはその両方を待つので、15日目に始められます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "71.12",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "複数の前の作業を待つときは、一番遅い完了日を使います。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "14",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "71.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "15",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "71.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "16",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "71.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "18",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "71.11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "23",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "71.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "71.11",
+        "71.12"
+      ],
+      "kind": "calc",
+      "title": "作業の最早開始日",
+      "rows": [
+        [
+          "D完了",
+          "5 + 最大(2, 4) + 6 = 15日"
+        ],
+        [
+          "E完了",
+          "5 + 4 + 5 = 14日"
+        ],
+        [
+          "G開始",
+          "遅い方の15日"
+        ]
+      ],
+      "pinned_numbers": [
+        "A 5日、B 2日、C 4日",
+        "D 6日、E 5日",
+        "GはDとEの後"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "G",
+      "meaning": "記号、単位または略称",
+      "reading": "ジー"
+    },
+    {
+      "literal": "a",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    },
+    {
+      "literal": "C",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "記号、単位または略称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "D",
+      "meaning": "記号、単位または略称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "記号、単位または略称",
+      "reading": "イー"
+    },
+    {
+      "literal": "E",
+      "meaning": "記号、単位または略称",
+      "reading": "イー"
+    },
+    {
+      "literal": "f",
+      "meaning": "記号、単位または略称",
+      "reading": "エフ"
+    },
+    {
+      "literal": "F",
+      "meaning": "記号、単位または略称",
+      "reading": "エフ"
+    },
+    {
+      "literal": "g",
+      "meaning": "記号、単位または略称",
+      "reading": "ジー"
+    },
+    {
+      "literal": "h",
+      "meaning": "記号、単位または略称",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "H",
+      "meaning": "記号、単位または略称",
+      "reading": "エイチ"
+    }
+  ]
+}

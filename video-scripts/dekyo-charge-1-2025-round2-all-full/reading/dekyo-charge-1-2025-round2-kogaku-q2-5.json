@@ -1,0 +1,346 @@
+{
+  "question_id": "dekyo-charge-1-2025-round2-kogaku-q2-5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files25276926371c03d29.pdf#page=10",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692639569429b.pdf"
+  },
+  "original": {
+    "prompt": "図は、ISDN基本ユーザ・網インタフェースの回線交換呼におけるSETUPからデータ 転送までの一般的な呼制御シーケンスを示したものである。ISDN交換網がBチャネルを着 信側TEと接続する動作を始めるのは、 (オ) した直後である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "発信側TEがISDN交換網にSETUPを送信"
+      },
+      {
+        "label_official": "2",
+        "text": "発信側TEがISDN交換網からALERTを受信"
+      },
+      {
+        "label_official": "3",
+        "text": "着信側TEがISDN交換網からSETUPを受信"
+      },
+      {
+        "label_official": "4",
+        "text": "着信側TEがISDN交換網にALERTを送信"
+      },
+      {
+        "label_official": "5",
+        "text": "ISDN交換網が発信側TEにCALLPROCを送信"
+      },
+      {
+        "label_official": "6",
+        "text": "ISDN交換網が着信側TEからCONNを受信"
+      }
+    ],
+    "answer_official_label": "6"
+  },
+  "ask": {
+    "text": "交換網が着信側とビーチャネルをつなぎ始めるのは、何の直後ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "32.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。着信側との接続開始。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "32.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "32.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、アイエスディーエヌ基本ユーザ、網インタフェースの回線交換呼におけるセットアップからデータ転送までの一般的な呼制御シーケンスを示したものである。アイエスディーエヌ交換網がビーチャネルを着信側ティーイーと接続する動作を始めるのは、空欄オした直後である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "32.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "左に発信端末、中央に交換網、右に着信端末です。発信端末は網にセットアップを送ります。網は発信側にコール・プロックを返し、着信側にセットアップを送ります。着信側から網へアラート、続いてコネクトを送り、網はそれぞれを発信側に中継します。網は着信側にコネクト・アックを返します。その後、端末間でデータを双方向に転送します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "32.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。発信側ティーイーがアイエスディーエヌ交換網にセットアップを送信。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "32.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。発信側ティーイーがアイエスディーエヌ交換網からアラートを受信。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "32.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。着信側ティーイーがアイエスディーエヌ交換網からセットアップを受信。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "32.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。着信側ティーイーがアイエスディーエヌ交換網にアラートを送信。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "32.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アイエスディーエヌ交換網が発信側ティーイーにシーエーエルエルピーアールオーシーを送信。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "32.10",
+      "role": "choice",
+      "source_ref": "choices[6]",
+      "say": "6番。アイエスディーエヌ交換網が着信側ティーイーからコネクトを受信。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "6"
+    },
+    {
+      "id": "32.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "交換網が着信側とビーチャネルをつなぎ始めるのは、何の直後ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "32.12",
+      "role": "reveal",
+      "source_ref": "choices[6]",
+      "say": "正解は6番です。「アイエスディーエヌ交換網が着信側ティーイーからコネクトを受信」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "6"
+    },
+    {
+      "id": "32.13",
+      "role": "reason",
+      "source_ref": "choices[6]",
+      "say": "6番は、「アイエスディーエヌ交換網が着信側ティーイーからコネクトを受信」という内容でした。セットアップは接続を要求するメッセージです。アラートは相手を呼び出している段階です。相手が応答すると、着信側の端末から網へコネクトを送ります。網がこれを受け取った後で、着信側とビーチャネルをつなぐ動作を始めます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "6"
+    },
+    {
+      "id": "32.14",
+      "role": "summary",
+      "source_ref": "choices[6]",
+      "say": "着信側のコネクトが、実際に接続を始める合図です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "6"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "発信側TEがISDN交換網にSETUPを送信",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "32.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "発信側TEがISDN交換網からALERTを受信",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "32.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "着信側TEがISDN交換網からSETUPを受信",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "32.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "着信側TEがISDN交換網にALERTを送信",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "32.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ISDN交換網が発信側TEにCALLPROCを送信",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "32.13"
+    },
+    {
+      "choice_label": "6",
+      "verdict": "correct",
+      "judgement_span": "ISDN交換網が着信側TEからCONNを受信",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "32.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "32.13",
+        "32.14"
+      ],
+      "kind": "timeline",
+      "title": "着信側との接続開始",
+      "rows": [
+        [
+          "SETUP",
+          "接続要求"
+        ],
+        [
+          "ALERT",
+          "呼出中"
+        ],
+        [
+          "網がCONNを受信",
+          "着信側の接続開始"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SETUP",
+      "meaning": "記号、単位または略称",
+      "reading": "セットアップ"
+    },
+    {
+      "literal": "ISDN",
+      "meaning": "記号、単位または略称",
+      "reading": "アイエスディーエヌ"
+    },
+    {
+      "literal": "TE",
+      "meaning": "記号、単位または略称",
+      "reading": "ティーイー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "ALERT",
+      "meaning": "記号、単位または略称",
+      "reading": "アラート"
+    },
+    {
+      "literal": "CALLPROC",
+      "meaning": "記号、単位または略称",
+      "reading": "シーエーエルエルピーアールオーシー"
+    },
+    {
+      "literal": "CONN",
+      "meaning": "記号、単位または略称",
+      "reading": "コネクト"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q32-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

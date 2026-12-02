@@ -1,0 +1,235 @@
+{
+  "question_id": "db-2022a-am2-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "関係R, Sの等結合演算は、どの演算によって表すことができるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "共通"
+      },
+      {
+        "label_official": "イ",
+        "text": "差"
+      },
+      {
+        "label_official": "ウ",
+        "text": "直積と射影と差"
+      },
+      {
+        "label_official": "エ",
+        "text": "直積と選択"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "関係アールとエスの等結合は、どの演算で表せますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-11-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。関係の等結合。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-11-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関係アール、エスの等結合演算は、どの演算によって表すことができるか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-11-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。共通。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-11-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。差。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-11-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。直積と射影と差。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-11-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。直積と選択。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-11-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "関係アールとエスの等結合は、どの演算で表せますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-11-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。「直積と選択」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-11-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "直積は2つの表の行を全通り組み合わせることです。選択は、条件に合う行だけを残す操作です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-11-10-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「直積と選択」という内容でした。まず直積で、片方の行ともう片方の行を全通り組み合わせます。そこから、対応する列の値が等しい組だけを選びます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-11-11-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "全通りを作り、結合に使う列の値が等しい組だけを残せば、等結合になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "共通",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2-11-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "差",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2-11-10-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "直積と射影と差",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2-11-10-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "直積と選択",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-11-10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R",
+      "meaning": "記号、単位または略称",
+      "reading": "アール"
+    },
+    {
+      "literal": "S",
+      "meaning": "記号、単位または略称",
+      "reading": "エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-11-09-reason",
+        "am2-11-10-reason",
+        "am2-11-11-summary"
+      ],
+      "kind": "steps",
+      "title": "関係の等結合",
+      "rows": [
+        [
+          "直積",
+          "行の全組合せ"
+        ],
+        [
+          "選択",
+          "結合する列の値が等しい組だけ残す"
+        ]
+      ]
+    }
+  ]
+}

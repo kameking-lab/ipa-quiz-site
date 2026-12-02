@@ -1,0 +1,404 @@
+{
+  "question_id": "dekyo-chief-system-2024-second-gakka-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2485/files2485679964230fbc7.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2485/files24856799656758cbe.pdf"
+  },
+  "original": {
+    "prompt": "出回線数nの回線群において、加わる呼量がaアーラン、呼損率がBのとき、出線能率ηは、η＝［　］で表される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "aB／n"
+      },
+      {
+        "label_official": "2",
+        "text": "a(1−B)／n"
+      },
+      {
+        "label_official": "3",
+        "text": "n／[a(1−B)]"
+      },
+      {
+        "label_official": "4",
+        "text": "n／aB"
+      },
+      {
+        "label_official": "5",
+        "text": "n(1−B)／a"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "呼量と呼損率、出回線数から、出線能率を表す式はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "11-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。出回線の利用効率。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "出回線数エヌの回線群において、加わる呼量が小文字のエーアーラン、呼損率がビーのとき、出線能率イータは、イータ、イコール、空欄で表される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。分子は小文字のエーかけるビー、分母はエヌ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。分子は小文字のエーかける、かっこ、1ひくビー、かっこ閉じ、分母はエヌ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。分子はエヌ、分母は小文字のエーかける、かっこ、1ひくビー、かっこ閉じ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "11-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。分子はエヌ、分母は小文字のエーかけるビー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。分子はエヌかける、かっこ、1ひくビー、かっこ閉じ、分母は小文字のエー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "11-08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "呼量と呼損率、出回線数から、出線能率を表す式はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。「分子は小文字のエーかける、かっこ、1ひくビー、かっこ閉じ、分母はエヌ」です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-10-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、呼量が小文字のエー、呼損率がビー、出回線がエヌ本です。呼損率は、かかってきた電話のうち通せなかった割合です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「分子は小文字のエーかけるビー、分母はエヌ」でした。小文字のエーかけるビーは失われた呼量なので、回線が実際に運んだ呼量には使いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「分子は小文字のエーかける、かっこ、1ひくビー、かっこ閉じ、分母はエヌ」でした。持ち込まれた呼量から、通せなかった分を除きます。通せた割合は、1ひくビーです。この割合を呼量エーに掛けます。通った呼量を回線の本数エヌで割れば、1本当たりの値が出ます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「分子はエヌ、分母は小文字のエーかける、かっこ、1ひくビー、かっこ閉じ」でした。1本当たりの呼量を求めるため、運ばれた呼量を分子、回線数を分母に置きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "11-14-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「分子はエヌ、分母は小文字のエーかけるビー」でした。除算の向きが逆で、小文字のエーかけるビーも運ばれた呼量ではなく失われた呼量です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-15-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「分子はエヌかける、かっこ、1ひくビー、かっこ閉じ、分母は小文字のエー」でした。呼損を除く割合1ひくビーを加わった呼量小文字のエーに掛け、回線数エヌで割る必要があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "11-16-summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "通った呼量を出回線数で割ると、1本当たりの出線能率になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "aB／n",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "a(1−B)／n",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "n／[a(1−B)]",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "n／aB",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-14-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "n(1−B)／a",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-15-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "η＝［　］",
+      "meaning": "式と演算の範囲",
+      "reading": "イータ、イコール、空欄"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "a",
+      "meaning": "記号または略称",
+      "reading": "小文字のエー"
+    },
+    {
+      "literal": "n",
+      "meaning": "記号または略称",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "η",
+      "meaning": "記号または略称",
+      "reading": "イータ"
+    },
+    {
+      "literal": "aB／n",
+      "meaning": "式と演算の範囲",
+      "reading": "分子は小文字のエーかけるビー、分母はエヌ"
+    },
+    {
+      "literal": "a(1−B)／n",
+      "meaning": "式と演算の範囲",
+      "reading": "分子は小文字のエーかける、かっこ、1ひくビー、かっこ閉じ、分母はエヌ"
+    },
+    {
+      "literal": "n／[a(1−B)]",
+      "meaning": "式と演算の範囲",
+      "reading": "分子はエヌ、分母は小文字のエーかける、かっこ、1ひくビー、かっこ閉じ"
+    },
+    {
+      "literal": "n／aB",
+      "meaning": "式と演算の範囲",
+      "reading": "分子はエヌ、分母は小文字のエーかけるビー"
+    },
+    {
+      "literal": "n(1−B)／a",
+      "meaning": "式と演算の範囲",
+      "reading": "分子はエヌかける、かっこ、1ひくビー、かっこ閉じ、分母は小文字のエー"
+    },
+    {
+      "literal": "aB",
+      "meaning": "式と演算の範囲",
+      "reading": "小文字のエーかけるビー"
+    },
+    {
+      "literal": "1−B",
+      "meaning": "式と演算の範囲",
+      "reading": "1ひくビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "11-10-reason",
+        "11-11-reason",
+        "11-12-reason",
+        "11-13-reason",
+        "11-14-reason",
+        "11-15-reason",
+        "11-16-summary"
+      ],
+      "kind": "calc",
+      "title": "出回線の利用効率",
+      "rows": [
+        [
+          "通った割合",
+          "1 − B"
+        ],
+        [
+          "通った呼量",
+          "a × (1 − B)"
+        ],
+        [
+          "出線能率",
+          "a × (1 − B) ÷ n"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "加わる呼量",
+          "a アーラン"
+        ],
+        [
+          "呼損率",
+          "B"
+        ],
+        [
+          "出回線数",
+          "n 本"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

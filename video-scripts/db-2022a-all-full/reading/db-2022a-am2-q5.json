@@ -1,0 +1,285 @@
+{
+  "question_id": "db-2022a-am2-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "第2正規形である関係Rが、第3正規形でもあるための条件として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "いかなる部分従属性も成立しない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "推移的関数従属性が存在しない。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "属性の定義域が原子定義域である。"
+      },
+      {
+        "label_official": "エ",
+        "text": "任意の関数従属A→Bに関して、Bは非キー属性である。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "第2正規形の関係が第3正規形でもある条件として、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-05-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。データベースの正規形。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-05-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "第2正規形である関係アールが、第3正規形でもあるための条件として、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-05-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。いかなる部分従属性も成立しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-05-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。推移的関数従属性が存在しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-05-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。属性の定義域が原子定義域である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-05-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。任意の関数従属エーから決まる、ビーに関して、ビーは非キー属性である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-05-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "第2正規形の関係が第3正規形でもある条件として、適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-05-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。「推移的関数従属性が存在しない」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-05-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "正規化は、重複や変更時の食い違いを減らすように表を整理する方法です。推移的とは、別の項目を経由して値が決まることです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-05-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「いかなる部分従属性も成立しない」という内容でした。誤りです。非キー属性のキーへの部分関数従属を除くのは第2正規形にするための条件です。既に第2正規形である関係から第3正規形へ進むには、推移的な従属にさらに着目します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-05-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「推移的関数従属性が存在しない」という内容でした。正しいです。本問では、キーから非キー属性を介して別の非キー属性が決まる推移的な関数従属を取り除くことを指します。第2正規形を前提に、この種の従属を分離して第3正規形にします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-05-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「属性の定義域が原子定義域である」という内容でした。誤りです。属性を原子的な値にすることは第1正規形の条件です。既に第2正規形である関係はこの条件を満たしており、推移的な従属が残るかどうかを判断する追加条件にはなりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-05-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「任意の関数従属エーから決まる、ビーに関して、ビーは非キー属性である」という内容でした。誤りです。関数従属の右辺が常に非キー属性でなければならないという規則はありません。キー属性への従属も成立し得るため、第3正規形の条件をこのように表すことはできません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-05-14-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "第3正規形では、正規化の対象となるキー以外の値が、別の非キー項目を経由して決まらないようにします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "いかなる部分従属性も成立しない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-05-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "推移的関数従属性が存在しない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-05-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "属性の定義域が原子定義域である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-05-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "任意の関数従属A→Bに関して、Bは非キー属性である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-05-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R",
+      "meaning": "記号、単位または略称",
+      "reading": "アール"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-05-09-reason",
+        "am2-05-10-reason",
+        "am2-05-11-reason",
+        "am2-05-12-reason",
+        "am2-05-13-reason",
+        "am2-05-14-summary"
+      ],
+      "kind": "compare",
+      "title": "データベースの正規形",
+      "rows": [
+        [
+          "第2正規形",
+          "キーの一部分だけに依存する非キー項目を分ける"
+        ],
+        [
+          "第3正規形",
+          "非キー項目を経由する依存を分ける"
+        ]
+      ]
+    }
+  ]
+}

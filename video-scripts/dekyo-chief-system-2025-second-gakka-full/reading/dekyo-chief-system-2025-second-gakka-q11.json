@@ -1,0 +1,384 @@
+{
+  "question_id": "dekyo-chief-system-2025-second-gakka-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2543/files254369794678102bc.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2543/files25436979477583245.pdf"
+  },
+  "original": {
+    "prompt": "ある回線群において、T分間の呼量と呼数を調査したところ、運んだ呼量は ac アーランで、運んだ呼数がC呼であった。この回線群の運んだ呼の平均回線保留時間は、［　］秒である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "a꜀C×60×60/T"
+      },
+      {
+        "label_official": "2",
+        "text": "a꜀T/(C×60)"
+      },
+      {
+        "label_official": "3",
+        "text": "a꜀T/C"
+      },
+      {
+        "label_official": "4",
+        "text": "a꜀T×60×60/C"
+      },
+      {
+        "label_official": "5",
+        "text": "a꜀T×60/C"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "ティー分間の呼量と呼数から、1呼当たりの平均回線保留時間は何秒ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "11-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。回線の平均保留時間。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある回線群において、ティー分間の呼量と呼数を調査したところ、運んだ呼量はエーに下付きのシー、単位はアーランで、運んだ呼数がシー呼であった。この回線群の運んだ呼の平均回線保留時間は、空欄秒である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。分子はエー下付きシーかけるシーかける60かける60、分母はティー、単位は秒。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。分子はエー下付きシーかけるティー、分母はシーかける60、単位は秒。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。分子はエー下付きシーかけるティー、分母はシー、単位は秒。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "11-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。分子はエー下付きシーかけるティーかける60かける60、分母はシー、単位は秒。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。分子はエー下付きシーかけるティーかける60、分母はシー、単位は秒。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "11-08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ティー分間の呼量と呼数から、1呼当たりの平均回線保留時間は何秒ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。「分子はエー下付きシーかけるティーかける60、分母はシー、単位は秒」です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "11-10-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は調査時間がティー分、運んだ呼量がエーシーアーラン、呼数がシー回です。保留時間は、通話などで回線を使っていた時間です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「分子はエー下付きシーかけるシーかける60かける60、分母はティー、単位は秒」でした。呼数が多くなると、同じ延べ時間なら1呼当たりの時間は短くなります。呼数は分母に入ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「分子はエー下付きシーかけるティー、分母はシーかける60、単位は秒」でした。調査時間を分から秒に直すには、60で割るのでなく60を掛けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「分子はエー下付きシーかけるティー、分母はシー、単位は秒」でした。調査時間に60を掛けて、分を秒に直す操作が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "11-14-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「分子はエー下付きシーかけるティーかける60かける60、分母はシー、単位は秒」でした。分から秒に直すときに60を掛けるのは1回です。2回掛けると60倍になりすぎます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-15-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「分子はエー下付きシーかけるティーかける60、分母はシー、単位は秒」でした。調査時間を秒にするには、ティーに60を掛けます。運んだ呼量は、その間に平均で何回線を使ったかです。これを調査時間に掛け、すべての通話の保留時間を足した値を求めます。最後に、呼数シーで割ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "11-16-summary",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "調査時間を秒に直し、呼量を掛けて延べ保留時間を求めます。呼数で割って平均を出します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "a꜀C×60×60/T",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "a꜀T/(C×60)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "a꜀T/C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "a꜀T×60×60/C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-14-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "a꜀T×60/C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-15-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ac アーラン",
+      "meaning": "式と演算の範囲",
+      "reading": "エーに下付きのシー、単位はアーラン"
+    },
+    {
+      "literal": "C",
+      "meaning": "記号または略称",
+      "reading": "シー"
+    },
+    {
+      "literal": "T",
+      "meaning": "記号または略称",
+      "reading": "ティー"
+    },
+    {
+      "literal": "a꜀C×60×60/T",
+      "meaning": "式と演算の範囲",
+      "reading": "分子はエー下付きシーかけるシーかける60かける60、分母はティー"
+    },
+    {
+      "literal": "a꜀T/(C×60)",
+      "meaning": "式と演算の範囲",
+      "reading": "分子はエー下付きシーかけるティー、分母はシーかける60"
+    },
+    {
+      "literal": "a꜀T/C",
+      "meaning": "式と演算の範囲",
+      "reading": "分子はエー下付きシーかけるティー、分母はシー"
+    },
+    {
+      "literal": "a꜀T×60×60/C",
+      "meaning": "式と演算の範囲",
+      "reading": "分子はエー下付きシーかけるティーかける60かける60、分母はシー"
+    },
+    {
+      "literal": "a꜀T×60/C",
+      "meaning": "式と演算の範囲",
+      "reading": "分子はエー下付きシーかけるティーかける60、分母はシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "11-10-reason",
+        "11-11-reason",
+        "11-12-reason",
+        "11-13-reason",
+        "11-14-reason",
+        "11-15-reason",
+        "11-16-summary"
+      ],
+      "kind": "calc",
+      "title": "回線の平均保留時間",
+      "rows": [
+        [
+          "調査時間",
+          "60T秒"
+        ],
+        [
+          "延べ保留時間",
+          "a꜀ × 60T秒"
+        ],
+        [
+          "1呼当たりの平均",
+          "a꜀ × 60T ÷ C秒"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "調査時間",
+          "T分"
+        ],
+        [
+          "運んだ呼量",
+          "a꜀ アーラン"
+        ],
+        [
+          "運んだ呼数",
+          "C呼"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

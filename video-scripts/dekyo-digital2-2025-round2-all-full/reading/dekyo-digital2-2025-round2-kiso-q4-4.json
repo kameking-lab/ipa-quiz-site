@@ -1,0 +1,209 @@
+{
+  "question_id": "dekyo-digital2-2025-round2-kiso-q4-4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files25276926389821001.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files252769263ab23c335.pdf"
+  },
+  "original": {
+    "prompt": "(エ)ミリワットの信号電力を絶対レベルで表すと、10dBmである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "10"
+      },
+      {
+        "label_official": "3",
+        "text": "100"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "絶対レベルが10ディービーエムの信号は何ミリワットですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。絶対レベルの換算。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "17.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空欄エミリワットの信号電力を絶対レベルで表すと、10ディービーエムである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "17.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1ミリワット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "17.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。10ミリワット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "17.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。100ミリワット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "17.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "絶対レベルが10ディービーエムの信号は何ミリワットですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "17.07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「10ミリワット」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "17.08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「10ミリワット」という内容でした。条件は絶対レベル10ディービーエム、基準は1ミリワットです。電力が10倍になるとレベルが10上がります。基準を10倍して、信号は10ミリワットです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "17.09",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "10ディービーエムは、1ミリワットの10倍です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "17.08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "17.08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "17.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "17.08",
+        "17.09"
+      ],
+      "kind": "calc",
+      "title": "絶対レベルの換算",
+      "rows": [
+        [
+          "0 dBm",
+          "1 mW"
+        ],
+        [
+          "10 dBm",
+          "1 × 10 = 10 mW"
+        ]
+      ],
+      "pinned_numbers": [
+        "10 dBm",
+        "基準1 mW"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "10dBm",
+      "meaning": "記号、単位または略称",
+      "reading": "10ディービーエム"
+    }
+  ]
+}

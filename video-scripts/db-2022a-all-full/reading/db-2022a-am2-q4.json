@@ -1,0 +1,319 @@
+{
+  "question_id": "db-2022a-am2-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "関係R(A, B, C, D, E)に対し、関数従属の集合 W= {A→ {B, C}, {A, D} →E, {A, C, D} →E, B→C, C→B} がある。関数従属の集合 X, Y, Zのうち、Wから冗長な関数従属をなくしたものはどれか。",
+    "conditions": [
+      "X= {A→B, B→C, C→B, {A, D} →E}",
+      "Y= {A→C, B→C, C→B, {A, D} →E}",
+      "Z= {A→B, C→B, {A, C, D} →E}"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Xだけ"
+      },
+      {
+        "label_official": "イ",
+        "text": "XとY"
+      },
+      {
+        "label_official": "ウ",
+        "text": "YとZ"
+      },
+      {
+        "label_official": "エ",
+        "text": "Zだけ"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "集合ダブリューから冗長な関数従属をなくしたものはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-04-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。関数従属の簡約。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-04-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関係アール、かっこ、エー、ビー、シー、ディー、イー、かっこ閉じ、に対し、関数従属の集合ダブリューイコール、集合、エーから決まる、集合、ビー、シー、集合、エー、ディー、から決まる、イー、集合、エー、シー、ディー、から決まる、イー、ビーから決まる、シー、シーから決まる、ビー、がある。関数従属の集合エックス、ワイ、ゼットのうち、ダブリューから冗長な関数従属をなくしたものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-04-03-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エックスイコール、集合、エーからビー、ビーからシー、シーからビー、集合、エー、ディー、からイー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-04-04-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ワイイコール、集合、エーからシー、ビーからシー、シーからビー、集合、エー、ディー、からイー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-04-05-condition",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ゼットイコール、集合、エーからビー、シーからビー、集合、エー、シー、ディー、からイー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-04-06-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エックスだけ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-04-07-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エックスとワイ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-04-08-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ワイとゼット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-04-09-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ゼットだけ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-04-10-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "集合ダブリューから冗長な関数従属をなくしたものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-04-11-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。「エックスとワイ」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-04-12-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ある関係が別の関係をたどって導けるとき、それを重ねて書く必要はありません。導ける範囲を保てるか見ます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-04-13-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エックスとワイ」という内容でした。エックスでは、エーからビーが決まり、ビーからシーが決まります。よってエーからビーとシーの両方を決められます。ワイでは、エーからシーを決め、シーからビーを決められます。エーとディーが分かればイーを決められるのは両方同じです。ゼットだけからはビーでシーを決める関係を導けません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-04-14-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "エックスとワイは、ビーとシーが相互に決まる関係を利用して、ダブリューと同じ範囲を導けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "Xだけ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2-04-13-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "XとY",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-04-13-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "YとZ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2-04-13-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "Zだけ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2-04-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R",
+      "meaning": "記号、単位または略称",
+      "reading": "アール"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "記号、単位または略称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "記号、単位または略称",
+      "reading": "イー"
+    },
+    {
+      "literal": "W",
+      "meaning": "記号、単位または略称",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "X",
+      "meaning": "記号、単位または略称",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "記号、単位または略称",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "Z",
+      "meaning": "記号、単位または略称",
+      "reading": "ゼット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-04-12-reason",
+        "am2-04-13-reason",
+        "am2-04-14-summary"
+      ],
+      "kind": "compare",
+      "title": "関数従属の簡約",
+      "rows": [
+        [
+          "X",
+          "AからB、BからCを導ける"
+        ],
+        [
+          "Y",
+          "AからC、CからBを導ける"
+        ],
+        [
+          "Z",
+          "BからCを導けない"
+        ]
+      ]
+    }
+  ]
+}

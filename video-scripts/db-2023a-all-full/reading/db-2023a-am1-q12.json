@@ -1,0 +1,273 @@
+{
+  "question_id": "db-2023a-am1-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "パスワードクラック手法の一種である、レインボーテーブル攻撃に該当するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "何らかの方法で事前に利用者 ID と平文のパスワードのリストを入手しておき、複数のシステム間で使い回されている利用者 ID とパスワードの組みを狙って,ログインを試行する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "パスワードに成り得る文字列の全てを用いて、総当たりでログインを試行する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "平文のパスワードとハッシュ値をチェーンによって管理するテーブルを準備しておき、それを用いて、不正に入手したハッシュ値からパスワードを解読する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "利用者の誕生日,電話番号などの個人情報を言葉巧みに聞き出して、パスワードを類推する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "レインボーテーブル攻撃に該当するものはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1-12-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。パスワードの防御知識。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-12-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パスワードクラック手法の一種である、レインボーテーブル攻撃に該当するものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-12-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。何らかの方法で事前に利用者アイディーと平文のパスワードのリストを入手しておき、複数のシステム間で使い回されている利用者アイディーとパスワードの組みを狙って、ログインを試行する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-12-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。パスワードに成り得る文字列の全てを用いて、総当たりでログインを試行する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-12-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。平文のパスワードとハッシュ値をチェーンによって管理するテーブルを準備しておき、それを用いて、不正に入手したハッシュ値からパスワードを解読する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-12-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。利用者の誕生日、電話番号などの個人情報を言葉巧みに聞き出して、パスワードを類推する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-12-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "レインボーテーブル攻撃に該当するものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-12-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「平文のパスワードとハッシュ値をチェーンによって管理するテーブルを準備しておき、それを用いて、不正に入手したハッシュ値からパスワードを解読する」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-12-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ハッシュ値は、パスワードから一定の手続で作る短い値です。使い回せる情報があると、弱いパスワードの危険が高まります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-12-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「何らかの方法で事前に利用者アイディーと平文のパスワードのリストを入手しておき、複数のシステム間で使い回されている利用者アイディーとパスワードの組みを狙って、ログインを試行する」という内容でした。流出したアイディーと平文パスワードを他サービスへ試すのはパスワードリスト攻撃です。事前計算した連鎖の表でハッシュ値から候補を探す方法ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-12-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「パスワードに成り得る文字列の全てを用いて、総当たりでログインを試行する」という内容でした。全候補を順番に試すのは総当たり攻撃です。レインボーテーブル攻撃では、ハッシュ計算などの連鎖を事前に表へまとめ、解析時の計算量を減らします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-12-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「平文のパスワードとハッシュ値をチェーンによって管理するテーブルを準備しておき、それを用いて、不正に入手したハッシュ値からパスワードを解読する」という内容でした。この名称は、計算済みの情報を使い回し、漏えいしたハッシュ値から元のパスワードを推測する手口を指します。防御では、利用者ごとに異なるソルトを使うことで、計算済みの情報を使い回しにくくします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-12-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「利用者の誕生日、電話番号などの個人情報を言葉巧みに聞き出して、パスワードを類推する」という内容でした。会話で個人情報を得て候補を推測するのはソーシャルエンジニアリングなどの方法です。ハッシュ値を事前計算した表と照合するレインボーテーブルとは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-12-14-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "パスワードを守る仕組みでは、利用者ごとに異なるソルトなどを使い、計算済みの情報の使い回しを防ぎます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "何らかの方法で事前に利用者 ID と平文のパスワードのリストを入手しておき、複数のシステム間で使い回されている利用者 ID とパスワードの組みを狙って,ログインを試行する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-12-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "パスワードに成り得る文字列の全てを用いて、総当たりでログインを試行する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-12-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "平文のパスワードとハッシュ値をチェーンによって管理するテーブルを準備しておき、それを用いて、不正に入手したハッシュ値からパスワードを解読する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-12-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "利用者の誕生日,電話番号などの個人情報を言葉巧みに聞き出して、パスワードを類推する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-12-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "I",
+      "meaning": "記号、単位または略称",
+      "reading": "アイ"
+    },
+    {
+      "literal": "D",
+      "meaning": "記号、単位または略称",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1-12-09-reason",
+        "am1-12-10-reason",
+        "am1-12-11-reason",
+        "am1-12-12-reason",
+        "am1-12-13-reason",
+        "am1-12-14-summary"
+      ],
+      "kind": "compare",
+      "title": "パスワードの防御知識",
+      "rows": [
+        [
+          "危険",
+          "計算済みの情報を別の利用者にも使い回せる"
+        ],
+        [
+          "防御",
+          "利用者ごとに異なるソルトなどを使う"
+        ]
+      ]
+    }
+  ]
+}
