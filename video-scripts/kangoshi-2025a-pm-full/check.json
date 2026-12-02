@@ -2119,21 +2119,22 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:12:48+09:00",
+    "checked_at": "2026-12-02T16:15:47+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
     "checked_questions": 120,
     "changed_questions": 8,
     "held_questions": 0,
-    "mechanical_status": "PASS",
+    "mechanical_status": "PASS_WITH_EXISTING_WARNINGS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
@@ -2449,10 +2450,13 @@
       },
       {
         "question_id": "kangoshi-2025-annual-pm-q63",
-        "status": "PASS",
-        "sha256": "c0b2cbca58f1ea956bae2e06118e63afc9b2f9750b8f523f7d401763abf7b0aa",
+        "status": "WARN",
+        "sha256": "58e890a05b2e0c8229c15afc45670245260bbc7f0a31fbb5b6344de878d61c09",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -2542,10 +2546,13 @@
       },
       {
         "question_id": "kangoshi-2025-annual-pm-q81",
-        "status": "PASS",
-        "sha256": "25be944ebc42f0b0bb1dadfa154b154c783b4f6eb5d9ac3b772fc53b98157db8",
+        "status": "WARN",
+        "sha256": "7ba2ff29ea8a3f2b205f1ee5575991dd5f0a718c7cd63d54799e36fdc19025b9",
         "changes": [
           "ask"
+        ],
+        "existing_warnings": [
+          "original_ask_excerpt_over_60"
         ]
       },
       {
@@ -2596,7 +2603,7 @@
       {
         "question_id": "kangoshi-2025-annual-pm-q91",
         "status": "PASS",
-        "sha256": "c6b56b21ce150593d9a99cf6e05183d7b4e5a9e99ac24265e2205c4e75bd79f1",
+        "sha256": "fe7379c7ae9a3f8f8e2c7c6032e1ce73225bb72e59d8ac0480bad00fcc59da14",
         "changes": [
           "ask"
         ]
@@ -2644,7 +2651,7 @@
       {
         "question_id": "kangoshi-2025-annual-pm-q100",
         "status": "PASS",
-        "sha256": "45d80bb8669fad9d87b8371090140937fec8fcee32c1529cea4f8566d6ce5af7",
+        "sha256": "56a79465a37345a3368391d888dff38e966008bf852140e4d03d0f37d4244f19",
         "changes": [
           "ask"
         ]
@@ -2652,7 +2659,7 @@
       {
         "question_id": "kangoshi-2025-annual-pm-q101",
         "status": "PASS",
-        "sha256": "decc547bdf0816fb6a8fa3159747c8e5e8cb33041df15d53acb76614746c2e4a",
+        "sha256": "df949e571ec43d3d081ece17d418234ea6b085ea15851dbd3ab894bdd9a52df3",
         "changes": [
           "ask"
         ]
@@ -2740,7 +2747,7 @@
       {
         "question_id": "kangoshi-2025-annual-pm-q118",
         "status": "PASS",
-        "sha256": "1a095f5f45e924622dafe42e709ce844adf0cf40787379410b8ce4bb0247485a",
+        "sha256": "c2f89117be20988bd26df6b0584041e962224b49ab9ed7db5d9d59706129360a",
         "changes": [
           "ask"
         ]
@@ -2748,7 +2755,7 @@
       {
         "question_id": "kangoshi-2025-annual-pm-q119",
         "status": "PASS",
-        "sha256": "71812742638ab4b410f2c3bf936747ecb13f1b690ed5a9ea7125a0818b6e5b93",
+        "sha256": "0622330cfac527adaacc08062370797648f0323e47b14900eb531a46306ecd90",
         "changes": [
           "ask"
         ]
@@ -2756,11 +2763,18 @@
       {
         "question_id": "kangoshi-2025-annual-pm-q120",
         "status": "PASS",
-        "sha256": "ea583709f8e49ae8294f0ad2cda947d76bb7c855759ad1e7c62a5fb306aed2ce",
+        "sha256": "a2e5f683b59e1aba1532e9daade29c2084a127737603021ceeb20cc085249ac7",
         "changes": [
           "ask"
         ]
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": true,
+      "as_written": "PASS",
+      "comparison_copy": "PASS",
+      "comparison_copy_matches": "askのsayとsymbolsだけをaud10の値に戻した一時コピー"
+    }
   }
 }
