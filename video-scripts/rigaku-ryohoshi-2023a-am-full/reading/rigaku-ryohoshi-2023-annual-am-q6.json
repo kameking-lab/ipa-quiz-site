@@ -35,7 +35,7 @@
     "question_official_label": "6"
   },
   "ask": {
-    "text": "エー から照射される極超短波について、当てはまるものを1つ選んでください。",
+    "text": "患部の真上で距離LのBに対し、距離2Lで30度斜めのAの照射強度は何%か、1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -51,14 +51,34 @@
       "choice_label": null
     },
     {
+      "id": "q6.figure_notice1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "q6.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エー から照射される極超短波の強度はビー の何パーセントか。ただし、cos 30度イコール0.866 とする。なお、小数点以下の数値が得られた場合には、小数点以下第2 位を四捨五入すること。",
+      "say": "エー から照射される極超短波の強度はビー の何パーセントか。ただし、コサイン 30度イコール0.866 とする。なお、小数点以下の数値が得られた場合には、小数点以下第2 位を四捨五入すること。",
       "transform_codes": [
         "format",
         "oral_reference",
         "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.figure_overview1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "患部を2つの照射器で照らす図です。ビーは患部の真上で距離エル。エーは真上の方向から30度斜めで距離は2エルです。",
+      "transform_codes": [
+        "figure"
       ],
       "choice_label": null
     },
@@ -121,7 +141,7 @@
       "id": "q6.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エー から照射される極超短波について、当てはまるものを1つ選んでください。",
+      "say": "患部の真上で距離エルのビーに対し、距離2エルで30度斜めのエーの照射強度は何パーセントか、1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -142,7 +162,7 @@
       "id": "q6.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、21.7 パーセントという内容でした。条件の値を確認します。30度です。照射強度は距離の2乗に反比例し、入射角の余弦を掛ける。エーはビーの2倍の距離なので、比は、2分の1、の2乗かけるcos30度イコール0.2165となります。百分率に直し、指定どおり丸めると21.7パーセントです。",
+      "say": "2番は、21.7パーセントです。ビーの距離はエル、エーの距離は2エルです。エーは30度斜めで、コサイン30度は0.866です。距離が2倍になると、同じ量の波が4倍の広さに広がるので、強さは4分の1です。斜めから入る分も考えて、4分の1に0.866をかけると0.2165です。百分率で21.65パーセント。小数第2位を四捨五入して21.7パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +174,7 @@
       "id": "q6.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "百分率に直し、指定どおり丸めると21.7パーセントです。",
+      "say": "照射の強さを比べるときは、距離の2乗による弱まりと、斜めに当たる影響を別々に掛け合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -220,29 +240,29 @@
         "q6.summary1"
       ],
       "kind": "calc",
-      "title": "A から照射される極超短波",
+      "title": "極超短波の照射強度",
       "rows": [
         [
-          "条件",
-          "30°"
+          "距離の影響",
+          "(L ÷ 2L)² ＝ 1/4"
         ],
         [
-          "手順1",
-          "照射強度は距離の2乗に反比例し、入射角の余弦を掛ける"
+          "角度の影響",
+          "1/4 × 0.866 ＝ 0.2165"
         ],
         [
-          "手順2",
-          "AはBの2倍の距離なので、比は(1/2)2×cos30°=0.2165となる"
-        ],
-        [
-          "手順3",
-          "百分率に直し、指定どおり丸めると21.7%である"
+          "百分率と丸め",
+          "21.65% → 21.7%"
         ]
       ],
       "progressive": true,
-      "caption": "条件と計算結果",
+      "caption": "距離と照射角を使ってAとBを比較",
       "pinned_numbers": [
-        "30°"
+        "Bの距離 L",
+        "Aの距離 2L",
+        "Aの角度 30°",
+        "cos 30°＝0.866",
+        "小数第2位を四捨五入"
       ]
     }
   ],
@@ -286,6 +306,26 @@
       "literal": "×",
       "meaning": "式・約物・記号の読み",
       "reading": "かける"
+    },
+    {
+      "literal": "cos",
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "コサイン"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/rigaku-ryohoshi/58-am/page-12.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "imageUrl": "https://www.kakomon-ai.jp/questions/rigaku-ryohoshi/58-am/page-12.webp",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/rigaku-ryohoshi/58-am/page-12.webp"
+      ]
     }
   ]
 }

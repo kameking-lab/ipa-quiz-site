@@ -35,7 +35,7 @@
     "question_official_label": "24"
   },
   "ask": {
-    "text": "アイ、エー、ディー、エルに含まれるについて、当てはまるものを1つ選んでください。",
+    "text": "IADLに含まれるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -44,7 +44,7 @@
       "id": "q24.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問24。アイ、エー、ディー、エルに含まれる。",
+      "say": "問24。アイエーディーエルに含まれる。",
       "transform_codes": [
         "label"
       ],
@@ -54,7 +54,7 @@
       "id": "q24.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "アイ、エー、ディー、エルに含まれるのはどれか。",
+      "say": "アイエーディーエルに含まれるのはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -121,7 +121,7 @@
       "id": "q24.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "アイ、エー、ディー、エルに含まれるについて、当てはまるものを1つ選んでください。",
+      "say": "アイエーディーエルに含まれるものを1つ選んでください。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -290,7 +290,12 @@
         ]
       ],
       "progressive": true,
-      "caption": "答えを判断する手がかり"
+      "active": {
+        "q24.reason1": 0,
+        "q24.reason2": 1,
+        "q24.reason3": 2,
+        "q24.reason4": 3
+      }
     },
     {
       "after_segment": [
@@ -305,20 +310,19 @@
           "シャワー浴は入浴という基本的ADLの一部である"
         ]
       ],
-      "progressive": false,
-      "caption": "答えを判断する手がかり"
+      "progressive": false
     }
   ],
   "symbols": [
     {
       "literal": "IADL",
-      "meaning": "英字・識別記号",
-      "reading": "アイ、エー、ディー、エル"
+      "meaning": "出典の英字表記に対する読み",
+      "reading": "アイエーディーエル"
     },
     {
       "literal": "ADL",
-      "meaning": "英字・識別記号",
-      "reading": "エー、ディー、エル"
+      "meaning": "公式問題で使われる略語",
+      "reading": "エーディーエル"
     }
   ]
 }
