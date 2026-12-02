@@ -21,7 +21,7 @@
     "answer_official_label": "○"
   },
   "ask": {
-    "text": "記述の内容は正しいですか、誤っていますか。",
+    "text": "日本産業規格で、この電気用図記号はPNP型トランジスタを表しますか。",
     "direction": "other",
     "selection": "one"
   },
@@ -100,7 +100,7 @@
       "id": "q30.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "記述の内容は正しいですか、誤っていますか。",
+      "say": "日本産業規格で、この電気用図記号はピーエヌピー型トランジスタを表しますか。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -122,7 +122,7 @@
       "id": "q30.09",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "記述は、ジスにおいて、下図は、PNP型トランジスタ、の電気用図記号である、という内容でした。図のエミッタの矢印はベース側へ向いているため、PNP型トランジスタです。矢印の向きが型を識別する手掛かりです。",
+      "say": "まる。縦の線に向かって矢印が内向きに付く記号は、ピーエヌピー型のトランジスタです。トランジスタは、小さな信号で電流の流れを調節する部品です。矢印はエミッタという端子を示します。内向きならピーエヌピー型、外向きならエヌピーエヌ型です。ばつを選ぶと、矢印の向きによる区別が逆になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -134,7 +134,7 @@
       "id": "q30.10",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "矢印の向きが型を識別する手掛かりです。",
+      "say": "トランジスタの種類は、矢印が中央の線へ向くか、外へ向くかで見分けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "誤り（×）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q30.09"
       ]
@@ -180,6 +180,16 @@
       "literal": "」",
       "meaning": "書式",
       "reading": ""
+    },
+    {
+      "literal": "PNP",
+      "meaning": "トランジスタの種類を表す記号",
+      "reading": "ピーエヌピー"
+    },
+    {
+      "literal": "NPN",
+      "meaning": "矢印が外を向くトランジスタの種類",
+      "reading": "エヌピーエヌ"
     }
   ],
   "figures": [
