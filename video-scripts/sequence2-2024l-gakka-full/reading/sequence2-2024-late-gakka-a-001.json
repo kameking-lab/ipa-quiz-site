@@ -52,8 +52,10 @@
       "id": "q1.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "下図の論理回路の動作で入力1、2、3をそれぞれ次に示す場合、出力はTRUEである。",
-      "transform_codes": [],
+      "say": "下図の論理回路の動作で入力1、2、3をそれぞれ次に示す場合、出力はトゥルーである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": null,
       "pause_after_sec": 0.6
     },
@@ -61,9 +63,10 @@
       "id": "q1.04",
       "role": "condition",
       "source_ref": "conditions[0]",
-      "say": "入力1、TRUE。",
+      "say": "入力1、トゥルー。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -72,9 +75,10 @@
       "id": "q1.05",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "入力2、FALSE。",
+      "say": "入力2、フォールス。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -83,9 +87,10 @@
       "id": "q1.06",
       "role": "condition",
       "source_ref": "conditions[2]",
-      "say": "入力3、TRUE。",
+      "say": "入力3、トゥルー。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -93,9 +98,10 @@
       "id": "q1.07",
       "role": "figure_overview",
       "source_ref": "fig1",
-      "say": "入力1と入力2をANDに通し、入力3とのORを取る論理回路。",
+      "say": "入力1と入力2をアンドに通し、入力3とのオアを取る論理回路。",
       "transform_codes": [
-        "figure"
+        "figure",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -145,7 +151,7 @@
       "id": "q1.12",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "問題の記述は、下図の論理回路の動作で入力1、2、3をそれぞれ次に示す場合、出力はTRUEであるという内容でした。入力1と2のANDはFALSEですが、これと入力3のTRUEをORに通すため、最終出力はTRUEになります。",
+      "say": "問題の記述は、下図の論理回路の動作で入力1、2、3をそれぞれ次に示す場合、出力はトゥルーであるという内容でした。入力1と2のアンドはフォールスですが、これと入力3のトゥルーをオアに通すため、最終出力はトゥルーになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +161,7 @@
       "id": "q1.13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "入力1と2のANDはFALSEですが、これと入力3のTRUEをORに通すため、最終出力はTRUEになります。",
+      "say": "入力1と2のアンドはフォールスですが、これと入力3のトゥルーをオアに通すため、最終出力はトゥルーになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,6 +218,28 @@
           "入力1と2のANDはFALSEですが、これと入力3のTRUEをORに通すため、最終出力はTRUEになります"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "TRUE",
+      "meaning": "論理値の真",
+      "reading": "トゥルー"
+    },
+    {
+      "literal": "FALSE",
+      "meaning": "論理値の偽",
+      "reading": "フォールス"
+    },
+    {
+      "literal": "AND",
+      "meaning": "指定した条件がすべて成り立つときに真となる論理演算",
+      "reading": "アンド"
+    },
+    {
+      "literal": "OR",
+      "meaning": "指定した条件の少なくとも1つが成り立つときに真となる論理演算",
+      "reading": "オア"
     }
   ]
 }

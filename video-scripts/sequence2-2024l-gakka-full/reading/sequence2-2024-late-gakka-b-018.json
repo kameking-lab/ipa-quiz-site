@@ -29,7 +29,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "日本産業規格、JIS、における十字ねじ回しの呼び番号と下図の基準寸法の組合せとして、誤っているものはどれか。",
+    "text": "日本産業規格で、十字ねじ回しの呼び番号と基準寸法との組合せとして誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -56,9 +56,10 @@
       "id": "q18.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "日本産業規格、JIS、における十字ねじ回しの呼び番号と下図の基準寸法の組合せとして、誤っているものはどれか。",
+      "say": "日本産業規格、ジス、における十字ねじ回しの呼び番号と下図の基準寸法の組合せとして、誤っているものはどれか。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -128,7 +129,7 @@
       "id": "q18.09",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "日本産業規格、JIS、における十字ねじ回しの呼び番号と下図の基準寸法の組合せとして、誤っているものはどれか。",
+      "say": "日本産業規格で、十字ねじ回しの呼び番号と基準寸法との組合せとして誤っているものを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,11 +139,12 @@
       "id": "q18.10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は選択肢イ、1番、4ミリメートルです。",
+      "say": "正解は選択肢イ。選ぶのは誤っている記述です。1番、4ミリメートルです。",
       "transform_codes": [
         "number_unit",
         "format",
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "イ"
     },
@@ -246,6 +248,11 @@
       "literal": "mm",
       "meaning": "単位",
       "reading": "ミリメートル"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "日本産業規格",
+      "reading": "ジス"
     }
   ],
   "imageUrls": [

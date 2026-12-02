@@ -38,7 +38,7 @@
     "answer_official_label": "ハ"
   },
   "ask": {
-    "text": "システム仕様について、正しいものを1つ選んでください。",
+    "text": "演算と400点分の入出力処理、周辺機器のサービス処理を行うPLCのスキャン時間を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -57,10 +57,11 @@
       "id": "q6.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "システム仕様において、PLCのスキャンタイムが、演算処理時間 プラス 入出力処理時間 プラス PADT接続サービス時間 プラス 高機能モジュールサービス時間、で表されるとき、システムのスキャン時間として、正しいものはどれか。",
+      "say": "システム仕様において、ピーエルシーのスキャンタイムが、演算処理時間 プラス 入出力処理時間 プラス ピーエーディーティー接続サービス時間 プラス 高機能モジュールサービス時間、で表されるとき、システムのスキャン時間として、正しいものはどれか。",
       "transform_codes": [
         "formula",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -104,9 +105,10 @@
       "id": "q6.06",
       "role": "condition",
       "source_ref": "conditions[3]",
-      "say": "3、PADT、接続あり。",
+      "say": "3、ピーエーディーティー、接続あり。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -140,10 +142,11 @@
       "id": "q6.09",
       "role": "condition",
       "source_ref": "conditions[6]",
-      "say": "PADT接続サービス時間、接続ありのとき1ミリ秒、接続なしのとき0ミリ秒。",
+      "say": "ピーエーディーティー接続サービス時間、接続ありのとき1ミリ秒、接続なしのとき0ミリ秒。",
       "transform_codes": [
         "number_unit",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -216,7 +219,7 @@
       "id": "q6.15",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "システム仕様について、正しいものを1つ選んでください。",
+      "say": "演算と400点分の入出力処理、周辺機器のサービス処理を行うピーエルシーのスキャン時間を1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -238,7 +241,7 @@
       "id": "q6.17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "計算の条件を確認します。演算5.5ミリ秒、I スラッシュ O 400点。1点0.05マイクロ秒、PADTあり。高機能モジュール2台、1台0.5ミリ秒。",
+      "say": "計算の条件を確認します。演算5.5ミリ秒、I スラッシュ O 400点。1点0.05マイクロ秒、ピーエーディーティーあり。高機能モジュール2台、1台0.5ミリ秒。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -264,7 +267,7 @@
       "id": "q6.19",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イは、6.02ミリ秒という内容でした。入出力0.02ミリ秒、PADT 1ミリ秒、モジュール1ミリ秒の加算が必要です。",
+      "say": "選択肢イは、6.02ミリ秒という内容でした。入出力0.02ミリ秒、ピーエーディーティー 1ミリ秒、モジュール1ミリ秒の加算が必要です。",
       "transform_codes": [
         "number_unit",
         "format",
@@ -380,6 +383,16 @@
       "literal": "μ",
       "meaning": "式の演算・関係",
       "reading": "ミュー"
+    },
+    {
+      "literal": "PADT",
+      "meaning": "制御装置向けのプログラムを作成・確認する機器",
+      "reading": "ピーエーディーティー"
+    },
+    {
+      "literal": "PLC",
+      "meaning": "機械の動作をプログラムで制御する装置",
+      "reading": "ピーエルシー"
     }
   ],
   "visuals": [
