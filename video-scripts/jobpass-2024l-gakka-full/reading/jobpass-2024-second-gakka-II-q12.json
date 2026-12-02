@@ -25,7 +25,7 @@
     "answer_official_label": "ウ"
   },
   "ask": {
-    "text": "組織、業務基本について、適切な組み合わせを一つ選べ。",
+    "text": "複合機の販売で、価格見直し、提案書作成、計画策定、実績分析に当たる段階の組み合わせを一つ選べ。",
     "direction": "correct",
     "selection": "one"
   },
@@ -97,7 +97,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "組織、業務基本について、適切な組み合わせを一つ選べ。",
+      "say": "複合機の販売で、価格見直し、提案書作成、計画策定、実績分析に当たる段階の組み合わせを一つ選べ。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -119,7 +119,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、Action、Do、Plan、Check、という内容でした。項目1、は評価を踏まえた改善でAction、項目2、は実行でDoです。項目3、は計画を立てるPlan、項目4、は結果を点検するCheckです。",
+      "say": "ウは、1がアクション、2がドゥー、3がプラン、4がチェックです。価格や販促策の見直しは改善です。提案書を作るのは実行です。販売計画の策定は計画で、実績との差を調べるのは確認です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -130,7 +130,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、Check、Do、Action、Plan、という内容でした。提案書を作る項目2、はDoで合う。項目1、の価格や販促策の見直しはActionであり、項目3、の計画策定はPlan、項目4、の差異分析はCheckです。",
+      "say": "アは、1の販促策の見直しをチェックとしています。結果を見る段階は確認で、結果を受けて対策を変える1はアクションです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、Action、Check、Plan、Do、という内容でした。項目1、と項目3、は合っている。項目2、の提案書作成は活動の実行で、項目4、の計画、実績の差異分析が評価に当たります。",
+      "say": "イは、2の提案書作成をチェック、4の実績分析をドゥーとしています。提案書作成は計画の実行で、実績分析は結果の確認です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "項目3、は計画を立てるPlan、項目4、は結果を点検するCheckです。",
+      "say": "計画、実行、結果の確認、改善のどの動作かを捉えれば、活動が順番どおりに書かれていなくても判定できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -219,7 +219,7 @@
     },
     {
       "literal": "PDCA",
-      "meaning": "英字または略語",
+      "meaning": "計画、実行、確認、改善を繰り返す方法",
       "reading": "ピーディーシーエー"
     },
     {
@@ -231,6 +231,26 @@
       "literal": "・",
       "meaning": "語や項目の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "Plan",
+      "meaning": "計画",
+      "reading": "プラン"
+    },
+    {
+      "literal": "Do",
+      "meaning": "実行",
+      "reading": "ドゥー"
+    },
+    {
+      "literal": "Check",
+      "meaning": "結果の確認",
+      "reading": "チェック"
+    },
+    {
+      "literal": "Action",
+      "meaning": "結果を受けた改善",
+      "reading": "アクション"
     }
   ]
 }
