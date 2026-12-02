@@ -31,7 +31,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "彼が大学院に入るには、何が必要だったのでしょうか。一つ選べ。",
+    "text": "男性が大学院に入学するために足りなかった力は何ですか。1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -107,7 +107,7 @@
       "id": "eigo14.s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "彼が大学院に入るには、何が必要だったのでしょうか。一つ選べ。",
+      "say": "男性が大学院に入学するために足りなかった力は何ですか。1つ選んでください。",
       "choice_label": null,
       "transform_codes": [
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "eigo14.s09",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビコーズの後に、不合格になった理由が出てきます。",
+      "say": "ビコーズは「なぜなら」です。その後に、大学院に入れなかった理由が来ます。",
       "choice_label": null,
       "transform_codes": []
     },
@@ -136,7 +136,7 @@
       "id": "eigo14.s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番の選択肢は「十分な第二言語の能力」でした。第二言語を十分に使いこなせない が入学できなかった理由なので、求められたのは十分な第二言語の能力です。",
+      "say": "2番は、十分な第2言語の能力、という答えでした。第2言語は、ここでは母語のほかに使う言葉です。その言葉を十分に使いこなせなかったので、不合格になりました。",
       "choice_label": "2",
       "transform_codes": [
         "oral_syntax",
@@ -147,7 +147,7 @@
       "id": "eigo14.s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番の選択肢は「さらに2つの言語」でした。a 第二言語 は母語に加えた1つの言語を指し、さらに2言語を必要とするとは述べていない。",
+      "say": "1番は、さらに2つの言語が必要、という答えでした。必要だったのは1つの第2言語を使う力です。新たに2つの言語を求められた場面ではありません。",
       "choice_label": "1",
       "transform_codes": [
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "eigo14.s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番の選択肢は「第二言語を学ぶことに対する怠け心」でした。laziness は怠惰を表し、大学院入学のために必要な言語運用能力とは異なります。",
+      "say": "3番は、第2言語を学ぶのを面倒に思った、という答えでした。分かるのは言葉を使う力が足りなかったことです。勉強のやる気については述べていません。",
       "choice_label": "3",
       "transform_codes": [
         "oral_syntax",
@@ -180,7 +180,7 @@
       "id": "eigo14.s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "プロフィシェントは、使いこなせるほど得意であることを表します。",
+      "say": "理由を聞くときは、ビコーズの後に続く、足りなかった条件をつかみましょう。",
       "choice_label": null,
       "transform_codes": []
     }
@@ -241,6 +241,18 @@
           "十分な第二言語の能力"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "because",
+      "meaning": "理由をつなぐ語",
+      "reading": "ビコーズ"
+    },
+    {
+      "literal": "proficient",
+      "meaning": "十分に使いこなせるほど得意なこと",
+      "reading": "プロフィシェント"
     }
   ]
 }
