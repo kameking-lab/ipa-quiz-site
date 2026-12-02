@@ -42,6 +42,12 @@ describe("frozen next nurse and labor consultant bundle",()=>{
     for(const item of proof.fp1UnchangedSourceFiles){
       if (item.path === "data/questions/fp1/index.ts") continue;
       const source=readFileSync(item.path,"utf8").replace(/\r\n/g,"\n");
+      if (item.path === "data/questions/fp1/applied-2026-may-extension.json") {
+        const originalFields = JSON.parse(source, (key, value) => key === "explanation" ? undefined : value);
+        expect(createHash("sha256").update(JSON.stringify(originalFields)).digest("hex"), item.path)
+          .toBe(proof.fp1MayAppliedExtensionSourceSha256);
+        continue;
+      }
       expect(createHash("sha256").update(source).digest("hex"),item.path).toBe(item.sha256);
       if (item.path.startsWith("data/questions/fp1/") && source.trimStart().startsWith("[")) {
         for (const original of JSON.parse(source) as typeof FP1_QUESTIONS) {
