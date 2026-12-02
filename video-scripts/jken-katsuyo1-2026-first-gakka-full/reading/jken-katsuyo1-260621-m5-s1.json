@@ -1,0 +1,584 @@
+{
+  "question_id": "jken-katsuyo1-260621-m5-s1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260621_mondaijk01.pdf",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260621_kaitojk01.pdf"
+  },
+  "original": {
+    "prompt": "問題5の解答欄(1)に答えてください。",
+    "conditions": [
+      "問題5 次の公開鍵暗号基盤に関する記述を読み，各設問に答えよ。\n\n      公開鍵暗号基盤は，安全な通信を実現するための仕組みであり，ペアになっている\n  公開鍵と秘密鍵を使用して暗号化や電子署名の作成を行う。認証局は公開鍵の正当性\n  を証明するデジタル証明書を発行し，利用者はそのデジタル証明書を検証することで\n  相手の正当性を確認できる。\n      認証局は，申請者の審査が完了すると，デジタル署名が施されたデジタル証明書を\n  申請者へ送る。認証局の暗号鍵のうち，公開鍵は広く公開されているため，利用者は\n  デジタル証明書に付与された認証局のデジタル署名を検証して正当性を確認できる。\n      しかし，発行されたデジタル証明書が常に有効であるとは限らない。秘密鍵の漏洩\n  や組織の変更などにより，デジタル証明書を無効化する必要が生じる場合がある。そ\n  の際に利用されるのが CRL（Certificate Revocation List：証明書失効リスト）で\n  ある。認証局は失効させた証明書の一覧を定期的に公開している。",
+      "＜設問１＞       次の公開鍵暗号方式を使った暗号文の送信に関する記述中の            □   に\n  入れるべき適切な字句の組み合わせを(1)の解答群から選べ。\n\n      公開鍵暗号方式で暗号化したデータを伝送する場合，暗号化するために使用する鍵\n  は    (a)   であり，復号に使用する鍵は    (b)   である。",
+      "＜設問２＞       次のデジタル署名に関する記述中の       □   に入れるべき適切な字句の\n  組み合わせを(2)の解答群から選べ。\n\n      デジタル署名は，公開鍵暗号方式を利用して伝送するデータの正当性を保証する技\n  術である。送信者は送信する平文をハッシュ化して得られたメッセージダイジェスト\n  を    (c)   で暗号化してデジタル署名を作成する。受信者は          (d)   を使用して，\n  受け取ったデジタル署名を検証する。",
+      "＜設問３＞       デジタル署名を使用することによって確認できることを(3)の解答群から\n         選べ。",
+      "＜設問４＞       次のデジタル証明書の作成手順に関する記述中の                   □   に入れるべき\n         適切な字句を解答群から選べ。\n\n           申請者がデジタル証明書を申請し，使用するまでの流れは次のようになる。\n         １.    (4)    は，秘密鍵と公開鍵を作成する。\n         ２.申請者は，公開鍵およびサーバに関する情報をまとめた CSR（Certificate Signing\n              Request：証明書署名要求）を作成して認証局に送る。\n         ３.認証 局 は 審 査 後 ， 申 請 者 の 公 開 鍵 と 識 別 情 報 を 含 む デ ジ タ ル 証 明 書 を 生 成 し ，\n               (5)    でデジタル署名したうえで申請者へ送る。\n         ４.デジタル証明書をサーバにインストールする。",
+      "＜設問５＞   CRL を参照することでわかることを(6)の解答群から選べ。",
+      "＜設問６＞   次のハイブリッド暗号方式に関する記述中の             □   に入れるべき適切\n な字句を解答群から選べ。\n\n  公開鍵暗号方式のデメリットとして，計算負荷がかかる，公開鍵暗号基盤が必要，\n 秘密鍵の安全な管理が必要であることなどが挙げられる。そこで，TLS などでは共通\n 鍵暗号方式と組み合わせたハイブリッド方式が利用される。TLS を利用している Web\n サーバとクライアントが鍵のやり取りをする手順は次のとおりである。\n １．クライアントは        (7)   を生成する。\n ２．生成した     (7)   を     (8)   を使用して暗号化し，Web サーバに送信する。\n ３．以降の通信は，        (7)   を用いて暗号化と復号を行う。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "受信者の公開鍵     受信者の公開鍵"
+      },
+      {
+        "label_official": "イ",
+        "text": "受信者の公開鍵     送信者の秘密鍵"
+      },
+      {
+        "label_official": "ウ",
+        "text": "受信者の公開鍵     受信者の秘密鍵"
+      },
+      {
+        "label_official": "エ",
+        "text": "受信者の秘密鍵     送信者の公開鍵"
+      },
+      {
+        "label_official": "オ",
+        "text": "受信者の秘密鍵     送信者の秘密鍵"
+      },
+      {
+        "label_official": "カ",
+        "text": "受信者の秘密鍵     受信者の公開鍵"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_label_official": "問題5(1)"
+  },
+  "ask": {
+    "text": "公開鍵暗号で、暗号化と復号に使う鍵の組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q28.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。暗号化と復号の鍵。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大問5の解答欄1です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題5。次の公開鍵暗号基盤に関する記述を読み、各設問に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "公開鍵暗号基盤は、安全な通信を実現するための仕組みであり、ペアになっている公開鍵と秘密鍵を使用して暗号化や電子署名の作成を行う。認証局は公開鍵の正当性を証明するデジタル証明書を発行し、利用者はそのデジタル証明書を検証することで相手の正当性を確認できる。認証局は、申請者の審査が完了すると、デジタル署名が施されたデジタル証明書を申請者へ送る。認証局の暗号鍵のうち、公開鍵は広く公開されているため、利用者はデジタル証明書に付与された認証局のデジタル署名を検証して正当性を確認できる。しかし、発行されたデジタル証明書が常に有効であるとは限らない。秘密鍵の漏洩や組織の変更などにより、デジタル証明書を無効化する必要が生じる場合がある。その際に利用されるのがシーアールエル、サーティフィケートリボケーションリストから証明書失効リスト、である。認証局は失効させた証明書の一覧を定期的に公開している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "設問1。次の公開鍵暗号方式を使った暗号文の送信に関する記述中の空欄に入れるべき適切な字句の組み合わせを空欄1の解答群から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c06",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "公開鍵暗号方式で暗号化したデータを伝送する場合、暗号化するために使用する鍵は、エー、であり、復号に使用する鍵は、ビー、である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c07",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "設問2。次のデジタル署名に関する記述中の空欄に入れるべき適切な字句の組み合わせを空欄2の解答群から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c08",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "デジタル署名は、公開鍵暗号方式を利用して伝送するデータの正当性を保証する技術である。送信者は送信する平文をハッシュ化して得られたメッセージダイジェストを、シー、で暗号化してデジタル署名を作成する。受信者は、ディー、を使用して、受け取ったデジタル署名を検証する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c09",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "設問3。デジタル署名を使用することによって確認できることを空欄3の解答群から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c10",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "設問4。次のデジタル証明書の作成手順に関する記述中の空欄に入れるべき適切な字句を解答群から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c11",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "申請者がデジタル証明書を申請し、使用するまでの流れは次のようになる。1.空欄4は、秘密鍵と公開鍵を作成する。2.申請者は、公開鍵およびサーバに関する情報をまとめたシーエスアール、シーイーアールティーアイエフアイシーエーティーイーエスアイジーエヌアイエヌジーアールイーキューユーイーエスティーから証明書署名要求、を作成して認証局に送る。3.認証局は審査後、申請者の公開鍵と識別情報を含むデジタル証明書を生成し、空欄5でデジタル署名したうえで申請者へ送る。4.デジタル証明書をサーバにインストールする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c12",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "設問5。シーアールエルを参照することでわかることを空欄6の解答群から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c13",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "設問6。次のハイブリッド暗号方式に関する記述中の空欄に入れるべき適切な字句を解答群から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c14",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "公開鍵暗号方式のデメリットとして、計算負荷がかかる、公開鍵暗号基盤が必要、秘密鍵の安全な管理が必要であることなどが挙げられる。そこで、ティーエルエスなどでは共通鍵暗号方式と組み合わせたハイブリッド方式が利用される。ティーエルエスを利用しているウェブサーバとクライアントが鍵のやり取りをする手順は次のとおりである。1.クライアントは空欄7を生成する。2.生成した空欄7を空欄8を使用して暗号化し、ウェブサーバに送信する。3.以降の通信は、空欄7を用いて暗号化と復号を行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c15",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、暗号化は受信者の公開鍵。復号は受信者の公開鍵。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q28.c16",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、暗号化は受信者の公開鍵。復号は送信者の秘密鍵。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q28.c17",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、暗号化は受信者の公開鍵。復号は受信者の秘密鍵。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q28.c18",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、暗号化は受信者の秘密鍵。復号は送信者の公開鍵。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q28.c19",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ、暗号化は受信者の秘密鍵。復号は送信者の秘密鍵。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q28.c20",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ、暗号化は受信者の秘密鍵。復号は受信者の公開鍵。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "q28.c21",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "公開鍵暗号で、暗号化と復号に使う鍵の組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c22",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。暗号化は受信者の公開鍵。復号は受信者の秘密鍵。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q28.c23",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "公開鍵は人に知らせてもよい鍵、秘密鍵は持ち主が守る鍵です。どちらを使うかは目的と持ち主で決まります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c24",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。暗号化は受信者の公開鍵。復号は受信者の公開鍵。公開鍵による暗号化を同じ公開鍵で復号することはできない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q28.c25",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。暗号化は受信者の公開鍵。復号は送信者の秘密鍵。送信者の秘密鍵は受信者の公開鍵と対にならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q28.c26",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。暗号化は受信者の公開鍵。復号は受信者の秘密鍵。受信者の公開鍵で暗号化し、対となる受信者の秘密鍵で復号する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q28.c27",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。暗号化は受信者の秘密鍵。復号は送信者の公開鍵。受信者の秘密鍵での処理と送信者の公開鍵は対にならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q28.c28",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オ。暗号化は受信者の秘密鍵。復号は送信者の秘密鍵。受信者と送信者の秘密鍵は対にならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q28.c29",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "カ。暗号化は受信者の秘密鍵。復号は受信者の公開鍵。受信者の秘密鍵で処理して公開鍵で戻す順序は、受信者だけに内容を読ませる暗号化の手順ではない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "q28.c30",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "受信者だけが元へ戻せるよう、鍵の持ち主を受信者にそろえます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "受信者の公開鍵     受信者の公開鍵",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q28.c24"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "受信者の公開鍵     送信者の秘密鍵",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q28.c25"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "受信者の公開鍵     受信者の秘密鍵",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.c26"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "受信者の秘密鍵     送信者の公開鍵",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q28.c27"
+      ]
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "受信者の秘密鍵     送信者の秘密鍵",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q28.c28"
+      ]
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "受信者の秘密鍵     受信者の公開鍵",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.c29"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q28.c24",
+        "q28.c25",
+        "q28.c26",
+        "q28.c27"
+      ],
+      "kind": "compare",
+      "title": "暗号化と復号の鍵",
+      "rows": [
+        [
+          "ア",
+          "受信者の公開鍵     受信者の公開鍵"
+        ],
+        [
+          "イ",
+          "受信者の公開鍵     送信者の秘密鍵",
+          "送信者の秘密鍵は受信者の公開鍵と対にならない"
+        ],
+        [
+          "ウ",
+          "受信者の公開鍵     受信者の秘密鍵"
+        ],
+        [
+          "エ",
+          "受信者の秘密鍵     送信者の公開鍵"
+        ]
+      ],
+      "active": {
+        "q28.c24": 0,
+        "q28.c25": 1,
+        "q28.c26": 2,
+        "q28.c27": 3
+      },
+      "caption": "選択肢の判断に使う点"
+    },
+    {
+      "after_segment": [
+        "q28.c28",
+        "q28.c29"
+      ],
+      "kind": "compare",
+      "title": "暗号化と復号の鍵",
+      "rows": [
+        [
+          "オ",
+          "受信者の秘密鍵     送信者の秘密鍵",
+          "受信者と送信者の秘密鍵は対にならない"
+        ],
+        [
+          "カ",
+          "受信者の秘密鍵     受信者の公開鍵"
+        ]
+      ],
+      "active": {
+        "q28.c28": 0,
+        "q28.c29": 1
+      },
+      "caption": "選択肢の判断に使う点"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Certificate Revocation List",
+      "meaning": "英字表記の名称",
+      "reading": "サーティフィケートリボケーションリスト"
+    },
+    {
+      "literal": "CRL",
+      "meaning": "失効した証明書の一覧",
+      "reading": "シーアールエル"
+    },
+    {
+      "literal": ":",
+      "meaning": "セル範囲の始点と終点の区切り",
+      "reading": "から"
+    },
+    {
+      "literal": "：",
+      "meaning": "セル範囲の始点と終点の区切り",
+      "reading": "から"
+    },
+    {
+      "literal": "a",
+      "meaning": "項目を区別する文字",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "項目を区別する文字",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "項目を区別する文字",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "項目を区別する文字",
+      "reading": "ディー"
+    },
+    {
+      "literal": "CSR",
+      "meaning": "設問の文脈で異なる略号",
+      "reading": "シーエスアール"
+    },
+    {
+      "literal": "Certificate",
+      "meaning": "図表や用語を識別する英字と番号",
+      "reading": "シーイーアールティーアイエフアイシーエーティーイー"
+    },
+    {
+      "literal": "Signing",
+      "meaning": "図表や用語を識別する英字と番号",
+      "reading": "エスアイジーエヌアイエヌジー"
+    },
+    {
+      "literal": "Request",
+      "meaning": "図表や用語を識別する英字と番号",
+      "reading": "アールイーキューユーイーエスティー"
+    },
+    {
+      "literal": "TLS",
+      "meaning": "ネット上の通信を保護する仕組み",
+      "reading": "ティーエルエス"
+    },
+    {
+      "literal": "Web",
+      "meaning": "ウェブページを公開・閲覧する仕組み",
+      "reading": "ウェブ"
+    }
+  ]
+}

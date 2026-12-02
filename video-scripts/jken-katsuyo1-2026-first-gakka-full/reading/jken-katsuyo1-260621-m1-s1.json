@@ -1,0 +1,505 @@
+{
+  "question_id": "jken-katsuyo1-260621-m1-s1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260621_mondaijk01.pdf",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260621_kaitojk01.pdf"
+  },
+  "original": {
+    "prompt": "問題1の解答欄(1)に答えてください。",
+    "conditions": [
+      "問題1 遊園地の入園料に関する次の記述を読み，各設問に答えよ。\n\n      J 遊園地の一人当たりの入園料は，表１のとおりである。なお，未就学児の入園料\n  は無料である。\n\n                               表１    料金表\n                              対象              入園料\n                    シニア(65 歳以上)                500 円\n                    大人(中学生～65 歳未満)            1,000 円\n                    小学生                        500 円\n\n      入園料には割引制度があり，次の２つの場合に入園料から 10％の割引が適用される。\n      ・団体割引      … 10 人以上で入園する\n      ・クーポン割引 … インターネットやチラシの割引クーポンを提示する\n      これらの割引は併用が可能であり，割引額は割引適用前の入園料から計算する。例\n  えば，大人料金に団体割引とクーポン割引が適用される場合，それぞれ 1,000 円の 10％\n  (100 円)の割引になるため，800 円となる。",
+      "＜設問１＞        次の入園料を求めるデシジョンテーブル中の                      □   に入れるべき適切\n  な字句を解答群から選べ。\n\n                 表２      入園料に関するデシジョンテーブル\n  シニアである        Ｙ    Ｙ    Ｙ    Ｙ          Ｎ   Ｎ   Ｎ     Ｎ     Ｎ   Ｎ\n  大人である         Ｎ    Ｎ    Ｎ    Ｎ          Ｙ   Ｙ   Ｙ     Ｎ     Ｎ   Ｎ\n  小学生である        Ｎ    Ｎ    Ｎ    Ｎ          Ｎ   Ｎ   Ｎ     Ｙ     Ｙ   Ｙ\n  10 人以上の                           (1)                               (2)\n                Ｙ    Ｙ    Ｎ    Ｎ          Ｙ   Ｎ   Ｎ     Ｙ     Ｙ   Ｎ\n  入園である\n  割引クーポン\n                Ｙ    Ｎ    Ｙ    Ｎ          Ｎ   Ｙ   Ｎ     Ｙ     Ｎ   Ｙ\n  がある\n      400 円     ×    ―    ―         ―     ―   ―   ―           ―   ―   ―\n      450 円     ―    ×    ×         ―     ―   ―   ―           ×   ×   ―\n      500 円     ―    ―    ―         ―     ―   ―   ―           ―   ―   ×\n                              (3)                       (4)\n      800 円     ―    ―    ―         ×     ―   ―   ―           ―   ―   ―\n      900 円     ―    ―    ―         ―     ×   ×   ―           ―   ―   ―\n      1,000 円   ―    ―    ―         ―     ―   ―   ×           ―   ―   ―",
+      "＜設問２＞   次の入園料の計算に関する記述中の              □   に入れるべき適切な字句を\n         解答群から選べ。\n\n         ［ケースⅠ］\n            父母(30 代)とこども２人(小学生と 2 歳)の家族４人で来園した。インターネット\n           の割引クーポンの提示があった。入園料は合わせて                   (5)   円になる。\n\n         ［ケースⅡ］\n            遠足で小学生 10 名と引率５名(内 65 歳以上２名)で来園した。チラシの割引クー\n           ポンの提示があった。入園料は合わせて            (6)    円になる。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Ｎ / Ｎ / Ｎ / Ｙ / Ｙ"
+      },
+      {
+        "label_official": "イ",
+        "text": "Ｎ / Ｎ / Ｙ / Ｎ / Ｎ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Ｎ / Ｙ / Ｎ / Ｙ / Ｙ"
+      },
+      {
+        "label_official": "エ",
+        "text": "Ｙ / Ｙ / Ｎ / Ｙ / Ｎ"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_label_official": "問題1(1)"
+  },
+  "ask": {
+    "text": "800円の入園料になる列で、年齢区分と割引条件の組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。入園料の条件表。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大問1の解答欄1です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題1。遊園地の入園料に関する次の記述を読み、各設問に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ジェー遊園地の一人当たりの入園料は、表1のとおりである。なお、未就学児の入園料は無料である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c06",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "表1、料金表。左は対象、右は入園料です。上の段は65歳以上のシニアで500円。中段は中学生から65歳未満の大人で1000円。下の段は小学生で500円です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c07",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "入園料には割引制度が2つあり、どちらも入園料から10パーセント割引します。団体割引は10人以上で入園する場合です。クーポン割引は、インターネットやチラシの割引クーポンを提示する場合です。これらの割引は併用が可能です。割引額は、割引を適用する前の入園料から計算します。例えば大人料金では、それぞれ1000円の10パーセント、100円を引きます。両方適用すると800円です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c08",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "設問1。次の入園料を求めるデシジョンテーブル中の空欄に入れるべき適切な字句を解答群から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c09",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "表2、入園料に関する条件表。上の5行はシニア、大人、小学生、10人以上、クーポンの順です。下の6行は400円、450円、500円、800円、900円、1000円です。ばつ印が料金を示し、それ以外は横線です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c10",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "左から1列目。シニア、10人以上、クーポンあり。400円。2列目はシニア、10人以上、クーポンなし。450円。3列目はシニア、10人未満、クーポンあり。450円。4列目はシニア、10人未満、クーポンなし。料金欄は空欄3です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c11",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "5列目は条件が空欄1で、料金は800円です。6列目は大人、10人以上、クーポンなしで900円。7列目は大人、10人未満、クーポンありで900円。8列目は大人、10人未満、クーポンなしで1000円です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c12",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "9列目は小学生、10人以上、クーポンあり。料金欄は空欄4です。10列目は小学生、10人以上、クーポンなしで450円。11列目は小学生、10人未満、クーポンありで450円。12列目は条件が空欄2で、料金は500円です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c13",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "設問2。次の入園料の計算に関する記述中の空欄に入れるべき適切な字句を解答群から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c14",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ケース1。父母、30代、とこども2人、小学生と2歳、の家族4人で来園した。インターネットの割引クーポンの提示があった。入園料は合わせて空欄5円になる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c15",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ケース2。遠足で小学生10名と引率5名、内65歳以上2名、で来園した。チラシの割引クーポンの提示があった。入園料は合わせて空欄6円になる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c16",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "条件を示す上5行と、料金を示す下6行があります。上から、シニア、大人、小学生、10人以上で入園、割引クーポンの順。料金は上から400円、450円、500円、800円、900円、1000円です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c17",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、ノー、ノー、ノー、イエス、イエス。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.c18",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ノー、ノー、イエス、ノー、ノー。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.c19",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ノー、イエス、ノー、イエス、イエス。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.c20",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、イエス、イエス、ノー、イエス、ノー。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.c21",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "800円の入園料になる列で、年齢区分と割引条件の組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c22",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。ノー、イエス、ノー、イエス、イエス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.c23",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件表は、上に条件、下に条件ごとの結果を書いた表です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c24",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "大人は1000円です。割引は、10人以上とクーポンで各10パーセント。元の1000円の1割を2回引くので、1000円引く200円で800円です。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c25",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。ノー、ノー、ノー、イエス、イエス。上からノー、ノー、ノー、イエス、イエスという組合せ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.c26",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。ノー、ノー、イエス、ノー、ノー。上からノー、ノー、イエス、ノー、ノーという組合せ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.c27",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ノー、イエス、ノー、イエス、イエス。条件を当てはめた結果と一致します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.c28",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。イエス、イエス、ノー、イエス、ノー。上からイエス、イエス、ノー、イエス、ノーという組合せ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.c29",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "条件表は、料金から逆に年齢区分と割引の有無を絞れます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "Ｎ / Ｎ / Ｎ / Ｙ / Ｙ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.c24",
+        "q1.c25"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "Ｎ / Ｎ / Ｙ / Ｎ / Ｎ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.c24",
+        "q1.c26"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "Ｎ / Ｙ / Ｎ / Ｙ / Ｙ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.c24",
+        "q1.c27"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "Ｙ / Ｙ / Ｎ / Ｙ / Ｎ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.c24",
+        "q1.c28"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q1.c24",
+      "kind": "calc",
+      "title": "入園料の条件表",
+      "rows": [
+        [
+          "大人の料金",
+          "1,000円"
+        ],
+        [
+          "割引額",
+          "1,000円 × 10％ × 2 = 200円"
+        ],
+        [
+          "支払額",
+          "1,000円 − 200円 = 800円"
+        ]
+      ],
+      "pinned_numbers": [
+        "大人 1,000円",
+        "10人以上で10％引き",
+        "クーポンで10％引き"
+      ],
+      "progressive": true,
+      "caption": "条件の数値を確認して代入"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "J",
+      "meaning": "図表や用語を識別する英字と番号",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "[",
+      "meaning": "注記の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "]",
+      "meaning": "注記の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "［",
+      "meaning": "注記の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "］",
+      "meaning": "注記の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "N",
+      "meaning": "条件が当てはまらない",
+      "reading": "ノー"
+    },
+    {
+      "literal": "Y",
+      "meaning": "条件が当てはまる",
+      "reading": "イエス"
+    },
+    {
+      "literal": "Ｎ",
+      "meaning": "条件が当てはまらない",
+      "reading": "ノー"
+    },
+    {
+      "literal": "Ｙ",
+      "meaning": "条件が当てはまる",
+      "reading": "イエス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/jken-katsuyo1/260621-p3-vector.png"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "public/images/questions/jken-katsuyo1/260621-p3-vector.png"
+    }
+  ]
+}

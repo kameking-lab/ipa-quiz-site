@@ -1,0 +1,399 @@
+{
+  "question_id": "jken-katsuyo1-260621-m6-s3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260621_mondaijk01.pdf",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260621_kaitojk01.pdf"
+  },
+  "original": {
+    "prompt": "問題6の解答欄(3)に答えてください。",
+    "conditions": [
+      "問題6 この問題で使用する表計算ソフトの仕様を読み，各設問に答えよ。\n\n               この問題で使用する表計算ソフトの仕様は下記のとおりである。\n           CONCATENATE 関数\n               複数の文字列を結合して１つにまとめた文字列を返す。\n               書式：CONCATENATE(文字列１, 文字列２, …)\n\n           COUNTIF 関数\n               指定した範囲に含まれるセルのうち，条件に一致するセルの個数を返す。\n               書式：COUNTIF(範囲, 条件)\n\n           IF 関数\n               条件が真のときに真の場合，偽のときに偽の場合の計算結果や値を返す。\n               書式：IF(条件, 真の場合, 偽の場合)\n\n           OR 関数\n               論理式の評価が１つでも真であれば真，すべて偽であれば偽を返す。\n               書式：OR(論理式１，論理式２，…)\n\n           SUM 関数\n               指定した範囲に含まれる数値の合計値を返す。\n               書式：SUM(範囲)\n\n           SUMIF 関数\n               検索範囲の中から条件に一致するセルを検索し，合計範囲の中の対応するセルの合\n               計値を返す。\n               書式：SUMIF(検索範囲, 条件, 合計範囲)\n\n           VLOOKUP 関数\n               検索範囲から検索値を探し，位置で指定した列の値を返す。位置は１から始まる相\n               対的な値であり，検索範囲中に見つけた行の中で，左から何番目の列かを示す。な\n               お，検索方法は0の場合は完全に一致する値を探し，１の場合は検索値以下の最大\n               値を探す。ただし，１の場合の検索範囲は昇順に並べ替えておく必要がある。\n               書式：VLOOKUP(検索値，検索範囲，位置，検索方法)\n\n           WEEKDAY 関数\n               日付を表すシリアル値から曜日を表す数値(１～７：１が日曜，２が月曜，…，７\n               が土曜)を返す。\n               書式：WEEKDAY(シリアル値)\n\n 式\n     ＝に続いて計算式や関数などを入力する。\n\n セル番地の絶対参照\n     セル番地に＄を付けることで，絶対番地（絶対参照）を表す。\n\n 別シートの参照\n     ワークシート名に「！」を付けてセル位置を指定することにより，別のワークシー\n     トを参照できる。 例：ワークシート名「集計」のセルA1を参照する場合は，\n                                        「集計!A1」\n     と記述する。\n\n     お土産物を扱っているＪ商店は，道の駅に販売店を構えており，この販売店での販\n 売状況を集計するために表計算ソフトを使った。なお，ここで集計するのは 2026 年 3\n 月 1 日から 2026 年 3 月 31 日までの販売状況である。また，日付が格納されているセ\n ルは日付を表すシリアル値が格納されており，YYYY/MM/DD 形式の書式を設定してある。\n\n［商品ワークシートについて］\n     販売店で扱っている商品は 5 種類あり，商品コードの昇順に「商品」ワークシート\n に入力した。\n\n                          A  B      C\n                1     商品コード 商品名   価格\n                2    P001   商品Ａ     980\n                3    P002   商品Ｂ   1,280\n                4    P003   商品Ｃ   1,880\n                5    P004   商品Ｄ   2,300\n                6    P005   商品Ｅ   2,800\n\n                図１    「商品」ワークシート\n\n［販売員ワークシートについて］\n     販売店で勤務する販売員は 10 名おり，販売員コードの昇順に「販売員」ワークシー\n トに入力した。\n\n                図２   「販売員」ワークシート\n\n         ［祝日ワークシートについて］\n           平日と土日祝日（以下休日とする）別の集計をするため，2026 年の祝日を日付の昇\n          順に「祝日」ワークシートに入力した。\n                                    A          B\n                           1       日付         名称\n                           2    2026/01/01 元日\n                           3    2026/01/12 成人の日\n\n                           …\n\n                                    …\n\n                                              …\n                           18   2026/11/03 文化の日\n                           19   2026/11/23 勤労感謝の日\n                           図３       「祝日」ワークシート\n\n         ［販売ワークシートについて］\n           2026 年３月１日から 2026 年３月 31 日までの販売情報を「販売」ワークシートに入\n          力した。販売した順に格納されているため，日付の昇順には並んでいるが，商品コー\n          ドと販売員コードの並びは不定である。なお，データは 3000 行まで入力した。\n                                A        B    C  D\n                                       販売員 商品\n                     1        日付                販売数\n                                       コード コード\n                     2     2026/03/01 S005 P005    1\n                     3     2026/03/01 S006 P003    1\n                     …\n\n                                …\n\n                                        …\n\n                                               …\n\n                                                    …\n\n                    2999   2026/03/31 S004   P002       1\n                    3000   2026/03/31 S003   P001       5\n                           図４       「販売」ワークシート",
+      "＜設問１＞          次の「販売」ワークシートの拡張に関する記述中の                                に入れるべ\n き適切な字句を解答群から選べ。\n\n  図４の「販売」ワークシートを拡張して，E 列に販売金額，F 列と G 列に検索の処\n 理で利用する文字列を求める。\n                   A        B    C  D    E         F        G\n                          販売員 商品\n       1         日付                販売数 販売金額      検索１      検索２\n                          コード コード\n       2      2026/03/01 S005 P005    1  2,800 S005P005 P005休日\n       3      2026/03/01 S006 P003    1  1,880 S006P003 P003休日\n      …\n\n                   …\n\n                           …\n\n                                   …\n\n                                          …\n\n                                                  …\n\n                                                          …\n\n                                                                  …\n      2999    2026/03/31 S004    P002         1   1,280 S004P002 P002平日\n      3000    2026/03/31 S003    P001         5   4,900 S003P001 P001平日\n                        図５      拡張した「販売」ワークシート\n\n ・E 列は，商品の価格と販売数を基に販売金額を求める。次の式をセル E2 に入力し，\n  セル E3～E3000 に複写する。\n  ＝          (1)\n\n ・F 列は，販売員ごとに販売した商品を求めるため，販売員コードと商品コードを合\n  成した文字列を求める。次の式をセル F2 に入力し，セル F3～F3000 に複写する。\n  ＝ CONCATENATE(B2, C2)\n\n ・G 列は，商品が平日と休日（土日祝日）でどれくらい販売されているかを集計する\n  ため，商品コードと\"平日\"または\"休日\"を合成した文字列を求める。次の式をセル\n  G2 に入力し，セル G3～G3000 に複写する。\n  ＝ CONCATENATE(C2, IF(          (2)    , \"休日\", \"平日\") )",
+      "＜設問２＞     次の「販売員別集計」ワークシートの作成に関する記述中の          に\n          入れるべき適切な字句を解答群から選べ。\n\n           図５の拡張した「販売」ワークシートから，販売員ごと商品ごとの集計をする「販\n          売員別集計」ワークシートを作成する。なお，集計金額は３桁カンマ区切りの書式を，\n          割合はパーセント表示で小数点以下第１位まで表示する書式を設定している。\n\n                           図６    「販売員別集計」ワークシート\n\n          ・A 列の販売員コードと B 列の氏名は，「販売員」ワークシートから複写し，セル E1\n           ～I1 の商品コードおよびセル E2～I2 の商品名は「商品」ワークシートから複写し\n           た。\n\n         ・セル C3～C12 は，販売員ごとに販売額の合計を求める。次の式をセル C3 に入力し，\n           セル C4～C12 に複写する。\n           ＝     (3)\n\n          ・セル C13 は，販売額の合計を求める。次の式をセル C13 に入力した。\n           ＝ SUM(C3:C12)\n\n         ・セル D3～D12 には，C 列に求めた販売額が全体の何パーセントになるかを表示する。\n           セル D3 に次の式を入力し，セル D4～D12 に複写する。\n           ＝     (4)\n\n          ・セル E3～I3 は，販売員ごとの販売額に対する，販売員が販売した商品ごとの割合\n           を求める。次の式をセル E3 に入力し，セル E4～E12，およびセル F3～I12 に複写す\n           る。\n           ＝     (5)   /   (6)",
+      "＜設問３＞      次の「商品別集計」ワークシートの作成に関する記述中の                                に入\n れるべき適切な字句を解答群から選べ。\n\n  図５の拡張した「販売」ワークシートから，平日と休日（土日祝日）の販売数を集\n 計する「商品別集計」ワークシートを作成する。なお，販売数は３桁カンマ区切りの\n 書式を，割合はパーセント表示で小数点以下第１位まで表示する書式を設定している。\n\n                   図７   「商品別集計」ワークシート\n\n ・A 列の商品コードと B 列の商品名は「商品」ワークシートから複写した。\n・C 列は，平日の販売数の合計を商品ごとに求める。次の式をセル C3 に入力し，セル\n\n          C4～C7，およびセル E3～E7 に複写した。\n          ＝    (7)\n\n         ・セル C8 は，販売数の合計を求める。セル C8 に次の式を入力し，セル E8 に複写し\n          た。\n          ＝ SUM(C3:C7)\n\n         ・D 列は，販売数全体における各商品の割合を求める。セル D3 に次の式を入力し，セ\n          ル D4～D7，およびセル F3～F7 に複写した。\n          ＝    (8)"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "SUMIF(販売!$B2:$B3000, $A3, 販売!$E2:$E3000)"
+      },
+      {
+        "label_official": "イ",
+        "text": "SUMIF(販売!$B2:$E3000, $A$3, 販売!$B2:$E3000)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SUMIF(販売!B$2:B$3000, A3, 販売!E$2:E$3000)"
+      },
+      {
+        "label_official": "エ",
+        "text": "SUMIF(販売!E$2:E$3000, A3, 販売!B$2:E$3000)"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_label_official": "問題6(3)",
+    "shared_conditions_from": "jken-katsuyo1-260621-m6-s1"
+  },
+  "ask": {
+    "text": "販売員コードを条件に、販売額を合計する式を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q38.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。販売員別の集計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q38.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q38.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大問6の解答欄3です。販売員コードを条件に、販売額を合計する式を一つ選んでください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q38.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "表計算の見本です。販売員表は左にコード、右に氏名。販売員別集計は販売額と割合の右に商品別の列があります。商品別集計は左が商品コードと商品名、右は平日と休日それぞれの販売数と割合です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q38.c05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、サムイフ、かっこ、販売のドル記号ビー2からドル記号ビー3000、ドル記号エー3、販売のドル記号イー2からドル記号イー3000、かっことじ。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q38.c06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、サムイフ、かっこ、販売のドル記号ビー2からドル記号イー3000、ドル記号エードル記号3、販売のドル記号ビー2からドル記号イー3000、かっことじ。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q38.c07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、サムイフ、かっこ、販売のビードル記号2からビードル記号3000、エー3、販売のイードル記号2からイードル記号3000、かっことじ。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q38.c08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、サムイフ、かっこ、販売のイードル記号2からイードル記号3000、エー3、販売のビードル記号2からイードル記号3000、かっことじ。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q38.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "販売員コードを条件に、販売額を合計する式を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q38.c10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。サムイフ、かっこ、販売のビードル記号2からビードル記号3000、エー3、販売のイードル記号2からイードル記号3000、かっことじ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q38.c11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "セルは表計算の1つのマスです。式を複写するとき、ドル記号の直後の列や行は動きません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q38.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "販売員コードビー列で一致した行の金額イー列を合計する。販売員コード列ビーを条件範囲、金額列イーを合計範囲として行2から3000を固定する。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q38.c13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。空欄3に入れる式は、サムイフ、かっこ、販売のドル記号ビー2からドル記号ビー3000、ドル記号エー3、販売のドル記号イー2からドル記号イー3000、かっことじ。範囲の行が相対参照のため下へ複写すると検索、集計対象がずれる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q38.c14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄3に入れる式は、サムイフ、かっこ、販売のドル記号ビー2からドル記号イー3000、ドル記号エードル記号3、販売のドル記号ビー2からドル記号イー3000、かっことじ。条件範囲が複数列で、条件の販売員も固定される。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q38.c15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。空欄3に入れる式は、サムイフ、かっこ、販売のビードル記号2からビードル記号3000、エー3、販売のイードル記号2からイードル記号3000、かっことじ。販売員コード列ビーを条件範囲、金額列イーを合計範囲として行2から3000を固定する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q38.c16",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。空欄3に入れる式は、サムイフ、かっこ、販売のイードル記号2からイードル記号3000、エー3、販売のビードル記号2からイードル記号3000、かっことじ。金額を販売員コードと比較してしまい、合計範囲も適切でない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q38.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一致するか調べる列と、足し合わせる列を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "SUMIF(販売!$B2:$B3000, $A3, 販売!$E2:$E3000)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q38.c12",
+        "q38.c13"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "SUMIF(販売!$B2:$E3000, $A$3, 販売!$B2:$E3000)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q38.c12",
+        "q38.c14"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "SUMIF(販売!B$2:B$3000, A3, 販売!E$2:E$3000)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q38.c12",
+        "q38.c15"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "SUMIF(販売!E$2:E$3000, A3, 販売!B$2:E$3000)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q38.c12",
+        "q38.c16"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q38.c12",
+      "kind": "calc",
+      "title": "販売員別の集計",
+      "rows": [
+        [
+          "条件範囲",
+          "B列の販売員コード"
+        ],
+        [
+          "合計値",
+          "E列の金額"
+        ]
+      ],
+      "pinned_numbers": [
+        "販売ワークシート 2〜3000行",
+        "販売員 B列",
+        "金額 E列"
+      ],
+      "progressive": true,
+      "caption": "式を複写したときの参照先"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SUMIF",
+      "meaning": "条件に当てはまる値を足す関数",
+      "reading": "サムイフ"
+    },
+    {
+      "literal": "B2",
+      "meaning": "図表や用語を識別する英字と番号",
+      "reading": "ビー2"
+    },
+    {
+      "literal": "B3000",
+      "meaning": "図表や用語を識別する英字と番号",
+      "reading": "ビー3000"
+    },
+    {
+      "literal": "A3",
+      "meaning": "図表や用語を識別する英字と番号",
+      "reading": "エー3"
+    },
+    {
+      "literal": "E2",
+      "meaning": "図表や用語を識別する英字と番号",
+      "reading": "イー2"
+    },
+    {
+      "literal": "E3000",
+      "meaning": "図表や用語を識別する英字と番号",
+      "reading": "イー3000"
+    },
+    {
+      "literal": "!",
+      "meaning": "シート名とセル番地の区切り",
+      "reading": "の"
+    },
+    {
+      "literal": "$",
+      "meaning": "表計算で直後の列または行を固定",
+      "reading": "ドル記号"
+    },
+    {
+      "literal": ":",
+      "meaning": "セル範囲の始点と終点の区切り",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "図表や用語を識別する英字と番号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "図表や用語を識別する英字と番号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "E",
+      "meaning": "図表や用語を識別する英字と番号",
+      "reading": "イー"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲の区切り",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    },
+    {
+      "id": "figure2",
+      "kind": "table",
+      "audio_mode": "full"
+    },
+    {
+      "id": "figure3",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/jken-katsuyo1/260621-p15-figure1.png",
+    "https://www.kakomon-ai.jp/images/questions/jken-katsuyo1/260621-p18-figure1.png",
+    "https://www.kakomon-ai.jp/images/questions/jken-katsuyo1/260621-p19-figure1.png"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "public/images/questions/jken-katsuyo1/260621-p15-figure1.png"
+    },
+    {
+      "kind": "figure",
+      "path": "public/images/questions/jken-katsuyo1/260621-p18-figure1.png"
+    },
+    {
+      "kind": "figure",
+      "path": "public/images/questions/jken-katsuyo1/260621-p19-figure1.png"
+    }
+  ]
+}
