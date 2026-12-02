@@ -42,7 +42,7 @@
     }
   ],
   "ask": {
-    "text": "この単眼鏡の倍率で正しいのはどれか。1つ選んでください。",
+    "text": "対物レンズの焦点距離が15センチ、接眼レンズが5センチの単眼鏡の正しい倍率を1つ選べ。",
     "direction": "correct",
     "selection": "one"
   },
@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.0",
       "error_span": "2.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason"
     },
     {
@@ -60,7 +60,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.5",
       "error_span": "2.5",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason"
     },
     {
@@ -76,7 +76,7 @@
       "verdict": "incorrect",
       "judgement_span": "3.5",
       "error_span": "3.5",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason"
     },
     {
@@ -84,7 +84,7 @@
       "verdict": "incorrect",
       "judgement_span": "4.0",
       "error_span": "4.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason"
     }
   ],
@@ -200,7 +200,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "この単眼鏡の倍率で正しいのはどれか。一つ選んでください。",
+      "say": "対物レンズの焦点距離が15センチ、接眼レンズが5センチの単眼鏡の正しい倍率を1つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -220,7 +220,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "三番は倍率三倍でした。条件は、光が先に入る対物レンズの焦点距離が十五センチ、目に近い接眼レンズの焦点距離の大きさが五センチです。倍率の大きさは、対物の距離を接眼の距離の大きさで割ります。十五を五で割ると三倍です。",
+      "say": "3番は3倍でした。光が先に入る対物レンズの焦点距離は15センチメートル。目に近い接眼レンズの焦点距離の大きさは5センチメートルです。単眼鏡の倍率は、前者を後者で割って求めます。同じ単位なので、15を5で割ると3倍です。1番は2倍、2番は2.5倍、4番は3.5倍、5番は4倍でした。4つとも、同じ割り算で出た3倍とは一致しません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -228,7 +228,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "倍率を出すときは、対物レンズの焦点距離を分子にします。",
+      "say": "単眼鏡の倍率は、焦点距離の単位をそろえ、対物レンズの値を接眼レンズの値の大きさで割ります。",
       "transform_codes": [],
       "choice_label": null
     }
