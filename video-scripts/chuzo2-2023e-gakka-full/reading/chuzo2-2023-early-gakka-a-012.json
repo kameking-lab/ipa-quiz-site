@@ -21,7 +21,7 @@
     "answer_official_label": "×"
   },
   "ask": {
-    "text": "この記述は正しいですか。まるかばつを1つ選んでください。",
+    "text": "250ワットのヒータを10時間使うと、電力量は25キロワット時ですか。○か×か。",
     "direction": "other",
     "selection": "one"
   },
@@ -68,7 +68,7 @@
       "id": "ask-5",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "この記述は正しいですか。まるかばつを1つ選んでください。",
+      "say": "250ワットのヒータを10時間使うと、電力量は25キロワット時ですか。まるかばつか。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -86,7 +86,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "問題の記述は、250ワットのヒータを10時間使用した場合の消費電力は、25kWhであるという内容でした。",
+      "say": "問題の記述は、250ワットのヒータを10時間使用した場合の消費電力は、25キロワット時であるという内容でした。",
       "transform_codes": [
         "format"
       ],
@@ -96,7 +96,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "250ワットは0点25kWなので、10時間分の電力量は0点25かける10イコール2点5kWhです。原文の、消費電力、は、単位kWhに対応する電力量として計算します。",
+      "say": "ばつです。25キロワット時という値は誤りです。条件は250ワットのヒータを10時間使うことです。250ワットをキロワットに直すと0.25です。使った電力量は、電力に使用時間を掛けます。0.25かける10は、2.5キロワット時です。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -104,7 +104,7 @@
       "id": "summary-9",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "原文の、消費電力、は、単位kWhに対応する電力量として計算します。",
+      "say": "キロワットはその時の電力、キロワット時は何時間かにわたって使った電力量です。",
       "transform_codes": [
         "format"
       ],
@@ -138,22 +138,33 @@
   "visuals": [
     {
       "after_segment": [
-        "reason-7",
-        "reason-8"
+        "reason-8",
+        "summary-9"
       ],
-      "kind": "compare",
-      "title": "250Wのヒータの特性",
+      "kind": "calc",
+      "title": "ヒータの電力量",
       "rows": [
         [
-          "問題の判断",
-          "誤り"
+          "電力の単位",
+          "250 W = 0.25 kW"
         ],
         [
-          "理由",
-          "250Wは0.25kWなので、10時間分の電力量は0.25×10＝2.5kWhです"
+          "電力量",
+          "0.25 × 10 = 2.5 kWh"
         ]
       ],
-      "caption": "真偽を分けるポイント"
+      "pinned_numbers": [
+        "250 W",
+        "10 時間"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kWh",
+      "meaning": "電力量の単位",
+      "reading": "キロワット時"
     }
   ]
 }
