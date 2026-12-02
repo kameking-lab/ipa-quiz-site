@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "メタボリックシンドロームの診断基準項目はどれか。aの記述、皮下脂肪蓄積。bの記述、血圧高値。cの記述、空腹時高血糖。dの記述、低HDLコレステロール血症。eの記述、高尿酸血症。",
+      "say": "メタボリックシンドロームの診断基準項目はどれか。エーの記述、皮下脂肪蓄積。ビーの記述、血圧高値。シーの記述、空腹時高血糖。ディーの記述、低HDLコレステロール血症。イーの記述、高尿酸血症。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -64,7 +65,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。a、b、c。",
+      "say": "1番。エー、ビー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -75,7 +76,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。a、b、e。",
+      "say": "2番。エー、ビー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -86,7 +87,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。a、d、e。",
+      "say": "3番。エー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -97,7 +98,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。b、c、d。",
+      "say": "4番。ビー、シー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -108,7 +109,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。c、d、e。",
+      "say": "5番。シー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -129,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。b、c、dです。",
+      "say": "正解は4番。ビー、シー、ディーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「b、c、d」という内容でした。血圧高値、空腹時高血糖、低HDLコレステロール血症はいずれも診断基準項目です。",
+      "say": "4番は「ビー、シー、d」という内容でした。血圧高値、空腹時高血糖、低HDLコレステロール血症はいずれも診断基準項目です。",
       "transform_codes": [
         "label",
         "format"
@@ -151,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「a、b、c」という内容でした。aの記述、は皮下脂肪ではなく内臓脂肪の蓄積、腹囲、が基準項目であり、皮下脂肪蓄積は項目ではない。",
+      "say": "1番は「エー、ビー、c」という内容でした。エーの記述、は皮下脂肪ではなく内臓脂肪の蓄積、腹囲、が基準項目であり、皮下脂肪蓄積は項目ではない。",
       "transform_codes": [
         "label",
         "format",
@@ -163,7 +164,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「a、b、e」という内容でした。a、皮下脂肪蓄積、とe、高尿酸血症、はいずれも診断基準項目ではない。",
+      "say": "2番は「エー、ビー、e」という内容でした。エー、皮下脂肪蓄積、とイー、高尿酸血症、はいずれも診断基準項目ではない。",
       "transform_codes": [
         "label",
         "format"
@@ -174,7 +175,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「a、d、e」という内容でした。aの記述、とeが基準項目ではない。dのみが基準項目です。",
+      "say": "3番は「エー、ディー、e」という内容でした。エーの記述、とイーが基準項目ではない。ディーのみが基準項目です。",
       "transform_codes": [
         "label",
         "format",
@@ -186,7 +187,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「c、d、e」という内容でした。cの記述、とdは項目だが、e、高尿酸血症、は基準項目ではない。",
+      "say": "5番は「シー、ディー、e」という内容でした。シーの記述、とディーは項目だが、イー、高尿酸血症、は基準項目ではない。",
       "transform_codes": [
         "label",
         "format",
@@ -212,7 +213,7 @@
       "judgement_span": "ａ、ｂ、ｃ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -220,7 +221,7 @@
       "judgement_span": "ａ、ｂ、ｅ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -228,7 +229,7 @@
       "judgement_span": "ａ、ｄ、ｅ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -236,7 +237,7 @@
       "judgement_span": "ｂ、ｃ、ｄ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "5",
@@ -244,7 +245,7 @@
       "judgement_span": "ｃ、ｄ、ｅ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -282,6 +283,31 @@
       "literal": "c ",
       "meaning": "記述ラベル",
       "reading": "cの記述、"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
     }
   ],
   "visuals": [

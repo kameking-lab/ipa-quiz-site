@@ -63,11 +63,12 @@
       "id": "s03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "図の回路でVoが10ボルトになるVi、V、はどれか。ただし、Aは理想演算増幅器とする。",
+      "say": "図の回路でVoが10ボルトになるVi、ブイ、はどれか。ただし、エーは理想演算増幅器とする。",
       "transform_codes": [
         "format",
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -146,9 +147,10 @@
       "id": "s10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "図の回路でVoが10ボルトになるVi、V、はどれですか。1つ選んでください。",
+      "say": "図の回路でVoが10ボルトになるVi、ブイ、はどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -167,7 +169,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「3」という内容でした。条件は、10ボルトです。Vの添字oイコール10、Vの添字i引く2、にVの添字oイコール10ボルトを入れるとVの添字iイコール3ボルトになる。",
+      "say": "3番は「3」という内容でした。条件は、10ボルトです。ブイの添字oイコール10、ブイの添字i引く2、にブイの添字oイコール10ボルトを入れるとブイの添字iイコール3ボルトになる。理由は残りの選択肢にも共通します。1番の「1」と2番の「2」。4番の「4」と5番の「5」も、同じ条件で外れます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,9 +182,10 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "要点は、Vの添字oイコール10、Vの添字i引く2、にVの添字oイコール10ボルトを入れるとVの添字iイコール3ボルトになる。",
+      "say": "要点は、ブイの添字oイコール10、ブイの添字i引く2、にブイの添字oイコール10ボルトを入れるとブイの添字iイコール3ボルトになる。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     }
@@ -210,7 +213,7 @@
       "judgement_span": "3",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -274,6 +277,16 @@
       "literal": "_",
       "meaning": "添字",
       "reading": "の添字"
+    },
+    {
+      "literal": "V",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "A",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
     }
   ],
   "visuals": [

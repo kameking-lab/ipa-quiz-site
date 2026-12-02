@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「急性硬膜外血腫」という内容でした。頭蓋内の血腫はFASTの対象外で、頭部CTで診断します。",
+      "say": "1番は「急性硬膜外血腫」という内容でした。頭蓋内の血腫はFASTの対象外で、頭部シーティーで診断します。",
       "transform_codes": [
         "label",
         "format"
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「肩関節脱臼」という内容でした。関節脱臼はFASTの対象外で、診察とX線などで診断します。",
+      "say": "3番は「肩関節脱臼」という内容でした。関節脱臼はFASTの対象外で、診察とエックス線などで診断します。",
       "transform_codes": [
         "label",
         "format"
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「大腿骨頸部骨折」という内容でした。骨折はFASTの対象外で、X線やCTなどで診断します。",
+      "say": "5番は「大腿骨頸部骨折」という内容でした。骨折はFASTの対象外で、エックス線やシーティーなどで診断します。",
       "transform_codes": [
         "label",
         "format"
@@ -208,7 +208,7 @@
       "judgement_span": "急性硬膜外血腫",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -216,7 +216,7 @@
       "judgement_span": "外傷性気胸",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -224,7 +224,7 @@
       "judgement_span": "肩関節脱臼",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -232,7 +232,7 @@
       "judgement_span": "腹腔内出血",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "5",
@@ -240,7 +240,7 @@
       "judgement_span": "大腿骨頸部骨折",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "visuals": [
@@ -258,6 +258,18 @@
           "FASTの対象である腹腔内の液体貯留、出血、に当たるため、正解です"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CT",
+      "meaning": "略語の読み",
+      "reading": "シーティー"
+    },
+    {
+      "literal": "X",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エックス"
     }
   ]
 }

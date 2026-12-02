@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "人工心肺による体外循環中に起こりうる生体反応はどれか。aの記述、溶血。bの記述、カプセル化。cの記述、がん化。dの記述、石灰化。eの記述、補体活性化。",
+      "say": "人工心肺による体外循環中に起こりうる生体反応はどれか。エーの記述、溶血。ビーの記述、カプセル化。シーの記述、がん化。ディーの記述、石灰化。イーの記述、補体活性化。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -64,7 +65,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。a、b。",
+      "say": "1番。エー、ビー。",
       "transform_codes": [
         "label",
         "format"
@@ -75,7 +76,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。a、e。",
+      "say": "2番。エー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -86,7 +87,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。b、c。",
+      "say": "3番。ビー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -97,7 +98,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。c、d。",
+      "say": "4番。シー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -108,7 +109,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。d、e。",
+      "say": "5番。ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -129,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。a、eです。",
+      "say": "正解は2番。エー、イーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「a、e」という内容でした。人工心肺は、手術中などに心臓と肺の働きを助ける装置です。溶血と補体活性化は、血液ポンプの機械的ストレスと人工材料表面との接触により起こりうる反応です。",
+      "say": "2番は「エー、e」という内容でした。人工心肺は、手術中などに心臓と肺の働きを助ける装置です。溶血と補体活性化は、血液ポンプの機械的ストレスと人工材料表面との接触により起こりうる反応です。",
       "transform_codes": [
         "label",
         "format"
@@ -151,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「a、b」という内容でした。a、溶血、は起こりえます。b、カプセル化、は、体内に埋め込まれた材料を線維組織が包む慢性の反応であり、短時間の体外循環中の反応ではありません。",
+      "say": "1番は「エー、b」という内容でした。エー、溶血、は起こりえます。ビー、カプセル化、は、体内に埋め込まれた材料を線維組織が包む慢性の反応であり、短時間の体外循環中の反応ではありません。",
       "transform_codes": [
         "label",
         "format"
@@ -162,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「b、c」という内容でした。b、カプセル化、は慢性の異物反応、c、がん化、は長期の発がん性に関わる問題です。いずれも体外循環中には起こりません。",
+      "say": "3番は「ビー、c」という内容でした。ビー、カプセル化、は慢性の異物反応、シー、がん化、は長期の発がん性に関わる問題です。いずれも体外循環中には起こりません。",
       "transform_codes": [
         "label",
         "format"
@@ -173,7 +174,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「c、d」という内容でした。c、がん化、とd、石灰化、はいずれも長期埋植で問題となる反応です。体外循環中の反応ではありません。",
+      "say": "4番は「シー、d」という内容でした。シー、がん化、とディー、石灰化、はいずれも長期埋植で問題となる反応です。体外循環中の反応ではありません。",
       "transform_codes": [
         "label",
         "format"
@@ -184,7 +185,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「d、e」という内容でした。e、補体活性化、は起こりえます。d、石灰化、は人工弁などの長期埋植で問題となるもので、体外循環中の反応ではありません。",
+      "say": "5番は「ディー、e」という内容でした。イー、補体活性化、は起こりえます。ディー、石灰化、は人工弁などの長期埋植で問題となるもので、体外循環中の反応ではありません。",
       "transform_codes": [
         "label",
         "format"
@@ -209,7 +210,7 @@
       "judgement_span": "ａ、ｂ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -217,7 +218,7 @@
       "judgement_span": "ａ、ｅ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -225,7 +226,7 @@
       "judgement_span": "ｂ、ｃ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -233,7 +234,7 @@
       "judgement_span": "ｃ、ｄ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -241,7 +242,7 @@
       "judgement_span": "ｄ、ｅ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -269,6 +270,31 @@
       "literal": "e.",
       "meaning": "記述ラベル",
       "reading": "eの記述、"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
     }
   ],
   "visuals": [

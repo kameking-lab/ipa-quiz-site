@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "医用テレメータの電波受信について正しいのはどれか。aの記述、隣接チャネルの使用は受信障害の原因になる。bの記述、近隣病院の医用テレメータとの混信がありうる。cの記述、携帯電話の電波は医用テレメータの受信に影響を及ぼす。dの記述、受信範囲を広げるには送信機の出力を上げる。eの記述、受信アンテナシステムにはブースタを設置する。",
+      "say": "医用テレメータの電波受信について正しいのはどれか。エーの記述、隣接チャネルの使用は受信障害の原因になる。ビーの記述、近隣病院の医用テレメータとの混信がありうる。シーの記述、携帯電話の電波は医用テレメータの受信に影響を及ぼす。ディーの記述、受信範囲を広げるには送信機の出力を上げる。イーの記述、受信アンテナシステムにはブースタを設置する。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -64,7 +65,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。a、b、c。",
+      "say": "1番。エー、ビー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -75,7 +76,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。a、b、e。",
+      "say": "2番。エー、ビー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -86,7 +87,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。a、d、e。",
+      "say": "3番。エー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -97,7 +98,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。b、c、d。",
+      "say": "4番。ビー、シー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -108,7 +109,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。c、d、e。",
+      "say": "5番。シー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -129,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。a、b、eです。",
+      "say": "正解は2番。エー、ビー、イーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「a、b、e」という内容でした。正解です。a、隣接チャネルによる受信障害、b、近隣病院との混信、e、ブースタの設置、がいずれも正しい記述です。",
+      "say": "2番は「エー、ビー、e」という内容でした。正解です。エー、隣接チャネルによる受信障害、ビー、近隣病院との混信、イー、ブースタの設置、がいずれも正しい記述です。",
       "transform_codes": [
         "label",
         "format"
@@ -151,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「a、b、c」という内容でした。a、bは正しい記述ですが、cが誤りです。医用テレメータの受信への影響要因とはされていません。eも正しいため、この組合せでは不十分です。",
+      "say": "1番は「エー、ビー、c」という内容でした。エー、ビーは正しい記述ですが、シーが誤りです。医用テレメータの受信への影響要因とはされていません。eも正しいため、この組合せでは不十分です。",
       "transform_codes": [
         "label",
         "format"
@@ -162,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「a、d、e」という内容でした。a、eは正しい記述ですが、dが誤りです。送信出力は法令で上限があるため、出力を上げて範囲を広げることはできません。bも正しい記述なので、この組合せでは不十分です。",
+      "say": "3番は「エー、ディー、e」という内容でした。エー、イーは正しい記述ですが、ディーが誤りです。送信出力は法令で上限があるため、出力を上げて範囲を広げることはできません。bも正しい記述なので、この組合せでは不十分です。",
       "transform_codes": [
         "label",
         "format"
@@ -173,7 +174,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「b、c、d」という内容でした。bは正しい記述ですが、cとdが誤りです。aとeが正しいのに含まれていません。",
+      "say": "4番は「ビー、シー、d」という内容でした。ビーは正しい記述ですが、シーとディーが誤りです。エーとイーが正しいのに含まれていません。",
       "transform_codes": [
         "label",
         "format"
@@ -184,7 +185,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「c、d、e」という内容でした。cとdは誤りで、eだけが正しい記述です。aとbが正しいのに含まれていません。",
+      "say": "5番は「シー、ディー、e」という内容でした。シーとディーは誤りで、eだけが正しい記述です。エーとビーが正しいのに含まれていません。",
       "transform_codes": [
         "label",
         "format"
@@ -209,7 +210,7 @@
       "judgement_span": "ａ、ｂ、ｃ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -217,7 +218,7 @@
       "judgement_span": "ａ、ｂ、ｅ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -225,7 +226,7 @@
       "judgement_span": "ａ、ｄ、ｅ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -233,7 +234,7 @@
       "judgement_span": "ｂ、ｃ、ｄ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -241,7 +242,7 @@
       "judgement_span": "ｃ、ｄ、ｅ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -269,6 +270,31 @@
       "literal": "e.",
       "meaning": "記述ラベル",
       "reading": "eの記述、"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
     }
   ],
   "visuals": [

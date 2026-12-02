@@ -63,10 +63,11 @@
       "id": "s03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "図のフローチャートでaに20を入力したとき、出力Sはどれか。ただし、a mod 2、はaを2で割った余りを表す。",
+      "say": "図のフローチャートでエーに20を入力したとき、出力エスはどれか。ただし、エー mod 2、はエーを2で割った余りを表す。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "label"
       ],
       "choice_label": null
     },
@@ -145,9 +146,10 @@
       "id": "s10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "図のフローチャートでaに20を入力したとき、出力Sはどれですか。1つ選んでください。",
+      "say": "図のフローチャートでエーに20を入力したとき、出力エスはどれですか。1つ選んでください。",
       "transform_codes": [
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -241,7 +243,7 @@
       "judgement_span": "90",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "2",
@@ -249,7 +251,7 @@
       "judgement_span": "100",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     },
     {
       "choice_label": "3",
@@ -257,7 +259,7 @@
       "judgement_span": "110",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
@@ -265,7 +267,7 @@
       "judgement_span": "210",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s15"
     },
     {
       "choice_label": "5",
@@ -273,7 +275,7 @@
       "judgement_span": "220",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s16"
     }
   ],
   "figures": [
@@ -306,6 +308,16 @@
       "literal": "...",
       "meaning": "省略記号",
       "reading": "、"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "S",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エス"
     }
   ],
   "visuals": [

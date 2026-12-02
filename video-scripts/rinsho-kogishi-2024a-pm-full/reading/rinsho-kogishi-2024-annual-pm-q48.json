@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "電磁波について正しいのはどれか。aの記述、縦波である。bの記述、質量を有する。cの記述、波長が短いほどエネルギーは大きい。dの記述、伝播速度は真空中で一定である。eの記述、マイクロ波は赤外線よりも周波数が高い。",
+      "say": "電磁波について正しいのはどれか。エーの記述、縦波である。ビーの記述、質量を有する。シーの記述、波長が短いほどエネルギーは大きい。ディーの記述、伝播速度は真空中で一定である。イーの記述、マイクロ波は赤外線よりも周波数が高い。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -64,7 +65,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。a、b。",
+      "say": "1番。エー、ビー。",
       "transform_codes": [
         "label",
         "format"
@@ -75,7 +76,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。a、e。",
+      "say": "2番。エー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -86,7 +87,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。b、c。",
+      "say": "3番。ビー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -97,7 +98,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。c、d。",
+      "say": "4番。シー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -108,7 +109,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。d、e。",
+      "say": "5番。ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -129,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。c、dです。",
+      "say": "正解は4番。シー、ディーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「c、d」という内容でした。周波数は、1秒当たりに繰り返す回数です。正解です。c、波長が短いほどエネルギーが大きい、とd、真空中の伝播速度は一定、はどちらも正しい記述です。",
+      "say": "4番は「シー、d」という内容でした。周波数は、1秒当たりに繰り返す回数です。正解です。シー、波長が短いほどエネルギーが大きい、とディー、真空中の伝播速度は一定、はどちらも正しい記述です。",
       "transform_codes": [
         "label",
         "format"
@@ -151,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「a、b」という内容でした。a、bのどちらも誤りです。電磁波は横波で、質量を持ちません。",
+      "say": "1番は「エー、b」という内容でした。エー、ビーのどちらも誤りです。電磁波は横波で、質量を持ちません。",
       "transform_codes": [
         "label",
         "format"
@@ -162,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「a、e」という内容でした。a、縦波、もeも誤りです。電磁波は横波で、マイクロ波は赤外線より周波数が低くなります。",
+      "say": "2番は「エー、e」という内容でした。エー、縦波、もeも誤りです。電磁波は横波で、マイクロ波は赤外線より周波数が低くなります。",
       "transform_codes": [
         "label",
         "format"
@@ -173,7 +174,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「b、c」という内容でした。b、質量を有する、は誤りです。cは正しい記述ですが、dも正しいため、この組合せでは不十分です。",
+      "say": "3番は「ビー、c」という内容でした。ビー、質量を有する、は誤りです。シーは正しい記述ですが、dも正しいため、この組合せでは不十分です。",
       "transform_codes": [
         "label",
         "format"
@@ -184,7 +185,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「d、e」という内容でした。dは正しい記述ですが、eが誤りです。マイクロ波は赤外線より周波数が低くなります。",
+      "say": "5番は「ディー、e」という内容でした。ディーは正しい記述ですが、イーが誤りです。マイクロ波は赤外線より周波数が低くなります。",
       "transform_codes": [
         "label",
         "format"
@@ -209,7 +210,7 @@
       "judgement_span": "ａ、ｂ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -217,7 +218,7 @@
       "judgement_span": "ａ、ｅ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -225,7 +226,7 @@
       "judgement_span": "ｂ、ｃ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "4",
@@ -233,7 +234,7 @@
       "judgement_span": "ｃ、ｄ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "5",
@@ -241,7 +242,7 @@
       "judgement_span": "ｄ、ｅ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -269,6 +270,31 @@
       "literal": "e.",
       "meaning": "記述ラベル",
       "reading": "eの記述、"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
     }
   ],
   "visuals": [

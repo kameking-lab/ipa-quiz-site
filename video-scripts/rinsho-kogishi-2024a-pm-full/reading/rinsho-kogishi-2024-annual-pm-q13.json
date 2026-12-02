@@ -53,10 +53,11 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "手術患者の肺血栓塞栓症の予防法はどれか。aの記述、早期離床。bの記述、酸素療法。cの記述、抗血小板療法。dの記述、間欠的空気圧迫法、IPC、eの記述、弾性ストッキングの装着。",
+      "say": "手術患者の肺血栓塞栓症の予防法はどれか。エーの記述、早期離床。ビーの記述、酸素療法。シーの記述、抗血小板療法。ディーの記述、間欠的空気圧迫法、IPC、イーの記述、弾性ストッキングの装着。",
       "transform_codes": [
         "format",
-        "oral_syntax"
+        "oral_syntax",
+        "label"
       ],
       "choice_label": null
     },
@@ -64,7 +65,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。a、b、c。",
+      "say": "1番。エー、ビー、シー。",
       "transform_codes": [
         "label",
         "format"
@@ -75,7 +76,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。a、b、e。",
+      "say": "2番。エー、ビー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -86,7 +87,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。a、d、e。",
+      "say": "3番。エー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -97,7 +98,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。b、c、d。",
+      "say": "4番。ビー、シー、ディー。",
       "transform_codes": [
         "label",
         "format"
@@ -108,7 +109,7 @@
       "id": "s07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。c、d、e。",
+      "say": "5番。シー、ディー、イー。",
       "transform_codes": [
         "label",
         "format"
@@ -129,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。a、d、eです。",
+      "say": "正解は3番。エー、ディー、イーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「a、d、e」という内容でした。早期離床、IPC、弾性ストッキングはいずれも下肢静脈のうっ滞を防ぐ予防法です。",
+      "say": "3番は「エー、ディー、e」という内容でした。早期離床、IPC、弾性ストッキングはいずれも下肢静脈のうっ滞を防ぐ予防法です。",
       "transform_codes": [
         "label",
         "format"
@@ -151,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「a、b、c」という内容でした。a、早期離床、は予防法だが、b、酸素療法、は低酸素に対する治療であり、血栓予防にはならない。c、抗血小板療法、も、静脈血栓の予防の主体ではない。",
+      "say": "1番は「エー、ビー、c」という内容でした。エー、早期離床、は予防法だが、ビー、酸素療法、は低酸素に対する治療であり、血栓予防にはならない。シー、抗血小板療法、も、静脈血栓の予防の主体ではない。",
       "transform_codes": [
         "label",
         "format"
@@ -162,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「a、b、e」という内容でした。aの記述、とeは予防法だが、b、酸素療法、は血栓形成を防がないため含まれない。",
+      "say": "2番は「エー、ビー、e」という内容でした。エーの記述、とイーは予防法だが、ビー、酸素療法、は血栓形成を防がないため含まれない。",
       "transform_codes": [
         "label",
         "format",
@@ -174,7 +175,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「b、c、d」という内容でした。b、酸素療法、とc、抗血小板療法、は、手術患者の静脈血栓予防の標準的な方法ではない。d、IPC、だけが予防法です。",
+      "say": "4番は「ビー、シー、d」という内容でした。ビー、酸素療法、とシー、抗血小板療法、は、手術患者の静脈血栓予防の標準的な方法ではない。ディー、IPC、だけが予防法です。",
       "transform_codes": [
         "label",
         "format"
@@ -185,7 +186,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「c、d、e」という内容でした。dの記述、とeは予防法だが、c、抗血小板療法、は静脈血栓の予防の主体ではない。静脈血栓には抗凝固療法を用いる。a、早期離床、が含まれていない点でも不適切です。",
+      "say": "5番は「シー、ディー、e」という内容でした。ディーの記述、とイーは予防法だが、シー、抗血小板療法、は静脈血栓の予防の主体ではない。静脈血栓には抗凝固療法を用いる。エー、早期離床、が含まれていない点でも不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -211,7 +212,7 @@
       "judgement_span": "ａ、ｂ、ｃ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -219,7 +220,7 @@
       "judgement_span": "ａ、ｂ、ｅ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -227,7 +228,7 @@
       "judgement_span": "ａ、ｄ、ｅ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
@@ -235,7 +236,7 @@
       "judgement_span": "ｂ、ｃ、ｄ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
@@ -243,7 +244,7 @@
       "judgement_span": "ｃ、ｄ、ｅ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -281,6 +282,31 @@
       "literal": "d ",
       "meaning": "記述ラベル",
       "reading": "dの記述、"
+    },
+    {
+      "literal": "a",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "文中のラベルまたは記号",
+      "reading": "イー"
     }
   ],
   "visuals": [
