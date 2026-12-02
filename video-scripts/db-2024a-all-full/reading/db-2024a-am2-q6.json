@@ -29,7 +29,7 @@
     "answer_official_label": "エ"
   },
   "ask": {
-    "text": "どの組織にも所属でき、兼務をしないことを表すクラス図はどれですか。",
+    "text": "従業員は階層内のどの組織にも所属でき、兼務はしません。それを表すUMLのクラス図はどれですか。",
     "direction": "other",
     "selection": "one"
   },
@@ -145,7 +145,7 @@
       "id": "am2-06-09-ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "どの組織にも所属でき、兼務をしないことを表すクラス図はどれですか。",
+      "say": "従業員は階層内のどの組織にも所属でき、兼務はしません。それを表すユーエムエルのクラス図はどれですか。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -171,7 +171,7 @@
       "id": "am2-06-11-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "組織と従業員の関連線で、組織側の多重度を読みます。",
+      "say": "組織と従業員を結ぶ線の、組織側の数字を読みます。この数字を多重度と呼びます。従業員1人に結び付く組織の数を表します。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -236,7 +236,7 @@
       "id": "am2-06-16-summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "組織側が1なので所属は一つです。階層は組織の自己関連で表します。",
+      "say": "兼務できるかは、従業員1人に対して組織が何個結び付くかを読み取って判断します。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -284,7 +284,7 @@
   "symbols": [
     {
       "literal": "UML",
-      "meaning": "記号、単位または略称",
+      "meaning": "クラスや関係を図で表すための共通の表記法",
       "reading": "ユーエムエル"
     }
   ],
