@@ -29,7 +29,7 @@
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "日本産業規格、JIS、に規定するセラミックタイルに関する記述として、不適当なものはどれか。1つ選んでください。",
+    "text": "日本産業規格、JIS、に規定するセラミックタイルに関する記述として、不適当なものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
@@ -48,9 +48,10 @@
       "id": "q12.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "日本産業規格、JIS、に規定するセラミックタイルに関する記述として、不適当なものはどれか。",
+      "say": "日本産業規格、ジス、に規定するセラミックタイルに関する記述として、不適当なものはどれか。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -106,7 +107,7 @@
       "id": "q12.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "日本産業規格、JIS、に規定するセラミックタイルに関する記述として、不適当なものはどれか。1つ選んでください。",
+      "say": "日本産業規格、ジス、に規定するセラミックタイルに関する記述として、不適当なものを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -116,10 +117,11 @@
       "id": "q12.08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、壁の有機系接着剤によるタイル後張り工法で施工するタイルには、裏あしがなくてはならないです。",
+      "say": "正解は2番。選ぶのは不適当な記述です。壁の有機系接着剤によるタイル後張り工法で施工するタイルには、裏あしがなくてはならないです。",
       "transform_codes": [
         "format",
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "2"
     },
@@ -247,6 +249,13 @@
         "q12.11": 2,
         "q12.12": 3
       }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "日本産業規格",
+      "reading": "ジス"
     }
   ]
 }
