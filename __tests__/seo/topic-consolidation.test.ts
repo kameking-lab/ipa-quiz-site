@@ -38,6 +38,16 @@ describe("topic consolidation", () => {
     }
   });
 
+  it("sends a double-encoded topic directly to its final destination", () => {
+    const canonical = "/topics/" + encodeURIComponent("第32回");
+    const destination = topicRedirectForPath(canonical);
+    expect(destination).toBeDefined();
+    const request = new NextRequest("https://example.com/topics/" + encodeURIComponent(encodeURIComponent("第32回")) + "?from=bookmark");
+    const response = middleware(request);
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe("https://example.com" + destination + "?from=bookmark");
+  });
+
   it("lists every retained cross-exam topic exactly once", () => {
     const paths = [...renderTopicsSitemapXml().matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(SITE_BASE_URL, ""));
     expect(paths).toEqual(getAllTopics().map(t => "/topics/" + encodeURIComponent(t.slug)));

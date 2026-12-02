@@ -1,4 +1,4 @@
-import duplicates from "../lib/seo/ipa-archive-duplicates.json";
+import duplicates from "../docs/question-sources/ipa-archive-duplicates.json";
 import { IPA_TOP_CODES } from "../lib/seo/ipa-top";
 import { isPracticeReadyQuestion } from "../lib/questions/filter";
 import { questionPagePath } from "../lib/seo/question-url";

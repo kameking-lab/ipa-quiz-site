@@ -2747,7 +2747,6 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
       { session: "eigo-hikki", urlSlug: "eigo-hikki", expectedQuestions: 24, label: "英語（筆記）", categories: ["英語"] },
       { session: "eigo-kaiwa", urlSlug: "eigo-kaiwa", expectedQuestions: 7, label: "英会話（公式設問文）", categories: ["英語"] },
-      { session: "eikaiwa", urlSlug: "eikaiwa", expectedQuestions: 7, label: "英会話（2026年9月期）", categories: ["英語"] },
     ],
 
     seasons: ["march", "september"], yearRange: { start: 2022, end: 2026 },
