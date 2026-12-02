@@ -25,3 +25,4 @@
 - 解説スライド 63 問の表示セグメントを照合し、計算形式 18 問の `pinned_numbers` を検査しました。図の入力を特定し、表示サイズと音声合成後の検査は制作工程に申し送りました。
 - 正本と公式正答の不一致や選択肢の読み落としを解消できない 44 問を保留へ移しました。理由は `manifest.json` に記録しています。
 - 公表元の正答表を収録した保存版PDFで、登録済みの正答を照合しました。[基礎能力](https://koumuin-saiyo.jp/wp-content/uploads/2025/10/65a915e0949f3d935698cda2edf9699f.pdf) [専門A](https://koumuin-saiyo.jp/wp-content/uploads/2025/10/f92baa0151c1b7370c67243754c39abb.pdf) [専門B](https://koumuin-saiyo.jp/wp-content/uploads/2025/10/6efa26c245f702d4eb6b4a8875ac6a1f.pdf)
+- 問い直しを3問で見直し、求める値や組合せ、全てを挙げる条件、該当する判例条件が伝わるようにしました。
