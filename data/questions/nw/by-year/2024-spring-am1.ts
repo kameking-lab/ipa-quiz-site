@@ -167,15 +167,25 @@ export const NW_QUESTIONS_2024_SPRING_AM1: Question[] = [
     "difficulty": 3,
     "question": "入力がAとB, 出力がYの論理回路を動作させたとき、図のタイムチャートが得られた。この論理回路として、適切なものはどれか。",
     "choices": {
-      "ア": "A, Bを入力とするANDゲート",
-      "イ": "A, Bを入力とするNANDゲート",
-      "ウ": "A, Bを入力とするXORゲート",
-      "エ": "A, Bを入力とするORゲート"
+      "ア": "XORゲート",
+      "イ": "XNORゲート",
+      "ウ": "NANDゲート",
+      "エ": "NORゲート"
     },
     "answer": "ウ",
-    "explanation": "ウのXORゲートが正解となるのは、XORゲートの真理値表に基づけば、両方の入力が一致しない場合にのみ出力が1（ON）となり、それ以外の場合は出力が0（OFF）となるためです。タイムチャートで観測された出力Yのパターンは、まさにこのXORゲートの特性と一致しています。\n\nアのANDゲートは、両方の入力が1のときにのみ出力が1となるため、タイムチャートの出力パターンとは異なります。イのNANDゲートはANDゲートの否定であり、両方の入力が1のときのみ出力が0となるため、これもタイムチャートとは一致しません。エのORゲートは、いずれか一方または両方の入力が1のときにのみ出力が1となるため、タイムチャートの出力パターンとは異なります。",
+    "explanation": "タイムチャートは、入力と出力が時間とともにどう変わるかを示します。図では、AとBがともに1の区間だけ、Yが0になります。ANDは両方が1のときだけ1を出すので、その出力を反転するNANDがこの波形に一致します。正解はウです。",
+    "choiceExplanations": {
+      "ア": "XORは2つの入力が異なるときだけ1を出します。図ではAとBがともに0のときにもYが1なので、一致しません。",
+      "イ": "XNORは2つの入力が同じときだけ1を出します。図ではAとBがともに1のときYが0なので、一致しません。",
+      "ウ": "NANDはANDの出力を反転し、2つの入力がともに1のときだけ0を出します。図の波形と一致します。",
+      "エ": "NORは2つの入力がともに0のときだけ1を出します。図ではAが0、Bが1のときにもYが1なので、一致しません。"
+    },
+    "explanationCoverage": "full",
     "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_1/2024h06h_nw_am1_qs.pdf",
+    "imageUrls": ["/questions/ipa-audit-20260924/st-2024h-am1-q7.png"],
+    "imageAltTexts": ["入力A・Bと出力Yのタイムチャート、および選択肢ア〜エの回路記号。"],
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf#page=7",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf#page=1",
     "license": "IPA-public"
   },
   {
