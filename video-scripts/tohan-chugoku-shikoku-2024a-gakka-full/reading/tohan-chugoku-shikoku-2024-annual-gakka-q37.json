@@ -195,7 +195,7 @@
       "id": "q37.15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ビー、シーの組合せでした。記述ごとに確認します。",
+      "say": "4番は、ビー、シーの組合せでした。同じ記述の判定を、ほかの組合せにも使います。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -247,10 +247,54 @@
       "choice_label": null
     },
     {
+      "id": "q37.a419",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーを含む組合せです。エーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q37.a420",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エーを含む組合せです。エーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q37.a421",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エーを含む組合せです。エーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q37.a422",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、ビーを含まない組合せです。ビーの記述は正しいので、必要な記述が抜けています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q37.20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "間質性肺炎は一過性にとどまる場合もあるが、悪化して肺線維症に移行することがあります。",
+      "say": "組合せは、条件に合う記述を先に拾い、余計な記述や抜けがないかを確かめます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -267,9 +311,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q37.16",
-        "q37.17",
-        "q37.18",
-        "q37.19"
+        "q37.a419"
       ]
     },
     {
@@ -280,9 +322,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q37.16",
-        "q37.17",
-        "q37.18",
-        "q37.19"
+        "q37.a420"
       ]
     },
     {
@@ -293,9 +333,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q37.16",
-        "q37.17",
-        "q37.18",
-        "q37.19"
+        "q37.a421"
       ]
     },
     {
@@ -304,7 +342,13 @@
       "judgement_span": "ｂ、ｃ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q37.15"
+      "covered_by": [
+        "q37.15",
+        "q37.16",
+        "q37.17",
+        "q37.18",
+        "q37.19"
+      ]
     },
     {
       "choice_label": "5",
@@ -313,18 +357,16 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q37.16",
         "q37.17",
-        "q37.18",
-        "q37.19"
+        "q37.a422"
       ]
     }
   ],
   "symbols": [
     {
-      "literal": "a ",
+      "literal": "a",
       "meaning": "記述のラベル",
-      "reading": "エー。"
+      "reading": "エー"
     },
     {
       "literal": "(",
@@ -337,19 +379,19 @@
       "reading": "、"
     },
     {
-      "literal": "b ",
+      "literal": "b",
       "meaning": "記述のラベル",
-      "reading": "ビー。"
+      "reading": "ビー"
     },
     {
-      "literal": "c ",
+      "literal": "c",
       "meaning": "記述のラベル",
-      "reading": "シー。"
+      "reading": "シー"
     },
     {
-      "literal": "d ",
+      "literal": "d",
       "meaning": "記述のラベル",
-      "reading": "ディー。"
+      "reading": "ディー"
     },
     {
       "literal": "a",
@@ -385,19 +427,19 @@
       "title": "体の局所に現れる医薬品の副作用",
       "rows": [
         [
-          "エー",
+          "a",
           "粘膜筋板を越える欠損や出血による黒色便は消化性潰瘍の説明で"
         ],
         [
-          "ビー",
+          "b",
           "薬剤性の不整脈は、代謝や排泄の低下や他剤との相互作用で発症しやすくなるため"
         ],
         [
-          "シー",
+          "c",
           "間質性肺炎は一過性にとどまる場合もあるが、悪化して肺線維症に移行することがある"
         ],
         [
-          "ディー",
+          "d",
           "薬剤性の喘息は発症から短時間で急速に悪化することがあり、呼吸困難が現れたら迅速な対応が必要となる"
         ]
       ],
