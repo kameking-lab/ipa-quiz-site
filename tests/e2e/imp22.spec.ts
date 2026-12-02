@@ -21,7 +21,7 @@ test("the qualification referral opens a prefilled plan that can be exported", a
 
 test("retired sitemap and legacy qualification URLs have the intended status", async ({ request }) => {
   const redirect = await request.get("/sc/2024/fall?utm_source=legacy", { maxRedirects: 0 });
-  expect(redirect.status()).toBe(308);
+  expect(redirect.status()).toBe(301);
   expect(redirect.headers().location).toMatch(/\/sc\/2024-autumn\?utm_source=legacy$/);
   const parent = await request.get("/chori", { maxRedirects: 0 });
   expect(parent.status()).toBe(308);
@@ -29,7 +29,7 @@ test("retired sitemap and legacy qualification URLs have the intended status", a
   expect((await request.get("/sitemap/essays.xml")).status()).toBe(410);
   expect((await request.get("/sc/2099/spring")).status()).toBe(410);
   const question = await request.get("/q/sc/2024/fall/am-i/08", { maxRedirects: 0 });
-  expect(question.status()).toBe(308);
+  expect(question.status()).toBe(301);
   expect(question.headers().location).toMatch(/\/q\/sc\/2024-autumn\/am1\/q8$/);
 });
 

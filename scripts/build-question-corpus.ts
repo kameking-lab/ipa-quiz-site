@@ -1,3 +1,4 @@
+import { buildIpaArchiveIndex } from "./build-ipa-archive-index";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -46,6 +47,10 @@ async function main() {
     manifest.lazyExams[exam] = store(questions);
   }
   writeFileSync(join(dir, "manifest.json"), JSON.stringify(manifest));
+  // Keep the small archive routing table in sync with the corpus used by this deployment.
+  const archive = buildIpaArchiveIndex(ALL_QUESTIONS);
+  const lines = Object.entries(archive).map(([paper, rules]) => `  ${JSON.stringify(paper)}: ${JSON.stringify(rules)}`);
+  writeFileSync(join(root, "lib/seo/ipa-archive-index.json"), "{\n" + lines.join(",\n") + "\n}\n");
   const restored = openQuestionCorpus();
   function same(actual: Question[], expected: Question[], label: string) {
     if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error(`Question corpus mismatch: ${label}`);

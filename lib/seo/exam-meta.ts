@@ -1,12 +1,10 @@
+import { isIndexableCategoryCollection } from "./collection-policy";
 import {DENKEN1_NATIVE_FIELD_COUNT, DENKEN1_NATIVE_QUESTIONS, DENKEN1_NATIVE_YEARS_LABEL, DENKEN1_PUBLISHED_ORIGINAL_COUNT} from "@/lib/denken1/native";
 import { DENKO2_SKILL_PROBLEMS } from "@/lib/denko2/skills";
 
 import { QUESTIONS_BY_EXAM } from "@/data/questions";
 
 import { fp2May2026CoverageLabel } from "@/data/questions/fp2";
-
-
-import { DENKEN3_PUBLISHED_ORIGINAL_COUNT } from "@/lib/denken3/native";
 
 import type { ExamCode, Question } from "@/lib/questions/types";
 
@@ -462,16 +460,16 @@ export function getQuestionsByExamStrict(exam: ExamCode): Question[] {
 
 }
 
-/**
- * /[exam]/topic/[category] ページが実在するか（= strict プールに同分野の
- * 問題が 1 件以上あるか）。topic ルートは dynamicParams=false かつ pool 空で
- * notFound() するため、空分野へのリンクは 404 になる。問題詳細ページが分野
- * リンクを張ってよいかの単一の判定源。
- */
+/** Only link to categories advertised by the exam sitemap. */
 export function examTopicPageExists(exam: ExamCode, category: string): boolean {
-
-    return getQuestionsByExamStrict(exam).some((q) => q.category === category);
-
+    let count = 0;
+    for (const q of QUESTIONS_BY_EXAM[exam] ?? []) {
+        if (q.category === category && isPracticeReadyQuestion(q)) {
+            count++;
+            if (isIndexableCategoryCollection(count)) return true;
+        }
+    }
+    return false;
 }
 
 export interface YearSeasonGroup {

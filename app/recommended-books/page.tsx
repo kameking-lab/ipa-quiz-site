@@ -54,16 +54,6 @@ export default function RecommendedBooksIndexPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "ItemList",
-        name: "IPA試験別 おすすめ問題集",
-        itemListElement: EXAM_ORDER.map((exam, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          name: `${EXAM_LABELS[exam]} おすすめ問題集`,
-          url: `${SITE_BASE_URL}/recommended-books/${exam}`,
-        })),
-      },
-      {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "ホーム", item: SITE_BASE_URL },

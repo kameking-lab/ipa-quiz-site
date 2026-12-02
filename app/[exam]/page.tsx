@@ -1,3 +1,4 @@
+import { isIndexableCategoryCollection } from "@/lib/seo/collection-policy";
 import { NextExamSchedule } from "@/components/exam/NextExamSchedule";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLink";
@@ -13,16 +14,11 @@ import { ArrowRight, ChevronRight, Clock, Code2, PenLine, TrendingUp } from "luc
 import type { ExamCode } from "@/lib/questions/types";
 import { publicExamLabel as examLabel } from "@/lib/exam-naming/history";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
-import { ORG_ID, buildOrgNode } from "@/lib/seo/structured-data";
 import { EXAM_STATS } from "@/lib/seo/exam-stats";
 import { FP2_PRACTICAL_EDITIONS, getPracticalEdition } from "@/lib/fp2/practical";
 import { FP3_PRACTICAL_EDITIONS, getPracticalEdition as getFp3PracticalEdition } from "@/lib/fp3/practical";
 import {
-  EXAM_DESCRIPTIONS,
-  examFullName,
   examMetaDescription,
-  examTopDescription,
-  examTopTitle,
   getAvailableExams,
   getQuestionsByExamStrict,
   groupByCategory,
@@ -158,76 +154,13 @@ export default async function ExamTopPage({
       missingSpecialist: sessions.includes("am1") && !sessions.includes("am2"),
     };
   });
-  const categories = groupByCategory(questions);
+  const categories = groupByCategory(questions).filter(group => isIndexableCategoryCollection(group.count));
   const absUrl = `${SITE_BASE_URL}/${exam}`;
   const externalQualification = getQualificationByExamCode(code);
 
-  const credentialId = `${absUrl}#credential`;
-  const courseNode = {
-    "@type": "Course",
-    "@id": `${absUrl}#course`,
-    name: `${examFullName(code)} 過去問学習コース`,
-    description: examTopDescription(code, publishedOriginalCount),
-    url: absUrl,
-    inLanguage: "ja",
-    courseCode: code.toUpperCase(),
-    isAccessibleForFree: true,
-    educationalLevel: "Professional",
-    teaches: categories.map((c) => c.category).slice(0, 12),
-    offers: [
-      {
-        "@type": "Offer",
-        price: 0,
-        priceCurrency: "JPY",
-        availability: "https://schema.org/InStock",
-        url: absUrl,
-      },
-    ],
-    provider: {
-      "@type": "EducationalOrganization",
-      "@id": ORG_ID,
-    },
-    hasCourseInstance: {
-      "@type": "CourseInstance",
-      courseMode: "online",
-      inLanguage: "ja",
-    },
-  };
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      // Define the full Organization node so the Course.provider `@id` reference
-      // resolves to a node with name/logo/sameAs within this document. Google
-      // evaluates each page independently and does not follow `@id` to the home
-      // page, so without this the provider has no resolvable name on all 13
-      // exam hubs (sitemap priority 0.9).
-      buildOrgNode(),
-      {
-        "@type": "CollectionPage",
-        "@id": `${absUrl}#collection`,
-        name: examTopTitle(code),
-        description: examTopDescription(code, publishedOriginalCount),
-        url: absUrl,
-        inLanguage: "ja",
-        about: { "@id": credentialId },
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        "@id": credentialId,
-        name: examFullName(code),
-        credentialCategory: "Certification",
-        url: absUrl,
-        inLanguage: "ja",
-        description: EXAM_DESCRIPTIONS[code] ?? `${examLabel(code)}の国家試験。`,
-        recognizedBy: {
-          "@type": "Organization",
-          name: externalQualification?.administrator ?? "情報処理推進機構（IPA）",
-          url: externalQualification?.officialQuestionsUrl ?? "https://www.ipa.go.jp/",
-        },
-        educationalLevel: "Professional",
-        competencyRequired: categories.map((c) => c.category).slice(0, 12),
-      },
-      courseNode,
       {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -552,10 +485,6 @@ export default async function ExamTopPage({
                   論述の練習問題を見る
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-              </Button>
-              <Button className="min-h-11 min-w-11 h-auto whitespace-normal py-2.5" asChild variant="outline" size="sm">
-                {/* 業種別サンプルは複数形 /essays/[exam] (200・noindex)。 */}
-                <Link href={`/essays/${code}`}>業種別 練習答案サンプル</Link>
               </Button>
             </div>
           </section>

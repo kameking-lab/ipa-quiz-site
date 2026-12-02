@@ -159,6 +159,9 @@ const nextConfig: NextConfig = {
     "/api/billing/question": ["./data/exam-library/papers/*.json", "./data/exam-library/presentation/*.json"],
     "/api/mobile/paper-results": ["./data/exam-library/papers/*.json", "./data/exam-library/presentation/*.json"],
   },
+  // Resolve archive spelling and the slash together in middleware. Other paths
+  // keep the usual slash redirect after the specific static redirect rules.
+  skipTrailingSlashRedirect: true,
   async redirects() {
     return [
       ...QUALIFICATION_GROUPS.filter(group => !Object.hasOwn(group.members, group.slug)).map(group => ({
@@ -234,6 +237,11 @@ const nextConfig: NextConfig = {
       // /trust (旧「信頼性ポリシー — なぜ過去問AIが選ばれるのか」) は同インテントの
       // /why-kakomon-ai（「過去問AI を選ぶ理由」）に統合済。301 で誘導する。
       { source: "/trust", destination: "/why-kakomon-ai", permanent: true },
+      {
+        source: "/:path((?!(?:q/[^/]+(?:/[^/]+){0,4}|ap/(?:q/[^/]+/[^/]+|[^/]+/[^/]+/[^/]+)|topics/[^/]+|[^/]+/topic/[^/]+|[^/]+/(?:[0-9]|[rh][0-9]|%)[^/]*(?:/[^/]+)?)/$).+)/",
+        destination: "/:path",
+        permanent: true,
+      },
     ];
   },
   // The Vercel build skips Next's built-in type check (12-68s per build).
