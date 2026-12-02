@@ -129,7 +129,9 @@
       "role": "ask",
       "source_ref": "prompt",
       "say": "曲げた鋼板の展開長さについて、適切なものを1つ選べ。",
-      "transform_codes": [],
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": null
     },
     {
@@ -146,12 +148,20 @@
       "id": "q47.12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハの、974ミリメートル、についてです。条件は、板厚20ミリメートル、内側の曲げ半径90ミリメートルです。両端の寸法は400ミリメートル、全体の高さは300ミリメートルです。板の真ん中では曲げても伸び縮みしないとして、半径90に板厚の半分10を足します。中立面の半径は100ミリメートルです。端の直線は400から外側の半径110を引き、1本290ミリメートルです。中央の直線は300から板厚20と半径2つ分の200を引き、80ミリメートルです。90度の曲がり2つは合計半円なので、半径100に円周率3.14を掛けて314ミリメートル。すべて足して974ミリメートルです。",
+      "say": "ハ。974ミリメートル。条件は、板厚20ミリメートル、内側の曲げ半径90ミリメートルです。両端の寸法は400ミリメートル、全体の高さは300ミリメートルです。板の真ん中では曲げても伸び縮みしないとして、半径90に板厚の半分10を足します。中立面の半径は100ミリメートルです。端の直線は400から外側の半径110を引き、1本290ミリメートルです。中央の直線は300から板厚20と半径2つ分の200を引き、80ミリメートルです。90度の曲がり2つは合計半円なので、半径100に円周率3.14を掛けて314ミリメートル。すべて足して974ミリメートルです。",
       "transform_codes": [
         "number_unit",
         "format"
       ],
       "choice_label": "ハ"
+    },
+    {
+      "id": "q47.alt",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "これらは同じ理由で外れるので、まとめます。イの780ミリメートル、ロの800ミリメートル、ニの980ミリメートル。これらの選択肢は、条件を使った今の計算結果に合いません。",
+      "transform_codes": [],
+      "choice_label": null
     },
     {
       "id": "q47.13",
@@ -169,7 +179,7 @@
       "judgement_span": "780mm",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q47.12"
+      "covered_by": "q47.alt"
     },
     {
       "choice_label": "ロ",
@@ -177,7 +187,7 @@
       "judgement_span": "800mm",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q47.12"
+      "covered_by": "q47.alt"
     },
     {
       "choice_label": "ハ",
@@ -193,7 +203,7 @@
       "judgement_span": "980mm",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q47.12"
+      "covered_by": "q47.alt"
     }
   ],
   "symbols": [

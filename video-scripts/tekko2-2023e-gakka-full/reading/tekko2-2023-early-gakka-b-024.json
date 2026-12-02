@@ -102,7 +102,9 @@
       "role": "ask",
       "source_ref": "prompt",
       "say": "日本産業規格によれば、浸透探傷試験の略語について、正しいものを1つ選べ。",
-      "transform_codes": [],
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": null
     },
     {
@@ -119,12 +121,20 @@
       "id": "q49.09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの、ピーティー、についてです。ピーティーは浸透探傷試験を表します。",
+      "say": "イ。ピーティー。ピーティーは浸透探傷試験を表します。",
       "transform_codes": [
         "label",
         "format"
       ],
       "choice_label": "イ"
+    },
+    {
+      "id": "q49.alt",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "これらは同じ理由で外れるので、まとめます。ロのエムティー、ハのアールティー、ニのユーティー。この問いで必要な値や条件は、先ほど確かめたピーティーです。",
+      "transform_codes": [],
+      "choice_label": null
     },
     {
       "id": "q49.10",
@@ -152,7 +162,7 @@
       "judgement_span": "MT",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q49.09"
+      "covered_by": "q49.alt"
     },
     {
       "choice_label": "ハ",
@@ -160,7 +170,7 @@
       "judgement_span": "RT",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q49.09"
+      "covered_by": "q49.alt"
     },
     {
       "choice_label": "ニ",
@@ -168,7 +178,7 @@
       "judgement_span": "UT",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q49.09"
+      "covered_by": "q49.alt"
     }
   ],
   "symbols": [
