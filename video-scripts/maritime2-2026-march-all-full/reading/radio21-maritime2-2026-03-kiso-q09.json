@@ -33,7 +33,7 @@
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "位相差と時間差について、正しいものを1つ選んでください。",
+    "text": "10メガヘルツの正弦波交流で、位相差が4分の3パイラジアンになる時間差を1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -107,7 +107,7 @@
       "id": "q79.07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "位相差と時間差について、正しいものを1つ選んでください。",
+      "say": "10メガヘルツの正弦波交流で、位相差が4分の3パイラジアンになる時間差を1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,10 +138,11 @@
       "id": "q79.10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、「25.0ナノ秒」という内容でした。25.0 nsは一周期の4分の1、すなわちパイと2 radに相当し4分の3パイではない。",
+      "say": "2番は、「25.0ナノ秒」という内容でした。25ナノ秒は1周期の4分の1なので、位相差は2分のパイラジアンです。問題の位相差は4分の3パイラジアンです。",
       "transform_codes": [
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "formula"
       ],
       "choice_label": "2"
     },
@@ -149,10 +150,11 @@
       "id": "q79.11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、「12.5ナノ秒」という内容でした。12.5 nsは一周期の8分の1、すなわち4分のパイ radに相当する。",
+      "say": "3番は、「12.5ナノ秒」という内容でした。12.5ナノ秒は1周期の8分の1なので、位相差は4分のパイラジアンです。",
       "transform_codes": [
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "formula"
       ],
       "choice_label": "3"
     },
@@ -160,10 +162,11 @@
       "id": "q79.12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、「10.0ナノ秒」という内容でした。10.0 nsは一周期の10分の1で位相5分のパイ radに相当し、指定位相と違う。",
+      "say": "4番は、「10.0ナノ秒」という内容でした。10ナノ秒は1周期の10分の1なので、位相差は5分のパイラジアンです。",
       "transform_codes": [
         "oral_syntax",
-        "number_unit"
+        "number_unit",
+        "formula"
       ],
       "choice_label": "4"
     },
@@ -272,6 +275,21 @@
       "literal": "1/10",
       "meaning": "分数",
       "reading": "10分の1"
+    },
+    {
+      "literal": "π/2",
+      "meaning": "直角",
+      "reading": "2分のパイ"
+    },
+    {
+      "literal": "rad",
+      "meaning": "角度の単位",
+      "reading": "ラジアン"
+    },
+    {
+      "literal": "ns",
+      "meaning": "時間の単位",
+      "reading": "ナノ秒"
     }
   ]
 }
