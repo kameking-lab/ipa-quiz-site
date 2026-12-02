@@ -33,7 +33,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "英文の空欄エーから空欄イーに入る語句の組合せを一つ選んでください。",
+    "text": "動物園や水族館についての英文で、空欄AからEに入る語句の適切な組合せを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -144,7 +144,7 @@
       "id": "q4.10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "英文の空欄エーから空欄イーに入る語句の組合せを一つ選んでください。",
+      "say": "動物園や水族館についての英文で、空欄エーからイーに入る語句の適切な組合せを1つ選んでください。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference"
@@ -167,7 +167,7 @@
       "id": "q4.12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番の内容は、seen、high、of、welfare、Whileです。seen as、high standards、lack of、animal welfare が文脈に適する。最後の While は、すべての動物園が完璧というわけではないが、という譲歩を表します。",
+      "say": "3番は、シーン、ハイ、オヴ、ウェルフェア、ワイルです。「見なされる」にシーン、「高い基準」にハイ、「欠如」に続くのはオヴです。ウェルフェアは動物の福祉です。最後のワイルは、完璧ではない施設もあると認めて本題につなぎます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -178,7 +178,7 @@
       "id": "q4.13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番の文を振り返ります。smelled、average、for、health、If。からと見なされる、は seen as、欠如は lack of を使う。前後は譲歩の関係で、仮定を表す If では合わない。",
+      "say": "1番は、施設が何かと見なされる箇所に、においを表すスメルドを置いています。また、最後は「もし」を表すイフです。ここは条件を仮定する場面ではなく、一部の施設には問題があると認めたうえで話を進めています。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -189,7 +189,7 @@
       "id": "q4.14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番の文を振り返ります。tasted、poor、with、behavior、Since。高い水準、は high standards であり、理由の Since よりも譲歩の While が文脈に合う。",
+      "say": "2番は基準をポア、つまり低いとしており、質の高い世話という本文の説明に合いません。最後を理由でつなぐシンスも文の関係に合いません。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -200,7 +200,7 @@
       "id": "q4.15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番の文を振り返ります。heard、minimal、on、appearance、Because。top-quality care は高い基準に対応する。動物福祉には animal welfare を使い、最終文では譲歩を示しています。",
+      "say": "4番は動物の外見を意味するアピアランスを入れています。この文で触れるのは動物の生活が良い状態に保たれるか、つまり福祉です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -211,7 +211,7 @@
       "id": "q4.16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番の文を振り返ります。touched、low、by、diet、Although。Although で譲歩は表せるが、Aは seen、Bは high、Cは of、Dは welfare が文意や用法に合う。",
+      "say": "5番は最後がオールゾウです。この語でも「そうではあるが」とつなげます。ただし、それまでの空欄で、見なされる、高い基準、欠如、動物福祉を表せていません。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -222,7 +222,7 @@
       "id": "q4.17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最後の While は、すべての動物園が完璧というわけではないが、という譲歩を表します。",
+      "say": "複数の空欄があるときは、単語の意味、前後の語との組合せ、文と文の関係を手がかりにします。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -290,6 +290,43 @@
           "seen as"
         ]
       ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "seen",
+      "reading": "シーン",
+      "meaning": "見なされることを表す過去分詞"
+    },
+    {
+      "literal": "high",
+      "reading": "ハイ",
+      "meaning": "高い"
+    },
+    {
+      "literal": "of",
+      "reading": "オヴ",
+      "meaning": "欠如しているものを導く前置詞"
+    },
+    {
+      "literal": "welfare",
+      "reading": "ウェルフェア",
+      "meaning": "福祉"
+    },
+    {
+      "literal": "While",
+      "reading": "ワイル",
+      "meaning": "ここでは一部を認めながら話をつなぐ接続詞"
+    },
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "設問の点・変数または空欄のラベル"
+    },
+    {
+      "literal": "E",
+      "reading": "イー",
+      "meaning": "設問の点・変数または空欄のラベル"
     }
   ]
 }
