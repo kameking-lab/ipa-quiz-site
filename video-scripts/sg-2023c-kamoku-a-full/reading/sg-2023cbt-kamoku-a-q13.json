@@ -71,9 +71,9 @@
     "answer_official_label": "エ"
   },
   "ask": {
-    "text": "該当するものだけを全て挙げた組合せを、解答群の中から選べ。",
+    "text": "リスク値が基準の5を超える情報資産だけを全て挙げた組合せを1つ選んでください。",
     "direction": "other",
-    "selection": "all"
+    "selection": "one"
   },
   "segments": [
     {
@@ -98,9 +98,10 @@
       "id": "q13.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "A社は、分析・計測機器などの販売及び機器を利用した試料の分析受託業務を行う分析機器メーカーである。A社では、図1の、情報セキュリティリスクアセスメント手順、に従い、年一度、情報セキュリティリスクアセスメントを行っている。",
+      "say": "エー社は、分析・計測機器などの販売及び機器を利用した試料の分析受託業務を行う分析機器メーカーである。エー社では、図1の、情報セキュリティリスクアセスメント手順、に従い、年一度、情報セキュリティリスクアセスメントを行っている。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -209,9 +210,10 @@
       "id": "q13.13",
       "role": "condition",
       "source_ref": "conditions[9]",
-      "say": "A社の情報セキュリティリーダーである Bさんは、年次の情報セキュリティリスクアセスメントを行い、結果を情報資産管理台帳に表1のとおり記載した。",
+      "say": "エー社の情報セキュリティリーダーである ビーさんは、年次の情報セキュリティリスクアセスメントを行い、結果を情報資産管理台帳に表1のとおり記載した。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": null,
       "pause_after_sec": 0.6
@@ -429,7 +431,7 @@
       "id": "q13.32",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "該当するものだけを全て挙げた組合せを、解答群の中から選べ。",
+      "say": "リスク値が基準の5を超える情報資産だけを全て挙げた組合せを1つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -719,6 +721,16 @@
       "literal": "・",
       "meaning": "数式の積または記号の区切り",
       "reading": "、"
+    },
+    {
+      "literal": "A社",
+      "meaning": "事例に出てくる会社の呼び名",
+      "reading": "エー社"
+    },
+    {
+      "literal": "Bさん",
+      "meaning": "事例に出てくる人の呼び名",
+      "reading": "ビーさん"
     }
   ],
   "original_pages": [
