@@ -470,7 +470,7 @@
     ]
   },
   "pol10": {
-    "checked_at": "2026-12-02T16:12:47+09:00",
+    "checked_at": "2026-12-02T16:15:46+09:00",
     "baseline": "4cc0bb98f0ddd3907d0405919a360535a2b98365",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "brief_revision": "3753a63d66e8482d3261a6119d2c5125d49aecb4",
@@ -480,11 +480,12 @@
     "mechanical_status": "PASS",
     "checks": [
       "manifestの問IDと台本の対応、本文と選択肢の発話参照、発話IDと必須ロール",
-      "公式本文・公式正答、正解発表、スライド、変更対象外の発話をaud10と照合",
-      "説明対象の肢とcovered_byの発話参照、問い直しの字数と文頭の断片"
+      "公式本文・公式正答、表示用の問い、正解発表、スライドと全セグメントのID・参照・変更対象外の発話をaud10と照合",
+      "説明対象の肢とcovered_byの発話参照、読み上げの問いの字数と文頭の断片、変更した発話に残る英字と演算記号"
     ],
     "limitations": [
-      "正答の出典はaud10の記録を参照。",
+      "正答の根拠はaud10の照合記録を参照した。",
+      "問いと解説の読み合わせは、修正箇所と機械検査で抽出した候補を対象とした。",
       "音声合成・ASR・描画検査は未実施。"
     ],
     "results": [
@@ -496,7 +497,7 @@
       {
         "question_id": "ishi-2026-annual-mondai-a-q2",
         "status": "PASS",
-        "sha256": "d4386bae063e36f102525107f0ece0bda2f027a89b079ba8130bb4a62ff437cb",
+        "sha256": "23aa04c580fb75f7dda4fc08ef117daad21c375fde7d5988998000a4581a3f9e",
         "changes": [
           "ask"
         ]
@@ -514,7 +515,7 @@
       {
         "question_id": "ishi-2026-annual-mondai-a-q5",
         "status": "PASS",
-        "sha256": "86cf05952c26c0668ae95862a00bfacdf467248105c4bea9576e6add0964c6e7",
+        "sha256": "9a5204909b23f320e6e15df3e322925b5166bf36c2c16f6e7ae0fe89141fa5a9",
         "changes": [
           "ask"
         ]
@@ -532,9 +533,10 @@
       {
         "question_id": "ishi-2026-annual-mondai-a-q8",
         "status": "PASS",
-        "sha256": "2acaaf3654b704575cff8feebae7fbe2924ac70381d7e1a28205515d37b9be42",
+        "sha256": "cf3fd86730e2515f1dd5f6f2657b97d233979d9414f512aac49c1bc48534d563",
         "changes": [
-          "ask"
+          "ask",
+          "choice_recap"
         ]
       },
       {
@@ -550,7 +552,7 @@
       {
         "question_id": "ishi-2026-annual-mondai-a-q11",
         "status": "PASS",
-        "sha256": "a5ffee581811707d88431950eabadf3a01f3fca7f939b1f6aa936c18fdc740cd",
+        "sha256": "e03e2b071bff843be2feec5bebcec092d9149298391a5c942ee4fc6e7f3f4f1b",
         "changes": [
           "ask"
         ]
@@ -563,7 +565,7 @@
       {
         "question_id": "ishi-2026-annual-mondai-a-q13",
         "status": "PASS",
-        "sha256": "d843f221e3680941b9194355e298e488881dedc95717a7e9619831659a72a500",
+        "sha256": "a60c1ade8bd8dc041e44ea1b38085a537f3d18d28a75b163d44f1017473873ea",
         "changes": [
           "ask"
         ]
@@ -578,6 +580,10 @@
         "status": "PASS",
         "sha256": "ea9f1efa2d2826c9ceb7274f29de42ae2cc5983dc10e70bcc8e9d63ee7d3c4fd"
       }
-    ]
+    ],
+    "brief_revision_rechecked": "569d9bf9da99777de062a086f2dcea8f5417c4d6",
+    "legacy_unit_checker": {
+      "available": false
+    }
   }
 }
