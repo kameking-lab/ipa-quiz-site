@@ -1,0 +1,773 @@
+{
+  "question_id": "radio21-maritime1-2026-03-kogaku-b-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime1/2026-03/kaijyo-tu-1-kogaku-b.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime1/2026-03/kaijyo-tu-1-kogaku-b-kaito.pdf",
+    "question_data_path": "data/questions/maritime1/two-sittings.json",
+    "transcript": "画像に収録された原文と全選択肢を試験問題のPDFで照合した。式は分母や根号の範囲を括弧で明示した。"
+  },
+  "original": {
+    "prompt": "次の記述は、送信点から十分遠方における電界強度の計算式を誘導する過程を述べたものである。空欄に入れるべき字句を下の番号から選べ。",
+    "conditions": [
+      "(1) 等方性アンテナの放射電力を P₀〔W〕とすると、そのアンテナから半径 d〔m〕の球面を通過する電波の単位面積当たりの電力 w は次式によって表される。式①、w＝［ア］〔W/m²〕。",
+      "(2) 一方、ポインチング電力（電力束密度）p は、電界強度 E〔V/m〕、磁界強度 H〔A/m〕を用いて、次式で表すことができる。式②、p＝［イ］〔W/m²〕。自由空間の固有インピーダンスを Z₀〔Ω〕とすれば、E と H との間には E＝Z₀H の関係がある。Z₀＝［ウ］〔Ω〕を代入して、式②は次式となる。式③、p＝［エ］〔W/m²〕。",
+      "(3) 等方性アンテナから距離 d の点における E は、式①と③から、次式となる。E＝［オ］〔V/m〕。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "P₀/(4πd²)"
+      },
+      {
+        "label_official": "2",
+        "text": "EH"
+      },
+      {
+        "label_official": "3",
+        "text": "60π"
+      },
+      {
+        "label_official": "4",
+        "text": "E²/(30π)"
+      },
+      {
+        "label_official": "5",
+        "text": "√(30P₀)/d"
+      },
+      {
+        "label_official": "6",
+        "text": "√P₀/(4πd²)"
+      },
+      {
+        "label_official": "7",
+        "text": "H/E"
+      },
+      {
+        "label_official": "8",
+        "text": "120π"
+      },
+      {
+        "label_official": "9",
+        "text": "E²/(120π)"
+      },
+      {
+        "label_official": "10",
+        "text": "√(45P₀)/d"
+      }
+    ],
+    "answer_official_label": {
+      "ア": "1",
+      "イ": "2",
+      "ウ": "8",
+      "エ": "9",
+      "オ": "5"
+    },
+    "answer_slots": [
+      {
+        "slot_label": "ア",
+        "answer_official_label": "1"
+      },
+      {
+        "slot_label": "イ",
+        "answer_official_label": "2"
+      },
+      {
+        "slot_label": "ウ",
+        "answer_official_label": "8"
+      },
+      {
+        "slot_label": "エ",
+        "answer_official_label": "9"
+      },
+      {
+        "slot_label": "オ",
+        "answer_official_label": "5"
+      }
+    ]
+  },
+  "ask": {
+    "text": "等方性アンテナから十分離れた点の電界強度について、各空欄に入る式や値を1つずつ選んでください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q91.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問91。遠方の電界強度。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q91.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、送信点から十分遠方における電界強度の計算式を誘導する過程を述べたものである。空欄に入れるべき字句を選択肢から選べ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q91.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件1。等方性アンテナの放射電力を ピー0 ワットとすると、そのアンテナから半径 ディー メートルの球面を通過する電波の単位面積当たりの電力 ダブリュー は次式によって表される。式1、ダブリューは、空欄ア ワット毎平方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q91.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "条件2。一方、ポインチング電力、電力束密度、ピー は、電界強度 イー ボルト毎メートル、磁界強度 エイチアンペア毎メートルを用いて、次式で表すことができる。式2、ピーは、空欄イ ワット毎平方メートル。自由空間の固有インピーダンスを ゼットゼロオームとすれば、イー と エイチ との間には イーは、ゼットゼロかけるエイチ の関係がある。ゼットゼロは、空欄ウオームを代入して、式2は次式となる。式3、ピーは、空欄エ ワット毎平方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q91.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "条件3。等方性アンテナから距離 ディー の点における イー は、式1と3から、次式となる。イーは、空欄オボルト毎メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q91.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ピー0を、4かけるパイかけるディーの2乗で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q91.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イーかけるエイチ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q91.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。60かけるパイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q91.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イーの2乗を、30かけるパイで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q91.10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。30かけるピー0の平方根を、ディーで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q91.11",
+      "role": "choice",
+      "source_ref": "choices[6]",
+      "say": "6番。ピー0の平方根を、4かけるパイかけるディーの2乗で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "6",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q91.12",
+      "role": "choice",
+      "source_ref": "choices[7]",
+      "say": "7番。エイチを、イーで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "7",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q91.13",
+      "role": "choice",
+      "source_ref": "choices[8]",
+      "say": "8番。120かけるパイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "8",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q91.14",
+      "role": "choice",
+      "source_ref": "choices[9]",
+      "say": "9番。イーの2乗を、120かけるパイで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "9",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q91.15",
+      "role": "choice",
+      "source_ref": "choices[10]",
+      "say": "10番。45かけるピー0の平方根を、ディーで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "10",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q91.16",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "等方性アンテナから十分離れた点の電界強度について、各空欄に入る式や値を1つずつ選んでください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q91.17",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "空欄アの正解は、1番。ピー0を、4かけるパイかけるディーの2乗で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "slot_label": "ア"
+    },
+    {
+      "id": "q91.18",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "空欄イの正解は、2番。イーかけるエイチ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "slot_label": "イ"
+    },
+    {
+      "id": "q91.19",
+      "role": "reveal",
+      "source_ref": "choices[8]",
+      "say": "空欄ウの正解は、8番。120かけるパイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "8",
+      "slot_label": "ウ"
+    },
+    {
+      "id": "q91.20",
+      "role": "reveal",
+      "source_ref": "choices[9]",
+      "say": "空欄エの正解は、9番。イーの2乗を、120かけるパイで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "9",
+      "slot_label": "エ"
+    },
+    {
+      "id": "q91.21",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "空欄オの正解は、5番。30かけるピー0の平方根を、ディーで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "slot_label": "オ"
+    },
+    {
+      "id": "q91.22",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "等方性アンテナは、すべての方向へ同じ強さで電波を出す仮想のアンテナです。電力は広がる球の表面に分かれます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q91.23",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ピー0を、4かけるパイかけるディーの2乗で割った値という候補でした。空欄アは、球面を通る単位面積当たりの電力です。等方性アンテナの放射電力ピー0は半径ディーの球面4かけるパイかけるディーの2乗へ均等に広がるので、単位面積の電力はピー0を、4かけるパイかけるディーの2乗で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "slot_label": "ア"
+    },
+    {
+      "id": "q91.24",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、イーかけるエイチという候補でした。空欄イは、電界と磁界から求める電力束密度です。平面波のポインティング電力密度は電界強度と磁界強度の積イーかけるエイチで表せる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "slot_label": "イ"
+    },
+    {
+      "id": "q91.25",
+      "role": "reason",
+      "source_ref": "choices[8]",
+      "say": "8番は、120かけるパイという候補でした。空欄ウは、自由空間の固有インピーダンスです。自由空間の固有インピーダンスは約377オームであり、120かけるパイΩに等しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "8",
+      "slot_label": "ウ"
+    },
+    {
+      "id": "q91.26",
+      "role": "reason",
+      "source_ref": "choices[9]",
+      "say": "9番は、イーの2乗を、120かけるパイで割った値という候補でした。空欄エは、電界だけで表す電力束密度です。エイチは、イーを、ゼットゼロで割った値をイーかけるエイチへ代入すると、電力密度はイーの2乗を、120かけるパイで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "9",
+      "slot_label": "エ"
+    },
+    {
+      "id": "q91.27",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、30かけるピー0の平方根を、ディーで割った値という候補でした。空欄オは、距離ディーにおける電界強度です。ピー0を、4かけるパイかけるディーの2乗で割った値は、イーの2乗を、120かけるパイで割った値を解き、イーは、30かけるピー0の平方根を、ディーで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "slot_label": "オ"
+    },
+    {
+      "id": "q91.28",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、60かけるパイという候補でした。自由空間の固有インピーダンスは約377オームは、120パイΩであり、60かけるパイΩではウの値を半分にしてしまう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q91.29",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、イーの2乗を、30かけるパイで割った値という候補でした。ピーは、イーかけるエイチは、イーの2乗を、ゼットゼロで割った値でゼットゼロは、120かけるパイΩなのでエはイーの2乗を、120かけるパイで割った値。この候補は電力束密度を4倍にする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q91.30",
+      "role": "reason",
+      "source_ref": "choices[6]",
+      "say": "6番は、ピー0の平方根を、4かけるパイかけるディーの2乗で割った値という候補でした。球面上の電力密度ピー0を、4かけるパイかけるディーの2乗で割った値から電界強度を得るには自由空間インピーダンスを掛けて平方根を取る。この式はその換算を含まない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "6"
+    },
+    {
+      "id": "q91.31",
+      "role": "reason",
+      "source_ref": "choices[7]",
+      "say": "7番は、エイチを、イーで割った値という候補でした。イーは、ゼットゼロかけるエイチよりエイチを、イーで割った値は、1を、ゼットゼロで割った値であり、ウに必要なインピーダンスイーを、エイチで割った値と逆数になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "7"
+    },
+    {
+      "id": "q91.32",
+      "role": "reason",
+      "source_ref": "choices[10]",
+      "say": "10番は、45かけるピー0の平方根を、ディーで割った値という候補でした。ピー0を、4かけるパイかけるディーの2乗で割った値は、イーの2乗を、120かけるパイで割った値を解くとイーは、30かけるピー0の平方根を、ディーで割った値であり、係数45は一致しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "10"
+    },
+    {
+      "id": "q91.33",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "球の面積で電力を割り、電力密度から電界強度に直すときは平方根を取ります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "slot_label": "ア",
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "P₀/(4πd²)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q91.23"
+    },
+    {
+      "slot_label": "イ",
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "EH",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q91.24"
+    },
+    {
+      "slot_label": "ウ",
+      "choice_label": "8",
+      "verdict": "correct",
+      "judgement_span": "120π",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q91.25"
+    },
+    {
+      "slot_label": "エ",
+      "choice_label": "9",
+      "verdict": "correct",
+      "judgement_span": "E²/(120π)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q91.26"
+    },
+    {
+      "slot_label": "オ",
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "√(30P₀)/d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q91.27"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "60π",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q91.28"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "E²/(30π)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q91.29"
+    },
+    {
+      "choice_label": "6",
+      "verdict": "incorrect",
+      "judgement_span": "√P₀/(4πd²)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q91.30"
+    },
+    {
+      "choice_label": "7",
+      "verdict": "incorrect",
+      "judgement_span": "H/E",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q91.31"
+    },
+    {
+      "choice_label": "10",
+      "verdict": "incorrect",
+      "judgement_span": "√(45P₀)/d",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q91.32"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "W",
+      "meaning": "単位",
+      "reading": "ワット"
+    },
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "W/m²",
+      "meaning": "単位",
+      "reading": "ワット毎平方メートル"
+    },
+    {
+      "literal": "P₀",
+      "meaning": "電力",
+      "reading": "ピー0"
+    },
+    {
+      "literal": "d",
+      "meaning": "距離または直径",
+      "reading": "ディー"
+    },
+    {
+      "literal": "w",
+      "meaning": "問題中の記号",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "V/m",
+      "meaning": "単位",
+      "reading": "ボルト毎メートル"
+    },
+    {
+      "literal": "A/m",
+      "meaning": "単位",
+      "reading": "アンペア毎メートル"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "p",
+      "meaning": "角周波数または電力密度",
+      "reading": "ピー"
+    },
+    {
+      "literal": "E",
+      "meaning": "電界強度または電圧の実効値",
+      "reading": "イー"
+    },
+    {
+      "literal": "H",
+      "meaning": "磁界強度",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "Z₀",
+      "meaning": "インピーダンス",
+      "reading": "ゼットゼロ"
+    },
+    {
+      "literal": "π",
+      "meaning": "円周率",
+      "reading": "パイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q91.23",
+        "q91.24",
+        "q91.25",
+        "q91.26",
+        "q91.27",
+        "q91.33"
+      ],
+      "kind": "calc",
+      "title": "遠方の電界強度",
+      "rows": [
+        [
+          "球面を通過する電力密度",
+          "P₀/(4πd²)"
+        ],
+        [
+          "電界・磁界との関係",
+          "EH＝E²/(120π)"
+        ],
+        [
+          "電界強度",
+          "√(30P₀)/d"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "放射電力 P₀ W",
+        "距離 d m",
+        "自由空間"
+      ],
+      "caption": "条件と計算の流れ"
+    }
+  ]
+}

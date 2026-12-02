@@ -1,0 +1,842 @@
+{
+  "question_id": "radio21-maritime1-2026-03-kiso-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime1/2026-03/kaijyo-tu-1-kiso.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime1/2026-03/kaijyo-tu-1-kiso-kaito.pdf",
+    "question_data_path": "data/questions/maritime1/two-sittings.json",
+    "transcript": "画像に収録された原文と全選択肢を試験問題のPDFで照合した。式は分母や根号の範囲を括弧で明示した。"
+  },
+  "original": {
+    "prompt": "次の記述は、テブナンの定理を用いた回路の計算について述べたものである。空欄に入れるべき字句を下の番号から選べ。",
+    "conditions": [
+      "(1) テブナンの定理では、図1に示すように回路網 C の端子 ab 間の電圧が V_ab〔V〕で、端子 ab 間から C を見た抵抗が R_ab〔Ω〕のとき、端子 ab に R₀〔Ω〕の抵抗を接続すると、R₀ に流れる電流 I₀ は、I₀＝［ア］〔A〕で表せる。",
+      "(2) 図2の回路において端子 ab から左側を見た回路網を C としたとき、直流電源電圧を V〔V〕とすると端子 ab 間の電圧 V_ab は、V_ab＝［イ］〔V〕である。",
+      "(3) 図2の回路において端子 ab から C を見た抵抗 R_ab は、V の両端を［ウ］して考えるので、R_ab＝［エ］〔Ω〕である。",
+      "(4) したがって、図3のように図2の回路の端子 ab に抵抗 R₁〔Ω〕を接続したとき、R₁ に流れる電流 I₁ は、V、R₁、R を用いて、I₁＝［オ］〔A〕で表せる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "V_ab/(R_ab＋R₀)"
+      },
+      {
+        "label_official": "2",
+        "text": "V/2"
+      },
+      {
+        "label_official": "3",
+        "text": "短絡"
+      },
+      {
+        "label_official": "4",
+        "text": "2R/3"
+      },
+      {
+        "label_official": "5",
+        "text": "V/(2R₁＋R)"
+      },
+      {
+        "label_official": "6",
+        "text": "R_abV_ab/(R_ab＋R₀)"
+      },
+      {
+        "label_official": "7",
+        "text": "V"
+      },
+      {
+        "label_official": "8",
+        "text": "開放"
+      },
+      {
+        "label_official": "9",
+        "text": "R/2"
+      },
+      {
+        "label_official": "10",
+        "text": "2V/(3R₁＋R)"
+      }
+    ],
+    "answer_official_label": {
+      "ア": "1",
+      "イ": "2",
+      "ウ": "3",
+      "エ": "9",
+      "オ": "5"
+    },
+    "answer_slots": [
+      {
+        "slot_label": "ア",
+        "answer_official_label": "1"
+      },
+      {
+        "slot_label": "イ",
+        "answer_official_label": "2"
+      },
+      {
+        "slot_label": "ウ",
+        "answer_official_label": "3"
+      },
+      {
+        "slot_label": "エ",
+        "answer_official_label": "9"
+      },
+      {
+        "slot_label": "オ",
+        "answer_official_label": "5"
+      }
+    ]
+  },
+  "ask": {
+    "text": "テブナンの定理で指定の回路の負荷電流を求める手順について、各空欄に入る式や語句を1つずつ選んでください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q42.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。テブナンの定理。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、テブナンの定理を用いた回路の計算について述べたものである。空欄に入れるべき字句を選択肢から選べ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q42.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件1。テブナンの定理では、図1に示すように回路網 シー の端子 エービー 間の電圧が ブイエービー ボルトで、端子 エービー 間から シー を見た抵抗が アールエービー オームのとき、端子 エービー に アール0オームの抵抗を接続すると、アール0 に流れる電流 アイ0 は、アイ0は、空欄アアンペアで表せる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q42.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "条件2。図2の回路において端子 エービー から左側を見た回路網を シー としたとき、直流電源電圧を ブイボルトとすると端子 エービー 間の電圧 ブイエービー は、ブイエービーは、空欄イボルトである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q42.06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "条件3。図2の回路において端子 エービー から シー を見た抵抗 アールエービー は、ブイ の両端を空欄ウして考えるので、アールエービーは、空欄エオームである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q42.07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "条件4。したがって、図3のように図2の回路の端子 エービー に抵抗 アール1オームを接続したとき、アール1 に流れる電流 アイ1 は、ブイ、アール1、アール を用いて、アイ1は、空欄オアンペアで表せる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q42.08",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "図1は回路網シーに負荷をつないだ形です。図2は電源と同じ抵抗2つの回路で、端子エー、ビーには負荷がありません。図3はその端子に負荷アール1をつなぎます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.09",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ブイエービーを、アールエービーたすアール0で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.10",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2分のブイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.11",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。短絡。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.12",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2かけるアールを、3で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.13",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ブイを、2かけるアール1たすアールで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.14",
+      "role": "choice",
+      "source_ref": "choices[6]",
+      "say": "6番。アールエービーとブイエービーの積を割った値、アールエービーたすアール0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "6",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.15",
+      "role": "choice",
+      "source_ref": "choices[7]",
+      "say": "7番。ブイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "7",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.16",
+      "role": "choice",
+      "source_ref": "choices[8]",
+      "say": "8番。開放。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "8",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.17",
+      "role": "choice",
+      "source_ref": "choices[9]",
+      "say": "9番。2分のアール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "9",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.18",
+      "role": "choice",
+      "source_ref": "choices[10]",
+      "say": "10番。2かけるブイを、3かけるアール1たすアールで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "10",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.19",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "テブナンの定理で指定の回路の負荷電流を求める手順について、各空欄に入る式や語句を1つずつ選んでください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.20",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "空欄アの正解は、1番。ブイエービーを、アールエービーたすアール0で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "slot_label": "ア"
+    },
+    {
+      "id": "q42.21",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "空欄イの正解は、2番。2分のブイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "slot_label": "イ"
+    },
+    {
+      "id": "q42.22",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "空欄ウの正解は、3番。短絡。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "slot_label": "ウ"
+    },
+    {
+      "id": "q42.23",
+      "role": "reveal",
+      "source_ref": "choices[9]",
+      "say": "空欄エの正解は、9番。2分のアール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "9",
+      "slot_label": "エ"
+    },
+    {
+      "id": "q42.24",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "空欄オの正解は、5番。ブイを、2かけるアール1たすアールで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "slot_label": "オ"
+    },
+    {
+      "id": "q42.25",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "テブナンの定理は、複雑な回路を、電源1つと直列抵抗1つに置き換える方法です。端子から見た動きは同じです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.26",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ブイエービーを、アールエービーたすアール0で割った値という候補でした。空欄アは、負荷アールゼロに流れる電流です。等価電圧ブイエービーがアールかけるエービーと負荷アール0の直列和に加わるのでアイ0は、ブイエービーを、アールエービーたすアール0で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "slot_label": "ア"
+    },
+    {
+      "id": "q42.27",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、2分のブイという候補でした。空欄イは、図2の端子エー、ビー間の電圧です。同値の二抵抗の分圧だから開放端電圧は2分のブイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "slot_label": "イ"
+    },
+    {
+      "id": "q42.28",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、短絡という候補でした。空欄ウは、抵抗を求めるための理想電源の扱いです。抵抗を求める際、理想電圧源を零に置き換え短絡する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "slot_label": "ウ"
+    },
+    {
+      "id": "q42.29",
+      "role": "reason",
+      "source_ref": "choices[9]",
+      "say": "9番は、2分のアールという候補でした。空欄エは、図2を端子から見た抵抗です。二本のアールが並列となりアールかけるエービーは、2分のアール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "9",
+      "slot_label": "エ"
+    },
+    {
+      "id": "q42.30",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、ブイを、2かけるアール1たすアールで割った値という候補でした。空欄オは、図3の負荷アール1に流れる電流です。アイ1は、2分のブイを、2分のアールたすアール1で割った値は、ブイを、アールたす2かけるアールかける1で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "slot_label": "オ"
+    },
+    {
+      "id": "q42.31",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、2かけるアールを、3で割った値という候補でした。2かけるアールを、3で割った値は図2の電源を短絡して見た端子エービーの抵抗ではない。同じアール二本が並列となるのでアールかけるエービーは、2分のアール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q42.32",
+      "role": "reason",
+      "source_ref": "choices[6]",
+      "say": "6番は、アールエービーとブイエービーの積を割った値、アールエービーたすアール0という候補でした。アールエービーとブイエービーの積を、アールエービーたすアール0で割った値はアイ0を求める分子に抵抗アールかけるエービーを余分に掛け、電流の次元にも合わない。正しくはブイエービーを、アールエービーたすアール0で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "6"
+    },
+    {
+      "id": "q42.33",
+      "role": "reason",
+      "source_ref": "choices[7]",
+      "say": "7番は、ブイという候補でした。端子エービーの開放電圧は電源ブイそのものではなく、図2の等しい二抵抗による分圧2分のブイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "7"
+    },
+    {
+      "id": "q42.34",
+      "role": "reason",
+      "source_ref": "choices[8]",
+      "say": "8番は、開放という候補でした。内部抵抗を求める際に理想電圧源を開放すると二本のアールが並列とならない。零電圧源は短絡して考える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "8"
+    },
+    {
+      "id": "q42.35",
+      "role": "reason",
+      "source_ref": "choices[10]",
+      "say": "10番は、2かけるブイを、3かけるアール1たすアールで割った値という候補でした。2かけるブイを、3かけるアールかける1たすアールで割った値はテブナン等価の2分のブイと2分のアールを用いた電流式にならない。アイ1は、ブイを、2かけるアールかける1たすアールで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "10"
+    },
+    {
+      "id": "q42.36",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "負荷を外して電圧を求め、理想電圧源を短絡して抵抗を求めます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "slot_label": "ア",
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "V_ab/(R_ab＋R₀)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.26"
+    },
+    {
+      "slot_label": "イ",
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "V/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.27"
+    },
+    {
+      "slot_label": "ウ",
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "短絡",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.28"
+    },
+    {
+      "slot_label": "エ",
+      "choice_label": "9",
+      "verdict": "correct",
+      "judgement_span": "R/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.29"
+    },
+    {
+      "slot_label": "オ",
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "V/(2R₁＋R)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.30"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2R/3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q42.31"
+    },
+    {
+      "choice_label": "6",
+      "verdict": "incorrect",
+      "judgement_span": "R_abV_ab/(R_ab＋R₀)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q42.32"
+    },
+    {
+      "choice_label": "7",
+      "verdict": "incorrect",
+      "judgement_span": "V",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q42.33"
+    },
+    {
+      "choice_label": "8",
+      "verdict": "incorrect",
+      "judgement_span": "開放",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q42.34"
+    },
+    {
+      "choice_label": "10",
+      "verdict": "incorrect",
+      "judgement_span": "2V/(3R₁＋R)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q42.35"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "A",
+      "meaning": "単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "C",
+      "meaning": "静電容量または回路の記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "ab",
+      "meaning": "点の名前または幅",
+      "reading": "エービー"
+    },
+    {
+      "literal": "V_ab",
+      "meaning": "電圧",
+      "reading": "ブイエービー"
+    },
+    {
+      "literal": "R_ab",
+      "meaning": "抵抗",
+      "reading": "アールエービー"
+    },
+    {
+      "literal": "R₀",
+      "meaning": "抵抗",
+      "reading": "アール0"
+    },
+    {
+      "literal": "I₀",
+      "meaning": "電流",
+      "reading": "アイ0"
+    },
+    {
+      "literal": "R₁",
+      "meaning": "抵抗",
+      "reading": "アール1"
+    },
+    {
+      "literal": "I₁",
+      "meaning": "電流",
+      "reading": "アイ1"
+    },
+    {
+      "literal": "R",
+      "meaning": "抵抗",
+      "reading": "アール"
+    },
+    {
+      "literal": "R_abV_ab",
+      "meaning": "原式の計算と範囲",
+      "reading": "アールエービーとブイエービーの積"
+    },
+    {
+      "literal": "Vab",
+      "meaning": "端子エー、ビー間の電圧",
+      "reading": "ブイエービー"
+    },
+    {
+      "literal": "R0",
+      "meaning": "抵抗",
+      "reading": "アール0"
+    },
+    {
+      "literal": "I0",
+      "meaning": "電流",
+      "reading": "アイ0"
+    },
+    {
+      "literal": "I1",
+      "meaning": "電流",
+      "reading": "アイ1"
+    },
+    {
+      "literal": "R1",
+      "meaning": "抵抗",
+      "reading": "アール1"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図1は回路網シーに負荷をつないだ形です。図2は電源と同じ抵抗2つの回路で、端子エー、ビーには負荷がありません。図3はその端子に負荷アール1をつなぎます。"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/maritime1/2026/radio21-maritime1-2026-03-kiso-q22-source-p06.png",
+    "https://www.kakomon-ai.jp/questions/maritime1/2026/radio21-maritime1-2026-03-kiso-q22-source-p07.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q42.26",
+        "q42.27",
+        "q42.28",
+        "q42.29",
+        "q42.30",
+        "q42.36"
+      ],
+      "kind": "calc",
+      "title": "テブナンの定理",
+      "rows": [
+        [
+          "負荷を外した端子の電圧",
+          "V/2"
+        ],
+        [
+          "電源を短絡したときの端子の抵抗",
+          "R/2"
+        ],
+        [
+          "負荷の電流",
+          "(V/2)/(R/2＋R₁)＝V/(R＋2R₁)"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "図2の抵抗は同じ値 R",
+        "電源 V V",
+        "図3の負荷 R₁ Ω"
+      ],
+      "caption": "条件と計算の流れ"
+    }
+  ]
+}

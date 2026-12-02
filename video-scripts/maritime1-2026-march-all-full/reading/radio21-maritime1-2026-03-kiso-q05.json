@@ -1,0 +1,444 @@
+{
+  "question_id": "radio21-maritime1-2026-03-kiso-q05",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime1/2026-03/kaijyo-tu-1-kiso.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime1/2026-03/kaijyo-tu-1-kiso-kaito.pdf",
+    "question_data_path": "data/questions/maritime1/two-sittings.json",
+    "transcript": "画像に収録された原文と全選択肢を試験問題のPDFで照合した。式は分母や根号の範囲を括弧で明示した。"
+  },
+  "original": {
+    "prompt": "図に示すように、0〔℃〕のときの抵抗値が R_M〔Ω〕及び R_N〔Ω〕の抵抗 M 及び N を直列接続したとき、合成抵抗（端子 ab 間の抵抗）の0〔℃〕における抵抗の温度係数 α_ab を表す式として、正しいものを下の番号から選べ。ただし、0〔℃〕における M 及び N の抵抗の温度係数をそれぞれ α_M 及び α_N とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "α_ab＝α_M＋α_N"
+      },
+      {
+        "label_official": "2",
+        "text": "α_ab＝√(α_Mα_N)"
+      },
+      {
+        "label_official": "3",
+        "text": "α_ab＝(R_Mα_N＋R_Nα_M)/(R_M＋R_N)"
+      },
+      {
+        "label_official": "4",
+        "text": "α_ab＝(R_Mα_M＋R_Nα_N)/(R_M＋R_N)"
+      },
+      {
+        "label_official": "5",
+        "text": "α_ab＝√(R_MR_Nα_Mα_N)/(R_M＋R_N)"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "0度での2つの抵抗値と温度係数から、直列の合成抵抗の温度係数を表す正しい式を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q25.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。直列抵抗の温度係数。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "0 度のときの抵抗値が アールエムオーム及び アールエヌオームの抵抗 エム 及び エヌ を直列接続したとき、合成抵抗、端子 エービー 間の抵抗、の0 度における抵抗の温度係数 アルファエービー を表す式として、正しいものを選択肢から選べ。ただし、0 度における エム 及び エヌ の抵抗の温度係数をそれぞれ アルファエム 及び アルファエヌ とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q25.04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "左の端子エーから抵抗エムとエヌが1本につながり、右の端子ビーに続きます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アルファエービーは、アルファエムたすアルファエヌ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アルファエービーは、アルファエムとアルファエヌの積の平方根。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アルファエービーは、アールエムかけるアルファエヌたすアールエヌかけるアルファエムを、アールエムたすアールエヌで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アルファエービーは、アールエムかけるアルファエムたすアールエヌかけるアルファエヌを、アールエムたすアールエヌで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アルファエービーは、の平方根アールエム、アールエヌ、アルファエム、アルファエヌの積、を割った値、アールエムたすアールエヌ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "0度での2つの抵抗値と温度係数から、直列の合成抵抗の温度係数を表す正しい式を1つ選んでください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。アルファエービーは、アールエムかけるアルファエムたすアールエヌかけるアルファエヌを、アールエムたすアールエヌで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "温度係数は、温度が少し上がったとき、抵抗が元の値の何倍分増えるかです。直列では抵抗値の変化を足せます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、アルファエービーは、アールエムかけるアルファエムたすアールエヌかけるアルファエヌを、アールエムたすアールエヌで割った値という内容でした。条件に合います。各抵抗の変化アールかけるエムかけるアルファかけるエム、アールかけるエヌかけるアルファかけるエヌを足して初期和で割っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アルファエービーは、アルファエムたすアルファエヌという内容でした。抵抗値による重みを無視して係数を単純加算している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q25.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、アルファエービーは、アルファエムとアルファエヌの積の平方根という内容でした。幾何平均は直列抵抗の温度変化の和を表さない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q25.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、アルファエービーは、アールエムかけるアルファエヌたすアールエヌかけるアルファエムを、アールエムたすアールエヌで割った値という内容でした。エムとエヌに掛ける抵抗値を入れ替えている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、アルファエービーは、の平方根アールエム、アールエヌ、アルファエム、アルファエヌの積、を割った値、アールエムたすアールエヌという内容でした。平方根で係数を合成する物理的根拠がありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q25.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "抵抗値が違うときは、温度係数を抵抗値で重みづけして平均します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "α_ab＝α_M＋α_N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "α_ab＝√(α_Mα_N)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "α_ab＝(R_Mα_N＋R_Nα_M)/(R_M＋R_N)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "α_ab＝(R_Mα_M＋R_Nα_N)/(R_M＋R_N)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "α_ab＝√(R_MR_Nα_Mα_N)/(R_M＋R_N)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "R_M",
+      "meaning": "抵抗",
+      "reading": "アールエム"
+    },
+    {
+      "literal": "R_N",
+      "meaning": "抵抗",
+      "reading": "アールエヌ"
+    },
+    {
+      "literal": "M",
+      "meaning": "抵抗または曲線の記号",
+      "reading": "エム"
+    },
+    {
+      "literal": "N",
+      "meaning": "抵抗または半導体の記号",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "ab",
+      "meaning": "点の名前または幅",
+      "reading": "エービー"
+    },
+    {
+      "literal": "α_ab",
+      "meaning": "問題中の記号",
+      "reading": "アルファエービー"
+    },
+    {
+      "literal": "α_M",
+      "meaning": "問題中の記号",
+      "reading": "アルファエム"
+    },
+    {
+      "literal": "α_N",
+      "meaning": "問題中の記号",
+      "reading": "アルファエヌ"
+    },
+    {
+      "literal": "√(α_Mα_N)",
+      "meaning": "原式の計算と範囲",
+      "reading": "アルファエムとアルファエヌの積の平方根"
+    },
+    {
+      "literal": "R_MR_Nα_Mα_N",
+      "meaning": "原式の計算と範囲",
+      "reading": "アールエム、アールエヌ、アルファエム、アルファエヌの積"
+    },
+    {
+      "literal": "R",
+      "meaning": "抵抗",
+      "reading": "アール"
+    },
+    {
+      "literal": "α",
+      "meaning": "温度係数",
+      "reading": "アルファ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "左の端子エーから抵抗エムとエヌが1本につながり、右の端子ビーに続きます。"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/maritime1/2026/radio21-maritime1-2026-03-kiso-q05-source-p02.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q25.13",
+        "q25.18"
+      ],
+      "kind": "calc",
+      "title": "直列抵抗の温度係数",
+      "rows": [
+        [
+          "温度による変化の合計",
+          "R_Mα_M＋R_Nα_N"
+        ],
+        [
+          "合成抵抗の温度係数",
+          "(R_Mα_M＋R_Nα_N)/(R_M＋R_N)"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "温度の基準 0 ℃",
+        "抵抗 R_M と R_N",
+        "温度係数 α_M と α_N"
+      ],
+      "caption": "条件と計算の流れ"
+    }
+  ]
+}
