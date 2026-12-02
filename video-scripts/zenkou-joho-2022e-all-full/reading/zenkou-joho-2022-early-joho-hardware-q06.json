@@ -37,7 +37,7 @@
     "answer_official_label": "ア"
   },
   "ask": {
-    "text": "指定された記述または空欄に合うものを1つ選んでください。",
+    "text": "3つのフリップフロップを組み合わせた図の回路の名称を、1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -174,7 +174,7 @@
       "id": "q6.c11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された記述または空欄に合うものを1つ選んでください。",
+      "say": "3つのフリップフロップを組み合わせた図の回路の名称を、1つ選んでください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -198,7 +198,7 @@
       "id": "q6.c13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、同期式8進カウンタ、という内容です。3個のエフ・エフの共通クロックで、8通りの状態を順に繰り返す。",
+      "say": "アは、同期式8進カウンタです。同期式とは、同じ合図で更新することです。ゼロか1かを覚える回路が3つあり、8通りの値を順に数えます。",
       "transform_codes": [
         "label",
         "format",
@@ -211,7 +211,7 @@
       "id": "q6.c14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、16進カウンタ、という内容です。16通りの異なる状態を表すには4ビットが必要だが、この回路の出力は3ビット。",
+      "say": "イは、16進カウンタです。16通りを数えるには4つのビットが必要です。この回路には3つしかありません。",
       "transform_codes": [
         "label",
         "format",
@@ -224,7 +224,7 @@
       "id": "q6.c15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、シフトレジスタ、という内容です。入力ビットを順送りする回路であり、この結線は下位ビットに基づいて上位ビットを更新する。",
+      "say": "ウは、シフトレジスタです。これは入力した値を隣の段へ順送りにする回路です。この回路は、前の値を使って数を1つ進めます。",
       "transform_codes": [
         "label",
         "format",
@@ -237,7 +237,7 @@
       "id": "q6.c16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、全加算回路、という内容です。入力ビット2個と桁上がり入力から和と桁上がりを出す組合せ回路を指します。",
+      "say": "エは、全加算回路です。2つのビットと前の桁からの繰り上がりを足します。数を覚えて順番に進める回路ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -250,7 +250,7 @@
       "id": "q6.c17",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オは、非同期式カウンタ、という内容です。前段出力を次段のクロックにする構成だが、この図では各エフ・エフが同じシー・ケーを受ける。",
+      "say": "オは、非同期式カウンタです。前の段の出力が次の段を動かします。この回路では、全段に同じ更新の合図が届きます。",
       "transform_codes": [
         "label",
         "format",
@@ -263,7 +263,7 @@
       "id": "q6.c18",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カは、同期式4進カウンタ、という内容です。4通りで一巡する構成だが、この回路では4回目でキュー3が1になり、さらにカウントが続く。",
+      "say": "カは、同期式4進カウンタです。4通りなら4回でゼロに戻ります。この回路は4回目に上の桁が1になり、まだ数え続けます。",
       "transform_codes": [
         "label",
         "format",
@@ -271,6 +271,16 @@
         "oral_syntax"
       ],
       "choice_label": "カ"
+    },
+    {
+      "id": "q6.c19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "更新の合図の配線と、何通りで一巡するかを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [
@@ -388,5 +398,17 @@
   ],
   "imageUrls": [
     "/question-assets/zenkou-joho/68-hardware-q06.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "FF",
+      "meaning": "1ビットを記憶する素子",
+      "reading": "フリップフロップ"
+    },
+    {
+      "literal": "CK",
+      "meaning": "更新の時刻をそろえる信号",
+      "reading": "クロック"
+    }
   ]
 }

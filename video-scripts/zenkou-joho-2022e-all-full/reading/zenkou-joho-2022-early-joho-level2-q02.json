@@ -18,7 +18,7 @@
     "answer_official_label": "① イ、② オ、③ ウ"
   },
   "ask": {
-    "text": "指定された解答欄に入る内容を答えてください。",
+    "text": "入力エーとビーから出力エックスを作る3つの波形に合う論理回路を、1つずつ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -137,7 +137,7 @@
       "id": "q2.c10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された解答欄に入る内容を答えてください。",
+      "say": "入力エーとビーから出力エックスを作る3つの波形に合う論理回路を、1つずつ選んでください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -161,10 +161,20 @@
       "id": "q2.c12",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "丸番号1、はいずれかが1の間すべて1なのでオー・アール、イ。、丸番号2、では両方が1の区間が0なので排他的オー・アール、オ。、丸番号3、は両方が1のときだけ0で、エー・エヌ・ディーに否定を付けたエヌ・エー・エヌ・ディー、ウ。エー・エヌ・ディー、ア、は両方1のときだけ1、エヌ・オー・アール、エ、は両方0のときだけ1なので、どの図の波形にも合わない。",
+      "say": "イのオアは、片方でも1なら1です。丸番号1ではその区間すべてで1です。オの排他的オアは、片方だけが1なら1です。丸番号2では両方が1の区間でゼロになります。ウのナンドは、両方が1のときだけゼロです。丸番号3がこの波形です。アのアンドは両方が1のときだけ1です。エのノアは両方がゼロのときだけ1です。アとエは、いずれの波形にも当てはまりません。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "両方がゼロ、片方だけが1、両方が1の3場面で出力を比べます。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -203,5 +213,47 @@
   ],
   "imageUrls": [
     "/question-assets/zenkou-joho/68-level2-q02.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "1つ目の入力",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "2つ目の入力",
+      "reading": "ビー"
+    },
+    {
+      "literal": "X",
+      "meaning": "回路の出力",
+      "reading": "エックス"
+    },
+    {
+      "literal": "OR",
+      "meaning": "どちらかが1なら1",
+      "reading": "オア"
+    },
+    {
+      "literal": "XOR",
+      "meaning": "片方だけが1なら1",
+      "reading": "エックスオーアール"
+    },
+    {
+      "literal": "AND",
+      "meaning": "両方が1なら1",
+      "reading": "アンド"
+    },
+    {
+      "literal": "NAND",
+      "meaning": "両方が1のときだけ0",
+      "reading": "ナンド"
+    },
+    {
+      "literal": "NOR",
+      "meaning": "両方が0のときだけ1",
+      "reading": "ノア"
+    }
   ]
 }

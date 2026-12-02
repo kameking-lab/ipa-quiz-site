@@ -37,7 +37,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "指定された記述または空欄に合うものを1つ選んでください。",
+    "text": "ディーフリップフロップを3段につないだ図の回路の名称を、1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -174,7 +174,7 @@
       "id": "q5.c11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された記述または空欄に合うものを1つ選んでください。",
+      "say": "ディーフリップフロップを3段につないだ図の回路の名称を、1つ選んでください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -198,7 +198,7 @@
       "id": "q5.c13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、シフトレジスタ、という内容です。共通クロックで前段の値を1段ずつ後ろへ送る結線になっている。",
+      "say": "イは、シフトレジスタです。合図のたびに1段目から2段目、2段目から3段目へと値を送る回路です。図でも前の段の出力が、次の段の入力につながっています。",
       "transform_codes": [
         "label",
         "format",
@@ -211,7 +211,7 @@
       "id": "q5.c14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、アップカウンタ、という内容です。クロックのたびに保持値を増やす回路だが、この図は外部のディーを取り込む。",
+      "say": "アは、アップカウンタです。合図のたびに数が増える回路です。この回路は外から来たディーの値を順に送ります。",
       "transform_codes": [
         "label",
         "format",
@@ -224,7 +224,7 @@
       "id": "q5.c15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、デコーダ、という内容です。入力のビットの組を特定の出力線へ変換する組合せ回路で、値を時系列で保持しない。",
+      "say": "ウは、デコーダです。ビットの組に応じて出力線を選ぶ回路で、値を時間順に覚える働きはありません。",
       "transform_codes": [
         "label",
         "format",
@@ -237,7 +237,7 @@
       "id": "q5.c16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、エンコーダ、という内容です。選ばれた入力線などを符号に変換する回路で、段間の時間遅延を作る用途ではない。",
+      "say": "エは、エンコーダです。入力された線の番号などを符号に変えます。前の段から値を受け継ぐ働きとは違います。",
       "transform_codes": [
         "label",
         "format",
@@ -250,7 +250,7 @@
       "id": "q5.c17",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オは、ダウンカウンタ、という内容です。クロックのたびに保持値を減らす回路だが、この図には段間のデクリメント処理がない。",
+      "say": "オは、ダウンカウンタです。合図のたびに数が減ります。この回路では、前の段と同じ値を次の段へ受け渡します。",
       "transform_codes": [
         "label",
         "format",
@@ -263,7 +263,7 @@
       "id": "q5.c18",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カは、クロック、という内容です。シー・ケーはこの回路を動かすタイミング信号で、ディーを順送りする回路全体の名称ではない。",
+      "say": "カは、クロックです。これは各段に同時に届く更新の合図の名前です。回路全体の名前とは区別します。",
       "transform_codes": [
         "label",
         "format",
@@ -271,6 +271,16 @@
         "oral_syntax"
       ],
       "choice_label": "カ"
+    },
+    {
+      "id": "q5.c19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "次の段へ同じ値を送るか、値そのものを増減するかを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
     }
   ],
   "explanations": [
@@ -388,5 +398,17 @@
   ],
   "imageUrls": [
     "/question-assets/zenkou-joho/68-level2-q05.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "CK",
+      "meaning": "更新の合図",
+      "reading": "クロック"
+    },
+    {
+      "literal": "D",
+      "meaning": "回路に入るデータ",
+      "reading": "ディー"
+    }
   ]
 }

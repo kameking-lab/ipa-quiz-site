@@ -19,7 +19,7 @@
     "answer_official_label": "① エ、② イ、③ オ"
   },
   "ask": {
-    "text": "指定された解答欄に入る内容を答えてください。",
+    "text": "購入額が5000円を超えるときだけ1割引きにする流れ図の、3つの空欄を埋めてください。",
     "direction": "other",
     "selection": "one"
   },
@@ -150,7 +150,7 @@
       "id": "q6.c11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された解答欄に入る内容を答えてください。",
+      "say": "購入額が5000円を超えるときだけ1割引きにする流れ図の、3つの空欄を埋めてください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -174,10 +174,20 @@
       "id": "q6.c13",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "5000円ちょうどは割引対象外なので、丸番号1、ケー より大きい 5000。ケー以上5000では境界値まで割引いてしまう。1割引きは金額の90パーセントを払うことなので、丸番号2、ケーへケーかける0.9。1.1倍では1割増になる。割引の有無に関係なく求めた額を、丸番号3、ケーを出力で表示する。もう一度入力すると計算結果を上書きしてしまう。",
+      "say": "エは、ケーが5000円より大きいかを調べる条件です。5000円ちょうどは対象外です。イは、金額ケーに0.9を掛ける処理です。1割引きでは全額の9割を支払います。1.1倍にすると逆に1割増えます。オは、計算した額を出力する処理です。割引ありと割引なしのどちらも、ここへ進みます。入力をもう一度行うと、結果が置き換わります。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "境界の金額を入れて、条件が意図した分かれ方になるか確かめます。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -212,8 +222,8 @@
         ]
       ],
       "pinned_numbers": [
-        "5,000円超",
-        "1割引き"
+        "購入額 5,000円超",
+        "割引率 10%"
       ],
       "progressive": true
     }
@@ -228,5 +238,12 @@
   ],
   "imageUrls": [
     "/question-assets/zenkou-joho/68-level3-q06.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "K",
+      "meaning": "購入金額を入れる変数",
+      "reading": "ケー"
+    }
   ]
 }

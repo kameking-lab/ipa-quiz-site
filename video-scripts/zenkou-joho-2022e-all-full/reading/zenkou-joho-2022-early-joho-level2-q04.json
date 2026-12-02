@@ -12,7 +12,7 @@
     "answer_official_label": "CKの各上昇直後（左から5回）\nQ₁：1 1 0 0 0\nQ₂：0 1 1 0 0\nQ₃：0 0 1 1 0"
   },
   "ask": {
-    "text": "指定された解答欄に入る内容を答えてください。",
+    "text": "ディーフリップフロップ3段の回路で、クロックが上がった直後の出力を順に答えてください。",
     "direction": "other",
     "selection": "one"
   },
@@ -71,7 +71,7 @@
       "id": "q4.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された解答欄に入る内容を答えてください。",
+      "say": "ディーフリップフロップ3段の回路で、クロックが上がった直後の出力を順に答えてください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -95,10 +95,20 @@
       "id": "q4.c07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "各段はシー・ケーの立上り直前の入力を取り込む。キュー1にはディー、キュー2には更新前のキュー1、キュー3には更新前のキュー2が入る。ディーは初めの2回だけ1なので、同じ2クロック幅のパルスが段ごとに1クロックずつ遅れて現れる。",
+      "say": "フリップフロップは、合図が来たときにゼロか1を記憶する回路です。クロックが上がる直前の値を取り込みます。1段目には外からの入力、2段目には変更前の1段目、3段目には変更前の2段目が入ります。外の入力は初めの2回だけ1です。1が続く2回の区間が、段を進むたびに1回ずつ遅れます。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じクロックで動く回路では、隣の段の更新前の値を受け取ります。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -137,5 +147,32 @@
   ],
   "imageUrls": [
     "/question-assets/zenkou-joho/68-level2-q04.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "D",
+      "meaning": "1段目に入る信号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "CK",
+      "meaning": "記憶する時刻を知らせる信号",
+      "reading": "クロック"
+    },
+    {
+      "literal": "Q1",
+      "meaning": "1段目の出力",
+      "reading": "キューいち"
+    },
+    {
+      "literal": "Q2",
+      "meaning": "2段目の出力",
+      "reading": "キューに"
+    },
+    {
+      "literal": "Q3",
+      "meaning": "3段目の出力",
+      "reading": "キューさん"
+    }
   ]
 }

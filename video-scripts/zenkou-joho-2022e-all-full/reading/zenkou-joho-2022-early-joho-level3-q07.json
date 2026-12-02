@@ -19,7 +19,7 @@
     "answer_official_label": "① ウ、② カ、③ ア"
   },
   "ask": {
-    "text": "指定された解答欄に入る内容を答えてください。",
+    "text": "こんにちはと3回表示する流れ図について、回数の初期値、条件、増やし方を選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -150,7 +150,7 @@
       "id": "q7.c11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された解答欄に入る内容を答えてください。",
+      "say": "こんにちはと3回表示する流れ図について、回数の初期値、条件、増やし方を選んでください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -174,10 +174,20 @@
       "id": "q7.c13",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "丸番号1、エヌ・ユー・エムを1にし、丸番号2、エヌ・ユー・エム以下3の間に出力した後、丸番号3、エヌ・ユー・エムへエヌ・ユー・エムプラス1で進める。1・2・3で出力し、4になると終了。初期値3や増分3だと指定回数に届かず、比較をエヌ・ユー・エム以上3にすると初期値1で直ちに止まる。",
+      "say": "ウは、回数を数える変数ナムを1にします。カは、ナムが3以下なら表示を続ける条件です。アは、表示するたびにナムを1増やします。1、2、3では表示し、4になれば終了です。最初から3にしたり、一度に3増やしたりすると、3回表示できません。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "繰り返しは、最初の値と最後に条件が通る値を両方確かめます。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -216,5 +226,12 @@
   ],
   "imageUrls": [
     "/question-assets/zenkou-joho/68-level3-q07.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "NUM",
+      "meaning": "繰り返し回数を数える変数",
+      "reading": "ナム"
+    }
   ]
 }

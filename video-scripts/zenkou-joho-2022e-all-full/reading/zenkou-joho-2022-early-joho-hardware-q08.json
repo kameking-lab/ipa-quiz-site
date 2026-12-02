@@ -12,7 +12,7 @@
     "answer_official_label": "0.05 秒"
   },
   "ask": {
-    "text": "指定された解答欄に入る内容を答えてください。",
+    "text": "処理能力が15ミップスで使用率80パーセントのとき、60万命令の実行には何秒かかりますか。",
     "direction": "other",
     "selection": "one"
   },
@@ -45,7 +45,7 @@
       "id": "q8.c03",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された解答欄に入る内容を答えてください。",
+      "say": "処理能力が15ミップスで使用率80パーセントのとき、60万命令の実行には何秒かかりますか。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -69,10 +69,20 @@
       "id": "q8.c05",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "条件は処理能力が毎秒1500万命令、使う割合が80パーセント、実行する命令数が60万です。1500万に0.8をかけ、毎秒1200万命令です。60万を1200万で割ると0.05秒です。",
+      "say": "条件は性能が15ミップス、使用率が80パーセント、命令数が60万です。1ミップスは、1秒に100万命令をこなす性能です。毎秒1500万命令のうち実際に使えるのは、0.8を掛けた毎秒1200万命令です。60万命令を毎秒1200万命令で割ると、0.05秒です。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "仕事の総量を、実際に1秒でこなせる量で割ります。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -82,8 +92,13 @@
   "symbols": [
     {
       "literal": "%",
-      "meaning": "百分率",
+      "meaning": "100分のいくつかを示す単位",
       "reading": "パーセント"
+    },
+    {
+      "literal": "MIPS",
+      "meaning": "1秒に実行できる命令数を100万命令単位で表す",
+      "reading": "ミップス"
     }
   ],
   "evidence": [

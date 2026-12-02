@@ -12,7 +12,7 @@
     "answer_official_label": "1111 1111"
   },
   "ask": {
-    "text": "指定された解答欄に入る内容を答えてください。",
+    "text": "8ビットのエヌを負の値に直します。排他的論理和をとって1を足すとき、空欄の8ビットは何ですか。",
     "direction": "other",
     "selection": "one"
   },
@@ -45,7 +45,7 @@
       "id": "q4.c03",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された解答欄に入る内容を答えてください。",
+      "say": "8ビットのエヌを負の値に直します。排他的論理和をとって1を足すとき、空欄の8ビットは何ですか。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -69,10 +69,20 @@
       "id": "q4.c05",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "2の補数は全ビットを反転させて1を足す。エックス・オー・アールの相手が1のビットは反転し、0のビットは保持されるため、8か所をすべて1にする。",
+      "say": "2の補数は、コンピュータで負の整数を表せる形です。正の数の各桁でゼロと1を入れ替え、最後に1を足します。エックスオーアールは、違う値同士を比べたときだけ1になります。相手を1にすると、元がゼロなら1に、元が1ならゼロになります。この入れ替えを8桁全部で行うので、空欄は1が8個です。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "排他的論理和の相手を1にすると、その桁は反転します。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -99,6 +109,18 @@
         ]
       ],
       "progressive": false
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "XOR",
+      "meaning": "入力が異なる場合だけ1になる演算",
+      "reading": "エックスオーアール"
+    },
+    {
+      "literal": "N",
+      "meaning": "元の8ビットの数",
+      "reading": "エヌ"
     }
   ]
 }

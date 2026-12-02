@@ -12,7 +12,7 @@
     "answer_official_label": "① 6\n② 16\n③ 2"
   },
   "ask": {
-    "text": "指定された解答欄に入る内容を答えてください。",
+    "text": "ジス規格のフルベーシックを行番号順に実行すると、最後に表示する3つの値はいくつですか。",
     "direction": "other",
     "selection": "one"
   },
@@ -71,7 +71,7 @@
       "id": "q9.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された解答欄に入る内容を答えてください。",
+      "say": "ジス規格のフルベーシックを行番号順に実行すると、最後に表示する3つの値はいくつですか。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -95,10 +95,20 @@
       "id": "q9.c07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "行130でエーは5プラス1イコール、丸番号1、6。行140ではこの6と更新前のビーイコール2、シーイコール4からビーを4プラス6かける2イコール、丸番号2、16に更新する。行150は新しいビーを使うのでシーは16、2から6イコール、丸番号3、2。",
+      "say": "最初はエーが5、ビーが2、シーが4です。130行ではエーに1を足して6です。140行では、新しいエーの6に、まだ変更していないビーの2を掛けます。その12にシーの4を足すので、ビーは16です。150行では、新しいビーの16を2で割り、その8からエーの6を引きます。残りの2がシーです。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "右辺を計算するたびに、それぞれの変数の最新の値を使います。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -148,5 +158,32 @@
   ],
   "imageUrls": [
     "/question-assets/zenkou-joho/68-level3-q09.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "日本産業規格",
+      "reading": "ジス"
+    },
+    {
+      "literal": "Full BASIC",
+      "meaning": "設問で使うプログラミング言語",
+      "reading": "フルベーシック"
+    },
+    {
+      "literal": "A",
+      "meaning": "最初は5の変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "最初は2の変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "最初は4の変数",
+      "reading": "シー"
+    }
   ]
 }

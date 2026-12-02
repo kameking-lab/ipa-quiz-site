@@ -19,7 +19,7 @@
     "answer_official_label": "① ア、② カ、③ ウ"
   },
   "ask": {
-    "text": "指定された解答欄に入る内容を答えてください。",
+    "text": "5個の正の整数の最大値を出す流れ図について、比較、保存、出力を1つずつ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -150,7 +150,7 @@
       "id": "q8.c11",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された解答欄に入る内容を答えてください。",
+      "say": "5個の正の整数の最大値を出す流れ図について、比較、保存、出力を1つずつ選んでください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -174,10 +174,20 @@
       "id": "q8.c13",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "正の整数を扱うので、初期値エム・エー・エックスイコール0は最初の入力より小さい。丸番号1、ディー・エー・ティー・エー より大きい、エム・エー・エックスなら、丸番号2、エム・エー・エックスへディー・エー・ティー・エーで保存する。代入を逆にすると保存側が更新されず、シー・エヌ・ティーと比較すると入力の順番と比較することになる。5回の終了後、丸番号3、エム・エー・エックスを出力する。シー・エヌ・ティーは回数を管理する変数で、最大値ではない。",
+      "say": "アは、入力値データが、今までの最大値マックスより大きいかを比べます。マックスの最初の値はゼロなので、最初の正の入力で必ず更新できます。カは、新しいデータをマックスに保存します。逆向きだと、大きい方を覚えられません。ウは、5回の比較後にマックスを出力します。カウント用のシーエヌティーは、読み込んだ回数を数えるだけです。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "新しい値が大きいときだけ、最大値の入れ物を書き換えます。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -216,5 +226,22 @@
   ],
   "imageUrls": [
     "/question-assets/zenkou-joho/68-level3-q08.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "DATA",
+      "meaning": "今回入力した値",
+      "reading": "データ"
+    },
+    {
+      "literal": "MAX",
+      "meaning": "これまでで最大の値",
+      "reading": "マックス"
+    },
+    {
+      "literal": "CNT",
+      "meaning": "処理した個数",
+      "reading": "シーエヌティー"
+    }
   ]
 }

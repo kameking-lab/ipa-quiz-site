@@ -12,7 +12,7 @@
     "answer_official_label": "① 99.72%　② 89.28%"
   },
   "ask": {
-    "text": "指定された解答欄に入る内容を答えてください。",
+    "text": "稼働率93パーセントと96パーセントの機器を、並列と直列につないだ稼働率は何パーセントですか。",
     "direction": "other",
     "selection": "one"
   },
@@ -71,7 +71,7 @@
       "id": "q7.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された解答欄に入る内容を答えてください。",
+      "say": "稼働率93パーセントと96パーセントの機器を、並列と直列につないだ稼働率は何パーセントですか。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -95,10 +95,20 @@
       "id": "q7.c07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "条件はエーが93パーセント、ビーが96パーセントで独立に動くことです。並列では、両方が止まる確率は7パーセントと4パーセントの積です。1から引くと99.72パーセントです。直列では、両方が動く確率の積を取り、89.28パーセントです。",
+      "say": "条件は、機器エーの稼働率が93パーセント、ビーが96パーセントです。並列は片方が動けば使えます。両方が止まる割合は、0.07と0.04を掛けた0.0028です。1から引き、パーセントに戻すと99.72パーセントです。直列は両方が動く必要があります。0.93と0.96を掛け、パーセントに戻すと89.28パーセントです。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "何台が動けば全体が使えるかを先に確かめます。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -108,8 +118,18 @@
   "symbols": [
     {
       "literal": "%",
-      "meaning": "百分率",
+      "meaning": "100分のいくつかを示す単位",
       "reading": "パーセント"
+    },
+    {
+      "literal": "A",
+      "meaning": "稼働率93%の機器",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "稼働率96%の機器",
+      "reading": "ビー"
     }
   ],
   "evidence": [

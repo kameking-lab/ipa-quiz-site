@@ -12,7 +12,7 @@
     "answer_official_label": "① 6\n② 16\n③ 2"
   },
   "ask": {
-    "text": "指定された解答欄に入る内容を答えてください。",
+    "text": "シー言語で3つの変数を順に更新したあと、表示される値を答えてください。",
     "direction": "other",
     "selection": "one"
   },
@@ -71,7 +71,7 @@
       "id": "q13.c05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "指定された解答欄に入る内容を答えてください。",
+      "say": "シー言語で3つの変数を順に更新したあと、表示される値を答えてください。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -95,10 +95,20 @@
       "id": "q13.c07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "プラスプラスエーでエーが5から、丸番号1、6になる。続く代入でビーイコール4プラス6かける2イコール、丸番号2、16に更新し、その後シーイコール2分の16から6イコール、丸番号3、2を求める。ピー・アール・アイ・エヌ・ティー・エフはこの3変数の最終値を表示する。",
+      "say": "最初はエーが5、ビーが2、シーが4です。プラスプラスエーは、エーを1増やす命令です。なのでエーは6です。次は、新しいエーの6にビーの2を掛け、シーの4を足します。ビーは16に変わります。新しいビーを2で割った8から、エーの6を引きます。シーは2です。プリントエフは、求めた3つの値を画面に表示する命令です。",
       "transform_codes": [
         "format",
         "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "代入する左右を区別し、右側の計算が終わってから左側の値を更新します。",
+      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": null
@@ -148,5 +158,17 @@
   ],
   "imageUrls": [
     "/question-assets/zenkou-joho/68-level3-q13.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "++A",
+      "meaning": "変数を1増やす処理",
+      "reading": "プラスプラスエー"
+    },
+    {
+      "literal": "printf",
+      "meaning": "指定した値を表示する関数",
+      "reading": "プリントエフ"
+    }
   ]
 }
