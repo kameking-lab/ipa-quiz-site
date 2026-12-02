@@ -21,7 +21,7 @@
     "answer_official_label": "×"
   },
   "ask": {
-    "text": "記述の内容は正しいですか、誤っていますか。",
+    "text": "直流回路で電圧が10 V、電流が10 Aのとき、電力は10 Wですか。",
     "direction": "other",
     "selection": "one"
   },
@@ -79,7 +79,7 @@
       "id": "q22.05",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "記述の内容は正しいですか、誤っていますか。",
+      "say": "直流回路で電圧が10ボルト、電流が10アンペアのとき、電力は10ワットですか。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -112,7 +112,7 @@
       "id": "q22.08",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "記述は、直流回路において、10ボルトの電圧で10アンペアの電流が流れたとき電力は、10ワットである、という内容でした。直流の電力はピー イコール ブイ 掛ける アイで求めます。10ボルトで10アンペアが流れる場合は10 掛ける 10 イコール 100ワットとなるため、10ワットという記述は誤りです。電圧と電流を掛け合わせます。",
+      "say": "ばつ。10ボルトで10アンペア流すと、電力が10ワットになるという記述は誤りです。電力は、1秒あたりに使う電気のエネルギーです。電圧に電流を掛けるので、10かける10で100ワットです。まるでは、電圧か電流の片方だけを使った値になってしまいます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -124,7 +124,7 @@
       "id": "q22.09",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "電圧と電流を掛け合わせます。",
+      "say": "電力を求めるときは、電圧と電流の両方を使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -139,7 +139,7 @@
       "verdict": "correct",
       "judgement_span": "正しい（○）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q22.08"
       ]
@@ -158,17 +158,17 @@
   "symbols": [
     {
       "literal": "V",
-      "meaning": "単位",
+      "meaning": "電圧の単位",
       "reading": "ボルト"
     },
     {
       "literal": "A",
-      "meaning": "単位",
+      "meaning": "電流の単位",
       "reading": "アンペア"
     },
     {
       "literal": "W",
-      "meaning": "単位",
+      "meaning": "電力の単位",
       "reading": "ワット"
     },
     {
@@ -204,24 +204,19 @@
   ],
   "visuals": [
     {
-      "after_segment": [
-        "q22.07",
-        "q22.08"
-      ],
+      "after_segment": "q22.08",
       "kind": "calc",
-      "title": "電気一般の計算",
+      "title": "電圧と電流から求める電力",
       "rows": [
         [
-          "手順1",
-          "10Vで10Aが流れる場合は10×10=100Wとなるため、10Wという記述は誤りです"
+          "電力",
+          "10 V × 10 A = 100 W"
         ]
       ],
-      "progressive": false,
-      "caption": "電圧と電流を掛け合わせます",
+      "progressive": true,
       "pinned_numbers": [
-        "10V",
-        "10A",
-        "10W"
+        "電圧 10 V",
+        "電流 10 A"
       ]
     }
   ]
