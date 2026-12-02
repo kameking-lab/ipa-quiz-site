@@ -195,7 +195,7 @@
       "id": "q92.15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エーは誤り、ビーは誤り、シーは正しい、ディーは正しいの組合せでした。記述ごとに確認します。",
+      "say": "4番は、エーは誤り、ビーは誤り、シーは正しい、ディーは正しいの組合せでした。同じ記述の判定を、ほかの組合せにも使います。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -247,10 +247,54 @@
       "choice_label": null
     },
     {
+      "id": "q92.a419",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーを正しいとする組合せです。エーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q92.a420",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エーを正しいとする組合せです。エーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q92.a421",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ビーを正しいとする組合せです。ビーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q92.a422",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、ビーを正しいとする組合せです。ビーの記述は誤りなので、この組合せは外れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "q92.20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フィトナジオンはビタミンケー1で、血液凝固に関わる作用を期待して用いられる。",
+      "say": "組合せは、記述ごとに正誤を決めてから、判定の一致する行を選びます。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -267,9 +311,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q92.16",
-        "q92.17",
-        "q92.18",
-        "q92.19"
+        "q92.a419"
       ]
     },
     {
@@ -280,9 +322,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q92.16",
-        "q92.17",
-        "q92.18",
-        "q92.19"
+        "q92.a420"
       ]
     },
     {
@@ -292,10 +332,8 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q92.16",
         "q92.17",
-        "q92.18",
-        "q92.19"
+        "q92.a421"
       ]
     },
     {
@@ -304,7 +342,13 @@
       "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ正",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q92.15"
+      "covered_by": [
+        "q92.15",
+        "q92.16",
+        "q92.17",
+        "q92.18",
+        "q92.19"
+      ]
     },
     {
       "choice_label": "5",
@@ -313,18 +357,16 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q92.16",
         "q92.17",
-        "q92.18",
-        "q92.19"
+        "q92.a422"
       ]
     }
   ],
   "symbols": [
     {
-      "literal": "a ",
+      "literal": "a",
       "meaning": "記述のラベル",
-      "reading": "エー。"
+      "reading": "エー"
     },
     {
       "literal": "(",
@@ -337,19 +379,19 @@
       "reading": "、"
     },
     {
-      "literal": "b ",
+      "literal": "b",
       "meaning": "記述のラベル",
-      "reading": "ビー。"
+      "reading": "ビー"
     },
     {
-      "literal": "c ",
+      "literal": "c",
       "meaning": "記述のラベル",
-      "reading": "シー。"
+      "reading": "シー"
     },
     {
-      "literal": "d ",
+      "literal": "d",
       "meaning": "記述のラベル",
-      "reading": "ディー。"
+      "reading": "ディー"
     },
     {
       "literal": "a正",
@@ -410,19 +452,19 @@
       "title": "歯痛薬及び歯槽膿漏薬の配合成分",
       "rows": [
         [
-          "エー",
+          "a",
           "オイゲノールは歯痛を鎮めるために用いる殺菌消毒成分で"
         ],
         [
-          "ビー",
+          "b",
           "フィトナジオンはビタミンK1で、血液凝固に関わる作用を期待して用いられる"
         ],
         [
-          "シー",
+          "c",
           "カルバゾクロムは毛細血管を強くし、炎症を起こした歯周組織からの出血を抑える"
         ],
         [
-          "ディー",
+          "d",
           "サンシシはクチナシの果実を基原とし、抗炎症作用を期待して配合される"
         ]
       ],
