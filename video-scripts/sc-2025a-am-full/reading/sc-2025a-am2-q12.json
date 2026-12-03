@@ -1,0 +1,223 @@
+{
+  "question_id": "sc-2025a-am2-q12",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_qs.pdf#page=7",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "MITRE の役割に該当するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "CVE の事務局であり、サイバー攻撃のプロセスを記述したナレッジベースの公開をする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "サイバーセキュリティフレームワーク,コンピュータセキュリティ関連のガイドライン及び技術仕様などを発行する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "高いレベルのサイバーセキュリティを EU 加盟諸国が達成するための支援をする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "日本国内で発生した情報セキュリティインシデントの受付、対応支援を技術的な立場から行う。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "MITREの役割に該当するものはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。MITREの役割。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "MITRE の役割に該当するものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。CVE の事務局であり、サイバー攻撃のプロセスを記述したナレッジベースの公開をする。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。サイバーセキュリティフレームワーク,コンピュータセキュリティ関連のガイドライン及び技術仕様などを発行する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。高いレベルのサイバーセキュリティを EU 加盟諸国が達成するための支援をする。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。日本国内で発生した情報セキュリティインシデントの受付、対応支援を技術的な立場から行う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "MITREの役割に該当するものはどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。「CVE の事務局であり、サイバー攻撃のプロセスを記述したナレッジベースの公開をする」です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "公開している情報と、支援している組織を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「CVE の事務局であり、サイバー攻撃のプロセスを記述したナレッジベースの公開をする」でした。MITREはCVE識別子の運用に関わり、攻撃者の行動を分類したATT&CKを公開します。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「サイバーセキュリティフレームワーク,コンピュータセキュリティ関連のガイドライン及び技術仕様などを発行する」でした。フレームワークや技術仕様は米国NISTの仕事の例です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「高いレベルのサイバーセキュリティを EU 加盟諸国が達成するための支援をする」でした。EU加盟国を支援するこの役割はENISAが担います。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「日本国内で発生した情報セキュリティインシデントの受付、対応支援を技術的な立場から行う」でした。日本国内の受付・調整支援はJPCERTコーディネーションセンターなどが担います。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "公開している情報と、支援している組織を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "CVE の事務局であり、サイバー攻撃のプロセスを記述したナレッジベースの公開をする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "サイバーセキュリティフレームワーク,コンピュータセキュリティ関連のガイドライン及び技術仕様などを発行する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "高いレベルのサイバーセキュリティを EU 加盟諸国が達成するための支援をする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "日本国内で発生した情報セキュリティインシデントの受付、対応支援を技術的な立場から行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "visuals": [],
+  "symbols": [
+    {
+      "token": "NIST",
+      "reading": "ニスト"
+    },
+    {
+      "token": "MITRE",
+      "reading": "マイター"
+    },
+    {
+      "token": "CVE",
+      "reading": "シーブイイー"
+    },
+    {
+      "token": "EU",
+      "reading": "イーユー"
+    }
+  ]
+}

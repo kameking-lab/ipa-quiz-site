@@ -1,0 +1,211 @@
+{
+  "question_id": "sc-2025a-am2-q21",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_qs.pdf#page=10",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "DBMSがトランザクションのコミット処理を完了するタイミングはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "アプリケーションプログラムによるデータ更新命令完了時点"
+      },
+      {
+        "label_official": "イ",
+        "text": "チェックポイント処理完了時点"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ログバッファへのコミット情報書込み完了時点"
+      },
+      {
+        "label_official": "エ",
+        "text": "ログファイルへのコミット情報書込み完了時点"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "DBMSがトランザクションのコミットを完了する時点はどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。データベースのコミット。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "DBMSがトランザクションのコミット処理を完了するタイミングはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。アプリケーションプログラムによるデータ更新命令完了時点。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。チェックポイント処理完了時点。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ログバッファへのコミット情報書込み完了時点。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ログファイルへのコミット情報書込み完了時点。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "DBMSがトランザクションのコミットを完了する時点はどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。「ログファイルへのコミット情報書込み完了時点」です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "更新の実行と、障害後でも更新を確定済みとして復元できる時点を分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「アプリケーションプログラムによるデータ更新命令完了時点」でした。更新命令が終わっても、確定の記録が永続化されたとは限りません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「チェックポイント処理完了時点」でした。チェックポイントは復旧時に調べる範囲を狭める目印です。個々のコミットの完了とは別です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ログバッファへのコミット情報書込み完了時点」でした。バッファにしか記録がなければ、障害で失われる場合があります。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ログファイルへのコミット情報書込み完了時点」でした。ログファイルに確定の印を残せば、障害後も確定済みの更新を再現できます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "更新の実行と、障害後でも更新を確定済みとして復元できる時点を分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "アプリケーションプログラムによるデータ更新命令完了時点",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "チェックポイント処理完了時点",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ログバッファへのコミット情報書込み完了時点",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ログファイルへのコミット情報書込み完了時点",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "visuals": [],
+  "symbols": [
+    {
+      "token": "DBMS",
+      "reading": "ディービーエムエス"
+    }
+  ]
+}

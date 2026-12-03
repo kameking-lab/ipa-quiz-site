@@ -1,0 +1,227 @@
+{
+  "question_id": "sc-2025a-am1-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "100M ビット/秒のLANと1Gビット/秒のLANがある。ヘッダーを含めて 1,250バイトのパケットをN個送信するときに、100M ビット/秒のLAN の送信時間が1Gビット/秒のLAN より 9ミリ秒多く掛かった。Nは幾らか。ここで、いずれの LANにおいても、パケットの送信間隔(パケットの送信が完了してから次のパケットを送信開始するまでの時間)は1ミリ秒であり、パケット送信間隔も送信時間に含める。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "10"
+      },
+      {
+        "label_official": "イ",
+        "text": "80"
+      },
+      {
+        "label_official": "ウ",
+        "text": "100"
+      },
+      {
+        "label_official": "エ",
+        "text": "800"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "100メガビット毎秒の方が9ミリ秒長くかかったとき、送ったパケットは何個ですか。",
+    "direction": "other",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。通信速度とパケット数。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "100メガビット毎秒のLANと1ギガビット毎秒のLANがある。ヘッダーを含めて 1250バイトのパケットをN個送信するときに、100メガビット毎秒のLAN の送信時間が1ギガビット毎秒のLAN より 9ミリ秒多く掛かった。Nは幾らか。ここで、いずれの LANにおいても、パケットの送信間隔、パケットの送信が完了してから次のパケットを送信開始するまでの時間、は1ミリ秒であり、パケット送信間隔も送信時間に含める。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。10個。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。80個。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。100個。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。800個。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "100メガビット毎秒の方が9ミリ秒長くかかったとき、送ったパケットは何個ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。送ったパケットは100個です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの100個は、一つについて何秒違うかから求めます。条件は一つ1250バイトで、速度は毎秒100メガビットと毎秒1ギガビットです。全体の時間差は9ミリ秒で、送信の間隔は同じです。一つは1万ビットです。遅い方は100マイクロ秒、速い方は10マイクロ秒かかります。差は90マイクロ秒です。9ミリ秒を9000マイクロ秒に直して90で割ると、100個になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "同じ送信間隔は差し引きで消えるので、全体の時間差を一つ分の送信時間差で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": "10",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "80",
+      "error_span": "80",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "800",
+      "error_span": "800",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "calc",
+      "title": "LANの送信時間差から個数を出す",
+      "rows": [
+        [
+          "1パケット",
+          "1,250 × 8 ＝ 10,000ビット"
+        ],
+        [
+          "各LANでの所要時間",
+          "100 µsと10 µs"
+        ],
+        [
+          "1パケットの差",
+          "90 µs"
+        ],
+        [
+          "個数",
+          "9,000 µs ÷ 90 µs ＝ 100個"
+        ]
+      ],
+      "caption": "両方で同じ送信間隔は相殺",
+      "pinned_numbers": [
+        [
+          "パケット長",
+          "1,250バイト"
+        ],
+        [
+          "回線速度",
+          "100 Mbit/s・1 Gbit/s"
+        ],
+        [
+          "時間差",
+          "9 ms"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

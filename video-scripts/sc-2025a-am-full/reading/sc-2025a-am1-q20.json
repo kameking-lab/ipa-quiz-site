@@ -1,0 +1,181 @@
+{
+  "question_id": "sc-2025a-am1-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "サービスマネジメントにおける問題管理の活動はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "根本原因の特定"
+      },
+      {
+        "label_official": "イ",
+        "text": "サービス要求の優先度付け"
+      },
+      {
+        "label_official": "ウ",
+        "text": "変更要求の記録"
+      },
+      {
+        "label_official": "エ",
+        "text": "リリース情報の検証"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "サービスマネジメントにおける問題管理の活動はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。サービスの問題管理。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サービスマネジメントにおける問題管理の活動はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。根本原因の特定。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。サービス要求の優先度付け。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。変更要求の記録。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。リリース情報の検証。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サービスマネジメントにおける問題管理の活動はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。トラブルの根本原因を特定します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、トラブルが起きた仕組みを調べる話でした。例えばサービスがたびたび止まる場合、再起動だけでは同じことが起こります。問題管理では、何が繰り返し停止を招くかを調べます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "問題管理は、目の前の復旧に続き、繰り返すトラブルの原因を突き止める活動です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "根本原因の特定",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "サービス要求の優先度付け",
+      "error_span": "サービス要求の優先度付け",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "変更要求の記録",
+      "error_span": "変更要求の記録",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "リリース情報の検証",
+      "error_span": "リリース情報の検証",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    }
+  ],
+  "visuals": []
+}

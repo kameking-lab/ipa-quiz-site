@@ -1,0 +1,227 @@
+{
+  "question_id": "sc-2025a-am2-q10",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_qs.pdf#page=6",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "認証デバイスに関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "USB メモリにデジタル証明書を組み込み、認証デバイスとする場合は、その USB メモリを接続するPCのMACアドレスをデジタル証明書に組み込む必要がある。"
+      },
+      {
+        "label_official": "イ",
+        "text": "成人の虹彩を用いる虹彩認証では、認証デバイスで用いる虹彩パターンの更新がほとんど不要である。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "静電容量方式の指紋認証デバイスは、LED照明を設置した室内では正常に認証できない可能性が高い。"
+      },
+      {
+        "label_official": "エ",
+        "text": "認証に利用する接触型 IC カードは、カード内のコイルの誘導起電力を利用している。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "認証デバイスの記述として、適切なものはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。認証デバイス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "認証デバイスに関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。USB メモリにデジタル証明書を組み込み、認証デバイスとする場合は、その USB メモリを接続するPCのMACアドレスをデジタル証明書に組み込む必要がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。成人の虹彩を用いる虹彩認証では、認証デバイスで用いる虹彩パターンの更新がほとんど不要である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。静電容量方式の指紋認証デバイスは、LED照明を設置した室内では正常に認証できない可能性が高い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。認証に利用する接触型 IC カードは、カード内のコイルの誘導起電力を利用している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "認証デバイスの記述として、適切なものはどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。「成人の虹彩を用いる虹彩認証では、認証デバイスで用いる虹彩パターンの更新がほとんど不要である」です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "何を測るか、どこから電力を得るかを機器ごとに確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「USB メモリにデジタル証明書を組み込み、認証デバイスとする場合は、その USB メモリを接続するPCのMACアドレスをデジタル証明書に組み込む必要がある」でした。USB認証デバイスの証明書に接続先PCのMACアドレスを組み込む必須条件はありません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「成人の虹彩を用いる虹彩認証では、認証デバイスで用いる虹彩パターンの更新がほとんど不要である」でした。成人の虹彩の模様は一般に安定しており、登録した模様の更新はほとんど不要です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「静電容量方式の指紋認証デバイスは、LED照明を設置した室内では正常に認証できない可能性が高い」でした。静電容量方式は指の電気的な違いを測ります。LED照明で動作しにくくなるとはいえません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「認証に利用する接触型 IC カードは、カード内のコイルの誘導起電力を利用している」でした。接触型は端子から給電されます。コイルで電力を受け取るのは非接触型です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "何を測るか、どこから電力を得るかを機器ごとに確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "USB メモリにデジタル証明書を組み込み、認証デバイスとする場合は、その USB メモリを接続するPCのMACアドレスをデジタル証明書に組み込む必要がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "成人の虹彩を用いる虹彩認証では、認証デバイスで用いる虹彩パターンの更新がほとんど不要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "静電容量方式の指紋認証デバイスは、LED照明を設置した室内では正常に認証できない可能性が高い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "認証に利用する接触型 IC カードは、カード内のコイルの誘導起電力を利用している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "visuals": [],
+  "symbols": [
+    {
+      "token": "USB",
+      "reading": "ユーエスビー"
+    },
+    {
+      "token": "PC",
+      "reading": "ピーシー"
+    },
+    {
+      "token": "MAC",
+      "reading": "マック"
+    },
+    {
+      "token": "LED",
+      "reading": "エルイーディー"
+    },
+    {
+      "token": "IC",
+      "reading": "アイシー"
+    }
+  ]
+}

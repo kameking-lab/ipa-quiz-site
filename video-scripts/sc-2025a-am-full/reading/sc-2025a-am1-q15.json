@@ -1,0 +1,252 @@
+{
+  "question_id": "sc-2025a-am1-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "電子メールの送信時に、送信側メールサーバでデジタル署名を電子メールヘッダーに付与し、受信側メールサーバでそれを検証することで、送信元ドメインのなりすましや電子メールの改ざんを検知できる技術はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DKIM"
+      },
+      {
+        "label_official": "イ",
+        "text": "OP25B"
+      },
+      {
+        "label_official": "ウ",
+        "text": "S/MIME"
+      },
+      {
+        "label_official": "エ",
+        "text": "SPF"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "送信側がメールヘッダーに署名を付け、受信側が検証する技術はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。電子メールの送信元確認。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子メールの送信時に、送信側メールサーバでデジタル署名を電子メールヘッダーに付与し、受信側メールサーバでそれを検証することで、送信元ドメインのなりすましや電子メールの改ざんを検知できる技術はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。DKIM。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。OP25B。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。SスラッシュMIME。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。SPF。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "送信側がメールヘッダーに署名を付け、受信側が検証する技術はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。送信側が付けた署名を受信側で検証する、ディーキムです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アのディーキムは、メールの送信元ドメインに関わる署名です。受信するサーバは、ドメインが公開した確認用の鍵を使います。メールのうち署名された内容が途中で変わっていないか調べられます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、利用者の回線から外へ直接メールを送る通信を制限して、迷惑メールを減らす対策です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウのエス・マイムは、利用者のメールソフトなどで、メールに署名したり暗号化したりする仕組みです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エのエスピーエフは、送信に使ったサーバが、ドメインから許可されているかを調べます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "メールを受け取る側がドメインの署名を検証するのが、ディーキムの目印です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "DKIM",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "OP25B",
+      "error_span": "OP25B",
+      "reason_mode": "brief",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "S/MIME",
+      "error_span": "S/MIME",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "SPF",
+      "error_span": "SPF",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "字句内の斜線",
+      "reading": "スラッシュ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "compare",
+      "title": "メールの送信と受信を守る仕組み",
+      "rows": [
+        [
+          "DKIM",
+          "ドメインの署名を検証"
+        ],
+        [
+          "OP25B",
+          "外部への直接送信を制限"
+        ],
+        [
+          "S/MIME",
+          "メールを署名・暗号化"
+        ],
+        [
+          "SPF",
+          "送信サーバの許可を確認"
+        ]
+      ],
+      "caption": "署名と送信元の確認方法を区別"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "question_id": "sc-2025a-am2-q8",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_qs.pdf#page=5",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "ドメインフロンティングを悪用した攻撃の例として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "マルウェアが、CDN の機能を悪用し、実際の通信先を隠蔽して攻撃者のサーバに接続する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "マルウェアが、DNS キャッシュサーバに偽のDNS情報を蓄積させる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "マルウェアが、送信元 IP アドレスを攻撃対象に偽装した DNS リクエストを多数のDNSキャッシュサーバに送信し、攻撃対象のサーバをダウンさせる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "マルウェアが、ドメイン情報を管理しているサイトに不正にアクセスし、ドメイン情報を書き換える。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ドメインフロンティングを悪用した攻撃の例として、適切なものはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。ドメインフロンティング。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ドメインフロンティングを悪用した攻撃の例として、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。マルウェアが、CDN の機能を悪用し、実際の通信先を隠蔽して攻撃者のサーバに接続する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。マルウェアが、DNS キャッシュサーバに偽のDNS情報を蓄積させる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。マルウェアが、送信元 IP アドレスを攻撃対象に偽装した DNS リクエストを多数のDNSキャッシュサーバに送信し、攻撃対象のサーバをダウンさせる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。マルウェアが、ドメイン情報を管理しているサイトに不正にアクセスし、ドメイン情報を書き換える。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ドメインフロンティングを悪用した攻撃の例として、適切なものはどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。「マルウェアが、CDN の機能を悪用し、実際の通信先を隠蔽して攻撃者のサーバに接続する」です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "通信で表向きに見える宛先と、実際の接続先の違いに着目します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「マルウェアが、CDN の機能を悪用し、実際の通信先を隠蔽して攻撃者のサーバに接続する」でした。CDNを介した通信で実際の接続先が見えにくくなる点が当てはまります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「マルウェアが、DNS キャッシュサーバに偽のDNS情報を蓄積させる」でした。偽の名前解決情報をキャッシュさせるDNSキャッシュ汚染です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「マルウェアが、送信元 IP アドレスを攻撃対象に偽装した DNS リクエストを多数のDNSキャッシュサーバに送信し、攻撃対象のサーバをダウンさせる」でした。大量の応答を対象へ向けるDNSを使ったサービス妨害の説明です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「マルウェアが、ドメイン情報を管理しているサイトに不正にアクセスし、ドメイン情報を書き換える」でした。ドメインの登録情報の乗っ取りを説明しています。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "通信で表向きに見える宛先と、実際の接続先の違いに着目します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "マルウェアが、CDN の機能を悪用し、実際の通信先を隠蔽して攻撃者のサーバに接続する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "マルウェアが、DNS キャッシュサーバに偽のDNS情報を蓄積させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "マルウェアが、送信元 IP アドレスを攻撃対象に偽装した DNS リクエストを多数のDNSキャッシュサーバに送信し、攻撃対象のサーバをダウンさせる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "マルウェアが、ドメイン情報を管理しているサイトに不正にアクセスし、ドメイン情報を書き換える。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "visuals": [],
+  "symbols": [
+    {
+      "token": "IP",
+      "reading": "アイピー"
+    },
+    {
+      "token": "CDN",
+      "reading": "シーディーエヌ"
+    },
+    {
+      "token": "DNS",
+      "reading": "ディーエヌエス"
+    }
+  ]
+}

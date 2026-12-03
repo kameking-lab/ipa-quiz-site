@@ -1,0 +1,242 @@
+{
+  "question_id": "sc-2025a-am1-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "システム監査基準(令和5年)に従い、監査目的に基づいて、ガバナンス,マネジメント,コントロールの視点から検証・評価を行う。“コントロールの視点”から行う項目はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "IT投資の結果が適切なリターンを生んでいるか。"
+      },
+      {
+        "label_official": "イ",
+        "text": "異常なアクセスを検出した際に適時に対処及び報告がなされているか。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "情報セキュリティ対策がPDCAサイクルに基づいて適切に管理されているか。"
+      },
+      {
+        "label_official": "エ",
+        "text": "新技術や技術革新を経営戦略推進のために適時適切に利活用できているか。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "令和5年のシステム監査基準で、コントロールの視点から検証・評価する項目はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。システム監査の視点。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "システム監査基準、令和5年、に従い、監査目的に基づいて、ガバナンス、マネジメント、コントロールの視点から検証・評価を行う。「コントロールの視点」から行う項目はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。IT投資の結果が適切なリターンを生んでいるか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。異常なアクセスを検出した際に適時に対処及び報告がなされているか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。情報セキュリティ対策がPDCAサイクルに基づいて適切に管理されているか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。新技術や技術革新を経営戦略推進のために適時適切に利活用できているか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "令和5年のシステム監査基準で、コントロールの視点から検証・評価する項目はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。異常なアクセスに対する処置と報告が、遅れずに行われているかを見ます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、異常を見つけた後の手順が実際に働くかを見る話でした。コントロールは、危険を減らすために業務に組み込む手段です。検出するだけでなく、担当者が対処し、報告したかまで調べます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、投資が期待した成果を生むかという経営の監督に関わる話です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、対策を計画し、実施して、確かめて改善する管理が働くかを見る話です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、新しい技術を経営の方針に活用できているかという監督の視点です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "コントロールを見るときは、危険に対処する具体的な手順が動いたかを調べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "適切なリターン",
+      "error_span": "適切なリターン",
+      "reason_mode": "brief",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "異常なアクセスを検出した際",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "PDCAサイクル",
+      "error_span": "PDCAサイクル",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "経営戦略推進のため",
+      "error_span": "経営戦略推進のため",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "compare",
+      "title": "システム監査の視点",
+      "rows": [
+        [
+          "ガバナンス",
+          "経営の方向付けと監督"
+        ],
+        [
+          "マネジメント",
+          "計画・実行・改善の管理"
+        ],
+        [
+          "コントロール",
+          "個別の対処や報告の実施"
+        ]
+      ],
+      "caption": "何を評価するかで区別"
+    }
+  ]
+}

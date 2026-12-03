@@ -1,0 +1,256 @@
+{
+  "question_id": "sc-2025a-am1-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "表のような製品 A, B を製造、販売する場合、考えられる利益は最大で何円になる か。ここで、機械の年間使用可能時間は延べ 15,000 時間とし、年間の固定費は製品 A, Bに関係なく 15,000,000円とする。",
+    "conditions": [
+      "|製品|販売単価|変動費|製造時間|\n|---|---:|---:|---:|\n|A|30,000円|18,000円／個|8時間／個|\n|B|25,000円|10,000円／個|12時間／個|"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "3,750,000"
+      },
+      {
+        "label_official": "イ",
+        "text": "7,500,000"
+      },
+      {
+        "label_official": "ウ",
+        "text": "16,250,000"
+      },
+      {
+        "label_official": "エ",
+        "text": "18,750,000"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "年間の機械使用可能時間の範囲で製造し、販売すると、利益は最大で何円ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。製品の製造時間と利益。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "これから読む条件で製品エー、ビーを製造、販売する場合、考えられる利益は最大で何円になるか。ここで、機械の年間使用可能時間は延べ15000時間とし、年間の固定費は製品エー、ビーに関係なく15000000円とする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "製品ごとの販売単価、変動費、製造時間です。製品エーは、販売単価30000円、変動費は1個18000円、製造時間は1個8時間。製品ビーは、販売単価25000円、変動費は1個10000円、製造時間は1個12時間。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。3750000円。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。7500000円。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。16250000円。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。18750000円。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "年間の機械使用可能時間の範囲で製造し、販売すると、利益は最大で何円ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。製品エーに時間を使うと、利益は最大750万円です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、機械の時間をどちらの製品に使うかで決まります。条件は使える時間が1万5000時間、固定費1500万円です。エーの価格は3万円、変動費は1万8000円、製造時間は8時間です。ビーは2万5000円、1万円、12時間です。価格から変動費を引き、製造時間で割ります。エーは1時間1500円、ビーは1250円です。エーに全時間を使うと2250万円で、固定費を引いて750万円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "11-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "機械の時間に限りがあるので、一個あたりより、一時間あたりに残る金額を比べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "3,750,000",
+      "error_span": "3,750,000",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "7,500,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "16,250,000",
+      "error_span": "16,250,000",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "18,750,000",
+      "error_span": "18,750,000",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "calc",
+      "title": "機械の時間で利益を最大にする",
+      "rows": [
+        [
+          "製品A",
+          "(30,000 − 18,000) ÷ 8 ＝ 1,500円/h"
+        ],
+        [
+          "製品B",
+          "(25,000 − 10,000) ÷ 12 ＝ 1,250円/h"
+        ],
+        [
+          "製品Aの分",
+          "1,500円/h × 15,000 h ＝ 2,250万円"
+        ],
+        [
+          "利益",
+          "2,250 − 1,500 ＝ 750万円"
+        ]
+      ],
+      "caption": "1時間あたりの金額が高い製品を作る",
+      "pinned_numbers": [
+        [
+          "使用可能時間",
+          "15,000 h"
+        ],
+        [
+          "固定費",
+          "1,500万円"
+        ],
+        [
+          "Aの製造時間",
+          "8 h/個"
+        ],
+        [
+          "Bの製造時間",
+          "12 h/個"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

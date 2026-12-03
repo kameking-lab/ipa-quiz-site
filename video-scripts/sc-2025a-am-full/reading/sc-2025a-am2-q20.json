@@ -1,0 +1,211 @@
+{
+  "question_id": "sc-2025a-am2-q20",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_qs.pdf#page=9",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "HTTP のステータスコードに関する説明のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "100番台は、リクエストを受けたサーバ側でエラーが発生したことを意味する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "200番台は、リクエスト内容に不備があるので、エラーが発生したことを意味する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "300番台は、完了するためにリダイレクトなど更なる動作が必要なことを意味する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "400番台は、リクエストがサーバに正常に受信され、処理が完了したことを意味する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "HTTPのステータスコードの説明として、適切なものはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。HTTPの応答番号。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "HTTP のステータスコードに関する説明のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。100番台は、リクエストを受けたサーバ側でエラーが発生したことを意味する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。200番台は、リクエスト内容に不備があるので、エラーが発生したことを意味する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。300番台は、完了するためにリダイレクトなど更なる動作が必要なことを意味する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。400番台は、リクエストがサーバに正常に受信され、処理が完了したことを意味する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "HTTPのステータスコードの説明として、適切なものはどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「300番台は、完了するためにリダイレクトなど更なる動作が必要なことを意味する」です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ステータスコードは先頭の数字で意味を分類できます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「100番台は、リクエストを受けたサーバ側でエラーが発生したことを意味する」でした。100番台は途中経過や情報を伝えます。サーバ側のエラーは500番台です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「200番台は、リクエスト内容に不備があるので、エラーが発生したことを意味する」でした。200番台は要求が正常に処理されたことを表します。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「300番台は、完了するためにリダイレクトなど更なる動作が必要なことを意味する」でした。300番台は移動先を示すなど、完了に向けた追加処理を表します。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「400番台は、リクエストがサーバに正常に受信され、処理が完了したことを意味する」でした。400番台は要求側の問題を示します。正常処理は200番台です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ステータスコードは先頭の数字で意味を分類できます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "100番台は、リクエストを受けたサーバ側でエラーが発生したことを意味する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "200番台は、リクエスト内容に不備があるので、エラーが発生したことを意味する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "300番台は、完了するためにリダイレクトなど更なる動作が必要なことを意味する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "400番台は、リクエストがサーバに正常に受信され、処理が完了したことを意味する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "visuals": [],
+  "symbols": [
+    {
+      "token": "HTTP",
+      "reading": "エイチティーティーピー"
+    }
+  ]
+}

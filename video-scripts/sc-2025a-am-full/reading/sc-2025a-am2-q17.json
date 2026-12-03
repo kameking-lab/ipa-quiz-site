@@ -1,0 +1,227 @@
+{
+  "question_id": "sc-2025a-am2-q17",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_qs.pdf#page=8",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "無線LANで使用される規格 IEEE 802.1X が規定しているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "アクセスポイントがEAPを使用して、クライアントを認証する枠組み"
+      },
+      {
+        "label_official": "イ",
+        "text": "アクセスポイントが認証局と連携し、パスワードをセッションごとに生成する仕組み"
+      },
+      {
+        "label_official": "ウ",
+        "text": "無線LANに接続する機器のセキュリティ対策に関する WPS の仕様"
+      },
+      {
+        "label_official": "エ",
+        "text": "無線LANの信号レベルで衝突を検知する CSMA/CD方式の仕様"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "無線LANで使用されるIEEE 802.1Xが規定しているものはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。無線LANの接続時認証。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "無線LANで使用される規格 IEEE 802.1X が規定しているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。アクセスポイントがEAPを使用して、クライアントを認証する枠組み。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。アクセスポイントが認証局と連携し、パスワードをセッションごとに生成する仕組み。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。無線LANに接続する機器のセキュリティ対策に関する WPS の仕様。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。無線LANの信号レベルで衝突を検知する CSMA/CD方式の仕様。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "無線LANで使用されるIEEE 802.1Xが規定しているものはどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。「アクセスポイントがEAPを使用して、クライアントを認証する枠組み」です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "機器がネットワークにつながる前に、利用者や端末を確かめる枠組みを探します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「アクセスポイントがEAPを使用して、クライアントを認証する枠組み」でした。IEEE 802.1Xは、接続の入口でEAPを使った認証を行う枠組みです。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「アクセスポイントが認証局と連携し、パスワードをセッションごとに生成する仕組み」でした。認証局でセッションごとにパスワードを作る規格ではありません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「無線LANに接続する機器のセキュリティ対策に関する WPS の仕様」でした。WPSは無線LANへ簡単に接続を設定する別の仕様です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「無線LANの信号レベルで衝突を検知する CSMA/CD方式の仕様」でした。CSMA/CDは共有媒体での衝突検出を扱う方式です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "機器がネットワークにつながる前に、利用者や端末を確かめる枠組みを探します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "アクセスポイントがEAPを使用して、クライアントを認証する枠組み",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "アクセスポイントが認証局と連携し、パスワードをセッションごとに生成する仕組み",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "無線LANに接続する機器のセキュリティ対策に関する WPS の仕様",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "無線LANの信号レベルで衝突を検知する CSMA/CD方式の仕様",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "visuals": [],
+  "symbols": [
+    {
+      "token": "IEEE",
+      "reading": "アイトリプルイー"
+    },
+    {
+      "token": "EAP",
+      "reading": "イーエーピー"
+    },
+    {
+      "token": "LAN",
+      "reading": "ラン"
+    },
+    {
+      "token": "WPS",
+      "reading": "ダブリューピーエス"
+    },
+    {
+      "token": "CSMA/CD",
+      "reading": "シーエスエムエー・シーディー"
+    }
+  ]
+}
