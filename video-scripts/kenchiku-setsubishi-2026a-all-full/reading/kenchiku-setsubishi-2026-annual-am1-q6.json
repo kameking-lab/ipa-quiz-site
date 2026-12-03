@@ -1,0 +1,241 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-am1-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai1.pdf#page=4",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "煙制御に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "空調・換気設備は、煙をかくはんさせないように、機械排煙設備の起動と連動して、できるだけ早く停止させることが望ましい。"
+      },
+      {
+        "label_official": "2",
+        "text": "特別避難階段の付室に機械排煙設備を設ける場合、付室内の排煙口は、廊下側の扉の上部近傍に設けることが望ましい。"
+      },
+      {
+        "label_official": "3",
+        "text": "密閉方式は、防火区画や不燃区画によって火災室を密閉して、隣接室に煙が拡散することを防止する方式である。"
+      },
+      {
+        "label_official": "4",
+        "text": "加圧防排煙方式は、階段の付室を給気加圧し、発生した煙を排煙口から押し出す方式である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "煙の制御について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。煙の制御。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "煙制御に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空調、換気設備は、煙をかくはんさせないように、機械排煙設備の起動と連動して、できるだけ早く停止させることが望ましい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。特別避難階段の付室に機械排煙設備を設ける場合、付室内の排煙口は、廊下側の扉の上部近傍に設けることが望ましい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。密閉方式は、防火区画や不燃区画によって火災室を密閉して、隣接室に煙が拡散することを防止する方式である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。加圧防排煙方式は、階段の付室を給気加圧し、発生した煙を排煙口から押し出す方式である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "煙の制御について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。付室を加圧するのは、廊下から煙が入るのを防ぐためです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "付室に空気を送り、すでに中で発生した煙を押し出すとする文です。付室は、階段と廊下の間にある部屋です。空気を送って圧力を高くすると、扉が開いたときに空気が廊下へ流れやすくなります。この流れで煙の進入を防ぎます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "機械で煙を出し始めたら、空調や換気を早く止めて、煙が混ざって広がるのを防ぎます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "階段の付室で煙を機械で抜くなら、廊下側の扉の上の近くに口を設けます。廊下から入る煙を上で捕まえます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "密閉方式は、火災室を防火区画などで閉じ、隣の部屋へ煙が漏れるのを防ぐ方法です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "加圧は煙を外へ出すことよりも、避難経路に煙を入れないことが目的です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "空調・換気設備は、煙をかくはんさせないように、機械排煙設備の起動と連動して、できるだけ早く停止させることが望ましい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "特別避難階段の付室に機械排煙設備を設ける場合、付室内の排煙口は、廊下側の扉の上部近傍に設けることが望ましい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "密閉方式は、防火区画や不燃区画によって火災室を密閉して、隣接室に煙が拡散することを防止する方式である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "加圧防排煙方式は、階段の付室を給気加圧し、発生した煙を排煙口から押し出す方式である。",
+      "error_span": "加圧防排煙方式は、階段の付室を給気加圧し、発生した煙を排煙口から押し出す方式である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "煙を広げない仕組み",
+      "rows": [
+        [
+          "付室の加圧",
+          "付室から廊下へ空気を流して煙を防ぐ"
+        ],
+        [
+          "機械排煙",
+          "煙を排煙口から取り除く"
+        ],
+        [
+          "密閉",
+          "火災室を区画で閉じ込める"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-am1-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai1.pdf#page=7",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "換気に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "手術室やクリーンルームは、第三種換気方式又は室内の気圧を周囲より高くした第一種換気方式とする。"
+      },
+      {
+        "label_official": "2",
+        "text": "換気効率は、室内に導入された新鮮空気の分配や汚染空気の排出程度等の換気性能を評価する指標の総称である。"
+      },
+      {
+        "label_official": "3",
+        "text": "冷暖房を行う部屋においては、全熱交換器を用いることによって、換気を行う際の熱損失・熱取得の軽減による省エネルギー効果が期待できる。"
+      },
+      {
+        "label_official": "4",
+        "text": "開口部を通過する空気の流量は、実効面積に比例する。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築物の換気について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。建築物の換気。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "換気に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。手術室やクリーンルームは、第三種換気方式又は室内の気圧を周囲より高くした第一種換気方式とする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。換気効率は、室内に導入された新鮮空気の分配や汚染空気の排出程度等の換気性能を評価する指標の総称である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。冷暖房を行う部屋においては、全熱交換器を用いることによって、換気を行う際の熱損失、熱取得の軽減による省エネルギー効果が期待できる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。開口部を通過する空気の流量は、実効面積に比例する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物の換気について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。手術室などは、外の空気が入りにくい正圧にします。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "手術室に第三種換気も選べるとする肢です。第三種はファンで排気するため、室内の圧力が下がって隙間から外気が入りやすくなります。清潔を保つ室では、給気量を多くするなどして周囲より圧力を高くします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "換気効率は、きれいな空気が部屋に行き渡り、汚れた空気が出ていく程度を表す指標です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "全熱交換器は、出ていく空気の熱や湿気を入る空気へ受け渡します。冷暖房の負担を抑えられます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "同じ圧力の条件なら、有効に空気が通れる面積が2倍になると、通る流量も2倍になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "汚れを入れたくない室では、空気が室から周囲へ出るようにします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "手術室やクリーンルームは、第三種換気方式又は室内の気圧を周囲より高くした第一種換気方式とする。",
+      "error_span": "手術室やクリーンルームは、第三種換気方式又は室内の気圧を周囲より高くした第一種換気方式とする。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "換気効率は、室内に導入された新鮮空気の分配や汚染空気の排出程度等の換気性能を評価する指標の総称である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "冷暖房を行う部屋においては、全熱交換器を用いることによって、換気を行う際の熱損失・熱取得の軽減による省エネルギー効果が期待できる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "開口部を通過する空気の流量は、実効面積に比例する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "空気を動かす方式",
+      "rows": [
+        [
+          "第1種換気",
+          "給気・排気とも機械。正圧に調整できる"
+        ],
+        [
+          "第3種換気",
+          "排気を機械で行い負圧になりやすい"
+        ],
+        [
+          "手術室・クリーンルーム",
+          "周囲より正圧にする"
+        ]
+      ]
+    }
+  ]
+}

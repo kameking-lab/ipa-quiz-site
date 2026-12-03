@@ -1,0 +1,419 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=5",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "図のような定常的な発熱と熱損失がある機械室において、室内温度を35 ℃以下とするために、イ～トの条件によって計算した必要換気量の最小値として、最も適当なものは、次のうちどれか。条件：イ．室内の発生顕熱量：25 kW。ロ．外皮からの熱損失：7 kW。ハ．導入外気温度：25 ℃。ニ．空気の比熱：1.0 kJ/(kg・K)。ホ．空気の密度：1.2 kg/m³。ヘ．換気設備の送風機と排風機の風量は同じとする。ト．上記以外の熱取得及び熱損失はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1,500 m³/h"
+      },
+      {
+        "label_official": "2",
+        "text": "5,400 m³/h"
+      },
+      {
+        "label_official": "3",
+        "text": "7,500 m³/h"
+      },
+      {
+        "label_official": "4",
+        "text": "9,600 m³/h"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "室内温度を三十五度以下にするための必要換気量の最小値はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。機械室の必要換気量。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明する定常的な発熱と熱損失がある機械室において、室内温度を35度以下とするために、イからトの条件によって計算した必要換気量の最小値として、最も適当なものは、次のうちどれか。条件。条件イ、室内の発生顕熱量対25キロワット。条件ロ、外皮からの熱損失対7キロワット。条件ハ、導入外気温度対25度。条件ニ、空気の比熱対1点0キロジュール毎キログラム毎ケルビン。条件ホ、空気の密度対1点2キログラム毎立方メートル。条件ヘ、換気設備の送風機と排風機の風量は同じとする。条件ト、上記以外の熱取得及び熱損失はないものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "外気を左側の送風機で機械室に入れ、右側の排風機で外へ出します。室内に発熱体があり、外皮から室外へ熱が逃げます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1500立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。5400立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。7500立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。9600立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "室内温度を三十五度以下にするための必要換気量の最小値はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。必要換気量は、毎時5400立方メートルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "機械の発熱は25キロワット、そのうち外壁などから7が逃げます。換気で捨てるのは残り18です。室内の上限35度と外気25度の差は10度です。18を、比熱1、密度1.2、差10の積で割ると、毎秒1.5立方メートルです。毎時へ直すため3600を掛けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "毎時1500立方メートルでは、外気を10度温めても18キロワットを運び切れません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "毎時7500立方メートルです。外壁から逃げる7を引かず、25全部を換気で捨てる計算に相当します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "毎時9600立方メートルです。発熱と損失を足した32でなく、差の18を使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "換気で運び出す熱だけを数え、最後に秒から時間へ直します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1,500 m³/h",
+      "error_span": "1,500 m³/h",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "5,400 m³/h",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "7,500 m³/h",
+      "error_span": "7,500 m³/h",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "9,600 m³/h",
+      "error_span": "9,600 m³/h",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kJ/(kg・K)",
+      "meaning": "この問での記号または書面参照",
+      "reading": "キロジュール毎キログラム毎ケルビン"
+    },
+    {
+      "literal": "kg/m³",
+      "meaning": "この問での記号または書面参照",
+      "reading": "キログラム毎立方メートル"
+    },
+    {
+      "literal": "図のような",
+      "meaning": "この問での記号または書面参照",
+      "reading": "説明する"
+    },
+    {
+      "literal": "条件：",
+      "meaning": "この問での記号または書面参照",
+      "reading": "条件。"
+    },
+    {
+      "literal": "イ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件イ、"
+    },
+    {
+      "literal": "ロ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ロ、"
+    },
+    {
+      "literal": "ハ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ハ、"
+    },
+    {
+      "literal": "ニ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ニ、"
+    },
+    {
+      "literal": "ホ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ホ、"
+    },
+    {
+      "literal": "ヘ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ヘ、"
+    },
+    {
+      "literal": "ト．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ト、"
+    },
+    {
+      "literal": "：",
+      "meaning": "この問での記号または書面参照",
+      "reading": "対"
+    },
+    {
+      "literal": "℃",
+      "meaning": "数値の単位",
+      "reading": "度"
+    },
+    {
+      "literal": "kW",
+      "meaning": "数値の単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "～",
+      "meaning": "演算・比較または範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "m³/h",
+      "meaning": "この問での記号または書面参照",
+      "reading": "立方メートル毎時"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "－",
+      "meaning": "演算・比較または範囲",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "kg",
+      "meaning": "数値の単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "s",
+      "meaning": "英字の記号または略号",
+      "reading": "エス"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・比較または範囲",
+      "reading": "かける"
+    },
+    {
+      "literal": "K",
+      "meaning": "数値の単位",
+      "reading": "ケルビン"
+    },
+    {
+      "literal": "(1点0×10)",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、1点0×10、かっこ閉じる、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "機械室に必要な最小換気量",
+      "rows": [
+        [
+          "換気で捨てる熱",
+          "25 − 7 ＝ 18 kW"
+        ],
+        [
+          "空気の温度差",
+          "35 − 25 ＝ 10 K"
+        ],
+        [
+          "毎秒の風量",
+          "18 ÷ (1.0 × 1.2 × 10) ＝ 1.5 m³/s"
+        ],
+        [
+          "毎時の風量",
+          "1.5 × 3600 ＝ 5400 m³/h"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "発熱・外皮損失",
+          "25・7 kW"
+        ],
+        [
+          "室内上限・外気",
+          "35・25 °C"
+        ],
+        [
+          "比熱・密度",
+          "1.0 kJ/(kg·K)・1.2 kg/m³"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q60",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=23",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "建築設備工事の積算に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "設計数量は、設計図書に基づいた施工計画により求めた数量をいい、仮設工事の足場や土工事の根切り等の数量がこれに該当する。"
+      },
+      {
+        "label_official": "2",
+        "text": "空調設備工事に用いるダクトの長さは、ダクト幅の中心線の長さとし、曲がり部及び分岐部のダクトは、中心線上を延長した直線を仮定して、その交点までの長さとする。"
+      },
+      {
+        "label_official": "3",
+        "text": "給排水衛生設備工事に用いる配管の数量の計測において、配管附属品(弁類、防振継手、伸縮継手、フレキシブルジョイント等）による欠除はないものとする。"
+      },
+      {
+        "label_official": "4",
+        "text": "電気設備工事に用いる電線類の数量の計測において、立上り及び引下げの数量は、原則として、床又は各階標準天井面より機器等の中心までの長さとする。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築設備工事の積算について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問60。建築設備工事の積算。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築設備工事の積算に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。設計数量は、設計図書に基づいた施工計画により求めた数量をいい、仮設工事の足場や土工事の根切り等の数量がこれに該当する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空調設備工事に用いるダクトの長さは、ダクト幅の中心線の長さとし、曲がり部及び分岐部のダクトは、中心線上を延長した直線を仮定して、その交点までの長さとする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。給排水衛生設備工事に用いる配管の数量の計測において、配管附属品、弁類、防振継手、伸縮継手、フレキシブルジョイント等、による欠除はないものとする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。電気設備工事に用いる電線類の数量の計測において、立上り及び引下げの数量は、原則として、床又は各階標準天井面より機器等の中心までの長さとする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築設備工事の積算について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。足場や根切りを施工計画から算出した量は、計画数量です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "どのように工事を行うかの計画で求めた量を、設計数量とする文です。設計数量は、設計図書の寸法などから本設の量を直接求めたものです。一時的な足場や、地面を掘る範囲などは、施工方法を決めて数量を求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ダクトは幅の中心線で長さを測ります。曲がりや分岐では、中心線を延長したときの交点まで数えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "配管数量では、弁や伸縮継手などの付属品が入る長さを管の長さから差し引きません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "電線の立上がりと引下げは、原則として床や標準天井面から機器などの中心までを長さに加えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "建物として必要な量と、その造り方によって決まる量を分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "設計数量は、設計図書に基づいた施工計画により求めた数量をいい、仮設工事の足場や土工事の根切り等の数量がこれに該当する。",
+      "error_span": "設計数量は、設計図書に基づいた施工計画により求めた数量をいい、仮設工事の足場や土工事の根切り等の数量がこれに該当する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "空調設備工事に用いるダクトの長さは、ダクト幅の中心線の長さとし、曲がり部及び分岐部のダクトは、中心線上を延長した直線を仮定して、その交点までの長さとする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "給排水衛生設備工事に用いる配管の数量の計測において、配管附属品(弁類、防振継手、伸縮継手、フレキシブルジョイント等）による欠除はないものとする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "電気設備工事に用いる電線類の数量の計測において、立上り及び引下げの数量は、原則として、床又は各階標準天井面より機器等の中心までの長さとする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "）",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "積算で使う数量の区別",
+      "rows": [
+        [
+          "設計数量",
+          "設計図書から直接求める"
+        ],
+        [
+          "計画数量",
+          "施工計画から求める。足場や根切りなど"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q26",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=12",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "医療ガス配管設備に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "医療ガスの種類には、酸素、笑気、吸引、炭酸ガス、窒素などがある。"
+      },
+      {
+        "label_official": "2",
+        "text": "ボンベを使用する供給装置は、ガスの供給が中断されることのないように少なくとも2つのバンクに分け、その中央部に手動切換器を設ける。"
+      },
+      {
+        "label_official": "3",
+        "text": "遮断弁は、緊急時、保守点検、修理又は将来の延長工事のときに送気配管設備の区域を分離するため、及び定期検査などを容易にするために設けるものである。"
+      },
+      {
+        "label_official": "4",
+        "text": "医療ガス配管は、誤接続を防止し安全性の向上を図るために、ガス名又は記号を表示するとともに、識別色により見分けることができるようにする。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "医療ガスの配管について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。医療ガスの配管。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医療ガス配管設備に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。医療ガスの種類には、酸素、笑気、吸引、炭酸ガス、窒素などがある。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ボンベを使用する供給装置は、ガスの供給が中断されることのないように少なくとも2つのバンクに分け、その中央部に手動切換器を設ける。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。遮断弁は、緊急時、保守点検、修理又は将来の延長工事のときに送気配管設備の区域を分離するため、及び定期検査などを容易にするために設けるものである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。医療ガス配管は、誤接続を防止し安全性の向上を図るために、ガス名又は記号を表示するとともに、識別色により見分けることができるようにする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医療ガスの配管について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。医療ガスのボンベは、予備の組へ自動で切り替えます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ボンベを2組以上に分ける点は合っていますが、手動切替とした文です。使用中の組が減ったとき人の操作を待つと、供給が止まるおそれがあります。圧力が下がったら予備の組へ自動で切り替えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "酸素や笑気、二酸化炭素、窒素の供給と、吸引などが医療ガス設備に含まれます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "遮断弁は、緊急時や点検・修理・増設時に、配管の必要な区域だけを切り離すために使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "医療ガス配管には名前や記号を表示し、色でも区別して、違う系統につなぐのを防ぎます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "予備のボンベを用意することと、供給を途切れさせず切り替えることが必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "医療ガスの種類には、酸素、笑気、吸引、炭酸ガス、窒素などがある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ボンベを使用する供給装置は、ガスの供給が中断されることのないように少なくとも2つのバンクに分け、その中央部に手動切換器を設ける。",
+      "error_span": "ボンベを使用する供給装置は、ガスの供給が中断されることのないように少なくとも2つのバンクに分け、その中央部に手動切換器を設ける。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "遮断弁は、緊急時、保守点検、修理又は将来の延長工事のときに送気配管設備の区域を分離するため、及び定期検査などを容易にするために設けるものである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "医療ガス配管は、誤接続を防止し安全性の向上を図るために、ガス名又は記号を表示するとともに、識別色により見分けることができるようにする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "ボンベによる医療ガス供給",
+      "rows": [
+        [
+          "準備",
+          "少なくとも2組のボンベ"
+        ],
+        [
+          "検出",
+          "使用中の組の残圧が低下"
+        ],
+        [
+          "切替",
+          "予備の組へ自動で移行"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

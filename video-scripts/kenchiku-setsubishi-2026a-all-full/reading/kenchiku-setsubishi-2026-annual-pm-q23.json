@@ -1,0 +1,231 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=10",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "雨水利用設備及び排水再利用設備に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "雨水利用水は、良質な水質が得られる場合には、清掃用水に利用することができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "散水用水に利用する雨水利用水の水質基準における濁度は、2度以下である。"
+      },
+      {
+        "label_official": "3",
+        "text": "排水再利用設備における流量調整槽の有効水深は、1.5 m未満とする。"
+      },
+      {
+        "label_official": "4",
+        "text": "雨水貯留槽の満水対策として、オーバーフローが合流式の公共下水道に自然排出可能な場合には、一般に、雨水貯留槽にオーバーフロー管を設け、屋外の雨水トラップますに排出できる構造とする。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "雨水と排水の再利用について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。雨水と排水の再利用。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "雨水利用設備及び排水再利用設備に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。雨水利用水は、良質な水質が得られる場合には、清掃用水に利用することができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。散水用水に利用する雨水利用水の水質基準における濁度は、2度以下である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。排水再利用設備における流量調整槽の有効水深は、1点5メートル未満とする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。雨水貯留槽の満水対策として、オーバーフローが合流式の公共下水道に自然排出可能な場合には、一般に、雨水貯留槽にオーバーフロー管を設け、屋外の雨水トラップますに排出できる構造とする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "雨水と排水の再利用について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。流量調整槽の水深を、1.5メートル未満に抑えるという記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "流量調整槽は、一度に排水が入っても、次の処理へ少しずつ送れるよう一時的に貯めます。有効水深は、実際に使える水の深さです。入ってくる量の変動に対応できる容積が必要で、1.5メートル以上とする設計例があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "良い水質が得られる場合、集めた雨水を清掃に使えます。用途に合わせて水質を確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "散水に使う雨水の濁度は2度以下です。ここでの度は、水の濁りを測る単位です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "満水分を合流式下水道へ自然に流せる場合、槽のあふれ管を屋外の雨水トラップますへつなぐ構造を選べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "槽の広さと使える水深から、貯めたい水の量を確保します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "雨水利用水は、良質な水質が得られる場合には、清掃用水に利用することができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "散水用水に利用する雨水利用水の水質基準における濁度は、2度以下である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "排水再利用設備における流量調整槽の有効水深は、1.5 m未満とする。",
+      "error_span": "排水再利用設備における流量調整槽の有効水深は、1.5 m未満とする。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "雨水貯留槽の満水対策として、オーバーフローが合流式の公共下水道に自然排出可能な場合には、一般に、雨水貯留槽にオーバーフロー管を設け、屋外の雨水トラップますに排出できる構造とする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "環境省の汚水処理施設の構造指針では有効水深を1.5 m以上とする例が示される。",
+      "source": "https://www.env.go.jp/hourei/11/000139.html"
+    }
+  ]
+}

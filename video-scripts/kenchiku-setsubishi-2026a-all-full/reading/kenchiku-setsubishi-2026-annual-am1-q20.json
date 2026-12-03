@@ -1,0 +1,252 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-am1-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai1.pdf#page=9",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "建築物の耐震設計に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建築物の各階の層間変形角は、地震力によって各階に生じる水平方向の層間変位を、当該各階の高さで除した値である。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築物の耐震設計には、「稀に発生する地震に対して損傷による性能の低下を生じないことを確かめる一次設計｣と｢極めて稀に発生する地震に対して倒壊・崩壊等をしないことを確かめる二次設計｣とがある。"
+      },
+      {
+        "label_official": "3",
+        "text": "水槽、煙突等の屋上突出物は、一般に、建築物本体に比べて、地震時に作用する加速度が大きい。"
+      },
+      {
+        "label_official": "4",
+        "text": "建築物の階の重心と剛心の位置が近いほど、地震時において、建築物の隅角部に変形・損傷が生じやすくなる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築物の耐震設計について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。建築物の耐震設計。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の耐震設計に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建築物の各階の層間変形角は、地震力によって各階に生じる水平方向の層間変位を、当該各階の高さで除した値である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築物の耐震設計には、「稀に発生する地震に対して損傷による性能の低下を生じないことを確かめる一次設計」と「極めて稀に発生する地震に対して倒壊、崩壊等をしないことを確かめる二次設計」とがある。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。水槽、煙突等の屋上突出物は、一般に、建築物本体に比べて、地震時に作用する加速度が大きい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建築物の階の重心と剛心の位置が近いほど、地震時において、建築物の隅角部に変形、損傷が生じやすくなる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物の耐震設計について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。重心と剛心が離れるほど、地震でねじれやすくなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "2つの点が近いほど角が変形して壊れやすいと述べた文です。重心は質量をまとめた点、剛心は揺れに抵抗する力をまとめた点です。押す位置と支える位置が離れるほど、床が回ろうとします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "層間変形角は、その階で上下の床が横にずれた量を、階の高さで割った値です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "一次設計では稀な地震で性能を失わないか、二次設計では極めて稀な地震で倒壊しないかを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "屋根の水槽や煙突のような出っ張りは、本体より大きく揺さぶられて加速度が大きくなることがあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "重心と剛心を近づけると、地震によるねじれを抑えやすくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "建築物の各階の層間変形角は、地震力によって各階に生じる水平方向の層間変位を、当該各階の高さで除した値である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "建築物の耐震設計には、「稀に発生する地震に対して損傷による性能の低下を生じないことを確かめる一次設計｣と｢極めて稀に発生する地震に対して倒壊・崩壊等をしないことを確かめる二次設計｣とがある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "水槽、煙突等の屋上突出物は、一般に、建築物本体に比べて、地震時に作用する加速度が大きい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "建築物の階の重心と剛心の位置が近いほど、地震時において、建築物の隅角部に変形・損傷が生じやすくなる。",
+      "error_span": "建築物の階の重心と剛心の位置が近いほど、地震時において、建築物の隅角部に変形・損傷が生じやすくなる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "階がねじれる理由",
+      "rows": [
+        [
+          "重心",
+          "地震時の慣性力が働く位置"
+        ],
+        [
+          "剛心",
+          "水平変形に抵抗する力の中心"
+        ],
+        [
+          "2点が離れる",
+          "回そうとする作用が増す"
+        ]
+      ]
+    }
+  ]
+}

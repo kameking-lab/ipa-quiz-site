@@ -1,0 +1,241 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-am1-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai1.pdf#page=4",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "環境に配慮した建築物の計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建築物の省エネルギー効率を上げるためには、まず建築計画によるパッシブ手法での工夫を検討し、次に建築設備によるアクティブ手法を計画することが望ましい。"
+      },
+      {
+        "label_official": "2",
+        "text": "窓面方位を検討するに当たっては、夏期の直達日射負荷を考慮すると、南面よりも東西面に多くの窓を設けることが望ましい。"
+      },
+      {
+        "label_official": "3",
+        "text": "地中に外気取入れ用の管を埋設し、地中熱を利用して、導入する外気を冷却又は加熱する手法は、クール・ヒートチューブと呼ばれている。"
+      },
+      {
+        "label_official": "4",
+        "text": "高日射反射率塗料を塗布した屋根は、ヒートアイランド現象の抑制が期待され、屋上緑化とともにクールルーフと呼ばれている。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "環境配慮型建築の計画について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。環境配慮型建築の計画。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "環境に配慮した建築物の計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建築物の省エネルギー効率を上げるためには、まず建築計画によるパッシブ手法での工夫を検討し、次に建築設備によるアクティブ手法を計画することが望ましい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。窓面方位を検討するに当たっては、夏期の直達日射負荷を考慮すると、南面よりも東西面に多くの窓を設けることが望ましい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。地中に外気取入れ用の管を埋設し、地中熱を利用して、導入する外気を冷却又は加熱する手法は、クール、ヒートチューブと呼ばれている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。高日射反射率塗料を塗布した屋根は、ヒートアイランド現象の抑制が期待され、屋上緑化とともにクールルーフと呼ばれている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "環境配慮型建築の計画について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。夏の日差しを抑えるなら、東西面に窓を増やす案は不適当です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "南面よりも東西面に多く窓を作るという記述です。東は朝、西は夕方に、低い角度から強い日差しを受けます。水平なひさしで遮りにくいため、夏の熱を下げたいときは窓の面積や遮り方に注意します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "まず建物の形や日よけなど、設備に頼らない方法を考えます。その後、空調などの設備で不足を補います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "クール・ヒートチューブでは、地中に埋めた管を外気が通ります。夏は冷やし、冬は暖めるのに土の温度を利用します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "日差しをよく反射する塗装や屋上を緑化する方法は、屋根が熱くなるのを抑えるクールルーフです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "どの方角から、どの角度で日差しが入るかを考えて窓を配置します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "建築物の省エネルギー効率を上げるためには、まず建築計画によるパッシブ手法での工夫を検討し、次に建築設備によるアクティブ手法を計画することが望ましい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "窓面方位を検討するに当たっては、夏期の直達日射負荷を考慮すると、南面よりも東西面に多くの窓を設けることが望ましい。",
+      "error_span": "窓面方位を検討するに当たっては、夏期の直達日射負荷を考慮すると、南面よりも東西面に多くの窓を設けることが望ましい。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "地中に外気取入れ用の管を埋設し、地中熱を利用して、導入する外気を冷却又は加熱する手法は、クール・ヒートチューブと呼ばれている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "高日射反射率塗料を塗布した屋根は、ヒートアイランド現象の抑制が期待され、屋上緑化とともにクールルーフと呼ばれている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "日差しを扱う建築計画",
+      "rows": [
+        [
+          "南面",
+          "夏の高い日差しを水平のひさしで遮りやすい"
+        ],
+        [
+          "東西面",
+          "朝夕の低い日差しを遮りにくい"
+        ],
+        [
+          "屋根",
+          "反射率の高い塗装や屋上緑化"
+        ]
+      ]
+    }
+  ]
+}

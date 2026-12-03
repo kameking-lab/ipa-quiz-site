@@ -1,0 +1,423 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=3",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "空調機が空気線図に示される状態で定常的に冷房運転されている場合、イ～ニの条件によって計算した「冷却コイル能力」と「送風量に対する外気取入れ量の比」との組合せとして、最も適当なものは、次のうちどれか。条件：イ．室内冷房顕熱負荷：60 kW。ロ．空気の比熱：1.0 kJ/(kg・K)。ハ．空気の密度：1.2 kg/m³。ニ．ダクト系、配管系等からの熱取得及び熱損失はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "冷却コイル能力100 kW、外気取入れ量の比0.2"
+      },
+      {
+        "label_official": "2",
+        "text": "冷却コイル能力100 kW、外気取入れ量の比0.8"
+      },
+      {
+        "label_official": "3",
+        "text": "冷却コイル能力120 kW、外気取入れ量の比0.2"
+      },
+      {
+        "label_official": "4",
+        "text": "冷却コイル能力120 kW、外気取入れ量の比0.8"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "冷却コイル能力と送風量に対する外気取入れ量の比の最も適当な組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。冷却コイルと外気取入れ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空調機が読み上げる空気線図の状態で定常的に冷房運転されている場合、イからニの条件によって計算した「冷却コイル能力」と「送風量に対する外気取入れ量の比」との組合せとして、最も適当なものは、次のうちどれか。条件。条件イ、室内冷房顕熱負荷対60キロワット。条件ロ、空気の比熱対1点0キロジュール毎キログラム毎ケルビン。条件ハ、空気の密度対1点2キログラム毎立方メートル。条件ニ、ダクト系、配管系等からの熱取得及び熱損失はないものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "空気線図の四点を、乾球温度と乾燥空気一キログラム当たりの比エンタルピーで読みます。吹出し空気は十六度、四十キロジュール。室内空気は二十六度、五十二キロジュール。冷却コイル入口空気は二十八度、六十キロジュール。外気は三十五度、九十キロジュールです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。冷却コイル能力100キロワット、外気取入れ量の比0点2。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。冷却コイル能力100キロワット、外気取入れ量の比0点8。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。冷却コイル能力120キロワット、外気取入れ量の比0点2。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。冷却コイル能力120キロワット、外気取入れ量の比0点8。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "冷却コイル能力と送風量に対する外気取入れ量の比の最も適当な組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。冷却コイルは120キロワット、外気の割合は約0.2です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "室の顕熱は60キロワットです。比熱は1で、室温26度と送風16度の差は10度です。60を1掛ける10で割ると、毎秒6キログラムです。コイル前後の熱の差は1キログラムあたり20なので、6に掛けて120です。外気比は、混合で上がった2度を、外と室の差9度で割ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "100キロワット、0.2です。外気比は合いますが、毎秒6キログラムを1キログラムあたり20冷やすので120です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "100キロワット、0.8です。コイル能力は120で、0.8は外気でなく室内から戻る空気の割合に近い値です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "120キロワット、0.8です。能力は合います。混合温度が室温から上がったのは9度のうち2度なので、外気は約0.2です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "室の温度差で送る空気の量を求め、コイルの冷却量と外気の割合を別々に計算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "冷却コイル能力100 kW、外気取入れ量の比0.2",
+      "error_span": "冷却コイル能力100 kW、外気取入れ量の比0.2",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "冷却コイル能力100 kW、外気取入れ量の比0.8",
+      "error_span": "冷却コイル能力100 kW、外気取入れ量の比0.8",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "冷却コイル能力120 kW、外気取入れ量の比0.2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "冷却コイル能力120 kW、外気取入れ量の比0.8",
+      "error_span": "冷却コイル能力120 kW、外気取入れ量の比0.8",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kJ/(kg・K)",
+      "meaning": "この問での記号または書面参照",
+      "reading": "キロジュール毎キログラム毎ケルビン"
+    },
+    {
+      "literal": "空気線図に示される",
+      "meaning": "この問での記号または書面参照",
+      "reading": "読み上げる空気線図の"
+    },
+    {
+      "literal": "kg/m³",
+      "meaning": "この問での記号または書面参照",
+      "reading": "キログラム毎立方メートル"
+    },
+    {
+      "literal": "条件：",
+      "meaning": "この問での記号または書面参照",
+      "reading": "条件。"
+    },
+    {
+      "literal": "イ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件イ、"
+    },
+    {
+      "literal": "ロ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ロ、"
+    },
+    {
+      "literal": "ハ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ハ、"
+    },
+    {
+      "literal": "ニ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ニ、"
+    },
+    {
+      "literal": "：",
+      "meaning": "この問での記号または書面参照",
+      "reading": "対"
+    },
+    {
+      "literal": "kW",
+      "meaning": "数値の単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "～",
+      "meaning": "演算・比較または範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "kg",
+      "meaning": "数値の単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "m",
+      "meaning": "英字の記号または略号",
+      "reading": "エム"
+    },
+    {
+      "literal": "K",
+      "meaning": "英字の記号または略号",
+      "reading": "ケー"
+    },
+    {
+      "literal": "s",
+      "meaning": "英字の記号または略号",
+      "reading": "エス"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "≒",
+      "meaning": "演算・比較または範囲",
+      "reading": "ほぼイコール"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "－",
+      "meaning": "演算・比較または範囲",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・比較または範囲",
+      "reading": "かける"
+    },
+    {
+      "literal": "(",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "kJ/kg",
+      "meaning": "この問での記号または書面参照",
+      "reading": "キロジュール毎キログラム"
+    },
+    {
+      "literal": "℃",
+      "meaning": "数値の単位",
+      "reading": "度"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・比較または範囲",
+      "reading": "プラス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "冷却コイル能力と外気の割合",
+      "rows": [
+        [
+          "空気の質量流量",
+          "60 ÷ (1.0 × (26 − 16)) ＝ 6 kg/s"
+        ],
+        [
+          "コイル能力",
+          "6 × (60 − 40) ＝ 120 kW"
+        ],
+        [
+          "外気の割合",
+          "(28 − 26) ÷ (35 − 26) ≈ 0.2"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "室内の顕熱",
+          "60 kW"
+        ],
+        [
+          "比熱・密度",
+          "1.0 kJ/(kg·K)・1.2 kg/m³"
+        ],
+        [
+          "外気・混合・室内・送風",
+          "35・28・26・16 °C"
+        ],
+        [
+          "コイル前後",
+          "60・40 kJ/kg"
+        ]
+      ]
+    }
+  ]
+}

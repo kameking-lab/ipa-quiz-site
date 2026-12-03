@@ -1,0 +1,232 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=8",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "給水設備に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "集合住宅における水道水のみを水源とする受水槽で、有効容量が10 m³を超えるものは、水道法における『簡易専用水道』に該当する。"
+      },
+      {
+        "label_official": "2",
+        "text": "ポンプ直送方式を採用する場合において、推定末端圧力一定制御は、実揚程に対して摩擦損失の少ない場合に適している。"
+      },
+      {
+        "label_official": "3",
+        "text": "災害応急対策活動に必要な施設における非常時の必要水量の算定において、利用用途等の想定が困難な場合の雑用水使用量は、1人1日当たり30 L程度とする。"
+      },
+      {
+        "label_official": "4",
+        "text": "揚水ポンプの揚水量をもとに高架水槽の有効容量を算定する場合において、ピーク時予想給水量の継続時間は、一般に、30分程度とする。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築物の給水設備について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。建築物の給水設備。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給水設備に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。集合住宅における水道水のみを水源とする受水槽で、有効容量が10立方メートルを超えるものは、水道法における『簡易専用水道』に該当する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ポンプ直送方式を採用する場合において、推定末端圧力一定制御は、実揚程に対して摩擦損失の少ない場合に適している。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。災害応急対策活動に必要な施設における非常時の必要水量の算定において、利用用途等の想定が困難な場合の雑用水使用量は、1人1日当たり30リットル程度とする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。揚水ポンプの揚水量をもとに高架水槽の有効容量を算定する場合において、ピーク時予想給水量の継続時間は、一般に、30分程度とする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物の給水設備について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。管の摩擦損失の割合が大きい系統ほど、効果が期待できます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "実際に水を持ち上げる高さに比べ、摩擦損失が小さい場合に向くという文です。流量が減ると、管の摩擦による圧力の低下も減ります。末端の圧力を推定して一定に保つ制御は、その減った分だけポンプの力を落とせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "水道水だけをためる有効容量10立方メートル超の受水槽は、簡易専用水道に当たります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "使い道を細かく見積もれない非常時は、トイレなどの雑用水を1人1日約30リットルと置きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "揚水ポンプの量から高架水槽の容量を決める例では、水の使用が最も多い状態が約30分続くと見込みます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "高さで決まる圧力と、流れる量で変わる摩擦損失を分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "集合住宅における水道水のみを水源とする受水槽で、有効容量が10 m³を超えるものは、水道法における『簡易専用水道』に該当する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ポンプ直送方式を採用する場合において、推定末端圧力一定制御は、実揚程に対して摩擦損失の少ない場合に適している。",
+      "error_span": "ポンプ直送方式を採用する場合において、推定末端圧力一定制御は、実揚程に対して摩擦損失の少ない場合に適している。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "災害応急対策活動に必要な施設における非常時の必要水量の算定において、利用用途等の想定が困難な場合の雑用水使用量は、1人1日当たり30 L程度とする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "揚水ポンプの揚水量をもとに高架水槽の有効容量を算定する場合において、ピーク時予想給水量の継続時間は、一般に、30分程度とする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m³",
+      "meaning": "数値の単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "L",
+      "meaning": "数値の単位",
+      "reading": "リットル"
+    },
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ]
+}

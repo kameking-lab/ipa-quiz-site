@@ -1,0 +1,273 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q45",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=18",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "延べ面積が10,000 m²の特定防火対象物（小規模特定用途複合防火対象物を除く。）において、『消防用設備等』と『その非常電源』との組合せとして、最も不適当なものは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "非常コンセント設備 — 燃料電池設備"
+      },
+      {
+        "label_official": "2",
+        "text": "屋内消火栓設備 — 自家発電設備"
+      },
+      {
+        "label_official": "3",
+        "text": "誘導灯 — 直交変換装置を有しない蓄電池設備"
+      },
+      {
+        "label_official": "4",
+        "text": "スプリンクラー設備 — 非常電源専用受電設備"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "消防法に照らし、消防用設備と非常電源の最も不適当な組合せはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。消防用設備の非常電源。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "延べ面積が10000平方メートルの特定防火対象物、小規模特定用途複合防火対象物を除く。において、『消防用設備等』と『その非常電源』との組合せとして、最も不適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。非常コンセント設備、燃料電池設備。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。屋内消火栓設備、自家発電設備。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。誘導灯、直交変換装置を有しない蓄電池設備。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。スプリンクラー設備、非常電源専用受電設備。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防法に照らし、消防用設備と非常電源の最も不適当な組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。この大規模な特定防火対象物では、スプリンクラーの非常電源に専用受電設備を選べません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "スプリンクラー用として、非常電源専用受電設備を組にした肢です。対象の建物は延べ1万平方メートルです。特定防火対象物で1000平方メートル以上の場合、スプリンクラーの非常電源にこの方式は使えません。自家発電設備など、規定に合う方式を選びます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "非常コンセントと燃料電池設備は組み合わせられます。常用電源が止まったときも活動用の電力を確保します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "屋内消火栓は、自家発電設備を非常電源にしてポンプなどを動かせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "誘導灯の非常電源には、直流を交流へ変換する装置を持たない蓄電池設備も使えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "非常電源の方式は、消火設備の種類と建物の用途、広さを合わせて判断します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "非常コンセント設備 — 燃料電池設備",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "屋内消火栓設備 — 自家発電設備",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "誘導灯 — 直交変換装置を有しない蓄電池設備",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "スプリンクラー設備 — 非常電源専用受電設備",
+      "error_span": "スプリンクラー設備 — 非常電源専用受電設備",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "（",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "）",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "—",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問は10,000 m²でこの条件を大きく超えるため、自家発電設備等を選ぶ。",
+      "source": "https://www.denki.or.jp/wp-content/uploads/2023/05/018f164726eedb7434cefb20ee235f4b2.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "設問の消防設備と非常電源",
+      "rows": [
+        [
+          "非常コンセント",
+          "燃料電池設備も可"
+        ],
+        [
+          "屋内消火栓",
+          "自家発電設備も可"
+        ],
+        [
+          "誘導灯",
+          "直交変換装置のない蓄電池設備も可"
+        ],
+        [
+          "スプリンクラー",
+          "特定防火対象物1000 m²以上では専用受電を選べない"
+        ]
+      ]
+    }
+  ]
+}

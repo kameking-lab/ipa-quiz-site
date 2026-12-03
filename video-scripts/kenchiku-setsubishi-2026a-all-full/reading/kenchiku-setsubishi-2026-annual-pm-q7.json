@@ -1,0 +1,238 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q7",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=4",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "空調設備の水配管システムに関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "冷温水配管の開放回路方式は、ポンプ揚程に押上げ揚程も含まれるので、密閉回路方式に比べて、ポンプの動力が大きくなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "変流量方式における二次ポンプ台数制御方式は、往きヘッダーと還りヘッダーとの間に、バイパス管を設置することによって、熱源系の定流量が確保される。"
+      },
+      {
+        "label_official": "3",
+        "text": "リバースリターン方式は、一般に、ダイレクトリターン方式に比べて、配管スペースが大きくなる。"
+      },
+      {
+        "label_official": "4",
+        "text": "三方弁制御は、自動三方弁を用いて負荷機器への送水量を変化させるために、配管系全体の循環水量を変化させる方式である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "空調設備の水配管について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。空調設備の水配管。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空調設備の水配管システムに関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。冷温水配管の開放回路方式は、ポンプ揚程に押上げ揚程も含まれるので、密閉回路方式に比べて、ポンプの動力が大きくなる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。変流量方式における二次ポンプ台数制御方式は、往きヘッダーと還りヘッダーとの間に、バイパス管を設置することによって、熱源系の定流量が確保される。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。リバースリターン方式は、一般に、ダイレクトリターン方式に比べて、配管スペースが大きくなる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。三方弁制御は、自動三方弁を用いて負荷機器への送水量を変化させるために、配管系全体の循環水量を変化させる方式である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空調設備の水配管について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。三方弁で行き先を変えても、系統全体の流量はほぼ一定です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "負荷機器への水量を変えるため、全体の循環水量を変えるとする肢です。三方弁には、水の通り道が3つあります。機器を通る水を減らした分だけ、横のバイパスに流します。2つの通り道の流量を足すと、ほぼ一定です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "開放回路では、高さの分もポンプで水を押し上げるため、密閉回路よりポンプの力が必要になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "往きと戻りの集合管をバイパスでつなぐと、二次側ポンプの台数で負荷側の流量が変わっても、熱源側の流量を保てます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "リバースリターンは各機器を回る往復の管長をそろえる配管で、戻りの管が延び、空間を多く使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "機器に入る分と、系統全体を回る分を分けて考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "冷温水配管の開放回路方式は、ポンプ揚程に押上げ揚程も含まれるので、密閉回路方式に比べて、ポンプの動力が大きくなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "変流量方式における二次ポンプ台数制御方式は、往きヘッダーと還りヘッダーとの間に、バイパス管を設置することによって、熱源系の定流量が確保される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "リバースリターン方式は、一般に、ダイレクトリターン方式に比べて、配管スペースが大きくなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "三方弁制御は、自動三方弁を用いて負荷機器への送水量を変化させるために、配管系全体の循環水量を変化させる方式である。",
+      "error_span": "三方弁制御は、自動三方弁を用いて負荷機器への送水量を変化させるために、配管系全体の循環水量を変化させる方式である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "水を流す経路",
+      "rows": [
+        [
+          "負荷機器へ",
+          "必要に応じて増減"
+        ],
+        [
+          "バイパスへ",
+          "機器が使わない分を流す"
+        ],
+        [
+          "主配管",
+          "2経路の合計はほぼ一定"
+        ]
+      ]
+    }
+  ]
+}

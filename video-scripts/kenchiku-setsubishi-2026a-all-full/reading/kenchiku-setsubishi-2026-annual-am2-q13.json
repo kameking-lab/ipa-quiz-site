@@ -1,0 +1,230 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-am2-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai1.pdf#page=17",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、建築士法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "大学において建築学を担当する教授の職にある設備設計一級建築士は、建築士事務所に属さない場合であっても、設備設計一級建築士定期講習を受けなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築士は、延べ面積が2,000 m２を超える建築物の建築設備に係る工事監理を行う場合においては、当該建築士が設備設計一級建築士である場合であっても、建築設備士の意見を聴くよう努めなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "建築設備士として業務を行う者は、建築設備士の資格を有することを証明するものとして国土交通大臣の指定を受けた建築設備士登録を受けなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "一級建築士試験に合格した者であって、建築設備士として建築実務の経験を４年以上有する者は、絶対的欠格事由及び相対的欠格事由に該当しなければ、一級建築士の免許を受けることができる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築士法上、建築士法の義務について、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。建築士法の義務。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、建築士法上、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。大学において建築学を担当する教授の職にある設備設計一級建築士は、建築士事務所に属さない場合であっても、設備設計一級建築士定期講習を受けなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築士は、延べ面積が2000平方メートルを超える建築物の建築設備に係る工事監理を行う場合においては、当該建築士が設備設計一級建築士である場合であっても、建築設備士の意見を聴くよう努めなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。建築設備士として業務を行う者は、建築設備士の資格を有することを証明するものとして国土交通大臣の指定を受けた建築設備士登録を受けなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。一級建築士試験に合格した者であって、建築設備士として建築実務の経験を4年以上有する者は、絶対的欠格事由及び相対的欠格事由に該当しなければ、一級建築士の免許を受けることができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築士法上、建築士法の義務について、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。建築設備士の資格を証明する登録は、受けることができます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "業務を行う人は指定された登録を受けなければならないという文です。登録は資格を持つことを証明するための制度です。規則の書き方は、登録を受けることができる、なので、業務に必須という意味にはなりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "大学で建築学を担当する教授の設備設計一級建築士には、事務所に所属していなくても定期講習が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "延べ2000平方メートルを超える建物の設備を工事監理する建築士は、自身が設備設計一級でも建築設備士の意見を聴くよう努めます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "建築設備士の建築実務が4年以上あり一級建築士試験に受かった場合、欠格事由がなければ免許を受けられます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "資格をもつ条件と、資格を証明する登録の扱いを読み分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "大学において建築学を担当する教授の職にある設備設計一級建築士は、建築士事務所に属さない場合であっても、設備設計一級建築士定期講習を受けなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "建築士は、延べ面積が2,000 m２を超える建築物の建築設備に係る工事監理を行う場合においては、当該建築士が設備設計一級建築士である場合であっても、建築設備士の意見を聴くよう努めなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "建築設備士として業務を行う者は、建築設備士の資格を有することを証明するものとして国土交通大臣の指定を受けた建築設備士登録を受けなければならない。",
+      "error_span": "建築設備士として業務を行う者は、建築設備士の資格を有することを証明するものとして国土交通大臣の指定を受けた建築設備士登録を受けなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "一級建築士試験に合格した者であって、建築設備士として建築実務の経験を４年以上有する者は、絶対的欠格事由及び相対的欠格事由に該当しなければ、一級建築士の免許を受けることができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m２",
+      "meaning": "この問での記号または書面参照",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "業務を行うための登録義務とするのは誤り。",
+      "source": "https://laws.e-gov.go.jp/law/325AC1000000202?occasion_date=20260101"
+    }
+  ]
+}

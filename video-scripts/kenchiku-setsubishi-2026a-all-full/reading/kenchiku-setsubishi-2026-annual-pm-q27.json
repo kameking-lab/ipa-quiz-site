@@ -1,0 +1,240 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=12",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "消防用設備等の計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "全域放出方式の粉末消火設備の噴射ヘッドは、所定の量の消火剤を40 秒で放射できるものとした。"
+      },
+      {
+        "label_official": "2",
+        "text": "移動式の泡消火設備に用いる泡消火薬剤は、低発泡のものとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "防火対象物に設置する粉末消火器は、その階の各部分から一の消火器に至る歩行距離が20 m以下となるように配置した。"
+      },
+      {
+        "label_official": "4",
+        "text": "二酸化炭素を放射する全域放出方式の不活性ガス消火設備には、起動装置の作動から放出弁の開放までの時間が20 秒の遅延装置を設けた。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "消防用設備の計画について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。消防用設備の計画。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消防用設備等の計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。全域放出方式の粉末消火設備の噴射ヘッドは、所定の量の消火剤を40秒で放射できるものとした。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。移動式の泡消火設備に用いる泡消火薬剤は、低発泡のものとした。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。防火対象物に設置する粉末消火器は、その階の各部分から一の消火器に至る歩行距離が20メートル以下となるように配置した。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。二酸化炭素を放射する全域放出方式の不活性ガス消火設備には、起動装置の作動から放出弁の開放までの時間が20秒の遅延装置を設けた。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防用設備の計画について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。全域放出の粉末消火設備は、所定量を30秒以内に放射します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "部屋全体に粉末を出す方式で、必要な量を40秒で出す噴射ヘッドを選んだ文です。決まった量を短時間に広げることが必要で、基準は30秒以内です。40秒では基準を超えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "人が持って使う移動式泡消火設備では、泡になる割合が低い低発泡の薬剤を選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "粉末消火器は、階のどこからでも1台までの歩行距離が20メートル以下になるように置きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "二酸化炭素を部屋全体へ放出する設備では、起動から放出弁を開くまで20秒遅らせる装置を設けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "消火薬剤の量だけでなく、基準時間内に出し切れることを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "全域放出方式の粉末消火設備の噴射ヘッドは、所定の量の消火剤を40 秒で放射できるものとした。",
+      "error_span": "全域放出方式の粉末消火設備の噴射ヘッドは、所定の量の消火剤を40 秒で放射できるものとした。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "移動式の泡消火設備に用いる泡消火薬剤は、低発泡のものとした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "防火対象物に設置する粉末消火器は、その階の各部分から一の消火器に至る歩行距離が20 m以下となるように配置した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "二酸化炭素を放射する全域放出方式の不活性ガス消火設備には、起動装置の作動から放出弁の開放までの時間が20 秒の遅延装置を設けた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "消火設備で使う数値",
+      "rows": [
+        [
+          "粉末の全域放出",
+          "所定量を30秒以内"
+        ],
+        [
+          "消火器までの距離",
+          "歩いて20 m以下"
+        ],
+        [
+          "CO₂放出の遅延",
+          "起動から放出弁開放まで20秒の例"
+        ]
+      ]
+    }
+  ]
+}

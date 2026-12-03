@@ -1,0 +1,270 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-am1-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai1.pdf#page=3",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "建築設備等の計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "防火防煙ダンパーの設置箇所には、450 mm× 450 mmの点検口を設けた。"
+      },
+      {
+        "label_official": "2",
+        "text": "避難階が1階である事務所ビルの防災センターは、浸水のおそれがないように、３階に設けた。"
+      },
+      {
+        "label_official": "3",
+        "text": "外気取入れ口は、レジオネラ属菌の影響を考慮して、冷却塔から10 m離した位置に設けた。"
+      },
+      {
+        "label_official": "4",
+        "text": "事務所ビルのBCP対策として、受水槽は、飲料水用と雑用水用とを別々に設け、雑用水用の容量は、３日分以上を確保した。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築設備の計画について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。建築設備の計画。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築設備等の計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。防火防煙ダンパーの設置箇所には、450ミリメートルかける450ミリメートルの点検口を設けた。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。避難階が1階である事務所ビルの防災センターは、浸水のおそれがないように、3階に設けた。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。外気取入れ口は、レジオネラ属菌の影響を考慮して、冷却塔から10メートル離した位置に設けた。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。事務所ビルのビーシーピー対策として、受水槽は、飲料水用と雑用水用とを別々に設け、雑用水用の容量は、3日分以上を確保した。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築設備の計画について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。防災センターを避難階から離れた3階に置く案です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "避難先へ直接出られる階は1階です。防災センターは警報を受け、避難や消防を指揮します。消防隊が速やかに到達でき、避難の動きを把握しやすい避難階やその近くが基本です。浸水の対策も、これらの役割を保つように考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "防火防煙ダンパーのそばに450ミリ四方の点検口を設けます。火や煙を通さないよう閉じる装置の動きを、点検できるようにします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "外気取入れ口を冷却塔から10メートル離します。水の飛沫が菌を含むことがあるため、取り込む空気へ入るのを抑えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "飲用水と雑用水の槽を分け、雑用水を3日分以上確保します。災害で断水しても、トイレなどに水を使えるようにします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "浸水を防ぐだけでなく、避難と消防活動の拠点として使いやすくします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "防火防煙ダンパーの設置箇所には、450 mm× 450 mmの点検口を設けた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "避難階が1階である事務所ビルの防災センターは、浸水のおそれがないように、３階に設けた。",
+      "error_span": "避難階が1階である事務所ビルの防災センターは、浸水のおそれがないように、３階に設けた。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "外気取入れ口は、レジオネラ属菌の影響を考慮して、冷却塔から10 m離した位置に設けた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "事務所ビルのBCP対策として、受水槽は、飲料水用と雑用水用とを別々に設け、雑用水用の容量は、３日分以上を確保した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "数値の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・比較または範囲",
+      "reading": "かける"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "BCP",
+      "meaning": "英字の記号または略号",
+      "reading": "ビーシーピー"
+    },
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "設備の置き方と役割",
+      "rows": [
+        [
+          "防災センター",
+          "避難階付近で統括しやすく"
+        ],
+        [
+          "防火防煙ダンパー",
+          "点検口450 × 450 mm"
+        ],
+        [
+          "外気取入れ口",
+          "冷却塔と離す"
+        ],
+        [
+          "事業継続",
+          "雑用水を3日分以上"
+        ]
+      ]
+    }
+  ]
+}

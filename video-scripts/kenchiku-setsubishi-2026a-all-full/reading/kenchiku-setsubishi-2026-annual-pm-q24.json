@@ -1,0 +1,442 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=11",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "図のような建築物の雨水排水管の系統において、表1及び表2をもとに、イ～ヘの条件によって計算した図中ⓐ及びⓑの箇所の最小管径(mm)の組合せとして、最も適当なものは、次のうちどれか。条件：イ．最大雨量は、170 mm/hとする。ロ．各ルーフドレンが受け持つ雨水の集水面積は、破線で仕切った部分の面積とする。ハ．各屋根面の勾配は、矢印で示すとおり、ルーフドレンに向かって下り勾配とする。ニ．壁面に吹き付ける雨水は、壁面下部の屋根面の雨水に合流するものとする。ホ．図に示す4か所のルーフドレン以外からの雨水の流入は、考慮しないものとする。ヘ．表1及び表2は、雨量100 mm/hの場合の値を示す。表1 雨水立て管の管径と許容最大屋根面積：75 mm/197 m²、100 mm/425 m²、125 mm/770 m²、150 mm/1,250 m²。表2 雨水横主管の管径と許容最大屋根面積：100 mm/216 m²、125 mm/392 m²、150 mm/637 m²、200 mm/1,380 m²。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ⓐ100 mm、ⓑ125 mm"
+      },
+      {
+        "label_official": "2",
+        "text": "ⓐ100 mm、ⓑ150 mm"
+      },
+      {
+        "label_official": "3",
+        "text": "ⓐ125 mm、ⓑ150 mm"
+      },
+      {
+        "label_official": "4",
+        "text": "ⓐ125 mm、ⓑ200 mm"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "雨水排水管のエーとビーの箇所の最小管径の最も適当な組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。雨水排水管の最小径。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明する建築物の雨水排水管の系統において、表1及び表2をもとに、イからヘの条件によって計算したエー及びビーの箇所の最小管径、エムエム、の組合せとして、最も適当なものは、次のうちどれか。条件。条件イ、最大雨量は、170ミリメートル毎時とする。条件ロ、各ルーフドレンが受け持つ雨水の集水面積は、破線で仕切った部分の面積とする。条件ハ、各屋根面の勾配は、矢印で示すとおり、ルーフドレンに向かって下り勾配とする。条件ニ、壁面に吹き付ける雨水は、壁面下部の屋根面の雨水に合流するものとする。条件ホ、図に示す4か所のルーフドレン以外からの雨水の流入は、考慮しないものとする。条件ヘ、表1及び表2は、雨量100ミリメートル毎時の場合の値を示す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "建物には高さ二十メートルの下部の屋根と、そこから十メートル高い上部の屋根があります。上部屋根の幅は八メートル、二つの集水区画の長さは手前が五メートル、奥が十メートルです。下部の集水区画は手前が十メートルかける二十メートル、右側が十二メートルかける十五メートルです。エーは手前の下部屋根からの雨水立て管、ビーは右側の下部屋根から雨水ますへ向かう雨水横主管です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-05",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "表一、雨水立て管の管径と許容最大屋根面積です。管径七十五ミリメートルは百九十七平方メートル、百ミリメートルは四百二十五平方メートル、百二十五ミリメートルは七百七十平方メートル、百五十ミリメートルは千二百五十平方メートルです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-06",
+      "role": "condition",
+      "source_ref": "table-2",
+      "say": "表二、雨水横主管の管径と許容最大屋根面積です。百ミリメートルは二百十六平方メートル、百二十五ミリメートルは三百九十二平方メートル、百五十ミリメートルは六百三十七平方メートル、二百ミリメートルは千三百八十平方メートルです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、100ミリメートル、ビー、125ミリメートル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、100ミリメートル、ビー、150ミリメートル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、125ミリメートル、ビー、150ミリメートル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エー、125ミリメートル、ビー、200ミリメートル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "雨水排水管のエーとビーの箇所の最小管径の最も適当な組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。最小の管径は、エーが125ミリ、ビーが150ミリです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "雨量170ミリ毎時を、表の100ミリ毎時に合わせます。壁の面積は半分を屋根に足します。エーは屋根の200と40、壁の40で280平方メートルです。1.7倍で476となり、125ミリの立て管が必要です。ビーは180、80、75を足し、1.7倍で569.5です。横主管は150ミリを選びます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "エー100ミリ、ビー125ミリです。受け持つ換算面積476と569.5は、それぞれ許容425と392を超えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "エー100ミリ、ビー150ミリです。ビーは足りますが、エーは425平方メートルまでなので不足します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "エー125ミリ、ビー200ミリです。ビーの569.5平方メートルは150ミリで流せる637以下なので、200は最小ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "流れ込む屋根と壁を数え、雨量を表と同じ条件にそろえてから、立て管と横主管の表を読み分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ⓐ100 mm、ⓑ125 mm",
+      "error_span": "ⓐ100 mm、ⓑ125 mm",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ⓐ100 mm、ⓑ150 mm",
+      "error_span": "ⓐ100 mm、ⓑ150 mm",
+      "reason_mode": "brief",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ⓐ125 mm、ⓑ150 mm",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ⓐ125 mm、ⓑ200 mm",
+      "error_span": "ⓐ125 mm、ⓑ200 mm",
+      "reason_mode": "brief",
+      "covered_by": "reason-16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    },
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    },
+    {
+      "id": "table-2",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "図中ⓐ及びⓑ",
+      "meaning": "この問での記号または書面参照",
+      "reading": "エー及びビー"
+    },
+    {
+      "literal": "図のような",
+      "meaning": "この問での記号または書面参照",
+      "reading": "説明する"
+    },
+    {
+      "literal": "mm/h",
+      "meaning": "この問での記号または書面参照",
+      "reading": "ミリメートル毎時"
+    },
+    {
+      "literal": "条件：",
+      "meaning": "この問での記号または書面参照",
+      "reading": "条件。"
+    },
+    {
+      "literal": "イ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件イ、"
+    },
+    {
+      "literal": "ロ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ロ、"
+    },
+    {
+      "literal": "ハ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ハ、"
+    },
+    {
+      "literal": "ニ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ニ、"
+    },
+    {
+      "literal": "ホ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ホ、"
+    },
+    {
+      "literal": "ヘ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ヘ、"
+    },
+    {
+      "literal": "mm",
+      "meaning": "英字の記号または略号",
+      "reading": "エムエム"
+    },
+    {
+      "literal": "～",
+      "meaning": "演算・比較または範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "(",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "ⓐ",
+      "meaning": "この問での記号または書面参照",
+      "reading": "エー、"
+    },
+    {
+      "literal": "ⓑ",
+      "meaning": "この問での記号または書面参照",
+      "reading": "ビー、"
+    },
+    {
+      "literal": "％",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・比較または範囲",
+      "reading": "かける"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "雨量に応じて屋根面積を換算し、立て管と横主管について、それぞれの表から最小管径を求めます。",
+      "source": "https://www.city.higashihiroshima.lg.jp/material/files/group/57/011_Ref3_drainage_design.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "雨水排水管の最小径",
+      "rows": [
+        [
+          "Aの集水面積",
+          "(200 ＋ 40 ＋ 40) × 1.7 ＝ 476 m²"
+        ],
+        [
+          "Aの立て管",
+          "425を超え770以下 → 125 mm"
+        ],
+        [
+          "Bの集水面積",
+          "(180 ＋ 80 ＋ 75) × 1.7 ＝ 569.5 m²"
+        ],
+        [
+          "Bの横主管",
+          "392を超え637以下 → 150 mm"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "雨量",
+          "170 mm/h、表は100 mm/h"
+        ],
+        [
+          "壁への雨",
+          "壁面積の50%を加算"
+        ]
+      ]
+    }
+  ]
+}

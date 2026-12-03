@@ -1,0 +1,276 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-am1-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai1.pdf#page=7",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "空気環境に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "外気(大気)に含まれる二酸化炭素の濃度は、0.04 %程度である。"
+      },
+      {
+        "label_official": "2",
+        "text": "空気中に浮遊するアレルゲンには、カビ類、ダニ、ペットのふけ、花粉などがある。"
+      },
+      {
+        "label_official": "3",
+        "text": "VOCは、無垢の木材からは発生せず、集成材からは発生する。"
+      },
+      {
+        "label_official": "4",
+        "text": "学校教室における浮遊粉じんの量は、0.10 mg/m³であれば、「学校環境衛生基準」を満たしている。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "室内の空気環境について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。室内の空気環境。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空気環境に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。外気、大気、に含まれる二酸化炭素の濃度は、0点04パーセント程度である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空気中に浮遊するアレルゲンには、カビ類、ダニ、ペットのふけ、花粉などがある。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ブイオーシーは、無垢の木材からは発生せず、集成材からは発生する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。学校教室における浮遊粉じんの量は、0点10ミリグラム割るエムの三乗であれば、「学校環境衛生基準」を満たしている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "室内の空気環境について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。無垢の木からも、揮発性有機化合物が出ることがあります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "無垢材からは出ず、接着して作った集成材からだけ出るとする肢です。ブイオーシーは空気へ移りやすい有機化合物です。天然の木が持つ香り成分なども、空気中に放出されることがあります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "外気の二酸化炭素の濃度は約0.04パーセントです。約400ピーピーエムに当たります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "カビやダニ、ペットのふけ、花粉は、空中に舞い、アレルギーの原因になり得ます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "学校の浮遊粉じんが1立方メートルに0.10ミリグラムなら、上限0.15の基準を満たします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "加工した材料かどうかだけで、空気への放出の有無は決まりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "外気(大気)に含まれる二酸化炭素の濃度は、0.04 %程度である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "空気中に浮遊するアレルゲンには、カビ類、ダニ、ペットのふけ、花粉などがある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "VOCは、無垢の木材からは発生せず、集成材からは発生する。",
+      "error_span": "VOCは、無垢の木材からは発生せず、集成材からは発生する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "学校教室における浮遊粉じんの量は、0.10 mg/m³であれば、「学校環境衛生基準」を満たしている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "(",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "VOC",
+      "meaning": "英字の記号または略号",
+      "reading": "ブイオーシー"
+    },
+    {
+      "literal": "mg",
+      "meaning": "数値の単位",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "³",
+      "meaning": "指数",
+      "reading": "の三乗"
+    },
+    {
+      "literal": "m",
+      "meaning": "英字の記号または略号",
+      "reading": "エム"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "CO₂",
+      "meaning": "この問での記号または書面参照",
+      "reading": "二酸化炭素"
+    },
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ]
+}

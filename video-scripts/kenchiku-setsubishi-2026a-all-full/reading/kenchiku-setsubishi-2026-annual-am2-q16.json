@@ -1,0 +1,237 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-am2-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai1.pdf#page=18",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、電気事業法上、誤っているものはどれか。ただし、電気工作物は、原子力発電工作物でなく、一の産業保安監督部の管轄区域内のみにあるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "自家用電気工作物(小規模事業用電気工作物を除く。)を設置する者は、設置場所を管轄する産業保安監督部長の許可を受けて、主任技術者免状の交付を受けていない者を主任技術者として選任することができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "電線路維持運用者は、維持し、及び運用する電線路と直接に電気的に接続する一般用電気工作物の調査の結果、その一般用電気工作物が所定の技術基準に適合していないと認めるときは、遅滞なく、その所有者又は占有者に対し、その技術基準に適合するように命じ、又はその使用を制限することができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "電圧30 V未満の電気的設備であって、電圧30 V以上の電気的設備と電気的に接続されていないものは、電気工作物から除かれる。"
+      },
+      {
+        "label_official": "4",
+        "text": "使用前自主検査を行う自家用電気工作物であって、経済産業省令で定めるものを設置する者にあっては、使用前自主検査の実施に係る体制について、経済産業大臣の登録を受けた者が行う審査を受けなければならない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "電気事業法上、電気事業法の届出と保安について、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。電気事業法の届出と保安。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、電気事業法上、誤っているものはどれか。ただし、電気工作物は、原子力発電工作物でなく、一の産業保安監督部の管轄区域内のみにあるものとする。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。自家用電気工作物、小規模事業用電気工作物を除く。を設置する者は、設置場所を管轄する産業保安監督部長の許可を受けて、主任技術者免状の交付を受けていない者を主任技術者として選任することができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。電線路維持運用者は、維持し、及び運用する電線路と直接に電気的に接続する一般用電気工作物の調査の結果、その一般用電気工作物が所定の技術基準に適合していないと認めるときは、遅滞なく、その所有者又は占有者に対し、その技術基準に適合するように命じ、又はその使用を制限することができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。電圧30ボルト未満の電気的設備であって、電圧30ボルト以上の電気的設備と電気的に接続されていないものは、電気工作物から除かれる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。使用前自主検査を行う自家用電気工作物であって、経済産業省令で定めるものを設置する者にあっては、使用前自主検査の実施に係る体制について、経済産業大臣の登録を受けた者が行う審査を受けなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電気事業法上、電気事業法の届出と保安について、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。電線路を管理する人が行うのは、所有者などへの通知です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "調査で基準違反がわかったら、改善を命じたり使用を制限したりできるという文です。電線路を維持する人には、基準に合わないとわかった結果を、所有者や使う人へ遅れず知らせる義務があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "対象の自家用設備では、産業保安監督部長の許可があれば、免状を持たない人を主任技術者に選べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "30ボルト未満で、30ボルト以上の設備と電気的につながらない設備は、電気工作物から除かれます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "対象の設備は使う前の自主検査に加え、その検査を行う体制について登録審査機関の審査を受けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "設備の調査で違反を見つけた場合、誰が知らせ、誰が命じられるかを区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "自家用電気工作物(小規模事業用電気工作物を除く。)を設置する者は、設置場所を管轄する産業保安監督部長の許可を受けて、主任技術者免状の交付を受けていない者を主任技術者として選任することができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "電線路維持運用者は、維持し、及び運用する電線路と直接に電気的に接続する一般用電気工作物の調査の結果、その一般用電気工作物が所定の技術基準に適合していないと認めるときは、遅滞なく、その所有者又は占有者に対し、その技術基準に適合するように命じ、又はその使用を制限することができる。",
+      "error_span": "電線路維持運用者は、維持し、及び運用する電線路と直接に電気的に接続する一般用電気工作物の調査の結果、その一般用電気工作物が所定の技術基準に適合していないと認めるときは、遅滞なく、その所有者又は占有者に対し、その技術基準に適合するように命じ、又はその使用を制限することができる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "電圧30 V未満の電気的設備であって、電圧30 V以上の電気的設備と電気的に接続されていないものは、電気工作物から除かれる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "使用前自主検査を行う自家用電気工作物であって、経済産業省令で定めるものを設置する者にあっては、使用前自主検査の実施に係る体制について、経済産業大臣の登録を受けた者が行う審査を受けなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "V",
+      "meaning": "数値の単位",
+      "reading": "ボルト"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "命令や使用制限は電線路維持運用者の権限ではありません。",
+      "source": "https://laws.e-gov.go.jp/law/339AC0000000170?occasion_date=20260101"
+    }
+  ]
+}

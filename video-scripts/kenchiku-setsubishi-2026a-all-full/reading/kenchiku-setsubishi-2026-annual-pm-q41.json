@@ -1,0 +1,374 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q41",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=17",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "間口6 m、奥行8 m、天井の高さ3.5 mの部屋(室指数1.25)において、イ～ニの条件によって計算した平均照度として、最も適当なものは、次のうちどれか。条件：イ．LED照明器具の設置台数：6台。ロ．LED照明器具の全光束：4,800 lm/台。ハ．照明率：0.66。ニ．保守率：0.81。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "260 lx"
+      },
+      {
+        "label_official": "2",
+        "text": "320 lx"
+      },
+      {
+        "label_official": "3",
+        "text": "400 lx"
+      },
+      {
+        "label_official": "4",
+        "text": "740 lx"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "この部屋の平均照度として、最も適当なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。部屋の平均照度。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "間口6メートル、奥行8メートル、天井の高さ3点5メートルの部屋、室指数1点25、において、イからニの条件によって計算した平均照度として、最も適当なものは、次のうちどれか。条件。条件イ、エルイーディー照明器具の設置台数対6台。条件ロ、エルイーディー照明器具の全光束対4800ルーメン毎台。条件ハ、照明率対0点66。条件ニ、保守率対0点81。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。260ルクス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。320ルクス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。400ルクス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。740ルクス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この部屋の平均照度として、最も適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。平均照度は約320ルクスです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "部屋は6メートル掛ける8メートルで、床面積は48平方メートルです。4800ルーメンの器具が6台あります。照明率0.66を掛けて床へ届く光の割合を見ます。さらに保守率0.81を掛け、汚れや古くなる影響を見込みます。最後に面積48で割ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "260ルクスです。指定の照明率と保守率を反映して48平方メートルで割ると、約321になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "400ルクスです。保守率を掛ける前は約396で、使い続けたときの明るさを考えて0.81を掛けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "740ルクスです。照明率も保守率も1未満なので、全光束をそのまま床面積で割った600より小さくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "器具から出る全部の光を、面に届く光に直してから、単位面積あたりに換算します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "260 lx",
+      "error_span": "260 lx",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "320 lx",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "400 lx",
+      "error_span": "400 lx",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "740 lx",
+      "error_span": "740 lx",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "lm/台",
+      "meaning": "この問での記号または書面参照",
+      "reading": "ルーメン毎台"
+    },
+    {
+      "literal": "条件：",
+      "meaning": "この問での記号または書面参照",
+      "reading": "条件。"
+    },
+    {
+      "literal": "イ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件イ、"
+    },
+    {
+      "literal": "ロ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ロ、"
+    },
+    {
+      "literal": "ハ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ハ、"
+    },
+    {
+      "literal": "ニ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ニ、"
+    },
+    {
+      "literal": "：",
+      "meaning": "この問での記号または書面参照",
+      "reading": "対"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "LED",
+      "meaning": "英字の記号または略号",
+      "reading": "エルイーディー"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "～",
+      "meaning": "演算・比較または範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "(",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "lx",
+      "meaning": "この問での記号または書面参照",
+      "reading": "ルクス"
+    },
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字の記号または略号",
+      "reading": "イー"
+    },
+    {
+      "literal": "(6×8=48平方メートル)",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、6×8=48平方メートル、かっこ閉じる、"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・比較または範囲",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "演算・比較または範囲",
+      "reading": "割る"
+    },
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "部屋の平均照度を求める",
+      "rows": [
+        [
+          "床面積",
+          "6 × 8 ＝ 48 m²"
+        ],
+        [
+          "器具の全光束",
+          "4800 × 6 ＝ 28800 lm"
+        ],
+        [
+          "照明率と保守率を反映",
+          "28800 × 0.66 × 0.81"
+        ],
+        [
+          "平均照度",
+          "補正した光束 ÷ 48 ≈ 321 lx"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "床の寸法",
+          "6 m × 8 m"
+        ],
+        [
+          "照明",
+          "4800 lm × 6台"
+        ],
+        [
+          "照明率",
+          "0.66"
+        ],
+        [
+          "保守率",
+          "0.81"
+        ]
+      ]
+    }
+  ]
+}

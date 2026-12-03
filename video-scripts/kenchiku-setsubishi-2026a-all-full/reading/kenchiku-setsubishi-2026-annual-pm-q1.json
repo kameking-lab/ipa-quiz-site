@@ -1,0 +1,265 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=2",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "湿り空気に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "飽和度は、同じ温度における「乾き空気の絶対湿度」に対する「湿り空気の絶対湿度」の割合を百分率で表したものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "熱水分比は、「絶対湿度の変化量」に対する「比エンタルピーの変化量」の割合のことである。"
+      },
+      {
+        "label_official": "3",
+        "text": "露点温度は、湿り空気の水蒸気分圧と等しい水蒸気分圧を有する飽和空気の温度のことである。"
+      },
+      {
+        "label_official": "4",
+        "text": "絶対湿度は、「湿り空気中の乾き空気の質量」に対する「湿り空気中の水蒸気の質量」の割合のことである。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "湿り空気の性質について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。湿り空気の性質。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "湿り空気に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。飽和度は、同じ温度における「乾き空気の絶対湿度」に対する「湿り空気の絶対湿度」の割合を百分率で表したものである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。熱水分比は、「絶対湿度の変化量」に対する「比エンタルピーの変化量」の割合のことである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。露点温度は、湿り空気の水蒸気分圧と等しい水蒸気分圧を有する飽和空気の温度のことである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。絶対湿度は、「湿り空気中の乾き空気の質量」に対する「湿り空気中の水蒸気の質量」の割合のことである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "湿り空気の性質について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。飽和度は、同じ温度の飽和した空気を基準にします。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "分母を乾き空気の絶対湿度とする文です。乾き空気には水蒸気がありません。飽和度では、その温度と圧力で水蒸気を限界まで含む空気を基準にします。いまの絶対湿度を、飽和時の絶対湿度で割ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "熱水分比は、水蒸気量の変化に対する単位質量あたりの熱の変化です。空気を冷やしたり加湿したりする過程を表します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "露点は、水蒸気の分圧を変えずに冷やして、ちょうど飽和する温度です。これより冷えると結露が始まります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "絶対湿度は、乾いた空気の質量1に対し、水蒸気がどれだけ入っているかを表します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "湿り空気を比べるときは、どの量を分母にするか確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "飽和度は、同じ温度における「乾き空気の絶対湿度」に対する「湿り空気の絶対湿度」の割合を百分率で表したものである。",
+      "error_span": "飽和度は、同じ温度における「乾き空気の絶対湿度」に対する「湿り空気の絶対湿度」の割合を百分率で表したものである。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "熱水分比は、「絶対湿度の変化量」に対する「比エンタルピーの変化量」の割合のことである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "露点温度は、湿り空気の水蒸気分圧と等しい水蒸気分圧を有する飽和空気の温度のことである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "絶対湿度は、「湿り空気中の乾き空気の質量」に対する「湿り空気中の水蒸気の質量」の割合のことである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    },
+    {
+      "literal": "Δ",
+      "meaning": "単位またはギリシャ文字",
+      "reading": "デルタ"
+    },
+    {
+      "literal": "h",
+      "meaning": "英字の記号または略号",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "x",
+      "meaning": "英字の記号または略号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "kg",
+      "meaning": "英字の記号または略号",
+      "reading": "ケージー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "湿った空気の量",
+      "rows": [
+        [
+          "絶対湿度",
+          "水蒸気の質量 ÷ 乾き空気の質量"
+        ],
+        [
+          "飽和度",
+          "いまの絶対湿度 ÷ 飽和時の絶対湿度"
+        ],
+        [
+          "露点",
+          "水蒸気の分圧を保って冷やし、飽和する温度"
+        ]
+      ]
+    }
+  ]
+}

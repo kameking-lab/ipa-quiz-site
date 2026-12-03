@@ -1,0 +1,256 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-am2-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai1.pdf#page=13",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "建築物の一般構造に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "旅館における宿泊室相互間の間仕切壁は、その遮音構造を所定の技術的基準に適合するものとしなくてもよい。"
+      },
+      {
+        "label_official": "2",
+        "text": "所定の基準に適合する中央管理方式の空気調和設備を設ける建築物の居室については、ホルムアルデヒド発散建築材料の使用の制限の規定は適用されない。"
+      },
+      {
+        "label_official": "3",
+        "text": "住宅の地階に設ける居室においては、所定の技術的基準に適合する換気設備を設けた場合であっても、居室内の湿度を調節する設備を設けなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "集会場の用途に供する床面積100 m２の居室には、換気に有効な部分の面積が20 m２の窓を設けた場合であっても、所定の技術的基準に従って、換気設備を設けなければならない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法上、建築物の一般構造について、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。建築物の一般構造。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の一般構造に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。旅館における宿泊室相互間の間仕切壁は、その遮音構造を所定の技術的基準に適合するものとしなくてもよい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。所定の基準に適合する中央管理方式の空気調和設備を設ける建築物の居室については、ホルムアルデヒド発散建築材料の使用の制限の規定は適用されない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。住宅の地階に設ける居室においては、所定の技術的基準に適合する換気設備を設けた場合であっても、居室内の湿度を調節する設備を設けなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。集会場の用途に供する床面積100平方メートルの居室には、換気に有効な部分の面積が20平方メートルの窓を設けた場合であっても、所定の技術的基準に従って、換気設備を設けなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、建築物の一般構造について、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。地下の居室では、基準を満たす換気設備を設ける方法もあります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "適合する換気設備があっても、湿度調整設備を追加しなければならないとした文です。地階の居室では湿気を防ぐ必要があります。基準を満たす換気を設けるのは、そのために選べる措置の一つです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "旅館の宿泊室同士の壁には、この規定による遮音の技術基準は適用されません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "基準を満たす中央管理方式の空調を備えた居室には、ホルムアルデヒドを出す建材の使用制限が適用されません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "100平方メートルの集会場では、有効な窓が20平方メートルあっても、基準に合う換気設備を設けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "地階の湿気対策には複数の選択肢があります。規定で求める組み合わせを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "旅館における宿泊室相互間の間仕切壁は、その遮音構造を所定の技術的基準に適合するものとしなくてもよい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "所定の基準に適合する中央管理方式の空気調和設備を設ける建築物の居室については、ホルムアルデヒド発散建築材料の使用の制限の規定は適用されない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "住宅の地階に設ける居室においては、所定の技術的基準に適合する換気設備を設けた場合であっても、居室内の湿度を調節する設備を設けなければならない。",
+      "error_span": "住宅の地階に設ける居室においては、所定の技術的基準に適合する換気設備を設けた場合であっても、居室内の湿度を調節する設備を設けなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "集会場の用途に供する床面積100 m２の居室には、換気に有効な部分の面積が20 m２の窓を設けた場合であっても、所定の技術的基準に従って、換気設備を設けなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m２",
+      "meaning": "この問での記号または書面参照",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "適合換気設備を設けても必ず別途湿度調節設備が要るという記述は誤り。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201?occasion_date=20260101"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "住宅の地階居室の防湿措置の例",
+      "rows": [
+        [
+          "外へ通じる開口",
+          "からぼり等に面する適切な開口"
+        ],
+        [
+          "換気",
+          "基準に適合する換気設備"
+        ],
+        [
+          "湿度調節",
+          "居室内の湿度を調節する設備"
+        ]
+      ]
+    }
+  ]
+}

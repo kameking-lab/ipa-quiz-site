@@ -1,0 +1,241 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q57",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=22",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "給排水衛生設備工事に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "高置水槽以降の給水系統における水圧試験の試験圧力は、配管の最低部において、実際に受ける静水頭に相当する圧力の最小２倍、かつ、最小0.75 MPaとした。"
+      },
+      {
+        "label_official": "2",
+        "text": "給水管と排水管を平行して埋設するに当たり、両配管の水平間隔は300 mmとし、かつ、給水管を排水管の上方に配置した。"
+      },
+      {
+        "label_official": "3",
+        "text": "冬期における硬質ポリ塩化ビニル管の接合においては、ソルベントクラッキングを防止するために、夏期のときよりも、接着剤使用後の管内の通風を多く行った。"
+      },
+      {
+        "label_official": "4",
+        "text": "事務室の天井内に設けた管径32 mmの給水管には、保温厚20 mmのグラスウール保温筒による防露工事を施した。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "給排水衛生設備工事について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問57。給排水衛生設備工事。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給排水衛生設備工事に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。高置水槽以降の給水系統における水圧試験の試験圧力は、配管の最低部において、実際に受ける静水頭に相当する圧力の最小2倍、かつ、最小0点75メガパスカルとした。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。給水管と排水管を平行して埋設するに当たり、両配管の水平間隔は300ミリメートルとし、かつ、給水管を排水管の上方に配置した。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。冬期における硬質ポリ塩化ビニル管の接合においては、ソルベントクラッキングを防止するために、夏期のときよりも、接着剤使用後の管内の通風を多く行った。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。事務室の天井内に設けた管径32ミリメートルの給水管には、保温厚20ミリメートルのグラスウール保温筒による防露工事を施した。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給排水衛生設備工事について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。給水管を排水管の上にしても、横300ミリでは離隔が足りません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2本を平行に埋め、上側に給水管を置き、横の間隔を300ミリにした案です。排水が漏れれば、埋め戻した土に広がります。きれいな給水を保つには、上下の配置に加え、横も規定の距離を確保します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "高置水槽以降の水圧試験は、管の最低部で水の高さによる圧力の2倍以上、かつ0.75メガパスカル以上にします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "冬は塩化ビニル管の接着剤の溶剤が蒸発しにくいので、管内に多く風を通し、溶剤で割れるのを防ぎます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "天井内の32ミリの給水管を、20ミリ厚のグラスウール保温筒で覆い、結露を防ぎます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "給水の汚染を防ぐため、管の上下と、水平方向の離れを両方確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "高置水槽以降の給水系統における水圧試験の試験圧力は、配管の最低部において、実際に受ける静水頭に相当する圧力の最小２倍、かつ、最小0.75 MPaとした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "給水管と排水管を平行して埋設するに当たり、両配管の水平間隔は300 mmとし、かつ、給水管を排水管の上方に配置した。",
+      "error_span": "給水管と排水管を平行して埋設するに当たり、両配管の水平間隔は300 mmとし、かつ、給水管を排水管の上方に配置した。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "冬期における硬質ポリ塩化ビニル管の接合においては、ソルベントクラッキングを防止するために、夏期のときよりも、接着剤使用後の管内の通風を多く行った。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "事務室の天井内に設けた管径32 mmの給水管には、保温厚20 mmのグラスウール保温筒による防露工事を施した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "数値の単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "mm",
+      "meaning": "数値の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "PVC",
+      "meaning": "英字の記号または略号",
+      "reading": "ピーブイシー"
+    }
+  ]
+}

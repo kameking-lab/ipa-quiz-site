@@ -1,0 +1,404 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-am1-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai1.pdf#page=6",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "図のような上下に開口部を有する断面の建築物において、イ～ホの条件によって計算した開口部Ａと開口部Ｂの圧力差として、最も適当なものは、次のうちどれか。\n条件\nイ．開口部中心間の高低差：５m\nロ．外気の密度：1.3 kg/m³\nハ．室内空気の密度：1.2 kg/m³\nニ．重力加速度は、9.8 m/s²とする。\nホ．屋外は、無風とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4.9 Pa"
+      },
+      {
+        "label_official": "2",
+        "text": "9.8 Pa"
+      },
+      {
+        "label_official": "3",
+        "text": "19.6 Pa"
+      },
+      {
+        "label_official": "4",
+        "text": "49.0 Pa"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "上下の開口部エーとビーの圧力差として、最も適当なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。上下の開口部の圧力差。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明する上下に開口部を有する断面の建築物において、イからホの条件によって計算した開口部エーと開口部ビーの圧力差として、最も適当なものは、次のうちどれか。条件。条件イ、開口部中心間の高低差対5メートル。条件ロ、外気の密度対1点3キログラム毎立方メートル。条件ハ、室内空気の密度対1点2キログラム毎立方メートル。条件ニ、重力加速度は、9点8メートル毎秒毎秒とする。条件ホ、屋外は、無風とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "建築物の縦断面です。上側の開口部エーと下側の開口部ビーの中心の高低差は五メートルです。エーは左の壁、ビーは右の壁にあります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4点9パスカル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。9点8パスカル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。19点6パスカル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。49点0パスカル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "上下の開口部エーとビーの圧力差として、最も適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。上下の開口部に生じる圧力差は、4.9パスカルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "高さの差は5メートルです。外気の密度は1.3、室内は1.2キログラム毎立方メートルです。外の空気が少し重いため、高さによる圧力の変わり方が違います。密度の差0.1に、重力加速度9.8と高さ5を掛けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "9.8パスカルです。9.8は重力加速度で、密度差0.1と高さ5を掛けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "19.6パスカルです。高さは5メートルで、密度差を入れると掛ける係数は0.5です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "49.0パスカルです。高さと重力加速度の積で、さらに室内外の密度の差0.1を掛けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "風がない条件では、室内と外の空気の重さの違いから圧力差を求めます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "4.9 Pa",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "9.8 Pa",
+      "error_span": "9.8 Pa",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "19.6 Pa",
+      "error_span": "19.6 Pa",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "49.0 Pa",
+      "error_span": "49.0 Pa",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg/m³",
+      "meaning": "この問での記号または書面参照",
+      "reading": "キログラム毎立方メートル"
+    },
+    {
+      "literal": "図のような",
+      "meaning": "この問での記号または書面参照",
+      "reading": "説明する"
+    },
+    {
+      "literal": "イ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件イ、"
+    },
+    {
+      "literal": "ロ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ロ、"
+    },
+    {
+      "literal": "ハ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ハ、"
+    },
+    {
+      "literal": "ニ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ニ、"
+    },
+    {
+      "literal": "ホ．",
+      "meaning": "この問での記号または書面参照",
+      "reading": "。条件ホ、"
+    },
+    {
+      "literal": "：",
+      "meaning": "この問での記号または書面参照",
+      "reading": "対"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "m/s²",
+      "meaning": "数値の単位",
+      "reading": "メートル毎秒毎秒"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "～",
+      "meaning": "演算・比較または範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "改行",
+      "meaning": "本文と記述の区切り",
+      "reading": "。"
+    },
+    {
+      "literal": "Pa",
+      "meaning": "数値の単位",
+      "reading": "パスカル"
+    },
+    {
+      "literal": "g",
+      "meaning": "英字の記号または略号",
+      "reading": "ジー"
+    },
+    {
+      "literal": "(外気密度−室内密度)",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、外気密度−室内密度、かっこ閉じる、"
+    },
+    {
+      "literal": "(1点3−1点2)",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、1点3−1点2、かっこ閉じる、"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・比較または範囲",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・比較または範囲",
+      "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "温度差換気の圧力差",
+      "rows": [
+        [
+          "密度の差",
+          "1.3 − 1.2 ＝ 0.1 kg/m³"
+        ],
+        [
+          "高さ5 mでの差",
+          "0.1 × 9.8 × 5"
+        ],
+        [
+          "結果",
+          "4.9 Pa"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "外と内の密度",
+          "1.3、1.2 kg/m³"
+        ],
+        [
+          "中心の高低差",
+          "5 m"
+        ],
+        [
+          "重力加速度",
+          "9.8 m/s²"
+        ],
+        [
+          "外風",
+          "なし"
+        ]
+      ]
+    }
+  ]
+}

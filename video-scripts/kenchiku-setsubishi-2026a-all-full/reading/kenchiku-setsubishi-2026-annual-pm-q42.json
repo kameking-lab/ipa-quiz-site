@@ -1,0 +1,273 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q42",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=17",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "電動機に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "電動機の分岐回路に設ける過電流遮断器は、主として分岐回路の電線の短絡保護のための装置であり、電動機の過負荷保護を目的としたものではない。"
+      },
+      {
+        "label_official": "2",
+        "text": "定格出力が3.7 kWを超える三相誘導電動機にスターデルタ始動器を使用する場合、始動器と電動機間の配線は、線電流の1/√3しか電流が流れないので、当該電動機分岐回路の配線の60％以上の許容電流を有する電線を用いる。"
+      },
+      {
+        "label_official": "3",
+        "text": "スターデルタ始動方式は、固定子巻線をスター形に結線して始動し、加速完了後にデルタ結線に切り換えて全電圧を供給する方式である。"
+      },
+      {
+        "label_official": "4",
+        "text": "コンドルファ始動(補償器始動)方式は、単巻三相変圧器を用いて、電動機の端子に加える電圧を上げて始動する方式である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "電動機の特性について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。電動機の特性。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電動機に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。電動機の分岐回路に設ける過電流遮断器は、主として分岐回路の電線の短絡保護のための装置であり、電動機の過負荷保護を目的としたものではない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。定格出力が3点7キロワットを超える三相誘導電動機にスターデルタ始動器を使用する場合、始動器と電動機間の配線は、線電流の1割るルート3しか電流が流れないので、当該電動機分岐回路の配線の60パーセント以上の許容電流を有する電線を用いる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。スターデルタ始動方式は、固定子巻線をスター形に結線して始動し、加速完了後にデルタ結線に切り換えて全電圧を供給する方式である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。コンドルファ始動、補償器始動、方式は、単巻三相変圧器を用いて、電動機の端子に加える電圧を上げて始動する方式である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電動機の特性について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。コンドルファ始動では、モーターへ加える電圧を下げます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "単巻変圧器で電圧を上げて始動するとした文です。モーターは止まった状態から回すときに大きな電流が流れます。変圧器で電圧を下げて電流を抑え、回転が上がったら通常の電圧へ切り替えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "分岐回路の過電流遮断器は、主に回路の電線を短絡から守ります。モーターの過負荷は別に保護します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "3.7キロワットを超える対象のモーターでは、スター・デルタ始動器からモーターまでの電流は線電流のルート3分の1です。そのため分岐配線の許容電流の60パーセント以上の線を用います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "スター・デルタ始動は、巻線をスター形で始動し、加速後にデルタ形へ切り替えて通常の電圧を加えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "始動時に電流を抑えるため、モーターへ最初にかける電圧を調整します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "電動機の分岐回路に設ける過電流遮断器は、主として分岐回路の電線の短絡保護のための装置であり、電動機の過負荷保護を目的としたものではない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "定格出力が3.7 kWを超える三相誘導電動機にスターデルタ始動器を使用する場合、始動器と電動機間の配線は、線電流の1/√3しか電流が流れないので、当該電動機分岐回路の配線の60％以上の許容電流を有する電線を用いる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "スターデルタ始動方式は、固定子巻線をスター形に結線して始動し、加速完了後にデルタ結線に切り換えて全電圧を供給する方式である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "コンドルファ始動(補償器始動)方式は、単巻三相変圧器を用いて、電動機の端子に加える電圧を上げて始動する方式である。",
+      "error_span": "コンドルファ始動(補償器始動)方式は、単巻三相変圧器を用いて、電動機の端子に加える電圧を上げて始動する方式である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kW",
+      "meaning": "数値の単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "％",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "√",
+      "meaning": "演算・比較または範囲",
+      "reading": "ルート"
+    },
+    {
+      "literal": "(",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "≒",
+      "meaning": "演算・比較または範囲",
+      "reading": "ほぼイコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "モーターの始動方法",
+      "rows": [
+        [
+          "スター・デルタ",
+          "巻線のつなぎ方で始動時の電圧を抑える"
+        ],
+        [
+          "コンドルファ",
+          "単巻変圧器で始動時の電圧を下げる"
+        ]
+      ]
+    }
+  ]
+}

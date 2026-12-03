@@ -1,0 +1,315 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-am2-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai1.pdf#page=15",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "建築物に設けるエレベーターに関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "特殊な構造のエレベーターのうち籠の天井部に救出用の開口部を設けないものにあっては、非常の場合において籠内の人を安全に籠外に救出することができる籠の壁又は囲いに設ける開口部には、鍵を用いなければ籠内から開くことができない構造の戸を設けなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "乗用エレベーター及び寝台用エレベーターにあっては、昇降路の出入口の床先と籠の床先との水平距離は、４cm以下としなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "乗用エレベーター及び寝台用エレベーターにあっては、籠の天井の高さは、２m以上としなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "乗用エレベーター及び寝台用エレベーターにあっては、床面積が４m²の籠の積載荷重は、18,900 Nを下回ってはならない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法上、エレベーターの構造について、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。エレベーターの構造。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物に設けるエレベーターに関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。特殊な構造のエレベーターのうち籠の天井部に救出用の開口部を設けないものにあっては、非常の場合において籠内の人を安全に籠外に救出することができる籠の壁又は囲いに設ける開口部には、鍵を用いなければ籠内から開くことができない構造の戸を設けなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。乗用エレベーター及び寝台用エレベーターにあっては、昇降路の出入口の床先と籠の床先との水平距離は、4センチメートル以下としなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。乗用エレベーター及び寝台用エレベーターにあっては、籠の天井の高さは、2メートル以上としなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。乗用エレベーター及び寝台用エレベーターにあっては、床面積が4平方メートルの籠の積載荷重は、18900ニュートンを下回ってはならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、エレベーターの構造について、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。4平方メートルの寝台用に適用する値は、1万ニュートンです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4平方メートルなら乗用も寝台用も1万8900ニュートン以上とする文です。乗用は床面積の段階に応じた式で、3平方メートル分が1万3000、残り1平方メートル分が5900です。寝台用では1平方メートル当たり2500を4倍します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "天井に救出用の穴がない特殊なかごでは、壁側の救出口の戸を、内部から鍵なしでは開けられない構造にします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "乗用と寝台用は、建物側の床先とかごの床先の水平すき間を4センチ以下にします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "乗用と寝台用のかごの天井の高さは、どちらも2メートル以上です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "同じ床面積でも、乗用と寝台用は積載荷重の式が違います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "特殊な構造のエレベーターのうち籠の天井部に救出用の開口部を設けないものにあっては、非常の場合において籠内の人を安全に籠外に救出することができる籠の壁又は囲いに設ける開口部には、鍵を用いなければ籠内から開くことができない構造の戸を設けなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "乗用エレベーター及び寝台用エレベーターにあっては、昇降路の出入口の床先と籠の床先との水平距離は、４cm以下としなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "乗用エレベーター及び寝台用エレベーターにあっては、籠の天井の高さは、２m以上としなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "乗用エレベーター及び寝台用エレベーターにあっては、床面積が４m²の籠の積載荷重は、18,900 Nを下回ってはならない。",
+      "error_span": "乗用エレベーター及び寝台用エレベーターにあっては、床面積が４m²の籠の積載荷重は、18,900 Nを下回ってはならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "数値の単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "N",
+      "meaning": "数値の単位",
+      "reading": "ニュートン"
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の二乗"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "(4−3)",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、4−3、かっこ閉じる、"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・比較または範囲",
+      "reading": "プラス"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・比較または範囲",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・比較または範囲",
+      "reading": "かける"
+    },
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "両者へ18,900 Nを一律に当てる点が誤り。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201?occasion_date=20260101"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "かごの積載荷重の区分",
+      "rows": [
+        [
+          "乗用",
+          "13000 ＋ 5900 × (4 − 3) ＝ 18900 N"
+        ],
+        [
+          "寝台用",
+          "2500 × 4 ＝ 10000 N"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "かご床面積",
+          "4 m²"
+        ],
+        [
+          "寝台用の面積あたり",
+          "2500 N/m²"
+        ]
+      ]
+    }
+  ]
+}

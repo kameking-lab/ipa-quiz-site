@@ -1,0 +1,236 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-am2-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai1.pdf#page=17",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "建築物に設ける非常用エレベーターに関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "非常用エレベーターの乗降ロビーの床面積は、非常用エレベーター1基について10 m２以上としなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "非常用エレベーターには、所定の制御器及び安全装置の機能を停止させ、籠の戸を開いたまま籠を昇降させることができる装置を設けなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "非常用エレベーターの乗降ロビーを特別避難階段の付室の用に供する場合において、乗降ロビーの出入口で特別避難階段の階段室に通ずるものには、所定の構造の特定防火設備を設けなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "非常用エレベーターの乗降ロビーは、避難階の直上階で、かつ、屋内と連絡して設けることが構造上著しく困難である階には設けなくてもよい。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法上、非常用エレベーターについて、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。非常用エレベーター。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物に設ける非常用エレベーターに関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。非常用エレベーターの乗降ロビーの床面積は、非常用エレベーター1基について10平方メートル以上としなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。非常用エレベーターには、所定の制御器及び安全装置の機能を停止させ、籠の戸を開いたまま籠を昇降させることができる装置を設けなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。非常用エレベーターの乗降ロビーを特別避難階段の付室の用に供する場合において、乗降ロビーの出入口で特別避難階段の階段室に通ずるものには、所定の構造の特定防火設備を設けなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。非常用エレベーターの乗降ロビーは、避難階の直上階で、かつ、屋内と連絡して設けることが構造上著しく困難である階には設けなくてもよい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、非常用エレベーターについて、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。階段室へ通じる出入口は、この特定防火設備の義務の対象外です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "非常用エレベーターのロビーを階段の前室と兼用する場合です。そこから特別避難階段の階段室へ入る戸にも、ロビーに関する規定の特定防火設備が必要とする文です。その規定は、階段室へ通じる出入口を明文で除いています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "非常用エレベーターのロビーの床面積は、1台につき10平方メートル以上です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "消防活動に備え、所定の装置の機能を止め、かごの戸を開けたまま昇降させる装置を設けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "避難階のすぐ上で、ロビーを屋内へつなぐことが構造上とても難しい場合は、その階のロビーを省けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "どの場所の戸を対象にした規定か、出入口の行き先から判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "非常用エレベーターの乗降ロビーの床面積は、非常用エレベーター1基について10 m２以上としなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "非常用エレベーターには、所定の制御器及び安全装置の機能を停止させ、籠の戸を開いたまま籠を昇降させることができる装置を設けなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "非常用エレベーターの乗降ロビーを特別避難階段の付室の用に供する場合において、乗降ロビーの出入口で特別避難階段の階段室に通ずるものには、所定の構造の特定防火設備を設けなければならない。",
+      "error_span": "非常用エレベーターの乗降ロビーを特別避難階段の付室の用に供する場合において、乗降ロビーの出入口で特別避難階段の階段室に通ずるものには、所定の構造の特定防火設備を設けなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "非常用エレベーターの乗降ロビーは、避難階の直上階で、かつ、屋内と連絡して設けることが構造上著しく困難である階には設けなくてもよい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m２",
+      "meaning": "この問での記号または書面参照",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "兼用付室から階段室への出入口まで同号の特定防火設備を義務付ける肢は誤り。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201?occasion_date=20260101"
+    }
+  ]
+}

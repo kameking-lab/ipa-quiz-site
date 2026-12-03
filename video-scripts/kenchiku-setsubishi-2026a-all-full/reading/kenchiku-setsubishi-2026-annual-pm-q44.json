@@ -1,0 +1,266 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q44",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=18",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "防災設備の計画に関する次の記述のうち、最も不適当なものはどれか。2 の放送区域には、Ｍ級の非常放送設備のスピーカーを設",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "階段又は傾斜路以外の場所で120 m²の放送区域には、M級の非常放送設備のスピーカーを設けた。"
+      },
+      {
+        "label_official": "2",
+        "text": "無線通信補助設備の無線機を接続する端子は、地上で消防隊が有効に活動できる場所及び防災センターに設けた。"
+      },
+      {
+        "label_official": "3",
+        "text": "非常コンセントの数は、電源からの1回路につき8個とした。"
+      },
+      {
+        "label_official": "4",
+        "text": "地下1階、地上19階建て、延べ面積32,000 m²の事務所ビルにおいて、自動火災報知設備の監視、操作等を行うことができる総合操作盤を設けた。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "防災設備の計画について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。防災設備の計画。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "防災設備の計画に関する次の記述のうち、最も不適当なものはどれか。2の放送区域には、エム級の非常放送設備のスピーカーを設。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。階段又は傾斜路以外の場所で120平方メートルの放送区域には、エム級の非常放送設備のスピーカーを設けた。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。無線通信補助設備の無線機を接続する端子は、地上で消防隊が有効に活動できる場所及び防災センターに設けた。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。非常コンセントの数は、電源からの1回路につき8個とした。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。地下1階、地上19階建て、延べ面積32000平方メートルの事務所ビルにおいて、自動火災報知設備の監視、操作等を行うことができる総合操作盤を設けた。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "防災設備の計画について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。120平方メートルの一般の放送区域では、エル級を使います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "階段や傾斜路以外で、120平方メートルの区域にエム級を置いた案です。非常放送が区域全体に届くよう、規定では100平方メートルを超える一般の区域にエル級のスピーカーを用います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "無線通信の補助設備の端子を、消防隊が使える地上の場所と防災センターに置きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "非常コンセントを1回路に8個とする案は、1回路の上限に収まります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "地下1階、地上19階、延べ3万2000平方メートルの事務所では、自動火災報知などをまとめて監視する総合操作盤を設けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "スピーカーの等級は、区域の広さと、階段などの特別な場所かで判断します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "階段又は傾斜路以外の場所で120 m²の放送区域には、M級の非常放送設備のスピーカーを設けた。",
+      "error_span": "階段又は傾斜路以外の場所で120 m²の放送区域には、M級の非常放送設備のスピーカーを設けた。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "無線通信補助設備の無線機を接続する端子は、地上で消防隊が有効に活動できる場所及び防災センターに設けた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "非常コンセントの数は、電源からの1回路につき8個とした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "地下1階、地上19階建て、延べ面積32,000 m²の事務所ビルにおいて、自動火災報知設備の監視、操作等を行うことができる総合操作盤を設けた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "M",
+      "meaning": "英字の記号または略号",
+      "reading": "エム"
+    },
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字の記号または略号",
+      "reading": "エル"
+    },
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "120 m²にM級を設ける計画は出力区分が不足する。",
+      "source": "https://www.fdma.go.jp/laws/tutatsu/items/141021syou282_15a.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "非常放送と防災設備の計画",
+      "rows": [
+        [
+          "100 m²を超える一般放送区域",
+          "L級スピーカー"
+        ],
+        [
+          "非常コンセント",
+          "1回路8個は上限内"
+        ],
+        [
+          "大規模事務所",
+          "総合操作盤で設備を監視・操作"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=15",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "電気設備の計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "JIS Z 9110:2024 における推奨照度が750 lxの事務室の照明設備を計画するに当たり、設計照度は、当該推奨照度の照度範囲内である500 lxとした。"
+      },
+      {
+        "label_official": "2",
+        "text": "高圧電路に系統連系する太陽光発電設備において、みなし低圧連系に該当したので、地絡過電圧継電器の設置を省略した。"
+      },
+      {
+        "label_official": "3",
+        "text": "非常用発電設備の導入に当たり、燃料は、少量危険物の範囲内で、軽油よりも多く備蓄できる重油を採用した。"
+      },
+      {
+        "label_official": "4",
+        "text": "連続使用する照明用分岐回路の負荷容量は、その分岐回路を保護する過電流遮断器の定格電流を超えないようにした。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築物の電気設備計画について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。建築物の電気設備計画。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電気設備の計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ジスゼット9110、2024における推奨照度が750ルクスの事務室の照明設備を計画するに当たり、設計照度は、当該推奨照度の照度範囲内である500ルクスとした。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。高圧電路に系統連系する太陽光発電設備において、みなし低圧連系に該当したので、地絡過電圧継電器の設置を省略した。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。非常用発電設備の導入に当たり、燃料は、少量危険物の範囲内で、軽油よりも多く備蓄できる重油を採用した。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。連続使用する照明用分岐回路の負荷容量は、その分岐回路を保護する過電流遮断器の定格電流を超えないようにした。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物の電気設備計画について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。連続して使う分岐回路の負荷は、遮断器の定格の80パーセント以下とします。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "遮断器の定格電流まで使ってよいとした肢です。照明などを連続して使うと、電流で機器や線が暖まります。内線規程では連続使用を考え、負荷を遮断器の定格の80パーセント以下にします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "推奨照度750ルクスの事務室で、推奨照度の範囲に入る500ルクスで設計する案です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "高圧の系統につなぐ太陽光設備でも、みなし低圧連系に当たる条件では、地絡の過電圧を検知する継電器を省略できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "非常用発電機の燃料に重油を選ぶと、少量危険物として貯められる範囲で、軽油より多く備蓄できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "遮断器が許容する定格と、連続負荷に使う上限を分けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "JIS Z 9110:2024 における推奨照度が750 lxの事務室の照明設備を計画するに当たり、設計照度は、当該推奨照度の照度範囲内である500 lxとした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "高圧電路に系統連系する太陽光発電設備において、みなし低圧連系に該当したので、地絡過電圧継電器の設置を省略した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "非常用発電設備の導入に当たり、燃料は、少量危険物の範囲内で、軽油よりも多く備蓄できる重油を採用した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "連続使用する照明用分岐回路の負荷容量は、その分岐回路を保護する過電流遮断器の定格電流を超えないようにした。",
+      "error_span": "連続使用する照明用分岐回路の負荷容量は、その分岐回路を保護する過電流遮断器の定格電流を超えないようにした。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "lx",
+      "meaning": "この問での記号または書面参照",
+      "reading": "ルクス"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "日本産業規格の略号",
+      "reading": "ジス"
+    },
+    {
+      "literal": "Z",
+      "meaning": "英字の記号または略号",
+      "reading": "ゼット"
+    },
+    {
+      "literal": ":",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "％",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "定格100％まで認める記述では連続負荷の余裕が不足する。",
+      "source": "https://www.iwasaki.co.jp/lighting/support/tech-data/document/wiring/07.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "照明分岐回路の連続負荷",
+      "rows": [
+        [
+          "基準",
+          "過電流遮断器の定格電流"
+        ],
+        [
+          "連続負荷の上限",
+          "定格電流の80%"
+        ]
+      ]
+    }
+  ]
+}

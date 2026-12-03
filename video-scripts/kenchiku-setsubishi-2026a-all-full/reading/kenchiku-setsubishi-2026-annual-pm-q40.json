@@ -1,0 +1,225 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q40",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=17",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "照明に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "多重伝送方式による照明の制御回路において、一般に、リモコンスイッチから伝送ユニットまでの配線は、２本の電源線で接続する。"
+      },
+      {
+        "label_official": "2",
+        "text": "電球形LEDランプは、一般に、白熱電球に比べて、平均演色評価数が小さい。"
+      },
+      {
+        "label_official": "3",
+        "text": "明るさセンサを用いて明るさ検知制御を行うことは、一般に、昼光利用と初期照度補正との両方で省エネルギー効果がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "在室検知制御は、一般に、人が少ないほど、センサの検知範囲を細分化するほど、不在時の調光率が低いほど、省エネルギー効果が高くなる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築設備の照明について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。建築設備の照明。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "照明に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。多重伝送方式による照明の制御回路において、一般に、リモコンスイッチから伝送ユニットまでの配線は、2本の電源線で接続する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。電球形エルイーディーランプは、一般に、白熱電球に比べて、平均演色評価数が小さい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。明るさセンサを用いて明るさ検知制御を行うことは、一般に、昼光利用と初期照度補正との両方で省エネルギー効果がある。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。在室検知制御は、一般に、人が少ないほど、センサの検知範囲を細分化するほど、不在時の調光率が低いほど、省エネルギー効果が高くなる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築設備の照明について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。リモコンスイッチと伝送ユニットの間は、信号を送る伝送線でつなぎます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "2本の電源線でつなぐとした肢です。多重伝送は、同じ伝送線で複数の照明の指示を送り分けます。スイッチと伝送ユニットの間で運ぶ中心は、点灯などを指示する情報です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "電球形エルイーディーは、一般に白熱電球に比べ、照らした物の色の見え方を示す平均演色評価数が小さくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "明るさセンサーを使うと、日光が入る分と、新しい器具が明るすぎる分の両方を調光で抑えられます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "人数が少なく検知区域を細かく分け、不在時に暗くできるほど、在室検知で節電しやすくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "照明を点ける電力の経路と、点ける指示を送る信号の経路を分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "多重伝送方式による照明の制御回路において、一般に、リモコンスイッチから伝送ユニットまでの配線は、２本の電源線で接続する。",
+      "error_span": "多重伝送方式による照明の制御回路において、一般に、リモコンスイッチから伝送ユニットまでの配線は、２本の電源線で接続する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "電球形LEDランプは、一般に、白熱電球に比べて、平均演色評価数が小さい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "明るさセンサを用いて明るさ検知制御を行うことは、一般に、昼光利用と初期照度補正との両方で省エネルギー効果がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "在室検知制御は、一般に、人が少ないほど、センサの検知範囲を細分化するほど、不在時の調光率が低いほど、省エネルギー効果が高くなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "LED",
+      "meaning": "英字の記号または略号",
+      "reading": "エルイーディー"
+    },
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ]
+}
