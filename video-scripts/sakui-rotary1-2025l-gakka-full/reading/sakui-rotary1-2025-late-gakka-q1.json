@@ -1,0 +1,150 @@
+{
+  "question_id": "sakui-rotary1-2025-late-gakka-q1",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験問題.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験正解表.pdf"
+  },
+  "original": {
+    "prompt": "井内の鉄バクテリア、硫黄バクテリア等の微生物は、スクリーンの目詰まりの原因とはならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "井戸内の微生物がスクリーンの目詰まりの原因とはならないことは正しいですか。まるかばつで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。井戸のスクリーン。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "井内の鉄バクテリア、硫黄バクテリア等の微生物は、スクリーンの目詰まりの原因とはならない。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "井戸内の微生物がスクリーンの目詰まりの原因とはならないことは正しいですか。まるかばつで答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1.c07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述の要点は、井戸内の微生物がスクリーンの目詰まりの原因とはならないことです。スクリーンは地下水を通し、砂を止める井戸のこし器です。鉄バクテリアなどがつくる付着物は、そのすき間をふさぐことがあります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "鉄バクテリアなどがつくる付着物は、そのすき間をふさぐことがあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q1.c07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.c07"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.c07",
+        "q1.c08"
+      ],
+      "kind": "compare",
+      "title": "井戸のスクリーン",
+      "rows": [
+        [
+          "1",
+          "微生物の付着物"
+        ],
+        [
+          "2",
+          "通水部の詰まり"
+        ]
+      ],
+      "caption": "通水部の詰まり"
+    }
+  ]
+}

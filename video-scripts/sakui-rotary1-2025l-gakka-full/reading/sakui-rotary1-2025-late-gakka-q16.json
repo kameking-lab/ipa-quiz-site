@@ -1,0 +1,159 @@
+{
+  "question_id": "sakui-rotary1-2025-late-gakka-q16",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験問題.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験正解表.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格（JIS）によれば、鋼管は、種類によらず、呼び径が同じであれば、厚さは、全て同じである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "日本産業規格で鋼管の呼び径が同じなら種類によらず厚さも全て同じであることは正しいですか。まるかばつで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。鋼管の呼び径と厚さ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、JIS、によれば、鋼管は、種類によらず、呼び径が同じであれば、厚さは、全て同じである。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q16.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q16.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格で鋼管の呼び径が同じなら種類によらず厚さも全て同じであることは正しいですか。まるかばつで答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q16.c07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述の要点は、日本産業規格で鋼管の呼び径が同じなら種類によらず厚さも全て同じであることです。呼び径は鋼管の大きさを注文するときなどに使う呼び名です。同じ呼び径でも、用途や区分に応じて管の壁の厚さが違います。呼び径から厚さまで決めることはできません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q16.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "呼び径から厚さまで決めることはできません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q16.c07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.c07"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "日本産業規格",
+      "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.c07",
+        "q16.c08"
+      ],
+      "kind": "compare",
+      "title": "鋼管の呼び径と厚さ",
+      "rows": [
+        [
+          "呼び径",
+          "大きさの呼び名"
+        ],
+        [
+          "肉厚",
+          "管の壁の厚さ"
+        ]
+      ],
+      "caption": "肉厚＝管の壁の厚さ"
+    }
+  ]
+}

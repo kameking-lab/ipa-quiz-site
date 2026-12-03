@@ -1,0 +1,146 @@
+{
+  "question_id": "sakui-rotary1-2025-late-gakka-q15",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験問題.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験正解表.pdf"
+  },
+  "original": {
+    "prompt": "被覆アーク溶接における適正な電流範囲は、溶接棒径や溶接姿勢によって異なる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "被覆アーク溶接の適正電流範囲が溶接棒径や溶接姿勢で異なることは正しいですか。まるかばつで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。被覆アーク溶接の電流。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "被覆アーク溶接における適正な電流範囲は、溶接棒径や溶接姿勢によって異なる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q15.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q15.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "被覆アーク溶接の適正電流範囲が溶接棒径や溶接姿勢で異なることは正しいですか。まるかばつで答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q15.c07",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まる。記述の要点は、被覆アーク溶接の適正電流範囲が溶接棒径や溶接姿勢で異なることです。アーク溶接は放電の熱で金属をつなぎます。棒の太さを変えると、その先を溶かすのに必要な電流も変わります。上向きなどの姿勢では、溶けた金属の垂れ方が違うため、適正電流も変わります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q15.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "上向きなどの姿勢では、溶けた金属の垂れ方が違うため、適正電流も変わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.c07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q15.c07"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.c07",
+        "q15.c08"
+      ],
+      "kind": "term_list",
+      "title": "被覆アーク溶接の電流",
+      "rows": [
+        [
+          "確認する条件",
+          "溶接棒の径・溶接姿勢"
+        ]
+      ],
+      "caption": "確認する条件＝溶接棒の径・溶接姿勢"
+    }
+  ]
+}
