@@ -1,0 +1,136 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-c-q90",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02c_01.pdf#page=54",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf#page=2",
+    "data_path": "data/questions/shika-ishi/latest-two.json"
+  },
+  "original": {
+    "prompt": "側面頭部エックス線規格画像と上下顎切歯歯軸の値（別冊No. 37）を別に示す。\n　ヘッドプレートコレクションの値を求めよ。\n　ただし、FMIA の基準値は57 度とする。なお、小数点以下第2 位を四捨五入す\nること。\n解答：－①．②mm\n①　　②\n0 　　0\n1 　　1\n2 　　2\n3 　　3\n4 　　4\n5 　　5\n6 　　6\n7 　　7\n8 　　8\n9 　　9\n　　別　冊　　\n　  No. 37",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "20"
+  },
+  "ask": {
+    "text": "FMIAの基準を57度として、ヘッドプレートコレクションの値を求めよ。小数点以下第2位を四捨五入せよ。",
+    "direction": "correct",
+    "selection": "numeric"
+  },
+  "symbols": [],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "path": "figures/shika-ishi-2026-annual-mondai-c-q90-1.png"
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問90。下顎前歯の位置の補正量。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "頭部の横向きのエックス線に角度が3つ示されています。上から121.5度、113.0度、97.5度です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "側面頭部エックス線規格画像と上下顎切歯歯軸の値（別冊No. 37）を別に示す。\n　ヘッドプレートコレクションの値を求めよ。\n　ただし、FMIA の基準値は57 度とする。なお、小数点以下第2 位を四捨五入す\nること。\n解答欄には、指定された位の数字を1桁ずつマークします。各位の候補は0から9です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "FMIAの基準を57度として、ヘッドプレートコレクションの値を求めよ。小数点以下第2位を四捨五入せよ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はマイナス2.0 mmです。記入する数字は、2と0です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "explain",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "別冊No.37の121.5°、113.0°、97.5°からFMAは360°−121.5°−113.0°−97.5°=28.0°。FMIAは180°−28.0°−97.5°=54.5°となる。基準57°との差は2.5°で、ヘッドプレートコレクションの換算0.8mm/°を用いると−2.0mm",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "左右の歯の角度の差をそのまま使わず、基準の角度との差を移動量へ換算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "explain",
+      "kind": "calc",
+      "title": "下顎前歯の位置の補正量",
+      "pinned_numbers": [
+        [
+          "図の角度",
+          "121.5°・113.0°・97.5°"
+        ],
+        [
+          "基準",
+          "57°"
+        ]
+      ],
+      "rows": [
+        [
+          "結果",
+          "マイナス2.0 mm"
+        ]
+      ],
+      "caption": "条件を順に使って求める"
+    }
+  ]
+}
