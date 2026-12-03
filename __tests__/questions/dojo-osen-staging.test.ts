@@ -130,7 +130,7 @@ describe("dojo-osen latest two complete official editions, private staging", () 
     expect(overlappingGas.explanation).not.toContain("距離");
   });
 
-  it("keeps the private editions and their original images out of the public exam", () => {
+  it("keeps the private manuscripts separate from the approved public projections and 2026 images", () => {
     expect(DOJO_OSEN_STAGING.publicAllowed).toBe(false);
     expect(DOJO_OSEN_STAGING.sourceImagesAreCanonical).toBe(true);
     const catalog = QUALIFICATION_CATALOG.filter(q => q.slug === "dojo-osen");
@@ -141,7 +141,12 @@ describe("dojo-osen latest two complete official editions, private staging", () 
     const published = ALL_QUESTIONS.filter(q => q.exam === "dojo-osen");
     const stagingIds = new Set<string>(rows.map(q => q.id));
     expect(published.some(q => q.year === 2026)).toBe(true);
-    expect(published.filter(q => stagingIds.has(q.id))).toEqual([]);
+    const projections = published.filter(q => stagingIds.has(q.id));
+    expect(projections).toHaveLength(159);
+    for (const projection of projections) {
+      expect(projection.license, projection.id).toBe("INT7-owner-decision");
+      expect(projection, projection.id).not.toHaveProperty("sourceImages");
+    }
     const cards = getHomeDirectory().flatMap(d => [...d.featured, ...d.compact]);
     expect(cards.some(c => c.href.includes("dojo-osen"))).toBe(true);
     const stagedHashes = new Set([...manifest.assets, ...manifest.referenceImages].map(asset => asset.sha256));
