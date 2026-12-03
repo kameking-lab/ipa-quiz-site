@@ -75,7 +75,7 @@ describe("maritime2 data-only original contract", () => {
       if (expected) expect(q.imageUrls ?? [], q.id).toEqual(expected);
       else expect(q.imageUrls, q.id).toHaveLength(1);
       expect(q.hasImage, q.id).toBe(Boolean(q.imageUrls?.length));
-      for (const url of q.imageUrls!) expect(existsSync(path.join(process.cwd(),"public",url.slice(1)))).toBe(true);
+      for (const url of q.imageUrls ?? []) expect(existsSync(path.join(process.cwd(),"public",url.slice(1)))).toBe(true);
       const json=JSON.stringify(buildQuestionJsonLd({question:q,pageUrlAbs:`https://www.kakomon-ai.jp/q/maritime2/${q.year}-${q.season}/${q.session}/q${q.qNumber}${q.part}`,title:"第二級海上無線通信士",lastUpdatedISO:"2026-10-16"}));
       expect(json).toContain("日本無線協会");expect(json).not.toContain("C:/");expect(json).not.toContain("C:\\\\");
     }

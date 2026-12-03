@@ -47,11 +47,14 @@ describe("CANDIDATES4 c4r-B1 原本照合の回帰検証", () => {
 
   it("貸金2016問11は正しい肢をdとして数える", () => {
     const q = get("kashikin", 2016, "annual", 11);
-    for (const text of [q.explanation, ...Object.values(q.choiceExplanations ?? {})]) {
-      expect(text).toContain("適切なのはｄだけ");
-      expect(text).toContain("作成後3年間");
-      expect(text).toContain("最終の記載をした日から10年間");
-    }
+    expect(q.explanation).toContain("適切なのはｄだけ");
+    expect(q.explanation).toContain("作成後3年間");
+    expect(q.explanation).toContain("最終の記載をした日から10年間");
+    expect(q.choiceExplanations?.ア).toContain("ｄの従業者名簿だけ");
+    expect(q.choiceExplanations?.ア).toContain("最終記載日から10年間");
+    expect(q.choiceExplanations?.イ).toContain("作成後3年間");
+    expect(q.choiceExplanations?.ウ).toContain("最終返済期日");
+    expect(q.choiceExplanations?.エ).toContain("極度方式基本契約を解除した日");
     expect(q.answer).toBe("ア");
     expect(q.officialAnswerNumber).toBe("1");
   });

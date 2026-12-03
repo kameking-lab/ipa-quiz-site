@@ -1,6 +1,6 @@
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
 import int8RuntimePins from "./fixtures/int8-runtime-pins.json";
-import additional from "@/data/questions/aviation-comm/additional-papers.json";
+import { loadAdditionalPapers } from "@/data/questions/additional-papers";
 import figureUpdates from "./fixtures/updated-radio-figures.json";
 import { restoreNichimuSourceText, restoreNichimuSourceUrls } from "./fixtures/nichimu-archive";
 import { integrationOracle, runtimeFingerprint, normalizedTextSha256, repositoryTextSha256, sourceFilesUnder } from './fixtures/native-integration-oracle';
@@ -35,7 +35,7 @@ const revisedSourcePins: Readonly<Record<string, string>> = {
 };
 const exam='aviation-comm';
 const revisedFigures: Record<string, string[]> = figureUpdates;
-const addedEnglish = additional.filter(q => q.year === 2026 && q.season === "august" && q.session === "eigo-hikki");
+const addedEnglish = loadAdditionalPapers(exam)!.filter(q => q.year === 2026 && q.season === "august" && q.session === "eigo-hikki");
 const expected2026 = [...questions, ...addedEnglish];
 const isReviewedPaper = (q: (typeof questions)[number]) => q.year === 2026 &&
   (q.season === 'february' || q.season === 'august');
