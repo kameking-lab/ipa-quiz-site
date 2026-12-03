@@ -1,0 +1,215 @@
+{
+  "question_id": "ap-2025a-am-q17",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=11",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "スレッドセーフの説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "アプリケーションが複数のスレッドから呼び出されないようになっている。"
+      },
+      {
+        "label_official": "イ",
+        "text": "アプリケーションを複数のスレッドではなく、単一のスレッドで動作させる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "アプリケーションを複数のスレッドで並列に実行しても、問題が生じない。"
+      },
+      {
+        "label_official": "エ",
+        "text": "スレッドの競合が発生したときに、アプリケーションを安全に停止させる。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "スレッドセーフの説明として適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問17。スレッドセーフ。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q17-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スレッドセーフの説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q17-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。アプリケーションが複数のスレッドから呼び出されないようになっている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q17-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。アプリケーションを複数のスレッドではなく、単一のスレッドで動作させる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q17-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。アプリケーションを複数のスレッドで並列に実行しても、問題が生じない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q17-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。スレッドの競合が発生したときに、アプリケーションを安全に停止させる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q17-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "スレッドセーフの説明として適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q17-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はウです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q17-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "複数の処理が同時に動いても、データや結果が壊れないかを見ます。全ての選択肢に共通する考え方です。スレッドセーフは複数のスレッドが同時に利用してもデータ破壊や誤った結果を生まない性質です。共有状態の同期や独立化などで安全な同時利用を実現します。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q17-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「アプリケーションが複数のスレッドから呼び出されないようになっている」という選択肢です。複数スレッドからの呼出しを一律に禁止する定義ではなく、同時利用しても正しく動く性質です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q17-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「アプリケーションを複数のスレッドではなく、単一のスレッドで動作させる」という選択肢です。常に単一スレッドでしか動かさない制限ではなく、複数のスレッドでも安全に使えることを意味します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q17-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「アプリケーションを複数のスレッドで並列に実行しても、問題が生じない」という選択肢です。複数のスレッドから並列に使っても正しく動作するので、スレッドセーフの説明に一致します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q17-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「スレッドの競合が発生したときに、アプリケーションを安全に停止させる」という選択肢です。競合が起きたらアプリを止める性質ではなく、競合の影響を制御して正しく動作させる性質です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q17-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "複数の処理が同時に動いても、データや結果が壊れないかを見ます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "アプリケーションが複数のスレッドから呼び出されないようになっている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "アプリケーションを複数のスレッドではなく、単一のスレッドで動作させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "アプリケーションを複数のスレッドで並列に実行しても、問題が生じない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "スレッドの競合が発生したときに、アプリケーションを安全に停止させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17-12"
+    }
+  ],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

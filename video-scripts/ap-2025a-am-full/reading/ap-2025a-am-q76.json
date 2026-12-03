@@ -1,0 +1,267 @@
+{
+  "question_id": "ap-2025a-am-q76",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=36",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "A社の貸借対照表の構成は図のとおりであった。A社の自己資本比率は何%か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "10"
+      },
+      {
+        "label_official": "イ",
+        "text": "20"
+      },
+      {
+        "label_official": "ウ",
+        "text": "30"
+      },
+      {
+        "label_official": "エ",
+        "text": "35"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "示されたA社の貸借対照表から、自己資本比率を求めると何パーセントか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q76-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問76。貸借対照表の自己資本比率。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q76-figure-notice",
+      "role": "figure_notice",
+      "source_ref": "original_pages",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q76-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "A社の貸借対照表の構成は図のとおりであった。A社の自己資本比率は何%か。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q76-figure-overview",
+      "role": "figure_overview",
+      "source_ref": "original_pages",
+      "say": "単位は百万円です。左側は資産で、流動資産6,000、固定資産4,000です。右側は流動負債4,500、固定負債2,000、資本金2,000、資本剰余金1,000、利益剰余金500です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q76-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。10パーセント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q76-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。20パーセント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q76-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。30パーセント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q76-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。35パーセント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q76-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "示されたA社の貸借対照表から、自己資本比率を求めると何パーセントか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q76-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q76-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "資本金2,000、資本剰余金1,000、利益剰余金500を足し、自己資本は3,500百万円です。総資産は6,000と4,000を足して10,000百万円です。3,500を10,000で割り、35パーセントです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q76-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「10パーセント」という選択肢です。10％は資本剰余金1,000百万円だけを総資産で割った値です。自己資本には資本金2,000百万円と利益剰余金500百万円も含まれます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q76-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「20パーセント」という選択肢です。20％は資本金2,000百万円だけを総資産で割った値です。資本剰余金と利益剰余金を加えると、自己資本は3,500百万円になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q76-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「30パーセント」という選択肢です。30％は資本金と資本剰余金の合計3,000百万円を総資産で割った値です。自己資本を求めるには、利益剰余金500百万円も加えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q76-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「35パーセント」という選択肢です。自己資本は2,000＋1,000＋500イコール3,500百万円で、総資産は6,000＋4,000イコール10,000百万円です。比率は35％です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q76-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "資本金と剰余金から自己資本を出し、貸借対照表の総資産で割ります。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q76-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q76-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "30",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q76-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "35",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q76-12"
+    }
+  ],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/ap-2025a-am-q76-1.png",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=36"
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q76-basis",
+      "kind": "calc",
+      "title": "貸借対照表の自己資本比率",
+      "rows": [
+        [
+          "流動資産・固定資産",
+          "6,000・4,000百万円"
+        ],
+        [
+          "資本金・資本剰余金・利益剰余金",
+          "2,000・1,000・500百万円"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "流動資産・固定資産",
+          "6,000・4,000百万円"
+        ],
+        [
+          "資本金・資本剰余金・利益剰余金",
+          "2,000・1,000・500百万円"
+        ]
+      ]
+    }
+  ]
+}

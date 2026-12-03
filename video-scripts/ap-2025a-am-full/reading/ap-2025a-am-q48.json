@@ -1,0 +1,250 @@
+{
+  "question_id": "ap-2025a-am-q48",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=23",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "エラー埋込み法を用いて残存エラー数を推定する。当初の埋込みエラーは 48 個である。テスト期間中に発見されたエラーの内訳は、埋込みエラーが36個,真のエラーが42個である。このとき、残存する真のエラーは何個と推定されるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "6"
+      },
+      {
+        "label_official": "イ",
+        "text": "14"
+      },
+      {
+        "label_official": "ウ",
+        "text": "54"
+      },
+      {
+        "label_official": "エ",
+        "text": "56"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "埋込みエラー48個中36個と真のエラー42個が見つかったとき、残存する真のエラーは何個か。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q48-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問48。残存エラー数の推定。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q48-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エラー埋込み法を用いて残存エラー数を推定する。当初の埋込みエラーは 48 個である。テスト期間中に発見されたエラーの内訳は、埋込みエラーが36個,真のエラーが42個である。このとき、残存する真のエラーは何個と推定されるか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q48-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。6個。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q48-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。14個。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q48-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。54個。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q48-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。56個。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q48-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "埋込みエラー48個中36個と真のエラー42個が見つかったとき、残存する真のエラーは何個か。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q48-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q48-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "埋込みエラー48個のうち36個を見つけたので、発見率は4分の3です。同じ発見率と考えると、見つかった真のエラー42個を4分の3で割り、もとは56個です。56個から42個を引き、残りは14個です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q48-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「6個」という選択肢です。6個は観測数や発見率から導かれる残存数ではありません。真の総数を先に推定する必要があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q48-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「14個」という選択肢です。真のエラー総数56個から発見済み42個を除くので、残りは14個と推定できます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q48-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「54個」という選択肢です。54個は埋込み分の残り12と発見済み真エラー42の和で、残存する真のエラーの推定ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q48-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「56個」という選択肢です。56個は真のエラーの推定総数であり、問われている残存数を得るには発見済み42個を差し引きます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q48-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "見つけた割合を埋込みエラーで求め、その割合を真のエラーの推定に使います。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "14",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "54",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "56",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48-12"
+    }
+  ],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q48-basis",
+      "kind": "calc",
+      "title": "残存エラー数の推定",
+      "rows": [
+        [
+          "当初の埋込みエラー",
+          "48個"
+        ],
+        [
+          "発見した埋込みエラー",
+          "36個"
+        ],
+        [
+          "発見した真のエラー",
+          "42個"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "当初の埋込みエラー",
+          "48個"
+        ],
+        [
+          "発見した埋込みエラー",
+          "36個"
+        ],
+        [
+          "発見した真のエラー",
+          "42個"
+        ]
+      ]
+    }
+  ]
+}

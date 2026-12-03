@@ -1,0 +1,253 @@
+{
+  "question_id": "ap-2025a-am-q2",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=4",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "コンピュータによる伝票処理システムがある。このシステムは、伝票データをためる待ち行列をもち、 M/M/1の待ち行列モデルが適用できるものとする。平均待ち時間がT秒以上となるのは、システムの利用率が少なくとも何%以上となったときか。ここで、伝票データをためる待ち行列の特徴は次のとおりである。\n・伝票データは、ポアソン分布に従って到着する。\n・伝票データをためる数に制限はない。\n・1件の伝票データの処理時間は、平均T秒の指数分布に従う。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "33"
+      },
+      {
+        "label_official": "イ",
+        "text": "50"
+      },
+      {
+        "label_official": "ウ",
+        "text": "67"
+      },
+      {
+        "label_official": "エ",
+        "text": "80"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "平均処理時間がT秒のM/M/1で、平均待ち時間がT秒以上となる最小の利用率は何パーセントか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問2。伝票処理の待ち行列。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンピュータによる伝票処理システムがある。このシステムは、伝票データをためる待ち行列をもち、 M/M/1の待ち行列モデルが適用できるものとする。平均待ち時間がT秒以上となるのは、システムの利用率が少なくとも何%以上となったときか。ここで、伝票データをためる待ち行列の特徴は次のとおりである。伝票データは、ポアソン分布に従って到着する。伝票データをためる数に制限はない。1件の伝票データの処理時間は、平均T秒の指数分布に従う。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。33パーセント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q2-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。50パーセント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q2-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。67パーセント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q2-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。80パーセント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q2-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "平均処理時間がT秒のM/M/1で、平均待ち時間がT秒以上となる最小の利用率は何パーセントか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "平均処理時間はT秒です。利用率をρとすると、平均待ち時間は、Tにρを掛け、1からρを引いた数で割った値です。待ち時間がT秒以上なら、ρは1からρを引いた数以上です。つまりρが0.5以上、利用率が50パーセント以上です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「33パーセント」という選択肢です。利用率ρイコール0.33を平均待ち時間の式Wqイコールρ/(1−ρ)掛けるTに代入すると、0.33/0.67掛けるT≒0.49Tで、T秒の半分程度にとどまりT秒以上にはなりません。T秒以上にするには、ρ/(1−ρ)以上1を満たす利用率50パーセント以上が必要です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q2-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「50パーセント」という選択肢です。M/M/1の平均待ち時間はρ/(1−ρ)掛けるTです。これがT以上になる条件は、ρ/(1−ρ)以上1からρ以上1−ρ、つまりρ以上0.5です。したがって、利用率が50パーセントに達すると平均待ち時間はちょうどT秒になり、それ以上ではT秒以上になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q2-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「67パーセント」という選択肢です。ρイコール0.67を代入すると、0.67/0.33掛けるT≒2Tです。平均待ち時間はT秒以上ですが、利用率50パーセントの時点ですでにT秒に達しています。「少なくとも何%以上」という問いの答え（最小の利用率）としては大きすぎ、正しくは50パーセントです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q2-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「80パーセント」という選択肢です。ρイコール0.8を代入すると、0.8/0.2掛けるTイコール4Tで、平均待ち時間はT秒の4倍です。T秒以上になるのはρ/(1−ρ)以上1を満たす利用率50パーセントからなので、80パーセントは問われている最小の利用率ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q2-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "利用率が上がるにつれ、処理が空くまでの時間が延びます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "33",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "50",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "67",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "80",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "M/M/1",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "エム・エム・ワン"
+    },
+    {
+      "literal": "ρ",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "ロー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q2-basis",
+      "kind": "calc",
+      "title": "伝票処理の待ち行列",
+      "rows": [
+        [
+          "平均処理時間",
+          "T 秒"
+        ],
+        [
+          "目標待ち時間",
+          "T 秒以上"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "平均処理時間",
+          "T 秒"
+        ],
+        [
+          "目標待ち時間",
+          "T 秒以上"
+        ]
+      ]
+    }
+  ]
+}

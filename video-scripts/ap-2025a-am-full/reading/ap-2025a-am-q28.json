@@ -1,0 +1,251 @@
+{
+  "question_id": "ap-2025a-am-q28",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=16",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "関係データベースのビューに関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ビューの列名は、基の表の列名と異なる名称で定義することができる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "ビューは、基の表から指定した列を抜き出すように定義するものであり、行を抜き出すように定義することはできない。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "二つ以上の表の結合によって定義されたビューは,結合の仕方によらず更新操作ができる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "和両立な二つの表に対し、和集合演算を用いてビューを定義することはできない。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "関係データベースのビューについて、適切な記述はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q28-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問28。データベースのビュー。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q28-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関係データベースのビューに関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q28-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ビューの列名は、基の表の列名と異なる名称で定義することができる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q28-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ビューは、基の表から指定した列を抜き出すように定義するものであり、行を抜き出すように定義することはできない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q28-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。二つ以上の表の結合によって定義されたビューは,結合の仕方によらず更新操作ができる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q28-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。和両立な二つの表に対し、和集合演算を用いてビューを定義することはできない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q28-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "関係データベースのビューについて、適切な記述はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q28-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はアです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q28-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "ビューは元の表から必要な情報を取り出し、別の名前や見え方で使う仕組みです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q28-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「ビューの列名は、基の表の列名と異なる名称で定義することができる」という選択肢です。CREATE VIEW V(列名1, 列名2) AS SELECT …のように列名リストを指定するか、SELECT句でAS別名を付けることで、基の表とは異なる列名を定義できます。計算式で導出した列にも、同じ方法で名前を付けられます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q28-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「ビューは、基の表から指定した列を抜き出すように定義するものであり、行を抜き出すように定義することはできない」という選択肢です。ビューの定義にはSELECT文を使います。そのため、列を指定する射影だけでなく、WHERE句で条件に合う行を抜き出す選択も定義できます。例えば、CREATE VIEW … AS SELECT * FROM 社員 WHERE 部署イコール'営業'のように書けます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q28-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「二つ以上の表の結合によって定義されたビューは,結合の仕方によらず更新操作ができる」という選択肢です。結合ビューを更新すると、どの基の表のどの行に反映すべきか一意に決まらない場合があります。例えば、多対多の結合や、主キーを含まない結合です。そのため、結合ビューは多くの場合、更新不可能です。結合の仕方によらず更新できるわけではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q28-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「和両立な二つの表に対し、和集合演算を用いてビューを定義することはできない」という選択肢です。和両立とは、列の数と対応する列のドメインが一致していることです。和両立な二つの表であれば、SELECT … UNION SELECT …を使ってビューを定義できます。そのようなビューは一般に更新できませんが、定義すること自体は可能です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q28-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "ビューは元の表から必要な情報を取り出し、別の名前や見え方で使う仕組みです。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "ビューの列名は、基の表の列名と異なる名称で定義することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ビューは、基の表から指定した列を抜き出すように定義するものであり、行を抜き出すように定義することはできない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "二つ以上の表の結合によって定義されたビューは,結合の仕方によらず更新操作ができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "和両立な二つの表に対し、和集合演算を用いてビューを定義することはできない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CREATE",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "C R E A T E"
+    },
+    {
+      "literal": "VIEW",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "V I E W"
+    },
+    {
+      "literal": "AS",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "A S"
+    },
+    {
+      "literal": "SELECT",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "S E L E C T"
+    },
+    {
+      "literal": "WHERE",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "W H E R E"
+    },
+    {
+      "literal": "FROM",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "F R O M"
+    },
+    {
+      "literal": "UNION",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "U N I O N"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

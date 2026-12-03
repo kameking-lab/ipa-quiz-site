@@ -1,0 +1,236 @@
+{
+  "question_id": "ap-2025a-am-q8",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=7",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "プロセッサの高速化技法の一つとして、同時に実行可能な複数の動作を、コンパイルの段階でまとめて一つの複合命令とし、高速化を図る方式はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "CISC"
+      },
+      {
+        "label_official": "イ",
+        "text": "MIMD"
+      },
+      {
+        "label_official": "ウ",
+        "text": "RISC"
+      },
+      {
+        "label_official": "エ",
+        "text": "VLIW"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "同時実行できる動作をコンパイル時に複合命令にまとめる方式はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問8。複合命令による高速化。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q8-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プロセッサの高速化技法の一つとして、同時に実行可能な複数の動作を、コンパイルの段階でまとめて一つの複合命令とし、高速化を図る方式はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q8-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。CISC。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q8-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。MIMD。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。RISC。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。VLIW。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q8-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "同時実行できる動作をコンパイル時に複合命令にまとめる方式はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q8-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q8-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "並列化の判断を実行時にするのか、プログラムを変換するときにするのかで見分けます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q8-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「CISC」という選択肢です。CISC（Complex Instruction Set Computer）は、可変長で高機能な命令を多数そろえ、多くはマイクロプログラムで実行する設計方式です。1命令で複雑な処理をこなすことに主眼があり、コンパイラが並列に実行できる動作を集めて1つの長い命令にする方式ではありません。問題文の方式に当たるのはVLIWです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q8-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「MIMD」という選択肢です。MIMD（Multiple Instruction stream, Multiple Data stream）はフリンの分類の一つです。複数のプロセッサが、それぞれ別の命令列で別のデータを並行して処理するマルチプロセッサ構成を指します。コンパイル時に命令を1語にまとめる技法ではありません。この技法を指すのはVLIWです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「RISC」という選択肢です。RISCは、単純な命令を中心に効率的な実行を目指す設計思想です。設問のように、並列に実行できる複数の動作をコンパイラが一つの長い命令語へまとめる方式を指す名称ではありません。その方式に当たるのはVLIWです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「VLIW」という選択肢です。VLIW（Very Long Instruction Word）は、互いに依存しない複数の演算を、コンパイラが静的にスケジューリングして1つの長い命令語に詰め込む方式です。プロセッサはそれを複数の演算器で同時に実行します。並列性の検出をハードウェアではなくコンパイラが担うのが特徴です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q8-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "並列化の判断を実行時にするのか、プログラムを変換するときにするのかで見分けます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "CISC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "MIMD",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "RISC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "VLIW",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CISC",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "C I S C"
+    },
+    {
+      "literal": "MIMD",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "M I M D"
+    },
+    {
+      "literal": "RISC",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "R I S C"
+    },
+    {
+      "literal": "VLIW",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "V L I W"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

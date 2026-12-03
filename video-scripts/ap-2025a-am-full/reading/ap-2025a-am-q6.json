@@ -1,0 +1,250 @@
+{
+  "question_id": "ap-2025a-am-q6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=6",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "異なるn個のデータが昇順に整列された表がある。この表をm個のデータごとのブロックに分割し、各ブロックの最後尾のデータだけを線形探索することによって、目的のデータの存在するブロックを探し出す。次に、当該ブロック内を線形探索して目的のデータを探し出す。このときの平均比較回数を表す式はどれか。ここで、mは十分に大きく、nはmの倍数とし、目的のデータは必ず表の中に存在するものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "m＋n/m"
+      },
+      {
+        "label_official": "イ",
+        "text": "m/2＋n/(2m)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "n/m"
+      },
+      {
+        "label_official": "エ",
+        "text": "n/(2m)"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "n個のデータをm個ずつに分け、ブロックとブロック内を線形探索する平均比較回数はどの式か。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問6。ブロック単位の探索。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q6-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "異なるn個のデータが昇順に整列された表がある。この表をm個のデータごとのブロックに分割し、各ブロックの最後尾のデータだけを線形探索することによって、目的のデータの存在するブロックを探し出す。次に、当該ブロック内を線形探索して目的のデータを探し出す。このときの平均比較回数を表す式はどれか。ここで、mは十分に大きく、nはmの倍数とし、目的のデータは必ず表の中に存在するものとする。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q6-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。mに、nをmで割った値を足した式。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q6-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。mを2で割った値に、nを2mで割った値を足した式。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。nをmで割った式。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q6-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。nを2mで割った式。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q6-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "n個のデータをm個ずつに分け、ブロックとブロック内を線形探索する平均比較回数はどの式か。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q6-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q6-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "最初にnをmで割るとブロック数が出ます。平均では約半分のブロックを比較します。見つけたブロックの中でも平均約半分、mを2で割った回数を比較します。この2つの比較回数を足します。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q6-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「mに、nをmで割った値を足した式」という選択肢です。ブロック数とブロック内の個数をそのまま足した式です。どちらも探す位置まで平均で約半分だけ調べます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q6-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「mを2で割った値に、nを2mで割った値を足した式」という選択肢です。ブロック探索が平均でnを2mで割った回数、ブロック内探索が平均でmを2で割った回数です。両方を足しています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「nをmで割った式」という選択肢です。全ブロックの数です。実際には目的のブロックで止まり、その中も探します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q6-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「nを2mで割った式」という選択肢です。ブロックを見つける段階の平均です。選んだブロックの中で探す回数も必要です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q6-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "比較回数はブロックを探す分と、その中を探す分の合計です。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "m＋n/m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "m/2＋n/(2m)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "n/m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "n/(2m)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6-12"
+    }
+  ],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q6-basis",
+      "kind": "calc",
+      "title": "ブロック単位の探索",
+      "rows": [
+        [
+          "総データ数",
+          "n"
+        ],
+        [
+          "ブロックの大きさ",
+          "m"
+        ],
+        [
+          "ブロック数",
+          "n/m"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "総データ数",
+          "n"
+        ],
+        [
+          "ブロックの大きさ",
+          "m"
+        ],
+        [
+          "ブロック数",
+          "n/m"
+        ]
+      ]
+    }
+  ]
+}

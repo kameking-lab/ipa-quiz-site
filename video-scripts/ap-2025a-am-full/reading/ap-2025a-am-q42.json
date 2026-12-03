@@ -1,0 +1,226 @@
+{
+  "question_id": "ap-2025a-am-q42",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=21",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "CSPM (Cloud Security Posture Management) はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "クラウドサービスにおける情報漏えいなどのリスクを低減するために、設定の監視を行ったり、自動的に不備を修正したりするサービス"
+      },
+      {
+        "label_official": "イ",
+        "text": "従業員からの情報セキュリティマネジメントシステムに関する問合せに応じ、必要な支援を行うクラウドサービス"
+      },
+      {
+        "label_official": "ウ",
+        "text": "従業員によるインターネット上の SaaS の利用状況を可視化することによって、ポリシー違反を検出し、接続制限を行うサービス"
+      },
+      {
+        "label_official": "エ",
+        "text": "ファイアウォール,マルウェア検知などのセキュリティ機能を統合し、パッケージとして提供するクラウドサービス"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "CSPM、Cloud Security Posture Managementの説明はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q42-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問42。クラウドの設定管理。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q42-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "CSPM (Cloud Security Posture Management) はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q42-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。クラウドサービスにおける情報漏えいなどのリスクを低減するために、設定の監視を行ったり、自動的に不備を修正したりするサービス。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q42-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。従業員からの情報セキュリティマネジメントシステムに関する問合せに応じ、必要な支援を行うクラウドサービス。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q42-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。従業員によるインターネット上の SaaS の利用状況を可視化することによって、ポリシー違反を検出し、接続制限を行うサービス。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q42-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ファイアウォール,マルウェア検知などのセキュリティ機能を統合し、パッケージとして提供するクラウドサービス。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q42-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "CSPM、Cloud Security Posture Managementの説明はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q42-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はアです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q42-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "CSPMは設定が組織の基準に合うかを継続的に確かめる仕組みです。全ての選択肢に共通する考え方です。CSPMはクラウド環境の設定や状態を継続的に点検し、設定不備とリスクを検出、是正する仕組みです。利用サービスの統制や複合的な通信防御とは分けます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q42-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「クラウドサービスにおける情報漏えいなどのリスクを低減するために、設定の監視を行ったり、自動的に不備を修正したりするサービス」という選択肢です。クラウドの設定を監視し誤設定を修正するので、セキュリティ状態を管理するCSPMの目的に一致します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q42-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「従業員からの情報セキュリティマネジメントシステムに関する問合せに応じ、必要な支援を行うクラウドサービス」という選択肢です。従業員の相談に答える窓口の機能で、クラウド資源の設定を自動点検する仕組みではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q42-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「従業員によるインターネット上の SaaS の利用状況を可視化することによって、ポリシー違反を検出し、接続制限を行うサービス」という選択肢です。SaaSの利用を可視化しポリシーで制御するのはCASBの説明で、クラウドの設定点検とは重点が異なります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q42-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「ファイアウォール,マルウェア検知などのセキュリティ機能を統合し、パッケージとして提供するクラウドサービス」という選択肢です。複数の通信防御をサービスとして統合する説明で、クラウド構成の誤りを発見するCSPMそのものではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q42-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "CSPMは設定が組織の基準に合うかを継続的に確かめる仕組みです。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "クラウドサービスにおける情報漏えいなどのリスクを低減するために、設定の監視を行ったり、自動的に不備を修正したりするサービス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "従業員からの情報セキュリティマネジメントシステムに関する問合せに応じ、必要な支援を行うクラウドサービス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "従業員によるインターネット上の SaaS の利用状況を可視化することによって、ポリシー違反を検出し、接続制限を行うサービス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ファイアウォール,マルウェア検知などのセキュリティ機能を統合し、パッケージとして提供するクラウドサービス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CSPM",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "シーエスピーエム"
+    },
+    {
+      "literal": "CASB",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "C A S B"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

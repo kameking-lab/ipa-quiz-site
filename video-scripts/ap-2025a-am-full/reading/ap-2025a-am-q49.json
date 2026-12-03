@@ -1,0 +1,226 @@
+{
+  "question_id": "ap-2025a-am-q49",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=23",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "Web アプリケーションソフトウェアの処理方式の説明のうち、“プログレッシブ Web アプリ”の説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Web サーバ上に実行可能なプログラムを用意し, Web ブラウザからの要求に応じて、Web サーバがそのプログラムを呼び出し、処理結果を Web ブラウザに送信する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "Web ページの要素にその意味を表すメタデータを付加することによって、コンピュータが自動的にWebページの情報の収集や加工を行えるようにする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "新しいWeb サービスを、他のサービスが公開する WebAPI の機能を組み合わせることによって提供する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ブラウザが実行するサービスワーカーの機能を用いて、Web アプリケーションをオフラインで起動させたり、バックグラウンドでデータを同期させたりして、ネイティブアプリケーションであるかのように Web アプリケーションを使えるようにする。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "プログレッシブWebアプリの説明として適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q49-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問49。プログレッシブWebアプリ。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q49-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "Web アプリケーションソフトウェアの処理方式の説明のうち、“プログレッシブ Web アプリ”の説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q49-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。Web サーバ上に実行可能なプログラムを用意し, Web ブラウザからの要求に応じて、Web サーバがそのプログラムを呼び出し、処理結果を Web ブラウザに送信する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q49-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。Web ページの要素にその意味を表すメタデータを付加することによって、コンピュータが自動的にWebページの情報の収集や加工を行えるようにする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q49-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。新しいWeb サービスを、他のサービスが公開する WebAPI の機能を組み合わせることによって提供する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q49-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ブラウザが実行するサービスワーカーの機能を用いて、Web アプリケーションをオフラインで起動させたり、バックグラウンドでデータを同期させたりして、ネイティブアプリケーションであるかのように Web アプリケーションを使えるようにする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q49-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プログレッシブWebアプリの説明として適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q49-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q49-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "ブラウザーで動くアプリに、端末向けのアプリに近い機能を加えます。全ての選択肢に共通する考え方です。PWAはサービスワーカーなどのWeb技術で、オフライン対応や背景処理を加えたアプリの形態です。対応環境ではネイティブアプリに近い利用体験を提供できます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q49-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「処理結果を Web ブラウザに送信する」という選択肢です。サーバが要求ごとにプログラムを実行する一般的なサーバ処理で、PWAのオフライン機能を説明していません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q49-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「Web ページの要素にその意味を表すメタデータを付加することによって、コンピュータが自動的にWebページの情報の収集や加工を行えるようにする」という選択肢です。意味を示すメタデータで機械的な情報処理を助けるセマンティックWebの説明で、PWAとは異なります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q49-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「新しいWeb サービスを、他のサービスが公開する WebAPI の機能を組み合わせることによって提供する」という選択肢です。他サービスのAPIを組み合わせるのはマッシュアップで、端末側のオフライン対応などを表すものではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q49-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「ネイティブアプリケーションであるかのように Web アプリケーションを使えるようにする」という選択肢です。サービスワーカーを用いてオフライン起動などを実現するので、PWAの特徴を表しています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q49-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "ブラウザーで動くアプリに、端末向けのアプリに近い機能を加えます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "処理結果を Web ブラウザに送信する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q49-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "Web ページの要素にその意味を表すメタデータを付加することによって、コンピュータが自動的にWebページの情報の収集や加工を行えるようにする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q49-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "新しいWeb サービスを、他のサービスが公開する WebAPI の機能を組み合わせることによって提供する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q49-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ネイティブアプリケーションであるかのように Web アプリケーションを使えるようにする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q49-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PWA",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "P W A"
+    },
+    {
+      "literal": "API",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "A P I"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

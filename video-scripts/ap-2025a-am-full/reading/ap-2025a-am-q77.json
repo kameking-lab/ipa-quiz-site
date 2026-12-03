@@ -1,0 +1,283 @@
+{
+  "question_id": "ap-2025a-am-q77",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=37",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "表のような製品 A, B を製造、販売する場合、考えられる利益は最大で何円になるか。ここで、機械の年間使用可能時間は延べ 15,000 時間とし、年間の固定費は製品A, Bに関係なく15,000,000円とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "3,750,000"
+      },
+      {
+        "label_official": "イ",
+        "text": "7,500,000"
+      },
+      {
+        "label_official": "ウ",
+        "text": "16,250,000"
+      },
+      {
+        "label_official": "エ",
+        "text": "18,750,000"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "機械を年間15,000時間使用でき、固定費が1,500万円のとき、製品AとBの最大利益は何円か。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q77-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問77。機械時間と最大利益。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q77-figure-notice",
+      "role": "figure_notice",
+      "source_ref": "original_pages",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q77-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表のような製品 A, B を製造、販売する場合、考えられる利益は最大で何円になるか。ここで、機械の年間使用可能時間は延べ 15,000 時間とし、年間の固定費は製品A, Bに関係なく15,000,000円とする。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q77-figure-overview",
+      "role": "figure_overview",
+      "source_ref": "original_pages",
+      "say": "Aは1個当たり販売単価30,000円、変動費18,000円で、製造に8時間かかります。Bは販売単価25,000円、変動費10,000円で、製造に12時間かかります。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q77-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。3,750,000円。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q77-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。7,500,000円。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q77-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。16,250,000円。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q77-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。18,750,000円。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q77-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "機械を年間15,000時間使用でき、固定費が1,500万円のとき、製品AとBの最大利益は何円か。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q77-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q77-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "Aは売価30,000円から変動費18,000円を引き、8時間で割ると1時間に1,500円残ります。Bは25,000円から10,000円を引き、12時間で割ると1,250円です。15,000時間を全てAに使うと22,500,000円です。固定費15,000,000円を差し引き、最大利益は7,500,000円です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q77-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「3,750,000円」という選択肢です。375万円はBだけを作るときの利益です。Aの時間当たり限界利益が高いため最大ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q77-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「7,500,000円」という選択肢です。制約資源の1時間当たり利益が大きいAを選ぶと750万円となり、最も高い利益を得られます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q77-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「16,250,000円」という選択肢です。1625万円はこの機械時間と固定費から得られる最大利益を上回り、固定費の控除などが正しくありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q77-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「18,750,000円」という選択肢です。1875万円はBだけを作るときの限界利益で、固定費を差し引いた営業利益ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q77-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "機械時間が制約なら、製品1個当たりよりも機械1時間当たりに残る利益を比べます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "3,750,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q77-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "7,500,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q77-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "16,250,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q77-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "18,750,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q77-12"
+    }
+  ],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/ap-2025a-am-q77-1.png",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=37"
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q77-basis",
+      "kind": "calc",
+      "title": "機械時間と最大利益",
+      "rows": [
+        [
+          "機械時間",
+          "15,000時間"
+        ],
+        [
+          "固定費",
+          "15,000,000円"
+        ],
+        [
+          "A",
+          "30,000円・18,000円・8時間"
+        ],
+        [
+          "B",
+          "25,000円・10,000円・12時間"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "機械時間",
+          "15,000時間"
+        ],
+        [
+          "固定費",
+          "15,000,000円"
+        ],
+        [
+          "A",
+          "30,000円・18,000円・8時間"
+        ],
+        [
+          "B",
+          "25,000円・10,000円・12時間"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "question_id": "ap-2025a-am-q71",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=33",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "生産事業所のシステムを、生産計画などの計画層,各指示や工程管理・製造管理などの実行層,機械・機器の制御を行う制御層の三つの層に大きく分けたとき、 MES が運用される層はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "計画層"
+      },
+      {
+        "label_official": "イ",
+        "text": "実行層"
+      },
+      {
+        "label_official": "ウ",
+        "text": "制御層"
+      },
+      {
+        "label_official": "エ",
+        "text": "計画層・実行層・制御層"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "生産のシステムを計画層、実行層、制御層に分けたとき、MESはどの層で運用されるか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q71-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問71。製造実行システム。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q71-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "生産事業所のシステムを、生産計画などの計画層,各指示や工程管理、製造管理などの実行層,機械、機器の制御を行う制御層の三つの層に大きく分けたとき、 MES が運用される層はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q71-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。計画層。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q71-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。実行層。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q71-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。制御層。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q71-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。計画層、実行層、制御層。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q71-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "生産のシステムを計画層、実行層、制御層に分けたとき、MESはどの層で運用されるか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q71-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q71-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "生産計画と機械の制御の間で、現場の作業や進み具合を管理します。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q71-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「計画層」という選択肢です。計画層は、ERPなどを使って生産計画、受注、資材の所要量計画といった中長期、全社レベルの計画を立てる層です。MESはその計画を受け取り、現場への作業指示や進捗、品質の管理に落とし込むシステムなので、計画層では運用されません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q71-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「実行層」という選択肢です。MES（製造実行システム）は、計画層から来た生産計画をもとに、製造指示、工程の進捗管理、品質や実績の収集などをリアルタイムで行います。計画層と制御層をつなぐ実行層のシステムです（ISA-95でいうレベル3に当たります）。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q71-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「制御層」という選択肢です。制御層は、PLCやDCS、SCADAなどで機械、機器を直接動かし、センサー値を監視する層です。MESは制御層から実績データを受け取り作業指示を出しますが、機器そのものの制御は行わないので、運用される層は制御層ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q71-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「計画層、実行層、制御層」という選択肢です。MESは3つの層すべてにまたがるシステムではありません。計画はERPなどの計画層、機器の制御はPLCなどの制御層が担います。MESはその間で製造の実行管理を受け持つ、実行層に位置付けられるシステムです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q71-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "生産計画と機械の制御の間で、現場の作業や進み具合を管理します。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "計画層",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q71-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "実行層",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q71-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "制御層",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q71-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "計画層・実行層・制御層",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q71-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MES",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "M E S"
+    },
+    {
+      "literal": "ERP",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "E R P"
+    },
+    {
+      "literal": "ISA",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "I S A"
+    },
+    {
+      "literal": "PLC",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "P L C"
+    },
+    {
+      "literal": "DCS",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "D C S"
+    },
+    {
+      "literal": "SCADA",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "S C A D A"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

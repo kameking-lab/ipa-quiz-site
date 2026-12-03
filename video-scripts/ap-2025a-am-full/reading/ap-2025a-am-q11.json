@@ -1,0 +1,283 @@
+{
+  "question_id": "ap-2025a-am-q11",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=8",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "現状の HPC (High Performance Computing) マシンの構成を、次の条件で更新することにした。更新後の、ノード数と総理論ピーク演算性能はどれか。ここで、総理論ピーク演算性能は、コア数に比例するものとする。\n〔現状の構成]\n(1) 一つのコアの理論ピーク演算性能は10 GFLOPS である。\n(2) 一つのノードのコア数は8である。\n(3) ノード数は1,000である。\n〔更新条件〕\n(1) 一つのコアの理論ピーク演算性能を現状の2倍にする。\n(2) 一つのノードのコア数を現状の2倍にする。\n(3) 総コア数を現状の4倍にする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ノード数 2,000, 総理論ピーク演算性能(TFLOPS) 320"
+      },
+      {
+        "label_official": "イ",
+        "text": "ノード数 2,000, 総理論ピーク演算性能(TFLOPS) 640"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ノード数 4,000, 総理論ピーク演算性能(TFLOPS) 320"
+      },
+      {
+        "label_official": "エ",
+        "text": "ノード数 4,000, 総理論ピーク演算性能(TFLOPS) 640"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "設問の条件でHPCを更新した後のノード数と総理論ピーク演算性能はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問11。HPCのノードと演算性能。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q11-figure-notice",
+      "role": "figure_notice",
+      "source_ref": "original_pages",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q11-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "現状の HPC (High Performance Computing) マシンの構成を、次の条件で更新することにした。更新後の、ノード数と総理論ピーク演算性能はどれか。ここで、総理論ピーク演算性能は、コア数に比例するものとする。現状の構成]\n(1) 一つのコアの理論ピーク演算性能は10 GFLOPS である。(2) 一つのノードのコア数は8である。(3) ノード数は1,000である。更新条件\n(1) 一つのコアの理論ピーク演算性能を現状の2倍にする。(2) 一つのノードのコア数を現状の2倍にする。(3) 総コア数を現状の4倍にする。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q11-figure-overview",
+      "role": "figure_overview",
+      "source_ref": "original_pages",
+      "say": "選択肢の表は、ノード数と総理論ピーク演算性能の組合せです。ノード数は2,000か4,000で、性能は320 TFLOPSか640 TFLOPSです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q11-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ノード数 2,000台、総理論ピーク演算性能は320 TFLOPS。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q11-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ノード数 2,000台、総理論ピーク演算性能は640 TFLOPS。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q11-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ノード数 4,000台、総理論ピーク演算性能は320 TFLOPS。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q11-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ノード数 4,000台、総理論ピーク演算性能は640 TFLOPS。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q11-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "設問の条件でHPCを更新した後のノード数と総理論ピーク演算性能はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q11-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q11-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "更新前は1,000台に8コアずつで8,000コア。4倍にして32,000コアです。1台は16コアに増えるので、32,000を16で割って2,000台です。1コアは20 GFLOPSです。32,000を掛けると640,000 GFLOPS、640 TFLOPSです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q11-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「ノード数 2,000, 総理論ピーク演算性能(TFLOPS) 320」という選択肢です。ノード数2000は合っていますが、コア当たり性能も2倍になるので総性能320は半分に過小評価しています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q11-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「ノード数 2,000, 総理論ピーク演算性能(TFLOPS) 640」という選択肢です。総コア数とノード当たりのコア数から2000ノード、総性能640TFLOPSとなる正しい組です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q11-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「ノード数 4,000, 総理論ピーク演算性能(TFLOPS) 320」という選択肢です。総コア数は4倍でもノード当たりは2倍なので台数は2倍です。性能もコア単体の2倍を反映しません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q11-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「ノード数 4,000, 総理論ピーク演算性能(TFLOPS) 640」という選択肢です。性能640は合っていますが、4000ノードだと1ノード16コアで総コア数が8倍となり、条件に合いません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q11-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "ノード数はコアの合計を1台当たりのコア数で割り、総性能はコアの合計に1コアの性能を掛けます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ノード数 2,000, 総理論ピーク演算性能(TFLOPS) 320",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "ノード数 2,000, 総理論ピーク演算性能(TFLOPS) 640",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ノード数 4,000, 総理論ピーク演算性能(TFLOPS) 320",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ノード数 4,000, 総理論ピーク演算性能(TFLOPS) 640",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "HPC",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "エイチピーシー"
+    },
+    {
+      "literal": "GFLOPS",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "ギガフロップス"
+    },
+    {
+      "literal": "TFLOPS",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "テラフロップス"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/ap-2025a-am-q11-1.png",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=8"
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q11-basis",
+      "kind": "calc",
+      "title": "HPCのノードと演算性能",
+      "rows": [
+        [
+          "更新前",
+          "1,000台 × 8コア、10 GFLOPS/コア"
+        ],
+        [
+          "更新後の倍率",
+          "総コア数4倍、1台のコア数と1コアの性能は各2倍"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "更新前",
+          "1,000台 × 8コア、10 GFLOPS/コア"
+        ],
+        [
+          "更新後の倍率",
+          "総コア数4倍、1台のコア数と1コアの性能は各2倍"
+        ]
+      ]
+    }
+  ]
+}

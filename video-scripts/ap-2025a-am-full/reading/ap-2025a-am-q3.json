@@ -1,0 +1,251 @@
+{
+  "question_id": "ap-2025a-am-q3",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=5",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "AIにおける機械学習において、2クラス分類モデルの評価方法の一つである ROC曲線で用いられる偽陽性率の説明として、最も適切なものはどれか。ここで、分類されるデータには正しいものと間違っているものが含まれるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "“間違い”と予測したデータのうち、実際は“正しい”データの割合"
+      },
+      {
+        "label_official": "イ",
+        "text": "実際に“間違い”であるデータに対し、誤って“正しい”と予測したデータの割合"
+      },
+      {
+        "label_official": "ウ",
+        "text": "実際に“間違い”であるデータに対し、正しく“間違い”と予測したデータの割合"
+      },
+      {
+        "label_official": "エ",
+        "text": "全データのうち、実際に正しく予測できなかったデータの割合"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ROC曲線で用いられる偽陽性率の説明として最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問3。ROC曲線の偽陽性率。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q3-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "AIにおける機械学習において、2クラス分類モデルの評価方法の一つである ROC曲線で用いられる偽陽性率の説明として、最も適切なものはどれか。ここで、分類されるデータには正しいものと間違っているものが含まれるものとする。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q3-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。“間違い”と予測したデータのうち、実際は“正しい”データの割合。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。実際に“間違い”であるデータに対し、誤って“正しい”と予測したデータの割合。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。実際に“間違い”であるデータに対し、正しく“間違い”と予測したデータの割合。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。全データのうち、実際に正しく予測できなかったデータの割合。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q3-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ROC曲線で用いられる偽陽性率の説明として最も適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q3-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q3-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "実際に陰性のものだけを数えて、そのうち誤って陽性と判定された割合を求めます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q3-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「“間違い”と予測したデータのうち、実際は“正しい”データの割合」という選択肢です。この肢は、“間違い”と予測したデータのうち実際は“正しい”ものの割合で、FN/(FN+TN)と表せます。予測が陰性のものを分母にとる指標（false omission rate）です。偽陽性率にするには、分母を実際に“間違い”のデータ全体に、分子を誤って“正しい”と予測したものに直す必要があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「実際に“間違い”であるデータに対し、誤って“正しい”と予測したデータの割合」という選択肢です。偽陽性率FPRは、実際には陰性（“間違い”）であるデータのうち、誤って陽性（“正しい”）と予測したものの割合で、FP/(FP+TN)で求めます。ROC曲線は横軸にこのFPR、縦軸に真陽性率TPRをとり、しきい値を変えたときの両者の関係を描きます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「実際に“間違い”であるデータに対し、正しく“間違い”と予測したデータの割合」という選択肢です。この肢は、実際に陰性のデータを正しく陰性と予測した割合TN/(FP+TN)で、特異度（真陰性率）を指します。偽陽性率とは分母が同じで、FPRイコール1−特異度という補数の関係にあります。偽陽性率にするには、分子を「正しく“間違い”と予測したもの」から「誤って“正しい”と予測したもの」に直します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「全データのうち、実際に正しく予測できなかったデータの割合」という選択肢です。全データのうち正しく予測できなかったものの割合は(FP+FN)/全件で、誤分類率（1−正解率）です。偽陽性FPと偽陰性FNを合算しており、分母も実際の陰性に限っていません。偽陽性率にするには、分母を実際に“間違い”のデータに限り、分子を誤って“正しい”と予測したFPだけに直します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q3-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "実際に陰性のものだけを数えて、そのうち誤って陽性と判定された割合を求めます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "“間違い”と予測したデータのうち、実際は“正しい”データの割合",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "実際に“間違い”であるデータに対し、誤って“正しい”と予測したデータの割合",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "実際に“間違い”であるデータに対し、正しく“間違い”と予測したデータの割合",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "全データのうち、実際に正しく予測できなかったデータの割合",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ROC",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "アールオーシー"
+    },
+    {
+      "literal": "AI",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "A I"
+    },
+    {
+      "literal": "FN",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "F N"
+    },
+    {
+      "literal": "TN",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "T N"
+    },
+    {
+      "literal": "FPR",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "F P R"
+    },
+    {
+      "literal": "FP",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "F P"
+    },
+    {
+      "literal": "TPR",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "T P R"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

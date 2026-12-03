@@ -1,0 +1,226 @@
+{
+  "question_id": "ap-2025a-am-q26",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=15",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "BASE 特性を満たし、次の特徴をもつ NoSQL データベースシステムに関する記述のうち、適切なものはどれか。\n[NoSQL データベースシステムの特徴]\n・ネットワーク上に分散した複数のノードから構成される。\n・一つのノードでデータを更新した後、他の全てのノードにその更新を反映する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "クライアントからの更新要求を2相コミットによって全てのノードに反映する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "データの更新結果は、システムに障害がなければ、いつかは全てのノードに反映される。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "同一の主キーの値による同時の参照要求に対し、全てのノードは同じ結果を返す。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ノード間のネットワークが分断されると、クライアントからの処理要求を受け付けなくなる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "設問の特徴をもつBASE特性のNoSQLデータベースについて、適切な記述はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q26-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問26。NoSQLのBASE特性。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q26-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "BASE 特性を満たし、次の特徴をもつ NoSQL データベースシステムに関する記述のうち、適切なものはどれか。[NoSQL データベースシステムの特徴]\nネットワーク上に分散した複数のノードから構成される。一つのノードでデータを更新した後、他の全てのノードにその更新を反映する。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q26-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。クライアントからの更新要求を2相コミットによって全てのノードに反映する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q26-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。データの更新結果は、システムに障害がなければ、いつかは全てのノードに反映される。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q26-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。同一の主キーの値による同時の参照要求に対し、全てのノードは同じ結果を返す。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q26-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ノード間のネットワークが分断されると、クライアントからの処理要求を受け付けなくなる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q26-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "設問の特徴をもつBASE特性のNoSQLデータベースについて、適切な記述はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q26-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q26-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "更新直後に食い違っても、更新が落ち着けば複製が同じ状態になるかを見ます。全ての選択肢に共通する考え方です。BASEの結果整合性は、更新が直ちに全ノードへ一致しなくても、障害などがなければ最終的には反映される考え方です。常時の強い整合性とは区別します。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q26-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「クライアントからの更新要求を2相コミットによって全てのノードに反映する」という選択肢です。2相コミットで全ノードを同時に確定することは必須でなく、一時的不一致を許して可用性を保つ考え方です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q26-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「データの更新結果は、システムに障害がなければ、いつかは全てのノードに反映される」という選択肢です。更新の反映に遅延があっても最終的にそろうため、結果整合性の説明に一致します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q26-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「同一の主キーの値による同時の参照要求に対し、全てのノードは同じ結果を返す」という選択肢です。反映途中ではノードごとに異なる値を返す場合があり、常に同じ結果を保証するわけではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q26-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「ノード間のネットワークが分断されると、クライアントからの処理要求を受け付けなくなる」という選択肢です。分断時に全要求を止めることを前提とするのではなく、利用可能性を重視する設計です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q26-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "更新直後に食い違っても、更新が落ち着けば複製が同じ状態になるかを見ます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "クライアントからの更新要求を2相コミットによって全てのノードに反映する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q26-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "データの更新結果は、システムに障害がなければ、いつかは全てのノードに反映される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q26-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "同一の主キーの値による同時の参照要求に対し、全てのノードは同じ結果を返す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q26-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ノード間のネットワークが分断されると、クライアントからの処理要求を受け付けなくなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q26-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "NoSQL",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "ノーエスキューエル"
+    },
+    {
+      "literal": "BASE",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "B A S E"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

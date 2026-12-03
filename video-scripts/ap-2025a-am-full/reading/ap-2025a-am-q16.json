@@ -1,0 +1,226 @@
+{
+  "question_id": "ap-2025a-am-q16",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=11",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "一つのI²C バスに接続された二つのセンサーがある。それぞれのセンサー値を読み込む二つのタスクを排他的に制御したい。利用するリアルタイム OS の機能として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "キュー"
+      },
+      {
+        "label_official": "イ",
+        "text": "セマフォ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "マルチスレッド"
+      },
+      {
+        "label_official": "エ",
+        "text": "メモリプール"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "1つのI²Cバス上のセンサーを読む2タスクを排他的に制御するOSの機能はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問16。共有バスの排他制御。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q16-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一つのI²C バスに接続された二つのセンサーがある。それぞれのセンサー値を読み込む二つのタスクを排他的に制御したい。利用するリアルタイム OS の機能として、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q16-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。キュー。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。セマフォ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。マルチスレッド。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。メモリプール。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1つのI²Cバス上のセンサーを読む2タスクを排他的に制御するOSの機能はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q16-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q16-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "共有物を同時に使わせたくないときは、使う権利を管理する仕組みを使います。全ての選択肢に共通する考え方です。共有I²Cバスを複数タスクから同時に操作すると通信が競合します。セマフォで利用権を獲得、解放し、一つのタスクだけが読み込めるようにします。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q16-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「キュー」という選択肢です。キューはデータや要求の待ちを管理するもので、それ自体を使うだけでバスの排他利用を保証しません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「セマフォ」という選択肢です。読み込み前に利用権を取り、終了後に返すことで、二つのタスクによる同時操作を防げます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「マルチスレッド」という選択肢です。マルチスレッドは実行の流れを複数にする仕組みで、共有資源の競合を防ぐ機構そのものではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「メモリプール」という選択肢です。メモリプールは領域を確保、返却する仕組みで、バスの使用権を一つに限定する機能とは異なります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "共有物を同時に使わせたくないときは、使う権利を管理する仕組みを使います。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "キュー",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "セマフォ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "マルチスレッド",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "メモリプール",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "I²C",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "アイスクエアドシー"
+    },
+    {
+      "literal": "OS",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "O S"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

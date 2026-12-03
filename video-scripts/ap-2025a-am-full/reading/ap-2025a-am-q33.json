@@ -1,0 +1,226 @@
+{
+  "question_id": "ap-2025a-am-q33",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=17",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "UDP のヘッダーフィールドにはないが、TCP のヘッダーフィールドには含まれる情報はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "宛先ポート番号"
+      },
+      {
+        "label_official": "イ",
+        "text": "シーケンス番号"
+      },
+      {
+        "label_official": "ウ",
+        "text": "送信元ポート番号"
+      },
+      {
+        "label_official": "エ",
+        "text": "チェックサム"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "UDPのヘッダーにはなく、TCPのヘッダーに含まれる情報はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q33-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問33。TCPとUDPのヘッダー。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q33-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "UDP のヘッダーフィールドにはないが、TCP のヘッダーフィールドには含まれる情報はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q33-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。宛先ポート番号。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q33-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。シーケンス番号。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q33-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。送信元ポート番号。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q33-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。チェックサム。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q33-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "UDPのヘッダーにはなく、TCPのヘッダーに含まれる情報はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q33-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q33-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "受け取ったデータを正しい順番に並べるため、TCPは順番を表す情報を付けます。全ての選択肢に共通する考え方です。TCPは送るバイト列の位置をシーケンス番号で管理し、順序や再送を制御します。UDPにも送受信のポート番号とチェックサムはありますが、順序番号はありません。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q33-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「宛先ポート番号」という選択肢です。宛先ポートはTCPにもUDPにもあり、受け取るアプリケーションを識別する共通の情報です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q33-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「シーケンス番号」という選択肢です。データの順序を管理するシーケンス番号はTCPにあり、順序制御を行わないUDPにはありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q33-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「送信元ポート番号」という選択肢です。送信元ポートはTCPとUDPの両方にあり、返信先などの識別にも使われる情報です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q33-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「チェックサム」という選択肢です。チェックサムは両プロトコルのヘッダに存在するので、TCPだけにある情報ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q33-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "受け取ったデータを正しい順番に並べるため、TCPは順番を表す情報を付けます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "宛先ポート番号",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q33-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "シーケンス番号",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q33-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "送信元ポート番号",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q33-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "チェックサム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q33-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "UDP",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "U D P"
+    },
+    {
+      "literal": "TCP",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "T C P"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

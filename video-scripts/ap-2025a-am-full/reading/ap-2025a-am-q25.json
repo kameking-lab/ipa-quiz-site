@@ -1,0 +1,234 @@
+{
+  "question_id": "ap-2025a-am-q25",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=14",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "0 kHz~20kHz の帯域幅のオーディオ信号をデジタル信号に変換するのに必要な最大のサンプリング周期を標本化定理によって求めると、何マイクロ秒か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2.5"
+      },
+      {
+        "label_official": "イ",
+        "text": "5"
+      },
+      {
+        "label_official": "ウ",
+        "text": "25"
+      },
+      {
+        "label_official": "エ",
+        "text": "50"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "上限周波数20 kHzの音を標本化するとき、周期の最大値は何マイクロ秒か。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q25-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問25。標本化周期。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q25-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "0 kHzから20キロヘルツ の帯域幅のオーディオ信号をデジタル信号に変換するのに必要な最大のサンプリング周期を標本化定理によって求めると、何マイクロ秒か。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q25-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。2.5マイクロ秒。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q25-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。5マイクロ秒。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q25-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。25マイクロ秒。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q25-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。50マイクロ秒。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q25-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "上限周波数20 kHzの音を標本化するとき、周期の最大値は何マイクロ秒か。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q25-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はウです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q25-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "最高周波数は20 kHzです。標本化定理では、この2倍の40 kHz以上で標本を取ります。周期が最も長いのは40 kHzのときです。1秒を40,000で割ると25マイクロ秒です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q25-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「2.5マイクロ秒」という選択肢です。2.5マイクロ秒でも標本化できますが、必要な最高周期25より短く、最大という条件に合いません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q25-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「5マイクロ秒」という選択肢です。5マイクロ秒は200kHzの標本化に当たり、条件を満たしても最大の周期ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q25-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「25マイクロ秒」という選択肢です。40kHzに相当する25マイクロ秒なので、20kHz帯域に対する理論上の最大周期です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q25-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「50マイクロ秒」という選択肢です。50マイクロ秒は20kHzの標本化で、最高信号周波数の2倍という条件を満たしません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q25-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "信号の最高周波数の2倍を先に計算し、周期に直すときは逆数を取ります。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "2.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "25",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "50",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25-12"
+    }
+  ],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q25-basis",
+      "kind": "calc",
+      "title": "標本化周期",
+      "rows": [
+        [
+          "信号の周波数帯域",
+          "0〜20 kHz"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "信号の周波数帯域",
+          "0〜20 kHz"
+        ]
+      ]
+    }
+  ]
+}

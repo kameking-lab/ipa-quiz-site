@@ -1,0 +1,215 @@
+{
+  "question_id": "ap-2025a-am-q21",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=13",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "組込みシステムのプログラムで、放された状態では0になり、押された状態では1になるスイッチの値を読み込んでいる。このプログラムによって、スイッチの値は周期的に適切なタイミングで読み込まれ、チャタリング処理などの適切な処理が行われるものとし,a が今回の値で、bが前回の値とする。このスイッチが放された状態から押された状態に変化したことを検出するための論理式はどれか。ここで、“・”は論理積,“+”は論理和,“”は論理否定を表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a・¬b"
+      },
+      {
+        "label_official": "イ",
+        "text": "¬a・b"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a＋¬b"
+      },
+      {
+        "label_official": "エ",
+        "text": "¬a＋b"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "現在のスイッチ値aと前回の値bから、押した瞬間だけ1にする論理式はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問21。スイッチの立上り。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q21-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "組込みシステムのプログラムで、放された状態では0になり、押された状態では1になるスイッチの値を読み込んでいる。このプログラムによって、スイッチの値は周期的に適切なタイミングで読み込まれ、チャタリング処理などの適切な処理が行われるものとし,a が今回の値で、bが前回の値とする。このスイッチが放された状態から押された状態に変化したことを検出するための論理式はどれか。中点は論理積、プラスは論理和、変数の上の線はその変数の否定を表します。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q21-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。aと、否定したbの論理積。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q21-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。aの否定とbの論理積。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q21-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。aと、否定したbの論理和。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q21-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。aの否定とbの論理和。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q21-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "現在のスイッチ値aと前回の値bから、押した瞬間だけ1にする論理式はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q21-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はアです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q21-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "押した瞬間は前回が0で今回が1です。この1組だけを選びます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q21-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「aと、否定したbの論理積」という選択肢です。原本のアは、今回が1で前回が0のときだけ1になります。これはスイッチが放された状態から押された状態へ変わる唯一の組合せです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q21-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「aの否定とbの論理積」という選択肢です。原本のイは今回の値aを否定し、前回の値bと論理積を取ります。前回が1、今回が0なので、押した瞬間ではなく放した瞬間を検出します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q21-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「aと、否定したbの論理和」という選択肢です。原本のウは今回が1か前回が0なら1になります。押したままの(1, 1)や放したままの(0, 0)でも成立し、切替えだけを検出できません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q21-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「aの否定とbの論理和」という選択肢です。原本のエは今回が0か前回が1なら1になります。検出したい今回1、前回0では両方の条件が偽になり、出力は0です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q21-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "押した瞬間は前回が0で今回が1です。この1組だけを選びます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "a・¬b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "¬a・b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a＋¬b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "¬a＋b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21-12"
+    }
+  ],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

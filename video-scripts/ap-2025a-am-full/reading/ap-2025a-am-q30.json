@@ -1,0 +1,264 @@
+{
+  "question_id": "ap-2025a-am-q30",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=16",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "100M ビット/秒のLANと1Gビット/秒のLANがある。ヘッダーを含めて 1,250バイトのパケットをN個送信するときに、100M ビット/秒のLAN の送信時間が1Gビット/秒のLAN より 9ミリ秒多く掛かった。Nは幾らか。ここで、いずれの LAN においても、パケットの送信間隔(パケットの送信が完了してから次のパケットを送信開始するまでの時間)は1ミリ秒であり、パケット送信間隔も送信時間に含める。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "10"
+      },
+      {
+        "label_official": "イ",
+        "text": "80"
+      },
+      {
+        "label_official": "ウ",
+        "text": "100"
+      },
+      {
+        "label_official": "エ",
+        "text": "800"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "1,250バイトのパケットを送る時間が、100 Mb/sのLANで1 Gb/sより9 ms多いとき、何個送ったか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問30。LANの送信時間。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q30-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "100M ビット/秒のLANと1Gビット/秒のLANがある。ヘッダーを含めて 1,250バイトのパケットをN個送信するときに、100M ビット/秒のLAN の送信時間が1Gビット/秒のLAN より 9ミリ秒多く掛かった。Nは幾らか。ここで、いずれの LAN においても、パケットの送信間隔(パケットの送信が完了してから次のパケットを送信開始するまでの時間)は1ミリ秒であり、パケット送信間隔も送信時間に含める。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q30-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。10個。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q30-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。80個。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q30-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。100個。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q30-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。800個。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q30-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1,250バイトのパケットを送る時間が、100 Mb/sのLANで1 Gb/sより9 ms多いとき、何個送ったか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q30-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はウです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q30-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "1,250バイトは10,000ビットです。100 Mb/sでは1個を0.1ミリ秒、1 Gb/sでは0.01ミリ秒で送ります。差は1個当たり0.09ミリ秒です。等しい送信間隔は相殺されます。9ミリ秒を0.09ミリ秒で割り、100個です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q30-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「10個」という選択肢です。1,250バイトは10,000ビットです。1パケットの送信時間は、100Mビット/秒で0.1ミリ秒、1Gビット/秒で0.01ミリ秒なので、差は0.09ミリ秒です。送信間隔の1ミリ秒は両方のLANで同じなので、差には影響しません。Nイコール10では差が0.9ミリ秒にしかなりません。正しくは9割る0.09イコール100個です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q30-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「80個」という選択肢です。1パケットあたりの時間差は、10,000ビットを100Mビット/秒で送る時間と1Gビット/秒で送る時間の差で、0.1−0.01イコール0.09ミリ秒です。Nイコール80では80掛ける0.09イコール7.2ミリ秒となり、9ミリ秒に届きません。正しくは差の9ミリ秒を0.09ミリ秒で割り、Nイコール100とします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q30-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「100個」という選択肢です。1,250バイトは10,000ビットです。1パケットの総時間は、100Mビット/秒のLANで0.1+1イコール1.1ミリ秒、1Gビット/秒のLANで0.01+1イコール1.01ミリ秒です。差はN掛ける0.09ミリ秒なので、N掛ける0.09イコール9からNイコール100となります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q30-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「800個」という選択肢です。Nイコール800では差が800掛ける0.09イコール72ミリ秒となり、9ミリ秒の8倍になります。800は、バイトをビットに換算せずに送信時間を1/8で見積もったときに出る値です。1,250バイトを10,000ビットに直して差を0.09ミリ秒とすれば、Nイコール100になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q30-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "両方に同じように入る送信間隔は、時間の差を求めるときには相殺されます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "80",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "800",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "LAN",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "L A N"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q30-basis",
+      "kind": "calc",
+      "title": "LANの送信時間",
+      "rows": [
+        [
+          "パケットの大きさ",
+          "1,250 B"
+        ],
+        [
+          "回線速度",
+          "100 Mb/s、1 Gb/s"
+        ],
+        [
+          "送信時間の差",
+          "9 ms"
+        ],
+        [
+          "送信間隔",
+          "1 ms"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "パケットの大きさ",
+          "1,250 B"
+        ],
+        [
+          "回線速度",
+          "100 Mb/s、1 Gb/s"
+        ],
+        [
+          "送信時間の差",
+          "9 ms"
+        ],
+        [
+          "送信間隔",
+          "1 ms"
+        ]
+      ]
+    }
+  ]
+}

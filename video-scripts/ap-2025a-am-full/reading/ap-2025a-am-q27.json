@@ -1,0 +1,231 @@
+{
+  "question_id": "ap-2025a-am-q27",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=15",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "“売上”表への次の検索処理のうち、B+木インデックスよりもハッシュインデックスを設定した方が適切なものはどれか。ここで、インデックスを設定する列を<>内に示す。\n売上(伝票番号,売上年月日,商品名,利用者ID,店舗番号,売上金額)",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "売上金額が1万円以上の売上を検索する。〈売上金額〉"
+      },
+      {
+        "label_official": "イ",
+        "text": "売上年月日が今月の売上を検索する。〈売上年月日〉"
+      },
+      {
+        "label_official": "ウ",
+        "text": "商品名が 'DB' で始まる売上を検索する。〈商品名〉"
+      },
+      {
+        "label_official": "エ",
+        "text": "利用者IDが '1001' の売上を検索する。〈利用者 ID〉"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "売上表の検索のうち、B+木よりハッシュインデックスが適するものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問27。ハッシュインデックス。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q27-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "“売上”表への次の検索処理のうち、B+木インデックスよりもハッシュインデックスを設定した方が適切なものはどれか。ここで、インデックスを設定する列を山括弧内に示す。売上(伝票番号,売上年月日,商品名,利用者ID,店舗番号,売上金額)",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q27-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。売上金額が1万円以上の売上を検索する。〈売上金額〉。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q27-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。売上年月日が今月の売上を検索する。〈売上年月日〉。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q27-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。商品名が 'DB' で始まる売上を検索する。〈商品名〉。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q27-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。利用者IDが '1001' の売上を検索する。〈利用者 ID〉。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q27-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "売上表の検索のうち、B+木よりハッシュインデックスが適するものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q27-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q27-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "ハッシュは特定の値との一致に向きます。大小の順番を生かす検索には木構造が向きます。全ての選択肢に共通する考え方です。ハッシュ索引はキー値から格納先を求めるので、値が完全一致する検索に向きます。順序を保たないため、範囲検索や前方一致にはB＋木が適します。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q27-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「売上金額が1万円以上の売上を検索する。〈売上金額〉」という選択肢です。1万円以上は値の範囲を調べるので、順序を持つB＋木が適し、ハッシュの強みを生かせません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q27-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「売上年月日が今月の売上を検索する。〈売上年月日〉」という選択肢です。今月という日付範囲を調べる検索なので、値の大小を利用するB＋木の方が適しています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q27-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「商品名が 'DB' で始まる売上を検索する。〈商品名〉」という選択肢です。DBで始まる文字列は前方一致の範囲検索なので、ハッシュによる完全一致とは条件が異なります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q27-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「利用者IDが '1001' の売上を検索する。〈利用者 ID〉」という選択肢です。利用者IDが1001という単一値との等価比較なので、ハッシュ索引を活用しやすい検索です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q27-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "ハッシュは特定の値との一致に向きます。大小の順番を生かす検索には木構造が向きます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "売上金額が1万円以上の売上を検索する。〈売上金額〉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "売上年月日が今月の売上を検索する。〈売上年月日〉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "商品名が 'DB' で始まる売上を検索する。〈商品名〉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "利用者IDが '1001' の売上を検索する。〈利用者 ID〉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B+木",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "ビープラス木"
+    },
+    {
+      "literal": "ID",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "I D"
+    },
+    {
+      "literal": "DB",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "D B"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

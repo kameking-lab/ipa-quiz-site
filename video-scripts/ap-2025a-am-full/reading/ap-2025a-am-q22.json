@@ -1,0 +1,291 @@
+{
+  "question_id": "ap-2025a-am-q22",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=13",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "入力がAとB,出力がYの論理回路を動作させたとき、図のタイミングチャートが得られた。この論理回路として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "XORゲート"
+      },
+      {
+        "label_official": "イ",
+        "text": "XNORゲート"
+      },
+      {
+        "label_official": "ウ",
+        "text": "NANDゲート"
+      },
+      {
+        "label_official": "エ",
+        "text": "NORゲート"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "示された入力AとBの変化に対し、出力Yの波形と一致する論理回路はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問22。論理回路の出力。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q22-figure-notice",
+      "role": "figure_notice",
+      "source_ref": "original_pages",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q22-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "入力がAとB,出力がYの論理回路を動作させたとき、図のタイミングチャートが得られた。この論理回路として、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q22-figure-overview",
+      "role": "figure_overview",
+      "source_ref": "original_pages",
+      "say": "タイミングチャートを左から読みます。AとBとYの順に、最初は0と1と1、次が0と0と1、続いて1と1と0、0と0と1、1と1と0、0と0と1、最後は1と0と1です。4つの選択肢は回路記号です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q22-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。XORゲート。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q22-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。XNORゲート。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q22-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。NANDゲート。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q22-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。NORゲート。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q22-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "示された入力AとBの変化に対し、出力Yの波形と一致する論理回路はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q22-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はウです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q22-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "入力の組合せを1つずつ調べ、出力の並びに合うゲートを見つけます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q22-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「XORゲート」という選択肢です。原本のアはXORです。入力が異なるときは図と同じく1になりますが、両入力が0の区間では0を出すので、図のYと一致しません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q22-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「XNORゲート」という選択肢です。原本のイはXNORです。二つの入力が同じとき1になりますが、AイコールBイコール1の区間で図のYは0なので、このゲートとは一致しません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q22-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「NANDゲート」という選択肢です。原本のウはNANDです。両入力が1の区間だけYが0になり、両入力が0の場合も、片方だけが1の場合もYは1になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q22-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「NORゲート」という選択肢です。原本のエはNORです。両入力が0のときだけ1になりますが、図の最初の区間ではAイコール0、Bイコール1でもYが1になっています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q22-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "入力の組合せを1つずつ調べ、出力の並びに合うゲートを見つけます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "XORゲート",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "XNORゲート",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "NANDゲート",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "NORゲート",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "XOR",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "X O R"
+    },
+    {
+      "literal": "XNOR",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "X N O R"
+    },
+    {
+      "literal": "NAND",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "N A N D"
+    },
+    {
+      "literal": "NOR",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "N O R"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/ap-2025a-am-q22-1.png",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=13"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/ap-2025a-am-q22-2.png",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=13"
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q22-basis",
+      "kind": "table",
+      "title": "論理回路の出力",
+      "rows": [
+        [
+          "A=0、B=0",
+          "Y=1"
+        ],
+        [
+          "A=0、B=1",
+          "Y=1"
+        ],
+        [
+          "A=1、B=0",
+          "Y=1"
+        ],
+        [
+          "A=1、B=1",
+          "Y=0"
+        ]
+      ]
+    }
+  ]
+}

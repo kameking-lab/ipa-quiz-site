@@ -1,0 +1,215 @@
+{
+  "question_id": "ap-2025a-am-q63",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=29",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "データ分析手法の一つである、アソシエーション分析はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "結果となる数値(目的変数)と要因となる数値(説明変数)との関係性について,最小二乗法を用いて分析する。気温の変化が売行きにどの程度影響するかなどの事象の予測に用いられる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "商品を購買するときの関連性や同時性などのルールを購買データに基づいて見いだすなど、データ間の統計的なパターンや、意味のある関連性を抽出する。信頼度,支持度及びリフト値によってルールを評価し、有効性を確認する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "多数の変数の情報(観測変数)に存在する共通因子を仮定し、モデル化して分析する。共通因子を設けることによってデータの数が増加しても複雑になることを防ぎ、現象を分かりやすく捉えることができる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "多数の変数の情報(観測変数)をできるだけ少ない指標や次元(合成変数)で要約する。データのもつ情報をできる限り損なわずに全体の傾向を可視化することができる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "データ分析手法のうち、アソシエーション分析はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q63-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問63。アソシエーション分析。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q63-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "データ分析手法の一つである、アソシエーション分析はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q63-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。結果となる数値(目的変数)と要因となる数値(説明変数)との関係性について,最小二乗法を用いて分析する。気温の変化が売行きにどの程度影響するかなどの事象の予測に用いられる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q63-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。商品を購買するときの関連性や同時性などのルールを購買データに基づいて見いだすなど、データ間の統計的なパターンや、意味のある関連性を抽出する。信頼度,支持度及びリフト値によってルールを評価し、有効性を確認する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q63-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。多数の変数の情報(観測変数)に存在する共通因子を仮定し、モデル化して分析する。共通因子を設けることによってデータの数が増加しても複雑になることを防ぎ、現象を分かりやすく捉えることができる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q63-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。多数の変数の情報(観測変数)をできるだけ少ない指標や次元(合成変数)で要約する。データのもつ情報をできる限り損なわずに全体の傾向を可視化することができる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q63-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "データ分析手法のうち、アソシエーション分析はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q63-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q63-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "購入履歴などの中で、同時に現れやすい項目の関係を探します。全ての選択肢に共通する考え方です。アソシエーション分析は同時に起きやすい事象などの関係をデータから見つけます。買物の組合せのルールを支持度、信頼度、リフトなどで評価する例が代表的です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q63-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「結果となる数値(目的変数)と要因となる数値(説明変数)との関係性について,最小二乗法を用いて分析する」という選択肢です。説明変数から目的変数を予測するのは回帰分析で、同時購買などの関連ルールを見つける分析とは違います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q63-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「意味のある関連性を抽出する」という選択肢です。購買の同時性などの関係を発見しルールを指標で確かめるので、アソシエーション分析に一致します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q63-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「多数の変数の情報(観測変数)に存在する共通因子を仮定し、モデル化して分析する」という選択肢です。観測変数の背後に共通する因子を仮定するのは因子分析で、購買間の関連ルールを探す手法ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q63-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「多数の変数の情報(観測変数)をできるだけ少ない指標や次元(合成変数)で要約する」という選択肢です。多数の変数を少数の合成変数にまとめるのは主成分分析で、同時性のルールの抽出とは違います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q63-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "購入履歴などの中で、同時に現れやすい項目の関係を探します。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "結果となる数値(目的変数)と要因となる数値(説明変数)との関係性について,最小二乗法を用いて分析する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q63-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "意味のある関連性を抽出する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q63-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "多数の変数の情報(観測変数)に存在する共通因子を仮定し、モデル化して分析する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q63-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "多数の変数の情報(観測変数)をできるだけ少ない指標や次元(合成変数)で要約する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q63-12"
+    }
+  ],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

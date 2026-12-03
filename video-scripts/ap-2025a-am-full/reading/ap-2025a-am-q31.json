@@ -1,0 +1,246 @@
+{
+  "question_id": "ap-2025a-am-q31",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=17",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "リバースプロキシの説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "インターネットから内部ネットワークの公開 Web サーバへの通信を、中継するために利用される。"
+      },
+      {
+        "label_official": "イ",
+        "text": "インターネットと内部ネットワークとの通信を監視し、インターネットからの攻撃を検知するための技術である。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "仮想的な専用ネットワークを確立するための技術である。"
+      },
+      {
+        "label_official": "エ",
+        "text": "内部ネットワークのPCからインターネットへの通信を、中継するために利用される。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "リバースプロキシの説明として適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q31-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問31。リバースプロキシ。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q31-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "リバースプロキシの説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q31-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。インターネットから内部ネットワークの公開 Web サーバへの通信を、中継するために利用される。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q31-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。インターネットと内部ネットワークとの通信を監視し、インターネットからの攻撃を検知するための技術である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q31-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。仮想的な専用ネットワークを確立するための技術である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q31-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。内部ネットワークのPCからインターネットへの通信を、中継するために利用される。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q31-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "リバースプロキシの説明として適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q31-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はアです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q31-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "代理するのが利用者側かサーバ側かで、プロキシの役割を見分けます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q31-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「インターネットから内部ネットワークの公開 Web サーバへの通信を、中継するために利用される」という選択肢です。リバースプロキシは、公開Webサーバの手前に置きます。インターネットからの要求をサーバの代理として受け取り、内部の公開Webサーバへ中継します。負荷分散、キャッシュ、TLS終端、サーバの秘匿などに使われます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q31-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「インターネットと内部ネットワークとの通信を監視し、インターネットからの攻撃を検知するための技術である」という選択肢です。通信を監視して攻撃を検知する技術は、IDS（侵入検知システム）です。リバースプロキシの主な役割は、外部からの要求をWebサーバへ代理で中継することです。攻撃の検知を目的とした仕組みではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q31-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「仮想的な専用ネットワークを確立するための技術である」という選択肢です。暗号化やトンネリングで、公衆網上に仮想的な専用ネットワークを確立する技術は、VPN（IPsec-VPN、SSL-VPNなど）です。リバースプロキシは、HTTPなどの要求を中継するサーバで、専用網を構築するものではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q31-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「内部ネットワークのPCからインターネットへの通信を、中継するために利用される」という選択肢です。内部ネットワークのPCからインターネットへの通信を、PCの代理として中継するのは、通常のプロキシ（フォワードプロキシ）です。リバースプロキシは、これと逆向きに外部からサーバへの通信を中継します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q31-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "代理するのが利用者側かサーバ側かで、プロキシの役割を見分けます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "インターネットから内部ネットワークの公開 Web サーバへの通信を、中継するために利用される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q31-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "インターネットと内部ネットワークとの通信を監視し、インターネットからの攻撃を検知するための技術である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q31-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "仮想的な専用ネットワークを確立するための技術である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q31-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "内部ネットワークのPCからインターネットへの通信を、中継するために利用される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q31-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PC",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "P C"
+    },
+    {
+      "literal": "TLS",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "T L S"
+    },
+    {
+      "literal": "IDS",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "I D S"
+    },
+    {
+      "literal": "VPN",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "V P N"
+    },
+    {
+      "literal": "SSL",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "S S L"
+    },
+    {
+      "literal": "HTTP",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "H T T P"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

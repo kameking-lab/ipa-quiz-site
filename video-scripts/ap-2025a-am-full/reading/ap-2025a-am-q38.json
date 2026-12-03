@@ -1,0 +1,226 @@
+{
+  "question_id": "ap-2025a-am-q38",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=19",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "サイドチャネル攻撃はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "暗号化処理時における暗号化装置の消費電力などの測定や統計処理によって,当該装置内部の秘密情報を推定する攻撃"
+      },
+      {
+        "label_official": "イ",
+        "text": "攻撃者が任意に選択した平文とその平文に対応した暗号文から数学的手法を用いて暗号鍵を推測し、同じ暗号鍵を用いて作成された暗号文を解読する攻撃"
+      },
+      {
+        "label_official": "ウ",
+        "text": "操作中の人の横から、入力操作の内容を観察することによって、利用者 ID とパスワードを盗み取る攻撃"
+      },
+      {
+        "label_official": "エ",
+        "text": "無線LANのアクセスポイントを不正に設置し、チャネル間の干渉を発生させることによって、通信を妨害する攻撃"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "サイドチャネル攻撃の例はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q38-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問38。サイドチャネル攻撃。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q38-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サイドチャネル攻撃はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q38-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。暗号化処理時における暗号化装置の消費電力などの測定や統計処理によって,当該装置内部の秘密情報を推定する攻撃。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q38-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。攻撃者が任意に選択した平文とその平文に対応した暗号文から数学的手法を用いて暗号鍵を推測し、同じ暗号鍵を用いて作成された暗号文を解読する攻撃。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q38-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。操作中の人の横から、入力操作の内容を観察することによって、利用者 ID とパスワードを盗み取る攻撃。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q38-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。無線LANのアクセスポイントを不正に設置し、チャネル間の干渉を発生させることによって、通信を妨害する攻撃。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q38-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サイドチャネル攻撃の例はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q38-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はアです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q38-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "処理本体のデータと、処理に伴って外から観測できる情報を区別します。全ての選択肢に共通する考え方です。サイドチャネル攻撃は暗号演算の結果以外に漏れる消費電力、時間、電磁波などを分析します。暗号方式の数式だけでなく、実装から得る観測値を使います。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q38-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「暗号化処理時における暗号化装置の消費電力などの測定や統計処理によって,当該装置内部の秘密情報を推定する攻撃」という選択肢です。消費電力を測り内部の秘密を推定するので、実装の副次的情報を利用する攻撃に該当します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q38-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「攻撃者が任意に選択した平文とその平文に対応した暗号文から数学的手法を用いて暗号鍵を推測し、同じ暗号鍵を用いて作成された暗号文を解読する攻撃」という選択肢です。選んだ平文と暗号文の関係を数学的に調べる選択平文攻撃で、物理的な漏えいを測る方式とは違います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q38-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「操作中の人の横から、入力操作の内容を観察することによって、利用者 ID とパスワードを盗み取る攻撃」という選択肢です。人の入力を横から見るのはショルダーハッキングで、暗号装置が漏らす物理量の解析とは違います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q38-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「無線LANのアクセスポイントを不正に設置し、チャネル間の干渉を発生させることによって、通信を妨害する攻撃」という選択肢です。無線の干渉を作る妨害で、暗号処理から漏れる物理量を測って秘密を推定する攻撃ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q38-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "処理本体のデータと、処理に伴って外から観測できる情報を区別します。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "暗号化処理時における暗号化装置の消費電力などの測定や統計処理によって,当該装置内部の秘密情報を推定する攻撃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q38-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "攻撃者が任意に選択した平文とその平文に対応した暗号文から数学的手法を用いて暗号鍵を推測し、同じ暗号鍵を用いて作成された暗号文を解読する攻撃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q38-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "操作中の人の横から、入力操作の内容を観察することによって、利用者 ID とパスワードを盗み取る攻撃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q38-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "無線LANのアクセスポイントを不正に設置し、チャネル間の干渉を発生させることによって、通信を妨害する攻撃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q38-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ID",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "I D"
+    },
+    {
+      "literal": "LAN",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "L A N"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

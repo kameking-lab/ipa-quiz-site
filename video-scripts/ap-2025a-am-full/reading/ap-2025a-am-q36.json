@@ -1,0 +1,226 @@
+{
+  "question_id": "ap-2025a-am-q36",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=18",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "サイバー攻撃の攻撃段階をモデル化したサイバーキルチェーンにおいて、“エクスプロイト”に該当する行為はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "公開情報の閲覧,顧客を装った電子メールでの問合せなどを行い、標的とする組織を調査する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "標的とする組織のPCでOSの脆弱性を悪用し、攻撃ツールを実行させる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "標的とする組織のサーバから秘密情報を窃取し、攻撃者が用意したサーバに送信する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "標的とする組織の従業員にマルウェアを添付した電子メールを送りつける。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "サイバーキルチェーンの段階のうち、エクスプロイトに該当する行為はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q36-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問36。サイバーキルチェーン。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q36-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サイバー攻撃の攻撃段階をモデル化したサイバーキルチェーンにおいて、“エクスプロイト”に該当する行為はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q36-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。公開情報の閲覧,顧客を装った電子メールでの問合せなどを行い、標的とする組織を調査する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q36-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。標的とする組織のPCでOSの脆弱性を悪用し、攻撃ツールを実行させる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q36-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。標的とする組織のサーバから秘密情報を窃取し、攻撃者が用意したサーバに送信する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q36-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。標的とする組織の従業員にマルウェアを添付した電子メールを送りつける。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q36-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サイバーキルチェーンの段階のうち、エクスプロイトに該当する行為はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q36-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q36-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "攻撃の準備から実行までを分け、どの段階を説明しているかを判断します。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q36-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「公開情報の閲覧,顧客を装った電子メールでの問合せなどを行い、標的とする組織を調査する」という選択肢です。公開情報の閲覧や、顧客を装った問合せで標的組織を調べる行為は、サイバーキルチェーンの最初の段階である「偵察」にあたります。この段階では、まだ脆弱性の悪用は行われていません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q36-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「標的とする組織のPCでOSの脆弱性を悪用し、攻撃ツールを実行させる」という選択肢です。サイバーキルチェーンでは、配送の次に「エクスプロイト」の段階が来ます。エクスプロイトは、標的のPCに届いた攻撃コードがOSやアプリケーションの脆弱性を悪用し、攻撃ツールを実行させる段階です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q36-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「標的とする組織のサーバから秘密情報を窃取し、攻撃者が用意したサーバに送信する」という選択肢です。サーバから秘密情報を窃取し、攻撃者のサーバへ送る行為は、最終段階の「目的の実行」にあたります。エクスプロイト、インストール、C&C（遠隔操作）の後に行われる、攻撃目的そのものの達成です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q36-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「標的とする組織の従業員にマルウェアを添付した電子メールを送りつける」という選択肢です。マルウェアを添付したメールを従業員に送りつける行為は、攻撃コードを標的に届ける「配送」の段階です。添付ファイルが開かれ、脆弱性が悪用されて初めて、次のエクスプロイト段階に進みます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q36-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "攻撃の準備から実行までを分け、どの段階を説明しているかを判断します。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "公開情報の閲覧,顧客を装った電子メールでの問合せなどを行い、標的とする組織を調査する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q36-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "標的とする組織のPCでOSの脆弱性を悪用し、攻撃ツールを実行させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q36-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "標的とする組織のサーバから秘密情報を窃取し、攻撃者が用意したサーバに送信する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q36-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "標的とする組織の従業員にマルウェアを添付した電子メールを送りつける。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q36-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PC",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "P C"
+    },
+    {
+      "literal": "OS",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "O S"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

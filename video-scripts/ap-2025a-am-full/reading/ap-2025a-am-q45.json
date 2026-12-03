@@ -1,0 +1,256 @@
+{
+  "question_id": "ap-2025a-am-q45",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=22",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "電子メールの送信時に、送信側メールサーバでデジタル署名を電子メールヘッダーに付与し、受信側メールサーバでそれを検証することで、送信元ドメインのなりすましや電子メールの改ざんを検知できる技術はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DKIM"
+      },
+      {
+        "label_official": "イ",
+        "text": "OP25B"
+      },
+      {
+        "label_official": "ウ",
+        "text": "S/MIME"
+      },
+      {
+        "label_official": "エ",
+        "text": "SPF"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "送信側がメールのヘッダーに署名を付け、受信側が検証する方式はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q45-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問45。メール送信元の署名。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q45-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子メールの送信時に、送信側メールサーバでデジタル署名を電子メールヘッダーに付与し、受信側メールサーバでそれを検証することで、送信元ドメインのなりすましや電子メールの改ざんを検知できる技術はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q45-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。DKIM。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q45-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。OP25B。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q45-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。S/MIME。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q45-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。SPF。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q45-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "送信側がメールのヘッダーに署名を付け、受信側が検証する方式はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q45-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はアです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q45-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "送信サーバの許可を確認する方式と、署名を検証する方式を分けます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q45-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「DKIM」という選択肢です。DKIM（DomainKeys Identified Mail）では、送信側メールサーバが秘密鍵でDKIM-Signatureヘッダーに署名を付与します。受信側はDNSで公開された公開鍵を使って署名を検証し、送信元ドメインのなりすましや、署名対象のヘッダー、本文の改ざんを検知します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q45-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「OP25B」という選択肢です。OP25B（Outbound Port 25 Blocking）は、ISPが動的IPアドレスの利用者から外部への25番ポート宛の通信を遮断する対策です。迷惑メールの直接送信を防ぐためのもので、デジタル署名の付与や検証は行いません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q45-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「S/MIME」という選択肢です。S/MIMEは、利用者のメールクライアントが送信者個人の証明書を使い、メール本文の署名や暗号化を行う方式です。署名するのは送信者個人であり、送信側メールサーバがヘッダーに署名を付けてドメイン単位で検証する仕組みではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q45-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「SPF」という選択肢です。SPF（Sender Policy Framework）では、送信ドメインがDNSのTXTレコードで送信を許可するサーバのIPアドレスを公開します。受信側は接続元IPアドレスがそこに含まれるかを照合するだけなので、デジタル署名は使わず、本文の改ざんも検知できません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q45-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "送信サーバの許可を確認する方式と、署名を検証する方式を分けます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "DKIM",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "OP25B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "S/MIME",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "SPF",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DKIM",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "ディーキム"
+    },
+    {
+      "literal": "OP25B",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "O P 2 5 B"
+    },
+    {
+      "literal": "MIME",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "M I M E"
+    },
+    {
+      "literal": "SPF",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "S P F"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "D N S"
+    },
+    {
+      "literal": "ISP",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "I S P"
+    },
+    {
+      "literal": "IP",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "I P"
+    },
+    {
+      "literal": "TXT",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "T X T"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

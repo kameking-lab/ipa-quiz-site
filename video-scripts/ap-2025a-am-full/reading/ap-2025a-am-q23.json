@@ -1,0 +1,250 @@
+{
+  "question_id": "ap-2025a-am-q23",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=14",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "16 ビットのダウンカウンターを用い,カウンターの値が0になると割込みを発生するハードウェアタイマーがある。カウンターに初期値として10進数の150をセットしてタイマーをスタートすると、最初の割込みが発生するまでの時間は何マイクロ秒か。ここで,タイマーの入力クロック周波数は 16 MHzを32分周したものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0.3"
+      },
+      {
+        "label_official": "イ",
+        "text": "2"
+      },
+      {
+        "label_official": "ウ",
+        "text": "150"
+      },
+      {
+        "label_official": "エ",
+        "text": "300"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "16 MHzを32分周し、初期値150のカウンターが0になるまで何マイクロ秒か。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q23-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問23。ダウンカウンター。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q23-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "16 ビットのダウンカウンターを用い,カウンターの値が0になると割込みを発生するハードウェアタイマーがある。カウンターに初期値として10進数の150をセットしてタイマーをスタートすると、最初の割込みが発生するまでの時間は何マイクロ秒か。ここで,タイマーの入力クロック周波数は 16 MHzを32分周したものとする。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q23-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。0.3マイクロ秒。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q23-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。2マイクロ秒。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q23-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。150マイクロ秒。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q23-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。300マイクロ秒。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q23-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "16 MHzを32分周し、初期値150のカウンターが0になるまで何マイクロ秒か。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q23-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q23-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "16 MHzを32で割ると500 kHzです。1カウントはその逆数で、2マイクロ秒です。150回で0に達するので、2マイクロ秒に150を掛けて300マイクロ秒です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q23-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「0.3マイクロ秒」という選択肢です。0.3はミリ秒なら正しい量ですが、設問のマイクロ秒では300になるので単位が違います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q23-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「2マイクロ秒」という選択肢です。2マイクロ秒は1カウントの周期だけで、初期値150回分を掛ける必要があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q23-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「150マイクロ秒」という選択肢です。150マイクロ秒は1カウントを1マイクロ秒と扱っており、分周後の周期2を反映していません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q23-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「300マイクロ秒」という選択肢です。分周後の周期2にカウント150を掛けるため、最初の割込みまでは300マイクロ秒です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q23-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "分周後の周波数から1回分の時間を出し、初期値の回数だけ掛けます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "0.3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "150",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "300",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23-12"
+    }
+  ],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q23-basis",
+      "kind": "calc",
+      "title": "ダウンカウンター",
+      "rows": [
+        [
+          "分周前の周波数",
+          "16 MHz"
+        ],
+        [
+          "分周比",
+          "32"
+        ],
+        [
+          "初期値",
+          "150"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "分周前の周波数",
+          "16 MHz"
+        ],
+        [
+          "分周比",
+          "32"
+        ],
+        [
+          "初期値",
+          "150"
+        ]
+      ]
+    }
+  ]
+}

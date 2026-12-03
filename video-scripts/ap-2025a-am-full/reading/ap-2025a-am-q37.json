@@ -1,0 +1,236 @@
+{
+  "question_id": "ap-2025a-am-q37",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=18",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "デジタル署名が付与されたソフトウェアをインストールするときに、そのソフトウェアの発行元を確認するために使用する証明書はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "EV SSL証明書"
+      },
+      {
+        "label_official": "イ",
+        "text": "クライアント証明書"
+      },
+      {
+        "label_official": "ウ",
+        "text": "コードサイニング証明書"
+      },
+      {
+        "label_official": "エ",
+        "text": "サーバ証明書"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "デジタル署名付きソフトウェアの発行元を確認する証明書はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q37-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問37。コード署名用の証明書。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q37-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "デジタル署名が付与されたソフトウェアをインストールするときに、そのソフトウェアの発行元を確認するために使用する証明書はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q37-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。EV SSL証明書。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q37-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。クライアント証明書。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q37-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。コードサイニング証明書。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q37-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。サーバ証明書。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q37-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "デジタル署名付きソフトウェアの発行元を確認する証明書はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q37-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はウです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q37-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "証明書は何に署名し、誰の身元を確かめるためのものかを見分けます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q37-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「EV SSL証明書」という選択肢です。EV SSL証明書は、厳格な審査で組織の実在性を確認したうえで発行されるサーバ証明書の一種です。Webサイトの運営者を証明し、HTTPS通信に使われます。ソフトウェアのデジタル署名を検証して、発行元を確認する用途には使いません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q37-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「クライアント証明書」という選択肢です。クライアント証明書は、サーバや社内システムにアクセスする利用者や端末を認証するための証明書です。TLSのクライアント認証などに使われ、ソフトウェアの発行元を示すものではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q37-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「コードサイニング証明書」という選択肢です。コードサイニング証明書は、ソフトウェアの開発元がプログラムにデジタル署名するための証明書です。インストール時に、その証明書で署名を検証します。これにより、発行元の確認と、配布後に改ざんされていないことの確認ができます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q37-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「サーバ証明書」という選択肢です。サーバ証明書は、Webサーバの正当性を証明し、TLSで通信を暗号化するための証明書です。接続先サーバのドメインや運営者を確認するもので、ソフトウェアに付与された署名の発行元を確認する用途には使いません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q37-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "証明書は何に署名し、誰の身元を確かめるためのものかを見分けます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "EV SSL証明書",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q37-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "クライアント証明書",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q37-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "コードサイニング証明書",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q37-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "サーバ証明書",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q37-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "EV",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "E V"
+    },
+    {
+      "literal": "SSL",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "S S L"
+    },
+    {
+      "literal": "HTTPS",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "H T T P S"
+    },
+    {
+      "literal": "TLS",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "T L S"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

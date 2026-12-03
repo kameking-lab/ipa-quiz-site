@@ -1,0 +1,226 @@
+{
+  "question_id": "ap-2025a-am-q39",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=19",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "CRL に関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "RFC 5280では、認証局は、発行したデジタル証明書のうち失効したものについては、シリアル番号を失効後1年間CRLに記載するよう義務付けている。"
+      },
+      {
+        "label_official": "イ",
+        "text": "Web サイトの利用者の Web ブラウザは、その Web サイトにサーバ証明書を発行した認証局の公開鍵が Web ブラウザに組み込まれていれば、CRLを参照しなくてもよい。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "認証局は、発行した全てのデジタル証明書の有効期限を CRL に記載する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "認証局は、有効期限内のデジタル証明書が失効されたとき、そのシリアル番号を CRL に記載する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "CRLに関する記述のうち適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q39-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問39。証明書の失効リスト。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q39-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "CRL に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q39-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。RFC 5280では、認証局は、発行したデジタル証明書のうち失効したものについては、シリアル番号を失効後1年間CRLに記載するよう義務付けている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q39-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。Web サイトの利用者の Web ブラウザは、その Web サイトにサーバ証明書を発行した認証局の公開鍵が Web ブラウザに組み込まれていれば、CRLを参照しなくてもよい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q39-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。認証局は、発行した全てのデジタル証明書の有効期限を CRL に記載する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q39-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。認証局は、有効期限内のデジタル証明書が失効されたとき、そのシリアル番号を CRL に記載する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q39-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "CRLに関する記述のうち適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q39-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q39-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "期限内でも無効になった証明書があるため、失効情報を確かめます。全ての選択肢に共通する考え方です。CRLは有効期限内でも失効した証明書のシリアル番号などを認証局が公表する一覧です。出題当時のRFC 5280に基づく説明で、鍵を信頼することと失効確認を分けます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q39-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「シリアル番号を失効後1年間CRLに記載するよう義務付けている」という選択肢です。失効後一律1年間の掲載を義務付けるという説明は誤りで、証明書の有効期限などを踏まえた扱いです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q39-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「CRLを参照しなくてもよい」という選択肢です。認証局の公開鍵を持つことは署名の確認に必要ですが、個別証明書が失効したかの確認を不要にはしません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q39-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「認証局は、発行した全てのデジタル証明書の有効期限を CRL に記載する」という選択肢です。発行済みの全証明書の有効期限を一覧化する台帳ではなく、失効した証明書の情報を載せます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q39-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「認証局は、有効期限内のデジタル証明書が失効されたとき、そのシリアル番号を CRL に記載する」という選択肢です。有効期限前に失効させた証明書を番号で示すので、利用者が失効の有無を確認するために使えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q39-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "期限内でも無効になった証明書があるため、失効情報を確かめます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "シリアル番号を失効後1年間CRLに記載するよう義務付けている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q39-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "CRLを参照しなくてもよい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q39-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "認証局は、発行した全てのデジタル証明書の有効期限を CRL に記載する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q39-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "認証局は、有効期限内のデジタル証明書が失効されたとき、そのシリアル番号を CRL に記載する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q39-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CRL",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "C R L"
+    },
+    {
+      "literal": "RFC",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "R F C"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

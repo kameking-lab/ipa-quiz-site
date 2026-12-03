@@ -1,0 +1,280 @@
+{
+  "question_id": "ap-2025a-am-q74",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=35",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "ある工場で扱っている部品Aは、使用量(需要)が一定であり、定量発注方式を採用して発注されている。この場合の経済的発注量は、グラフの年間の発注費と、年間の保管費が等しくなったときの値を計算することで求めることができる。表の条件の場合の経済的発注量を求めよ。ここで、部品Aに関する安全在庫は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "10"
+      },
+      {
+        "label_official": "イ",
+        "text": "200"
+      },
+      {
+        "label_official": "ウ",
+        "text": "500"
+      },
+      {
+        "label_official": "エ",
+        "text": "1,000"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "需要が一定で安全在庫を考えない部品Aについて、示された費用条件で経済的発注量は何個か。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q74-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問74。経済的発注量。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q74-figure-notice",
+      "role": "figure_notice",
+      "source_ref": "original_pages",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q74-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある工場で扱っている部品Aは、使用量(需要)が一定であり、定量発注方式を採用して発注されている。この場合の経済的発注量は、グラフの年間の発注費と、年間の保管費が等しくなったときの値を計算することで求めることができる。表の条件の場合の経済的発注量を求めよ。ここで、部品Aに関する安全在庫は考慮しないものとする。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q74-figure-overview",
+      "role": "figure_overview",
+      "source_ref": "original_pages",
+      "say": "年間需要量は100,000個、1個当たりの年間保管費は1,000円、1回の発注費は5,000円です。横軸は1回の発注量、縦軸は費用です。発注量を増やすと年間発注費は下がり、年間保管費は上がります。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q74-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。10個。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q74-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。200個。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q74-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。500個。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q74-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。1,000個。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q74-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "需要が一定で安全在庫を考えない部品Aについて、示された費用条件で経済的発注量は何個か。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q74-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q74-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "1回の発注量をQ個とします。年間発注回数は100,000をQで割った数で、その数に5,000円を掛けると発注費です。平均在庫はQの半分で、これに1,000円を掛けると保管費です。費用を等しくするとQの2乗は1,000,000、Qは1,000個です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q74-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「10個」という選択肢です。10個では発注回数が非常に多くなり、年間発注費と保管費が一致する条件を満たしません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q74-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「200個」という選択肢です。200個では発注費250万円と保管費10万円で、発注量を増やすと総費用を減らせます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q74-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「500個」という選択肢です。500個では発注費100万円と保管費25万円で、両者が等しくなる最適条件ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q74-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「1,000個」という選択肢です。1000個なら発注費50万円と保管費50万円となり、一定需要の経済的発注量の条件を満たします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q74-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "1回に多く注文すると注文回数は減り、在庫は増えます。両費用が並ぶところを求めます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q74-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "200",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q74-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "500",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q74-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "1,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q74-12"
+    }
+  ],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/ap-2025a-am-q74-1.png",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=35"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/ap-2025a-am-q74-2.png",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=35"
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q74-basis",
+      "kind": "calc",
+      "title": "経済的発注量",
+      "rows": [
+        [
+          "年間需要",
+          "100,000個"
+        ],
+        [
+          "年間保管費",
+          "1,000円／個"
+        ],
+        [
+          "発注費",
+          "5,000円／回"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "年間需要",
+          "100,000個"
+        ],
+        [
+          "年間保管費",
+          "1,000円／個"
+        ],
+        [
+          "発注費",
+          "5,000円／回"
+        ]
+      ]
+    }
+  ]
+}

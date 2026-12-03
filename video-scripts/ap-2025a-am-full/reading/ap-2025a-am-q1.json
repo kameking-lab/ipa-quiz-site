@@ -1,0 +1,276 @@
+{
+  "question_id": "ap-2025a-am-q1",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=4",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "A, B, C, D を論理変数とするとき、次のカルノー図と等価な論理式はどれか。ここで、・は論理積,+は論理和、¬XはXの否定を表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "A・B・¬C・D＋¬B・¬D"
+      },
+      {
+        "label_official": "イ",
+        "text": "¬A・¬B・¬C・¬D＋B・D"
+      },
+      {
+        "label_official": "ウ",
+        "text": "A・B・D＋¬B・¬D"
+      },
+      {
+        "label_official": "エ",
+        "text": "¬A・¬B・¬D＋B・D"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "4変数A、B、C、Dのカルノー図と等価な論理式はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問1。カルノー図。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-figure-notice",
+      "role": "figure_notice",
+      "source_ref": "original_pages",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "A、B、C、Dを論理変数とします。カルノー図と等価な論理式はどれか。中点は論理積、プラスは論理和、変数の上の線はその変数の否定を表します。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-figure-overview",
+      "role": "figure_overview",
+      "source_ref": "original_pages",
+      "say": "カルノー図の行はAB、列はCDです。どちらも00、01、11、10の順です。行00は1、0、0、1。行01と行11はそれぞれ0、1、1、0。行10はすべて0です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。A、B、否定したC、Dの論理積。これと、Bの否定とDの否定の論理積の、論理和。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。A、B、C、Dをそれぞれ否定して取った論理積。これと、BとDの論理積の、論理和。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。A、B、Dの論理積。これと、Bの否定とDの否定の論理積の、論理和。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。A、B、Dをそれぞれ否定して取った論理積。これと、BとDの論理積の、論理和。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "4変数A、B、C、Dのカルノー図と等価な論理式はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "1のマスをまとめ、組の中で値が変わる変数を式から外します。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「A、B、否定したC、Dの論理積。これと、Bの否定とDの否定の論理積の、論理和」という選択肢です。BとDが0なら、Aの値に関係なく1になります。ABが10の行にも、図にない1が出ます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「A、B、C、Dをそれぞれ否定して取った論理積。これと、BとDの論理積の、論理和」という選択肢です。ABが00の行の両端を拾うには、Cの値を限定しません。この式はCが0の端だけを拾います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「A、B、Dの論理積。これと、Bの否定とDの否定の論理積の、論理和」という選択肢です。Aが1という条件が入っていて、ABが00の行と、BとDが1の4マスを正しくまとめられません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「A、B、Dをそれぞれ否定して取った論理積。これと、BとDの論理積の、論理和」という選択肢です。両端の1を含む組ではAとBとDが0です。中央の4マスではBとDが1です。その2組を論理和で結びます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "1のマスをまとめ、組の中で値が変わる変数を式から外します。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "A・B・¬C・D＋¬B・¬D",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "¬A・¬B・¬C・¬D＋B・D",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "A・B・D＋¬B・¬D",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "¬A・¬B・¬D＋B・D",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DB",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "D B"
+    },
+    {
+      "literal": "AB",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "A B"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/ap-2025a-am-q1-1.png",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=4"
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q1-basis",
+      "kind": "table",
+      "title": "カルノー図",
+      "rows": [
+        [
+          "AB 00",
+          "1 0 0 1"
+        ],
+        [
+          "AB 01",
+          "0 1 1 0"
+        ],
+        [
+          "AB 11",
+          "0 1 1 0"
+        ],
+        [
+          "AB 10",
+          "0 0 0 0"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "question_id": "ap-2025a-am-q53",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=25",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "あるプロジェクトは4月から9月までの6か月間で開発を進めており、現在のメンバー全員が9月末まで作業すれば完了する見込みである。しかし、他のプロジェクトで発生した緊急の案件に対応するために、8月初めから、4人のメンバーがプロジェクトから外れることになった。9月末に予定どおり開発を完了させるために、7月の半ばからメンバーを増員する。条件に従うとき、人件費は何万円増加するか。\n[条件]\n・元のメンバーと増員するメンバーの、プロジェクトにおける生産性は等しい。\n・7月の半ばから7月末までの0.5か月間、元のメンバー4人から増員するメンバーに引継ぎを行う。\n・引継ぎの期間中は、元のメンバー4人と増員するメンバーはプロジェクトの開発作業を実施しないが、人件費は全額をこのプロジェクトに計上する。\n・人件費は、1人月当たり100万円とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "200"
+      },
+      {
+        "label_official": "イ",
+        "text": "250"
+      },
+      {
+        "label_official": "ウ",
+        "text": "450"
+      },
+      {
+        "label_official": "エ",
+        "text": "700"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "8月から4人が抜ける開発で、0.5か月の引継ぎをして納期を守ると、人件費は何万円増えるか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q53-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問53。引継ぎと増員の人件費。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q53-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるプロジェクトは4月から9月までの6か月間で開発を進めており、現在のメンバー全員が9月末まで作業すれば完了する見込みである。しかし、他のプロジェクトで発生した緊急の案件に対応するために、8月初めから、4人のメンバーがプロジェクトから外れることになった。9月末に予定どおり開発を完了させるために、7月の半ばからメンバーを増員する。条件に従うとき、人件費は何万円増加するか。条件です。元のメンバーと増員するメンバーの、プロジェクトにおける生産性は等しい。7月の半ばから7月末までの0.5か月間、元のメンバー4人から増員するメンバーに引継ぎを行う。引継ぎの期間中は、元のメンバー4人と増員するメンバーはプロジェクトの開発作業を実施しないが、人件費は全額をこのプロジェクトに計上する。人件費は、1人月当たり100万円とする。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q53-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。200万円。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q53-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。250万円。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q53-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。450万円。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q53-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。700万円。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q53-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "8月から4人が抜ける開発で、0.5か月の引継ぎをして納期を守ると、人件費は何万円増えるか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q53-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はウです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q53-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "離脱分は4人が2か月働くはずだった8人月です。元の4人は引継ぎの0.5か月も開発できないので、さらに2人月が失われます。計10人月を8月と9月の2か月で補うには5人必要です。5人の費用は2.5か月分の12.5人月です。離脱で減った8人月を引くと4.5人月の増加です。100万円を掛け、450万円です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q53-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「200万円」という選択肢です。200万円は元メンバーの引継ぎ2人月だけで、増員者の引継ぎ中の費用などを含めていません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q53-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「250万円」という選択肢です。250万円は増員5人の引継ぎ0.5か月分だけで、元メンバーが開発できない分の補填を含めていません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q53-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「450万円」という選択肢です。追加4.5人月に100万円を掛け450万円となるため、引継ぎと離脱の両方を反映した増加額です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q53-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「700万円」という選択肢です。700万円は追加費用を過大に算定しています。離脱した4人の8、9月分の費用8人月を差し引きます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q53-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "離脱で失う作業量と、引継ぎ中に失う作業量を足してから、必要な人数を求めます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "200",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q53-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "250",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q53-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "450",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q53-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "700",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q53-12"
+    }
+  ],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q53-basis",
+      "kind": "calc",
+      "title": "引継ぎと増員の人件費",
+      "rows": [
+        [
+          "離脱",
+          "4人 × 2か月"
+        ],
+        [
+          "引継ぎ",
+          "0.5か月"
+        ],
+        [
+          "単価",
+          "100万円／人月"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "離脱",
+          "4人 × 2か月"
+        ],
+        [
+          "引継ぎ",
+          "0.5か月"
+        ],
+        [
+          "単価",
+          "100万円／人月"
+        ]
+      ]
+    }
+  ]
+}

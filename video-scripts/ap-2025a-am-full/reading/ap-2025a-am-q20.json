@@ -1,0 +1,281 @@
+{
+  "question_id": "ap-2025a-am-q20",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=12",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "図の LED 点灯回路において、LEDに10ミリ Aの電流が流れるように抵抗値を決定したときに、回路全体の消費電力に占めるLEDの消費電力の割合は何%か。ここで、LED の順方向電圧は2Vとし、電源の消費電力は無視するものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "20"
+      },
+      {
+        "label_official": "イ",
+        "text": "25"
+      },
+      {
+        "label_official": "ウ",
+        "text": "80"
+      },
+      {
+        "label_official": "エ",
+        "text": "100"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "順方向電圧2 V、電流10 mAのLEDが、示された直列回路の消費電力に占める割合は何パーセントか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問20。LED回路の消費電力。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q20-figure-notice",
+      "role": "figure_notice",
+      "source_ref": "original_pages",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q20-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の LED 点灯回路において、LEDに10ミリ Aの電流が流れるように抵抗値を決定したときに、回路全体の消費電力に占めるLEDの消費電力の割合は何%か。ここで、LED の順方向電圧は2Vとし、電源の消費電力は無視するものとする。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q20-figure-overview",
+      "role": "figure_overview",
+      "source_ref": "original_pages",
+      "say": "10 Vの電源、LED、抵抗が1つの輪に直列につながっています。同じ電流がLEDと抵抗の両方を通ります。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q20-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。20パーセント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q20-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。25パーセント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。80パーセント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q20-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。100パーセント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q20-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "順方向電圧2 V、電流10 mAのLEDが、示された直列回路の消費電力に占める割合は何パーセントか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q20-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はアです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q20-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "電源は10 V、LEDには2 Vかかるので、抵抗には8 Vかかります。共通の電流は10 mAです。LEDの電力は20 mW、抵抗の電力は80 mWです。LEDの20 mWを合計100 mWで割り、20パーセントです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q20-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「20パーセント」という選択肢です。LEDと抵抗は直列で、両方に10mAが流れます。LEDの電圧は2ボルト、回路全体は10Vなので、電力の比も2割る10イコール20％です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q20-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「25パーセント」という選択肢です。25％は2Vを抵抗の電圧降下8Vで割った値です。これではLEDと抵抗の電力を比べるだけで、分母にLEDの電力が入りません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「80パーセント」という選択肢です。80％は抵抗が消費する電力の割合です。10Vのうち8Vが抵抗に掛かり、残る2VがLEDに掛かるので、LEDの割合は20％です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q20-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「100パーセント」という選択肢です。電源自体の消費電力を無視しても、直列抵抗は8V掛ける10mAの電力を消費します。LEDだけを回路全体の消費電力とすることはできません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q20-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "電力は電圧と電流の積です。直列なら電流が共通なので、電力の割合は電圧の割合と同じです。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "25",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "80",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "LED",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "L E D"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/ap-2025a-am-q20-1.png",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=12"
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q20-basis",
+      "kind": "calc",
+      "title": "LED回路の消費電力",
+      "rows": [
+        [
+          "電源",
+          "10 V"
+        ],
+        [
+          "LEDの順方向電圧",
+          "2 V"
+        ],
+        [
+          "LEDの電流",
+          "10 mA"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "電源",
+          "10 V"
+        ],
+        [
+          "LEDの順方向電圧",
+          "2 V"
+        ],
+        [
+          "LEDの電流",
+          "10 mA"
+        ]
+      ]
+    }
+  ]
+}

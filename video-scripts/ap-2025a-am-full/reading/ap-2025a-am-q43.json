@@ -1,0 +1,246 @@
+{
+  "question_id": "ap-2025a-am-q43",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=21",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "脆弱性検査で、ホストに対してポートスキャンを行う。スキャンしたポートの状態を判定する方法のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ポートに SYN パケットを送信して“RST/ACK” パケットを受信したとき、接続要求が許可されたと判定する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "ポートに SYN パケットを送信して“SYN/ACK” パケットを受信したとき、接続要求が中断又は拒否されたと判定する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ポートに UDP パケットを送信してメッセージ “ICMP port unreachable”を受信したとき、対象ポートが閉じていると判定する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ポートに UDP パケットを送信してメッセージ “ICMP port unreachable” を受信したとき、対象ポートが開いていると判定する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "脆弱性検査のポートスキャンで、ポートの状態を適切に判定する方法はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q43-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問43。ポート状態の判定。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q43-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "脆弱性検査で、ホストに対してポートスキャンを行う。スキャンしたポートの状態を判定する方法のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q43-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ポートに SYN パケットを送信して“RST/ACK” パケットを受信したとき、接続要求が許可されたと判定する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q43-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ポートに SYN パケットを送信して“SYN/ACK” パケットを受信したとき、接続要求が中断又は拒否されたと判定する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q43-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ポートに UDP パケットを送信してメッセージ “ICMP port unreachable”を受信したとき、対象ポートが閉じていると判定する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q43-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ポートに UDP パケットを送信してメッセージ “ICMP port unreachable” を受信したとき、対象ポートが開いていると判定する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q43-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "脆弱性検査のポートスキャンで、ポートの状態を適切に判定する方法はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q43-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はウです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q43-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "応答の意味は、通信方式とエラーの種類によって違います。全ての選択肢に共通する考え方です。TCPのSYN/ACKは接続受付、RSTは拒否などを表します。UDPで宛先ポートに受け手がなければICMP port unreachableが返るため、閉じたポートと判断します。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q43-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「ポートに SYN パケットを送信して“RST/ACK” パケットを受信したとき、接続要求が許可されたと判定する」という選択肢です。SYNに対するRST/ACKは受付でなく接続の拒否を示すので、状態の解釈が逆です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q43-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「ポートに SYN パケットを送信して“SYN/ACK” パケットを受信したとき、接続要求が中断又は拒否されたと判定する」という選択肢です。SYN/ACKは接続を受け付ける応答なので、中断又は拒否と判断する説明は逆です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q43-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「ポートに UDP パケットを送信してメッセージ “ICMP port unreachable”を受信したとき、対象ポートが閉じていると判定する」という選択肢です。UDPの宛先ポートへ到達できないという通知なので、閉じていると判定する説明が適切です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q43-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「対象ポートが開いていると判定する」という選択肢です。到達不能の通知は受け手がないことを示すため、開いているとの判断は逆です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q43-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "応答の意味は、通信方式とエラーの種類によって違います。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ポートに SYN パケットを送信して“RST/ACK” パケットを受信したとき、接続要求が許可されたと判定する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ポートに SYN パケットを送信して“SYN/ACK” パケットを受信したとき、接続要求が中断又は拒否されたと判定する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "ポートに UDP パケットを送信してメッセージ “ICMP port unreachable”を受信したとき、対象ポートが閉じていると判定する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "対象ポートが開いていると判定する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SYN",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "S Y N"
+    },
+    {
+      "literal": "RST",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "R S T"
+    },
+    {
+      "literal": "ACK",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "A C K"
+    },
+    {
+      "literal": "UDP",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "U D P"
+    },
+    {
+      "literal": "ICMP",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "I C M P"
+    },
+    {
+      "literal": "TCP",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "T C P"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

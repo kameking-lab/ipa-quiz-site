@@ -1,0 +1,231 @@
+{
+  "question_id": "ap-2025a-am-q29",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=16",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "RDBMS において、同じデータ項目の異なる版を用意することによって、トランザクションの同時実行性を高める仕組みはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2相ロッキングプロトコル"
+      },
+      {
+        "label_official": "イ",
+        "text": "MVCC"
+      },
+      {
+        "label_official": "ウ",
+        "text": "WAL プロトコル"
+      },
+      {
+        "label_official": "エ",
+        "text": "共有ロック"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "RDBMSで同じデータの異なる版を用意し、並行処理を増やす仕組みはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q29-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問29。データの複数バージョン。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q29-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "RDBMS において、同じデータ項目の異なる版を用意することによって、トランザクションの同時実行性を高める仕組みはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q29-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。2相ロッキングプロトコル。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q29-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。MVCC。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q29-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。WAL プロトコル。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q29-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。共有ロック。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q29-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "RDBMSで同じデータの異なる版を用意し、並行処理を増やす仕組みはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q29-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q29-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "同じ項目に複数の版があれば、更新が終わるまで全員が待たずに済みます。全ての選択肢に共通する考え方です。MVCCは同じデータの複数バージョンを保持し、トランザクションに応じた版を参照させます。読み手と書き手の競合を抑え、同時実行性を高めます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q29-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「2相ロッキングプロトコル」という選択肢です。2相ロッキングはロックの獲得、解放の順序で同時実行を制御し、版を複数用意する仕組みの名称ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q29-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「MVCC」という選択肢です。多版同時実行制御なので、異なる時点のデータを使って競合を抑えるという設問の仕組みに一致します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q29-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「WAL プロトコル」という選択肢です。WALは更新を反映する前にログを記録する原則で、データの複数版による参照の仕組みとは違います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q29-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「共有ロック」という選択肢です。共有ロックは読み手同士に同時利用を認めるロックで、複数のデータ版を保持する方式ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q29-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "同じ項目に複数の版があれば、更新が終わるまで全員が待たずに済みます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "2相ロッキングプロトコル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "MVCC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "WAL プロトコル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "共有ロック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "RDBMS",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "R D B M S"
+    },
+    {
+      "literal": "MVCC",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "M V C C"
+    },
+    {
+      "literal": "WAL",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "W A L"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

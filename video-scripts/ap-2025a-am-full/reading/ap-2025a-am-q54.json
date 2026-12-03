@@ -1,0 +1,281 @@
+{
+  "question_id": "ap-2025a-am-q54",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=26",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "自動生産システムの増強に関する次のデシジョンツリーにおいて、新規にシステムを開発する場合の期待金額価値 (EMV) は何億円か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "14"
+      },
+      {
+        "label_official": "イ",
+        "text": "20"
+      },
+      {
+        "label_official": "ウ",
+        "text": "26"
+      },
+      {
+        "label_official": "エ",
+        "text": "64"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "自動生産システムを新規開発する場合、デシジョンツリーから求める期待金額価値は何億円か。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q54-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問54。新規開発の期待金額価値。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q54-figure-notice",
+      "role": "figure_notice",
+      "source_ref": "original_pages",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q54-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自動生産システムの増強に関する次のデシジョンツリーにおいて、新規にシステムを開発する場合の期待金額価値 (EMV) は何億円か。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q54-figure-overview",
+      "role": "figure_overview",
+      "source_ref": "original_pages",
+      "say": "新規開発には50億円かかり、需要が大きい確率は60パーセントで収益80億円、小さい確率は40パーセントで収益40億円です。既存システムの改修には20億円かかり、同じ確率で収益はそれぞれ40億円、20億円です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q54-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。14億円。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q54-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。20億円。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q54-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。26億円。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q54-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。64億円。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q54-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "自動生産システムを新規開発する場合、デシジョンツリーから求める期待金額価値は何億円か。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q54-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はアです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q54-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "新規開発の投資50億円を引くと、需要が大きい場合は30億円、小さい場合はマイナス10億円です。30億円に0.6を掛け、マイナス10億円に0.4を掛けて足します。18億円から4億円を引き、14億円です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q54-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「14億円」という選択肢です。新規開発時の差引額は、需要が大きいとき30億円、小さいとき－10億円です。したがって期待値は0.6掛ける30＋0.4掛ける(－10)イコール14億円です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q54-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「20億円」という選択肢です。20億円は既存システムを改修して需要が大きかった場合の差引額です。設問で指定された新規開発には二つの結果があり、両方を確率で重み付けします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q54-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「26億円」という選択肢です。26億円は、需要が小さい枝の赤字を反映していない値です。需要が大きい枝の寄与は18億円で、そこに小さい枝の寄与－4億円を加えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q54-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「64億円」という選択肢です。64億円は0.6掛ける80＋0.4掛ける40で求める収益の期待値です。新規開発には結果にかかわらず50億円の投資が必要なので、差し引きます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q54-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "各結果の利益に起こる確率を掛けて足すと、平均的な金額が出ます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "14",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q54-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q54-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "26",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q54-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "64",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q54-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "EMV",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "イーエムブイ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/ap-2025a-am-q54-1.png",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=26"
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q54-basis",
+      "kind": "calc",
+      "title": "新規開発の期待金額価値",
+      "rows": [
+        [
+          "新規開発の投資",
+          "50億円"
+        ],
+        [
+          "需要大",
+          "確率60%、収益80億円"
+        ],
+        [
+          "需要小",
+          "確率40%、収益40億円"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "新規開発の投資",
+          "50億円"
+        ],
+        [
+          "需要大",
+          "確率60%、収益80億円"
+        ],
+        [
+          "需要小",
+          "確率40%、収益40億円"
+        ]
+      ]
+    }
+  ]
+}

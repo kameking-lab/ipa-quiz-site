@@ -1,0 +1,246 @@
+{
+  "question_id": "ap-2025a-am-q55",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=26",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "サービスマネジメントのサービス可用性管理において,インシデント又は将来インシデントとなる可能性のある事象について、その発生経路及び発生原因を分析し、発生確率の算出に使用できる技法はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "故障の木解析(FTA)"
+      },
+      {
+        "label_official": "イ",
+        "text": "故障モード・影響解析 (FMEA)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "コンポーネント障害インパクト分析 (CFIA)"
+      },
+      {
+        "label_official": "エ",
+        "text": "単一障害点分析(SPOF分析)"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "事象が起こる経路と原因を分析し、発生確率を算出できる手法はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q55-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問55。サービス可用性の分析。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q55-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サービスマネジメントのサービス可用性管理において,インシデント又は将来インシデントとなる可能性のある事象について、その発生経路及び発生原因を分析し、発生確率の算出に使用できる技法はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q55-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。故障の木解析(FTA)。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q55-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。故障モード、影響解析 (FMEA)。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q55-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。コンポーネント障害インパクト分析 (CFIA)。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q55-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。単一障害点分析(SPOF分析)。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q55-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "事象が起こる経路と原因を分析し、発生確率を算出できる手法はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q55-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はアです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q55-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "結果から原因へさかのぼる分析か、原因から影響を考える分析かで見分けます。全ての選択肢に共通する考え方です。FTAは発生を避けたい事象から原因を木状に展開し、ANDやORで関係を表します。原因事象の確率が分かれば、上位の故障の確率を求める材料にもなります。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q55-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「故障の木解析(FTA)」という選択肢です。事象へ至る経路と原因を論理的な故障の木で整理するので、原因分析と確率計算に利用できます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q55-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「故障モード、影響解析 (FMEA)」という選択肢です。FMEAは各部品の故障モードから全体への影響を調べる方式で、起点事象から原因を木に展開する手法とは違います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q55-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「コンポーネント障害インパクト分析 (CFIA)」という選択肢です。CFIAは構成要素の故障がサービスへ与える影響を調べる手法で、論理ゲートで原因経路を表すFTAとは違います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q55-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「単一障害点分析(SPOF分析)」という選択肢です。SPOF分析は一箇所の故障で全体が止まる点を探すもので、故障の全経路を木で組み立てる方式とは異なります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q55-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "結果から原因へさかのぼる分析か、原因から影響を考える分析かで見分けます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "故障の木解析(FTA)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q55-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "故障モード・影響解析 (FMEA)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q55-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "コンポーネント障害インパクト分析 (CFIA)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q55-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "単一障害点分析(SPOF分析)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q55-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "FTA",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "F T A"
+    },
+    {
+      "literal": "FMEA",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "F M E A"
+    },
+    {
+      "literal": "CFIA",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "C F I A"
+    },
+    {
+      "literal": "SPOF",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "S P O F"
+    },
+    {
+      "literal": "AND",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "A N D"
+    },
+    {
+      "literal": "OR",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "O R"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

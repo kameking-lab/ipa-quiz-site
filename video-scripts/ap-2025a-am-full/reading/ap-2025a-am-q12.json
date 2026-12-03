@@ -1,0 +1,226 @@
+{
+  "question_id": "ap-2025a-am-q12",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=9",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "IaC (Infrastructure as Code) の説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "OS, 仮想化ソフトなどが何もインストールされていない、初期状態のサーバである。"
+      },
+      {
+        "label_official": "イ",
+        "text": "サーバなどの新規利用申請があった場合に、資源の割当て、設定などを手動で行い、利用可能な状態にする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "システムの構成,設定などをプログラムとして記述し、専用のソフトウェアがその内容に従って自動的にシステムに適用する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "利用者は、OS, アプリケーションなどの任意のソフトウェアをインフラストラクチャに手動で実装し、操作することができる。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "IaC、Infrastructure as Codeの説明として適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問12。IaCによる構成管理。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q12-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "IaC (Infrastructure as Code) の説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q12-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。OS, 仮想化ソフトなどが何もインストールされていない、初期状態のサーバである。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q12-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。サーバなどの新規利用申請があった場合に、資源の割当て、設定などを手動で行い、利用可能な状態にする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。システムの構成,設定などをプログラムとして記述し、専用のソフトウェアがその内容に従って自動的にシステムに適用する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。利用者は、OS, アプリケーションなどの任意のソフトウェアをインフラストラクチャに手動で実装し、操作することができる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q12-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "IaC、Infrastructure as Codeの説明として適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q12-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はウです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q12-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "機器の設定をコードで管理すると、同じ環境を繰り返し作れます。全ての選択肢に共通する考え方です。IaCはインフラの構成をコード化し、道具で同じ設定を自動適用する考え方です。手作業による構築と比べ、変更履歴の管理や再現を容易にできます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q12-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「OS, 仮想化ソフトなどが何もインストールされていない、初期状態のサーバである」という選択肢です。何も入っていない物理サーバはベアメタルの説明で、構成をコードで管理する方式とは違います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q12-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「サーバなどの新規利用申請があった場合に、資源の割当て、設定などを手動で行い、利用可能な状態にする」という選択肢です。申請のたびに手で資源や設定を準備する方式で、コードに基づき自動構築するIaCの狙いと逆です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「システムの構成,設定などをプログラムとして記述し、専用のソフトウェアがその内容に従って自動的にシステムに適用する」という選択肢です。構成と設定をプログラムとして記述し、自動で適用するため、Infrastructure as Codeに一致します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「利用者は、OS, アプリケーションなどの任意のソフトウェアをインフラストラクチャに手動で実装し、操作することができる」という選択肢です。任意のソフトを手動で導入できる利用形態はIaaSなどの話で、構成のコード化そのものを示しません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q12-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "機器の設定をコードで管理すると、同じ環境を繰り返し作れます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "OS, 仮想化ソフトなどが何もインストールされていない、初期状態のサーバである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "サーバなどの新規利用申請があった場合に、資源の割当て、設定などを手動で行い、利用可能な状態にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "システムの構成,設定などをプログラムとして記述し、専用のソフトウェアがその内容に従って自動的にシステムに適用する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "利用者は、OS, アプリケーションなどの任意のソフトウェアをインフラストラクチャに手動で実装し、操作することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IaC",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "アイエーシー"
+    },
+    {
+      "literal": "OS",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "O S"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

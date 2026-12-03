@@ -1,0 +1,221 @@
+{
+  "question_id": "ap-2025a-am-q14",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=10",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "キャパシティプランニングの目的の一つに関する記述のうち、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "応答時間に最も影響があるボトルネックだけに着目して、適切な変更を行うことによって、そのボトルネックの影響を低減又は排除することである。"
+      },
+      {
+        "label_official": "イ",
+        "text": "システムの現在の応答時間を調査して、長期的に監視することによって、将来を含めて応答時間を維持することである。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ソフトウェアとハードウェアをチューニングして、現状の処理能力を最大限に引き出して、スループットを向上させることである。"
+      },
+      {
+        "label_official": "エ",
+        "text": "パフォーマンスの問題はリソースの過剰使用によって発生するので、特定のリソースの有効利用を向上させることである。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "キャパシティプランニングの目的として最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問14。キャパシティプランニング。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q14-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "キャパシティプランニングの目的の一つに関する記述のうち、最も適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q14-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。応答時間に最も影響があるボトルネックだけに着目して、適切な変更を行うことによって、そのボトルネックの影響を低減又は排除することである。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q14-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。システムの現在の応答時間を調査して、長期的に監視することによって、将来を含めて応答時間を維持することである。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q14-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ソフトウェアとハードウェアをチューニングして、現状の処理能力を最大限に引き出して、スループットを向上させることである。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q14-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。パフォーマンスの問題はリソースの過剰使用によって発生するので、特定のリソースの有効利用を向上させることである。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q14-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "キャパシティプランニングの目的として最も適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q14-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q14-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "今の性能を測り、将来の負荷の増加を見越して必要な能力を考えます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q14-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「応答時間に最も影響があるボトルネックだけに着目して、適切な変更を行うことによって、そのボトルネックの影響を低減又は排除することである」という選択肢です。応答時間に最も影響するボトルネックに絞って変更を加え、その影響を低減、排除するのは、ボトルネック分析によるパフォーマンスチューニングの考え方です。今起きている問題への対処が中心で、将来の需要を見込んで必要な資源量を計画するキャパシティプランニングの目的とは異なります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q14-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「システムの現在の応答時間を調査して、長期的に監視することによって、将来を含めて応答時間を維持することである」という選択肢です。キャパシティプランニングでは、現在の応答時間や資源の使用状況を測定して長期的に監視し、傾向から将来の負荷を予測します。そのうえで、サーバやストレージの増強などを計画的に行い、将来にわたって応答時間などのサービスレベルを維持することを目的とします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q14-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「ソフトウェアとハードウェアをチューニングして、現状の処理能力を最大限に引き出して、スループットを向上させることである」という選択肢です。ソフトウェアやハードウェアをチューニングして現状の処理能力を最大限引き出し、スループットを上げるのはパフォーマンスチューニングです。今ある資源の範囲で性能を改善する活動であり、将来の需要予測に基づいて必要な資源量を見積もる活動ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q14-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「パフォーマンスの問題はリソースの過剰使用によって発生するので、特定のリソースの有効利用を向上させることである」という選択肢です。性能問題をリソースの過剰使用が原因と決めつけ、特定のリソースの利用効率を上げることに目的を限定しています。キャパシティプランニングは、CPU、メモリ、ディスク、ネットワークなどを総合的に見て将来の需要に見合う容量を計画するもので、特定資源の効率化だけが目的ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q14-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "今の性能を測り、将来の負荷の増加を見越して必要な能力を考えます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "応答時間に最も影響があるボトルネックだけに着目して、適切な変更を行うことによって、そのボトルネックの影響を低減又は排除することである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "システムの現在の応答時間を調査して、長期的に監視することによって、将来を含めて応答時間を維持することである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ソフトウェアとハードウェアをチューニングして、現状の処理能力を最大限に引き出して、スループットを向上させることである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "パフォーマンスの問題はリソースの過剰使用によって発生するので、特定のリソースの有効利用を向上させることである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CPU",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "C P U"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

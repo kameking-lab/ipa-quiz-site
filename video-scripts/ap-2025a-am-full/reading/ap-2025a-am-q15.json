@@ -1,0 +1,281 @@
+{
+  "question_id": "ap-2025a-am-q15",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=10",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "五つのジョブA~Eに対して、ジョブの多重度が1で、処理時間順方式のスケジューリングを適用した場合、ジョブBのターンアラウンドタイムは何秒か。ここで、OSのオーバーヘッドは考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "8"
+      },
+      {
+        "label_official": "イ",
+        "text": "9"
+      },
+      {
+        "label_official": "ウ",
+        "text": "10"
+      },
+      {
+        "label_official": "エ",
+        "text": "11"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "多重度が1の処理時間順方式で、ジョブBの到着から終わるまで何秒か。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問15。処理時間順のスケジューリング。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q15-figure-notice",
+      "role": "figure_notice",
+      "source_ref": "original_pages",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q15-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "五つのジョブAからEに対して、ジョブの多重度が1で、処理時間順方式のスケジューリングを適用した場合、ジョブBのターンアラウンドタイムは何秒か。ここで、OSのオーバーヘッドは考慮しないものとする。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q15-figure-overview",
+      "role": "figure_overview",
+      "source_ref": "original_pages",
+      "say": "表の値は秒です。到着時刻と処理時間の順に、Aは0と2、Bは1と4、Cは2と3、Dは3と2、Eは4と1です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q15-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。8秒。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q15-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。9秒。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q15-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。10秒。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q15-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。11秒。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "多重度が1の処理時間順方式で、ジョブBの到着から終わるまで何秒か。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q15-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q15-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "Aが0秒から2秒、Cが2秒から5秒、Eが5秒から6秒、Dが6秒から8秒、Bが8秒から12秒です。Bは時刻1秒に到着しています。12秒から1秒を引き、到着から完了まで11秒です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q15-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「8秒」という選択肢です。8秒はDが終わり、Bが処理を開始する時刻です。ターンアラウンドタイムには、投入後の待ち時間に加えてB自身の4秒も含みます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q15-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「9秒」という選択肢です。Bの到着時刻は1秒なので、9秒の経過では時刻10秒にしかなりません。Bは時刻8秒から4秒実行され、時刻12秒に完了します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q15-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「10秒」という選択肢です。時刻2秒にはBより短いCが選ばれます。その後も時刻5秒にはE、時刻6秒にはDが先に実行されるので、Bの完了は時刻11秒より後です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q15-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「11秒」という選択肢です。A、C、E、Dの順に処理し、Bは時刻8秒に開始して時刻12秒に完了します。到着時刻の1秒を引くと、経過時間は11秒です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "処理装置が空いた時点で、すでに到着したジョブから次に実行するものを選びます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "9",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "11",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "OS",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "O S"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/ap-2025a-am-q15-1.png",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=10"
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q15-basis",
+      "kind": "calc",
+      "title": "処理時間順のスケジューリング",
+      "rows": [
+        [
+          "処理の多重度",
+          "1"
+        ],
+        [
+          "ジョブBの到着",
+          "1秒"
+        ],
+        [
+          "ジョブBの処理",
+          "4秒"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "処理の多重度",
+          "1"
+        ],
+        [
+          "ジョブBの到着",
+          "1秒"
+        ],
+        [
+          "ジョブBの処理",
+          "4秒"
+        ]
+      ]
+    }
+  ]
+}

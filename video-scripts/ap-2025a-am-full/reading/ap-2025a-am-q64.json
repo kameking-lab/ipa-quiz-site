@@ -1,0 +1,231 @@
+{
+  "question_id": "ap-2025a-am-q64",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=29",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "投資の意思決定手法の一つである PBP 法に関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "キャッシュフローの時間的価値が考慮されている。"
+      },
+      {
+        "label_official": "イ",
+        "text": "投資回収後のキャッシュフローも考慮されている。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "投資金額の回収期間の長さによって投資を評価する手法である。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ほかの意思決定手法である NPV 法や IRR 法と同様に割引率を用いる手法である。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "投資の意思決定に用いるPBP法について、適切な記述はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q64-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問64。投資回収期間法。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q64-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "投資の意思決定手法の一つである PBP 法に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q64-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。キャッシュフローの時間的価値が考慮されている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q64-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。投資回収後のキャッシュフローも考慮されている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q64-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。投資金額の回収期間の長さによって投資を評価する手法である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q64-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ほかの意思決定手法である NPV 法や IRR 法と同様に割引率を用いる手法である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q64-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "投資の意思決定に用いるPBP法について、適切な記述はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q64-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はウです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q64-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "PBP法では、投資した額を取り戻すまでにかかる期間を比べます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q64-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「キャッシュフローの時間的価値が考慮されている」という選択肢です。PBP法（回収期間法）は、毎期のキャッシュフローを割り引かずに単純に累計し、投資額に達するまでの期間を求める手法です。そのため、将来のお金ほど価値が低いというキャッシュフローの時間的価値は考慮されません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q64-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「投資回収後のキャッシュフローも考慮されている」という選択肢です。PBP法は、累計キャッシュフローが投資額に達した時点までだけを評価します。回収期間を過ぎた後に得られるキャッシュフローは計算に含まれないため、回収後に大きな収益を生む投資でも、その部分は評価に反映されません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q64-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「投資金額の回収期間の長さによって投資を評価する手法である」という選択肢です。PBP法（Payback Period法）は、投資額を毎期のキャッシュフローで何年で回収できるかを求め、回収期間が短いほど有利と評価する手法です。例えば投資額300万円、年間回収額100万円なら、回収期間は3年となります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q64-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「ほかの意思決定手法である NPV 法や IRR 法と同様に割引率を用いる手法である」という選択肢です。NPV法は将来キャッシュフローを割引率で現在価値に換算し、IRR法はNPVが0になる割引率を求めるため、どちらも割引計算を行います。一方、通常のPBP法は割引率を用いず、キャッシュフローの単純な累計で回収期間を判断します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q64-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "PBP法では、投資した額を取り戻すまでにかかる期間を比べます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "キャッシュフローの時間的価値が考慮されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q64-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "投資回収後のキャッシュフローも考慮されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q64-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "投資金額の回収期間の長さによって投資を評価する手法である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q64-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ほかの意思決定手法である NPV 法や IRR 法と同様に割引率を用いる手法である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q64-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PBP",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "ピービーピー"
+    },
+    {
+      "literal": "NPV",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "N P V"
+    },
+    {
+      "literal": "IRR",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "I R R"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

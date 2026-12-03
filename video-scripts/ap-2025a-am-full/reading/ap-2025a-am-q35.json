@@ -1,0 +1,250 @@
+{
+  "question_id": "ap-2025a-am-q35",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=18",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "ビット誤り率が0.0001%の回線を使って、1,500バイトのパケットを10,000個送信するとき、誤りが含まれるパケットの個数の期待値はおよそ幾らか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "10"
+      },
+      {
+        "label_official": "イ",
+        "text": "15"
+      },
+      {
+        "label_official": "ウ",
+        "text": "80"
+      },
+      {
+        "label_official": "エ",
+        "text": "120"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ビット誤り率0.0001パーセントで、1,500バイトのパケットを10,000個送ると、誤り入りはおよそ何個か。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q35-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問35。パケットに含まれる誤り。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q35-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビット誤り率が0.0001パーセントの回線を使って、1,500バイトのパケットを10,000個送信するとき、誤りが含まれるパケットの個数の期待値はおよそ幾らか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q35-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。10個。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q35-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。15個。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q35-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。80個。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q35-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。120個。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q35-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビット誤り率0.0001パーセントで、1,500バイトのパケットを10,000個送ると、誤り入りはおよそ何個か。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q35-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q35-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "1,500バイトは12,000ビットです。ビット誤り率0.0001パーセントは割合で100万分の1です。誤りがまれなので、1パケットで誤りがある確率を12,000掛ける100万分の1、およそ0.012と見積もります。10,000個に掛けると約120個です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q35-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「10個」という選択肢です。10個になるのは、1パケットに誤りが含まれる確率が0.001、つまり約1,000ビットのパケットの場合です。実際は1,500バイトイコール12,000ビットで、ビット誤り率0.0001％イコール10⁻⁶を掛けると、1パケット当たりの確率は0.012です。0.012掛ける10,000イコール120個となり、10は小さすぎます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q35-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「15個」という選択肢です。15個は、1,500掛ける10⁻⁶掛ける10,000イコール15のように、パケット長をバイト数のまま計算した値です。ビット誤り率はビット単位の確率なので、1,500バイトを8倍して12,000ビットにする必要があります。正しくは12,000掛ける10⁻⁶掛ける10,000イコール120個です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q35-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「80個」という選択肢です。80個になるのは、1パケットの誤り確率が0.008、つまりパケット長が約8,000ビットの場合です。問題の条件では1,500バイト掛ける8イコール12,000ビットなので、12,000掛ける10⁻⁶イコール0.012となります。これに10,000個を掛けると期待値は約120個で、80とは合いません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q35-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「120個」という選択肢です。0.0001％イコール10⁻⁶で、1パケットは1,500掛ける8イコール12,000ビットです。1パケットに誤りが含まれる確率は1−(1−10⁻⁶)^12000≒12,000掛ける10⁻⁶イコール0.012と近似できます。10,000個分では0.012掛ける10,000イコール120個（厳密計算でも約119個）となります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q35-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "単位をビットに合わせ、誤りがまれなときの近似でパケット当たりの確率を見積もります。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q35-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "15",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q35-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "80",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q35-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "120",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q35-12"
+    }
+  ],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q35-basis",
+      "kind": "calc",
+      "title": "パケットに含まれる誤り",
+      "rows": [
+        [
+          "ビット誤り率",
+          "0.0001%"
+        ],
+        [
+          "パケットの大きさ",
+          "1,500 B"
+        ],
+        [
+          "パケット数",
+          "10,000個"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "ビット誤り率",
+          "0.0001%"
+        ],
+        [
+          "パケットの大きさ",
+          "1,500 B"
+        ],
+        [
+          "パケット数",
+          "10,000個"
+        ]
+      ]
+    }
+  ]
+}

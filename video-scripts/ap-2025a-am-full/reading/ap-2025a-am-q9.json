@@ -1,0 +1,221 @@
+{
+  "question_id": "ap-2025a-am-q9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf#page=7",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+    "attribution": "出典：情報処理推進機構（IPA）令和7年度秋期 応用情報技術者試験 午前。問題冊子・解答例。数式と表は読み上げ用に表記を調整。"
+  },
+  "original": {
+    "prompt": "画面表示用フレームバッファがユニファイドメモリ方式であるシステムの特徴はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "主記憶とは別に専用のフレームバッファをもつ。"
+      },
+      {
+        "label_official": "イ",
+        "text": "主記憶の一部を表示領域として使用する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "シリアル接続した表示デバイスに、描画コマンドを用いて表示する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "表示リフレッシュが不要である。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "フレームバッファがユニファイドメモリ方式であるシステムの特徴はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問9。表示用メモリの共有。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q9-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "画面表示用フレームバッファがユニファイドメモリ方式であるシステムの特徴はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q9-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。主記憶とは別に専用のフレームバッファをもつ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。主記憶の一部を表示領域として使用する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。シリアル接続した表示デバイスに、描画コマンドを用いて表示する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。表示リフレッシュが不要である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q9-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "フレームバッファがユニファイドメモリ方式であるシステムの特徴はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q9-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q9-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "ユニファイドメモリ方式では、本体と表示装置が主記憶を共用します。全ての選択肢に共通する考え方です。ユニファイドメモリ方式ではCPU用と表示用でメモリ資源を共用します。フレームバッファを独立した専用メモリに置かず、主記憶の一部を使います。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q9-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ア]",
+      "say": "ア。「主記憶とは別に専用のフレームバッファをもつ」という選択肢です。主記憶とは別に専用フレームバッファを置く構成は、表示領域を主記憶と共用する方式とは違います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[イ]",
+      "say": "イ。「主記憶の一部を表示領域として使用する」という選択肢です。主記憶の一部を画面表示のデータ保持に使うので、メモリを統合する方式に一致します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[ウ]",
+      "say": "ウ。「シリアル接続した表示デバイスに、描画コマンドを用いて表示する」という選択肢です。表示デバイスへのコマンド転送方式を説明しており、画像を保存するメモリを共用するかどうかとは別です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[エ]",
+      "say": "エ。「表示リフレッシュが不要である」という選択肢です。メモリを共用しても画面を表示するための読み出しや更新は必要で、リフレッシュ不要という意味ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q9-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "ユニファイドメモリ方式では、本体と表示装置が主記憶を共用します。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "主記憶とは別に専用のフレームバッファをもつ。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "主記憶の一部を表示領域として使用する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "シリアル接続した表示デバイスに、描画コマンドを用いて表示する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "表示リフレッシュが不要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CPU",
+      "meaning": "設問と解説の略語・記号",
+      "reading": "C P U"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}
