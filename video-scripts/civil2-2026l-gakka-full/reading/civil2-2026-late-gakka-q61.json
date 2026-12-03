@@ -1,0 +1,198 @@
+{
+  "question_id": "civil2-2026-late-gakka-q61",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/10/20261026d_mondaia1.pdf#page=26",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/10/20261026d_seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "工程管理曲線（バナナ曲線）に関する①～④の記述のうち，適当なもののみを全てあげている組合せはどれか。\n①工程管理曲線の縦軸は出来高比率で，横軸は時間経過比率である。\n②出来高累計曲線は，一般に S 字型となる。\n③実施工程曲線が上方限界を下回り，下方限界以上であれば許容範囲内である。\n④実施工程曲線が下方限界を下回るときは，工程が進み過ぎている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①②"
+      },
+      {
+        "label_official": "2",
+        "text": "②④"
+      },
+      {
+        "label_official": "3",
+        "text": "①②③"
+      },
+      {
+        "label_official": "4",
+        "text": "②③④"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "工程管理曲線の式について、適当な記述のみの組合せを1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問61。バナナ曲線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工程管理曲線（バナナ曲線）に関する①～④の記述のうち，適当なもののみを全てあげている組合せはどれか。\n①工程管理曲線の縦軸は出来高比率で，横軸は時間経過比率である。\n②出来高累計曲線は，一般に S 字型となる。\n③実施工程曲線が上方限界を下回り，下方限界以上であれば許容範囲内である。\n④実施工程曲線が下方限界を下回るときは，工程が進み過ぎている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1。①②",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2。②④",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3。①②③",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4。②③④",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工程管理曲線の式について、適当な記述のみの組合せを1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番。①②③",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1。「①②」という選択肢です。不適当。①と②は合うが、上下限界内が許容範囲である③も適当なので、すべてを挙げていない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2。「②④」という選択肢です。不適当。②は合うが、下方限界を下回る状態を進み過ぎとする④は逆である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3。「①②③」という選択肢です。適当。①②③が適当であり、誤っている④を含めていない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4。「②③④」という選択肢です。不適当。②と③は合うが、誤っている④を含み、適当な①を含んでいない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "①縦軸が出来高比率、横軸が時間経過比率、②出来高累計が一般にS字型、③上下の限界内が許容範囲、は適当である。④下方限界を下回るのは進み過ぎではなく遅れを示すため、①②③の肢⑶となる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "①②",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "②④",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "①②③",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "②③④",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ]
+}

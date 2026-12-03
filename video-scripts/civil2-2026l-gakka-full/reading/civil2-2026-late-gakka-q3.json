@@ -1,0 +1,239 @@
+{
+  "question_id": "civil2-2026-late-gakka-q3",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/10/20261026d_mondaia1.pdf#page=4",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/10/20261026d_seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "下図の単純梁に等分布荷重 w が作用した場合のせん断力図として，正しいものはどれか。ただし，梁の自重は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図⑴：両端で0、中央で正の最大値となる三角形の図"
+      },
+      {
+        "label_official": "2",
+        "text": "図⑵：両端で0、中央で正の最大値となる放物線状の図"
+      },
+      {
+        "label_official": "3",
+        "text": "図⑶：左半分が一定の正、右半分が一定の負となる階段状の図"
+      },
+      {
+        "label_official": "4",
+        "text": "図⑷：左端の正から右端の負へ直線的に変化する図"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "せん断力図について、正しいものを1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。せん断力図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "下図の単純梁に等分布荷重 w が作用した場合のせん断力図として，正しいものはどれか。ただし，梁の自重は考慮しないものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "左端A、右端Bの2か所で梁を支え、梁の全体に同じ強さの下向き荷重wがかかります。選択肢は左から右に進んだときのせん断力の変わり方を示します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1。図⑴：両端で0、中央で正の最大値となる三角形の図",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2。図⑵：両端で0、中央で正の最大値となる放物線状の図",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3。図⑶：左半分が一定の正、右半分が一定の負となる階段状の図",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4。図⑷：左端の正から右端の負へ直線的に変化する図",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "せん断力図について、正しいものを1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は4番。図⑷：左端の正から右端の負へ直線的に変化する図",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1。「図⑴：両端で0、中央で正の最大値となる三角形の図」という選択肢です。中央で正の最大値をとる三角形であり、左右で符号が変わるせん断力の形と合わない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2。「図⑵：両端で0、中央で正の最大値となる放物線状の図」という選択肢です。放物線状の図は、この荷重条件の曲げモーメント図に対応し、せん断力図ではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3。「図⑶：左半分が一定の正、右半分が一定の負となる階段状の図」という選択肢です。階段状のせん断力図は集中荷重による不連続な変化を表す。等分布荷重では直線的に変化する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4。「図⑷：左端の正から右端の負へ直線的に変化する図」という選択肢です。左右の支点反力は等しく、せん断力は左端の正から右端の負へ直線的に変化する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全長に等分布荷重が作用する単純梁では、せん断力は位置に対して直線的に減少し、中央で0になる。左端で正、右端で負となる図⑷が正しい。放物線になるのは曲げモーメント図である。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図⑴：両端で0、中央で正の最大値となる三角形の図",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "図⑵：両端で0、中央で正の最大値となる放物線状の図",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "図⑶：左半分が一定の正、右半分が一定の負となる階段状の図",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "図⑷：左端の正から右端の負へ直線的に変化する図",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "w",
+      "meaning": "等分布荷重",
+      "reading": "ダブリュー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "左端A、右端Bの2か所で梁を支え、梁の全体に同じ強さの下向き荷重wがかかります。選択肢は左から右に進んだときのせん断力の変わり方を示します。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/civil2-2026-late-gakka-q3-1.png"
+    }
+  ]
+}

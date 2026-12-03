@@ -1,0 +1,198 @@
+{
+  "question_id": "civil2-2026-late-gakka-q44",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/10/20261026d_mondaia1.pdf#page=19",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/10/20261026d_seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "車両制限令上，車両の最高限度に関する記述のうち，正しいものはどれか。ただし，道路管理者が道路構造の保全及び交通の危険の防止上，支障がないと認めて指定した道路を通行する車両を除く。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "車両の幅は，3.8 m である。"
+      },
+      {
+        "label_official": "2",
+        "text": "車両の輪荷重は，5 t である。"
+      },
+      {
+        "label_official": "3",
+        "text": "車両の総重量は，30 t である。"
+      },
+      {
+        "label_official": "4",
+        "text": "車両の長さは，15 m である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "一般的制限値について、正しいものを1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。一般的制限値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "車両制限令上，車両の最高限度に関する記述のうち，正しいものはどれか。ただし，道路管理者が道路構造の保全及び交通の危険の防止上，支障がないと認めて指定した道路を通行する車両を除く。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1。車両の幅は，3.8 m である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2。車両の輪荷重は，5 t である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3。車両の総重量は，30 t である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4。車両の長さは，15 m である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一般的制限値について、正しいものを1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は2番。車両の輪荷重は，5 t である。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1。「車両の幅は，3.8 m である」という選択肢です。幅の一般的な最高限度は2.5mである。3.8mは高さに関する値である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2。「車両の輪荷重は，5 t である」という選択肢です。輪荷重の一般的な最高限度は5tであり、軸重10tと区別する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3。「車両の総重量は，30 t である」という選択肢です。一般的な総重量の最高限度は20tであり、30tではない。指定道路等の条件とは分けて考える。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4。「車両の長さは，15 m である」という選択肢です。一般的な長さの最高限度は12mであり、15mではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "車両制限令第3条の一般的な最高限度では、幅2.5m、総重量20t、輪荷重5t、高さ3.8m、長さ12mである。指定道路等の特例を除く本問では、輪荷重5tとする肢⑵が正しい。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "車両の幅は，3.8 m である。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "車両の輪荷重は，5 t である。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "車両の総重量は，30 t である。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "車両の長さは，15 m である。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "question_id": "civil2-2026-late-gakka-q58",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/10/20261026d_mondaia1.pdf#page=24",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/10/20261026d_seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "「建設工事に係る資材の再資源化等に関する法律」（建設リサイクル法）に定められている特定建設資材に該当しないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アスファルト・コンクリート"
+      },
+      {
+        "label_official": "2",
+        "text": "コンクリート"
+      },
+      {
+        "label_official": "3",
+        "text": "建設発生土"
+      },
+      {
+        "label_official": "4",
+        "text": "木材"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "特定建設資材について、正しいものを1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問58。特定建設資材。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "「建設工事に係る資材の再資源化等に関する法律」（建設リサイクル法）に定められている特定建設資材に該当しないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1。アスファルト・コンクリート",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2。コンクリート",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3。建設発生土",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4。木材",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "特定建設資材について、正しいものを1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番。建設発生土",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1。「アスファルト・コンクリート」という選択肢です。該当する。アスファルト・コンクリートは、施行令第1条第4号に掲げられている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2。「コンクリート」という選択肢です。該当する。コンクリートは、施行令第1条第1号に掲げられた特定建設資材である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3。「建設発生土」という選択肢です。該当しない。建設発生土は、同条の特定建設資材の列挙には含まれない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4。「木材」という選択肢です。該当する。木材は、施行令第1条第3号に掲げられている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "建設リサイクル法施行令第1条の特定建設資材は、コンクリート、コンクリート及び鉄から成る建設資材、木材、アスファルト・コンクリートである。建設発生土はこの列挙に含まれないため、肢⑶が該当する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アスファルト・コンクリート",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "コンクリート",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "建設発生土",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "木材",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "question_id": "civil2-2026-late-gakka-q43",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/10/20261026d_mondaia1.pdf#page=19",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/10/20261026d_seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "建築基準法上，建築物の敷地と道路に関する文章中の空欄のイ，ロに当てはまる数値の組合せとして，正しいものはどれか。\n・都市計画区域内の道路は，原則として幅員〔イ〕 m 以上のものをいい，建築物の敷地は，原則として道路に〔ロ〕 m 以上接しなければならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "イ：3 ／ ロ：2"
+      },
+      {
+        "label_official": "2",
+        "text": "イ：3 ／ ロ：4"
+      },
+      {
+        "label_official": "3",
+        "text": "イ：4 ／ ロ：2"
+      },
+      {
+        "label_official": "4",
+        "text": "イ：4 ／ ロ：4"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法上，建築物の敷地と道路に関する文章中の空欄のイ，ロに当てはまる数値の組合せとして，正しいものを1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。道路と接道。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法上，建築物の敷地と道路に関する文章中の空欄のイ，ロに当てはまる数値の組合せとして，正しいものはどれか。\n・都市計画区域内の道路は，原則として幅員〔イ〕 m 以上のものをいい，建築物の敷地は，原則として道路に〔ロ〕 m 以上接しなければならない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1。イ：3 ／ ロ：2",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2。イ：3 ／ ロ：4",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3。イ：4 ／ ロ：2",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4。イ：4 ／ ロ：4",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上，建築物の敷地と道路に関する文章中の空欄のイ，ロに当てはまる数値の組合せとして，正しいものを1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番。イ：4 ／ ロ：2",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1。「イ：3 ／ ロ：2」という選択肢です。不適当。接道長さ2mは合うが、道路の原則幅員を3mとしている点が違う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2。「イ：3 ／ ロ：4」という選択肢です。不適当。原則の幅員は4m、接道長さは2mであり、二つの数値とも合わない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3。「イ：4 ／ ロ：2」という選択肢です。適当。道路の原則幅員4mと、敷地の接道長さ2mの組合せが条文に対応する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4。「イ：4 ／ ロ：4」という選択肢です。不適当。幅員4mは合うが、敷地が接する長さの原則は4mではなく2mである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "建築基準法第42条の道路は原則幅員4m以上であり、第43条は敷地が道路に2m以上接することを原則とする。したがってイ＝4、ロ＝2となる。幅員と接道長さは別の寸法として覚える。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "イ：3 ／ ロ：2",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "イ：3 ／ ロ：4",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "イ：4 ／ ロ：2",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "イ：4 ／ ロ：4",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ]
+}
