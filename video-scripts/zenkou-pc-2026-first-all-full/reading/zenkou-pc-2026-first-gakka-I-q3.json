@@ -9,13 +9,14 @@
     "prompt": "下記の第二正規化したテーブルを第三正規化にしたい。フィールド名は、伝票番号、注文日、顧客番号、顧客名、商品番号、商品名、単価、数量とし、各テーブルの空欄（a）〜（e）を埋めなさい。",
     "conditions": [],
     "choices": [],
-    "answer_official_label": null,
+    "answer_official_label": "（a）単価\n（b）商品番号\n（c）注文日\n（d）顧客番号\n（e）顧客名",
     "answer_official_text": "（a）単価\n（b）商品番号\n（c）注文日\n（d）顧客番号\n（e）顧客名"
   },
   "ask": {
     "text": "第2正規形から第3正規形にする表の空欄aからeに入る項目名を答えなさい。",
     "direction": "other",
-    "selection": "descriptive"
+    "selection": "one",
+    "response_format": "descriptive"
   },
   "segments": [
     {
@@ -71,7 +72,7 @@
     {
       "id": "reveal-6",
       "role": "reveal",
-      "source_ref": "prompt",
+      "source_ref": "answer_official_text",
       "say": "空欄aは単価、bは商品番号、cは注文日、dは顧客番号、eは顧客名です。",
       "transform_codes": [],
       "choice_label": null
@@ -105,6 +106,17 @@
         450,
         543,
         611
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "",
+      "source_images": [
+        "figures/zenkou-pc-2026-first-gakka-I-q3-1.png"
       ]
     }
   ]

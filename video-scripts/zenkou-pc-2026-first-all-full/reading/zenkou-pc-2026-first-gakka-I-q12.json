@@ -9,13 +9,14 @@
     "prompt": "次の仕様を持つハードディスク装置がある。5,000Bのデータを書き込む場合のアクセス時間を計算しなさい。\n平均シークタイム：25 ms\n回転数：3,000 rpm\n１トラックの記憶容量：20,000 B",
     "conditions": [],
     "choices": [],
-    "answer_official_label": null,
+    "answer_official_label": "40",
     "answer_official_text": "40"
   },
   "ask": {
     "text": "指定のハードディスクに5,000バイト書き込むときのアクセス時間を求めなさい。",
     "direction": "other",
-    "selection": "descriptive"
+    "selection": "one",
+    "response_format": "descriptive"
   },
   "segments": [
     {
@@ -81,7 +82,7 @@
     {
       "id": "reveal-7",
       "role": "reveal",
-      "source_ref": "prompt",
+      "source_ref": "answer_official_text",
       "say": "答えは40ミリ秒です。",
       "transform_codes": [],
       "choice_label": null
@@ -104,7 +105,18 @@
     }
   ],
   "explanations": [],
-  "symbols": [],
+  "symbols": [
+    {
+      "literal": "rpm",
+      "meaning": "1分間当たりの回転数",
+      "reading": "アールピーエム"
+    },
+    {
+      "literal": "ms",
+      "meaning": "時間の単位",
+      "reading": "ミリ秒"
+    }
+  ],
   "visuals": [
     {
       "kind": "calc",

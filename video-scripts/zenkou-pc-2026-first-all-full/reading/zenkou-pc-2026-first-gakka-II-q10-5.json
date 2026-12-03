@@ -101,7 +101,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "音声信号だけを送るという記述です。MIDIでは、鍵盤のどの音を押したか、強さや長さなどの演奏の指示を送ります。その指示を音源が受けて音を作ります。",
+      "say": "ばつとまるは、同じ記述を次の点で判定します。音声信号だけを送るという記述です。MIDIでは、鍵盤のどの音を押したか、強さや長さなどの演奏の指示を送ります。その指示を音源が受けて音を作ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,15 +120,33 @@
       "verdict": "incorrect",
       "judgement_span": "○",
       "reason_mode": "detailed",
-      "covered_by": "reason-8"
+      "covered_by": "reason-8",
+      "error_span": null
     },
     {
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "×",
       "reason_mode": "detailed",
-      "covered_by": "reason-8"
+      "covered_by": "reason-8",
+      "error_span": null
     }
   ],
-  "symbols": []
+  "symbols": [
+    {
+      "literal": "MIDI",
+      "meaning": "演奏情報をやり取りする規格",
+      "reading": "ミディ"
+    },
+    {
+      "literal": "○",
+      "meaning": "適切または正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "正誤の選択肢では不適切または誤り",
+      "reading": "ばつ"
+    }
+  ]
 }

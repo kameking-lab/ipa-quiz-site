@@ -101,7 +101,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "全機器を同時に使う記述です。250 Wが40セットで10,000 W、1,000 Wが2台で2,000 Wです。合計12,000 Wを電源100 Vで割ると120 Aになり、設問の100 Aを超えます。",
+      "say": "ばつとまるは、同じ記述を次の点で判定します。全機器を同時に使う記述です。250 Wが40セットで10,000 W、1,000 Wが2台で2,000 Wです。合計12,000 Wを電源100 Vで割ると120 Aになり、設問の100 Aを超えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,17 +120,30 @@
       "verdict": "incorrect",
       "judgement_span": "○",
       "reason_mode": "detailed",
-      "covered_by": "reason-8"
+      "covered_by": "reason-8",
+      "error_span": null
     },
     {
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "×",
       "reason_mode": "detailed",
-      "covered_by": "reason-8"
+      "covered_by": "reason-8",
+      "error_span": null
     }
   ],
-  "symbols": [],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "適切または正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "正誤の選択肢では不適切または誤り",
+      "reading": "ばつ"
+    }
+  ],
   "visuals": [
     {
       "kind": "calc",

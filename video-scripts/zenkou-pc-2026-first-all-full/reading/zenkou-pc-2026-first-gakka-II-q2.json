@@ -9,13 +9,14 @@
     "prompt": "次の表は、ある会社の売上を集計したものである。各設問に答えなさい。\n（1）セルG6の「台数合計」は、４〜６月の売上台数の合計である。（a）に設定する計算式を、関数を用いて答えなさい。\n（2）セルH7の「３ヶ月平均」は、４〜６月の売上台数の平均である。（b）に設定する計算式を、関数を用いて答えなさい。\n（3）セルI8の「売上金額」は、４〜６月の製品別の売上金額である。（c）に設定する計算式を答えなさい。\n（4）セルJ9の「売上順位」は、製品別の売上の多い順に順位付けをする。（d）に設定する計算式を、関数を用いて答えなさい。\n（5）セルK10の「判定」は、５月と６月の売上台数を比較して、６月が多い場合「*」を表示させる。（e）に設定する計算式を、関数を用いて答えなさい。",
     "conditions": [],
     "choices": [],
-    "answer_official_label": null,
+    "answer_official_label": "（a）=SUM(D6:F6)\n（b）=AVERAGE(D7:F7)\n（c）=C8*G8\n（d）=RANK(I9,$I$5:$I$11,0)\n（e）=IF(E10<F10,\"*\",\" \")",
     "answer_official_text": "（a）=SUM(D6:F6)\n（b）=AVERAGE(D7:F7)\n（c）=C8*G8\n（d）=RANK(I9,$I$5:$I$11,0)\n（e）=IF(E10<F10,\"*\",\" \")"
   },
   "ask": {
     "text": "売上集計表の合計、平均、金額、順位、判定に使う5つの計算式を答えなさい。",
     "direction": "other",
-    "selection": "descriptive"
+    "selection": "one",
+    "response_format": "descriptive"
   },
   "segments": [
     {
@@ -121,7 +122,7 @@
     {
       "id": "reveal-11",
       "role": "reveal",
-      "source_ref": "prompt",
+      "source_ref": "answer_official_text",
       "say": "答えは、aがSUMでD6からF6。bがAVERAGEでD7からF7。cがC8掛けるG8。dがRANKで、I9、絶対参照のI5からI11、最後に0。eがIFで、E10がF10より小さければアスタリスク、それ以外は空白です。",
       "transform_codes": [],
       "choice_label": null
@@ -197,6 +198,17 @@
       "progressive": true,
       "caption": "同じ行の項目を参照する",
       "after_segment": "reason-12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "",
+      "source_images": [
+        "figures/zenkou-pc-2026-first-gakka-II-q2-1.png"
+      ]
     }
   ]
 }

@@ -101,7 +101,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "全機器を同時に使う記述です。電源を100 Vとして、100 Wを10台分で1,000 W、80 Wと50 Wを加えると1,130 Wです。100 Vで割ると11.3 Aです。15 Aより小さいので、設問の定格値の条件では適切と判断します。",
+      "say": "まるとばつは、同じ記述を次の点で判定します。全機器を同時に使う記述です。電源を100 Vとして、100 Wを10台分で1,000 W、80 Wと50 Wを加えると1,130 Wです。100 Vで割ると11.3 Aです。15 Aより小さいので、設問の定格値の条件では適切と判断します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,17 +120,30 @@
       "verdict": "correct",
       "judgement_span": "○",
       "reason_mode": "detailed",
-      "covered_by": "reason-8"
+      "covered_by": "reason-8",
+      "error_span": null
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "×",
       "reason_mode": "detailed",
-      "covered_by": "reason-8"
+      "covered_by": "reason-8",
+      "error_span": null
     }
   ],
-  "symbols": [],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "適切または正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "正誤の選択肢では不適切または誤り",
+      "reading": "ばつ"
+    }
+  ],
   "visuals": [
     {
       "kind": "calc",

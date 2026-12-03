@@ -101,7 +101,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "同じ製品を2枚使うという記述です。デュアルチャネルでは2組の経路を使って転送します。容量や速度がそろったメモリを対応するスロットに入れると使いやすくなります。",
+      "say": "まるとばつは、同じ記述を次の点で判定します。同じ製品を2枚使うという記述です。デュアルチャネルでは2組の経路を使って転送します。容量や速度がそろったメモリを対応するスロットに入れると使いやすくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,15 +120,33 @@
       "verdict": "correct",
       "judgement_span": "○",
       "reason_mode": "detailed",
-      "covered_by": "reason-8"
+      "covered_by": "reason-8",
+      "error_span": null
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "×",
       "reason_mode": "detailed",
-      "covered_by": "reason-8"
+      "covered_by": "reason-8",
+      "error_span": null
     }
   ],
-  "symbols": []
+  "symbols": [
+    {
+      "literal": "DDR",
+      "meaning": "1周期に2回データを転送するメモリ方式",
+      "reading": "ディーディーアール"
+    },
+    {
+      "literal": "○",
+      "meaning": "適切または正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "正誤の選択肢では不適切または誤り",
+      "reading": "ばつ"
+    }
+  ]
 }

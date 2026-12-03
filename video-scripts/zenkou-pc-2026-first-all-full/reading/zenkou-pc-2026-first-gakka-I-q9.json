@@ -9,13 +9,14 @@
     "prompt": "PCI Express 1.1は、１レーンあたり８ビットのデータを送るのにクロック信号など２ビットを付加した10ビットのデータを片方向2.5Gbpsで転送している。片方向の実効データ転送速度［MB/s］を求めなさい。ただし、1GB＝1,000MBとする。",
     "conditions": [],
     "choices": [],
-    "answer_official_label": null,
+    "answer_official_label": "250",
     "answer_official_text": "250"
   },
   "ask": {
     "text": "10ビットのうち8ビットが実データで、片方向2.5 Gbpsの実効速度は何MB毎秒か。",
     "direction": "other",
-    "selection": "descriptive"
+    "selection": "one",
+    "response_format": "descriptive"
   },
   "segments": [
     {
@@ -51,7 +52,7 @@
     {
       "id": "reveal-4",
       "role": "reveal",
-      "source_ref": "prompt",
+      "source_ref": "answer_official_text",
       "say": "答えは毎秒250 MBです。",
       "transform_codes": [],
       "choice_label": null
@@ -74,7 +75,38 @@
     }
   ],
   "explanations": [],
-  "symbols": [],
+  "symbols": [
+    {
+      "literal": "PCI",
+      "meaning": "拡張カードの接続規格",
+      "reading": "ピーシーアイ"
+    },
+    {
+      "literal": "PCI Express",
+      "meaning": "拡張カード用のシリアル接続規格",
+      "reading": "ピーシーアイエクスプレス"
+    },
+    {
+      "literal": "MB",
+      "meaning": "データ量の単位",
+      "reading": "メガバイト"
+    },
+    {
+      "literal": "GB",
+      "meaning": "データ量の単位",
+      "reading": "ギガバイト"
+    },
+    {
+      "literal": "MB/s",
+      "meaning": "1秒当たりのメガバイト",
+      "reading": "メガバイト毎秒"
+    },
+    {
+      "literal": "Gbps",
+      "meaning": "1秒当たりのギガビット",
+      "reading": "ギガビット毎秒"
+    }
+  ],
   "visuals": [
     {
       "kind": "calc",

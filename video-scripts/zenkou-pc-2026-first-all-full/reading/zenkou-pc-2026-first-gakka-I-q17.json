@@ -9,13 +9,14 @@
     "prompt": "最高周波数８kHzの音声信号をディジタル信号に変換し、128kbpsの通信回線を使用してデータを圧縮せずに伝送したい。このディジタル化された音声信号は最大何bitで符号化できるか答えなさい。ただし、サンプリング周波数は音声信号の２倍とする。",
     "conditions": [],
     "choices": [],
-    "answer_official_label": null,
+    "answer_official_label": "8",
     "answer_official_text": "8"
   },
   "ask": {
     "text": "最高周波数8 kHzの音声を128 kbpsで非圧縮伝送するとき、各標本の最大ビット数を求めなさい。",
     "direction": "other",
-    "selection": "descriptive"
+    "selection": "one",
+    "response_format": "descriptive"
   },
   "segments": [
     {
@@ -51,7 +52,7 @@
     {
       "id": "reveal-4",
       "role": "reveal",
-      "source_ref": "prompt",
+      "source_ref": "answer_official_text",
       "say": "答えは8ビットです。",
       "transform_codes": [],
       "choice_label": null
@@ -74,7 +75,23 @@
     }
   ],
   "explanations": [],
-  "symbols": [],
+  "symbols": [
+    {
+      "literal": "kHz",
+      "meaning": "周波数の単位",
+      "reading": "キロヘルツ"
+    },
+    {
+      "literal": "kbps",
+      "meaning": "1秒当たりのキロビット",
+      "reading": "キロビット毎秒"
+    },
+    {
+      "literal": "bit",
+      "meaning": "情報量の単位",
+      "reading": "ビット"
+    }
+  ],
   "visuals": [
     {
       "kind": "calc",

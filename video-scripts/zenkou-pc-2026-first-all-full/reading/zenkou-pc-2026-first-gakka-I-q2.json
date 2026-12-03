@@ -9,13 +9,14 @@
     "prompt": "２相コミットメント方式でデータ更新を行ったとき、次の図のようになった。この処理が終了した後、資源Ａと資源Ｂのデータはいくつになっているか答えなさい。ただし、（　）の数字はデータを示す。",
     "conditions": [],
     "choices": [],
-    "answer_official_label": null,
+    "answer_official_label": "Ａ：55、Ｂ：100",
     "answer_official_text": "Ａ：55、Ｂ：100"
   },
   "ask": {
     "text": "2相コミットメント方式の処理後、資源Aと資源Bのデータはいくつか。",
     "direction": "other",
-    "selection": "descriptive"
+    "selection": "one",
+    "response_format": "descriptive"
   },
   "segments": [
     {
@@ -71,7 +72,7 @@
     {
       "id": "reveal-6",
       "role": "reveal",
-      "source_ref": "prompt",
+      "source_ref": "answer_official_text",
       "say": "答えは、Aが55、Bが100です。",
       "transform_codes": [],
       "choice_label": null
@@ -105,6 +106,17 @@
         327,
         459,
         389
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_images": [
+        "figures/zenkou-pc-2026-first-gakka-I-q2-1.png"
       ]
     }
   ]

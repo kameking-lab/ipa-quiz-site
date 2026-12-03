@@ -9,13 +9,14 @@
     "prompt": "横の解像度が1200ドット、縦の解像度が700ドットを24bitフルカラーで表現した場合、画像のデータ量は、何MBになるか答えなさい。ただし、1kB＝1,000B、1MB＝1,000kBとする。",
     "conditions": [],
     "choices": [],
-    "answer_official_label": null,
+    "answer_official_label": "2.52",
     "answer_official_text": "2.52"
   },
   "ask": {
     "text": "1,200ドット×700ドットを24ビットで表した画像のデータ量は何MBか。",
     "direction": "other",
-    "selection": "descriptive"
+    "selection": "one",
+    "response_format": "descriptive"
   },
   "segments": [
     {
@@ -51,7 +52,7 @@
     {
       "id": "reveal-4",
       "role": "reveal",
-      "source_ref": "prompt",
+      "source_ref": "answer_official_text",
       "say": "答えは2.52 MBです。",
       "transform_codes": [],
       "choice_label": null
@@ -74,7 +75,23 @@
     }
   ],
   "explanations": [],
-  "symbols": [],
+  "symbols": [
+    {
+      "literal": "kB",
+      "meaning": "データ量の単位",
+      "reading": "キロバイト"
+    },
+    {
+      "literal": "MB",
+      "meaning": "データ量の単位",
+      "reading": "メガバイト"
+    },
+    {
+      "literal": "bit",
+      "meaning": "情報量の単位",
+      "reading": "ビット"
+    }
+  ],
   "visuals": [
     {
       "kind": "calc",
