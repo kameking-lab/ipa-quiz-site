@@ -10,7 +10,7 @@ const JEMAI = ["www.jemai.or.jp"];
 export const OFFICIAL_ARCHIVE_HOSTS: Readonly<Record<string, readonly string[]>> = {
   amateur1: NICHIMU, amateur2: NICHIMU, general1: NICHIMU, general2: NICHIMU,
   "koku-toku": NICHIMU, general3: NICHIMU, maritime1: NICHIMU, maritime2: NICHIMU,
-  maritime3: NICHIMU, "aviation-comm": NICHIMU,
+  maritime3: NICHIMU, "maritime-special1": NICHIMU, "aviation-comm": NICHIMU,
   "riku-tech1": NICHIMU, "riku-tech2": NICHIMU,
   "cfp-realestate": JAFP, "cfp-souzoku": JAFP, fp2: JAFP,
   "kogai-01": JEMAI, "kogai-taiki-gairon": JEMAI, "kogai-taiki-tokuron": JEMAI,
