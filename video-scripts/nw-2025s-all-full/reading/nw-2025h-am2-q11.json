@@ -1,0 +1,208 @@
+{
+  "question_id": "nw-2025h-am2-q11",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_qs.pdf#page=7",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "TCP の通信において、サーバがクライアントから要求を受けて3ウェイハンドシェイクを用いた TCP コネクションを確立するとき、サーバが SYN フラグの付いたパケットを受け付けるのはどの状態のときか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "LISTEN"
+      },
+      {
+        "label_official": "イ",
+        "text": "SYN-RECEIVED"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SYN-SENT"
+      },
+      {
+        "label_official": "エ",
+        "text": "TIME-WAIT"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "TCPサーバーが接続を求める最初のSYNを受け付ける状態を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。TCPの接続受付。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "TCP の通信において、サーバがクライアントから要求を受けて3ウェイハンドシェイクを用いた TCP コネクションを確立するとき、サーバが SYN フラグの付いたパケットを受け付けるのはどの状態のときか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。LISTEN。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。SYN-RECEIVED。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。SYN-SENT。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。TIME-WAIT。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "TCPサーバーが接続を求める最初のSYNを受け付ける状態を1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "answer-8",
+      "role": "answer",
+      "source_ref": "answer",
+      "say": "公式正答は、アです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "TCPはデータを送る前に接続を確認する仕組みです。SYNは接続開始の合図です。受け付ける側は、接続要求が届くまで待機しています。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。LISTENは接続要求を待つ状態です。クライアントから最初のSYNを受け付けます。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。SYN-RECEIVEDは、最初のSYNを受け取って応答した後、確認のACKを待つ状態です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。SYN-SENTは、自分からSYNを送って相手の返事を待つ状態です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。TIME-WAITは、接続の終了後に遅れて届くデータへの影響を避けるため待つ状態です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "接続を先に申し込む側と、申し込みを待つ側を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "LISTEN",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "SYN-RECEIVED",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "SYN-SENT",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "TIME-WAIT",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題と採点上の取扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf#page=1"
+    }
+  ],
+  "symbols": [
+    {
+      "original": "TCP",
+      "reading": "ティーシーピー"
+    },
+    {
+      "original": "SYN",
+      "reading": "シン"
+    },
+    {
+      "original": "ACK",
+      "reading": "アック"
+    },
+    {
+      "original": "LISTEN",
+      "reading": "リッスン"
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "question_id": "nw-2025h-am2-q8",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_qs.pdf#page=5",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "可変長サブネットマスクを利用できるルータを用いた図のネットワークにおいて、全てのセグメント間で通信可能としたい。セグメントAに割り当てるサブネットワークアドレスとして、適切なものはどれか。ここで、図中の各セグメントの数値は、上段がネットワークアドレス、下段がサブネットマスクを表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ネットワークアドレス: 172.16.1.0, サブネットマスク: 255.255.255.128"
+      },
+      {
+        "label_official": "イ",
+        "text": "ネットワークアドレス: 172.16.1.128, サブネットマスク: 255.255.255.128"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ネットワークアドレス: 172.16.1.128, サブネットマスク: 255.255.255.192"
+      },
+      {
+        "label_official": "エ",
+        "text": "ネットワークアドレス: 172.16.1.192, サブネットマスク: 255.255.255.192"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "すべての区間で通信するために、セグメントAに割り当てるネットワークアドレスとマスクの組み合わせを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。サブネットの割当て。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice-8",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview-8",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "左のルータにAとBがつながり、2台のルータをCでつなぎます。右のルータにDがつながります。Bは172.16.1.32、マスクは255.255.255.224です。Cは172.16.1.224、マスクは255.255.255.252です。Dは172.16.1.64、マスクは255.255.255.192です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "可変長サブネットマスクを利用できるルータを用いた図のネットワークにおいて、全てのセグメント間で通信可能としたい。セグメントAに割り当てるサブネットワークアドレスとして、適切なものはどれか。ここで、図中の各セグメントの数値は、上段がネットワークアドレス、下段がサブネットマスクを表す。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ネットワークアドレス: 172.16.1.0, サブネットマスク: 255.255.255.128。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ネットワークアドレス: 172.16.1.128, サブネットマスク: 255.255.255.128。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ネットワークアドレス: 172.16.1.128, サブネットマスク: 255.255.255.192。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ネットワークアドレス: 172.16.1.192, サブネットマスク: 255.255.255.192。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "すべての区間で通信するために、セグメントAに割り当てるネットワークアドレスとマスクの組み合わせを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "answer-8",
+      "role": "answer",
+      "source_ref": "answer",
+      "say": "公式正答は、ウです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "セグメントはネットワークを区切った範囲です。サブネットマスクは、1つの範囲に含まれるアドレスの数を決めます。最後の数字以外は共通なので、範囲の端だけを比べます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。0から始まる255.255.255.128の範囲は0から127です。Bの32から63と、Dの64から127が重なります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。128から始まる255.255.255.128の範囲は128から255です。Cの224から227が重なります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。128から始まる255.255.255.192の範囲は128から191です。B、C、Dのどの範囲とも重なりません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。192から始まる255.255.255.192の範囲は192から255です。Cの224から227が重なります。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "マスクをアドレスの範囲に直し、使用済みの区間と重ならない範囲を選びます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ネットワークアドレス: 172.16.1.0, サブネットマスク: 255.255.255.128",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ネットワークアドレス: 172.16.1.128, サブネットマスク: 255.255.255.128",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "ネットワークアドレス: 172.16.1.128, サブネットマスク: 255.255.255.192",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ネットワークアドレス: 172.16.1.192, サブネットマスク: 255.255.255.192",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題と採点上の取扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf#page=1"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/nw-2025h-am2-q8-1.png"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "after_segment": "summary-14",
+      "title": "アドレス末尾の範囲",
+      "rows": [
+        [
+          "B",
+          "32〜63"
+        ],
+        [
+          "C",
+          "224〜227"
+        ],
+        [
+          "D",
+          "64〜127"
+        ],
+        [
+          "Aの割当て",
+          "128〜191"
+        ]
+      ],
+      "pinned_numbers": [
+        "先頭3区切り 172.16.1"
+      ],
+      "caption": "他のセグメントと重ならない"
+    }
+  ]
+}

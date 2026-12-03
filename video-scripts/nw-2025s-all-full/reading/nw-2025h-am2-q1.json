@@ -1,0 +1,217 @@
+{
+  "question_id": "nw-2025h-am2-q1",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_qs.pdf#page=1",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "180台の電話機のトラフィックを調べたところ、電話機1台当たりの呼の発生頻度(発着呼の合計)は3分に1回,平均回線保留時間は80秒であった。このときの呼量は何アーランか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "4"
+      },
+      {
+        "label_official": "イ",
+        "text": "12"
+      },
+      {
+        "label_official": "ウ",
+        "text": "45"
+      },
+      {
+        "label_official": "エ",
+        "text": "80"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "180台の電話機の呼量として最も近いものを、呼の発生頻度と平均保留時間から1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。呼量と保留時間。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "180台の電話機のトラフィックを調べたところ、電話機1台当たりの呼の発生頻度(発着呼の合計)は3分に1回,平均回線保留時間は80秒であった。このときの呼量は何アーランか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。4。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。12。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。45。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。80。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "180台の電話機の呼量として最も近いものを、呼の発生頻度と平均保留時間から1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "answer-8",
+      "role": "answer",
+      "source_ref": "answer",
+      "say": "公式正答は、エです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "呼量は、1秒当たりの呼の数に1回の平均保留秒数を掛けた値です。3分は180秒です。180台が180秒に1回ずつ発生させると、全体で毎秒1回になります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。4アーランです。毎秒1回を保留時間80秒に掛けると80アーランです。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。12アーランです。頻度を1台から180台全体に直すと、毎秒1回になります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。45アーランです。この設問では平均保留時間が80秒です。毎秒1回に掛ける値は80です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。80アーランです。全体で毎秒1回の呼を平均80秒保留します。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "秒に単位をそろえ、全体の発生頻度に平均保留時間を掛けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "12",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "45",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "80",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題と採点上の取扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf#page=1"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "after_segment": "summary-14",
+      "title": "180台の呼量",
+      "pinned_numbers": [
+        "電話機180台",
+        "3分に1回",
+        "平均保留80秒"
+      ],
+      "rows": [
+        [
+          "秒へ換算",
+          "3分＝180秒"
+        ],
+        [
+          "全体の頻度",
+          "180台 ÷ 180秒＝毎秒1回"
+        ],
+        [
+          "呼量",
+          "1 × 80＝80アーラン"
+        ]
+      ],
+      "caption": "全体の頻度と保留時間を掛ける"
+    }
+  ]
+}
