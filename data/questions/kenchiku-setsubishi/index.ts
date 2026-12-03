@@ -10,7 +10,13 @@ import paper2024Am1 from "./2024-am1.json";
 
 // Originals include documented source corrections. Only the study export is public.
 // Q18 remains private until its official-answer/legal interpretation conflict is resolved.
-const materials = [paper2025Am1, paper2025Am2, paper2025Pm, paper2026Am1, paper2026Am2, paper2026Pm, paper2024Am1].flatMap(readKenchikuSavedSource);
+const materials = [paper2025Am1, paper2025Am2, paper2025Pm, paper2026Am1, paper2026Am2, paper2026Pm, paper2024Am1]
+  .flatMap(readKenchikuSavedSource)
+  .map((q) => {
+    if (q.id !== "kenchiku-setsubishi-2026-annual-pm-q44") return q;
+    // The PDF starts choice 1 on the next line. Its fragment belongs outside the question stem.
+    return { ...q, question: q.question.replace(/2 の放送区域には、Ｍ級の非常放送設備のスピーカーを設$/u, "") };
+  });
 if (materials.length !== 237 || new Set(materials.map((q) => q.id)).size !== 237) {
   throw new Error("kenchiku-setsubishi material count or IDs mismatch");
 }

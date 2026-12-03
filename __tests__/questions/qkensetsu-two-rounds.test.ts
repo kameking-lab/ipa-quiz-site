@@ -18,6 +18,12 @@ describe("Building equipment engineer: two actual first examinations", () => {
     expect(() => readKenchikuSavedSource([{ ...q, assessmentMode: undefined }])).toThrow();
     expect(() => readKenchikuSavedSource([{ ...q, needsReview: false }])).toThrow();
   });
+  it("shows the printed question rather than the choice fragment in 2026 afternoon Q44", () => {
+    const question = KENCHIKU_SETSUBISHI_STUDY_QUESTIONS.find((q) => q.id === "kenchiku-setsubishi-2026-annual-pm-q44");
+    expect(question?.question).toBe("防災設備の計画に関する次の記述のうち、最も不適当なものはどれか。");
+    expect(question?.choices?.ア).toContain("120 m²の放送区域");
+    expect(question?.officialAnswerNumber).toBe("1");
+  });
   it("rejects missing choice reasons and mismatched official answer numbers", () => {
     const q = KENCHIKU_SETSUBISHI_QUESTIONS[0];
     expect(() => readKenchikuSavedSource([{ ...q, choiceExplanations: {} }])).toThrow();

@@ -124,7 +124,7 @@ describe('aviation communication exam integration',()=>{
   const current=[...RIKU_TECH1_QUESTIONS,...MARITIME4_QUESTIONS,...LAND_SPECIAL1_QUESTIONS];
   const ordered=[...current].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
   expect(current).toHaveLength(oracle.originalCount);
-  expect(runtimeFingerprint(restoreNichimuSourceUrls(ordered))).toBe(oracle.normalizedRuntimeSha256);
+  expect(runtimeFingerprint(restoreNichimuSourceUrls(ordered))).toBe(oracle.correctedRuntimeSha256);
   expect(sourceFilesUnder(oracle.sourceRoots)).toEqual(expect.arrayContaining(
     oracle.files.filter(pin=>oracle.sourceRoots.some(root=>pin.path.startsWith(root+'/'))).map(pin=>pin.path),
   ));
