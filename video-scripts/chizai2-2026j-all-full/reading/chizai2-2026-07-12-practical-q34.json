@@ -1,0 +1,145 @@
+{
+  "question_id": "chizai2-2026-07-12-practical-q34",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.kentei-info-ip-edu.org/library/pdf/260712_2Q_j.pdf#page=19",
+    "answer_url": "https://www.kentei-info-ip-edu.org/library/pdf/260712_2Q_j.pdf#page=22",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "家電メーカーであるＸ社は，２０２５年６月５日にした特許出願Ｐに基づく国内優先権の主張をして，２０２６年５月１日に特許出願Ｑを行った。この場合，特許出願Ｑが出願公開されるのは西暦何年何月か，記入例に従って算用数字で記入しなさい。但し，出願公開の請求はされていないものとする。",
+    "conditions": [
+      "記入例　西暦２０１０年１月の場合は，「２０１００１」と６桁の算用数字で左詰めで記入"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "model_answer": "202612"
+  },
+  "ask": {
+    "text": "国内優先権を主張した特許出願Qの公開は西暦何年何月か。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。国内優先権と出願公開。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "家電メーカーであるＸ社は，２０２５年６月５日にした特許出願Ｐに基づく国内優先権の主張をして，２０２６年５月１日に特許出願Ｑを行った。この場合，特許出願Ｑが出願公開されるのは西暦何年何月か，記入例に従って算用数字で記入しなさい。但し，出願公開の請求はされていないものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記入例　西暦２０１０年１月の場合は，「２０１００１」と６桁の算用数字で左詰めで記入",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "国内優先権を主張した特許出願Qの公開は西暦何年何月か。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "公式正答は202612。2026年12月です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "出願公開とは、特許庁が出願の内容を公にすることです。国内優先権があるときは、先にした出願の日を基準にします。出願Pは2025年6月5日です。特許法では原則として出願から1年6か月で公開します。2025年6月に1年を足すと2026年6月。さらに6か月を足すと2026年12月です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "国内優先権があるときは、先の出願日から1年6か月を数えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "Ｘ",
+      "meaning": "家電メーカー",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Ｐ",
+      "meaning": "先の特許出願",
+      "reading": "ピー"
+    },
+    {
+      "literal": "Ｑ",
+      "meaning": "後の特許出願",
+      "reading": "キュー"
+    },
+    {
+      "literal": "202612",
+      "meaning": "西暦年月の6桁表記",
+      "reading": "2026年12月"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "国内優先権を伴う出願の公開時期と基準日",
+      "source": "https://laws.e-gov.go.jp/law/334AC0000000121#Mp-At_41"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s06",
+      "kind": "calc",
+      "title": "公開月を求める",
+      "rows": [
+        [
+          "出願P",
+          "2025年6月5日"
+        ],
+        [
+          "1年6か月後",
+          "2026年12月"
+        ],
+        [
+          "解答欄",
+          "202612"
+        ]
+      ],
+      "pinned_numbers": [
+        "2025年6月5日",
+        "2026年5月1日",
+        "1年6か月"
+      ],
+      "progressive": true
+    }
+  ]
+}
