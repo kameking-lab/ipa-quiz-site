@@ -42,10 +42,9 @@ export const metadata: Metadata = {
   },
 };
 
-export const revalidate = 60;
+export const revalidate = 0;
 
 export default function AboutPage() {
-  const showAiQuota = aiAccessClaimsEnabled();
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -133,7 +132,7 @@ export default function AboutPage() {
           AI コパイロットは生成 AI で応答します。誤りを含むことがあるため、重要な点は公式資料でご確認ください。
         </p>
         <p>
-          {showAiQuota ? <>{AI_ACCESS_DESCRIPTION} {AI_COUNTING_DESCRIPTION}</> : LEGACY_AI_COPY} {BROWSER_AUDIO_DESCRIPTION}
+          {aiAccessClaimsEnabled() ? <>{AI_ACCESS_DESCRIPTION} {AI_COUNTING_DESCRIPTION}</> : LEGACY_AI_COPY} {BROWSER_AUDIO_DESCRIPTION}
         </p>
       </section>
 
@@ -162,7 +161,7 @@ export default function AboutPage() {
         </p>
         <p>
           対象の連続演習を回数制限なく使う月額プランは税込980円で毎月自動更新され、期間末解約を予約できます。
-          {showAiQuota && <> {AI_QUOTA_COPY}</>}
+          {aiAccessClaimsEnabled() && <> {AI_QUOTA_COPY}</>}
         </p>
         <p className="text-xs text-zinc-500 dark:text-zinc-400">
           返金・解約の条件と販売者情報の開示（ご請求があれば遅滞なく開示）は
