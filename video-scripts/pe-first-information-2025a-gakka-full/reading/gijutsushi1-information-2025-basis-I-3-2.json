@@ -1,0 +1,298 @@
+{
+  "question_id": "gijutsushi1-information-2025-basis-I-3-2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf"
+  },
+  "original": {
+    "prompt": "関数f(x,y)＝2x²＋xy−y²の(x,y)＝(2,1)における最急勾配の長さ||grad f||として、最も適切なものはどれか。なお、grad fは関数fの勾配を表し、grad f＝(∂f/∂x, ∂f/∂y)である。",
+    "conditions": [
+      "公式問番号：Ⅰ－3－2。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "9"
+      },
+      {
+        "label_official": "2",
+        "text": "3"
+      },
+      {
+        "label_official": "3",
+        "text": "√5"
+      },
+      {
+        "label_official": "4",
+        "text": "(9,0)"
+      },
+      {
+        "label_official": "5",
+        "text": "√26"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "座標の二と一における最急勾配の長さとして、最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問一の三の二。二変数関数の最急勾配。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "公式問番号、一の三の二。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関数エフは、二とエックスの二乗の積に、エックスとワイの積を足し、ワイの二乗を引いた式です。エックスが二、ワイが一の点における、最急勾配の長さとして最も適切なものはどれか。なお、勾配ベクトルの成分は、エフをエックスで偏微分した値と、エフをワイで偏微分した値です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、九。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、三。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、五の平方根。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、成分が、九、ゼロのベクトル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、二十六の平方根。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "座標の二と一における最急勾配の長さとして、最も適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、9です。坂が最も急になる方向の傾きを、横と縦それぞれの傾きから求めます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "長さの9を出します。エックス方向の傾きは、ワイを定数として微分し、4エックス足すワイ。ワイ方向は、エックスを定数にして微分し、エックス引く2ワイです。エックスが2、ワイが1なので、傾きの組は9とゼロです。2つをそれぞれ2乗し、足して平方根を取ると9です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "偏微分で得た9とゼロは傾きの組です。問われたのは組そのものではなく、その長さの9です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "9",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "√5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(9,0)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "√26",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ⅰ",
+      "meaning": "ローマ数字",
+      "reading": "一"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別番号・結合",
+      "reading": "の"
+    },
+    {
+      "literal": "9",
+      "meaning": "選択肢の式",
+      "reading": "九"
+    },
+    {
+      "literal": "3",
+      "meaning": "選択肢の式",
+      "reading": "三"
+    },
+    {
+      "literal": "√5",
+      "meaning": "選択肢の式",
+      "reading": "五の平方根"
+    },
+    {
+      "literal": "(9,0)",
+      "meaning": "選択肢の式",
+      "reading": "成分が、九、ゼロのベクトル"
+    },
+    {
+      "literal": "√26",
+      "meaning": "選択肢の式",
+      "reading": "二十六の平方根"
+    },
+    {
+      "literal": "関数f(x,y)＝2x²＋xy−y²の(x,y)＝(2,1)における最急勾配の長さ||grad f||として、最も適切なものはどれか。なお、grad fは関数fの勾配を表し、grad f＝(∂f/∂x, ∂f/∂y)である。",
+      "meaning": "設問の式・変数・条件",
+      "reading": "関数エフは、二とエックスの二乗の積に、エックスとワイの積を足し、ワイの二乗を引いた式です。エックスが二、ワイが一の点における、最急勾配の長さとして最も適切なものはどれか。なお、勾配ベクトルの成分は、エフをエックスで偏微分した値と、エフをワイで偏微分した値です。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "2方向の傾きから最急勾配へ",
+      "rows": [
+        [
+          "x方向",
+          "4x＋y = 9"
+        ],
+        [
+          "y方向",
+          "x−2y = 0"
+        ],
+        [
+          "勾配の長さ",
+          "√(9²＋0²) = 9"
+        ]
+      ],
+      "caption": "一方を固定して偏微分",
+      "pinned_numbers": [
+        "x = 2",
+        "y = 1",
+        "f = 2x²＋xy−y²"
+      ],
+      "progressive": true
+    }
+  ]
+}

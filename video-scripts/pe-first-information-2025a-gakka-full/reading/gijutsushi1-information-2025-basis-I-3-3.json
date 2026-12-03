@@ -1,0 +1,336 @@
+{
+  "question_id": "gijutsushi1-information-2025-basis-I-3-3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf"
+  },
+  "original": {
+    "prompt": "図のような関数y＝f(x)をaからcの区間で定積分した値を、シンプソン法（2次のニュートン・コーツの閉公式）により近似的に求めたい。このときに用いる式として、最も適切なものはどれか。ただし、a、b、cはx軸上に等間隔（幅h）に並んだ点である。",
+    "conditions": [
+      "公式問番号：Ⅰ－3－3。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(h/2)(f(a)＋f(c))"
+      },
+      {
+        "label_official": "2",
+        "text": "h(f(a)＋f(c))"
+      },
+      {
+        "label_official": "3",
+        "text": "(h/6)(f(a)＋4f(b)＋f(c))"
+      },
+      {
+        "label_official": "4",
+        "text": "(h/4)(f(a)＋4f(b)＋f(c))"
+      },
+      {
+        "label_official": "5",
+        "text": "(h/3)(f(a)＋4f(b)＋f(c))"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "等間隔の三点を使うシンプソン法で、定積分の近似式として最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問一の三の三。シンプソン法の積分近似。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸に点エー、ビー、シーが等間隔に並び、縦軸に各点での関数の値が示されたグラフです。エーからビー、ビーからシーまでの幅はともにエイチです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "公式問番号、一の三の三。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-5",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関数ワイ、イコール、エフにエックスを入れた値を、点エーからシーまで定積分した値を、シンプソン法、つまり二次のニュートン、コーツの閉公式により近似します。このときに用いる式として最も適切なものはどれか。ただし、エー、ビー、シーはエックス軸上に幅エイチの等間隔に並ぶ点です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、エイチを、二で割った値と、エフにエーを入れた値と、エフにシーを入れた値の和の積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、エイチと、エフにエーを入れた値と、エフにシーを入れた値の和の積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、エイチを、六で割った値と、エフにエーを入れた値と、四と、エフにビーを入れた値の積の和と、エフにシーを入れた値の和の積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、エイチを、四で割った値と、エフにエーを入れた値と、四と、エフにビーを入れた値の積の和と、エフにシーを入れた値の和の積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、エイチを、三で割った値と、エフにエーを入れた値と、四と、エフにビーを入れた値の積の和と、エフにシーを入れた値の和の積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "等間隔の三点を使うシンプソン法で、定積分の近似式として最も適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。曲線の下の面積を、両端と中央の3点を通る放物線の下の面積で近似します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "両端を1倍、中央を4倍して足し、点の間隔エイチの3分の1を掛けます。全区間はエイチ2つ分です。例えば曲線の高さが3点とも1なら、カッコの中は6になり、エイチの3分の1を掛けて面積が2エイチとなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "シンプソン法の重みは端、中央、端で1対4対1。エイチは全区間ではなく隣り合う点の間隔です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "h/2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "h(f(a)＋f(c))",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "h/6",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "h/4",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "h/3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ⅰ",
+      "meaning": "ローマ数字",
+      "reading": "一"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別番号・結合",
+      "reading": "の"
+    },
+    {
+      "literal": "・",
+      "meaning": "中点",
+      "reading": "、"
+    },
+    {
+      "literal": "(h/2)(f(a)＋f(c))",
+      "meaning": "選択肢の式",
+      "reading": "エイチを、二で割った値と、エフにエーを入れた値と、エフにシーを入れた値の和の積"
+    },
+    {
+      "literal": "h(f(a)＋f(c))",
+      "meaning": "選択肢の式",
+      "reading": "エイチと、エフにエーを入れた値と、エフにシーを入れた値の和の積"
+    },
+    {
+      "literal": "(h/6)(f(a)＋4f(b)＋f(c))",
+      "meaning": "選択肢の式",
+      "reading": "エイチを、六で割った値と、エフにエーを入れた値と、四と、エフにビーを入れた値の積の和と、エフにシーを入れた値の和の積"
+    },
+    {
+      "literal": "(h/4)(f(a)＋4f(b)＋f(c))",
+      "meaning": "選択肢の式",
+      "reading": "エイチを、四で割った値と、エフにエーを入れた値と、四と、エフにビーを入れた値の積の和と、エフにシーを入れた値の和の積"
+    },
+    {
+      "literal": "(h/3)(f(a)＋4f(b)＋f(c))",
+      "meaning": "選択肢の式",
+      "reading": "エイチを、三で割った値と、エフにエーを入れた値と、四と、エフにビーを入れた値の積の和と、エフにシーを入れた値の和の積"
+    },
+    {
+      "literal": "図のような関数y＝f(x)をaからcの区間で定積分した値を、シンプソン法（2次のニュートン・コーツの閉公式）により近似的に求めたい。このときに用いる式として、最も適切なものはどれか。ただし、a、b、cはx軸上に等間隔（幅h）に並んだ点である。",
+      "meaning": "設問の式・変数・条件",
+      "reading": "関数ワイ、イコール、エフにエックスを入れた値を、点エーからシーまで定積分した値を、シンプソン法、つまり二次のニュートン・コーツの閉公式により近似します。このときに用いる式として最も適切なものはどれか。ただし、エー、ビー、シーはエックス軸上に幅エイチの等間隔に並ぶ点です。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "source_url": "/images/questions/batch1/7fe0ae5f36bfd1119f24f06e88873c4ef5d25f40a4054f9759904af3ac5e4f6f.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "シンプソン法で面積を近似",
+      "rows": [
+        [
+          "点の高さを加重",
+          "f(a)＋4f(b)＋f(c)"
+        ],
+        [
+          "間隔に合わせる",
+          "(h/3) × 加重和"
+        ],
+        [
+          "高さ1の検算",
+          "(h/3) × 6 = 2h"
+        ]
+      ],
+      "caption": "等間隔のa・b・cを通る2次式を積分",
+      "pinned_numbers": [
+        "間隔h",
+        "全幅2h",
+        "重み1 : 4 : 1"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/7fe0ae5f36bfd1119f24f06e88873c4ef5d25f40a4054f9759904af3ac5e4f6f.png"
+  ]
+}

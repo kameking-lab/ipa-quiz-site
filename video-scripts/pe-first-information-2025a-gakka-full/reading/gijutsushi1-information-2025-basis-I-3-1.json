@@ -1,0 +1,298 @@
+{
+  "question_id": "gijutsushi1-information-2025-basis-I-3-1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf"
+  },
+  "original": {
+    "prompt": "行列A＝[[1,a,a²],[0,1,a],[0,0,1]]の逆行列として、最も適切なものはどれか。なお、aは0でない実数とする。行列は各行を角括弧で表す。",
+    "conditions": [
+      "公式問番号：Ⅰ－3－1。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "[[1,−a,−a²],[0,1,−a],[0,0,1]]"
+      },
+      {
+        "label_official": "2",
+        "text": "[[1,−a,0],[0,1,−a],[0,0,1]]"
+      },
+      {
+        "label_official": "3",
+        "text": "[[1,a,0],[0,1,a],[0,0,1]]"
+      },
+      {
+        "label_official": "4",
+        "text": "[[1,0,−a²],[0,1,0],[0,0,1]]"
+      },
+      {
+        "label_official": "5",
+        "text": "[[1,−a,a²],[0,1,−a],[0,0,1]]"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "エーがゼロでない実数のとき、行列エーの逆行列として最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問一の三の一。三角行列の逆行列。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "公式問番号、一の三の一。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "行列エーは、第一行が一、エー、エーの二乗。第二行がゼロ、一、エー。第三行がゼロ、ゼロ、一です。この逆行列として最も適切なものはどれか。なお、小文字のエーはゼロでない実数とし、各行を順に読みます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、一行目は、一、マイナス、エー、マイナス、エーの二乗、二行目は、ゼロ、一、マイナス、エー、三行目は、ゼロ、ゼロ、一の行列。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、一行目は、一、マイナス、エー、ゼロ、二行目は、ゼロ、一、マイナス、エー、三行目は、ゼロ、ゼロ、一の行列。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、一行目は、一、エー、ゼロ、二行目は、ゼロ、一、エー、三行目は、ゼロ、ゼロ、一の行列。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、一行目は、一、ゼロ、マイナス、エーの二乗、二行目は、ゼロ、一、ゼロ、三行目は、ゼロ、ゼロ、一の行列。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、一行目は、一、マイナス、エー、エーの二乗、二行目は、ゼロ、一、マイナス、エー、三行目は、ゼロ、ゼロ、一の行列。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーがゼロでない実数のとき、行列エーの逆行列として最も適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。逆行列は、元の行列と掛けたときに、斜めに1が並び、それ以外がゼロになる行列です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1行2列と2行3列にマイナスエーを置き、1行3列をゼロにしています。掛け算で1行2列と2行3列は、エーとマイナスエーが足されて消えます。1行3列は、元のエーの2乗と、エーにマイナスエーを掛けた値が消し合うので、候補の1行3列はゼロです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1行3列では掛け算の途中でエーの2乗が相殺されるので、逆行列の同じ場所にエーの2乗を置く必要はありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "−a²",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "[[1,−a,0],[0,1,−a],[0,0,1]]",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "[1,a,0]",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "[1,0,−a²]",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "[1,−a,a²]",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ⅰ",
+      "meaning": "ローマ数字",
+      "reading": "一"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別番号・結合",
+      "reading": "の"
+    },
+    {
+      "literal": "[[1,−a,−a²],[0,1,−a],[0,0,1]]",
+      "meaning": "選択肢の式",
+      "reading": "一行目は、一、マイナス、エー、マイナス、エーの二乗、二行目は、ゼロ、一、マイナス、エー、三行目は、ゼロ、ゼロ、一の行列"
+    },
+    {
+      "literal": "[[1,−a,0],[0,1,−a],[0,0,1]]",
+      "meaning": "選択肢の式",
+      "reading": "一行目は、一、マイナス、エー、ゼロ、二行目は、ゼロ、一、マイナス、エー、三行目は、ゼロ、ゼロ、一の行列"
+    },
+    {
+      "literal": "[[1,a,0],[0,1,a],[0,0,1]]",
+      "meaning": "選択肢の式",
+      "reading": "一行目は、一、エー、ゼロ、二行目は、ゼロ、一、エー、三行目は、ゼロ、ゼロ、一の行列"
+    },
+    {
+      "literal": "[[1,0,−a²],[0,1,0],[0,0,1]]",
+      "meaning": "選択肢の式",
+      "reading": "一行目は、一、ゼロ、マイナス、エーの二乗、二行目は、ゼロ、一、ゼロ、三行目は、ゼロ、ゼロ、一の行列"
+    },
+    {
+      "literal": "[[1,−a,a²],[0,1,−a],[0,0,1]]",
+      "meaning": "選択肢の式",
+      "reading": "一行目は、一、マイナス、エー、エーの二乗、二行目は、ゼロ、一、マイナス、エー、三行目は、ゼロ、ゼロ、一の行列"
+    },
+    {
+      "literal": "行列A＝[[1,a,a²],[0,1,a],[0,0,1]]の逆行列として、最も適切なものはどれか。なお、aは0でない実数とする。行列は各行を角括弧で表す。",
+      "meaning": "設問の式・変数・条件",
+      "reading": "行列エーは、第一行が一、エー、エーの二乗。第二行がゼロ、一、エー。第三行がゼロ、ゼロ、一です。この逆行列として最も適切なものはどれか。なお、小文字のエーはゼロでない実数とし、各行を順に読みます。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "逆行列は積が単位行列",
+      "rows": [
+        [
+          "積の1行2列",
+          "−a＋a = 0"
+        ],
+        [
+          "積の2行3列",
+          "−a＋a = 0"
+        ],
+        [
+          "積の1行3列",
+          "0＋a(−a)＋a² = 0"
+        ]
+      ],
+      "caption": "行と列の対応する成分を掛けて足す",
+      "pinned_numbers": [
+        "a ≠ 0",
+        "対角成分1",
+        "非対角成分0"
+      ],
+      "progressive": true
+    }
+  ]
+}
