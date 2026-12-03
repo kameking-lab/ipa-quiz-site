@@ -1,0 +1,214 @@
+{
+  "question_id": "kyoin-nagano-2026-annual-senmon-sugaku-08",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/03_suugaku.pdf",
+    "answer_url": "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/03_suugaku_k.pdf",
+    "attribution": "出典：長野県教育委員会 令和9年度長野県教員採用選考 中学校専門問題 数学 問2(2)②。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "T中学校の1年生60人全員について通学時間を調べ、学級別にヒストグラムに表した。1年1組と1年2組の中央値はどちらが大きいか、次のア、イから正しいものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1年1組の中央値のほうが大きい。"
+      },
+      {
+        "label_official": "イ",
+        "text": "1年2組の中央値のほうが大きい。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "1年1組と1年2組の中央値はどちらが大きいか、次のア、イから正しいものを選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。通学時間のヒストグラム。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ティー中学校の1年生60人全員について通学時間を調べ、学級別にヒストグラムに表した。1年1組と1年2組の中央値はどちらが大きいか、次のア、イから正しいものを選びなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "通学時間の階級は0分から50分まで10分刻みです。短い階級から順に、1組は1人、7人、14人、6人、2人です。2組は2人、2人、10人、12人、4人です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。1年1組の中央値のほうが大きい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。1年2組の中央値のほうが大きい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1年1組と1年2組の中央値はどちらが大きいか、次のア、イから正しいものを選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。中央値が大きいのは、1年2組です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、1年2組の中央値のほうが大きいという答えです。条件は全体60人、グラフでは各組30人です。短い順に並べ、15番目と16番目の平均を取ります。棒の人数を短いほうから足すと、1組の2人は20分以上30分未満です。2組の2人は30分以上40分未満です。だから2組の中央値が大きくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは1組の中央値が大きいとしています。1組の真ん中は30分未満で、2組の真ん中は30分以上に入ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "グラフの棒を短い時間から足し、真ん中の2人が入る範囲を比べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "1年1組の中央値のほうが大きい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "1年2組の中央値のほうが大きい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "T",
+      "meaning": "文字の読み",
+      "reading": "ティー"
+    },
+    {
+      "literal": "・",
+      "meaning": "並列",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "通学時間の中央値が入る階級",
+      "rows": [
+        [
+          "30人の真ん中",
+          "15番目と16番目の平均"
+        ],
+        [
+          "1年1組",
+          "どちらも20分以上30分未満"
+        ],
+        [
+          "1年2組",
+          "どちらも30分以上40分未満"
+        ]
+      ],
+      "caption": "棒から15番目と16番目が入る範囲を探す",
+      "progressive": true,
+      "pinned_numbers": [
+        "全体 60人",
+        "各組 30人",
+        "中央 15番目と16番目",
+        "階級の幅 10分"
+      ]
+    }
+  ]
+}
