@@ -1,0 +1,258 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-am2-q18",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai1.pdf#page=19",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf#page=1"
+  },
+  "original": {
+    "prompt": "次の記述のうち、関係法令上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「建設業法」上、発注者から直接管工事を請け負った特定建設業者は、当該管工事を施工するために締結した下請契約の請負代金の総額が4,500 万円となる場合には、監理技術者を置かなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "「建設工事に係る資材の再資源化等に関する法律」上、床面積の合計が500 m２の店舗に床面積の合計が450 m２、請負代金の額が１億円の増築を行う工事で、その施工にコンクリートを使用するものの受注者は、正当な理由がある場合を除き、分別解体等をしなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "「労働安全衛生法」上、事業者は、常時50 人以上の労働者を使用する建設業の事業場ごとに、所定の資格を有する者のうちから安全管理者を選任しなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "「廃棄物の処理及び清掃に関する法律」上、都道府県は、その区域内における産業廃棄物の状況を把握し、産業廃棄物の適正な処理が行われるように必要な措置を講ずることに努めなければならない。"
+      }
+    ],
+    "answer_official_label": "1",
+    "scoring_note": "公式正答肢は1のみ。origin/main の注記と同様に、肢2は参考扱い。公式の採点結果と法令上の論点を区別する。"
+  },
+  "ask": {
+    "text": "工事や廃棄物に関する4つの記述から、関係法令上、誤っているものを1つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。工事の法令と金額の基準。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、関係法令上、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1。「建設業法」上、発注者から直接管工事を請け負った特定建設業者は、当該管工事を施工するために締結した下請契約の請負代金の総額が4,500 万円となる場合には、監理技術者を置かなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2。「建設工事に係る資材の再資源化等に関する法律」上、床面積の合計が500 平方メートルの店舗に床面積の合計が450 平方メートル、請負代金の額が１億円の増築を行う工事で、その施工にコンクリートを使用するものの受注者は、正当な理由がある場合を除き、分別解体等をしなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3。「労働安全衛生法」上、事業者は、常時50 人以上の労働者を使用する建設業の事業場ごとに、所定の資格を有する者のうちから安全管理者を選任しなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4。「廃棄物の処理及び清掃に関する法律」上、都道府県は、その区域内における産業廃棄物の状況を把握し、産業廃棄物の適正な処理が行われるように必要な措置を講ずることに努めなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工事や廃棄物に関する4つの記述から、関係法令上、誤っているものを1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "公式正答は1番です。管工事の下請総額が4,500万円なら、監理技術者を置く義務があるとした記述です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1。下請代金の合計が4,500万円なら監理技術者が必要という記述です。監理技術者は、下請を含め工事全体の技術管理を担う人です。2026年1月1日時点で管工事に適用される基準は、下請代金の合計5,000万円以上です。4,500万円は基準に届きません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2。500平方メートルの店舗に450平方メートルを増築し、代金が1億円の場合です。公式正答表は2番を正答に含めていません。一方、施行令は増築に係る部分の面積が500平方メートル以上かを見ます。この450平方メートルは基準に届きません。代金の基準は、面積基準の対象となる新築・増築とは別の工事に設けられています。この条件で分別解体義務を肯定する出題者の説明は確認できていません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3。常時50人以上の建設業の事業場で安全管理者を選ぶという記述です。安全管理者は作業の危険を見つけ、安全対策を管理します。建設業では常時50人以上で、資格のある人を選ぶ必要があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4。都道府県が産業廃棄物の状況をつかみ、適切に処理されるよう努めるという記述です。廃棄物処理法は、都道府県にこの努力義務を定めています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "recap",
+      "role": "recap",
+      "source_ref": "answer",
+      "say": "金額や面積の基準は、下請代金か工事全体の代金か、増築部分か既存建物かを確かめてから当てはめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4,500 万円となる場合",
+      "error_span": "4,500 万円となる場合",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "uncertain",
+      "judgement_span": "床面積の合計が450 m２",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "常時50 人以上",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "必要な措置を講ずることに努めなければならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題冊子と選択肢",
+      "source": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai1.pdf#page=19"
+    },
+    {
+      "claim": "公式の正答または採点の取扱い",
+      "source": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf#page=1"
+    },
+    {
+      "claim": "監理技術者の配置に関係する下請代金の下限",
+      "source": "https://laws.e-gov.go.jp/law/331CO0000000273?occasion_date=20260101"
+    },
+    {
+      "claim": "分別解体等の対象建設工事の規模",
+      "source": "https://laws.e-gov.go.jp/law/412CO0000000495?occasion_date=20260101"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "法令の基準と問題の条件",
+      "rows": [
+        [
+          "管工事の下請総額",
+          "基準5,000万円以上／問題4,500万円"
+        ],
+        [
+          "増築に係る床面積",
+          "基準500㎡以上／問題450㎡"
+        ]
+      ],
+      "caption": "基準を適用する対象を確認する"
+    }
+  ]
+}
