@@ -1,0 +1,333 @@
+{
+  "question_id": "gijutsushi1-kiso-2025-basis-I-1-5",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf",
+    "attribution": "出典：公益社団法人日本技術士会 令和7年度技術士第一次試験 基礎科目 Ⅰ－1－5。改行・空白・句読点と数式表記を整理。組合せは列名付きで転記。解説は独自作成。"
+  },
+  "original": {
+    "prompt": "ある遊園地に1台の入場券売り場があり、ここで入場券を購入するために到着する訪問者の数は、1時間当たり平均36人のポアソン分布に従う。また、この売り場での1人当たりの処理に要する時間は平均50秒の指数分布に従う。このとき、訪問者が入場券売り場の列に並んでから処理が終わるまでの系内に滞在する時間の平均値として、最も近い値はどれか。\nトラフィック密度（利用率）＝到着率÷サービス率\n平均系内列長＝トラフィック密度÷(1−トラフィック密度)\n平均系内滞在時間＝平均系内列長÷到着率",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0秒"
+      },
+      {
+        "label_official": "2",
+        "text": "25秒"
+      },
+      {
+        "label_official": "3",
+        "text": "50秒"
+      },
+      {
+        "label_official": "4",
+        "text": "75秒"
+      },
+      {
+        "label_official": "5",
+        "text": "100秒"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "入場券売り場で列に並んでから処理が終わるまでの平均時間に最も近い値を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。入場券売り場の待ち行列。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある遊園地に1台の入場券売り場があります。到着する訪問者数は1時間当たり平均36人のポアソン分布、処理にかかる時間は1人平均50秒の指数分布に従います。列に並んでから処理が終わるまでの滞在時間の平均値に、最も近い値はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "利用率は、到着率をサービス率で割った値です。平均系内列長は、利用率を、1から利用率を引いた値で割ったものです。平均系内滞在時間は、平均系内列長を到着率で割ったものです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q5.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。25秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。50秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。75秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q5.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。100秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q5.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "入場券売り場で列に並んでから処理が終わるまでの平均時間に最も近い値を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.10",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は5番。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q5.11",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "条件は毎時36人、処理は1人平均50秒です。1時間は3600秒で、到着は毎秒0.01人です。処理できる率は毎秒0.02人です。利用率は0.01を0.02で割って0.5です。列と処理中を合わせた平均人数は、0.5を1から0.5を引いた値で割って1人です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、0秒という内容です。利用率が0ではないので待ちが生じ、処理自体にも平均50秒が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q5.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、25秒という内容です。平均処理時間50秒より短く、この系の平均滞在時間は表しません。平均滞在時間には平均待ち時間も加算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、50秒という内容です。50秒はこの条件での平均処理時間にも平均待ち時間にも等しい値です。系内滞在時間は両者の和100秒です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、75秒という内容です。M/M/1の式で計算した100秒と一致しません。利用率0.5なら平均系内人数は1人です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q5.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、100秒という内容です。平均人数1人を毎秒0.01人で割ると100秒です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q5.17",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "系内時間は待つ時間と処理時間の両方を含む。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0秒",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "25秒",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "50秒",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "75秒",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.15"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "100秒",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.16"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題と正答番号",
+      "source": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf"
+    },
+    {
+      "claim": "サイトの問題データと照合",
+      "source": "15266c12213d62f24a6f1adca6a901ffcd5c07b6:data/questions/gijutsushi1-kiso/2025-annual.json#gijutsushi1-kiso-2025-basis-I-1-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q5.11",
+        "q5.12",
+        "q5.13",
+        "q5.14",
+        "q5.15",
+        "q5.16"
+      ],
+      "kind": "calc",
+      "title": "入場券売り場の待ち行列",
+      "rows": [
+        [
+          "到着率",
+          "36 ÷ 3,600 = 0.01人/秒"
+        ],
+        [
+          "利用率",
+          "0.01 ÷ 0.02 = 0.5"
+        ],
+        [
+          "系内人数",
+          "0.5 ÷ (1 − 0.5) = 1人"
+        ],
+        [
+          "系内時間",
+          "1 ÷ 0.01 = 100秒"
+        ]
+      ],
+      "caption": "系内時間は待つ時間と処理時間の両方を含む",
+      "progressive": true,
+      "pinned_numbers": [
+        "36人/h",
+        "50秒/人",
+        "3,600秒/h"
+      ]
+    }
+  ]
+}
