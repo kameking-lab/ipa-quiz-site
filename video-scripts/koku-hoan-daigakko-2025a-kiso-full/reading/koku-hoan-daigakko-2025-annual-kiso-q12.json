@@ -1,0 +1,358 @@
+{
+  "question_id": "koku-hoan-daigakko-2025-annual-kiso-q12",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016398.pdf#page=12",
+    "answer_url": "https://www.jinji.go.jp/content/000016398.pdf#page=31",
+    "attribution": "出典：人事院 2025年度 航空保安大学校学生採用試験 基礎能力試験 No. 12。"
+  },
+  "original": {
+    "prompt": "三角形の辺上に並んだ九つの円に、各辺上の数字の和がそれぞれ20 になるように、1 ～9 の数字のうち、それぞれ異なる数字を一つずつ当てはめる。1 と5 の位置が図のようであるとき、図のＡとＢの位置にある数字の和はどれか。\n5\nＡ   Ｂ     1",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10"
+      },
+      {
+        "label_official": "2",
+        "text": "11"
+      },
+      {
+        "label_official": "3",
+        "text": "12"
+      },
+      {
+        "label_official": "4",
+        "text": "13"
+      },
+      {
+        "label_official": "5",
+        "text": "14"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "各辺の和が20になる三角形で、底辺の内側に置くAとBの数の和を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。三角形の数の配置。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "三角形の辺上の9つの円に、1から9までの異なる数字を1つずつ入れます。各辺上の数字の和は20です。数字1と5が指定の位置にあるとき、AとBの数字の和はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "三角形の頂点は上が5、右下が1、左下は空欄です。底辺の4つは、左下の頂点、A、B、右下の1の順です。左右の斜めの辺にも、両端を除いて2つずつ空欄があります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。11。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。12。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。13。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。14。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "各辺の和が20になる三角形で、底辺の内側に置くAとBの数の和を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.11",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は1番。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.12",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "条件は1から9を1回ずつ使い、3辺とも和は20です。辺ごとに足すと60で、1から9までを1回ずつ足すと45です。頂点だけ2回数えたので、頂点3つの和は差の15です。上の頂点が5、右下が1なので左下は9です。底辺の両端を足すと10です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、10という内容です。底辺の合計20から、左右の端の9と1を引くと10です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、11という内容です。11なら、底辺の合計は端を足して21になってしまいます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、12という内容です。12なら底辺が22になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、13という内容です。13なら底辺が23になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、14という内容です。14なら底辺が24になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.18",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "各辺を別々に数えると、頂点だけ2回数える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "10",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "11",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "12",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "13",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.16"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "14",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.17"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題と正答番号",
+      "source": "https://www.jinji.go.jp/content/000016398.pdf#page=31"
+    },
+    {
+      "claim": "サイトの問題データと照合",
+      "source": "15266c12213d62f24a6f1adca6a901ffcd5c07b6:data/questions/koku-hoan-daigakko/2025-annual.json#koku-hoan-daigakko-2025-annual-kiso-q12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "path": "figures/koku-hoan-daigakko-2025-annual-kiso-q12-1.png"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/koku-hoan-daigakko-2025-annual-kiso-q12-1.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.12",
+        "q12.13",
+        "q12.14",
+        "q12.15",
+        "q12.16",
+        "q12.17"
+      ],
+      "kind": "calc",
+      "title": "三角形の数の配置",
+      "rows": [
+        [
+          "3辺の合計",
+          "60"
+        ],
+        [
+          "1〜9の合計",
+          "45"
+        ],
+        [
+          "頂点",
+          "60 − 45 = 15 → 左下9"
+        ],
+        [
+          "A + B",
+          "20 − (9 + 1) = 10"
+        ]
+      ],
+      "caption": "各辺を別々に数えると、頂点だけ2回数える",
+      "progressive": true,
+      "pinned_numbers": [
+        "各辺20",
+        "1〜9",
+        "上5・右下1"
+      ]
+    }
+  ]
+}

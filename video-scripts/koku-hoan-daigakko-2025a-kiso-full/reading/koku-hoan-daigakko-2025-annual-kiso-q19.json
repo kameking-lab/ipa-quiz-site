@@ -1,0 +1,353 @@
+{
+  "question_id": "koku-hoan-daigakko-2025-annual-kiso-q19",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016398.pdf#page=18",
+    "answer_url": "https://www.jinji.go.jp/content/000016398.pdf#page=31",
+    "attribution": "出典：人事院 2025年度 航空保安大学校学生採用試験 基礎能力試験 No. 19。"
+  },
+  "original": {
+    "prompt": "図は、ある年のＡ～Ｄの四つの美術館の所蔵作品の点数とその内訳を示したものである。\nこれらから確実にいえることとして最も妥当なのはどれか。\nＡ美術館                  Ｂ美術館写真  その他                                      絵画\n1.6 ％   5.4 ％   絵画          その他                                                                17.1 ％工芸                  7.9 ％                11.8 ％12.7 ％                          写真彫刻                                   15.4 ％\n総点数                   総点数    1.6 ％\n6,463点                            12,716点    版画\n32.4 ％\n版画        工芸\n70.8 ％            22.5 ％        彫刻\n0.8 ％\nＣ美術館                  Ｄ美術館\nその他                絵画                    絵画\n4.6 ％                          10.2 ％                                12.6 ％    その他                   写真32.2 ％                               14.4 ％\n総点数                   総点数\n8,069点                            17,040点写真                    工芸\n版画9.9 ％                                23.4 ％\n41.4 ％                                        版画工芸                      彫刻               42.2 ％\n彫刻         1.0 ％                                    2.8 ％\n5.3 ％",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａ美術館の版画作品の点数は、Ｄ美術館のそれよりも多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｃ美術館の彫刻作品の点数は、Ａ美術館とＢ美術館のそれの合計よりも多い。"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｄ美術館の絵画作品の点数は、Ｃ美術館のそれの4 倍以上である。"
+      },
+      {
+        "label_official": "4",
+        "text": "四つの美術館のうち、写真作品の点数が最も多いのはＢ美術館である。"
+      },
+      {
+        "label_official": "5",
+        "text": "四つの美術館の合計をみると、工芸作品の点数は10,000 点よりも多い。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "4つの美術館の所蔵点数と内訳から、確実にいえる最も妥当なものを1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。美術館の所蔵作品。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある年のAからDまでの4つの美術館の所蔵点数と作品の種類別の割合です。確実にいえることとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "各館の内訳を、総点数、絵画、版画、彫刻、工芸、写真、その他の順に読みます。割合は全て%です。Aは6,463点、7.9、70.8、1.6、12.7、1.6、5.4。Bは12,716点、17.1、32.4、0.8、22.5、15.4、11.8。Cは8,069点、10.2、41.4、5.3、1.0、9.9、32.2。Dは17,040点、12.6、42.2、2.8、23.4、14.4、4.6です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。A美術館の版画作品の点数は、D美術館のそれよりも多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。C美術館の彫刻作品の点数は、A美術館とB美術館のそれの合計よりも多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。D美術館の絵画作品の点数は、C美術館のそれの4 倍以上である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。四つの美術館のうち、写真作品の点数が最も多いのはB美術館である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。四つの美術館の合計をみると、工芸作品の点数は10,000 点よりも多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q19.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "4つの美術館の所蔵点数と内訳から、確実にいえる最も妥当なものを1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.11",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は2番。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.12",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "割合だけを比べると、総点数の違いを見落とします。各館の点数に、その種類のパーセントを100で割った値を掛けます。グラフの割合は小数第1位までなので、比較は概数です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、A美術館の版画作品の点数は、D美術館のそれよりも多いという内容です。Aは約4,576点、Dは約7,191点です。Dの方が多いです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、C美術館の彫刻作品の点数は、A美術館とB美術館のそれの合計よりも多いという内容です。Cは約428点。AとBの合計は約205点なので、Cが多いです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、D美術館の絵画作品の点数は、C美術館のそれの4 倍以上であるという内容です。Dは約2,147点、Cは約823点です。約2.6倍で、4倍未満です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、四つの美術館のうち、写真作品の点数が最も多いのはB美術館であるという内容です。Bは約1,958点、Dは約2,454点で、Dが上回ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、四つの美術館の合計をみると、工芸作品の点数は10,000 点よりも多いという内容です。4館の工芸は約821、2,861、81、3,987点で、足しても約7,750点です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q19.18",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "割合を総点数に掛け、点数にそろえてから比べる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ美術館の版画作品の点数は、Ｄ美術館のそれよりも多い。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Ｃ美術館の彫刻作品の点数は、Ａ美術館とＢ美術館のそれの合計よりも多い。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ｄ美術館の絵画作品の点数は、Ｃ美術館のそれの4 倍以上である。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "四つの美術館のうち、写真作品の点数が最も多いのはＢ美術館である。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.16"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "四つの美術館の合計をみると、工芸作品の点数は10,000 点よりも多い。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.17"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題と正答番号",
+      "source": "https://www.jinji.go.jp/content/000016398.pdf#page=31"
+    },
+    {
+      "claim": "サイトの問題データと照合",
+      "source": "15266c12213d62f24a6f1adca6a901ffcd5c07b6:data/questions/koku-hoan-daigakko/2025-annual.json#koku-hoan-daigakko-2025-annual-kiso-q19"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "",
+      "path": "figures/koku-hoan-daigakko-2025-annual-kiso-q19-1.png"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/koku-hoan-daigakko-2025-annual-kiso-q19-1.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.12",
+        "q19.13",
+        "q19.14",
+        "q19.15",
+        "q19.16",
+        "q19.17"
+      ],
+      "kind": "calc",
+      "title": "美術館の所蔵作品",
+      "rows": [
+        [
+          "計算",
+          "総点数 × 部門の割合"
+        ],
+        [
+          "A・Bの彫刻",
+          "約103点 + 約102点"
+        ],
+        [
+          "Cの彫刻",
+          "約428点"
+        ]
+      ],
+      "caption": "割合を総点数に掛け、点数にそろえてから比べる",
+      "progressive": true,
+      "pinned_numbers": [
+        "A 6,463点・B 12,716点",
+        "C 8,069点・D 17,040点"
+      ]
+    }
+  ]
+}

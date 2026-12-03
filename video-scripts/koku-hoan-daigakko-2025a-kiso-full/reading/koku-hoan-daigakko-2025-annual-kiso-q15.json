@@ -1,0 +1,413 @@
+{
+  "question_id": "koku-hoan-daigakko-2025-annual-kiso-q15",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016398.pdf#page=15",
+    "answer_url": "https://www.jinji.go.jp/content/000016398.pdf#page=31",
+    "attribution": "出典：人事院 2025年度 航空保安大学校学生採用試験 基礎能力試験 No. 15。"
+  },
+  "original": {
+    "prompt": "図Ⅰのような、一辺の長さが1 m の立方体の頂点にある駒を、1 から6 までの数字が一つずつ書かれたサイコロを振って出た目に従って、立方体の辺上をたどるように進める。駒は、図ⅡのＯの位置にある場合、サイコロの出た目が1 又は4 なら前後方向（Ｏ→Ｘ又はＯ→X'）、2 又は5 なら左右方向（Ｏ→Ｙ又はＯ→Y'）、3 又は6 なら上下方向（Ｏ→Ｚ又はＯ→Z'）のいずれか進めることができる方向に1 m 進める。\n例えば、駒が頂点Ａにあるときに5 の目が出た場合、駒を左方向（Ｏ→Y'）に進めることができないので、右方向（Ｏ→Ｙ）に1 m 進め、頂点Ｑに移動させる。また、駒が頂点Ｐにあるときに1 の目が出た場合、駒を前方向（Ｏ→Ｘ）に進めることはできないので、後ろ方向（Ｏ→X'）に1 m 進め、頂点Ａに移動させる。\nいま、頂点Ａから始めて、2 回サイコロを振って駒を進めたとき、駒が頂点Ｂにある確率はどれか。\n図Ⅰ                    図Ⅱ\nＺＲ\nＸ\n3 又は6 1 又は4\nＯ\nY'                Ｙ\n2 又は5\nＰ\nＢ\nX'Ａ          Ｑ                                    Z' 1",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1/18"
+      },
+      {
+        "label_official": "2",
+        "text": "1/9"
+      },
+      {
+        "label_official": "3",
+        "text": "1/6"
+      },
+      {
+        "label_official": "4",
+        "text": "2/9"
+      },
+      {
+        "label_official": "5",
+        "text": "5/18"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "立方体の頂点Aから、サイコロを2回振って頂点Bに着く確率を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。立方体上の駒。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一辺1 mの立方体の頂点に駒があります。1から6までの数字が1つずつ書かれたサイコロを振り、出た目に従い辺に沿って進みます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "駒がOにある場合、1か4ならOからXまたはXプライムへ前後、2か5ならOからYまたはYプライムへ左右、3か6ならOからZまたはZプライムへ上下です。それぞれ進める方向に1 m進みます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "Aで5が出ると、左には進めないので右に1 m進んでQへ。Pで1が出ると、前には進めないので後ろに1 m進んでAへ移動します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "Aから2回振って進めたときBにある確率はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.07",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "立方体ではA、P、B、Qが同じ下の面にあります。AからPは前、AからQは右、AからRは上です。Bは下の面でAの対角にあるので、Aから前と右へ辺1本ずつ進んだ位置です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.08",
+      "role": "figure_overview",
+      "source_ref": "figure-2",
+      "say": "方向の対応は前がX、後ろがXプライム、右がY、左がYプライム、上がZ、下がZプライムです。出目1か4が前後、2か5が左右、3か6が上下です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.09",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。18分の1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.10",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。9分の1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.11",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6分の1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.12",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。9分の2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.13",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。18分の5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q15.14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "立方体の頂点Aから、サイコロを2回振って頂点Bに着く確率を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.15",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は4番。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.16",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "1回に進む長さは1 mです。AとBは前後と左右の両方で異なり、高さは同じです。サイコロは前後が1と4、左右が2と5で、それぞれ6通りのうち2通りです。前後から左右、または左右から前後の2順です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、18分の1という内容です。一方の移動順でも各方向に2つずつ出目があり、1通りだけではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.18",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、9分の1という内容です。これは移動順を一方に固定した場合の確率です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.19",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、6分の1という内容です。この値にするには36通り中6通り必要ですが、当たりは各順4通りずつです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.20",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、9分の2という内容です。1順の確率は6分の2を2回掛けて9分の1です。順番が2つあり、足して9分の2です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.21",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、18分の5という内容です。36通り中10通りに当たる値です。実際は8通りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q15.22",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "必要な軸、順番の数、1回の確率に分ける。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1/18",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.17"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1/9",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.18"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1/6",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.19"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2/9",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.20"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5/18",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.21"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題と正答番号",
+      "source": "https://www.jinji.go.jp/content/000016398.pdf#page=31"
+    },
+    {
+      "claim": "サイトの問題データと照合",
+      "source": "15266c12213d62f24a6f1adca6a901ffcd5c07b6:data/questions/koku-hoan-daigakko/2025-annual.json#koku-hoan-daigakko-2025-annual-kiso-q15"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "path": "figures/koku-hoan-daigakko-2025-annual-kiso-q15-1.png"
+    },
+    {
+      "id": "figure-2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "path": "figures/koku-hoan-daigakko-2025-annual-kiso-q15-2.png"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/koku-hoan-daigakko-2025-annual-kiso-q15-1.png"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/koku-hoan-daigakko-2025-annual-kiso-q15-2.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.16",
+        "q15.17",
+        "q15.18",
+        "q15.19",
+        "q15.20",
+        "q15.21"
+      ],
+      "kind": "calc",
+      "title": "立方体上の駒",
+      "rows": [
+        [
+          "必要な移動",
+          "前へ1辺、右へ1辺"
+        ],
+        [
+          "順番",
+          "前後→左右、左右→前後"
+        ],
+        [
+          "確率",
+          "2 × (2/6)² = 2/9"
+        ]
+      ],
+      "caption": "必要な軸、順番の数、1回の確率に分ける",
+      "progressive": true,
+      "pinned_numbers": [
+        "Aから2回",
+        "辺1 m",
+        "前後1・4、左右2・5"
+      ]
+    }
+  ]
+}
