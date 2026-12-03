@@ -1,0 +1,134 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-II-q10-5",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=35",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=41"
+  },
+  "original": {
+    "prompt": "次の記述で適切なものには○、不適切なものには×を解答欄に記入しなさい。\nMIDIは、1本のケーブルで音声信号のみを送受信する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○"
+      },
+      {
+        "label_official": "×",
+        "text": "×"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "MIDIで送る情報について、記述は適切か。",
+    "direction": "other",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10の5。外付け機器の通信規格。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述が適切ならまる、不適切ならばつを答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "MIDIは、1本のケーブルで音声信号のみを送受信する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。適切。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。不適切。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-6",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "MIDIで送る情報について、記述は適切か。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-7",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "音声信号だけを送るという記述です。MIDIでは、鍵盤のどの音を押したか、強さや長さなどの演奏の指示を送ります。その指示を音源が受けて音を作ります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-9",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "音そのものを送る方式と、音を作るための指示を送る方式を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○",
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "×",
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": []
+}

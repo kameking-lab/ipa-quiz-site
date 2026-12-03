@@ -1,0 +1,167 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-II-q18-5",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=38",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=41"
+  },
+  "original": {
+    "prompt": "次の記述で適切なものには○、不適切なものには×を解答欄に記入しなさい。\n電流容量が100AのPC室で、消費電力250Wのデスクトップパソコン一式を40セット、消費電力1000Wのレーザプリンタを2台設置し、すべての機器を同時に使っている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○"
+      },
+      {
+        "label_official": "×",
+        "text": "×"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "電流容量100 AのPC室で指定の機器42台を同時に使うのは適切か。",
+    "direction": "other",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18の5。機器の消費電力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述が適切ならまる、不適切ならばつを答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電流容量が100AのPC室で、消費電力250Wのデスクトップパソコン一式を40セット、消費電力1000Wのレーザプリンタを2台設置し、すべての機器を同時に使っている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。適切。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。不適切。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-6",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電流容量100 AのPC室で指定の機器42台を同時に使うのは適切か。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-7",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "全機器を同時に使う記述です。250 Wが40セットで10,000 W、1,000 Wが2台で2,000 Wです。合計12,000 Wを電源100 Vで割ると120 Aになり、設問の100 Aを超えます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-9",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最初に全機器の台数を反映し、合計から必要な電流を計算します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○",
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "×",
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "同時に使う機器の電流",
+      "pinned_numbers": [
+        [
+          "電源",
+          "100 V"
+        ],
+        [
+          "電流容量",
+          "100 A"
+        ]
+      ],
+      "rows": [
+        [
+          "パソコン",
+          "250×40 = 10,000 W"
+        ],
+        [
+          "全機器",
+          "10,000 + 2,000 = 12,000 W"
+        ],
+        [
+          "電流",
+          "12,000 ÷ 100 = 120 A"
+        ]
+      ],
+      "progressive": true,
+      "caption": "合計電力から電流を計算",
+      "after_segment": "reason-8"
+    }
+  ]
+}

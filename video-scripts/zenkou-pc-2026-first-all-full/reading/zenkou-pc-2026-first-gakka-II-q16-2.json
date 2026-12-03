@@ -1,0 +1,134 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-II-q16-2",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=37",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=41"
+  },
+  "original": {
+    "prompt": "次の記述で適切なものには○、不適切なものには×を解答欄に記入しなさい。\nインターネット技術を利用した企業内のネットワークをPANという。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○"
+      },
+      {
+        "label_official": "×",
+        "text": "×"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "企業内ネットワークの名称について、記述は適切か。",
+    "direction": "other",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16の2。接続とネットワークの範囲。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述が適切ならまる、不適切ならばつを答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "インターネット技術を利用した企業内のネットワークをPANという。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。適切。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。不適切。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-6",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "企業内ネットワークの名称について、記述は適切か。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-7",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "企業内ネットワークをPANと呼ぶという記述です。一般にはイントラネットといいます。PANは個人の機器同士を結ぶ小さな範囲のネットワークです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-9",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "会社内か、個人の周りかで、ネットワークの呼び方が変わります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○",
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "×",
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": []
+}

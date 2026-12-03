@@ -1,0 +1,167 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-II-q18-4",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=38",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=41"
+  },
+  "original": {
+    "prompt": "次の記述で適切なものには○、不適切なものには×を解答欄に記入しなさい。\n電流容量が15Aのコンセントから、消費電力100Wのパソコンを10台、消費電力80Wのインクジェットプリンタを1台、消費電力50Wの無線ルータを1台設置し、すべての機器を同時に使っている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○"
+      },
+      {
+        "label_official": "×",
+        "text": "×"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "15 Aのコンセントで指定の機器12台を同時に使うのは適切か。",
+    "direction": "other",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18の4。機器の消費電力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述が適切ならまる、不適切ならばつを答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電流容量が15Aのコンセントから、消費電力100Wのパソコンを10台、消費電力80Wのインクジェットプリンタを1台、消費電力50Wの無線ルータを1台設置し、すべての機器を同時に使っている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。適切。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。不適切。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-6",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "15 Aのコンセントで指定の機器12台を同時に使うのは適切か。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-7",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "全機器を同時に使う記述です。電源を100 Vとして、100 Wを10台分で1,000 W、80 Wと50 Wを加えると1,130 Wです。100 Vで割ると11.3 Aです。15 Aより小さいので、設問の定格値の条件では適切と判断します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-9",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同時に使う機器の消費電力を合計し、電源の電圧で割って定格電流と比べます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "○",
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "×",
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "同時に使う機器の電流",
+      "pinned_numbers": [
+        [
+          "電源",
+          "100 V"
+        ],
+        [
+          "電流容量",
+          "15 A"
+        ]
+      ],
+      "rows": [
+        [
+          "パソコン",
+          "100×10 = 1,000 W"
+        ],
+        [
+          "全機器",
+          "1,000 + 80 + 50 = 1,130 W"
+        ],
+        [
+          "電流",
+          "1,130 ÷ 100 = 11.3 A"
+        ]
+      ],
+      "progressive": true,
+      "caption": "合計電力から電流を計算",
+      "after_segment": "reason-8"
+    }
+  ]
+}

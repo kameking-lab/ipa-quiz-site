@@ -1,0 +1,255 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-II-q4",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=33",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=41"
+  },
+  "original": {
+    "prompt": "次の図で、ファイル”P1014.jpg”までの絶対パスの示し方として正しいものを解答群より選び、記号で答えなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "C:¥Document and Settings¥All Users¥Documents¥P1014.jpg"
+      },
+      {
+        "label_official": "イ",
+        "text": "F:¥data¥Documents¥MUSIC¥Photo¥P1014.jpg"
+      },
+      {
+        "label_official": "ウ",
+        "text": "F:¥data¥Photo¥P1014.jpg"
+      },
+      {
+        "label_official": "エ",
+        "text": "F:¥Photo¥P1014.jpg"
+      },
+      {
+        "label_official": "オ",
+        "text": "F:¥P1014.jpg"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "Fドライブの階層図で、P1014.jpgまでの絶対パスはどれか。",
+    "direction": "correct",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。絶対パス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "左の階層はFドライブの下にdata、その下にDocuments、MUSIC、Photo、Toolsの4項目が同じ深さに並びます。Photoが選ばれ、右側のファイル一覧でP1014.jpgが枠で囲まれています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の図で、ファイル”P1014.jpg”までの絶対パスの示し方として正しいものを解答群より選び、記号で答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。Cドライブの、Document and Settingsの中の、All Usersの中の、Documentsの中の、P1014ドットjpg。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。Fドライブの、dataの中の、Documentsの中の、MUSICの中の、Photoの中の、P1014ドットjpg。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。Fドライブの、dataの中の、Photoの中の、P1014ドットjpg。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。Fドライブの、Photoの中の、P1014ドットjpg。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。Fドライブの、P1014ドットjpg。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "Fドライブの階層図で、P1014.jpgまでの絶対パスはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。Fドライブ、data、Photo、P1014.jpgの順です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。CドライブのDocumentsを通る指定です。図のファイルはFドライブ側にあります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。Fドライブからdata、Documents、MUSIC、Photoへ順に入る指定です。DocumentsとMUSICとPhotoは同じ段に並びます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。Fドライブのdataに入って、次にPhotoを開くとP1014.jpgがあります。絶対パスはドライブから全部たどった場所を表します。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。Fドライブ直下のPhotoを開く指定です。図のPhotoはdataの下にあるので、dataの指定が必要です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オ。Fドライブ直下にファイルがあるという指定です。図ではdataとPhotoの2段が間にあります。",
+      "transform_codes": [],
+      "choice_label": "オ"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "絶対パスはドライブから始め、同じ段の項目を混ぜずに、目的のファイルまで1段ずつたどります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "C:¥Document and Settings¥All Users¥Documents¥P1014.jpg",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "F:¥data¥Documents¥MUSIC¥Photo¥P1014.jpg",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "F:¥data¥Photo¥P1014.jpg",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "F:¥Photo¥P1014.jpg",
+      "reason_mode": "detailed",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "F:¥P1014.jpg",
+      "reason_mode": "detailed",
+      "covered_by": "reason-16"
+    }
+  ],
+  "symbols": [],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/zenkou-pc-2026-first-gakka-II-q4-1.png",
+      "page": 33,
+      "bbox": [
+        90,
+        313,
+        535,
+        532
+      ]
+    }
+  ]
+}

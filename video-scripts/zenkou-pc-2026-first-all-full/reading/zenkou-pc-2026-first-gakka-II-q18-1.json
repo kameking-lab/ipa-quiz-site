@@ -1,0 +1,157 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-II-q18-1",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=38",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=41"
+  },
+  "original": {
+    "prompt": "次の行為で適切なものには○、不適切なものには×を解答欄に記入しなさい。\nコンピュータの配置を①のようにした。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○"
+      },
+      {
+        "label_official": "×",
+        "text": "×"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "照明光と自然光の向きを踏まえ、図のコンピュータの配置1は適切か。",
+    "direction": "other",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18の1。画面と光の向き。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "左端の席で、パソコンの画面は左の椅子に向いています。照明光は左上から、自然光は上から届きます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンピュータを図の位置に置きました。適切ならまる、不適切ならばつを答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。適切。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。不適切。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "照明光と自然光の向きを踏まえ、図のコンピュータの配置1は適切か。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "左端の配置です。画面の正面側に左上からの照明光が入りやすく、映り込みで読みにくくなります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "画面を置くときは、光の向きと画面の正面の向きを比べ、反射で見えづらくならないか確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "×",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/zenkou-pc-2026-first-gakka-II-q18-1-1.png",
+      "page": 38,
+      "bbox": [
+        66,
+        245,
+        478,
+        569
+      ]
+    }
+  ]
+}
