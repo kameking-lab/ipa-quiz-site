@@ -1,0 +1,716 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2025-annual-keiei-joho-q12",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/F1JI2025.pdf#page=13",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/f_v2_20250902.pdf#page=1"
+  },
+  "original": {
+    "prompt": "あるメーカーでは、カスタマーサポートや新製品のプロモーションなどのため\nに、Web サイトを通じて顧客にユーザ登録と購入した商品の登録を働きかけてい\nる。以下に示す「登録ユーザ」表は、ユーザ登録済みの顧客に関するデータを表し、\nまた「商品登録管理」表は、ユーザ登録済みの顧客が自身で登録した、購入済み商品\nに関するデータを表している。なお、ユーザ登録をしている顧客の中には、商品登\n録を行っていない者もいる。\n登録ユーザ\n顧客ID\nアカウント名\n氏名\nC0001\nkeizai.ichiro\n経済 一郎\nC0002\nseisaku.jiro\n政策 次郎\nC0003\nzaimu.saburo\n財務 三郎\nC0004\nkaikei.haruka\n会計 春香\nC0005\nkeiei.natsumi\n経営 夏美\nC0006\nun-ei.akiko\n運営 秋子\nC0007\nhomu.fuyumi\n法務 冬美\n…\n…\n…\n商品登録管理\n管理番号\n顧客ID\n商品コード\n製造番号\n1\nC0004\nP102\n2001U\n2\nC0003\nP103\n3020A\n3\nC0004\nP102\n2012X\n4\nC0006\nP101\n1098Z\n5\nC0001\nP101\n1051B\n6\nC0007\nP104\n4035K\n7\nC0006\nP103\n3077C\n8\nC0004\nP102\n2073Y\n9\nC0006\nP103\n3099G\n10\nC0004\nP101\n1022S\n…\n…\n…\n…\n　この2 つのデータから、登録ユーザごとの商品登録状況を確認するために、次に\n示す「購入商品登録状況」表を得ることを考える。\n\n購入商品登録状況\n顧客ID\nアカウント名\n商品コード\n登録台数\nC0001\nkeizai.ichiro\nP101\n1\nC0002\nseisaku.jiro\n0\nC0003\nzaimu.saburo\nP103\n1\nC0004\nkaikei.haruka\nP102\n3\nC0004\nkaikei.haruka\nP101\n1\nC0005\nkeiei.natsumi\n0\nC0006\nun-ei.akiko\nP103\n2\nC0006\nun-ei.akiko\nP101\n1\nC0007\nhomu.fuyumi\nP104\n1\n…\n…\n…\n…\n　以下のSQL 文の空欄①と②に入る語句の組み合わせとして、最も適切なものを\n下記の解答群から選べ。ただし、「購入商品登録状況」表の空欄は、データがないこ\nとを意味する。\n【SQL 文】\nSELECT\n　登録ユーザ. 顧客ID，\n　登録ユーザ. アカウント名，\n　商品登録管理. 商品コード，\n　COUNT（商品登録管理. 商品コード）　AS　登録台数\nFROM\n　登録ユーザ \n①\n 商品登録管理\n　　ON　登録ユーザ. 顧客ID = 商品登録管理. 顧客ID\nGROUP BY \n②\nORDER BY　登録ユーザ. 顧客ID　ASC，登録台数　DESC;",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "①：INNER JOIN　　②：登録ユーザ. 顧客ID，商品登録管理. 商品コード"
+      },
+      {
+        "label_official": "イ",
+        "text": "①：INNER JOIN　　②：登録ユーザ. 顧客ID，登録台数"
+      },
+      {
+        "label_official": "ウ",
+        "text": "①：RIGHT OUTER JOIN　　②：登録ユーザ. 顧客ID"
+      },
+      {
+        "label_official": "エ",
+        "text": "①：LEFT OUTER JOIN　　②：登録ユーザ. 顧客ID，商品登録管理. 商品コード"
+      },
+      {
+        "label_official": "オ",
+        "text": "①：LEFT OUTER JOIN　　②：登録ユーザ. 顧客ID，登録台数"
+      }
+    ],
+    "answer_official_label": [
+      "ア",
+      "イ",
+      "ウ",
+      "エ",
+      "オ"
+    ],
+    "official_grading": {
+      "type": "all_candidates_correct",
+      "effective_date": "2025-09-02",
+      "label_as_published": "－"
+    }
+  },
+  "ask": {
+    "text": "購入商品登録状況を得るSQLの空欄1と2に入る最も適切な組み合わせを選べ。",
+    "direction": "correct",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。SQLの結合と集計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "登録ユーザ表は顧客IDごとに1行、商品登録管理表は登録した商品ごとに1行です。購入商品登録状況表では、顧客と商品コードごとに台数を示し、商品が未登録の顧客も0台で残します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるメーカーでは、カスタマーサポートや新製品のプロモーションなどのために、Web サイトを通じて顧客にユーザ登録と購入した商品の登録を働きかけている。以下に示す「登録ユーザ」表は、ユーザ登録済みの顧客に関するデータを表し、また「商品登録管理」表は、ユーザ登録済みの顧客が自身で登録した、購入済み商品に関するデータを表している。なお、ユーザ登録をしている顧客の中には、商品登録を行っていない者もいる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-5",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "登録ユーザ表。項目は、顧客ID、アカウント名、氏名。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-6",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客IDはC0001、アカウント名はkeizai.ichiro、氏名は経済 一郎。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-7",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客IDはC0002、アカウント名はseisaku.jiro、氏名は政策 次郎。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-8",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客IDはC0003、アカウント名はzaimu.saburo、氏名は財務 三郎。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-9",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客IDはC0004、アカウント名はkaikei.haruka、氏名は会計 春香。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-10",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客IDはC0005、アカウント名はkeiei.natsumi、氏名は経営 夏美。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-11",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客IDはC0006、アカウント名はun-ei.akiko、氏名は運営 秋子。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-12",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客IDはC0007、アカウント名はhomu.fuyumi、氏名は法務 冬美。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-13",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表には続きがあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-14",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "商品登録管理表。項目は、管理番号、顧客ID、商品コード、製造番号。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-15",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管理番号は1、顧客IDはC0004、商品コードはP102、製造番号は2001U。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-16",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管理番号は2、顧客IDはC0003、商品コードはP103、製造番号は3020A。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-17",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管理番号は3、顧客IDはC0004、商品コードはP102、製造番号は2012X。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-18",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管理番号は4、顧客IDはC0006、商品コードはP101、製造番号は1098Z。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-19",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管理番号は5、顧客IDはC0001、商品コードはP101、製造番号は1051B。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-20",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管理番号は6、顧客IDはC0007、商品コードはP104、製造番号は4035K。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-21",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管理番号は7、顧客IDはC0006、商品コードはP103、製造番号は3077C。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-22",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管理番号は8、顧客IDはC0004、商品コードはP102、製造番号は2073Y。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-23",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管理番号は9、顧客IDはC0006、商品コードはP103、製造番号は3099G。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-24",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管理番号は10、顧客IDはC0004、商品コードはP101、製造番号は1022S。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-25",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表には続きがあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-26",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この2 つのデータから、登録ユーザごとの商品登録状況を確認するために、次に示す「購入商品登録状況」表を得ることを考える。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-27",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "購入商品登録状況表。項目は、顧客ID、アカウント名、商品コード、登録台数。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-28",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客IDはC0001、アカウント名はkeizai.ichiro、商品コードはP101、登録台数は1。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-29",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客IDはC0002、アカウント名はseisaku.jiro、商品コードは空欄、登録台数は0。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-30",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客IDはC0003、アカウント名はzaimu.saburo、商品コードはP103、登録台数は1。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-31",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客IDはC0004、アカウント名はkaikei.haruka、商品コードはP102、登録台数は3。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-32",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客IDはC0004、アカウント名はkaikei.haruka、商品コードはP101、登録台数は1。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-33",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客IDはC0005、アカウント名はkeiei.natsumi、商品コードは空欄、登録台数は0。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-34",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客IDはC0006、アカウント名はun-ei.akiko、商品コードはP103、登録台数は2。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-35",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客IDはC0006、アカウント名はun-ei.akiko、商品コードはP101、登録台数は1。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-36",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客IDはC0007、アカウント名はhomu.fuyumi、商品コードはP104、登録台数は1。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-37",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表には続きがあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-38",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下のSQL 文の空欄1と2に入る語句の組み合わせとして、最も適切なものを下記の解答群から選べ。ただし、「購入商品登録状況」表の空欄は、データがないことを意味する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-39",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "SQL文。SELECTで、登録ユーザの顧客ID、登録ユーザのアカウント名、商品登録管理の商品コード、そして商品登録管理の商品コードのCOUNTを登録台数として選びます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-40",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "FROMは、登録ユーザ、空欄1、商品登録管理です。ONの条件は、登録ユーザの顧客IDと商品登録管理の顧客IDが等しいことです。GROUP BYは空欄2です。ORDER BYでは、登録ユーザの顧客IDをASCで昇順、登録台数をDESCで降順に並べます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-41",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。空欄1、INNER JOIN。空欄2、登録ユーザの顧客IDと商品登録管理の商品コード。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-42",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄1、INNER JOIN。空欄2、登録ユーザの顧客IDと登録台数。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-43",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。空欄1、RIGHT OUTER JOIN。空欄2、登録ユーザの顧客ID。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-44",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。空欄1、LEFT OUTER JOIN。空欄2、登録ユーザの顧客IDと商品登録管理の商品コード。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-45",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。空欄1、LEFT OUTER JOIN。空欄2、登録ユーザの顧客IDと登録台数。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "ask-46",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "購入商品登録状況を得るSQLの空欄1と2に入る最も適切な組み合わせを選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-47",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の正答欄は横線です。9月2日の訂正により、すべての受験者の解答が正解として扱われました。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-48",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。空欄1が内部結合です。両方の表に同じ顧客IDがある行だけを残すため、商品を登録していないC0002などが消えます。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-49",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。内部結合を使い、登録台数をグループ分けに使います。商品を登録していない人が消えます。登録台数は数えた結果なので、商品コードの代わりにはなりません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-50",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。右外部結合で、右側の商品登録管理表の全行を残します。左側の登録ユーザ表だけにいる人を残すという目的には合いません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-51",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。左外部結合で、顧客IDと商品コードでまとめます。この組み合わせは集計したい単位に合います。ただし、選び出すアカウント名をグループ分けに明示していません。顧客IDからアカウント名が一意に決まるとSQLの実行環境が認めるかで、使えるかが変わります。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-52",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オ。左外部結合なら、商品登録のない人も残ります。ただし、登録台数は集計した後の値です。同じ台数でも別の商品はあるので、商品コードでグループを分けます。",
+      "transform_codes": [],
+      "choice_label": "オ"
+    },
+    {
+      "id": "summary-53",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "集計の前に、結合で残す行と、どの項目ごとに件数を数えるかを確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "①：INNER JOIN　　②：登録ユーザ. 顧客ID，商品登録管理. 商品コード",
+      "reason_mode": "detailed",
+      "covered_by": "reason-48"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "①：INNER JOIN　　②：登録ユーザ. 顧客ID，登録台数",
+      "reason_mode": "detailed",
+      "covered_by": "reason-49"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "①：RIGHT OUTER JOIN　　②：登録ユーザ. 顧客ID",
+      "reason_mode": "detailed",
+      "covered_by": "reason-50"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "①：LEFT OUTER JOIN　　②：登録ユーザ. 顧客ID，商品登録管理. 商品コード",
+      "reason_mode": "detailed",
+      "covered_by": "reason-51"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "correct",
+      "judgement_span": "①：LEFT OUTER JOIN　　②：登録ユーザ. 顧客ID，登録台数",
+      "reason_mode": "detailed",
+      "covered_by": "reason-52"
+    }
+  ],
+  "symbols": [
+    {
+      "symbol": "Web",
+      "reading": "ウェブ"
+    },
+    {
+      "symbol": "SQL",
+      "reading": "エスキューエル"
+    },
+    {
+      "symbol": "ID",
+      "reading": "アイディー"
+    },
+    {
+      "symbol": "SELECT",
+      "reading": "セレクト"
+    },
+    {
+      "symbol": "COUNT",
+      "reading": "カウント"
+    },
+    {
+      "symbol": "FROM",
+      "reading": "フロム"
+    },
+    {
+      "symbol": "ON",
+      "reading": "オン"
+    },
+    {
+      "symbol": "ASC",
+      "reading": "アスク"
+    },
+    {
+      "symbol": "DESC",
+      "reading": "デスク"
+    },
+    {
+      "symbol": "GROUP BY",
+      "reading": "グループバイ"
+    },
+    {
+      "symbol": "ORDER BY",
+      "reading": "オーダーバイ"
+    },
+    {
+      "symbol": "INNER JOIN",
+      "reading": "インナージョイン"
+    },
+    {
+      "symbol": "LEFT OUTER JOIN",
+      "reading": "レフトアウタージョイン"
+    },
+    {
+      "symbol": "RIGHT OUTER JOIN",
+      "reading": "ライトアウタージョイン"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/chusho-kigyo-shindanshi-2025-annual-keiei-joho-q12-1.png",
+      "page": 13,
+      "bbox": [
+        148,
+        225,
+        374,
+        388
+      ]
+    },
+    {
+      "kind": "figure",
+      "path": "figures/chusho-kigyo-shindanshi-2025-annual-keiei-joho-q12-2.png",
+      "page": 13,
+      "bbox": [
+        143,
+        390,
+        374,
+        603
+      ]
+    },
+    {
+      "kind": "figure",
+      "path": "figures/chusho-kigyo-shindanshi-2025-annual-keiei-joho-q12-3.png",
+      "page": 14,
+      "bbox": [
+        128,
+        75,
+        408,
+        274
+      ]
+    },
+    {
+      "kind": "figure",
+      "path": "figures/chusho-kigyo-shindanshi-2025-annual-keiei-joho-q12-4.png",
+      "page": 14,
+      "bbox": [
+        69,
+        369,
+        350,
+        599
+      ]
+    }
+  ]
+}
