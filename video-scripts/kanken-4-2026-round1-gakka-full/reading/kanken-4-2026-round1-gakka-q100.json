@@ -1,0 +1,102 @@
+{
+  "question_id": "kanken-4-2026-round1-gakka-q100",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.kanken.or.jp/kanken/grades/sample/data/outline_degree_example_4m_3.pdf#page=2",
+    "answer_url": "https://www.kanken.or.jp/kanken/grades/sample/data/outline_degree_example_4k_3.pdf#page=1"
+  },
+  "original": {
+    "prompt": "誤字一字と、それに代わる正しい漢字一字を答えなさい。",
+    "conditions": [
+      "人間による巣の除去がツバメの減少の要因の一つだと専門家が指適した。"
+    ],
+    "choices": [],
+    "answer_official_label": "誤：適　正：摘",
+    "answer_official_text": "誤：適　正：摘",
+    "official_question_label": "（九）5"
+  },
+  "ask": {
+    "text": "誤字一字と、それに代わる正しい漢字一字を答えなさい。",
+    "direction": "correct",
+    "selection": "written"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問100。誤字訂正。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "誤字一字と、それに代わる正しい漢字一字を答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "text",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "人間による巣の除去がツバメの減少の要因の一つだと専門家が指、適切の適、した。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "target",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "文の途中で字を例に挙げて説明します。その字を含め、文全体から誤字を探してください。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "誤字一字と、それに代わる正しい漢字一字を答えなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "誤字は適切の適。正しくは摘み取るの摘です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "conditions[0]",
+      "say": "この文脈では「指摘」と書く。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ音の字でも意味が違うので、熟語の意味と文脈を照らし合わせます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": []
+}
