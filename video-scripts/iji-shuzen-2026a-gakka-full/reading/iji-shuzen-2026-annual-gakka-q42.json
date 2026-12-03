@@ -1,0 +1,199 @@
+{
+  "question_id": "iji-shuzen-2026-annual-gakka-q42",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/iji/iji_R08/2026mondai.pdf#page=24",
+    "answer_url": "https://www.kanrikyo.or.jp/iji/iji_R08/2026seikai.pdf#page=1",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "電気設備に関する次の記述のうち、最も不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "マンションの電気設備は、電力設備、防災設備、情報通信設備等に区分される。"
+      },
+      {
+        "label_official": "2",
+        "text": "マンションの住戸内配線は、IHクッキングヒーター等に対応するため、対応電圧の大きい三相 3 線式が主流となっている。"
+      },
+      {
+        "label_official": "3",
+        "text": "電気設備に関する技術的な規制を定めた経済産業省令には、発電所、送電線、変電所、配電線から屋内配線、電気使用機械器具に至る全ての電気設備が包含されている。"
+      },
+      {
+        "label_official": "4",
+        "text": "「内線規程」は、「電気設備に関する技術基準を定める省令」及び「電気設備技術基準の解釈」に規定されている事項のうち、屋内配線、電気使用機械器具を中心に分かりやすく解説し、電気需要家の利便を考慮して推奨すべき事項についても定めている民間規格である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "マンションの電気設備について、最も不適切な記述を1つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。マンションの電気設備。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電気設備に関する次の記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1。マンションの電気設備は、電力設備、防災設備、情報通信設備等に区分される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2。マンションの住戸内配線は、IHクッキングヒーター等に対応するため、対応電圧の大きい三相 3 線式が主流となっている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3。電気設備に関する技術的な規制を定めた経済産業省令には、発電所、送電線、変電所、配電線から屋内配線、電気使用機械器具に至る全ての電気設備が包含されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4。「内線規程」は、「電気設備に関する技術基準を定める省令」及び「電気設備技術基準の解釈」に規定されている事項のうち、屋内配線、電気使用機械器具を中心に分かりやすく解説し、電気需要家の利便を考慮して推奨すべき事項についても定めている民間規格である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マンションの電気設備について、最も不適切な記述を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は2番。マンションの住戸内配線は、IHクッキングヒーター等に対応するため、対応電圧の大きい三相 3 線式が主流となっている。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1。「マンションの電気設備は、電力設備、防災設備、情報通信設備等に区分される」という選択肢です。電力を供給する設備、火災などに備える設備、情報を伝える設備など、目的によって区分します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2。「マンションの住戸内配線は、IHクッキングヒーター等に対応するため、対応電圧の大きい三相 3 線式が主流となっている」という選択肢です。住戸で100 Vと200 Vを使い分けるのは単相3線式です。三相3線式は主に動力用の電源方式です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3。「電気設備に関する技術的な規制を定めた経済産業省令には、発電所、送電線、変電所、配電線から屋内配線、電気使用機械器具に至る全ての電気設備が包含されている」という選択肢です。電気設備の技術基準を定める省令は、発電所や送配電に限らず、屋内配線や電気使用機械器具まで対象にします。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4。「「内線規程」は、「電気設備に関する技術基準を定める省令」及び「電気設備技術基準の解釈」に規定されている事項のうち、屋内配線、電気使用機械器具を中心に分かりやすく解説し、電気需要家の利便を考慮して推奨すべき事項についても定めている民間規格である」という選択肢です。内線規程は法令を踏まえ、建物内で配線や器具を安全に設置する方法や推奨事項を示した民間規格です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "住戸の配線は、一般に単相3線式です。中性線と片側の線を使えば100 V、両側の線を使えば200 Vを取り出せるので、同じ方式で照明にもIH調理器にも対応できます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "マンションの電気設備は、電力設備、防災設備、情報通信設備等に区分される。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "マンションの住戸内配線は、IHクッキングヒーター等に対応するため、対応電圧の大きい三相 3 線式が主流となっている。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "電気設備に関する技術的な規制を定めた経済産業省令には、発電所、送電線、変電所、配電線から屋内配線、電気使用機械器具に至る全ての電気設備が包含されている。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "「内線規程」は、「電気設備に関する技術基準を定める省令」及び「電気設備技術基準の解釈」に規定されている事項のうち、屋内配線、電気使用機械器具を中心に分かりやすく解説し、電気需要家の利便を考慮して推奨すべき事項についても定めている民間規格である。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ]
+}

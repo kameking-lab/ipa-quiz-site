@@ -1,0 +1,199 @@
+{
+  "question_id": "iji-shuzen-2026-annual-gakka-q37",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/iji/iji_R08/2026mondai.pdf#page=22",
+    "answer_url": "https://www.kanrikyo.or.jp/iji/iji_R08/2026seikai.pdf#page=1",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "消防用設備等に関する次の記述のうち、最も不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "マンションに設置される消防用設備等のうち、自動火災報知設備やガス漏れ火災警報設備は「警報設備」に分類される。"
+      },
+      {
+        "label_official": "2",
+        "text": "屋内消火栓設備のうち、従来設置されている 1 号消火栓は 2 人以上で操作するものであるが、2 号消火栓や易操作性 1 号消火栓は 1 人で操作できる。"
+      },
+      {
+        "label_official": "3",
+        "text": "共同住宅における消火器の設置は、階ごとに各部分から消火器（大型消火器を除く）までの歩行距離が 20 m以下となるように行う。"
+      },
+      {
+        "label_official": "4",
+        "text": "スプリンクラー設備は、火災の感知から消火まで自動で行う初期消火に有効な設備であり、一般地域では配管内に加圧空気を充てんする閉鎖型乾式が用いられる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "消防用設備について、最も不適切な記述を1つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。消防用設備。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消防用設備等に関する次の記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1。マンションに設置される消防用設備等のうち、自動火災報知設備やガス漏れ火災警報設備は「警報設備」に分類される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2。屋内消火栓設備のうち、従来設置されている 1 号消火栓は 2 人以上で操作するものであるが、2 号消火栓や易操作性 1 号消火栓は 1 人で操作できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3。共同住宅における消火器の設置は、階ごとに各部分から消火器（大型消火器を除く）までの歩行距離が 20 m以下となるように行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4。スプリンクラー設備は、火災の感知から消火まで自動で行う初期消火に有効な設備であり、一般地域では配管内に加圧空気を充てんする閉鎖型乾式が用いられる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防用設備について、最も不適切な記述を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は4番。スプリンクラー設備は、火災の感知から消火まで自動で行う初期消火に有効な設備であり、一般地域では配管内に加圧空気を充てんする閉鎖型乾式が用いられる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1。「マンションに設置される消防用設備等のうち、自動火災報知設備やガス漏れ火災警報設備は「警報設備」に分類される」という選択肢です。自動火災報知設備やガス漏れ火災警報設備は、異常を検知して知らせる役割があるため警報設備です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2。「屋内消火栓設備のうち、従来設置されている 1 号消火栓は 2 人以上で操作するものであるが、2 号消火栓や易操作性 1 号消火栓は 1 人で操作できる」という選択肢です。従来の1号はホースを扱う人と操作する人が必要ですが、2号と易操作性1号は一人で扱えます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3。「共同住宅における消火器の設置は、階ごとに各部分から消火器（大型消火器を除く）までの歩行距離が 20 m以下となるように行う」という選択肢です。消火器は火災時にすぐ取りに行けるよう、同じ階の各部分から歩いて20 m以内に配置します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4。「スプリンクラー設備は、火災の感知から消火まで自動で行う初期消火に有効な設備であり、一般地域では配管内に加圧空気を充てんする閉鎖型乾式が用いられる」という選択肢です。乾式は凍結の懸念がある場所などに用いる方式です。一般的な場所では配管に水が入っている湿式を用います。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "閉鎖型のスプリンクラーは、火災の熱で散水口が開き、水をまきます。通常は配管に水が入った湿式を使い、凍結のおそれがある場所などに配管を加圧空気で満たす乾式を用います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "マンションに設置される消防用設備等のうち、自動火災報知設備やガス漏れ火災警報設備は「警報設備」に分類される。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "屋内消火栓設備のうち、従来設置されている 1 号消火栓は 2 人以上で操作するものであるが、2 号消火栓や易操作性 1 号消火栓は 1 人で操作できる。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "共同住宅における消火器の設置は、階ごとに各部分から消火器（大型消火器を除く）までの歩行距離が 20 m以下となるように行う。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "スプリンクラー設備は、火災の感知から消火まで自動で行う初期消火に有効な設備であり、一般地域では配管内に加圧空気を充てんする閉鎖型乾式が用いられる。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ]
+}
