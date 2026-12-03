@@ -1,0 +1,121 @@
+{
+  "question_id": "katei-shokumotsu-2025-late-shokumotsu-2-q11-1",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku2_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku2_kaito.pdf#page=1"
+  },
+  "original": {
+    "prompt": "次の（1）・（2）の問いの答えを解答欄に記入しなさい。ただし、1人分は150gとし、塩分濃度は0.8%とする。（1）2人分の汁物を作る場合、塩としょうゆの塩分割合を1：1とする時、塩は何g使用したらよいか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "1.2"
+  },
+  "ask": {
+    "text": "1人分150グラム、塩分0.8パーセントの汁物2人分で、塩としょうゆの塩分が同量なら塩は何グラムですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11の1.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11の1。汁物に加える塩の重さ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11の1.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の（1）・（2）の問いの答えを解答欄に記入しなさい。ただし、1人分は150gとし、塩分濃度は0.8パーセントとする。（1）2人分の汁物を作る場合、塩としょうゆの塩分割合を1対1とする時、塩は何g使用したらよいか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11の1.ask02",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1人分150グラム、塩分0.8パーセントの汁物2人分で、塩としょうゆの塩分が同量なら塩は何グラムですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11の1.reveal03",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は1.2グラムです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11の1.reason04",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "汁は150グラムが2人分なので300グラムです。0.8パーセントは0.008倍です。300に0.008を掛けると全塩分は2.4グラム。塩としょうゆで半分ずつ負担するので、2で割って1.2グラムです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11の1.summary05",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "まず汁全体の塩分を求め、その後で塩としょうゆの負担を分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11の1.reason04"
+      ],
+      "kind": "calc",
+      "title": "汁物に加える塩の重さ",
+      "rows": [
+        [
+          "汁の量",
+          "150 × 2 = 300 g"
+        ],
+        [
+          "全塩分",
+          "300 × 0.008 = 2.4 g"
+        ],
+        [
+          "塩の分",
+          "2.4 ÷ 2 = 1.2 g"
+        ]
+      ],
+      "progressive": true,
+      "caption": "汁物に加える塩の重さ",
+      "pinned_numbers": [
+        "1人150 g",
+        "2人分",
+        "塩分0.8%",
+        "塩：しょうゆ = 1：1"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式解答 1.2",
+      "source": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku2_kaito.pdf#page=1"
+    }
+  ]
+}

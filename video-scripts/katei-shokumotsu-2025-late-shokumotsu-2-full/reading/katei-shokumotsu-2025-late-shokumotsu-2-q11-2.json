@@ -1,0 +1,132 @@
+{
+  "question_id": "katei-shokumotsu-2025-late-shokumotsu-2-q11-2",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku2_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku2_kaito.pdf#page=1"
+  },
+  "original": {
+    "prompt": "次の（1）・（2）の問いの答えを解答欄に記入しなさい。ただし、1人分は150gとし、塩分濃度は0.8%とする。（2）（1）の場合、塩は小さじで何杯か。整数又は分数で答えなさい。",
+    "conditions": [
+      "（1）2人分の汁物を作る場合、塩としょうゆの塩分割合を1：1とする時、塩は何g使用したらよいか。"
+    ],
+    "choices": [],
+    "answer_official_label": "小さじ 1/5 杯"
+  },
+  "ask": {
+    "text": "1人150グラム、塩分0.8パーセントの汁物2人分の塩分を等分します。塩は小さじ何杯ですか。整数か分数で答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11の2.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11の2。小さじへの換算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11の2.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の（1）・（2）の問いの答えを解答欄に記入しなさい。ただし、1人分は150gとし、塩分濃度は0.8パーセントとする。（2）（1）の場合、塩は小さじで何杯か。整数又は分数で答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11の2.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "（1）2人分の汁物を作る場合、塩としょうゆの塩分割合を1対1とする時、塩は何g使用したらよいか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11の2.ask03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1人150グラム、塩分0.8パーセントの汁物2人分の塩分を等分します。塩は小さじ何杯ですか。整数か分数で答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11の2.reveal04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は小さじ5分の1杯です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11の2.reason05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "汁は1人150グラムが2人分で300グラム。目標の塩分0.8パーセントを掛けると2.4グラムです。塩としょうゆで等分するので塩は1.2グラム。塩の小さじ1杯は試験の換算で6グラムです。1.2を6で割ると5分の1杯です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11の2.summary06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "小さじの杯数を求めるには、必要な重さを小さじ1杯分の重さで割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11の2.reason05"
+      ],
+      "kind": "calc",
+      "title": "小さじへの換算",
+      "rows": [
+        [
+          "塩の重さ",
+          "150 × 2 × 0.008 ÷ 2 = 1.2 g"
+        ],
+        [
+          "小さじ",
+          "1.2 ÷ 6 = 1/5杯"
+        ]
+      ],
+      "progressive": true,
+      "caption": "小さじへの換算",
+      "pinned_numbers": [
+        "1人150 g",
+        "2人分",
+        "塩分0.8%",
+        "塩：しょうゆ = 1：1",
+        "小さじ1杯6 g"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式解答 小さじ 1/5 杯",
+      "source": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku2_kaito.pdf#page=1"
+    }
+  ]
+}
