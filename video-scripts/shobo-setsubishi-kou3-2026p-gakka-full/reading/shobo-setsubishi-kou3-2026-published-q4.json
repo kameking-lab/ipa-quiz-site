@@ -1,0 +1,233 @@
+{
+  "question_id": "shobo-setsubishi-kou3-2026-published-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=2",
+    "answer_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=25"
+  },
+  "original": {
+    "prompt": "消防設備士は消防設備士免状の種類及び指定区分に応じて消防用設備等の点検を行うことができるが、消防法令上、その組合せで誤っているものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "免状の種類及び指定区分：乙種第1類　消防用設備等の種類：動力消防ポンプ設備"
+      },
+      {
+        "label_official": "2",
+        "text": "免状の種類及び指定区分：乙種第2類　消防用設備等の種類：連結散水設備"
+      },
+      {
+        "label_official": "3",
+        "text": "免状の種類及び指定区分：乙種第3類　消防用設備等の種類：簡易消火用具"
+      },
+      {
+        "label_official": "4",
+        "text": "免状の種類及び指定区分：乙種第4類　消防用設備等の種類：排煙設備"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "免状の種類と点検できる消防用設備等の組合せで、消防法令上、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。消防設備士免状と点検設備。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消防設備士は消防設備士免状の種類及び指定区分に応じて消防用設備等の点検を行うことができるが、消防法令上、その組合せで誤っているものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。免状の種類及び指定区分、乙種第一類消防用設備等の種類、動力消防ポンプ設備。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。免状の種類及び指定区分、乙種第二類消防用設備等の種類、連結散水設備。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。免状の種類及び指定区分、乙種第三類消防用設備等の種類、簡易消火用具。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。免状の種類及び指定区分、乙種第四類消防用設備等の種類、排煙設備。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "免状の種類と点検できる消防用設備等の組合せで、消防法令上、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。乙種第三類と簡易消火用具の組合せが誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は、乙種第三類の免状で簡易消火用具の点検を行うという組合せでした。乙種第三類は、不活性ガス、ハロゲン化物、粉末などの消火設備に関する類です。この組合せで簡易消火用具を点検できるとは定められていません。一番の動力消防ポンプ設備と乙種第一類、二番の連結散水設備と乙種第二類、四番の排煙設備と乙種第四類は、いずれもこの設問で認められる組合せです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "点検の対象を判断するときは、免状に対応する設備に加え、法令で点検が認められる設備の組合せを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "免状の種類及び指定区分：乙種第1類　消防用設備等の種類：動力消防ポンプ設備",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "免状の種類及び指定区分：乙種第2類　消防用設備等の種類：連結散水設備",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "簡易消火用具",
+      "error_span": "簡易消火用具",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "免状の種類及び指定区分：乙種第4類　消防用設備等の種類：排煙設備",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "当該設備または手続の基準",
+      "source": "https://laws.e-gov.go.jp/law/336M50000008006/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "免状と点検対象の組合せ",
+      "caption": "乙種第3類と簡易消火用具の組合せが誤り",
+      "rows": [
+        [
+          "乙種第1類",
+          "動力消防ポンプ設備"
+        ],
+        [
+          "乙種第2類",
+          "連結散水設備"
+        ],
+        [
+          "乙種第4類",
+          "排煙設備"
+        ]
+      ]
+    }
+  ]
+}

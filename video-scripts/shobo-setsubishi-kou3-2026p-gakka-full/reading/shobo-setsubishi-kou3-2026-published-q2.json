@@ -1,0 +1,248 @@
+{
+  "question_id": "shobo-setsubishi-kou3-2026-published-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=2",
+    "answer_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=25"
+  },
+  "original": {
+    "prompt": "消防用設備等を設置しなければならない防火対象物に関する説明として、消防法令上、正しいものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "防火対象物が耐火構造の床で区画され、かつ、階層を異にする場合はそれぞれ別の防火対象物とみなされる。"
+      },
+      {
+        "label_official": "2",
+        "text": "複合用途防火対象物とは、開口部のない耐火構造の床又は壁で区画された、それぞれ別の用途の防火対象物の集合した建築物である。"
+      },
+      {
+        "label_official": "3",
+        "text": "複合用途防火対象物については、常にそれぞれの用途区分に適応する消防用設備等を設置しなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "2つの用途からなる防火対象物であっても、一の用途が他の用途の従属的な部分と認められるものについては、複合用途防火対象物とはならない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "防火対象物の消防用設備等の設置について、消防法令上、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。複合用途防火対象物。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消防用設備等を設置しなければならない防火対象物に関する説明として、消防法令上、正しいものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。防火対象物が耐火構造の床で区画され、かつ、階層を異にする場合はそれぞれ別の防火対象物とみなされる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。複合用途防火対象物とは、開口部のない耐火構造の床又は壁で区画された、それぞれ別の用途の防火対象物の集合した建築物である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。複合用途防火対象物については、常にそれぞれの用途区分に適応する消防用設備等を設置しなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。二つの用途からなる防火対象物であっても、一の用途が他の用途の従属的な部分と認められるものについては、複合用途防火対象物とはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "防火対象物の消防用設備等の設置について、消防法令上、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。一方の用途が他方に従属する場合は、複合用途防火対象物にはなりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は、一方がもう一方に従属する用途なら複合用途にならないという文でした。従属とは、建物の主な使い方を支える一部と認められることです。主な用途と一体で扱うので、独立した用途を組み合わせた建物とは区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は、耐火構造の床で階を分ければ別の対象になるという文でした。火に耐える床というだけでは足りません。開口部のない耐火構造の床や壁で区画するなど、消防法施行令の定める条件を確認します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は、複合用途なら常に用途ごとに設備を設置するという文でした。消防用設備には、建物全体を単位として基準がかかるものもあります。設備ごとに定められた適用単位を確かめます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "建物に用途が複数あっても、それぞれが独立しているか、主な用途に付いているかを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "階層を異にする場合",
+      "error_span": "階層を異にする場合",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "複合用途防火対象物とは、開口部のない耐火構造の床又は壁で区画された、それぞれ別の用途の防火対象物の集合した建築物である。",
+      "error_span": "複合用途防火対象物とは、開口部のない耐火構造の床又は壁で区画された、それぞれ別の用途の防火対象物の集合した建築物である。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "常にそれぞれの用途区分",
+      "error_span": "常に",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "他の用途の従属的な部分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "当該設備または手続の基準",
+      "source": "https://laws.e-gov.go.jp/law/336CO0000000037/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "用途が複数ある建物の区分",
+      "caption": "用途同士の関係で判断",
+      "rows": [
+        [
+          "用途がそれぞれ独立",
+          "複合用途になり得る"
+        ],
+        [
+          "一方が主用途に従属",
+          "主用途と一体として扱う"
+        ]
+      ]
+    }
+  ]
+}

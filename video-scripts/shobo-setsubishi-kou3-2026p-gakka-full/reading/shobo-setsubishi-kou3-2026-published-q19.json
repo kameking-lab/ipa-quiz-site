@@ -1,0 +1,235 @@
+{
+  "question_id": "shobo-setsubishi-kou3-2026-published-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=8",
+    "answer_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=25"
+  },
+  "original": {
+    "prompt": "一次巻線10回巻、二次巻線300回巻の変圧器の二次端子に1,500 Vの電圧を取り出す場合の一次端子に加える電圧として、正しいものは次のうちどれか。\nただし、変圧器は理想変圧器とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "30 V"
+      },
+      {
+        "label_official": "2",
+        "text": "50 V"
+      },
+      {
+        "label_official": "3",
+        "text": "120 V"
+      },
+      {
+        "label_official": "4",
+        "text": "150 V"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "理想変圧器の一次端子に加える電圧として、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。理想変圧器の巻数比。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一次巻線十回巻、二次巻線三百回巻の変圧器の二次端子に千五百ボルトの電圧を取り出す場合の一次端子に加える電圧として、正しいものは次のうちどれか。ただし、変圧器は理想変圧器とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。三十ボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。五十ボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。百二十ボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。百五十ボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "理想変圧器の一次端子に加える電圧として、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は二番。一次側に加える電圧は五十ボルトです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番の五十ボルトを逆算します。条件は、一次側が十巻き、二次側が三百巻きで、二次側の電圧が千五百ボルトです。一次側は電気を入れる側、二次側は取り出す側です。二次側の巻数を一次側で割ると、三百割る十の三十倍です。理想変圧器なら、二次側の電圧も一次側の三十倍。一次側を求めるので、千五百を三十で割ると五十ボルトです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "理想変圧器では、電圧の倍率がコイルの巻数の倍率と等しくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "30 V",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "50 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "120 V",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "150 V",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "巻数から変圧器の電圧を求める",
+      "caption": "取り出す電圧を巻数の倍率で割る",
+      "pinned_numbers": [
+        "一次 10回",
+        "二次 300回",
+        "二次電圧 1,500 V"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "巻数の比",
+          "300 ÷ 10 ＝ 30"
+        ],
+        [
+          "一次電圧",
+          "1,500 ÷ 30 ＝ 50 V"
+        ]
+      ]
+    }
+  ]
+}
