@@ -101,7 +101,7 @@ describe("recovered automotive release", () => {
 
   it("matches each official answer and retains all four explanations and required image bytes", () => {
     const tables = official.tables as Record<string, Record<string, { answers: Array<{ qNumber: number; answer: string | string[] }> }>>;
-    const revisions: Partial<Record<string, Pick<Question, "explanation" | "choiceExplanations">>> = editorialExplanations;
+    const revisions: Record<string, Pick<Partial<Question>, "explanation" | "choiceExplanations"> | undefined> = editorialExplanations;
     for (const q of reviewed) {
       const table = tables[`jaspa-${q.fiscalYear}-${q.term}`][q.subject];
       expect(table.answers.find((r) => r.qNumber === q.qNumber)?.answer, q.id).toEqual(q.answer);

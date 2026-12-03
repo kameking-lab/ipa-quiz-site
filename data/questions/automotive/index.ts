@@ -14,7 +14,7 @@ export type AutomotiveExamCode =
 
 export const AUTOMOTIVE_QUALIFICATIONS = qualifications;
 const imageBindings: Record<string, Array<{ url: string; physicalPage: number }>> = { ...assets, ...priorAssets };
-const revisions: Partial<Record<string, Pick<Question, "explanation" | "choiceExplanations">>> = editorialExplanations;
+const revisions: Record<string, Pick<Partial<Question>, "explanation" | "choiceExplanations"> | undefined> = editorialExplanations;
 // Clarifications for the published explanations, preserving the reviewed source packet.
 const explanationNotes: Partial<Record<string, string>> = {
   "jidosha-2026-first-2-gasoline-q21": "公式正答は③です。②の停止距離は、一般には運転者が危険を認知してから車両が停止するまでの空走距離と制動距離の和を指します。",
