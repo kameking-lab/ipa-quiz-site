@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   DOJO_OSEN_STAGING, DOJO_OSEN_STAGED_QUESTIONS as rows,
@@ -129,7 +130,7 @@ describe("dojo-osen latest two complete official editions, private staging", () 
     expect(overlappingGas.explanation).not.toContain("距離");
   });
 
-  it("excludes the entire corpus and assets from public registries and navigation", () => {
+  it("keeps the private editions and their original images out of the public exam", () => {
     expect(DOJO_OSEN_STAGING.publicAllowed).toBe(false);
     expect(DOJO_OSEN_STAGING.sourceImagesAreCanonical).toBe(true);
     const catalog = QUALIFICATION_CATALOG.filter(q => q.slug === "dojo-osen");
@@ -137,10 +138,21 @@ describe("dojo-osen latest two complete official editions, private staging", () 
     expect(catalog[0].status).toBe("live");
     expect(catalog[0].examCode).toBe("dojo-osen");
     expect("dojo-osen" in EXAM_CONFIGS).toBe(true);
-    expect(ALL_QUESTIONS.some(q => q.id.startsWith("dojo-osen-"))).toBe(true);
+    const published = ALL_QUESTIONS.filter(q => q.exam === "dojo-osen");
+    const stagingIds = new Set<string>(rows.map(q => q.id));
+    expect(published.some(q => q.year === 2026)).toBe(true);
+    expect(published.filter(q => stagingIds.has(q.id))).toEqual([]);
     const cards = getHomeDirectory().flatMap(d => [...d.featured, ...d.compact]);
     expect(cards.some(c => c.href.includes("dojo-osen"))).toBe(true);
-    expect(existsSync("public/questions/dojo-osen")).toBe(false);
+    const stagedHashes = new Set([...manifest.assets, ...manifest.referenceImages].map(asset => asset.sha256));
+    const assets = readdirSync("public/questions/dojo-osen", { recursive: true, withFileTypes: true }).filter(entry => entry.isFile());
+    expect(assets.length).toBeGreaterThan(0);
+    for (const asset of assets) {
+      const path = join(asset.parentPath, asset.name);
+      expect(stagedHashes.has(hash(path)), path).toBe(false);
+    }
+    const publicImages = published.flatMap(q => q.imageUrls ?? []).filter(url => url.startsWith("/questions/dojo-osen/"));
+    expect(new Set(assets.map(asset => join(asset.parentPath, asset.name).slice("public".length)))).toEqual(new Set(publicImages));
     expect(existsSync("app/dojo-osen")).toBe(false);
   });
 });
