@@ -1,0 +1,180 @@
+{
+  "question_id": "radio21-maritime2-2026-09-eigo-q09",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kaijyo-tu-2-eigo_hikki.pdf#page=2",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kaijyo-tu-2-eigo-kaito.pdf#page=1",
+    "data_path": "data/questions/maritime2/additional-papers.json"
+  },
+  "original": {
+    "prompt": "The governments or appropriate administrations of countries which a ship station or ship earth station visits may require the production of the license for examination. The operator of the station, or the person responsible for the station, shall facilitate this examination. \n\n Who is specifically responsible for facilitating the examination of the license when it is requested by authorities?",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "The operator of the station, or alternatively the person who holds responsibility for the station's operations"
+      },
+      {
+        "label_official": "2",
+        "text": "The captain of the vessel, who must keep all official documents in a secure location accessible only to senior officers"
+      },
+      {
+        "label_official": "3",
+        "text": "The shipping company's headquarters, which must be contacted for permission before any documents can be shown to the government or appropriate administration"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "寄港先の当局が船舶局の免許状の検査を求めたとき、検査に便宜を図るのは誰か。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "symbols": [],
+  "figures": [],
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問A-9。船舶局の免許状の検査。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "The governments or appropriate administrations of countries which a ship station or ship earth station visits may require the production of the license for examination. The operator of the station, or the person responsible for the station, shall facilitate this examination. \n\n Who is specifically responsible for facilitating the examination of the license when it is requested by authorities?",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。The operator of the station, or alternatively the person who holds responsibility for the station's operations",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。The captain of the vessel, who must keep all official documents in a secure location accessible only to senior officers",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。The shipping company's headquarters, which must be contacted for permission before any documents can be shown to the government or appropriate administration",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "寄港先の当局が船舶局の免許状の検査を求めたとき、検査に便宜を図るのは誰か。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は1番。The operator of the station, or alternatively the person who holds responsibility for the station's operations。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「The operator of the station, or alternatively the person who holds responsibility for the station's operations」。実際に無線局を運用する人、またはその管理に責任を持つ人が検査の協力者として明記される。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「The captain of the vessel, who must keep all official documents in a secure location accessible only to senior officers」。船長が局の責任者になる場合はあっても、この規定は船長だけに義務を課してはいない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「The shipping company's headquarters, which must be contacted for permission before any documents can be shown to the government or appropriate administration」。所管官庁からの提示要求に本社の事前許可が必要だという規定は、この文にはない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "may require the production of the license では、訪問先の政府や主管官庁が免許状を提示させることができる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "The operator of the station, or alternatively the person who holds responsibility for the station's operations",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "The captain of the vessel, who must keep all official documents in a secure location accessible only to senior officers",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "The shipping company's headquarters, which must be contacted for permission before any documents can be shown to the government or appropriate administration",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "visuals": []
+}

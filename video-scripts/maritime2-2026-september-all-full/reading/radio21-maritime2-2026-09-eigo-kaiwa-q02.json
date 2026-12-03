@@ -1,0 +1,244 @@
+{
+  "question_id": "radio21-maritime2-2026-09-eigo-kaiwa-q02",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kaijyo-tu-2-eigo_kaiwa.pdf#page=1",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kaijyo-tu-2-eigo-kaito.pdf#page=1"
+  },
+  "original": {
+    "prompt": "I make it a rule to set aside 200 dollars every month for any unexpected expenses in the future. I receive a salary of 2,500 dollars a month. What is the most I can spend this month if I stick to my rule?",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "200 dollars"
+      },
+      {
+        "label_official": "2",
+        "text": "2,000 dollars"
+      },
+      {
+        "label_official": "3",
+        "text": "2,300 dollars"
+      },
+      {
+        "label_official": "4",
+        "text": "2,500 dollars"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "手取り2,500ドルから200ドルを取り分けると、今月使える上限はいくらか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "symbols": [],
+  "figures": [],
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問Q-2。毎月の取り分け。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "I make it a rule to set aside 200 dollars every month for any unexpected expenses in the future. I receive a salary of 2,500 dollars a month. What is the most I can spend this month if I stick to my rule?",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。200 dollars",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2,000 dollars",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2,300 dollars",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2,500 dollars",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "手取り2,500ドルから200ドルを取り分けると、今月使える上限はいくらか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番。2,300 dollarsです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「200 dollars」。200ドルは予想外の出費に備えて取り分ける金額です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「2,000 dollars」。2,000ドルは200ドルを引いた後の上限より300ドル少ない額です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「2,300 dollars」。月に受け取る2,500ドルから、取っておく200ドルを引くと、2,300ドルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「2,500 dollars」。2,500ドルは月給全体です。全額を使うと取り分ける分が残りません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "使える上限は、受け取る金額から先に取っておく金額を引きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "200 dollars",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2,000 dollars",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "2,300 dollars",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2,500 dollars",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "今月使える金額",
+      "pinned_numbers": [
+        [
+          "月給",
+          "2,500ドル"
+        ],
+        [
+          "取り分ける額",
+          "200ドル"
+        ]
+      ],
+      "rows": [
+        [
+          "月給",
+          "2,500ドル"
+        ],
+        [
+          "取り分け",
+          "200ドル"
+        ],
+        [
+          "使える上限",
+          "2,500 − 200 ＝ 2,300ドル"
+        ]
+      ],
+      "caption": "先に取り分けてから上限を求める"
+    }
+  ]
+}

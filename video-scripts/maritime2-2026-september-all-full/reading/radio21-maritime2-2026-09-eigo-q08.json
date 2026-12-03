@@ -1,0 +1,180 @@
+{
+  "question_id": "radio21-maritime2-2026-09-eigo-q08",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kaijyo-tu-2-eigo_hikki.pdf#page=2",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kaijyo-tu-2-eigo-kaito.pdf#page=1",
+    "data_path": "data/questions/maritime2/additional-papers.json"
+  },
+  "original": {
+    "prompt": "In areas where reliable communications with one or more coast stations are practicable, ship stations in receipt of a distress alert or a distress call from another vessel should defer acknowledgement for a short interval so that a coast station may acknowledge receipt in the first instance. \n\n Why should ship stations to defer acknowledgment of distress communications in the condition described above?",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "To prevent multiple ship stations from making simultaneous acknowledgments"
+      },
+      {
+        "label_official": "2",
+        "text": "To allow a coast station to acknowledge the distress in the first instance"
+      },
+      {
+        "label_official": "3",
+        "text": "To give the vessel time to cancel a false distress alert before any acknowledgment is sent"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "海岸局と確実に通信できるとき、船舶局が遭難通信への受信確認を少し待つ理由はどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "symbols": [],
+  "figures": [],
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問A-8。遭難通信への受信確認。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "In areas where reliable communications with one or more coast stations are practicable, ship stations in receipt of a distress alert or a distress call from another vessel should defer acknowledgement for a short interval so that a coast station may acknowledge receipt in the first instance. \n\n Why should ship stations defer acknowledgment of distress communications in the condition described above?",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。To prevent multiple ship stations from making simultaneous acknowledgments",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。To allow a coast station to acknowledge the distress in the first instance",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。To give the vessel time to cancel a false distress alert before any acknowledgment is sent",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "海岸局と確実に通信できるとき、船舶局が遭難通信への受信確認を少し待つ理由はどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は2番。To allow a coast station to acknowledge the distress in the first instance。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「To prevent multiple ship stations from making simultaneous acknowledgments」。複数の船からの応答を重ねないことより、文中では誰が第一に応答すべきかを示している。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「To allow a coast station to acknowledge the distress in the first instance」。海岸局に最初の受信確認の機会を与えるという、so that 以下の目的に一致する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「To give the vessel time to cancel a false distress alert before any acknowledgment is sent」。誤って出された警報を取り消す時間とは書かれておらず、待つのは海岸局のため。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "確実に通信できる海岸局がある海域で、他船の遭難警報や遭難呼出しを受けた船舶局には、短い時間だけ受信確認を控えることが求められる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "To prevent multiple ship stations from making simultaneous acknowledgments",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "To allow a coast station to acknowledge the distress in the first instance",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "To give the vessel time to cancel a false distress alert before any acknowledgment is sent",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "visuals": []
+}
