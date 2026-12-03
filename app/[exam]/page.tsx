@@ -27,6 +27,8 @@ import {
   groupByYearSeason,
 } from "@/lib/seo/exam-meta";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { VideoExplanations } from "@/components/youtube/VideoExplanations";
+import { listLatestExamVideos } from "@/lib/youtube/catalog";
 import { ExamListeningLink } from "@/components/youtube/ExamListeningLink";
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { Badge } from "@/components/ui/badge";
@@ -381,6 +383,7 @@ export default async function ExamTopPage({
           <ExamBrowseTabs exam={code} years={years} categories={topicPages} />
         </section>}
 
+        <VideoExplanations videos={listLatestExamVideos(code)} />
 
         {isExamEntryCode(code) && <>
           <ExamTopGuide exam={code} />
