@@ -17,7 +17,7 @@ describe("accepted Q156 integration", () => {
   it("retains all 359 baseline objects and registers the one independently accepted original", async () => {
     const previous = AHAKI_HARI_KYUU_QUESTIONS.filter(q => [2025, 2026].includes(q.year) && q.id !== receipt.id)
       .sort((a, b) => a.year - b.year || a.qNumber - b.qNumber)
-      .map(checkedPreviousExplanation);
+      .map(q => checkedPreviousExplanation(q));
     expect(previous).toHaveLength(359);
     expect(createHash("sha256").update(canonical(previous)).digest("hex")).toBe(receipt.preservedExistingCanonicalSha256);
     const pool = await getQuestionsForExam("ahaki-hari-kyu");

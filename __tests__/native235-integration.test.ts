@@ -34,7 +34,7 @@ describe('235-ready separated candidate integration',()=>{
    const publicPool = await getQuestionsForExam(exam);
    const reviewedIds = new Set(qs.map(q => q.id));
    const initial = qs.filter(q => q.session !== 'eigo-kaiwa');
-   expect(runtimeFingerprint(restoreNichimuSourceUrls(initial.map(checkedPreviousExplanation)))).toBe(integrationOracle.producers[exam].normalizedRuntimeSha256);
+   expect(runtimeFingerprint(restoreNichimuSourceUrls(initial.map(q => checkedPreviousExplanation(q))))).toBe(integrationOracle.producers[exam].normalizedRuntimeSha256);
    if (exam === 'maritime-special1') {
     const english = qs.filter(q => q.session === 'eigo-kaiwa');
     expect(english.map(q => q.id)).toEqual([1, 2, 3, 4, 5].map(n => 'radio21-maritime-special1-2026-06-english-q0' + n));
