@@ -53,6 +53,16 @@
     },
     {
       "id": "a28.02",
+      "role": "figure_notice",
+      "source_ref": "gdp-trends",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "a28.03",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "次の図は、2019から2024年における世界全体、ユーロ圏、ロシア、ベトナムの実質GDP成長率（前年比）の推移を示している。図中のAからDに当てはまるものの組合せとして最も妥当なのはどれか。",
@@ -63,7 +73,7 @@
       "choice_label": null
     },
     {
-      "id": "a28.03",
+      "id": "a28.04",
       "role": "condition",
       "source_ref": "conditions[0]",
       "say": "（注）IMF「World Economic Outlook」（October 2025）により作成。",
@@ -74,10 +84,20 @@
       "choice_label": null
     },
     {
-      "id": "a28.04",
+      "id": "a28.05",
+      "role": "figure_overview",
+      "source_ref": "gdp-trends",
+      "say": "横軸は2019年から2024年、縦軸は前年比のパーセントです。Aは年順に約1.7、マイナス6、6.3、3.7、0.5、0.9。Bは約7.4、2.9、2.6、8.6、5.1、7.1。Cは約3、マイナス2.7、6.7、3.8、3.6、3.4。Dは約2.2、マイナス2.7、5.8、マイナス1.5、4.1、4.4です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "a28.06",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。世界全体　ロシア　ユーロ圏　ベトナム。",
+      "say": "1番。Aが世界全体、Bがロシア、Cがユーロ圏、Dがベトナム。",
       "transform_codes": [
         "label",
         "format"
@@ -85,10 +105,10 @@
       "choice_label": "1"
     },
     {
-      "id": "a28.05",
+      "id": "a28.07",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。世界全体　ベトナム　ユーロ圏　ロシア。",
+      "say": "2番。Aが世界全体、Bがベトナム、Cがユーロ圏、Dがロシア。",
       "transform_codes": [
         "label",
         "format"
@@ -96,10 +116,10 @@
       "choice_label": "2"
     },
     {
-      "id": "a28.06",
+      "id": "a28.08",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。ユーロ圏　世界全体　ロシア　ベトナム。",
+      "say": "3番。Aがユーロ圏、Bが世界全体、Cがロシア、Dがベトナム。",
       "transform_codes": [
         "label",
         "format"
@@ -107,10 +127,10 @@
       "choice_label": "3"
     },
     {
-      "id": "a28.07",
+      "id": "a28.09",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。ユーロ圏　ロシア　世界全体　ベトナム。",
+      "say": "4番。Aがユーロ圏、Bがロシア、Cが世界全体、Dがベトナム。",
       "transform_codes": [
         "label",
         "format"
@@ -118,10 +138,10 @@
       "choice_label": "4"
     },
     {
-      "id": "a28.08",
+      "id": "a28.10",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。ユーロ圏　ベトナム　世界全体　ロシア。",
+      "say": "5番。Aがユーロ圏、Bがベトナム、Cが世界全体、Dがロシア。",
       "transform_codes": [
         "label",
         "format"
@@ -129,7 +149,7 @@
       "choice_label": "5"
     },
     {
-      "id": "a28.09",
+      "id": "a28.11",
       "role": "ask",
       "source_ref": "prompt",
       "say": "2019年から2024年の実質GDP成長率で、AからDの地域の組合せを1つ選べ。",
@@ -139,17 +159,17 @@
       "choice_label": null
     },
     {
-      "id": "a28.10",
+      "id": "a28.12",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。ユーロ圏　ベトナム　世界全体　ロシア。",
+      "say": "正解は5番。Aがユーロ圏、Bがベトナム、Cが世界全体、Dがロシア。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "5"
     },
     {
-      "id": "a28.11",
+      "id": "a28.13",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番は、Aが世界全体、Bがロシア、Cがユーロ圏、Dがベトナムという内容です。Aは2020年の下落が4系列で最も深く、世界全体の系列とは違います。Bは2020年もプラス成長のベトナムです。",
@@ -159,7 +179,7 @@
       "choice_label": "1"
     },
     {
-      "id": "a28.12",
+      "id": "a28.14",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番は、Aが世界全体、Bがベトナム、Cがユーロ圏、Dがロシアという内容です。BとDは合います。2020年に約6パーセント減ったAがユーロ圏で、Cは世界全体です。",
@@ -169,7 +189,7 @@
       "choice_label": "2"
     },
     {
-      "id": "a28.13",
+      "id": "a28.15",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番は、Aがユーロ圏、Bが世界全体、Cがロシア、Dがベトナムという内容です。Aは合います。2020年にプラスを保つBはベトナムで、2022年にマイナスのDはロシアです。",
@@ -179,7 +199,7 @@
       "choice_label": "3"
     },
     {
-      "id": "a28.14",
+      "id": "a28.16",
       "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番は、Aがユーロ圏、Bがロシア、Cが世界全体、Dがベトナムという内容です。AとCは合います。BとDの地域が逆です。",
@@ -189,7 +209,7 @@
       "choice_label": "4"
     },
     {
-      "id": "a28.15",
+      "id": "a28.17",
       "role": "reason",
       "source_ref": "choices[5]",
       "say": "5番は、Aがユーロ圏、Bがベトナム、Cが世界全体、Dがロシアという内容です。2020年のAの落ち込みとBのプラス、2022年にDだけマイナスという特徴が一致します。Cは世界全体です。",
@@ -199,7 +219,7 @@
       "choice_label": "5"
     },
     {
-      "id": "a28.16",
+      "id": "a28.18",
       "role": "summary",
       "source_ref": "explanation",
       "say": "系列を当てるときは、1年だけの値に頼らず、大きな落ち込みや反発が何年に起きたかを比べましょう。",
@@ -217,7 +237,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "a28.11"
+        "a28.13"
       ]
     },
     {
@@ -227,7 +247,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "a28.12"
+        "a28.14"
       ]
     },
     {
@@ -237,7 +257,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "a28.13"
+        "a28.15"
       ]
     },
     {
@@ -247,7 +267,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "a28.14"
+        "a28.16"
       ]
     },
     {
@@ -257,50 +277,97 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "a28.15"
+        "a28.17"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "a28.11",
-        "a28.12",
         "a28.13",
         "a28.14",
-        "a28.15"
+        "a28.15",
+        "a28.16",
+        "a28.17"
       ],
       "kind": "compare",
       "title": "選択肢の比較",
       "rows": [
         [
           "1番",
-          "Aが世界全体、Bがロシア、Cがユーロ圏、Dがベトナム"
+          "世界全体　ロシア　ユーロ圏　ベトナム"
         ],
         [
           "2番",
-          "Aが世界全体、Bがベトナム、Cがユーロ圏、Dがロシア"
+          "世界全体　ベトナム　ユーロ圏　ロシア"
         ],
         [
           "3番",
-          "Aがユーロ圏、Bが世界全体、Cがロシア、Dがベトナム"
+          "ユーロ圏　世界全体　ロシア　ベトナム"
         ],
         [
           "4番",
-          "Aがユーロ圏、Bがロシア、Cが世界全体、Dがベトナム"
+          "ユーロ圏　ロシア　世界全体　ベトナム"
         ],
         [
           "5番",
-          "Aがユーロ圏、Bがベトナム、Cが世界全体、Dがロシア"
+          "ユーロ圏　ベトナム　世界全体　ロシア"
         ]
       ],
       "active": {
-        "a28.11": 0,
-        "a28.12": 1,
-        "a28.13": 2,
-        "a28.14": 3,
-        "a28.15": 4
+        "a28.13": 0,
+        "a28.14": 1,
+        "a28.15": 2,
+        "a28.16": 3,
+        "a28.17": 4
       }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "図の系列",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "図の系列",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "図の系列",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "図の系列",
+      "reading": "ディー"
+    },
+    {
+      "literal": "GDP",
+      "meaning": "国内総生産",
+      "reading": "ジーディーピー"
+    },
+    {
+      "literal": "IMF",
+      "meaning": "国際通貨基金",
+      "reading": "アイエムエフ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "gdp-trends",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "系列の年度別の概数と軸をすべて読み、比較に必要な値を聞き取れるようにする。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kokuzei-senmonkan-2026-annual-special-a-q28-1.png",
+      "figure_id": "gdp-trends"
     }
   ]
 }

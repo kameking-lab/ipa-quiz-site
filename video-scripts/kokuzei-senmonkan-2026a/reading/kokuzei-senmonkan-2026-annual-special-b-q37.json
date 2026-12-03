@@ -1,0 +1,401 @@
+{
+  "question_id": "kokuzei-senmonkan-2026-annual-special-b-q37",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018502.pdf#page=36",
+    "answer_url": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
+    "attribution": "人事院「令和8年度 国税専門官採用試験 国税専門B 専門（多肢選択式）」No.37"
+  },
+  "original": {
+    "prompt": "図のように、地球と金星が太陽を中心とする同一平面上の同心円軌道を回っているとみなし、軌道半径をそれぞれ、R₁、R₂とする。金星探査機を点Aの地球から出発させ、点Bの金星に到達させるとする。探査機が太陽を焦点として、Aを遠日点、Bを近日点とする楕円軌道を通るとき、探査機が地球を出発してから金星に到達するまでの所要年数として最も妥当なのはどれか。ただし、地球の公転周期をT年とし、R₁をR₂より大きいものとし、探査機がAからBまでの航行中は太陽以外からの万有引力は無視できるものとする。なお、探査機がAからBまでの航行中、ケプラーの第3法則より、公転周期の2乗と楕円軌道の長半径の3乗の比は、地球、金星及び探査機によらず一定である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(R₂/R₁)^(3/2)T"
+      },
+      {
+        "label_official": "2",
+        "text": "(1/2)(R₂/R₁)^(3/2)T"
+      },
+      {
+        "label_official": "3",
+        "text": "(√2/4)(R₂/R₁)^(3/2)T"
+      },
+      {
+        "label_official": "4",
+        "text": "(√2/4)(1 + R₂/R₁)^(3/2)T"
+      },
+      {
+        "label_official": "5",
+        "text": "(√2/8)(1 + R₂/R₁)^(3/2)T"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "地球の位置Aから金星の位置Bまで、指定の楕円軌道を進む年数を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "b37.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。地球から金星への楕円軌道。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b37.02",
+      "role": "figure_notice",
+      "source_ref": "b37-figure",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b37.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "地球と金星が太陽を中心に、同じ平面上の同心円軌道を回るとみなします。軌道半径は、地球がRの添え字1、金星がRの添え字2です。金星探査機を点Aの地球から出発させ、点Bの金星へ到達させます。探査機は太陽を焦点とし、太陽から最も遠い遠日点がA、最も近い近日点がBである楕円軌道を通ります。AからBに到達するまでの年数として最も妥当なのはどれか。ただし、地球の公転周期をT年とし、地球の軌道半径は金星の軌道半径より大きいものとします。探査機の航行中は太陽以外の万有引力を無視します。ケプラーの第3法則より、公転周期の2乗を楕円軌道の長半径の3乗で割った比は、地球、金星及び探査機で同じです。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b37.04",
+      "role": "figure_overview",
+      "source_ref": "b37-figure",
+      "say": "太陽を中心に、外側が地球の円、内側が金星の円です。探査機は外側の円の右端Aから、内側の円の左端Bへ、太陽の上側を通る楕円の半周を飛びます。AとBは太陽を挟んで反対側です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b37.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。金星の軌道半径を地球の軌道半径で割った比を2分の3乗し、Tを掛ける。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b37.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。金星の軌道半径を地球の軌道半径で割った比を2分の3乗し、Tと2分の1を掛ける。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b37.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。金星の軌道半径を地球の軌道半径で割った比を2分の3乗し、Tと、2の平方根を4で割った値を掛ける。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b37.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。金星の軌道半径を地球の軌道半径で割った比に1を足し、その和を2分の3乗して、Tと、2の平方根を4で割った値を掛ける。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b37.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。金星の軌道半径を地球の軌道半径で割った比に1を足し、その和を2分の3乗して、Tと、2の平方根を8で割った値を掛ける。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b37.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "地球の位置Aから金星の位置Bまで、指定の楕円軌道を進む年数を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b37.11",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は5番。金星の軌道半径を地球の軌道半径で割り、1を足します。その和を2分の3乗し、Tと、2の平方根を8で割った値を掛けたもの。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b37.12",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "地球の円軌道の半径はR₁、金星はR₂です。探査機は太陽から遠い端と近い端を結びます。楕円の長い直径はR₁とR₂の和なので、長半径はその半分です。ケプラーの第3法則は、周期の2乗が長半径の3乗に比例するという式です。探査機の周期は、長半径を地球の半径R₁で割った比を2分の3乗し、地球の周期Tを掛けた値になります。AからBは半周なので、さらに半分です。2の2分の3乗で割り、さらに2で割る係数は、2の平方根を8で割った値に等しくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b37.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、金星の軌道半径を地球の軌道半径で割った比を2分の3乗し、Tを掛けるです。計算結果の金星の軌道半径を地球の軌道半径で割り、1を足します。その和を2分の3乗し、Tと、2の平方根を8で割った値を掛けたものと一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b37.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、金星の軌道半径を地球の軌道半径で割った比を2分の3乗し、Tと2分の1を掛けるです。計算結果の金星の軌道半径を地球の軌道半径で割り、1を足します。その和を2分の3乗し、Tと、2の平方根を8で割った値を掛けたものと一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b37.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、金星の軌道半径を地球の軌道半径で割った比を2分の3乗し、Tと、2の平方根を4で割った値を掛けるです。計算結果の金星の軌道半径を地球の軌道半径で割り、1を足します。その和を2分の3乗し、Tと、2の平方根を8で割った値を掛けたものと一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b37.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、金星の軌道半径を地球の軌道半径で割った比に1を足し、その和を2分の3乗して、Tと、2の平方根を4で割った値を掛けるです。計算結果の金星の軌道半径を地球の軌道半径で割り、1を足します。その和を2分の3乗し、Tと、2の平方根を8で割った値を掛けたものと一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b37.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、金星の軌道半径を地球の軌道半径で割った比に1を足し、その和を2分の3乗して、Tと、2の平方根を8で割った値を掛けるです。計算結果の金星の軌道半径を地球の軌道半径で割り、1を足します。その和を2分の3乗し、Tと、2の平方根を8で割った値を掛けたものと一致します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b37.18",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "楕円の端から反対側の端までは、軌道全体の周期の半分を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(R₂/R₁)^(3/2)T",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b37.12",
+        "b37.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(1/2)(R₂/R₁)^(3/2)T",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b37.12",
+        "b37.14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(√2/4)(R₂/R₁)^(3/2)T",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b37.12",
+        "b37.15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(√2/4)(1 + R₂/R₁)^(3/2)T",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b37.12",
+        "b37.16"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "(√2/8)(1 + R₂/R₁)^(3/2)T",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b37.12",
+        "b37.17"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "b37.12",
+      "kind": "calc",
+      "title": "地球から金星への楕円軌道",
+      "rows": [
+        [
+          "楕円の長半径",
+          "(R₁ + R₂)/2"
+        ],
+        [
+          "探査機の周期",
+          "T × ((R₁ + R₂)/(2R₁))^(3/2)"
+        ],
+        [
+          "半周の時間",
+          "(√2/8)(1 + R₂/R₁)^(3/2)T"
+        ]
+      ],
+      "progressive": true,
+      "caption": "半周の時間",
+      "pinned_numbers": [
+        "地球軌道の半径 R₁",
+        "金星軌道の半径 R₂",
+        "地球の公転周期 T年"
+      ]
+    },
+    {
+      "after_segment": [
+        "b37.13",
+        "b37.14",
+        "b37.15",
+        "b37.16",
+        "b37.17"
+      ],
+      "kind": "compare",
+      "title": "選択肢の比較",
+      "rows": [
+        [
+          "1番",
+          "(R₂/R₁)^(3/2)T"
+        ],
+        [
+          "2番",
+          "(1/2)(R₂/R₁)^(3/2)T"
+        ],
+        [
+          "3番",
+          "(√2/4)(R₂/R₁)^(3/2)T"
+        ],
+        [
+          "4番",
+          "(√2/4)(1 + R₂/R₁)^(3/2)T"
+        ],
+        [
+          "5番",
+          "(√2/8)(1 + R₂/R₁)^(3/2)T"
+        ]
+      ],
+      "active": {
+        "b37.13": 0,
+        "b37.14": 1,
+        "b37.15": 2,
+        "b37.16": 3,
+        "b37.17": 4
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R₁",
+      "meaning": "地球の公転軌道の半径",
+      "reading": "アールの添え字1"
+    },
+    {
+      "literal": "R₂",
+      "meaning": "金星の公転軌道の半径",
+      "reading": "アールの添え字2"
+    },
+    {
+      "literal": "T",
+      "meaning": "地球の公転周期の年数",
+      "reading": "ティー"
+    },
+    {
+      "literal": "A",
+      "meaning": "この設問の大文字の識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "この設問の大文字の識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "R",
+      "meaning": "この設問の大文字の識別記号",
+      "reading": "アール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "b37-figure",
+      "kind": "diagram",
+      "audio_mode": "full",
+      "gist_note": "表の全行、または解答に必要な図中の条件を音声で伝える。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kokuzei-senmonkan-2026-annual-special-b-q37-1.png",
+      "figure_id": "b37-figure"
+    }
+  ]
+}
