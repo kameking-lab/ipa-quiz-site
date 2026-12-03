@@ -1,0 +1,315 @@
+{
+  "question_id": "gijutsushi1-kiso-2025-basis-I-2-4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf"
+  },
+  "original": {
+    "prompt": "次のうち、標的型攻撃に対する有効な対策として、最も不適切なものはどれか。",
+    "conditions": [
+      "公式問番号：Ⅰ－2－4。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "標的型攻撃への対策は、複数の対策を多層的に組合せて防御する。"
+      },
+      {
+        "label_official": "2",
+        "text": "あらかじめ組織内に連絡すべき窓口を設け、利用者が標的型攻撃メールを受信した際の連絡先として周知させる。"
+      },
+      {
+        "label_official": "3",
+        "text": "あらかじめシステムや実行ポリシーで、利用者の環境で実行可能なファイルを制限しておく。"
+      },
+      {
+        "label_official": "4",
+        "text": "標的型攻撃を受けた場合には、攻撃の手口を積極的に複数の組織間で共有することでより多くの攻撃事例や知見が共有され攻撃被害の防止につながる。"
+      },
+      {
+        "label_official": "5",
+        "text": "自組織宛てのメールに添付されたファイルの安全性を確認するために、オンラインで提供されるウイルス検査やサンドボックスのサービスを積極的に活用することが望ましい。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "標的型攻撃に対する有効な対策として、最も不適切なものはどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問Ⅰ-2-4。標的型攻撃への対策。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "公式問番号、一の二の四。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、標的型攻撃に対する有効な対策として、最も不適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、標的型攻撃への対策は、複数の対策を多層的に組合せて防御する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、あらかじめ組織内に連絡すべき窓口を設け、利用者が標的型攻撃メールを受信した際の連絡先として周知させる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、あらかじめシステムや実行ポリシーで、利用者の環境で実行可能なファイルを制限しておく。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、標的型攻撃を受けた場合には、攻撃の手口を積極的に複数の組織間で共有することでより多くの攻撃事例や知見が共有され攻撃被害の防止につながる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、自組織宛てのメールに添付されたファイルの安全性を確認するために、オンラインで提供されるウイルス検査やサンドボックスのサービスを積極的に活用することが望ましい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "標的型攻撃に対する有効な対策として、最も不適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。届いた添付ファイルを検査するときは、検査そのものに加え、ファイルの送り先も確認します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "外部の検査サービスを積極的に使う、という部分が不適切です。業務の資料をアップロードすると、機密や個人情報が第三者に保存されたり、共有されたりする場合があります。組織で承認された環境で確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "複数の対策を重ねれば、たとえば不審なメールが届いても、実行制限など別の対策で止められる場合があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "連絡窓口をあらかじめ知らせておくと、不審なメールを受け取った人がすぐ担当者に連絡できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "実行できるファイルを制限しておけば、届いたファイルを利用者が開こうとしても、許可のないプログラムの実行を抑えられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "攻撃の手口を組織間で共有すると、他組織も似た被害を防ぎやすくなります。共有の際は機密情報などの扱いを守ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "検査は組織で認められた手順で行います。不審な添付ファイルを外へ送ることも情報の持ち出しに当たります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "複数の対策を多層的に組合せ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "あらかじめ組織内に連絡すべき窓口",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "実行可能なファイルを制限",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "攻撃の手口を積極的に複数の組織間で共有",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "オンラインで提供されるウイルス検査やサンドボックスのサービスを積極的に活用",
+      "error_span": "オンラインで提供されるウイルス検査やサンドボックスのサービスを積極的に活用",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ⅰ",
+      "meaning": "ローマ数字",
+      "reading": "一"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別番号・結合",
+      "reading": "の"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-13",
+        "reason-14",
+        "reason-15"
+      ],
+      "kind": "table",
+      "title": "標的型メールに備える行動",
+      "rows": [
+        [
+          "検査",
+          "承認済みの環境を利用"
+        ],
+        [
+          "初動",
+          "組織の窓口へ連絡"
+        ],
+        [
+          "実行",
+          "許可されないプログラムを制限"
+        ],
+        [
+          "情報共有",
+          "機密を管理し手口を共有"
+        ]
+      ],
+      "caption": "外部へのファイル送信も管理する"
+    }
+  ]
+}
