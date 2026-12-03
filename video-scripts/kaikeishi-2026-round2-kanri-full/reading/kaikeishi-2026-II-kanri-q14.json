@@ -64,7 +64,7 @@
       "id": "q14.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "当社はこれまで商品の仕入販売事業を営んでいたが、当期首から不動産投資事業も開始した。次の〔資料〕に基づき、以下の文中の(ア) と(イ) に当てはまる数値の組合せとして正しいものの番号を一つ選びなさい。",
+      "say": "当社はこれまで商品の仕入販売事業を営んでいたが、当期首から不動産投資事業も開始した。次の資料に基づき、以下の文中の空欄ア と空欄イ に当てはまる数値の組合せとして正しいものの番号を一つ選びなさい。",
       "transform_codes": [
         "format"
       ],
@@ -74,7 +74,7 @@
       "id": "q14.04",
       "role": "condition",
       "source_ref": "conditions[0]",
-      "say": "資料。金額は百万円です。前期、当期の順に、売上総利益は46,000と52,320、営業利益は44,000と47,960、当期純利益は25,500と26,160です。前期末、当期末の順に、無利子負債は167,000と174,000、有利子負債は17,300と42,400、純資産、つまり自己資本は210,700と219,200です。各期の指標には期末残高を使います。実効税率は両期とも40%。前期の税引後加重平均資本コスト率は11%です。当社はROIC、投下資本利益率で管理してきました。不動産投資事業を始め、会社が生み出した付加価値を測るEVA、経済的付加価値も使います。当期のROICは前期より低下しましたが、当期の税引後加重平均資本コスト率、空欄ア%を1ポイント上回りました。当期のEVAは前期より空欄イ百万円増えました。",
+      "say": "資料。金額は百万円です。前期、当期の順に、売上総利益は46,000と52,320、営業利益は44,000と47,960、当期純利益は25,500と26,160です。前期末、当期末の順に、無利子負債は167,000と174,000、有利子負債は17,300と42,400、純資産、つまり自己資本は210,700と219,200です。各期の指標には期末残高を使います。実効税率は両期とも40%。前期の税引後加重平均資本コスト率は11%です。",
       "transform_codes": [
         "format",
         "label",
@@ -84,12 +84,20 @@
     },
     {
       "id": "q14.05",
-      "role": "figure_overview",
-      "source_ref": [
-        "f1",
-        "f2",
-        "f3"
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "当社はROIC、投下資本利益率で管理してきました。不動産投資事業を始め、会社が生み出した付加価値を測るEVA、経済的付加価値も使います。当期のROICは前期より低下しましたが、当期の税引後加重平均資本コスト率、空欄ア%を1ポイント上回りました。当期のEVAは前期より空欄イ百万円増えました。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
       ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.06",
+      "role": "figure_overview",
+      "source_ref": "f1",
       "say": "利益の表は前期と当期で、負債と自己資本の表は前期末と当期末で比較します。金額の単位は百万円です。",
       "transform_codes": [
         "figure",
@@ -98,7 +106,7 @@
       "choice_label": null
     },
     {
-      "id": "q14.06",
+      "id": "q14.07",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。空欄アは11%。空欄イは96百万円。",
@@ -109,7 +117,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q14.07",
+      "id": "q14.08",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。空欄アは9%。空欄イは1,296百万円。",
@@ -120,7 +128,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q14.08",
+      "id": "q14.09",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。空欄アは9%。空欄イは2,196百万円。",
@@ -131,7 +139,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q14.09",
+      "id": "q14.10",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。空欄アは10%。空欄イは96百万円。",
@@ -142,7 +150,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q14.10",
+      "id": "q14.11",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。空欄アは10%。空欄イは1,296百万円。",
@@ -153,7 +161,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q14.11",
+      "id": "q14.12",
       "role": "choice",
       "source_ref": "choices[6]",
       "say": "6番。空欄アは11%。空欄イは2,196百万円。",
@@ -164,7 +172,7 @@
       "choice_label": "6"
     },
     {
-      "id": "q14.12",
+      "id": "q14.13",
       "role": "ask",
       "source_ref": null,
       "say": "当期の税引後加重平均資本コスト率と経済的付加価値の増加額の正しい組合せを1つ選びなさい。",
@@ -174,7 +182,7 @@
       "choice_label": null
     },
     {
-      "id": "q14.13",
+      "id": "q14.14",
       "role": "reveal",
       "source_ref": "choices[5]",
       "say": "正解は5番。空欄アは10%。空欄イは1,296百万円。",
@@ -184,7 +192,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q14.14",
+      "id": "q14.15",
       "role": "reason",
       "source_ref": null,
       "say": "投下資本は事業に使う資金です。税引後の営業利益を投下資本で割ったものが投下資本利益率です。そこから資金を使う費用も考えるのが経済的付加価値です。",
@@ -192,7 +200,7 @@
       "choice_label": null
     },
     {
-      "id": "q14.15",
+      "id": "q14.16",
       "role": "reason",
       "source_ref": null,
       "say": "各期末の利息のある負債と自己資本を足します。前期は228,000百万円、当期は261,600百万円です。",
@@ -200,7 +208,7 @@
       "choice_label": null
     },
     {
-      "id": "q14.16",
+      "id": "q14.17",
       "role": "reason",
       "source_ref": null,
       "say": "実効税率40%なので、営業利益44,000百万円と47,960百万円に残りの60%を掛けます。",
@@ -208,7 +216,7 @@
       "choice_label": null
     },
     {
-      "id": "q14.17",
+      "id": "q14.18",
       "role": "reason",
       "source_ref": null,
       "say": "当期の投下資本利益率は11%です。問題ではこれが資本コスト率を1ポイント上回るので、当期の率は10%です。",
@@ -216,7 +224,7 @@
       "choice_label": null
     },
     {
-      "id": "q14.18",
+      "id": "q14.19",
       "role": "reason",
       "source_ref": null,
       "say": "税引後営業利益から、投下資本に資本コスト率を掛けた額を引きます。前期は1,320百万円、当期は2,616百万円です。差は1,296百万円です。",
@@ -224,7 +232,7 @@
       "choice_label": null
     },
     {
-      "id": "q14.19",
+      "id": "q14.20",
       "role": "reason",
       "source_ref": null,
       "say": "ここまで求めた数字を、同じ項目の順番で各選択肢と照らします。",
@@ -232,7 +240,7 @@
       "choice_label": null
     },
     {
-      "id": "q14.20",
+      "id": "q14.21",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番。空欄アは11%。空欄イは96百万円。求めた結果と異なるため外れます。",
@@ -240,7 +248,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q14.21",
+      "id": "q14.22",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番。空欄アは9%。空欄イは1,296百万円。求めた結果と異なるため外れます。",
@@ -248,7 +256,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q14.22",
+      "id": "q14.23",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番。空欄アは9%。空欄イは2,196百万円。求めた結果と異なるため外れます。",
@@ -256,7 +264,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q14.23",
+      "id": "q14.24",
       "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番。空欄アは10%。空欄イは96百万円。求めた結果と異なるため外れます。",
@@ -264,7 +272,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q14.24",
+      "id": "q14.25",
       "role": "reason",
       "source_ref": "choices[5]",
       "say": "5番。空欄アは10%。空欄イは1,296百万円。求めた結果と一致するので選びます。",
@@ -272,7 +280,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q14.25",
+      "id": "q14.26",
       "role": "reason",
       "source_ref": "choices[6]",
       "say": "6番。空欄アは11%。空欄イは2,196百万円。求めた結果と異なるため外れます。",
@@ -280,7 +288,7 @@
       "choice_label": "6"
     },
     {
-      "id": "q14.26",
+      "id": "q14.27",
       "role": "summary",
       "source_ref": null,
       "say": "利益を生んだ資金の大きさと、その資金にかかった費用の両方を比べます。",
@@ -295,14 +303,7 @@
       "judgement_span": "11\n     96",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q14.15",
-        "q14.16",
-        "q14.17",
-        "q14.18",
-        "q14.19",
-        "q14.20"
-      ]
+      "covered_by": "q14.21"
     },
     {
       "choice_label": "2",
@@ -310,14 +311,7 @@
       "judgement_span": "9\n1,296",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q14.15",
-        "q14.16",
-        "q14.17",
-        "q14.18",
-        "q14.19",
-        "q14.21"
-      ]
+      "covered_by": "q14.22"
     },
     {
       "choice_label": "3",
@@ -325,14 +319,7 @@
       "judgement_span": "9\n2,196",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q14.15",
-        "q14.16",
-        "q14.17",
-        "q14.18",
-        "q14.19",
-        "q14.22"
-      ]
+      "covered_by": "q14.23"
     },
     {
       "choice_label": "4",
@@ -340,14 +327,7 @@
       "judgement_span": "10\n     96",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q14.15",
-        "q14.16",
-        "q14.17",
-        "q14.18",
-        "q14.19",
-        "q14.23"
-      ]
+      "covered_by": "q14.24"
     },
     {
       "choice_label": "5",
@@ -355,14 +335,7 @@
       "judgement_span": "10\n1,296",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q14.15",
-        "q14.16",
-        "q14.17",
-        "q14.18",
-        "q14.19",
-        "q14.24"
-      ]
+      "covered_by": "q14.25"
     },
     {
       "choice_label": "6",
@@ -370,23 +343,16 @@
       "judgement_span": "11\n2,196",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q14.15",
-        "q14.16",
-        "q14.17",
-        "q14.18",
-        "q14.19",
-        "q14.25"
-      ]
+      "covered_by": "q14.26"
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "q14.15",
         "q14.16",
         "q14.17",
-        "q14.18"
+        "q14.18",
+        "q14.19"
       ],
       "kind": "calc",
       "title": "投下資本利益率と経済的付加価値",
@@ -409,29 +375,17 @@
         ]
       ],
       "active": {
-        "q14.15": 0,
-        "q14.16": 1,
-        "q14.17": 2,
-        "q14.18": 3
+        "q14.16": 0,
+        "q14.17": 1,
+        "q14.18": 2,
+        "q14.19": 3
       },
       "caption": "投下資本利益率と経済的付加価値",
       "pinned_numbers": [
-        [
-          "前期・当期の営業利益",
-          "44,000・47,960百万円"
-        ],
-        [
-          "前期・当期の投下資本",
-          "228,000・261,600百万円"
-        ],
-        [
-          "実効税率",
-          "40%"
-        ],
-        [
-          "前期の資本コスト率",
-          "11%"
-        ]
+        "前期・当期の営業利益 44,000・47,960百万円",
+        "前期・当期の投下資本 228,000・261,600百万円",
+        "実効税率 40%",
+        "前期の資本コスト率 11%"
       ]
     }
   ],
@@ -472,15 +426,54 @@
   "original_pages": [
     {
       "kind": "figure",
-      "path": "figures/kaikeishi-2026-II-kanri-q14-1.png"
+      "path": "figures/kaikeishi-2026-II-kanri-q14-1.png",
+      "caption": "損益関連の財務情報",
+      "figure_min_font_px": 50.7,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
     },
     {
       "kind": "figure",
-      "path": "figures/kaikeishi-2026-II-kanri-q14-2.png"
+      "path": "figures/kaikeishi-2026-II-kanri-q14-2.png",
+      "caption": "期末の負債と自己資本",
+      "figure_min_font_px": 50.7,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
     },
     {
       "kind": "figure",
-      "path": "figures/kaikeishi-2026-II-kanri-q14-3.png"
+      "path": "figures/kaikeishi-2026-II-kanri-q14-3.png",
+      "caption": "空欄アとイの選択肢",
+      "figure_min_font_px": 76.4,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
     }
+  ],
+  "figure_min_font_px": 50.7,
+  "figure_regions": [
+    [
+      0,
+      0,
+      1,
+      1
+    ]
   ]
 }

@@ -60,7 +60,7 @@
       "id": "q13.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "当社は原料AからCを配合して製品Xを製造し、標準原価計算制度を採用している。標準原価と実際原価に関する次の〔資料〕に基づき、原料別の標準単価を用いて計算した場合の歩留差異の組合せとして正しいものの番号を一つ選びなさい。なお、計算過程で端数が生じる場合、計算途中では四捨五入せず、最終数値の円未満を四捨五入すること。",
+      "say": "当社は原料AからCを配合して製品Xを製造し、標準原価計算制度を採用している。標準原価と実際原価に関する次の資料に基づき、原料別の標準単価を用いて計算した場合の歩留差異の組合せとして正しいものの番号を一つ選びなさい。なお、計算過程で端数が生じる場合、計算途中では四捨五入せず、最終数値の円未満を四捨五入すること。",
       "transform_codes": [
         "format"
       ],
@@ -70,7 +70,7 @@
       "id": "q13.04",
       "role": "condition",
       "source_ref": "conditions[0]",
-      "say": "資料。製品Xの10 kg当たりの標準直接材料費です。原料Aは1 kg当たり800円を6 kg使うので4,800円。原料Bは1 kg当たり600円を4 kg使うので2,400円。原料Cは1 kg当たり720円を2 kg使うので1,440円。合計8,640円です。正常減損費を含まない正味の標準製造原価に、正常減損費を特別費として加えます。実際の当月消費量はAが1,900 kg、Bが1,100 kg、Cが600 kgです。月初仕掛品は420 kg、月末仕掛品は360 kg、完成品は2,940 kgです。原料はすべて最初に投入します。正常減損を無視せず扱うことができる標準を採り、正常減損は工程の最後に発生します。",
+      "say": "資料。製品Xの10 kg当たりの標準直接材料費です。原料Aは1 kg当たり800円を6 kg使うので4,800円。原料Bは1 kg当たり600円を4 kg使うので2,400円。原料Cは1 kg当たり720円を2 kg使うので1,440円。合計8,640円です。正常減損費を含まない正味の標準製造原価に、正常減損費を特別費として加えます。実際の当月消費量はAが1,900 kg、Bが1,100 kg、Cが600 kgです。",
       "transform_codes": [
         "format",
         "label",
@@ -80,11 +80,20 @@
     },
     {
       "id": "q13.05",
-      "role": "figure_overview",
-      "source_ref": [
-        "f1",
-        "f2"
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "月初仕掛品は420 kg、月末仕掛品は360 kg、完成品は2,940 kgです。原料はすべて最初に投入します。正常減損を無視せず扱うことができる標準を採り、正常減損は工程の最後に発生します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
       ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.06",
+      "role": "figure_overview",
+      "source_ref": "f1",
       "say": "標準材料費は、各原料について単価、消費量、金額の順です。選択肢は原料A、原料B、原料Cの順です。",
       "transform_codes": [
         "figure",
@@ -93,7 +102,7 @@
       "choice_label": null
     },
     {
-      "id": "q13.06",
+      "id": "q13.07",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。原料Aは24,000円(不利差異)。原料Bは12,000円(不利差異)。原料Cは7,200円(不利差異)。",
@@ -104,7 +113,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q13.07",
+      "id": "q13.08",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。原料Aは28,800円(不利差異)。原料Bは14,400円(不利差異)。原料Cは8,640円(不利差異)。",
@@ -115,7 +124,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q13.08",
+      "id": "q13.09",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。原料Aは92,000円(不利差異)。原料Bは19,600円(有利差異)。原料Cは27,600円(不利差異)。",
@@ -126,7 +135,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q13.09",
+      "id": "q13.10",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。原料Aは80,000円(不利差異)。原料Bは60,000円(有利差異)。原料Cは0円(差異なし)。",
@@ -137,7 +146,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q13.10",
+      "id": "q13.11",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。原料Aは52,800円(不利差異)。原料Bは26,400円(不利差異)。原料Cは15,840円(不利差異)。",
@@ -148,7 +157,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q13.11",
+      "id": "q13.12",
       "role": "ask",
       "source_ref": null,
       "say": "原料別の標準単価を使った場合の、原料AからCの歩留差異の正しい組合せを1つ選びなさい。",
@@ -158,7 +167,7 @@
       "choice_label": null
     },
     {
-      "id": "q13.12",
+      "id": "q13.13",
       "role": "reveal",
       "source_ref": "choices[5]",
       "say": "正解は5番。原料Aは52,800円(不利差異)。原料Bは26,400円(不利差異)。原料Cは15,840円(不利差異)。",
@@ -168,7 +177,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q13.13",
+      "id": "q13.14",
       "role": "reason",
       "source_ref": null,
       "say": "歩留まりとは、入れた原料のうち、どれだけ製品になったかです。予定より余分に使った重さを金額に直します。",
@@ -176,7 +185,7 @@
       "choice_label": null
     },
     {
-      "id": "q13.14",
+      "id": "q13.15",
       "role": "reason",
       "source_ref": null,
       "say": "完成品2,940 kgには、製品10 kg当たり原料12 kgを使います。工程の最後で減るので、未完成の月末360 kgは足し、月初420 kgは引きます。標準投入量は3,468 kgです。",
@@ -184,7 +193,7 @@
       "choice_label": null
     },
     {
-      "id": "q13.15",
+      "id": "q13.16",
       "role": "reason",
       "source_ref": null,
       "say": "実際に入れた1,900 kg、1,100 kg、600 kgは合計3,600 kgです。超過は132 kgです。標準の6対4対2で分け、Aは66 kg、Bは44 kg、Cは22 kgです。",
@@ -192,7 +201,7 @@
       "choice_label": null
     },
     {
-      "id": "q13.16",
+      "id": "q13.17",
       "role": "reason",
       "source_ref": null,
       "say": "超過した重さに、Aは800円、Bは600円、Cは720円を掛けます。Aは52,800円、Bは26,400円、Cは15,840円です。いずれも余分に使ったため不利です。",
@@ -200,7 +209,7 @@
       "choice_label": null
     },
     {
-      "id": "q13.17",
+      "id": "q13.18",
       "role": "reason",
       "source_ref": null,
       "say": "ここまで求めた数字を、同じ項目の順番で各選択肢と照らします。",
@@ -208,7 +217,7 @@
       "choice_label": null
     },
     {
-      "id": "q13.18",
+      "id": "q13.19",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番。原料Aは24,000円(不利差異)。原料Bは12,000円(不利差異)。原料Cは7,200円(不利差異)。求めた結果と異なるため外れます。",
@@ -216,7 +225,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q13.19",
+      "id": "q13.20",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番。原料Aは28,800円(不利差異)。原料Bは14,400円(不利差異)。原料Cは8,640円(不利差異)。求めた結果と異なるため外れます。",
@@ -224,7 +233,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q13.20",
+      "id": "q13.21",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番。原料Aは92,000円(不利差異)。原料Bは19,600円(有利差異)。原料Cは27,600円(不利差異)。求めた結果と異なるため外れます。",
@@ -232,7 +241,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q13.21",
+      "id": "q13.22",
       "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番。原料Aは80,000円(不利差異)。原料Bは60,000円(有利差異)。原料Cは0円(差異なし)。求めた結果と異なるため外れます。",
@@ -240,7 +249,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q13.22",
+      "id": "q13.23",
       "role": "reason",
       "source_ref": "choices[5]",
       "say": "5番。原料Aは52,800円(不利差異)。原料Bは26,400円(不利差異)。原料Cは15,840円(不利差異)。求めた結果と一致するので選びます。",
@@ -248,7 +257,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q13.23",
+      "id": "q13.24",
       "role": "summary",
       "source_ref": null,
       "say": "原料の組合せが変わった差と、原料を合計で使い過ぎた差を分けます。",
@@ -263,13 +272,7 @@
       "judgement_span": "24,000 円(不利差異)\n12,000 円(不利差異)\n  7,200 円(不利差異)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q13.14",
-        "q13.15",
-        "q13.16",
-        "q13.17",
-        "q13.18"
-      ]
+      "covered_by": "q13.19"
     },
     {
       "choice_label": "2",
@@ -277,13 +280,7 @@
       "judgement_span": "28,800 円(不利差異)\n14,400 円(不利差異)\n  8,640 円(不利差異)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q13.14",
-        "q13.15",
-        "q13.16",
-        "q13.17",
-        "q13.19"
-      ]
+      "covered_by": "q13.20"
     },
     {
       "choice_label": "3",
@@ -291,13 +288,7 @@
       "judgement_span": "92,000 円(不利差異)\n19,600 円(有利差異)\n27,600 円(不利差異)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q13.14",
-        "q13.15",
-        "q13.16",
-        "q13.17",
-        "q13.20"
-      ]
+      "covered_by": "q13.21"
     },
     {
       "choice_label": "4",
@@ -305,13 +296,7 @@
       "judgement_span": "80,000 円(不利差異)\n60,000 円(有利差異)\n        0 円(差異なし)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q13.14",
-        "q13.15",
-        "q13.16",
-        "q13.17",
-        "q13.21"
-      ]
+      "covered_by": "q13.22"
     },
     {
       "choice_label": "5",
@@ -319,21 +304,15 @@
       "judgement_span": "52,800 円(不利差異)\n26,400 円(不利差異)\n15,840 円(不利差異)",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q13.14",
-        "q13.15",
-        "q13.16",
-        "q13.17",
-        "q13.22"
-      ]
+      "covered_by": "q13.23"
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "q13.14",
         "q13.15",
-        "q13.16"
+        "q13.16",
+        "q13.17"
       ],
       "kind": "calc",
       "title": "原料別の歩留差異",
@@ -352,28 +331,16 @@
         ]
       ],
       "active": {
-        "q13.14": 0,
-        "q13.15": 1,
-        "q13.16": 2
+        "q13.15": 0,
+        "q13.16": 1,
+        "q13.17": 2
       },
       "caption": "原料別の歩留差異",
       "pinned_numbers": [
-        [
-          "製品10 kgの標準配合",
-          "A 6 kg、B 4 kg、C 2 kg"
-        ],
-        [
-          "標準単価",
-          "800円・600円・720円/kg"
-        ],
-        [
-          "当月完成品",
-          "2,940 kg"
-        ],
-        [
-          "月初・月末の仕掛品",
-          "420 kg・360 kg"
-        ]
+        "製品10 kgの標準配合 A 6 kg、B 4 kg、C 2 kg",
+        "標準単価 800円・600円・720円/kg",
+        "当月完成品 2,940 kg",
+        "月初・月末の仕掛品 420 kg・360 kg"
       ]
     }
   ],
@@ -414,16 +381,83 @@
       "id": "f2",
       "kind": "table",
       "audio_mode": "full"
+    },
+    {
+      "id": "f3",
+      "kind": "table",
+      "audio_mode": "full"
+    },
+    {
+      "id": "f4",
+      "kind": "table",
+      "audio_mode": "full"
     }
   ],
   "original_pages": [
     {
       "kind": "figure",
-      "path": "figures/kaikeishi-2026-II-kanri-q13-1.png"
+      "path": "figures/kaikeishi-2026-II-kanri-q13-1.png",
+      "caption": "標準直接材料費",
+      "figure_min_font_px": 50.7,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
     },
     {
       "kind": "figure",
-      "path": "figures/kaikeishi-2026-II-kanri-q13-2.png"
+      "path": "figures/kaikeishi-2026-II-kanri-q13-2.png",
+      "caption": "原料ごとの実際消費量",
+      "figure_min_font_px": 39.2,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "figure",
+      "path": "figures/kaikeishi-2026-II-kanri-q13-3.png",
+      "caption": "当月生産データ",
+      "figure_min_font_px": 40.0,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "figure",
+      "path": "figures/kaikeishi-2026-II-kanri-q13-4.png",
+      "caption": "原料別の歩留差異の選択肢",
+      "figure_min_font_px": 43.3,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
     }
+  ],
+  "figure_min_font_px": 50.7,
+  "figure_regions": [
+    [
+      0,
+      0,
+      1,
+      1
+    ]
   ]
 }

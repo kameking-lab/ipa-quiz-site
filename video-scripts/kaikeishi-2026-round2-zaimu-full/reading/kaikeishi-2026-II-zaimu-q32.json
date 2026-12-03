@@ -67,7 +67,7 @@
       "id": "q32.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "〔資料Ⅴ〕の連結貸借対照表の空欄ウ（資本剰余金）に当てはまる金額として、正しいものの番号を一つ選びなさい。",
+      "say": "資料5の連結貸借対照表の空欄ウ（資本剰余金）に当てはまる金額として、正しいものの番号を一つ選びなさい。",
       "transform_codes": [
         "format"
       ],
@@ -89,7 +89,7 @@
       "id": "q32.05",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "P社はX0年度末にA社株式の60%を取得しました。その時点の土地αの帳簿価額は10,000百万円、時価は12,000百万円です。A社はX1年度末にこの土地をP社へ13,000百万円で売却しました。X3年度末にP社は新事業を見直し、土地を減損して6,000百万円としました。この額は連結でも適切です。A社は商品甲を売上総利益率25%でP社に販売します。X2年度末のA社の利益剰余金は3,800百万円です。P社はX3年度末にA社株式の20%を1,600百万円で買い増し、持株割合は合計80%になりました。",
+      "say": "P社はX0年度末にA社株式の60%を取得しました。その時点の土地αの帳簿価額は10,000百万円、時価は12,000百万円です。A社はX1年度末にこの土地をP社へ13,000百万円で売却しました。X3年度末にP社は新事業を見直し、土地を減損して6,000百万円としました。この額は連結でも適切です。A社は商品甲を売上総利益率25%でP社に販売します。X2年度末のA社の利益剰余金は3,800百万円です。",
       "transform_codes": [
         "format",
         "label",
@@ -99,6 +99,18 @@
     },
     {
       "id": "q32.06",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "P社はX3年度末にA社株式の20%を1,600百万円で買い増し、持株割合は合計80%になりました。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.07",
       "role": "condition",
       "source_ref": "conditions[2]",
       "say": "個別貸借対照表でP社の資本剰余金は20,000百万円です。A社の資本金と資本剰余金は各1,000百万円です。P社の商品甲の残高は1,200百万円です。連結資本剰余金は空欄ウです。",
@@ -110,7 +122,7 @@
       "choice_label": null
     },
     {
-      "id": "q32.07",
+      "id": "q32.08",
       "role": "condition",
       "source_ref": "conditions[3]",
       "say": "個別損益計算書でA社の当期純利益は700百万円です。",
@@ -122,12 +134,9 @@
       "choice_label": null
     },
     {
-      "id": "q32.08",
+      "id": "q32.09",
       "role": "figure_overview",
-      "source_ref": [
-        "f1",
-        "f2"
-      ],
+      "source_ref": "f1",
       "say": "貸借対照表ではP社の資本剰余金と商品甲、A社の純資産科目を確認し、損益計算書ではA社の当期利益を確認します。",
       "transform_codes": [
         "figure",
@@ -136,7 +145,7 @@
       "choice_label": null
     },
     {
-      "id": "q32.09",
+      "id": "q32.10",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。19,640百万円。",
@@ -147,7 +156,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q32.10",
+      "id": "q32.11",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。19,760百万円。",
@@ -158,7 +167,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q32.11",
+      "id": "q32.12",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。19,820百万円。",
@@ -169,7 +178,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q32.12",
+      "id": "q32.13",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。19,880百万円。",
@@ -180,7 +189,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q32.13",
+      "id": "q32.14",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。20,000百万円。",
@@ -191,7 +200,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q32.14",
+      "id": "q32.15",
       "role": "choice",
       "source_ref": "choices[6]",
       "say": "6番。21,000百万円。",
@@ -202,7 +211,7 @@
       "choice_label": "6"
     },
     {
-      "id": "q32.15",
+      "id": "q32.16",
       "role": "ask",
       "source_ref": null,
       "say": "資料5の連結貸借対照表の空欄ウ、資本剰余金として、正しい番号を1つ選びなさい。",
@@ -212,7 +221,7 @@
       "choice_label": null
     },
     {
-      "id": "q32.16",
+      "id": "q32.17",
       "role": "reveal",
       "source_ref": "choices[1]",
       "say": "正解は1番。19,640百万円。",
@@ -222,7 +231,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q32.17",
+      "id": "q32.18",
       "role": "reason",
       "source_ref": null,
       "say": "子会社の株式を追加で買っても支配が続くなら、外部の株主との資本の取引です。支払った金額と、外部株主から移った持分の差を資本剰余金に反映します。",
@@ -230,7 +239,7 @@
       "choice_label": null
     },
     {
-      "id": "q32.18",
+      "id": "q32.19",
       "role": "reason",
       "source_ref": null,
       "say": "A社の資本金と資本剰余金は各1,000百万円です。利益剰余金は前期末3,800百万円に当期利益700百万円を足した額です。全てを足して6,500百万円です。",
@@ -238,7 +247,7 @@
       "choice_label": null
     },
     {
-      "id": "q32.19",
+      "id": "q32.20",
       "role": "reason",
       "source_ref": null,
       "say": "土地は、最初の時価差プラス2,000百万円、内部売却益の消去マイナス3,000百万円、個別減損と連結減損の差プラス1,000百万円が打ち消し合います。商品甲の在庫に入った利益300百万円を引いて、調整後は6,200百万円です。",
@@ -246,7 +255,7 @@
       "choice_label": null
     },
     {
-      "id": "q32.20",
+      "id": "q32.21",
       "role": "reason",
       "source_ref": null,
       "say": "追加で取得する20%は1,240百万円分の純資産です。支払った1,600百万円との差360百万円は、P社の資本剰余金から減らします。20,000百万円から引いて19,640百万円です。",
@@ -254,7 +263,7 @@
       "choice_label": null
     },
     {
-      "id": "q32.21",
+      "id": "q32.22",
       "role": "reason",
       "source_ref": null,
       "say": "ここまで求めた結果を各選択肢と照らします。",
@@ -262,7 +271,7 @@
       "choice_label": null
     },
     {
-      "id": "q32.22",
+      "id": "q32.23",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番。19,640百万円。求めた結果と一致するので選びます。",
@@ -270,7 +279,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q32.23",
+      "id": "q32.24",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番。19,760百万円。求めた結果と異なるため外れます。",
@@ -278,7 +287,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q32.24",
+      "id": "q32.25",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番。19,820百万円。求めた結果と異なるため外れます。",
@@ -286,7 +295,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q32.25",
+      "id": "q32.26",
       "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番。19,880百万円。求めた結果と異なるため外れます。",
@@ -294,7 +303,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q32.26",
+      "id": "q32.27",
       "role": "reason",
       "source_ref": "choices[5]",
       "say": "5番。20,000百万円。求めた結果と異なるため外れます。",
@@ -302,7 +311,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q32.27",
+      "id": "q32.28",
       "role": "reason",
       "source_ref": "choices[6]",
       "say": "6番。21,000百万円。求めた結果と異なるため外れます。",
@@ -310,7 +319,7 @@
       "choice_label": "6"
     },
     {
-      "id": "q32.28",
+      "id": "q32.29",
       "role": "summary",
       "source_ref": null,
       "say": "すでに支配する会社の株式を買い増すときは、利益ではなく資本の変化として処理します。",
@@ -325,13 +334,7 @@
       "judgement_span": "19, 640",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q32.18",
-        "q32.19",
-        "q32.20",
-        "q32.21",
-        "q32.22"
-      ]
+      "covered_by": "q32.23"
     },
     {
       "choice_label": "2",
@@ -339,13 +342,7 @@
       "judgement_span": "19, 760",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q32.18",
-        "q32.19",
-        "q32.20",
-        "q32.21",
-        "q32.23"
-      ]
+      "covered_by": "q32.24"
     },
     {
       "choice_label": "3",
@@ -353,13 +350,7 @@
       "judgement_span": "19, 820",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q32.18",
-        "q32.19",
-        "q32.20",
-        "q32.21",
-        "q32.24"
-      ]
+      "covered_by": "q32.25"
     },
     {
       "choice_label": "4",
@@ -367,13 +358,7 @@
       "judgement_span": "19, 880",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q32.18",
-        "q32.19",
-        "q32.20",
-        "q32.21",
-        "q32.25"
-      ]
+      "covered_by": "q32.26"
     },
     {
       "choice_label": "5",
@@ -381,13 +366,7 @@
       "judgement_span": "20, 000",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q32.18",
-        "q32.19",
-        "q32.20",
-        "q32.21",
-        "q32.26"
-      ]
+      "covered_by": "q32.27"
     },
     {
       "choice_label": "6",
@@ -395,21 +374,15 @@
       "judgement_span": "21, 000",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q32.18",
-        "q32.19",
-        "q32.20",
-        "q32.21",
-        "q32.27"
-      ]
+      "covered_by": "q32.28"
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "q32.18",
         "q32.19",
-        "q32.20"
+        "q32.20",
+        "q32.21"
       ],
       "kind": "calc",
       "title": "連結資本剰余金",
@@ -428,28 +401,16 @@
         ]
       ],
       "active": {
-        "q32.18": 0,
-        "q32.19": 1,
-        "q32.20": 2
+        "q32.19": 0,
+        "q32.20": 1,
+        "q32.21": 2
       },
       "caption": "連結資本剰余金",
       "pinned_numbers": [
-        [
-          "P社の個別資本剰余金",
-          "20,000百万円"
-        ],
-        [
-          "A社の株式追加取得",
-          "20%・1,600百万円"
-        ],
-        [
-          "A社の期首利益剰余金と当期利益",
-          "3,800・700百万円"
-        ],
-        [
-          "P社の商品甲在庫・利益率",
-          "1,200百万円・25%"
-        ]
+        "P社の個別資本剰余金 20,000百万円",
+        "A社の株式追加取得 20%・1,600百万円",
+        "A社の期首利益剰余金と当期利益 3,800・700百万円",
+        "P社の商品甲在庫・利益率 1,200百万円・25%"
       ]
     }
   ],
@@ -495,11 +456,88 @@
   "original_pages": [
     {
       "kind": "figure",
-      "path": "figures/kaikeishi-2026-II-zaimu-q32-1.png"
+      "path": "figures/kaikeishi-2026-II-zaimu-q32-1.png",
+      "caption": "X3年度の貸借対照表",
+      "figure_min_font_px": 31.1,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          0.2798
+        ],
+        [
+          0,
+          0.1848,
+          1,
+          0.565
+        ],
+        [
+          0,
+          0.4731,
+          1,
+          0.8026
+        ],
+        [
+          0,
+          0.7076,
+          1,
+          1
+        ]
+      ]
     },
     {
       "kind": "figure",
-      "path": "figures/kaikeishi-2026-II-zaimu-q32-2.png"
+      "path": "figures/kaikeishi-2026-II-zaimu-q32-2.png",
+      "caption": "X3年度の損益計算書",
+      "figure_min_font_px": 35.0,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          0.3693
+        ],
+        [
+          0,
+          0.2618,
+          1,
+          0.693
+        ],
+        [
+          0,
+          0.582,
+          1,
+          1
+        ]
+      ]
     }
+  ],
+  "figure_min_font_px": 31.1,
+  "figure_regions": [
+    [
+      0,
+      0,
+      1,
+      0.2798
+    ],
+    [
+      0,
+      0.1848,
+      1,
+      0.565
+    ],
+    [
+      0,
+      0.4731,
+      1,
+      0.8026
+    ],
+    [
+      0,
+      0.7076,
+      1,
+      1
+    ]
   ]
 }

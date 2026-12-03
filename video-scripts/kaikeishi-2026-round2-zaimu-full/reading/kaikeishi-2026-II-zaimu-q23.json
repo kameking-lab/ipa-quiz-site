@@ -74,7 +74,7 @@
       "id": "q23.04",
       "role": "condition",
       "source_ref": "conditions[0]",
-      "say": "資料。取得原価と期末時価の順に、A社株式は20千ドルと17千ドル、機械は80千ドルと90千ドル、借入金は30千ドルと30千ドルです。いずれも当期首に取得または借り入れました。A社株式は売買目的有価証券です。機械は耐用年数10年、残存価額0の定額法で償却します。借入金は期間3年、年利6%で、当期末に利息を現金で払います。計算途中では四捨五入せず、最後に千円未満を四捨五入します。1ドル当たりの為替相場は期首120円、期中平均130円、期末150円です。換算は「外貨建取引等会計処理基準」の原則的な方法によります。",
+      "say": "資料。取得原価と期末時価の順に、A社株式は20千ドルと17千ドル、機械は80千ドルと90千ドル、借入金は30千ドルと30千ドルです。いずれも当期首に取得または借り入れました。A社株式は売買目的有価証券です。機械は耐用年数10年、残存価額0の定額法で償却します。借入金は期間3年、年利6%で、当期末に利息を現金で払います。計算途中では四捨五入せず、最後に千円未満を四捨五入します。",
       "transform_codes": [
         "format",
         "label",
@@ -84,11 +84,20 @@
     },
     {
       "id": "q23.05",
-      "role": "figure_overview",
-      "source_ref": [
-        "f1",
-        "f2"
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "1ドル当たりの為替相場は期首120円、期中平均130円、期末150円です。換算は「外貨建取引等会計処理基準」の原則的な方法によります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
       ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.06",
+      "role": "figure_overview",
+      "source_ref": "f1",
       "say": "資産と負債の表は取得原価と当期末時価を比べます。為替相場の表は期首、期中平均、期末の順です。",
       "transform_codes": [
         "figure",
@@ -97,7 +106,7 @@
       "choice_label": null
     },
     {
-      "id": "q23.06",
+      "id": "q23.07",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。マイナス870千円。",
@@ -108,7 +117,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q23.07",
+      "id": "q23.08",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。マイナス1,080千円。",
@@ -119,7 +128,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q23.08",
+      "id": "q23.09",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。マイナス1,944千円。",
@@ -130,7 +139,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q23.09",
+      "id": "q23.10",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。マイナス1,980千円。",
@@ -141,7 +150,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q23.10",
+      "id": "q23.11",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。マイナス2,060千円。",
@@ -152,7 +161,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q23.11",
+      "id": "q23.12",
       "role": "choice",
       "source_ref": "choices[6]",
       "say": "6番。マイナス2,280千円。",
@@ -163,7 +172,7 @@
       "choice_label": "6"
     },
     {
-      "id": "q23.12",
+      "id": "q23.13",
       "role": "ask",
       "source_ref": null,
       "say": "外貨建の資産、負債とその取引が当期の税引前当期純利益に与える合計額の正しい番号を1つ選びなさい。",
@@ -173,7 +182,7 @@
       "choice_label": null
     },
     {
-      "id": "q23.13",
+      "id": "q23.14",
       "role": "reveal",
       "source_ref": "choices[4]",
       "say": "正解は4番。マイナス1,980千円。",
@@ -183,7 +192,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q23.14",
+      "id": "q23.15",
       "role": "reason",
       "source_ref": null,
       "say": "円に換算するとき、取引時の相場を使うものと、期末の相場まで反映するものがあります。資産や負債の種類ごとに考えます。",
@@ -191,7 +200,7 @@
       "choice_label": null
     },
     {
-      "id": "q23.15",
+      "id": "q23.16",
       "role": "reason",
       "source_ref": null,
       "say": "株式は期末の17千ドルを150円で、取得時の20千ドルを120円で換算して差を取ります。円で比べると150千円の利益です。",
@@ -199,7 +208,7 @@
       "choice_label": null
     },
     {
-      "id": "q23.16",
+      "id": "q23.17",
       "role": "reason",
       "source_ref": null,
       "say": "機械は取得時の相場で80千ドルを換算し、9,600千円です。残存価額は0なので、10年に等分して当期の費用は960千円です。",
@@ -207,7 +216,7 @@
       "choice_label": null
     },
     {
-      "id": "q23.17",
+      "id": "q23.18",
       "role": "reason",
       "source_ref": null,
       "say": "借入元本の30千ドルは期末相場で換算します。1ドル30円上がったので900千円の損失です。期末に払う利息は30千ドルの6%を150円で換算し、270千円の費用です。",
@@ -215,7 +224,7 @@
       "choice_label": null
     },
     {
-      "id": "q23.18",
+      "id": "q23.19",
       "role": "reason",
       "source_ref": null,
       "say": "株式の利益から、減価償却費、為替差損、利息を引きます。税引前利益は1,980千円減ります。",
@@ -223,7 +232,7 @@
       "choice_label": null
     },
     {
-      "id": "q23.19",
+      "id": "q23.20",
       "role": "reason",
       "source_ref": null,
       "say": "ここまで求めた結果を各選択肢と照らします。",
@@ -231,7 +240,7 @@
       "choice_label": null
     },
     {
-      "id": "q23.20",
+      "id": "q23.21",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番。マイナス870千円。求めた結果と異なるため外れます。",
@@ -239,7 +248,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q23.21",
+      "id": "q23.22",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番。マイナス1,080千円。求めた結果と異なるため外れます。",
@@ -247,7 +256,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q23.22",
+      "id": "q23.23",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番。マイナス1,944千円。求めた結果と異なるため外れます。",
@@ -255,7 +264,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q23.23",
+      "id": "q23.24",
       "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番。マイナス1,980千円。求めた結果と一致するので選びます。",
@@ -263,7 +272,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q23.24",
+      "id": "q23.25",
       "role": "reason",
       "source_ref": "choices[5]",
       "say": "5番。マイナス2,060千円。求めた結果と異なるため外れます。",
@@ -271,7 +280,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q23.25",
+      "id": "q23.26",
       "role": "reason",
       "source_ref": "choices[6]",
       "say": "6番。マイナス2,280千円。求めた結果と異なるため外れます。",
@@ -279,7 +288,7 @@
       "choice_label": "6"
     },
     {
-      "id": "q23.26",
+      "id": "q23.27",
       "role": "summary",
       "source_ref": null,
       "say": "どの時点の為替相場で円換算するかを、取引の種類ごとに決めます。",
@@ -294,14 +303,7 @@
       "judgement_span": "△870 千円",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q23.15",
-        "q23.16",
-        "q23.17",
-        "q23.18",
-        "q23.19",
-        "q23.20"
-      ]
+      "covered_by": "q23.21"
     },
     {
       "choice_label": "2",
@@ -309,14 +311,7 @@
       "judgement_span": "△1, 080 千円",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q23.15",
-        "q23.16",
-        "q23.17",
-        "q23.18",
-        "q23.19",
-        "q23.21"
-      ]
+      "covered_by": "q23.22"
     },
     {
       "choice_label": "3",
@@ -324,14 +319,7 @@
       "judgement_span": "△1, 944 千円",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q23.15",
-        "q23.16",
-        "q23.17",
-        "q23.18",
-        "q23.19",
-        "q23.22"
-      ]
+      "covered_by": "q23.23"
     },
     {
       "choice_label": "4",
@@ -339,14 +327,7 @@
       "judgement_span": "△1, 980 千円",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q23.15",
-        "q23.16",
-        "q23.17",
-        "q23.18",
-        "q23.19",
-        "q23.23"
-      ]
+      "covered_by": "q23.24"
     },
     {
       "choice_label": "5",
@@ -354,14 +335,7 @@
       "judgement_span": "△2, 060 千円",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q23.15",
-        "q23.16",
-        "q23.17",
-        "q23.18",
-        "q23.19",
-        "q23.24"
-      ]
+      "covered_by": "q23.25"
     },
     {
       "choice_label": "6",
@@ -369,23 +343,16 @@
       "judgement_span": "△2, 280 千円",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q23.15",
-        "q23.16",
-        "q23.17",
-        "q23.18",
-        "q23.19",
-        "q23.25"
-      ]
+      "covered_by": "q23.26"
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "q23.15",
         "q23.16",
         "q23.17",
-        "q23.18"
+        "q23.18",
+        "q23.19"
       ],
       "kind": "calc",
       "title": "外貨建取引による損益",
@@ -408,29 +375,17 @@
         ]
       ],
       "active": {
-        "q23.15": 0,
-        "q23.16": 1,
-        "q23.17": 2,
-        "q23.18": 3
+        "q23.16": 0,
+        "q23.17": 1,
+        "q23.18": 2,
+        "q23.19": 3
       },
       "caption": "外貨建取引による損益",
       "pinned_numbers": [
-        [
-          "期首・期末相場",
-          "120・150円/ドル"
-        ],
-        [
-          "株式の取得額・期末時価",
-          "20・17千ドル"
-        ],
-        [
-          "機械の取得額・耐用年数",
-          "80千ドル・10年"
-        ],
-        [
-          "借入額・利率",
-          "30千ドル・年6%"
-        ]
+        "期首・期末相場 120・150円/ドル",
+        "株式の取得額・期末時価 20・17千ドル",
+        "機械の取得額・耐用年数 80千ドル・10年",
+        "借入額・利率 30千ドル・年6%"
       ]
     }
   ],
@@ -461,11 +416,40 @@
   "original_pages": [
     {
       "kind": "figure",
-      "path": "figures/kaikeishi-2026-II-zaimu-q23-1.png"
+      "path": "figures/kaikeishi-2026-II-zaimu-q23-1.png",
+      "caption": "外貨建資産と負債",
+      "figure_min_font_px": 44.9,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
     },
     {
       "kind": "figure",
-      "path": "figures/kaikeishi-2026-II-zaimu-q23-2.png"
+      "path": "figures/kaikeishi-2026-II-zaimu-q23-2.png",
+      "caption": "時点ごとの為替相場",
+      "figure_min_font_px": 44.9,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
     }
+  ],
+  "figure_min_font_px": 44.9,
+  "figure_regions": [
+    [
+      0,
+      0,
+      1,
+      1
+    ]
   ]
 }

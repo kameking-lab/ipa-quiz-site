@@ -66,7 +66,7 @@
       "id": "q35.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "〔資料Ⅴ〕の連結損益計算書の空欄カ（土地α減損損失）に当てはまる金額として、正しいものの番号を一つ選びなさい。",
+      "say": "資料5の連結損益計算書の空欄カ（土地α減損損失）に当てはまる金額として、正しいものの番号を一つ選びなさい。",
       "transform_codes": [
         "format"
       ],
@@ -88,7 +88,7 @@
       "id": "q35.05",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "P社はX0年度末にA社株式の60%を取得しました。その時点の土地αの帳簿価額は10,000百万円、時価は12,000百万円です。A社はX1年度末にこの土地をP社へ13,000百万円で売却しました。X3年度末にP社は新事業を見直し、土地を減損して6,000百万円としました。この額は連結でも適切です。A社は商品甲を売上総利益率25%でP社に販売します。X2年度末のA社の利益剰余金は3,800百万円です。P社はX3年度末にA社株式の20%を1,600百万円で買い増し、持株割合は合計80%になりました。",
+      "say": "P社はX0年度末にA社株式の60%を取得しました。その時点の土地αの帳簿価額は10,000百万円、時価は12,000百万円です。A社はX1年度末にこの土地をP社へ13,000百万円で売却しました。X3年度末にP社は新事業を見直し、土地を減損して6,000百万円としました。この額は連結でも適切です。A社は商品甲を売上総利益率25%でP社に販売します。X2年度末のA社の利益剰余金は3,800百万円です。",
       "transform_codes": [
         "format",
         "label",
@@ -98,6 +98,18 @@
     },
     {
       "id": "q35.06",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "P社はX3年度末にA社株式の20%を1,600百万円で買い増し、持株割合は合計80%になりました。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.07",
       "role": "condition",
       "source_ref": "conditions[2]",
       "say": "連結損益計算書の土地α減損損失が空欄カです。P社の個別損益計算書の減損額は空欄です。",
@@ -109,11 +121,9 @@
       "choice_label": null
     },
     {
-      "id": "q35.07",
+      "id": "q35.08",
       "role": "figure_overview",
-      "source_ref": [
-        "f1"
-      ],
+      "source_ref": "f1",
       "say": "損益計算書の土地α減損損失では、連結の空欄カとP社個別欄を区別します。",
       "transform_codes": [
         "figure",
@@ -122,7 +132,7 @@
       "choice_label": null
     },
     {
-      "id": "q35.08",
+      "id": "q35.09",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。4,000百万円。",
@@ -133,7 +143,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q35.09",
+      "id": "q35.10",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。6,000百万円。",
@@ -144,7 +154,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q35.10",
+      "id": "q35.11",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。6,400百万円。",
@@ -155,7 +165,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q35.11",
+      "id": "q35.12",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。6,600百万円。",
@@ -166,7 +176,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q35.12",
+      "id": "q35.13",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。7,000百万円。",
@@ -177,7 +187,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q35.13",
+      "id": "q35.14",
       "role": "choice",
       "source_ref": "choices[6]",
       "say": "6番。7,400百万円。",
@@ -188,7 +198,7 @@
       "choice_label": "6"
     },
     {
-      "id": "q35.14",
+      "id": "q35.15",
       "role": "ask",
       "source_ref": null,
       "say": "資料5の連結損益計算書の空欄カ、土地α減損損失として、正しい番号を1つ選びなさい。",
@@ -198,7 +208,7 @@
       "choice_label": null
     },
     {
-      "id": "q35.15",
+      "id": "q35.16",
       "role": "reveal",
       "source_ref": "choices[2]",
       "say": "正解は2番。6,000百万円。",
@@ -208,7 +218,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q35.16",
+      "id": "q35.17",
       "role": "reason",
       "source_ref": null,
       "say": "減損は、資産の金額を、使ったり売ったりして回収できる額に引き下げることです。連結では、グループ内部で売ったときの売値をそのまま出発点にしません。",
@@ -216,7 +226,7 @@
       "choice_label": null
     },
     {
-      "id": "q35.17",
+      "id": "q35.18",
       "role": "reason",
       "source_ref": null,
       "say": "A社を子会社にしたとき、土地αの時価は12,000百万円でした。後からA社がP社へ売った13,000百万円はグループ内の取引なので、連結額は12,000百万円が出発点です。",
@@ -224,7 +234,7 @@
       "choice_label": null
     },
     {
-      "id": "q35.18",
+      "id": "q35.19",
       "role": "reason",
       "source_ref": null,
       "say": "個別でも連結でも、減損後の適切な価額は6,000百万円です。連結の減損前の12,000百万円から引き、損失は6,000百万円です。",
@@ -232,7 +242,7 @@
       "choice_label": null
     },
     {
-      "id": "q35.19",
+      "id": "q35.20",
       "role": "reason",
       "source_ref": null,
       "say": "ここまで求めた結果を各選択肢と照らします。",
@@ -240,7 +250,7 @@
       "choice_label": null
     },
     {
-      "id": "q35.20",
+      "id": "q35.21",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番。4,000百万円。求めた結果と異なるため外れます。",
@@ -248,7 +258,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q35.21",
+      "id": "q35.22",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番。6,000百万円。求めた結果と一致するので選びます。",
@@ -256,7 +266,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q35.22",
+      "id": "q35.23",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番。6,400百万円。求めた結果と異なるため外れます。",
@@ -264,7 +274,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q35.23",
+      "id": "q35.24",
       "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番。6,600百万円。求めた結果と異なるため外れます。",
@@ -272,7 +282,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q35.24",
+      "id": "q35.25",
       "role": "reason",
       "source_ref": "choices[5]",
       "say": "5番。7,000百万円。求めた結果と異なるため外れます。",
@@ -280,7 +290,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q35.25",
+      "id": "q35.26",
       "role": "reason",
       "source_ref": "choices[6]",
       "say": "6番。7,400百万円。求めた結果と異なるため外れます。",
@@ -288,7 +298,7 @@
       "choice_label": "6"
     },
     {
-      "id": "q35.26",
+      "id": "q35.27",
       "role": "summary",
       "source_ref": null,
       "say": "減損後の価額が同じでも、個別と連結では減損前の価額が違うことがあります。",
@@ -303,12 +313,7 @@
       "judgement_span": "4, 000",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q35.17",
-        "q35.18",
-        "q35.19",
-        "q35.20"
-      ]
+      "covered_by": "q35.21"
     },
     {
       "choice_label": "2",
@@ -316,12 +321,7 @@
       "judgement_span": "6, 000",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q35.17",
-        "q35.18",
-        "q35.19",
-        "q35.21"
-      ]
+      "covered_by": "q35.22"
     },
     {
       "choice_label": "3",
@@ -329,12 +329,7 @@
       "judgement_span": "6, 400",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q35.17",
-        "q35.18",
-        "q35.19",
-        "q35.22"
-      ]
+      "covered_by": "q35.23"
     },
     {
       "choice_label": "4",
@@ -342,12 +337,7 @@
       "judgement_span": "6, 600",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q35.17",
-        "q35.18",
-        "q35.19",
-        "q35.23"
-      ]
+      "covered_by": "q35.24"
     },
     {
       "choice_label": "5",
@@ -355,12 +345,7 @@
       "judgement_span": "7, 000",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q35.17",
-        "q35.18",
-        "q35.19",
-        "q35.24"
-      ]
+      "covered_by": "q35.25"
     },
     {
       "choice_label": "6",
@@ -368,19 +353,14 @@
       "judgement_span": "7, 400",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q35.17",
-        "q35.18",
-        "q35.19",
-        "q35.25"
-      ]
+      "covered_by": "q35.26"
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "q35.17",
-        "q35.18"
+        "q35.18",
+        "q35.19"
       ],
       "kind": "calc",
       "title": "土地の連結減損損失",
@@ -395,23 +375,14 @@
         ]
       ],
       "active": {
-        "q35.17": 0,
-        "q35.18": 1
+        "q35.18": 0,
+        "q35.19": 1
       },
       "caption": "土地の連結減損損失",
       "pinned_numbers": [
-        [
-          "A社取得時の土地の時価",
-          "12,000百万円"
-        ],
-        [
-          "P社への内部売却価額",
-          "13,000百万円"
-        ],
-        [
-          "減損後の帳簿価額",
-          "6,000百万円"
-        ]
+        "A社取得時の土地の時価 12,000百万円",
+        "P社への内部売却価額 13,000百万円",
+        "減損後の帳簿価額 6,000百万円"
       ]
     }
   ],
@@ -452,7 +423,50 @@
   "original_pages": [
     {
       "kind": "figure",
-      "path": "figures/kaikeishi-2026-II-zaimu-q35-1.png"
+      "path": "figures/kaikeishi-2026-II-zaimu-q35-1.png",
+      "caption": "X3年度の損益計算書",
+      "figure_min_font_px": 35.0,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          0.3693
+        ],
+        [
+          0,
+          0.2618,
+          1,
+          0.693
+        ],
+        [
+          0,
+          0.582,
+          1,
+          1
+        ]
+      ]
     }
+  ],
+  "figure_min_font_px": 35.0,
+  "figure_regions": [
+    [
+      0,
+      0,
+      1,
+      0.3693
+    ],
+    [
+      0,
+      0.2618,
+      1,
+      0.693
+    ],
+    [
+      0,
+      0.582,
+      1,
+      1
+    ]
   ]
 }

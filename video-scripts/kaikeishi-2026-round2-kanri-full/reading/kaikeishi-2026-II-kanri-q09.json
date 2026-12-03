@@ -60,7 +60,7 @@
       "id": "q9.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "当工場は直接工の消費賃率として予定総平均賃率を用いている。次の〔資料〕に基づき、当月の直接労務費と賃率差異の組合せとして正しいものの番号を一つ選びなさい。なお、計算過程で端数が生じる場合、計算途中では四捨五入せず、最終数値の円未満を四捨五入すること。",
+      "say": "当工場は直接工の消費賃率として予定総平均賃率を用いている。次の資料に基づき、当月の直接労務費と賃率差異の組合せとして正しいものの番号を一つ選びなさい。なお、計算過程で端数が生じる場合、計算途中では四捨五入せず、最終数値の円未満を四捨五入すること。",
       "transform_codes": [
         "format"
       ],
@@ -70,7 +70,7 @@
       "id": "q9.04",
       "role": "condition",
       "source_ref": "conditions[0]",
-      "say": "資料。年間の直接工の予算額は、基本給149,200,000円、諸手当12,500,000円、加給金38,300,000円です。年間の予定就業時間は、加工98,700時間、手待900時間、段取16,400時間、間接作業9,000時間です。9月1日から9月30日までの実際の就業時間は、加工7,800時間、手待50時間、段取1,450時間、間接作業700時間です。9月1日から9月20日までの就業は6,500時間、9月21日から9月30日までは3,500時間です。8月21日から9月20日までに対応する給与支給額は、基本給12,433,330円、諸手当1,041,660円、加給金2,336,670円です。8月の未払賃金は4,995,000円です。9月の未払賃金は予定総平均賃率で計算します。",
+      "say": "資料。年間の直接工の予算額は、基本給149,200,000円、諸手当12,500,000円、加給金38,300,000円です。年間の予定就業時間は、加工98,700時間、手待900時間、段取16,400時間、間接作業9,000時間です。9月1日から9月30日までの実際の就業時間は、加工7,800時間、手待50時間、段取1,450時間、間接作業700時間です。",
       "transform_codes": [
         "format",
         "label",
@@ -80,14 +80,20 @@
     },
     {
       "id": "q9.05",
-      "role": "figure_overview",
-      "source_ref": [
-        "f1",
-        "f2",
-        "f3",
-        "f4",
-        "f5"
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "9月1日から9月20日までの就業は6,500時間、9月21日から9月30日までは3,500時間です。8月21日から9月20日までに対応する給与支給額は、基本給12,433,330円、諸手当1,041,660円、加給金2,336,670円です。8月の未払賃金は4,995,000円です。9月の未払賃金は予定総平均賃率で計算します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
       ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.06",
+      "role": "figure_overview",
+      "source_ref": "f1",
       "say": "賃金の内訳は基本給、諸手当、加給金の順です。就業時間は加工、手待、段取、間接作業の順で、年の予定と9月の実績を別に読みました。選択肢は直接労務費、賃率差異の順です。",
       "transform_codes": [
         "figure",
@@ -96,7 +102,7 @@
       "choice_label": null
     },
     {
-      "id": "q9.06",
+      "id": "q9.07",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。直接労務費は13,875,000円。賃率差異は25,000円（不利）。",
@@ -107,7 +113,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q9.07",
+      "id": "q9.08",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。直接労務費は14,800,000円。賃率差異は443,340円（有利）。",
@@ -118,7 +124,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q9.08",
+      "id": "q9.09",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。直接労務費は11,700,000円。賃率差異は25,000円（不利）。",
@@ -129,7 +135,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q9.09",
+      "id": "q9.10",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。直接労務費は13,875,000円。賃率差異は485,000円（有利）。",
@@ -140,7 +146,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q9.10",
+      "id": "q9.11",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。直接労務費は14,800,000円。賃率差異は66,660円（不利）。",
@@ -151,7 +157,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q9.11",
+      "id": "q9.12",
       "role": "ask",
       "source_ref": null,
       "say": "予定総平均賃率を用いた当月の直接労務費と賃率差異の正しい組合せを1つ選びなさい。",
@@ -161,7 +167,7 @@
       "choice_label": null
     },
     {
-      "id": "q9.12",
+      "id": "q9.13",
       "role": "reveal",
       "source_ref": "choices[1]",
       "say": "正解は1番。直接労務費は13,875,000円。賃率差異は25,000円（不利）。",
@@ -171,7 +177,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q9.13",
+      "id": "q9.14",
       "role": "reason",
       "source_ref": null,
       "say": "直接労務費は、品物を作る作業そのものにかかった人件費です。賃率差異は、実際の賃金と予定の賃金の差です。",
@@ -179,7 +185,7 @@
       "choice_label": null
     },
     {
-      "id": "q9.14",
+      "id": "q9.15",
       "role": "reason",
       "source_ref": null,
       "say": "年間基本給149,200,000円に加給金38,300,000円を足します。諸手当は賃率の対象外です。予定就業時間の合計125,000時間で割ると、1時間1,500円です。",
@@ -187,7 +193,7 @@
       "choice_label": null
     },
     {
-      "id": "q9.15",
+      "id": "q9.16",
       "role": "reason",
       "source_ref": null,
       "say": "加工7,800時間と段取1,450時間は、製品を作る直接作業です。合わせて9,250時間に1時間1,500円を掛けると13,875,000円です。",
@@ -195,7 +201,7 @@
       "choice_label": null
     },
     {
-      "id": "q9.16",
+      "id": "q9.17",
       "role": "reason",
       "source_ref": null,
       "say": "支給した基本給と加給金で14,770,000円です。9月末の3,500時間に1,500円を掛けた5,250,000円を足します。8月末の未払い分4,995,000円を引くと9月分は15,025,000円です。",
@@ -203,7 +209,7 @@
       "choice_label": null
     },
     {
-      "id": "q9.17",
+      "id": "q9.18",
       "role": "reason",
       "source_ref": null,
       "say": "就業全体の10,000時間に予定賃率1,500円を掛けると15,000,000円です。実際は予定額より25,000円多く、不利です。",
@@ -211,7 +217,7 @@
       "choice_label": null
     },
     {
-      "id": "q9.18",
+      "id": "q9.19",
       "role": "reason",
       "source_ref": null,
       "say": "ここまで求めた数字を、同じ項目の順番で各選択肢と照らします。",
@@ -219,7 +225,7 @@
       "choice_label": null
     },
     {
-      "id": "q9.19",
+      "id": "q9.20",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番。直接労務費は13,875,000円。賃率差異は25,000円（不利）。求めた結果と一致するので選びます。",
@@ -227,7 +233,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q9.20",
+      "id": "q9.21",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番。直接労務費は14,800,000円。賃率差異は443,340円（有利）。求めた結果と異なるため外れます。",
@@ -235,7 +241,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q9.21",
+      "id": "q9.22",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番。直接労務費は11,700,000円。賃率差異は25,000円（不利）。求めた結果と異なるため外れます。",
@@ -243,7 +249,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q9.22",
+      "id": "q9.23",
       "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番。直接労務費は13,875,000円。賃率差異は485,000円（有利）。求めた結果と異なるため外れます。",
@@ -251,7 +257,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q9.23",
+      "id": "q9.24",
       "role": "reason",
       "source_ref": "choices[5]",
       "say": "5番。直接労務費は14,800,000円。賃率差異は66,660円（不利）。求めた結果と異なるため外れます。",
@@ -259,7 +265,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q9.24",
+      "id": "q9.25",
       "role": "summary",
       "source_ref": null,
       "say": "直接作業だけで直接労務費を出し、就業全体で賃率差異を出します。",
@@ -274,14 +280,7 @@
       "judgement_span": "13,875,000 円\n25,000 円（不利）",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q9.14",
-        "q9.15",
-        "q9.16",
-        "q9.17",
-        "q9.18",
-        "q9.19"
-      ]
+      "covered_by": "q9.20"
     },
     {
       "choice_label": "2",
@@ -289,14 +288,7 @@
       "judgement_span": "14,800,000 円\n443,340 円（有利）",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q9.14",
-        "q9.15",
-        "q9.16",
-        "q9.17",
-        "q9.18",
-        "q9.20"
-      ]
+      "covered_by": "q9.21"
     },
     {
       "choice_label": "3",
@@ -304,14 +296,7 @@
       "judgement_span": "11,700,000 円\n25,000 円（不利）",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q9.14",
-        "q9.15",
-        "q9.16",
-        "q9.17",
-        "q9.18",
-        "q9.21"
-      ]
+      "covered_by": "q9.22"
     },
     {
       "choice_label": "4",
@@ -319,14 +304,7 @@
       "judgement_span": "13,875,000 円\n485,000 円（有利）",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q9.14",
-        "q9.15",
-        "q9.16",
-        "q9.17",
-        "q9.18",
-        "q9.22"
-      ]
+      "covered_by": "q9.23"
     },
     {
       "choice_label": "5",
@@ -334,23 +312,16 @@
       "judgement_span": "14,800,000 円\n66,660 円（不利）",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": [
-        "q9.14",
-        "q9.15",
-        "q9.16",
-        "q9.17",
-        "q9.18",
-        "q9.23"
-      ]
+      "covered_by": "q9.24"
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "q9.14",
         "q9.15",
         "q9.16",
-        "q9.17"
+        "q9.17",
+        "q9.18"
       ],
       "kind": "calc",
       "title": "直接労務費と賃率差異",
@@ -373,29 +344,17 @@
         ]
       ],
       "active": {
-        "q9.14": 0,
-        "q9.15": 1,
-        "q9.16": 2,
-        "q9.17": 3
+        "q9.15": 0,
+        "q9.16": 1,
+        "q9.17": 2,
+        "q9.18": 3
       },
       "caption": "直接労務費と賃率差異",
       "pinned_numbers": [
-        [
-          "年間基本給・加給金",
-          "149,200,000円・38,300,000円"
-        ],
-        [
-          "年間予定就業",
-          "125,000時間"
-        ],
-        [
-          "加工・段取",
-          "7,800時間・1,450時間"
-        ],
-        [
-          "8月末未払・9月末分",
-          "4,995,000円・3,500時間"
-        ]
+        "年間基本給・加給金 149,200,000円・38,300,000円",
+        "年間予定就業 125,000時間",
+        "加工・段取 7,800時間・1,450時間",
+        "8月末未払・9月末分 4,995,000円・3,500時間"
       ]
     }
   ],
@@ -424,28 +383,106 @@
       "id": "f5",
       "kind": "table",
       "audio_mode": "full"
+    },
+    {
+      "id": "f6",
+      "kind": "table",
+      "audio_mode": "full"
     }
   ],
   "original_pages": [
     {
       "kind": "figure",
-      "path": "figures/kaikeishi-2026-II-kanri-q09-1.png"
+      "path": "figures/kaikeishi-2026-II-kanri-q09-1.png",
+      "caption": "年間賃金予算",
+      "figure_min_font_px": 67.1,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
     },
     {
       "kind": "figure",
-      "path": "figures/kaikeishi-2026-II-kanri-q09-2.png"
+      "path": "figures/kaikeishi-2026-II-kanri-q09-2.png",
+      "caption": "年間予定就業時間",
+      "figure_min_font_px": 50.4,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
     },
     {
       "kind": "figure",
-      "path": "figures/kaikeishi-2026-II-kanri-q09-3.png"
+      "path": "figures/kaikeishi-2026-II-kanri-q09-3.png",
+      "caption": "9月の就業時間内訳",
+      "figure_min_font_px": 50.4,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
     },
     {
       "kind": "figure",
-      "path": "figures/kaikeishi-2026-II-kanri-q09-4.png"
+      "path": "figures/kaikeishi-2026-II-kanri-q09-4.png",
+      "caption": "9月前半と後半の就業時間",
+      "figure_min_font_px": 106.2,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
     },
     {
       "kind": "figure",
-      "path": "figures/kaikeishi-2026-II-kanri-q09-5.png"
+      "path": "figures/kaikeishi-2026-II-kanri-q09-5.png",
+      "caption": "給与支給額",
+      "figure_min_font_px": 67.1,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "figure",
+      "path": "figures/kaikeishi-2026-II-kanri-q09-6.png",
+      "caption": "直接労務費と賃率差異の選択肢",
+      "figure_min_font_px": 61.6,
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
     }
+  ],
+  "figure_min_font_px": 67.1,
+  "figure_regions": [
+    [
+      0,
+      0,
+      1,
+      1
+    ]
   ]
 }
