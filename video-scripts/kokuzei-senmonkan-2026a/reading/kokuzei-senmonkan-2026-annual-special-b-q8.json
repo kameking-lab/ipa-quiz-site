@@ -1,0 +1,345 @@
+{
+  "question_id": "kokuzei-senmonkan-2026-annual-special-b-q8",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018502.pdf#page=7",
+    "answer_url": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
+    "attribution": "人事院「令和8年度 国税専門官採用試験 国税専門B 専門（多肢選択式）」No.8"
+  },
+  "original": {
+    "prompt": "曲線y = √(1 − x)（0 ≦ x ≦ 1）と直線y = −x + 1で囲まれた部分をDとする。Dをy軸のまわりに1回転させてできる回転体の体積はいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "π/6"
+      },
+      {
+        "label_official": "2",
+        "text": "π/5"
+      },
+      {
+        "label_official": "3",
+        "text": "π/3"
+      },
+      {
+        "label_official": "4",
+        "text": "8π/15"
+      },
+      {
+        "label_official": "5",
+        "text": "2π/3"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "指定の曲線と直線で囲んだ領域をy軸の周りに1回転した体積を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "b08.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。回転体の体積。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b08.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "yが、1からxを引いた値の平方根である曲線を考えます。xは0以上1以下です。この曲線と、yが1からxを引いた値である直線で囲まれた部分をDとします。Dをy軸の周りに1回転させてできる回転体の体積はいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b08.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。円周率の6分の1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b08.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。円周率の5分の1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b08.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。円周率の3分の1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b08.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。円周率の15分の8。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b08.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。円周率の3分の2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b08.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定の曲線と直線で囲んだ領域をy軸の周りに1回転した体積を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b08.09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は2番。円周率の5分の1。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b08.10",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "高さyは0から1です。曲線の方でxを求めると1引くyの2乗、直線では1引くyです。y軸の周りに回すと、その2つが外側と内側の円の半径です。断面積は半径の2乗の差に円周率を掛けた値です。差を展開するとyの4乗引く3yの2乗足す2y。これを0から1まで積分して足すと、5分の1引く1足す1で5分の1です。円周率を掛けると体積になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b08.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、円周率の6分の1です。計算結果の円周率の5分の1と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b08.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、円周率の5分の1です。計算結果の円周率の5分の1と一致します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b08.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、円周率の3分の1です。計算結果の円周率の5分の1と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b08.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、円周率の15分の8です。計算結果の円周率の5分の1と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b08.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、円周率の3分の2です。計算結果の円周率の5分の1と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b08.16",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "軸からの距離が異なる2つの円では、半径の差を2乗せず、半径の2乗の差を取ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "π/6",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b08.10",
+        "b08.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "π/5",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b08.10",
+        "b08.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "π/3",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b08.10",
+        "b08.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "8π/15",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b08.10",
+        "b08.14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2π/3",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b08.10",
+        "b08.15"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "b08.10",
+      "kind": "calc",
+      "title": "回転体の体積",
+      "rows": [
+        [
+          "半径",
+          "外 1 − y²、内 1 − y"
+        ],
+        [
+          "断面積÷π",
+          "y⁴ − 3y² + 2y"
+        ],
+        [
+          "体積",
+          "π × (1/5 − 1 + 1) = π/5"
+        ]
+      ],
+      "progressive": true,
+      "caption": "解き方",
+      "pinned_numbers": [
+        "回転軸 y軸",
+        "高さ 0 ≦ y ≦ 1"
+      ]
+    },
+    {
+      "after_segment": [
+        "b08.11",
+        "b08.12",
+        "b08.13",
+        "b08.14",
+        "b08.15"
+      ],
+      "kind": "compare",
+      "title": "選択肢の比較",
+      "rows": [
+        [
+          "1番",
+          "円周率の6分の1"
+        ],
+        [
+          "2番",
+          "円周率の5分の1"
+        ],
+        [
+          "3番",
+          "円周率の3分の1"
+        ],
+        [
+          "4番",
+          "円周率の15分の8"
+        ],
+        [
+          "5番",
+          "円周率の3分の2"
+        ]
+      ],
+      "active": {
+        "b08.11": 0,
+        "b08.12": 1,
+        "b08.13": 2,
+        "b08.14": 3,
+        "b08.15": 4
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "π",
+      "meaning": "円周率",
+      "reading": "パイ"
+    },
+    {
+      "literal": "√",
+      "meaning": "平方根",
+      "reading": "ルート"
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "question_id": "kokuzei-senmonkan-2026-annual-special-b-q10",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018502.pdf#page=9",
+    "answer_url": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
+    "attribution": "人事院「令和8年度 国税専門官採用試験 国税専門B 専門（多肢選択式）」No.10"
+  },
+  "original": {
+    "prompt": "nを正の整数とするとき、17/nは10進数で整数、有限小数、無限小数のいずれかになる。17/nが整数又は有限小数で表されるような100以下の正の整数nはいくつあるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "11個"
+      },
+      {
+        "label_official": "2",
+        "text": "15個"
+      },
+      {
+        "label_official": "3",
+        "text": "19個"
+      },
+      {
+        "label_official": "4",
+        "text": "23個"
+      },
+      {
+        "label_official": "5",
+        "text": "27個"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "17をnで割ると整数か有限小数になる、100以下の正の整数nの個数を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "b10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。有限小数になる分数。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "nを正の整数とするとき、n分の17は10進数で整数、有限小数、無限小数のいずれかになる。n分の17が整数又は有限小数で表されるような100以下の正の整数nはいくつあるか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b10.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。11個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b10.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。15個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b10.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。19個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b10.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。23個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b10.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。27個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b10.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "17をnで割ると整数か有限小数になる、100以下の正の整数nの個数を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b10.09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番。19個。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b10.10",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "分子は17、分母は100以下です。10の累乗を分母にできるのは、約分後の分母が2と5だけで作れるときです。17で割れない分母は、5を含まないものが7個、5を1個含むものが5個、5を2個含むものが3個で、計15個です。17を約分できる分母は、残りが1、2、4、5のときの4個です。合わせて19個です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b10.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、11個です。計算結果の19個と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b10.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、15個です。計算結果の19個と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b10.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、19個です。計算結果の19個と一致します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b10.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、23個です。計算結果の19個と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b10.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、27個です。計算結果の19個と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b10.16",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "10進数の分数は、約分した後の分母に2と5以外の素数が残らないときに割り切れます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "11個",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b10.10",
+        "b10.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "15個",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b10.10",
+        "b10.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "19個",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b10.10",
+        "b10.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "23個",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b10.10",
+        "b10.14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "27個",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b10.10",
+        "b10.15"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "b10.10",
+      "kind": "calc",
+      "title": "有限小数になる分数",
+      "rows": [
+        [
+          "2と5だけ",
+          "7 + 5 + 3 = 15個"
+        ],
+        [
+          "17を約分",
+          "17、34、68、85の4個"
+        ],
+        [
+          "合計",
+          "19個"
+        ]
+      ],
+      "progressive": true,
+      "caption": "解き方",
+      "pinned_numbers": [
+        "分子 17",
+        "分母 1～100"
+      ]
+    },
+    {
+      "after_segment": [
+        "b10.11",
+        "b10.12",
+        "b10.13",
+        "b10.14",
+        "b10.15"
+      ],
+      "kind": "compare",
+      "title": "選択肢の比較",
+      "rows": [
+        [
+          "1番",
+          "11個"
+        ],
+        [
+          "2番",
+          "15個"
+        ],
+        [
+          "3番",
+          "19個"
+        ],
+        [
+          "4番",
+          "23個"
+        ],
+        [
+          "5番",
+          "27個"
+        ]
+      ],
+      "active": {
+        "b10.11": 0,
+        "b10.12": 1,
+        "b10.13": 2,
+        "b10.14": 3,
+        "b10.15": 4
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "n",
+      "meaning": "分母の正の整数",
+      "reading": "エヌ"
+    }
+  ]
+}

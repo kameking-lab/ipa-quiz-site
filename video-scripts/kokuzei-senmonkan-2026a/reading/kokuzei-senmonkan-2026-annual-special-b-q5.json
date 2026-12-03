@@ -1,0 +1,387 @@
+{
+  "question_id": "kokuzei-senmonkan-2026-annual-special-b-q5",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018502.pdf#page=5",
+    "answer_url": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
+    "attribution": "人事院「令和8年度 国税専門官採用試験 国税専門B 専門（多肢選択式）」No.5"
+  },
+  "original": {
+    "prompt": "図のような円に内接する四角形ABCDにおいて、辺の長さがそれぞれ、AB = 4、BC = 4、CD = 5、DA = xである。∠ABC = θとするとき、次の式の［　］に当てはまる値はいくらか。\ncos θ = (−x² + 7) ÷ (［　］x + 32)",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "−10"
+      },
+      {
+        "label_official": "2",
+        "text": "−5"
+      },
+      {
+        "label_official": "3",
+        "text": "2"
+      },
+      {
+        "label_official": "4",
+        "text": "5"
+      },
+      {
+        "label_official": "5",
+        "text": "10"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "円に内接する四角形で、余弦の式の分母の空欄に入る係数を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "b05.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。円に内接する四角形。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b05.02",
+      "role": "figure_notice",
+      "source_ref": "b05-figure",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b05.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "円に内接する四角形ABCDで、辺ABとBCは4、CDは5、DAはxです。角ABCをθとします。θの余弦は、分子がxの2乗にマイナスを付けて7を足した値、分母が空欄とxの積に32を足した値です。空欄に当てはまる値はいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b05.04",
+      "role": "figure_overview",
+      "source_ref": "b05-figure",
+      "say": "円周上のA、B、C、Dをこの順につないだ四角形です。角θはBにあり、向かい側の角はDです。対角線ACは、辺が4と4の三角形と、辺がxと5の三角形に共通します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b05.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。マイナス10。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b05.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。マイナス5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b05.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b05.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b05.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。10。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b05.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "円に内接する四角形で、余弦の式の分母の空欄に入る係数を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b05.11",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は5番。10。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b05.12",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "ABとBCは4、CDは5、DAはxです。角Bと角Dは足して180度です。だから角Dの余弦は角Bの余弦と符号が逆です。余弦定理は、角をはさむ2辺の長さと、その角から向かい側の辺を求める式です。2辺の2乗の和から、2辺の積の2倍に余弦を掛けた値を引きます。対角線ACの長さの2乗を2通りに表します。角B側では32から余弦の32倍を引きます。角D側では、25とxの2乗と、余弦の10x倍を足します。2つを等しいとして余弦を解くと、分母は32と10xを足したものになります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b05.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、マイナス10です。計算結果の10と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b05.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、マイナス5です。計算結果の10と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b05.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、2です。計算結果の10と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b05.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、5です。計算結果の10と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b05.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、10です。計算結果の10と一致します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b05.18",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "同じ対角線の長さは、対角線で分かれたどちらの三角形から計算しても等しくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "−10",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b05.12",
+        "b05.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "−5",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b05.12",
+        "b05.14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b05.12",
+        "b05.15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b05.12",
+        "b05.16"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "10",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b05.12",
+        "b05.17"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "b05.12",
+      "kind": "calc",
+      "title": "円に内接する四角形",
+      "rows": [
+        [
+          "△ABCのAC²",
+          "32 − 32 cos θ"
+        ],
+        [
+          "△ADCのAC²",
+          "25 + x² + 10x cos θ"
+        ],
+        [
+          "cos θ",
+          "(−x² + 7) ÷ (10x + 32)"
+        ]
+      ],
+      "progressive": true,
+      "caption": "解き方",
+      "pinned_numbers": [
+        "AB = 4",
+        "BC = 4",
+        "CD = 5",
+        "DA = x"
+      ]
+    },
+    {
+      "after_segment": [
+        "b05.13",
+        "b05.14",
+        "b05.15",
+        "b05.16",
+        "b05.17"
+      ],
+      "kind": "compare",
+      "title": "選択肢の比較",
+      "rows": [
+        [
+          "1番",
+          "マイナス10"
+        ],
+        [
+          "2番",
+          "マイナス5"
+        ],
+        [
+          "3番",
+          "2"
+        ],
+        [
+          "4番",
+          "5"
+        ],
+        [
+          "5番",
+          "10"
+        ]
+      ],
+      "active": {
+        "b05.13": 0,
+        "b05.14": 1,
+        "b05.15": 2,
+        "b05.16": 3,
+        "b05.17": 4
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "θ",
+      "meaning": "角ABC",
+      "reading": "シータ"
+    },
+    {
+      "literal": "x",
+      "meaning": "辺DAの長さ",
+      "reading": "エックス"
+    },
+    {
+      "literal": "cos",
+      "meaning": "余弦",
+      "reading": "コサイン"
+    }
+  ],
+  "figures": [
+    {
+      "id": "b05-figure",
+      "kind": "diagram",
+      "audio_mode": "full",
+      "gist_note": "表の全行、または解答に必要な図中の条件を音声で伝える。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kokuzei-senmonkan-2026-annual-special-b-q5-1.png",
+      "figure_id": "b05-figure"
+    }
+  ]
+}
