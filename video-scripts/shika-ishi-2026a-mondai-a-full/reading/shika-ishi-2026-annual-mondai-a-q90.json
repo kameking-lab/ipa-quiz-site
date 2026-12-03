@@ -1,0 +1,113 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-a-q90",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02a_01.pdf#page=55",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf#page=1",
+    "data_path": "data/questions/shika-ishi/latest-two.json"
+  },
+  "original": {
+    "prompt": "20 歳の女性。下顎のavailable arch length は68.0 mm、required arch length\nは74.0 mm、Spee 彎曲の深さは0 mm である。マルチブラケット装置を用いた治\n療計画を立案した結果、total discrepancy は-9.0 mm であった。目標とする下顎\n切歯の舌側移動量を求めよ。\n　ただし、小数点以下第2 位を四捨五入すること。\n解答：①．②mm\n①　　②\n0 　　0\n1 　　1\n2 　　2\n3 　　3\n4 　　4\n5 　　5\n6 　　6\n7 　　7\n8 　　8\n9 　　9",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "15"
+  },
+  "ask": {
+    "text": "下顎の歯列の長さと治療計画の不足量から、下顎切歯を舌側へ何mm移動するか。小数点以下第2位を四捨五入せよ。",
+    "direction": "correct",
+    "selection": "numeric"
+  },
+  "symbols": [],
+  "figures": [],
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問90。下顎切歯の舌側移動量。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "20 歳の女性。下顎のavailable arch length は68.0 mm、required arch length\nは74.0 mm、Spee 彎曲の深さは0 mm である。マルチブラケット装置を用いた治\n療計画を立案した結果、total discrepancy は-9.0 mm であった。目標とする下顎\n切歯の舌側移動量を求めよ。\n　ただし、小数点以下第2 位を四捨五入すること。\n解答欄には、指定された位の数字を1桁ずつマークします。各位の候補は0から9です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "下顎の歯列の長さと治療計画の不足量から、下顎切歯を舌側へ何mm移動するか。小数点以下第2位を四捨五入せよ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は1.5 mmです。記入する数字は、1と5です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "explain",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "arch length discrepancyは68.0－74.0＝－6.0 mm。total discrepancy－9.0 mmとの差は－3.0 mmで、下顎切歯を左右の歯列弓でそれぞれ舌側へ移すと考えるため、目標移動量は3.0÷2＝1.5 mm。小数第2位の四捨五入後も1.5 mmであり、公式の①②は1・5である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "必要とする長さとの差と計画全体との差を出し、左右で分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "explain",
+      "kind": "calc",
+      "title": "下顎切歯の舌側移動量",
+      "pinned_numbers": [
+        [
+          "利用可能",
+          "68.0 mm"
+        ],
+        [
+          "必要",
+          "74.0 mm"
+        ],
+        [
+          "総不足量",
+          "−9.0 mm"
+        ]
+      ],
+      "rows": [
+        [
+          "結果",
+          "1.5 mm"
+        ]
+      ],
+      "caption": "条件を順に使って求める"
+    }
+  ]
+}
