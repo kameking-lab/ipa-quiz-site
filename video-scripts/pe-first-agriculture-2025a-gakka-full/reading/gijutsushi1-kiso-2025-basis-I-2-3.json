@@ -1,0 +1,259 @@
+{
+  "question_id": "gijutsushi1-kiso-2025-basis-I-2-3",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf#page=6",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+    "attribution": "出典：公益社団法人日本技術士会 令和7年度技術士第一次試験 基礎科目 Ⅰ－2－3。改行・空白・句読点と数式表記を整理。解説は独自作成。"
+  },
+  "original": {
+    "prompt": "TCPのふくそう制御に関する次の記述のうち、最も不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ネットワーク層以下の通信レイヤからはネットワークの混み具合に関する情報は直接得られないため、TCP自体が通信経路上で発生しているふくそうを検知し、転送レートを調整する。"
+      },
+      {
+        "label_official": "2",
+        "text": "送信ホストは通信開始時にふくそうウィンドウの値を最大セグメント長（バイト）に設定し、そのサイズのセグメントを1つ受信ホストに送信する。"
+      },
+      {
+        "label_official": "3",
+        "text": "送信ホストはACKを受信すると、ふくそうウィンドウを最大セグメント長だけ大きくすることをふくそうウィンドウの値がしきい値に達するまで、又はセグメント廃棄によるタイムアウトが発生するまで繰り返す。そのためふくそうウィンドウのサイズは線形的に増加し、この段階をスロースタートフェーズと呼ぶ。"
+      },
+      {
+        "label_official": "4",
+        "text": "ふくそうウィンドウがしきい値に達したあとは、ふくそうウィンドウをおよそ1ラウンドトリップタイム当たり1つのセグメント分だけ増加させる。この段階をふくそう回避フェーズと呼ぶ。"
+      },
+      {
+        "label_official": "5",
+        "text": "ふくそうウィンドウがしきい値に達する前に送信中のセグメントでタイムアウトが発生した場合、しきい値をそのときのふくそうウィンドウの半分の値に設定し、ふくそうウィンドウの値を最大セグメント長に初期化する。"
+      }
+    ],
+    "answer_official_label": "3",
+    "official_question_label": "Ⅰ－2－3"
+  },
+  "ask": {
+    "text": "TCPのふくそう制御について、最も不適切な記述はどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2-3-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問2-3。TCPのふくそう制御。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-3-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "TCPのふくそう制御に関する次の記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-3-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ネットワーク層以下の通信レイヤからはネットワークの混み具合に関する情報は直接得られないため、TCP自体が通信経路上で発生しているふくそうを検知し、転送レートを調整する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2-3-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。送信ホストは通信開始時にふくそうウィンドウの値を最大セグメント長（バイト）に設定し、そのサイズのセグメントを1つ受信ホストに送信する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2-3-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。送信ホストはACKを受信すると、ふくそうウィンドウを最大セグメント長だけ大きくすることをふくそうウィンドウの値がしきい値に達するまで、又はセグメント廃棄によるタイムアウトが発生するまで繰り返す。そのためふくそうウィンドウのサイズは線形的に増加し、この段階をスロースタートフェーズと呼ぶ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2-3-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ふくそうウィンドウがしきい値に達したあとは、ふくそうウィンドウをおよそ1ラウンドトリップタイム当たり1つのセグメント分だけ増加させる。この段階をふくそう回避フェーズと呼ぶ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2-3-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ふくそうウィンドウがしきい値に達する前に送信中のセグメントでタイムアウトが発生した場合、しきい値をそのときのふくそうウィンドウの半分の値に設定し、ふくそうウィンドウの値を最大セグメント長に初期化する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2-3-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "TCPのふくそう制御について、最も不適切な記述はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-3-09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番です。ふくそうは通信経路の混雑です。TCPは混雑の兆候に合わせて一度に送る量を調節します。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-3-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "設問が扱う古典的なTCPモデルでは、スロースタートはACKごとに増えるため、1往復時間あたりでは概ね倍増する指数的増加です。線形的に増加するとした点が誤りです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-3-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番。「転送レートを調整する」という選択肢です。設問の古典的なモデルでは適切です。TCPが損失などから混雑を推定し、送信を調整します。ECNなどの拡張は別に存在します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2-3-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番。「送信ホストは通信開始時にふくそうウィンドウの値を最大セグメント長（バイト）に設定し、そのサイズのセグメントを1つ受信ホストに送信する」という選択肢です。設問の1セグメントで開始するモデルでは適切です。実装や規格の発展により初期値には異なる設定もあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2-3-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番。「又はセグメント廃棄によるタイムアウトが発生するまで繰り返す」という選択肢です。ACK単位の加算は、1往復時間あたりでは指数的な増加につながります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2-3-13",
+      "role": "reason",
+      "source_ref": "choiceExplanations[4]",
+      "say": "4番。「ふくそうウィンドウがしきい値に達したあとは、ふくそうウィンドウをおよそ1ラウンドトリップタイム当たり1つのセグメント分だけ増加させる」という選択肢です。ふくそう回避では概ね1往復時間あたり1セグメントの線形増加となります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2-3-14",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番。「ふくそうウィンドウの値を最大セグメント長に初期化する」という選択肢です。設問のモデルでは適切です。タイムアウト後はしきい値を下げ、ウィンドウを小さくして再開します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2-3-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "ふくそうは通信経路の混雑です。TCPは混雑の兆候に合わせて一度に送る量を調節します。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "転送レートを調整する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-3-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "送信ホストは通信開始時にふくそうウィンドウの値を最大セグメント長（バイト）に設定し、そのサイズのセグメントを1つ受信ホストに送信する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-3-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "又はセグメント廃棄によるタイムアウトが発生するまで繰り返す",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-3-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ふくそうウィンドウがしきい値に達したあとは、ふくそうウィンドウをおよそ1ラウンドトリップタイム当たり1つのセグメント分だけ増加させる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-3-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ふくそうウィンドウの値を最大セグメント長に初期化する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-3-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "TCP",
+      "meaning": "問題に使う記号または略語",
+      "reading": "T C P"
+    },
+    {
+      "literal": "ACK",
+      "meaning": "問題に使う記号または略語",
+      "reading": "A C K"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

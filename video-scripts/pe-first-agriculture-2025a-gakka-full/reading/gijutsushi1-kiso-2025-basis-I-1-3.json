@@ -1,0 +1,248 @@
+{
+  "question_id": "gijutsushi1-kiso-2025-basis-I-1-3",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf#page=2",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+    "attribution": "出典：公益社団法人日本技術士会 令和7年度技術士第一次試験 基礎科目 Ⅰ－1－3。改行・空白・句読点と数式表記を整理。組合せは列名付きで転記。解説は独自作成。"
+  },
+  "original": {
+    "prompt": "次の記述の、［ ］に入るものの組合せとして、最も適切なものはどれか。\n許容応力は［ア］で求めることができる。安全率は荷重の種類や性質、材料の信頼度を考慮した値が用いられる。基準強さに、引張強さを用いる場合、安全率は［イ］が用いられる。疲労限度を用いる場合、安全率は［ウ］程度が用いられる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：基準強さ÷安全率／イ：1以下の値／ウ：13～20"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：基準強さ÷安全率／イ：2以上の値／ウ：1.3～2.0"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：基準強さ÷安全率／イ：2以上の値／ウ：13～20"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：安全率÷基準強さ／イ：1以下の値／ウ：1.3～2.0"
+      },
+      {
+        "label_official": "5",
+        "text": "ア：安全率÷基準強さ／イ：2以上の値／ウ：13～20"
+      }
+    ],
+    "answer_official_label": "2",
+    "official_question_label": "Ⅰ－1－3"
+  },
+  "ask": {
+    "text": "許容応力の求め方と、安全率の目安の組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1-3-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問1-3。許容応力と安全率。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-3-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述の、空欄に入るものの組合せとして、最も適切なものはどれか。\n許容応力は空欄アで求めることができる。安全率は荷重の種類や性質、材料の信頼度を考慮した値が用いられる。基準強さに、引張強さを用いる場合、安全率は空欄イが用いられる。疲労限度を用いる場合、安全率は空欄ウ程度が用いられる。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-3-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア、基準強さ割る安全率、イ、1以下の値、ウ、13から20",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1-3-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、基準強さ割る安全率、イ、2以上の値、ウ、1.3から2.0",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1-3-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ア、基準強さ割る安全率、イ、2以上の値、ウ、13から20",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1-3-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ア、安全率割る基準強さ、イ、1以下の値、ウ、1.3から2.0",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1-3-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ア、安全率割る基準強さ、イ、2以上の値、ウ、13から20",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1-3-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "許容応力の求め方と、安全率の目安の組合せはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-3-09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番です。許容応力は実際の設計で許せる強さです。壊れる基準の強さに余裕を持たせます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-3-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "許容応力は基準強さを安全率で割った値です。本問が示す一般的な目安では、引張強さを基準とする場合は2以上、疲労限度を基準とする場合は1.3から2.0程度です。具体的な安全率は荷重・材料・適用設計条件に応じて選びます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-3-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番。「ア、基準強さ割る安全率、イ、1以下の値、ウ、13から20」という選択肢です。式は正しいですが、引張強さ基準で1以下、疲労基準で13から20という数値の組合せが異なります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1-3-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番。「ア、基準強さ割る安全率、イ、2以上の値、ウ、1.3から2.0」という選択肢です。許容応力の定義と、本問の基準強さ別の安全率の目安に一致します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1-3-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番。「ア、基準強さ割る安全率、イ、2以上の値、ウ、13から20」という選択肢です。式とイは正しいですが、ウは13から20でなく1.3から2.0程度です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1-3-13",
+      "role": "reason",
+      "source_ref": "choiceExplanations[4]",
+      "say": "4番。「ア、安全率割る基準強さ、イ、1以下の値、ウ、1.3から2.0」という選択肢です。許容応力の式が逆数で次元も合わず、イの1以下も不適切です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1-3-14",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番。「ア、安全率割る基準強さ、イ、2以上の値、ウ、13から20」という選択肢です。式が逆数であり、疲労限度に対する目安の桁も異なります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1-3-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "許容応力は実際の設計で許せる強さです。壊れる基準の強さに余裕を持たせます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア：基準強さ÷安全率／イ：1以下の値／ウ：13～20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1-3-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ア：基準強さ÷安全率／イ：2以上の値／ウ：1.3～2.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1-3-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア：基準強さ÷安全率／イ：2以上の値／ウ：13～20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1-3-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア：安全率÷基準強さ／イ：1以下の値／ウ：1.3～2.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1-3-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ア：安全率÷基準強さ／イ：2以上の値／ウ：13～20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1-3-14"
+    }
+  ],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}
