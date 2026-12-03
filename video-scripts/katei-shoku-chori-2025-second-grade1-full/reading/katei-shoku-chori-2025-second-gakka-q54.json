@@ -7,10 +7,15 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "だいこんのかつらむきについて，①に適する語句を答えなさい。\n（1）始めにだいこんの皮を一皮むき，（①）の太さを均一にさせるとともに表面を丸くする。\n（2）だいこんをむいている時，両手の（②）は常に包丁の刃渡りの上に置く。\n（3）利き手に持った包丁をゆっくり（①）に動かしながら，もう一方の手でだいこんを回転させて切り進む。",
-    "conditions": [],
+    "prompt": "次の(1)から(3)はだいこんのかつらむきの切り方を書いたものである。①・②に最も適する語句を解答欄に記入しなさい。",
+    "conditions": [
+      "始めにだいこんの皮を一皮むき，（①）の太さを均一にさせるとともに表面を丸くする",
+      "だいこんをむいている時，両手の（②）は常に包丁の刃渡りの上に置く",
+      "利き手に持った包丁をゆっくり（①）に動かしながら，もう一方の手でだいこんを回転させて切り進む"
+    ],
     "choices": [],
-    "answer_official_label": "上下"
+    "answer_official_label": "上下",
+    "official_question_label": "9①（1級）"
   },
   "ask": {
     "text": "だいこんのかつらむきで、包丁を動かす向きを表す空欄1の語句を答えなさい。",
@@ -32,7 +37,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "だいこんのかつらむきについて、空欄1に適する語句を答えなさい。（1）始めにだいこんの皮を一皮むき、空欄1の太さを均一にさせるとともに表面を丸くする。（2）だいこんをむいている時、両手の空欄2は常に包丁の刃渡りの上に置く。（3）利き手に持った包丁をゆっくり空欄1に動かしながら、もう一方の手でだいこんを回転させて切り進む。",
+      "say": "次の1番から3番はだいこんのかつらむきの切り方を書いたものである。空欄1と空欄2に最も適する語句を解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -41,7 +46,40 @@
       "choice_label": null
     },
     {
-      "id": "ask-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "始めにだいこんの皮を一皮むき、空欄1の太さを均一にさせるとともに表面を丸くする。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "だいこんをむいている時、両手の空欄2は常に包丁の刃渡りの上に置く。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "利き手に持った包丁をゆっくり空欄1に動かしながら、もう一方の手でだいこんを回転させて切り進む。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-06",
       "role": "ask",
       "source_ref": "prompt",
       "say": "だいこんのかつらむきで、包丁を動かす向きを表す空欄1の語句を答えなさい。",
@@ -51,7 +89,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-04",
+      "id": "reveal-07",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解は上下です。",
@@ -61,7 +99,7 @@
       "choice_label": null
     },
     {
-      "id": "reason-05",
+      "id": "reason-08",
       "role": "reason",
       "source_ref": "answer_official_label",
       "say": "包丁は上下に小さく動かし、もう一方の手でだいこんを回すと、薄い帯のようにむけます。公式解答は上下です。原文の太さを均一にする箇所は、だいこんの形を整える工程です。",
@@ -71,7 +109,7 @@
       "choice_label": null
     },
     {
-      "id": "summary-06",
+      "id": "summary-09",
       "role": "summary",
       "source_ref": "explanation",
       "say": "包丁を動かす向きと、だいこんを回す動きを分けます。",
@@ -89,14 +127,14 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-05"
+        "reason-08"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "summary-06"
+        "summary-09"
       ],
       "kind": "term_list",
       "title": "かつらむきの包丁の動き",

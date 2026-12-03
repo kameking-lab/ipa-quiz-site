@@ -7,8 +7,10 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "骨のカルシウム量は年齢が高くなるにしたがって減少し（1）や骨折が多く見られるようになるので，予防のためにもカルシウムの吸収がよい（2）を若いうちから積極的に摂るようにする。",
-    "conditions": [],
+    "prompt": "次の文は高齢者の食事について述べたものである。文中の(1)・(2)に最も適する語句をアからオまでの中からそれぞれ一つずつ選んで，その記号を解答欄に記入しなさい。",
+    "conditions": [
+      "骨のカルシウム量は年齢が高くなるにしたがって減少し（ 1 ）や骨折が多く見られるようになるので，予防のためにもカルシウムの吸収がよい（ 2 ）を若いうちから積極的に摂るようにする。"
+    ],
     "choices": [
       {
         "label_official": "ア",
@@ -31,7 +33,8 @@
         "text": "乳・乳製品"
       }
     ],
-    "answer_official_label": "イ"
+    "answer_official_label": "イ",
+    "official_question_label": "5(1)（1級）"
   },
   "ask": {
     "text": "加齢で骨のカルシウムが減ると、骨折とともに増える病気を1つ選びなさい。",
@@ -53,7 +56,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "骨のカルシウム量は年齢が高くなるにしたがって減少し（1）や骨折が多く見られるようになるので、予防のためにもカルシウムの吸収がよい（2）を若いうちから積極的に摂るようにする。 空欄1に最も適する語を選びなさい。",
+      "say": "次の文は高齢者の食事について述べたものである。文中の1番、2番に最も適する語句をアからオまでの中からそれぞれ一つずつ選んで、その記号を解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -62,7 +65,18 @@
       "choice_label": null
     },
     {
-      "id": "choice-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "骨のカルシウム量は年齢が高くなるにしたがって減少し空欄1や骨折が多く見られるようになるので、予防のためにもカルシウムの吸収がよい空欄2を若いうちから積極的に摂るようにする。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア。動脈硬化。",
@@ -73,7 +87,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "choice-04",
+      "id": "choice-05",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ。骨粗鬆症。",
@@ -84,7 +98,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "choice-05",
+      "id": "choice-06",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ。貧血。",
@@ -95,7 +109,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "choice-06",
+      "id": "choice-07",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ。ビタミンC。",
@@ -106,7 +120,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "choice-07",
+      "id": "choice-08",
       "role": "choice",
       "source_ref": "choices[オ]",
       "say": "オ。乳、乳製品。",
@@ -117,7 +131,7 @@
       "choice_label": "オ"
     },
     {
-      "id": "ask-08",
+      "id": "ask-09",
       "role": "ask",
       "source_ref": "prompt",
       "say": "加齢で骨のカルシウムが減ると、骨折とともに増える病気を1つ選びなさい。",
@@ -127,7 +141,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-09",
+      "id": "reveal-10",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解はイ、骨粗鬆症です。",
@@ -137,7 +151,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "reason-10",
+      "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは「骨粗鬆症」です。骨粗鬆症は骨が弱くなり、折れやすくなる病気です。",
@@ -147,7 +161,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "reason-11",
+      "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは「動脈硬化」です。動脈硬化は血管が硬くなったり狭くなったりする病気です。",
@@ -157,7 +171,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "reason-12",
+      "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは「貧血」です。貧血は血液が酸素を運ぶ力が落ちる状態です。",
@@ -167,7 +181,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "reason-13",
+      "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは「ビタミンC」です。ビタミンCは栄養素です。",
@@ -177,7 +191,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "reason-14",
+      "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[オ]",
       "say": "オは「乳、乳製品」です。乳や乳製品はカルシウムを取れる食品です。",
@@ -187,7 +201,7 @@
       "choice_label": "オ"
     },
     {
-      "id": "summary-15",
+      "id": "summary-16",
       "role": "summary",
       "source_ref": "explanation",
       "say": "どの器官にどんな変化が起きたかで病名を見分けます。",
@@ -205,7 +219,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-10"
+        "reason-11"
       ]
     },
     {
@@ -215,7 +229,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-11"
+        "reason-12"
       ]
     },
     {
@@ -225,7 +239,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-12"
+        "reason-13"
       ]
     },
     {
@@ -235,7 +249,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-13"
+        "reason-14"
       ]
     },
     {
@@ -245,17 +259,17 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-14"
+        "reason-15"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "reason-10",
         "reason-11",
         "reason-12",
-        "reason-13"
+        "reason-13",
+        "reason-14"
       ],
       "kind": "compare",
       "title": "加齢と骨の健康",
@@ -281,7 +295,7 @@
     },
     {
       "after_segment": [
-        "reason-14"
+        "reason-15"
       ],
       "kind": "compare",
       "title": "加齢と骨の健康",

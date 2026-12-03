@@ -7,10 +7,13 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "ただし，1人分は150 gとし，塩分濃度は0.8%とする。2人分の汁物を作る場合，塩としょうゆの塩分割合を1：1とする時，塩は何g使用したらよいか。",
-    "conditions": [],
+    "prompt": "次の(1)・(2)の問いの答えを解答欄に記入しなさい。ただし，1人分は150 gとし，塩分濃度は0.8%とする。",
+    "conditions": [
+      "2人分の汁物を作る場合，塩としょうゆの塩分割合を1：1とする時，塩は何g使用したらよいか。"
+    ],
     "choices": [],
-    "answer_official_label": "1.2 g"
+    "answer_official_label": "1.2 g",
+    "official_question_label": "11(1)（2級）"
   },
   "ask": {
     "text": "150 gの汁物を2人分、塩分濃度0.8%で作ります。塩としょうゆの塩分割合が1対1のとき、塩は何gですか。",
@@ -32,7 +35,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ただし、1人分は150 gとし、塩分濃度は0.8%とする。2人分の汁物を作る場合、塩としょうゆの塩分割合を1対1とする時、塩は何g使用したらよいか。",
+      "say": "次の1番、2番の問いの答えを解答欄に記入しなさい。ただし、1人分は150 gとし、塩分濃度は0.8%とする。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -41,7 +44,18 @@
       "choice_label": null
     },
     {
-      "id": "ask-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "2人分の汁物を作る場合、塩としょうゆの塩分割合を1対1とする時、塩は何g使用したらよいか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-04",
       "role": "ask",
       "source_ref": "prompt",
       "say": "150 gの汁物を2人分、塩分濃度0.8%で作ります。塩としょうゆの塩分割合が1対1のとき、塩は何gですか。",
@@ -51,7 +65,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-04",
+      "id": "reveal-05",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解は1.2 gです。",
@@ -61,7 +75,7 @@
       "choice_label": null
     },
     {
-      "id": "reason-05",
+      "id": "reason-06",
       "role": "reason",
       "source_ref": "answer_official_label",
       "say": "1人150 gが2人分なので、汁は300 gです。0.8%を小数の0.008に直して掛けると、塩分は2.4 gです。塩としょうゆが1対1なので半分にし、塩は1.2 gです。",
@@ -71,7 +85,7 @@
       "choice_label": null
     },
     {
-      "id": "summary-06",
+      "id": "summary-07",
       "role": "summary",
       "source_ref": "explanation",
       "say": "汁全体の塩分を出してから、調味料ごとの取り分を求めます。",
@@ -89,14 +103,14 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-05"
+        "reason-06"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "reason-05"
+        "reason-06"
       ],
       "kind": "calc",
       "title": "汁物の塩分",

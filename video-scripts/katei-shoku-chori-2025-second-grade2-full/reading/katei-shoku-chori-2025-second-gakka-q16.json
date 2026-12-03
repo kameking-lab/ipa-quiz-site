@@ -7,8 +7,10 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "さつま汁を作る場合，みそはいつ入れたらよいか。",
-    "conditions": [],
+    "prompt": "次の(1)・(2)はさつま汁の作り方についての問いである。アからウまでの中から最も適するものをそれぞれ一つずつ選んで，その記号を解答欄に記入しなさい。",
+    "conditions": [
+      "みそはいつ入れたらよいか。"
+    ],
     "choices": [
       {
         "label_official": "ア",
@@ -23,7 +25,8 @@
         "text": "火を止めてから"
       }
     ],
-    "answer_official_label": "イ"
+    "answer_official_label": "イ",
+    "official_question_label": "9(2)（2級）"
   },
   "ask": {
     "text": "さつま汁のみそをいつ入れるか、最も適するものを1つ選びなさい。",
@@ -45,7 +48,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "さつま汁を作る場合、みそはいつ入れたらよいか。",
+      "say": "次の1番、2番はさつま汁の作り方についての問いである。アからウまでの中から最も適するものをそれぞれ一つずつ選んで、その記号を解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -54,7 +57,18 @@
       "choice_label": null
     },
     {
-      "id": "choice-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "みそはいつ入れたらよいか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア。材料を煮る時。",
@@ -65,7 +79,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "choice-04",
+      "id": "choice-05",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ。途中と仕上げの2回に分けて。",
@@ -76,7 +90,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "choice-05",
+      "id": "choice-06",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ。火を止めてから。",
@@ -87,7 +101,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "ask-06",
+      "id": "ask-07",
       "role": "ask",
       "source_ref": "prompt",
       "say": "さつま汁のみそをいつ入れるか、最も適するものを1つ選びなさい。",
@@ -97,7 +111,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-07",
+      "id": "reveal-08",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解はイ、途中と仕上げの2回に分けてです。",
@@ -107,7 +121,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "reason-08",
+      "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは「途中と仕上げの2回に分けて」です。途中で具に味を付け、仕上げに残りを入れて香りを生かします。",
@@ -117,7 +131,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "reason-09",
+      "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは「材料を煮る時」です。煮るときだけでは、仕上げに香りを整える工程がありません。",
@@ -127,7 +141,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "reason-10",
+      "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは「火を止めてから」です。火を止めてからだけでは、途中で具に味を付ける工程がありません。",
@@ -137,7 +151,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "summary-11",
+      "id": "summary-12",
       "role": "summary",
       "source_ref": "explanation",
       "say": "途中の味付けと仕上げの香りを分けて考えます。",
@@ -155,7 +169,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-08"
+        "reason-09"
       ]
     },
     {
@@ -165,7 +179,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-09"
+        "reason-10"
       ]
     },
     {
@@ -175,16 +189,16 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-10"
+        "reason-11"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "reason-08",
         "reason-09",
-        "reason-10"
+        "reason-10",
+        "reason-11"
       ],
       "kind": "compare",
       "title": "さつま汁のみその入れ方",

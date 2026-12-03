@@ -7,10 +7,13 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "マヨネーズソースや生クリームは水に（　）が分散し乳化している。空欄に適する語句を答えなさい。",
-    "conditions": [],
+    "prompt": "乳化について，次の文の（　）に適する語句を解答欄に記入しなさい。",
+    "conditions": [
+      "マヨネーズソースや生クリームは水に（　）が分散し乳化している。"
+    ],
     "choices": [],
-    "answer_official_label": "油"
+    "answer_official_label": "油",
+    "official_question_label": "4（準1級）"
   },
   "ask": {
     "text": "マヨネーズソースや生クリームでは、水に何が分散して乳化していますか。",
@@ -32,7 +35,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "マヨネーズソースや生クリームは水に空欄が分散し乳化している。空欄に適する語句を答えなさい。",
+      "say": "乳化について、次の文の空欄に適する語句を解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -41,7 +44,18 @@
       "choice_label": null
     },
     {
-      "id": "ask-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "マヨネーズソースや生クリームは水に空欄が分散し乳化している。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-04",
       "role": "ask",
       "source_ref": "prompt",
       "say": "マヨネーズソースや生クリームでは、水に何が分散して乳化していますか。",
@@ -51,7 +65,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-04",
+      "id": "reveal-05",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解は油です。",
@@ -61,7 +75,7 @@
       "choice_label": null
     },
     {
-      "id": "reason-05",
+      "id": "reason-06",
       "role": "reason",
       "source_ref": "answer_official_label",
       "say": "油が目に見えにくいほど小さな粒に分かれ、水に散らばっています。混ざりにくい液体が、このように細かな粒で混ざることを乳化といいます。",
@@ -71,7 +85,7 @@
       "choice_label": null
     },
     {
-      "id": "summary-06",
+      "id": "summary-07",
       "role": "summary",
       "source_ref": "explanation",
       "say": "水と油のうち、どちらが粒になるかを確かめます。",
@@ -89,14 +103,14 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-05"
+        "reason-06"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "summary-06"
+        "summary-07"
       ],
       "kind": "term_list",
       "title": "乳化の仕組み",

@@ -7,8 +7,10 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "ある日の夕食献立例は，飯，かきたま汁，（　），ポテトサラダである。献立の組合わせを考え，空欄に最も適するものを選びなさい。",
-    "conditions": [],
+    "prompt": "ある日の夕食の献立例について，献立の組合わせを考え，アからオまでの中から最も適するものを一つ選んで，その記号を解答欄に記入しなさい。",
+    "conditions": [
+      "飯，かきたま汁，（　），ポテトサラダ"
+    ],
     "choices": [
       {
         "label_official": "ア",
@@ -31,7 +33,8 @@
         "text": "粉ふきいも"
       }
     ],
-    "answer_official_label": "イ"
+    "answer_official_label": "イ",
+    "official_question_label": "10（準1級）"
   },
   "ask": {
     "text": "飯、かきたま汁、ポテトサラダの夕食に最も適する料理を1つ選びなさい。",
@@ -53,7 +56,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ある日の夕食献立例は、飯、かきたま汁、空欄、ポテトサラダである。献立の組合わせを考え、空欄に最も適するものを選びなさい。",
+      "say": "ある日の夕食の献立例について、献立の組合わせを考え、アからオまでの中から最も適するものを一つ選んで、その記号を解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -62,7 +65,18 @@
       "choice_label": null
     },
     {
-      "id": "choice-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "飯、かきたま汁、空欄、ポテトサラダ。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア。ハムエッグ。",
@@ -73,7 +87,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "choice-04",
+      "id": "choice-05",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ。魚の塩焼き。",
@@ -84,7 +98,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "choice-05",
+      "id": "choice-06",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ。野菜サラダ。",
@@ -95,7 +109,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "choice-06",
+      "id": "choice-07",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ。魚しんじょのすまし汁。",
@@ -106,7 +120,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "choice-07",
+      "id": "choice-08",
       "role": "choice",
       "source_ref": "choices[オ]",
       "say": "オ。粉ふきいも。",
@@ -117,7 +131,7 @@
       "choice_label": "オ"
     },
     {
-      "id": "ask-08",
+      "id": "ask-09",
       "role": "ask",
       "source_ref": "prompt",
       "say": "飯、かきたま汁、ポテトサラダの夕食に最も適する料理を1つ選びなさい。",
@@ -127,7 +141,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-09",
+      "id": "reveal-10",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解はイ、魚の塩焼きです。",
@@ -137,7 +151,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "reason-10",
+      "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは「魚の塩焼き」です。魚の塩焼きなら、飯と汁と副菜に魚の主菜を加えられます。",
@@ -147,7 +161,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "reason-11",
+      "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは「ハムエッグ」です。卵がかきたま汁と重なります。",
@@ -157,7 +171,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "reason-12",
+      "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは「野菜サラダ」です。サラダが重なり、主菜がありません。",
@@ -167,7 +181,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "reason-13",
+      "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは「魚しんじょのすまし汁」です。すまし汁を加えると汁物が重なります。",
@@ -177,7 +191,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "reason-14",
+      "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[オ]",
       "say": "オは「粉ふきいも」です。いもがポテトサラダと重なります。",
@@ -187,7 +201,7 @@
       "choice_label": "オ"
     },
     {
-      "id": "summary-15",
+      "id": "summary-16",
       "role": "summary",
       "source_ref": "explanation",
       "say": "主食、主菜、副菜をそろえ、材料や料理の重なりを確かめます。",
@@ -205,7 +219,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-10"
+        "reason-11"
       ]
     },
     {
@@ -215,7 +229,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-11"
+        "reason-12"
       ]
     },
     {
@@ -225,7 +239,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-12"
+        "reason-13"
       ]
     },
     {
@@ -235,7 +249,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-13"
+        "reason-14"
       ]
     },
     {
@@ -245,17 +259,17 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-14"
+        "reason-15"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "reason-10",
         "reason-11",
         "reason-12",
-        "reason-13"
+        "reason-13",
+        "reason-14"
       ],
       "kind": "compare",
       "title": "夕食の献立",
@@ -281,7 +295,7 @@
     },
     {
       "after_segment": [
-        "reason-14"
+        "reason-15"
       ],
       "kind": "compare",
       "title": "夕食の献立",

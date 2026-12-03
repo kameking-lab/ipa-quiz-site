@@ -7,8 +7,10 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "さつま汁に加える肉はどれか。",
-    "conditions": [],
+    "prompt": "次の(1)・(2)はさつま汁の作り方についての問いである。アからウまでの中から最も適するものをそれぞれ一つずつ選んで，その記号を解答欄に記入しなさい。",
+    "conditions": [
+      "さつま汁に加える肉はどれか。"
+    ],
     "choices": [
       {
         "label_official": "ア",
@@ -23,7 +25,8 @@
         "text": "鶏もも肉"
       }
     ],
-    "answer_official_label": "ウ"
+    "answer_official_label": "ウ",
+    "official_question_label": "9(1)（2級）"
   },
   "ask": {
     "text": "さつま汁に加える肉を1つ選びなさい。",
@@ -45,7 +48,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "さつま汁に加える肉はどれか。",
+      "say": "次の1番、2番はさつま汁の作り方についての問いである。アからウまでの中から最も適するものをそれぞれ一つずつ選んで、その記号を解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -54,7 +57,18 @@
       "choice_label": null
     },
     {
-      "id": "choice-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "さつま汁に加える肉はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア。鶏レバー。",
@@ -65,7 +79,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "choice-04",
+      "id": "choice-05",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ。鶏ささみ。",
@@ -76,7 +90,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "choice-05",
+      "id": "choice-06",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ。鶏もも肉。",
@@ -87,7 +101,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "ask-06",
+      "id": "ask-07",
       "role": "ask",
       "source_ref": "prompt",
       "say": "さつま汁に加える肉を1つ選びなさい。",
@@ -97,7 +111,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-07",
+      "id": "reveal-08",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解はウ、鶏もも肉です。",
@@ -107,7 +121,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "reason-08",
+      "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは「鶏もも肉」です。検定のさつま汁は鶏もも肉を使い、野菜と煮て汁にうま味を出します。",
@@ -117,7 +131,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "reason-09",
+      "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは「鶏レバー」です。レバーは肝臓で、独特の風味があります。",
@@ -127,7 +141,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "reason-10",
+      "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは「鶏ささみ」です。ささみは脂が少ない胸側の部位です。",
@@ -137,7 +151,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "summary-11",
+      "id": "summary-12",
       "role": "summary",
       "source_ref": "explanation",
       "say": "郷土料理は、一緒に煮る具と使う肉を結び付けます。",
@@ -155,7 +169,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-08"
+        "reason-09"
       ]
     },
     {
@@ -165,7 +179,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-09"
+        "reason-10"
       ]
     },
     {
@@ -175,16 +189,16 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-10"
+        "reason-11"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "reason-08",
         "reason-09",
-        "reason-10"
+        "reason-10",
+        "reason-11"
       ],
       "kind": "compare",
       "title": "さつま汁の材料",

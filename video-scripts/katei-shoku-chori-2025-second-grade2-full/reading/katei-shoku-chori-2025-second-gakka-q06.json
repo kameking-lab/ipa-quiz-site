@@ -7,8 +7,10 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "「4つの食品群（香川案）」で、マヨネーズソースはどれに当たるか。",
-    "conditions": [],
+    "prompt": "次の(1)・(2)の食品を「4つの食品群（香川案）」により分類すると，それぞれどの群に属するか。アからオまでの中から最も適する記号をそれぞれ一つずつ選んで，解答欄に記入しなさい。",
+    "conditions": [
+      "マヨネーズソース"
+    ],
     "choices": [
       {
         "label_official": "ア",
@@ -31,7 +33,8 @@
         "text": "油脂"
       }
     ],
-    "answer_official_label": "オ"
+    "answer_official_label": "オ",
+    "official_question_label": "4(2)（2級）"
   },
   "ask": {
     "text": "4つの食品群の香川案で、マヨネーズソースに当たるものを1つ選びなさい。",
@@ -53,7 +56,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "「4つの食品群（香川案）」で、マヨネーズソースはどれに当たるか。",
+      "say": "次の1番、2番の食品を「4つの食品群の香川案」により分類すると、それぞれどの群に属するか。アからオまでの中から最も適する記号をそれぞれ一つずつ選んで、解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -62,7 +65,18 @@
       "choice_label": null
     },
     {
-      "id": "choice-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "マヨネーズソース。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア。豆、豆製品。",
@@ -73,7 +87,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "choice-04",
+      "id": "choice-05",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ。淡色野菜。",
@@ -84,7 +98,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "choice-05",
+      "id": "choice-06",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ。緑黄色野菜。",
@@ -95,7 +109,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "choice-06",
+      "id": "choice-07",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ。穀類。",
@@ -106,7 +120,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "choice-07",
+      "id": "choice-08",
       "role": "choice",
       "source_ref": "choices[オ]",
       "say": "オ。油脂。",
@@ -117,7 +131,7 @@
       "choice_label": "オ"
     },
     {
-      "id": "ask-08",
+      "id": "ask-09",
       "role": "ask",
       "source_ref": "prompt",
       "say": "4つの食品群の香川案で、マヨネーズソースに当たるものを1つ選びなさい。",
@@ -127,7 +141,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-09",
+      "id": "reveal-10",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解はオ、油脂です。",
@@ -137,7 +151,7 @@
       "choice_label": "オ"
     },
     {
-      "id": "reason-10",
+      "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[オ]",
       "say": "オは「油脂」です。材料の多くを占めるのが食用油なので、この分類に入ります。",
@@ -147,7 +161,7 @@
       "choice_label": "オ"
     },
     {
-      "id": "reason-11",
+      "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは「豆、豆製品」です。大豆を原料にした食品の分類です。",
@@ -157,7 +171,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "reason-12",
+      "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは「淡色野菜」です。野菜の分類です。",
@@ -167,7 +181,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "reason-13",
+      "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは「緑黄色野菜」です。色の濃い野菜などの分類です。",
@@ -177,7 +191,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "reason-14",
+      "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは「穀類」です。米や小麦などの分類です。",
@@ -187,7 +201,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "summary-15",
+      "id": "summary-16",
       "role": "summary",
       "source_ref": "explanation",
       "say": "複数の材料を使うものは、分類上の中心となる材料を見ます。",
@@ -205,7 +219,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-10"
+        "reason-11"
       ]
     },
     {
@@ -215,7 +229,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-11"
+        "reason-12"
       ]
     },
     {
@@ -225,7 +239,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-12"
+        "reason-13"
       ]
     },
     {
@@ -235,7 +249,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-13"
+        "reason-14"
       ]
     },
     {
@@ -245,17 +259,17 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-14"
+        "reason-15"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "reason-10",
         "reason-11",
         "reason-12",
-        "reason-13"
+        "reason-13",
+        "reason-14"
       ],
       "kind": "compare",
       "title": "マヨネーズの食品分類",
@@ -281,7 +295,7 @@
     },
     {
       "after_segment": [
-        "reason-14"
+        "reason-15"
       ],
       "kind": "compare",
       "title": "マヨネーズの食品分類",

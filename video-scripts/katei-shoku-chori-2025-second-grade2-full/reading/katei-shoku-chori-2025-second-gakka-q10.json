@@ -7,31 +7,39 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "次の文に最も適する部位を図のアからオまでの中から選びなさい。\n背面に白色の厚い脂肪層があり，ソテーやしょうが焼きに適している。",
-    "conditions": [],
+    "prompt": "次の(1)・(2)の文に最も適する部位を下図のアからオまでの中からそれぞれ一つずつ選んで，その記号を解答欄に記入しなさい。",
+    "conditions": [
+      "背面に白色の厚い脂肪層があり，ソテーやしょうが焼きに適している。"
+    ],
     "choices": [
       {
         "label_official": "ア",
-        "text": "牛の胴の中央"
+        "text": "牛の胴の中央",
+        "figure_ref": "figure-1"
       },
       {
         "label_official": "イ",
-        "text": "牛の前脚の下側"
+        "text": "牛の前脚の下側",
+        "figure_ref": "figure-1"
       },
       {
         "label_official": "ウ",
-        "text": "豚の胴の腹側"
+        "text": "豚の胴の腹側",
+        "figure_ref": "figure-1"
       },
       {
         "label_official": "エ",
-        "text": "豚の胴の背側"
+        "text": "豚の胴の背側",
+        "figure_ref": "figure-1"
       },
       {
         "label_official": "オ",
-        "text": "鶏の胸のあたり"
+        "text": "鶏の胸のあたり",
+        "figure_ref": "figure-1"
       }
     ],
-    "answer_official_label": "エ"
+    "answer_official_label": "エ",
+    "official_question_label": "6(2)（2級）"
   },
   "ask": {
     "text": "背面に白色の厚い脂肪層があり、ソテーやしょうが焼きに適する部位を1つ選びなさい。",
@@ -63,7 +71,7 @@
       "id": "prompt-03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "次の文に最も適する部位を図のアからオまでの中から選びなさい。背面に白色の厚い脂肪層があり、ソテーやしょうが焼きに適している。",
+      "say": "次の1番、2番の文に最も適する部位を肉の部位の図のアからオまでの中からそれぞれ一つずつ選んで、その記号を解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -72,7 +80,18 @@
       "choice_label": null
     },
     {
-      "id": "figure_overview-04",
+      "id": "condition-04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "背面に白色の厚い脂肪層があり、ソテーやしょうが焼きに適している。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-05",
       "role": "figure_overview",
       "source_ref": "figure-1",
       "say": "左は牛、中央は豚、右は鶏の側面図です。アは牛の胴の中央、イは牛の前脚の下側です。ウは豚の腹側、エは豚の背側、オは鶏の胸のあたりです。",
@@ -82,7 +101,7 @@
       "choice_label": null
     },
     {
-      "id": "choice-05",
+      "id": "choice-06",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア。牛の胴の中央。",
@@ -93,7 +112,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "choice-06",
+      "id": "choice-07",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ。牛の前脚の下側。",
@@ -104,7 +123,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "choice-07",
+      "id": "choice-08",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ。豚の胴の腹側。",
@@ -115,7 +134,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "choice-08",
+      "id": "choice-09",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ。豚の胴の背側。",
@@ -126,7 +145,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "choice-09",
+      "id": "choice-10",
       "role": "choice",
       "source_ref": "choices[オ]",
       "say": "オ。鶏の胸のあたり。",
@@ -137,7 +156,7 @@
       "choice_label": "オ"
     },
     {
-      "id": "ask-10",
+      "id": "ask-11",
       "role": "ask",
       "source_ref": "prompt",
       "say": "背面に白色の厚い脂肪層があり、ソテーやしょうが焼きに適する部位を1つ選びなさい。",
@@ -147,7 +166,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-11",
+      "id": "reveal-12",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解はエ、豚の胴の背側です。",
@@ -157,7 +176,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "reason-12",
+      "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは「豚の胴の背側」です。豚の背側のロースです。脂の層が背にあり、薄切りを焼く料理に向きます。",
@@ -167,7 +186,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "reason-13",
+      "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは「牛の胴の中央」です。牛の胴の中央を指します。",
@@ -177,7 +196,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "reason-14",
+      "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは「牛の前脚の下側」です。牛の前脚の下側で、煮込みに使うすねです。",
@@ -187,7 +206,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "reason-15",
+      "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは「豚の胴の腹側」です。豚の腹側なので、背面の脂肪層という位置に合いません。",
@@ -197,7 +216,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "reason-16",
+      "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[オ]",
       "say": "オは「鶏の胸のあたり」です。鶏の胸のあたりを指します。",
@@ -207,7 +226,7 @@
       "choice_label": "オ"
     },
     {
-      "id": "summary-17",
+      "id": "summary-18",
       "role": "summary",
       "source_ref": "explanation",
       "say": "背側と腹側を分けると、豚の部位を絞れます。",
@@ -225,7 +244,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-12"
+        "reason-13"
       ]
     },
     {
@@ -235,7 +254,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-13"
+        "reason-14"
       ]
     },
     {
@@ -245,7 +264,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-14"
+        "reason-15"
       ]
     },
     {
@@ -255,7 +274,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-15"
+        "reason-16"
       ]
     },
     {
@@ -265,7 +284,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-16"
+        "reason-17"
       ]
     }
   ],
@@ -287,10 +306,10 @@
   "visuals": [
     {
       "after_segment": [
-        "reason-12",
         "reason-13",
         "reason-14",
-        "reason-15"
+        "reason-15",
+        "reason-16"
       ],
       "kind": "compare",
       "title": "肉の部位と焼き物",
@@ -316,7 +335,7 @@
     },
     {
       "after_segment": [
-        "reason-16"
+        "reason-17"
       ],
       "kind": "compare",
       "title": "肉の部位と焼き物",

@@ -7,8 +7,10 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "「土佐」と最も関係の深い食品を選びなさい。",
-    "conditions": [],
+    "prompt": "次の(1)・(2)の語句と最も関係の深い食品をアからカまでの中からそれぞれ一つずつ選んで，その記号を解答欄に記入しなさい。",
+    "conditions": [
+      "土佐"
+    ],
     "choices": [
       {
         "label_official": "ア",
@@ -35,7 +37,8 @@
         "text": "さといも"
       }
     ],
-    "answer_official_label": "イ"
+    "answer_official_label": "イ",
+    "official_question_label": "1(2)（準1級）"
   },
   "ask": {
     "text": "土佐と最も関係の深い食品を1つ選びなさい。",
@@ -57,7 +60,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "「土佐」と最も関係の深い食品を選びなさい。",
+      "say": "次の1番、2番の語句と最も関係の深い食品をアからカまでの中からそれぞれ一つずつ選んで、その記号を解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -66,7 +69,18 @@
       "choice_label": null
     },
     {
-      "id": "choice-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "土佐。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア。わかめ。",
@@ -77,7 +91,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "choice-04",
+      "id": "choice-05",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ。かつおぶし。",
@@ -88,7 +102,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "choice-05",
+      "id": "choice-06",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ。こんぶ。",
@@ -99,7 +113,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "choice-06",
+      "id": "choice-07",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ。するめ。",
@@ -110,7 +124,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "choice-07",
+      "id": "choice-08",
       "role": "choice",
       "source_ref": "choices[オ]",
       "say": "オ。のり。",
@@ -121,7 +135,7 @@
       "choice_label": "オ"
     },
     {
-      "id": "choice-08",
+      "id": "choice-09",
       "role": "choice",
       "source_ref": "choices[カ]",
       "say": "カ。さといも。",
@@ -132,7 +146,7 @@
       "choice_label": "カ"
     },
     {
-      "id": "ask-09",
+      "id": "ask-10",
       "role": "ask",
       "source_ref": "prompt",
       "say": "土佐と最も関係の深い食品を1つ選びなさい。",
@@ -142,7 +156,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-10",
+      "id": "reveal-11",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解はイ、かつおぶしです。",
@@ -152,7 +166,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "reason-11",
+      "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは「かつおぶし」です。土佐は高知県の旧国名です。土佐煮では高知でなじみ深いかつおの節を使います。",
@@ -162,7 +176,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "reason-12",
+      "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは「わかめ」です。わかめは海藻で、土佐煮の決め手ではありません。",
@@ -172,7 +186,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "reason-13",
+      "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは「こんぶ」です。こんぶもだしに使いますが、土佐の名はかつおと結び付きます。",
@@ -182,7 +196,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "reason-14",
+      "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは「するめ」です。するめはいかの加工品です。",
@@ -192,7 +206,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "reason-15",
+      "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[オ]",
       "say": "オは「のり」です。のりは磯辺の名に結び付きます。",
@@ -202,7 +216,7 @@
       "choice_label": "オ"
     },
     {
-      "id": "reason-16",
+      "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[カ]",
       "say": "カは「さといも」です。さといもは土佐煮にできても、その名の由来となる材料ではありません。",
@@ -212,7 +226,7 @@
       "choice_label": "カ"
     },
     {
-      "id": "summary-17",
+      "id": "summary-18",
       "role": "summary",
       "source_ref": "explanation",
       "say": "料理名の地名から、その土地と結び付く食材を考えます。",
@@ -230,7 +244,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-11"
+        "reason-12"
       ]
     },
     {
@@ -240,7 +254,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-12"
+        "reason-13"
       ]
     },
     {
@@ -250,7 +264,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-13"
+        "reason-14"
       ]
     },
     {
@@ -260,7 +274,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-14"
+        "reason-15"
       ]
     },
     {
@@ -270,7 +284,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-15"
+        "reason-16"
       ]
     },
     {
@@ -280,17 +294,17 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-16"
+        "reason-17"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "reason-11",
         "reason-12",
         "reason-13",
-        "reason-14"
+        "reason-14",
+        "reason-15"
       ],
       "kind": "compare",
       "title": "土佐料理の材料",
@@ -316,8 +330,8 @@
     },
     {
       "after_segment": [
-        "reason-15",
-        "reason-16"
+        "reason-16",
+        "reason-17"
       ],
       "kind": "compare",
       "title": "土佐料理の材料",

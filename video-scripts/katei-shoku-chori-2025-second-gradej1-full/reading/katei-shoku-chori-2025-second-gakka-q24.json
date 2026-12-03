@@ -7,10 +7,13 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "黄色酵素として，体内細胞にあって，ぶどう糖の酸化反応に関係し，不足すると口角炎，舌炎になる。最も関係の深いビタミン名を答えなさい。",
-    "conditions": [],
+    "prompt": "次の(1)・(2)の文に最も関係の深いビタミン名を解答欄に記入しなさい。",
+    "conditions": [
+      "黄色酵素として，体内細胞にあって，ぶどう糖の酸化反応に関係し，不足すると口角炎，舌炎になる。"
+    ],
     "choices": [],
-    "answer_official_label": "ビタミンB₂"
+    "answer_official_label": "ビタミンB₂",
+    "official_question_label": "2(2)（準1級）"
   },
   "ask": {
     "text": "ぶどう糖の酸化反応に関係し、不足すると口角炎や舌炎になるビタミン名を答えなさい。",
@@ -32,7 +35,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "黄色酵素として、体内細胞にあって、ぶどう糖の酸化反応に関係し、不足すると口角炎、舌炎になる。最も関係の深いビタミン名を答えなさい。",
+      "say": "次の1番、2番の文に最も関係の深いビタミン名を解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -41,7 +44,18 @@
       "choice_label": null
     },
     {
-      "id": "ask-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "黄色酵素として、体内細胞にあって、ぶどう糖の酸化反応に関係し、不足すると口角炎、舌炎になる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-04",
       "role": "ask",
       "source_ref": "prompt",
       "say": "ぶどう糖の酸化反応に関係し、不足すると口角炎や舌炎になるビタミン名を答えなさい。",
@@ -51,7 +65,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-04",
+      "id": "reveal-05",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解はビタミンB₂です。",
@@ -61,7 +75,7 @@
       "choice_label": null
     },
     {
-      "id": "reason-05",
+      "id": "reason-06",
       "role": "reason",
       "source_ref": "answer_official_label",
       "say": "ビタミンB₂は、細胞が栄養からエネルギーを取り出すときの助けになります。不足すると口の端や舌が荒れることがあります。",
@@ -71,7 +85,7 @@
       "choice_label": null
     },
     {
-      "id": "summary-06",
+      "id": "summary-07",
       "role": "summary",
       "source_ref": "explanation",
       "say": "不足したときの症状も、ビタミンを見分ける目印です。",
@@ -89,14 +103,14 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-05"
+        "reason-06"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "summary-06"
+        "summary-07"
       ],
       "kind": "term_list",
       "title": "細胞の働きとビタミン",

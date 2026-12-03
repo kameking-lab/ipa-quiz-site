@@ -7,10 +7,13 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "食事空間全体の雰囲気をイメージし，組み立てることがテーブルコーディネートであり，これらを実際に行うことが（　）である。空欄に適する語句を答えなさい。",
-    "conditions": [],
+    "prompt": "次の文中の①・②に最も適する語句を解答欄に記入しなさい。",
+    "conditions": [
+      "食事空間全体の雰囲気をイメージし，組み立てることが，テーブルコーディネートであり，これらを実際に行うことが（②）である"
+    ],
     "choices": [],
-    "answer_official_label": "テーブルセッティング"
+    "answer_official_label": "テーブルセッティング",
+    "official_question_label": "11②（1級）"
   },
   "ask": {
     "text": "食事空間の計画を実際に卓上で行うことを何と呼びますか。",
@@ -32,7 +35,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "食事空間全体の雰囲気をイメージし、組み立てることがテーブルコーディネートであり、これらを実際に行うことが空欄である。空欄に適する語句を答えなさい。",
+      "say": "次の文中の空欄1と空欄2に最も適する語句を解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -41,7 +44,18 @@
       "choice_label": null
     },
     {
-      "id": "ask-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "食事空間全体の雰囲気をイメージし、組み立てることが、テーブルコーディネートであり、これらを実際に行うことが空欄2である。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-04",
       "role": "ask",
       "source_ref": "prompt",
       "say": "食事空間の計画を実際に卓上で行うことを何と呼びますか。",
@@ -51,7 +65,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-04",
+      "id": "reveal-05",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解はテーブルセッティングです。",
@@ -61,7 +75,7 @@
       "choice_label": null
     },
     {
-      "id": "reason-05",
+      "id": "reason-06",
       "role": "reason",
       "source_ref": "answer_official_label",
       "say": "テーブルセッティングは食器やナイフ、フォークなどを実際に並べることです。食事空間の組み立て全体はテーブルコーディネートです。",
@@ -71,7 +85,7 @@
       "choice_label": null
     },
     {
-      "id": "summary-06",
+      "id": "summary-07",
       "role": "summary",
       "source_ref": "explanation",
       "say": "食事空間を計画する段階と、食器を配置する段階を分けます。",
@@ -89,14 +103,14 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-05"
+        "reason-06"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "summary-06"
+        "summary-07"
       ],
       "kind": "term_list",
       "title": "食卓の配置",

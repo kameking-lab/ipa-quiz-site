@@ -7,8 +7,10 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "会席料理で一番最初に出される料理は何か。",
-    "conditions": [],
+    "prompt": "会席料理について，(1)・(2)に最も適するものをアからオまでの中からそれぞれ一つずつ選んで，その記号を解答欄に記入しなさい。",
+    "conditions": [
+      "一番最初に出される料理は何か"
+    ],
     "choices": [
       {
         "label_official": "ア",
@@ -31,7 +33,8 @@
         "text": "小鉢"
       }
     ],
-    "answer_official_label": "イ"
+    "answer_official_label": "イ",
+    "official_question_label": "10(1)（1級）"
   },
   "ask": {
     "text": "会席料理で一番最初に出される料理を1つ選びなさい。",
@@ -53,7 +56,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "会席料理で一番最初に出される料理は何か。",
+      "say": "会席料理について、1番、2番に最も適するものをアからオまでの中からそれぞれ一つずつ選んで、その記号を解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -62,7 +65,18 @@
       "choice_label": null
     },
     {
-      "id": "choice-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "一番最初に出される料理は何か。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア。吸い物。",
@@ -73,7 +87,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "choice-04",
+      "id": "choice-05",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ。前菜。",
@@ -84,7 +98,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "choice-05",
+      "id": "choice-06",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ。向付。",
@@ -95,7 +109,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "choice-06",
+      "id": "choice-07",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ。飯、香の物。",
@@ -106,7 +120,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "choice-07",
+      "id": "choice-08",
       "role": "choice",
       "source_ref": "choices[オ]",
       "say": "オ。小鉢。",
@@ -117,7 +131,7 @@
       "choice_label": "オ"
     },
     {
-      "id": "ask-08",
+      "id": "ask-09",
       "role": "ask",
       "source_ref": "prompt",
       "say": "会席料理で一番最初に出される料理を1つ選びなさい。",
@@ -127,7 +141,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-09",
+      "id": "reveal-10",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解はイ、前菜です。",
@@ -137,7 +151,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "reason-10",
+      "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは「前菜」です。前菜は会席の始めに出す品です。",
@@ -147,7 +161,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "reason-11",
+      "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは「吸い物」です。吸い物は汁物です。",
@@ -157,7 +171,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "reason-12",
+      "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは「向付」です。向付は刺身などを盛った品です。",
@@ -167,7 +181,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "reason-13",
+      "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは「飯、香の物」です。飯と香の物は終わりに出す組み合わせです。",
@@ -177,7 +191,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "reason-14",
+      "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[オ]",
       "say": "オは「小鉢」です。小鉢は器や盛り付けの呼び方です。",
@@ -187,7 +201,7 @@
       "choice_label": "オ"
     },
     {
-      "id": "summary-15",
+      "id": "summary-16",
       "role": "summary",
       "source_ref": "explanation",
       "say": "前菜を始め、飯と香の物を締めとして順番を整理します。",
@@ -205,7 +219,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-10"
+        "reason-11"
       ]
     },
     {
@@ -215,7 +229,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-11"
+        "reason-12"
       ]
     },
     {
@@ -225,7 +239,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-12"
+        "reason-13"
       ]
     },
     {
@@ -235,7 +249,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-13"
+        "reason-14"
       ]
     },
     {
@@ -245,17 +259,17 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-14"
+        "reason-15"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "reason-10",
         "reason-11",
         "reason-12",
-        "reason-13"
+        "reason-13",
+        "reason-14"
       ],
       "kind": "compare",
       "title": "会席料理の最初の品",
@@ -281,7 +295,7 @@
     },
     {
       "after_segment": [
-        "reason-14"
+        "reason-15"
       ],
       "kind": "compare",
       "title": "会席料理の最初の品",

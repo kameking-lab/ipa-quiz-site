@@ -7,10 +7,13 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "テーブルコーディネートとは，食べる人の五感である（　），視覚，嗅覚，触覚，聴覚が満足するように，食事空間全体を演出することである。空欄に適する語句を答えなさい。",
-    "conditions": [],
+    "prompt": "次の文中の①・②に最も適する語句を解答欄に記入しなさい。",
+    "conditions": [
+      "テーブルコーディネートとは，食べる人の五感である（①），視覚，嗅覚，触覚，聴覚が満足するように，食事空間全体を演出することである"
+    ],
     "choices": [],
-    "answer_official_label": "味覚"
+    "answer_official_label": "味覚",
+    "official_question_label": "11①（1級）"
   },
   "ask": {
     "text": "食事空間の演出で、視覚、嗅覚、触覚、聴覚とともに満足させる感覚を答えなさい。",
@@ -32,7 +35,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "テーブルコーディネートとは、食べる人の五感である空欄、視覚、嗅覚、触覚、聴覚が満足するように、食事空間全体を演出することである。空欄に適する語句を答えなさい。",
+      "say": "次の文中の空欄1と空欄2に最も適する語句を解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -41,7 +44,18 @@
       "choice_label": null
     },
     {
-      "id": "ask-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "テーブルコーディネートとは、食べる人の五感である空欄1、視覚、嗅覚、触覚、聴覚が満足するように、食事空間全体を演出することである。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-04",
       "role": "ask",
       "source_ref": "prompt",
       "say": "食事空間の演出で、視覚、嗅覚、触覚、聴覚とともに満足させる感覚を答えなさい。",
@@ -51,7 +65,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-04",
+      "id": "reveal-05",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解は味覚です。",
@@ -61,7 +75,7 @@
       "choice_label": null
     },
     {
-      "id": "reason-05",
+      "id": "reason-06",
       "role": "reason",
       "source_ref": "answer_official_label",
       "say": "口の中で甘い、酸っぱいなどを感じるのが味覚です。設問では見る、におう、触れる、聞くに加えて、味わう感覚を問うています。",
@@ -71,7 +85,7 @@
       "choice_label": null
     },
     {
-      "id": "summary-06",
+      "id": "summary-07",
       "role": "summary",
       "source_ref": "explanation",
       "say": "感覚の名前を、体が受け取るものと結び付けます。",
@@ -89,14 +103,14 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-05"
+        "reason-06"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "summary-06"
+        "summary-07"
       ],
       "kind": "term_list",
       "title": "食事空間と五感",

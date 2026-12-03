@@ -7,8 +7,10 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "肥満の最大の原因は過食と（1）である。一般に体重が標準体重の20%を超える場合を肥満としている。若い女性に貯蔵脂肪が増えるのは，妊娠と（2）に備えるための生理現象であり，やせるための極度の節食に注意する。",
-    "conditions": [],
+    "prompt": "次の文中の(1)・(2)に最も適するものを，アからオまでの中からそれぞれ一つずつ選んで，その記号を解答欄に記入しなさい。",
+    "conditions": [
+      "肥満の最大の原因は過食と（ 1 ）である。一般に体重が標準体重の20%を超える場合を肥満としている。若い女性に貯蔵脂肪が増えるのは，妊娠と（ 2 ）に備えるための生理現象であり，やせるための極度の節食に注意する。"
+    ],
     "choices": [
       {
         "label_official": "ア",
@@ -31,7 +33,8 @@
         "text": "運動不足"
       }
     ],
-    "answer_official_label": "オ"
+    "answer_official_label": "オ",
+    "official_question_label": "4(1)（1級）"
   },
   "ask": {
     "text": "肥満の最大の原因は過食と何か、最も適する語を1つ選びなさい。",
@@ -53,7 +56,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "肥満の最大の原因は過食と（1）である。一般に体重が標準体重の20%を超える場合を肥満としている。若い女性に貯蔵脂肪が増えるのは、妊娠と（2）に備えるための生理現象であり、やせるための極度の節食に注意する。 空欄1に最も適する語を選びなさい。",
+      "say": "次の文中の1番、2番に最も適するものを、アからオまでの中からそれぞれ一つずつ選んで、その記号を解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -62,7 +65,18 @@
       "choice_label": null
     },
     {
-      "id": "choice-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "肥満の最大の原因は過食と空欄1である。一般に体重が標準体重の20%を超える場合を肥満としている。若い女性に貯蔵脂肪が増えるのは、妊娠と空欄2に備えるための生理現象であり、やせるための極度の節食に注意する。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア。満腹感。",
@@ -73,7 +87,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "choice-04",
+      "id": "choice-05",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ。平均。",
@@ -84,7 +98,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "choice-05",
+      "id": "choice-06",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ。多量。",
@@ -95,7 +109,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "choice-06",
+      "id": "choice-07",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ。出産。",
@@ -106,7 +120,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "choice-07",
+      "id": "choice-08",
       "role": "choice",
       "source_ref": "choices[オ]",
       "say": "オ。運動不足。",
@@ -117,7 +131,7 @@
       "choice_label": "オ"
     },
     {
-      "id": "ask-08",
+      "id": "ask-09",
       "role": "ask",
       "source_ref": "prompt",
       "say": "肥満の最大の原因は過食と何か、最も適する語を1つ選びなさい。",
@@ -127,7 +141,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-09",
+      "id": "reveal-10",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解はオ、運動不足です。",
@@ -137,7 +151,7 @@
       "choice_label": "オ"
     },
     {
-      "id": "reason-10",
+      "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[オ]",
       "say": "オは「運動不足」です。運動不足で使うエネルギーが減ります。過食で取る量も増えると、余りが体脂肪になりやすくなります。",
@@ -147,7 +161,7 @@
       "choice_label": "オ"
     },
     {
-      "id": "reason-11",
+      "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは「満腹感」です。満腹感は食べて満ち足りた感覚です。",
@@ -157,7 +171,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "reason-12",
+      "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは「平均」です。平均は複数の値をならした値です。",
@@ -167,7 +181,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "reason-13",
+      "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは「多量」です。多量は量が多いという意味です。",
@@ -177,7 +191,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "reason-14",
+      "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは「出産」です。出産は次の文で、脂肪をためて備える出来事です。",
@@ -187,7 +201,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "summary-15",
+      "id": "summary-16",
       "role": "summary",
       "source_ref": "explanation",
       "say": "体に入るエネルギーと使うエネルギーを比べます。",
@@ -205,7 +219,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-10"
+        "reason-11"
       ]
     },
     {
@@ -215,7 +229,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-11"
+        "reason-12"
       ]
     },
     {
@@ -225,7 +239,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-12"
+        "reason-13"
       ]
     },
     {
@@ -235,7 +249,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-13"
+        "reason-14"
       ]
     },
     {
@@ -245,17 +259,17 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-14"
+        "reason-15"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "reason-10",
         "reason-11",
         "reason-12",
-        "reason-13"
+        "reason-13",
+        "reason-14"
       ],
       "kind": "compare",
       "title": "過食と体脂肪",
@@ -281,7 +295,7 @@
     },
     {
       "after_segment": [
-        "reason-14"
+        "reason-15"
       ],
       "kind": "compare",
       "title": "過食と体脂肪",

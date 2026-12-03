@@ -7,8 +7,10 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "次の記述の正誤を答えなさい。\n植物油は必須脂肪酸（不可欠脂肪酸）であるリノール酸を多く含んでいる。",
-    "conditions": [],
+    "prompt": "次の(1)・(2)の文が正しいものには○印を，誤っているものには×印を解答欄に記入しなさい。",
+    "conditions": [
+      "植物油は必須脂肪酸（不可欠脂肪酸）であるリノール酸を多く含んでいる。"
+    ],
     "choices": [
       {
         "label_official": "○",
@@ -19,7 +21,8 @@
         "text": "誤っている"
       }
     ],
-    "answer_official_label": "○"
+    "answer_official_label": "○",
+    "official_question_label": "5(1)（2級）"
   },
   "ask": {
     "text": "植物油は必須脂肪酸のリノール酸を多く含むという記述は正しいですか。",
@@ -41,7 +44,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "次の記述の正誤を答えなさい。植物油は必須脂肪酸（不可欠脂肪酸）であるリノール酸を多く含んでいる。",
+      "say": "次の1番、2番の文が正しいものには丸印を、誤っているものにはばつ印を解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -50,7 +53,18 @@
       "choice_label": null
     },
     {
-      "id": "choice-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "植物油は必須脂肪酸、別名、不可欠脂肪酸、であるリノール酸を多く含んでいる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
       "role": "choice",
       "source_ref": "choices[○]",
       "say": "丸。正しい。",
@@ -61,7 +75,7 @@
       "choice_label": "○"
     },
     {
-      "id": "choice-04",
+      "id": "choice-05",
       "role": "choice",
       "source_ref": "choices[×]",
       "say": "ばつ。誤っている。",
@@ -72,7 +86,7 @@
       "choice_label": "×"
     },
     {
-      "id": "ask-05",
+      "id": "ask-06",
       "role": "ask",
       "source_ref": "prompt",
       "say": "植物油は必須脂肪酸のリノール酸を多く含むという記述は正しいですか。",
@@ -82,7 +96,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-06",
+      "id": "reveal-07",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解は丸、正しいです。",
@@ -92,7 +106,7 @@
       "choice_label": "○"
     },
     {
-      "id": "reason-07",
+      "id": "reason-08",
       "role": "reason",
       "source_ref": "choices[○]",
       "say": "丸。文の「植物油は必須脂肪酸（不可欠脂肪酸）であるリノール酸を多く含んでいる」という記述を判断します。リノール酸は体内で作れず、食べ物から取る脂肪酸です。大豆油などの植物油に含まれます。",
@@ -102,7 +116,7 @@
       "choice_label": "○"
     },
     {
-      "id": "reason-08",
+      "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[×]",
       "say": "ばつ。文の「植物油は必須脂肪酸（不可欠脂肪酸）であるリノール酸を多く含んでいる」という記述を判断します。「植物油は必須脂肪酸（不可欠脂肪酸）であるリノール酸を多く含んでいる」という文は正しいため、ばつは選びません。",
@@ -112,7 +126,7 @@
       "choice_label": "×"
     },
     {
-      "id": "summary-09",
+      "id": "summary-10",
       "role": "summary",
       "source_ref": "explanation",
       "say": "食品から取る必要がある脂肪酸を必須脂肪酸と呼びます。",
@@ -130,7 +144,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-07"
+        "reason-08"
       ]
     },
     {
@@ -140,7 +154,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-08"
+        "reason-09"
       ]
     }
   ],
@@ -159,7 +173,7 @@
   "visuals": [
     {
       "after_segment": [
-        "summary-09"
+        "summary-10"
       ],
       "kind": "term_list",
       "title": "植物油の脂肪酸",

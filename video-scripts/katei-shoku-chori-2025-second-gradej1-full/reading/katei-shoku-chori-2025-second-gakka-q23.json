@@ -7,10 +7,13 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "血液中に溶けているカルシウムを骨に沈着させ，骨や歯を硬くする。最も関係の深いビタミン名を答えなさい。",
-    "conditions": [],
+    "prompt": "次の(1)・(2)の文に最も関係の深いビタミン名を解答欄に記入しなさい。",
+    "conditions": [
+      "血液中に溶けているカルシウムを骨に沈着させ，骨や歯を硬くする。"
+    ],
     "choices": [],
-    "answer_official_label": "ビタミンD"
+    "answer_official_label": "ビタミンD",
+    "official_question_label": "2(1)（準1級）"
   },
   "ask": {
     "text": "カルシウムを骨に沈着させ、骨や歯を硬くすることに最も関係の深いビタミン名を答えなさい。",
@@ -32,7 +35,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "血液中に溶けているカルシウムを骨に沈着させ、骨や歯を硬くする。最も関係の深いビタミン名を答えなさい。",
+      "say": "次の1番、2番の文に最も関係の深いビタミン名を解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -41,7 +44,18 @@
       "choice_label": null
     },
     {
-      "id": "ask-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "血液中に溶けているカルシウムを骨に沈着させ、骨や歯を硬くする。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-04",
       "role": "ask",
       "source_ref": "prompt",
       "say": "カルシウムを骨に沈着させ、骨や歯を硬くすることに最も関係の深いビタミン名を答えなさい。",
@@ -51,7 +65,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-04",
+      "id": "reveal-05",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解はビタミンDです。",
@@ -61,7 +75,7 @@
       "choice_label": null
     },
     {
-      "id": "reason-05",
+      "id": "reason-06",
       "role": "reason",
       "source_ref": "answer_official_label",
       "say": "ビタミンDは、腸からカルシウムを体に取り込むのを助けます。カルシウムは骨と歯の硬い部分を作る材料です。",
@@ -71,7 +85,7 @@
       "choice_label": null
     },
     {
-      "id": "summary-06",
+      "id": "summary-07",
       "role": "summary",
       "source_ref": "explanation",
       "say": "骨の材料と、その材料の取り込みを支える栄養素を分けて覚えます。",
@@ -89,14 +103,14 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-05"
+        "reason-06"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "summary-06"
+        "summary-07"
       ],
       "kind": "term_list",
       "title": "骨や歯とビタミン",

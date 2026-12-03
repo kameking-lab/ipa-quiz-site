@@ -7,10 +7,13 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "ただし，1人分は150 gとし，塩分濃度は0.8%とする。（1）の場合，塩は小さじで何杯か，整数又は分数で答えなさい。",
-    "conditions": [],
+    "prompt": "次の(1)・(2)の問いの答えを解答欄に記入しなさい。ただし，1人分は150 gとし，塩分濃度は0.8%とする。",
+    "conditions": [
+      "(1)の場合，塩は小さじで何杯か，整数又は分数で答えなさい。"
+    ],
     "choices": [],
-    "answer_official_label": "小さじ1/5杯"
+    "answer_official_label": "小さじ1/5杯",
+    "official_question_label": "11(2)（2級）"
   },
   "ask": {
     "text": "問題11の条件で使う塩は小さじ何杯ですか。整数又は分数で答えなさい。",
@@ -32,7 +35,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ただし、1人分は150 gとし、塩分濃度は0.8%とする。2人分を作り、塩としょうゆが受け持つ塩分の割合が1対1の場合、塩は小さじで何杯か、整数又は分数で答えなさい。",
+      "say": "次の1番、2番の問いの答えを解答欄に記入しなさい。ただし、1人分は150 gとし、塩分濃度は0.8%とする。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -41,7 +44,18 @@
       "choice_label": null
     },
     {
-      "id": "ask-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "2人分を作り、塩としょうゆが受け持つ塩分の割合が1対1の場合、塩は小さじで何杯か、整数又は分数で答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-04",
       "role": "ask",
       "source_ref": "prompt",
       "say": "問題11の条件で使う塩は小さじ何杯ですか。整数又は分数で答えなさい。",
@@ -51,7 +65,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-04",
+      "id": "reveal-05",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解は小さじ5分の1杯です。",
@@ -61,7 +75,7 @@
       "choice_label": null
     },
     {
-      "id": "reason-05",
+      "id": "reason-06",
       "role": "reason",
       "source_ref": "answer_official_label",
       "say": "1人150 gで2人分、塩分0.8%、塩としょうゆは1対1です。前の計算で塩は1.2 gでした。小さじ1杯の塩を6 gとして割ると0.2杯、分数で5分の1杯です。",
@@ -71,7 +85,7 @@
       "choice_label": null
     },
     {
-      "id": "summary-06",
+      "id": "summary-07",
       "role": "summary",
       "source_ref": "explanation",
       "say": "必要な重さを1杯の重さで割ると、杯数が出ます。",
@@ -89,14 +103,14 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-05"
+        "reason-06"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "reason-05"
+        "reason-06"
       ],
       "kind": "calc",
       "title": "塩の小さじ換算",

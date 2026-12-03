@@ -7,8 +7,10 @@
     "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
   },
   "original": {
-    "prompt": "ゼラチンと最も関係する主成分を選びなさい。",
-    "conditions": [],
+    "prompt": "ゼラチンについて，(1)・(2)に最も適するものをそれぞれアからエまでの中からそれぞれ一つずつ選んで，その記号を解答欄に記入しなさい。",
+    "conditions": [
+      "主成分"
+    ],
     "choices": [
       {
         "label_official": "ア",
@@ -27,7 +29,8 @@
         "text": "アルブミン"
       }
     ],
-    "answer_official_label": "ア"
+    "answer_official_label": "ア",
+    "official_question_label": "7(2)（準1級）"
   },
   "ask": {
     "text": "ゼラチンの主成分に最も適するものを1つ選びなさい。",
@@ -49,7 +52,7 @@
       "id": "prompt-02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ゼラチンと最も関係する主成分を選びなさい。",
+      "say": "ゼラチンについて、1番、2番に最も適するものをそれぞれアからエまでの中からそれぞれ一つずつ選んで、その記号を解答欄に記入しなさい。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -58,7 +61,18 @@
       "choice_label": null
     },
     {
-      "id": "choice-03",
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "主成分。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア。コラーゲン。",
@@ -69,7 +83,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "choice-04",
+      "id": "choice-05",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ。セルロース。",
@@ -80,7 +94,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "choice-05",
+      "id": "choice-06",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ。ガラクタン。",
@@ -91,7 +105,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "choice-06",
+      "id": "choice-07",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ。アルブミン。",
@@ -102,7 +116,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "ask-07",
+      "id": "ask-08",
       "role": "ask",
       "source_ref": "prompt",
       "say": "ゼラチンの主成分に最も適するものを1つ選びなさい。",
@@ -112,7 +126,7 @@
       "choice_label": null
     },
     {
-      "id": "reveal-08",
+      "id": "reveal-09",
       "role": "reveal",
       "source_ref": "answer_official_label",
       "say": "正解はア、コラーゲンです。",
@@ -122,7 +136,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "reason-09",
+      "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは「コラーゲン」です。皮や骨を支えるコラーゲンというたんぱく質を加工して作るのがゼラチンです。",
@@ -132,7 +146,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "reason-10",
+      "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは「セルロース」です。セルロースは植物の細胞の壁を作る成分です。",
@@ -142,7 +156,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "reason-11",
+      "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは「ガラクタン」です。ガラクタンは糖がつながった成分です。",
@@ -152,7 +166,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "reason-12",
+      "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは「アルブミン」です。アルブミンは卵白などに含まれるたんぱく質です。",
@@ -162,7 +176,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "summary-13",
+      "id": "summary-14",
       "role": "summary",
       "source_ref": "explanation",
       "say": "ゼラチンの材料を、動物の骨や皮を支えるたんぱく質と結び付けます。",
@@ -180,7 +194,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-09"
+        "reason-10"
       ]
     },
     {
@@ -190,7 +204,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-10"
+        "reason-11"
       ]
     },
     {
@@ -200,7 +214,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-11"
+        "reason-12"
       ]
     },
     {
@@ -210,17 +224,17 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-12"
+        "reason-13"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "reason-09",
         "reason-10",
         "reason-11",
-        "reason-12"
+        "reason-12",
+        "reason-13"
       ],
       "kind": "compare",
       "title": "ゼラチンの主成分",
