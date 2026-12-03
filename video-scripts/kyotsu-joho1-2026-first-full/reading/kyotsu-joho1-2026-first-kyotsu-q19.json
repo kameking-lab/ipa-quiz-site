@@ -1,0 +1,545 @@
+{
+  "question_id": "kyotsu-joho1-2026-first-kyotsu-q19",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017564.pdf&n=2026_ol_27_joho1.pdf#page=12",
+    "answer_url": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006055.pdf&n=R8_%E3%80%90%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+    "attribution": "出典：独立行政法人大学入試センター 令和8年度 本試験「情報Ⅰ」第2問 エ。解説は過去問AIの独自作成。",
+    "official_question_label": "第2問 エ"
+  },
+  "original": {
+    "prompt": "```text\n図２　個人保有のPCで住民証明（電子データ）を入手できる情報システム\n1 請求者 → PC：請求操作\n2 PC → 役所：データ要求\n3 役所 → PC：住民証明（電子データ）\n4 請求者 → PC：送信操作\n5 PC → 提出先：住民証明（電子データ）\n```\n\n図２に示した情報システムでは，入手した住民証明（電子データ）を請求者が勝手に変更してしまうおそれがある。請求者が住民証明（電子データ）を変更できないようにするために，アクセスコードを利用する方式に情報システムを改良する。図３に示す情報システムでは，役所は請求ごとにアクセスコードを発行する。アクセスコードを役所に送信することで，対応する住民証明（電子データ）を入手できる。\n\n```text\n図３　アクセスコードを利用する方式の情報システム\n1 請求者 → PC：請求操作\n2 PC → 役所：コード要求\n3 役所 → PC：アクセスコード\n4 請求者 → PC：送信操作\n  提出先 → 役所：［ウ］\n  役所 → 提出先：［エ］\n  PC → 提出先：［オ］\n```\n\n解答欄 エ に答えよ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "0",
+        "text": "5コード要求"
+      },
+      {
+        "label_official": "1",
+        "text": "5アクセスコード"
+      },
+      {
+        "label_official": "2",
+        "text": "5住民証明（電子データ）"
+      },
+      {
+        "label_official": "3",
+        "text": "6コード要求"
+      },
+      {
+        "label_official": "4",
+        "text": "6アクセスコード"
+      },
+      {
+        "label_official": "5",
+        "text": "6住民証明（電子データ）"
+      },
+      {
+        "label_official": "6",
+        "text": "7コード要求"
+      },
+      {
+        "label_official": "7",
+        "text": "7アクセスコード"
+      },
+      {
+        "label_official": "8",
+        "text": "7住民証明（電子データ）"
+      }
+    ],
+    "answer_official_label": "8"
+  },
+  "ask": {
+    "text": "アクセスコード方式で、役所から提出先への手順とデータの組合せを1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。証明の返送。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "図2のPCを使う方式です。手順1、請求者がPCで請求操作をします。手順2、PCが役所にデータを求めます。手順3、役所がPCへ住民証明の電子データを送ります。手順4、請求者がPCで送信操作をします。手順5、PCが提出先へ住民証明の電子データを送ります。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図2に示した情報システムでは、入手した住民証明(電子データ)を請求者が勝手に変更してしまうおそれがある。請求者が住民証明(電子データ)を変更できないようにするために、アクセスコードを利用する方式に情報システムを改良する。図3に示す情報システムでは、役所は請求ごとにアクセスコードを発行する。アクセスコードを役所に送信することで、対応する住民証明(電子データ)を入手できる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "図3のアクセスコード方式です。手順1、請求者がPCで請求操作をします。手順2、PCが役所にコードを求めます。手順3、役所がPCへアクセスコードを送ります。手順4、請求者がPCで送信操作をします。番号と内容が空欄の矢印は、提出先から役所が空欄ウ、役所から提出先が空欄エ、PCから提出先が空欄オです。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "解答欄エ に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c07",
+      "role": "choice",
+      "source_ref": "choices[0]",
+      "say": "0番。手順5。コード要求。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q19.c08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。手順5。アクセスコード。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.c09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。手順5。住民証明(電子データ)。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.c10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。手順6。コード要求。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.c11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。手順6。アクセスコード。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.c12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。手順6。住民証明(電子データ)。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q19.c13",
+      "role": "choice",
+      "source_ref": "choices[6]",
+      "say": "6番。手順7。コード要求。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "6"
+    },
+    {
+      "id": "q19.c14",
+      "role": "choice",
+      "source_ref": "choices[7]",
+      "say": "7番。手順7。アクセスコード。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "7"
+    },
+    {
+      "id": "q19.c15",
+      "role": "choice",
+      "source_ref": "choices[8]",
+      "say": "8番。手順7。住民証明(電子データ)。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "8"
+    },
+    {
+      "id": "q19.c16",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アクセスコード方式で、役所から提出先への手順とデータの組合せを1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c17",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は8番、手順7。住民証明(電子データ)です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "8"
+    },
+    {
+      "id": "q19.c18",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "役所から提出先に向かう矢印は、提出先がコードを見せたことへの返事です。役所は照会を受けると、そのコードに対応する証明を返します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c19",
+      "role": "reason",
+      "source_ref": "choices[0]",
+      "say": "0番は「手順5。コード要求」でした。手順5ではPCから提出先へアクセスコードを送る。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q19.c20",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「手順5。アクセスコード」でした。手順5ではPCから提出先へアクセスコードを送る。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.c21",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「手順5。住民証明(電子データ)」でした。手順5ではPCから提出先へアクセスコードを送る。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.c22",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「手順6。コード要求」でした。手順6では提出先が受け取ったアクセスコードを役所へ送り照会する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.c23",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「手順6。アクセスコード」でした。手順6では提出先が受け取ったアクセスコードを役所へ送り照会する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.c24",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「手順6。住民証明(電子データ)」でした。手順6では提出先が受け取ったアクセスコードを役所へ送り照会する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q19.c25",
+      "role": "reason",
+      "source_ref": "choices[6]",
+      "say": "6番は「手順7。コード要求」でした。役所から提出先へ送るのは、アクセスコードに対応する住民証明の電子データである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "6"
+    },
+    {
+      "id": "q19.c26",
+      "role": "reason",
+      "source_ref": "choices[7]",
+      "say": "7番は「手順7。アクセスコード」でした。役所から提出先へ送るのは、アクセスコードに対応する住民証明の電子データである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "7"
+    },
+    {
+      "id": "q19.c27",
+      "role": "reason",
+      "source_ref": "choices[8]",
+      "say": "8番は「手順7。住民証明(電子データ)」でした。手順7では役所がアクセスコードに対応する住民証明を提出先へ返す。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "8"
+    },
+    {
+      "id": "q19.c28",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "照会への返事は、誰が依頼を出したかをたどると区別できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "0",
+      "verdict": "incorrect",
+      "judgement_span": "5コード要求",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c19"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5アクセスコード",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c20"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "5住民証明（電子データ）",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c21"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "6コード要求",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c22"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "6アクセスコード",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c23"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "6住民証明（電子データ）",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c24"
+      ]
+    },
+    {
+      "choice_label": "6",
+      "verdict": "incorrect",
+      "judgement_span": "7コード要求",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c25"
+      ]
+    },
+    {
+      "choice_label": "7",
+      "verdict": "incorrect",
+      "judgement_span": "7アクセスコード",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c26"
+      ]
+    },
+    {
+      "choice_label": "8",
+      "verdict": "correct",
+      "judgement_span": "7住民証明（電子データ）",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c27"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.c18",
+        "q19.c19",
+        "q19.c20",
+        "q19.c21",
+        "q19.c22",
+        "q19.c23",
+        "q19.c24",
+        "q19.c25",
+        "q19.c26",
+        "q19.c27",
+        "q19.c28"
+      ],
+      "kind": "compare",
+      "title": "証明の返送",
+      "rows": [
+        [
+          "5",
+          "提出先がコードを受け取る"
+        ],
+        [
+          "6",
+          "提出先がコードを提示"
+        ],
+        [
+          "7",
+          "役所が証明を返す"
+        ]
+      ],
+      "progressive": false,
+      "caption": "7 役所が証明を返す"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q19-1.png"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q19-2.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図の位置・関係・判断に必要な数を台詞で説明。"
+    },
+    {
+      "id": "fig2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図の位置・関係・判断に必要な数を台詞で説明。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PC",
+      "meaning": "パーソナルコンピュータ",
+      "reading": "ピーシー"
+    }
+  ]
+}

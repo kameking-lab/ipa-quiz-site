@@ -1,0 +1,597 @@
+{
+  "question_id": "kyotsu-joho1-2026-first-kyotsu-q13",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017564.pdf&n=2026_ol_27_joho1.pdf#page=8",
+    "answer_url": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006055.pdf&n=R8_%E3%80%90%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+    "attribution": "出典：独立行政法人大学入試センター 令和8年度 本試験「情報Ⅰ」第1問 ス。解説は過去問AIの独自作成。",
+    "official_question_label": "第1問 ス"
+  },
+  "original": {
+    "prompt": "電子メールはさまざまな機器を経由して受信者に配信される。経由する機器は場合により異なるが，ここでは図７の概念図に示すように，カオルさん（kaoru＠example.ac.jp）がシノブさん（shinobu＠example.ed.jp）にメールを送ろうとするときに，送信側のメールサーバA と受信側のメールサーバB がかかわる場合を考える。\n\nａ カオルさんが，次に示す誤りの例あ～うのようにシノブさんのメールアドレスを間違えて送信したとき，配信途中のどこかでそのメールをシノブさんに届けられないことが検出される。あ～うのそれぞれの場合で，そのメールが届けられないことを最初に検出したサーバとその理由の組合せとして正しいものを，後の⓪～⑦のうちから一つずつ選べ。ただし，同じものを繰り返し選んでもよい。なお，誤って指定したsinobu という文字列に対応するユーザ名やドメイン名は存在しないものとする。exmple.ed.jp という文字列についても，同様とする。\n\n誤りの例（下線部の文字列には綴りの間違いがある。）\n\nい　example.ed.jp＠sinobu\n\n解答欄 ス に答えよ。",
+    "conditions": [
+      "い　example.ed.jp＠sinobu"
+    ],
+    "choices": [
+      {
+        "label_official": "0",
+        "text": "A — 送信側のドメイン名が存在しない"
+      },
+      {
+        "label_official": "1",
+        "text": "B — 送信側のドメイン名が存在しない"
+      },
+      {
+        "label_official": "2",
+        "text": "A — 受信側のドメイン名が存在しない"
+      },
+      {
+        "label_official": "3",
+        "text": "B — 受信側のドメイン名が存在しない"
+      },
+      {
+        "label_official": "4",
+        "text": "A — ユーザ名が存在しない"
+      },
+      {
+        "label_official": "5",
+        "text": "B — ユーザ名が存在しない"
+      },
+      {
+        "label_official": "6",
+        "text": "A — 受信側のドメイン名とユーザ名の両方が存在しない"
+      },
+      {
+        "label_official": "7",
+        "text": "B — 受信側のドメイン名とユーザ名の両方が存在しない"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "誤りの例いで、配信できないと最初に検出するサーバと理由を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。メールの宛先の順序。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "図7では、カオルさんが送信側メールサーバAにメールを送り、Aから受信側メールサーバBを経由して、シノブさんに届きます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子メールはさまざまな機器を経由して受信者に配信される。経由する機器は場合により異なるが、ここでは図7の概念図に示すように、カオルさん(kaoru、アットマーク、example、ドット、ac、ドット、jp)がシノブさん(shinobu、アットマーク、example、ドット、ed、ドット、jp)にメールを送ろうとするときに、送信側のメールサーバA と受信側のメールサーバB がかかわる場合を考える。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "小問a。カオルさんが、次に示す誤りの例あからうのようにシノブさんのメールアドレスを間違えて送信したとき、配信途中のどこかでそのメールをシノブさんに届けられないことが検出される。あからうのそれぞれの場合で、そのメールが届けられないことを最初に検出したサーバとその理由の組合せとして正しいものを、後の0から7のうちから一つずつ選べ。ただし、同じものを繰り返し選んでもよい。なお、誤って指定したsinobu という文字列に対応するユーザ名やドメイン名は存在しないものとする。exmple、ドット、ed、ドット、jp という文字列についても、同様とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "誤りの例(下線部の文字列には綴りの間違いがある。)",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c07",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "い example、ドット、ed、ドット、jp、アットマーク、sinobu",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c08",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "解答欄ス に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c09",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "例いは、アットマークの前が example、ドット、ed、ドット、jp、後ろが h を抜いた sinobu です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c10",
+      "role": "choice",
+      "source_ref": "choices[0]",
+      "say": "0番。A、送信側のドメイン名が存在しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q13.c11",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。B、送信側のドメイン名が存在しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.c12",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。A、受信側のドメイン名が存在しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.c13",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。B、受信側のドメイン名が存在しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.c14",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。A、ユーザ名が存在しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.c15",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。B、ユーザ名が存在しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.c16",
+      "role": "choice",
+      "source_ref": "choices[6]",
+      "say": "6番。A、受信側のドメイン名とユーザ名の両方が存在しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "6"
+    },
+    {
+      "id": "q13.c17",
+      "role": "choice",
+      "source_ref": "choices[7]",
+      "say": "7番。B、受信側のドメイン名とユーザ名の両方が存在しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "7"
+    },
+    {
+      "id": "q13.c18",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "誤りの例いで、配信できないと最初に検出するサーバと理由を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c19",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は2番、A、受信側のドメイン名が存在しないです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.c20",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "アットマークより前は宛先の利用者名、後ろは宛先のドメイン名です。ケースいでは、不存在と指定された sinobu が後ろに来ています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c21",
+      "role": "reason",
+      "source_ref": "choices[0]",
+      "say": "0番は「A、送信側のドメイン名が存在しない」でした。送信元の example、ドット、ac、ドット、jp は変わっていない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q13.c22",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「B、送信側のドメイン名が存在しない」でした。送信元の example、ドット、ac、ドット、jp は変わっていない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.c23",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「A、受信側のドメイン名が存在しない」でした。Aは アットマーク の後の sinobu を宛先ドメインとして検索し、存在しないため送信できないと最初に検出する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.c24",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「B、受信側のドメイン名が存在しない」でした。宛先のメールサーバが見つからず、Bにはメールが届かない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.c25",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「A、ユーザ名が存在しない」でした。Aが最初に確認するのは宛先ドメイン sinobu の存在であり、宛先側のユーザ名の存在は確認できない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.c26",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「B、ユーザ名が存在しない」でした。Aが宛先ドメインを解決できないため、Bがユーザ名を検査する段階に進まない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.c27",
+      "role": "reason",
+      "source_ref": "choices[6]",
+      "say": "6番は「A、受信側のドメイン名とユーザ名の両方が存在しない」でした。Aは受信側ドメインを解決できず、宛先メールサーバでのユーザ照合は行われない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "6"
+    },
+    {
+      "id": "q13.c28",
+      "role": "reason",
+      "source_ref": "choices[7]",
+      "say": "7番は「B、受信側のドメイン名とユーザ名の両方が存在しない」でした。宛先ドメインの解決はAで失敗し、Bは二つの誤りを判定できない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "7"
+    },
+    {
+      "id": "q13.c29",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "見かけが組織名かどうかより、アットマークの前後の位置で役割を判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "0",
+      "verdict": "incorrect",
+      "judgement_span": "A — 送信側のドメイン名が存在しない",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.c21"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "B — 送信側のドメイン名が存在しない",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.c22"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "A — 受信側のドメイン名が存在しない",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.c23"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "B — 受信側のドメイン名が存在しない",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.c24"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A — ユーザ名が存在しない",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.c25"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "B — ユーザ名が存在しない",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.c26"
+      ]
+    },
+    {
+      "choice_label": "6",
+      "verdict": "incorrect",
+      "judgement_span": "A — 受信側のドメイン名とユーザ名の両方が存在しない",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.c27"
+      ]
+    },
+    {
+      "choice_label": "7",
+      "verdict": "incorrect",
+      "judgement_span": "B — 受信側のドメイン名とユーザ名の両方が存在しない",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.c28"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.c20",
+        "q13.c21",
+        "q13.c22",
+        "q13.c23",
+        "q13.c24",
+        "q13.c25",
+        "q13.c26",
+        "q13.c27",
+        "q13.c28",
+        "q13.c29"
+      ],
+      "kind": "compare",
+      "title": "メールの宛先の順序",
+      "rows": [
+        [
+          "@の前",
+          "example.ed.jp"
+        ],
+        [
+          "@の後",
+          "sinobu"
+        ],
+        [
+          "最初の確認",
+          "送信側Aで宛先ドメインを照会"
+        ]
+      ],
+      "progressive": false,
+      "caption": "最初の確認 送信側Aで宛先ドメインを照会"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q13-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図の位置・関係・判断に必要な数を台詞で説明。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "h",
+      "meaning": "ユーザ名の綴りを区別する文字",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "A",
+      "meaning": "識別用の英字",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "識別用の英字",
+      "reading": "ビー"
+    },
+    {
+      "literal": "a",
+      "meaning": "16進法の10の解答マーク",
+      "reading": "エー"
+    },
+    {
+      "literal": "sinobu",
+      "meaning": "正しいユーザ名から h が欠けた文字列",
+      "reading": "シノブ"
+    },
+    {
+      "literal": "shinobu",
+      "meaning": "シノブさんの正しいユーザ名",
+      "reading": "シノブ"
+    },
+    {
+      "literal": "kaoru",
+      "meaning": "カオルさんのユーザ名",
+      "reading": "カオル"
+    },
+    {
+      "literal": "@",
+      "meaning": "ユーザ名とドメイン名の境目",
+      "reading": "アットマーク"
+    },
+    {
+      "literal": "example",
+      "meaning": "正しいドメイン名を構成する文字列",
+      "reading": "イグザンプル"
+    },
+    {
+      "literal": "exmple",
+      "meaning": "exampleの x の直後の a が欠けた文字列",
+      "reading": "エクスンプル"
+    },
+    {
+      "literal": "ed",
+      "meaning": "宛先ドメイン名の一部",
+      "reading": "イーディー"
+    },
+    {
+      "literal": "ac",
+      "meaning": "送信元ドメイン名の一部",
+      "reading": "エーシー"
+    },
+    {
+      "literal": "jp",
+      "meaning": "ドメイン名の末尾",
+      "reading": "ジェーピー"
+    }
+  ]
+}
