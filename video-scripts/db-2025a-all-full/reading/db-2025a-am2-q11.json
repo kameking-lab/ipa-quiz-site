@@ -1,0 +1,262 @@
+{
+  "question_id": "db-2025a-am2-q11",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_am2_qs.pdf#page=9",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_am2_ans.pdf#page=1",
+    "attribution": "出典：独立行政法人情報処理推進機構（IPA）公式試験問題 問11および公式解答例。解説は過去問AI独自作成。"
+  },
+  "original": {
+    "prompt": "図のような関係データベースの“注文”表と“注文明細”表がある。“注文”表の行を削除すると、対応する“注文明細”表の行が、自動的に削除されるようにしたい。参照制約定義の削除規則 (ON DELETE) に指定する語句はどれか。ここで、図中の実線の下線は主キーを、破線の下線は外部キーを表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "CASCADE"
+      },
+      {
+        "label_official": "イ",
+        "text": "INTERSECT"
+      },
+      {
+        "label_official": "ウ",
+        "text": "RESTRICT"
+      },
+      {
+        "label_official": "エ",
+        "text": "UNIQUE"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "注文を削除したとき、対応する注文明細も自動で削除するON DELETEの指定を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。注文と注文明細の削除。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような関係データベースの“注文”表と“注文明細”表がある。“注文”表の行を削除すると、対応する“注文明細”表の行が、自動的に削除されるようにしたい。参照制約定義の削除規則 (ON DELETE) に指定する語句はどれか。ここで、図中の実線の下線は主キーを、破線の下線は外部キーを表す。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "上の注文表は注文番号で1件を見分けます。下の注文明細表は注文番号と明細番号で1件を見分けます。注文明細の注文番号は、注文表の番号を参照しています。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。CASCADE。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。INTERSECT。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。RESTRICT。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。UNIQUE。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "注文を削除したとき、対応する注文明細も自動で削除するON DELETEの指定を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はアです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。CASCADEという内容です。CASCADEは連動するという意味です。参照先の注文を消すと、その注文を参照する明細も消えます。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。INTERSECTという内容です。INTERSECTは2つの検索結果に共通する行を求めます。行の削除を連動する指定ではありません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。RESTRICTという内容です。RESTRICTは制限するという意味です。参照する明細が残っている間、元の注文の削除を止めます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。UNIQUEという内容です。UNIQUEは同じ値が重ならないようにする指定です。明細に削除を連動する働きはありません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "元の注文を消すときに明細を連動して消す場合と、明細があると削除を止める場合を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "CASCADE",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "INTERSECT",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "RESTRICT",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "UNIQUE",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/db-2025a-am2-q11-1.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "compare",
+      "title": "注文と注文明細の削除",
+      "rows": [
+        [
+          "CASCADE",
+          "明細も連動して削除"
+        ],
+        [
+          "RESTRICT",
+          "明細があれば削除を止める"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ON DELETE",
+      "meaning": "ON DELETE",
+      "reading": "オン デリート"
+    },
+    {
+      "literal": "CASCADE",
+      "meaning": "CASCADE",
+      "reading": "カスケード"
+    },
+    {
+      "literal": "INTERSECT",
+      "meaning": "INTERSECT",
+      "reading": "インターセクト"
+    },
+    {
+      "literal": "RESTRICT",
+      "meaning": "RESTRICT",
+      "reading": "リストリクト"
+    },
+    {
+      "literal": "UNIQUE",
+      "meaning": "UNIQUE",
+      "reading": "ユニーク"
+    }
+  ]
+}

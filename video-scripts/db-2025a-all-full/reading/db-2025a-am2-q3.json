@@ -1,0 +1,246 @@
+{
+  "question_id": "db-2025a-am2-q3",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_am2_qs.pdf#page=4",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_am2_ans.pdf#page=1",
+    "attribution": "出典：独立行政法人情報処理推進機構（IPA）公式試験問題 問3および公式解答例。解説は過去問AI独自作成。"
+  },
+  "original": {
+    "prompt": "UML を用いて表した商品と倉庫のデータモデルに関する記述のうち、適切なものはどれか。ここで、商品の倉庫間の移動はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1種類の商品を二つの倉庫に初めて入庫すると、“在庫商品”データが2件追加される。"
+      },
+      {
+        "label_official": "イ",
+        "text": "2種類の商品を一つの倉庫に入庫すると、“入庫”データが1件追加される。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "格納先となる倉庫が確定していない商品が存在する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "出庫の実績がない在庫商品は存在しない。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "倉庫間の移動がない場合に、UMLの在庫モデルと合う記述を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。倉庫の在庫データ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "UML を用いて表した商品と倉庫のデータモデルに関する記述のうち、適切なものはどれか。ここで、商品の倉庫間の移動はないものとする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "中央の在庫商品が、左の商品と右の倉庫の組を表します。在庫商品1件には、商品と倉庫が1件ずつ対応します。1種類の商品には1件以上の在庫商品があります。上の入庫は在庫商品1件に対して1件以上、出庫は0件以上です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。1種類の商品を二つの倉庫に初めて入庫すると、“在庫商品”データが2件追加される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。2種類の商品を一つの倉庫に入庫すると、“入庫”データが1件追加される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。格納先となる倉庫が確定していない商品が存在する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。出庫の実績がない在庫商品は存在しない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "倉庫間の移動がない場合に、UMLの在庫モデルと合う記述を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はアです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。1種類の商品を二つの倉庫に初めて入庫すると、“在庫商品”データが2件追加されるという内容です。在庫商品1件に対応する商品と倉庫はそれぞれ一つです。同じ商品でも格納先が二つあり、どちらも初入庫なら倉庫ごとに1件を追加します。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。2種類の商品を一つの倉庫に入庫すると、“入庫”データが1件追加されるという内容です。入庫1件が結び付く在庫商品は一つです。同じ倉庫に入れても、商品が2種類なら異なる在庫商品に対する入庫が1件ずつ記録されます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。格納先となる倉庫が確定していない商品が存在するという内容です。商品一つには一つ以上の在庫商品が対応し、在庫商品には格納先の倉庫が一つ対応します。このモデルでは商品に少なくとも一つの格納先があります。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。出庫の実績がない在庫商品は存在しないという内容です。在庫商品側から見た出庫の多重度は0以上です。入庫済みで在庫商品に登録され、まだ一度も出庫していない状態も表せます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "商品名だけで数えず、どの倉庫に置くかまで組にして在庫商品を数えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "1種類の商品を二つの倉庫に初めて入庫すると、“在庫商品”データが2件追加される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2種類の商品を一つの倉庫に入庫すると、“入庫”データが1件追加される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "格納先となる倉庫が確定していない商品が存在する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "出庫の実績がない在庫商品は存在しない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/db-2025a-am2-q3-1.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "compare",
+      "title": "倉庫の在庫データ",
+      "rows": [
+        [
+          "在庫商品1件",
+          "商品1件と倉庫1件"
+        ],
+        [
+          "在庫商品から入庫へ",
+          "1件以上"
+        ],
+        [
+          "在庫商品から出庫へ",
+          "0件以上"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "UML",
+      "meaning": "UML",
+      "reading": "ユーエムエル"
+    }
+  ]
+}
