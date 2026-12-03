@@ -286,7 +286,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ICMPv6はIPv6の通信状態や異常を知らせます。8ビットのタイプ値は最上位の1ビットで2つの範囲に分かれます。",
+      "say": "ICMPv6はIPv6の通信状態や異常を知らせます。タイプ値は8ビットです。先頭が0の0から127まではエラー。先頭が1の128から255までは情報を伝える通知です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -386,7 +386,7 @@
       "id": "reason-28",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "10番は時間超過。中継できる回数を使い切ったことなどを知らせるエラーです。空欄が求める内容とは異なります。",
+      "say": "10番は時間超過。エラー通知の名前の候補です。空欄が求める内容とは異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -569,42 +569,19 @@
   ],
   "visuals": [
     {
-      "after_segment": [
-        "reason-18",
-        "reason-19",
-        "reason-20",
-        "reason-21",
-        "reason-22",
-        "reason-23",
-        "reason-24",
-        "reason-25",
-        "reason-26",
-        "reason-27",
-        "reason-28",
-        "reason-29",
-        "reason-30"
-      ],
-      "kind": "term_list",
+      "after_segment": "reason-18",
+      "kind": "table",
       "title": "ICMPv6のタイプ値",
       "rows": [
         [
-          "0から127",
-          "タイプの先頭ビットが0になる範囲"
+          "先頭ビット 0",
+          "0〜127 エラー"
         ],
         [
-          "0から63",
-          "8ビットの下側の範囲としては狭過ぎる候補"
-        ],
-        [
-          "0から195",
-          "先頭ビットが1の値も含む範囲"
+          "先頭ビット 1",
+          "128〜255 情報通知"
         ]
       ],
-      "active": {
-        "reason-25": 0,
-        "reason-24": 1,
-        "reason-26": 2
-      },
       "caption": "エラーの範囲の両端を、情報通知の範囲と対にして覚えましょう。"
     }
   ],
