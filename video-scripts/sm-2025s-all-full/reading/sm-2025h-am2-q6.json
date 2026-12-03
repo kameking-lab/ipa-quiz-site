@@ -1,0 +1,264 @@
+{
+  "question_id": "sm-2025h-am2-q6",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sm_am2_qs.pdf#page=6",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sm_am2_ans.pdf#page=1",
+    "attribution": "出典：独立行政法人情報処理推進機構（IPA）公式試験問題 問6および公式解答例。解説は過去問AI独自作成。"
+  },
+  "original": {
+    "prompt": "図は，あるプロジェクトにおける，旧システムから新システムへの切替え移行作業の流れ図である。次の条件で作業を遂行する場合，移行開始から移行終了までの所要時間は最短で何時間か。\n\n〔条件〕\n・作業者は3人とし，一つの作業は1人が担当する。\n・並行して実施できる作業は同時に進める。\n・各作業者は，作業と作業との間のどこかで最低1回，連続1時間以上の休憩を取る。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "6.5"
+      },
+      {
+        "label_official": "イ",
+        "text": "7.0"
+      },
+      {
+        "label_official": "ウ",
+        "text": "7.5"
+      },
+      {
+        "label_official": "エ",
+        "text": "8.5"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "移行作業を3人で進め、各自が連続1時間以上休むとき、最短で何時間か。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。システム移行の所要時間。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は，あるプロジェクトにおける，旧システムから新システムへの切替え移行作業の流れ図である。次の条件で作業を遂行する場合，移行開始から移行終了までの所要時間は最短で何時間か。。条件を読みます。、作業者は3人とし，一つの作業は1人が担当する。、並行して実施できる作業は同時に進める。、各作業者は，作業と作業との間のどこかで最低1回，連続1時間以上の休憩を取る。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "上から、オンライン停止が0.5時間です。次に利用者ID、マスターデータ、取引データの抽出を並行し、順に1.5、1.5、2.5時間です。各抽出から対応する登録へ進みます。登録は順に4、3.5、3時間です。3件の登録を終えた後、動作確認2件を行います。それぞれ0.5時間です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。6.5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。7.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。7.5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。8.5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "移行作業を3人で進め、各自が連続1時間以上休むとき、最短で何時間か。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。6.5という内容です。休憩を入れなくても、オンライン停止、取引データ抽出、マスターデータ登録、動作確認の経路に0.5＋2.5＋3.5＋0.5は7.0時間掛かります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。7.0という内容です。「7.0時間」は休憩を考えない場合の最短です。利用者IDを早く登録する人と取引データを抽出した人の休憩を考えると、6.5時間に動作確認2件を同時に始められません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。7.5という内容です。短い抽出を担当した2人は2.0から3.0時間、長い抽出を担当した人は3.0から4.0時間に休憩でき、三つの登録を7.0時間までに終えて動作確認を並行できます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。8.5という内容です。各作業者の休憩を同時刻にそろえる必要はありません。長い抽出の担当者が休む間にも他の2人は登録を開始でき、全体を7.5時間で終えられます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "最も長い作業のつながりを押さえ、並行作業を始める時点で必要な人数がそろうかを確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "6.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "7.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "7.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "8.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/sm-2025h-am2-q6-1.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "calc",
+      "title": "システム移行の所要時間",
+      "rows": [
+        [
+          "0.5〜3時間",
+          "並行してデータ抽出"
+        ],
+        [
+          "2〜3時間・3〜4時間",
+          "担当ごとに連続1時間休憩"
+        ],
+        [
+          "3〜7時間",
+          "3種類の登録を並行"
+        ],
+        [
+          "7〜7.5時間",
+          "動作確認2件を並行"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "担当者",
+          "3人"
+        ],
+        [
+          "連続休憩",
+          "各1時間以上"
+        ],
+        [
+          "動作確認",
+          "各0.5時間"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ID",
+      "meaning": "ID",
+      "reading": "アイディー"
+    }
+  ]
+}
