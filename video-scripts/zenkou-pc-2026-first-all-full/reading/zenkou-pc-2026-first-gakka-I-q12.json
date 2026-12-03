@@ -1,0 +1,149 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-I-q12",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=22",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=28"
+  },
+  "original": {
+    "prompt": "次の仕様を持つハードディスク装置がある。5,000Bのデータを書き込む場合のアクセス時間を計算しなさい。\n平均シークタイム：25 ms\n回転数：3,000 rpm\n１トラックの記憶容量：20,000 B",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "40"
+  },
+  "ask": {
+    "text": "指定のハードディスクに5,000バイト書き込むときのアクセス時間を求めなさい。",
+    "direction": "other",
+    "selection": "descriptive"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。ハードディスクのアクセス時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の仕様を持つハードディスク装置がある。5,000Bのデータを書き込む場合のアクセス時間を計算しなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "平均シークタイム：25 ms",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "回転数：3,000 rpm",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-5",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "１トラックの記憶容量：20,000 B",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-6",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定のハードディスクに5,000バイト書き込むときのアクセス時間を求めなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-7",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "答えは40ミリ秒です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "回転数は毎分3,000回なので、60で割ると毎秒50回です。1周は20ミリ秒で、待ちは平均で半周の10ミリ秒です。5,000バイトは1トラック20,000バイトの4分の1なので、転送は5ミリ秒です。ヘッドが目的の位置へ移動する平均シーク時間25ミリ秒を足すと、25足す10足す5で40ミリ秒です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-9",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アクセス時間は、ヘッドの移動、回転待ち、データ転送の3つに分けて足します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "アクセス時間の内訳",
+      "pinned_numbers": [
+        [
+          "回転数",
+          "3,000 rpm"
+        ],
+        [
+          "書き込み",
+          "5,000 B"
+        ],
+        [
+          "1トラック",
+          "20,000 B"
+        ]
+      ],
+      "rows": [
+        [
+          "シーク",
+          "25 ms"
+        ],
+        [
+          "半周待ち",
+          "(1,000 ÷ 50) ÷ 2 = 10 ms"
+        ],
+        [
+          "転送",
+          "20 × 5,000 / 20,000 = 5 ms"
+        ],
+        [
+          "合計",
+          "40 ms"
+        ]
+      ],
+      "progressive": true,
+      "caption": "移動・回転待ち・転送を合計",
+      "after_segment": "reason-8"
+    }
+  ]
+}

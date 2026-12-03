@@ -1,0 +1,107 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-I-q17",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=23",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=28"
+  },
+  "original": {
+    "prompt": "最高周波数８kHzの音声信号をディジタル信号に変換し、128kbpsの通信回線を使用してデータを圧縮せずに伝送したい。このディジタル化された音声信号は最大何bitで符号化できるか答えなさい。ただし、サンプリング周波数は音声信号の２倍とする。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "8"
+  },
+  "ask": {
+    "text": "最高周波数8 kHzの音声を128 kbpsで非圧縮伝送するとき、各標本の最大ビット数を求めなさい。",
+    "direction": "other",
+    "selection": "descriptive"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。音声標本のビット数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "最高周波数８kHzの音声信号をディジタル信号に変換し、128kbpsの通信回線を使用してデータを圧縮せずに伝送したい。このディジタル化された音声信号は最大何bitで符号化できるか答えなさい。ただし、サンプリング周波数は音声信号の２倍とする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-3",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最高周波数8 kHzの音声を128 kbpsで非圧縮伝送するとき、各標本の最大ビット数を求めなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-4",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "答えは8ビットです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "サンプリングは一定間隔で音の値を取り出すことです。周波数8 kHzの2倍なので、1秒に16,000個の値を取り出します。回線で1秒に送れる128,000ビットを16,000で割ると、1個当たり8ビットです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-6",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1秒に送れるビット数を1秒に取り出す標本数で割ると、1標本当たりのビット数になります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "標本1個に使えるビット数",
+      "pinned_numbers": [
+        [
+          "音声の最高周波数",
+          "8 kHz"
+        ],
+        [
+          "回線",
+          "128 kbps"
+        ]
+      ],
+      "rows": [
+        [
+          "標本数",
+          "8 × 2 = 16 kHz"
+        ],
+        [
+          "1標本",
+          "128,000 ÷ 16,000 = 8 bit"
+        ]
+      ],
+      "progressive": true,
+      "caption": "毎秒のビット数と標本数をそろえる",
+      "after_segment": "reason-5"
+    }
+  ]
+}

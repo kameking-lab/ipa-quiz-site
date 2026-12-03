@@ -1,0 +1,107 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-I-q9",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=21",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=28"
+  },
+  "original": {
+    "prompt": "PCI Express 1.1は、１レーンあたり８ビットのデータを送るのにクロック信号など２ビットを付加した10ビットのデータを片方向2.5Gbpsで転送している。片方向の実効データ転送速度［MB/s］を求めなさい。ただし、1GB＝1,000MBとする。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "250"
+  },
+  "ask": {
+    "text": "10ビットのうち8ビットが実データで、片方向2.5 Gbpsの実効速度は何MB毎秒か。",
+    "direction": "other",
+    "selection": "descriptive"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。実効データ転送速度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "PCI Express 1.1は、１レーンあたり８ビットのデータを送るのにクロック信号など２ビットを付加した10ビットのデータを片方向2.5Gbpsで転送している。片方向の実効データ転送速度［MB/s］を求めなさい。ただし、1GB＝1,000MBとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-3",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "10ビットのうち8ビットが実データで、片方向2.5 Gbpsの実効速度は何MB毎秒か。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-4",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "答えは毎秒250 MBです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "10ビット送るたびに使えるのは8ビットなので、2.5 Gbpsに10分の8を掛けて2 Gbpsです。1 GBは1,000 MB、1バイトは8ビットです。毎秒2,000メガビットを8で割ると、毎秒250 MBです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-6",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "通信の速度は、補助ビットを除く割合と、ビットからバイトへの換算を順に適用します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "実データだけの転送速度",
+      "pinned_numbers": [
+        [
+          "伝送速度",
+          "2.5 Gbps"
+        ],
+        [
+          "実データ",
+          "8 / 10 bit"
+        ]
+      ],
+      "rows": [
+        [
+          "補助ビットを除く",
+          "2.5 × 8 / 10 = 2 Gbps"
+        ],
+        [
+          "バイトに換算",
+          "2,000 ÷ 8 = 250 MB/s"
+        ]
+      ],
+      "progressive": true,
+      "caption": "補助ビットを除いてからバイトに換算",
+      "after_segment": "reason-5"
+    }
+  ]
+}

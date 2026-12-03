@@ -1,0 +1,111 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-I-q2",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=17",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=28"
+  },
+  "original": {
+    "prompt": "２相コミットメント方式でデータ更新を行ったとき、次の図のようになった。この処理が終了した後、資源Ａと資源Ｂのデータはいくつになっているか答えなさい。ただし、（　）の数字はデータを示す。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "Ａ：55、Ｂ：100"
+  },
+  "ask": {
+    "text": "2相コミットメント方式の処理後、資源Aと資源Bのデータはいくつか。",
+    "direction": "other",
+    "selection": "descriptive"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。2相コミットメント。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "図の左寄りに資源A、右に資源Bがあり、初期値はAが55、Bが100です。上から時系列で、両方に15を足す指示が出ます。Aの更新は成功し、Bは失敗します。続いて確認指示にAはコミット可、Bはコミット不可と応答します。両方にロールバック指示が出て、それぞれOKと返します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "２相コミットメント方式でデータ更新を行ったとき、次の図のようになった。この処理が終了した後、資源Ａと資源Ｂのデータはいくつになっているか答えなさい。ただし、（　）の数字はデータを示す。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-5",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2相コミットメント方式の処理後、資源Aと資源Bのデータはいくつか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-6",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "答えは、Aが55、Bが100です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-7",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "2相コミットは、関係する資源すべてが更新を確定できるかを調べ、そろったときだけ確定する方法です。一方でも不可なら取り消します。Aは一度15増えましたが、取り消して55に戻ります。Bは更新に失敗していたので、100のままです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-8",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全員が確定に同意したかを見て、1つでも不可なら初期状態に戻します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/zenkou-pc-2026-first-gakka-I-q2-1.png",
+      "page": 17,
+      "bbox": [
+        128,
+        327,
+        459,
+        389
+      ]
+    }
+  ]
+}

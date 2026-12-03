@@ -1,0 +1,115 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-II-q12",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=36",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=41"
+  },
+  "original": {
+    "prompt": "横の解像度が1200ドット、縦の解像度が700ドットを24bitフルカラーで表現した場合、画像のデータ量は、何MBになるか答えなさい。ただし、1kB＝1,000B、1MB＝1,000kBとする。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "2.52"
+  },
+  "ask": {
+    "text": "1,200ドット×700ドットを24ビットで表した画像のデータ量は何MBか。",
+    "direction": "other",
+    "selection": "descriptive"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。画像データ量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "横の解像度が1200ドット、縦の解像度が700ドットを24bitフルカラーで表現した場合、画像のデータ量は、何MBになるか答えなさい。ただし、1kB＝1,000B、1MB＝1,000kBとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-3",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1,200ドット×700ドットを24ビットで表した画像のデータ量は何MBか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-4",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "答えは2.52 MBです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "横1,200と縦700を掛けて840,000画素です。24ビットは8で割って3バイトです。画素数に3バイトを掛けると2,520,000バイトになります。1 MBは1,000キロバイトで、1キロバイトは1,000バイトなので、1,000,000で割って2.52 MBです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-6",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "画素数に1画素当たりのバイト数を掛け、設問が指定する換算でMBに直します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "画像が使う記憶容量",
+      "pinned_numbers": [
+        [
+          "解像度",
+          "1,200 × 700"
+        ],
+        [
+          "色の深さ",
+          "24 bit/画素"
+        ]
+      ],
+      "rows": [
+        [
+          "画素数",
+          "1,200 × 700 = 840,000"
+        ],
+        [
+          "1画素",
+          "24 ÷ 8 = 3 B"
+        ],
+        [
+          "データ量",
+          "840,000 × 3 = 2,520,000 B"
+        ],
+        [
+          "換算",
+          "2.52 MB"
+        ]
+      ],
+      "progressive": true,
+      "caption": "容量は指定の1,000倍で換算",
+      "after_segment": "reason-5"
+    }
+  ]
+}

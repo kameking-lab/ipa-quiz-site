@@ -1,0 +1,202 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-II-q2",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=32",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=41"
+  },
+  "original": {
+    "prompt": "次の表は、ある会社の売上を集計したものである。各設問に答えなさい。\n（1）セルG6の「台数合計」は、４〜６月の売上台数の合計である。（a）に設定する計算式を、関数を用いて答えなさい。\n（2）セルH7の「３ヶ月平均」は、４〜６月の売上台数の平均である。（b）に設定する計算式を、関数を用いて答えなさい。\n（3）セルI8の「売上金額」は、４〜６月の製品別の売上金額である。（c）に設定する計算式を答えなさい。\n（4）セルJ9の「売上順位」は、製品別の売上の多い順に順位付けをする。（d）に設定する計算式を、関数を用いて答えなさい。\n（5）セルK10の「判定」は、５月と６月の売上台数を比較して、６月が多い場合「*」を表示させる。（e）に設定する計算式を、関数を用いて答えなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "（a）=SUM(D6:F6)\n（b）=AVERAGE(D7:F7)\n（c）=C8*G8\n（d）=RANK(I9,$I$5:$I$11,0)\n（e）=IF(E10<F10,\"*\",\" \")"
+  },
+  "ask": {
+    "text": "売上集計表の合計、平均、金額、順位、判定に使う5つの計算式を答えなさい。",
+    "direction": "other",
+    "selection": "descriptive"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。表計算の売上集計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "列はAが参照値、Bが製品名、Cが単価、D・E・Fが4〜6月の台数、Gが台数合計、Hが3ヶ月平均、Iが売上金額、Jが売上順位、Kが判定です。データは5〜11行。aはG6、bはH7、cはI8、dはJ9、eはK10です。6行の月別台数は8、18、10。7行は20、14、14。8行は単価208,000円、台数合計18。9行の売上金額は3,931,200円。10行の5月は8台、6月は9台です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の表は、ある会社の売上を集計したものである。各設問に答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-5",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "（1）セルG6の「台数合計」は、４〜６月の売上台数の合計である。（a）に設定する計算式を、関数を用いて答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-6",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "（2）セルH7の「３ヶ月平均」は、４〜６月の売上台数の平均である。（b）に設定する計算式を、関数を用いて答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-7",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "（3）セルI8の「売上金額」は、４〜６月の製品別の売上金額である。（c）に設定する計算式を答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-8",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "（4）セルJ9の「売上順位」は、製品別の売上の多い順に順位付けをする。（d）に設定する計算式を、関数を用いて答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-9",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "（5）セルK10の「判定」は、５月と６月の売上台数を比較して、６月が多い場合「*」を表示させる。（e）に設定する計算式を、関数を用いて答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "売上集計表の合計、平均、金額、順位、判定に使う5つの計算式を答えなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "答えは、aがSUMでD6からF6。bがAVERAGEでD7からF7。cがC8掛けるG8。dがRANKで、I9、絶対参照のI5からI11、最後に0。eがIFで、E10がF10より小さければアスタリスク、それ以外は空白です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "D列からF列は4月から6月です。6行目はSUMで足し、7行目はAVERAGEで平均します。8行目の金額は、単価のC8に台数合計のG8を掛けます。9行目は金額のI9を全製品のI5からI11の中で順位付けし、最後の引数0で多い順にします。範囲にはドル記号を付け、式をコピーしても参照をずらしません。10行目は、5月のE10より6月のF10が大きいときに、IFでアスタリスクを返します。公式解答では同じ結果になる別の関数式も正解となる場合があります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "表計算では、最初に列と行を特定し、求める処理に合う式を当てはめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/zenkou-pc-2026-first-gakka-II-q2-1.png",
+      "page": 32,
+      "bbox": [
+        63,
+        300,
+        542,
+        491
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "売上集計の5式",
+      "pinned_numbers": [
+        [
+          "データ範囲",
+          "5〜11行"
+        ],
+        [
+          "月別台数",
+          "D〜F列"
+        ]
+      ],
+      "rows": [
+        [
+          "合計",
+          "=SUM(D6:F6)"
+        ],
+        [
+          "平均",
+          "=AVERAGE(D7:F7)"
+        ],
+        [
+          "金額",
+          "=C8*G8"
+        ],
+        [
+          "順位",
+          "=RANK(I9,$I$5:$I$11,0)"
+        ],
+        [
+          "判定",
+          "=IF(E10<F10,\"*\",\" \")"
+        ]
+      ],
+      "progressive": true,
+      "caption": "同じ行の項目を参照する",
+      "after_segment": "reason-12"
+    }
+  ]
+}

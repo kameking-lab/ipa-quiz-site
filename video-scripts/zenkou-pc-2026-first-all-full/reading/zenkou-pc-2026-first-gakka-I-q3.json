@@ -1,0 +1,111 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-I-q3",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=17",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=28"
+  },
+  "original": {
+    "prompt": "下記の第二正規化したテーブルを第三正規化にしたい。フィールド名は、伝票番号、注文日、顧客番号、顧客名、商品番号、商品名、単価、数量とし、各テーブルの空欄（a）〜（e）を埋めなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "（a）単価\n（b）商品番号\n（c）注文日\n（d）顧客番号\n（e）顧客名"
+  },
+  "ask": {
+    "text": "第2正規形から第3正規形にする表の空欄aからeに入る項目名を答えなさい。",
+    "direction": "other",
+    "selection": "descriptive"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。データベースの正規化。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "変換前。商品テーブルは商品番号がキーで、商品名、単価を記録します。注文商品テーブルのキーは伝票番号と商品番号で、数量を記録します。注文顧客テーブルは伝票番号がキーで、顧客番号、顧客名、注文日を記録します。変換後。商品テーブルは商品番号、商品名、空欄a。注文商品テーブルはキーの伝票番号と空欄b、そして数量。注文顧客テーブルは伝票番号、顧客番号、空欄c。顧客テーブルはキーの空欄dと空欄eです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "下記の第二正規化したテーブルを第三正規化にしたい。フィールド名は、伝票番号、注文日、顧客番号、顧客名、商品番号、商品名、単価、数量とし、各テーブルの空欄（a）〜（e）を埋めなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-5",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "第2正規形から第3正規形にする表の空欄aからeに入る項目名を答えなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-6",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "空欄aは単価、bは商品番号、cは注文日、dは顧客番号、eは顧客名です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-7",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "正規化は、同じデータを何カ所にも書かずに済むよう表を分ける手順です。単価は商品番号から決まります。注文商品の数量は伝票番号と商品番号の両方から決まります。注文日は伝票に属するので注文顧客テーブルに置きます。顧客名は顧客番号から決まるので、顧客情報を別表に分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-8",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ある項目の値が何の番号から決まるかを確かめると、どの表に置くかが分かります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/zenkou-pc-2026-first-gakka-I-q3-1.png",
+      "page": 17,
+      "bbox": [
+        59,
+        450,
+        543,
+        611
+      ]
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-I-q1-5",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=17",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=28"
+  },
+  "original": {
+    "prompt": "次の文の（e）にあてはまる語句を選びなさい。\nデータベースのデータは、複数の（c）に格納される。（c）は、表計算ソフトの「ワークシート」と似ているが、列ごとにデータ形式が決められており、（d）は存在しない。各（c）を区別するために（e）が必要である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ロールバック"
+      },
+      {
+        "label_official": "イ",
+        "text": "レコード"
+      },
+      {
+        "label_official": "ウ",
+        "text": "フィールド"
+      },
+      {
+        "label_official": "エ",
+        "text": "セル"
+      },
+      {
+        "label_official": "オ",
+        "text": "ロールフォワード"
+      },
+      {
+        "label_official": "カ",
+        "text": "テーブル"
+      },
+      {
+        "label_official": "キ",
+        "text": "空行"
+      },
+      {
+        "label_official": "ク",
+        "text": "主キー"
+      }
+    ],
+    "answer_official_label": "ク"
+  },
+  "ask": {
+    "text": "データベースの記述の空欄eに入る語句を解答群から選びなさい。",
+    "direction": "correct",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1の5。データベースの主キー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文の空欄eにあてはまる語句を選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "データベースのデータは、複数の空欄cに格納される。空欄cは、表計算ソフトの「ワークシート」と似ているが、列ごとにデータ形式が決められており、空欄dは存在しない。各空欄cを区別するために空欄eが必要である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ロールバック",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。レコード",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。フィールド",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。セル",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。ロールフォワード",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。テーブル",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[キ]",
+      "say": "キ。空行",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[ク]",
+      "say": "ク。主キー",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "ask-12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "データベースの記述の空欄eに入る語句を解答群から選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-13",
+      "role": "reveal",
+      "source_ref": "choices[ク]",
+      "say": "正解はク。主キーです。",
+      "transform_codes": [],
+      "choice_label": "ク"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。ロールバック。確定していない変更を取り消し、トランザクション開始前などの状態に戻す操作である。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。レコード。表の１行に当たる１件分のデータを指し、複数のフィールドから成る。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。フィールド。表の列として表されるデータ項目であり、氏名や日付など属性ごとの値を格納する。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。セル。表計算の行と列が交差する一つのマス目を指す。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オ。ロールフォワード。バックアップを復元した後にログの更新記録を順に適用して、データを障害前の状態に近づける。",
+      "transform_codes": [],
+      "choice_label": "オ"
+    },
+    {
+      "id": "reason-19",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "カ。テーブル。データベースでデータを行と列の形にまとめた表全体である。",
+      "transform_codes": [],
+      "choice_label": "カ"
+    },
+    {
+      "id": "reason-20",
+      "role": "reason",
+      "source_ref": "choices[キ]",
+      "say": "キ。空行。何も入力されていないワークシートの行を指す。データベースでは行の存在そのものがレコードを表す。",
+      "transform_codes": [],
+      "choice_label": "キ"
+    },
+    {
+      "id": "reason-21",
+      "role": "reason",
+      "source_ref": "choices[ク]",
+      "say": "ク。主キー。公式解答表の（e）は主キーである。主キーが区別するのはテーブル内の各レコードである。公式は主キーです。テーブルを区別するのは表の名前で、主キーが区別するのはその表に入った個々のレコードです。",
+      "transform_codes": [],
+      "choice_label": "ク"
+    },
+    {
+      "id": "summary-22",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "データの行を1つに特定する項目が主キーです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ロールバック",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "レコード",
+      "reason_mode": "detailed",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "フィールド",
+      "reason_mode": "detailed",
+      "covered_by": "reason-16"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "セル",
+      "reason_mode": "detailed",
+      "covered_by": "reason-17"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "ロールフォワード",
+      "reason_mode": "detailed",
+      "covered_by": "reason-18"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "テーブル",
+      "reason_mode": "detailed",
+      "covered_by": "reason-19"
+    },
+    {
+      "choice_label": "キ",
+      "verdict": "incorrect",
+      "judgement_span": "空行",
+      "reason_mode": "detailed",
+      "covered_by": "reason-20"
+    },
+    {
+      "choice_label": "ク",
+      "verdict": "correct",
+      "judgement_span": "主キー",
+      "reason_mode": "detailed",
+      "covered_by": "reason-21"
+    }
+  ],
+  "symbols": []
+}
