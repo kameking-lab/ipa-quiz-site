@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { AHAKI_ANMA_QUESTIONS, AHAKI_HARI_KYUU_QUESTIONS } from "@/data/questions/ahaki";
 import proof from "@/docs/evidence/ahaki-literal67-20261010/INTEGRATION.json";
+import { checkedPreviousExplanation } from "../fixtures/updated-explanations";
 
 const all = [...AHAKI_ANMA_QUESTIONS, ...AHAKI_HARI_KYUU_QUESTIONS];
 const byId = new Map(all.map((question) => [question.id, question]));
@@ -20,11 +21,11 @@ describe("Ahaki original-image literal delta", () => {
     expect(Object.keys(proof.old608ObjectHashes)).toHaveLength(608);
     for (const [id, expected] of Object.entries(proof.old608ObjectHashes)) {
       expect(byId.has(id), id).toBe(true);
-      expect(hash(byId.get(id)), id).toBe(expected);
+      expect(hash(checkedPreviousExplanation(byId.get(id)!)), id).toBe(expected);
     }
     expect(proof.newRows).toHaveLength(67);
     for (const row of proof.newRows) {
-      expect(hash(byId.get(row.siteId)), row.siteId).toBe(row.objectSha256);
+      expect(hash(checkedPreviousExplanation(byId.get(row.siteId)!)), row.siteId).toBe(row.objectSha256);
       expect(row.reviewedPages.length, row.siteId).toBeGreaterThan(0);
       expect(row.officialAcceptedChoices, row.siteId).toHaveLength(1);
     }

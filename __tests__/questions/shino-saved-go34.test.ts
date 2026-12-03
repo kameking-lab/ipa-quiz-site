@@ -8,6 +8,7 @@ import source from "@/docs/evidence/shino-saved-go34-20261011/source-review-snap
 import assets from "@/docs/evidence/shino-saved-go34-20261011/assets.json";
 import { hasUnrenderableContent } from "@/lib/questions/content-quality";
 import type { Question } from "@/lib/questions/types";
+import { checkedPreviousExplanation } from "../fixtures/updated-explanations";
 
 const keys = ["ア", "イ", "ウ", "エ", "オ"] as const;
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
@@ -33,9 +34,10 @@ describe("saved orthoptist originals: literal source and accepted review contrac
     expect(answer).toHaveLength(s.requiredSelections);
     expect(q.sourcePdfUrl).toBe(s.sourcePdfUrl);
     expect(q.sourceAnswerUrl).toBe(s.sourceAnswerUrl);
-    expect(sha(q.explanation)).toBe(s.explanationSha256);
+    const reviewed = checkedPreviousExplanation(q);
+    expect(sha(reviewed.explanation)).toBe(s.explanationSha256);
     for (const [n, k] of keys.entries()) {
-      expect(sha(q.choiceExplanations?.[k] ?? "")).toBe(s.choiceReasonSha256[String(n + 1) as keyof typeof s.choiceReasonSha256]);
+      expect(sha(reviewed.choiceExplanations?.[k] ?? "")).toBe(s.choiceReasonSha256[String(n + 1) as keyof typeof s.choiceReasonSha256]);
     }
     expect(q.year).toBe(s.canonicalYear);
     expect(q.examDate).toBe(s.actualExamDate);

@@ -3,6 +3,7 @@ import { KANGOSHI_QUESTIONS } from "@/data/questions/kangoshi";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import type { Question } from "@/lib/questions/types";
 import previousExplanations from "./kangoshi-before-explanation-revisions.json";
+import { checkedPreviousExplanation } from "./updated-explanations";
 
 const completionKeys = new Map<string, string>([
   ["kangoshi-2024-annual-am-q98", "3"],
@@ -27,7 +28,7 @@ const archivedExplanations: Readonly<Record<string, Pick<Question, "explanation"
 
 export function withArchivedNurseExplanation(question: Question): Question {
   const archived = archivedExplanations[question.id];
-  return archived ? { ...question, ...archived } : question;
+  return archived ? { ...question, ...archived } : checkedPreviousExplanation(question);
 }
 
 // The registration receipts predate the explanation revisions. Recreate their
