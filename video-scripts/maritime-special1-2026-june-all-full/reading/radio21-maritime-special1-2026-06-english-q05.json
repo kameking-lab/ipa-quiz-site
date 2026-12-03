@@ -1,0 +1,194 @@
+{
+  "question_id": "radio21-maritime-special1-2026-06-english-q05",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/1/kai-toku-1-eigo_kaiwa.pdf#page=1",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/1/kai-toku-1-eigo-kaito.pdf#page=1"
+  },
+  "original": {
+    "prompt": "Port City, this is Tokyo Maru. We have arranged the pilot service through our agent. I want to confirm the position where I can meet the pilot.",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Lower the pilot ladder on your port side."
+      },
+      {
+        "label_official": "2",
+        "text": "All right. We will inform your agent of your arrival."
+      },
+      {
+        "label_official": "3",
+        "text": "You can meet the pilot half a mile south of the lighthouse."
+      },
+      {
+        "label_official": "4",
+        "text": "I hope a single tug will be sufficient to tow you to the number three buoy."
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "放送の問いかけに対する応答として、最も適切なものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問5。水先人との合流地点。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "Port City, this is Tokyo Maru. We have arranged the pilot service through our agent. I want to confirm the position where I can meet the pilot.",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。Lower the pilot ladder on your port side.。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。All right. We will inform your agent of your arrival.。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。You can meet the pilot half a mile south of the lighthouse.。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。I hope a single tug will be sufficient to tow you to the number three buoy.。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放送の問いかけに対する応答として、最も適切なものを一つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は3番です。pilot は港などで船の案内をする水先人です。船はその水先人とどこで会えるかを尋ねています。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番、「Lower the pilot ladder on your port side.」。船の左舷にはしごを下ろすという指示です。会う場所の指定はありません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番、「All right. We will inform your agent of your arrival.」。代理店に到着を知らせるという返事です。水先人との合流地点は分かりません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番、「You can meet the pilot half a mile south of the lighthouse.」。灯台から南へ半マイルと答えています。目印、方角、距離が示され、合流地点が分かります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番、「I hope a single tug will be sufficient to tow you to the number three buoy.」。引き船1隻で3番ブイまで引けることを期待するという話です。水先人と会う地点の案内ではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "合流地点の質問には、目印、方角、距離で答えると位置が伝わります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Lower the pilot ladder on your port side.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "All right. We will inform your agent of your arrival.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "You can meet the pilot half a mile south of the lighthouse.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "I hope a single tug will be sufficient to tow you to the number three buoy.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ]
+}

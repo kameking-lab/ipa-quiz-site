@@ -1,0 +1,194 @@
+{
+  "question_id": "radio21-maritime-special1-2026-06-english-q03",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/1/kai-toku-1-eigo_kaiwa.pdf#page=1",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/1/kai-toku-1-eigo-kaito.pdf#page=1"
+  },
+  "original": {
+    "prompt": "Harumi Maru, this is Port City. Your scheduled departure time is approaching. At what time can you finish bunkering?",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "My bunkering starts at 4 p.m."
+      },
+      {
+        "label_official": "2",
+        "text": "I will finish loading cargo in about an hour."
+      },
+      {
+        "label_official": "3",
+        "text": "I will complete it using internet banking before my departure."
+      },
+      {
+        "label_official": "4",
+        "text": "It is uncertain as the arrival of the bunker barge has been delayed."
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "放送の問いかけに対する応答として、最も適切なものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問3。船の燃料補給。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "Harumi Maru, this is Port City. Your scheduled departure time is approaching. At what time can you finish bunkering?",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。My bunkering starts at 4 p.m.。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。I will finish loading cargo in about an hour.。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。I will complete it using internet banking before my departure.。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。It is uncertain as the arrival of the bunker barge has been delayed.。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放送の問いかけに対する応答として、最も適切なものを一つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は4番です。bunkering は、船が航行に使う燃料を補給することです。聞かれているのは補給の終了時刻です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番、「My bunkering starts at 4 p.m.」。午後4時という時刻はありますが、伝えているのは燃料補給の開始時刻です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番、「I will finish loading cargo in about an hour.」。1時間ほどで終わると答えていますが、対象は貨物の積込みです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番、「I will complete it using internet banking before my departure.」。インターネット銀行で出港前に済ませるという内容です。船への燃料補給の返事になっていません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番、「It is uncertain as the arrival of the bunker barge has been delayed.」。燃料を運ぶ船の到着が遅れ、終了時刻が分からないと答えています。相手が必要とする情報に対応しています。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "時刻を答えるときは、作業の種類と、開始か終了かを確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "My bunkering starts at 4 p.m.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "I will finish loading cargo in about an hour.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "I will complete it using internet banking before my departure.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "It is uncertain as the arrival of the bunker barge has been delayed.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ]
+}
