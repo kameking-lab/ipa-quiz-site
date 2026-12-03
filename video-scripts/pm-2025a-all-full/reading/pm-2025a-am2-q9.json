@@ -1,0 +1,268 @@
+{
+  "question_id": "pm-2025a-am2-q9",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf#page=7",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "COCOMOには、システム開発の工数を見積もる式の一つとして次式がある。開発工数=3.0×(開発規模)¹·¹² この式を基に、開発規模と開発生産性(開発規模÷開発工数)の関係を表したグラフはどれか。ここで、開発工数の単位は人月,開発規模の単位はキロ行とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "グラフ ア"
+      },
+      {
+        "label_official": "イ",
+        "text": "グラフ イ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "グラフ ウ"
+      },
+      {
+        "label_official": "エ",
+        "text": "グラフ エ"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "示されたCOCOMOの式から、開発規模と開発生産性の関係を表す図はどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。開発規模と開発生産性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "COCOMOには、システム開発の工数を見積もる式の一つとして次式がある。開発工数=3.0×(開発規模)¹·¹² この式を基に、開発規模と開発生産性(開発規模÷開発工数)の関係を表したグラフはどれか。ここで、開発工数の単位は人月,開発規模の単位はキロ行とする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "4つのグラフは横軸が開発規模、縦軸が開発生産性です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。規模が増えると上がり、傾きが緩やかになる曲線。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。規模が増えると上がり、傾きが急になる曲線。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。規模が増えると下がり、傾きが急になる曲線。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。規模が増えると下がり、傾きが緩やかになる曲線。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "示されたCOCOMOの式から、開発規模と開発生産性の関係を表す図はどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。「規模が増えると下がり、傾きが緩やかになる曲線」です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "開発規模をSとすると、開発生産性はS÷（3.0×S^1.12）＝（1÷3.0）×S^−0.12です。規模が増すと生産性は下がり、同じ規模の増分に対する低下幅は次第に小さくなるので、グラフはエです。ウは右に行くほど下り方が急になります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「規模が増えると上がり、傾きが緩やかになる曲線」でした。規模が増えるほど生産性が上がるグラフです。式では工数の指数1.12が1より大きく、規模を工数で割ると指数は－0.12になります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「規模が増えると上がり、傾きが急になる曲線」でした。規模が大きいほど生産性が急に上がるグラフです。工数は規模以上の割合で増えるので、工数当たりの開発規模は下がります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「規模が増えると下がり、傾きが急になる曲線」でした。規模が大きいほど生産性が急に下がるグラフです。式の指数－0.12では、生産性は減少しながら傾きが緩やかになります。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「規模が増えると下がり、傾きが緩やかになる曲線」でした。規模をSとすると生産性はS÷（3.0×S^1.12）＝（1÷3.0）×S^−0.12となり、Sが大きいほど低下しながら傾きが緩やかになります。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "開発規模で工数を割るのではなく、工数で開発規模を割ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "グラフ ア",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "グラフ イ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "グラフ ウ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "グラフ エ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "basis",
+      "kind": "calc",
+      "title": "規模を工数で割る",
+      "rows": [
+        [
+          "開発工数",
+          "3.0 × S^1.12"
+        ],
+        [
+          "開発生産性",
+          "S ÷ (3.0 × S^1.12)"
+        ],
+        [
+          "指数",
+          "1 − 1.12 = −0.12"
+        ]
+      ]
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/pm-2025a-am2-q9-1.png",
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf#page=7"
+    }
+  ],
+  "symbols": [
+    {
+      "token": "COCOMO",
+      "reading": "ココモ"
+    },
+    {
+      "token": "S",
+      "reading": "エス"
+    }
+  ],
+  "pinned_numbers": [
+    "工数の係数 3.0",
+    "工数の指数 1.12",
+    "規模 キロ行",
+    "工数 人月"
+  ]
+}

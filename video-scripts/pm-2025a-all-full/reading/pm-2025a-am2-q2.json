@@ -1,0 +1,246 @@
+{
+  "question_id": "pm-2025a-am2-q2",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf#page=3",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "JIS Q 21500:2018 (プロジェクトマネジメントの手引)において、“変更要求”によって“管理のプロセス群”に作用し、その結果である“承認された変更”によって“管理のプロセス群”から作用されるプロセス群がある。図中のaに入れる適切な字句はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "計画のプロセス群"
+      },
+      {
+        "label_official": "イ",
+        "text": "実行のプロセス群"
+      },
+      {
+        "label_official": "ウ",
+        "text": "終結のプロセス群"
+      },
+      {
+        "label_official": "エ",
+        "text": "立ち上げのプロセス群"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "JIS Q 21500の手引で、管理に変更を求め、承認された変更を受けるプロセス群はどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。変更要求の流れ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "JIS Q 21500:2018 (プロジェクトマネジメントの手引)において、“変更要求”によって“管理のプロセス群”に作用し、その結果である“承認された変更”によって“管理のプロセス群”から作用されるプロセス群がある。図中のaに入れる適切な字句はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "上に管理のプロセス群、下に空欄aがあります。下から上へ変更要求、上から下へ承認された変更が流れます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。計画のプロセス群。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。実行のプロセス群。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。終結のプロセス群。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。立ち上げのプロセス群。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "JIS Q 21500の手引で、管理に変更を求め、承認された変更を受けるプロセス群はどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。「実行のプロセス群」です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "この図は、変更を申し出る側と、変更を許可する側を分けています。作業を実行していると、予定と違う状況が見つかり、やり方を変えたいことがあります。実行の側が変更要求を出し、管理の側が影響を調べて承認します。承認された変更を受けて、その変更を仕事へ反映するのも実行の側です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「計画のプロセス群」でした。計画は、何をどう進めるかを組み立てる活動です。図は承認後の変更を実際の作業に反映する流れです。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「実行のプロセス群」でした。実行中の課題から変更を求め、承認された内容を作業に反映します。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「終結のプロセス群」でした。終結は成果を引き渡し、仕事を締めくくる活動です。図は進行中の作業の変更を扱います。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「立ち上げのプロセス群」でした。立ち上げは、目的と開始の承認を整える活動です。この図の矢印は進行中の変更を扱います。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "変更を求める側と、変更を承認して返す側を、矢印の向きで区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "計画のプロセス群",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "実行のプロセス群",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "終結のプロセス群",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "立ち上げのプロセス群",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "visuals": [],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/pm-2025a-am2-q2-1.png",
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf#page=3"
+    }
+  ],
+  "symbols": [
+    {
+      "token": "JIS",
+      "reading": "ジス"
+    },
+    {
+      "token": "Q",
+      "reading": "キュー"
+    },
+    {
+      "token": "a",
+      "reading": "エー"
+    }
+  ]
+}

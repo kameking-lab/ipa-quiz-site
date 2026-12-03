@@ -1,0 +1,305 @@
+{
+  "question_id": "pm-2025a-am2-q7",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf#page=6",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "図1に示すプロジェクト活動は、作業Cの終了がこの計画から2日遅れたので、このままでは当初に計画した総所要日数で終了できなくなった。作業を見直したところ、作業Iは作業Gの全てが完了していなくても開始できることが分かったので、ファストトラッキングを適用して、図2に示すように計画を変更した。計画変更後の総所要日数は当初計画と比べてどのように変化するか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "4日減少する"
+      },
+      {
+        "label_official": "イ",
+        "text": "2日減少する"
+      },
+      {
+        "label_official": "ウ",
+        "text": "1日増加する"
+      },
+      {
+        "label_official": "エ",
+        "text": "2日増加する"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "作業Cの終了が2日遅れ、GとIを一部並行にすると、総所要日数はどう変わるか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。並行作業と総所要日数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1に示すプロジェクト活動は、作業Cの終了がこの計画から2日遅れたので、このままでは当初に計画した総所要日数で終了できなくなった。作業を見直したところ、作業Iは作業Gの全てが完了していなくても開始できることが分かったので、ファストトラッキングを適用して、図2に示すように計画を変更した。計画変更後の総所要日数は当初計画と比べてどのように変化するか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "当初はAの4日の先でBの5日とCの10日に分かれます。Bの先はEの2日とDの4日。CとDの合流後はFの4日とGの7日です。EとFの合流後はHの6日。Gの後にはIの4日があり、HとIの後はJの8日です。変更後はCが12日、GはG1の2日とG2の5日に分かれます。IはG1の後に始められます。JはH、I、G2の完了を待ちます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。4日減少する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。2日減少する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。1日増加する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。2日増加する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "作業Cの終了が2日遅れ、GとIを一部並行にすると、総所要日数はどう変わるか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「1日増加する」です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "図1で最も長い経路はA→C→G→I→Jで、4＋10＋7＋4＋8＝33日です。図2ではG1の終了後にG2とIを並行して行うため、両方の完了を待つ時間は最大5日です。Jの開始はG系統で4＋12＋2＋5＝23日目、F・Hを通る経路で4＋12＋4＋6＝26日目です。Jの8日を加えると34日となり、当初より1日増えます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「4日減少する」でした。変更後のG1からIへ進む経路はCの遅れを含めても30日ですが、Jは他の経路の完了も待つので、この経路だけで全体の短縮日数は決まりません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「2日減少する」でした。GとIを一部並行させても、A→C→F→Hを通る経路は短縮されません。Cの遅れを反映すると、この経路のJまでの合計は34日です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「1日増加する」でした。当初はA→C→G→I→Jの33日です。変更後はG系統よりA→C→F→H→Jが長く、4＋12＋4＋6＋8＝34日となるので1日増えます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「2日増加する」でした。2日増は、Cの遅れを反映しつつ、旧計画どおりGの完了後にIを開始する場合です。変更後はG1の終了時点でIに着手できます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "合流する手前では、到着が最も遅い経路を待ちます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "4日減少する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2日減少する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "1日増加する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "2日増加する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "basis",
+      "kind": "calc",
+      "title": "変更前後の総所要日数",
+      "rows": [
+        [
+          "当初",
+          "4 + 10 + 7 + 4 + 8 = 33日"
+        ],
+        [
+          "変更後",
+          "4 + 12 + 4 + 6 + 8 = 34日"
+        ],
+        [
+          "増加",
+          "34 − 33 = 1日"
+        ]
+      ]
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/pm-2025a-am2-q7-1.png",
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf#page=6"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/pm-2025a-am2-q7-2.png",
+      "source_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf#page=6"
+    }
+  ],
+  "symbols": [
+    {
+      "token": "A",
+      "reading": "エー"
+    },
+    {
+      "token": "B",
+      "reading": "ビー"
+    },
+    {
+      "token": "C",
+      "reading": "シー"
+    },
+    {
+      "token": "D",
+      "reading": "ディー"
+    },
+    {
+      "token": "E",
+      "reading": "イー"
+    },
+    {
+      "token": "F",
+      "reading": "エフ"
+    },
+    {
+      "token": "G",
+      "reading": "ジー"
+    },
+    {
+      "token": "H",
+      "reading": "エイチ"
+    },
+    {
+      "token": "I",
+      "reading": "アイ"
+    },
+    {
+      "token": "J",
+      "reading": "ジェー"
+    }
+  ],
+  "pinned_numbers": [
+    "C 10日 → 12日",
+    "G 7日 → 2日 + 5日",
+    "I 4日",
+    "J 8日"
+  ]
+}
