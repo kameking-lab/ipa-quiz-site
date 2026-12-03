@@ -1,0 +1,323 @@
+{
+  "question_id": "kokka-sogo-dai-2026-annual-kiso-q12",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018339.pdf#page=20",
+    "answer_url": "https://www.jinji.go.jp/content/000018339.pdf#page=40"
+  },
+  "original": {
+    "prompt": "ある中学校の生徒に、国語、数学、理科、社会の４教科それぞれについて好きか好きでないかを尋ねたところ、次のことが分かった。これらから確実にいえるのはどれか。",
+    "conditions": [
+      "○ 国語が好きと答えた生徒の全員が、数学も理科も好きと答えた。",
+      "○ 理科が好きと答えた生徒の全員が、社会も好きと答えた。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "理科は好きだが、数学は好きでない生徒の全員が、国語と社会が好きである。"
+      },
+      {
+        "label_official": "2",
+        "text": "理科が好きでない生徒の全員が、数学は好きだが、国語は好きでない。"
+      },
+      {
+        "label_official": "3",
+        "text": "数学が好きでない生徒の全員が、理科も好きでない。"
+      },
+      {
+        "label_official": "4",
+        "text": "数学と社会が好きな生徒の全員が、理科も好きである。"
+      },
+      {
+        "label_official": "5",
+        "text": "社会は好きだが、数学は好きでない生徒の全員が、国語は好きでない。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "4教科の好き嫌いについて、2つの条件から確実にいえる記述を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。好きな教科。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある中学校の生徒に、国語、数学、理科、社会の4教科それぞれについて好きか好きでないかを尋ねたところ、次のことが分かった。これらから確実にいえるのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "国語が好きと答えた生徒の全員が、数学も理科も好きと答えた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.condition03",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "理科が好きと答えた生徒の全員が、社会も好きと答えた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.choice04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。理科は好きだが、数学は好きでない生徒の全員が、国語と社会が好きである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.choice05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。理科が好きでない生徒の全員が、数学は好きだが、国語は好きでない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.choice06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。数学が好きでない生徒の全員が、理科も好きでない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.choice07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。数学と社会が好きな生徒の全員が、理科も好きである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.choice08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。社会は好きだが、数学は好きでない生徒の全員が、国語は好きでない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.ask09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "4教科の好き嫌いについて、2つの条件から確実にいえる記述を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.reveal10",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は5番です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.reason11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "国語が好きな生徒は、全員が数学と理科も好きです。ならば数学か理科が好きでない時点で、国語が好きな集団には入れません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.reason12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、理科が好きで数学が好きでない人は国語と社会が好きという記述。理科が好きなら社会は好きだが、数学が好きでない人はむしろ国語が好きでない。国語も好きという結論は導けない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.reason13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、理科が好きでない人は数学が好きで国語が好きでないという記述。理科が好きでなければ国語も好きでないと分かるが、数学が好きだとまでは分からない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.reason14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、数学が好きでなければ理科も好きでないという記述。理科が好きで数学が好きでない生徒も、二つの条件に矛盾しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.reason15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、数学と社会が好きなら理科も好きという記述。数学と社会が好きでも、理科が好きという逆向きの関係は条件にない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.reason16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、社会が好きで数学が好きでなければ国語は好きでないという記述。数学が好きでないことから、国語が好きという可能性を対偶で除ける。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.summary17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全員が持つ条件を欠く人は、その集団には入れません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "理科は好きだが、数学は好きでない生徒の全員が、国語と社会が好きである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.reason12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "理科が好きでない生徒の全員が、数学は好きだが、国語は好きでない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.reason13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "数学が好きでない生徒の全員が、理科も好きでない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.reason14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "数学と社会が好きな生徒の全員が、理科も好きである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.reason15"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "社会は好きだが、数学は好きでない生徒の全員が、国語は好きでない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.reason16"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.reason11"
+      ],
+      "kind": "compare",
+      "title": "好きな教科",
+      "rows": [
+        [
+          "国語が好き",
+          "数学と理科が好き"
+        ],
+        [
+          "理科が好き",
+          "社会が好き"
+        ],
+        [
+          "数学が好きでない",
+          "国語が好きでない"
+        ]
+      ],
+      "progressive": false,
+      "caption": "好きな教科"
+    }
+  ]
+}

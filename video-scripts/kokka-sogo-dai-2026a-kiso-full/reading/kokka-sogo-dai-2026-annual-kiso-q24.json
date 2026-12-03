@@ -1,0 +1,362 @@
+{
+  "question_id": "kokka-sogo-dai-2026-annual-kiso-q24",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018339.pdf#page=32",
+    "answer_url": "https://www.jinji.go.jp/content/000018339.pdf#page=40"
+  },
+  "original": {
+    "prompt": "図は、ある企業における2020～2024年の売上高及び従業員数を示しており、表Ⅰ及び表Ⅱは同期間の売上高及び従業員数の部門別割合を示している。これらから確実にいえることとして最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2020〜2024年の間で、全部門合計でみた従業員一人当たりの売上高が最も小さいのは2024年である。"
+      },
+      {
+        "label_official": "2",
+        "text": "2021〜2024年の間で、部門別にみた売上高の対前年増加率は、2021年のC部門が最大である。"
+      },
+      {
+        "label_official": "3",
+        "text": "2020〜2024年の間で、D部門の売上高が最大の年は2020年である。"
+      },
+      {
+        "label_official": "4",
+        "text": "2020〜2024年の間で、全ての部門で従業員数は一貫して増加している。"
+      },
+      {
+        "label_official": "5",
+        "text": "2020〜2024年の間で、B部門の従業員一人当たりの売上高は一貫して増加している。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "2020年から2024年の全社の推移と部門別の割合から、確実にいえる記述を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。部門別の売上高と従業員数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、ある企業における2020から2024年の売上高及び従業員数を示しており、表1及び表2は同期間の売上高及び従業員数の部門別割合を示している。これらから確実にいえることとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.figure_overview08",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "図と2つの表は、左から2020年、2021年、2022年、2023年、2024年です。図の売上高は順に6、7、9、9.5、8.5兆円。従業員数は4.5、4、5、5.5、6万人。表1は売上高に占める割合です。A部門は43.9、40.4、46.0、44.5、53.6。B部門は15.7、19.3、18.7、21.1、21.7。C部門は12.5、17.7、20.8、15.7、14.9。D部門は27.9、22.6、14.5、18.6、9.8です。表2は従業員の割合です。A部門は34.9、25.0、25.4、26.7、26.2。B部門は25.1、27.0、25.2、25.5、25.2。C部門は17.8、20.0、23.0、21.8、22.5。D部門は22.2、28.0、26.4、26.0、26.2。両方とも単位はパーセントで、各年の合計は100です。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.choice03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2020から2024年の間で、全部門合計でみた従業員一人当たりの売上高が最も小さいのは2024年である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q24.choice04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2021から2024年の間で、部門別にみた売上高の対前年増加率は、2021年のC部門が最大である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.choice05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2020から2024年の間で、D部門の売上高が最大の年は2020年である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.choice06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2020から2024年の間で、全ての部門で従業員数は一貫して増加している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q24.choice07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2020から2024年の間で、B部門の従業員一人当たりの売上高は一貫して増加している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q24.ask09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2020年から2024年の全社の推移と部門別の割合から、確実にいえる記述を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.reveal10",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は2番です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.reason11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "各部門の売上高は、全社の売上にその部門の割合を掛けます。C部門は2020年に6兆円の12.5パーセントで0.75兆円。2021年は7兆円の17.7パーセントで1.239兆円。増えた0.489兆円を0.75兆円で割ると約65パーセントです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.reason12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1人当たりの売上高は2024年が最低。2020年の6割る4.5は2024年の8.5割る6より小さい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q24.reason13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、売上高の増加率は2021年のC部門が最大。各年の全社売上高に部門別割合を掛けてから、前年比を比べると2021年のC部門が最大になる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.reason14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、D部門の売上高は2020年が最大。D部門は2023年に約1.77兆円で、2020年の約1.67兆円を上回る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.reason15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、全ての部門の従業員が毎年増える。A部門は2020年の4.5掛ける34.9パーセントから2021年の4掛ける25.0パーセントに減る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q24.reason16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、B部門の1人当たり売上が毎年増える。B部門は2023年から2024年にかけて一人当たり売上高が下がる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q24.summary17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全体の大きさも変わるときは、割合だけで比べず掛け算で実際の金額や人数に直します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2020〜2024年の間で、全部門合計でみた従業員一人当たりの売上高が最も小さいのは2024年である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.reason12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2021〜2024年の間で、部門別にみた売上高の対前年増加率は、2021年のC部門が最大である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.reason13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2020〜2024年の間で、D部門の売上高が最大の年は2020年である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.reason14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2020〜2024年の間で、全ての部門で従業員数は一貫して増加している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.reason15"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2020〜2024年の間で、B部門の従業員一人当たりの売上高は一貫して増加している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.reason16"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "図と2表の各年の値をすべて読み、音声でどの肢も計算できるようにした。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kokka-sogo-dai-2026-annual-kiso-q24-1.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q24.reason11"
+      ],
+      "kind": "calc",
+      "title": "部門別の売上高と従業員数",
+      "rows": [
+        [
+          "2020年",
+          "6 × 12.5% = 0.750兆円"
+        ],
+        [
+          "2021年",
+          "7 × 17.7% = 1.239兆円"
+        ],
+        [
+          "伸び",
+          "(1.239 − 0.750) ÷ 0.750 = 65.2%"
+        ]
+      ],
+      "progressive": true,
+      "caption": "部門別の売上高と従業員数",
+      "pinned_numbers": [
+        "2020年 6兆円・C部門12.5%",
+        "2021年 7兆円・C部門17.7%"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "問題に出る記号・名称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "問題に出る記号・名称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題に出る記号・名称",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "問題に出る記号・名称",
+      "reading": "ディー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "部門別の売上高と従業員数の条件と正答",
+      "source": "https://www.jinji.go.jp/content/000018339.pdf#page=32"
+    }
+  ]
+}

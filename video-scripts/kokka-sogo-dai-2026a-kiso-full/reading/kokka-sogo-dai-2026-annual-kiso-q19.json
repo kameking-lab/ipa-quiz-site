@@ -1,0 +1,364 @@
+{
+  "question_id": "kokka-sogo-dai-2026-annual-kiso-q19",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018339.pdf#page=27",
+    "answer_url": "https://www.jinji.go.jp/content/000018339.pdf#page=40"
+  },
+  "original": {
+    "prompt": "Ｘ氏は、登山口Ａから山頂Ｂまで登った後、山頂ＢからＣ温泉まで下って宿泊した。翌日はＣ温泉を出発して、前日にＣ温泉まで下ったルートと同じルートを使って山頂Ｂまで登り、前日に山頂Ｂまで登ったルートと同じルートを使って登山口Ａまで下った。",
+    "conditions": [
+      "行きの登山口ＡからＣ温泉までは16時間掛かり、帰りのＣ温泉から登山口Ａまでは14時間掛かったとき、登山口Ａから山頂Ｂまでの距離と、山頂ＢからＣ温泉までの距離の比として正しいのは、次のうちどれか。",
+      "ただし、登りの速さと下りの速さの比は２：３であり、行きと帰りの登りの速さは等しく、行きと帰りの下りの速さも等しいものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "２：１"
+      },
+      {
+        "label_official": "2",
+        "text": "３：１"
+      },
+      {
+        "label_official": "3",
+        "text": "３：２"
+      },
+      {
+        "label_official": "4",
+        "text": "４：３"
+      },
+      {
+        "label_official": "5",
+        "text": "８：７"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "登りと下りの速さの条件から、登山口から山頂と、山頂から温泉までの距離の比を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。登山の往復時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "X氏は、登山口Aから山頂Bまで登った後、山頂BからC温泉まで下って宿泊した。翌日はC温泉を出発して、前日にC温泉まで下ったルートと同じルートを使って山頂Bまで登り、前日に山頂Bまで登ったルートと同じルートを使って登山口Aまで下った。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "行きの登山口AからC温泉までは16時間掛かり、帰りのC温泉から登山口Aまでは14時間掛かったとき、登山口Aから山頂Bまでの距離と、山頂BからC温泉までの距離の比として正しいのは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.condition03",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ただし、登りの速さと下りの速さの比は2対3であり、行きと帰りの登りの速さは等しく、行きと帰りの下りの速さも等しいものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.choice04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2対1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.choice05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3対1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.choice06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3対2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.choice07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4対3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.choice08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。8対7。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q19.ask09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "登りと下りの速さの条件から、登山口から山頂と、山頂から温泉までの距離の比を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.reveal10",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は1番です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.reason11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "行きは16時間、帰りは14時間です。登りの速さを2、下りを3とそろえます。距離を速さで割ると時間です。2つの区間を足した式を、分母が消えるように6倍します。行きは登山口側を3倍して温泉側を2倍した和が96。帰りは同じ順に2倍、3倍した和が84です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.reason12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、2対1。行きと帰りの2つの式を解くと、距離は登山口側24、温泉側12です。約分すると2対1になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.reason13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、3対1。登山口側が3、温泉側が1なら、6倍した時間は行き11、帰り9です。16対14と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.reason14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、3対2。距離を3と2とすると、6倍した時間は行き13、帰り12です。指定の比にはなりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.reason15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、4対3。距離を4と3とすると、6倍した時間は行き18、帰り17です。指定の比とは違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.reason16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、8対7。これは時間の比です。登りと下りでは速さが違うので、そのまま距離の比にできません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q19.summary17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ道でも、往復で登りと下りが入れ替わります。区間ごとに速さを当てはめましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "２：１",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.reason12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "３：１",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.reason13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "３：２",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.reason14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "４：３",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.reason15"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "８：７",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.reason16"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.reason11"
+      ],
+      "kind": "calc",
+      "title": "登山の往復時間",
+      "rows": [
+        [
+          "行き",
+          "3a + 2b = 96"
+        ],
+        [
+          "帰り",
+          "2a + 3b = 84"
+        ],
+        [
+          "解",
+          "a = 24、b = 12"
+        ],
+        [
+          "距離の比",
+          "2：1"
+        ]
+      ],
+      "progressive": true,
+      "caption": "登山の往復時間",
+      "pinned_numbers": [
+        "行き16時間",
+        "帰り14時間",
+        "登り：下り = 2：3"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "問題に出る記号・名称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "問題に出る記号・名称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題に出る記号・名称",
+      "reading": "シー"
+    },
+    {
+      "literal": "X",
+      "meaning": "問題に出る記号・名称",
+      "reading": "エックス"
+    },
+    {
+      "literal": "a",
+      "meaning": "登山口から山頂までの距離",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "山頂から温泉までの距離",
+      "reading": "ビー"
+    }
+  ]
+}

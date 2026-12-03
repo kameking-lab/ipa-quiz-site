@@ -1,0 +1,415 @@
+{
+  "question_id": "kokka-sogo-dai-2026-annual-kiso-q14",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018339.pdf#page=22",
+    "answer_url": "https://www.jinji.go.jp/content/000018339.pdf#page=40"
+  },
+  "original": {
+    "prompt": "ある家庭に５人の子供Ａ～Ｅがいる。Ａ～Ｅは成長するにしたがって、いずれも以下の行動をとった。なお、Ａ～Ｅは各年の１月１日に行動したものとする。",
+    "conditions": [
+      "・満年齢18歳になる年に実家を出て一人暮らしをするまでは、親と一緒に暮らした。",
+      "・満年齢22歳になる年に実家に戻って、親と一緒に暮らした。",
+      "・満年齢26歳になる年に実家を出て、その後実家に戻って親と一緒に暮らすことはなかった。",
+      "次のことが分かっているとき、確実にいえるのはどれか。ただし、親は実家で暮らし続けているものとする。",
+      "○ Ａは1983年、Ｃは1987年、Ｅは1990年生まれである。",
+      "○ 年齢が高い順にＡ、Ｂ、Ｃ、Ｄ、Ｅであり、それぞれ異なる年に生まれた。",
+      "○ 2011年に実家で親と一緒に暮らしていた子供が３人いた。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａが最初に実家を出た後、親と一緒に暮らす子供が４人だったのは２年間だった。"
+      },
+      {
+        "label_official": "2",
+        "text": "Ａが最初に実家を出た後、親と一緒に暮らす子供が初めて２人になったのは2008年だった。"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｂが最初に実家を出た後、実家でＥと一緒に暮らしていた年はなかった。"
+      },
+      {
+        "label_official": "4",
+        "text": "2009年と2010年に親と一緒に暮らしていた子供はいずれの年も３人だった。"
+      },
+      {
+        "label_official": "5",
+        "text": "2014年に親と一緒に暮らしていた子供は１人ではなかった。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "5人が18歳と26歳の年に出て22歳の年に戻るとき、同居について確実な記述を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。実家で暮らす年。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある家庭に5人の子供AからEがいる。AからEは成長するにしたがって、いずれも以下の行動をとった。なお、AからEは各年の1月1日に行動したものとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "満年齢18歳になる年に実家を出て一人暮らしをするまでは、親と一緒に暮らした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.condition03",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "満年齢22歳になる年に実家に戻って、親と一緒に暮らした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.condition04",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "満年齢26歳になる年に実家を出て、その後実家に戻って親と一緒に暮らすことはなかった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.condition05",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "次のことが分かっているとき、確実にいえるのはどれか。ただし、親は実家で暮らし続けているものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.condition06",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "Aは1983年、Cは1987年、Eは1990年生まれである。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.condition07",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "年齢が高い順にA、B、C、D、Eであり、それぞれ異なる年に生まれた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.condition08",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "2011年に実家で親と一緒に暮らしていた子供が3人いた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.choice09",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。Aが最初に実家を出た後、親と一緒に暮らす子供が4人だったのは2年間だった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.choice10",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。Aが最初に実家を出た後、親と一緒に暮らす子供が初めて2人になったのは2008年だった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.choice11",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。Bが最初に実家を出た後、実家でEと一緒に暮らしていた年はなかった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.choice12",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2009年と2010年に親と一緒に暮らしていた子供はいずれの年も3人だった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.choice13",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2014年に親と一緒に暮らしていた子供は1人ではなかった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q14.ask14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "5人が18歳と26歳の年に出て22歳の年に戻るとき、同居について確実な記述を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.reveal15",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.reason16",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まず2011年を調べます。Aは26歳を過ぎ、Eは18歳から21歳の間です。実家にいた3人はB、C、Dです。Bはこの年まで残るには1986年生まれです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.reason17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、Aが出た後に在宅が4人の時期は2年という記述。4人だったのはAが出た2001年からBが出る前の2003年までの3年間で、2年間ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.reason18",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、初めて2人になるのは2008年という記述。Dが1988年生まれなら2006年、1989年生まれなら2007年に初めて2人となる。2008年ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.reason19",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、Bが初めて出た後にEと同居する年はないという記述。Bの在宅期間2008から2011年とEの不在期間2008から2011年が一致し、その前後も同居しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.reason20",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、2009年と2010年はいずれも3人という記述。2009年の在宅者はBとCの2人。2010年もDの生年により2人または3人である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.reason21",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、2014年に在宅が1人ではなかったという記述。Dが1988年生まれなら2014年にDも実家を出るため、在宅者がEだけの1人となる場合がある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q14.summary22",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同居は、誕生年から出した在宅期間が重なるかで判断できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａが最初に実家を出た後、親と一緒に暮らす子供が４人だったのは２年間だった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.reason17"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ａが最初に実家を出た後、親と一緒に暮らす子供が初めて２人になったのは2008年だった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.reason18"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Ｂが最初に実家を出た後、実家でＥと一緒に暮らしていた年はなかった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.reason19"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2009年と2010年に親と一緒に暮らしていた子供はいずれの年も３人だった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.reason20"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2014年に親と一緒に暮らしていた子供は１人ではなかった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.reason21"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14.reason16"
+      ],
+      "kind": "compare",
+      "title": "実家で暮らす年",
+      "rows": [
+        [
+          "Bの帰宅期間",
+          "2008〜2011年"
+        ],
+        [
+          "Eの不在期間",
+          "2008〜2011年"
+        ],
+        [
+          "2012年",
+          "Bが転出・Eが帰宅"
+        ]
+      ],
+      "progressive": false,
+      "caption": "実家で暮らす年"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "問題に出る記号・名称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "問題に出る記号・名称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題に出る記号・名称",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "問題に出る記号・名称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "問題に出る記号・名称",
+      "reading": "イー"
+    }
+  ]
+}

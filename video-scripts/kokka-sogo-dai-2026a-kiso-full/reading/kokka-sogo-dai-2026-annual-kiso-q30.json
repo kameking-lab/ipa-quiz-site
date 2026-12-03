@@ -1,0 +1,568 @@
+{
+  "question_id": "kokka-sogo-dai-2026-annual-kiso-q30",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018339.pdf#page=38",
+    "answer_url": "https://www.jinji.go.jp/content/000018339.pdf#page=40"
+  },
+  "original": {
+    "prompt": "図のように、1段目が1であり、それより下の段は、両端が1で、それ以外が左上の「数字」と右上の「数字」の和となるように「数字」が並んでいる。また、各段において左端を1番として右に向かって順に番が設定されている。ここで、表計算ソフトウェアを使い、次の①～⑤の手順に沿って表Ⅰのシートを作成し、10段目までの各段各番の「数字」を縦に表示した。",
+    "conditions": [
+      "なお、列Aの2行目のセルは「A2」、列Bの3行目のセルは「B3」のように表記する。",
+      "① 列Aは段、列Bは番として、A2に1段目を意味する1の値を、B2に1番目を意味する1の値を入力した。",
+      "② 列Cは各段各番に該当する「数字」として、C2にその「数字」を示す計算式アを入力した。",
+      "③ A3、B3には、それぞれ、2番目以降の段と番を示す計算式イ、ウを入力した。",
+      "④ C3には、C2のセルを複写した。",
+      "⑤ A3～C3のセル範囲をA4～C56まで複写して、10段目までの「数字」を全て表示した。",
+      "このときの計算式ア、イ、ウの組合せとして最も妥当なのは次のうちではどれか。",
+      "なお、m段n番の「数字」は、ₘ₋₁Cₙ₋₁を使って計算することができる。例えば、5段目3番目の「数字」は、₄C₂＝4×3／2×1＝6である。また、使用する表計算ソフトウェアの説明は表Ⅱのとおりである。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：FACT(A2)/FACT(B2)　イ：IF(A2＝B2, A2＋1, A2)　ウ：IF(A2＝B2, 1, B2＋1)"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：FACT(A2−1)/FACT(B2−1)　イ：IF(A2＜B2, A2＋1, A2)　ウ：IF(A2＞B2, 1, B2＋1)"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：FACT(A2−1)/FACT(B2−1)　イ：IF(A2＝B2, A2, A2＋1)　ウ：IF(A2＝B2, B2, B2＋1)"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：FACT(A2−1)/FACT(B2−1)/FACT(A2−B2)　イ：IF(A2≠B2, 1, A2＋1)　ウ：IF(A2＞B2, 1, B2＋1)"
+      },
+      {
+        "label_official": "5",
+        "text": "ア：FACT(A2−1)/FACT(B2−1)/FACT(A2−B2)　イ：IF(A2＝B2, A2＋1, A2)　ウ：IF(A2＝B2, 1, B2＋1)"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "両端が1で内側は左上と右上の和になる数の並びを作る、計算式ア、イ、ウの組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。表計算と数の三角形。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように、1段目が1であり、それより下の段は、両端が1で、それ以外が左上の「数字」と右上の「数字」の和となるように「数字」が並んでいる。また、各段において左端を1番として右に向かって順に番が設定されている。ここで、表計算ソフトウェアを使い、次の1から5の手順に沿って表1のシートを作成し、10段目までの各段各番の「数字」を縦に表示した。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.condition03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、列Aの2行目のセルは「A2」、列Bの3行目のセルは「B3」のように表記する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.condition04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "1番 列Aは段、列Bは番として、A2に1段目を意味する1の値を、B2に1番目を意味する1の値を入力した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.condition05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "2番 列Cは各段各番に該当する「数字」として、C2にその「数字」を示す計算式アを入力した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.condition06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "3番 A3、B3には、それぞれ、2番目以降の段と番を示す計算式イ、ウを入力した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.condition07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "4番 C3には、C2のセルを複写した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.condition08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "手順5。A3からC3のセル範囲をA4からC56まで複写して、10段目までの数字を全て表示しました。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.condition09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "このときの計算式ア、イ、ウの組合せとして最も妥当なのは次のうちではどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.condition10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "なお、m段n番の数字は、mから1を引いた個数から、nから1を引いた個数を選ぶ組合せで計算できます。例えば5段目3番目は、4個から2個を選ぶ組合せで、4掛ける3を、2掛ける1で割った6です。使用する表計算ソフトウェアの説明は表2です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.figure_overview16",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "三角形の図は、各段を左から1番、2番と数えます。1段目は1。2段目は1、1。3段目は1、2、1。4段目は1、3、3、1。5段目は1、4、6、4、1。6段目は1、5、10、10、5、1です。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.figure_overview17",
+      "role": "figure_overview",
+      "source_ref": "fig2",
+      "say": "表1の列は左から段、番、数字です。2行目は1、1、アの結果。3行目はイの結果、ウの結果、1。4行目は2、2、1。5行目は3、1、1。6行目は3、2、2。7行目は3、3、1。8行目は4、1、1。途中を省いて、54行目は10、8、36。55行目は10、9、9。56行目は10、10、1です。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.figure_overview18",
+      "role": "figure_overview",
+      "source_ref": "fig3",
+      "say": "表2です。足す、引く、掛ける、割る記号と、等しい、等しくない、より小さい、以下、より大きい、以上の比較記号を使います。セルは値や式を入れるマスです。式を入れると結果が出ます。B5ならB列5行目です。セル範囲は開始と終了のマスで指定します。A2からC3ならA列2行目からC列3行目までです。場所を示す参照付きの計算式を複写すると、相対的な位置を保って列や行が変わります。FACTは値の階乗を返します。負や整数でない値はエラーです。4を入れると24です。IFは最初の条件が成り立てば2つ目の式、成り立たなければ3つ目の式の値を返します。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.choice11",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アは、A2の階乗、B2の階乗で割る。イは、A2がB2と等しいときはA2足す1、それ以外ではA2。ウは、A2がB2と等しいときは1、それ以外ではB2足す1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.choice12",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アは、A2から1を引くの結果の階乗、B2から1を引くの結果の階乗で割る。イは、A2がB2より小さいときはA2足す1、それ以外ではA2。ウは、A2がB2より大きいときは1、それ以外ではB2足す1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.choice13",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アは、A2から1を引くの結果の階乗、B2から1を引くの結果の階乗で割る。イは、A2がB2と等しいときはA2、それ以外ではA2足す1。ウは、A2がB2と等しいときはB2、それ以外ではB2足す1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.choice14",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アは、A2から1を引くの結果の階乗、B2から1を引くの結果の階乗で割る、A2からB2を引くの結果の階乗で割る。イは、A2がB2と等しくないときは1、それ以外ではA2足す1。ウは、A2がB2より大きいときは1、それ以外ではB2足す1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.choice15",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アは、A2から1を引くの結果の階乗、B2から1を引くの結果の階乗で割る、A2からB2を引くの結果の階乗で割る。イは、A2がB2と等しいときはA2足す1、それ以外ではA2。ウは、A2がB2と等しいときは1、それ以外ではB2足す1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.ask19",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "両端が1で内側は左上と右上の和になる数の並びを作る、計算式ア、イ、ウの組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.reveal20",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は5番です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.reason21",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "FACTは、指定した数から1までの整数を掛け合わせます。たとえばFACTの4は24です。行が変わるときに見るのは、段と番が等しいかです。等しければ段を1増やして番を1に戻します。まだ等しくなければ段をそのままにして番を1増やします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.reason22",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、計算式アで、A2の階乗をB2の階乗で割る組合せ。階乗に使う値はどちらも1小さくします。段から番を引いた数の階乗でも割る必要があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.reason23",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、イで、A2がB2より小さいときに段を進める組合せ。段が終わるときは番と段が同じです。A2がB2より小さいという条件には当てはまりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.reason24",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、イで、A2とB2が同じときに段を進めない組合せ。段の終わりで段が止まると次の段へ移れません。数字の式の分母も不足しています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.reason25",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、イで、A2とB2が違うと段を1に戻す組合せ。段の途中では段をそのままにします。段を1に戻しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.reason26",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、イとウで、A2とB2が等しいときに段を1進め番を1に戻す組合せ。段と番が等しいときだけ段を1増やし、次の番を1に戻します。計算式アで、正しい組合せの個数を表示できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.summary27",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "計算式を比べるときは、同じ段の途中と段の最後の2例を試してみましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア：FACT(A2)/FACT(B2)　イ：IF(A2＝B2, A2＋1, A2)　ウ：IF(A2＝B2, 1, B2＋1)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.reason22"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア：FACT(A2−1)/FACT(B2−1)　イ：IF(A2＜B2, A2＋1, A2)　ウ：IF(A2＞B2, 1, B2＋1)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.reason23"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア：FACT(A2−1)/FACT(B2−1)　イ：IF(A2＝B2, A2, A2＋1)　ウ：IF(A2＝B2, B2, B2＋1)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.reason24"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア：FACT(A2−1)/FACT(B2−1)/FACT(A2−B2)　イ：IF(A2≠B2, 1, A2＋1)　ウ：IF(A2＞B2, 1, B2＋1)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.reason25"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ア：FACT(A2−1)/FACT(B2−1)/FACT(A2−B2)　イ：IF(A2＝B2, A2＋1, A2)　ウ：IF(A2＝B2, 1, B2＋1)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.reason26"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "full",
+      "gist_note": ""
+    },
+    {
+      "id": "fig2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    },
+    {
+      "id": "fig3",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表計算の定義と例を音声でも全部伝えるため。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kokka-sogo-dai-2026-annual-kiso-q30-1.png"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/kokka-sogo-dai-2026-annual-kiso-q30-2.png"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/kokka-sogo-dai-2026-annual-kiso-q30-3.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30.reason21"
+      ],
+      "kind": "calc",
+      "title": "表計算と数の三角形",
+      "rows": [
+        [
+          "数字の式",
+          "(m−1)! / ((n−1)! (m−n)!)"
+        ],
+        [
+          "段の途中",
+          "段はそのまま・番を+1"
+        ],
+        [
+          "段の最後",
+          "段を+1・番は1"
+        ]
+      ],
+      "progressive": true,
+      "caption": "表計算と数の三角形",
+      "pinned_numbers": [
+        "A2は1段目",
+        "B2は1番目",
+        "10段目まで"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "問題に出る記号・名称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "問題に出る記号・名称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題に出る記号・名称",
+      "reading": "シー"
+    },
+    {
+      "literal": "m",
+      "meaning": "問題に出る記号・名称",
+      "reading": "エム"
+    },
+    {
+      "literal": "n",
+      "meaning": "問題に出る記号・名称",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "FACT",
+      "meaning": "問題に出る記号・名称",
+      "reading": "ファクト"
+    },
+    {
+      "literal": "IF",
+      "meaning": "問題に出る記号・名称",
+      "reading": "イフ"
+    },
+    {
+      "literal": "A2",
+      "meaning": "表計算のセル番地",
+      "reading": "エーに"
+    },
+    {
+      "literal": "A3",
+      "meaning": "表計算のセル番地",
+      "reading": "エーさん"
+    },
+    {
+      "literal": "A4",
+      "meaning": "表計算のセル番地",
+      "reading": "エーよん"
+    },
+    {
+      "literal": "B2",
+      "meaning": "表計算のセル番地",
+      "reading": "ビーに"
+    },
+    {
+      "literal": "B3",
+      "meaning": "表計算のセル番地",
+      "reading": "ビーさん"
+    },
+    {
+      "literal": "B5",
+      "meaning": "表計算のセル番地",
+      "reading": "ビーご"
+    },
+    {
+      "literal": "C2",
+      "meaning": "表計算のセル番地",
+      "reading": "シーに"
+    },
+    {
+      "literal": "C3",
+      "meaning": "表計算のセル番地",
+      "reading": "シーさん"
+    },
+    {
+      "literal": "C56",
+      "meaning": "表計算のセル番地",
+      "reading": "シーごじゅうろく"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "表計算と数の三角形の条件と正答",
+      "source": "https://www.jinji.go.jp/content/000018339.pdf#page=38"
+    }
+  ]
+}

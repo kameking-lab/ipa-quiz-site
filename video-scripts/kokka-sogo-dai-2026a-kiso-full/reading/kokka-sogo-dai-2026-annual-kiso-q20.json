@@ -1,0 +1,333 @@
+{
+  "question_id": "kokka-sogo-dai-2026-annual-kiso-q20",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018339.pdf#page=28",
+    "answer_url": "https://www.jinji.go.jp/content/000018339.pdf#page=40"
+  },
+  "original": {
+    "prompt": "重さの異なる五つのおもりＡ～Ｅがある。いずれのおもりの重さもグラムの整数値であり、軽い方から順に、Ａ、Ｂ、Ｃ、Ｄ、Ｅである。いま、この五つから二つを取り出して合計の重さを量ると、それぞれ、27g、31g、34g、36g、39g、43g、46g、49g、53g、58gの10通りになる。このとき、Ｂ、Ｃ及びＤの合計の重さはいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "54g"
+      },
+      {
+        "label_official": "2",
+        "text": "55g"
+      },
+      {
+        "label_official": "3",
+        "text": "56g"
+      },
+      {
+        "label_official": "4",
+        "text": "57g"
+      },
+      {
+        "label_official": "5",
+        "text": "58g"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "2個ずつ量った10通りの合計から、軽い順で中央の3個、B、C、Dの合計を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。2個ずつのおもり。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "重さの異なる五つのおもりAからEがある。いずれのおもりの重さもグラムの整数値であり、軽い方から順に、A、B、C、D、Eである。いま、この五つから二つを取り出して合計の重さを量ると、それぞれ、27グラム、31グラム、34グラム、36グラム、39グラム、43グラム、46グラム、49グラム、53グラム、58グラムの10通りになる。このとき、B、C及びDの合計の重さはいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.choice02",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。54グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q20.choice03",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。55グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q20.choice04",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。56グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q20.choice05",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。57グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q20.choice06",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。58グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q20.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2個ずつ量った10通りの合計から、軽い順で中央の3個、B、C、Dの合計を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.reveal08",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は5番です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q20.reason09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "10通りを足すと416グラムです。1個のおもりには相手が4個あるので、どれも4回ずつ数えています。416を4で割ると全体は104グラム。最軽量の組AとBは27グラム、最重量の組DとEは58グラムなので、残るCは19グラムです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.reason10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、54グラム。条件からBで15グラム、Cで19グラム、Dで24gと求まるため、合計54gとはならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q20.reason11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、55グラム。10組の総和から全体104gを求めて各重さを割り出すと、B足すC足すDは58gで、55gではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q20.reason12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、56グラム。最小2組と最大2組を使うと12グラム、15グラム、19グラム、24グラム、34gに定まり、中3個の和は56gではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q20.reason13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、57グラム。B足すC足すDで15足す19足す24で58グラム。整数条件で1g少ない57gになる余地はない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q20.reason14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、58グラム。Bで15グラム、Cで19グラム、Dで24gなので、3個の合計は58gである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q20.summary15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "組の合計を全部足したら、1個が何度入ったかで割ると全体の重さが出ます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "54g",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.reason10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "55g",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.reason11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "56g",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.reason12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "57g",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.reason13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "58g",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.reason14"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.reason09"
+      ],
+      "kind": "calc",
+      "title": "2個ずつのおもり",
+      "rows": [
+        [
+          "5個の合計",
+          "416 ÷ 4 = 104 g"
+        ],
+        [
+          "C",
+          "104 − 27 − 58 = 19 g"
+        ],
+        [
+          "B、D",
+          "15 g、24 g"
+        ],
+        [
+          "B + C + D",
+          "15 + 19 + 24 = 58 g"
+        ]
+      ],
+      "progressive": true,
+      "caption": "2個ずつのおもり",
+      "pinned_numbers": [
+        "最小の組27 g",
+        "次に小さい組31 g",
+        "次に大きい組53 g",
+        "最大の組58 g"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "問題に出る記号・名称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "問題に出る記号・名称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題に出る記号・名称",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "問題に出る記号・名称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "問題に出る記号・名称",
+      "reading": "イー"
+    }
+  ]
+}

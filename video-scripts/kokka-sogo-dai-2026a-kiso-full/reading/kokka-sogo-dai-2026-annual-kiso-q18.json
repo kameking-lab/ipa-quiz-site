@@ -1,0 +1,305 @@
+{
+  "question_id": "kokka-sogo-dai-2026-annual-kiso-q18",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018339.pdf#page=26",
+    "answer_url": "https://www.jinji.go.jp/content/000018339.pdf#page=40"
+  },
+  "original": {
+    "prompt": "ある多肢選択式の試験において、５題の問題が出題されている。１題目は四つの選択肢のうち正答が一つあり、２～５題目は五つの選択肢のうち正答が一つある。これらの５題に対し、それぞれ無作為に一つの選択肢を選んで解答した場合、少なくとも３題が正答になる確率はいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "113/2500"
+      },
+      {
+        "label_official": "2",
+        "text": "29/625"
+      },
+      {
+        "label_official": "3",
+        "text": "8/125"
+      },
+      {
+        "label_official": "4",
+        "text": "163/2500"
+      },
+      {
+        "label_official": "5",
+        "text": "41/625"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "最初が4択、残り4題が5択で、無作為に答えて3題以上正解する確率を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。試験の正答確率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある多肢選択式の試験において、5題の問題が出題されている。1題目は四つの選択肢のうち正答が一つあり、2から5題目は五つの選択肢のうち正答が一つある。これらの5題に対し、それぞれ無作為に一つの選択肢を選んで解答した場合、少なくとも3題が正答になる確率はいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.choice02",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2500分の113。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q18.choice03",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。625分の29。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q18.choice04",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。125分の8。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q18.choice05",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2500分の163。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q18.choice06",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。625分の41。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q18.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最初が4択、残り4題が5択で、無作為に答えて3題以上正解する確率を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.reveal08",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は5番です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q18.reason09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "全ての答え方は、4に5を4回掛けて2500通りです。1題目が正解なら、後の4題で2題以上正解が必要です。後半が2題正解なら正解の位置が6通り、外れ方は4掛ける4です。3題正解は16通り、4題正解は1通りで、合わせて113通りです。1題目が不正解なら3通りの外れ方があり、後半の3題以上正解が17通り。掛けて51通りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.reason10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、2500分の113。113は1題目が正答の場合の成功組合せ数だけ。1題目が誤答でも残りで3題以上正答する51通りを加える必要がある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q18.reason11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、625分の29。625分の29は2500分の116で、成功する164通りの計数と一致しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q18.reason12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、125分の8。125分の8は2500分の160。正答が少なくとも3題になる組合せは164通りであり、4通り少ない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q18.reason13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、2500分の163。全5題が正答の1通りも「少なくとも3題」に含まれる。これを除くと163通りになってしまう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q18.reason14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、625分の41。1題目が正答の113通りと誤答の51通りを合計し、2500分の164を約分すると625分の41。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q18.summary15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "条件で重ならない場合に分け、全体の答え方のうち何通りが成功か数えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "113/2500",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q18.reason10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "29/625",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q18.reason11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "8/125",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q18.reason12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "163/2500",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q18.reason13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "41/625",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q18.reason14"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18.reason09"
+      ],
+      "kind": "calc",
+      "title": "試験の正答確率",
+      "rows": [
+        [
+          "全体",
+          "4 × 5⁴ = 2,500"
+        ],
+        [
+          "1題目が正解",
+          "96 + 16 + 1 = 113"
+        ],
+        [
+          "1題目が外れ",
+          "3 × 17 = 51"
+        ],
+        [
+          "確率",
+          "164/2,500 = 41/625"
+        ]
+      ],
+      "progressive": true,
+      "caption": "試験の正答確率",
+      "pinned_numbers": [
+        "1題目は4択",
+        "2〜5題目は5択",
+        "3題以上正解"
+      ]
+    }
+  ]
+}

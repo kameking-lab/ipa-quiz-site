@@ -1,0 +1,387 @@
+{
+  "question_id": "kokka-sogo-dai-2026-annual-kiso-q13",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018339.pdf#page=21",
+    "answer_url": "https://www.jinji.go.jp/content/000018339.pdf#page=40"
+  },
+  "original": {
+    "prompt": "Ａ、Ｂ、Ｃの３本の容器と数字が書かれたボールを用意し、Ａの容器には、①、③、④のボールをそれぞれ一つずつ、②のボールを二つ、図Ⅰのように縦一列に入れ、ＢとＣの容器は空にした。この状態から、５個のボールを次のルールに沿って図ⅡのようにＣの容器に移すこととした。",
+    "conditions": [
+      "○ １回の移動につき、ボール１個を他の容器に移す。",
+      "○ あるボールの上に置くことができるのは、同じ数字か小さい数字が書かれたボールのみとする。例えば、②のボールの上には、①や②のボールは置くことができるが、③や④のボールは置くことができない。",
+      "このとき、ボールを最低19回動かせば、図ⅡのようにボールをＣの容器に移すことができる。この場合の10回目の移動の内容として妥当なのはどれか。ただし、いずれの容器もボールを横に２個以上並べることはできないものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①のボールをＣからＡに移す。"
+      },
+      {
+        "label_official": "2",
+        "text": "③のボールをＢからＣに移す。"
+      },
+      {
+        "label_official": "3",
+        "text": "③のボールをＡからＢに移す。"
+      },
+      {
+        "label_official": "4",
+        "text": "④のボールをＡからＣに移す。"
+      },
+      {
+        "label_official": "5",
+        "text": "④のボールをＢからＡに移す。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "5個を最短の19回でAからCへ移すとき、10回目の移動を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。容器とボールの移動。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "A、B、Cの3本の容器と数字が書かれたボールを用意し、Aの容器には、1番、3番、4番のボールをそれぞれ一つずつ、2番のボールを二つ、図1のように縦一列に入れ、BとCの容器は空にした。この状態から、5個のボールを次のルールに沿って図2のようにCの容器に移すこととした。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.condition03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "1回の移動につき、ボール1個を他の容器に移す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.condition04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "あるボールの上に置くことができるのは、同じ数字か小さい数字が書かれたボールのみとする。例えば、2番のボールの上には、1番や2番のボールは置くことができるが、3番や4番のボールは置くことができない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.condition05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "このとき、ボールを最低19回動かせば、図2のようにボールをCの容器に移すことができる。この場合の10回目の移動の内容として妥当なのはどれか。ただし、いずれの容器もボールを横に2個以上並べることはできないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.figure_overview11",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "図1ではAの球が上から順に1番、2番、2番、3番、4番です。BとCは空です。図2では同じ順にCに積み、AとBは空にします。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.choice06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1番のボールをCからAに移す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.choice07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3番のボールをBからCに移す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.choice08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3番のボールをAからBに移す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.choice09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4番のボールをAからCに移す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.choice10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。4番のボールをBからAに移す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.ask12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "5個を最短の19回でAからCへ移すとき、10回目の移動を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.reveal13",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は4番です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.reason14",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "4番の球を直接Cへ移すには、まず上の4個をBへまとめます。1番と2番2個は4回で退避できます。次に3番を1回で動かし、3個を4回でその上へ置きます。ここまで9回です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.reason15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1番をCからAへ移す手順。9回目までで上の4球をBへ退避させており、10回目に動かすのは1番ではなく最下段の4番。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.reason16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、3番をBからCへ移す手順。10回目は4番をCへ移す段階。3番をBからCへ移すのは、その後の4球の移動に含まれる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.reason17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、3番をAからBへ移す手順。3番をAからBへ移す操作は、上の4球をBへまとめる9回以内の退避に含まれる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.reason18",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、4番をAからCへ移す手順。上の4球をBへ9回で退避させた直後、4番をAからCへ移すのが10回目になる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.reason19",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、4番をBからAへ移す手順。最短手順で4番を移す方向はAからC。BからAへ動かす操作ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.summary20",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "いちばん下の球を動かす前に、上の球を残り1本の容器にまとめる回数を数えましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "①のボールをＣからＡに移す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason15"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "③のボールをＢからＣに移す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason16"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③のボールをＡからＢに移す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason17"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "④のボールをＡからＣに移す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason18"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "④のボールをＢからＡに移す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason19"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kokka-sogo-dai-2026-annual-kiso-q13-1.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.reason14"
+      ],
+      "kind": "compare",
+      "title": "容器とボールの移動",
+      "rows": [
+        [
+          "1〜9回",
+          "上の4個をAからBへ"
+        ],
+        [
+          "10回",
+          "4番をAからCへ"
+        ],
+        [
+          "11〜19回",
+          "上の4個をBからCへ"
+        ]
+      ],
+      "progressive": false,
+      "caption": "容器とボールの移動"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "問題に出る記号・名称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "問題に出る記号・名称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題に出る記号・名称",
+      "reading": "シー"
+    }
+  ]
+}

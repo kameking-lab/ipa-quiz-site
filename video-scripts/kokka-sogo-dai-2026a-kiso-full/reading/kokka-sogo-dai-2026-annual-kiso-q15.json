@@ -1,0 +1,402 @@
+{
+  "question_id": "kokka-sogo-dai-2026-annual-kiso-q15",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018339.pdf#page=23",
+    "answer_url": "https://www.jinji.go.jp/content/000018339.pdf#page=40"
+  },
+  "original": {
+    "prompt": "ある飲食店に、Ａ～Ｅの５人のアルバイトがいる。ある週の月曜日から金曜日の５日間におけるこの５人の勤務について次のことが分かっているとき、確実にいえるのはどれか。",
+    "conditions": [
+      "○ 水曜日と金曜日は、それぞれ３人が勤務し、それ以外の３日は、それぞれ２人が勤務した。",
+      "○ Ａは連続した３日のみ勤務した。",
+      "○ Ｂは連続した２日のみ勤務した。",
+      "○ Ｃは、Ａが勤務しなかった全ての日に勤務したが、それ以外の日は勤務しなかった。",
+      "○ Ｄは３日勤務したが、そのうちの２日は月曜日と金曜日だった。また、月曜日と金曜日以外でＤが勤務した日の少なくとも当日と翌日にはＡが勤務した。",
+      "○ Ｅは水曜日と金曜日にのみ勤務した。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａは木曜日に勤務した。"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｂは２日ともＡと一緒に勤務した。"
+      },
+      {
+        "label_official": "3",
+        "text": "ＢはＤと一緒に勤務した日はなかった。"
+      },
+      {
+        "label_official": "4",
+        "text": "ＣとＤは２日だけ同じ日に勤務した。"
+      },
+      {
+        "label_official": "5",
+        "text": "ＥはＡ～Ｄの全員とそれぞれ１日だけ同じ日に勤務した。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "月曜から金曜までの勤務条件から、5人の勤務日について確実にいえる記述を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。5人の勤務日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある飲食店に、AからEの5人のアルバイトがいる。ある週の月曜日から金曜日の5日間におけるこの5人の勤務について次のことが分かっているとき、確実にいえるのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "水曜日と金曜日は、それぞれ3人が勤務し、それ以外の3日は、それぞれ2人が勤務した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.condition03",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "Aは連続した3日のみ勤務した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.condition04",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "Bは連続した2日のみ勤務した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.condition05",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "Cは、Aが勤務しなかった全ての日に勤務したが、それ以外の日は勤務しなかった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.condition06",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "Dは3日勤務したが、そのうちの2日は月曜日と金曜日だった。また、月曜日と金曜日以外でDが勤務した日の少なくとも当日と翌日にはAが勤務した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.condition07",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "Eは水曜日と金曜日にのみ勤務した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.choice08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。Aは木曜日に勤務した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.choice09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。Bは2日ともAと一緒に勤務した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.choice10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。BはDと一緒に勤務した日はなかった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.choice11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。CとDは2日だけ同じ日に勤務した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.choice12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。EはAからDの全員とそれぞれ1日だけ同じ日に勤務した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q15.ask13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "月曜から金曜までの勤務条件から、5人の勤務日について確実にいえる記述を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.reveal14",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.reason15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "Aの連続3日は月曜開始、火曜開始、水曜開始の3通りです。Aの休みがCの勤務日です。そこにBの連続2日とD、Eを当てはめて、曜日ごとの人数を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.reason16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、Aは木曜に勤務するという記述。Aが月・火・水に勤務する表も条件を満たすため、木曜勤務とは限らない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.reason17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、Bは2日ともAと勤務するという記述。Aが月～水、Bが水・木に勤務する表では、一緒になるのは水曜日だけ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.reason18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、BとDが勤務する日は重ならないという記述。3通りの表のいずれもBとDの勤務日が重ならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.reason19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、CとDの勤務日は2日重なるという記述。Aが月～水の表ではCは木・金、Dは月・火・金なので、重なるのは金曜日の1日だけ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.reason20",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、EがAからDの全員と1日ずつ勤務するという記述。Aが水～金の表ではEは水・金ともAと一緒で、Cとは一度も重ならない。全員と1日ずつではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q15.summary21",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "いくつかの勤務表が条件を満たすなら、全てに共通することを選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａは木曜日に勤務した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.reason16"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂは２日ともＡと一緒に勤務した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.reason17"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ＢはＤと一緒に勤務した日はなかった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.reason18"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ＣとＤは２日だけ同じ日に勤務した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.reason19"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ＥはＡ～Ｄの全員とそれぞれ１日だけ同じ日に勤務した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.reason20"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.reason15"
+      ],
+      "kind": "compare",
+      "title": "5人の勤務日",
+      "rows": [
+        [
+          "Aが月曜から",
+          "Bは水木、Dは月火金"
+        ],
+        [
+          "Aが火曜から",
+          "Bは水木、Dは月火金"
+        ],
+        [
+          "Aが水曜から",
+          "Bは火水、Dは月木金"
+        ]
+      ],
+      "progressive": false,
+      "caption": "5人の勤務日"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "問題に出る記号・名称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "問題に出る記号・名称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題に出る記号・名称",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "問題に出る記号・名称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "問題に出る記号・名称",
+      "reading": "イー"
+    }
+  ]
+}
