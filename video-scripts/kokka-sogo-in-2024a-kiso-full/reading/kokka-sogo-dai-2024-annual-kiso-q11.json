@@ -1,0 +1,326 @@
+{
+  "question_id": "kokka-sogo-dai-2024-annual-kiso-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007468.pdf#page=19",
+    "answer_url": "https://www.jinji.go.jp/content/000007468.pdf#page=40"
+  },
+  "original": {
+    "prompt": "ある店での商品A～Dの購買状況について、次のことが分かっているとき、論理的に確実にいえるのはどれか。",
+    "conditions": [
+      "○ いずれの客も、商品A、B、C、Dのうち少なくとも2種類の商品を購入する。",
+      "○ 商品Aを購入する客は、商品Cを購入する。",
+      "○ 商品Bを購入する客は、商品Bの他に少なくとも2種類の商品を購入する。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "商品Aを購入する客は、商品Dを購入しない。"
+      },
+      {
+        "label_official": "2",
+        "text": "商品Aを購入する客は、商品Bを購入する。"
+      },
+      {
+        "label_official": "3",
+        "text": "商品Bを購入する客は、商品Aを購入する。"
+      },
+      {
+        "label_official": "4",
+        "text": "商品Cを購入する客は、商品Dを購入する。"
+      },
+      {
+        "label_official": "5",
+        "text": "商品Dを購入する客は、商品Cを購入する。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "条件の含意について、条件に合うものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。条件の含意。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある店での商品エーからディーまでの購買状況について、次のことが分かっているとき、論理的に確実にいえるのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。いずれの客も、商品エー、ビー、シー、ディーのうち少なくとも2種類の商品を購入する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.condition03",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "条件。商品エーを購入する客は、商品シーを購入する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.condition04",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "条件。商品ビーを購入する客は、商品ビーの他に少なくとも2種類の商品を購入する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.choice05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。商品エーを購入する客は、商品ディーを購入しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.choice06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。商品エーを購入する客は、商品ビーを購入する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.choice07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。商品ビーを購入する客は、商品エーを購入する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.choice08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。商品シーを購入する客は、商品ディーを購入する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.choice09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。商品ディーを購入する客は、商品シーを購入する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q11.ask10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "条件の含意について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reveal11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。商品ディーを購入する客は、商品シーを購入する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q11.reason12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『商品ディーを購入する客は、商品シーを購入する』という内容でした。ディーを買う客がシーを買わないと仮定すると、エーを選べず、ビーを選んでもビー以外の2種類を確保できない。ディーだけでは2種類以上という条件を満たさないため、ディーを買う客は必ずシーを買う。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q11.reason13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『商品エーを購入する客は、商品ディーを購入しない』という内容でした。エーとシーとディーを買う客は、エーを買うとシーも買うという条件を満たす。ビーを買っていないので追加の条件もなく、ディーを買わないとは言えない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.reason14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『商品エーを購入する客は、商品ビーを購入する』という内容でした。エーとシーだけを買う客でも、2種類以上買うという条件を満たす。エーを買ったからといってビーまで買う必要はない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.reason15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『商品ビーを購入する客は、商品エーを購入する』という内容でした。ビー、シー、ディーの3種類を買う客は、ビー以外に少なくとも2種類買うという条件を満たす。この客はエーを購入しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.reason16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『商品シーを購入する客は、商品ディーを購入する』という内容でした。エーとシーの2種類だけを買う客がいても全条件に合う。この場合、シーを買うがディーは買っていない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.summary17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ディーだけでは2種類以上という条件を満たさないため、ディーを買う客は必ずシーを買う。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "商品Aを購入する客は、商品Dを購入しない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "商品Aを購入する客は、商品Bを購入する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "商品Bを購入する客は、商品Aを購入する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "商品Cを購入する客は、商品Dを購入する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason16"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "商品Dを購入する客は、商品Cを購入する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.reason12"
+      ],
+      "kind": "compare",
+      "title": "条件の含意",
+      "rows": [
+        [
+          "話題",
+          "条件の含意"
+        ],
+        [
+          "判断の根拠",
+          "ディーだけでは2種類以上という条件を満たさないため、ディーを買う客は必ずシーを買う"
+        ]
+      ],
+      "progressive": false,
+      "caption": "条件の含意"
+    }
+  ]
+}

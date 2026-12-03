@@ -1,0 +1,606 @@
+{
+  "question_id": "kokka-sogo-dai-2024-annual-kiso-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007468.pdf#page=30",
+    "answer_url": "https://www.jinji.go.jp/content/000007468.pdf#page=40"
+  },
+  "original": {
+    "prompt": "表は、ある国における五つの産業の規模別企業数を示したものである。これから確実にいえることとして最も妥当なのはどれか。",
+    "conditions": [
+      "中小企業、そのうち小規模、大企業、合計の順です。単位は社です。",
+      "建設業2019年。519259、499167、280、519539。",
+      "建設業2020年。467119、448293、291、467410。",
+      "建設業2021年。455269、435110、284、455553。",
+      "建設業2022年。430727、410820、272、430999。",
+      "製造業2019年。446499、394281、2036、448535。",
+      "製造業2020年。429468、373766、2044、431512。",
+      "製造業2021年。413339、358769、1957、415296。",
+      "製造業2022年。380517、327617、1961、382478。",
+      "運輸業2019年。81373、62361、251、81624。",
+      "運輸業2020年。74316、55287、245、74561。",
+      "運輸業2021年。73136、53255、251、73387。",
+      "運輸業2022年。67220、48326、236、67456。",
+      "金融業2019年。34672、33546、258、34930。",
+      "金融業2020年。30184、29187、253、30437。",
+      "金融業2021年。29959、28821、259、30218。",
+      "金融業2022年。27338、26180、271、27609。",
+      "不動産業2019年。352548、345065、303、352851。",
+      "不動産業2020年。325803、318962、276、326079。",
+      "不動産業2021年。319221、311568、296、319517。",
+      "不動産業2022年。299961、292610、316、300277。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2019年における、中小企業数に占める小規模企業数の割合は、運輸業が最も高く、不動産業が最も低い。"
+      },
+      {
+        "label_official": "2",
+        "text": "2022年における、合計企業数に占める小規模企業数の割合は、製造業が最も高く、建設業が最も低い。"
+      },
+      {
+        "label_official": "3",
+        "text": "金融業の合計企業数における、2019年から2020年にかけての減少率(絶対値)は、2021年から2022年にかけての減少率(絶対値)よりも大きい。"
+      },
+      {
+        "label_official": "4",
+        "text": "小規模企業における、各産業の2019年と2022年の企業数を比較すると、減少率(絶対値)が最も大きいのは建設業である。"
+      },
+      {
+        "label_official": "5",
+        "text": "大企業における、各産業の2019年と2022年の企業数を比較すると、増加率が最も大きいのは不動産業である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "規模別企業数について、最も妥当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q23.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。規模別企業数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q23.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表は、ある国における五つの産業の規模別企業数を示したものである。これから確実にいえることとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "中小企業、そのうち小規模、大企業、合計の順です。単位は社です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "建設業2019年。519259、499167、280、519539。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "建設業2020年。467119、448293、291、467410。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "建設業2021年。455269、435110、284、455553。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "建設業2022年。430727、410820、272、430999。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "製造業2019年。446499、394281、2036、448535。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "製造業2020年。429468、373766、2044、431512。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "製造業2021年。413339、358769、1957、415296。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition11",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "製造業2022年。380517、327617、1961、382478。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition12",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "運輸業2019年。81373、62361、251、81624。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition13",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "運輸業2020年。74316、55287、245、74561。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition14",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "運輸業2021年。73136、53255、251、73387。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition15",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "運輸業2022年。67220、48326、236、67456。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition16",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "金融業2019年。34672、33546、258、34930。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition17",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "金融業2020年。30184、29187、253、30437。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition18",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "金融業2021年。29959、28821、259、30218。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition19",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "金融業2022年。27338、26180、271、27609。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition20",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "不動産業2019年。352548、345065、303、352851。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition21",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "不動産業2020年。325803、318962、276、326079。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition22",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "不動産業2021年。319221、311568、296、319517。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.condition23",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "不動産業2022年。299961、292610、316、300277。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.figure_overview24",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "建設、製造、運輸、金融、不動産の5業種を、2019年から2022年について比較する表です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.choice25",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2019年における、中小企業数に占める小規模企業数の割合は、運輸業が最も高く、不動産業が最も低い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.choice26",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2022年における、合計企業数に占める小規模企業数の割合は、製造業が最も高く、建設業が最も低い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.choice27",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。金融業の合計企業数における、2019年から2020年にかけての減少率、絶対値、は、2021年から2022年にかけての減少率、絶対値、よりも大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.choice28",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。小規模企業における、各産業の2019年と2022年の企業数を比較すると、減少率、絶対値、が最も大きいのは建設業である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.choice29",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。大企業における、各産業の2019年と2022年の企業数を比較すると、増加率が最も大きいのは不動産業である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q23.ask30",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "規模別企業数について、最も妥当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.reveal31",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。金融業の合計企業数における。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.reason32",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "使う条件は、金融業34930、30437、30218、27609社です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q23.reason33",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『金融業の合計企業数における』という内容でした。金融業の合計企業数は2019年から2020年に34930から30437へ約12.9パーセント減少した。2021年から2022年は30218から27609へ約8.6パーセントの減少であり、前の期間の減少率が大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.reason34",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『2019年における、中小企業数に占める小規模企業数の割合は、運輸業が最も高く、不動産業が最も低い』という内容でした。2019年の運輸業は62361を割る81373で約76.6パーセント、不動産業は345065を割る352548で約97.9パーセントになる。少なくとも両者の大小関係が選択肢と逆である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.reason35",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『2022年における、合計企業数に占める小規模企業数の割合は、製造業が最も高く、建設業が最も低い』という内容でした。2022年の製造業では327617を割る382478で約85.7パーセントである。建設業は410820を割る430999で約95.3パーセントなので、製造業が最高で建設業が最低とはいえない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.reason36",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『小規模企業における、各産業の2019年と2022年の企業数を比較すると、減少率、絶対値、が最も大きいのは建設業である』という内容でした。2019～2022年の小規模建設業の減少率は約17.7パーセントである。運輸業では 、62361マイナス48326、を割る62361 で約22.5パーセント減少し、建設業より大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.reason37",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『大企業における、各産業の2019年と2022年の企業数を比較すると、増加率が最も大きいのは不動産業である』という内容でした。2022年の大企業数は、不動産業も金融業も2019年より13社多い。基準年の金融業は258社、不動産業は303社なので、金融業の増加率の方が高い。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q23.summary38",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2021年から2022年は30218から27609へ約8.6パーセントの減少であり、前の期間の減少率が大きい。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2019年における、中小企業数に占める小規模企業数の割合は、運輸業が最も高く、不動産業が最も低い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason34"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2022年における、合計企業数に占める小規模企業数の割合は、製造業が最も高く、建設業が最も低い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason35"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "金融業の合計企業数における、2019年から2020年にかけての減少率(絶対値)は、2021年から2022年にかけての減少率(絶対値)よりも大きい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason33"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "小規模企業における、各産業の2019年と2022年の企業数を比較すると、減少率(絶対値)が最も大きいのは建設業である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason36"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "大企業における、各産業の2019年と2022年の企業数を比較すると、増加率が最も大きいのは不動産業である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason37"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "path": "figures/kokka-sogo-dai-2024-annual-kiso-q23-1.png"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-sogo-dai/2024/kiso/q23.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q23.reason32",
+        "q23.reason33"
+      ],
+      "kind": "calc",
+      "title": "規模別企業数",
+      "rows": [
+        [
+          "使う条件",
+          "金融業34,930・30,437・30,218・27,609社"
+        ],
+        [
+          "途中の考え方",
+          "金融業の合計企業数は2019年から2020年に34930から30437へ約12.9パーセント減少した"
+        ],
+        [
+          "結論",
+          "2021年から2022年は30218から27609へ約8.6パーセントの減少であり、前の期間の減少率が大きい"
+        ]
+      ],
+      "progressive": true,
+      "caption": "規模別企業数",
+      "pinned_numbers": [
+        "金融業34,930・30,437・30,218・27,609社"
+      ]
+    }
+  ]
+}

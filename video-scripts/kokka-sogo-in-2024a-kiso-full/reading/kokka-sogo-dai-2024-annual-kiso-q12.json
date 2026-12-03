@@ -1,0 +1,352 @@
+{
+  "question_id": "kokka-sogo-dai-2024-annual-kiso-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007468.pdf#page=20",
+    "answer_url": "https://www.jinji.go.jp/content/000007468.pdf#page=40"
+  },
+  "original": {
+    "prompt": "ある小学校の児童100人が、遠足で動物園か水族館のいずれかに行く。この児童たちの学年、弁当の中身、行き先について、次のことが分かっているとき、「低学年でおにぎり入りの弁当を持って水族館に行く児童」と人数が等しくなるのは次のうちではどれか。",
+    "conditions": [
+      "○ 低学年(1～3年生)は40人、高学年(4～6年生)は60人である。",
+      "○ おにぎり入りの弁当の児童は80人、おにぎり無しの弁当の児童は20人である。",
+      "○ 動物園に行く児童は50人、水族館に行く児童は50人である。",
+      "○ 高学年で水族館に行く児童は40人である。",
+      "○ 「高学年でおにぎり無しの弁当を持って動物園に行く児童」と、「低学年でおにぎり無しの弁当を持って水族館に行く児童」は、共に10人である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "低学年でおにぎり入りの弁当を持って動物園に行く児童"
+      },
+      {
+        "label_official": "2",
+        "text": "低学年でおにぎり無しの弁当を持って動物園に行く児童"
+      },
+      {
+        "label_official": "3",
+        "text": "低学年でおにぎり無しの弁当を持って水族館に行く児童"
+      },
+      {
+        "label_official": "4",
+        "text": "高学年でおにぎり入りの弁当を持って動物園に行く児童"
+      },
+      {
+        "label_official": "5",
+        "text": "高学年でおにぎり入りの弁当を持って水族館に行く児童"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "三条件のクロス集計について、条件に合うものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。三条件のクロス集計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある小学校の児童100人が、遠足で動物園か水族館のいずれかに行く。この児童たちの学年、弁当の中身、行き先について、次のことが分かっているとき、「低学年でおにぎり入りの弁当を持って水族館に行く児童」と人数が等しくなるのは次のうちではどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。低学年、1～3年生、は40人、高学年、4～6年生、は60人である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.condition03",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "条件。おにぎり入りの弁当の児童は80人、おにぎり無しの弁当の児童は20人である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.condition04",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "条件。動物園に行く児童は50人、水族館に行く児童は50人である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.condition05",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "条件。高学年で水族館に行く児童は40人である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.condition06",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "条件。「高学年でおにぎり無しの弁当を持って動物園に行く児童」と、「低学年でおにぎり無しの弁当を持って水族館に行く児童」は、共に10人である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.choice07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。低学年でおにぎり入りの弁当を持って動物園に行く児童。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.choice08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。低学年でおにぎり無しの弁当を持って動物園に行く児童。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.choice09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。低学年でおにぎり無しの弁当を持って水族館に行く児童。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.choice10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。高学年でおにぎり入りの弁当を持って動物園に行く児童。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.choice11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。高学年でおにぎり入りの弁当を持って水族館に行く児童。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.ask12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "三条件のクロス集計について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.reveal13",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。低学年でおにぎり無しの弁当を持って動物園に行く児童。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.reason14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『低学年でおにぎり無しの弁当を持って動物園に行く児童』という内容でした。水族館50人のうち低学年は10人で、その全員がおにぎり無しなので問われた人数は0人である。おにぎり無し計20人は低学年の水族館10人と高学年の動物園10人で尽き、低学年のおにぎり無し、動物園も0人になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.reason15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『低学年でおにぎり入りの弁当を持って動物園に行く児童』という内容でした。低学年で水族館へ行く10人は全員おにぎり無しである。おにぎり無しの計20人の残りも高学年の動物園行きに割り当てられるため、低学年で動物園に行く30人は全員おにぎり入りである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.reason16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『低学年でおにぎり無しの弁当を持って水族館に行く児童』という内容でした。低学年でおにぎり無しの弁当を持ち、水族館に行く児童は条件で10人と与えられている。問われた組合せは0人である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.reason17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『高学年でおにぎり入りの弁当を持って動物園に行く児童』という内容でした。高学年の動物園行きは60マイナス40イコール20人で、そのうち10人がおにぎり無しである。おにぎり入りの10人は、問われた0人とは異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.reason18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『高学年でおにぎり入りの弁当を持って水族館に行く児童』という内容でした。おにぎり無しの20人は高学年の動物園と低学年の水族館に各10人ずつ分かれる。高学年の水族館行き40人にはおにぎり無しがいないので、40人全員がおにぎり入りである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.summary19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "おにぎり無し計20人は低学年の水族館10人と高学年の動物園10人で尽き、低学年のおにぎり無し、動物園も0人になる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "低学年でおにぎり入りの弁当を持って動物園に行く児童",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.reason15"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "低学年でおにぎり無しの弁当を持って動物園に行く児童",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.reason14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "低学年でおにぎり無しの弁当を持って水族館に行く児童",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.reason16"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "高学年でおにぎり入りの弁当を持って動物園に行く児童",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.reason17"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "高学年でおにぎり入りの弁当を持って水族館に行く児童",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.reason18"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.reason14"
+      ],
+      "kind": "compare",
+      "title": "三条件のクロス集計",
+      "rows": [
+        [
+          "話題",
+          "三条件のクロス集計"
+        ],
+        [
+          "判断の根拠",
+          "おにぎり無し計20人は低学年の水族館10人と高学年の動物園10人で尽き、低学年のおにぎり無し、動物園も0人になる"
+        ]
+      ],
+      "progressive": false,
+      "caption": "三条件のクロス集計"
+    }
+  ]
+}

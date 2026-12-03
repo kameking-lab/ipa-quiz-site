@@ -1,0 +1,399 @@
+{
+  "question_id": "kokka-sogo-dai-2024-annual-kiso-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007468.pdf#page=29",
+    "answer_url": "https://www.jinji.go.jp/content/000007468.pdf#page=40"
+  },
+  "original": {
+    "prompt": "図は、ある地域の大学・大学院・短期大学・高等専門学校のインターンシップの実施率を示す。いずれの年度も、その年度の高等専門学校の数を1とすると、大学の数は13.0～14.0、大学院は10.0～11.0、短期大学は5.0～6.0とする。大学は学部のみを指す。これから確実にいえることとして最も妥当なのはどれか。",
+    "conditions": [
+      "2013、2015、2017、2019、2021年度の順に、パーセントで読みます。",
+      "大学。95、95、90、70、65。",
+      "大学院。40、50、45、25、20。",
+      "短期大学。90、90、80、40、35。",
+      "高等専門学校。100、100、95、100、90。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2015年度における、大学院と短期大学のインターンシップ実施校数を比較すると、大学院の方が多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "2017年度と2019年度における、大学・大学院・短期大学・高等専門学校のインターンシップ実施校数のうち短期大学の占める割合は、2019年度の方が大きい。"
+      },
+      {
+        "label_official": "3",
+        "text": "2019年度における、短期大学と高等専門学校のインターンシップ実施校数を比較すると、高等専門学校の方が多い。"
+      },
+      {
+        "label_official": "4",
+        "text": "2021年度における、大学と短期大学の学校数の合計に対する、インターンシップを実施しているそれらの学校数の合計の割合は、3分の2を超えている。"
+      },
+      {
+        "label_official": "5",
+        "text": "表中の五つの年度における、大学と大学院のインターンシップ実施校数を比較すると、大学が大学院の3倍を超える年度がある。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "率と母数の範囲について、最も妥当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q22.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。率と母数の範囲。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、ある地域の大学、大学院、短期大学、高等専門学校のインターンシップの実施率を示す。いずれの年度も、その年度の高等専門学校の数を1とすると、大学の数は13.0～14.0、大学院は10.0～11.0、短期大学は5.0～6.0とする。大学は学部のみを指す。これから確実にいえることとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "2013、2015、2017、2019、2021年度の順に、パーセントで読みます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "大学。95、95、90、70、65。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "大学院。40、50、45、25、20。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "短期大学。90、90、80、40、35。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "高等専門学校。100、100、95、100、90。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.figure_overview08",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸は2013年度から2021年度、縦軸は実施率です。大学、大学院、短期大学、高等専門学校の4本の折れ線を比べます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.choice09",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2015年度における、大学院と短期大学のインターンシップ実施校数を比較すると、大学院の方が多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.choice10",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2017年度と2019年度における、大学、大学院、短期大学、高等専門学校のインターンシップ実施校数のうち短期大学の占める割合は、2019年度の方が大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.choice11",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2019年度における、短期大学と高等専門学校のインターンシップ実施校数を比較すると、高等専門学校の方が多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.choice12",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2021年度における、大学と短期大学の学校数の合計に対する、インターンシップを実施しているそれらの学校数の合計の割合は、3分の2を超えている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.choice13",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。表中の五つの年度における、大学と大学院のインターンシップ実施校数を比較すると、大学が大学院の3倍を超える年度がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.ask14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "率と母数の範囲について、最も妥当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.reveal15",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。表中の五つの年度における、大学と大学院のインターンシップ実施校数を比較すると、大学が大学院の3倍を超える年度がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.reason16",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "使う条件は、対象は5年度、学校の種類ごとの割合です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.reason17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『表中の五つの年度における、大学と大学院のインターンシップ実施校数を比較すると、大学が大学院の3倍を超える年度がある』という内容でした。2021年度は高専1校当たりで換算すると、大学の実施数は少なくとも13かける0.65イコール8.45となる。大学院の実施数は最大でも11かける0.20イコール2.2なので、大学はその3倍を超える。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.reason18",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『2015年度における、大学院と短期大学のインターンシップ実施校数を比較すると、大学院の方が多い』という内容でした。2015年度の大学院は実施率50パーセントで、学校数が高専の10倍なら実施数は5倍になる。短期大学が高専の6倍で実施率90パーセントなら5.4倍になるため、大学院の方が多いとは限らない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.reason19",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『2017年度と2019年度における』という内容でした。実施する短期大学の割合は、2017年度は他校種を上限、短大を下限にしても4を割る22.5で約18パーセントである。2019年度は短大を上限、他校種を下限にしても2.4を割る15で16パーセントなので、2019年度の方が大きいとはいえない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.reason20",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『2019年度における、短期大学と高等専門学校のインターンシップ実施校数を比較すると、高等専門学校の方が多い』という内容でした。2019年度の短大の実施率は40パーセントで、短大の学校数は高専の5倍以上である。実施数は高専の総数の2倍以上になり、全校が実施している高専より多い。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.reason21",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『2021年度における、大学と短期大学の学校数の合計に対する、インターンシップを実施しているそれらの学校数の合計の割合は、3分の2を超えている』という内容でした。2021年度の大学の実施率は約65パーセント、短大は約35パーセントである。二つの校種を合わせた割合は、高い方の65パーセントすら超えず、3分の2に達しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.summary22",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "大学院の実施数は最大でも11かける0.20イコール2.2なので、大学はその3倍を超える。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2015年度における、大学院と短期大学のインターンシップ実施校数を比較すると、大学院の方が多い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason18"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2017年度と2019年度における、大学・大学院・短期大学・高等専門学校のインターンシップ実施校数のうち短期大学の占める割合は、2019年度の方が大きい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason19"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2019年度における、短期大学と高等専門学校のインターンシップ実施校数を比較すると、高等専門学校の方が多い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason20"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2021年度における、大学と短期大学の学校数の合計に対する、インターンシップを実施しているそれらの学校数の合計の割合は、3分の2を超えている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason21"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "表中の五つの年度における、大学と大学院のインターンシップ実施校数を比較すると、大学が大学院の3倍を超える年度がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason17"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "path": "figures/kokka-sogo-dai-2024-annual-kiso-q22-1.png"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-sogo-dai/2024/kiso/q22.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.reason16",
+        "q22.reason17"
+      ],
+      "kind": "calc",
+      "title": "率と母数の範囲",
+      "rows": [
+        [
+          "使う条件",
+          "対象は5年度、学校の種類ごとの割合"
+        ],
+        [
+          "途中の考え方",
+          "2021年度は高専1校当たりで換算すると、大学の実施数は少なくとも13かける0.65イコール8.45となる"
+        ],
+        [
+          "結論",
+          "大学院の実施数は最大でも11かける0.20イコール2.2なので、大学はその3倍を超える"
+        ]
+      ],
+      "progressive": true,
+      "caption": "率と母数の範囲",
+      "pinned_numbers": [
+        "対象は5年度",
+        "学校の種類ごとの割合"
+      ]
+    }
+  ]
+}
