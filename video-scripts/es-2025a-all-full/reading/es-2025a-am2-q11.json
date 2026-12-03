@@ -1,0 +1,267 @@
+{
+  "question_id": "es-2025a-am2-q11",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_es_am2_qs.pdf#page=8",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_es_am2_ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "マイコンに供給するクロックとシリアル通信ポートに使用するクロックとを共用するマイコンシステムがある。nが自然数のとき、クロックを2ⁿ分の1に分周して57.6kビット/秒の通信速度が得られるクロック周波数は何MHzか。ここで、シリアル通信ポートのクロックの誤差は5%以内とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "52"
+      },
+      {
+        "label_official": "イ",
+        "text": "60"
+      },
+      {
+        "label_official": "ウ",
+        "text": "66"
+      },
+      {
+        "label_official": "エ",
+        "text": "72"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "57.6キロビット毎秒を誤差5％以内で得るには、2のn乗で分周する元の周波数は何MHzか。",
+    "direction": "correct",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。分周と通信クロック。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "クロック発生器からマイコンへ直結する経路と、分周器を通ってシリアル通信ポートに入る経路があります。ポートの先に伝送線路があります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マイコンに供給するクロックとシリアル通信ポートに使用するクロックとを共用するマイコンシステムがある。nが自然数のとき、クロックを2のn乗分の1に分周して57.6kビット/秒の通信速度が得られるクロック周波数は何MHzか。ここで、シリアル通信ポートのクロックの誤差は5%以内とする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。52 MHz。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。60 MHz。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。66 MHz。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。72 MHz。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "57.6キロビット毎秒を誤差5％以内で得るには、2のn乗で分周する元の周波数は何MHzか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。60 MHzです。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。52 MHzを1,024分の1にすると約50.78キロビット毎秒です。下限の54.72を下回ります。分周比を半分にすると2倍に跳ね上がります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。60 MHzは毎秒60,000,000回です。2の10乗は1,024なので、60,000,000を1,024で割ると毎秒約58,594回です。通信速度に直すと約58.59キロビット毎秒です。57.6との差を57.6で割ると約1.73％で、許容される5％以内です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。66 MHzを1,024分の1にすると約64.45キロビット毎秒です。上限60.48を超えます。分周比を2倍にすると今度は下限を下回ります。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。72 MHzを1,024分の1にすると約70.31キロビット毎秒で、上限60.48を超えます。2,048分の1にすると約35.16で下限を下回ります。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "分周の問題は、目標の許容範囲を先に出し、2のべき乗で割った候補と比べます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "52",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "60",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "66",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "72",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "symbol": "MHz",
+      "reading": "メガヘルツ"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/es-2025a-am2-q11-1.png",
+      "page": 8,
+      "bbox": [
+        111,
+        474,
+        401,
+        607
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "許容範囲と分周後の速度",
+      "pinned_numbers": [
+        [
+          "目標速度",
+          "57.6 kbit/s"
+        ],
+        [
+          "許容誤差",
+          "5%"
+        ]
+      ],
+      "rows": [
+        [
+          "許容範囲",
+          "54.72〜60.48 kbit/s"
+        ],
+        [
+          "分周比",
+          "2¹⁰ = 1,024"
+        ],
+        [
+          "60 MHzを分周",
+          "約58.59 kbit/s"
+        ],
+        [
+          "相対誤差",
+          "約1.73%"
+        ]
+      ],
+      "progressive": true,
+      "caption": "周波数を分周比で割り、許容範囲を確認",
+      "after_segment": "reason-14"
+    }
+  ]
+}
