@@ -1,0 +1,129 @@
+{
+  "question_id": "katei-shoku-chori-2025-second-gakka-q03",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku2_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku2_kaito.pdf#page=1",
+    "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
+  },
+  "original": {
+    "prompt": "精白米200 gの炊飯に必要な水の量を計算しなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "300 g"
+  },
+  "ask": {
+    "text": "精白米200 gを炊くのに必要な水は何gですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。炊飯の水量。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "精白米200 gの炊飯に必要な水の量を計算しなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "精白米200 gを炊くのに必要な水は何gですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は300 gです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "この設問では水の重さを米の1.5倍とします。米200 gに1.5を掛けると、水は300 gです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-06",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "米の重さと水の倍率を確かめてから掛けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": null,
+      "verdict": "correct",
+      "judgement_span": "300 g",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-05"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-05"
+      ],
+      "kind": "calc",
+      "title": "炊飯の水量",
+      "rows": [
+        [
+          "水の量",
+          "200 × 1.5 = 300 g"
+        ]
+      ],
+      "progressive": false,
+      "pinned_numbers": [
+        [
+          "精白米",
+          "200 g"
+        ],
+        [
+          "加水倍率",
+          "1.5倍"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "質量の単位",
+      "reading": "グラム"
+    }
+  ]
+}

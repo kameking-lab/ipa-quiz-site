@@ -1,0 +1,150 @@
+{
+  "question_id": "katei-shoku-chori-2025-second-gakka-q20",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku2_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku2_kaito.pdf#page=1",
+    "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
+  },
+  "original": {
+    "prompt": "ただし，1人分は150 gとし，塩分濃度は0.8%とする。（1）の場合，塩は小さじで何杯か，整数又は分数で答えなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "小さじ1/5杯"
+  },
+  "ask": {
+    "text": "問題11の条件で使う塩は小さじ何杯ですか。整数又は分数で答えなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。塩の小さじ換算。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、1人分は150 gとし、塩分濃度は0.8%とする。2人分を作り、塩としょうゆが受け持つ塩分の割合が1対1の場合、塩は小さじで何杯か、整数又は分数で答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題11の条件で使う塩は小さじ何杯ですか。整数又は分数で答えなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は小さじ5分の1杯です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "1人150 gで2人分、塩分0.8%、塩としょうゆは1対1です。前の計算で塩は1.2 gでした。小さじ1杯の塩を6 gとして割ると0.2杯、分数で5分の1杯です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-06",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "必要な重さを1杯の重さで割ると、杯数が出ます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": null,
+      "verdict": "correct",
+      "judgement_span": "小さじ1/5杯",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-05"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-05"
+      ],
+      "kind": "calc",
+      "title": "塩の小さじ換算",
+      "rows": [
+        [
+          "使用する塩",
+          "1.2 g"
+        ],
+        [
+          "小さじ換算",
+          "1.2 ÷ 6 = 0.2杯"
+        ],
+        [
+          "分数",
+          "1/5杯"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "1人分・人数",
+          "150 g・2人"
+        ],
+        [
+          "塩分濃度",
+          "0.8%"
+        ],
+        [
+          "塩の分：しょうゆの分",
+          "1：1"
+        ],
+        [
+          "塩小さじ1杯",
+          "6 g"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "質量の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}
