@@ -1,0 +1,227 @@
+{
+  "question_id": "kanken-4-2026-round1-gakka-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kanken.or.jp/kanken/grades/sample/data/outline_degree_example_4m_3.pdf",
+    "answer_url": "https://www.kanken.or.jp/kanken/grades/sample/data/outline_degree_example_4k_3.pdf",
+    "official_question_label": "（二）4"
+  },
+  "original": {
+    "prompt": "カタカナにあてはまる漢字を選びなさい。\n敬ショウをつけて名前を呼ぶ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "称"
+      },
+      {
+        "label_official": "イ",
+        "text": "精"
+      },
+      {
+        "label_official": "ウ",
+        "text": "唱"
+      },
+      {
+        "label_official": "エ",
+        "text": "召"
+      },
+      {
+        "label_official": "オ",
+        "text": "紹"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "カタカナのしょうにあてはまる漢字を一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。同音と同訓の漢字。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "線の付いたカタカナにあてはまる漢字を、アからオの中から一つ選びなさい。問題の文です。けいしょうをつけて名前を呼ぶ。漢字に直すのは、熟語の二字目にあるしょうです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。名称のしょう。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。精密のせい。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。合唱のしょう。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。召し上がるのめす。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。紹介のしょう。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "カタカナのしょうにあてはまる漢字を一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア。名称のしょうです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「名称のしょう」です。敬称とは、たとえば名前にさんや先生を付けて、相手への敬意を表す呼び方です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「合唱のしょう」です。唱は歌うことを指すので、呼び名の意味には称を使います。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "名前に添えて敬意を表す言葉は、名称の「しょう」を使って敬称と書きます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "称",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "精",
+      "error_span": "精",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "唱",
+      "error_span": "唱",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "召",
+      "error_span": "召",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "紹",
+      "error_span": "紹",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "敬称と合唱",
+      "rows": [
+        [
+          "称",
+          "呼び名・名称"
+        ],
+        [
+          "唱",
+          "声に出して歌う"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}
