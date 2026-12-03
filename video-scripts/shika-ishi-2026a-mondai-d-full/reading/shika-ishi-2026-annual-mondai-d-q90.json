@@ -1,0 +1,113 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-d-q90",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02d_01.pdf#page=52",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf#page=2",
+    "data_path": "data/questions/shika-ishi/latest-two.json"
+  },
+  "original": {
+    "prompt": "500 人のある集団に対して、感度0.80 の歯周病スクリーニング検査を実施した\nところ、真陽性者数は200 人であった。この集団における歯周病の有病率を求め\nよ。\n　ただし、小数点以下第1 位を四捨五入すること。\n解答：①\n②％\n①　　②\n0 　　0\n1 　　1\n2 　　2\n3 　　3\n4 　　4\n5 　　5\n6 　　6\n7 　　7\n8 　　8\n9 　　9",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "50"
+  },
+  "ask": {
+    "text": "500人に感度0.80の検査を行い真陽性が200人だった。有病率は何%か。小数点以下第1位を四捨五入せよ。",
+    "direction": "correct",
+    "selection": "numeric"
+  },
+  "symbols": [],
+  "figures": [],
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問90。検査感度と歯周病有病率。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "500 人のある集団に対して、感度0.80 の歯周病スクリーニング検査を実施した\nところ、真陽性者数は200 人であった。この集団における歯周病の有病率を求め\nよ。\n　ただし、小数点以下第1 位を四捨五入すること。\n解答欄には、指定された位の数字を1桁ずつマークします。各位の候補は0から9です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "500人に感度0.80の検査を行い真陽性が200人だった。有病率は何%か。小数点以下第1位を四捨五入せよ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は50%です。記入する数字は、5と0です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "explain",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "感度＝真陽性者数÷実際の有病者数なので、有病者数＝200÷0.80＝250人。有病率＝250÷500×100＝50％。①に5、②に0を記入する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "感度は病気のある人のうち陽性になった割合です。その母数を逆算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "explain",
+      "kind": "calc",
+      "title": "検査感度と歯周病有病率",
+      "pinned_numbers": [
+        [
+          "対象人数",
+          "500人"
+        ],
+        [
+          "感度",
+          "0.80"
+        ],
+        [
+          "真陽性",
+          "200人"
+        ]
+      ],
+      "rows": [
+        [
+          "結果",
+          "50%"
+        ]
+      ],
+      "caption": "条件を順に使って求める"
+    }
+  ]
+}
