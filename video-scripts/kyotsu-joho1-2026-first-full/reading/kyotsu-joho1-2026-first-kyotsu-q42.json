@@ -1,0 +1,490 @@
+{
+  "question_id": "kyotsu-joho1-2026-first-kyotsu-q42",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017564.pdf&n=2026_ol_27_joho1.pdf#page=24",
+    "answer_url": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006055.pdf&n=R8_%E3%80%90%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+    "attribution": "出典：独立行政法人大学入試センター 令和8年度 本試験「情報Ⅰ」第3問 コ。解説は過去問AIの独自作成。",
+    "official_question_label": "第3問 コ"
+  },
+  "original": {
+    "prompt": "次に，Y さんは問１で整理した考え方に基づき，昨年の６人目までの来訪者の到着時刻を用いて２人目以降の来訪者の待ち時間を求めるプログラムを作成した（図２）。(01)行目の変数taiken は体験時間を表す変数で，昨年の体験時間（３分間）を表す数値３を代入している。配列Touchaku，Kaishi，Shuryou はそれぞれ，各来訪者の到着時刻，開始時刻，終了時刻を格納する。すべての配列の添字は１から始まり，来訪者の到着順を表している。例えば，各配列の添字１の要素には，１人目の来訪者に関する値を格納する。配列Touchaku の各要素には来訪者の到着時刻を設定し，配列Kaishi，Shuryou の各要素は０で初期化する。(03)行目では，関数「要素数」を用いて変数kyakusu に来訪者数を代入する。\n\n【関数の説明】要素数(配列)…引数として配列が与えられ，その配列の要素数を返す。例えば，配列X が[6, 9, 1]であるとき，要素数(X)は３となる。\n\n(06)行目では，１人目の終了時刻を設定する。(07)～(10)行目の繰り返しでは，i 番目の来訪者の開始時刻，終了時刻，待ち時間を順に求める。(08)行目で関数「最大値」を用いて開始時刻を，(09)行目で終了時刻を求める。(10)行目で待ち時間を表示する。\n\n【関数の説明】最大値(x, y)…引数として与えられた二つの値の最大値を返す。例えば，最大値(1, 5)は５となり，最大値(2, 2)は２となる。\n\n```text\n(01) taiken = 3\n(02) Touchaku = [0, 3, 4, 10, 11, 12]\n(03) kyakusu = 要素数(Touchaku)\n(04) Kaishi = [0, 0, 0, 0, 0, 0]\n(05) Shuryou = [0, 0, 0, 0, 0, 0]\n(06) Shuryou[1] = taiken\n(07) i を 2 から kyakusu まで 1 ずつ増やしながら繰り返す:\n(08)     Kaishi[i] = 最大値(［カ］, ［キ］)\n(09)     Shuryou[i] = ［ク］\n(10)     表示する(i, \"人目の待ち時間：\", ［ケ］ − ［コ］, \"分間\")\n```\n\n解答欄 コ に答えよ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "0",
+        "text": "Touchaku[i − 1]"
+      },
+      {
+        "label_official": "1",
+        "text": "Shuryou[i − 1]"
+      },
+      {
+        "label_official": "2",
+        "text": "Touchaku[i]"
+      },
+      {
+        "label_official": "3",
+        "text": "Shuryou[i]"
+      },
+      {
+        "label_official": "4",
+        "text": "Touchaku[i + 1]"
+      },
+      {
+        "label_official": "5",
+        "text": "Shuryou[i + 1]"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "本人の開始時刻から何を引けば待ち時間になるか。空欄コを1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q42.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。待ち時間の引く値。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に、Y さんは問1で整理した考え方に基づき、昨年の6人目までの来訪者の到着時刻を用いて2人目以降の来訪者の待ち時間を求めるプログラムを作成した(図2)。1行目の変数taiken は体験時間を表す変数で、昨年の体験時間(3分間)を表す数値3を代入している。配列Touchaku、Kaishi、Shuryou はそれぞれ、各来訪者の到着時刻、開始時刻、終了時刻を格納する。すべての配列の添字は1から始まり、来訪者の到着順を表している。例えば、各配列の添字1の要素には、1人目の来訪者に関する値を格納する。配列Touchaku の各要素には来訪者の到着時刻を設定し、配列Kaishi、Shuryou の各要素は0で初期化する。3行目では、関数「要素数」を用いて変数kyakusu に来訪者数を代入する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関数の説明です。配列の要素数。引数として配列が与えられ、その配列の要素数を返す。例えば、配列X が順に6、9、1であるとき、Xの要素数は3となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.c05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "6行目では、1人目の終了時刻を設定する。7行目から10行目の繰り返しでは、i 番目の来訪者の開始時刻、終了時刻、待ち時間を順に求める。8行目で関数「最大値」を用いて開始時刻を、9行目で終了時刻を求める。10行目で待ち時間を表示する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.c06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関数の説明です。xとyの最大値。引数として与えられた二つの値の最大値を返す。例えば、1と5の最大値は5となり、2と2の最大値は2となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.c07",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "図2のプログラムです。1行目、taiken に3を入れます。2行目、Touchaku の中身は順に0、3、4、10、11、12です。3行目、Touchaku の要素数を kyakusu に入れます。4行目と5行目、Kaishi と Shuryou をそれぞれ6個の0で初期化します。6行目、Shuryou の1番目に taiken を入れます。7行目、i を2から kyakusu まで1ずつ増やします。繰り返す中身は次の3行です。8行目、空欄カと空欄キの最大値を Kaishi の i 番目に入れます。9行目、空欄クを Shuryou の i 番目に入れます。10行目、i 人目の待ち時間として、空欄ケから空欄コを引いた値を分単位で表示します。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.c08",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "解答欄コ に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.c09",
+      "role": "choice",
+      "source_ref": "choices[0]",
+      "say": "0番。配列Touchakuのi 引く 1番目。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q42.c10",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。配列Shuryouのi 引く 1番目。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q42.c11",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。配列Touchakuのi番目。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q42.c12",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。配列Shuryouのi番目。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q42.c13",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。配列Touchakuのi 足す 1番目。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q42.c14",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。配列Shuryouのi 足す 1番目。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q42.c15",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本人の開始時刻から何を引けば待ち時間になるか。空欄コを1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.c16",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は2番、配列Touchakuのi番目です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q42.c17",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "今回は引き算の後ろ側を決めます。待ち始めは、本人が会場に着いた時点です。Touchaku は到着時刻の並びです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.c18",
+      "role": "reason",
+      "source_ref": "choices[0]",
+      "say": "0番は「配列Touchakuのi 引く 1番目」でした。本人が待ち始めた時刻を引くので、直前の来訪者の到着時刻は使わない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q42.c19",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「配列Shuryouのi 引く 1番目」でした。直前の来訪者が終わった時刻から数えても、本人の到着後の待ち時間にならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q42.c20",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「配列Touchakuのi番目」でした。本人の到着時刻 配列Touchakuのi番目 が待ち始めの時刻であり、開始時刻からこれを引く。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q42.c21",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「配列Shuryouのi番目」でした。本人の終了時刻の方が開始より後なので、これを引くと体験時間の符号を反転した値になる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q42.c22",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「配列Touchakuのi 足す 1番目」でした。次の人の到着は本人の待ち始めと関係がない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q42.c23",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「配列Shuryouのi 足す 1番目」でした。次の人の終了時刻は未計算で、最後の反復では範囲外にアクセスする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q42.c24",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "2つの時刻は同じ人のものを使い、添字をそろえましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "0",
+      "verdict": "incorrect",
+      "judgement_span": "Touchaku[i − 1]",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.c18"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Shuryou[i − 1]",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.c19"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Touchaku[i]",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.c20"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Shuryou[i]",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.c21"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Touchaku[i + 1]",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.c22"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Shuryou[i + 1]",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42.c23"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q42.c17",
+        "q42.c18",
+        "q42.c19",
+        "q42.c20",
+        "q42.c21",
+        "q42.c22",
+        "q42.c23",
+        "q42.c24"
+      ],
+      "kind": "compare",
+      "title": "待ち時間の引く値",
+      "rows": [
+        [
+          "本人の開始",
+          "Kaishi[i]"
+        ],
+        [
+          "本人の到着",
+          "Touchaku[i]"
+        ],
+        [
+          "差",
+          "本人の待ち時間"
+        ]
+      ],
+      "progressive": false,
+      "caption": "差 本人の待ち時間"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q42-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "formula",
+      "audio_mode": "full",
+      "gist_note": "列名・値または式を順に読む。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "x",
+      "meaning": "演算や関数の1つ目の入力",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "プログラミング部長",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "X",
+      "meaning": "配列の例または補正を試す観測点",
+      "reading": "エックス"
+    },
+    {
+      "literal": "i",
+      "meaning": "来訪者の到着順を表す添字",
+      "reading": "アイ"
+    },
+    {
+      "literal": "y",
+      "meaning": "演算や関数の2つ目の入力",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "taiken",
+      "meaning": "ゲームの体験時間",
+      "reading": "たいけん"
+    },
+    {
+      "literal": "kyakusu",
+      "meaning": "来訪者数",
+      "reading": "きゃくすう"
+    },
+    {
+      "literal": "Touchaku",
+      "meaning": "到着時刻を入れる配列",
+      "reading": "とうちゃく"
+    },
+    {
+      "literal": "Kaishi",
+      "meaning": "開始時刻を入れる配列",
+      "reading": "かいし"
+    },
+    {
+      "literal": "Shuryou",
+      "meaning": "終了時刻を入れる配列",
+      "reading": "しゅうりょう"
+    }
+  ]
+}

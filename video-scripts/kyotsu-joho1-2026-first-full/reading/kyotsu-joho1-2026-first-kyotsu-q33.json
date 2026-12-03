@@ -1,0 +1,536 @@
+{
+  "question_id": "kyotsu-joho1-2026-first-kyotsu-q33",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017564.pdf&n=2026_ol_27_joho1.pdf#page=22",
+    "answer_url": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006055.pdf&n=R8_%E3%80%90%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+    "attribution": "出典：独立行政法人大学入試センター 令和8年度 本試験「情報Ⅰ」第3問 ア。解説は過去問AIの独自作成。",
+    "official_question_label": "第3問 ア"
+  },
+  "original": {
+    "prompt": "プログラミング部は毎年，文化祭で来訪者が体験できるゲーム作品を１点展示しており，部長のY さんは今年の展示方法を検討している。ゲームはできるだけ長く楽しんでもらいたいが，体験まで来訪者をあまり長時間待たせたくない。そこで，１人あたりのゲームの体験時間を決めるために，昨年のデータを用いて，体験時間を変えると来訪者の待ち時間がどのくらい変わるかを調べることにした。\n\nまずY さんは，昨年の文化祭で記録していた来訪者の到着時刻を用いて，ゲーム体験を開始するまでの待ち時間の求め方を考えた。来訪者は到着した順番でゲームを体験し，同時刻に到着する来訪者はいないものとする。ゲームの体験時間は来訪者によらず同一で，昨年は１人３分間としていた。図１は，縦軸が来訪者（１行目から到着順で記載している。）を，横軸が時刻（１人目の来訪者の到着時刻を０分とする。）を表し，３人目までの来訪者の体験時間と待ち時間を矢印で表している。なお，交替時間は考えないものとする。\n\n１人目の来訪者の待ち時間はなく，ゲーム体験の開始時刻は０分，終了時刻は３分である。２人目は到着時刻が３分だったので，待ち時間がない。一方，３人目は４分に到着したが，２人目の終了時刻が６分のため，２分間の待ち時間が発生している。\n\n次にY さんは，図１の残りの部分を完成させ，６人目までの来訪者の到着時刻，開始時刻，終了時刻，待ち時間を表１のとおりに整理した。４人目は到着時刻が１０分で，３人目の終了時刻は ア 分のため，４人目の待ち時間はない。５人目の待ち時間は イ 分間，６人目の待ち時間は ウ 分間である。\n\n| 表１ | 到着時刻 | 開始時刻 | 終了時刻 | 待ち時間 |\n| --- | --- | --- | --- | --- |\n| 1人目 | 0 | 0 | 3 | 0 |\n| 2人目 | 3 | 3 | 6 | 0 |\n| 3人目 | 4 | 6 | ［ア］ | 2 |\n| 4人目 | 10 | 10 | 13 | 0 |\n| 5人目 | 11 | ？ | ？ | ［イ］ |\n| 6人目 | 12 | ？ | ？ | ［ウ］ |\n\n解答欄 ア に答えよ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "0",
+        "text": "0"
+      },
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "2"
+      },
+      {
+        "label_official": "3",
+        "text": "3"
+      },
+      {
+        "label_official": "4",
+        "text": "4"
+      },
+      {
+        "label_official": "5",
+        "text": "5"
+      },
+      {
+        "label_official": "6",
+        "text": "6"
+      },
+      {
+        "label_official": "7",
+        "text": "7"
+      },
+      {
+        "label_official": "8",
+        "text": "8"
+      },
+      {
+        "label_official": "9",
+        "text": "9"
+      }
+    ],
+    "answer_official_label": "9"
+  },
+  "ask": {
+    "text": "1人3分のゲームで、6分に始めた3人目の終了時刻を1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q33.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。3人目の終了時刻。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.c03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "図1は上から到着順で、横軸は1人目の到着からの分数です。1人目は0分から3分、2人目は3分から6分に体験します。3人目は4分に到着し、6分の開始まで待ちます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プログラミング部は毎年、文化祭で来訪者が体験できるゲーム作品を1点展示しており、部長のY さんは今年の展示方法を検討している。ゲームはできるだけ長く楽しんでもらいたいが、体験まで来訪者をあまり長時間待たせたくない。そこで、1人あたりのゲームの体験時間を決めるために、昨年のデータを用いて、体験時間を変えると来訪者の待ち時間がどのくらい変わるかを調べることにした。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.c05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "まずY さんは、昨年の文化祭で記録していた来訪者の到着時刻を用いて、ゲーム体験を開始するまでの待ち時間の求め方を考えた。来訪者は到着した順番でゲームを体験し、同時刻に到着する来訪者はいないものとする。ゲームの体験時間は来訪者によらず同一で、昨年は1人3分間としていた。図1は、縦軸が来訪者(1行目から到着順で記載している。)を、横軸が時刻(1人目の来訪者の到着時刻を0分とする。)を表し、3人目までの来訪者の体験時間と待ち時間を矢印で表している。なお、交替時間は考えないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.c06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1人目の来訪者の待ち時間はなく、ゲーム体験の開始時刻は0分、終了時刻は3分である。2人目は到着時刻が3分だったので、待ち時間がない。一方、3人目は4分に到着したが、2人目の終了時刻が6分のため、2分間の待ち時間が発生している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.c07",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次にY さんは、図1の残りの部分を完成させ、6人目までの来訪者の到着時刻、開始時刻、終了時刻、待ち時間を表1のとおりに整理した。4人目は到着時刻が10分で、3人目の終了時刻は 空欄ア 分のため、4人目の待ち時間はない。5人目の待ち時間は 空欄イ 分間、6人目の待ち時間は 空欄ウ 分間である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.c08",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "列は到着時刻、開始時刻、終了時刻、待ち時間の順です。1人目は、0、0、3、0。2人目は、3、3、6、0。3人目は、4、6、空欄ア、2。4人目は、10、10、13、0。5人目は、11、伏せられた値、伏せられた値、空欄イ。6人目は、12、伏せられた値、伏せられた値、空欄ウ。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.c09",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "解答欄ア に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.c10",
+      "role": "choice",
+      "source_ref": "choices[0]",
+      "say": "0番。0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q33.c11",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q33.c12",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q33.c13",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q33.c14",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q33.c15",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q33.c16",
+      "role": "choice",
+      "source_ref": "choices[6]",
+      "say": "6番。6。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "6"
+    },
+    {
+      "id": "q33.c17",
+      "role": "choice",
+      "source_ref": "choices[7]",
+      "say": "7番。7。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "7"
+    },
+    {
+      "id": "q33.c18",
+      "role": "choice",
+      "source_ref": "choices[8]",
+      "say": "8番。8。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "8"
+    },
+    {
+      "id": "q33.c19",
+      "role": "choice",
+      "source_ref": "choices[9]",
+      "say": "9番。9。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "9"
+    },
+    {
+      "id": "q33.c20",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1人3分のゲームで、6分に始めた3人目の終了時刻を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.c21",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は9番、9です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "9"
+    },
+    {
+      "id": "q33.c22",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "条件は、3人目が4分に到着し、前の人が終わる6分に始めることです。ゲームは1人3分です。終了時刻は、開始時刻に体験時間を足します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.c23",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "0番の0、1番の1、2番の2、3番の3、4番の4、5番の5、6番の6、7番の7、8番の8には共通の理由があります。求めた結果と値が一致しません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.c24",
+      "role": "reason",
+      "source_ref": "choices[9]",
+      "say": "9番は「9分」でした。開始は6分です。そこから体験する3分を足すと、終了は9分です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "9"
+    },
+    {
+      "id": "q33.c25",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "体験時間は、到着した時刻からでなく、実際に始めた時刻から足します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "0",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q33.c23"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q33.c23"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q33.c23"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q33.c23"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q33.c23"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q33.c23"
+      ]
+    },
+    {
+      "choice_label": "6",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q33.c23"
+      ]
+    },
+    {
+      "choice_label": "7",
+      "verdict": "incorrect",
+      "judgement_span": "7",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q33.c23"
+      ]
+    },
+    {
+      "choice_label": "8",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q33.c23"
+      ]
+    },
+    {
+      "choice_label": "9",
+      "verdict": "correct",
+      "judgement_span": "9",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q33.c24"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q33.c22",
+        "q33.c23",
+        "q33.c24",
+        "q33.c25"
+      ],
+      "kind": "calc",
+      "title": "3人目の終了時刻",
+      "rows": [
+        [
+          "到着",
+          "4分"
+        ],
+        [
+          "開始",
+          "6分"
+        ],
+        [
+          "体験時間",
+          "3分"
+        ],
+        [
+          "終了",
+          "6 + 3 = 9分"
+        ]
+      ],
+      "progressive": false,
+      "caption": "終了 6 + 3 = 9分",
+      "pinned_numbers": [
+        "到着 4分",
+        "前の人の終了 6分",
+        "体験3分"
+      ]
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q33-1.png"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q33-2.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図の位置・関係・判断に必要な数を台詞で説明。"
+    },
+    {
+      "id": "fig2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "列名・値または式を順に読む。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Y",
+      "meaning": "プログラミング部長",
+      "reading": "ワイ"
+    }
+  ]
+}

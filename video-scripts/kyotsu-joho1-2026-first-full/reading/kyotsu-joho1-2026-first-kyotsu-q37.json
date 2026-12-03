@@ -1,0 +1,372 @@
+{
+  "question_id": "kyotsu-joho1-2026-first-kyotsu-q37",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017564.pdf&n=2026_ol_27_joho1.pdf#page=22",
+    "answer_url": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006055.pdf&n=R8_%E3%80%90%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+    "attribution": "出典：独立行政法人大学入試センター 令和8年度 本試験「情報Ⅰ」第3問 オ。解説は過去問AIの独自作成。",
+    "official_question_label": "第3問 オ"
+  },
+  "original": {
+    "prompt": "プログラミング部は毎年，文化祭で来訪者が体験できるゲーム作品を１点展示しており，部長のY さんは今年の展示方法を検討している。ゲームはできるだけ長く楽しんでもらいたいが，体験まで来訪者をあまり長時間待たせたくない。そこで，１人あたりのゲームの体験時間を決めるために，昨年のデータを用いて，体験時間を変えると来訪者の待ち時間がどのくらい変わるかを調べることにした。\n\nまずY さんは，昨年の文化祭で記録していた来訪者の到着時刻を用いて，ゲーム体験を開始するまでの待ち時間の求め方を考えた。来訪者は到着した順番でゲームを体験し，同時刻に到着する来訪者はいないものとする。ゲームの体験時間は来訪者によらず同一で，昨年は１人３分間としていた。図１は，縦軸が来訪者（１行目から到着順で記載している。）を，横軸が時刻（１人目の来訪者の到着時刻を０分とする。）を表し，３人目までの来訪者の体験時間と待ち時間を矢印で表している。なお，交替時間は考えないものとする。\n\n| 表１ | 到着時刻 | 開始時刻 | 終了時刻 | 待ち時間 |\n| --- | --- | --- | --- | --- |\n| 1人目 | 0 | 0 | 3 | 0 |\n| 2人目 | 3 | 3 | 6 | 0 |\n| 3人目 | 4 | 6 | ［ア］ | 2 |\n| 4人目 | 10 | 10 | 13 | 0 |\n| 5人目 | 11 | ？ | ？ | ［イ］ |\n| 6人目 | 12 | ？ | ？ | ［ウ］ |\n\nこれらの結果からY さんは，２人目以降の来訪者について，開始時刻が「 エ より遅く到着した場合には オ ，それ以外の場合は エ 」になること，終了時刻が「来訪者本人の開始時刻と体験時間の和」，待ち時間が「来訪者本人の開始時刻と オ の差」で求められることを確認した。\n\n解答欄 オ に答えよ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "0",
+        "text": "来訪者本人の到着時刻"
+      },
+      {
+        "label_official": "1",
+        "text": "直前の来訪者の到着時刻"
+      },
+      {
+        "label_official": "2",
+        "text": "来訪者本人の終了時刻"
+      },
+      {
+        "label_official": "3",
+        "text": "直前の来訪者の終了時刻"
+      }
+    ],
+    "answer_official_label": "0"
+  },
+  "ask": {
+    "text": "前の人の終了後に到着した人が始める時刻、空欄オに入るものを1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q37.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。待ち時間の基準時刻。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.c03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "図1は上から到着順で、横軸は1人目の到着からの分数です。1人目は0分から3分、2人目は3分から6分に体験します。3人目は4分に到着し、6分の開始まで待ちます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プログラミング部は毎年、文化祭で来訪者が体験できるゲーム作品を1点展示しており、部長のY さんは今年の展示方法を検討している。ゲームはできるだけ長く楽しんでもらいたいが、体験まで来訪者をあまり長時間待たせたくない。そこで、1人あたりのゲームの体験時間を決めるために、昨年のデータを用いて、体験時間を変えると来訪者の待ち時間がどのくらい変わるかを調べることにした。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.c05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "まずY さんは、昨年の文化祭で記録していた来訪者の到着時刻を用いて、ゲーム体験を開始するまでの待ち時間の求め方を考えた。来訪者は到着した順番でゲームを体験し、同時刻に到着する来訪者はいないものとする。ゲームの体験時間は来訪者によらず同一で、昨年は1人3分間としていた。図1は、縦軸が来訪者(1行目から到着順で記載している。)を、横軸が時刻(1人目の来訪者の到着時刻を0分とする。)を表し、3人目までの来訪者の体験時間と待ち時間を矢印で表している。なお、交替時間は考えないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.c06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "列は到着時刻、開始時刻、終了時刻、待ち時間の順です。1人目は、0、0、3、0。2人目は、3、3、6、0。3人目は、4、6、空欄ア、2。4人目は、10、10、13、0。5人目は、11、伏せられた値、伏せられた値、空欄イ。6人目は、12、伏せられた値、伏せられた値、空欄ウ。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.c07",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "これらの結果からY さんは、2人目以降の来訪者について、開始時刻が「 空欄エ より遅く到着した場合には 空欄オ 、それ以外の場合は 空欄エ 」になること、終了時刻が「来訪者本人の開始時刻と体験時間の和」、待ち時間が「来訪者本人の開始時刻と 空欄オ の差」で求められることを確認した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.c08",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "解答欄オ に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.c09",
+      "role": "choice",
+      "source_ref": "choices[0]",
+      "say": "0番。来訪者本人の到着時刻。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q37.c10",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。直前の来訪者の到着時刻。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q37.c11",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。来訪者本人の終了時刻。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q37.c12",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。直前の来訪者の終了時刻。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q37.c13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "前の人の終了後に到着した人が始める時刻、空欄オに入るものを1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.c14",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は0番、来訪者本人の到着時刻です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q37.c15",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "前の人がもう終わっていれば、来訪者は着いた時点で体験できます。また、待ち時間の計測を始めるのも、その人が到着したときです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.c16",
+      "role": "reason",
+      "source_ref": "choices[0]",
+      "say": "0番は「来訪者本人の到着時刻」でした。前の人の体験が終わった後なら、本人が着いたときに始められます。待ち始めも本人が着いたときです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q37.c17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「直前の来訪者の到着時刻」でした。前の人が着いた時刻は、今回の人の待ち始めではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q37.c18",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「来訪者本人の終了時刻」でした。本人の終了時刻は体験の後です。待つのは体験を始める前です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q37.c19",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「直前の来訪者の終了時刻」でした。前の人が終わった時点では、今回の人がまだ到着していない場合に当てはまりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q37.c20",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "待ち時間の両端は、本人の到着と本人の開始です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "0",
+      "verdict": "correct",
+      "judgement_span": "来訪者本人の到着時刻",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q37.c16"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "直前の来訪者の到着時刻",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q37.c17"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "来訪者本人の終了時刻",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q37.c18"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "直前の来訪者の終了時刻",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q37.c19"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q37.c15",
+        "q37.c16",
+        "q37.c17",
+        "q37.c18",
+        "q37.c19",
+        "q37.c20"
+      ],
+      "kind": "compare",
+      "title": "待ち時間の基準時刻",
+      "rows": [
+        [
+          "到着時に空いている",
+          "本人の到着時刻に開始"
+        ],
+        [
+          "待ち時間",
+          "本人の開始 − 本人の到着"
+        ]
+      ],
+      "progressive": false,
+      "caption": "待ち時間 本人の開始 − 本人の到着"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q37-1.png"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q37-2.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図の位置・関係・判断に必要な数を台詞で説明。"
+    },
+    {
+      "id": "fig2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "列名・値または式を順に読む。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Y",
+      "meaning": "プログラミング部長",
+      "reading": "ワイ"
+    }
+  ]
+}

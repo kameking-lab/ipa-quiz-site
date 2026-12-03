@@ -1,0 +1,359 @@
+{
+  "question_id": "kyotsu-joho1-2026-first-kyotsu-q28",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017564.pdf&n=2026_ol_27_joho1.pdf#page=18",
+    "answer_url": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006055.pdf&n=R8_%E3%80%90%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+    "attribution": "出典。独立行政法人大学入試センター 令和8年度 本試験「情報Ⅰ」第2問 B 問3。図中の解答群を台詞用に記述。",
+    "official_question_label": "第2問 ス"
+  },
+  "original": {
+    "prompt": "問3　図5⒝から図6を作成するには，図5⒝の背景色（白一色）を指定して背景の領域を選択すれば容易に実現できる。しかし，図9のような背景が一色でない画像から，図10の画像を作成することは容易ではない。そこで，色の範囲を指定して，その色から成る領域を選択することができる画像編集ソフトウェアを使って背景を選択することを考える。図11は画像編集ソフトウェアで表した図9の各階調の画素数を表したヒストグラムである。なお，図9の画像は1画素を8ビットで表現した256階調のグレースケールである。図9の背景（熊以外）だけを選択するには階調のどの範囲を指定すれば良いか。最も適当なものを，図11中の⓪～④のうちから一つ選べ。ス",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "0",
+        "text": "黒の端から低い山が始まる手前まで"
+      },
+      {
+        "label_official": "1",
+        "text": "低い山が始まる手前から2つの山の間の谷まで"
+      },
+      {
+        "label_official": "2",
+        "text": "2つの山の間の谷から白の端まで"
+      },
+      {
+        "label_official": "3",
+        "text": "低い山の頂付近から高い山の頂付近まで"
+      },
+      {
+        "label_official": "4",
+        "text": "低い山が始まる手前から白の端まで"
+      }
+    ],
+    "answer_official_label": "2",
+    "choice_transcription": "図11に図示された区間を左端から右端まで言葉で記述。"
+  },
+  "ask": {
+    "text": "256階調の画像から熊以外の背景だけを選ぶ範囲を、図11の0番から4番から1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q28.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。熊の画像の階調。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "図9では、暗めの熊の周りに、明るさが少しずつ違う背景があります。図10は熊を白、背景を黒で表したマスクです。図11の横軸は左端が黒、右端が白、縦軸は画素数です。左の端はほぼ0で、中央寄りに広く低い山があり、その右の谷を越えると、白寄りに高い山があり、白の端ではまた0に近づきます。図11の横軸の下の5本の範囲を、0番から順に読みます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問3 図5(b)から図6を作成するには、図5(b)の背景色(白一色)を指定して背景の領域を選択すれば容易に実現できる。しかし、図9のような背景が一色でない画像から、図10の画像を作成することは容易ではない。そこで、色の範囲を指定して、その色から成る領域を選択することができる画像編集ソフトウェアを使って背景を選択することを考える。図11は画像編集ソフトウェアで表した図9の各階調の画素数を表したヒストグラムである。なお、図9の画像は1画素を8ビットで表現した256階調のグレースケールである。図9の背景(熊以外)だけを選択するには階調のどの範囲を指定すれば良いか。最も適当なものを、図11中の0から4のうちから一つ選べ。空欄ス",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c05",
+      "role": "choice",
+      "source_ref": "choices[0]",
+      "say": "0番。黒の端から低い山が始まる手前まで。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q28.c06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。低い山が始まる手前から2つの山の間の谷まで。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q28.c07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2つの山の間の谷から白の端まで。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q28.c08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。低い山の頂付近から高い山の頂付近まで。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q28.c09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。低い山が始まる手前から白の端まで。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q28.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "256階調の画像から熊以外の背景だけを選ぶ範囲を、図11の0番から4番から1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c11",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は2番、2つの山の間の谷から白の端までです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q28.c12",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "階調は黒から白までの明るさの段階です。ヒストグラムは明るさごとに何画素あるかを示します。元画像では背景が明るく、熊が暗めです。候補ごとに、右の明るい山を覆い、熊の山を含まない範囲かを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c13",
+      "role": "reason",
+      "source_ref": "choices[0]",
+      "say": "0番は「黒の端から低い山が始まる手前まで」でした。黒に近い端だけを拾い、明るい背景の画素を残してしまいます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q28.c14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「低い山が始まる手前から2つの山の間の谷まで」でした。暗めの低い山は主に熊の画素です。その範囲を取ると、背景より熊を選びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q28.c15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「2つの山の間の谷から白の端まで」でした。右の高い山全体を含み、左の低い山を外せます。明るい背景だけを選べます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q28.c16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「低い山の頂付近から高い山の頂付近まで」でした。低い山の一部を含み、さらに高い山の白側が欠けます。熊の一部が入り、背景も選び残します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q28.c17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「低い山が始まる手前から白の端まで」でした。低い山と高い山をどちらも含み、熊まで選びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q28.c18",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "明るさで領域を分けるには、元画像の明暗を手がかりに、ヒストグラムの山の境を探します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "0",
+      "verdict": "incorrect",
+      "judgement_span": "黒の端から低い山が始まる手前まで",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.c13"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "低い山が始まる手前から2つの山の間の谷まで",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.c14"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2つの山の間の谷から白の端まで",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.c15"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "低い山の頂付近から高い山の頂付近まで",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.c16"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "低い山が始まる手前から白の端まで",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.c17"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q28.c12",
+        "q28.c13",
+        "q28.c14",
+        "q28.c15",
+        "q28.c16",
+        "q28.c17",
+        "q28.c18"
+      ],
+      "kind": "compare",
+      "title": "熊の画像の階調",
+      "rows": [
+        [
+          "横軸",
+          "左が黒・右が白"
+        ],
+        [
+          "中央寄りの低い山",
+          "熊の画素"
+        ],
+        [
+          "右寄りの高い山",
+          "明るい背景の画素"
+        ],
+        [
+          "境目",
+          "2つの山の間の谷"
+        ]
+      ],
+      "progressive": false,
+      "caption": "境目 2つの山の間の谷"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q28-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図の位置・関係・判断に必要な数を台詞で説明。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "b",
+      "meaning": "16進法の11の解答マーク",
+      "reading": "ビー"
+    }
+  ]
+}

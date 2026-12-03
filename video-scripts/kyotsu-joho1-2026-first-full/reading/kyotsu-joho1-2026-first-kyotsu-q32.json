@@ -1,0 +1,449 @@
+{
+  "question_id": "kyotsu-joho1-2026-first-kyotsu-q32",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017564.pdf&n=2026_ol_27_joho1.pdf#page=19",
+    "answer_url": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006055.pdf&n=R8_%E3%80%90%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+    "attribution": "出典：独立行政法人大学入試センター 令和8年度 本試験「情報Ⅰ」第2問 チ。解説は過去問AIの独自作成。",
+    "official_question_label": "第2問 チ"
+  },
+  "original": {
+    "prompt": "ポスターやパンフレットなどで，風景画像（図１２左）に別の画像の一部分（図１２中央の熊の部分）を切り抜いて重ねられたような合成画像（図１２右）を見ることがある。\n\nこのように，画像の一部分を切り抜いて別の画像に重ねるには，背景の部分（ここでは図１２中央の熊以外の部分）を透過させる必要がある。これは，図１３で示した手順でビット演算を組み合わせれば実現できる。なお，ここでは，黒色の点の値は00000000₍₂₎，白色の点の値は11111111₍₂₎とする。\n\n```text\n図１２　風景画像＋熊が写った画像 → 熊だけが風景に重なった画像\n\n図１３　風景画像に別の画像の一部を合成する手順\n［セ］ → NOT 演算 → ［ソ］\n風景画像 AND ［セ］ → 風景画像の熊に重なる部分を黒にした画像\n［ソ］ と元の熊の画像を ［タ］ → ［チ］\n上の２つの結果を OR 演算 → 風景に熊を重ねた画像\n```\n\n解答欄 チ に答えよ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "0",
+        "text": "背景：黒／熊：元の画素値"
+      },
+      {
+        "label_official": "1",
+        "text": "背景：白／熊：元の画素値"
+      },
+      {
+        "label_official": "2",
+        "text": "背景：元の画素値／熊：黒"
+      },
+      {
+        "label_official": "3",
+        "text": "背景：白／熊：黒"
+      },
+      {
+        "label_official": "4",
+        "text": "背景：元の画素値／熊：白"
+      },
+      {
+        "label_official": "5",
+        "text": "背景：黒／熊：白"
+      }
+    ],
+    "answer_official_label": "0"
+  },
+  "ask": {
+    "text": "風景とORする直前の熊の画像、空欄チを1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q32.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。切り抜いた熊の画素。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ポスターやパンフレットなどで、風景画像(図12左)に別の画像の一部分(図12中央の熊の部分)を切り抜いて重ねられたような合成画像(図12右)を見ることがある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "このように、画像の一部分を切り抜いて別の画像に重ねるには、背景の部分(ここでは図12中央の熊以外の部分)を透過させる必要がある。これは、図13で示した手順でビット演算を組み合わせれば実現できる。なお、ここでは、黒色の点の値は0、0、0、0、0、0、0、0、2進法、白色の点の値は1、1、1、1、1、1、1、1、2進法とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.c05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "図12の左は風景、中央は熊が写った画像、右は風景の上に熊だけを重ねた画像です。図13では空欄セの画像にNOTを行うと空欄ソの画像になります。風景画像と空欄セにANDを行うと、風景の熊と重なる部分が黒くなります。次に空欄ソと元の熊の画像に、空欄タの演算を行うと空欄チの画像になります。それぞれの結果をORで重ねると合成画像になります。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.c06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "解答欄チ に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.c07",
+      "role": "choice",
+      "source_ref": "choices[0]",
+      "say": "0番。背景は黒、熊は元の画素値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q32.c08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。背景は白、熊は元の画素値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q32.c09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。背景は元の画素値、熊は黒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q32.c10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。背景は白、熊は黒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q32.c11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。背景は元の画素値、熊は白。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q32.c12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。背景は黒、熊は白。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q32.c13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "風景とORする直前の熊の画像、空欄チを1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.c14",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は0番、背景は黒、熊は元の画素値です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q32.c15",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "熊用マスクは熊の位置が白、周囲が黒です。元の熊の画像とANDすると、熊の位置は元の明るさを保ち、背景はどの桁も0になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.c16",
+      "role": "reason",
+      "source_ref": "choices[0]",
+      "say": "0番は「背景は黒、熊は元の画素値」でした。熊の位置ではANDの相手が白なので元の値が残り、背景ではANDの相手が黒なので0になる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q32.c17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「背景は白、熊は元の画素値」でした。背景は黒とのANDを取るため白ではない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q32.c18",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「背景は元の画素値、熊は黒」でした。黒で消す対象は熊ではなく背景である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q32.c19",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「背景は白、熊は黒」でした。熊に白とのANDを取っても黒にはならず、元の画素値が残る。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q32.c20",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「背景は元の画素値、熊は白」でした。熊に白とのANDを取っても熊は白にはならず、元の画素値が残る。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q32.c21",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「背景は黒、熊は白」でした。熊が白いマスクは空欄ソであり、その白と元の熊の画素とのANDは元の濃淡になる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q32.c22",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "最後にORを行う前に、もう片方の画像を残したい場所が0かを確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "0",
+      "verdict": "correct",
+      "judgement_span": "背景：黒／熊：元の画素値",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q32.c16"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "背景：白／熊：元の画素値",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q32.c17"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "背景：元の画素値／熊：黒",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q32.c18"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "背景：白／熊：黒",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q32.c19"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "背景：元の画素値／熊：白",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q32.c20"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "背景：黒／熊：白",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q32.c21"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q32.c15",
+        "q32.c16",
+        "q32.c17",
+        "q32.c18",
+        "q32.c19",
+        "q32.c20",
+        "q32.c21",
+        "q32.c22"
+      ],
+      "kind": "compare",
+      "title": "切り抜いた熊の画素",
+      "rows": [
+        [
+          "熊の領域",
+          "元の明るさ"
+        ],
+        [
+          "熊の周り",
+          "すべて0"
+        ],
+        [
+          "最後のOR",
+          "風景と熊を合成"
+        ]
+      ],
+      "progressive": false,
+      "caption": "最後のOR 風景と熊を合成"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q32-1.png"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q32-2.png"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q32-3.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図の位置・関係・判断に必要な数を台詞で説明。"
+    },
+    {
+      "id": "fig2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図の位置・関係・判断に必要な数を台詞で説明。"
+    },
+    {
+      "id": "fig3",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図の位置・関係・判断に必要な数を台詞で説明。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AND",
+      "meaning": "両方が1のときだけ1",
+      "reading": "アンド"
+    },
+    {
+      "literal": "OR",
+      "meaning": "少なくとも片方が1なら1",
+      "reading": "オア"
+    },
+    {
+      "literal": "NOT",
+      "meaning": "0と1を入れ替える",
+      "reading": "ノット"
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "question_id": "kyotsu-joho1-2026-first-kyotsu-q22",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017564.pdf&n=2026_ol_27_joho1.pdf#page=14",
+    "answer_url": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006055.pdf&n=R8_%E3%80%90%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+    "attribution": "出典：独立行政法人大学入試センター 令和8年度 本試験「情報Ⅰ」第2問 キ。解説は過去問AIの独自作成。",
+    "official_question_label": "第2問 キ"
+  },
+  "original": {
+    "prompt": "```text\n図３　アクセスコードを利用する方式の情報システム\n1 請求者 → PC：請求操作\n2 PC → 役所：コード要求\n3 役所 → PC：アクセスコード\n4 請求者 → PC：送信操作\n  提出先 → 役所：［ウ］\n  役所 → 提出先：［エ］\n  PC → 提出先：［オ］\n```\n\n図３に示した情報システムでは，アクセスコードが第三者に漏れると住民情報が流出するおそれがある。住民情報は請求者自身が提出先に伝えることができるので，そのことを利用して情報システムを図４のように改良する。図４に示す情報システムでは，確認依頼コードを利用する。なお，図４では，図の一部を「？」で隠してある。\n\n```text\n図４　確認依頼コードを利用する方式の情報システム\n1 請求者 → 提出先：履歴書など（住民情報を含む）。持参、郵送、Webでの提出など\n2 請求者 → PC：請求操作\n3 PC → 役所：コード要求\n4 役所 → PC：確認依頼コード\n5 請求者 → PC：送信操作\n  PC → 提出先：［？］確認依頼コード\n  提出先 → 役所：［？］確認依頼コードと住民情報\n  役所 → 提出先：［？］正しいかどうかの情報\n```\n\n図１～３に示した情報システムでは，役所の役割は キ することである。一方，図４に示す情報システムでは，役所の役割を キ することから ク することに変更している。図３の情報システムにおけるアクセスコードとは異なり，図４の情報システムにおける確認依頼コードは，ケ 。\n\n解答欄 キ に答えよ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "0",
+        "text": "住民情報を入手"
+      },
+      {
+        "label_official": "1",
+        "text": "住民情報を提供"
+      },
+      {
+        "label_official": "2",
+        "text": "住民情報を削除"
+      },
+      {
+        "label_official": "3",
+        "text": "住民情報を電子化"
+      },
+      {
+        "label_official": "4",
+        "text": "住民情報の誤りを訂正"
+      },
+      {
+        "label_official": "5",
+        "text": "住民情報の正しさを証明"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "図1から図3までの方式で、役所が住民情報に対して果たす役割を1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。役所による住民証明。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "図3のアクセスコード方式です。手順1、請求者がPCで請求操作をします。手順2、PCが役所にコードを求めます。手順3、役所がPCへアクセスコードを送ります。手順4、請求者がPCで送信操作をします。番号と内容が空欄の矢印は、提出先から役所が空欄ウ、役所から提出先が空欄エ、PCから提出先が空欄オです。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図3に示した情報システムでは、アクセスコードが第三者に漏れると住民情報が流出するおそれがある。住民情報は請求者自身が提出先に伝えることができるので、そのことを利用して情報システムを図4のように改良する。図4に示す情報システムでは、確認依頼コードを利用する。なお、図4では、図の一部を「伏せられた値」で隠してある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "図4の確認依頼コード方式です。手順1、請求者が住民情報を含む履歴書などを持参、郵送、Webでの提出などにより提出先に渡します。手順2、請求者がPCで請求操作をします。手順3、PCが役所にコードを求めます。手順4、役所がPCへ確認依頼コードを送ります。手順5、請求者がPCで送信操作をします。番号が伏せられた3つの矢印では、PCから提出先へ確認依頼コード、提出先から役所へ確認依頼コードと住民情報、役所から提出先へ正しいかどうかの情報が送られます。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1から3に示した情報システムでは、役所の役割は 空欄キ することである。一方、図4に示す情報システムでは、役所の役割を 空欄キ することから 空欄ク することに変更している。図3の情報システムにおけるアクセスコードとは異なり、図4の情報システムにおける確認依頼コードは、空欄ケ 。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c07",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "解答欄キ に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c08",
+      "role": "choice",
+      "source_ref": "choices[0]",
+      "say": "0番。住民情報を入手。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q22.c09",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。住民情報を提供。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.c10",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。住民情報を削除。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.c11",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。住民情報を電子化。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.c12",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。住民情報の誤りを訂正。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.c13",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。住民情報の正しさを証明。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.c14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図1から図3までの方式で、役所が住民情報に対して果たす役割を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c15",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は1番、住民情報を提供です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.c16",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "役所が実際に何を返すかを追います。3つの方式では、渡し方は異なっても、氏名などを書いた役所発行の住民証明を渡します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c17",
+      "role": "reason",
+      "source_ref": "choices[0]",
+      "say": "0番は「住民情報を入手」でした。住民情報は役所にすでに登録されており、請求に応じて外に出す側である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q22.c18",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「住民情報を提供」でした。図1から3では、役所から住民情報を含む住民証明の電子データが提供される。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.c19",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「住民情報を削除」でした。発行手続では住民情報を削除しない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.c20",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「住民情報を電子化」でした。役所では電子データを扱っているが、図1から3における手続の目的は登録情報の提供である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.c21",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「住民情報の誤りを訂正」でした。請求は既存の登録情報を証明として取り出す操作で、記録を訂正する処理はない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.c22",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「住民情報の正しさを証明」でした。図1から3では提出先の申告内容を照合して真偽だけを返す処理はなく、証明データ自体を渡す。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.c23",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "手順や受け取る人が変わっても、役所が外へ出す内容を比べれば共通点を見つけられます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "0",
+      "verdict": "incorrect",
+      "judgement_span": "住民情報を入手",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.c17"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "住民情報を提供",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.c18"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "住民情報を削除",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.c19"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "住民情報を電子化",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.c20"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "住民情報の誤りを訂正",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.c21"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "住民情報の正しさを証明",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.c22"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.c16",
+        "q22.c17",
+        "q22.c18",
+        "q22.c19",
+        "q22.c20",
+        "q22.c21",
+        "q22.c22",
+        "q22.c23"
+      ],
+      "kind": "compare",
+      "title": "役所による住民証明",
+      "rows": [
+        [
+          "図1～3の出力",
+          "住民証明"
+        ],
+        [
+          "証明の中身",
+          "氏名・生年月日・住所"
+        ]
+      ],
+      "progressive": false,
+      "caption": "証明の中身 氏名・生年月日・住所"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q22-1.png"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q22-2.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図の位置・関係・判断に必要な数を台詞で説明。"
+    },
+    {
+      "id": "fig2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図の位置・関係・判断に必要な数を台詞で説明。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Web",
+      "meaning": "インターネット上でページを公開・閲覧する仕組み",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "PC",
+      "meaning": "パーソナルコンピュータ",
+      "reading": "ピーシー"
+    }
+  ]
+}
