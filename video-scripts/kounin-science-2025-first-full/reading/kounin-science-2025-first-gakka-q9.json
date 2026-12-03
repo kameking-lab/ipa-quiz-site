@@ -1,0 +1,284 @@
+{
+  "question_id": "kounin-science-2025-first-gakka-q9",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.mext.go.jp/content/20260326-mxt_syogai02-mext_000044185_06.pdf#page=8",
+    "answer_url": "https://www.mext.go.jp/content/20250808-mxt_syogai02-000044185_006.pdf#page=1",
+    "attribution": "出典：文部科学省 令和7年度第1回高等学校卒業程度認定試験 科学と人間生活 大問2 解答番号4。"
+  },
+  "original": {
+    "prompt": "問4この発電機は調べてみたところ10 Ｖの電圧が発生していた。電熱線の抵抗が20 Ωのとき，10 分間に発熱する熱量として正しいものを，次の1～4のうちから一つ選べ。\n解答番号は4。",
+    "conditions": [
+      "一定量を保つ水で発電し、容器の底にある電熱線に電気を通して液体を温めます。液体は200 g。断熱材を巻いた容器は250 gで、電熱線の発熱は全て液体に伝わります。容器と液体は室温から始めます。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "30 J"
+      },
+      {
+        "label_official": "2",
+        "text": "300 J"
+      },
+      {
+        "label_official": "3",
+        "text": "3000 J"
+      },
+      {
+        "label_official": "4",
+        "text": "30000 J"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "電圧10 V、抵抗20 Ωの電熱線が10分間で発生する熱量を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。ジュール熱の計算。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この発電機は調べてみたところ10 Vの電圧が発生していた。電熱線の抵抗が20 Ωのとき、10 分間に発熱する熱量として正しいものを、次の1～4のうちから一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "一定量を保つ水で発電し、容器の底にある電熱線に電気を通して液体を温めます。液体は200 g。断熱材を巻いた容器は250 gで、電熱線の発熱は全て液体に伝わります。容器と液体は室温から始めます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。30 J。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q9.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。300 J。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3000 J。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。30000 J。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電圧10 V、抵抗20 Ωの電熱線が10分間で発生する熱量を一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番。3000 J。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.c10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「3000 J」という内容でした。電圧10 V、抵抗20 Ω、時間10分です。電力は10 Vを2乗して20 Ωで割るので5 W。5 J毎秒に600秒を掛けて3,000 Jです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「30 J」という内容でした。30 Jでは5 Wでわずか6秒分です。設問は10分間です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q9.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「300 J」という内容でした。300 Jは5 Wで60秒分です。10分は600秒です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「30000 J」という内容でした。30,000 Jでは電力5 Wで6,000秒分になり、10分より長くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.c14",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "熱量は1秒当たりの電力に、秒で表した時間を掛けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "30 J",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.c11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "300 J",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.c12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "3000 J",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.c10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "30000 J",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.c13"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q9.c10",
+      "kind": "calc",
+      "title": "ジュール熱の計算",
+      "rows": [
+        [
+          "電力",
+          "10² ÷ 20 ＝ 5 W"
+        ],
+        [
+          "時間",
+          "10分 ＝ 600秒"
+        ],
+        [
+          "熱量",
+          "5 × 600 ＝ 3,000 J"
+        ]
+      ],
+      "caption": "熱量は1秒当たりの電力に、秒で表した時間を掛けます",
+      "pinned_numbers": [
+        "10 V",
+        "20 Ω",
+        "10分＝600秒"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "J",
+      "meaning": "空欄を識別する記号",
+      "reading": "ジュール"
+    },
+    {
+      "literal": "V",
+      "meaning": "候補者または生徒を識別する記号",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "電気抵抗の単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "W",
+      "meaning": "候補者または生徒を識別する記号",
+      "reading": "ワット"
+    },
+    {
+      "literal": "g",
+      "meaning": "質量の単位または定義された変数",
+      "reading": "グラム"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "熱量は1秒当たりの電力に、秒で表した時間を掛けます。",
+      "source": "https://www.mext.go.jp/content/20260326-mxt_syogai02-mext_000044185_06.pdf#page=8"
+    }
+  ]
+}
