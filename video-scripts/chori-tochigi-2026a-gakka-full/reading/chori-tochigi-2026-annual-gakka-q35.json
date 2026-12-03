@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-tochigi-2026-annual-gakka-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_mondai.pdf#page=11",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2026-08-05"
+  },
+  "original": {
+    "prompt": "次の物質名と食品添加物の種類（用途）の組合せのうち、誤っているものはどれか。物質名 食品添加物の種類",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "安息香酸 ― 保存料"
+      },
+      {
+        "label_official": "イ",
+        "text": "亜硝酸ナトリウム ― 着色料"
+      },
+      {
+        "label_official": "ウ",
+        "text": "サッカリンナトリウム ― 甘味料"
+      },
+      {
+        "label_official": "エ",
+        "text": "Ｌ-アスコルビン酸類 ― 酸化防止剤"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "物質名と食品添加物の種類、用途、の組合せのうち、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。食品添加物の用途。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の物質名と食品添加物の種類、用途、の組合せのうち、誤っているものはどれか。物質名食品添加物の種類。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。物質名は安息香酸。食品添加物の種類は保存料。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。物質名は亜硝酸ナトリウム。食品添加物の種類は着色料。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。物質名はサッカリンナトリウム。食品添加物の種類は甘味料。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。物質名はエル、アスコルビン酸類。食品添加物の種類は酸化防止剤。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "物質名と食品添加物の種類、用途、の組合せのうち、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。亜硝酸ナトリウムの用途は発色剤です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、亜硝酸ナトリウムを着色料としています。肉などにもともとある色を出したり保ったりする目的で使う発色剤です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、サッカリンナトリウムと甘味料です。食品に甘みをつけます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、エルアスコルビン酸類と酸化防止剤です。酸化による品質の変化を抑えます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "色を加える着色料と、食品の色を出す発色剤を区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "安息香酸 ― 保存料",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "亜硝酸ナトリウム ― 着色料",
+      "error_span": "亜硝酸ナトリウム ― 着色料",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "サッカリンナトリウム ― 甘味料",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "Ｌ-アスコルビン酸類 ― 酸化防止剤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "ア",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字の略語またはラベル",
+      "reading": "エル"
+    },
+    {
+      "literal": "-",
+      "meaning": "項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "着色料と発色剤",
+      "rows": [
+        [
+          "着色料",
+          "食品に色を加える"
+        ],
+        [
+          "発色剤",
+          "食品がもつ色を出す、保つ"
+        ]
+      ],
+      "caption": "色に関わる用途でも働きが異なる"
+    }
+  ]
+}

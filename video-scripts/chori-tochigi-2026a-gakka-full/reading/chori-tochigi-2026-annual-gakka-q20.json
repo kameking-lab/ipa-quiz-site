@@ -1,0 +1,296 @@
+{
+  "question_id": "chori-tochigi-2026-annual-gakka-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_mondai.pdf#page=7",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2026-08-05"
+  },
+  "original": {
+    "prompt": "次のビタミンとその主な欠乏症に関する組合せのうち、正しいものはどれか。ビタミン 主な欠乏症",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ビタミン B1（チアミン） ― 壊血病"
+      },
+      {
+        "label_official": "イ",
+        "text": "ナイアシン ― くる病"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ビタミン A（レチノール） ― 夜盲症"
+      },
+      {
+        "label_official": "エ",
+        "text": "ビタミン D（カルシフェロール） ― 高カルシウム血症"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "ビタミンとその主な欠乏症に関する組合せのうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。ビタミンと欠乏症。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のビタミンとその主な欠乏症に関する組合せのうち、正しいものはどれか。ビタミン主な欠乏症。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ビタミンはビタミンビー1、チアミン。主な欠乏症は壊血病。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ビタミンはナイアシン。主な欠乏症はくる病。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ビタミンはビタミンエー、レチノール。主な欠乏症は夜盲症。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ビタミンはビタミンディー、カルシフェロール。主な欠乏症は高カルシウム血症。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビタミンとその主な欠乏症に関する組合せのうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。ビタミンエーの不足に対応するのは夜盲症です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビタミンエーと夜盲症です。暗い場所で物を見る働きにビタミンエーが関わり、不足すると見えにくくなります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ビタミンビーワンと壊血病です。ビーワンの欠乏症は脚気で、壊血病はビタミンシーの不足です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ナイアシンとくる病です。ナイアシンの不足はペラグラ、くる病はビタミンディー不足などで起こります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ビタミンディーの不足で血液中のカルシウムが多くなるとしています。高カルシウム血症は、むしろ過剰摂取で問題になります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "夜盲症、脚気、壊血病、くる病を、足りないビタミンで見分けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミン B1（チアミン） ― 壊血病",
+      "error_span": "ビタミン B1（チアミン） ― 壊血病",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ナイアシン ― くる病",
+      "error_span": "ナイアシン ― くる病",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "ビタミン A（レチノール） ― 夜盲症",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミン D（カルシフェロール） ― 高カルシウム血症",
+      "error_span": "ビタミン D（カルシフェロール） ― 高カルシウム血症",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "ア",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の略語またはラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "エ"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語またはラベル",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "ビタミンの欠乏症",
+      "rows": [
+        [
+          "A",
+          "夜盲症"
+        ],
+        [
+          "B₁",
+          "脚気"
+        ],
+        [
+          "C",
+          "壊血病"
+        ],
+        [
+          "D",
+          "くる病など"
+        ]
+      ],
+      "caption": "不足したビタミンと病名を対応させる"
+    }
+  ]
+}

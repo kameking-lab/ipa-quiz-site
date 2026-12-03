@@ -1,0 +1,296 @@
+{
+  "question_id": "chori-tochigi-2026-annual-gakka-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_mondai.pdf#page=7",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2026-08-05"
+  },
+  "original": {
+    "prompt": "次の脂質に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "コレステロールは、肝臓で合成されるより、食事から摂取する方が多い。"
+      },
+      {
+        "label_official": "イ",
+        "text": "脂質は、脂溶性ビタミン（A、D、E、K）の吸収を阻害する作用がある。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "リノール酸、α-リノレン酸、アラキドン酸は、必須脂肪酸である。"
+      },
+      {
+        "label_official": "エ",
+        "text": "リノール酸は、マグロやカツオに多く含まれる。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "脂質に関する記述のうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。脂質と脂肪酸。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の脂質に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。コレステロールは、肝臓で合成されるより、食事から摂取する方が多い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。脂質は、脂溶性ビタミン、エー、ディー、イー、ケー、の吸収を阻害する作用がある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。リノール酸、アルファリノレン酸、アラキドン酸は、必須脂肪酸である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。リノール酸は、マグロやカツオに多く含まれる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "脂質に関する記述のうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "公式正答はウです。リノール酸、アルファリノレン酸、アラキドン酸を挙げています。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、3つを必須脂肪酸とする、設問で用いた分類です。人が合成できず食事から取る必要がある代表はリノール酸とアルファリノレン酸です。アラキドン酸は体内でリノール酸から合成でき、状況によって必要性が高まります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、合成より食事から取る量が多いとしています。コレステロールは肝臓などでも多く作られます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、脂質が脂溶性ビタミンの吸収を妨げるとしています。脂に溶けやすいビタミンの吸収は、脂質と一緒だと助けられます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、マグロやカツオをリノール酸の主な供給源としています。リノール酸は、ひまわり油などの植物油に多く見られます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "必須脂肪酸の代表と、他の脂肪酸から体内で作れるものを区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "コレステロールは、肝臓で合成されるより、食事から摂取する方が多い。",
+      "error_span": "コレステロールは、肝臓で合成されるより、食事から摂取する方が多い。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "脂質は、脂溶性ビタミン（A、D、E、K）の吸収を阻害する作用がある。",
+      "error_span": "脂質は、脂溶性ビタミン（A、D、E、K）の吸収を阻害する作用がある。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "リノール酸、α-リノレン酸、アラキドン酸は、必須脂肪酸である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "リノール酸は、マグロやカツオに多く含まれる。",
+      "error_span": "リノール酸は、マグロやカツオに多く含まれる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の略語またはラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字の略語またはラベル",
+      "reading": "イー"
+    },
+    {
+      "literal": "K",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ケー"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "エ"
+    },
+    {
+      "literal": "EPA",
+      "meaning": "英字の略語またはラベル",
+      "reading": "イーピーエー"
+    },
+    {
+      "literal": "DHA",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ディーエイチエー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "試験の公表正答はウで、リノール酸、アルファリノレン酸、アラキドン酸を挙げた記述です。一般的な栄養学では、アラキドン酸は体内でリノール酸から作ることができ、食事からとる必要がある二つの脂肪酸とは区別します。",
+      "source": "https://www.mhlw.go.jp/stf/newpage_44138.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "主要な必須脂肪酸とアラキドン酸",
+      "rows": [
+        [
+          "リノール酸、α-リノレン酸",
+          "食事から取る必要がある"
+        ],
+        [
+          "アラキドン酸",
+          "体内でリノール酸から合成できる"
+        ]
+      ],
+      "caption": "公式正答の分類と体内合成の可否を分ける"
+    }
+  ]
+}

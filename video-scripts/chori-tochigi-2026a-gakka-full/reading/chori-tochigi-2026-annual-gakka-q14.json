@@ -1,0 +1,268 @@
+{
+  "question_id": "chori-tochigi-2026-annual-gakka-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_mondai.pdf#page=6",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2026-08-05"
+  },
+  "original": {
+    "prompt": "次の期限表示に関する記述の（A）、（B）に当てはまる語句の組合せのうち、正しいものはどれか。（A）は、定められた方法により保存した場合において、期待されるすべての品質の保持が十分に可能であると認められる期限を示す年月日をいう。（A）が適用される食品の例として（B）などがある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "消費期限 ― 弁当、調理パン"
+      },
+      {
+        "label_official": "イ",
+        "text": "消費期限 ― 生菓子類、バター"
+      },
+      {
+        "label_official": "ウ",
+        "text": "賞味期限 ― カップ麺、生鮮食肉"
+      },
+      {
+        "label_official": "エ",
+        "text": "賞味期限 ― 牛乳、生卵"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "期限表示の記述で、空欄に入る正しい組合せを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。食品の期限表示。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の期限表示に関する記述の空欄エー、空欄ビーに当てはまる語句の組合せのうち、正しいものはどれか。空欄エーは、定められた方法により保存した場合において、期待されるすべての品質の保持が十分に可能であると認められる期限を示す年月日をいう。空欄エーが適用される食品の例として空欄ビーなどがある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。空欄エーは、消費期限。空欄ビーは、弁当、調理パン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄エーは、消費期限。空欄ビーは、生菓子類、バター。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。空欄エーは、賞味期限。空欄ビーは、カップ麺、生鮮食肉。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。空欄エーは、賞味期限。空欄ビーは、牛乳、生卵。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "期限表示の記述で、空欄に入る正しい組合せを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。品質を十分に保てる期限は賞味期限で、牛乳や生卵はその例です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、賞味期限と牛乳、生卵です。保存方法を守った未開封の食品について、期待する品質が保たれる目安です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、消費期限と弁当、調理パンです。弁当などに消費期限が付く例はありますが、設問の定義は賞味期限です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、消費期限に生菓子とバターを並べています。消費期限は安全に食べられる目安で、バターのような食品は賞味期限が使われます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、賞味期限は合っていますが、生鮮食肉を例に含めています。傷みやすい生鮮食肉には消費期限を用いる場合があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "先に、品質を保つ期限か、安全性の期限かを判断します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "消費期限 ― 弁当、調理パン",
+      "error_span": "消費期限 ― 弁当、調理パン",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "消費期限 ― 生菓子類、バター",
+      "error_span": "消費期限 ― 生菓子類、バター",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "賞味期限 ― カップ麺、生鮮食肉",
+      "error_span": "賞味期限 ― カップ麺、生鮮食肉",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "賞味期限 ― 牛乳、生卵",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(A)",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄エー"
+    },
+    {
+      "literal": "(B)",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄ビー"
+    },
+    {
+      "literal": "ア",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "エ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "期待される品質を保てる期限が賞味期限であり、牛乳や生卵にも表示される場合があります。",
+      "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/expiration_date/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "賞味期限と消費期限",
+      "rows": [
+        [
+          "賞味期限",
+          "期待する品質が保たれる期限"
+        ],
+        [
+          "消費期限",
+          "安全性を欠くおそれがない期限"
+        ]
+      ],
+      "caption": "保存方法を守った未開封の食品が前提"
+    }
+  ]
+}

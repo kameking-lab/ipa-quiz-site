@@ -1,0 +1,264 @@
+{
+  "question_id": "chori-tochigi-2026-annual-gakka-q31",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_mondai.pdf#page=10",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2026-08-05"
+  },
+  "original": {
+    "prompt": "次の黄色ブドウ球菌及びその食中毒に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "潜伏期間は 24～48 時間で、主に下痢や発熱を特徴とする毒素型の食中毒である。"
+      },
+      {
+        "label_official": "イ",
+        "text": "産生する毒素は熱に弱いため、食品を再加熱することで安全に摂取することができる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "手指による作業等により食品に付着すると、さかんに増殖しながらエンテロトキシンという毒素を産生する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "人の腸管内に常在し、酸素がない状態でのみ発育する芽胞形成菌である。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "黄色ブドウ球菌及びその食中毒に関する記述のうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。黄色ブドウ球菌食中毒。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の黄色ブドウ球菌及びその食中毒に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。潜伏期間は24から48時間で、主に下痢や発熱を特徴とする毒素型の食中毒である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。産生する毒素は熱に弱いため、食品を再加熱することで安全に摂取することができる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。手指による作業等により食品に付着すると、さかんに増殖しながらエンテロトキシンという毒素を産生する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。人の腸管内に常在し、酸素がない状態でのみ発育する芽胞形成菌である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "黄色ブドウ球菌及びその食中毒に関する記述のうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。黄色ブドウ球菌が食品に付くと、エンテロトキシンを作ることがあります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、手指から食品へ移り、食品の中で毒素を作る説明です。手洗いや傷の保護が、菌を食品につけない対策になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、潜伏期間を24時間から48時間としています。すでにできた毒素で発症するため、食べてから短い時間で吐き気や嘔吐などが出ます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、毒素は熱に弱いので再加熱で安全としています。この毒素は熱に強く、先に菌を付けないことが大切です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、酸素がないときだけ増え、芽胞を作る菌としています。これは黄色ブドウ球菌の特徴ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "菌を殺すことと、食品の中にできた毒素への対策は別です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "潜伏期間は 24～48 時間で、主に下痢や発熱を特徴とする毒素型の食中毒である。",
+      "error_span": "潜伏期間は 24～48 時間で、主に下痢や発熱を特徴とする毒素型の食中毒である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "産生する毒素は熱に弱いため、食品を再加熱することで安全に摂取することができる。",
+      "error_span": "産生する毒素は熱に弱いため、食品を再加熱することで安全に摂取することができる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "手指による作業等により食品に付着すると、さかんに増殖しながらエンテロトキシンという毒素を産生する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "人の腸管内に常在し、酸素がない状態でのみ発育する芽胞形成菌である。",
+      "error_span": "人の腸管内に常在し、酸素がない状態でのみ発育する芽胞形成菌である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "ア",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "黄色ブドウ球菌食中毒を防ぐ",
+      "rows": [
+        [
+          "汚染を防ぐ",
+          "手洗い、傷の保護"
+        ],
+        [
+          "増殖を抑える",
+          "食品の温度と時間を管理"
+        ],
+        [
+          "再加熱",
+          "できた毒素に頼れる対策ではない"
+        ]
+      ],
+      "caption": "生じた毒素は熱に強い"
+    }
+  ]
+}

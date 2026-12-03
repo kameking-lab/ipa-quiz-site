@@ -1,0 +1,255 @@
+{
+  "question_id": "chori-tochigi-2026-annual-gakka-q40",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_mondai.pdf#page=13",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2026-08-05"
+  },
+  "original": {
+    "prompt": "次の調理の特徴（性格、味つけ、主材料）に関する組合せのうち、正しいものはどれか。性格 味つけ 主材料",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "加熱法中心 ― ソース本位 ― 獣肉、生野菜"
+      },
+      {
+        "label_official": "イ",
+        "text": "素材中心 ― 味付け本位 ― 魚介類、野菜"
+      },
+      {
+        "label_official": "ウ",
+        "text": "調味中心 ― もち味本位 ― 獣肉、野菜"
+      },
+      {
+        "label_official": "エ",
+        "text": "素材中心 ― ソース本位 ― 獣肉、乾物"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "調理の特徴、性格、味つけ、主材料、に関する組合せのうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。調理様式の特徴。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の調理の特徴、性格、味つけ、主材料、に関する組合せのうち、正しいものはどれか。性格味つけ主材料。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。調理の性格は加熱法中心。味つけはソース本位。主材料は獣肉、生野菜。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。調理の性格は素材中心。味つけは味付け本位。主材料は魚介類、野菜。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。調理の性格は調味中心。味つけはもち味本位。主材料は獣肉、野菜。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。調理の性格は素材中心。味つけはソース本位。主材料は獣肉、乾物。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調理の特徴、性格、味つけ、主材料、に関する組合せのうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。加熱法を中心に、ソースで味をつけ、獣肉や生野菜を使う組合せです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、加熱法、ソース、獣肉と生野菜です。設問で用いる料理様式の整理では、洋式の特徴をまとめています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、素材中心と魚介類、野菜を挙げています。和式では素材の持ち味を重視するため、味つけ中心の組合せではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、調味中心と持ち味本位を並べています。味を調える点を特徴とする様式と、素材本来の味を重視する様式を混ぜています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、素材中心とソース本位、獣肉と乾物です。別々の料理様式の特徴が一つの組合せに混ざっています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "材料だけで決めず、調理の重心と味つけのしかたを合わせて確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "加熱法中心 ― ソース本位 ― 獣肉、生野菜",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "素材中心 ― 味付け本位 ― 魚介類、野菜",
+      "error_span": "素材中心 ― 味付け本位 ― 魚介類、野菜",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "調味中心 ― もち味本位 ― 獣肉、野菜",
+      "error_span": "調味中心 ― もち味本位 ― 獣肉、野菜",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "素材中心 ― ソース本位 ― 獣肉、乾物",
+      "error_span": "素材中心 ― ソース本位 ― 獣肉、乾物",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "ア",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "エ"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    }
+  ]
+}

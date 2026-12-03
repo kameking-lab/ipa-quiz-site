@@ -1,0 +1,305 @@
+{
+  "question_id": "chori-tochigi-2026-annual-gakka-q60",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_mondai.pdf#page=17",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2026-08-05"
+  },
+  "original": {
+    "prompt": "次の食料自給率に関する記述の（A）～（C）に当てはまる数値及び語句の組合せのうち、正しいものはどれか。日本における令和6(2024)年度の食料自給率について、供給熱量自給率は（A）％であり、自給率が 90％を超える品目は、（B）及び C であるが、（C）は飼料の大部分を輸入に頼っている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "38 ― 野菜 ― 牛肉"
+      },
+      {
+        "label_official": "イ",
+        "text": "38 ― 米 ― 鶏卵"
+      },
+      {
+        "label_official": "ウ",
+        "text": "54 ― 野菜 ― 鶏卵"
+      },
+      {
+        "label_official": "エ",
+        "text": "54 ― 米 ― 牛肉"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "令和6年度の食料自給率について、空欄に入る正しい組合せを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問60。日本の食料自給率。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食料自給率に関する記述の空欄エーから空欄シーに当てはまる数値及び語句の組合せのうち、正しいものはどれか。日本における令和6、2024、年度の食料自給率について、供給熱量自給率は空欄エーパーセントであり、自給率が90パーセントを超える品目は、空欄ビー及び空欄シーであるが、空欄シーは飼料の大部分を輸入に頼っている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。空欄エーは、38。空欄シーは、野菜。空欄ビーは、牛肉。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄エーは、38。空欄シーは、米。空欄ビーは、鶏卵。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。空欄エーは、54。空欄シーは、野菜。空欄ビーは、鶏卵。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。空欄エーは、54。空欄シーは、米。空欄ビーは、牛肉。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "令和6年度の食料自給率について、空欄に入る正しい組合せを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。2024年度は供給熱量で38パーセント、品目で90パーセントを超えるのは米と鶏卵です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、38パーセント、米、鶏卵です。供給熱量は食料全体を熱量で比べる指標です。鶏卵が国内で多く生産されても、飼料は輸入に頼る部分があります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、38パーセントは合っていますが、90パーセントを超える組合せを野菜と牛肉としています。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、54パーセントと野菜、鶏卵です。鶏卵は入りますが、熱量の割合ともう一つの品目が違います。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、米は合っていますが、54パーセントと牛肉を入れています。牛肉は設問の90パーセントを超える品目ではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "食料全体を熱量で見た数字と、米や鶏卵の品目別の数字は、分母が違います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "38 ― 野菜 ― 牛肉",
+      "error_span": "野菜 ― 牛肉",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "38 ― 米 ― 鶏卵",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "54 ― 野菜 ― 鶏卵",
+      "error_span": "54 ― 野菜",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "54 ― 米 ― 牛肉",
+      "error_span": "牛肉",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(A)",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄エー"
+    },
+    {
+      "literal": "(C)",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄シー"
+    },
+    {
+      "literal": "(B)",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄ビー"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "ア",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "エ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "令和6年度のカロリーベース総合食料自給率は38%で、品目別では米と鶏卵が90%を超えた。",
+      "source": "https://www.maff.go.jp/j/zyukyu/zikyu_ritu/012.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "2024年度の食料自給率",
+      "rows": [
+        [
+          "供給熱量ベース",
+          "38%"
+        ],
+        [
+          "品目別で90%を超える選択肢",
+          "米、鶏卵"
+        ],
+        [
+          "鶏卵",
+          "生産は国内が多い一方、飼料の輸入割合は高い"
+        ]
+      ],
+      "caption": "熱量の計算と品目別の計算を区別する"
+    }
+  ]
+}

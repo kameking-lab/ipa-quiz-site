@@ -1,0 +1,248 @@
+{
+  "question_id": "chori-tochigi-2026-annual-gakka-q42",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_mondai.pdf#page=13",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2026-08-05"
+  },
+  "original": {
+    "prompt": "次の調理操作に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "乾物類やこんにゃくを洗う場合は、必ず塩を加えなければならない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "2種類以上の食品や成分を均一にすることを切砕・成形という。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "小麦粉を水でこねると、脂質がグルテンを形成し、粘弾性が増す。"
+      },
+      {
+        "label_official": "エ",
+        "text": "野菜を、細胞内の液よりも濃い濃度の食塩水に漬けると、組織内の水分が外に引き出されて、しなびてくる。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "調理操作に関する記述のうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。調理操作と食材の変化。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の調理操作に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。乾物類やこんにゃくを洗う場合は、必ず塩を加えなければならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。2種類以上の食品や成分を均一にすることを切砕、成形という。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。小麦粉を水でこねると、脂質がグルテンを形成し、粘弾性が増す。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。野菜を、細胞内の液よりも濃い濃度の食塩水に漬けると、組織内の水分が外に引き出されて、しなびてくる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調理操作に関する記述のうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。野菜を濃い食塩水につけると、水が外に出てしんなりします。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、細胞の中より濃い食塩水に野菜をつける方法です。水が細胞から外へ移るため、野菜がしんなりします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、乾物やこんにゃくを洗うときに必ず塩を加えるとしています。食材や下処理の目的で方法は変わります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、小麦粉の脂質がグルテンになるとしています。グルテンを作るのは、小麦粉のたんぱく質です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "切り砕くことと、混ぜて均一にすることも別の操作です。野菜の変化では水の移動を見ます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "乾物類やこんにゃくを洗う場合は、必ず塩を加えなければならない。",
+      "error_span": "乾物類やこんにゃくを洗う場合は、必ず塩を加えなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2種類以上の食品や成分を均一にすることを切砕・成形という。",
+      "error_span": "2種類以上の食品や成分を均一にすることを切砕・成形という。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "小麦粉を水でこねると、脂質がグルテンを形成し、粘弾性が増す。",
+      "error_span": "小麦粉を水でこねると、脂質がグルテンを形成し、粘弾性が増す。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "野菜を、細胞内の液よりも濃い濃度の食塩水に漬けると、組織内の水分が外に引き出されて、しなびてくる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "塩で野菜がしんなりする流れ",
+      "rows": [
+        [
+          "外側",
+          "細胞内より濃い食塩水"
+        ],
+        [
+          "水の移動",
+          "細胞から外へ"
+        ],
+        [
+          "結果",
+          "野菜がしんなりする"
+        ]
+      ],
+      "caption": "食塩水と細胞内の濃さを比べる"
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "question_id": "chori-tochigi-2026-annual-gakka-q45",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_mondai.pdf#page=14",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2026-08-05"
+  },
+  "original": {
+    "prompt": "次のゆで物の添加材料とその効果に関する組合せのうち、正しいものはどれか。食材 添加材料 添加材料の効果",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "やつがしら ― みょうばん ― 煮くずれを防ぐ"
+      },
+      {
+        "label_official": "イ",
+        "text": "わらび、ぜんまい ― 食塩 ― 繊維が軟化する"
+      },
+      {
+        "label_official": "ウ",
+        "text": "たけのこ ― 米糠 ― 色がきれいに仕上がる"
+      },
+      {
+        "label_official": "エ",
+        "text": "青菜 ― 重曹 ― えぐ味が抜ける"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ゆで物の添加材料とその効果に関する組合せのうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。ゆで物の添加材料。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のゆで物の添加材料とその効果に関する組合せのうち、正しいものはどれか。食材添加材料添加材料の効果。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。食材はやつがしら。添加材料はみょうばん。その効果は煮くずれを防ぐ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。食材はわらび、ぜんまい。添加材料は食塩。その効果は繊維が軟化する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。食材はたけのこ。添加材料は米糠。その効果は色がきれいに仕上がる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。食材は青菜。添加材料は重曹。その効果はえぐ味が抜ける。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ゆで物の添加材料とその効果に関する組合せのうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。やつがしらにみょうばんを使うと、煮崩れを防げます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、やつがしらとみょうばんです。いもの組織が崩れにくくなり、煮た後も形を残しやすくなります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、わらびやぜんまいの繊維を食塩でやわらかくするとしています。これらの山菜のあく抜きには、一般に重曹などを使います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、青菜に重曹を加えてえぐみを取るとしています。設問では、色や組織への作用と、えぐみを減らす下処理を区別します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "たけのこの米ぬかは、主にあく抜きに使います。足す材料と目的を両方確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "やつがしら ― みょうばん ― 煮くずれを防ぐ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "わらび、ぜんまい ― 食塩 ― 繊維が軟化する",
+      "error_span": "わらび、ぜんまい ― 食塩 ― 繊維が軟化する",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "たけのこ ― 米糠 ― 色がきれいに仕上がる",
+      "error_span": "たけのこ ― 米糠 ― 色がきれいに仕上がる",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "青菜 ― 重曹 ― えぐ味が抜ける",
+      "error_span": "青菜 ― 重曹 ― えぐ味が抜ける",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "ア",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "ゆで物で加える材料と目的",
+      "rows": [
+        [
+          "やつがしらとみょうばん",
+          "煮崩れを防ぐ"
+        ],
+        [
+          "たけのこと米ぬか",
+          "あくを抜く"
+        ]
+      ],
+      "caption": "煮崩れ、あく、色は別の変化"
+    }
+  ]
+}
