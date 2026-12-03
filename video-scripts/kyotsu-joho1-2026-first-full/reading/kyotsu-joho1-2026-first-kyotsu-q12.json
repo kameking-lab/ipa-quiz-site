@@ -294,7 +294,7 @@
       "id": "q12.c20",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番、B、ユーザ名が存在しないです。",
+      "say": "正解は5番です。B、ユーザ名が存在しない。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -314,6 +314,17 @@
     {
       "id": "q12.c22",
       "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「B、ユーザ名が存在しない」でした。Aは実在する宛先ドメインのBへ転送できる。Bが sinobu に対応するユーザがいないことを検出する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.c23",
+      "role": "reason",
       "source_ref": "choices[0]",
       "say": "0番は「A、送信側のドメイン名が存在しない」でした。送信元の example、ドット、ac、ドット、jp は変わっていない。",
       "transform_codes": [
@@ -323,7 +334,7 @@
       "choice_label": "0"
     },
     {
-      "id": "q12.c23",
+      "id": "q12.c24",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番は「B、送信側のドメイン名が存在しない」でした。送信元の example、ドット、ac、ドット、jp は変わっていない。",
@@ -334,7 +345,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q12.c24",
+      "id": "q12.c25",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番は「A、受信側のドメイン名が存在しない」でした。受信側ドメイン example、ドット、ed、ドット、jp は存在する。",
@@ -345,7 +356,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q12.c25",
+      "id": "q12.c26",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番は「B、受信側のドメイン名が存在しない」でした。受信側ドメイン example、ドット、ed、ドット、jp は存在する。",
@@ -356,7 +367,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q12.c26",
+      "id": "q12.c27",
       "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番は「A、ユーザ名が存在しない」でした。宛先のユーザ名が存在するかは、メールボックスを管理するBが確認する。",
@@ -365,17 +376,6 @@
         "oral_syntax"
       ],
       "choice_label": "4"
-    },
-    {
-      "id": "q12.c27",
-      "role": "reason",
-      "source_ref": "choices[5]",
-      "say": "5番は「B、ユーザ名が存在しない」でした。Aは実在する宛先ドメインのBへ転送できる。Bが sinobu に対応するユーザがいないことを検出する。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": "5"
     },
     {
       "id": "q12.c28",
@@ -418,7 +418,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q12.c22"
+        "q12.c23"
       ]
     },
     {
@@ -428,7 +428,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q12.c23"
+        "q12.c24"
       ]
     },
     {
@@ -438,7 +438,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q12.c24"
+        "q12.c25"
       ]
     },
     {
@@ -448,7 +448,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q12.c25"
+        "q12.c26"
       ]
     },
     {
@@ -458,7 +458,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q12.c26"
+        "q12.c27"
       ]
     },
     {
@@ -468,7 +468,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q12.c27"
+        "q12.c22"
       ]
     },
     {
@@ -519,7 +519,11 @@
         ]
       ],
       "progressive": false,
-      "caption": "受信側B 宛先の利用者名を調べる"
+      "caption": "受信側B 宛先の利用者名を調べる",
+      "active": {
+        "q12.c21": 0,
+        "q12.c22": 1
+      }
     }
   ],
   "original_pages": [

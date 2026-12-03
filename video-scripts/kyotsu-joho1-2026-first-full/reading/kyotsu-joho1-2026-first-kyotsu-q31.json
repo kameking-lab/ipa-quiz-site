@@ -58,6 +58,17 @@
     },
     {
       "id": "q31.c03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "図12は、風景だけの画像、熊の画像、熊だけを風景に重ねた画像を左から並べています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.c04",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "ポスターやパンフレットなどで、風景画像(図12左)に別の画像の一部分(図12中央の熊の部分)を切り抜いて重ねられたような合成画像(図12右)を見ることがある。",
@@ -70,7 +81,7 @@
       "choice_label": null
     },
     {
-      "id": "q31.c04",
+      "id": "q31.c05",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "このように、画像の一部分を切り抜いて別の画像に重ねるには、背景の部分(ここでは図12中央の熊以外の部分)を透過させる必要がある。これは、図13で示した手順でビット演算を組み合わせれば実現できる。なお、ここでは、黒色の点の値は0、0、0、0、0、0、0、0、2進法、白色の点の値は1、1、1、1、1、1、1、1、2進法とする。",
@@ -83,7 +94,7 @@
       "choice_label": null
     },
     {
-      "id": "q31.c05",
+      "id": "q31.c06",
       "role": "condition",
       "source_ref": "prompt",
       "say": "図12の左は風景、中央は熊が写った画像、右は風景の上に熊だけを重ねた画像です。図13では空欄セの画像にNOTを行うと空欄ソの画像になります。風景画像と空欄セにANDを行うと、風景の熊と重なる部分が黒くなります。次に空欄ソと元の熊の画像に、空欄タの演算を行うと空欄チの画像になります。それぞれの結果をORで重ねると合成画像になります。",
@@ -95,7 +106,7 @@
       "choice_label": null
     },
     {
-      "id": "q31.c06",
+      "id": "q31.c07",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "解答欄タ に答えよ。",
@@ -108,7 +119,7 @@
       "choice_label": null
     },
     {
-      "id": "q31.c07",
+      "id": "q31.c08",
       "role": "choice",
       "source_ref": "choices[0]",
       "say": "0番。AND 演算。",
@@ -121,7 +132,7 @@
       "choice_label": "0"
     },
     {
-      "id": "q31.c08",
+      "id": "q31.c09",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。OR 演算。",
@@ -134,7 +145,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q31.c09",
+      "id": "q31.c10",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。AND 演算の後にNOT 演算。",
@@ -147,7 +158,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q31.c10",
+      "id": "q31.c11",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。OR 演算の後にNOT 演算。",
@@ -160,7 +171,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q31.c11",
+      "id": "q31.c12",
       "role": "ask",
       "source_ref": "prompt",
       "say": "熊用のマスクと元の熊の画像で、熊だけを残す演算を1つ選べ。",
@@ -170,10 +181,10 @@
       "choice_label": null
     },
     {
-      "id": "q31.c12",
+      "id": "q31.c13",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は0番、AND 演算です。",
+      "say": "正解は0番です。AND 演算。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +192,7 @@
       "choice_label": "0"
     },
     {
-      "id": "q31.c13",
+      "id": "q31.c14",
       "role": "reason",
       "source_ref": "explanation",
       "say": "熊用マスクは熊の位置が白で、背景が黒です。白と組む値は残す必要があります。黒と組む値は0にします。",
@@ -191,7 +202,7 @@
       "choice_label": null
     },
     {
-      "id": "q31.c14",
+      "id": "q31.c15",
       "role": "reason",
       "source_ref": "choices[0]",
       "say": "0番は「AND」でした。熊の位置では白が元の値を通します。背景の位置では黒が元の値を0にします。",
@@ -202,40 +213,18 @@
       "choice_label": "0"
     },
     {
-      "id": "q31.c15",
-      "role": "reason",
-      "source_ref": "choices[1]",
-      "say": "1番は「OR」でした。熊の位置が白一色になり、熊の元の色合いが失われます。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": "1"
-    },
-    {
       "id": "q31.c16",
       "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "2番は「ANDしてからNOT」でした。ANDで熊を残しても、その値が最後に反転します。背景の黒も白に変わります。",
+      "source_ref": "explanation",
+      "say": "1番のOR 演算、2番のAND 演算の後にNOT 演算、3番のOR 演算の後にNOT 演算には共通の理由があります。求めた結果と値が一致しません。",
       "transform_codes": [
         "label",
         "oral_syntax"
       ],
-      "choice_label": "2"
+      "choice_label": null
     },
     {
       "id": "q31.c17",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "3番は「ORしてからNOT」でした。白いマスクの熊の位置がORで白になり、NOTで黒になります。元の熊の明るさが残りません。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": "3"
-    },
-    {
-      "id": "q31.c18",
       "role": "summary",
       "source_ref": "explanation",
       "say": "白で値を通し、黒で0にしたい場合は、ANDの各入力を確かめましょう。",
@@ -253,7 +242,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q31.c14"
+        "q31.c15"
       ]
     },
     {
@@ -261,9 +250,9 @@
       "verdict": "incorrect",
       "judgement_span": "OR 演算",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q31.c15"
+        "q31.c16"
       ]
     },
     {
@@ -271,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "AND 演算の後にNOT 演算",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "q31.c16"
       ]
@@ -281,23 +270,21 @@
       "verdict": "incorrect",
       "judgement_span": "OR 演算の後にNOT 演算",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q31.c17"
+        "q31.c16"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "q31.c13",
         "q31.c14",
         "q31.c15",
         "q31.c16",
-        "q31.c17",
-        "q31.c18"
+        "q31.c17"
       ],
-      "kind": "compare",
+      "kind": "calc",
       "title": "熊を切り抜く演算",
       "rows": [
         [
@@ -310,7 +297,16 @@
         ]
       ],
       "progressive": false,
-      "caption": "背景の値 AND 全ビット0 0"
+      "caption": "背景の値 AND 全ビット0 0",
+      "pinned_numbers": [
+        "1画素8ビット",
+        "黒 00000000",
+        "白 11111111"
+      ],
+      "active": {
+        "q31.c14": 0,
+        "q31.c15": 1
+      }
     }
   ],
   "original_pages": [

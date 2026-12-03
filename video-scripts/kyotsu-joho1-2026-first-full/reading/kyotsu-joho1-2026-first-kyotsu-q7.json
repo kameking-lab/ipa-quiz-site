@@ -135,7 +135,7 @@
       "id": "q7.c05",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "変換A。図案の各行を2進法で表して桁を逆順にする。例)図1の上から1行目と3行目の4マスは、いずれも1、0、0、0、2進法から0、0、0、1、2進法になる。",
+      "say": "変換A。図案の各行を2進法で表して桁を逆順にする。例えば、図1の上から1行目と3行目の4マスは、いずれも1、0、0、0、2進法から0、0、0、1、2進法になる。",
       "transform_codes": [
         "format",
         "label",
@@ -148,7 +148,7 @@
       "id": "q7.c06",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "変換B。図案の全体を16進法で表して桁を逆順にする。例)図1の図案全体は、8、C、8、F、16進法からF、8、C、8、16進法になる。",
+      "say": "変換B。図案の全体を16進法で表して桁を逆順にする。例えば、図1の図案全体は、8、C、8、F、16進法からF、8、C、8、16進法になる。",
       "transform_codes": [
         "format",
         "label",
@@ -442,7 +442,7 @@
       "id": "q7.c29",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は6番、6です。",
+      "say": "正解は6番です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -462,6 +462,17 @@
     {
       "id": "q7.c31",
       "role": "reason",
+      "source_ref": "choices[6]",
+      "say": "6番は「16進法の6」でした。元の図案の4行目は16進法のDで、2進法では1、1、0、1です。右端の0、1に、反転した行の左端の1、0をつなぎます。0、1、1、0なので、4と2を足して6です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "6"
+    },
+    {
+      "id": "q7.c32",
+      "role": "reason",
       "source_ref": "explanation",
       "say": "0番の0、1番の1、2番の2、3番の3、4番の4、5番の5、7番の7、8番の8、9番の9、aのa、bのb、cのc、dのd、eのe、fのfには共通の理由があります。求めた結果と値が一致しません。",
       "transform_codes": [
@@ -469,17 +480,6 @@
         "oral_syntax"
       ],
       "choice_label": null
-    },
-    {
-      "id": "q7.c32",
-      "role": "reason",
-      "source_ref": "choices[6]",
-      "say": "6番は「6」でした。元の図案の最下行Dは1、1、0、1で、右半分は01である。その鏡映の左半分10とつなぐと0、1、1、0になり、16進法で6である。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": "6"
     },
     {
       "id": "q7.c33",
@@ -500,7 +500,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q7.c31"
+        "q7.c32"
       ]
     },
     {
@@ -510,7 +510,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q7.c31"
+        "q7.c32"
       ]
     },
     {
@@ -520,7 +520,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q7.c31"
+        "q7.c32"
       ]
     },
     {
@@ -530,7 +530,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q7.c31"
+        "q7.c32"
       ]
     },
     {
@@ -540,7 +540,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q7.c31"
+        "q7.c32"
       ]
     },
     {
@@ -550,7 +550,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q7.c31"
+        "q7.c32"
       ]
     },
     {
@@ -560,7 +560,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q7.c32"
+        "q7.c31"
       ]
     },
     {
@@ -570,7 +570,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q7.c31"
+        "q7.c32"
       ]
     },
     {
@@ -580,7 +580,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q7.c31"
+        "q7.c32"
       ]
     },
     {
@@ -590,7 +590,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q7.c31"
+        "q7.c32"
       ]
     },
     {
@@ -600,7 +600,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q7.c31"
+        "q7.c32"
       ]
     },
     {
@@ -610,7 +610,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q7.c31"
+        "q7.c32"
       ]
     },
     {
@@ -620,7 +620,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q7.c31"
+        "q7.c32"
       ]
     },
     {
@@ -630,7 +630,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q7.c31"
+        "q7.c32"
       ]
     },
     {
@@ -640,7 +640,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q7.c31"
+        "q7.c32"
       ]
     },
     {
@@ -650,7 +650,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q7.c31"
+        "q7.c32"
       ]
     }
   ],
@@ -687,7 +687,11 @@
       "pinned_numbers": [
         "元の図案 35AD",
         "中央は3～6行目・3～6列目"
-      ]
+      ],
+      "active": {
+        "q7.c30": 0,
+        "q7.c31": 3
+      }
     }
   ],
   "original_pages": [

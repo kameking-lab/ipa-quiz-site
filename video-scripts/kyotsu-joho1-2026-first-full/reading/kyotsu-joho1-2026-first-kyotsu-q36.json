@@ -31,7 +31,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "前の人が遊び終わる時刻と比べる条件で、空欄エに入るものを1つ選べ。",
+    "text": "到着後すぐに体験を始められるかを決める基準時刻、空欄エを1つ選べ。",
     "direction": "other",
     "selection": "one"
   },
@@ -188,7 +188,7 @@
       "id": "q36.c13",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "前の人が遊び終わる時刻と比べる条件で、空欄エに入るものを1つ選べ。",
+      "say": "到着後すぐに体験を始められるかを決める基準時刻、空欄エを1つ選べ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "id": "q36.c14",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番、直前の来訪者の終了時刻です。",
+      "say": "正解は3番です。直前の来訪者の終了時刻。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -218,6 +218,17 @@
     {
       "id": "q36.c16",
       "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「直前の人の終了時刻」でした。ここより遅く着けば空いています。早く着いたら、機器が使えるこの時刻まで待ちます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q36.c17",
+      "role": "reason",
       "source_ref": "choices[0]",
       "say": "0番は「本人の到着時刻」でした。本人が着いた時刻より遅く本人が着くという条件にはできません。",
       "transform_codes": [
@@ -227,7 +238,7 @@
       "choice_label": "0"
     },
     {
-      "id": "q36.c17",
+      "id": "q36.c18",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番は「直前の人の到着時刻」でした。前の人が着いた時刻では、体験が終わって機器が空く時刻は分かりません。",
@@ -238,7 +249,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q36.c18",
+      "id": "q36.c19",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番は「本人の終了時刻」でした。開始の判定に、まだ始まっていない本人の終了を使うことはできません。",
@@ -247,17 +258,6 @@
         "oral_syntax"
       ],
       "choice_label": "2"
-    },
-    {
-      "id": "q36.c19",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "3番は「直前の人の終了時刻」でした。ここより遅く着けば空いています。早く着いたら、機器が使えるこの時刻まで待ちます。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": "3"
     },
     {
       "id": "q36.c20",
@@ -278,7 +278,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q36.c16"
+        "q36.c17"
       ]
     },
     {
@@ -288,7 +288,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q36.c17"
+        "q36.c18"
       ]
     },
     {
@@ -298,7 +298,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q36.c18"
+        "q36.c19"
       ]
     },
     {
@@ -308,7 +308,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q36.c19"
+        "q36.c16"
       ]
     }
   ],
@@ -335,7 +335,11 @@
         ]
       ],
       "progressive": false,
-      "caption": "開始時刻 2つのうち遅い方"
+      "caption": "開始時刻 2つのうち遅い方",
+      "active": {
+        "q36.c15": 0,
+        "q36.c16": 1
+      }
     }
   ],
   "original_pages": [

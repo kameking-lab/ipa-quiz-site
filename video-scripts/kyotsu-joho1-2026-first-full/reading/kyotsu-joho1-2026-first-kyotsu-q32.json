@@ -66,6 +66,17 @@
     },
     {
       "id": "q32.c03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "図12は、風景だけの画像、熊の画像、熊だけを風景に重ねた画像を左から並べています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.c04",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "ポスターやパンフレットなどで、風景画像(図12左)に別の画像の一部分(図12中央の熊の部分)を切り抜いて重ねられたような合成画像(図12右)を見ることがある。",
@@ -78,7 +89,7 @@
       "choice_label": null
     },
     {
-      "id": "q32.c04",
+      "id": "q32.c05",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "このように、画像の一部分を切り抜いて別の画像に重ねるには、背景の部分(ここでは図12中央の熊以外の部分)を透過させる必要がある。これは、図13で示した手順でビット演算を組み合わせれば実現できる。なお、ここでは、黒色の点の値は0、0、0、0、0、0、0、0、2進法、白色の点の値は1、1、1、1、1、1、1、1、2進法とする。",
@@ -91,7 +102,7 @@
       "choice_label": null
     },
     {
-      "id": "q32.c05",
+      "id": "q32.c06",
       "role": "condition",
       "source_ref": "prompt",
       "say": "図12の左は風景、中央は熊が写った画像、右は風景の上に熊だけを重ねた画像です。図13では空欄セの画像にNOTを行うと空欄ソの画像になります。風景画像と空欄セにANDを行うと、風景の熊と重なる部分が黒くなります。次に空欄ソと元の熊の画像に、空欄タの演算を行うと空欄チの画像になります。それぞれの結果をORで重ねると合成画像になります。",
@@ -103,7 +114,7 @@
       "choice_label": null
     },
     {
-      "id": "q32.c06",
+      "id": "q32.c07",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "解答欄チ に答えよ。",
@@ -116,7 +127,7 @@
       "choice_label": null
     },
     {
-      "id": "q32.c07",
+      "id": "q32.c08",
       "role": "choice",
       "source_ref": "choices[0]",
       "say": "0番。背景は黒、熊は元の画素値。",
@@ -129,7 +140,7 @@
       "choice_label": "0"
     },
     {
-      "id": "q32.c08",
+      "id": "q32.c09",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。背景は白、熊は元の画素値。",
@@ -142,7 +153,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q32.c09",
+      "id": "q32.c10",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。背景は元の画素値、熊は黒。",
@@ -155,7 +166,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q32.c10",
+      "id": "q32.c11",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。背景は白、熊は黒。",
@@ -168,7 +179,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q32.c11",
+      "id": "q32.c12",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。背景は元の画素値、熊は白。",
@@ -181,7 +192,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q32.c12",
+      "id": "q32.c13",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。背景は黒、熊は白。",
@@ -194,7 +205,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q32.c13",
+      "id": "q32.c14",
       "role": "ask",
       "source_ref": "prompt",
       "say": "風景とORする直前の熊の画像、空欄チを1つ選べ。",
@@ -204,10 +215,10 @@
       "choice_label": null
     },
     {
-      "id": "q32.c14",
+      "id": "q32.c15",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は0番、背景は黒、熊は元の画素値です。",
+      "say": "正解は0番です。背景は黒、熊は元の画素値。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -215,7 +226,7 @@
       "choice_label": "0"
     },
     {
-      "id": "q32.c15",
+      "id": "q32.c16",
       "role": "reason",
       "source_ref": "explanation",
       "say": "熊用マスクは熊の位置が白、周囲が黒です。元の熊の画像とANDすると、熊の位置は元の明るさを保ち、背景はどの桁も0になります。",
@@ -225,7 +236,7 @@
       "choice_label": null
     },
     {
-      "id": "q32.c16",
+      "id": "q32.c17",
       "role": "reason",
       "source_ref": "choices[0]",
       "say": "0番は「背景は黒、熊は元の画素値」でした。熊の位置ではANDの相手が白なので元の値が残り、背景ではANDの相手が黒なので0になる。",
@@ -236,62 +247,18 @@
       "choice_label": "0"
     },
     {
-      "id": "q32.c17",
-      "role": "reason",
-      "source_ref": "choices[1]",
-      "say": "1番は「背景は白、熊は元の画素値」でした。背景は黒とのANDを取るため白ではない。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": "1"
-    },
-    {
       "id": "q32.c18",
       "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "2番は「背景は元の画素値、熊は黒」でした。黒で消す対象は熊ではなく背景である。",
+      "source_ref": "explanation",
+      "say": "1番の背景は白、熊は元の画素値、2番の背景は元の画素値、熊は黒、3番の背景は白、熊は黒、4番の背景は元の画素値、熊は白、5番の背景は黒、熊は白には共通の理由があります。求めた結果と値が一致しません。",
       "transform_codes": [
         "label",
         "oral_syntax"
       ],
-      "choice_label": "2"
+      "choice_label": null
     },
     {
       "id": "q32.c19",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "3番は「背景は白、熊は黒」でした。熊に白とのANDを取っても黒にはならず、元の画素値が残る。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": "3"
-    },
-    {
-      "id": "q32.c20",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "4番は「背景は元の画素値、熊は白」でした。熊に白とのANDを取っても熊は白にはならず、元の画素値が残る。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": "4"
-    },
-    {
-      "id": "q32.c21",
-      "role": "reason",
-      "source_ref": "choices[5]",
-      "say": "5番は「背景は黒、熊は白」でした。熊が白いマスクは空欄ソであり、その白と元の熊の画素とのANDは元の濃淡になる。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": "5"
-    },
-    {
-      "id": "q32.c22",
       "role": "summary",
       "source_ref": "explanation",
       "say": "最後にORを行う前に、もう片方の画像を残したい場所が0かを確認します。",
@@ -309,7 +276,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q32.c16"
+        "q32.c17"
       ]
     },
     {
@@ -317,9 +284,9 @@
       "verdict": "incorrect",
       "judgement_span": "背景：白／熊：元の画素値",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q32.c17"
+        "q32.c18"
       ]
     },
     {
@@ -327,7 +294,7 @@
       "verdict": "incorrect",
       "judgement_span": "背景：元の画素値／熊：黒",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "q32.c18"
       ]
@@ -337,9 +304,9 @@
       "verdict": "incorrect",
       "judgement_span": "背景：白／熊：黒",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q32.c19"
+        "q32.c18"
       ]
     },
     {
@@ -347,9 +314,9 @@
       "verdict": "incorrect",
       "judgement_span": "背景：元の画素値／熊：白",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q32.c20"
+        "q32.c18"
       ]
     },
     {
@@ -357,25 +324,21 @@
       "verdict": "incorrect",
       "judgement_span": "背景：黒／熊：白",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q32.c21"
+        "q32.c18"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "q32.c15",
         "q32.c16",
         "q32.c17",
         "q32.c18",
-        "q32.c19",
-        "q32.c20",
-        "q32.c21",
-        "q32.c22"
+        "q32.c19"
       ],
-      "kind": "compare",
+      "kind": "calc",
       "title": "切り抜いた熊の画素",
       "rows": [
         [
@@ -392,7 +355,16 @@
         ]
       ],
       "progressive": false,
-      "caption": "最後のOR 風景と熊を合成"
+      "caption": "最後のOR 風景と熊を合成",
+      "pinned_numbers": [
+        "1画素8ビット",
+        "黒 00000000",
+        "白 11111111"
+      ],
+      "active": {
+        "q32.c16": 0,
+        "q32.c17": 2
+      }
     }
   ],
   "original_pages": [

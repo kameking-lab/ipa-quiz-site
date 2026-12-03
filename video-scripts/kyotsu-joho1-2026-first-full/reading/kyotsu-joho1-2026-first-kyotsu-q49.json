@@ -1,0 +1,343 @@
+{
+  "question_id": "kyotsu-joho1-2026-first-kyotsu-q49",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017564.pdf&n=2026_ol_27_joho1.pdf#page=28",
+    "answer_url": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006055.pdf&n=R8_%E3%80%90%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+    "attribution": "出典：独立行政法人大学入試センター 令和8年度 本試験「情報Ⅰ」第4問 イ。解説は過去問AIの独自作成。",
+    "official_question_label": "第4問 イ"
+  },
+  "original": {
+    "prompt": "| 表１ 観測点 | 2014年 | 2015年 | 2021年 | 2022年 | 2023年 |\n| --- | --- | --- | --- | --- | --- |\n| 稚内 | 5月11日 | 5月3日 | 5月8日 | 5月6日 | 5月3日 |\n| 旭川 | 5月2日 | 4月27日 | 4月29日 | 4月26日 | 4月25日 |\n| 網走 | 5月7日 | 4月30日 | 5月6日 | 4月27日 | 4月28日 |\n| 那覇 | 1月15日 | 1月15日 | 1月4日 | 1月11日 | 1月7日 |\n| 南大東島 | 1月7日 | 1月15日 | 0 | 1月28日 | 2月7日 |\n\nT さんは，表１において，２０２１年の南大東島の開花日に０が入力されていることを見つけ，南大東島はその年に開花日の記録がない観測点であることがわかった。つまり，表１の０は イ を意味するので，T さんは表１から イ が含まれる行を除外したデータを用いることにした。\n\n解答欄 イ に答えよ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "0",
+        "text": "補数"
+      },
+      {
+        "label_official": "1",
+        "text": "乱数"
+      },
+      {
+        "label_official": "2",
+        "text": "代表値"
+      },
+      {
+        "label_official": "3",
+        "text": "欠損値"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "南大東島の2021年の開花日欄で、記録がないことを示す0を何と呼ぶか。1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q49.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。記録のない開花日。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.c03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "表1は観測点ごとの開花日です。観測点が行に、年が列に並びます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "列は2014年、2015年、2021年、2022年、2023年の順です。稚内は、5月11日、5月3日、5月8日、5月6日、5月3日。旭川は、5月2日、4月27日、4月29日、4月26日、4月25日。網走は、5月7日、4月30日、5月6日、4月27日、4月28日。那覇は、1月15日、1月15日、1月4日、1月11日、1月7日。南大東島は、1月7日、1月15日、0、1月28日、2月7日。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.c05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "T さんは、表1において、2021年の南大東島の開花日に0が入力されていることを見つけ、南大東島はその年に開花日の記録がない観測点であることがわかった。つまり、表1の0は 空欄イ を意味するので、T さんは表1から 空欄イ が含まれる行を除外したデータを用いることにした。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.c06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "解答欄イ に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.c07",
+      "role": "choice",
+      "source_ref": "choices[0]",
+      "say": "0番。補数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q49.c08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。乱数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q49.c09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。代表値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q49.c10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。欠損値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q49.c11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "南大東島の2021年の開花日欄で、記録がないことを示す0を何と呼ぶか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.c12",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番です。欠損値。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q49.c13",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "表の欄には普通は日付が入ります。この0には日付の記録がありません。記録が空いているとき、目印の値で表すことがあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「欠損値」でした。欠損とは、本来入る値が得られていないことです。0は咲いた日付ではなく、記録がない印です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q49.c15",
+      "role": "reason",
+      "source_ref": "choices[0]",
+      "say": "0番は「補数」でした。補数は、元の数と合わせて決まった値にする数です。記録が空いているという意味ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q49.c16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「乱数」でした。乱数は、予測しにくいように作る数です。ここで0は決まった印として入っています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q49.c17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「代表値」でした。代表値は平均や中央値など、複数の値の特徴を代表する値です。ここでは1つの観測の記録がありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q49.c18",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "数字が書いてあっても、その数字が測った値か、記録がないという印かを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "0",
+      "verdict": "incorrect",
+      "judgement_span": "補数",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q49.c15"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "乱数",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q49.c16"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "代表値",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q49.c17"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "欠損値",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q49.c14"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q49.c13",
+        "q49.c14",
+        "q49.c15",
+        "q49.c16",
+        "q49.c17",
+        "q49.c18"
+      ],
+      "kind": "compare",
+      "title": "記録のない開花日",
+      "rows": [
+        [
+          "南大東島の2021年",
+          "0"
+        ],
+        [
+          "0の意味",
+          "開花日の記録なし"
+        ],
+        [
+          "分析時",
+          "該当行を除外"
+        ]
+      ],
+      "progressive": false,
+      "caption": "分析時 該当行を除外",
+      "active": {
+        "q49.c13": 0,
+        "q49.c14": 2
+      }
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q49-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "列名・値または式を順に読む。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "T",
+      "meaning": "会社または分析する人",
+      "reading": "ティー"
+    }
+  ]
+}

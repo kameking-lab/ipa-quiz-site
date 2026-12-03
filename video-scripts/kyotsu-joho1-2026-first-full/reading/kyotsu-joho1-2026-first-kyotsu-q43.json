@@ -1,0 +1,413 @@
+{
+  "question_id": "kyotsu-joho1-2026-first-kyotsu-q43",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017564.pdf&n=2026_ol_27_joho1.pdf#page=26",
+    "answer_url": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006055.pdf&n=R8_%E3%80%90%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+    "attribution": "出典：独立行政法人大学入試センター 令和8年度 本試験「情報Ⅰ」第3問 サ。解説は過去問AIの独自作成。",
+    "official_question_label": "第3問 サ"
+  },
+  "original": {
+    "prompt": "Y さんは，昨年の様子から来訪者を１０分間以上は待たせられないと考え，最も長く待たされる来訪者の待ち時間（以下，最長待ち時間と呼ぶ。）が１０分間未満となる体験時間を調べるプログラムを作成した（図３）。\n\n```text\n(01) Touchaku = [0, 3, 4, 10, 11, 12]\n(02) kyakusu = 要素数(Touchaku)\n⓪（外側の繰り返しの直前）\n(03) taiken を 1 から 15 まで 1 ずつ増やしながら繰り返す:\n    ①（外側の繰り返しの先頭）\n(04)     Kaishi = [0, 0, 0, 0, 0, 0]\n(05)     Shuryou = [0, 0, 0, 0, 0, 0]\n(06)     Shuryou[1] = taiken\n(07)     i を 2 から kyakusu まで 1 ずつ増やしながら繰り返す:\n(08)         Kaishi[i] = 最大値(［カ］, ［キ］)\n(09)         Shuryou[i] = ［ク］\n(10)     saichou = 0\n(11)     i を 1 から kyakusu まで 1 ずつ増やしながら繰り返す:\n(12)         saichou = 最大値(［サ］, ［ケ］ − ［コ］)\n(13)     もし ［シ］ ならば:\n(14)         表示する(\"体験時間\", taiken, \"分間：\",\n                      \"最長待ち時間\", saichou, \"分間\")\n    ②（外側の繰り返しの末尾）\n③（外側の繰り返しの直後）\n```\n\n(03)行目からの繰り返しで各体験時間に対する最長待ち時間を求める。体験時間の上限は１５分間とした。(04)～(09)行目の処理は図２のプログラムの(04)～(09)行目の処理と同じである。(10)～(14)行目で体験時間がtaiken 分間の場合の最長待ち時間を求め，１０分間未満ならば体験時間と最長待ち時間を表示する。図３のプログラムの実行結果は，図４のようになった。\n\n```text\n図４　体験時間１分間：最長待ち時間０分間\n     体験時間２分間：最長待ち時間２分間\n     体験時間３分間：最長待ち時間４分間\n     体験時間４分間：最長待ち時間８分間\n```\n\n解答欄 サ に答えよ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "0",
+        "text": "Touchaku[i]"
+      },
+      {
+        "label_official": "1",
+        "text": "Kaishi[i]"
+      },
+      {
+        "label_official": "2",
+        "text": "Shuryou[i]"
+      },
+      {
+        "label_official": "3",
+        "text": "saichou"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "各人の待ち時間と最大値を取る、空欄サに入る値を1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q43.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。最長待ち時間の更新。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.c03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "図3は異なる体験時間ごとに、全員の中の最長待ち時間を求めるプログラムです。外側と内側の繰り返しがあります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "Y さんは、昨年の様子から来訪者を10分間以上は待たせられないと考え、最も長く待たされる来訪者の待ち時間(以下、最長待ち時間と呼ぶ。)が10分間未満となる体験時間を調べるプログラムを作成した(図3)。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.c05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "図3のプログラムです。1行目、Touchaku の到着時刻は順に0、3、4、10、11、12分です。2行目、Touchaku の要素数を kyakusu に入れます。位置0は次の繰り返しの直前です。3行目、taiken を1から15まで1ずつ増やす外側の繰り返しです。位置1はその先頭です。4行目と5行目、Kaishi と Shuryou をそれぞれ6個の0で初期化します。6行目、Shuryou の1番目に taiken を入れます。7行目、i を2から kyakusu まで1ずつ増やします。その中で、8行目は空欄カと空欄キの最大値を Kaishi の i 番目へ入れ、9行目は空欄クを Shuryou の i 番目へ入れます。10行目、saichou に0を入れます。11行目、i を1から kyakusu まで1ずつ増やします。その中の12行目で、空欄サと、空欄ケから空欄コを引いた値との最大値を saichou に入れます。13行目、もし空欄シの条件を満たせば、14行目で taiken と saichou を、体験時間と最長待ち時間として分単位で表示します。位置2は外側の繰り返しの末尾、位置3は外側の繰り返しを終えた直後です。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.c06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "3行目からの繰り返しで各体験時間に対する最長待ち時間を求める。体験時間の上限は15分間とした。4行目から9行目の処理は図2のプログラムの4行目から9行目の処理と同じである。10行目から14行目で体験時間がtaiken 分間の場合の最長待ち時間を求め、10分間未満ならば体験時間と最長待ち時間を表示する。図3のプログラムの実行結果は、図4のようになった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.c07",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "図4の実行結果です。体験時間1分では最長待ち時間0分、2分では2分、3分では4分、4分では8分です。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.c08",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "解答欄サ に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.c09",
+      "role": "choice",
+      "source_ref": "choices[0]",
+      "say": "0番。配列Touchakuのi番目。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q43.c10",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。配列Kaishiのi番目。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q43.c11",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。配列Shuryouのi番目。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q43.c12",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。saichou。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q43.c13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "各人の待ち時間と最大値を取る、空欄サに入る値を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.c14",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番です。saichou。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q43.c15",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "最長を探すときは、調べた人の中でいちばん長い時間を覚えておきます。次の人を調べるたびに、それまでの最長と比べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.c16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「saichou」でした。今までに調べた人の最長です。今回の待ち時間と比べ、大きい値を同じ変数へ入れ直します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q43.c17",
+      "role": "reason",
+      "source_ref": "choices[0]",
+      "say": "0番は「Touchakuのi番目」でした。本人が着いた時刻です。そこまでの最長待ち時間の記録ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q43.c18",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「Kaishiのi番目」でした。本人が体験を始めた時刻です。待った時間の長さとは違います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q43.c19",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「Shuryouのi番目」でした。本人の終了時刻です。今までの待ち時間の最大ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q43.c20",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "最大値を求める繰り返しでは、途中までの最大値を毎回持ち越します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "0",
+      "verdict": "incorrect",
+      "judgement_span": "Touchaku[i]",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q43.c17"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Kaishi[i]",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q43.c18"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Shuryou[i]",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q43.c19"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "saichou",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q43.c16"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q43.c15",
+        "q43.c16",
+        "q43.c17",
+        "q43.c18",
+        "q43.c19",
+        "q43.c20"
+      ],
+      "kind": "compare",
+      "title": "最長待ち時間の更新",
+      "rows": [
+        [
+          "それまでの最大",
+          "saichou"
+        ],
+        [
+          "今回の待ち時間",
+          "Kaishi[i] − Touchaku[i]"
+        ],
+        [
+          "更新",
+          "2つのうち大きい方"
+        ]
+      ],
+      "progressive": false,
+      "caption": "更新 2つのうち大きい方",
+      "active": {
+        "q43.c15": 0,
+        "q43.c16": 2
+      }
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q43-1.png"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q43-2.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "formula",
+      "audio_mode": "full",
+      "gist_note": "列名・値または式を順に読む。"
+    },
+    {
+      "id": "fig2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "列名・値または式を順に読む。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Y",
+      "meaning": "プログラミング部長",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "i",
+      "meaning": "来訪者の到着順を表す添字",
+      "reading": "アイ"
+    },
+    {
+      "literal": "taiken",
+      "meaning": "ゲームの体験時間",
+      "reading": "たいけん"
+    },
+    {
+      "literal": "kyakusu",
+      "meaning": "来訪者数",
+      "reading": "きゃくすう"
+    },
+    {
+      "literal": "Touchaku",
+      "meaning": "到着時刻を入れる配列",
+      "reading": "とうちゃく"
+    },
+    {
+      "literal": "Kaishi",
+      "meaning": "開始時刻を入れる配列",
+      "reading": "かいし"
+    },
+    {
+      "literal": "Shuryou",
+      "meaning": "終了時刻を入れる配列",
+      "reading": "しゅうりょう"
+    },
+    {
+      "literal": "saichou",
+      "meaning": "現時点の最長待ち時間",
+      "reading": "さいちょう"
+    }
+  ]
+}

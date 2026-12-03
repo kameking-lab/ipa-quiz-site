@@ -58,6 +58,17 @@
     },
     {
       "id": "q10.c03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "生年を上下に送る画面と、生年ごとの人数を並べたグラフです。表1には初期値の候補が載っています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c04",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "T 社では、あるサービスを展開している。そのサービスのスマートフォン専用のアプリを開発するにあたり、新規ユーザ登録の入力インタフェースとして、図4の生年の入力方法を考える。",
@@ -70,7 +81,7 @@
       "choice_label": null
     },
     {
-      "id": "q10.c04",
+      "id": "q10.c05",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "生年の初期値について、直近1年間に登録されたユーザの生年データの分布(図5)をもとに検討する。表1に生年データの分布をもとに考えた生年の初期値の候補を示す。新規に登録するユーザの生年の分布は、直近1年間に登録されたユーザの生年の分布と変わらないと考えると、この分布に対してスクロール距離の平均ができるだけ小さくなるような初期値は、表1の中では生年データの 空欄コ である。",
@@ -83,7 +94,7 @@
       "choice_label": null
     },
     {
-      "id": "q10.c05",
+      "id": "q10.c06",
       "role": "condition",
       "source_ref": "prompt",
       "say": "列は年の順です。中央値は、1961。最頻値は、1967。範囲(1935から2005)の中央の値は、1970。最大値は、2005。",
@@ -95,7 +106,7 @@
       "choice_label": null
     },
     {
-      "id": "q10.c06",
+      "id": "q10.c07",
       "role": "condition",
       "source_ref": "prompt",
       "say": "図4では、中央は2000年、上に1999年、1998年、1997年、下に2001年、2002年、2003年と並びます。2008年を中央へ移すなら距離は8、1997年なら3です。上限は2100年、下限は1900年で、それより上下にはスクロールしません。図5は横軸が1935年から2005年の生年、縦軸が登録者の人数です。",
@@ -107,7 +118,7 @@
       "choice_label": null
     },
     {
-      "id": "q10.c07",
+      "id": "q10.c08",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "解答欄コ に答えよ。",
@@ -120,7 +131,7 @@
       "choice_label": null
     },
     {
-      "id": "q10.c08",
+      "id": "q10.c09",
       "role": "choice",
       "source_ref": "choices[0]",
       "say": "0番。中央値。",
@@ -133,7 +144,7 @@
       "choice_label": "0"
     },
     {
-      "id": "q10.c09",
+      "id": "q10.c10",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。最頻値。",
@@ -146,7 +157,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q10.c10",
+      "id": "q10.c11",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。範囲(1935から2005)の中央の値。",
@@ -159,7 +170,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q10.c11",
+      "id": "q10.c12",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。最大値。",
@@ -172,7 +183,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q10.c12",
+      "id": "q10.c13",
       "role": "ask",
       "source_ref": "prompt",
       "say": "生年のスクロール距離の平均を最も小さくする初期値を、候補から1つ選べ。",
@@ -182,10 +193,10 @@
       "choice_label": null
     },
     {
-      "id": "q10.c13",
+      "id": "q10.c14",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は0番、中央値です。",
+      "say": "正解は0番です。中央値。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -193,7 +204,7 @@
       "choice_label": "0"
     },
     {
-      "id": "q10.c14",
+      "id": "q10.c15",
       "role": "reason",
       "source_ref": "explanation",
       "say": "条件は、移動距離が初期値と生年の差の絶対値です。絶対値とは、ここでは何年離れているかです。生年を早い順に並べ、両端の2人を組にします。その2人の間では、初期値をどこに置いても距離の合計は同じです。これを内側へ繰り返すと、中央に置くと全体の合計が最小になります。",
@@ -203,7 +214,7 @@
       "choice_label": null
     },
     {
-      "id": "q10.c15",
+      "id": "q10.c16",
       "role": "reason",
       "source_ref": "choices[0]",
       "say": "0番は「中央値の1961年」でした。中央値は生年を1人ずつ並べたときの真ん中です。両端の組それぞれについて距離の合計を小さくできます。",
@@ -214,7 +225,7 @@
       "choice_label": "0"
     },
     {
-      "id": "q10.c16",
+      "id": "q10.c17",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番は「最頻値の1967年」でした。最頻値は人数が最も多い年です。1年だけの人数で決めるので、全員の距離の合計が最小になるとは限りません。",
@@ -225,7 +236,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q10.c17",
+      "id": "q10.c18",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番は「1935年と2005年の中央の1970年」でした。最小と最大だけの真ん中です。その間に人が何人いるかを考慮していません。",
@@ -236,7 +247,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q10.c18",
+      "id": "q10.c19",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番は「最大値の2005年」でした。最も遅い生年です。より早い年に生まれた人全員のほうへ初期値を1年動かすと、距離の合計を減らせます。",
@@ -247,7 +258,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q10.c19",
+      "id": "q10.c20",
       "role": "summary",
       "source_ref": "explanation",
       "say": "1人ずつの距離を足して比べるときは、分布の端同士を組にすると中央の意味が分かります。",
@@ -265,7 +276,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q10.c15"
+        "q10.c16"
       ]
     },
     {
@@ -275,7 +286,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q10.c16"
+        "q10.c17"
       ]
     },
     {
@@ -285,7 +296,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q10.c17"
+        "q10.c18"
       ]
     },
     {
@@ -295,19 +306,19 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q10.c18"
+        "q10.c19"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "q10.c14",
         "q10.c15",
         "q10.c16",
         "q10.c17",
         "q10.c18",
-        "q10.c19"
+        "q10.c19",
+        "q10.c20"
       ],
       "kind": "calc",
       "title": "生年のスクロール",
@@ -333,7 +344,11 @@
       "caption": "範囲の中央 1970年",
       "pinned_numbers": [
         "初期値候補 1961年・1967年・1970年・2005年"
-      ]
+      ],
+      "active": {
+        "q10.c15": 0,
+        "q10.c16": 3
+      }
     }
   ],
   "original_pages": [

@@ -58,6 +58,17 @@
     },
     {
       "id": "q27.c03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "左は白い背景のキャラクター、中央は風景の一部を白くした画像、右は合成の完成画像です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c04",
       "role": "condition",
       "source_ref": "prompt",
       "say": "左の図5のBは白い背景のキャラクター画像です。中央の図7は、キャラクターに重なる部分が白で、残りは元の風景です。右の図8は、風景の上にキャラクターだけを載せた合成画像です。白は2進法で1が4桁です。",
@@ -69,10 +80,10 @@
       "choice_label": null
     },
     {
-      "id": "q27.c04",
+      "id": "q27.c05",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "表1 論理演算子の真理値表",
+      "say": "表1は、論理演算の入力と結果を示した表です。",
       "transform_codes": [
         "format",
         "label",
@@ -82,7 +93,7 @@
       "choice_label": null
     },
     {
-      "id": "q27.c05",
+      "id": "q27.c06",
       "role": "condition",
       "source_ref": "prompt",
       "say": "ORとANDの表です。入力が0と0のとき、両方とも0。0と1のとき、ORは1でANDは0。1と0のときも、ORは1でANDは0。1と1のときは両方とも1です。",
@@ -94,7 +105,7 @@
       "choice_label": null
     },
     {
-      "id": "q27.c06",
+      "id": "q27.c07",
       "role": "condition",
       "source_ref": "prompt",
       "say": "NOTの表です。xが0のとき出力は1。xが1のとき出力は0です。",
@@ -106,10 +117,10 @@
       "choice_label": null
     },
     {
-      "id": "q27.c07",
+      "id": "q27.c08",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "問2 下線部(b)「図7の画像に図5(b)の画像を重ねて、重なる各点の4ビットについて、ビットごとに「ある演算」を行うと図8の画像になる」における「ある演算」として最も適当なものを、後の解答群のうちから一つ選べ。",
+      "say": "問2 下線部(b)「図7の画像に図5のBの画像を重ねて、重なる各点の4ビットについて、ビットごとに「ある演算」を行うと図8の画像になる」における「ある演算」として最も適当なものを、後の解答群のうちから一つ選べ。",
       "transform_codes": [
         "format",
         "label",
@@ -119,7 +130,7 @@
       "choice_label": null
     },
     {
-      "id": "q27.c08",
+      "id": "q27.c09",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "解答欄シ に答えよ。",
@@ -132,7 +143,7 @@
       "choice_label": null
     },
     {
-      "id": "q27.c09",
+      "id": "q27.c10",
       "role": "choice",
       "source_ref": "choices[0]",
       "say": "0番。AND 演算。",
@@ -145,7 +156,7 @@
       "choice_label": "0"
     },
     {
-      "id": "q27.c10",
+      "id": "q27.c11",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。OR 演算。",
@@ -158,7 +169,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q27.c11",
+      "id": "q27.c12",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。AND 演算の後にNOT 演算。",
@@ -171,7 +182,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q27.c12",
+      "id": "q27.c13",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。OR 演算の後にNOT 演算。",
@@ -184,7 +195,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q27.c13",
+      "id": "q27.c14",
       "role": "ask",
       "source_ref": "prompt",
       "say": "背景とキャラクターの値を残すため、図7と図5Bに行う演算を1つ選べ。",
@@ -194,10 +205,10 @@
       "choice_label": null
     },
     {
-      "id": "q27.c14",
+      "id": "q27.c15",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は0番、AND 演算です。",
+      "say": "正解は0番です。AND 演算。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -205,7 +216,7 @@
       "choice_label": "0"
     },
     {
-      "id": "q27.c15",
+      "id": "q27.c16",
       "role": "reason",
       "source_ref": "explanation",
       "say": "キャラクターの位置では図7が白です。背景の位置では図5Bが白です。白の全ビットは1で、相手の0や1をそのまま残す演算を探します。",
@@ -215,7 +226,7 @@
       "choice_label": null
     },
     {
-      "id": "q27.c16",
+      "id": "q27.c17",
       "role": "reason",
       "source_ref": "choices[0]",
       "say": "0番は「AND」でした。1と0なら0、1と1なら1です。白と重なった相手の元の絵が残ります。",
@@ -226,7 +237,7 @@
       "choice_label": "0"
     },
     {
-      "id": "q27.c17",
+      "id": "q27.c18",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番は「OR」でした。片方が白だとすべての位置で1になり、元の絵が消えて白くなります。",
@@ -237,7 +248,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q27.c18",
+      "id": "q27.c19",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番は「ANDしてからNOT」でした。ANDで残した元の値を最後に反転するため、元の絵の明るさが変わります。",
@@ -248,7 +259,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q27.c19",
+      "id": "q27.c20",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番は「ORしてからNOT」でした。白とORを行うと全ビットが1です。NOTはそれを全部0にするので、黒くなります。",
@@ -259,7 +270,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q27.c20",
+      "id": "q27.c21",
       "role": "summary",
       "source_ref": "explanation",
       "say": "1と組み合わせたとき、相手の0も1も保てるかを真理値表で確かめます。",
@@ -277,7 +288,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q27.c16"
+        "q27.c17"
       ]
     },
     {
@@ -287,7 +298,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q27.c17"
+        "q27.c18"
       ]
     },
     {
@@ -297,7 +308,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q27.c18"
+        "q27.c19"
       ]
     },
     {
@@ -307,19 +318,19 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q27.c19"
+        "q27.c20"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "q27.c15",
         "q27.c16",
         "q27.c17",
         "q27.c18",
         "q27.c19",
-        "q27.c20"
+        "q27.c20",
+        "q27.c21"
       ],
       "kind": "compare",
       "title": "画像合成の論理演算",
@@ -342,7 +353,11 @@
         ]
       ],
       "progressive": false,
-      "caption": "1 AND 1 1"
+      "caption": "1 AND 1 1",
+      "active": {
+        "q27.c16": 0,
+        "q27.c17": 3
+      }
     }
   ],
   "original_pages": [

@@ -58,6 +58,17 @@
     },
     {
       "id": "q11.c03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "月を上下に送る画面です。1月から12月までが輪のようにつながります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.c04",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "誕生月についても、図6に示すスクロール操作で入力することを考える。月リストはスクロールにより1周すると元に戻る。つまり、12の下は1、1の上は12である。新規ユーザの誕生月の分布に偏りがない場合、登録に要するスクロール距離の平均は、月リストの初期値を 空欄サ と考えられる。なお、月リストをスクロールしても、入力済みの生年には影響しない。",
@@ -70,7 +81,7 @@
       "choice_label": null
     },
     {
-      "id": "q11.c04",
+      "id": "q11.c05",
       "role": "condition",
       "source_ref": "prompt",
       "say": "図6では上から11月、12月、1月、中央の2月、3月、4月、5月と並びます。上下のどちらにもスクロールでき、12月と1月は隣です。",
@@ -82,7 +93,7 @@
       "choice_label": null
     },
     {
-      "id": "q11.c05",
+      "id": "q11.c06",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "解答欄サ に答えよ。",
@@ -95,7 +106,7 @@
       "choice_label": null
     },
     {
-      "id": "q11.c06",
+      "id": "q11.c07",
       "role": "choice",
       "source_ref": "choices[0]",
       "say": "0番。1にするとそれ以外にしたときよりも小さくなる。",
@@ -108,7 +119,7 @@
       "choice_label": "0"
     },
     {
-      "id": "q11.c07",
+      "id": "q11.c08",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。12にするとそれ以外にしたときよりも小さくなる。",
@@ -121,7 +132,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q11.c08",
+      "id": "q11.c09",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。6か7のいずれかにするとそれら以外にしたときよりも小さくなる。",
@@ -134,7 +145,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q11.c09",
+      "id": "q11.c10",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。どの月にしても変わらない。",
@@ -147,7 +158,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q11.c10",
+      "id": "q11.c11",
       "role": "ask",
       "source_ref": "prompt",
       "say": "誕生月に偏りがないとき、循環する月リストの初期値で平均距離はどう変わるか。1つ選べ。",
@@ -157,10 +168,10 @@
       "choice_label": null
     },
     {
-      "id": "q11.c11",
+      "id": "q11.c12",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番、どの月にしても変わらないです。",
+      "say": "正解は3番です。どの月にしても変わらない。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +179,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q11.c12",
+      "id": "q11.c13",
       "role": "reason",
       "source_ref": "explanation",
       "say": "条件は12か月が輪につながり、どの月も同じ割合です。どこから数えても、距離0は開始月、6は反対の月です。距離1から5は、左右に1か月ずつあります。",
@@ -178,40 +189,7 @@
       "choice_label": null
     },
     {
-      "id": "q11.c13",
-      "role": "reason",
-      "source_ref": "choices[0]",
-      "say": "0番は「1月にすると短くなる」でした。1月を出発点にしても、ほかの月を出発点にしても、同じ距離の並びになります。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": "0"
-    },
-    {
       "id": "q11.c14",
-      "role": "reason",
-      "source_ref": "choices[1]",
-      "say": "1番は「12月にすると短くなる」でした。12月の隣は11月と1月です。環の端ではないので、移動が特別に短くなりません。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": "1"
-    },
-    {
-      "id": "q11.c15",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "2番は「6月か7月にすると短くなる」でした。月の表記の真ん中に見えますが、輪に真ん中はありません。距離の並びは同じです。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "q11.c16",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番は「どの月でも平均距離は同じ」でした。どの初期値でも距離の合計は、1から5までの和の2倍に6を足して36です。12か月で割ると3になります。",
@@ -222,7 +200,40 @@
       "choice_label": "3"
     },
     {
+      "id": "q11.c15",
+      "role": "reason",
+      "source_ref": "choices[0]",
+      "say": "0番は「1月にすると短くなる」でした。1月を出発点にしても、ほかの月を出発点にしても、同じ距離の並びになります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q11.c16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「12月にすると短くなる」でした。12月の隣は11月と1月です。環の端ではないので、移動が特別に短くなりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
       "id": "q11.c17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「6月か7月にすると短くなる」でした。月の表記の真ん中に見えますが、輪に真ん中はありません。距離の並びは同じです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.c18",
       "role": "summary",
       "source_ref": "explanation",
       "say": "輪では、出発点をずらしても左右の距離の組が同じです。",
@@ -240,7 +251,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q11.c13"
+        "q11.c15"
       ]
     },
     {
@@ -250,7 +261,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q11.c14"
+        "q11.c16"
       ]
     },
     {
@@ -260,7 +271,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q11.c15"
+        "q11.c17"
       ]
     },
     {
@@ -270,19 +281,19 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q11.c16"
+        "q11.c14"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "q11.c12",
         "q11.c13",
         "q11.c14",
         "q11.c15",
         "q11.c16",
-        "q11.c17"
+        "q11.c17",
+        "q11.c18"
       ],
       "kind": "calc",
       "title": "誕生月のスクロール",
@@ -309,7 +320,11 @@
       "pinned_numbers": [
         "12か月",
         "12月と1月が隣接"
-      ]
+      ],
+      "active": {
+        "q11.c13": 0,
+        "q11.c14": 3
+      }
     }
   ],
   "original_pages": [

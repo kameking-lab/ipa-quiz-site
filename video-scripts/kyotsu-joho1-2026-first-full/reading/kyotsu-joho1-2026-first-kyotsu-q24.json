@@ -62,6 +62,17 @@
     },
     {
       "id": "q24.c03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "図3と図4では、コードを受け取った提出先と役所のやり取りを比べます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c04",
       "role": "condition",
       "source_ref": "prompt",
       "say": "図3のアクセスコード方式です。手順1、請求者がPCで請求操作をします。手順2、PCが役所にコードを求めます。手順3、役所がPCへアクセスコードを送ります。手順4、請求者がPCで送信操作をします。番号と内容が空欄の矢印は、提出先から役所が空欄ウ、役所から提出先が空欄エ、PCから提出先が空欄オです。",
@@ -73,7 +84,7 @@
       "choice_label": null
     },
     {
-      "id": "q24.c04",
+      "id": "q24.c05",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "図3に示した情報システムでは、アクセスコードが第三者に漏れると住民情報が流出するおそれがある。住民情報は請求者自身が提出先に伝えることができるので、そのことを利用して情報システムを図4のように改良する。図4に示す情報システムでは、確認依頼コードを利用する。なお、図4では、図の一部を「伏せられた値」で隠してある。",
@@ -86,7 +97,7 @@
       "choice_label": null
     },
     {
-      "id": "q24.c05",
+      "id": "q24.c06",
       "role": "condition",
       "source_ref": "prompt",
       "say": "図4の確認依頼コード方式です。手順1、請求者が住民情報を含む履歴書などを持参、郵送、Webでの提出などにより提出先に渡します。手順2、請求者がPCで請求操作をします。手順3、PCが役所にコードを求めます。手順4、役所がPCへ確認依頼コードを送ります。手順5、請求者がPCで送信操作をします。番号が伏せられた3つの矢印では、PCから提出先へ確認依頼コード、提出先から役所へ確認依頼コードと住民情報、役所から提出先へ正しいかどうかの情報が送られます。",
@@ -98,7 +109,7 @@
       "choice_label": null
     },
     {
-      "id": "q24.c06",
+      "id": "q24.c07",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "図1から3に示した情報システムでは、役所の役割は 空欄キ することである。一方、図4に示す情報システムでは、役所の役割を 空欄キ することから 空欄ク することに変更している。図3の情報システムにおけるアクセスコードとは異なり、図4の情報システムにおける確認依頼コードは、空欄ケ 。",
@@ -111,7 +122,7 @@
       "choice_label": null
     },
     {
-      "id": "q24.c07",
+      "id": "q24.c08",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "解答欄ケ に答えよ。",
@@ -124,7 +135,7 @@
       "choice_label": null
     },
     {
-      "id": "q24.c08",
+      "id": "q24.c09",
       "role": "choice",
       "source_ref": "choices[0]",
       "say": "0番。コードのコピーを誰も作れない。",
@@ -137,7 +148,7 @@
       "choice_label": "0"
     },
     {
-      "id": "q24.c09",
+      "id": "q24.c10",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。コードだけを送信すれば住民情報を入手できる。",
@@ -150,7 +161,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q24.c10",
+      "id": "q24.c11",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。コードだけを送信しても住民情報を入手できない。",
@@ -163,7 +174,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q24.c11",
+      "id": "q24.c12",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。コードに住民情報が含まれる。",
@@ -176,7 +187,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q24.c12",
+      "id": "q24.c13",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。コードに住民情報が含まれない。",
@@ -189,7 +200,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q24.c13",
+      "id": "q24.c14",
       "role": "ask",
       "source_ref": "prompt",
       "say": "アクセスコードと異なる、確認依頼コードの特徴を1つ選べ。",
@@ -199,10 +210,10 @@
       "choice_label": null
     },
     {
-      "id": "q24.c14",
+      "id": "q24.c15",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番、コードだけを送信しても住民情報を入手できないです。",
+      "say": "正解は2番です。コードだけを送信しても住民情報を入手できない。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -210,7 +221,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q24.c15",
+      "id": "q24.c16",
       "role": "reason",
       "source_ref": "explanation",
       "say": "アクセスコードは住民証明を呼び出します。確認依頼コードは、手元にある住民情報が正しいかを役所に問い合わせるために使います。",
@@ -220,29 +231,7 @@
       "choice_label": null
     },
     {
-      "id": "q24.c16",
-      "role": "reason",
-      "source_ref": "choices[0]",
-      "say": "0番は「誰もコードをコピーできない」でした。問題文はコードの複製を禁止・防止する仕組みを示していません。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": "0"
-    },
-    {
       "id": "q24.c17",
-      "role": "reason",
-      "source_ref": "choices[1]",
-      "say": "1番は「コードだけで住民情報を入手できる」でした。図4は照合に住民情報も必要です。役所から戻るのは一致したかどうかです。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": "1"
-    },
-    {
-      "id": "q24.c18",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番は「コードだけでは住民情報を入手できない」でした。提出先は確認したい情報とコードを送ります。役所は正しいかどうかだけを返します。",
@@ -253,7 +242,29 @@
       "choice_label": "2"
     },
     {
+      "id": "q24.c18",
+      "role": "reason",
+      "source_ref": "choices[0]",
+      "say": "0番は「誰もコードをコピーできない」でした。問題文はコードの複製を禁止・防止する仕組みを示していません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
       "id": "q24.c19",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「コードだけで住民情報を入手できる」でした。図4は照合に住民情報も必要です。役所から戻るのは一致したかどうかです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q24.c20",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番は「コードに住民情報が含まれる」でした。コードと住民情報は別々に送るものとして図に示され、コードの内部の内容は定められていません。",
@@ -264,7 +275,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q24.c20",
+      "id": "q24.c21",
       "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番は「コードに住民情報が含まれない」でした。図から確実なのはコードだけで情報を入手できないことです。コードの内部まで図では確かめられません。",
@@ -275,7 +286,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q24.c21",
+      "id": "q24.c22",
       "role": "summary",
       "source_ref": "explanation",
       "say": "コードの働きは、そのコードを使ったとき相手から何が返るかで判断しましょう。",
@@ -293,7 +304,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q24.c16"
+        "q24.c18"
       ]
     },
     {
@@ -303,7 +314,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q24.c17"
+        "q24.c19"
       ]
     },
     {
@@ -313,7 +324,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q24.c18"
+        "q24.c17"
       ]
     },
     {
@@ -323,7 +334,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q24.c19"
+        "q24.c20"
       ]
     },
     {
@@ -333,20 +344,20 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q24.c20"
+        "q24.c21"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "q24.c15",
         "q24.c16",
         "q24.c17",
         "q24.c18",
         "q24.c19",
         "q24.c20",
-        "q24.c21"
+        "q24.c21",
+        "q24.c22"
       ],
       "kind": "compare",
       "title": "確認依頼コードの働き",
@@ -361,7 +372,11 @@
         ]
       ],
       "progressive": false,
-      "caption": "確認依頼コード 住民情報を添えて正しさを確認"
+      "caption": "確認依頼コード 住民情報を添えて正しさを確認",
+      "active": {
+        "q24.c16": 0,
+        "q24.c17": 1
+      }
     }
   ],
   "original_pages": [

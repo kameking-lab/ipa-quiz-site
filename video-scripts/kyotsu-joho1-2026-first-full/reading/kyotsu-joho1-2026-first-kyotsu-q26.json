@@ -9,7 +9,9 @@
   },
   "original": {
     "prompt": "ゲームの画面などは一つの画像ではなく，背景の画像やキャラクターの画像など複数の画像を組み合わせて作られている。例えば，図５⒜の画像の上に，コンピュータを使って描いた図５⒝のようなゲームのキャラクター画像をそのまま重ねると，図５⒞のように図５⒝の白い背景が表示されてしまう。\n\n４ビットのグレースケールで，黒は0000，白は1111とする。\n\n```text\n図５ ⒜ 背景画像　⒝ キャラクターと白い背景　⒞ ⒜にそのまま⒝を重ねた画像\n図６ キャラクター部分が白（1111）、透過させたい部分が黒（0000）のマスク\n図７ 図５⒜の画素と図６の画素のビットごとのORの結果\n```\n\n表１　論理演算子の真理値表\n\n| x | y | x OR y | x AND y |\n| --- | --- | --- | --- |\n| 0 | 0 | 0 | 0 |\n| 0 | 1 | 1 | 0 |\n| 1 | 0 | 1 | 0 |\n| 1 | 1 | 1 | 1 |\n\n| x | NOT x |\n| --- | --- |\n| 0 | 1 |\n| 1 | 0 |\n\n問１ 下線部⒜の操作について，図６の白色の点1111₍₂₎と重なる図５⒜の点の値が1010₍₂₎，図６の黒色の点0000₍₂₎と重なる図５⒜の点の値が0110₍₂₎であった場合のそれぞれについて，ビットごとにOR 演算した結果として最も適当なものを，後の解答群のうちから一つずつ選べ。\n\n点0000と点0110とのビットごとのOR演算結果を選べ。\n\n解答欄 サ に答えよ。",
-    "conditions": [],
+    "conditions": [
+      "１画素（点）を４ビットで表現した１６階調のグレースケール。"
+    ],
     "choices": [
       {
         "label_official": "0",
@@ -74,9 +76,20 @@
     },
     {
       "id": "q26.c03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "図5の左から、風景、白い背景のキャラクター、2枚をそのまま重ねた画像です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c04",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ゲームの画面などは一つの画像ではなく、背景の画像やキャラクターの画像など複数の画像を組み合わせて作られている。例えば、図5(a)の画像の上に、コンピュータを使って描いた図5(b)のようなゲームのキャラクター画像をそのまま重ねると、図5(c)のように図5(b)の白い背景が表示されてしまう。",
+      "say": "ゲームの画面などは一つの画像ではなく、背景の画像やキャラクターの画像など複数の画像を組み合わせて作られている。例えば、図5のAの画像の上に、コンピュータを使って描いた図5のBのようなゲームのキャラクター画像をそのまま重ねると、図5のCのように図5のBの白い背景が表示されてしまう。",
       "transform_codes": [
         "format",
         "label",
@@ -86,7 +99,7 @@
       "choice_label": null
     },
     {
-      "id": "q26.c04",
+      "id": "q26.c05",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "4ビットのグレースケールで、黒は0、0、0、0、白は1、1、1、1とする。",
@@ -99,7 +112,7 @@
       "choice_label": null
     },
     {
-      "id": "q26.c05",
+      "id": "q26.c06",
       "role": "condition",
       "source_ref": "prompt",
       "say": "図5には風景だけの画像、白い背景にキャラクターを描いた画像、それを風景にそのまま重ねた画像が並びます。図6は、キャラクターの部分が白で1が4桁、透過させたい部分が黒で0が4桁の画像です。図7は、図5の風景と図6を重ねて、それぞれの画素の同じ桁同士にORを行った結果です。",
@@ -111,10 +124,10 @@
       "choice_label": null
     },
     {
-      "id": "q26.c06",
+      "id": "q26.c07",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "表1 論理演算子の真理値表",
+      "say": "表1は、論理演算の入力と結果を示した表です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +137,7 @@
       "choice_label": null
     },
     {
-      "id": "q26.c07",
+      "id": "q26.c08",
       "role": "condition",
       "source_ref": "prompt",
       "say": "ORとANDの表です。入力が0と0のとき、両方とも0。0と1のとき、ORは1でANDは0。1と0のときも、ORは1でANDは0。1と1のときは両方とも1です。",
@@ -136,7 +149,7 @@
       "choice_label": null
     },
     {
-      "id": "q26.c08",
+      "id": "q26.c09",
       "role": "condition",
       "source_ref": "prompt",
       "say": "NOTの表です。xが0のとき出力は1。xが1のとき出力は0です。",
@@ -148,23 +161,10 @@
       "choice_label": null
     },
     {
-      "id": "q26.c09",
-      "role": "prompt",
-      "source_ref": "prompt",
-      "say": "問1 下線部(a)の操作について、図6の白色の点1、1、1、1、2進法と重なる図5(a)の点の値が1、0、1、0、2進法、図6の黒色の点0、0、0、0、2進法と重なる図5(a)の点の値が0、1、1、0、2進法であった場合のそれぞれについて、ビットごとにOR 演算した結果として最も適当なものを、後の解答群のうちから一つずつ選べ。",
-      "transform_codes": [
-        "format",
-        "label",
-        "number_unit",
-        "oral_syntax"
-      ],
-      "choice_label": null
-    },
-    {
       "id": "q26.c10",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "点0、0、0、0と点0、1、1、0とのビットごとのOR演算結果を選べ。",
+      "say": "問1 下線部(a)の操作について、図6の白色の点1、1、1、1、2進法と重なる図5のAの点の値が1、0、1、0、2進法、図6の黒色の点0、0、0、0、2進法と重なる図5のAの点の値が0、1、1、0、2進法であった場合のそれぞれについて、ビットごとにOR 演算した結果として最も適当なものを、後の解答群のうちから一つずつ選べ。",
       "transform_codes": [
         "format",
         "label",
@@ -177,7 +177,7 @@
       "id": "q26.c11",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "解答欄サ に答えよ。",
+      "say": "点0、0、0、0と点0、1、1、0とのビットごとのOR演算結果を選べ。",
       "transform_codes": [
         "format",
         "label",
@@ -188,6 +188,31 @@
     },
     {
       "id": "q26.c12",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "解答欄サ に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c13",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "1つの画素は4ビットです。黒から白まで、明るさは16段階です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c14",
       "role": "choice",
       "source_ref": "choices[0]",
       "say": "0番。0、0、0、0。",
@@ -200,7 +225,7 @@
       "choice_label": "0"
     },
     {
-      "id": "q26.c13",
+      "id": "q26.c15",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。0、0、1、1。",
@@ -213,7 +238,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q26.c14",
+      "id": "q26.c16",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。0、1、0、1。",
@@ -226,7 +251,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q26.c15",
+      "id": "q26.c17",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。0、1、1、0。",
@@ -239,7 +264,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q26.c16",
+      "id": "q26.c18",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。1、0、0、1。",
@@ -252,7 +277,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q26.c17",
+      "id": "q26.c19",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。1、0、1、0。",
@@ -265,7 +290,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q26.c18",
+      "id": "q26.c20",
       "role": "choice",
       "source_ref": "choices[6]",
       "say": "6番。1、1、0、0。",
@@ -278,7 +303,7 @@
       "choice_label": "6"
     },
     {
-      "id": "q26.c19",
+      "id": "q26.c21",
       "role": "choice",
       "source_ref": "choices[7]",
       "say": "7番。1、1、1、1。",
@@ -291,7 +316,7 @@
       "choice_label": "7"
     },
     {
-      "id": "q26.c20",
+      "id": "q26.c22",
       "role": "ask",
       "source_ref": "prompt",
       "say": "黒の0000と風景の0110を、ビットごとにORした結果を1つ選べ。",
@@ -301,10 +326,10 @@
       "choice_label": null
     },
     {
-      "id": "q26.c21",
+      "id": "q26.c23",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番、0、1、1、0です。",
+      "say": "正解は3番です。0、1、1、0。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -312,7 +337,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q26.c22",
+      "id": "q26.c24",
       "role": "reason",
       "source_ref": "explanation",
       "say": "条件は黒が0000、重なる風景が0110です。ORは、2つとも0の場合だけ0です。黒の4桁はすべて0です。",
@@ -322,18 +347,7 @@
       "choice_label": null
     },
     {
-      "id": "q26.c23",
-      "role": "reason",
-      "source_ref": "explanation",
-      "say": "0番の0、0、0、0、1番の0、0、1、1、2番の0、1、0、1、4番の1、0、0、1、5番の1、0、1、0、6番の1、1、0、0、7番の1、1、1、1には共通の理由があります。求めた結果と値が一致しません。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q26.c24",
+      "id": "q26.c25",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番は「0、1、1、0」でした。左から0と0、0と1、0と1、0と0を比べます。結果は順に0、1、1、0で、元の風景の値が残ります。",
@@ -344,7 +358,18 @@
       "choice_label": "3"
     },
     {
-      "id": "q26.c25",
+      "id": "q26.c26",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "0番の0、0、0、0、1番の0、0、1、1、2番の0、1、0、1、4番の1、0、0、1、5番の1、0、1、0、6番の1、1、0、0、7番の1、1、1、1には共通の理由があります。求めた結果と値が一致しません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c27",
       "role": "summary",
       "source_ref": "explanation",
       "say": "ORで元の値を残したい位置には、組み合わせる側の桁を0にします。",
@@ -362,7 +387,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q26.c23"
+        "q26.c26"
       ]
     },
     {
@@ -372,7 +397,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q26.c23"
+        "q26.c26"
       ]
     },
     {
@@ -382,7 +407,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q26.c23"
+        "q26.c26"
       ]
     },
     {
@@ -392,7 +417,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q26.c24"
+        "q26.c25"
       ]
     },
     {
@@ -402,7 +427,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q26.c23"
+        "q26.c26"
       ]
     },
     {
@@ -412,7 +437,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q26.c23"
+        "q26.c26"
       ]
     },
     {
@@ -422,7 +447,7 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q26.c23"
+        "q26.c26"
       ]
     },
     {
@@ -432,17 +457,17 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "q26.c23"
+        "q26.c26"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "q26.c22",
-        "q26.c23",
         "q26.c24",
-        "q26.c25"
+        "q26.c25",
+        "q26.c26",
+        "q26.c27"
       ],
       "kind": "calc",
       "title": "黒い画素との論理和",
@@ -470,7 +495,11 @@
         "黒 0000",
         "風景 0110",
         "4ビット"
-      ]
+      ],
+      "active": {
+        "q26.c24": 0,
+        "q26.c25": 3
+      }
     }
   ],
   "original_pages": [
@@ -485,6 +514,10 @@
     {
       "kind": "figure",
       "path": "figures/kyotsu-joho1-2026-first-kyotsu-q26-3.png"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q26-4.png"
     }
   ],
   "figures": [
@@ -505,6 +538,12 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": "列名・値または式を順に読む。"
+    },
+    {
+      "id": "fig4",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図の位置・関係・判断に必要な数を台詞で説明。"
     }
   ],
   "symbols": [
@@ -514,19 +553,24 @@
       "reading": "エックス"
     },
     {
-      "literal": "a",
-      "meaning": "16進法の10の解答マーク",
+      "literal": "A",
+      "meaning": "識別用の英字",
       "reading": "エー"
     },
     {
-      "literal": "b",
-      "meaning": "16進法の11の解答マーク",
+      "literal": "B",
+      "meaning": "識別用の英字",
       "reading": "ビー"
     },
     {
-      "literal": "c",
-      "meaning": "16進法の12の解答マーク",
+      "literal": "C",
+      "meaning": "識別用の英字",
       "reading": "シー"
+    },
+    {
+      "literal": "a",
+      "meaning": "16進法の10の解答マーク",
+      "reading": "エー"
     },
     {
       "literal": "AND",

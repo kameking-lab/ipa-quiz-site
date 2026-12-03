@@ -1,0 +1,431 @@
+{
+  "question_id": "kyotsu-joho1-2026-first-kyotsu-q45",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017564.pdf&n=2026_ol_27_joho1.pdf#page=26",
+    "answer_url": "https://www.dnc.ac.jp/albums/abm.php?d=797&f=abm00006055.pdf&n=R8_%E3%80%90%E6%83%85%E5%A0%B1%E2%85%A0%E3%80%91%E7%99%BA%E8%A1%A8%E7%94%A8%E6%AD%A3%E8%A7%A3.pdf",
+    "attribution": "出典：独立行政法人大学入試センター 令和8年度 本試験「情報Ⅰ」第3問 ス。解説は過去問AIの独自作成。",
+    "official_question_label": "第3問 ス"
+  },
+  "original": {
+    "prompt": "Y さんは，昨年の様子から来訪者を１０分間以上は待たせられないと考え，最も長く待たされる来訪者の待ち時間（以下，最長待ち時間と呼ぶ。）が１０分間未満となる体験時間を調べるプログラムを作成した（図３）。\n\n```text\n(01) Touchaku = [0, 3, 4, 10, 11, 12]\n(02) kyakusu = 要素数(Touchaku)\n⓪（外側の繰り返しの直前）\n(03) taiken を 1 から 15 まで 1 ずつ増やしながら繰り返す:\n    ①（外側の繰り返しの先頭）\n(04)     Kaishi = [0, 0, 0, 0, 0, 0]\n(05)     Shuryou = [0, 0, 0, 0, 0, 0]\n(06)     Shuryou[1] = taiken\n(07)     i を 2 から kyakusu まで 1 ずつ増やしながら繰り返す:\n(08)         Kaishi[i] = 最大値(［カ］, ［キ］)\n(09)         Shuryou[i] = ［ク］\n(10)     saichou = 0\n(11)     i を 1 から kyakusu まで 1 ずつ増やしながら繰り返す:\n(12)         saichou = 最大値(［サ］, ［ケ］ − ［コ］)\n(13)     もし ［シ］ ならば:\n(14)         表示する(\"体験時間\", taiken, \"分間：\",\n                      \"最長待ち時間\", saichou, \"分間\")\n    ②（外側の繰り返しの末尾）\n③（外側の繰り返しの直後）\n```\n\n(03)行目からの繰り返しで各体験時間に対する最長待ち時間を求める。体験時間の上限は１５分間とした。(04)～(09)行目の処理は図２のプログラムの(04)～(09)行目の処理と同じである。(10)～(14)行目で体験時間がtaiken 分間の場合の最長待ち時間を求め，１０分間未満ならば体験時間と最長待ち時間を表示する。図３のプログラムの実行結果は，図４のようになった。\n\n```text\n図４　体験時間１分間：最長待ち時間０分間\n     体験時間２分間：最長待ち時間２分間\n     体験時間３分間：最長待ち時間４分間\n     体験時間４分間：最長待ち時間８分間\n```\n\nある体験時間に対して最長待ち時間が１０分間以上となった時点で，(04)行目以降の繰り返しをやめても実行結果は変わらない。そこでY さんは，最長待ち時間が１０分間以上となった時点で処理を止めるために，(03)行目を「(taiken <= 15) and ( シ )の間繰り返す:」に変更した。「and」は「かつ」を意味する論理演算子であり，左右の式がともに真のときにだけ真となる。さらに，「taiken = 1」と「saichou = 0」を ス の位置に挿入した。また，「taiken = taiken + 1」を セ の位置に挿入した。配列Kaishi の初期化処理の実行回数は，修正前のプログラムでは１５回だったが，修正後のプログラムでは ソ 回となった。\n\n解答欄 ス に答えよ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "0",
+        "text": "外側の繰り返しの直前"
+      },
+      {
+        "label_official": "1",
+        "text": "外側の繰り返しの先頭"
+      },
+      {
+        "label_official": "2",
+        "text": "外側の繰り返しの末尾"
+      },
+      {
+        "label_official": "3",
+        "text": "外側の繰り返しの直後"
+      }
+    ],
+    "answer_official_label": "0"
+  },
+  "ask": {
+    "text": "taikenを1、saichouを0にする処理の挿入位置を1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q45.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。繰り返し前の初期値。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "図3は異なる体験時間ごとに、全員の中の最長待ち時間を求めるプログラムです。外側と内側の繰り返しがあります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "Y さんは、昨年の様子から来訪者を10分間以上は待たせられないと考え、最も長く待たされる来訪者の待ち時間(以下、最長待ち時間と呼ぶ。)が10分間未満となる体験時間を調べるプログラムを作成した(図3)。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "図3のプログラムです。1行目、Touchaku の到着時刻は順に0、3、4、10、11、12分です。2行目、Touchaku の要素数を kyakusu に入れます。位置0は次の繰り返しの直前です。3行目、taiken を1から15まで1ずつ増やす外側の繰り返しです。位置1はその先頭です。4行目と5行目、Kaishi と Shuryou をそれぞれ6個の0で初期化します。6行目、Shuryou の1番目に taiken を入れます。7行目、i を2から kyakusu まで1ずつ増やします。その中で、8行目は空欄カと空欄キの最大値を Kaishi の i 番目へ入れ、9行目は空欄クを Shuryou の i 番目へ入れます。10行目、saichou に0を入れます。11行目、i を1から kyakusu まで1ずつ増やします。その中の12行目で、空欄サと、空欄ケから空欄コを引いた値との最大値を saichou に入れます。13行目、もし空欄シの条件を満たせば、14行目で taiken と saichou を、体験時間と最長待ち時間として分単位で表示します。位置2は外側の繰り返しの末尾、位置3は外側の繰り返しを終えた直後です。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "3行目からの繰り返しで各体験時間に対する最長待ち時間を求める。体験時間の上限は15分間とした。4行目から9行目の処理は図2のプログラムの4行目から9行目の処理と同じである。10行目から14行目で体験時間がtaiken 分間の場合の最長待ち時間を求め、10分間未満ならば体験時間と最長待ち時間を表示する。図3のプログラムの実行結果は、図4のようになった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c07",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "図4の実行結果です。体験時間1分では最長待ち時間0分、2分では2分、3分では4分、4分では8分です。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c08",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある体験時間に対して最長待ち時間が10分間以上となった時点で、4行目以降の繰り返しをやめても実行結果は変わらない。そこでY さんは、最長待ち時間が10分間以上となった時点で処理を止めるために、3行目を「taiken が15以下で、かつ空欄シの条件が成り立つ間、繰り返す」に変更した。「and」は「かつ」を意味する論理演算子であり、左右の式がともに真のときにだけ真となる。さらに、「taiken に1を入れる」と「saichou に0を入れる」を 空欄ス の位置に挿入した。また、「taiken に1を足して、その結果を taiken に入れる」を 空欄セ の位置に挿入した。配列Kaishi の初期化処理の実行回数は、修正前のプログラムでは15回だったが、修正後のプログラムでは 空欄ソ 回となった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c09",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "解答欄ス に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c10",
+      "role": "choice",
+      "source_ref": "choices[0]",
+      "say": "0番。外側の繰り返しの直前。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q45.c11",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。外側の繰り返しの先頭。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q45.c12",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。外側の繰り返しの末尾。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q45.c13",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。外側の繰り返しの直後。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q45.c14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "taikenを1、saichouを0にする処理の挿入位置を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c15",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は0番です。外側の繰り返しの直前。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q45.c16",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "条件に合う間だけ続く繰り返しでは、本体に入る前に1回目の条件を判定します。その判定には taiken と saichou の値がいります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c17",
+      "role": "reason",
+      "source_ref": "choices[0]",
+      "say": "0番は「外側の繰り返しの直前」でした。3行目で初めて条件を調べるときに、両方の値が用意できています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q45.c18",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「外側の繰り返しの先頭」でした。その位置に着くのは1回目の条件判定の後です。それに、繰り返すたび値が初期値に戻ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q45.c19",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「外側の繰り返しの末尾」でした。最初の判定が済んだ後の位置なので、最初の判定で値を使えません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q45.c20",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「外側の繰り返しの直後」でした。その場所に着くのは繰り返しを出た後です。初期値を用意するには遅すぎます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q45.c21",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "繰り返しの入口で使う値を最初に用意してから、条件を判定します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "0",
+      "verdict": "correct",
+      "judgement_span": "外側の繰り返しの直前",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q45.c17"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "外側の繰り返しの先頭",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q45.c18"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "外側の繰り返しの末尾",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q45.c19"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "外側の繰り返しの直後",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q45.c20"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q45.c16",
+        "q45.c17",
+        "q45.c18",
+        "q45.c19",
+        "q45.c20",
+        "q45.c21"
+      ],
+      "kind": "compare",
+      "title": "繰り返し前の初期値",
+      "rows": [
+        [
+          "最初に設定",
+          "taiken は1、saichou は0"
+        ],
+        [
+          "次に判定",
+          "3行目"
+        ],
+        [
+          "条件成立",
+          "本体に入る"
+        ]
+      ],
+      "progressive": false,
+      "caption": "条件成立 本体に入る",
+      "active": {
+        "q45.c16": 0,
+        "q45.c17": 2
+      }
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q45-1.png"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-joho1-2026-first-kyotsu-q45-2.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "formula",
+      "audio_mode": "full",
+      "gist_note": "列名・値または式を順に読む。"
+    },
+    {
+      "id": "fig2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "列名・値または式を順に読む。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Y",
+      "meaning": "プログラミング部長",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "i",
+      "meaning": "来訪者の到着順を表す添字",
+      "reading": "アイ"
+    },
+    {
+      "literal": "taiken",
+      "meaning": "ゲームの体験時間",
+      "reading": "たいけん"
+    },
+    {
+      "literal": "kyakusu",
+      "meaning": "来訪者数",
+      "reading": "きゃくすう"
+    },
+    {
+      "literal": "Touchaku",
+      "meaning": "到着時刻を入れる配列",
+      "reading": "とうちゃく"
+    },
+    {
+      "literal": "Kaishi",
+      "meaning": "開始時刻を入れる配列",
+      "reading": "かいし"
+    },
+    {
+      "literal": "Shuryou",
+      "meaning": "終了時刻を入れる配列",
+      "reading": "しゅうりょう"
+    },
+    {
+      "literal": "saichou",
+      "meaning": "現時点の最長待ち時間",
+      "reading": "さいちょう"
+    },
+    {
+      "literal": "and",
+      "meaning": "両方の条件が成り立つときだけ真",
+      "reading": "アンド"
+    }
+  ]
+}

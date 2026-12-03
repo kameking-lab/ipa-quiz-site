@@ -58,6 +58,17 @@
     },
     {
       "id": "q21.c03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "図2と図3では、請求者のPC、役所、提出先のつながりを比べます。矢印の数字は手順の順番です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c04",
       "role": "condition",
       "source_ref": "prompt",
       "say": "図2のPCを使う方式です。手順1、請求者がPCで請求操作をします。手順2、PCが役所にデータを求めます。手順3、役所がPCへ住民証明の電子データを送ります。手順4、請求者がPCで送信操作をします。手順5、PCが提出先へ住民証明の電子データを送ります。",
@@ -69,7 +80,7 @@
       "choice_label": null
     },
     {
-      "id": "q21.c04",
+      "id": "q21.c05",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "図2に示した情報システムでは、入手した住民証明(電子データ)を請求者が勝手に変更してしまうおそれがある。請求者が住民証明(電子データ)を変更できないようにするために、アクセスコードを利用する方式に情報システムを改良する。図3に示す情報システムでは、役所は請求ごとにアクセスコードを発行する。アクセスコードを役所に送信することで、対応する住民証明(電子データ)を入手できる。",
@@ -82,7 +93,7 @@
       "choice_label": null
     },
     {
-      "id": "q21.c05",
+      "id": "q21.c06",
       "role": "condition",
       "source_ref": "prompt",
       "say": "図3のアクセスコード方式です。手順1、請求者がPCで請求操作をします。手順2、PCが役所にコードを求めます。手順3、役所がPCへアクセスコードを送ります。手順4、請求者がPCで送信操作をします。番号と内容が空欄の矢印は、提出先から役所が空欄ウ、役所から提出先が空欄エ、PCから提出先が空欄オです。",
@@ -94,7 +105,7 @@
       "choice_label": null
     },
     {
-      "id": "q21.c06",
+      "id": "q21.c07",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "図2の情報システムと異なり、図3の情報システムでは 空欄カ 。",
@@ -107,7 +118,7 @@
       "choice_label": null
     },
     {
-      "id": "q21.c07",
+      "id": "q21.c08",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "解答欄カ に答えよ。",
@@ -120,7 +131,7 @@
       "choice_label": null
     },
     {
-      "id": "q21.c08",
+      "id": "q21.c09",
       "role": "choice",
       "source_ref": "choices[0]",
       "say": "0番。請求者が住民証明(電子データ)の内容を見ることができる。",
@@ -133,7 +144,7 @@
       "choice_label": "0"
     },
     {
-      "id": "q21.c09",
+      "id": "q21.c10",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。提出先が住民証明(電子データ)の内容を見ることができる。",
@@ -146,7 +157,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q21.c10",
+      "id": "q21.c11",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。請求者が住民証明(電子データ)を送る必要がない。",
@@ -159,7 +170,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q21.c11",
+      "id": "q21.c12",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。役所が住民証明(電子データ)を提供する必要がない。",
@@ -172,7 +183,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q21.c12",
+      "id": "q21.c13",
       "role": "ask",
       "source_ref": "prompt",
       "say": "PCに証明が届く方式と異なる、アクセスコード方式の特徴を1つ選べ。",
@@ -182,10 +193,10 @@
       "choice_label": null
     },
     {
-      "id": "q21.c13",
+      "id": "q21.c14",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番、請求者が住民証明(電子データ)を送る必要がないです。",
+      "say": "正解は2番です。請求者が住民証明(電子データ)を送る必要がない。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -193,7 +204,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q21.c14",
+      "id": "q21.c15",
       "role": "reason",
       "source_ref": "explanation",
       "say": "図2では請求者のPCが証明を受け取り、提出先へ送ります。図3では請求者が知らせるのはコードです。提出先がそのコードを使い、役所から直接証明を受け取ります。",
@@ -203,29 +214,7 @@
       "choice_label": null
     },
     {
-      "id": "q21.c15",
-      "role": "reason",
-      "source_ref": "choices[0]",
-      "say": "0番は「請求者が住民証明(電子データ)の内容を見ることができる」でした。図2では請求者のPCに証明が届くが、図3の手順3で請求者が受け取るものはアクセスコードである。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": "0"
-    },
-    {
       "id": "q21.c16",
-      "role": "reason",
-      "source_ref": "choices[1]",
-      "say": "1番は「提出先が住民証明(電子データ)の内容を見ることができる」でした。提出先は図2でも請求者から送られた証明の内容を確認できるので、図3だけの特徴ではない。",
-      "transform_codes": [
-        "label",
-        "oral_syntax"
-      ],
-      "choice_label": "1"
-    },
-    {
-      "id": "q21.c17",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番は「請求者が住民証明(電子データ)を送る必要がない」でした。請求者はアクセスコードを送ればよく、証明の電子データは役所から提出先へ直接送られる。",
@@ -236,7 +225,29 @@
       "choice_label": "2"
     },
     {
+      "id": "q21.c17",
+      "role": "reason",
+      "source_ref": "choices[0]",
+      "say": "0番は「請求者が住民証明(電子データ)の内容を見ることができる」でした。図2では請求者のPCに証明が届くが、図3の手順3で請求者が受け取るものはアクセスコードである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
       "id": "q21.c18",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「提出先が住民証明(電子データ)の内容を見ることができる」でした。提出先は図2でも請求者から送られた証明の内容を確認できるので、図3だけの特徴ではない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.c19",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番は「役所が住民証明(電子データ)を提供する必要がない」でした。電子データの提供者は引き続き役所であり、提供する相手が提出先に変わる。",
@@ -247,7 +258,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q21.c19",
+      "id": "q21.c20",
       "role": "summary",
       "source_ref": "explanation",
       "say": "コードと本物のデータの経路を別々に追うと、誰が証明に触れるか分かります。",
@@ -265,7 +276,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q21.c15"
+        "q21.c17"
       ]
     },
     {
@@ -275,7 +286,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q21.c16"
+        "q21.c18"
       ]
     },
     {
@@ -285,7 +296,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q21.c17"
+        "q21.c16"
       ]
     },
     {
@@ -295,19 +306,19 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "q21.c18"
+        "q21.c19"
       ]
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "q21.c14",
         "q21.c15",
         "q21.c16",
         "q21.c17",
         "q21.c18",
-        "q21.c19"
+        "q21.c19",
+        "q21.c20"
       ],
       "kind": "compare",
       "title": "証明データの送信経路",
@@ -326,7 +337,11 @@
         ]
       ],
       "progressive": false,
-      "caption": "図3のコード 請求者のPC → 提出先 → 役所"
+      "caption": "図3のコード 請求者のPC → 提出先 → 役所",
+      "active": {
+        "q21.c15": 0,
+        "q21.c16": 2
+      }
     }
   ],
   "original_pages": [
