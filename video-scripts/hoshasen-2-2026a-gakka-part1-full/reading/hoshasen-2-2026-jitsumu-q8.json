@@ -1,0 +1,240 @@
+{
+  "question_id": "hoshasen-2-2026-jitsumu-q8",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R08_2_jitsumu.pdf#page=4",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R08_2seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "2分間の測定で3,600カウントの結果が得られたとき、計数率 [cpm] の不確かさ（標準偏差）として最も近い値は、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "18"
+      },
+      {
+        "label_official": "2",
+        "text": "30"
+      },
+      {
+        "label_official": "3",
+        "text": "36"
+      },
+      {
+        "label_official": "4",
+        "text": "48"
+      },
+      {
+        "label_official": "5",
+        "text": "70"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "計数統計について、設問の条件に合う答えを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。計数統計。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2分間の測定で3,600カウントの結果が得られたとき、計数率 [cpm] の不確かさ（標準偏差）として最も近い値は、次のうちどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1。18 cpm。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2。30 cpm。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3。36 cpm。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4。48 cpm。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5。70 cpm。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "計数統計について、設問の条件に合う答えを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "answer-9",
+      "role": "answer",
+      "source_ref": "answer",
+      "say": "公式正答は、2です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "3600カウントの平方根は60です。2分で割り、1分当たり30カウントになります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1。「18」です。計数値の標準偏差√3600=60を2分で割るため、18ではない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2。「30」です。正しい。σ_rate=√N/t=60/2=30 cpm。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3。「36」です。標準偏差は計数率の一定割合ではなく、√Nを測定時間で割る。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4。「48」です。60カウントの標準偏差を2分で割るので、48 cpmではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5。「70」です。計数値の標準偏差60よりもさらに大きくしており、時間換算も合わない。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "カウントの平方根を出し、測定時間で割って計数率の不確かさに直します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "18",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "30",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "36",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "48",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "70",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-15"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題と採点上の取扱い",
+      "source": "https://www.nustec.or.jp/syunin/pdf/R08_2seitou.pdf#page=2"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "計数統計",
+      "rows": [
+        [
+          "計数の標準偏差",
+          "√3,600＝60カウント"
+        ],
+        [
+          "計数率の標準偏差",
+          "60 ÷ 2分＝30 cpm"
+        ]
+      ],
+      "pinned_numbers": [
+        "計数 3,600",
+        "測定時間 2分"
+      ],
+      "caption": "カウントの平方根を出し、測定時間で割って計数率の不確かさに直します。",
+      "after_segment": "summary-16"
+    }
+  ]
+}
