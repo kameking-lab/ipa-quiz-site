@@ -1,0 +1,111 @@
+{
+  "question_id": "kyoin-nagano-2026-annual-senmon-sugaku-05",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/03_suugaku.pdf#page=4",
+    "answer_url": "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/03_suugaku_k.pdf#page=1"
+  },
+  "original": {
+    "prompt": "9人の中学生を3人ずつ3つの組に分けるとき、分け方は何通りあるか求めなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "280通り"
+  },
+  "ask": {
+    "text": "9人の中学生を、互いに区別しない3組に3人ずつ分ける方法は何通りか。",
+    "direction": "other",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2(1)③。名前のない組への分け方。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "9人の中学生を3人ずつ3つの組に分けるとき、分け方は何通りあるか求めなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "9人の中学生を、互いに区別しない3組に3人ずつ分ける方法は何通りか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "公式解答は280通りです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-proof",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "9人を3人ずつ3組にします。組名を付ければ1,680通りです。組名を入れ替えても同じ分け方で、同じものを3掛ける2掛ける1、つまり6回ずつ数えています。1,680を6で割ると280通りです。",
+      "choice_label": null,
+      "transform_codes": [
+        "formula"
+      ]
+    },
+    {
+      "id": "recap",
+      "role": "summary",
+      "source_ref": "answer",
+      "say": "9人の中学生を、互いに区別しない3組に3人ずつ分ける方法は何通りか。判断の根拠は9人、3人ずつ、組名なしです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式問題冊子と選択肢",
+      "source": "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/03_suugaku.pdf#page=4"
+    },
+    {
+      "claim": "公式の正答または採点の取扱い",
+      "source": "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/03_suugaku_k.pdf#page=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-proof",
+      "kind": "calc",
+      "title": "名前のない組への分け方",
+      "rows": [
+        [
+          "区別して数えた場合",
+          "9C3 × 6C3 ＝ 1,680"
+        ],
+        [
+          "重複を除く",
+          "1,680 ÷ 6 ＝ 280通り"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "9人",
+        "3人ずつ",
+        "組名なし"
+      ]
+    }
+  ]
+}

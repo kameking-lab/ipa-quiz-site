@@ -1,0 +1,152 @@
+{
+  "question_id": "kyoin-nagano-2026-annual-senmon-03",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/00_shougakkou_2.pdf#page=5",
+    "answer_url": "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/r9shougakkoukaitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "右の図1のように、線分ABを直径とする円Oの周上に2点C、Dがある。∠ACD＝62°のとき、∠BADの大きさを求めなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "28度"
+  },
+  "ask": {
+    "text": "線分ABが円の直径で、角ACDが62度です。角BADの大きさを求めなさい。",
+    "direction": "other",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3(2)。直径と円周角。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "四角形の図のように、線分ABを直径とする円Oの周上に2点C、Dがある。角ACDイコール62度のとき、角BADの大きさを求めなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "円の左端がA、右端がBで、ABが水平な直径です。下側にC、右上にDがあります。CではCAとCDが作る角が62度です。求める角はAで、ABとADの間です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "線分ABが円の直径で、角ACDが62度です。角BADの大きさを求めなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "公式解答は28度です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-proof",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "条件はABが直径で、角ACDが62度です。角ABDも同じ弧ADを見込むので62度。角ADBは直径ABを見込むため90度です。三角形ABDの内角の和は180度なので、180から90と62を引くと28度です。",
+      "choice_label": null,
+      "transform_codes": [
+        "formula"
+      ]
+    },
+    {
+      "id": "recap",
+      "role": "summary",
+      "source_ref": "answer",
+      "say": "線分ABが円の直径で、角ACDが62度です。角BADの大きさを求めなさい。判断の根拠はABは直径、∠ACD 62°です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式問題冊子と選択肢",
+      "source": "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/00_shougakkou_2.pdf#page=5"
+    },
+    {
+      "claim": "公式の正答または採点の取扱い",
+      "source": "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/r9shougakkoukaitou.pdf#page=1"
+    },
+    {
+      "claim": "公式問題冊子の図・表",
+      "source": "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/00_shougakkou_2.pdf#page=5"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kyoin-nagano-2026-annual-senmon-03-1.png",
+      "pdf": "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/00_shougakkou_2.pdf",
+      "page": 5,
+      "bbox": [
+        0.645,
+        0.247,
+        0.871,
+        0.41
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-proof",
+      "kind": "calc",
+      "title": "直径と円周角",
+      "rows": [
+        [
+          "同じ弧AD",
+          "∠ABD ＝ 62°"
+        ],
+        [
+          "直径AB",
+          "∠ADB ＝ 90°"
+        ],
+        [
+          "内角の和",
+          "180° − 90° − 62° ＝ 28°"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "ABは直径",
+        "∠ACD 62°"
+      ]
+    }
+  ]
+}
