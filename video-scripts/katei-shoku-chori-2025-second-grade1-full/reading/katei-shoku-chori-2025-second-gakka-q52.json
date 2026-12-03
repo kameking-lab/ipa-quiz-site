@@ -1,0 +1,175 @@
+{
+  "question_id": "katei-shoku-chori-2025-second-gakka-q52",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku1_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shoku1_kaito.pdf#page=1",
+    "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
+  },
+  "original": {
+    "prompt": "次の記述の正誤を答えなさい。\n西洋料理の食卓作法では，右側から着席し，料理が運ばれる前にナプキンをひざの上におく。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "右側から着席し、料理の前にナプキンをひざに置くという記述は正しいですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。西洋料理の着席作法。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述の正誤を答えなさい。西洋料理の食卓作法では、右側から着席し、料理が運ばれる前にナプキンをひざの上におく。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "丸。正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "右側から着席し、料理の前にナプキンをひざに置くという記述は正しいですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はばつ、誤っているです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ばつ。文の「西洋料理の食卓作法では，右側から着席し，料理が運ばれる前にナプキンをひざの上におく」という記述を判断します。この検定で扱う一般的な作法では、いすの左側から座ります。ナプキンの時期が合っていても、着席方向が違うので文全体は誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-08",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "丸。文の「西洋料理の食卓作法では，右側から着席し，料理が運ばれる前にナプキンをひざの上におく」という記述を判断します。「西洋料理の食卓作法では，右側から着席し，料理が運ばれる前にナプキンをひざの上におく」という文は誤っているため、丸は選びません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary-09",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "複数の動作を含む文は、それぞれの条件を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "西洋料理の食卓作法では，右側から着席し，料理が運ばれる前にナプキンをひざの上におく",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-07"
+      ]
+    },
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "西洋料理の食卓作法では，右側から着席し，料理が運ばれる前にナプキンをひざの上におく",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-08"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "正しい",
+      "reading": "丸"
+    },
+    {
+      "literal": "×",
+      "meaning": "誤っている",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "summary-09"
+      ],
+      "kind": "term_list",
+      "title": "西洋料理の着席作法",
+      "rows": [
+        [
+          "×",
+          "複数の動作を含む文は、それぞれの条件を確認します"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}
