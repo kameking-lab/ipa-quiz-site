@@ -11,7 +11,7 @@ import { QuestionAnswerCard } from "@/components/quiz/QuestionAnswerCard";
 import { ExplanationCard } from "@/components/quiz/ExplanationCard";
 import { buildQuestionJsonLd } from "@/lib/seo/question-jsonld";
 import { QuestionBody } from "@/components/quiz/QuestionBody";
-import figureUpdates from "./fixtures/updated-maritime-figures.json";
+import figureUpdates from "./fixtures/updated-radio-figures.json";
 
 const revisedFigures: Record<string, string[]> = figureUpdates;
 

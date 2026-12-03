@@ -1,5 +1,7 @@
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
 import int8RuntimePins from "./fixtures/int8-runtime-pins.json";
+import additional from "@/data/questions/aviation-comm/additional-papers.json";
+import figureUpdates from "./fixtures/updated-radio-figures.json";
 import { restoreNichimuSourceText, restoreNichimuSourceUrls } from "./fixtures/nichimu-archive";
 import { integrationOracle, runtimeFingerprint, normalizedTextSha256, repositoryTextSha256, sourceFilesUnder } from './fixtures/native-integration-oracle';
 import { describe,expect,it } from 'vitest';
@@ -32,6 +34,9 @@ const revisedSourcePins: Readonly<Record<string, string>> = {
   "data/questions/riku-tech1/2026-july-kiso.json": "803b9935d28b5612fff878b7900988999416afd492049201058eadefdf008b96"
 };
 const exam='aviation-comm';
+const revisedFigures: Record<string, string[]> = figureUpdates;
+const addedEnglish = additional.filter(q => q.year === 2026 && q.season === "august" && q.session === "eigo-hikki");
+const expected2026 = [...questions, ...addedEnglish];
 const isReviewedPaper = (q: (typeof questions)[number]) => q.year === 2026 &&
   (q.season === 'february' || q.season === 'august');
 
@@ -40,7 +45,8 @@ describe('aviation communication exam integration',()=>{
   expect(questions).toHaveLength(75);expect(new Set(questions.map(q=>q.id)).size).toBe(75);
   expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));expect(getRegisteredExamCodes()).toContain(exam);expect(ALL_EXAM_CODES).not.toContain(exam);
   const publicPool = await getQuestionsForExam(exam);
-  expect(publicPool.filter(isReviewedPaper)).toEqual(questions);
+  expect(addedEnglish.map(q => q.qNumber).sort((a,b) => a-b)).toEqual(Array.from({length:24},(_,i)=>i+1));
+  expect(publicPool.filter(isReviewedPaper)).toEqual(expected2026);
   expect(QUESTIONS_BY_EXAM[exam]).toEqual(publicPool);
   expect(ALL_QUESTIONS.filter(q=>q.exam===exam)).toEqual(publicPool);
   expect(getQuestionsByExamStrict(exam)).toEqual(publicPool);
@@ -59,18 +65,18 @@ describe('aviation communication exam integration',()=>{
   }
   const catalog=getQualificationByExamCode(exam)!;expect(catalog.status).toBe('live');expect(catalog.reuseSummary).toContain('2026年8月期の英会話7問');expect(catalog.reuseSummary).toContain('無料で回数制限なく');expect(questions.every(q=>q.year===2026&&['february','august'].includes(q.season))).toBe(true);
  });
- it('keeps all 75 canonical routes and search hits including A/B parts distinct',async()=>{
-  expect(new Set(questions.map(questionPagePath)).size).toBe(75);
+ it('keeps all 99 canonical routes and search hits including A/B parts distinct',async()=>{
+  expect(new Set(expected2026.map(questionPagePath)).size).toBe(99);
   const hits=[];
-  for(const offset of [0,60]){const res=await searchGET(new Request(`http://localhost/api/search/questions?exam=${exam}&year=2026&limit=60&offset=${offset}`));expect(res.status).toBe(200);const data=await res.json();expect(data.total).toBe(75);hits.push(...data.hits);}
-  expect(hits).toHaveLength(75);
-  expect(new Set(hits.map(hit => hit.id))).toEqual(new Set(questions.map(q => q.id)));
+  for(const offset of [0,60]){const res=await searchGET(new Request(`http://localhost/api/search/questions?exam=${exam}&year=2026&limit=60&offset=${offset}`));expect(res.status).toBe(200);const data=await res.json();expect(data.total).toBe(99);hits.push(...data.hits);}
+  expect(hits).toHaveLength(99);
+  expect(new Set(hits.map(hit => hit.id))).toEqual(new Set(expected2026.map(q => q.id)));
   for (const hit of hits) {
    const [,,exam,yearSeason,section,qnum] = questionPagePath(hit).split('/');
    const params = {exam, yearSeason, section, qnum};
    expect(parseQuestionRoute(params)).not.toBeNull();
-   expect(findQuestionByRoute(questions, params)?.id).toBe(hit.id);
-   if (hit.session === 'eigo-kaiwa') expect(hit.part).toBeUndefined();
+   expect(findQuestionByRoute(expected2026, params)?.id).toBe(hit.id);
+   if (hit.session === 'eigo-kaiwa' || hit.session === 'eigo-hikki') expect(hit.part).toBeUndefined();
    else expect(['a','b']).toContain(hit.part);
   }
   for(const season of ['february','august'])for(const session of ['kogaku','houki']){const res=await searchGET(new Request(`http://localhost/api/search/questions?exam=${exam}&year=2026&season=${season}&session=${session}&limit=60`));expect(res.status).toBe(200);expect((await res.json()).total).toBe(session==='kogaku'?14:20);}
@@ -86,7 +92,7 @@ describe('aviation communication exam integration',()=>{
   for(let n=0;n<3;n++){const res=await nextGET(new Request(`http://localhost/api/questions/next?id=${questions[0]!.id}`));expect(res.status).toBe(200);}
   const native=questions.filter(q=>q.nativeB);const res=await duePOST(new Request('http://localhost/api/review/due',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({exam,historyIds:native.map(q=>q.id),reviewStore:{},today:'2026-10-15'})}));expect(res.status).toBe(200);const data=await res.json();expect(data.questions).toHaveLength(20);expect(new Set(data.questions.map((q:{id:string})=>q.id))).toEqual(new Set(native.map(q=>q.id)));
  });
- it('keeps official numbered choice order, all68 crop assets and Nichimu attribution for the existing license alias',()=>{
+ it('keeps official numbered choice order, all50 crop assets and Nichimu attribution for the existing license alias',()=>{
   const assets=new Set<string>();
   for (const q of questions) {
    expect(usesNumberedChoices(q.exam)).toBe(true);
@@ -97,7 +103,9 @@ describe('aviation communication exam integration',()=>{
     expect(isPracticeReadyQuestion(q)).toBe(true);
    } else {
     expect(q.needsReview).toBe(false);
-    expect(q.imageUrls).toHaveLength(1);
+    const expected = revisedFigures[q.id];
+    if (expected) expect(q.imageUrls ?? [], q.id).toEqual(expected);
+    else expect(q.imageUrls, q.id).toHaveLength(1);
    }
    for (const url of q.imageUrls ?? []) {
     expect(existsSync(path.join(process.cwd(), 'public', url.slice(1)))).toBe(true);
@@ -107,7 +115,7 @@ describe('aviation communication exam integration',()=>{
    expect(ld.creator.name).toContain('日本無線協会');
    expect(ld.license).toBe('https://www.nichimu.or.jp/kshiken/siken/index.html');
   }
-  expect(assets.size).toBe(68);
+  expect(assets.size).toBe(50);
  });
  it('links the existing qualification calendar and learning hub without inventing an exam date',()=>{expect(tsuginoScheduleUrl(exam)).toBe('https://tsugino-shikaku.jp/shikaku/radio-koku');expect(tsuginoLearningUrl(exam)).toBe('https://tsugino-shikaku.jp/learn/radio-koku');});
  it('grades native answers and records progress while keeping generated questions retired',()=>{

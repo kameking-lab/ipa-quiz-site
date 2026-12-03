@@ -7,7 +7,7 @@ import additional from "@/data/questions/maritime1/additional-papers.json";
 import { getQuestionsForExam } from "@/lib/questions/get-questions";
 import { gradeNativeB, nativeBQuestionIssue } from "@/lib/questions/native-b";
 import { getQualificationByExamCode } from "@/lib/qualifications/catalog";
-import figureUpdates from "../fixtures/updated-maritime-figures.json";
+import figureUpdates from "../fixtures/updated-radio-figures.json";
 
 const revisedFigures: Record<string, string[]> = figureUpdates;
 vi.mock("server-only", () => ({}));
