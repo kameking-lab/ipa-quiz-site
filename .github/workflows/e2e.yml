@@ -142,7 +142,10 @@ jobs:
 
       # This build and its artifact run without repository secrets.
       - name: Build
-        run: pnpm build
+        run: |
+          # The content-date generator reads Git history in the Playwright container.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          pnpm build
 
       - name: Package browser build
         run: bash .github/scripts/browser-build.sh pack "$RUNNER_TEMP/browser-build" "$GITHUB_SHA"

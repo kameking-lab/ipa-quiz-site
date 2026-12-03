@@ -415,7 +415,11 @@ seipan: "製パン（選択）",
 "kenki-type3": "第3種（モータグレーダ）",
 "kenki-type4": "第4種（締固め機械）",
 "kenki-type5": "第5種（舗装機械）",
-"kenki-type6": "第6種（基礎工事機械）"} as Partial<Record<Session, string>>)[session] ?? session;
+"kenki-type6": "第6種（基礎工事機械）",
+"suken-grade-8": "8級",
+"suken-grade-2-first": "2級 1次",
+"zensho-boki-100-grade-1-accounting": "1級 会計"} as Partial<Record<Session, string>>)[session]
+    ?? (exam && EXAM_CONFIGS[exam]?.sessions.find(item => item.session === session)?.label) ?? session;
 }
 
 export function quizBackHref({ exam, mode, returnTo }: { exam: string; mode?: string; returnTo?: string }): string {

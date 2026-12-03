@@ -39,6 +39,8 @@ export const integrationOracle = {
     ],
     "originalCount": 338,
     "normalizedRuntimeSha256": "24d0999b5f3ff6f6b072269628c9049eb69e8ccd77c5a9a2bca93a887dd4fa12",
+    // The published B-2 and B-3 transcriptions were corrected against the July 2026 paper, PDF p. 6.
+    "correctedRuntimeSha256": "91f7221fc48b7f106a614f96c8cc7303f69df4ed8ddbf11033b481ae95238ef7",
     "priorPlayerSha256": "e73a120530b71c4714a49837ffaedc62d58ceea3e36f8bc5bbaf6638e09354ea",
     "files": [
       {

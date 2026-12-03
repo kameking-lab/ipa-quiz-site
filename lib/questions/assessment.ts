@@ -7,7 +7,6 @@ export const REFERENCE_ONLY_QUESTION_IDS: ReadonlySet<string> = new Set([
   "kenchiku-setsubishi-2026-annual-am2-q18",
   "radio21-amateur1-2026-05-kogaku-q19",
   "radio21-riku-tech2-2026-01-kogaku-b-q25",
-  "sokuryoshiho-2026-annual-gakka-q12",
   "yakuzaishi-2024-annual-theory-q111",
   "shika-ishi-2024-annual-mondai-d-q54",
   "shika-ishi-2024-annual-mondai-d-q79",
@@ -22,6 +21,8 @@ export const REFERENCE_ONLY_QUESTION_IDS: ReadonlySet<string> = new Set([
   "sagyo-ryohoshi-2022-annual-pm-q99",
   "yakuzaishi-2026-annual-practical-q199",
   "yakuzaishi-2024-annual-practical-q330",
+  // The public booklet omits the newspaper article needed to answer this item.
+  "jobpass-2025-late-gakka-q23",
   "kangoshi-2018-annual-am-q5",
   "tohan-kyushu-okinawa-2024-annual-gakka-q44",
   "tohan-kyushu-okinawa-2024-annual-gakka-q69",
