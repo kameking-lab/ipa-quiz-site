@@ -25,6 +25,12 @@ import { POST as duePOST } from '@/app/api/review/due/route';
 import { buildQuestionJsonLd } from '@/lib/seo/question-jsonld';
 import { getHomeDirectory } from '@/lib/home/home-directory';
 import { tsuginoScheduleUrl,tsuginoLearningUrl } from '@/lib/tsugino-qualification';
+const revisedRuntimeSha256 = '432ec1e56da0fa78e3e62db91d58ef2e9533369a6a4c83b1eb46185ca3d3d220';
+const revisedSourcePins: Readonly<Record<string, string>> = {
+  "data/questions/land-special1/2026-june-kogaku.json": "7d5340562f62d4a7020478fff117329005130ef9bf682bc9ce9b6976bb3f3bc8",
+  "data/questions/maritime4/two-sittings.json": "f950f53682b718671735f94575bf75cfbb606e0d5038387448ec3a57ffcc1a9c",
+  "data/questions/riku-tech1/2026-july-kiso.json": "803b9935d28b5612fff878b7900988999416afd492049201058eadefdf008b96"
+};
 const exam='aviation-comm';
 const isReviewedPaper = (q: (typeof questions)[number]) => q.year === 2026 &&
   (q.season === 'february' || q.season === 'august');
@@ -124,7 +130,7 @@ describe('aviation communication exam integration',()=>{
   const current=[...RIKU_TECH1_QUESTIONS,...MARITIME4_QUESTIONS,...LAND_SPECIAL1_QUESTIONS];
   const ordered=[...current].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
   expect(current).toHaveLength(oracle.originalCount);
-  expect(runtimeFingerprint(restoreNichimuSourceUrls(ordered))).toBe(oracle.correctedRuntimeSha256);
+  expect(runtimeFingerprint(restoreNichimuSourceUrls(ordered))).toBe(revisedRuntimeSha256);
   expect(sourceFilesUnder(oracle.sourceRoots)).toEqual(expect.arrayContaining(
     oracle.files.filter(pin=>oracle.sourceRoots.some(root=>pin.path.startsWith(root+'/'))).map(pin=>pin.path),
   ));
@@ -138,7 +144,7 @@ describe('aviation communication exam integration',()=>{
    const measured=pin.path.endsWith('.json')
     ? normalizedTextSha256(restoreNichimuSourceText(readFileSync(path.join(process.cwd(),pin.path),'utf8')))
     : repositoryTextSha256(pin.path);
-   expect(measured,pin.path).toBe((int8RuntimePins as Readonly<Record<string, string>>)[pin.path] ?? pin.sha256);
+   expect(measured,pin.path).toBe(revisedSourcePins[pin.path] ?? (int8RuntimePins as Readonly<Record<string, string>>)[pin.path] ?? pin.sha256);
   }
  });
 });

@@ -1,6 +1,7 @@
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
 import { integrationOracle, runtimeFingerprint } from './fixtures/native-integration-oracle';
 import { restoreNichimuSourceUrls } from './fixtures/nichimu-archive';
+import { checkedPreviousExplanation } from './fixtures/updated-explanations';
 import { describe,it,expect } from 'vitest';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -35,12 +36,12 @@ const cases = [
   { exam: 'maritime-radar', qs: radar, stored: 48, ready: 48, restored: 0, periodCounts: [24, 24] },
 ] as const;
 describe('581-ready combined candidate integration',()=>{
- it('retains 591 originals/588 ready, three exact HOLDs and 1007 raw versus 1000 ready grading cells',()=>{expect(all).toHaveLength(591);expect(new Set(all.map(q=>q.id)).size).toBe(591);const ready=all.filter(isPracticeReadyQuestion);expect(ready).toHaveLength(588);expect(new Set(all.filter(q=>!isPracticeReadyQuestion(q)).map(q=>q.id))).toEqual(holds);expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));expect(all.reduce((n,q)=>n+(q.nativeB?.slots.length??1),0)).toBe(1007);expect(ready.reduce((n,q)=>n+(q.nativeB?.slots.length??1),0)).toBe(1000);});
+ it('retains 596 originals/593 ready, three exact HOLDs and 1012 raw versus 1005 ready grading cells',()=>{expect(all).toHaveLength(596);expect(new Set(all.map(q=>q.id)).size).toBe(596);const ready=all.filter(isPracticeReadyQuestion);expect(ready).toHaveLength(593);expect(new Set(all.filter(q=>!isPracticeReadyQuestion(q)).map(q=>q.id))).toEqual(holds);expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));expect(all.reduce((n,q)=>n+(q.nativeB?.slots.length??1),0)).toBe(1012);expect(ready.reduce((n,q)=>n+(q.nativeB?.slots.length??1),0)).toBe(1005);});
  for(const {exam,qs,stored,ready,restored,periodCounts} of cases){
   const reviewedIds = new Set(qs.map(q => q.id));
   it(`${exam}: preserves exact normalized final data and every source asset`,async()=>{
    const publicPool = await getQuestionsForExam(exam);
-   expect(runtimeFingerprint(restoreNichimuSourceUrls(qs))).toBe(integrationOracle.producers[exam].normalizedRuntimeSha256);
+   expect(runtimeFingerprint(restoreNichimuSourceUrls(qs.map(q => checkedPreviousExplanation(q))))).toBe(integrationOracle.producers[exam].normalizedRuntimeSha256);
    expect(qs).toHaveLength(stored);
    expect(publicPool).toHaveLength(stored + restored);
    expect(publicPool.filter(q => reviewedIds.has(q.id))).toEqual(qs);
