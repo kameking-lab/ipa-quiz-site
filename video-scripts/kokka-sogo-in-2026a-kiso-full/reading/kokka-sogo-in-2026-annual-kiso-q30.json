@@ -1,0 +1,335 @@
+{
+  "question_id": "kokka-sogo-in-2026-annual-kiso-q30",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018339.pdf#page=38",
+    "answer_url": "https://www.jinji.go.jp/content/000018339.pdf#page=40",
+    "paper_pages": [
+      "https://www.jinji.go.jp/content/000018339.pdf#page=38",
+      "https://www.jinji.go.jp/content/000018339.pdf#page=39"
+    ]
+  },
+  "original": {
+    "prompt": "図のように、1段目が1であり、それより下の段は、両端が1で、それ以外が左上の「数字」と右上の「数字」の和となるように「数字」が並んでいる。また、各段において左端を1番として右に向かって順に番が設定されている。ここで、表計算ソフトウェアを使い、次の①～⑤の手順に沿って表Ⅰのシートを作成し、10段目までの各段各番の「数字」を縦に表示した。\nなお、列Aの2行目のセルは「A2」、列Bの3行目のセルは「B3」のように表記する。\n［手順］\n① 列Aは段、列Bは番として、A2に1段目を意味する1の値を、B2に1番目を意味する1の値を入力した。\n② 列Cは各段各番に該当する「数字」として、C2にその「数字」を示す計算式アを入力した。\n③ A3、B3には、それぞれ、2番目以降の段と番を示す計算式イ、ウを入力した。\n④ C3には、C2のセルを複写した。\n⑤ A3～C3のセル範囲をA4～C56まで複写して、10段目までの「数字」を全て表示した。\nこのときの計算式ア、イ、ウの組合せとして最も妥当なのは次のうちではどれか。\nなお、m段n番の「数字」は、ₘ₋₁Cₙ₋₁を使って計算することができる。例えば、5段目3番目の「数字」は、₄C₂＝(4 × 3) / (2 × 1)＝6である。また、使用する表計算ソフトウェアの説明は表Ⅱのとおりである。\n\n表Ⅰ\n| 行 | 列A | 列B | 列C |\n| --- | --- | --- | --- |\n| 1 | 段(m) | 番(n) | 「数字」 |\n| 2 | 1 | 1 | ＊ア |\n| 3 | ＊イ | ＊ウ | 1 |\n| 4 | 2 | 2 | 1 |\n| 5 | 3 | 1 | 1 |\n| 6 | 3 | 2 | 2 |\n| 7 | 3 | 3 | 1 |\n| 8 | 4 | 1 | 1 |\n| … | … | … | … |\n| 54 | 10 | 8 | 36 |\n| 55 | 10 | 9 | 9 |\n| 56 | 10 | 10 | 1 |\n\n＊ア：計算式アの計算結果の数値が表示されている。\n＊イ：計算式イの計算結果の数値が表示されている。\n＊ウ：計算式ウの計算結果の数値が表示されている。\n\n表Ⅱ\n| 用語 | 説明 |\n| --- | --- |\n| 四則演算記号 | 加減乗除の記号として、それぞれ ＋、−、*、/ を用いる。 |\n| 比較演算記号 | 比較演算記号として ＝、≠、＜、≦、＞、≧ を用いる。 |\n| セル | 表を作成するときの基本となるマス目。その中に値や計算式を入力する（計算式を入力する場合は、計算結果の値を表示する。）。例えば、セルB5は列Bの5行目のセルを指す。 |\n| セル範囲 | 開始のセル番地～終了のセル番地という形で指定する。例えば、セル範囲A2～C3は、列Aの2行目から列Cの3行目までの範囲を指す。 |\n| 複写 | セルやセル範囲の参照を含む計算式を複写した場合、相対的な位置関係を保つように、参照する列、行が変更される。 |\n| FACT(数値) | 数値の階乗の値を返す。数値が負のときや整数でないときは、エラー値を返す。例えば、FACT(4)は24を返す。 |\n| IF(条件式, 式1, 式2) | 条件式の値が真の場合は式1の値を返し、偽の場合は式2の値を返す。 |",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：FACT(A2)/FACT(B2)　イ：IF(A2＝B2, A2＋1, A2)　ウ：IF(A2＝B2, 1, B2＋1)"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：FACT(A2−1)/FACT(B2−1)　イ：IF(A2＜B2, A2＋1, A2)　ウ：IF(A2＞B2, 1, B2＋1)"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：FACT(A2−1)/FACT(B2−1)　イ：IF(A2＝B2, A2, A2＋1)　ウ：IF(A2＝B2, B2, B2＋1)"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：FACT(A2−1)/FACT(B2−1)/FACT(A2−B2)　イ：IF(A2≠B2, 1, A2＋1)　ウ：IF(A2＞B2, 1, B2＋1)"
+      },
+      {
+        "label_official": "5",
+        "text": "ア：FACT(A2−1)/FACT(B2−1)/FACT(A2−B2)　イ：IF(A2＝B2, A2＋1, A2)　ウ：IF(A2＝B2, 1, B2＋1)"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "段と番で数を並べる表計算で、式ア、イ、ウの最も妥当な組合せを選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問30。表計算と数の並び。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように、1段目が1であり、それより下の段は、両端が1で、それ以外が左上の「数字」と右上の「数字」の和となるように「数字」が並んでいる。また、各段において左端を1番として右に向かって順に番が設定されている。ここで、表計算ソフトウェアを使い、次の①～⑤の手順に沿って表Ⅰのシートを作成し、10段目までの各段各番の「数字」を縦に表示した。なお、列Aの2行目のセルは「A2」、列Bの3行目のセルは「B3」のように表記する。［手順］。① 列Aは段、列Bは番として、A2に1段目を意味する1の値を、B2に1番目を意味する1の値を入力した。② 列Cは各段各番に該当する「数字」として、C2にその「数字」を示す計算式アを入力した。③ A3、B3には、それぞれ、2番目以降の段と番を示す計算式イ、ウを入力した。④ C3には、C2のセルを複写した。⑤ A3～C3のセル範囲をA4～C56まで複写して、10段目までの「数字」を全て表示した。このときの計算式ア、イ、ウの組合せとして最も妥当なのは次のうちではどれか。なお、m段n番の「数字」は、ₘ₋₁Cₙ₋₁を使って計算することができる。例えば、5段目3番目の「数字」は、₄C₂＝(4 × 3) / (2 × 1)＝6である。また、使用する表計算ソフトウェアの説明は表Ⅱのとおりである。。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "図は上から1段ずつ数を横に並べています。1段目は1、2段目は1、1。3段目は1、2、1。4段目は1、3、3、1。5段目は1、4、6、4、1。6段目は1、5、10、10、5、1です。番は左から数えます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-table-2",
+      "role": "figure_overview",
+      "source_ref": "figure-2",
+      "say": "表1。列Aが段、列Bが番、列Cが数字です。1行目は見出しです。2行目は段1、番1、数字は式アの結果。3行目は段が式イ、番が式ウの結果で、数字1です。4行目は段2、番2、数字1。5行目は段3、番1、数字1。6行目は段3、番2、数字2。7行目は段3、番3、数字1。8行目は段4、番1、数字1。途中を省いて、54行目は段10、番8、数字36。55行目は段10、番9、数字9。56行目は段10、番10、数字1です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-table-3",
+      "role": "figure_overview",
+      "source_ref": "figure-3",
+      "say": "表2。四則演算の記号は、足し算、引き算、掛け算、割り算の順にプラス、マイナス、アスタリスク、スラッシュです。比較記号は等しい、等しくない、より小さい、以下、より大きい、以上を表します。セルは表の1マスで、値または式を入力します。式を入れると結果が表示されます。B5ならB列の5行目です。セル範囲は、始まりと終わりの番地を波線でつないで示します。A2からC3なら、A列2行目からC列3行目までです。式をコピーすると参照先の列と行は相対位置を保って変わります。FACTは階乗を返します。負の数や整数でないときはエラーです。例としてFACT(4)は24を返します。IFは、条件が真なら式1を、偽なら式2の値を返します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア：FACT(A2)/FACT(B2)　イ：IF(A2＝B2, A2＋1, A2)　ウ：IF(A2＝B2, 1, B2＋1)。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア：FACT(A2−1)/FACT(B2−1)　イ：IF(A2＜B2, A2＋1, A2)　ウ：IF(A2＞B2, 1, B2＋1)。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ア：FACT(A2−1)/FACT(B2−1)　イ：IF(A2＝B2, A2, A2＋1)　ウ：IF(A2＝B2, B2, B2＋1)。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ア：FACT(A2−1)/FACT(B2−1)/FACT(A2−B2)　イ：IF(A2≠B2, 1, A2＋1)　ウ：IF(A2＞B2, 1, B2＋1)。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ア：FACT(A2−1)/FACT(B2−1)/FACT(A2−B2)　イ：IF(A2＝B2, A2＋1, A2)　ウ：IF(A2＝B2, 1, B2＋1)。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "段と番で数を並べる表計算で、式ア、イ、ウの最も妥当な組合せを選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-11",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "正解は5番。ア：FACT(A2−1)/FACT(B2−1)/FACT(A2−B2)　イ：IF(A2＝B2, A2＋1, A2)　ウ：IF(A2＝B2, 1, B2＋1)です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-12",
+      "role": "reason",
+      "source_ref": null,
+      "say": "階乗とは、ある整数から1までを掛けた数です。段m・番nに入る組合せの数は (m−1)! ÷ [(n−1)! × (m−n)!] で、段と番はA列とB列にあります。例えば5段3番なら 4! ÷ (2! × 2!) = 24 ÷ 4 = 6 です。次の行は、番が段と等しくなったときだけ段を1増やし、番を1に戻します。それ以外は段を保ち、番を1増やします。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「ア：FACT(A2)/FACT(B2)　イ：IF(A2＝B2, A2＋1, A2)　ウ：IF(A2＝B2, 1, B2＋1)」という内容です。段と番の更新は合っていますが、計算式アの階乗の引数と分母が違います。例えば5段3番で 5! ÷ 3! = 20 になり、6になりません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ア：FACT(A2−1)/FACT(B2−1)　イ：IF(A2＜B2, A2＋1, A2)　ウ：IF(A2＞B2, 1, B2＋1)」という内容です。計算式アの分母に (段−番)! がありません。計算式イは番が段を超えたときに段を増やしますが、実際には両者が等しい行の次で増やします。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ア：FACT(A2−1)/FACT(B2−1)　イ：IF(A2＝B2, A2, A2＋1)　ウ：IF(A2＝B2, B2, B2＋1)」という内容です。計算式アの分母に (段−番)! がありません。等しいときに段と番をそのままにするため、最初の1段1番から次の段へ移れません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ア：FACT(A2−1)/FACT(B2−1)/FACT(A2−B2)　イ：IF(A2≠B2, 1, A2＋1)　ウ：IF(A2＞B2, 1, B2＋1)」という内容です。計算式アは合っていますが、計算式イは段の途中で段を1にしてしまいます。計算式ウも、等しいときに番を1へ戻しません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「ア：FACT(A2−1)/FACT(B2−1)/FACT(A2−B2)　イ：IF(A2＝B2, A2＋1, A2)　ウ：IF(A2＝B2, 1, B2＋1)」という内容です。計算式アは組合せを計算します。計算式イとウは、段の最後で次の段の1番へ移り、それ以外では同じ段の次の番へ進みます。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "kokka-sogo-in-2026-annual-kiso-q30-18",
+      "role": "summary",
+      "source_ref": null,
+      "say": "番が段と同じになった行が区切りです。その次の行で段を増やし、番を1に戻します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア：FACT(A2)/FACT(B2)　イ：IF(A2＝B2, A2＋1, A2)　ウ：IF(A2＝B2, 1, B2＋1)",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "kokka-sogo-in-2026-annual-kiso-q30-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア：FACT(A2−1)/FACT(B2−1)　イ：IF(A2＜B2, A2＋1, A2)　ウ：IF(A2＞B2, 1, B2＋1)",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "kokka-sogo-in-2026-annual-kiso-q30-14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア：FACT(A2−1)/FACT(B2−1)　イ：IF(A2＝B2, A2, A2＋1)　ウ：IF(A2＝B2, B2, B2＋1)",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "kokka-sogo-in-2026-annual-kiso-q30-15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア：FACT(A2−1)/FACT(B2−1)/FACT(A2−B2)　イ：IF(A2≠B2, 1, A2＋1)　ウ：IF(A2＞B2, 1, B2＋1)",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "kokka-sogo-in-2026-annual-kiso-q30-16"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ア：FACT(A2−1)/FACT(B2−1)/FACT(A2−B2)　イ：IF(A2＝B2, A2＋1, A2)　ウ：IF(A2＝B2, 1, B2＋1)",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "kokka-sogo-in-2026-annual-kiso-q30-17"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "FACT",
+      "meaning": "階乗を求める関数",
+      "reading": "ファクト"
+    },
+    {
+      "literal": "IF",
+      "meaning": "条件で返す値を分ける関数",
+      "reading": "イフ"
+    },
+    {
+      "literal": "ₘ₋₁Cₙ₋₁",
+      "meaning": "組合せの数",
+      "reading": "m引く1個からn引く1個を選ぶ組合せ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "path": "figures/kokka-sogo-in-2026-annual-kiso-q30-1.png"
+    },
+    {
+      "id": "figure-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "path": "figures/kokka-sogo-in-2026-annual-kiso-q30-2.png"
+    },
+    {
+      "id": "figure-3",
+      "kind": "table",
+      "audio_mode": "full",
+      "path": "figures/kokka-sogo-in-2026-annual-kiso-q30-3.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "kokka-sogo-in-2026-annual-kiso-q30-12",
+      "kind": "calc",
+      "title": "5段目の3番目",
+      "pinned_numbers": [
+        "段 5",
+        "番 3"
+      ],
+      "rows": [
+        [
+          "分子",
+          "(5 − 1)! ＝ 24"
+        ],
+        [
+          "分母",
+          "(3 − 1)! × (5 − 3)! ＝ 4"
+        ],
+        [
+          "数字",
+          "24 ÷ 4 ＝ 6"
+        ]
+      ]
+    }
+  ]
+}
