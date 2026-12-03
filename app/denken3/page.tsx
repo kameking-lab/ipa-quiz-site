@@ -1,4 +1,5 @@
 import { NextExamSchedule } from "@/components/exam/NextExamSchedule";
+import { ExamListeningLink } from "@/components/youtube/ExamListeningLink";
 import { formatExamSearchMetadata } from "@/lib/seo/exam-search-metadata";
 import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
@@ -49,6 +50,7 @@ export default function Denken3Page() {
       <Suspense fallback={<Denken3Practice periods={periods} originalCount={originalCount} selected={periods[0]} />}>
         <Denken3PracticeSelection periods={periods} originalCount={originalCount} />
       </Suspense>
+      <ExamListeningLink exam="denken3" />
       <section aria-labelledby="denken3-native" className="mt-9">
         <h2 id="denken3-native" className="text-xl font-bold">原本画像付きの原問演習</h2>
         <p className="mt-2 text-sm leading-7 text-muted-foreground">{DENKEN3_NATIVE_QUESTIONS.length}原問・{DENKEN3_NATIVE_QUESTIONS.reduce((sum, q) => sum + q.slots.length, 0)}回答欄を原本画像とともに収録しています。</p>
