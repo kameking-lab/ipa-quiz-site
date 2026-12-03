@@ -35,7 +35,14 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
     "license": "IPA-public",
-    "lastUpdated": "2026-11-18"
+    "lastUpdated": "2026-11-18",
+    "choiceExplanations": {
+      "ア": "aはA社が指示する場合です。同じくA社が指示するcも該当します。",
+      "イ": "aは該当しますが、bではB社の責任者が自社の従業員に指示します。",
+      "ウ": "aもcもA社が作業を指示します。二つの作業場所が違っても判断は同じです。",
+      "エ": "cは該当しますが、bでは請負側のB社が自社の従業員に指示します。"
+    },
+    "explanationCoverage": "full"
   },
   {
     "id": "ip-2025cbt-am-q2",
@@ -451,7 +458,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "輸送業者，金融業者などが提供する役務を，他社の役務と区別するために表示する商標である。"
     },
     "answer": "エ",
-    "explanation": "エのように、輸送や金融といった役務を他社の役務と区別するために使う標章がサービスマークです。アは企業そのものの識別に着目しています。イは製造業者などの商品を、ウは小売業者のプライベートブランドの商品を区別する商標です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=6)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "エのように、輸送や金融といった役務を他社の役務と区別するために使う標章がサービスマークです。アは企業そのものの識別に着目しています。イは製造業者などの商品を、ウは小売業者のプライベートブランドの商品を区別する商標です。\n\n例えば、宅配便のサービス名に付けるマークは、荷物を運ぶサービスをどの事業者が提供するかを識別するために使われます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=6)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q012.webp"
@@ -463,7 +470,14 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
     "license": "IPA-public",
-    "lastUpdated": "2026-11-18"
+    "lastUpdated": "2026-11-18",
+    "choiceExplanations": {
+      "ア": "企業そのものを識別する説明です。設問は、企業が提供するサービスの識別を尋ねています。",
+      "イ": "製造業者や販売業者の商品を識別する説明です。区別する対象が商品です。",
+      "ウ": "小売業者の独自ブランドの商品を区別します。ブランドの持ち主にかかわらず、対象は商品です。",
+      "エ": "輸送や金融というサービスを他社のものと区別します。区別する対象が役務なので適切です。"
+    },
+    "explanationCoverage": "full"
   },
   {
     "id": "ip-2025cbt-am-q13",
