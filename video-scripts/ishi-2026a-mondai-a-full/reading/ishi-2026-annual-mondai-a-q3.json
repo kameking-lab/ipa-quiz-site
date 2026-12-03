@@ -1,0 +1,344 @@
+{
+  "question_id": "ishi-2026-annual-mondai-a-q3",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01seitou.pdf",
+    "attribution": "出典：厚生労働省「第120回医師国家試験」問題A 問3（問題・正答）。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "重症化した拡張型心筋症に対し、現時点で我が国で行われていないのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "緩和ケア",
+        "label_in_data": "ア"
+      },
+      {
+        "label_official": "b",
+        "text": "心臓移植",
+        "label_in_data": "イ"
+      },
+      {
+        "label_official": "c",
+        "text": "遺伝子治療",
+        "label_in_data": "ウ"
+      },
+      {
+        "label_official": "d",
+        "text": "僧帽弁置換術",
+        "label_in_data": "エ"
+      },
+      {
+        "label_official": "e",
+        "text": "植込み型除細動器〈ICD〉植込み術",
+        "label_in_data": "オ"
+      }
+    ],
+    "answer_official_label": "c",
+    "answer_in_data": "ウ",
+    "answer_publication": "C"
+  },
+  "ask": {
+    "text": "現時点で我が国で行われていないのはどれか。",
+    "direction": "incorrect",
+    "selection": "one",
+    "required_selections": 1,
+    "selection_instruction_source": "requiredSelections=1。公式PDF表紙の単一選択の解答方法に従う。"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "metadata",
+      "say": "問3。拡張型心筋症の治療選択。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "重症化した拡張型心筋症に対し、現時点で我が国で行われていないのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "source_text": "重症化した拡張型心筋症に対し、現時点で我が国で行われていないのはどれか。",
+      "source_span": [
+        0,
+        36
+      ]
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。緩和ケア",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "a",
+      "source_text": "緩和ケア"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。心臓移植",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "b",
+      "source_text": "心臓移植"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。遺伝子治療",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "c",
+      "source_text": "遺伝子治療"
+    },
+    {
+      "id": "choice-d",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。僧帽弁置換術",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "d",
+      "source_text": "僧帽弁置換術"
+    },
+    {
+      "id": "choice-e",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。植込み型除細動器、アイシーディー、植込み術",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "e",
+      "source_text": "植込み型除細動器〈ICD〉植込み術"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "現時点で我が国で行われていないのはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "正解はシー。出題時点で行われていない治療は、遺伝子治療です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "拡張型心筋症では、心臓の部屋が広がり、血液を押し出す力が弱まります。シーは遺伝子治療でした。遺伝子の働きに働きかける治療ですが、試験時点の日本でこの病気に行われる治療には該当しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "reason-a",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーは緩和ケアでした。強い息苦しさや不安などを和らげ、生活を支えます。心不全の治療と一緒に取り入れられます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-b",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーは心臓移植でしたが、重い心不全でほかの治療の効果が足りず、条件を満たす場合に行います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-d",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーは僧帽弁置換術でした。僧帽弁は、左側の心臓の部屋をつなぐ扉です。血液の逆流が重く、患者の状態が合えば、弁を取り替える手術などを検討します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "reason-e",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは植込み型除細動器の手術でした。体内の装置が、命に関わる心臓の異常なリズムを見つけます。必要に応じて電気を流し、突然死を防ぎます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "拡張型心筋症の治療は、息苦しさ、心臓の弁の逆流、危険な不整脈などに応じて選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "緩和ケア",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-a",
+      "judgement_note": "重症心不全でも、苦痛の軽減や療養支援を目的とした緩和ケアを行う。"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "心臓移植",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-b",
+      "judgement_note": "治療抵抗性の重症心不全に対して、適応を満たす患者では心臓移植が行われる。"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "遺伝子治療",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main",
+      "judgement_note": "本問の出題時点で、国内で行われている拡張型心筋症の治療としては該当しない。公式正答はc。"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "僧帽弁置換術",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-d",
+      "judgement_note": "心筋症に伴う重症の僧帽弁逆流では、患者の状態と適応を検討した上で弁への介入が行われる。"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "植込み型除細動器〈ICD〉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-e",
+      "judgement_note": "致死性心室性不整脈による突然死を予防するため、適応に応じてICDを植え込む。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "選択肢ラベル。問題データのアに対応",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "選択肢ラベル。問題データのイに対応",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "選択肢ラベル。問題データのウに対応",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "選択肢ラベル。問題データのエに対応",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "選択肢ラベル。問題データのオに対応",
+      "reading": "イー"
+    },
+    {
+      "literal": "ICD",
+      "meaning": "原文の語・記号・略称の読み",
+      "reading": "アイシーディー"
+    },
+    {
+      "literal": "〈〉",
+      "meaning": "略称を囲む括弧。中身も読む",
+      "reading": "語句の区切り"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "心不全の緩和ケア、心臓移植、重症僧帽弁逆流への介入、植込み型除細動器の適応を区別する。遺伝子治療の選択は出題時点の公式正答cによる。",
+      "source": "https://www.j-circ.or.jp/cms/wp-content/uploads/2025/03/JCS2025_Kato.pdf"
+    }
+  ],
+  "verdict_basis": "公式の問いに対する選択の正誤。correctは選ぶ肢。incorrectは選ばない肢。未実施の治療を選ぶ設問であり、選ばない肢の治療自体は実施されているためerror_spanはnull。",
+  "reading_notes": [
+    "現時点は2026年2月7日の出題時点。公式正答cを維持し、現在の治療事情を断定しない。"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-a",
+        "reason-b",
+        "reason-d",
+        "reason-e"
+      ],
+      "kind": "table",
+      "title": "重症例で検討する治療や支援",
+      "rows": [
+        [
+          "緩和ケア",
+          "苦痛を和らげる"
+        ],
+        [
+          "心臓移植",
+          "適応がある重症心不全"
+        ],
+        [
+          "僧帽弁置換術",
+          "重い逆流に対処"
+        ],
+        [
+          "植込み型除細動器",
+          "危険な不整脈に対処"
+        ]
+      ]
+    }
+  ]
+}

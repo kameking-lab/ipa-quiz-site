@@ -1,0 +1,319 @@
+{
+  "question_id": "ishi-2026-annual-mondai-a-q10",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01seitou.pdf",
+    "attribution": "出典：厚生労働省「第120回医師国家試験」問題A 問10（問題・正答）。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "胆囊癌を示唆する胆囊の超音波検査所見はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "胆　石",
+        "label_in_data": "ア"
+      },
+      {
+        "label_official": "b",
+        "text": "肝床部浸潤",
+        "label_in_data": "イ"
+      },
+      {
+        "label_official": "c",
+        "text": "多発小隆起",
+        "label_in_data": "ウ"
+      },
+      {
+        "label_official": "d",
+        "text": "有茎性病変",
+        "label_in_data": "エ"
+      },
+      {
+        "label_official": "e",
+        "text": "胆囊壁石灰化",
+        "label_in_data": "オ"
+      }
+    ],
+    "answer_official_label": "b",
+    "answer_in_data": "イ",
+    "answer_publication": "B"
+  },
+  "ask": {
+    "text": "胆囊癌を示唆する胆囊の超音波検査所見はどれか。",
+    "direction": "other",
+    "selection": "one",
+    "required_selections": 1,
+    "selection_instruction_source": "requiredSelections=1。公式PDF表紙の単一選択の解答方法に従う。"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "metadata",
+      "say": "問10。胆囊の超音波検査所見。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "胆囊癌を示唆する胆囊の超音波検査所見はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "source_text": "胆囊癌を示唆する胆囊の超音波検査所見はどれか。",
+      "source_span": [
+        0,
+        23
+      ]
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。胆石",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "a",
+      "source_text": "胆　石"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。肝床部浸潤",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "b",
+      "source_text": "肝床部浸潤"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。多発小隆起",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "c",
+      "source_text": "多発小隆起"
+    },
+    {
+      "id": "choice-d",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。有茎性病変",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "d",
+      "source_text": "有茎性病変"
+    },
+    {
+      "id": "choice-e",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。胆囊壁石灰化",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "e",
+      "source_text": "胆囊壁石灰化"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "胆囊癌を示唆する胆囊の超音波検査所見はどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "正解はビー。肝床部への浸潤です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "胆のうは、肝臓の表面に接している袋です。ビーの肝床部浸潤は、胆のうの病変が壁を越え、接している肝臓側に入り込むことです。周りの組織に入り込む性質は、癌を疑う理由になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "reason-a",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーは胆石でしたが、胆のうに石があっても、周りの組織に癌が入り込んだという証拠にはなりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-c",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーは小さな盛り上がりがいくつもあるという所見でした。胆のうの内側にできる良性のポリープでも、同じような見え方をします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason-d",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーは茎でつながる形の病変でしたが、茎があるという形だけで癌かどうかは判断できません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "reason-e",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは胆のうの壁の石灰化でした。壁にカルシウムを含む成分がたまる変化です。肝臓に病変が入り込んだことを直接示す所見にはなりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "胆のう癌を疑う手掛かりは、病変が壁を越え、隣の肝臓側へ入り込むことです。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "胆　石",
+      "error_span": "胆　石",
+      "reason_mode": "brief",
+      "covered_by": "reason-a",
+      "judgement_note": "胆石は胆囊癌に併存し得るが、胆石があることだけで癌を示すとはいえない。"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "肝床部浸潤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main",
+      "judgement_note": "胆囊に接する肝臓側へ病変が入り込む所見は悪性を示唆する。"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "多発小隆起",
+      "error_span": "多発小隆起",
+      "reason_mode": "detailed",
+      "covered_by": "reason-c",
+      "judgement_note": "多発する小隆起だけでは癌に特異的でなく、良性のポリープなども考える。"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "有茎性病変",
+      "error_span": "有茎性病変",
+      "reason_mode": "brief",
+      "covered_by": "reason-d",
+      "judgement_note": "有茎性という形態だけで癌とは判断できない。浸潤所見の方が悪性を直接示唆する。"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "胆囊壁石灰化",
+      "error_span": "胆囊壁石灰化",
+      "reason_mode": "detailed",
+      "covered_by": "reason-e",
+      "judgement_note": "胆囊壁の石灰化は評価すべき所見だが、それ自体が肝床部浸潤のような癌の直接所見ではない。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "選択肢ラベル。問題データのアに対応",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "選択肢ラベル。問題データのイに対応",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "選択肢ラベル。問題データのウに対応",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "選択肢ラベル。問題データのエに対応",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "選択肢ラベル。問題データのオに対応",
+      "reading": "イー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "胆囊癌の周囲組織・肝への浸潤。肝床部浸潤を選ぶことは公式正答bと一致。",
+      "source": "https://www.surg.med.tohoku.ac.jp/surg1/patient/disease/h-2.html"
+    }
+  ],
+  "verdict_basis": "公式の問いに対する選択の正誤。correctは選ぶ肢。incorrectは選ばない肢。",
+  "reading_notes": [],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "胆のう病変で調べる所見",
+      "rows": [
+        [
+          "肝床部浸潤",
+          "胆のうの壁を越え肝臓側に入る"
+        ],
+        [
+          "胆石や隆起",
+          "石や形だけで癌は判定できない"
+        ]
+      ]
+    }
+  ]
+}

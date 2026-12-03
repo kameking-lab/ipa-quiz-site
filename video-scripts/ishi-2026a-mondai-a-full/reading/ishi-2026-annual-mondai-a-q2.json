@@ -1,0 +1,343 @@
+{
+  "question_id": "ishi-2026-annual-mondai-a-q2",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01seitou.pdf",
+    "attribution": "出典：厚生労働省「第120回医師国家試験」問題A 問2（問題・正答）。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "我が国の腎・尿管結石症に関する説明で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "好発年齢は20 歳台である。",
+        "label_in_data": "ア"
+      },
+      {
+        "label_official": "b",
+        "text": "結石成分は尿酸が最も多い。",
+        "label_in_data": "イ"
+      },
+      {
+        "label_official": "c",
+        "text": "罹患率は男性より女性が高い。",
+        "label_in_data": "ウ"
+      },
+      {
+        "label_official": "d",
+        "text": "糖尿病との関連が指摘されている。",
+        "label_in_data": "エ"
+      },
+      {
+        "label_official": "e",
+        "text": "膀胱・尿道結石症より罹患率が低い。",
+        "label_in_data": "オ"
+      }
+    ],
+    "answer_official_label": "d",
+    "answer_in_data": "エ",
+    "answer_publication": "D"
+  },
+  "ask": {
+    "text": "正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one",
+    "required_selections": 1,
+    "selection_instruction_source": "requiredSelections=1。公式PDF表紙の単一選択の解答方法に従う。"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "metadata",
+      "say": "問2。腎、尿管結石の特徴。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "我が国の腎、尿管結石症に関する説明で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "source_text": "我が国の腎・尿管結石症に関する説明で正しいのはどれか。",
+      "source_span": [
+        0,
+        27
+      ]
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。好発年齢は二十歳台である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "a",
+      "source_text": "好発年齢は20 歳台である。"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。結石成分は尿酸が最も多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "b",
+      "source_text": "結石成分は尿酸が最も多い。"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。罹患率は男性より女性が高い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "c",
+      "source_text": "罹患率は男性より女性が高い。"
+    },
+    {
+      "id": "choice-d",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。糖尿病との関連が指摘されている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "d",
+      "source_text": "糖尿病との関連が指摘されている。"
+    },
+    {
+      "id": "choice-e",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。膀胱、尿道結石症より罹患率が低い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "e",
+      "source_text": "膀胱・尿道結石症より罹患率が低い。"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいのはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "正解はディー。腎臓や尿管の結石は、糖尿病との関連が指摘されています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "結石は、尿に溶けていた物質が固まってできたものです。ディーは、腎臓や尿管の結石と糖尿病に関連がある、という記述でした。結石ができたときは、繰り返しを防ぐために、背景にある生活習慣病にも目を向けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "reason-a",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーは、20歳台に最もできやすいという記述でした。国内では、中高年にもよくみられます。若い成人に集中するという説明は合いません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-b",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーは、尿酸を含む結石が最も多いという記述でした。国内で多いのは、カルシウムを含む結石です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-c",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーは女性のほうがかかる割合が高いという記述でしたが、国内では男性のほうが高くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason-e",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは、腎臓や尿管の結石が膀胱や尿道の結石より少ないという記述でした。尿の通り道を上と下に分けると、腎臓と尿管は上側です。国内では、この上側の結石が多くみられます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "腎臓と尿管の結石を理解する手掛かりは、結石の成分、できる場所、糖尿病などとの関連です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "好発年齢は20 歳台である。",
+      "error_span": "20 歳台",
+      "reason_mode": "detailed",
+      "covered_by": "reason-a",
+      "judgement_note": "20歳台を好発年齢とする記述は適切でなく、中高年にも多い疾患である。"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "結石成分は尿酸が最も多い。",
+      "error_span": "尿酸が最も多い",
+      "reason_mode": "detailed",
+      "covered_by": "reason-b",
+      "judgement_note": "最多はカルシウムを含む結石であり、尿酸結石ではない。"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "罹患率は男性より女性が高い。",
+      "error_span": "男性より女性が高い",
+      "reason_mode": "brief",
+      "covered_by": "reason-c",
+      "judgement_note": "男性で多く、女性の罹患率の方が高いという記述は誤り。"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "糖尿病との関連",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main",
+      "judgement_note": "糖尿病などの生活習慣病との関連があり、再発予防では合併疾患への対応も考慮する。"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "膀胱・尿道結石症より罹患率が低い。",
+      "error_span": "罹患率が低い",
+      "reason_mode": "detailed",
+      "covered_by": "reason-e",
+      "judgement_note": "腎・尿管の上部尿路結石の方が、膀胱・尿道の下部尿路結石より多い。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "選択肢ラベル。問題データのアに対応",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "選択肢ラベル。問題データのイに対応",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "選択肢ラベル。問題データのウに対応",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "選択肢ラベル。問題データのエに対応",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "選択肢ラベル。問題データのオに対応",
+      "reading": "イー"
+    },
+    {
+      "literal": "20 歳台",
+      "meaning": "原文の語・記号・略称の読み",
+      "reading": "二十歳台"
+    },
+    {
+      "literal": "・",
+      "meaning": "並列",
+      "reading": "語句の区切り"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "上部尿路結石と下部尿路結石の頻度、男性優位、カルシウム結石の多さ、生活習慣病との関連。",
+      "source": "https://www.urol.or.jp/lib/files/other/guideline/46_urolithiasis_2023.pdf#page=22"
+    }
+  ],
+  "verdict_basis": "公式の問いに対する選択の正誤。correctは選ぶ肢。incorrectは選ばない肢。",
+  "reading_notes": [],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-a",
+        "reason-b",
+        "reason-c",
+        "reason-e"
+      ],
+      "kind": "table",
+      "title": "国内の尿路結石の特徴",
+      "rows": [
+        [
+          "年代",
+          "中高年にも多い"
+        ],
+        [
+          "主な成分",
+          "カルシウムを含む結石"
+        ],
+        [
+          "かかる割合",
+          "男性が高い"
+        ],
+        [
+          "部位",
+          "膀胱・尿道より腎臓・尿管"
+        ]
+      ]
+    }
+  ]
+}

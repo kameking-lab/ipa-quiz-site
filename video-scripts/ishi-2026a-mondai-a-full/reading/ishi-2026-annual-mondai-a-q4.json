@@ -1,0 +1,279 @@
+{
+  "question_id": "ishi-2026-annual-mondai-a-q4",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01seitou.pdf",
+    "attribution": "出典：厚生労働省「第120回医師国家試験」問題A 問4（問題・正答）。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "睡眠時無呼吸症候群との関連性が低いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "高血圧",
+        "label_in_data": "ア"
+      },
+      {
+        "label_official": "b",
+        "text": "糖尿病",
+        "label_in_data": "イ"
+      },
+      {
+        "label_official": "c",
+        "text": "脳卒中",
+        "label_in_data": "ウ"
+      },
+      {
+        "label_official": "d",
+        "text": "心房細動",
+        "label_in_data": "エ"
+      },
+      {
+        "label_official": "e",
+        "text": "肥大型心筋症",
+        "label_in_data": "オ"
+      }
+    ],
+    "answer_official_label": "e",
+    "answer_in_data": "オ",
+    "answer_publication": "E"
+  },
+  "ask": {
+    "text": "関連性が低いのはどれか。",
+    "direction": "other",
+    "selection": "one",
+    "required_selections": 1,
+    "selection_instruction_source": "requiredSelections=1。公式PDF表紙の単一選択の解答方法に従う。"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "metadata",
+      "say": "問4。睡眠時無呼吸と関連疾患。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "睡眠時無呼吸症候群との関連性が低いのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "source_text": "睡眠時無呼吸症候群との関連性が低いのはどれか。",
+      "source_span": [
+        0,
+        23
+      ]
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。高血圧",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "a",
+      "source_text": "高血圧"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。糖尿病",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "b",
+      "source_text": "糖尿病"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。脳卒中",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "c",
+      "source_text": "脳卒中"
+    },
+    {
+      "id": "choice-d",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。心房細動",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "d",
+      "source_text": "心房細動"
+    },
+    {
+      "id": "choice-e",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。肥大型心筋症",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "e",
+      "source_text": "肥大型心筋症"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "関連性が低いのはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "正解はイー。選択肢の中で関連性が低いのは、肥大型心筋症です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "睡眠時無呼吸では、眠っている間に呼吸が何度も止まり、血液の酸素が下がります。高血圧、糖尿病、脳卒中、心房細動との関連が知られています。イーは、心臓の筋肉が厚くなる肥大型心筋症でした。この4つと比べて、関連性が低いのは肥大型心筋症です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "関連性の低さは、この選択肢の中で比べた結果です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "高血圧",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main",
+      "judgement_note": "睡眠時無呼吸と関連する代表的な心血管系疾患であり、関連性が低いとはいえない。"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "糖尿病",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main",
+      "judgement_note": "2型糖尿病などの代謝疾患との関連が知られている。"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "脳卒中",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main",
+      "judgement_note": "脳血管障害との関連があり、睡眠時無呼吸の合併を評価する。"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "心房細動",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main",
+      "judgement_note": "心房細動は睡眠時無呼吸との関連が知られる不整脈である。"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "肥大型心筋症",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main",
+      "judgement_note": "高血圧、糖尿病、脳卒中、心房細動と比較して関連性が低い。公式正答はe。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "選択肢ラベル。問題データのアに対応",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "選択肢ラベル。問題データのイに対応",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "選択肢ラベル。問題データのウに対応",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "選択肢ラベル。問題データのエに対応",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "選択肢ラベル。問題データのオに対応",
+      "reading": "イー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "睡眠時無呼吸と高血圧・糖尿病・脳卒中・心房細動の関連。比較問題として肥大型心筋症を選ぶことは公式正答eによる。",
+      "source": "https://www.jrs.or.jp/publication/file/guidelines_sas2020.pdf"
+    }
+  ],
+  "verdict_basis": "公式の問いに対する選択の正誤。correctは選ぶ肢。incorrectは選ばない肢。関連性の低さの比較であり、選ばない疾患名自体に誤りがあるわけではないためerror_spanはnull。",
+  "reading_notes": [],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "睡眠時無呼吸との関連",
+      "rows": [
+        [
+          "関連が知られる",
+          "高血圧、糖尿病、脳卒中、心房細動"
+        ],
+        [
+          "この設問で関連性が低い",
+          "肥大型心筋症"
+        ]
+      ]
+    }
+  ]
+}
