@@ -1,0 +1,205 @@
+{
+  "question_id": "katei-hifuku-2025-annual-gakka-q03-1",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7hifuku2_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7hifuku2_kaito.pdf#page=1",
+    "attribution": "出典：公益財団法人全国高等学校家庭科教育振興会 2025年度 第62回 被服製作技術検定 2級・筆記 問3(1)。図表は公式PDFから切り出し、解説は過去問AI作成。"
+  },
+  "official_question_label": "3(1)",
+  "original": {
+    "prompt": "織物についての(1)・(2)の文で、正しいものに○を、誤っているものに×を解答欄に記入しなさい。",
+    "conditions": [
+      "(1) 織糸は、たて糸の方がよこ糸より弱い糸を使っている。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "織物のたて糸はよこ糸より弱いという文が正しいか、誤っているか答えなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。織物を作る糸。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "織物についての小問1と2の文で、正しいものに○を、誤っているものに×を解答欄に記入しなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "小問1。織糸は、たて糸の方がよこ糸より弱い糸を使っている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "○。正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "×。誤っている。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "織物のたて糸はよこ糸より弱いという文が正しいか、誤っているか答えなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-07",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "答えは×。この記述は誤っていると判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-08",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "織物では、たて糸を張った状態で間によこ糸を通します。たて糸はその張る力に耐えられる必要があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "○は「たて糸の方が弱いという文を正しいとする答え」です。たて糸が弱いという説明は合いません。織る間に強く張るたて糸には、一般によこ糸より強い糸を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "×は「たて糸の方が弱いという文を誤りとする答え」です。たて糸は織っている間ずっと張ります。その力に耐えるため、一般にたて糸の方が強いので、記述は誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "織っている間にどちらの糸へ力がかかるか考えましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-09"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤っている",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-08",
+        "reason-09",
+        "reason-10"
+      ],
+      "kind": "table",
+      "title": "織物を作る糸",
+      "rows": [
+        [
+          "たて糸",
+          "織る間は張られる"
+        ],
+        [
+          "たて糸の強さ",
+          "一般によこ糸より強い"
+        ]
+      ],
+      "caption": "織っている間にどちらの糸へ力がかかるか考えましょう。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "原文、図と公式の正答",
+      "source": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7hifuku2_mondai.pdf#page=1 / https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7hifuku2_kaito.pdf#page=1"
+    },
+    {
+      "claim": "判定の根拠と解説",
+      "source": "15266c12213d62f24a6f1adca6a901ffcd5c07b6:data/questions/katei-hifuku/2025-annual-gakka.json#katei-hifuku-2025-annual-gakka-q03-1"
+    }
+  ]
+}
