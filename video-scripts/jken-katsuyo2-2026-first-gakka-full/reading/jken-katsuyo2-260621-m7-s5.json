@@ -1,0 +1,667 @@
+{
+  "question_id": "jken-katsuyo2-260621-m7-s5",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260621_mondaijk02.pdf",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260621_kaitojk02.pdf",
+    "pdf_pages": [
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "original": {
+    "prompt": "問題７ この問題で使用する表計算ソフトの仕様を読み，各設問に答えよ。\n\n\n               この問題で使用する表計算ソフトの仕様は下記のとおりである。\n           CONCATENATE 関数\n               複数の文字列を結合して１つにまとめた文字列を返す。\n               書式：CONCATENATE(文字列１, 文字列２, …)\n\n\n           COUNTA 関数\n               指定した範囲に含まれる空でないセルの個数を返す。\n               書式：COUNTA(範囲)\n\n\n           COUNTIF 関数\n               指定した範囲に含まれるセルのうち，条件に一致するセルの個数を返す。\n               書式：COUNTIF(範囲, 条件)\n\n\n           SUM 関数\n               指定した範囲に含まれる数値の合計値を返す。\n               書式：SUM(範囲)\n\n\n           式\n               ＝に続いて計算式や関数などを入力する。\n\n\n           セル番地の絶対参照\n               セル番地に＄を付けることで，絶対番地（絶対参照）を表す。\n\n\n           別シートの参照\n               ワークシート名に「！」を付けてセル位置を指定することにより，別のワークシー\n               トを参照できる。 例：ワークシート名「集計」のセルA1を参照する場合は，「集\n               計!A1」と記述する。\n\n\n\n               あるイベント会場で行われたイベントの参加者の集計を表計算ソフトを用いて行\n           う。このイベント会場では３つのイベント（イベントＡ，イベントＢ，イベントＣ）\n           が行われ，参加者はイベント体験後に，イベント会場に掲示してある QR コードをス\n           マートフォンで読み取り，アンケートページを開いてアンケートに回答する。アン\n           ケートの内容は次のとおりである。\n               ・性別（男性，女性，答えたくない）\n               ・年齢（20 歳未満，20 歳以上 40 歳未満，40 歳以上 60 歳未満，60 歳以上）\n               ・同行者（一人，家族，友人）\n\n\n\n\n\n\n  アンケートの結果は，イベントごとに３つのワークシートシート「イベントＡ」，\n                                      「イ\n ベントＢ」，\n      「イベントＣ」に入力した。次の図１は，\n                        「イベントＡ」ワークシートであ\n り，他の「イベントＢ」，「イベントＣ」ワークシートも同様の形式である。\n\n\n\n\n                図１       「イベントＡ」ワークシート\n\n\n  アンケートの回答者は，延べ人数が 1 万人未満なので，これらのワークシートは最\n 大でも 10000 行まで順番に入力した。データが格納されていないセルの内容は空であ\n る。\n\n\n\n＜設問１＞    次の「集計Ａ」ワークシートの作成に関する記述中の                    に入れる\n べき適切な字句を解答群から選べ。なお，(a)～(c)は，式の組み合わせを(2)の解答群\n から選べ。\n\n\n  図１の「イベントＡ」ワークシートから，図２の「集計Ａ」ワークシートを作成す\n る。セル D2～D11 は小数点以下第１位までのパーセンテージ表示形式とする。なお，\n 同様の作業をして「集計Ｂ」，「集計Ｃ」ワークシートも作成する。\n                      A        B      C       D\n                1    分類      回答項目    人数      割合\n                2    性別 男性            1516   44.9%\n                3       女性            1594   47.2%\n                4       答えたくない         266    7.9%\n                5    年齢 20歳未満          996   29.5%\n                6       20歳以上40歳未満     845   25.0%\n                7       40歳以上60歳未満    1044   30.9%\n                8       60歳以上          491   14.5%\n                9   同行者 一人             548   16.2%\n               10       家族            2366   70.1%\n               11       友人             462   13.7%\n\n                    図２    「集計Ａ」ワークシート\n\n\n ・アンケートの項目から，A 列 B 列および 1 行の項目を入力した。\n ・C 列は該当する回答項目の人数を集計する。セル C2 に次の式を入力し，セル C3～\n  C11 に複写する。\n  ＝     (1)\n\n\n\n\n          ・D 列は分類ごとの割合を計算する。セル D2 に式＝                      (a)   を入力してセル D3～D4\n           に複写し，セル D5 に式＝             (b)    を入力してセル D6～D8 に複写した。最後に，\n           セル D9 に式＝         (c)    を入力しセル D10～D11 に複写した。\n\n\n          (1) の解答群\n           ア．COUNTIF(イベントＡ!$A2:$C10000, B2)\n           イ．COUNTIF(イベントＡ!$A2:C$10000, B2)\n           ウ．COUNTIF(イベントＡ!A$2:C$10000, B2)\n           エ．COUNTIF(イベントＡ!A2:C10000, B2)\n\n\n          (2) の解答群\n                       (a)                   (b)                   (c)\n           ア． C$2 / SUM(C$2:C$4)      C$5 / SUM(C$5:C$8)   C$9 / SUM(C$9:C$11)\n           イ． C$2 / SUM(C2:C4)        C$5 / SUM(C5:C8)     C$9 / SUM(C9:C11)\n           ウ． C2 / SUM(C$2:C$4)       C5 / SUM(C$5:C$8)    C9 / SUM(C$9:C$11)\n           エ． C2 / SUM(C2:C4)         C5 / SUM(C5:C9)      C9 / SUM(C9:C11)\n\n\n\n         ＜設問２＞    次の「イベントＡ」ワークシートの拡張に関する記述中の                                     に入\n          れるべき適切な字句を解答群から選べ。\n\n\n           後の集計で使用するため，\n                      「イベントＡ」ワークシートの D 列と E 列に検索用の文字\n          列を設定する。D 列は年齢と性別を合わせたもので，E 列は年齢と同行者を合わせたも\n          のである。なお，「イベントＢ」，「イベントＣ」ワークシートも同様に作業する。\n\n\n\n\n                        図３         拡張した「イベントＡ」ワークシート\n\n\n          ・セル D2 に次の式を入力し，セル D3 以降複写する。\n           ＝     (3)\n          ・セル E2 に次の式を入力し，セル E3 以降に複写する。\n           ＝     (4)\n\n\n\n\n\n\n (3) ，(4) の解答群\n  ア．A2 ＋ B2                               イ．B2 ＋ A2\n  ウ．B2 ＋ C2                               エ．CONCATENATE(A2, B2)\n  オ．CONCATENATE(B2, A2)                   カ．CONCATENATE(B2, C2)\n\n\n\n＜設問３＞       次の「クロス集計Ａ」ワークシートの作成に関する記述中の                             に\n 入れるべき適切な字句を解答群から選べ。\n\n\n  図３の拡張した「イベントＡ」ワークシートから，「60 歳以上の男性」や「20 歳未\n 満で家族ときた」のように，\n             「年代と性別」および「年代と同行者」を組み合わせて，\n その割合をまとめた「クロス集計Ａ」ワークシートを作成する。セル B3～F6 は小数点\n 以下第１位までのパーセンテージ表示形式とする。なお，同様の作業をして「クロス\n 集計Ｂ」，「クロス集計Ｃ」ワークシートを作成する。\n\n\n                    A        B      C        D       E       F\n        1                      性別                  同行者\n        2                   男性 女性          一人      家族       友人\n        3     20歳未満         13.8% 13.7%     1.7%    24.2%    3.6%\n        4     20歳以上40歳未満    10.9% 12.1%     3.3%    17.0%    4.8%\n        5     40歳以上60歳未満    14.1% 14.5%     6.2%    20.8%    3.9%\n        6     60歳以上          6.1% 7.0%      5.1%     8.1%    1.4%\n                    図４    「クロス集計Ａ」ワークシート\n\n\n ・A 列とセル B1～F2 は，アンケートの分類項目および回答項目と同一の値を入力した。\n ・セル B3 に次の式を入力し，セル C3～F3，およびセル B4～F6 に複写する。\n  ＝     (5)     /   (6)\n\n\n (5) ，(6) の解答群\n  ア．COUNTA(イベントＡ!$A$2:$A$10000)\n  イ．COUNTA(イベントＡ!$A2:$A10000)\n  ウ．COUNTA(イベントＡ!A2:A10000)\n  エ．COUNTIF(イベントＡ!$D$2:$E$10000, CONCATENATE($A3,B$2))\n  オ．COUNTIF(イベントＡ!$D$2:$E$10000, CONCATENATE(A$3,$B2))\n  カ．COUNTIF(イベントＡ!$D$2:$E$10000, CONCATENATE(A3,B2))",
+    "conditions": [
+      "式は等号に続けて入力します。セル番地で固定したい列や行の直前にドル記号を付けます。別のシートを参照するには、シート名の直後に感嘆符を付け、セルの位置を続けます。例えば集計シートのA1は、集計と感嘆符とA1の順です。",
+      "最大10,000行まで入力し、データが入っていないセルは空です。イベントAのD列は年齢と性別、E列は年齢と同行者をつなぎます。性別は男性、女性、答えたくないの3種類です。",
+      "拡張したイベントAシートから、年代と性別、年代と同行者の組み合わせごとの割合をまとめます。例えば60歳以上の男性、20歳未満で家族と来た人です。クロス集計AのB3からF6に小数第1位までをパーセントで表示します。クロス集計BとCも同様に作ります。A列とB1からF2にはアンケート項目と同じ値を入力します。B3に分子の空欄5を分母の空欄6で割る式を入れ、C3からF3と、B4からF6に複写します。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "COUNTA(イベントＡ!$A$2:$A$10000)"
+      },
+      {
+        "label_official": "イ",
+        "text": "COUNTA(イベントＡ!$A2:$A10000)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "COUNTA(イベントＡ!A2:A10000)"
+      },
+      {
+        "label_official": "エ",
+        "text": "COUNTIF(イベントＡ!$D$2:$E$10000, CONCATENATE($A3,B$2))"
+      },
+      {
+        "label_official": "オ",
+        "text": "COUNTIF(イベントＡ!$D$2:$E$10000, CONCATENATE(A$3,$B2))"
+      },
+      {
+        "label_official": "カ",
+        "text": "COUNTIF(イベントＡ!$D$2:$E$10000, CONCATENATE(A3,B2))"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "2項目に一致する回答者数を求める空欄5として適切な選択肢を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。クロス集計の人数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題7の解答欄5。2項目に一致する回答者数を求める空欄5として適切な選択肢を1つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "式は等号に続けて入力します。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "セル番地で固定したい列や行の直前にドル記号を付けます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "別のシートを参照するには、シート名の直後に感嘆符を付け、セルの位置を続けます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "例えば集計シートのA1は、集計と感嘆符とA1の順です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-1",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "最大10,000行まで入力し、データが入っていないセルは空です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "イベントAのD列は年齢と性別、E列は年齢と同行者をつなぎます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-3",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "性別は男性、女性、答えたくないの3種類です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3-1",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "拡張したイベントAシートから、年代と性別、年代と同行者の組み合わせごとの割合をまとめます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3-2",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "例えば60歳以上の男性、20歳未満で家族と来た人です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "クロス集計AのB3からF6に小数第1位までをパーセントで表示します。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3-4",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "クロス集計BとCも同様に作ります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "A列とB1からF2にはアンケート項目と同じ値を入力します。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3-6",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "B3に分子の空欄5を分母の空欄6で割る式を入れ、C3からF3と、B4からF6に複写します。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "図3はイベントAの拡張です。A列が性別、B列が年齢、C列が同行者です。D列は検索1、E列は検索2です。例えば2行目の年齢は40歳以上60歳未満、性別は男性、同行者は家族です。D2は年齢の文字の後に男性、E2は年齢の文字の後に家族が続きます。3行目では女性と家族、4行目では男性と友人、5行目では男性と家族、6行目では男性と1人、7行目では女性と家族、8行目では女性と家族を、それぞれ同じ行の年齢の後につなぎます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2",
+      "role": "figure_overview",
+      "source_ref": "figure-2",
+      "say": "図4のクロス集計Aです。A列の3行目から6行目は、20歳未満、20歳以上40歳未満、40歳以上60歳未満、60歳以上です。2行目のB列からF列は男性、女性、1人、家族、友人の順です。この順で、3行目の割合は13.8、13.7、1.7、24.2、3.6パーセント。4行目は10.9、12.1、3.3、17.0、4.8パーセント。5行目は14.1、14.5、6.2、20.8、3.9パーセント。6行目は6.1、7.0、5.1、8.1、1.4パーセントです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。COUNTA関数。範囲はイベントAシートのA列の2行目。列は固定、行は固定からA列の10000行目。列は固定、行は固定まで。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。COUNTA関数。範囲はイベントAシートのA列の2行目。列は固定、行は相対参照からA列の10000行目。列は固定、行は相対参照まで。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。COUNTA関数。範囲はイベントAシートのセルA2からセルA10000まで。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。COUNTIF関数。検索範囲はイベントAシートのD列の2行目。列は固定、行は固定からE列の10000行目。列は固定、行は固定まで。条件はCONCATENATE関数。最初の文字列はA列の3行目。列は固定、行は相対参照。次に続く文字列はB列の2行目。列は相対参照、行は固定。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-オ",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。COUNTIF関数。検索範囲はイベントAシートのD列の2行目。列は固定、行は固定からE列の10000行目。列は固定、行は固定まで。条件はCONCATENATE関数。最初の文字列はA列の3行目。列は相対参照、行は固定。次に続く文字列はB列の2行目。列は固定、行は相対参照。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "choice-カ",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。COUNTIF関数。検索範囲はイベントAシートのD列の2行目。列は固定、行は固定からE列の10000行目。列は固定、行は固定まで。条件はCONCATENATE関数。最初の文字列はセルA3。次に続く文字列はセルB2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2項目に一致する回答者数を求める空欄5として適切な選択肢を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。D列とE列の固定範囲で数え、A列と見出しの2行目を固定です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-rule",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "クロス集計は、2つの条件に合う件数を並べる表です。年齢はA列、性別か同行者の見出しは2行目から取ります。つないだ文字を、イベントAのD列とE列で数えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、全回答者数を数えてA列と行の範囲を固定。分母に使う式です。指定した2条件で絞り込めません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、全回答者数を数えてA列だけ固定。指定の組み合わせは数えず、下に移すと元の範囲もずれます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、全回答者数を数えて範囲を固定しない。条件に合う人を数えず、検索する列や行も複写で動きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、D列とE列の固定範囲で数え、A列と見出しの2行目を固定。横に移ると回答項目が、下に移ると年齢が変わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-オ",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オは、D列とE列で数え、年齢の3行目と見出しのB列を固定。下に移っても年齢が変わらず、横に移っても同じ列を見ます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "reason-カ",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "カは、D列とE列で数え、年齢と見出しを固定しない。横に移ると年齢のA列がずれ、下に移ると見出しの2行目がずれます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "年齢の列と見出しの行を固定。ここを判断の目印にしましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "COUNTA(イベントＡ!$A$2:$A$10000)",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-ア"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "COUNTA(イベントＡ!$A2:$A10000)",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-イ"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "COUNTA(イベントＡ!A2:A10000)",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-ウ"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "COUNTIF(イベントＡ!$D$2:$E$10000, CONCATENATE($A3,B$2))",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-エ"
+      ]
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "COUNTIF(イベントＡ!$D$2:$E$10000, CONCATENATE(A$3,$B2))",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-オ"
+      ]
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "COUNTIF(イベントＡ!$D$2:$E$10000, CONCATENATE(A3,B2))",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-カ"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-rule",
+      "kind": "table",
+      "title": "クロス集計の人数",
+      "rows": [
+        [
+          "検索する範囲",
+          "D〜E列の2〜10,000行"
+        ],
+        [
+          "年齢",
+          "A列"
+        ],
+        [
+          "回答の見出し",
+          "2行目"
+        ]
+      ],
+      "caption": "年齢の列と見出しの行を固定",
+      "pinned_numbers": [
+        {
+          "label": "検索する範囲",
+          "value": "D〜E列の2〜10,000行"
+        },
+        {
+          "label": "年齢",
+          "value": "A列"
+        },
+        {
+          "label": "回答の見出し",
+          "value": "2行目"
+        }
+      ]
+    },
+    {
+      "after_segment": [
+        "reason-ア",
+        "reason-イ",
+        "reason-ウ",
+        "reason-エ",
+        "reason-オ",
+        "reason-カ"
+      ],
+      "kind": "compare",
+      "title": "選択肢の比較",
+      "rows": [
+        [
+          "ア",
+          "全回答者数を数えてA列と行の範囲を固定"
+        ],
+        [
+          "イ",
+          "全回答者数を数えてA列だけ固定"
+        ],
+        [
+          "ウ",
+          "全回答者数を数えて範囲を固定しない"
+        ],
+        [
+          "エ",
+          "D列とE列の固定範囲で数え、A列と見出しの2行目を固定"
+        ],
+        [
+          "オ",
+          "D列とE列で数え、年齢の3行目と見出しのB列を固定"
+        ],
+        [
+          "カ",
+          "D列とE列で数え、年齢と見出しを固定しない"
+        ]
+      ],
+      "active": {
+        "reason-ア": 0,
+        "reason-イ": 1,
+        "reason-ウ": 2,
+        "reason-エ": 3,
+        "reason-オ": 4,
+        "reason-カ": 5
+      },
+      "caption": "年齢の列と見出しの行を固定"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "家やシート、セルを識別する文字",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "家やシート、セルを識別する文字",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "シートやセルを識別する文字",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "セルの列を表す文字",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "セルの列を表す文字",
+      "reading": "イー"
+    },
+    {
+      "literal": "F",
+      "meaning": "セルの列を表す文字",
+      "reading": "エフ"
+    },
+    {
+      "literal": "CONCATENATE",
+      "meaning": "文字列をつなぐ関数",
+      "reading": "コンカティネート"
+    },
+    {
+      "literal": "COUNTA",
+      "meaning": "空でないセルを数える関数",
+      "reading": "カウントエー"
+    },
+    {
+      "literal": "COUNTIF",
+      "meaning": "条件に合うセルを数える関数",
+      "reading": "カウントイフ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "",
+      "path": "figures/jken-katsuyo2-260621-m7-s5-1.png"
+    },
+    {
+      "id": "figure-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "",
+      "path": "figures/jken-katsuyo2-260621-m7-s5-2.png"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/jken-katsuyo2-260621-m7-s5-1.png"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/jken-katsuyo2-260621-m7-s5-2.png"
+    }
+  ],
+  "pinned_numbers": [
+    {
+      "label": "検索する範囲",
+      "value": "D〜E列の2〜10,000行"
+    },
+    {
+      "label": "年齢",
+      "value": "A列"
+    },
+    {
+      "label": "回答の見出し",
+      "value": "2行目"
+    }
+  ]
+}
