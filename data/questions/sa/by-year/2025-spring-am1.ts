@@ -86,7 +86,7 @@ export const SA_QUESTIONS_2025_SPRING_AM1: Question[] = [
       "エ": "6"
     },
     "answer": "ウ",
-    "explanation": "スタックは後入れ先出しです。可能な出力順序はABC、ACB、BAC、BCA、CBAの5通りで、ウが正解です。残りのCABは作れません。Cを最初に出すにはA、B、Cを順に入れる必要があり、Cを取り出した後にはBがAの上に残るため、AをBより先に取り出せないからです。\n\nスタックは重ねた皿のように、最後に置いた物が先に取れます。エーから始めると、残りはビー、シーか、シー、ビーの2通りです。",
+    "explanation": "スタックは後入れ先出しです。可能な出力順序はABC、ACB、BAC、BCA、CBAの5通りで、ウが正解です。残りのCABは作れません。Cを最初に出すにはA、B、Cを順に入れる必要があり、Cを取り出した後にはBがAの上に残るため、AをBより先に取り出せないからです。\n\n例えばAを最初に出す場合、Bをそのまま出せばABC、Bの上にCを積んでから取り出せばACBです。後者のように、いったん積んだ要素を残して順番を変えられます。",
     "hasImage": true,
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_qs.pdf",
     "license": "IPA-public",
@@ -247,7 +247,7 @@ export const SA_QUESTIONS_2025_SPRING_AM1: Question[] = [
       "エ": "TIFF"
     },
     "answer": "ウ",
-    "explanation": "SVG（Scalable Vector Graphics）は、矩形・円・直線・文字列などをXMLで記述する、W3Cで仕様が定義された画像形式です。拡大縮小しても図形が滑らかに表示され、Webページにも組み込めます。正解はウです。PNGとTIFFは主に画素の集合として画像を保持するラスター形式、OpenGLは描画APIです。\n\nエックスエムエルは、どんな情報かを目印と一緒に書く形式です。エスブイジーは、四角や円などを、位置や大きさとともに書いて描きます。",
+    "explanation": "SVG（Scalable Vector Graphics）は、矩形・円・直線・文字列などをXMLで記述する、W3Cで仕様が定義された画像形式です。拡大縮小しても図形が滑らかに表示され、Webページにも組み込めます。正解はウです。PNGとTIFFは主に画素の集合として画像を保持するラスター形式、OpenGLは描画APIです。\n\n例えばSVGの円は、中心座標と半径をXMLの属性として記述します。拡大するときには座標から輪郭を描画し直せるので、画素の粗さが目立ちにくくなります。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_qs.pdf",
     "license": "IPA-public",
@@ -461,7 +461,7 @@ export const SA_QUESTIONS_2025_SPRING_AM1: Question[] = [
       "エ": "D：TLS → L2TP → IPsec"
     },
     "answer": "ウ",
-    "explanation": "TLSはトランスポート層より上位で暗号化通信を提供し、IPsecはネットワーク層（第3層）、L2TPはデータリンク層（第2層）のトンネリングに対応します。OSI基本参照モデルで上位から並べると TLS → IPsec → L2TP で、C（ウ）が正解です。\n\nオーエスアイ参照モデルは、通信の仕事を役割ごとに重ねて整理する考え方です。TLSは、アプリに近い側で通信を暗号化します。",
+    "explanation": "TLSはトランスポート層より上位で暗号化通信を提供し、IPsecはネットワーク層（第3層）、L2TPはデータリンク層（第2層）のトンネリングに対応します。OSI基本参照モデルで上位から並べると TLS → IPsec → L2TP で、C（ウ）が正解です。\n\nOSI基本参照モデルは、通信の機能を役割ごとに層へ分けます。問題の比較では、TCPの上で通信を暗号化するTLSが、IPパケットを保護するIPsecより上位です。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_qs.pdf",
     "license": "IPA-public",
