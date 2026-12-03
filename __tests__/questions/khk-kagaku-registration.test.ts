@@ -70,7 +70,7 @@ describe("KHK official-source and practice registration", () => {
     expect(published2026.every(q => q.year === 2026 && q.publicAllowed && !q.needsReview)).toBe(true);
     const approved = [...PUBLIC_KHK_KAGAKU_QUESTIONS, ...published2026];
     const synchronous = QUESTIONS_BY_EXAM["khk-kagaku"];
-    expect(synchronous.map(question => checkedPreviousExplanation(question))).toEqual(approved);
+    expect(synchronous?.map(question => checkedPreviousExplanation(question))).toEqual(approved);
     expect(ALL_QUIZ_EXAM_CODES).toContain("khk-kagaku");
     expect(getRegisteredExamCodes()).toContain("khk-kagaku");
     expect(getAvailableExams()).toContain("khk-kagaku");
