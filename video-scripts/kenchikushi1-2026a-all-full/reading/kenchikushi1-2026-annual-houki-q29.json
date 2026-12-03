@@ -1,0 +1,212 @@
+{
+  "question_id": "kenchikushi1-2026-annual-houki-q29",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka3.pdf#page=17",
+    "answer_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gokakukijun.pdf#page=1",
+    "attribution": "問題文・選択肢の出典は公式問題冊子。改行・字間のみ調整。"
+  },
+  "original": {
+    "prompt": "以下の条件に該当する建築物について、用途変更及び耐震改修（改築に該当する改修）に係る工事を行う場合、建築基準法その他の法令の規定の適用に関する設計者の判断として、次の記述のうち、誤っているものはどれか。",
+    "conditions": [
+      "変更前の用途：寄宿舎",
+      "変更後の用途：有料老人ホーム",
+      "延べ面積：2,000 m²"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "所管行政庁による「建築物の耐震改修の計画」の認定を受けることとしたため、建築確認の申請を行わず、当該工事の完了後は、完了検査の申請を行うこととした。"
+      },
+      {
+        "label_official": "2",
+        "text": "「耐震関係規定に準ずるものとして国土交通大臣が定める基準」に適合させることで、所管行政庁による「建築物の耐震改修の計画」の認定を受け、既存耐震不適格建築物のままとすることとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "改築をする部分を、「建築物エネルギー消費性能基準」に適合させることとした。"
+      },
+      {
+        "label_official": "4",
+        "text": "工事後の廊下や便所などの「建築物特定施設」の構造及び配置を、「建築物移動等円滑化基準」に適合させることとした。"
+      }
+    ],
+    "answer_official_label": null,
+    "grading_status": "all_credit"
+  },
+  "ask": {
+    "text": "寄宿舎を有料老人ホームに変え、改築に当たる耐震改修を行います。建築基準法その他の法令の適用で誤った判断はどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q29-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問29。用途変更と耐震改修。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q29-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の条件に該当する建築物について、用途変更及び耐震改修、ここでは改築に該当する改修、に係る工事を行う場合、建築基準法その他の法令の規定の適用に関する設計者の判断として、次の記述のうち、誤っているものはどれか。変更前は寄宿舎。変更後は有料老人ホーム。延べ面積は2,000平方メートルです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q29-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。所管行政庁による「建築物の耐震改修の計画」の認定を受けることとしたため、建築確認の申請を行わず、当該工事の完了後は、完了検査の申請を行うこととした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q29-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。「耐震関係規定に準ずるものとして国土交通大臣が定める基準」に適合させることで、所管行政庁による「建築物の耐震改修の計画」の認定を受け、既存耐震不適格建築物のままとすることとした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。改築をする部分を、「建築物エネルギー消費性能基準」に適合させることとした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。工事後の廊下や便所などの「建築物特定施設」の構造及び配置を、「建築物移動等円滑化基準」に適合させることとした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q29-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "寄宿舎を有料老人ホームに変え、改築に当たる耐震改修を行います。建築基準法その他の法令の適用で誤った判断はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q29-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "この問には誤っている記述がなく、正答肢はありません。建築技術教育普及センターは、受験者全員に得点を与えました。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q29-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番は、計画の認定を受け、建築確認の申請はせず、完了検査は申請するという記述です。計画認定には建築確認を受けたとみなす仕組みがあります。公式の別紙によると、改築に当たるこの工事は、認定を受けても完了検査の申請が必要です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q29-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番は、大臣が定める基準を満たして認定を受け、既存耐震不適格建築物のままとするという記述です。既存耐震不適格とは、既にある建物が現在の耐震規定には合わない状態です。認定制度は、所定の基準を満たす耐震改修を行う場合に特例を設けています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番は、改築部分を建築物エネルギー消費性能基準に適合させるという記述です。この基準は、冷暖房などで使うエネルギーを抑えるためのものです。ここでは工事で改築する部分を対象にしています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[4]",
+      "say": "4番は、工事後の廊下や便所を建築物移動等円滑化基準に適合させるという記述です。この基準は、高齢者や障害のある人が移動したり設備を使ったりしやすくするためのものです。用途変更後は有料老人ホームになるため、廊下や便所が判断の対象です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q29-13",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "工事前の建築確認と工事後の完了検査は、別の手続です。計画認定を受ける場合も、それぞれの要否を確認しましょう。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "完了検査の申請を行う",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29-09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "既存耐震不適格建築物のままとする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "改築をする部分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "工事後の廊下や便所",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29-12"
+    }
+  ],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gokakukijun.pdf#page=1",
+      "reference_urls": [
+        "https://www.jaeic.or.jp/.assets/1k-2026-1st-gokakukijun.pdf#page=2"
+      ]
+    }
+  ]
+}
