@@ -11,20 +11,21 @@
     "prompt": "楽語，用語，記号の意味を答えなさい。\nL.H.",
     "conditions": [],
     "choices": [],
-    "answer_official_label": null,
+    "answer_official_label": "左手で",
     "answer_official_text": "左手で"
   },
   "ask": {
     "text": "楽譜の記号L.H.の意味を答えなさい。",
     "direction": "other",
-    "selection": "descriptive"
+    "selection": "one",
+    "response_format": "descriptive"
   },
   "segments": [
     {
       "id": "title-1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問46。楽譜のL.H.。",
+      "say": "問46。楽譜の手の指定。",
       "transform_codes": [
         "label"
       ],
@@ -63,7 +64,7 @@
     {
       "id": "reveal-5",
       "role": "reveal",
-      "source_ref": "prompt",
+      "source_ref": "answer_official_text",
       "say": "答えは左手で、です。",
       "transform_codes": [],
       "choice_label": null
@@ -88,7 +89,8 @@
   "explanations": [],
   "symbols": [
     {
-      "symbol": "L.H.",
+      "literal": "L.H.",
+      "meaning": "問題文中の表記",
       "reading": "エルエイチ"
     }
   ]

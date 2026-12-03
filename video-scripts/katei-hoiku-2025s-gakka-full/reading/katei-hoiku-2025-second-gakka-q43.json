@@ -11,13 +11,14 @@
     "prompt": "次の楽譜を見て答えなさい。\nBの示す休符の名称を答えなさい。",
     "conditions": [],
     "choices": [],
-    "answer_official_label": null,
+    "answer_official_label": "4分休符",
     "answer_official_text": "4分休符"
   },
   "ask": {
-    "text": "楽譜のBが指す、四分音符と同じ長さだけ休む記号の名称を答えなさい。",
+    "text": "楽譜のBが指す、五線の中ほどで折れ曲がる休符の名称を答えなさい。",
     "direction": "other",
-    "selection": "descriptive"
+    "selection": "one",
+    "response_format": "descriptive"
   },
   "segments": [
     {
@@ -74,7 +75,7 @@
       "id": "ask-6",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "楽譜のBが指す、四分音符と同じ長さだけ休む記号の名称を答えなさい。",
+      "say": "楽譜のBが指す、五線の中ほどで折れ曲がる休符の名称を答えなさい。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -83,7 +84,7 @@
     {
       "id": "reveal-7",
       "role": "reveal",
-      "source_ref": "prompt",
+      "source_ref": "answer_official_text",
       "say": "答えは4分休符です。",
       "transform_codes": [],
       "choice_label": null
@@ -117,6 +118,17 @@
         147,
         529,
         287
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_images": [
+        "figures/katei-hoiku-2025-second-gakka-q43-1.png"
       ]
     }
   ]

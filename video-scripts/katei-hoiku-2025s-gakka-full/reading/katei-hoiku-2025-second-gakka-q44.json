@@ -11,13 +11,14 @@
     "prompt": "次の楽譜を見て答えなさい。\nC－Dの2音間の音程を答えなさい。",
     "conditions": [],
     "choices": [],
-    "answer_official_label": null,
+    "answer_official_label": "短3度",
     "answer_official_text": "短3度"
   },
   "ask": {
     "text": "楽譜のCが指すドとDが指すラの2音間の音程を答えなさい。",
     "direction": "other",
-    "selection": "descriptive"
+    "selection": "one",
+    "response_format": "descriptive"
   },
   "segments": [
     {
@@ -83,7 +84,7 @@
     {
       "id": "reveal-7",
       "role": "reveal",
-      "source_ref": "prompt",
+      "source_ref": "answer_official_text",
       "say": "答えは短3度です。",
       "transform_codes": [],
       "choice_label": null
@@ -92,7 +93,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "低いラから、高いドまでを数えます。ラ、シ、ドと両端を含めて3音なので3度です。ラからシまでに半音2つ、シからドまでに半音1つあるので、合計は半音3つ。短3度です。",
+      "say": "低いラから、高いドまでを数えます。ラ、変ロ、ドと両端を含めて3音なので3度です。この楽譜ではシがフラットなので、ラから変ロまでに半音1つ、変ロからドまでに半音2つです。合計が半音3つのため、短3度です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -117,6 +118,17 @@
         147,
         529,
         287
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_images": [
+        "figures/katei-hoiku-2025-second-gakka-q44-1.png"
       ]
     }
   ]

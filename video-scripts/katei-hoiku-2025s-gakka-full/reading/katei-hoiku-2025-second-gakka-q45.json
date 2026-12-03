@@ -11,20 +11,21 @@
     "prompt": "楽語，用語，記号の意味を答えなさい。\ndim.",
     "conditions": [],
     "choices": [],
-    "answer_official_label": null,
+    "answer_official_label": "だんだん弱く",
     "answer_official_text": "だんだん弱く"
   },
   "ask": {
     "text": "楽語dim.の意味を答えなさい。",
     "direction": "other",
-    "selection": "descriptive"
+    "selection": "one",
+    "response_format": "descriptive"
   },
   "segments": [
     {
       "id": "title-1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問45。楽語dim.。",
+      "say": "問45。楽譜の強弱記号。",
       "transform_codes": [
         "label"
       ],
@@ -63,7 +64,7 @@
     {
       "id": "reveal-5",
       "role": "reveal",
-      "source_ref": "prompt",
+      "source_ref": "answer_official_text",
       "say": "答えはだんだん弱くです。",
       "transform_codes": [],
       "choice_label": null
@@ -88,7 +89,8 @@
   "explanations": [],
   "symbols": [
     {
-      "symbol": "dim.",
+      "literal": "dim.",
+      "meaning": "問題文中の表記",
       "reading": "ディミヌエンド"
     }
   ]

@@ -11,13 +11,14 @@
     "prompt": "次の楽譜を見て答えなさい。\nAの拍子記号は何分の何拍子か答えなさい。",
     "conditions": [],
     "choices": [],
-    "answer_official_label": null,
+    "answer_official_label": "2分の2拍子",
     "answer_official_text": "2分の2拍子"
   },
   "ask": {
     "text": "楽譜のAにある縦線入りのCは、何分の何拍子か答えなさい。",
     "direction": "other",
-    "selection": "descriptive"
+    "selection": "one",
+    "response_format": "descriptive"
   },
   "segments": [
     {
@@ -83,7 +84,7 @@
     {
       "id": "reveal-7",
       "role": "reveal",
-      "source_ref": "prompt",
+      "source_ref": "answer_official_text",
       "say": "答えは2分の2拍子です。",
       "transform_codes": [],
       "choice_label": null
@@ -117,6 +118,17 @@
         147,
         529,
         287
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_images": [
+        "figures/katei-hoiku-2025-second-gakka-q41-1.png"
       ]
     }
   ]

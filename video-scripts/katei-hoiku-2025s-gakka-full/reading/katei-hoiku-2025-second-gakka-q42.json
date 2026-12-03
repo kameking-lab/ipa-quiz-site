@@ -11,13 +11,14 @@
     "prompt": "次の楽譜を見て答えなさい。\nこの曲の主要三和音をト音譜表上に全音符で記入しなさい。",
     "conditions": [],
     "choices": [],
-    "answer_official_label": null,
+    "answer_official_label": "I：ファ・ラ・ド、IV：変ロ・レ・ファ、V：ド・ミ・ソ",
     "answer_official_text": "I：ファ・ラ・ド、IV：変ロ・レ・ファ、V：ド・ミ・ソ"
   },
   "ask": {
     "text": "この曲の調の主要三和音を、ト音譜表上に全音符で記入しなさい。",
     "direction": "other",
-    "selection": "descriptive"
+    "selection": "one",
+    "response_format": "descriptive"
   },
   "segments": [
     {
@@ -83,7 +84,7 @@
     {
       "id": "reveal-7",
       "role": "reveal",
-      "source_ref": "prompt",
+      "source_ref": "answer_official_text",
       "say": "答えは第1度はファ、ラ、ド。第4度は変ロ、レ、ファ。第5度はド、ミ、ソです。",
       "transform_codes": [],
       "choice_label": null
@@ -140,6 +141,17 @@
         ]
       ],
       "caption": "各根音の上に1音ずつ飛ばして重ねる"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_images": [
+        "figures/katei-hoiku-2025-second-gakka-q42-1.png"
+      ]
     }
   ]
 }

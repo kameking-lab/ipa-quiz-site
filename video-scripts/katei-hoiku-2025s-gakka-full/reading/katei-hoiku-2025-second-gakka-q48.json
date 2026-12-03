@@ -11,20 +11,21 @@
     "prompt": "楽語，用語，記号の意味を答えなさい。\ncon brio",
     "conditions": [],
     "choices": [],
-    "answer_official_label": null,
+    "answer_official_label": "いきいきと",
     "answer_official_text": "いきいきと"
   },
   "ask": {
     "text": "楽語con brioの意味を答えなさい。",
     "direction": "other",
-    "selection": "descriptive"
+    "selection": "one",
+    "response_format": "descriptive"
   },
   "segments": [
     {
       "id": "title-1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問48。楽語con brio。",
+      "say": "問48。楽譜の表情記号。",
       "transform_codes": [
         "label"
       ],
@@ -63,7 +64,7 @@
     {
       "id": "reveal-5",
       "role": "reveal",
-      "source_ref": "prompt",
+      "source_ref": "answer_official_text",
       "say": "答えはいきいきと、です。",
       "transform_codes": [],
       "choice_label": null
@@ -88,7 +89,8 @@
   "explanations": [],
   "symbols": [
     {
-      "symbol": "con brio",
+      "literal": "con brio",
+      "meaning": "問題文中の表記",
       "reading": "コンブリオ"
     }
   ]
