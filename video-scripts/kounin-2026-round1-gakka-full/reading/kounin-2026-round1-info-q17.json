@@ -1,0 +1,254 @@
+{
+  "question_id": "kounin-2026-round1-info-q17",
+  "source": {
+    "paper_url": "https://www.mext.go.jp/content/20260828-mxt_syogai02-000051899.pdf#page=4",
+    "answer_url": "https://www.mext.go.jp/content/20260828-mxt_syogai02-000051899.pdf#page=7",
+    "attribution": "問題文・選択肢の出典は公式問題冊子。改行・字間のみ調整。"
+  },
+  "original": {
+    "prompt": "空欄 D に入るものとして最も適切なものを，次の0〜3のうちから一つ選べ。解答番号は17。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "0",
+        "text": "1"
+      },
+      {
+        "label_official": "1",
+        "text": "2"
+      },
+      {
+        "label_official": "2",
+        "text": "teban"
+      },
+      {
+        "label_official": "3",
+        "text": "ohajiki"
+      }
+    ],
+    "answer_official_label": null,
+    "grading_status": "all_credit"
+  },
+  "ask": {
+    "text": "おはじきゲームで手番を交代するとき、プログラムの空欄Dに入るものを1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問17。おはじきゲームの手番。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q17-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空欄 D に入るものとして最も適切なものを，次の0〜3のうちから一つ選べ。解答番号は17。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q17-figure-notice",
+      "role": "figure_notice",
+      "source_ref": "original_pages",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q17-figure-overview",
+      "role": "figure_overview",
+      "source_ref": "original_pages",
+      "say": "おはじきは最初10個、手番は参加者1です。取る数toruを入力し、残り個数ohajikiから引きます。残りが0なら、tebanに記録した参加者の勝ちです。残りがあるときは、14行目から17行目で手番を交代します。条件は、Dが1に等しいかどうかです。等しければDに2を、そうでなければDに1を入れます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q17-03",
+      "role": "choice",
+      "source_ref": "choices[0]",
+      "say": "0番。1",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q17-04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17-05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。teban",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17-06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ohajiki",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "おはじきゲームで手番を交代するとき、プログラムの空欄Dに入るものを1つ選べ。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q17-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "この設問は正答なしとして全員に5点が加点されました。14行目の条件で等しいことを判定する記号の表記が混在していたためです。訂正後の処理で空欄Dの役割を考えると、手番を記録するtebanが当てはまります。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q17-09",
+      "role": "reason",
+      "source_ref": "choiceExplanations[0]",
+      "say": "0番は定数の1です。手番が2の状態にも切り替えるには、現在の手番を記録する変数が必要です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "q17-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番は定数の2です。2は参加者を表す値で、手番を交互に変えるための入れ物ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番のtebanは手番を記録する変数です。訂正後の条件では、tebanが1なら2を代入し、そうでなければ1を代入します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番のohajikiは残りの個数を記録します。ここで個数を書き換えると、次の手番を記録できません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "変数を選ぶときは、何を記録して、次にどの処理で使うかをたどります。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "0",
+      "verdict": "ungraded",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17-09"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "ungraded",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "ungraded",
+      "judgement_span": "teban",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "ungraded",
+      "judgement_span": "ohajiki",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "D",
+      "meaning": "空欄名",
+      "reading": "D"
+    },
+    {
+      "literal": "teban",
+      "meaning": "今の参加者の番号",
+      "reading": "teban"
+    },
+    {
+      "literal": "ohajiki",
+      "meaning": "おはじきの残りの個数",
+      "reading": "ohajiki"
+    },
+    {
+      "literal": "toru",
+      "meaning": "取る個数",
+      "reading": "toru"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.mext.go.jp/content/20260828-mxt_syogai02-000051899.pdf#page=7",
+      "reference_urls": [
+        "https://www.mext.go.jp/content/20260828-mxt_syogai02-000051899.pdf#page=1"
+      ]
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kounin-2026-round1-info-q17-1.png",
+      "source": "https://www.mext.go.jp/content/20260828-mxt_syogai02-000051899.pdf#page=4"
+    }
+  ]
+}
