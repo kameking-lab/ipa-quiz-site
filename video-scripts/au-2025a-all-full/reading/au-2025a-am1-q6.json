@@ -1,0 +1,285 @@
+{
+  "question_id": "au-2025a-am1-q6",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf#page=6",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#page=1",
+    "attribution": "出典：独立行政法人情報処理推進機構（IPA）公式試験問題 問6および公式解答例。解説は過去問AI独自作成。"
+  },
+  "original": {
+    "prompt": "4ブロックのキャッシュメモリ C0～C3が表に示す状態である。ここで、新たに別のブロックの内容をキャッシュメモリにロードする必要が生じたとき、C2 のブロックを置換の対象とするアルゴリズムはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "FIFO"
+      },
+      {
+        "label_official": "イ",
+        "text": "LFU"
+      },
+      {
+        "label_official": "ウ",
+        "text": "LIFO"
+      },
+      {
+        "label_official": "エ",
+        "text": "LRU"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "新しいデータを入れるとき、C2を入れ替える方式はどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。キャッシュの入れ替え。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "4ブロックのキャッシュメモリ C0からC3が表に示す状態である。ここで、新たに別のブロックの内容をキャッシュメモリにロードする必要が生じたとき、C2 のブロックを置換の対象とするアルゴリズムはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "キャッシュは、データをすぐ取り出すための小さな記憶場所です。4つのブロックを、入れた時刻、最後に使った時刻、使った回数の順に確認します。時刻は分と秒です。C0は0分0秒、0分8秒、10回。C1は0分3秒、0分6秒、1回。C2は0分4秒、0分5秒、3回。C3は0分5秒、0分10秒、5回です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。FIFO。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。LFU。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。LIFO。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。LRU。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "新しいデータを入れるとき、C2を入れ替える方式はどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。FIFOという内容です。FIFOは、最初に入れたものを先に出す方式です。ロード時刻が0分0秒で最も古いC0が対象です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。LFUという内容です。LFUは、使用回数が最も少ないものを出す方式です。1回しか使われていないC1が対象です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。LIFOという内容です。LIFOは、最後に入れたものを先に出す方式です。ロード時刻が0分5秒で最も新しいC3が対象です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。LRUという内容です。LRUは、最後に使ってから最も時間がたったものを出す方式です。最終参照が0分5秒で最も古いC2が対象です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "入れた時刻、最後に使った時刻、使った回数は別々の手がかりです。方式ごとにどの列を比べるかを先に決めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "FIFO",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "LFU",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "LIFO",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "LRU",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/au-2025a-am1-q6-1.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "compare",
+      "title": "キャッシュの入れ替え",
+      "rows": [
+        [
+          "FIFO",
+          "最も早く入れたC0"
+        ],
+        [
+          "LFU",
+          "参照回数が最少のC1"
+        ],
+        [
+          "LIFO",
+          "最も遅く入れたC3"
+        ],
+        [
+          "LRU",
+          "最後の参照が最も古いC2"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "C0",
+      "meaning": "C0",
+      "reading": "シーゼロ"
+    },
+    {
+      "literal": "C1",
+      "meaning": "C1",
+      "reading": "シーいち"
+    },
+    {
+      "literal": "C2",
+      "meaning": "C2",
+      "reading": "シーに"
+    },
+    {
+      "literal": "C3",
+      "meaning": "C3",
+      "reading": "シーさん"
+    },
+    {
+      "literal": "FIFO",
+      "meaning": "FIFO",
+      "reading": "ファイフォ"
+    },
+    {
+      "literal": "LFU",
+      "meaning": "LFU",
+      "reading": "エルエフユー"
+    },
+    {
+      "literal": "LIFO",
+      "meaning": "LIFO",
+      "reading": "ライフォ"
+    },
+    {
+      "literal": "LRU",
+      "meaning": "LRU",
+      "reading": "エルアールユー"
+    }
+  ]
+}
