@@ -1,0 +1,329 @@
+{
+  "question_id": "gijutsushi1-kiso-2025-basis-I-2-1",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf#page=5",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+    "attribution": "出典：公益社団法人日本技術士会 令和7年度技術士第一次試験 基礎科目 Ⅰ－2－1。改行・空白・句読点と数式表記を整理。解説は独自作成。"
+  },
+  "original": {
+    "prompt": "集合AをA＝{a,b,c}、集合BをB＝{α,β}、集合CをC＝{x,y}とする。集合Aと集合Bの直積集合A×Bから集合Cへの写像f：A×B→Cの総数はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "12"
+      },
+      {
+        "label_official": "2",
+        "text": "36"
+      },
+      {
+        "label_official": "3",
+        "text": "64"
+      },
+      {
+        "label_official": "4",
+        "text": "81"
+      },
+      {
+        "label_official": "5",
+        "text": "128"
+      }
+    ],
+    "answer_official_label": "3",
+    "official_question_label": "Ⅰ－2－1"
+  },
+  "ask": {
+    "text": "3要素と2要素の集合の直積から、2要素の集合への写像は全部でいくつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2-1-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問2-1。集合間の写像。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-1-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "集合AをAイコール{a,b,c}、集合BをBイコール{α,β}、集合CをCイコール{x,y}とする。集合Aと集合Bの直積集合A掛けるBから集合Cへの写像f、A掛けるB→Cの総数はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-1-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。12",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2-1-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。36",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2-1-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。64",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2-1-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。81",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2-1-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。128",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2-1-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "3要素と2要素の集合の直積から、2要素の集合への写像は全部でいくつか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-1-09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番です。直積は要素の組を集めた集合です。1組ずつ、どの要素に対応させるかを独立に選びます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-1-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "直積集合A掛けるBは3掛ける2イコール6要素です。各要素の行き先をCの2要素から独立に選べるので、写像の数は2の6乗イコール64です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-1-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番。「12」という選択肢です。定義域6要素と値域2要素の積12は写像の数ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2-1-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番。「36」という選択肢です。6の2乗ではなく、定義域の各要素について2通りずつを掛けます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2-1-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番。「64」という選択肢です。2を6回掛けた64通りです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2-1-13",
+      "role": "reason",
+      "source_ref": "choiceExplanations[4]",
+      "say": "4番。「81」という選択肢です。3⁴イコール81は定義域と値域の要素数に対応しません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2-1-14",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番。「128」という選択肢です。128イコール2⁷ですが、定義域の要素は7でなく6です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2-1-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "直積は要素の組を集めた集合です。1組ずつ、どの要素に対応させるかを独立に選びます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "12",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-1-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "36",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-1-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "64",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-1-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "81",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-1-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "128",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-1-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "問題に使う記号または略語",
+      "reading": "A"
+    },
+    {
+      "literal": "a",
+      "meaning": "問題に使う記号または略語",
+      "reading": "a"
+    },
+    {
+      "literal": "b",
+      "meaning": "問題に使う記号または略語",
+      "reading": "b"
+    },
+    {
+      "literal": "c",
+      "meaning": "問題に使う記号または略語",
+      "reading": "c"
+    },
+    {
+      "literal": "B",
+      "meaning": "問題に使う記号または略語",
+      "reading": "B"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題に使う記号または略語",
+      "reading": "C"
+    },
+    {
+      "literal": "x",
+      "meaning": "問題に使う記号または略語",
+      "reading": "x"
+    },
+    {
+      "literal": "y",
+      "meaning": "問題に使う記号または略語",
+      "reading": "y"
+    },
+    {
+      "literal": "f",
+      "meaning": "問題に使う記号または略語",
+      "reading": "f"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q2-1-basis",
+      "kind": "calc",
+      "title": "集合間の写像",
+      "rows": [
+        [
+          "Aの要素数",
+          "3"
+        ],
+        [
+          "Bの要素数",
+          "2"
+        ],
+        [
+          "Cの要素数",
+          "2"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "Aの要素数",
+          "3"
+        ],
+        [
+          "Bの要素数",
+          "2"
+        ],
+        [
+          "Cの要素数",
+          "2"
+        ]
+      ]
+    }
+  ]
+}

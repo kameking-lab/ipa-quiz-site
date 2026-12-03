@@ -1,0 +1,305 @@
+{
+  "question_id": "gijutsushi1-kiso-2025-basis-I-2-5",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf#page=7",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+    "attribution": "出典：公益社団法人日本技術士会 令和7年度技術士第一次試験 基礎科目 Ⅰ－2－5。改行・空白・句読点と数式表記を整理。解説は独自作成。"
+  },
+  "original": {
+    "prompt": "通信回線を用いてデータを伝送する際に必要となる時間を伝送時間と呼び、伝送時間を求めるには、次の計算式を用いる。\n伝送時間＝伝送データ量（ビット）÷［データ伝送速度（ビット/秒）×回線利用率］\nここで、データ伝送速度は通信回線が1秒間に送ることができるデータ量を、回線利用率は伝送可能な最大データ量のうちの実際のデータ伝送量の割合を表す。\n250Mバイトのデータを10分の8に圧縮した後に、伝送速度が100Mbpsの回線で伝送したところ、伝送に掛かった時間は25秒であった。このときの回線利用率として最も適切な値はどれか。\nただし、1Mバイト＝10⁶バイトとし、bpsは回線速度の単位で、1Mbpsは1秒間に伝送できるデータ量が10⁶ビットであることを表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "8%"
+      },
+      {
+        "label_official": "2",
+        "text": "10%"
+      },
+      {
+        "label_official": "3",
+        "text": "16%"
+      },
+      {
+        "label_official": "4",
+        "text": "64%"
+      },
+      {
+        "label_official": "5",
+        "text": "80%"
+      }
+    ],
+    "answer_official_label": "4",
+    "official_question_label": "Ⅰ－2－5"
+  },
+  "ask": {
+    "text": "250 MBを8割に圧縮し、100 Mbpsの回線で25秒かけて送ったときの回線利用率はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2-5-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問2-5。回線利用率。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-5-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "通信回線を用いてデータを伝送する際に必要となる時間を伝送時間と呼び、伝送時間を求めるには、次の計算式を用いる。\n伝送時間イコール伝送データ量（ビット）割る空欄データ伝送速度（ビット/秒）掛ける回線利用率\nここで、データ伝送速度は通信回線が1秒間に送ることができるデータ量を、回線利用率は伝送可能な最大データ量のうちの実際のデータ伝送量の割合を表す。\n250Mバイトのデータを10分の8に圧縮した後に、伝送速度が100Mbpsの回線で伝送したところ、伝送に掛かった時間は25秒であった。このときの回線利用率として最も適切な値はどれか。\nただし、1Mバイトイコール10の6乗バイトとし、bpsは回線速度の単位で、1Mbpsは1秒間に伝送できるデータ量が10の6乗ビットであることを表す。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-5-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。8パーセント",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2-5-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。10パーセント",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2-5-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。16パーセント",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2-5-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。64パーセント",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2-5-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。80パーセント",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2-5-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "250 MBを8割に圧縮し、100 Mbpsの回線で25秒かけて送ったときの回線利用率はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-5-09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番です。実際の伝送速度を計算してから、回線の最大速度に対する割合を求めます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-5-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "圧縮後は250掛ける0.8イコール200Mバイトイコール1600Mビット。実効速度は1600/25イコール64Mbpsなので、回線利用率は64/100イコール0.64、すなわち64パーセントです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-5-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番。「8パーセント」という選択肢です。バイトをビットへ変換する8倍を落とすと8パーセントになります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2-5-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番。「10パーセント」という選択肢です。圧縮前のバイト数をそのまま速度で割るなどの計算は単位が合いません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2-5-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番。「16パーセント」という選択肢です。理想伝送時間16秒と実測25秒の比16/25を用いる必要があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2-5-13",
+      "role": "reason",
+      "source_ref": "choiceExplanations[4]",
+      "say": "4番。「64パーセント」という選択肢です。圧縮と8ビット/バイトの換算の両方を反映した値です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2-5-14",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番。「80パーセント」という選択肢です。80パーセントは圧縮後のデータ量の割合であり、回線利用率とは別です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2-5-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "実際の伝送速度を計算してから、回線の最大速度に対する割合を求めます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "8%",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-5-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "10%",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-5-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "16%",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-5-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "64%",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-5-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "80%",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-5-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "M",
+      "meaning": "問題に使う記号または略語",
+      "reading": "M"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q2-5-basis",
+      "kind": "calc",
+      "title": "回線利用率",
+      "rows": [
+        [
+          "元データ",
+          "250 MB"
+        ],
+        [
+          "圧縮率",
+          "8/10"
+        ],
+        [
+          "最大速度",
+          "100 Mbps"
+        ],
+        [
+          "伝送時間",
+          "25 秒"
+        ],
+        [
+          "換算",
+          "1バイト = 8ビット"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "元データ",
+          "250 MB"
+        ],
+        [
+          "圧縮率",
+          "8/10"
+        ],
+        [
+          "最大速度",
+          "100 Mbps"
+        ],
+        [
+          "伝送時間",
+          "25 秒"
+        ],
+        [
+          "換算",
+          "1バイト = 8ビット"
+        ]
+      ]
+    }
+  ]
+}

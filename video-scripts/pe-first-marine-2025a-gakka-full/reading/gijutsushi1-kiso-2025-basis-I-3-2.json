@@ -1,0 +1,291 @@
+{
+  "question_id": "gijutsushi1-kiso-2025-basis-I-3-2",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf#page=8",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+    "attribution": "出典：公益社団法人日本技術士会 令和7年度技術士第一次試験 基礎科目 Ⅰ－3－2。改行・空白・句読点と数式表記を整理。解説は独自作成。"
+  },
+  "original": {
+    "prompt": "関数f(x,y)＝2x²＋xy−y²の(x,y)＝(2,1)における最急勾配の長さ||grad f||として、最も適切なものはどれか。なお、grad fは関数fの勾配を表し、grad f＝(∂f/∂x, ∂f/∂y)である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "9"
+      },
+      {
+        "label_official": "2",
+        "text": "3"
+      },
+      {
+        "label_official": "3",
+        "text": "√5"
+      },
+      {
+        "label_official": "4",
+        "text": "(9,0)"
+      },
+      {
+        "label_official": "5",
+        "text": "√26"
+      }
+    ],
+    "answer_official_label": "1",
+    "official_question_label": "Ⅰ－3－2"
+  },
+  "ask": {
+    "text": "関数fの点(2,1)で、最急勾配の長さはいくつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3-2-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問3-2。勾配の長さ。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q3-2-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関数f(x,y)イコール2xの2乗プラスxyマイナスyの2乗の(x,y)イコール(2,1)における最急勾配の長さ||grad f||として、最も適切なものはどれか。なお、grad fは関数fの勾配を表し、grad fイコール(∂f/∂x, ∂f/∂y)である。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q3-2-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。9",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3-2-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3-2-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。√5",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3-2-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。(9,0)",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3-2-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。√26",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q3-2-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "関数fの点(2,1)で、最急勾配の長さはいくつか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q3-2-09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番です。勾配は、縦横それぞれの方向に進んだときの変化率を組にしたものです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q3-2-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "grad fイコール(4xプラスy,xマイナス2y)なので、(2,1)では(9,0)。その長さは√(9の2乗プラス0の2乗)イコール9です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q3-2-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番。「9」という選択肢です。勾配ベクトル(9,0)のノルムです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3-2-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番。「3」という選択肢です。ノルム9の平方根をさらに取る必要はありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3-2-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番。「√5」という選択肢です。座標ベクトル(2,1)の長さ√5と、勾配の長さは異なります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3-2-13",
+      "role": "reason",
+      "source_ref": "choiceExplanations[4]",
+      "say": "4番。「(9,0)」という選択肢です。これは勾配ベクトル自体です。設問はその長さというスカラーを求めています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3-2-14",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番。「√26」という選択肢です。偏微分して評価すると成分は(9,0)であり、平方和は26ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q3-2-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "勾配は、縦横それぞれの方向に進んだときの変化率を組にしたものです。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "9",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3-2-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3-2-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "√5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3-2-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(9,0)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3-2-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "√26",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3-2-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "f",
+      "meaning": "問題に使う記号または略語",
+      "reading": "f"
+    },
+    {
+      "literal": "x",
+      "meaning": "問題に使う記号または略語",
+      "reading": "x"
+    },
+    {
+      "literal": "y",
+      "meaning": "問題に使う記号または略語",
+      "reading": "y"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q3-2-basis",
+      "kind": "calc",
+      "title": "勾配の長さ",
+      "rows": [
+        [
+          "x",
+          "2"
+        ],
+        [
+          "y",
+          "1"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "x",
+          "2"
+        ],
+        [
+          "y",
+          "1"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "question_id": "gijutsushi1-kiso-2025-basis-I-1-6",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf#page=4",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+    "attribution": "出典：公益社団法人日本技術士会 令和7年度技術士第一次試験 基礎科目 Ⅰ－1－6。改行・空白・句読点と数式表記を整理。組合せは列名付きで転記。解説は独自作成。"
+  },
+  "original": {
+    "prompt": "統計的検定に関する次の記述のうち、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "統計的検定は、成立することを期待した帰無仮説を立てることから始める。"
+      },
+      {
+        "label_official": "2",
+        "text": "帰無仮説が成立するかどうかは、有意水準の確率範囲に統計値が入るかどうかによって判定する。この有意水準は、一般に30%が用いられる。"
+      },
+      {
+        "label_official": "3",
+        "text": "帰無仮説が真であるにもかかわらず棄却してしまう誤りを第1種の誤りといい、帰無仮説が偽であるにもかかわらず棄却しない誤りを第2種の誤りという。"
+      },
+      {
+        "label_official": "4",
+        "text": "平均値の検定において母分散が未知の場合、一般に、標本平均に関する統計量が自由度nのt分布に従うことが用いられる。ここで、nは標本数である。"
+      },
+      {
+        "label_official": "5",
+        "text": "区間推定法において、信頼度は、推定値の存在を定義する範囲である信頼区間内に母数が存在する確率で表され、危険率の逆数で表すことができる。"
+      }
+    ],
+    "answer_official_label": "3",
+    "official_question_label": "Ⅰ－1－6"
+  },
+  "ask": {
+    "text": "帰無仮説や過誤について、統計的検定の説明として最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1-6-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問1-6。統計的検定。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-6-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "統計的検定に関する次の記述のうち、最も適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-6-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。統計的検定は、成立することを期待した帰無仮説を立てることから始める。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1-6-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。帰無仮説が成立するかどうかは、有意水準の確率範囲に統計値が入るかどうかによって判定する。この有意水準は、一般に30パーセントが用いられる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1-6-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。帰無仮説が真であるにもかかわらず棄却してしまう誤りを第1種の誤りといい、帰無仮説が偽であるにもかかわらず棄却しない誤りを第2種の誤りという。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1-6-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。平均値の検定において母分散が未知の場合、一般に、標本平均に関する統計量が自由度nのt分布に従うことが用いられる。ここで、nは標本数である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1-6-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。区間推定法において、信頼度は、推定値の存在を定義する範囲である信頼区間内に母数が存在する確率で表され、危険率の逆数で表すことができる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1-6-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "帰無仮説や過誤について、統計的検定の説明として最も適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-6-09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番です。先に仮説を置き、観測結果がその仮説の下でどれくらい珍しいかを調べます。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-6-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "第1種の誤りは真の帰無仮説を棄却すること、第2種の誤りは偽の帰無仮説を棄却しないことです。有意水準は第1種の誤りを制御する基準です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q1-6-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番。「統計的検定は、成立することを期待した帰無仮説を立てることから始める」という選択肢です。一般的な有意性検定では差がない等の基準を帰無仮説として置きます。成立を期待する結論をそのまま帰無仮説とするという説明は不適切です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1-6-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番。「帰無仮説が成立するかどうかは、有意水準の確率範囲に統計値が入るかどうかによって判定する」という選択肢です。30パーセントを一般的な有意水準とする点が誤りです。通常は目的に応じて5パーセントや1パーセントなどを事前に定めます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1-6-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番。「帰無仮説が真であるにもかかわらず棄却してしまう誤りを第1種の誤りといい、帰無仮説が偽であるにもかかわらず棄却しない誤りを第2種の誤りという」という選択肢です。二種類の誤りの定義を正しく述べています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1-6-13",
+      "role": "reason",
+      "source_ref": "choiceExplanations[4]",
+      "say": "4番。「平均値の検定において母分散が未知の場合、一般に、標本平均に関する統計量が自由度nのt分布に従うことが用いられる」という選択肢です。正規母集団の母平均について、母分散未知の一標本t検定では自由度はnでなくnマイナス1です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1-6-14",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番。「区間推定法において、信頼度は、推定値の存在を定義する範囲である信頼区間内に母数が存在する確率で表され、危険率の逆数で表すことができる」という選択肢です。信頼係数は通常1マイナスαであり、危険率αの逆数ではありません。頻度論の信頼区間は固定された母数に対し区間作成手順の被覆率で解釈します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1-6-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "先に仮説を置き、観測結果がその仮説の下でどれくらい珍しいかを調べます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "統計的検定は、成立することを期待した帰無仮説を立てることから始める",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1-6-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "帰無仮説が成立するかどうかは、有意水準の確率範囲に統計値が入るかどうかによって判定する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1-6-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "帰無仮説が真であるにもかかわらず棄却してしまう誤りを第1種の誤りといい、帰無仮説が偽であるにもかかわらず棄却しない誤りを第2種の誤りという",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1-6-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "平均値の検定において母分散が未知の場合、一般に、標本平均に関する統計量が自由度nのt分布に従うことが用いられる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1-6-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "区間推定法において、信頼度は、推定値の存在を定義する範囲である信頼区間内に母数が存在する確率で表され、危険率の逆数で表すことができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1-6-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "n",
+      "meaning": "問題に使う記号または略語",
+      "reading": "n"
+    },
+    {
+      "literal": "t",
+      "meaning": "問題に使う記号または略語",
+      "reading": "t"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6"
+}

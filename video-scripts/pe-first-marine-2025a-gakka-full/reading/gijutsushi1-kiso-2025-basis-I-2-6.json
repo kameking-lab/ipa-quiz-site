@@ -1,0 +1,296 @@
+{
+  "question_id": "gijutsushi1-kiso-2025-basis-I-2-6",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf#page=7",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+    "attribution": "出典：公益社団法人日本技術士会 令和7年度技術士第一次試験 基礎科目 Ⅰ－2－6。改行・空白・句読点と数式表記を整理。解説は独自作成。"
+  },
+  "original": {
+    "prompt": "次の式を満たす関数A：Z⁺×Z⁺→Z⁺はアッカーマン関数と呼ばれる。ここで、Z⁺は非負整数全体を表す。\nA(0,n)＝n＋1\nA(m＋1,0)＝A(m,1)\nA(m＋1,n＋1)＝A(m,A(m＋1,n))\nこのとき、A(2,2)として最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "7"
+      },
+      {
+        "label_official": "2",
+        "text": "8"
+      },
+      {
+        "label_official": "3",
+        "text": "9"
+      },
+      {
+        "label_official": "4",
+        "text": "10"
+      },
+      {
+        "label_official": "5",
+        "text": "11"
+      }
+    ],
+    "answer_official_label": "1",
+    "official_question_label": "Ⅰ－2－6"
+  },
+  "ask": {
+    "text": "設問で定義したアッカーマン関数のA(2,2)はいくつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2-6-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問2-6。アッカーマン関数。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-6-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の式を満たす関数A、Z⁺掛けるZ⁺→Z⁺はアッカーマン関数と呼ばれる。ここで、Z⁺は非負整数全体を表す。\nA(0,n)イコールnプラス1\nA(mプラス1,0)イコールA(m,1)\nA(mプラス1,nプラス1)イコールA(m,A(mプラス1,n))\nこのとき、A(2,2)として最も適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-6-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。7",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2-6-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。8",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2-6-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。9",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2-6-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。10",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2-6-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。11",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2-6-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "設問で定義したアッカーマン関数のA(2,2)はいくつか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-6-09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番です。同じ関数を呼び出す式は、まず計算を止められる条件を確認します。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-6-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "定義からA(1,n)イコールnプラス2、A(2,0)イコール3となります。A(2,nプラス1)イコールA(1,A(2,n))イコールA(2,n)プラス2なので、A(2,1)イコール5、A(2,2)イコール7です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q2-6-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番。「7」という選択肢です。初期値3に2を2回加えた7です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2-6-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番。「8」という選択肢です。定義の反復は3、5、7と進むため8にはなりません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2-6-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番。「9」という選択肢です。9はA(2,3)であり、引数nを1回多く進めた値です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2-6-13",
+      "role": "reason",
+      "source_ref": "choiceExplanations[4]",
+      "say": "4番。「10」という選択肢です。A(2,n)イコール2nプラス3にnイコール2を代入すると7であり10ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2-6-14",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番。「11」という選択肢です。11はA(2,4)であり、求める引数と異なります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2-6-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "同じ関数を呼び出す式は、まず計算を止められる条件を確認します。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-6-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-6-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "9",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-6-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-6-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "11",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-6-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "問題に使う記号または略語",
+      "reading": "A"
+    },
+    {
+      "literal": "Z",
+      "meaning": "問題に使う記号または略語",
+      "reading": "Z"
+    },
+    {
+      "literal": "n",
+      "meaning": "問題に使う記号または略語",
+      "reading": "n"
+    },
+    {
+      "literal": "m",
+      "meaning": "問題に使う記号または略語",
+      "reading": "m"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q2-6-basis",
+      "kind": "calc",
+      "title": "アッカーマン関数",
+      "rows": [
+        [
+          "求める項",
+          "A(2,2)"
+        ],
+        [
+          "初期値",
+          "A(2,0) = 3"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "求める項",
+          "A(2,2)"
+        ],
+        [
+          "初期値",
+          "A(2,0) = 3"
+        ]
+      ]
+    }
+  ]
+}

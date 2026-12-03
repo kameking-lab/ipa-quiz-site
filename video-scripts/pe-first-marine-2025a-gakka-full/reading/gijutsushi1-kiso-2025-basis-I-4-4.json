@@ -1,0 +1,283 @@
+{
+  "question_id": "gijutsushi1-kiso-2025-basis-I-4-4",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf#page=14",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+    "attribution": "出典：公益社団法人日本技術士会 令和7年度技術士第一次試験 基礎科目 Ⅰ－4－4。改行・空白・句読点と化学式表記を整理。下線原子は明記し、組合せ表は列名付きテキスト化。解説は独自作成。"
+  },
+  "original": {
+    "prompt": "質量分率が、すず96.5%、銀3.00%、銅0.500%の合金組成をモル分率で示す場合、すず、銀及び銅のモル分率［%］の最も近い値の組合せはどれか。ただし、すず、銀及び銅の原子量は、それぞれ118.7、107.8及び63.5である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "すず：97.0／銀：2.74／銅：0.269"
+      },
+      {
+        "label_official": "2",
+        "text": "すず：97.0／銀：2.34／銅：0.662"
+      },
+      {
+        "label_official": "3",
+        "text": "すず：96.5／銀：3.00／銅：0.500"
+      },
+      {
+        "label_official": "4",
+        "text": "すず：95.8／銀：3.82／銅：0.375"
+      },
+      {
+        "label_official": "5",
+        "text": "すず：95.8／銀：3.28／銅：0.928"
+      }
+    ],
+    "answer_official_label": "5",
+    "official_question_label": "Ⅰ－4－4"
+  },
+  "ask": {
+    "text": "すず、銀、銅の質量分率を、原子量を用いてモル分率にした組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4-4-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問4-4。合金のモル分率。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q4-4-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "質量分率が、すず96.5パーセント、銀3.00パーセント、銅0.500パーセントの合金組成をモル分率で示す場合、すず、銀及び銅のモル分率空欄%の最も近い値の組合せはどれか。ただし、すず、銀及び銅の原子量は、それぞれ118.7、107.8及び63.5である。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q4-4-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。すず、97.0、銀、2.74、銅、0.269",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4-4-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。すず、97.0、銀、2.34、銅、0.662",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4-4-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。すず、96.5、銀、3.00、銅、0.500",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4-4-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。すず、95.8、銀、3.82、銅、0.375",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4-4-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。すず、95.8、銀、3.28、銅、0.928",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q4-4-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "すず、銀、銅の質量分率を、原子量を用いてモル分率にした組合せはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q4-4-09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は5番です。モル分率は原子の数に応じた割合です。質量を原子量で割って物質量に直します。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q4-4-basis",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "100 gを基準に物質量はSnイコール96.5/118.7≒0.8130 mol、Agイコール3.00/107.8≒0.02783 mol、Cuイコール0.500/63.5≒0.007874 mol。合計約0.8487 molで割ると95.8パーセント、3.28パーセント、0.928パーセントです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "q4-4-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番。「すず、97.0、銀、2.74、銅、0.269」という選択肢です。質量を原子量で割ってから規格化するとSnは約95.8パーセント、Cuは約0.928パーセントとなり一致しません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4-4-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番。「すず、97.0、銀、2.34、銅、0.662」という選択肢です。Snを約97.0パーセントに増やしCuを0.662パーセントとする組合せは、各物質量の比と一致しません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4-4-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番。「すず、96.5、銀、3.00、銅、0.500」という選択肢です。これは与えられた質量分率のままで、原子量の異なる元素間でモル分率に換算していません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4-4-13",
+      "role": "reason",
+      "source_ref": "choiceExplanations[4]",
+      "say": "4番。「すず、95.8、銀、3.82、銅、0.375」という選択肢です。Snは正しいですが、銀と銅の物質量の比から得る3.28パーセント、0.928パーセントに一致しません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4-4-14",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番。「すず、95.8、銀、3.28、銅、0.928」という選択肢です。各成分の質量/原子量を合計物質量で規格化した値です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q4-4-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "モル分率は原子の数に応じた割合です。質量を原子量で割って物質量に直します。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "すず：97.0／銀：2.74／銅：0.269",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4-4-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "すず：97.0／銀：2.34／銅：0.662",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4-4-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "すず：96.5／銀：3.00／銅：0.500",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4-4-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "すず：95.8／銀：3.82／銅：0.375",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4-4-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "すず：95.8／銀：3.28／銅：0.928",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4-4-14"
+    }
+  ],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "公式の正答と採点上の取扱い。",
+      "source": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+      "reference_urls": []
+    }
+  ],
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "visuals": [
+    {
+      "after_segment": "q4-4-basis",
+      "kind": "calc",
+      "title": "合金のモル分率",
+      "rows": [
+        [
+          "すず",
+          "96.5% ・原子量118.7"
+        ],
+        [
+          "銀",
+          "3.00% ・原子量107.8"
+        ],
+        [
+          "銅",
+          "0.500% ・原子量63.5"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "すず",
+          "96.5% ・原子量118.7"
+        ],
+        [
+          "銀",
+          "3.00% ・原子量107.8"
+        ],
+        [
+          "銅",
+          "0.500% ・原子量63.5"
+        ]
+      ]
+    }
+  ]
+}
