@@ -1,6 +1,7 @@
 import type { HomeDirectoryDomain, HomeDirectoryItem } from "@/lib/home/home-directory";
 import { qualificationGroupMember } from "@/lib/qualifications/groups";
 import { BriefcaseBusiness, CarFront, ChevronDown, ChevronRight, Construction, HeartPulse, House, Laptop, MapPin, Scale, ShieldCheck, Zap } from "lucide-react";
+import styles from "./QualificationDirectory.module.css";
 
 const domainIcon = {
   it: Laptop, money: BriefcaseBusiness, "real-estate": House, legal: Scale,
@@ -8,10 +9,11 @@ const domainIcon = {
 };
 const regionalGroupKinds = new Set(["都道府県別", "地域・日程別", "ブロック別", "自治体別"]);
 
-export function QualificationDirectory({ domains, challengeHref, tiles = false }: {
+export function QualificationDirectory({ domains, challengeHref, tiles = false, compactMarkup = false }: {
   domains: readonly HomeDirectoryDomain[];
   challengeHref?: (item: HomeDirectoryItem) => string;
   tiles?: boolean;
+  compactMarkup?: boolean;
 }) {
   const regionalItems = tiles ? domains.flatMap(domain => [...domain.featured, ...domain.compact]).filter(item => {
     const member = item.children?.[0];
@@ -33,7 +35,8 @@ export function QualificationDirectory({ domains, challengeHref, tiles = false }
           <li key={item.key}>
             <a className="study-row study-focus hover:text-primary" href={challengeHref?.(item) ?? item.href}>
               <span className="min-w-0 wrap-anywhere">{item.name}</span>
-              <span className="flex shrink-0 items-center gap-1 text-[13px] text-muted-foreground tabular-nums">{item.questionCount}問 <ChevronRight aria-hidden="true" className="size-4" /></span>
+              {compactMarkup ? <span className={styles.count}>{item.questionCount}問</span> :
+                <span className="flex shrink-0 items-center gap-1 text-[13px] text-muted-foreground tabular-nums">{item.questionCount}問 <ChevronRight aria-hidden="true" className="size-4" /></span>}
             </a>
           </li>
         ))}

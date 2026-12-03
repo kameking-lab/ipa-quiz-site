@@ -4,7 +4,6 @@ import { paceRunSprite } from "@/lib/home/pace-run";
 import { PACE_FRAME_MS, PACE_MOOD_DWELL_MS, PACE_MOODS, paceClips, paceSeed, pickPaceMood, type PaceClip, type PaceMood } from "@/lib/home/pace-anim";
 import styles from "./HomePace.module.css";
 
-export type GoalVariant = 1 | 4 | 5;
 
 const START_X = 39;
 const TRACK_LENGTH = 212;
@@ -276,8 +275,8 @@ function useClips(runArt: string) {
   }, [runArt]);
 }
 
-export function PaceTrack({ runArt, goalVariant, mastered, total, stopped = false, mood = {} }: {
-  runArt: string; goalVariant: GoalVariant; mastered: number; total: number; stopped?: boolean; mood?: PaceMoodProps;
+export function PaceTrack({ runArt, mastered, total, stopped = false, mood = {} }: {
+  runArt: string; mastered: number; total: number; stopped?: boolean; mood?: PaceMoodProps;
 }) {
   const fillRef = useRef<SVGLineElement>(null);
   const clips = useClips(runArt);
@@ -287,7 +286,7 @@ export function PaceTrack({ runArt, goalVariant, mastered, total, stopped = fals
     <Trail lineY={lineY} />
     <line ref={fillRef} x1={START_X} y1={lineY} x2={trackX(percent)} y2={lineY}
       strokeWidth="8" strokeLinecap="round" className="p3-trail-progress stroke-primary" />
-    <FinishArt lineY={lineY} variant={goalVariant} />
+    <FinishArt lineY={lineY} />
     <RunningChihuahua key={clips.run.src} clips={clips} percent={percent} lineY={lineY} fillRef={fillRef} stopped={stopped}
       mastery={`${mastered}問 / ${total}問クリア`} mood={{ ...mood, finished: mood.finished || stopped || mastered >= total }} />
     <TrackLabel x={START_X} y={97}>0問</TrackLabel>
@@ -315,14 +314,14 @@ function Trail({ lineY }: { lineY: number }) {
   </g>;
 }
 
-function FinishArt({ lineY, variant }: { lineY: number; variant: GoalVariant }) {
+function FinishArt({ lineY }: { lineY: number }) {
   return <g transform={`translate(275 ${lineY})`} aria-hidden="true" data-pace-finish>
-    <image href={`/images/home/goal/goal-${variant}.webp`} x="-10" y="-74" width="52" height="78" />
+    <foreignObject x="-10" y="-74" width="52" height="78"><div className={styles.finishArt} /></foreignObject>
   </g>;
 }
 
 /** The track before a plan exists: the chihuahua waits at the start line, napping or playing now and then. */
-export function StartTrack({ runArt, goalVariant, mood = {} }: { runArt: string; goalVariant: GoalVariant; mood?: PaceMoodProps }) {
+export function StartTrack({ runArt, mood = {} }: { runArt: string; mood?: PaceMoodProps }) {
   const finish = trackX(100);
   const lineY = 73;
   const runner = useRef<SVGGElement>(null);
@@ -341,7 +340,7 @@ export function StartTrack({ runArt, goalVariant, mood = {} }: { runArt: string;
         {moodClip && <MoodImage key={moodClip.mood} clip={moodClip} />}
       </svg>
     </g>
-    <FinishArt lineY={lineY} variant={goalVariant} />
+    <FinishArt lineY={lineY} />
     <TrackLabel x={START_X} y={94}>スタート</TrackLabel>
     <TrackLabel x={finish} y={94} end>ゴール</TrackLabel>
   </svg>;
