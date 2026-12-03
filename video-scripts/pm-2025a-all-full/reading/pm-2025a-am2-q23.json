@@ -1,0 +1,235 @@
+{
+  "question_id": "pm-2025a-am2-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "多要素認証疲労攻撃の例はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "顔認証で画面ロックを解除できるスマートフォンを攻撃者が不正に使い、所有者が疲労して寝ている隙にその寝顔を利用して画面ロックの解除を試みる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "攻撃者の用意した偽サイトに利用者を誘導し、利用者のパスワード、電話番号など認証に関する複数の要素を不正に取得する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "多要素認証を利用可能なシステムの利用者に、攻撃者が“システムへの多要素認証でのログインが必要です”という偽の電子メールを繰り返し送り付け、利用者がうっかりログインしてしまうのを待つ。"
+      },
+      {
+        "label_official": "エ",
+        "text": "パスワード認証とスマートフォンへのプッシュ通知による認証を採用しているシステムにおいて、利用者がプッシュ通知の承認操作を行うまで、攻撃者が不正なログイン操作を繰り返す。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "多要素認証疲労攻撃の例はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。多要素認証疲労攻撃。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "多要素認証疲労攻撃の例はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。顔認証で画面ロックを解除できるスマートフォンを攻撃者が不正に使い、所有者が疲労して寝ている隙にその寝顔を利用して画面ロックの解除を試みる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。攻撃者の用意した偽サイトに利用者を誘導し、利用者のパスワード、電話番号など認証に関する複数の要素を不正に取得する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。多要素認証を利用可能なシステムの利用者に、攻撃者が「システムへの多要素認証でのログインが必要です」という偽の電子メールを繰り返し送り付け、利用者がうっかりログインしてしまうのを待つ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。パスワード認証とスマートフォンへのプッシュ通知による認証を採用しているシステムにおいて、利用者がプッシュ通知の承認操作を行うまで、攻撃者が不正なログイン操作を繰り返す。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "多要素認証疲労攻撃の例はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。繰り返し届く認証の通知で、心当たりのない承認をしてしまう事例です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、スマートフォンに何度も確認の通知が届いて、利用者が誤って承認する例です。多要素認証は、パスワードに加え、別の手がかりでも本人を確認します。この例では、通知に見覚えがあるかを確かめず承認してしまうことが問題です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、寝ている人の顔を使う例です。この用語でいう疲労は、何度も確認を求められることによるものです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、偽のサイトに個人の情報を入力させるフィッシングの例です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ログインを求める案内を使って相手をだます例です。エでは、本物の認証通知が繰り返し届く点に着目します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "自分で操作していないときに認証の通知が来たら、承認せず確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "所有者が疲労して寝ている隙",
+      "error_span": "所有者が疲労して寝ている隙",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "攻撃者の用意した偽サイト",
+      "error_span": "攻撃者の用意した偽サイト",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "多要素認証でのログインが必要です",
+      "error_span": "多要素認証でのログインが必要です",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "スマートフォンへのプッシュ通知による認証",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "認証疲労の事例で起きること",
+      "rows": [
+        [
+          "異変",
+          "確認の通知が繰り返し届く"
+        ],
+        [
+          "危険",
+          "内容を確かめず承認してしまう"
+        ],
+        [
+          "対応",
+          "承認せず、正規の窓口で確認"
+        ]
+      ],
+      "caption": "覚えのない通知は承認しない"
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "question_id": "pm-2025a-am2-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "利用者要件のうち、非機能要件項目はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "新しい業務の在り方や運用に関わる業務手順,入出力情報,組織,責任,権限,業務上の制約などの項目"
+      },
+      {
+        "label_official": "イ",
+        "text": "新しい業務の遂行に必要なアプリケーションシステムに関わる利用者の作業,システム機能の実現範囲,機能間の情報の流れなどの項目"
+      },
+      {
+        "label_official": "ウ",
+        "text": "経営戦略や情報戦略に関わる経営上のニーズ,システム化・システム改善を必要とする業務上の課題、求められる成果・目標などの項目"
+      },
+      {
+        "label_official": "エ",
+        "text": "システム基盤に関わる可用性,性能,拡張性,運用性,保守性、移行性などの項目"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "利用者要件のうち、非機能要件項目はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。利用者要件。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "利用者要件のうち、非機能要件項目はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。新しい業務の在り方や運用に関わる業務手順、入出力情報、組織、責任、権限、業務上の制約などの項目。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。新しい業務の遂行に必要なアプリケーションシステムに関わる利用者の作業、システム機能の実現範囲、機能間の情報の流れなどの項目。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。経営戦略や情報戦略に関わる経営上のニーズ、システム化・システム改善を必要とする業務上の課題、求められる成果・目標などの項目。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。システム基盤に関わる可用性、性能、拡張性、運用性、保守性、移行性などの項目。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "利用者要件のうち、非機能要件項目はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。使える時間や処理の速さなど、仕組みをどう動かすかの項目です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、機能をどんな品質で使えるかという要求です。例えば注文を登録できることは機能で、登録に何秒以内で応答するかは性能の要求です。止まりにくさや、後から規模を大きくしやすいことも、ここに入ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、仕事の手順や誰が決めるかなど、仕事そのものに関する要件です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、アプリでどの機能まで用意するかという機能の要件です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、経営や仕事のどんな課題を解決するかを示す要件です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "何ができるかが機能要件で、どのくらい速く安定してできるかなどが非機能要件です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "業務手順,入出力情報",
+      "error_span": "業務手順,入出力情報",
+      "reason_mode": "brief",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "システム機能の実現範囲",
+      "error_span": "システム機能の実現範囲",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "経営上のニーズ",
+      "error_span": "経営上のニーズ",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "可用性,性能,拡張性",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "11-reason"
+      ],
+      "kind": "compare",
+      "title": "機能要件と非機能要件",
+      "rows": [
+        [
+          "機能要件",
+          "注文を入力して登録できる"
+        ],
+        [
+          "非機能要件",
+          "何秒以内に応答するか、いつ使えるか"
+        ]
+      ],
+      "caption": "注文登録を例に区別"
+    }
+  ]
+}

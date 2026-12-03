@@ -1,0 +1,216 @@
+{
+  "question_id": "pm-2025a-am1-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "AIにおける機械学習において、2クラス分類モデルの評価方法の一つである ROC 曲線で用いられる偽陽性率の説明として、最も適切なものはどれか。ここで、分類されるデータには正しいものと間違っているものが含まれるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "“間違い”と予測したデータのうち、実際は“正しい”データの割合"
+      },
+      {
+        "label_official": "イ",
+        "text": "実際に“間違い”であるデータに対し、誤って“正しい”と予測したデータの割合"
+      },
+      {
+        "label_official": "ウ",
+        "text": "実際に“間違い”であるデータに対し、正しく“間違い”と予測したデータの割合"
+      },
+      {
+        "label_official": "エ",
+        "text": "全データのうち、実際に正しく予測できなかったデータの割合"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "分類モデルの評価について、最も適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。分類モデルの評価。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "AIにおける機械学習において、2クラス分類モデルの評価方法の一つである ROC 曲線で用いられる偽陽性率の説明として、最も適切なものはどれか。ここで、分類されるデータには正しいものと間違っているものが含まれるものとする。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。「間違い」と予測したデータのうち、実際は「正しい」データの割合。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。実際に「間違い」であるデータに対し、誤って「正しい」と予測したデータの割合。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。実際に「間違い」であるデータに対し、正しく「間違い」と予測したデータの割合。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。全データのうち、実際に正しく予測できなかったデータの割合。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "分類モデルの評価について、最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。実際は間違いのものだけを集め、その中で正しいと予測された割合です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、本当は間違いなのに、正しいと判定した場合です。正しい方を陽性と呼びます。偽陽性率では、偽陽性、つまり誤って陽性とした件数を、実際に陰性だった全件数で割ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "偽陽性率の分母は、すべてのデータではなく、本当は陰性だったものの件数です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "“間違い”と予測したデータのうち、実際は“正しい”データの割合",
+      "error_span": "“間違い”と予測したデータのうち、実際は“正しい”データの割合",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "実際に“間違い”であるデータ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "実際に“間違い”であるデータに対し、正しく“間違い”と予測したデータの割合",
+      "error_span": "実際に“間違い”であるデータに対し、正しく“間違い”と予測したデータの割合",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "全データのうち、実際に正しく予測できなかったデータの割合",
+      "error_span": "全データのうち、実際に正しく予測できなかったデータの割合",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "字句内の斜線",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "=",
+      "meaning": "等しい",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "たす"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "偽陽性率の分子と分母",
+      "rows": [
+        [
+          "分母",
+          "実際に間違いの全件数"
+        ],
+        [
+          "分子",
+          "その中で誤って正しいと予測した件数"
+        ]
+      ],
+      "caption": "まず本当は陰性だったものを集める"
+    }
+  ]
+}

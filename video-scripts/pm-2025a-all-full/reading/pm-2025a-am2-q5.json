@@ -1,0 +1,215 @@
+{
+  "question_id": "pm-2025a-am2-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ホーソン効果の、システム開発プロジェクトにおける例として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "開発サイクルごとの成果物のレビューで、ある開発チームの成果物がプロダクトオーナーに注目されたことによって、その開発チームの士気が上がり、その後の生産性が向上した。"
+      },
+      {
+        "label_official": "イ",
+        "text": "開発チーム別の進捗報告会で、遅れを報告したチームは優秀なチームだったので、遅れは挽回可能であるという報告を信用したが、次の進捗報告で遅れが拡大した。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "結合テストで3件の誤りが検出され、そのうちの2件の誤りが同一のモジュールに起因していたので、残りの1件もそのモジュールに起因していると思い込んで調査したが、そのモジュールから誤りは検出できなかった。"
+      },
+      {
+        "label_official": "エ",
+        "text": "全ての利用者が満足する UI を開発するという達成困難な目標を開発チームに対して設定したので、開発チームの士気が下がり、その後の生産性が低下した。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ホーソン効果の、システム開発プロジェクトにおける例として、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。ホーソン効果。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ホーソン効果の、システム開発プロジェクトにおける例として、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。開発サイクルごとの成果物のレビューで、ある開発チームの成果物がプロダクトオーナーに注目されたことによって、その開発チームの士気が上がり、その後の生産性が向上した。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。開発チーム別の進捗報告会で、遅れを報告したチームは優秀なチームだったので、遅れは挽回可能であるという報告を信用したが、次の進捗報告で遅れが拡大した。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。結合テストで3件の誤りが検出され、そのうちの2件の誤りが同一のモジュールに起因していたので、残りの1件もそのモジュールに起因していると思い込んで調査したが、そのモジュールから誤りは検出できなかった。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。全ての利用者が満足する UI を開発するという達成困難な目標を開発チームに対して設定したので、開発チームの士気が下がり、その後の生産性が低下した。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ホーソン効果の、システム開発プロジェクトにおける例として、適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。成果物に注目されたことで、開発チームの働き方が変わる例です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、成果を見てもらったことで、チームのやる気や生産性が上がる話です。ホーソン効果は、見られていると意識して、観察される側の行動が変わる現象です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、優秀だという印象が遅れへの評価にも影響する話です。変わったのは注目された側の成績ではなく、見る側の判断です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、二件が同じ原因だったので、残りもそうだと思い込んだ話です。これは、調べる側の判断の偏りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、全員に満足してもらうという難しい目標を置く話です。目標の設定が影響する例です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "ホーソン効果では、注目された側が、その注目を意識して行動を変えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "成果物がプロダクトオーナーに注目",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "遅れは挽回可能",
+      "error_span": "遅れは挽回可能",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "同一のモジュールに起因",
+      "error_span": "同一のモジュールに起因",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "達成困難な目標",
+      "error_span": "達成困難な目標",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "visuals": []
+}

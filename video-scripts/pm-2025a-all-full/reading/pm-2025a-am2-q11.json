@@ -1,0 +1,259 @@
+{
+  "question_id": "pm-2025a-am2-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "表は、プロジェクトのコミュニケーション計画において作成した“会議体の一覧”である。5W1Hの指針に照らしたときに、不足している項目はどれか。",
+    "conditions": [
+      "[会議体の一覧〕\n名称\t目的\t内容\t開催日\t形式\t場所\nプロジェクト内定例報告会\tプロジェクトチーム内での情報共有\tプロジェクトの進捗と課題の状況を確認する\t毎週木曜日\t対面\t自社会議室\n顧客定例報告会\t顧客との情報共有\tプロジェクトの進捗と課題の状況を報告する\t毎週金曜日\tWeb\t自社会議室,顧客会議室\nステアリングコミッティ\tプロジェクトの重要な意思決定\t重要な課題や問題を報告し、方針を決定する\t意思決定が必要なとき\t対面\t自社役員会会議室"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "会議室の利用料"
+      },
+      {
+        "label_official": "イ",
+        "text": "重要度"
+      },
+      {
+        "label_official": "ウ",
+        "text": "主催者及び参加者"
+      },
+      {
+        "label_official": "エ",
+        "text": "成果物"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "5W1Hの指針に照らして、会議体の一覧に不足している項目はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。プロジェクトの会議体。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "これから読むのは、プロジェクトのコミュニケーション計画において作成した会議体の一覧です。5W1ヘンリーの指針に照らしたときに、不足している項目はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "会議体の一覧です。項目は、名称、目的、内容、開催日、形式、場所。プロジェクト内定例報告会は、プロジェクトチーム内での情報共有が目的です。プロジェクトの進捗と課題の状況を確認します。毎週木曜日、対面、自社会議室。顧客定例報告会は、顧客との情報共有が目的です。プロジェクトの進捗と課題の状況を報告します。毎週金曜日、ウェブ、自社会議室と顧客会議室。ステアリングコミッティは、プロジェクトの重要な意思決定が目的です。重要な課題や問題を報告し、方針を決定します。意思決定が必要なとき、対面、自社役員会会議室。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。会議室の利用料。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。重要度。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。主催者及び参加者。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。成果物。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "5W1Hの指針に照らして、会議体の一覧に不足している項目はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。会議を誰が開き、誰が参加するかの欄が足りません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、会議に関わるのは誰かを明らかにする欄です。表には、いつ、どこで、なぜ、何を、どんな形式で行うかがあります。人を示すフーに当たる欄を足します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、会議にかかる費用の情報です。欠けているのは参加する人の情報です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、どれだけ大切な会議かを表す値です。誰が関わるかは分かりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、会議で作るものの情報です。人を示す欄にはなりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "会議を計画するときは、日時と場所だけでなく、必要な人が参加できるよう人も明示します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "会議室の利用料",
+      "error_span": "会議室の利用料",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "重要度",
+      "error_span": "重要度",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "主催者及び参加者",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "成果物",
+      "error_span": "成果物",
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "H",
+      "meaning": "単位",
+      "reading": "ヘンリー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "table",
+      "title": "会議の計画に必要な情報",
+      "rows": [
+        [
+          "すでにある",
+          "目的・内容・開催日・形式・場所"
+        ],
+        [
+          "足りない",
+          "誰が主催し誰が参加するか"
+        ]
+      ],
+      "caption": "5W1Hで足りない欄を探す"
+    }
+  ]
+}

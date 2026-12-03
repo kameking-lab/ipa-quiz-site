@@ -1,0 +1,245 @@
+{
+  "question_id": "pm-2025a-am2-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "組織の日常的な業務活動に係るリスクであり、過失による誤入力、情報システムの障害,内部者の不正などによって損失が発生するリスクが当てはまるものどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "オペレーショナルリスク"
+      },
+      {
+        "label_official": "イ",
+        "text": "固有リスク"
+      },
+      {
+        "label_official": "ウ",
+        "text": "地政学的リスク"
+      },
+      {
+        "label_official": "エ",
+        "text": "レピュテーションリスク"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "誤入力、システム障害、内部者の不正などによる損失は、どのリスクに当たりますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。日常業務のリスク。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "組織の日常的な業務活動に係るリスクであり、過失による誤入力、情報システムの障害、内部者の不正などによって損失が発生するリスクが当てはまるものどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。オペレーショナルリスク。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。固有リスク。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。地政学的リスク。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。レピュテーションリスク。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "誤入力、システム障害、内部者の不正などによる損失は、どのリスクに当たりますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。入力間違い、システム障害、内部の不正などから生じるオペレーショナルリスクです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、毎日の仕事で、人や手順、システムがうまく働かないために損が出る危険です。例えば金額の入力を誤って、余分に支払うことが、その一つです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、対策をまだ考えない段階で、もともとどれくらい危険があるかという見方です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、国どうしの対立など、世界の政治や地理に関わって生じる危険です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、会社などの評判が悪くなり、信頼や顧客を失う危険です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "何が損失の原因かを考え、人や手順、システムなどの業務上の問題ならオペレーショナルリスクです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "オペレーショナルリスク",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "固有リスク",
+      "error_span": "固有リスク",
+      "reason_mode": "brief",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "地政学的リスク",
+      "error_span": "地政学的リスク",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "レピュテーションリスク",
+      "error_span": "レピュテーションリスク",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "term_list",
+      "title": "組織に関わるリスクの種類",
+      "rows": [
+        [
+          "オペレーショナル",
+          "業務上のミス・障害・不正"
+        ],
+        [
+          "固有",
+          "対策を考慮する前の危険"
+        ],
+        [
+          "地政学的",
+          "国際情勢などによる危険"
+        ],
+        [
+          "レピュテーション",
+          "評判の低下による損失"
+        ]
+      ],
+      "caption": "損失の原因や評価の前提を確認"
+    }
+  ]
+}

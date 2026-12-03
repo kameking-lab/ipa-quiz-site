@@ -1,0 +1,246 @@
+{
+  "question_id": "pm-2025a-am2-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "JIS Q 21500:2018 (プロジェクトマネジメントの手引)によれば、プロセス“リスクの特定”及びプロセス“リスクの評価”は、どのプロセス群に属するか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "管理"
+      },
+      {
+        "label_official": "イ",
+        "text": "計画"
+      },
+      {
+        "label_official": "ウ",
+        "text": "実行"
+      },
+      {
+        "label_official": "エ",
+        "text": "終結"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "JIS Q 21500の2018年版で、リスクの特定及びリスクの評価は、どのプロセス群ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。リスクのプロセス群。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "JIS Q 21500、2018 、プロジェクトマネジメントの手引、によれば、プロセス「リスクの特定」及びプロセス「リスクの評価」は、どのプロセス群に属するか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。管理。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。計画。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。実行。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。終結。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "JIS Q 21500の2018年版で、リスクの特定及びリスクの評価は、どのプロセス群ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。リスクの特定と評価は、どちらも計画のプロセス群です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの計画では、起きるかもしれない問題をあらかじめ見つけ、起こりやすさや影響を見積もります。何に備えるべきかを決めるために、リスクの特定と評価を行います。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの管理では、計画に対して実際にどう進んでいるかを確認し、必要なら調整します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの実行では、計画をもとに必要な仕事を進めます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エの終結では、仕事が完了したことを確認し、プロジェクトを閉じます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "リスクを見つけて重さを見積もるのは、備えを決めるための計画です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "管理",
+      "error_span": "管理",
+      "reason_mode": "brief",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "計画",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "実行",
+      "error_span": "実行",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "終結",
+      "error_span": "終結",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "timeline",
+      "title": "プロジェクトのプロセス群の例",
+      "rows": [
+        [
+          "計画",
+          "リスクを特定・評価"
+        ],
+        [
+          "実行",
+          "仕事を進める"
+        ],
+        [
+          "管理",
+          "状況を確認して調整"
+        ],
+        [
+          "終結",
+          "完了を確認して閉じる"
+        ]
+      ],
+      "caption": "出題時のJIS Q 21500での分類"
+    }
+  ]
+}

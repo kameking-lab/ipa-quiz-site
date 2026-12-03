@@ -1,0 +1,231 @@
+{
+  "question_id": "pm-2025a-am1-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "あるプロジェクトは4月から9月までの6か月間で開発を進めており、現在のメンバー全員が9月末まで作業すれば完了する見込みである。しかし、他のプロジェクトで発生した緊急の案件に対応するために、8月初めから、4人のメンバーがプロジェクトから外れることになった。9月末に予定どおり開発を完了させるために、7月の半ばからメンバーを増員する。条件に従うとき、人件費は何万円増加するか。〔条件〕・元のメンバーと増員するメンバーの、プロジェクトにおける生産性は等しい。・7月の半ばから7月末までの0.5か月間、元のメンバー4人から増員するメンバーに引継ぎを行う。・引継ぎの期間中は、元のメンバー4 人と増員するメンバーはプロジェクトの開発作業を実施しないが、人件費は全額をこのプロジェクトに計上する。・人件費は、1人月当たり100万円とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "200"
+      },
+      {
+        "label_official": "イ",
+        "text": "250"
+      },
+      {
+        "label_official": "ウ",
+        "text": "450"
+      },
+      {
+        "label_official": "エ",
+        "text": "700"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "増員と引継ぎの条件に従うと、人件費は何万円増加しますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。開発要員の交代と人件費。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるプロジェクトは4月から9月までの6か月間で開発を進めており、現在のメンバー全員が9月末まで作業すれば完了する見込みである。しかし、他のプロジェクトで発生した緊急の案件に対応するために、8月初めから、4人のメンバーがプロジェクトから外れることになった。9月末に予定どおり開発を完了させるために、7月の半ばからメンバーを増員する。条件に従うとき、人件費は何万円増加するか。条件、・元のメンバーと増員するメンバーの、プロジェクトにおける生産性は等しい。・7月の半ばから7月末までの0.5か月間、元のメンバー4人から増員するメンバーに引継ぎを行う。・引継ぎの期間中は、元のメンバー4 人と増員するメンバーはプロジェクトの開発作業を実施しないが、人件費は全額をこのプロジェクトに計上する。・人件費は、1人月当たり100万円とする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。200万円。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。250万円。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。450万円。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。700万円。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "増員と引継ぎの条件に従うと、人件費は何万円増加しますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。引継ぎによって増える費用は450万円です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの450万円は、本来の開発をしていない引継ぎにかかる分です。条件は、4人が8月から2か月外れ、7月後半は引継ぎで開発できず、1人月100万円です。8月と9月の8人月に、引継ぎで失う2人月を足すと、開発には10人月不足です。増員は2か月働くので5人必要です。引継ぎの半月に出るのは、前の4人と増員5人です。9人に半月と100万円を掛けて450万円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "必要な開発作業量を先に満たし、追加費用は開発をしない引継ぎの時間から求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "200",
+      "error_span": "200",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "250",
+      "error_span": "250",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "450",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "700",
+      "error_span": "700",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "calc",
+      "title": "交代に伴う人件費を求める",
+      "rows": [
+        [
+          "開発工数の不足",
+          "4人 × 2か月 ＋ 4人 × 0.5か月 ＝ 10人月"
+        ],
+        [
+          "増員",
+          "10人月 ÷ 2か月 ＝ 5人"
+        ],
+        [
+          "半月の引継ぎ人数",
+          "4人 ＋ 5人 ＝ 9人"
+        ],
+        [
+          "増加費用",
+          "9人 × 0.5か月 × 100万円 ＝ 450万円"
+        ]
+      ],
+      "caption": "開発に必要な工数は変わらない",
+      "pinned_numbers": [
+        [
+          "外れる人数",
+          "4人"
+        ],
+        [
+          "残り",
+          "2か月"
+        ],
+        [
+          "引継ぎ",
+          "0.5か月"
+        ],
+        [
+          "費用",
+          "100万円/人月"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

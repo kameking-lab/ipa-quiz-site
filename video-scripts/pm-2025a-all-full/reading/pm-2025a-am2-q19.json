@@ -1,0 +1,245 @@
+{
+  "question_id": "pm-2025a-am2-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "プロジェクトマネジメントの進捗管理や課題管理にだけでなく、サービスマネジメントのインシデント管理やサービス要求管理にも利用できる、次の特徴をもつ OSS はどれか。\n[特徴]\n・実施すべきタスクをチケットとして扱い、起票,調査,解決,クローズなどの状態を用いて、タスクの進捗が管理できる。\n・チケットを利用したワークフローが実現できる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Jenkins"
+      },
+      {
+        "label_official": "イ",
+        "text": "Redmine"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Selenium"
+      },
+      {
+        "label_official": "エ",
+        "text": "Zabbix"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "チケットで進捗を管理し、ワークフローを実現できるOSSはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。チケットによる業務管理。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プロジェクトマネジメントの進捗管理や課題管理にだけでなく、サービスマネジメントのインシデント管理やサービス要求管理にも利用できる、次の特徴をもつ OSS はどれか。特徴。実施すべきタスクをチケットとして扱い、起票、調査、解決、クローズなどの状態を用いて、タスクの進捗が管理できる。チケットを利用したワークフローが実現できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。Jenkins。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。Redmine。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。Selenium。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。Zabbix。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "チケットで進捗を管理し、ワークフローを実現できるOSSはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。仕事や課題をチケットにして追う、レッドマインです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イのレッドマインは、作業や問題ごとにチケットという記録を作り、状態を追う道具です。受付、調査、解決、完了のように段階が変わります。担当と進み具合をチームで共有できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アのジェンキンスは、ソフトを組み立てたりテストしたりする作業を自動化します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウのセレニウムは、ブラウザの操作を自動化して、ウェブページなどを試す道具です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エのザビックスは、サーバなどが正常に動いているかを監視する道具です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "受付から完了まで、課題ごとの状態をチケットで管理するのがレッドマインです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "Jenkins",
+      "error_span": "Jenkins",
+      "reason_mode": "brief",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "Redmine",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "Selenium",
+      "error_span": "Selenium",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "Zabbix",
+      "error_span": "Zabbix",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "term_list",
+      "title": "オープンソースの道具の用途",
+      "rows": [
+        [
+          "Redmine",
+          "課題をチケットで管理"
+        ],
+        [
+          "Jenkins",
+          "ビルドやテストを自動化"
+        ],
+        [
+          "Selenium",
+          "ブラウザの操作を自動化"
+        ],
+        [
+          "Zabbix",
+          "システムの状態を監視"
+        ]
+      ],
+      "caption": "管理する対象で区別"
+    }
+  ]
+}

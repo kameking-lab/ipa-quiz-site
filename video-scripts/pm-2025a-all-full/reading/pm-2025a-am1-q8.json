@@ -1,0 +1,199 @@
+{
+  "question_id": "pm-2025a-am1-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "BASE特性を満たし、次の特徴をもつ NoSQL データベースシステムに関する記述のうち、適切なものはどれか。[NoSQL データベースシステムの特徴]・ネットワーク上に分散した複数のノードから構成される。・一つのノードでデータを更新した後、他の全てのノードにその更新を反映する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "クライアントからの更新要求を2相コミットによって全てのノードに反映する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "データの更新結果は、システムに障害がなければ、いつかは全てのノードに反映される。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "同一の主キーの値による同時の参照要求に対し、全てのノードは同じ結果を返す。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ノード間のネットワークが分断されると、クライアントからの処理要求を受け付けなくなる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "BASE特性を満たす分散型のNoSQLデータベースについて、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。分散型データベースの特性。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "BASE特性を満たし、次の特徴をもつ NoSQL データベースシステムに関する記述のうち、適切なものはどれか。NoSQL データベースシステムの特徴、・ネットワーク上に分散した複数のノードから構成される。・一つのノードでデータを更新した後、他の全てのノードにその更新を反映する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。クライアントからの更新要求を2相コミットによって全てのノードに反映する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。データの更新結果は、システムに障害がなければ、いつかは全てのノードに反映される。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。同一の主キーの値による同時の参照要求に対し、全てのノードは同じ結果を返す。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ノード間のネットワークが分断されると、クライアントからの処理要求を受け付けなくなる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "BASE特性を満たす分散型のNoSQLデータベースについて、適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。障害がなければ、最終的にはすべてのノードに同じ更新が伝わります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、複数のコンピュータにあるデータの写しが、時間がたてば同じになる説明です。更新直後は、新しい内容をまだ受け取っていない場所もあります。更新が伝わった後でそろう性質を、結果整合性と呼びます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "結果整合性では、更新をした瞬間と、更新が行き渡った後を分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "クライアントからの更新要求を2相コミットによって全てのノードに反映する。",
+      "error_span": "クライアントからの更新要求を2相コミットによって全てのノードに反映する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "いつかは全てのノードに反映",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "同一の主キーの値による同時の参照要求に対し、全てのノードは同じ結果を返す。",
+      "error_span": "同一の主キーの値による同時の参照要求に対し、全てのノードは同じ結果を返す。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ノード間のネットワークが分断されると、クライアントからの処理要求を受け付けなくなる。",
+      "error_span": "ノード間のネットワークが分断されると、クライアントからの処理要求を受け付けなくなる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "timeline",
+      "title": "分散データの更新と結果整合性",
+      "rows": [
+        [
+          "更新直後",
+          "古い写しが残る場合がある"
+        ],
+        [
+          "伝達後",
+          "更新がすべてのノードに反映"
+        ]
+      ],
+      "caption": "最後には同じ内容になる"
+    }
+  ]
+}

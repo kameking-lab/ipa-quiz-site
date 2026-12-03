@@ -1,0 +1,246 @@
+{
+  "question_id": "pm-2025a-am2-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "JIS Q 21500:2018 (プロジェクトマネジメントの手引)によれば、プロジェクトガバナンスを維持する責任は誰にあるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "プロジェクトの管理面でプロジェクトマネージャを支援するプロジェクトマネジメントチーム"
+      },
+      {
+        "label_official": "イ",
+        "text": "プロジェクトの計画から終結までのプロセスを指揮するプロジェクトマネージャ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "プロジェクトの要求事項を明確にし、プロジェクトの成果を享受する顧客"
+      },
+      {
+        "label_official": "エ",
+        "text": "プロジェクトを許可し、経営的決定を下すプロジェクトスポンサ、又は上級レベルでの指導を行うプロジェクト運営委員会"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "JIS Q 21500の2018年版で、プロジェクトガバナンスを維持する責任は誰にありますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。プロジェクトガバナンス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "JIS Q 21500、2018 、プロジェクトマネジメントの手引、によれば、プロジェクトガバナンスを維持する責任は誰にあるか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。プロジェクトの管理面でプロジェクトマネージャを支援するプロジェクトマネジメントチーム。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。プロジェクトの計画から終結までのプロセスを指揮するプロジェクトマネージャ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。プロジェクトの要求事項を明確にし、プロジェクトの成果を享受する顧客。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。プロジェクトを許可し、経営的決定を下すプロジェクトスポンサ、又は上級レベルでの指導を行うプロジェクト運営委員会。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "JIS Q 21500の2018年版で、プロジェクトガバナンスを維持する責任は誰にありますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。事業を許可し重要な判断をするスポンサーか、上の立場で指導する運営委員会です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、プロジェクトを始めてよいかを決め、上から監督する立場でした。ガバナンスは、事業が組織の目的に沿って進むよう方向を定め、見守る仕組みです。その責任はスポンサーか運営委員会にあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、日程や状況の管理を手伝うチームです。事業の監督に責任を持つ立場とは役割が違います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イのマネージャは、日々のプロジェクトの運営と指揮を担います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの顧客は、必要な内容を示し、完成した成果を使います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "実際の指揮をする役割と、事業を認めて上から監督する役割を分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "管理面でプロジェクトマネージャを支援",
+      "error_span": "管理面でプロジェクトマネージャを支援",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "計画から終結までのプロセスを指揮",
+      "error_span": "計画から終結までのプロセスを指揮",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "成果を享受する顧客",
+      "error_span": "成果を享受する顧客",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "プロジェクトを許可し、経営的決定を下す",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "プロジェクトの主な役割",
+      "rows": [
+        [
+          "スポンサー・運営委員会",
+          "許可・上位の判断と監督"
+        ],
+        [
+          "マネージャ",
+          "プロジェクトを指揮"
+        ],
+        [
+          "チーム",
+          "管理・作業を支援"
+        ],
+        [
+          "顧客",
+          "要求を伝え、成果を使う"
+        ]
+      ],
+      "caption": "出題時のJIS Q 21500"
+    }
+  ]
+}

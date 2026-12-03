@@ -1,0 +1,227 @@
+{
+  "question_id": "pm-2025a-am1-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "図のアンゾフの成長マトリクスのうち、市場浸透戦略の例として、適切なものはど れか。",
+    "conditions": [
+      "〔成長マトリクス〕既存市場×既存製品：市場浸透戦略。既存市場×新規製品：新製品開発戦略。新規市場×既存製品：新市場開拓戦略。新規市場×新規製品：多角化戦略。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ある商品が高いシェアを確保したため、最近の技術開発の成果を取り入れた上位機種を、既存のユーザー向けに販売する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "ある地域において特別価格で販売することで、商品の知名度を上げ、その地域の多くの住民に販売する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ある地方で長年販売してきた商品を、今年から他の地方でも販売する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "販売実績がないある国の商習慣に合う製品を一から開発し、その国で販売する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "アンゾフの成長マトリクスの市場浸透戦略の例として、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。アンゾフの成長マトリクス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アンゾフの成長マトリクスのうち、市場浸透戦略の例として、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "成長マトリクス。既存市場と既存製品は市場浸透戦略。既存市場と新規製品は新製品開発戦略。新規市場と既存製品は新市場開拓戦略。新規市場と新規製品は多角化戦略。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ある商品が高いシェアを確保したため、最近の技術開発の成果を取り入れた上位機種を、既存のユーザー向けに販売する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ある地域において特別価格で販売することで、商品の知名度を上げ、その地域の多くの住民に販売する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ある地方で長年販売してきた商品を、今年から他の地方でも販売する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。販売実績がないある国の商習慣に合う製品を一から開発し、その国で販売する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アンゾフの成長マトリクスの市場浸透戦略の例として、適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。今売っている商品を、今売っている地域で広める例です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、同じ地域で特別価格にし、知ってもらうことで買う人を増やす話でした。市場浸透では、商品も売る地域や相手もそのままにして、販売を伸ばします。アは今の顧客向けに新しい商品、ウは今の商品を別の地域へ、エは新しい商品を新しい国へ売ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "11-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "市場浸透は、商品と市場のどちらもすでにある場合です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ある商品が高いシェアを確保したため、最近の技術開発の成果を取り入れた上位機種を、既存のユーザー向けに販売する。",
+      "error_span": "ある商品が高いシェアを確保したため、最近の技術開発の成果を取り入れた上位機種を、既存のユーザー向けに販売する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "その地域の多くの住民に販売",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ある地方で長年販売してきた商品を、今年から他の地方でも販売する。",
+      "error_span": "ある地方で長年販売してきた商品を、今年から他の地方でも販売する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "販売実績がないある国の商習慣に合う製品を一から開発し、その国で販売する。",
+      "error_span": "販売実績がないある国の商習慣に合う製品を一から開発し、その国で販売する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "table",
+      "title": "アンゾフの成長戦略",
+      "rows": [
+        [
+          "市場浸透",
+          "既存の商品・既存の市場"
+        ],
+        [
+          "新製品開発",
+          "新商品・既存の市場"
+        ],
+        [
+          "新市場開拓",
+          "既存の商品・新市場"
+        ],
+        [
+          "多角化",
+          "新商品・新市場"
+        ]
+      ],
+      "caption": "商品と市場が既存か新規かで分類"
+    }
+  ]
+}

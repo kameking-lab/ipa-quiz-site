@@ -1,0 +1,229 @@
+{
+  "question_id": "pm-2025a-am1-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "コンピュータによる伝票処理システムがある。このシステムは、伝票データをためる待ち行列をもち、 M/M/1の待ち行列モデルが適用できるものとする。平均待ち時間がT秒以上となるのは、システムの利用率が少なくとも何%以上となったときか。ここで、伝票データをためる待ち行列の特徴は次のとおりである。・伝票データは、ポアソン分布に従って到着する。・伝票データをためる数に制限はない。・1件の伝票データの処理時間は、平均T秒の指数分布に従う。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "33"
+      },
+      {
+        "label_official": "イ",
+        "text": "50"
+      },
+      {
+        "label_official": "ウ",
+        "text": "67"
+      },
+      {
+        "label_official": "エ",
+        "text": "80"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "平均待ち時間がティー秒以上となるには、利用率が少なくとも何パーセント以上必要ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。伝票処理と待ち行列。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンピュータによる伝票処理システムがある。このシステムは、伝票データをためる待ち行列をもち、 エム・エム・ワンの待ち行列モデルが適用できるものとする。平均待ち時間がT秒以上となるのは、システムの利用率が少なくとも何パーセント以上となったときか。ここで、伝票データをためる待ち行列の特徴は次のとおりである。伝票データは、ポアソン分布に従って到着する。伝票データをためる数に制限はない。1件の伝票データの処理時間は、平均T秒の指数分布に従う。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。33パーセント。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。50パーセント。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。67パーセント。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。80パーセント。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "平均待ち時間がティー秒以上となるには、利用率が少なくとも何パーセント以上必要ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。待つ時間が平均処理時間以上になるのは、利用率が50パーセント以上のときです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、利用率が半分に達する場合です。条件は、処理する窓口は一つで、一件の平均処理時間がティー秒です。この待ち行列モデルでは、処理時間に、忙しい時間の割合を空いている時間の割合で割った値を掛けます。待ち時間がティー以上になるには、この割り算の結果が1以上です。忙しい時間が空き時間と同じか多い、つまり半分以上です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "このモデルでは、空いている割合と忙しい割合が等しいところで、平均待ち時間と平均処理時間が等しくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "33",
+      "error_span": "33",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "50",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "67",
+      "error_span": "67",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "80",
+      "error_span": "80",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "calc",
+      "title": "待ち時間が平均処理時間に達する利用率",
+      "rows": [
+        [
+          "平均待ち時間",
+          "T × 利用率 ÷ (1 − 利用率)"
+        ],
+        [
+          "T以上の条件",
+          "利用率 ÷ (1 − 利用率) ≥ 1"
+        ],
+        [
+          "利用率の下限",
+          "0.5 ＝ 50%"
+        ]
+      ],
+      "caption": "平均処理時間Tが正のとき",
+      "pinned_numbers": [
+        [
+          "処理窓口",
+          "1つ"
+        ],
+        [
+          "平均処理時間",
+          "T秒"
+        ],
+        [
+          "求める条件",
+          "平均待ち時間がT秒以上"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

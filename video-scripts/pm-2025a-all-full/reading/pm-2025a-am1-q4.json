@@ -1,0 +1,202 @@
+{
+  "question_id": "pm-2025a-am1-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "プロセッサの高速化技法の一つとして、同時に実行可能な複数の動作を、コンパイラの段階でまとめて一つの複合命令とし、高速化を図る方式はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "CISC"
+      },
+      {
+        "label_official": "イ",
+        "text": "MIMD"
+      },
+      {
+        "label_official": "ウ",
+        "text": "RISC"
+      },
+      {
+        "label_official": "エ",
+        "text": "VLIW"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "コンパイラで複数の動作を一つの複合命令にまとめる方式はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。プロセッサと複合命令。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プロセッサの高速化技法の一つとして、同時に実行可能な複数の動作を、コンパイラの段階でまとめて一つの複合命令とし、高速化を図る方式はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。CISC。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。MIMD。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。RISC。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。VLIW。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンパイラで複数の動作を一つの複合命令にまとめる方式はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。コンパイラが同時に処理できる動作を、長い命令にまとめるブイエルアイダブリューです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、プログラムを機械向けの命令に変換する段階で準備する方式です。変換するコンパイラが、前の結果を待たずに実行できる動作を見つけます。それらを一つの長い命令にまとめて、別々の実行部分で同時に動かします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "ブイエルアイダブリューの目印は、同時に動かせる命令をコンパイラが先に束ねることです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "CISC",
+      "error_span": "CISC",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "MIMD",
+      "error_span": "MIMD",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "RISC",
+      "error_span": "RISC",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "VLIW",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "VLIWで命令をまとめる",
+      "rows": [
+        [
+          "変換",
+          "依存しない動作を探す"
+        ],
+        [
+          "命令",
+          "複数の動作を1つにまとめる"
+        ],
+        [
+          "実行",
+          "複数の実行部分で同時に処理"
+        ]
+      ],
+      "caption": "並行できる動作を変換時に選ぶ"
+    }
+  ]
+}

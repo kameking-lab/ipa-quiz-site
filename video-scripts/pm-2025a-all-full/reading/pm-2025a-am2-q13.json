@@ -1,0 +1,236 @@
+{
+  "question_id": "pm-2025a-am2-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "アジャイル開発プロセスにおいて, Bill Wake が提案した“INVEST”と呼ばれる六つの観点を用いて行うことはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "効率よくアクティビティ図を作成する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "コード化できるレベルまで詳細化されたデータフロー図を作成する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "再利用しやすいソフトウェアパターンとなっているかどうかを評価する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "質の高いユーザーストーリーとなっているかどうかを評価する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "アジャイル開発で、INVESTの六つの観点を用いて行うことはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。アジャイル開発の六つの観点。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アジャイル開発プロセスにおいて、 Bill Wake が提案した「INVEST」と呼ばれる六つの観点を用いて行うことはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。効率よくアクティビティ図を作成する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。コード化できるレベルまで詳細化されたデータフロー図を作成する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。再利用しやすいソフトウェアパターンとなっているかどうかを評価する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。質の高いユーザーストーリーとなっているかどうかを評価する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アジャイル開発で、INVESTの六つの観点を用いて行うことはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。利用者の望みを短く表す、ユーザーストーリーの質を評価します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、利用者が何をしたくて、なぜ必要なのかを書いた短い要望を扱います。インベストは、その要望を個別に扱え、話し合え、利用者に価値があるかなどを確かめます。作業量を見積もれ、小さく、結果をテストできることも確かめます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、仕事の流れを表す図の作成です。インベストが見るのは利用者の要望の質です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、どこからどこへデータを渡すかを描きます。ここでは作る前の利用者の要望が対象です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、よくある設計の工夫を再利用しやすいか調べます。インベストが評価するものはユーザーストーリーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "インベストは、利用者に価値があり、開発や確認のできる大きさの要望かを評価します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "アクティビティ図",
+      "error_span": "アクティビティ図",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "データフロー図",
+      "error_span": "データフロー図",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ソフトウェアパターン",
+      "error_span": "ソフトウェアパターン",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "質の高いユーザーストーリー",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "INVESTで評価する観点",
+      "rows": [
+        [
+          "独立性・交渉可能性",
+          "個別に扱えて話し合える"
+        ],
+        [
+          "価値・見積可能性",
+          "利用者の利点と作業量が分かる"
+        ],
+        [
+          "小ささ・テスト可能性",
+          "小さく作って結果を確かめられる"
+        ]
+      ],
+      "caption": "対象はユーザーストーリー"
+    }
+  ]
+}
