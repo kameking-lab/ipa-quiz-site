@@ -1,0 +1,687 @@
+{
+  "question_id": "zensho-info-2026-annual-jken-programming-q5",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/info_75_1_pro.pdf#page=6",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/info_75_1_pro.pdf#page=13",
+    "attribution": "出典：公益財団法人 全国商業高等学校協会 第75回 情報処理検定 プログラミング1級 【5】"
+  },
+  "original": {
+    "prompt": "流れ図の説明を読んで，流れ図の⑴～⑸にあてはまる答えを解答群から選び，記号で答えなさい。",
+    "conditions": [
+      "あるゴルフ大会の成績データから一覧表を表示します。入力は選手番号Sban、コース番号Cban、打数Suです。選手番号は1から80、コース番号は1から9。全員が全コースを終了しています。Parにはコースごとの規定打数を、1番から順に3、4、5、4、4、5、4、4、3と記憶します。Smeiの添字は選手番号で、1番の例は成田、2番は石川、80番は村上です。各コースのスコアは打数から規定打数を引きます。規定打数より少なければ負になり、スコアが低いほど優れています。Kirokuの行は選手番号、列1から9はコース番号で、0列目に打数計を求めます。入力後は選手名と記録を打数計が少ない順に並べ、同じ打数計なら選手番号が小さい順にします。選手名から9コースのスコアまでを表示します。表示例は阿部が打数計30、1から3コースが0、マイナス1、マイナス2、9コースは0。次は高木が31、1、0、マイナス1、最後は1。成田が32、1、マイナス2、マイナス1、最後は0。データにエラーはありません。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Kiroku(0, h) → Kiroku(i ＋ 1, h)"
+      },
+      {
+        "label_official": "イ",
+        "text": "i は 1 から 1 ずつ増やして i ≦ 80"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Kiroku(i, 0) ＞ Kiroku(0, 0)"
+      },
+      {
+        "label_official": "エ",
+        "text": "Kiroku(g, h) → Kiroku(i ＋ 1, h)"
+      },
+      {
+        "label_official": "オ",
+        "text": "g は 2 から 1 ずつ増やして g ≦ 80"
+      },
+      {
+        "label_official": "カ",
+        "text": "g は 80 から 1 ずつ減らして g ≧ 1"
+      },
+      {
+        "label_official": "キ",
+        "text": "Kiroku(Sban, 0) ＋ Su → Kiroku(Sban, 0)"
+      },
+      {
+        "label_official": "ク",
+        "text": "Kiroku(i, 0) ＜ Kiroku(0, 0)"
+      },
+      {
+        "label_official": "ケ",
+        "text": "i は g － 1 から 1 ずつ減らして i ≧ 1"
+      },
+      {
+        "label_official": "コ",
+        "text": "Kiroku(Sban, 0) ＋ Score → Kiroku(Sban, 0)"
+      }
+    ],
+    "answer_official_label": "キ オ ケ ウ ア",
+    "answer_official_by_part": [
+      "キ",
+      "オ",
+      "ケ",
+      "ウ",
+      "ア"
+    ]
+  },
+  "ask": {
+    "text": "ゴルフ大会の打数集計の空欄1から5に入るものを解答群から選べ。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。ゴルフ大会の打数集計。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "流れ図の説明を聞き、空欄1から5にあてはまるものを解答群から選び、記号で答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "あるゴルフ大会の成績データから一覧表を表示します。入力は選手番号Sban、コース番号Cban、打数Suです。選手番号は1から80、コース番号は1から9。全員が全コースを終了しています。Parにはコースごとの規定打数を、1番から順に3、4、5、4、4、5、4、4、3と記憶します。Smeiの添字は選手番号で、1番の例は成田、2番は石川、80番は村上です。各コースのスコアは打数から規定打数を引きます。規定打数より少なければ負になり、スコアが低いほど優れています。Kirokuの行は選手番号、列1から9はコース番号で、0列目に打数計を求めます。入力後は選手名と記録を打数計が少ない順に並べ、同じ打数計なら選手番号が小さい順にします。選手名から9コースのスコアまでを表示します。表示例は阿部が打数計30、1から3コースが0、マイナス1、マイナス2、9コースは0。次は高木が31、1、0、マイナス1、最後は1。成田が32、1、マイナス2、マイナス1、最後は0。データにエラーはありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ParとSmeiを準備し、Kirokuを初期化します。データがある間、1件読み、SuからParのCban番を引いてScoreを求め、KirokuのSban行Cban列に記録してから空欄1を実行します。集計後、空欄2のループで選手gを取り出します。Smeiのg番を0番へ、Kirokuのg行の0列から9列を0行へ写します。空欄3の間、空欄4を判定します。成立したら、Smeiのi番を次の位置へ、Kirokuのi行の0列から9列を次の行へずらします。このループが終わったら、Smeiの0番をiの次に入れ、空欄5を列0から9で実行します。最後にkを1から80まで動かし、選手名と打数計から9コースのスコアを表示します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。Kiroku 括弧開き、0、 h、括弧閉じ を代入する先は Kiroku 括弧開き、i 足す 1、 h、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q5.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。i は 1 から 1 ずつ増やして i 以下 80。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。Kiroku 括弧開き、i、 0、括弧閉じ より大きい Kiroku 括弧開き、0、 0、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q5.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。Kiroku 括弧開き、g、 h、括弧閉じ を代入する先は Kiroku 括弧開き、i 足す 1、 h、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.10",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。g は 2 から 1 ずつ増やして g 以下 80。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q5.11",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。g は 80 から 1 ずつ減らして g 以上 1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "q5.12",
+      "role": "choice",
+      "source_ref": "choices[キ]",
+      "say": "キ。Kiroku 括弧開き、Sban、 0、括弧閉じ 足す Su を代入する先は Kiroku 括弧開き、Sban、 0、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "q5.13",
+      "role": "choice",
+      "source_ref": "choices[ク]",
+      "say": "ク。Kiroku 括弧開き、i、 0、括弧閉じ より小さい Kiroku 括弧開き、0、 0、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "q5.14",
+      "role": "choice",
+      "source_ref": "choices[ケ]",
+      "say": "ケ。i は g 引く 1 から 1 ずつ減らして i 以上 1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ケ"
+    },
+    {
+      "id": "q5.15",
+      "role": "choice",
+      "source_ref": "choices[コ]",
+      "say": "コ。Kiroku 括弧開き、Sban、 0、括弧閉じ 足す Score を代入する先は Kiroku 括弧開き、Sban、 0、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "コ"
+    },
+    {
+      "id": "q5.16",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ゴルフ大会の打数集計の空欄1から5に入るものを解答群から選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.17",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解です。空欄1はキ、Kiroku 括弧開き、Sban、 0、括弧閉じ 足す Su を代入する先は Kiroku 括弧開き、Sban、 0、括弧閉じ。空欄2はオ、g は 2 から 1 ずつ増やして g 以下 80。空欄3はケ、i は g 引く 1 から 1 ずつ減らして i 以上 1。空欄4はウ、Kiroku 括弧開き、i、 0、括弧閉じ より大きい Kiroku 括弧開き、0、 0、括弧閉じ。空欄5はア、Kiroku 括弧開き、0、 h、括弧閉じ を代入する先は Kiroku 括弧開き、i 足す 1、 h、括弧閉じ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.18",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄1。打数計には差のScoreではなく実際の打数Suを加えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.19",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄2。先頭の1人を整列済みとみなし、2番から80番を順に差し込みます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.20",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄3。差し込む選手の直前から、比較の位置を1つずつ前へ動かします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.21",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄4。打数計の大きい行だけ後ろへずらすので、同じ値の順序は保たれます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.22",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄5。退避していた0行を、空けたiの次の行に写します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.23",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア、Kiroku 括弧開き、0、 h、括弧閉じ を代入する先は Kiroku 括弧開き、i 足す 1、 h、括弧閉じ。一時保存した行を空いた位置に戻すので空欄5です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q5.24",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ、i は 1 から 1 ずつ増やして i 以下 80。並びが整った部分の末尾から前へ向かって調べる必要があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.25",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、Kiroku 括弧開き、i、 0、括弧閉じ より大きい Kiroku 括弧開き、0、 0、括弧閉じ。保存した選手より打数計が大きいときずらすので空欄4です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q5.26",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ、Kiroku 括弧開き、g、 h、括弧閉じ を代入する先は Kiroku 括弧開き、i 足す 1、 h、括弧閉じ。移動の途中でg行の内容は変わり得るため、保存した0行を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.27",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オ、g は 2 から 1 ずつ増やして g 以下 80。選手1人だけなら整列済みなので、2番から挿入する空欄2に入ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q5.28",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "カ、g は 80 から 1 ずつ減らして g 以上 1。この流れ図は、gより前に整列済みの部分がある前提です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "q5.29",
+      "role": "reason",
+      "source_ref": "choices[キ]",
+      "say": "キ、Kiroku 括弧開き、Sban、 0、括弧閉じ 足す Su を代入する先は Kiroku 括弧開き、Sban、 0、括弧閉じ。打数計には実際の打数を足すので空欄1です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "q5.30",
+      "role": "reason",
+      "source_ref": "choices[ク]",
+      "say": "ク、Kiroku 括弧開き、i、 0、括弧閉じ より小さい Kiroku 括弧開き、0、 0、括弧閉じ。打数計が小さい人を後ろにずらすと大きい順になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "q5.31",
+      "role": "reason",
+      "source_ref": "choices[ケ]",
+      "say": "ケ、i は g 引く 1 から 1 ずつ減らして i 以上 1。直前の位置から1番までを後ろ向きに調べるので空欄3です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ケ"
+    },
+    {
+      "id": "q5.32",
+      "role": "reason",
+      "source_ref": "choices[コ]",
+      "say": "コ、Kiroku 括弧開き、Sban、 0、括弧閉じ 足す Score を代入する先は Kiroku 括弧開き、Sban、 0、括弧閉じ。Scoreは規定打数との差で、打数計には使いません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "コ"
+    },
+    {
+      "id": "q5.33",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "順位を決める値だけで比較し、移動は選手名と成績の行をまとめて行いましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "Kiroku(0, h) → Kiroku(i ＋ 1, h)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.23"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "i は 1 から 1 ずつ増やして i ≦ 80",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.24"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "Kiroku(i, 0) ＞ Kiroku(0, 0)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.25"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "Kiroku(g, h) → Kiroku(i ＋ 1, h)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.26"
+      ]
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "correct",
+      "judgement_span": "g は 2 から 1 ずつ増やして g ≦ 80",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.27"
+      ]
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "g は 80 から 1 ずつ減らして g ≧ 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.28"
+      ]
+    },
+    {
+      "choice_label": "キ",
+      "verdict": "correct",
+      "judgement_span": "Kiroku(Sban, 0) ＋ Su → Kiroku(Sban, 0)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.29"
+      ]
+    },
+    {
+      "choice_label": "ク",
+      "verdict": "incorrect",
+      "judgement_span": "Kiroku(i, 0) ＜ Kiroku(0, 0)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.30"
+      ]
+    },
+    {
+      "choice_label": "ケ",
+      "verdict": "correct",
+      "judgement_span": "i は g － 1 から 1 ずつ減らして i ≧ 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.31"
+      ]
+    },
+    {
+      "choice_label": "コ",
+      "verdict": "incorrect",
+      "judgement_span": "Kiroku(Sban, 0) ＋ Score → Kiroku(Sban, 0)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.32"
+      ]
+    }
+  ],
+  "subquestions": [
+    {
+      "label": "1",
+      "answer": "キ"
+    },
+    {
+      "label": "2",
+      "answer": "オ"
+    },
+    {
+      "label": "3",
+      "answer": "ケ"
+    },
+    {
+      "label": "4",
+      "answer": "ウ"
+    },
+    {
+      "label": "5",
+      "answer": "ア"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "判断に必要な手順を分岐も含めて読む。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-jken-programming-q5-1.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q5.18",
+      "kind": "steps",
+      "title": "ゴルフ大会の打数集計",
+      "rows": [
+        [
+          "空欄1",
+          "キ"
+        ],
+        [
+          "判断",
+          "打数計には差のScoreではなく実際の打数Suを加えます"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q5.19",
+      "kind": "steps",
+      "title": "ゴルフ大会の打数集計",
+      "rows": [
+        [
+          "空欄2",
+          "オ"
+        ],
+        [
+          "判断",
+          "先頭の1人を整列済みとみなし、2番から80番を順に差し込みます"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q5.20",
+      "kind": "steps",
+      "title": "ゴルフ大会の打数集計",
+      "rows": [
+        [
+          "空欄3",
+          "ケ"
+        ],
+        [
+          "判断",
+          "差し込む選手の直前から、比較の位置を1つずつ前へ動かします"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q5.21",
+      "kind": "steps",
+      "title": "ゴルフ大会の打数集計",
+      "rows": [
+        [
+          "空欄4",
+          "ウ"
+        ],
+        [
+          "判断",
+          "打数計の大きい行だけ後ろへずらすので、同じ値の順序は保たれます"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q5.22",
+      "kind": "steps",
+      "title": "ゴルフ大会の打数集計",
+      "rows": [
+        [
+          "空欄5",
+          "ア"
+        ],
+        [
+          "判断",
+          "退避していた0行を、空けたiの次の行に写します"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Sban",
+      "reading": "エス ビー エー エヌ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Cban",
+      "reading": "シー ビー エー エヌ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Su",
+      "reading": "エス ユー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Par",
+      "reading": "ピー エー アール",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Smei",
+      "reading": "エス エム イー アイ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Kiroku",
+      "reading": "ケー アイ アール オー ケー ユー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Score",
+      "reading": "エス シー オー アール イー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "g",
+      "reading": "ジー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "i",
+      "reading": "アイ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "k",
+      "reading": "ケー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "h",
+      "reading": "エイチ",
+      "meaning": "設問の原表記"
+    }
+  ]
+}

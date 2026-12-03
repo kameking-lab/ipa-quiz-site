@@ -1,0 +1,764 @@
+{
+  "question_id": "zensho-info-2026-annual-jken-programming-q4",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/info_75_1_pro.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/info_75_1_pro.pdf#page=13",
+    "attribution": "出典：公益財団法人 全国商業高等学校協会 第75回 情報処理検定 プログラミング1級 【4】"
+  },
+  "original": {
+    "prompt": "次の各問いに答えなさい。",
+    "conditions": [
+      "プログラムの説明を読んで，プログラムの⑴～⑶にあてはまる答えを解答群から選び，記号で答えなさい。",
+      "プログラムの説明を読んで，プログラムの⑷～⑸にあてはまる答えを解答群から選び，記号で答えなさい。",
+      "問1は文字列探索です。昇順の配列Reptileには同じ文字列がなく、件数はnです。例は0番がalligator、1番がanaconda、nから2を引いた位置がturtle、最後のnから1を引いた位置がviperです。入力した文字列があれば該当データあり、なければ該当データなしを表示します。問2は配列Kionのn個の値を降順に並べて表示します。例は0番が1.7、1番がマイナス4.2、最後の2つが5.6、マイナス2.8です。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "\"該当データあり\""
+      },
+      {
+        "label_official": "イ",
+        "text": "Reptile(m) = Moji"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Reptile(m) > Moji"
+      },
+      {
+        "label_official": "エ",
+        "text": "\"該当データなし\""
+      },
+      {
+        "label_official": "オ",
+        "text": "Reptile(m) <> Moji"
+      },
+      {
+        "label_official": "カ",
+        "text": "Reptile(m) < Moji"
+      },
+      {
+        "label_official": "2・ア",
+        "text": "s = 0 To r"
+      },
+      {
+        "label_official": "2・イ",
+        "text": "Kion(s) = Kion(s + 1)"
+      },
+      {
+        "label_official": "2・ウ",
+        "text": "Kion(s + 1) = Kion(s)"
+      },
+      {
+        "label_official": "2・エ",
+        "text": "s = 0 To r - 1"
+      }
+    ],
+    "answer_official_label": "オ カ ア エ イ",
+    "answer_official_by_part": [
+      "オ",
+      "カ",
+      "ア",
+      "エ",
+      "イ"
+    ]
+  },
+  "ask": {
+    "text": "配列の探索と並べ替えの空欄1から5に入るものを解答群から選べ。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。配列の探索と並べ替え。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各問いに答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "プログラムの説明を読んで，プログラムの空欄1から3にあてはまる答えを解答群から選び，記号で答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "プログラムの説明を読んで，プログラムの空欄4から5にあてはまる答えを解答群から選び，記号で答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "問1は文字列探索です。昇順の配列Reptileには同じ文字列がなく、件数はnです。例は0番がalligator、1番がanaconda、nから2を引いた位置がturtle、最後のnから1を引いた位置がviperです。入力した文字列があれば該当データあり、なければ該当データなしを表示します。問2は配列Kionのn個の値を降順に並べて表示します。例は0番が1.7、1番がマイナス4.2、最後の2つが5.6、マイナス2.8です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.07",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "Program1では探す文字列をMojiに入れます。探索範囲の先頭kを0、末尾jをnから1引いた値とします。kがj以下の間、kとjの和を2で割り切り捨ててmを求めます。空欄1が成立し、さらに空欄2が成立すればkをmの次にします。空欄1が成立し空欄2が成立しなければ、jをmの前にします。空欄1が成立しなければ繰り返しを抜けます。最後にkがj以下なら空欄3の文字列を表示します。それ以外の表示は解答不要です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "Program2ではrをnから1引いた値から1まで、1ずつ減らします。内側で空欄4の範囲をsで回ります。Kionのs番が次のs足す1番より小さければ、s番をwkに保存し、空欄5を実行し、最後にwkをs足す1番へ入れます。rとsのループが終わったら、tを0からn引く1まで動かしてKionの各値を表示します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.09",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。該当データあり。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.10",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。Reptile 括弧開き、m、括弧閉じ イコール Moji。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.11",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。Reptile 括弧開き、m、括弧閉じ より大きい Moji。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.12",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。該当データなし。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.13",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。Reptile 括弧開き、m、括弧閉じ と等しくない Moji。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q4.14",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。Reptile 括弧開き、m、括弧閉じ より小さい Moji。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "q4.15",
+      "role": "choice",
+      "source_ref": "choices[2・ア]",
+      "say": "問2のア。s イコール 0 To r。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2・ア"
+    },
+    {
+      "id": "q4.16",
+      "role": "choice",
+      "source_ref": "choices[2・イ]",
+      "say": "問2のイ。Kion 括弧開き、s、括弧閉じ イコール Kion 括弧開き、s 足す 1、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2・イ"
+    },
+    {
+      "id": "q4.17",
+      "role": "choice",
+      "source_ref": "choices[2・ウ]",
+      "say": "問2のウ。Kion 括弧開き、s 足す 1、括弧閉じ イコール Kion 括弧開き、s、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2・ウ"
+    },
+    {
+      "id": "q4.18",
+      "role": "choice",
+      "source_ref": "choices[2・エ]",
+      "say": "問2のエ。s イコール 0 To r - 1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2・エ"
+    },
+    {
+      "id": "q4.19",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "配列の探索と並べ替えの空欄1から5に入るものを解答群から選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.20",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解です。空欄1はオ、Reptile 括弧開き、m、括弧閉じ と等しくない Moji。空欄2はカ、Reptile 括弧開き、m、括弧閉じ より小さい Moji。空欄3はア、該当データあり。空欄4はエ、s イコール 0 To r - 1。空欄5はイ、Kion 括弧開き、s、括弧閉じ イコール Kion 括弧開き、s 足す 1、括弧閉じ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.21",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄1。中央が入力と一致しないときだけさらに範囲を狭めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.22",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄2。中央より入力が後ろの順番なら、右半分を探します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.23",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄3。探索範囲が残ったままループを抜けたのは、一致したときです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.24",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄4。隣の値も使うので、左側を示すsはrの手前で止めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.25",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄5。退避した左の値を右に戻す前に、元の右の値を左へ移します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.26",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア、該当データあり。位置mで一致したときの出力なので空欄3です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.27",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ、Reptile 括弧開き、m、括弧閉じ イコール Moji。一致なら探索を終える必要があり、空欄1が成立する側は範囲を狭めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.28",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、Reptile 括弧開き、m、括弧閉じ より大きい Moji。昇順で中央の方が大きければ、探す先は左です。空欄2の成立時は右に進むので逆です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.29",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ、該当データなし。探索範囲が空になったときに使う表示です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.30",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オ、Reptile 括弧開き、m、括弧閉じ と等しくない Moji。一致していないときに範囲を狭めるので空欄1です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q4.31",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "カ、Reptile 括弧開き、m、括弧閉じ より小さい Moji。中央より探す文字列が後ろにあるとき右へ進むので空欄2です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "q4.32",
+      "role": "reason",
+      "source_ref": "choices[2・ア]",
+      "say": "問2のア、s イコール 0 To r。隣のs足す1も読むため、rまで回すと範囲を外れます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2・ア"
+    },
+    {
+      "id": "q4.33",
+      "role": "reason",
+      "source_ref": "choices[2・イ]",
+      "say": "問2のイ、Kion 括弧開き、s、括弧閉じ イコール Kion 括弧開き、s 足す 1、括弧閉じ。右の値を左に置き、退避した元の左を右へ戻すので空欄5です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2・イ"
+    },
+    {
+      "id": "q4.34",
+      "role": "reason",
+      "source_ref": "choices[2・ウ]",
+      "say": "問2のウ、Kion 括弧開き、s 足す 1、括弧閉じ イコール Kion 括弧開き、s、括弧閉じ。左を右に先に写すと元の右の値が失われます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2・ウ"
+    },
+    {
+      "id": "q4.35",
+      "role": "reason",
+      "source_ref": "choices[2・エ]",
+      "say": "問2のエ、s イコール 0 To r - 1。比較する右側がrまでに収まるので空欄4です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2・エ"
+    },
+    {
+      "id": "q4.36",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "探索では次に調べる範囲を、並べ替えでは今比べる2つの位置を確かめましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "\"該当データあり\"",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.26"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "Reptile(m) = Moji",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.27"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "Reptile(m) > Moji",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.28"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "\"該当データなし\"",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.29"
+      ]
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "correct",
+      "judgement_span": "Reptile(m) <> Moji",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.30"
+      ]
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "correct",
+      "judgement_span": "Reptile(m) < Moji",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.31"
+      ]
+    },
+    {
+      "choice_label": "2・ア",
+      "verdict": "incorrect",
+      "judgement_span": "s = 0 To r",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.32"
+      ]
+    },
+    {
+      "choice_label": "2・イ",
+      "verdict": "correct",
+      "judgement_span": "Kion(s) = Kion(s + 1)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.33"
+      ]
+    },
+    {
+      "choice_label": "2・ウ",
+      "verdict": "incorrect",
+      "judgement_span": "Kion(s + 1) = Kion(s)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.34"
+      ]
+    },
+    {
+      "choice_label": "2・エ",
+      "verdict": "correct",
+      "judgement_span": "s = 0 To r - 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.35"
+      ]
+    }
+  ],
+  "subquestions": [
+    {
+      "label": "1",
+      "answer": "オ"
+    },
+    {
+      "label": "2",
+      "answer": "カ"
+    },
+    {
+      "label": "3",
+      "answer": "ア"
+    },
+    {
+      "label": "4",
+      "answer": "エ"
+    },
+    {
+      "label": "5",
+      "answer": "イ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "判断に必要な手順を分岐も含めて読む。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-jken-programming-q4-1.png"
+    },
+    {
+      "id": "figure2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "判断に必要な手順を分岐も含めて読む。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-jken-programming-q4-2.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q4.21",
+      "kind": "steps",
+      "title": "配列の探索と並べ替え",
+      "rows": [
+        [
+          "空欄1",
+          "オ"
+        ],
+        [
+          "判断",
+          "中央が入力と一致しないときだけさらに範囲を狭めます"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q4.22",
+      "kind": "steps",
+      "title": "配列の探索と並べ替え",
+      "rows": [
+        [
+          "空欄2",
+          "カ"
+        ],
+        [
+          "判断",
+          "中央より入力が後ろの順番なら、右半分を探します"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q4.23",
+      "kind": "steps",
+      "title": "配列の探索と並べ替え",
+      "rows": [
+        [
+          "空欄3",
+          "ア"
+        ],
+        [
+          "判断",
+          "探索範囲が残ったままループを抜けたのは、一致したときです"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q4.24",
+      "kind": "steps",
+      "title": "配列の探索と並べ替え",
+      "rows": [
+        [
+          "空欄4",
+          "エ"
+        ],
+        [
+          "判断",
+          "隣の値も使うので、左側を示すsはrの手前で止めます"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q4.25",
+      "kind": "steps",
+      "title": "配列の探索と並べ替え",
+      "rows": [
+        [
+          "空欄5",
+          "イ"
+        ],
+        [
+          "判断",
+          "退避した左の値を右に戻す前に、元の右の値を左へ移します"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Reptile",
+      "reading": "アール イー ピー ティー アイ エル イー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "n",
+      "reading": "エヌ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "alligator",
+      "reading": "エー エル エル アイ ジー エー ティー オー アール",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "anaconda",
+      "reading": "エー エヌ エー シー オー エヌ ディー エー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "turtle",
+      "reading": "ティー ユー アール ティー エル イー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "viper",
+      "reading": "ブイ アイ ピー イー アール",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Kion",
+      "reading": "ケー アイ オー エヌ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Program1",
+      "reading": "ピー アール オー ジー アール エー エム イチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Moji",
+      "reading": "エム オー ジェー アイ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "k",
+      "reading": "ケー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "j",
+      "reading": "ジェー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "m",
+      "reading": "エム",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Program2",
+      "reading": "ピー アール オー ジー アール エー エム ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "r",
+      "reading": "アール",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "s",
+      "reading": "エス",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "wk",
+      "reading": "ダブリュー ケー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "t",
+      "reading": "ティー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "To",
+      "reading": "ティー オー",
+      "meaning": "設問の原表記"
+    }
+  ]
+}

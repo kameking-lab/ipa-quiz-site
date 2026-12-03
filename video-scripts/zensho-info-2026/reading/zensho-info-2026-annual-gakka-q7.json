@@ -1,0 +1,1206 @@
+{
+  "question_id": "zensho-info-2026-annual-gakka-q7",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/info_75_1_bus.pdf#page=10",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/info_75_1_bus.pdf#page=15",
+    "attribution": "出典：公益財団法人 全国商業高等学校協会 第75回 情報処理検定 ビジネス情報1級 【7】"
+  },
+  "original": {
+    "prompt": "次の表は，ある携帯電話会社の代理店の月額料金計算書である。作成条件および作成手順にしたがって，各問いに答えなさい。",
+    "conditions": [
+      "入力が不適切、またはコードが参照表になければ確認欄はNG。未入力なら空欄で、確認欄が空欄かNGなら以後の項目は表示しない。ただし契約携帯番号、家族携帯番号、オプションコードは空欄を認める。契約コードのCTは契約回線、FMは家族回線。1は新規契約、2は機種変更、3は追加契約で、CT3とFM1は存在しない。携帯番号は0から9でできた11桁の文字列。CT1の場合は両方の番号を空欄にし、家族携帯番号を入力するのはFM2の場合だけ。契約携帯番号と対応する家族携帯番号は同じ契約ID。プランコードはP1がライト、P2がスタンダード、P3がプレミアム。",
+      "基本料金は期間で決まる。CT2かFM2の場合は該当する番号について契約予定日から前回契約日までを月単位で求め、1日でも利用した月は1か月と数える。例として、2024年1月1日から同年12月31日でも12月1日でも12か月。1月31日から12月1日でも12か月。それ以外の契約コードでは期間は1。契約表に契約IDが同じで名前が異なるデータがあれば基本料金を10パーセント引く。オプションを3つ以上入力すれば合計を10パーセント引く。契約表は更新後、契約IDと契約日の昇順。最大9999行。",
+      "F4は本日の日付、C7は契約予定日。E7は予定日が受付日以降ならOK、それ以外はNG。C8は契約コード、E8はコードが条件を満たせばOK、違えばNG。C9とC10は契約と家族の携帯番号で、E9とE10はその確認欄。E12はC9をもとに契約表で契約IDを調べ、CT1なら契約なしと表示する。F12は契約日で、CT2ならC9、FM2ならC10を参照し、CT1とFM3では契約なし。G12も同じ方法で名前を表示する。C14はプランコード、E14はプラン名。C16からC20にオプションコードを入れ、E16からE20にオプション名、F16からF20に料金を出す。重複したオプションコードはNG。C22は基本料金、C23はF16からF20の合計、C24は家族割引、C25はオプション割引。C26はC22とC23の合計からC24とC25を引いた値。",
+      "シート名「月額料金計算書」のE9に設定する式の空欄にあてはまる適切なものを選び，記号で答えなさい。 =IF(AND(C8=\"CT1\",C9=\"\"),\"OK\",IF(C9=\"\",\"NG\",IF(AND(IFERROR([空欄],FALSE),LEN(C9)=11),\"OK\",\"NG\")))",
+      "シート名「月額料金計算書」のE12に設定する式として適切なものを選び，記号で答えなさい。 =IF(OR(E8=\"\",E8=\"NG\",E9=\"NG\",E10=\"NG\"),\"\",IF(C8<>\"CT1\",IFERROR([空欄],\"NG\"),\"契約なし\"))",
+      "シート名「月額料金計算書」のC22に設定する式の空欄にあてはまる適切な数値を答えなさい。 =INDEX((プラン表!A4:C8,プラン表!A12:C16,プラン表!A20:C24),IF(OR(C8=\"CT2\",C8=\"FM2\"),MATCH((YEAR(C7)-YEAR(F12))*12+MONTH(C7)-MONTH(F12)+1,プラン表!A4:A8,1),[空欄]),3,VALUE(RIGHT(C14,1)))",
+      "シート名「月額料金計算書」のC24に設定する次の式の空欄にあてはまる適切なものを選び，記号で答えなさい。 =IF(C22=\"\",\"\",IF(COUNTIFS(契約表!A4:A9999,E12,契約表!D4:D9999,\"<>\"&G12)[空欄],0.1,0)*C22)",
+      "シート名「月額料金計算書」が次のように表示されているとき，C26に表示される適切なものを選び，記号で答えなさい。"
+    ],
+    "choices": [
+      {
+        "label_official": "1・ア",
+        "text": "COLUMN(C9)"
+      },
+      {
+        "label_official": "1・イ",
+        "text": "VALUE(C9)"
+      },
+      {
+        "label_official": "1・ウ",
+        "text": "TEXT(C9,\"000-0000-0000\")"
+      },
+      {
+        "label_official": "2・ア",
+        "text": "INDEX(契約表!A4:A9999,MATCH(C9,契約表!C4:C9999,0),1)"
+      },
+      {
+        "label_official": "2・イ",
+        "text": "OFFSET(契約表!A3,MATCH(C9,契約表!C4:C9999,0),1)"
+      },
+      {
+        "label_official": "2・ウ",
+        "text": "VLOOKUP(C9,契約表!A4:D9999,1,FALSE)"
+      },
+      {
+        "label_official": "4・ア",
+        "text": "<1"
+      },
+      {
+        "label_official": "4・イ",
+        "text": "<=1"
+      },
+      {
+        "label_official": "4・ウ",
+        "text": ">1"
+      },
+      {
+        "label_official": "4・エ",
+        "text": ">=1"
+      },
+      {
+        "label_official": "5・ア",
+        "text": "4,770"
+      },
+      {
+        "label_official": "5・イ",
+        "text": "4,950"
+      },
+      {
+        "label_official": "5・ウ",
+        "text": "5,130"
+      }
+    ],
+    "answer_official_label": "イ ア 1 エ ア",
+    "answer_official_by_part": [
+      "イ",
+      "ア",
+      "1",
+      "エ",
+      "ア"
+    ]
+  },
+  "ask": {
+    "text": "携帯電話の月額料金の条件に従い、各小問で求める答えを出せ。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q7.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。携帯電話の月額料金。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の表は、ある携帯電話会社の代理店の月額料金計算書である。作成条件および作成手順にしたがって、各問いに答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "入力が不適切、またはコードが参照表になければ確認欄はNG。未入力なら空欄で、確認欄が空欄かNGなら以後の項目は表示しない。ただし契約携帯番号、家族携帯番号、オプションコードは空欄を認める。契約コードのCTは契約回線、FMは家族回線。1は新規契約、2は機種変更、3は追加契約で、CT3とFM1は存在しない。携帯番号は0から9でできた11桁の文字列。CT1の場合は両方の番号を空欄にし、家族携帯番号を入力するのはFM2の場合だけ。契約携帯番号と対応する家族携帯番号は同じ契約ID。プランコードはP1がライト、P2がスタンダード、P3がプレミアム。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "基本料金は期間で決まる。CT2かFM2の場合は該当する番号について契約予定日から前回契約日までを月単位で求め、1日でも利用した月は1か月と数える。例として、2024年1月1日から同年12月31日でも12月1日でも12か月。1月31日から12月1日でも12か月。それ以外の契約コードでは期間は1。契約表に契約IDが同じで名前が異なるデータがあれば基本料金を10パーセント引く。オプションを3つ以上入力すれば合計を10パーセント引く。契約表は更新後、契約IDと契約日の昇順。最大9999行。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "F4は本日の日付、C7は契約予定日。E7は予定日が受付日以降ならOK、それ以外はNG。C8は契約コード、E8はコードが条件を満たせばOK、違えばNG。C9とC10は契約と家族の携帯番号で、E9とE10はその確認欄。E12はC9をもとに契約表で契約IDを調べ、CT1なら契約なしと表示する。F12は契約日で、CT2ならC9、FM2ならC10を参照し、CT1とFM3では契約なし。G12も同じ方法で名前を表示する。C14はプランコード、E14はプラン名。C16からC20にオプションコードを入れ、E16からE20にオプション名、F16からF20に料金を出す。重複したオプションコードはNG。C22は基本料金、C23はF16からF20の合計、C24は家族割引、C25はオプション割引。C26はC22とC23の合計からC24とC25を引いた値。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.07",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "月額料金計算書の例では受付日2026年8月1日、予定日は8月31日、コードCT2、契約携帯番号の末尾は4、家族携帯番号は空欄です。契約IDはA1001、契約日は2021年4月1日、名前は田中。プランP1はライト。OP1の留守番電話300円、OP2のかけ放題900円を使い、基本料金1600円、オプション1200円、割引は両方0円、月額は2800円です。契約表のA列からD列は契約ID、契約日、携帯番号、名前です。プラン表はライト、スタンダード、プレミアムの順。期間は1から24、25から36、37から48、49から60、61以上の5段階。料金を短い期間から順に読みます。ライトは2000、1900、1800、1700、1600円。スタンダードは4000、3800、3600、3400、3200円。プレミアムは6000、5700、5400、5100、4800円。オプション表はOP1が留守番電話300円、OP2がかけ放題900円、OP3が修理保証300円、OP4が迷惑メール防止200円、OP5が外部ストレージ500円です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.08",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "問5の入力例です。受付は2026年7月27日、契約予定日は9月1日、契約コードはFM2。契約携帯番号の末尾は7、家族携帯番号の末尾は1です。契約IDはA5872。家族の前回契約日は2023年9月6日、名前は佐々木に三角2つです。契約表では同じA5872に2023年4月2日の佐々木に丸2つ、2023年9月6日の佐々木に三角2つ、2023年11月3日の佐々木に四角2つがあります。プランP2、オプションにOP2、OP3、OP5を入力しています。星印は値の表記を省略した箇所です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.09",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "問1。E9ではCT1でC9が空ならOK、それ以外の空欄ならNGです。空でなければIFERRORの空欄に入る式と、文字数が11という条件をANDで調べます。両方を満たせばOKです。空欄の式を選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.10",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "問2。E8が空かNG、またはE9かE10がNGなら、E12は空です。そうでなければ、CT1なら契約なしと表示します。それ以外はC9から契約表で契約IDを探し、エラーならNGです。検索する式を選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.11",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "問3。C22のINDEXは、プラン表のA4からC8、A12からC16、A20からC24の3範囲を持ちます。どの範囲かはC14の右端1文字を数値にした値です。各範囲の第3列を返します。C8がCT2かFM2なら、C7とF12の年の差に12を掛け、月の差と1を足し、プラン表のA4からA8でMATCHの一致方法1を使って行を調べます。それ以外のときの行番号を答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.12",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "問4。C22が空ならC24も空です。そうでなければ契約表のA列がE12の契約IDと一致し、D列の名前がG12と異なる行を数えます。件数が空欄の条件に合えばC22に0.1を掛け、違えば0を掛けます。空欄の条件を選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.13",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "問5。FM2の契約とP2のプランで、OP2、OP3、OP5を追加します。C26に出る月額を1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.14",
+      "role": "choice",
+      "source_ref": "choices[1・ア]",
+      "say": "問1のア。COLUMN 括弧開き、C9、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1・ア"
+    },
+    {
+      "id": "q7.15",
+      "role": "choice",
+      "source_ref": "choices[1・イ]",
+      "say": "問1のイ。VALUE 括弧開き、C9、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1・イ"
+    },
+    {
+      "id": "q7.16",
+      "role": "choice",
+      "source_ref": "choices[1・ウ]",
+      "say": "問1のウ。TEXT 括弧開き、C9、000 ハイフン 0000 ハイフン 0000、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1・ウ"
+    },
+    {
+      "id": "q7.17",
+      "role": "choice",
+      "source_ref": "choices[2・ア]",
+      "say": "問2のア。INDEX 括弧開き、契約表 シートの A4 から A9999、MATCH 括弧開き、C9、契約表 シートの C4 から C9999、0、括弧閉じ 、1、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2・ア"
+    },
+    {
+      "id": "q7.18",
+      "role": "choice",
+      "source_ref": "choices[2・イ]",
+      "say": "問2のイ。OFFSET 括弧開き、契約表 シートの A3、MATCH 括弧開き、C9、契約表 シートの C4 から C9999、0、括弧閉じ 、1、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2・イ"
+    },
+    {
+      "id": "q7.19",
+      "role": "choice",
+      "source_ref": "choices[2・ウ]",
+      "say": "問2のウ。VLOOKUP 括弧開き、C9、契約表 シートの A4 から D9999、1、FALSE、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2・ウ"
+    },
+    {
+      "id": "q7.20",
+      "role": "choice",
+      "source_ref": "choices[4・ア]",
+      "say": "問4のア。より小さい 1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4・ア"
+    },
+    {
+      "id": "q7.21",
+      "role": "choice",
+      "source_ref": "choices[4・イ]",
+      "say": "問4のイ。以下 1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4・イ"
+    },
+    {
+      "id": "q7.22",
+      "role": "choice",
+      "source_ref": "choices[4・ウ]",
+      "say": "問4のウ。より大きい 1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4・ウ"
+    },
+    {
+      "id": "q7.23",
+      "role": "choice",
+      "source_ref": "choices[4・エ]",
+      "say": "問4のエ。以上 1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4・エ"
+    },
+    {
+      "id": "q7.24",
+      "role": "choice",
+      "source_ref": "choices[5・ア]",
+      "say": "問5のア。4、770。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5・ア"
+    },
+    {
+      "id": "q7.25",
+      "role": "choice",
+      "source_ref": "choices[5・イ]",
+      "say": "問5のイ。4、950。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5・イ"
+    },
+    {
+      "id": "q7.26",
+      "role": "choice",
+      "source_ref": "choices[5・ウ]",
+      "say": "問5のウ。5、130。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5・ウ"
+    },
+    {
+      "id": "q7.27",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "携帯電話の月額料金の条件に従い、各小問で求める答えを出せ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.28",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解です。問1。イ。VALUE 括弧開き、C9、括弧閉じ。問2。ア。INDEX 括弧開き、契約表 シートの A4 から A9999、MATCH 括弧開き、C9、契約表 シートの C4 から C9999、0、括弧閉じ 、1、括弧閉じ。問3。1。問4。エ。以上 1。問5。ア。4、770。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.29",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問1。答えはイ。入力が必要なときはC9が11桁で、数字としても読めるかを調べます。VALUEは数字の文字列を数値に変換するので、不適切な文字列ならエラーになります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.30",
+      "role": "reason",
+      "source_ref": "choices[1・ア]",
+      "say": "ア、COLUMN 括弧開き、C9、括弧閉じ。セルの列番号を返すため、内容が数字かどうかを検査できません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1・ア"
+    },
+    {
+      "id": "q7.31",
+      "role": "reason",
+      "source_ref": "choices[1・イ]",
+      "say": "イ、VALUE 括弧開き、C9、括弧閉じ。C9の文字列を数値に変え、変換できない場合をIFERRORで弾きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1・イ"
+    },
+    {
+      "id": "q7.32",
+      "role": "reason",
+      "source_ref": "choices[1・ウ]",
+      "say": "ウ、TEXT 括弧開き、C9、000 ハイフン 0000 ハイフン 0000、括弧閉じ。表示形式を整える関数で、ここで使う数値変換の役割とは違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1・ウ"
+    },
+    {
+      "id": "q7.33",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問2。答えはア。検索する携帯番号は契約表のC列、取り出す契約IDは左側のA列です。MATCHでC列の一致行を求めて、INDEXでA列の同行を読みます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.34",
+      "role": "reason",
+      "source_ref": "choices[2・ア]",
+      "say": "ア、INDEX 括弧開き、という内容です。C列で調べた行をA列に適用します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2・ア"
+    },
+    {
+      "id": "q7.35",
+      "role": "reason",
+      "source_ref": "choices[2・イ]",
+      "say": "イ、OFFSET 括弧開き、という内容です。A列から右へ1列ずれるのでB列の契約日を返します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2・イ"
+    },
+    {
+      "id": "q7.36",
+      "role": "reason",
+      "source_ref": "choices[2・ウ]",
+      "say": "ウ、VLOOKUP 括弧開き、C9、契約表 シートの A4 から D9999、1、FALSE、括弧閉じ。範囲の左端のA列を携帯番号で検索してしまいます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2・ウ"
+    },
+    {
+      "id": "q7.37",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問3。答えは1。CT2かFM2の場合以外は期間が1か月です。どのプランでも1か月は先頭行の料金なので、INDEXの行番号は1です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.38",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問4。答えはエ。同じ契約IDで名前が違う行が少なくとも1件あれば割引です。件数がちょうど1件のときも含めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.39",
+      "role": "reason",
+      "source_ref": "choices[4・ア]",
+      "say": "ア、より小さい 1。0件だけを選んでしまいます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4・ア"
+    },
+    {
+      "id": "q7.40",
+      "role": "reason",
+      "source_ref": "choices[4・イ]",
+      "say": "イ、以下 1。0件が入り、2件以上が外れます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4・イ"
+    },
+    {
+      "id": "q7.41",
+      "role": "reason",
+      "source_ref": "choices[4・ウ]",
+      "say": "ウ、より大きい 1。1件ちょうどを含みません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4・ウ"
+    },
+    {
+      "id": "q7.42",
+      "role": "reason",
+      "source_ref": "choices[4・エ]",
+      "say": "エ、以上 1。1件以上なら割引条件を満たします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4・エ"
+    },
+    {
+      "id": "q7.43",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問5。答えはア。2023年9月から2026年9月まで、最初と最後を含めて37か月です。スタンダードなら3600円。同じIDに違う名前がいるので360円引き。オプションは900、300、500円で計1700円です。3つなので170円引きます。3600足す1700から、360と170を引くと4770円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.44",
+      "role": "reason",
+      "source_ref": "choices[5・ア]",
+      "say": "ア、4、770。基本料金とオプション料金から両方の割引を引いた結果です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5・ア"
+    },
+    {
+      "id": "q7.45",
+      "role": "reason",
+      "source_ref": "choices[5・イ]",
+      "say": "イ、4、950。37か月の基本料金と所定の2つの割引ではこの額になりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5・イ"
+    },
+    {
+      "id": "q7.46",
+      "role": "reason",
+      "source_ref": "choices[5・ウ]",
+      "say": "ウ、5、130。170円のオプション割引だけを引いた額です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5・ウ"
+    },
+    {
+      "id": "q7.47",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "基本料金の期間を先に求め、異なる種類の割引は別々の金額から計算しましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1・ア",
+      "verdict": "incorrect",
+      "judgement_span": "COLUMN(C9)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q7.30"
+      ]
+    },
+    {
+      "choice_label": "1・イ",
+      "verdict": "correct",
+      "judgement_span": "VALUE(C9)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q7.31"
+      ]
+    },
+    {
+      "choice_label": "1・ウ",
+      "verdict": "incorrect",
+      "judgement_span": "TEXT(C9,\"000-0000-0000\")",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q7.32"
+      ]
+    },
+    {
+      "choice_label": "2・ア",
+      "verdict": "correct",
+      "judgement_span": "INDEX(契約表!A4:A9999,MATCH(C9,契約表!C4:C9999,0),1)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q7.34"
+      ]
+    },
+    {
+      "choice_label": "2・イ",
+      "verdict": "incorrect",
+      "judgement_span": "OFFSET(契約表!A3,MATCH(C9,契約表!C4:C9999,0),1)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q7.35"
+      ]
+    },
+    {
+      "choice_label": "2・ウ",
+      "verdict": "incorrect",
+      "judgement_span": "VLOOKUP(C9,契約表!A4:D9999,1,FALSE)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q7.36"
+      ]
+    },
+    {
+      "choice_label": "4・ア",
+      "verdict": "incorrect",
+      "judgement_span": "<1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q7.39"
+      ]
+    },
+    {
+      "choice_label": "4・イ",
+      "verdict": "incorrect",
+      "judgement_span": "<=1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q7.40"
+      ]
+    },
+    {
+      "choice_label": "4・ウ",
+      "verdict": "incorrect",
+      "judgement_span": ">1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q7.41"
+      ]
+    },
+    {
+      "choice_label": "4・エ",
+      "verdict": "correct",
+      "judgement_span": ">=1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q7.42"
+      ]
+    },
+    {
+      "choice_label": "5・ア",
+      "verdict": "correct",
+      "judgement_span": "4,770",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q7.44"
+      ]
+    },
+    {
+      "choice_label": "5・イ",
+      "verdict": "incorrect",
+      "judgement_span": "4,950",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q7.45"
+      ]
+    },
+    {
+      "choice_label": "5・ウ",
+      "verdict": "incorrect",
+      "judgement_span": "5,130",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q7.46"
+      ]
+    }
+  ],
+  "subquestions": [
+    {
+      "label": "1",
+      "answer": "イ"
+    },
+    {
+      "label": "2",
+      "answer": "ア"
+    },
+    {
+      "label": "3",
+      "answer": "1"
+    },
+    {
+      "label": "4",
+      "answer": "エ"
+    },
+    {
+      "label": "5",
+      "answer": "ア"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の項目や値、図の形や順番を読み上げる。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-gakka-q7-1.png"
+    },
+    {
+      "id": "figure2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の項目や値、図の形や順番を読み上げる。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-gakka-q7-2.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q7.29",
+      "kind": "steps",
+      "title": "携帯電話の月額料金",
+      "rows": [
+        [
+          "問1",
+          "イ"
+        ],
+        [
+          "判断",
+          "入力が必要なときはC9が11桁で、数字としても読めるかを調べます"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q7.33",
+      "kind": "steps",
+      "title": "携帯電話の月額料金",
+      "rows": [
+        [
+          "問2",
+          "ア"
+        ],
+        [
+          "判断",
+          "検索する携帯番号は契約表のC列、取り出す契約IDは左側のA列です"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q7.37",
+      "kind": "steps",
+      "title": "携帯電話の月額料金",
+      "rows": [
+        [
+          "問3",
+          "1"
+        ],
+        [
+          "判断",
+          "CT2かFM2の場合以外は期間が1か月です"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q7.38",
+      "kind": "steps",
+      "title": "携帯電話の月額料金",
+      "rows": [
+        [
+          "問4",
+          "エ"
+        ],
+        [
+          "判断",
+          "同じ契約IDで名前が違う行が少なくとも1件あれば割引です"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q7.43",
+      "kind": "calc",
+      "title": "答えの求め方",
+      "rows": [
+        [
+          "基本料金",
+          "37か月、3,600円"
+        ],
+        [
+          "オプション",
+          "900 + 300 + 500 = 1,700円"
+        ],
+        [
+          "割引",
+          "360 + 170 = 530円"
+        ],
+        [
+          "月額",
+          "3,600 + 1,700 − 530 = 4,770円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "前回契約日",
+          "2023年9月6日"
+        ],
+        [
+          "契約予定日",
+          "2026年9月1日"
+        ],
+        [
+          "割引率",
+          "各10%"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B",
+      "reading": "バイト",
+      "meaning": "データ量の単位"
+    },
+    {
+      "literal": "ID",
+      "reading": "アイディー",
+      "meaning": "利用者などを区別する識別子"
+    },
+    {
+      "literal": "NG",
+      "reading": "エヌ ジー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "CT",
+      "reading": "シー ティー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "FM",
+      "reading": "エフ エム",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "CT3",
+      "reading": "シー ティー サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "FM1",
+      "reading": "エフ エム イチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "CT1",
+      "reading": "シー ティー イチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "FM2",
+      "reading": "エフ エム ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "P1",
+      "reading": "ピー イチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "P2",
+      "reading": "ピー ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "P3",
+      "reading": "ピー サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "CT2",
+      "reading": "シー ティー ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "F4",
+      "reading": "エフ ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C7",
+      "reading": "シー ナナ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E7",
+      "reading": "イー ナナ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "OK",
+      "reading": "オー ケー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C8",
+      "reading": "シー ハチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E8",
+      "reading": "イー ハチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C9",
+      "reading": "シー キュウ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C10",
+      "reading": "シー イチ ゼロ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E9",
+      "reading": "イー キュウ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E10",
+      "reading": "イー イチ ゼロ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E12",
+      "reading": "イー イチ ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "F12",
+      "reading": "エフ イチ ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "FM3",
+      "reading": "エフ エム サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "G12",
+      "reading": "ジー イチ ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C14",
+      "reading": "シー イチ ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E14",
+      "reading": "イー イチ ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C16",
+      "reading": "シー イチ ロク",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C20",
+      "reading": "シー ニ ゼロ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E16",
+      "reading": "イー イチ ロク",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E20",
+      "reading": "イー ニ ゼロ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "F16",
+      "reading": "エフ イチ ロク",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "F20",
+      "reading": "エフ ニ ゼロ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C22",
+      "reading": "シー ニ ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C23",
+      "reading": "シー ニ サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C24",
+      "reading": "シー ニ ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C25",
+      "reading": "シー ニ ゴ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C26",
+      "reading": "シー ニ ロク",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "A1001",
+      "reading": "エー イチ ゼロ ゼロ イチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "OP1",
+      "reading": "オー ピー イチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "OP2",
+      "reading": "オー ピー ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "D",
+      "reading": "ディー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "OP3",
+      "reading": "オー ピー サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "OP4",
+      "reading": "オー ピー ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "OP5",
+      "reading": "オー ピー ゴ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "A5872",
+      "reading": "エー ゴ ハチ ナナ ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "IFERROR",
+      "reading": "アイ エフ イー アール アール オー アール",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "AND",
+      "reading": "エー エヌ ディー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "INDEX",
+      "reading": "アイ エヌ ディー イー エックス",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "A4",
+      "reading": "エー ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "A12",
+      "reading": "エー イチ ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "A20",
+      "reading": "エー ニ ゼロ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "A8",
+      "reading": "エー ハチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "MATCH",
+      "reading": "エム エー ティー シー エイチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "COLUMN",
+      "reading": "シー オー エル ユー エム エヌ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "VALUE",
+      "reading": "ブイ エー エル ユー イー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "TEXT",
+      "reading": "ティー イー エックス ティー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "A9999",
+      "reading": "エー キュウ キュウ キュウ キュウ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C4",
+      "reading": "シー ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C9999",
+      "reading": "シー キュウ キュウ キュウ キュウ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "OFFSET",
+      "reading": "オー エフ エフ エス イー ティー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "A3",
+      "reading": "エー サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "VLOOKUP",
+      "reading": "ブイ エル オー オー ケー ユー ピー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "D9999",
+      "reading": "ディー キュウ キュウ キュウ キュウ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "FALSE",
+      "reading": "エフ エー エル エス イー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "設問の原表記"
+    }
+  ]
+}

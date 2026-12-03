@@ -1,0 +1,998 @@
+{
+  "question_id": "zensho-info-2026-annual-zensho-info-business-2-q5",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/info_75_2_bus.pdf#page=7",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/info_75_2_bus.pdf#page=11",
+    "attribution": "出典：公益財団法人 全国商業高等学校協会 第75回 情報処理検定 ビジネス情報2級 【5】"
+  },
+  "original": {
+    "prompt": "次の各問いに答えなさい。",
+    "conditions": [
+      "「猛暑日における自動車の交通量平均」は，「最高気温」が35.0℃以上の場合における「自動車」の平均を求める。E38に設定する式として適切なものを選び，記号で答えなさい。",
+      "「備考」は，G8に次の式を設定し，G22までコピーする。G8からG22に表示される 〇 の数を答えなさい。 =IF(AND(B8>=$B$4,C8>=$C$4,D8>=$D$4,E8>=$E$4,F8>=$F$4),\"○\",\"\")",
+      "K3に「コード」，K4に「年代」を入力し，年代別評価表を参照して，「評価」を表示する。K6に設定する式として適切なものを選び，記号で答えなさい。",
+      "ある美容室では，利用人数を集計するために次の表を用いている。シート名「合計」のB4に設定する式として適切なものを選び，記号で答えなさい。",
+      "次の人数集計表は，ある授業におけるDNA検査に関するアンケートの調査結果表をもとに行方向に「組」ごとの人数，列方向に「項目名」ごとの人数を集計したものである。この集計機能の名称として適切なものを選び，記号で答えなさい。"
+    ],
+    "choices": [
+      {
+        "label_official": "1・ア",
+        "text": "=AVERAGEIFS(B4:B34,E4:E34,\">=35.0\")"
+      },
+      {
+        "label_official": "1・イ",
+        "text": "=AVERAGE(B4:B34,E4:E34,\">=35.0\")"
+      },
+      {
+        "label_official": "1・ウ",
+        "text": "=AVERAGEIFS(E4:E34,B4:B34,\">=35.0\")"
+      },
+      {
+        "label_official": "3・ア",
+        "text": "=INDEX(C5:G12,MATCH(K3,A5:A12,0),K4/10)"
+      },
+      {
+        "label_official": "3・イ",
+        "text": "=INDEX(C5:G12,MATCH(K4,A5:A12,0),K3)"
+      },
+      {
+        "label_official": "3・ウ",
+        "text": "=INDEX(C5:G12,MATCH(K4,A5:A12,0),K3/10)"
+      },
+      {
+        "label_official": "4・ア",
+        "text": "=SUM('7月,8月,9月'!B4)"
+      },
+      {
+        "label_official": "4・イ",
+        "text": "=SUM('7月:9月'!B4)"
+      },
+      {
+        "label_official": "4・ウ",
+        "text": "=SUM('7月,9月'!B4)"
+      },
+      {
+        "label_official": "5・ア",
+        "text": "ピボットテーブル"
+      },
+      {
+        "label_official": "5・イ",
+        "text": "ゴールシーク"
+      },
+      {
+        "label_official": "5・ウ",
+        "text": "フィルタ"
+      }
+    ],
+    "answer_official_label": "ア 2 ア イ ア",
+    "answer_official_by_part": [
+      "ア",
+      "2",
+      "ア",
+      "イ",
+      "ア"
+    ]
+  },
+  "ask": {
+    "text": "集計表と参照式の条件に従い、各小問で求める答えを出せ。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。集計表と参照式。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各問いに答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "問1。交通量調査表はA列が年月日、B列が自動車、C列が自転車、D列が徒歩、E列が最高気温。データは4行目から34行目です。最高気温が35.0℃以上の日が10日あり、全体の自動車の平均1560台に対し、猛暑日だけの平均は1354台です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.05",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "問2。B列からF列の順に、オムツ、肌着、Tシャツ、ズボン、靴下の必要数が5、3、3、3、1です。8行目から各人の数を読みます。さくら、6、3、2、2、1。はるひと、10、3、3、2、1。ゆま、18、3、3、2、1。りお、3、2、2、1、1。もえか、9、4、2、2、1。りつ、15、3、4、3、1。あおい、17、3、2、0、0。すみれ、19、5、5、4、0。かなた、17、2、2、3、1。たいせい、27、4、1、1、1。そうた、23、3、2、3、1。ふみの、8、3、2、4、0。としき、17、5、3、4、0。まほ、9、4、2、1、1。しゅう、15、3、3、3、1。星印は値の省略です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.06",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "問3。A列が商品コード、B列が商品名、C列からG列は10代、20代、30代、40代、50代の評価、H列が平均。商品データは5行から12行。K3の例はC01、K4は20代です。バターチキンの行の評価は左から4.9、4.8、4.7、4.6、4.5で、K6は4.8です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.07",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "問4。7月、8月、9月、合計の各シートは同じ並びです。4行目は女性、5行目は男性、6行目は合計。B列から新規、再来、固定、リターンです。各月のB4は101、111、120人で、合計シートのB4は332人です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.08",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "問5。元データは1人1行で、組、番、項目名を記録します。集計先は行が1組、2組。列はアレルギー、記憶力、筋肉、身長、祖先、肌質です。1組の人数は順に5、6、8、7、10、4、2組は6、4、7、6、12、5。各組の総数40、全体は80です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.09",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問1。「猛暑日における自動車の交通量平均」は、「最高気温」が35.0℃以上の場合における「自動車」の平均を求める。E38に設定する式として適切なものを選び、記号で答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.10",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "問2。備考のG8に、B8からF8の5つの現在数が、固定した4行目の同じ列の必要数以上なら丸、それ以外は空にする式を入れます。G22までコピーすると、丸はいくつ出ますか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.11",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "問3。K3に「コード」、K4に「年代」を入力し、年代別評価表を参照して、「評価」を表示する。K6に設定する式として適切なものを選び、記号で答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.12",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "問4。ある美容室では、利用人数を集計するために次の表を用いている。シート名「合計」のB4に設定する式として適切なものを選び、記号で答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.13",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "問5。次の人数集計表は、ある授業におけるDNA検査に関するアンケートの調査結果表をもとに行方向に「組」ごとの人数、列方向に「項目名」ごとの人数を集計したものである。この集計機能の名称として適切なものを選び、記号で答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.14",
+      "role": "choice",
+      "source_ref": "choices[1・ア]",
+      "say": "問1のア。AVERAGEIFS 括弧開き、B4 から B34、E4 から E34、 以上 35.0、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1・ア"
+    },
+    {
+      "id": "q5.15",
+      "role": "choice",
+      "source_ref": "choices[1・イ]",
+      "say": "問1のイ。AVERAGE 括弧開き、B4 から B34、E4 から E34、 以上 35.0、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1・イ"
+    },
+    {
+      "id": "q5.16",
+      "role": "choice",
+      "source_ref": "choices[1・ウ]",
+      "say": "問1のウ。AVERAGEIFS 括弧開き、E4 から E34、B4 から B34、 以上 35.0、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1・ウ"
+    },
+    {
+      "id": "q5.17",
+      "role": "choice",
+      "source_ref": "choices[3・ア]",
+      "say": "問3のア。INDEX 括弧開き、C5 から G12、MATCH 括弧開き、K3、A5 から A12、0、括弧閉じ 、K4 割る 10、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3・ア"
+    },
+    {
+      "id": "q5.18",
+      "role": "choice",
+      "source_ref": "choices[3・イ]",
+      "say": "問3のイ。INDEX 括弧開き、C5 から G12、MATCH 括弧開き、K4、A5 から A12、0、括弧閉じ 、K3、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3・イ"
+    },
+    {
+      "id": "q5.19",
+      "role": "choice",
+      "source_ref": "choices[3・ウ]",
+      "say": "問3のウ。INDEX 括弧開き、C5 から G12、MATCH 括弧開き、K4、A5 から A12、0、括弧閉じ 、K3 割る 10、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3・ウ"
+    },
+    {
+      "id": "q5.20",
+      "role": "choice",
+      "source_ref": "choices[4・ア]",
+      "say": "問4のア。SUM 括弧開き、7月、8月、9月 シートの B4、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4・ア"
+    },
+    {
+      "id": "q5.21",
+      "role": "choice",
+      "source_ref": "choices[4・イ]",
+      "say": "問4のイ。SUM 括弧開き、7月 から 9月 シートの B4、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4・イ"
+    },
+    {
+      "id": "q5.22",
+      "role": "choice",
+      "source_ref": "choices[4・ウ]",
+      "say": "問4のウ。SUM 括弧開き、7月、9月 シートの B4、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4・ウ"
+    },
+    {
+      "id": "q5.23",
+      "role": "choice",
+      "source_ref": "choices[5・ア]",
+      "say": "問5のア。ピボットテーブル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5・ア"
+    },
+    {
+      "id": "q5.24",
+      "role": "choice",
+      "source_ref": "choices[5・イ]",
+      "say": "問5のイ。ゴールシーク。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5・イ"
+    },
+    {
+      "id": "q5.25",
+      "role": "choice",
+      "source_ref": "choices[5・ウ]",
+      "say": "問5のウ。フィルタ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5・ウ"
+    },
+    {
+      "id": "q5.26",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "集計表と参照式の条件に従い、各小問で求める答えを出せ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.27",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解です。問1。ア。AVERAGEIFS 括弧開き、B4 から B34、E4 から E34、 以上 35.0、括弧閉じ。問2。2。問3。ア。INDEX 括弧開き、C5 から G12、MATCH 括弧開き、K3、A5 から A12、0、括弧閉じ 、K4 割る 10、括弧閉じ。問4。イ。SUM 括弧開き、7月 から 9月 シートの B4、括弧閉じ。問5。ア。ピボットテーブル。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.28",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問1。答えはア。AVERAGEIFSは条件を満たす行だけの平均を求めます。最初に平均したい台数の列、次に条件を調べる気温の列、最後に35.0以上を指定します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.29",
+      "role": "reason",
+      "source_ref": "choices[1・ア]",
+      "say": "ア、AVERAGEIFS 括弧開き、B4 から B34、E4 から E34、 以上 35.0、括弧閉じ。B列の台数を平均し、E列の気温を条件にします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1・ア"
+    },
+    {
+      "id": "q5.30",
+      "role": "reason",
+      "source_ref": "choices[1・イ]",
+      "say": "イ、AVERAGE 括弧開き、B4 から B34、E4 から E34、 以上 35.0、括弧閉じ。AVERAGEは条件による行の絞り込みをしません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1・イ"
+    },
+    {
+      "id": "q5.31",
+      "role": "reason",
+      "source_ref": "choices[1・ウ]",
+      "say": "ウ、AVERAGEIFS 括弧開き、E4 から E34、B4 から B34、 以上 35.0、括弧閉じ。気温と台数の範囲が逆です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1・ウ"
+    },
+    {
+      "id": "q5.32",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問2。答えは2。各品目が必要数以上のときだけ丸になります。5つとも足りているのは、りつとしゅうの2人です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.33",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問3。答えはア。商品コードをA列で検索すると行が分かります。年代は10代が1列目、20代が2列目なので、年代を10で割ると列の位置になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.34",
+      "role": "reason",
+      "source_ref": "choices[3・ア]",
+      "say": "ア、INDEX 括弧開き、C5 から G12、MATCH 括弧開き、K3、A5 から A12、0、括弧閉じ 、K4 割る 10、括弧閉じ。K3から行、K4から列を求めています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3・ア"
+    },
+    {
+      "id": "q5.35",
+      "role": "reason",
+      "source_ref": "choices[3・イ]",
+      "say": "イ、INDEX 括弧開き、C5 から G12、MATCH 括弧開き、K4、A5 から A12、0、括弧閉じ 、K3、括弧閉じ。年代で商品コードを探し、列に商品コードを直接使っています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3・イ"
+    },
+    {
+      "id": "q5.36",
+      "role": "reason",
+      "source_ref": "choices[3・ウ]",
+      "say": "ウ、INDEX 括弧開き、C5 から G12、MATCH 括弧開き、K4、A5 から A12、0、括弧閉じ 、K3 割る 10、括弧閉じ。年代と商品コードの役割が入れ替わっています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3・ウ"
+    },
+    {
+      "id": "q5.37",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問4。答えはイ。並んでいるシートの同じ番地を足します。7月から9月をコロンで指定して、それぞれのB4を合計します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.38",
+      "role": "reason",
+      "source_ref": "choices[4・ア]",
+      "say": "ア、SUM 括弧開き、7月、8月、9月 シートの B4、括弧閉じ。コンマを含む1つのシート名のように書いています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4・ア"
+    },
+    {
+      "id": "q5.39",
+      "role": "reason",
+      "source_ref": "choices[4・イ]",
+      "say": "イ、SUM 括弧開き、7月 から 9月 シートの B4、括弧閉じ。最初から最後までの3枚で同じセルを合計できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4・イ"
+    },
+    {
+      "id": "q5.40",
+      "role": "reason",
+      "source_ref": "choices[4・ウ]",
+      "say": "ウ、SUM 括弧開き、7月、9月 シートの B4、括弧閉じ。最初と最後をコンマで書いても間のシートは指定できません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4・ウ"
+    },
+    {
+      "id": "q5.41",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問5。答えはア。元の表から、組と項目の組合せごとの人数を求めています。行と列に別々の項目を置いて集計する機能です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.42",
+      "role": "reason",
+      "source_ref": "choices[5・ア]",
+      "say": "ア、ピボットテーブル。行と列の両方向でグループ分けして集計できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5・ア"
+    },
+    {
+      "id": "q5.43",
+      "role": "reason",
+      "source_ref": "choices[5・イ]",
+      "say": "イ、ゴールシーク。結果を目標の数にするための入力値を逆算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5・イ"
+    },
+    {
+      "id": "q5.44",
+      "role": "reason",
+      "source_ref": "choices[5・ウ]",
+      "say": "ウ、フィルタ。条件に合う元の行を絞って見せる機能です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5・ウ"
+    },
+    {
+      "id": "q5.45",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "どの列から値を読み、何を条件や見出しにするかを分けて考えましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1・ア",
+      "verdict": "correct",
+      "judgement_span": "=AVERAGEIFS(B4:B34,E4:E34,\">=35.0\")",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.29"
+      ]
+    },
+    {
+      "choice_label": "1・イ",
+      "verdict": "incorrect",
+      "judgement_span": "=AVERAGE(B4:B34,E4:E34,\">=35.0\")",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.30"
+      ]
+    },
+    {
+      "choice_label": "1・ウ",
+      "verdict": "incorrect",
+      "judgement_span": "=AVERAGEIFS(E4:E34,B4:B34,\">=35.0\")",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.31"
+      ]
+    },
+    {
+      "choice_label": "3・ア",
+      "verdict": "correct",
+      "judgement_span": "=INDEX(C5:G12,MATCH(K3,A5:A12,0),K4/10)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.34"
+      ]
+    },
+    {
+      "choice_label": "3・イ",
+      "verdict": "incorrect",
+      "judgement_span": "=INDEX(C5:G12,MATCH(K4,A5:A12,0),K3)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.35"
+      ]
+    },
+    {
+      "choice_label": "3・ウ",
+      "verdict": "incorrect",
+      "judgement_span": "=INDEX(C5:G12,MATCH(K4,A5:A12,0),K3/10)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.36"
+      ]
+    },
+    {
+      "choice_label": "4・ア",
+      "verdict": "incorrect",
+      "judgement_span": "=SUM('7月,8月,9月'!B4)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.38"
+      ]
+    },
+    {
+      "choice_label": "4・イ",
+      "verdict": "correct",
+      "judgement_span": "=SUM('7月:9月'!B4)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.39"
+      ]
+    },
+    {
+      "choice_label": "4・ウ",
+      "verdict": "incorrect",
+      "judgement_span": "=SUM('7月,9月'!B4)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.40"
+      ]
+    },
+    {
+      "choice_label": "5・ア",
+      "verdict": "correct",
+      "judgement_span": "ピボットテーブル",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.42"
+      ]
+    },
+    {
+      "choice_label": "5・イ",
+      "verdict": "incorrect",
+      "judgement_span": "ゴールシーク",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.43"
+      ]
+    },
+    {
+      "choice_label": "5・ウ",
+      "verdict": "incorrect",
+      "judgement_span": "フィルタ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.44"
+      ]
+    }
+  ],
+  "subquestions": [
+    {
+      "label": "1",
+      "answer": "ア"
+    },
+    {
+      "label": "2",
+      "answer": "2"
+    },
+    {
+      "label": "3",
+      "answer": "ア"
+    },
+    {
+      "label": "4",
+      "answer": "イ"
+    },
+    {
+      "label": "5",
+      "answer": "ア"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の項目や値、図の形や順番を読み上げる。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-zensho-info-business-2-q5-1.png"
+    },
+    {
+      "id": "figure2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の項目や値、図の形や順番を読み上げる。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-zensho-info-business-2-q5-2.png"
+    },
+    {
+      "id": "figure3",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の項目や値、図の形や順番を読み上げる。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-zensho-info-business-2-q5-3.png"
+    },
+    {
+      "id": "figure4",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の項目や値、図の形や順番を読み上げる。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-zensho-info-business-2-q5-4.png"
+    },
+    {
+      "id": "figure5",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の項目や値、図の形や順番を読み上げる。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-zensho-info-business-2-q5-5.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q5.28",
+      "kind": "steps",
+      "title": "集計表と参照式",
+      "rows": [
+        [
+          "問1",
+          "ア"
+        ],
+        [
+          "判断",
+          "AVERAGEIFSは条件を満たす行だけの平均を求めます"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q5.32",
+      "kind": "calc",
+      "title": "答えの求め方",
+      "rows": [
+        [
+          "りつ",
+          "15、3、4、3、1"
+        ],
+        [
+          "しゅう",
+          "15、3、3、3、1"
+        ],
+        [
+          "丸",
+          "2件"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "必要数",
+          "5、3、3、3、1"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q5.33",
+      "kind": "steps",
+      "title": "集計表と参照式",
+      "rows": [
+        [
+          "問3",
+          "ア"
+        ],
+        [
+          "判断",
+          "商品コードをA列で検索すると行が分かります"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q5.37",
+      "kind": "calc",
+      "title": "答えの求め方",
+      "rows": [
+        [
+          "各月のB4",
+          "101人、111人、120人"
+        ],
+        [
+          "合計",
+          "101 + 111 + 120 = 332人"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "集計月",
+          "7月、8月、9月"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q5.41",
+      "kind": "steps",
+      "title": "集計表と参照式",
+      "rows": [
+        [
+          "問5",
+          "ア"
+        ],
+        [
+          "判断",
+          "元の表から、組と項目の組合せごとの人数を求めています"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B",
+      "reading": "バイト",
+      "meaning": "データ量の単位"
+    },
+    {
+      "literal": "DNA",
+      "reading": "ディーエヌエー",
+      "meaning": "遺伝情報を担う物質"
+    },
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "D",
+      "reading": "ディー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E",
+      "reading": "イー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "F",
+      "reading": "エフ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "T",
+      "reading": "ティー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "G",
+      "reading": "ジー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "H",
+      "reading": "エイチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "K3",
+      "reading": "ケー サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C01",
+      "reading": "シー ゼロ イチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "K4",
+      "reading": "ケー ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "K6",
+      "reading": "ケー ロク",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "B4",
+      "reading": "ビー ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E38",
+      "reading": "イー サン ハチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "G8",
+      "reading": "ジー ハチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "B8",
+      "reading": "ビー ハチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "F8",
+      "reading": "エフ ハチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "G22",
+      "reading": "ジー ニ ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "AVERAGEIFS",
+      "reading": "エー ブイ イー アール エー ジー イー アイ エフ エス",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "B34",
+      "reading": "ビー サン ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E4",
+      "reading": "イー ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E34",
+      "reading": "イー サン ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "AVERAGE",
+      "reading": "エー ブイ イー アール エー ジー イー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "INDEX",
+      "reading": "アイ エヌ ディー イー エックス",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C5",
+      "reading": "シー ゴ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "G12",
+      "reading": "ジー イチ ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "MATCH",
+      "reading": "エム エー ティー シー エイチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "A5",
+      "reading": "エー ゴ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "A12",
+      "reading": "エー イチ ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "SUM",
+      "reading": "エス ユー エム",
+      "meaning": "設問の原表記"
+    }
+  ]
+}

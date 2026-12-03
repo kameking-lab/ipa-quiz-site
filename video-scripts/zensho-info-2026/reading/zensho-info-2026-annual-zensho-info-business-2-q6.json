@@ -1,0 +1,1278 @@
+{
+  "question_id": "zensho-info-2026-annual-zensho-info-business-2-q6",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/info_75_2_bus.pdf#page=8",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/info_75_2_bus.pdf#page=11",
+    "attribution": "出典：公益財団法人 全国商業高等学校協会 第75回 情報処理検定 ビジネス情報2級 【6】"
+  },
+  "original": {
+    "prompt": "次の表は，ある店舗におけるチョコレート売上数量一覧表である。作成条件にしたがって，各問いに答えなさい。",
+    "conditions": [
+      "商品コードは左端3文字の分類コードと分類内の連番からなる。例はCCL01。分類名は左端3文字を使い分類別売上数量分析表から取得する。売上数量計は10月から12月までの合計で、同じ数量はない。順位は売上数量計の降順。備考は12月が11月以上、または売上数量計が1000以上の場合に丸を表示し、どちらでもなければ何も表示しない。分析表は分類名ごとの売上数量計の合計と平均を出す。平均は整数部のみを表示する。構成比率は分類別の売上数量合計を全分類の合計で割り、パーセントで小数第1位まで表示する。",
+      "C6に設定する式として適切なものを選び，記号で答えなさい。ただし，この式をC17までコピーする。",
+      "H6に設定する式として適切なものを選び，記号で答えなさい。ただし，この式をH17までコピーする。",
+      "I6に設定する次の式の空欄(a)～(c)にあてはまる適切なものを選び，記号で答えなさい。ただし，この式をI17までコピーする。 =IF([a](F6>=[b],[c]>=1000),\"○\",\"\")",
+      "C21に設定する次の式の空欄にあてはまる適切なものを選び，記号で答えなさい。ただし，この式をC24までコピーする。 =[空欄]($G$6:$G$17,$C$6:$C$17,B21)",
+      "E21に設定する式として適切なものを選び，記号で答えなさい。ただし，この式をE24までコピーする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1・ア",
+        "text": "=VLOOKUP(LEFT(A6,3),$A$21:$B$24,2,TRUE)"
+      },
+      {
+        "label_official": "1・イ",
+        "text": "=VLOOKUP(LEFT(A6,3),$A$21:$B$24,2,FALSE)"
+      },
+      {
+        "label_official": "1・ウ",
+        "text": "=HLOOKUP(LEFT(A6,3),$A$21:$B$24,2,FALSE)"
+      },
+      {
+        "label_official": "2・ア",
+        "text": "=RANK(F6,$F$6:$F$17,0)"
+      },
+      {
+        "label_official": "2・イ",
+        "text": "=RANK(G6,$G$6:$G$17,1)"
+      },
+      {
+        "label_official": "2・ウ",
+        "text": "=RANK(G6,$G$6:$G$17,0)"
+      },
+      {
+        "label_official": "3・ア",
+        "text": "G6"
+      },
+      {
+        "label_official": "3・イ",
+        "text": "D6"
+      },
+      {
+        "label_official": "3・ウ",
+        "text": "OR"
+      },
+      {
+        "label_official": "3・エ",
+        "text": "H6"
+      },
+      {
+        "label_official": "3・オ",
+        "text": "AND"
+      },
+      {
+        "label_official": "3・カ",
+        "text": "E6"
+      },
+      {
+        "label_official": "4・ア",
+        "text": "COUNTIFS"
+      },
+      {
+        "label_official": "4・イ",
+        "text": "SEARCH"
+      },
+      {
+        "label_official": "4・ウ",
+        "text": "SUMIFS"
+      },
+      {
+        "label_official": "5・ア",
+        "text": "=C21/SUM($D$21:$D$24)"
+      },
+      {
+        "label_official": "5・イ",
+        "text": "=C21/SUM($C$21:$C$24)"
+      },
+      {
+        "label_official": "5・ウ",
+        "text": "=SUM($D$21:$D$24)/D21"
+      }
+    ],
+    "answer_official_label": "イ ウ ウ/カ/ア ウ イ",
+    "answer_official_by_part": [
+      "イ",
+      "ウ",
+      "ウ/カ/ア",
+      "ウ",
+      "イ"
+    ]
+  },
+  "ask": {
+    "text": "チョコレートの売上分析の条件に従い、各小問で求める答えを出せ。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。チョコレートの売上分析。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の表は、ある店舗におけるチョコレート売上数量一覧表である。作成条件にしたがって、各問いに答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "商品コードは左端3文字の分類コードと分類内の連番からなる。例はCCL01。分類名は左端3文字を使い分類別売上数量分析表から取得する。売上数量計は10月から12月までの合計で、同じ数量はない。順位は売上数量計の降順。備考は12月が11月以上、または売上数量計が1000以上の場合に丸を表示し、どちらでもなければ何も表示しない。分析表は分類名ごとの売上数量計の合計と平均を出す。平均は整数部のみを表示する。構成比率は分類別の売上数量合計を全分類の合計で割り、パーセントで小数第1位まで表示する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "一覧表は6行目から17行目。A列の商品コード、B列の商品名、C列の分類名、D列からF列の10月、11月、12月の売上数量、G列の計、H列の順位、I列の備考です。表を上からコード、3か月の数量、計、順位、備考の順に読みます。CCL01、233、378、370、981、3位、空欄。CLK01、236、284、396、916、7位、丸。CCL02、247、335、330、912、8位、空欄。JCL01、250、223、250、723、12位、丸。CLK02、251、366、360、977、5位、空欄。CLK03、252、399、391、1042、2位、丸。CCL03、260、321、319、900、10位、空欄。JCK01、262、332、384、978、4位、丸。JCL02、279、255、275、809、11位、丸。JCK02、283、345、341、969、6位、空欄。JCL03、342、384、375、1101、1位、丸。JCK03、344、222、338、904、9位、丸。分類別売上数量分析表は21行目から24行目。A列は分類コード、B列は分類名、C列は合計、D列は平均、E列は構成比率です。CCL、チョコレート、2793、931、24.9％。JCL、準チョコレート、2633、878、23.5％。CLK、チョコレート菓子、2935、978、26.2％。JCK、準チョコレート菓子、2851、950、25.4％です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.06",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "問1。C6に設定する式として適切なものを選び、記号で答えなさい。ただし、この式をC17までコピーする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.07",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "問2。H6に設定する式として適切なものを選び、記号で答えなさい。ただし、この式をH17までコピーする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.08",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "問3。I6のIFは、空欄aの関数で、F6が空欄b以上という条件と、空欄cが1000以上という条件を調べます。結果が真なら丸、偽なら空です。I17までコピーします。a、b、cに入るものをそれぞれ1つずつ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.09",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "問4。C21に設定する次の式の空欄にあてはまる適切なものを選び、記号で答えなさい。ただし、この式をC24までコピーする。 イコール 空欄 括弧開き、固定したG列の固定した6行 から 固定したG列の固定した17行、固定したC列の固定した6行 から 固定したC列の固定した17行、B21、括弧閉じ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.10",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "問5。E21に設定する式として適切なものを選び、記号で答えなさい。ただし、この式をE24までコピーする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.11",
+      "role": "choice",
+      "source_ref": "choices[1・ア]",
+      "say": "問1のア。VLOOKUP 括弧開き、LEFT 括弧開き、A6、3、括弧閉じ 、固定したA列の固定した21行 から 固定したB列の固定した24行、2、TRUE、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1・ア"
+    },
+    {
+      "id": "q6.12",
+      "role": "choice",
+      "source_ref": "choices[1・イ]",
+      "say": "問1のイ。VLOOKUP 括弧開き、LEFT 括弧開き、A6、3、括弧閉じ 、固定したA列の固定した21行 から 固定したB列の固定した24行、2、FALSE、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1・イ"
+    },
+    {
+      "id": "q6.13",
+      "role": "choice",
+      "source_ref": "choices[1・ウ]",
+      "say": "問1のウ。HLOOKUP 括弧開き、LEFT 括弧開き、A6、3、括弧閉じ 、固定したA列の固定した21行 から 固定したB列の固定した24行、2、FALSE、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1・ウ"
+    },
+    {
+      "id": "q6.14",
+      "role": "choice",
+      "source_ref": "choices[2・ア]",
+      "say": "問2のア。RANK 括弧開き、F6、固定したF列の固定した6行 から 固定したF列の固定した17行、0、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2・ア"
+    },
+    {
+      "id": "q6.15",
+      "role": "choice",
+      "source_ref": "choices[2・イ]",
+      "say": "問2のイ。RANK 括弧開き、G6、固定したG列の固定した6行 から 固定したG列の固定した17行、1、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2・イ"
+    },
+    {
+      "id": "q6.16",
+      "role": "choice",
+      "source_ref": "choices[2・ウ]",
+      "say": "問2のウ。RANK 括弧開き、G6、固定したG列の固定した6行 から 固定したG列の固定した17行、0、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2・ウ"
+    },
+    {
+      "id": "q6.17",
+      "role": "choice",
+      "source_ref": "choices[3・ア]",
+      "say": "問3のア。G6。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3・ア"
+    },
+    {
+      "id": "q6.18",
+      "role": "choice",
+      "source_ref": "choices[3・イ]",
+      "say": "問3のイ。D6。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3・イ"
+    },
+    {
+      "id": "q6.19",
+      "role": "choice",
+      "source_ref": "choices[3・ウ]",
+      "say": "問3のウ。OR。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3・ウ"
+    },
+    {
+      "id": "q6.20",
+      "role": "choice",
+      "source_ref": "choices[3・エ]",
+      "say": "問3のエ。H6。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3・エ"
+    },
+    {
+      "id": "q6.21",
+      "role": "choice",
+      "source_ref": "choices[3・オ]",
+      "say": "問3のオ。AND。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3・オ"
+    },
+    {
+      "id": "q6.22",
+      "role": "choice",
+      "source_ref": "choices[3・カ]",
+      "say": "問3のカ。E6。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3・カ"
+    },
+    {
+      "id": "q6.23",
+      "role": "choice",
+      "source_ref": "choices[4・ア]",
+      "say": "問4のア。COUNTIFS。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4・ア"
+    },
+    {
+      "id": "q6.24",
+      "role": "choice",
+      "source_ref": "choices[4・イ]",
+      "say": "問4のイ。SEARCH。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4・イ"
+    },
+    {
+      "id": "q6.25",
+      "role": "choice",
+      "source_ref": "choices[4・ウ]",
+      "say": "問4のウ。SUMIFS。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4・ウ"
+    },
+    {
+      "id": "q6.26",
+      "role": "choice",
+      "source_ref": "choices[5・ア]",
+      "say": "問5のア。C21 割る SUM 括弧開き、固定したD列の固定した21行 から 固定したD列の固定した24行、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5・ア"
+    },
+    {
+      "id": "q6.27",
+      "role": "choice",
+      "source_ref": "choices[5・イ]",
+      "say": "問5のイ。C21 割る SUM 括弧開き、固定したC列の固定した21行 から 固定したC列の固定した24行、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5・イ"
+    },
+    {
+      "id": "q6.28",
+      "role": "choice",
+      "source_ref": "choices[5・ウ]",
+      "say": "問5のウ。SUM 括弧開き、固定したD列の固定した21行 から 固定したD列の固定した24行、括弧閉じ 割る D21。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5・ウ"
+    },
+    {
+      "id": "q6.29",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "チョコレートの売上分析の条件に従い、各小問で求める答えを出せ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.30",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解です。問1。イ。VLOOKUP 括弧開き、LEFT 括弧開き、A6、3、括弧閉じ 、固定したA列の固定した21行 から 固定したB列の固定した24行、2、FALSE、括弧閉じ。問2。ウ。RANK 括弧開き、G6、固定したG列の固定した6行 から 固定したG列の固定した17行、0、括弧閉じ。問3。ウ。OR。カ。E6。ア。G6。問4。ウ。SUMIFS。問5。イ。C21 割る SUM 括弧開き、固定したC列の固定した21行 から 固定したC列の固定した24行、括弧閉じ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.31",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問1。答えはイ。LEFTで商品コードの先頭3文字を切り出します。分類表のA列で縦に完全一致を探して、第2列の分類名を返します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.32",
+      "role": "reason",
+      "source_ref": "choices[1・ア]",
+      "say": "ア、VLOOKUP 括弧開き、という内容です。TRUEは近い値も候補にし、コードが完全に一致するとは限りません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1・ア"
+    },
+    {
+      "id": "q6.33",
+      "role": "reason",
+      "source_ref": "choices[1・イ]",
+      "say": "イ、VLOOKUP 括弧開き、という内容です。固定した分類表の左列で完全一致を探します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1・イ"
+    },
+    {
+      "id": "q6.34",
+      "role": "reason",
+      "source_ref": "choices[1・ウ]",
+      "say": "ウ、HLOOKUP 括弧開き、という内容です。横一列の見出しを探す関数です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1・ウ"
+    },
+    {
+      "id": "q6.35",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問2。答えはウ。3か月の計があるG列を使います。RANKの最後が0なら数が大きい順に順位を付けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.36",
+      "role": "reason",
+      "source_ref": "choices[2・ア]",
+      "say": "ア、RANK 括弧開き、F6、固定したF列の固定した6行 から 固定したF列の固定した17行、0、括弧閉じ。F列は12月だけの数量です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2・ア"
+    },
+    {
+      "id": "q6.37",
+      "role": "reason",
+      "source_ref": "choices[2・イ]",
+      "say": "イ、RANK 括弧開き、G6、固定したG列の固定した6行 から 固定したG列の固定した17行、1、括弧閉じ。順位が小さい数量から付きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2・イ"
+    },
+    {
+      "id": "q6.38",
+      "role": "reason",
+      "source_ref": "choices[2・ウ]",
+      "say": "ウ、RANK 括弧開き、G6、固定したG列の固定した6行 から 固定したG列の固定した17行、0、括弧閉じ。固定範囲G6からG17を大きい順に並べた順位です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2・ウ"
+    },
+    {
+      "id": "q6.39",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問3。答えはウ、カ、ア。aはどちらか1つ成立でよいORです。bは11月のE6、cは12月だけでなく合計を使うのでG6です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.40",
+      "role": "reason",
+      "source_ref": "choices[3・ア]",
+      "say": "ア、G6。3か月の数量計なのでcに入ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3・ア"
+    },
+    {
+      "id": "q6.41",
+      "role": "reason",
+      "source_ref": "choices[3・イ]",
+      "say": "イ、D6。10月の数量です。必要なのは11月です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3・イ"
+    },
+    {
+      "id": "q6.42",
+      "role": "reason",
+      "source_ref": "choices[3・ウ]",
+      "say": "ウ、OR。どちらかを満たせばよい判定なのでaに入ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3・ウ"
+    },
+    {
+      "id": "q6.43",
+      "role": "reason",
+      "source_ref": "choices[3・エ]",
+      "say": "エ、H6。順位が入っており、売上数量ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3・エ"
+    },
+    {
+      "id": "q6.44",
+      "role": "reason",
+      "source_ref": "choices[3・オ]",
+      "say": "オ、AND。両方を満たさないと丸が付かなくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3・オ"
+    },
+    {
+      "id": "q6.45",
+      "role": "reason",
+      "source_ref": "choices[3・カ]",
+      "say": "カ、E6。11月の数量なのでbに入ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3・カ"
+    },
+    {
+      "id": "q6.46",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問4。答えはウ。分類名の列がB21の分類名と一致した行だけ、G列の売上数量計を足します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.47",
+      "role": "reason",
+      "source_ref": "choices[4・ア]",
+      "say": "ア、COUNTIFS。行の件数を数えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4・ア"
+    },
+    {
+      "id": "q6.48",
+      "role": "reason",
+      "source_ref": "choices[4・イ]",
+      "say": "イ、SEARCH。文字の位置を探す関数です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4・イ"
+    },
+    {
+      "id": "q6.49",
+      "role": "reason",
+      "source_ref": "choices[4・ウ]",
+      "say": "ウ、SUMIFS。条件と一致する行の数値を合計します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4・ウ"
+    },
+    {
+      "id": "q6.50",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問5。答えはイ。分子はその分類の数量合計、分母は4分類の数量合計です。コピーしても合計範囲は固定します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.51",
+      "role": "reason",
+      "source_ref": "choices[5・ア]",
+      "say": "ア、C21 割る SUM 括弧開き、固定したD列の固定した21行 から 固定したD列の固定した24行、括弧閉じ。分母が平均の列です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5・ア"
+    },
+    {
+      "id": "q6.52",
+      "role": "reason",
+      "source_ref": "choices[5・イ]",
+      "say": "イ、C21 割る SUM 括弧開き、固定したC列の固定した21行 から 固定したC列の固定した24行、括弧閉じ。その分類の合計を全分類の合計で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5・イ"
+    },
+    {
+      "id": "q6.53",
+      "role": "reason",
+      "source_ref": "choices[5・ウ]",
+      "say": "ウ、SUM 括弧開き、固定したD列の固定した21行 から 固定したD列の固定した24行、括弧閉じ 割る D21。平均の列を使い、しかも全体を個別で割っています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5・ウ"
+    },
+    {
+      "id": "q6.54",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "式の目的を、検索、順位、条件判定、合計、割合のどれかに決めてから範囲を確認しましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1・ア",
+      "verdict": "incorrect",
+      "judgement_span": "=VLOOKUP(LEFT(A6,3),$A$21:$B$24,2,TRUE)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.32"
+      ]
+    },
+    {
+      "choice_label": "1・イ",
+      "verdict": "correct",
+      "judgement_span": "=VLOOKUP(LEFT(A6,3),$A$21:$B$24,2,FALSE)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.33"
+      ]
+    },
+    {
+      "choice_label": "1・ウ",
+      "verdict": "incorrect",
+      "judgement_span": "=HLOOKUP(LEFT(A6,3),$A$21:$B$24,2,FALSE)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.34"
+      ]
+    },
+    {
+      "choice_label": "2・ア",
+      "verdict": "incorrect",
+      "judgement_span": "=RANK(F6,$F$6:$F$17,0)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.36"
+      ]
+    },
+    {
+      "choice_label": "2・イ",
+      "verdict": "incorrect",
+      "judgement_span": "=RANK(G6,$G$6:$G$17,1)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.37"
+      ]
+    },
+    {
+      "choice_label": "2・ウ",
+      "verdict": "correct",
+      "judgement_span": "=RANK(G6,$G$6:$G$17,0)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.38"
+      ]
+    },
+    {
+      "choice_label": "3・ア",
+      "verdict": "correct",
+      "judgement_span": "G6",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.40"
+      ]
+    },
+    {
+      "choice_label": "3・イ",
+      "verdict": "incorrect",
+      "judgement_span": "D6",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.41"
+      ]
+    },
+    {
+      "choice_label": "3・ウ",
+      "verdict": "correct",
+      "judgement_span": "OR",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.42"
+      ]
+    },
+    {
+      "choice_label": "3・エ",
+      "verdict": "incorrect",
+      "judgement_span": "H6",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.43"
+      ]
+    },
+    {
+      "choice_label": "3・オ",
+      "verdict": "incorrect",
+      "judgement_span": "AND",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.44"
+      ]
+    },
+    {
+      "choice_label": "3・カ",
+      "verdict": "correct",
+      "judgement_span": "E6",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.45"
+      ]
+    },
+    {
+      "choice_label": "4・ア",
+      "verdict": "incorrect",
+      "judgement_span": "COUNTIFS",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.47"
+      ]
+    },
+    {
+      "choice_label": "4・イ",
+      "verdict": "incorrect",
+      "judgement_span": "SEARCH",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.48"
+      ]
+    },
+    {
+      "choice_label": "4・ウ",
+      "verdict": "correct",
+      "judgement_span": "SUMIFS",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.49"
+      ]
+    },
+    {
+      "choice_label": "5・ア",
+      "verdict": "incorrect",
+      "judgement_span": "=C21/SUM($D$21:$D$24)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.51"
+      ]
+    },
+    {
+      "choice_label": "5・イ",
+      "verdict": "correct",
+      "judgement_span": "=C21/SUM($C$21:$C$24)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.52"
+      ]
+    },
+    {
+      "choice_label": "5・ウ",
+      "verdict": "incorrect",
+      "judgement_span": "=SUM($D$21:$D$24)/D21",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.53"
+      ]
+    }
+  ],
+  "subquestions": [
+    {
+      "label": "1",
+      "answer": "イ"
+    },
+    {
+      "label": "2",
+      "answer": "ウ"
+    },
+    {
+      "label": "3",
+      "answer": "ウ/カ/ア"
+    },
+    {
+      "label": "4",
+      "answer": "ウ"
+    },
+    {
+      "label": "5",
+      "answer": "イ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の項目や値、図の形や順番を読み上げる。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-zensho-info-business-2-q6-1.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q6.31",
+      "kind": "steps",
+      "title": "チョコレートの売上分析",
+      "rows": [
+        [
+          "問1",
+          "イ"
+        ],
+        [
+          "判断",
+          "LEFTで商品コードの先頭3文字を切り出します"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q6.35",
+      "kind": "steps",
+      "title": "チョコレートの売上分析",
+      "rows": [
+        [
+          "問2",
+          "ウ"
+        ],
+        [
+          "判断",
+          "3か月の計があるG列を使います"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q6.39",
+      "kind": "steps",
+      "title": "チョコレートの売上分析",
+      "rows": [
+        [
+          "問3",
+          "ウ、カ、ア"
+        ],
+        [
+          "判断",
+          "aはどちらか1つ成立でよいORです"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q6.46",
+      "kind": "steps",
+      "title": "チョコレートの売上分析",
+      "rows": [
+        [
+          "問4",
+          "ウ"
+        ],
+        [
+          "判断",
+          "分類名の列がB21の分類名と一致した行だけ、G列の売上数量計を足します"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q6.50",
+      "kind": "calc",
+      "title": "答えの求め方",
+      "rows": [
+        [
+          "CCLの構成比率",
+          "2,793 ÷ (2,793 + 2,633 + 2,935 + 2,851) ≈ 24.9%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "合計の列",
+          "C21～C24"
+        ],
+        [
+          "表示",
+          "小数第1位まで"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B",
+      "reading": "バイト",
+      "meaning": "データ量の単位"
+    },
+    {
+      "literal": "％",
+      "reading": "パーセント",
+      "meaning": "百分率の単位"
+    },
+    {
+      "literal": "CCL01",
+      "reading": "シー シー エル ゼロ イチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "D",
+      "reading": "ディー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "F",
+      "reading": "エフ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "G",
+      "reading": "ジー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "H",
+      "reading": "エイチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "I",
+      "reading": "アイ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "CLK01",
+      "reading": "シー エル ケー ゼロ イチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "CCL02",
+      "reading": "シー シー エル ゼロ ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "JCL01",
+      "reading": "ジェー シー エル ゼロ イチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "CLK02",
+      "reading": "シー エル ケー ゼロ ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "CLK03",
+      "reading": "シー エル ケー ゼロ サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "CCL03",
+      "reading": "シー シー エル ゼロ サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "JCK01",
+      "reading": "ジェー シー ケー ゼロ イチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "JCL02",
+      "reading": "ジェー シー エル ゼロ ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "JCK02",
+      "reading": "ジェー シー ケー ゼロ ニ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "JCL03",
+      "reading": "ジェー シー エル ゼロ サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "JCK03",
+      "reading": "ジェー シー ケー ゼロ サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E",
+      "reading": "イー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "CCL",
+      "reading": "シー シー エル",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "JCL",
+      "reading": "ジェー シー エル",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "CLK",
+      "reading": "シー エル ケー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "JCK",
+      "reading": "ジェー シー ケー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C6",
+      "reading": "シー ロク",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C17",
+      "reading": "シー イチ ナナ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "H6",
+      "reading": "エイチ ロク",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "H17",
+      "reading": "エイチ イチ ナナ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "I6",
+      "reading": "アイ ロク",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "IF",
+      "reading": "アイ エフ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "a",
+      "reading": "エー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "F6",
+      "reading": "エフ ロク",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "b",
+      "reading": "ビー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "c",
+      "reading": "シー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "I17",
+      "reading": "アイ イチ ナナ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C21",
+      "reading": "シー ニ イチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C24",
+      "reading": "シー ニ ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "B21",
+      "reading": "ビー ニ イチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E21",
+      "reading": "イー ニ イチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E24",
+      "reading": "イー ニ ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "VLOOKUP",
+      "reading": "ブイ エル オー オー ケー ユー ピー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "LEFT",
+      "reading": "エル イー エフ ティー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "A6",
+      "reading": "エー ロク",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "TRUE",
+      "reading": "ティー アール ユー イー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "FALSE",
+      "reading": "エフ エー エル エス イー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "HLOOKUP",
+      "reading": "エイチ エル オー オー ケー ユー ピー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "RANK",
+      "reading": "アール エー エヌ ケー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "G6",
+      "reading": "ジー ロク",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "D6",
+      "reading": "ディー ロク",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "OR",
+      "reading": "オー アール",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "AND",
+      "reading": "エー エヌ ディー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E6",
+      "reading": "イー ロク",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "COUNTIFS",
+      "reading": "シー オー ユー エヌ ティー アイ エフ エス",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "SEARCH",
+      "reading": "エス イー エー アール シー エイチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "SUMIFS",
+      "reading": "エス ユー エム アイ エフ エス",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "SUM",
+      "reading": "エス ユー エム",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "D21",
+      "reading": "ディー ニ イチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "G17",
+      "reading": "ジー イチ ナナ",
+      "meaning": "設問の原表記"
+    }
+  ]
+}

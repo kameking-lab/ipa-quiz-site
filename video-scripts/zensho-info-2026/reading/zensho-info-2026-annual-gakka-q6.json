@@ -1,0 +1,916 @@
+{
+  "question_id": "zensho-info-2026-annual-gakka-q6",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/info_75_1_bus.pdf#page=8",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/info_75_1_bus.pdf#page=15",
+    "attribution": "出典：公益財団法人 全国商業高等学校協会 第75回 情報処理検定 ビジネス情報1級 【6】"
+  },
+  "original": {
+    "prompt": "次の各問いに答えなさい。",
+    "conditions": [
+      "「予測売上金額」は，「降水量(mm)」，「売上金額」の記録と「予測降水量(mm)」をもとに表示する。F4に設定する次の式の空欄をうめなさい。ただし，「降水量(mm)」と「売上金額」には相関関係が認められるものとする。 =[空欄](F3,C4:C123,B4:B123)",
+      "机は，縦6台×横5台で30台ずつ3教室分ある。ノートパソコンは，教室の前側の左から横に一つの机に1台ずつ「パソコン番号」順に置いている。D4に設定する次の式の空欄をうめなさい。ただし，空欄にはすべて同じものが入り，この式をD93までコピーする。 =IF(MOD(A4-1000,[空欄])=0,[空欄],MOD(A4-1000,[空欄]))",
+      "平均走行距離は走行距離記録表の「走行距離」を「学年」，「性別」ごとに求め，小数第1位未満を四捨五入して表示する。G4に設定する次の式の空欄にあてはまる適切なものを選び，記号で答えなさい。ただし，この式をI5までコピーする。 =ROUND(AVERAGEIFS([空欄]),1)",
+      "通勤時間は10分単位で回答されており，従業員の人数は31人である。E5に次の式が設定されているとき，表示される適切なものを選び，記号で答えなさい。 =MEDIAN(B4:B34)",
+      "H7には次の式が設定されている。この式について，適切なことを述べているものを選び，記号で答えなさい。 =DCOUNT(A3:E329,1,G3:I5)"
+    ],
+    "choices": [
+      {
+        "label_official": "3・ア",
+        "text": "$D$4:$D$30,$A$4:$A$30,$G3,$C$4:$C$30,F$4"
+      },
+      {
+        "label_official": "3・イ",
+        "text": "$D$4:$D$30,$A$4:$A$30,G$3,$C$4:$C$30,$F4"
+      },
+      {
+        "label_official": "3・ウ",
+        "text": "$D$4:$D$30,G$3,$A$4:$A$30,$F4,$C$4:$C$30"
+      },
+      {
+        "label_official": "4・ア",
+        "text": "65"
+      },
+      {
+        "label_official": "4・イ",
+        "text": "70"
+      },
+      {
+        "label_official": "4・ウ",
+        "text": "80"
+      },
+      {
+        "label_official": "5・ア",
+        "text": "年齢が20歳未満でかつ滞在時間が120分以上の人数、または年齢が20歳未満でかつ貸出冊数が5冊以上の人数。"
+      },
+      {
+        "label_official": "5・イ",
+        "text": "年齢が20歳未満かまたは滞在時間が120分以上の人数、かつ年齢が20歳未満かまたは貸出冊数が5冊以上の人数。"
+      },
+      {
+        "label_official": "5・ウ",
+        "text": "年齢が20歳未満でかつ滞在時間が120分以上の人数、かつ年齢が20歳未満でかつ貸出冊数が5冊以上の人数。"
+      }
+    ],
+    "answer_official_label": "FORECAST 5 イ ウ ア",
+    "answer_official_by_part": [
+      "FORECAST",
+      "5",
+      "イ",
+      "ウ",
+      "ア"
+    ]
+  },
+  "ask": {
+    "text": "表計算の予測と集計の条件に従い、各小問で求める答えを出せ。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。表計算の予測と集計。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各問いに答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "問1。歴代記録はA列が年月、B列が降水量mm、C列が売上金額。B4からB123とC4からC123が対応します。予測降水量F3は150.0mmです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.05",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "問2。A列の番号は1001から1090、B列は教室名、C列は前からの位置、D列は左からの位置です。先頭の1001から1005は前から1列目、1006からは2列目です。1088から1090は講義室Cで前から6列目、左から3、4、5列目です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.06",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "問3。元の記録のA列は学年、B列は名前、C列は性別、D列は走行距離kmで、4行目から30行目です。集計先はG3からI3に1、2、3年、F4とF5に男、女です。例の男子の距離平均は36.3、43.0、36.2km。女子は23.5、26.3、29.6kmです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.07",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "問4。B4からB34に31人の通勤時間があります。グラフの10分から120分まで、10分ずつ上がる各区間の人数は、順に1、1、2、2、2、3、4、4、5、3、2、2人です。時間が短い順に見ます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.08",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "問5。A列は利用者番号、B列は年齢、C列は貸出冊数、D列は返却冊数、E列は滞在時間です。集計条件はG列が年齢、H列が貸出冊数、I列が滞在時間です。4行目は年齢20歳未満かつ滞在時間120分以上。5行目は年齢20歳未満かつ貸出5冊以上です。総利用人数326人、該当人数は12人と表示されています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.09",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問1。降水量と売上金額には相関関係があります。F3の予測降水量から売上を見積もります。式の引数は順にF3、C4からC123、B4からB123です。関数名を答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.10",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "問2。各教室は縦6台、横5台、30台で、3教室あります。番号順に前の左端から横に置きます。D4は、A4から1000を引いて空欄の値で割った余りが0なら、空欄の値を返します。それ以外なら余りを返します。どの空欄も同じ値です。D93までコピーするとき、空欄を答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.11",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "問3。学年と性別ごとに平均の距離を求め、小数第1位までに丸めます。G4のROUNDで囲んだAVERAGEIFSの引数を選びなさい。G4からI5までコピーします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.12",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "問4。10分単位の31人の通勤時間がB4からB34にあります。E5でMEDIANを使うと、表示される値はどれですか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.13",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "問5。H7のDCOUNTは範囲A3からE329の1列目を数えます。条件範囲はG3からI5です。どの利用者を数えるか、適切な説明を1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.14",
+      "role": "choice",
+      "source_ref": "choices[3・ア]",
+      "say": "問3のア。固定したD列の固定した4行 から 固定したD列の固定した30行、固定したA列の固定した4行 から 固定したA列の固定した30行、列を固定したG3、固定したC列の固定した4行 から 固定したC列の固定した30行、行を固定したF4。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3・ア"
+    },
+    {
+      "id": "q6.15",
+      "role": "choice",
+      "source_ref": "choices[3・イ]",
+      "say": "問3のイ。固定したD列の固定した4行 から 固定したD列の固定した30行、固定したA列の固定した4行 から 固定したA列の固定した30行、行を固定したG3、固定したC列の固定した4行 から 固定したC列の固定した30行、列を固定したF4。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3・イ"
+    },
+    {
+      "id": "q6.16",
+      "role": "choice",
+      "source_ref": "choices[3・ウ]",
+      "say": "問3のウ。固定したD列の固定した4行 から 固定したD列の固定した30行、行を固定したG3、固定したA列の固定した4行 から 固定したA列の固定した30行、列を固定したF4、固定したC列の固定した4行 から 固定したC列の固定した30行。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3・ウ"
+    },
+    {
+      "id": "q6.17",
+      "role": "choice",
+      "source_ref": "choices[4・ア]",
+      "say": "問4のア。65。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4・ア"
+    },
+    {
+      "id": "q6.18",
+      "role": "choice",
+      "source_ref": "choices[4・イ]",
+      "say": "問4のイ。70。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4・イ"
+    },
+    {
+      "id": "q6.19",
+      "role": "choice",
+      "source_ref": "choices[4・ウ]",
+      "say": "問4のウ。80。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4・ウ"
+    },
+    {
+      "id": "q6.20",
+      "role": "choice",
+      "source_ref": "choices[5・ア]",
+      "say": "問5のア。年齢が20歳未満でかつ滞在時間が120分以上の人数、または年齢が20歳未満でかつ貸出冊数が5冊以上の人数。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5・ア"
+    },
+    {
+      "id": "q6.21",
+      "role": "choice",
+      "source_ref": "choices[5・イ]",
+      "say": "問5のイ。年齢が20歳未満かまたは滞在時間が120分以上の人数、かつ年齢が20歳未満かまたは貸出冊数が5冊以上の人数。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5・イ"
+    },
+    {
+      "id": "q6.22",
+      "role": "choice",
+      "source_ref": "choices[5・ウ]",
+      "say": "問5のウ。年齢が20歳未満でかつ滞在時間が120分以上の人数、かつ年齢が20歳未満でかつ貸出冊数が5冊以上の人数。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5・ウ"
+    },
+    {
+      "id": "q6.23",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "表計算の予測と集計の条件に従い、各小問で求める答えを出せ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.24",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解です。問1。FORECAST。問2。5。問3。イ。固定したD列の固定した4行 から 固定したD列の固定した30行、固定したA列の固定した4行 から 固定したA列の固定した30行、行を固定したG3、固定したC列の固定した4行 から 固定したC列の固定した30行、列を固定したF4。問4。ウ。80。問5。ア。年齢が20歳未満でかつ滞在時間が120分以上の人数、または年齢が20歳未満でかつ貸出冊数が5冊以上の人数。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.25",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問1。答えはFORECAST。入力する降水量に対し、過去の降水量と売上金額の関係から売上金額を見積もります。FORECASTでは未知の値に対応するF3、過去の売上、過去の降水量の順に渡します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.26",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問2。答えは5。横が5台なので5で割った余りを使います。1005では5を5で割った余りが0なので、右端の5を返します。1006では余り1で、次の行の左端です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.27",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問3。答えはイ。条件付き平均の引数は、平均の範囲、学年の列と学年の値、性別の列と性別の値の順です。学年の見出しは3行目固定、性別の見出しはF列固定です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.28",
+      "role": "reason",
+      "source_ref": "choices[3・ア]",
+      "say": "ア、固定したD列の固定した4行 から 固定したD列の固定した30行、という内容です。学年のG列と性別の4行目の固定が逆です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3・ア"
+    },
+    {
+      "id": "q6.29",
+      "role": "reason",
+      "source_ref": "choices[3・イ]",
+      "say": "イ、固定したD列の固定した4行 から 固定したD列の固定した30行、という内容です。横にコピーすると学年、縦にコピーすると性別の値だけが移ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3・イ"
+    },
+    {
+      "id": "q6.30",
+      "role": "reason",
+      "source_ref": "choices[3・ウ]",
+      "say": "ウ、固定したD列の固定した4行 から 固定したD列の固定した30行、という内容です。条件の範囲より先に見出しの値を書いています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3・ウ"
+    },
+    {
+      "id": "q6.31",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問4。答えはウ。31人を短い順に並べた場合の16番目が中央値です。70分までで15人です。80分の4人は16番目から19番目になるので、16番目は80分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.32",
+      "role": "reason",
+      "source_ref": "choices[4・ア]",
+      "say": "ア、65。31人の真ん中は1人分の値で、回答は10分単位です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4・ア"
+    },
+    {
+      "id": "q6.33",
+      "role": "reason",
+      "source_ref": "choices[4・イ]",
+      "say": "イ、70。70分まででは15人で、16番目に届きません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4・イ"
+    },
+    {
+      "id": "q6.34",
+      "role": "reason",
+      "source_ref": "choices[4・ウ]",
+      "say": "ウ、80。16番目は80分のグループに入ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4・ウ"
+    },
+    {
+      "id": "q6.35",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問5。答えはア。DCOUNTでは同じ条件行をすべて満たす人を数えます。条件行が2つあると、どちらか1行を満たせば数えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.36",
+      "role": "reason",
+      "source_ref": "choices[5・ア]",
+      "say": "ア、年齢が20歳未満でかつ滞在時間が120分以上の人数、または年齢が20歳未満でかつ貸出冊数が5冊以上の人数。同じ行はかつ、異なる行はまたはです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5・ア"
+    },
+    {
+      "id": "q6.37",
+      "role": "reason",
+      "source_ref": "choices[5・イ]",
+      "say": "イ、年齢が20歳未満かまたは滞在時間が120分以上の人数、かつ年齢が20歳未満かまたは貸出冊数が5冊以上の人数。行内と行どうしの関係が逆です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5・イ"
+    },
+    {
+      "id": "q6.38",
+      "role": "reason",
+      "source_ref": "choices[5・ウ]",
+      "say": "ウ、年齢が20歳未満でかつ滞在時間が120分以上の人数、かつ年齢が20歳未満でかつ貸出冊数が5冊以上の人数。両方の行を満たす必要はありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5・ウ"
+    },
+    {
+      "id": "q6.39",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "表計算の式では、何を計算するかと、どの行や列を条件に使うかを確かめましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3・ア",
+      "verdict": "incorrect",
+      "judgement_span": "$D$4:$D$30,$A$4:$A$30,$G3,$C$4:$C$30,F$4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.28"
+      ]
+    },
+    {
+      "choice_label": "3・イ",
+      "verdict": "correct",
+      "judgement_span": "$D$4:$D$30,$A$4:$A$30,G$3,$C$4:$C$30,$F4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.29"
+      ]
+    },
+    {
+      "choice_label": "3・ウ",
+      "verdict": "incorrect",
+      "judgement_span": "$D$4:$D$30,G$3,$A$4:$A$30,$F4,$C$4:$C$30",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.30"
+      ]
+    },
+    {
+      "choice_label": "4・ア",
+      "verdict": "incorrect",
+      "judgement_span": "65",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.32"
+      ]
+    },
+    {
+      "choice_label": "4・イ",
+      "verdict": "incorrect",
+      "judgement_span": "70",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.33"
+      ]
+    },
+    {
+      "choice_label": "4・ウ",
+      "verdict": "correct",
+      "judgement_span": "80",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.34"
+      ]
+    },
+    {
+      "choice_label": "5・ア",
+      "verdict": "correct",
+      "judgement_span": "年齢が20歳未満でかつ滞在時間が120分以上の人数、または年齢が20歳未満でかつ貸出冊数が5冊以上の人数。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.36"
+      ]
+    },
+    {
+      "choice_label": "5・イ",
+      "verdict": "incorrect",
+      "judgement_span": "年齢が20歳未満かまたは滞在時間が120分以上の人数、かつ年齢が20歳未満かまたは貸出冊数が5冊以上の人数。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.37"
+      ]
+    },
+    {
+      "choice_label": "5・ウ",
+      "verdict": "incorrect",
+      "judgement_span": "年齢が20歳未満でかつ滞在時間が120分以上の人数、かつ年齢が20歳未満でかつ貸出冊数が5冊以上の人数。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.38"
+      ]
+    }
+  ],
+  "subquestions": [
+    {
+      "label": "1",
+      "answer": "FORECAST"
+    },
+    {
+      "label": "2",
+      "answer": "5"
+    },
+    {
+      "label": "3",
+      "answer": "イ"
+    },
+    {
+      "label": "4",
+      "answer": "ウ"
+    },
+    {
+      "label": "5",
+      "answer": "ア"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の項目や値、図の形や順番を読み上げる。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-gakka-q6-1.png"
+    },
+    {
+      "id": "figure2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の項目や値、図の形や順番を読み上げる。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-gakka-q6-2.png"
+    },
+    {
+      "id": "figure3",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の項目や値、図の形や順番を読み上げる。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-gakka-q6-3.png"
+    },
+    {
+      "id": "figure4",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の項目や値、図の形や順番を読み上げる。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-gakka-q6-4.png"
+    },
+    {
+      "id": "figure5",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の項目や値、図の形や順番を読み上げる。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-gakka-q6-5.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q6.25",
+      "kind": "steps",
+      "title": "表計算の予測と集計",
+      "rows": [
+        [
+          "問1",
+          "FORECAST"
+        ],
+        [
+          "判断",
+          "入力する降水量に対し、過去の降水量と売上金額の関係から売上金額を見積もります"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q6.26",
+      "kind": "calc",
+      "title": "答えの求め方",
+      "rows": [
+        [
+          "1005",
+          "余り0 → 5"
+        ],
+        [
+          "1006",
+          "余り1 → 1"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "横の台数",
+          "5台"
+        ],
+        [
+          "番号から引く数",
+          "1,000"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q6.27",
+      "kind": "steps",
+      "title": "表計算の予測と集計",
+      "rows": [
+        [
+          "問3",
+          "イ"
+        ],
+        [
+          "判断",
+          "条件付き平均の引数は、平均の範囲、学年の列と学年の値、性別の列と性別の値の順です"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q6.31",
+      "kind": "calc",
+      "title": "答えの求め方",
+      "rows": [
+        [
+          "31人の真ん中",
+          "16番目"
+        ],
+        [
+          "70分以下",
+          "15人"
+        ],
+        [
+          "80分",
+          "16～19番目"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "従業員",
+          "31人"
+        ],
+        [
+          "回答の刻み",
+          "10分"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q6.35",
+      "kind": "steps",
+      "title": "表計算の予測と集計",
+      "rows": [
+        [
+          "問5",
+          "ア"
+        ],
+        [
+          "判断",
+          "DCOUNTでは同じ条件行をすべて満たす人を数えます"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B",
+      "reading": "バイト",
+      "meaning": "データ量の単位"
+    },
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "mm",
+      "reading": "エム エム",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "B4",
+      "reading": "ビー ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "B123",
+      "reading": "ビー イチ ニ サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C4",
+      "reading": "シー ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C123",
+      "reading": "シー イチ ニ サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "F3",
+      "reading": "エフ サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "D",
+      "reading": "ディー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "km",
+      "reading": "ケー エム",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "G3",
+      "reading": "ジー サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "I3",
+      "reading": "アイ サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "F4",
+      "reading": "エフ ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "F5",
+      "reading": "エフ ゴ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "B34",
+      "reading": "ビー サン ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E",
+      "reading": "イー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "G",
+      "reading": "ジー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "H",
+      "reading": "エイチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "I",
+      "reading": "アイ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "D4",
+      "reading": "ディー ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "A4",
+      "reading": "エー ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "D93",
+      "reading": "ディー キュウ サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "G4",
+      "reading": "ジー ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "ROUND",
+      "reading": "アール オー ユー エヌ ディー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "AVERAGEIFS",
+      "reading": "エー ブイ イー アール エー ジー イー アイ エフ エス",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "I5",
+      "reading": "アイ ゴ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E5",
+      "reading": "イー ゴ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "MEDIAN",
+      "reading": "エム イー ディー アイ エー エヌ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "H7",
+      "reading": "エイチ ナナ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "DCOUNT",
+      "reading": "ディー シー オー ユー エヌ ティー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "A3",
+      "reading": "エー サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E329",
+      "reading": "イー サン ニ キュウ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "FORECAST",
+      "reading": "エフ オー アール イー シー エー エス ティー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "F",
+      "reading": "エフ",
+      "meaning": "設問の原表記"
+    }
+  ]
+}
