@@ -1,0 +1,195 @@
+{
+  "question_id": "aviation-comm-2026-august-eikaiwa-q2",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/koku-tu-eigo_kaiwa.pdf#page=1",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/koku-tu-eigo-kaito.pdf#page=1"
+  },
+  "original": {
+    "prompt": "The lectures of the professor of applied physics are always full because his explanations are so straightforward. Why are the professor's lectures so popular?",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Due to his grading not being so strict."
+      },
+      {
+        "label_official": "2",
+        "text": "Due to his explanations being easy to understand."
+      },
+      {
+        "label_official": "3",
+        "text": "Due to how he engages with many popular clubs at the college."
+      },
+      {
+        "label_official": "4",
+        "text": "Due to his achievements being highly regarded in academic society."
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "応用物理学の教授の講義が人気の理由として、最も適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問Q-2。応用物理学の講義。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "The lectures of the professor of applied physics are always full because his explanations are so straightforward. Why are the professor's lectures so popular?",
+      "transform_codes": [],
+      "choice_label": null,
+      "language": "en"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1。Due to his grading not being so strict.。",
+      "transform_codes": [],
+      "choice_label": "1",
+      "language": "en"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2。Due to his explanations being easy to understand.。",
+      "transform_codes": [],
+      "choice_label": "2",
+      "language": "en"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3。Due to how he engages with many popular clubs at the college.。",
+      "transform_codes": [],
+      "choice_label": "3",
+      "language": "en"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4。Due to his achievements being highly regarded in academic society.。",
+      "transform_codes": [],
+      "choice_label": "4",
+      "language": "en"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "応用物理学の教授の講義が人気の理由として、最も適切なものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "answer-8",
+      "role": "answer",
+      "source_ref": "answer",
+      "say": "公式正答は、2です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "講義がいつも満員だと述べたあと、because がその理由を導きます。直後の his explanations are so straightforward は「教授の説明がとても明快だ」という意味です。質問の Why に答えるには、この理由を easy to understand と言い換えた選択肢を探します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1。「Due to his grading not being so strict.」。grading は採点を指します。本文で評価されているのは教え方です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2。「Due to his explanations being easy to understand.」。easy to understand は説明に使われた straightforward の意味を表します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3。「Due to how he engages with many popular clubs at the college.」。学内クラブへの関与は、because が導く理由に含まれません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4。「Due to his achievements being highly regarded in academic society.」。academic society での業績評価は、講義中の説明の分かりやすさとは別の話です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "why に答えるときは、because に続く理由を拾います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Due to his grading not being so strict.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Due to his explanations being easy to understand.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Due to how he engages with many popular clubs at the college.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Due to his achievements being highly regarded in academic society.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題と採点上の取扱い",
+      "source": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/koku-tu-eigo-kaito.pdf#page=1"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "question_id": "aviation-comm-2026-august-eikaiwa-q1",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/koku-tu-eigo_kaiwa.pdf#page=1",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/koku-tu-eigo-kaito.pdf#page=1"
+  },
+  "original": {
+    "prompt": "My friend was given an antiviral drug and painkillers for his flu. Where had he been?",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "The pharmaceutical company"
+      },
+      {
+        "label_official": "2",
+        "text": "The doctor's office and pharmacy"
+      },
+      {
+        "label_official": "3",
+        "text": "The lecture room of a medical university"
+      },
+      {
+        "label_official": "4",
+        "text": "The chemistry department of a university"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "インフルエンザの薬を受け取る前に友人が行った場所として、最も適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問Q-1。診察と薬の受け取り。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "My friend was given an antiviral drug and painkillers for his flu. Where had he been?",
+      "transform_codes": [],
+      "choice_label": null,
+      "language": "en"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1。The pharmaceutical company。",
+      "transform_codes": [],
+      "choice_label": "1",
+      "language": "en"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2。The doctor's office and pharmacy。",
+      "transform_codes": [],
+      "choice_label": "2",
+      "language": "en"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3。The lecture room of a medical university。",
+      "transform_codes": [],
+      "choice_label": "3",
+      "language": "en"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4。The chemistry department of a university。",
+      "transform_codes": [],
+      "choice_label": "4",
+      "language": "en"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "インフルエンザの薬を受け取る前に友人が行った場所として、最も適切なものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "answer-8",
+      "role": "answer",
+      "source_ref": "answer",
+      "say": "公式正答は、2です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "was given は「与えられた」という受け身で、友人が薬を受け取ったことを表します。for his flu はその薬を使う目的がインフルエンザの治療であることを示します。Where had he been? は薬を受け取るまでにどこへ行ったかを尋ねています。診察を受け、薬を受け取る場所の組合せが自然です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1。「The pharmaceutical company」。製薬会社は薬の開発や製造を行う場所です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2。「The doctor's office and pharmacy」。診療所で診察を受け、薬局で処方薬を受け取る流れに合います。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3。「The lecture room of a medical university」。医学の講義を聴く場所で、患者が診察を受ける場所とは役割が異なります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4。「The chemistry department of a university」。大学の化学科は化学を研究・教育する組織を指します。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "where の質問では、起きた出来事から場所を考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "The pharmaceutical company",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "The doctor's office and pharmacy",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "The lecture room of a medical university",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "The chemistry department of a university",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題と採点上の取扱い",
+      "source": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/koku-tu-eigo-kaito.pdf#page=1"
+    }
+  ]
+}

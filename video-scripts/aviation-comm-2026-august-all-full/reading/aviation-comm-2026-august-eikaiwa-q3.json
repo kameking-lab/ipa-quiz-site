@@ -1,0 +1,195 @@
+{
+  "question_id": "aviation-comm-2026-august-eikaiwa-q3",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/koku-tu-eigo_kaiwa.pdf#page=1",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/koku-tu-eigo-kaito.pdf#page=1"
+  },
+  "original": {
+    "prompt": "The capital city of the country has sprawled out in recent years and the populations of adjacent cities have grown. Do more people live in the neighboring cities now?",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Yes, they do."
+      },
+      {
+        "label_official": "2",
+        "text": "No, not at all."
+      },
+      {
+        "label_official": "3",
+        "text": "No, those cities have grown smaller."
+      },
+      {
+        "label_official": "4",
+        "text": "No, only the population of the capital has increased."
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "近隣都市に以前より多くの人が住んでいるかについて、最も適切な答えを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問Q-3。首都と近隣都市の人口。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "The capital city of the country has sprawled out in recent years and the populations of adjacent cities have grown. Do more people live in the neighboring cities now?",
+      "transform_codes": [],
+      "choice_label": null,
+      "language": "en"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1。Yes, they do.。",
+      "transform_codes": [],
+      "choice_label": "1",
+      "language": "en"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2。No, not at all.。",
+      "transform_codes": [],
+      "choice_label": "2",
+      "language": "en"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3。No, those cities have grown smaller.。",
+      "transform_codes": [],
+      "choice_label": "3",
+      "language": "en"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4。No, only the population of the capital has increased.。",
+      "transform_codes": [],
+      "choice_label": "4",
+      "language": "en"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "近隣都市に以前より多くの人が住んでいるかについて、最も適切な答えを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "answer-8",
+      "role": "answer",
+      "source_ref": "answer",
+      "say": "公式正答は、1です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "首都が近年広がったことと、周辺都市の人口が増えたことが and で結ばれています。後半の主語は the populations of adjacent cities で、have grown はその人口が増加したことを表します。質問中の neighboring cities は adjacent cities の言い換えなので、肯定で答えます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1。「Yes, they do.」。Yes, they do. は周辺都市に以前より多くの人が住むという内容を受けます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2。「No, not at all.」。not at all は増加を全面的に否定します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3。「No, those cities have grown smaller.」。小さくなったという説明は、人口が増えたという文の向きと逆です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4。「No, only the population of the capital has increased.」。only と限定すると、隣接都市の人口増加が抜け落ちます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "人口が増えた場所は、後半の主語から見分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "Yes, they do.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "No, not at all.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "No, those cities have grown smaller.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "No, only the population of the capital has increased.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題と採点上の取扱い",
+      "source": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/koku-tu-eigo-kaito.pdf#page=1"
+    }
+  ]
+}

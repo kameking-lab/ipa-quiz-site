@@ -1,0 +1,232 @@
+{
+  "question_id": "aviation-comm-2026-august-eikaiwa-q4",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/koku-tu-eigo_kaiwa.pdf#page=1",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/koku-tu-eigo-kaito.pdf#page=1"
+  },
+  "original": {
+    "prompt": "You are the pilot of an airplane. When the ATC controller says, \"Climb and maintain FL 350 (flight level three five zero),\" what altitude is your plane flying at right now?",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "35,000 feet"
+      },
+      {
+        "label_official": "2",
+        "text": "350 kilometers"
+      },
+      {
+        "label_official": "3",
+        "text": "Lower than 35,000 feet"
+      },
+      {
+        "label_official": "4",
+        "text": "Higher than 35,000 feet"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "FL 350まで上昇する指示を受けた時点の高度として、最も適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問Q-4。管制からの上昇指示。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "You are the pilot of an airplane. When the ATC controller says, \"Climb and maintain FL 350 (flight level three five zero),\" what altitude is your plane flying at right now?",
+      "transform_codes": [],
+      "choice_label": null,
+      "language": "en"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1。35,000 feet。",
+      "transform_codes": [],
+      "choice_label": "1",
+      "language": "en"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2。350 kilometers。",
+      "transform_codes": [],
+      "choice_label": "2",
+      "language": "en"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3。Lower than 35,000 feet。",
+      "transform_codes": [],
+      "choice_label": "3",
+      "language": "en"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4。Higher than 35,000 feet。",
+      "transform_codes": [],
+      "choice_label": "4",
+      "language": "en"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "FL 350まで上昇する指示を受けた時点の高度として、最も適切なものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "answer-8",
+      "role": "answer",
+      "source_ref": "answer",
+      "say": "公式正答は、3です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "FL 350 は標準気圧を基準にした飛行レベルで、350×100＝35,000 ft に相当します。Climb and maintain では、まず climb の指示で目標の飛行レベルまで上昇し、その後 maintain の指示でそのレベルを維持します。right now が尋ねるのは指示を受けた現在の位置ですから、目標より下にいます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1。「35,000 feet」。35,000 ft 相当は上昇後に維持する目標です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2。「350 kilometers」。飛行レベルの数字は 100 ft 単位で読みます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3。「Lower than 35,000 feet」。現在のレベルが目標より低いため、上昇して到達します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4。「Higher than 35,000 feet」。目標より高い位置から向かうなら descend に相当します。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "目標の高度と今いる高度は、climb と right now で区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "35,000 feet",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "350 kilometers",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Lower than 35,000 feet",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Higher than 35,000 feet",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題と採点上の取扱い",
+      "source": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/koku-tu-eigo-kaito.pdf#page=1"
+    }
+  ],
+  "symbols": [
+    {
+      "original": "ATC",
+      "reading": "エーティーシー"
+    },
+    {
+      "original": "FL 350",
+      "reading": "flight level three five zero"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "summary-14",
+      "kind": "calc",
+      "title": "FL 350の基準",
+      "rows": [
+        [
+          "FLの単位",
+          "100 ft"
+        ],
+        [
+          "目標",
+          "350 × 100 ft＝35,000 ft"
+        ],
+        [
+          "現在",
+          "上昇前なので目標より低い"
+        ]
+      ],
+      "pinned_numbers": [
+        "FL 350",
+        "100 ft",
+        "35,000 ft"
+      ],
+      "caption": "Climb は上昇の指示"
+    }
+  ]
+}
