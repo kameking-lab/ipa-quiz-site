@@ -1,0 +1,177 @@
+{
+  "question_id": "katei-shoku-chori-2025-second-gakka-q39",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shokuJ1_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shokuJ1_kaito.pdf#page=1",
+    "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
+  },
+  "original": {
+    "prompt": "次の食品を準備するとき，何g購入すればよいか計算しなさい。ただし，小数点以下は切り上げて整数で解答欄に記入しなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "63 g"
+  },
+  "ask": {
+    "text": "可食部50 g、廃棄率20%の温州みかんは何g買えばよいですか。小数点以下は切り上げます。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。みかんの購入重量。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食品を準備するとき、何g購入すればよいか計算しなさい。ただし、小数点以下は切り上げて整数で解答欄に記入しなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "表の1行は、食品が温州みかん、可食部が50 g、廃棄率が20%です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask-05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "可食部50 g、廃棄率20%の温州みかんは何g買えばよいですか。小数点以下は切り上げます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は63 gです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-07",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "食べる部分は50 gです。捨てる割合が20%なので、食べられるのは全体の80%です。50 gを0.8で割ると62.5 gです。指定どおり切り上げて63 gです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-08",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "食べられる重さを、全体に占める食べられる割合で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": null,
+      "verdict": "correct",
+      "judgement_span": "63 g",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-07"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の1行は、食品が温州みかん、可食部が50 g、廃棄率が20%です。",
+      "path": "figures/katei-shoku-chori-2025-second-gakka-q39-1.png"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/katei-shoku-chori-2025-second-gakka-q39-1.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-07"
+      ],
+      "kind": "calc",
+      "title": "みかんの購入重量",
+      "rows": [
+        [
+          "可食部の割合",
+          "100 − 20 = 80%"
+        ],
+        [
+          "購入重量",
+          "50 ÷ 0.8 = 62.5 g"
+        ],
+        [
+          "切り上げ",
+          "63 g"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "可食部",
+          "50 g"
+        ],
+        [
+          "廃棄率",
+          "20%"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "質量の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ]
+}

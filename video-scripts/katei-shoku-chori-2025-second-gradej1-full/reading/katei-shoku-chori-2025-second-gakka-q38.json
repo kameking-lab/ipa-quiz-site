@@ -1,0 +1,270 @@
+{
+  "question_id": "katei-shoku-chori-2025-second-gakka-q38",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shokuJ1_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shokuJ1_kaito.pdf#page=1",
+    "attribution": "公益財団法人全国高等学校家庭科教育振興会 第62回 全国高等学校家庭科食物調理技術検定 筆記問題・解答"
+  },
+  "original": {
+    "prompt": "図は高校生の弁当の献立例である。特に不足しているビタミンはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ビタミンA"
+      },
+      {
+        "label_official": "イ",
+        "text": "ビタミンB₁"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ビタミンC"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "高校生の弁当の献立例で、特に不足しているビタミンを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。弁当とビタミン。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は高校生の弁当の献立例である。特に不足しているビタミンはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "献立と材料を順に読みます。飯は米120 g。ミートボールは豚ひき肉80 g、たまねぎ10 g、パン粉5 g、スキムミルク5 g、鶏卵5 g、揚げ油7 gです。さやいんげんと油揚げのいり煮は、さやいんげん20 g、油揚げ10 g。粉ふきいもはじゃがいも40 g、即席漬はきゅうり20 g、くだものはいちご30 gです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ビタミンA。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ビタミンB₁。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ビタミンC。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "高校生の弁当の献立例で、特に不足しているビタミンを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はア、ビタミンAです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「ビタミンA」です。この献立は、にんじんなどのビタミンAを補いやすい緑黄色野菜が少なめです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ビタミンB₁」です。豚ひき肉はビタミンB₁を補います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ビタミンC」です。じゃがいもやいちごからビタミンCを取れます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "献立の材料と、そこから取れるビタミンを対応させます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "ビタミンA",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンB₁",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "献立と材料を順に読みます。飯は米120 g。ミートボールは豚ひき肉80 g、たまねぎ10 g、パン粉5 g、スキムミルク5 g、鶏卵5 g、揚げ油7 gです。さやいんげんと油揚げのいり煮は、さやいんげん20 g、油揚げ10 g。粉ふきいもはじゃがいも40 g、即席漬はきゅうり20 g、くだものはいちご30 gです。",
+      "path": "figures/katei-shoku-chori-2025-second-gakka-q38-1.png"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/katei-shoku-chori-2025-second-gakka-q38-1.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "弁当とビタミン",
+      "rows": [
+        [
+          "ア ビタミンA",
+          "この献立は、にんじんなどのビタミンAを補いやすい緑黄色野菜が少なめです"
+        ],
+        [
+          "イ ビタミンB₁",
+          "豚ひき肉はビタミンB₁を補います"
+        ],
+        [
+          "ウ ビタミンC",
+          "じゃがいもやいちごからビタミンCを取れます"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "質量の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "B₁",
+      "meaning": "ビタミンの種類",
+      "reading": "ビーワン"
+    },
+    {
+      "literal": "A",
+      "meaning": "群記号またはビタミンの種類",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "群記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "ビタミンの種類",
+      "reading": "シー"
+    }
+  ]
+}
