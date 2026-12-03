@@ -2,6 +2,7 @@
   "question_id": "zensho-info-2026-annual-gakka-q6",
   "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
   "source": {
+    "official_question_label": "【6】",
     "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/info_75_1_bus.pdf#page=8",
     "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/info_75_1_bus.pdf#page=15",
     "attribution": "出典：公益財団法人 全国商業高等学校協会 第75回 情報処理検定 ビジネス情報1級 【6】"
@@ -60,10 +61,11 @@
       "イ",
       "ウ",
       "ア"
-    ]
+    ],
+    "answer_official_text": "- 1：FORECAST\n- 2：5\n- 3：イ\n- 4：ウ\n- 5：ア"
   },
   "ask": {
-    "text": "表計算の予測と集計の条件に従い、各小問で求める答えを出せ。",
+    "text": "売上予測、座席、走行距離、通勤時間、図書館の5項目について、式の空欄や結果を答えよ。",
     "direction": "other",
     "selection": "all"
   },
@@ -100,62 +102,7 @@
       "choice_label": null
     },
     {
-      "id": "q6.04",
-      "role": "figure_overview",
-      "source_ref": "figure1",
-      "say": "問1。歴代記録はA列が年月、B列が降水量mm、C列が売上金額。B4からB123とC4からC123が対応します。予測降水量F3は150.0mmです。",
-      "transform_codes": [
-        "figure",
-        "oral_reference"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q6.05",
-      "role": "figure_overview",
-      "source_ref": "figure2",
-      "say": "問2。A列の番号は1001から1090、B列は教室名、C列は前からの位置、D列は左からの位置です。先頭の1001から1005は前から1列目、1006からは2列目です。1088から1090は講義室Cで前から6列目、左から3、4、5列目です。",
-      "transform_codes": [
-        "figure",
-        "oral_reference"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q6.06",
-      "role": "figure_overview",
-      "source_ref": "figure3",
-      "say": "問3。元の記録のA列は学年、B列は名前、C列は性別、D列は走行距離kmで、4行目から30行目です。集計先はG3からI3に1、2、3年、F4とF5に男、女です。例の男子の距離平均は36.3、43.0、36.2km。女子は23.5、26.3、29.6kmです。",
-      "transform_codes": [
-        "figure",
-        "oral_reference"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q6.07",
-      "role": "figure_overview",
-      "source_ref": "figure4",
-      "say": "問4。B4からB34に31人の通勤時間があります。グラフの10分から120分まで、10分ずつ上がる各区間の人数は、順に1、1、2、2、2、3、4、4、5、3、2、2人です。時間が短い順に見ます。",
-      "transform_codes": [
-        "figure",
-        "oral_reference"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q6.08",
-      "role": "figure_overview",
-      "source_ref": "figure5",
-      "say": "問5。A列は利用者番号、B列は年齢、C列は貸出冊数、D列は返却冊数、E列は滞在時間です。集計条件はG列が年齢、H列が貸出冊数、I列が滞在時間です。4行目は年齢20歳未満かつ滞在時間120分以上。5行目は年齢20歳未満かつ貸出5冊以上です。総利用人数326人、該当人数は12人と表示されています。",
-      "transform_codes": [
-        "figure",
-        "oral_reference"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q6.09",
+      "id": "q6.03",
       "role": "condition",
       "source_ref": "conditions[0]",
       "say": "問1。降水量と売上金額には相関関係があります。F3の予測降水量から売上を見積もります。式の引数は順にF3、C4からC123、B4からB123です。関数名を答えなさい。",
@@ -166,7 +113,7 @@
       "choice_label": null
     },
     {
-      "id": "q6.10",
+      "id": "q6.04",
       "role": "condition",
       "source_ref": "conditions[1]",
       "say": "問2。各教室は縦6台、横5台、30台で、3教室あります。番号順に前の左端から横に置きます。D4は、A4から1000を引いて空欄の値で割った余りが0なら、空欄の値を返します。それ以外なら余りを返します。どの空欄も同じ値です。D93までコピーするとき、空欄を答えなさい。",
@@ -177,7 +124,7 @@
       "choice_label": null
     },
     {
-      "id": "q6.11",
+      "id": "q6.05",
       "role": "condition",
       "source_ref": "conditions[2]",
       "say": "問3。学年と性別ごとに平均の距離を求め、小数第1位までに丸めます。G4のROUNDで囲んだAVERAGEIFSの引数を選びなさい。G4からI5までコピーします。",
@@ -188,7 +135,7 @@
       "choice_label": null
     },
     {
-      "id": "q6.12",
+      "id": "q6.06",
       "role": "condition",
       "source_ref": "conditions[3]",
       "say": "問4。10分単位の31人の通勤時間がB4からB34にあります。E5でMEDIANを使うと、表示される値はどれですか。",
@@ -199,13 +146,68 @@
       "choice_label": null
     },
     {
-      "id": "q6.13",
+      "id": "q6.07",
       "role": "condition",
       "source_ref": "conditions[4]",
       "say": "問5。H7のDCOUNTは範囲A3からE329の1列目を数えます。条件範囲はG3からI5です。どの利用者を数えるか、適切な説明を1つ選びなさい。",
       "transform_codes": [
         "format",
         "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.09",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "問1。歴代記録はA列が年月、B列が降水量mm、C列が売上金額。B4からB123とC4からC123が対応します。予測降水量F3は150.0mmです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.10",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "問2。A列の番号は1001から1090、B列は教室名、C列は前からの位置、D列は左からの位置です。先頭の1001から1005は前から1列目、1006からは2列目です。1088から1090は講義室Cで前から6列目、左から3、4、5列目です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.11",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "問3。元の記録のA列は学年、B列は名前、C列は性別、D列は走行距離kmで、4行目から30行目です。集計先はG3からI3に1、2、3年、F4とF5に男、女です。例の男子の距離平均は36.3、43.0、36.2km。女子は23.5、26.3、29.6kmです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.12",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "問4。B4からB34に31人の通勤時間があります。グラフの10分から120分まで、10分ずつ上がる各区間の人数は、順に1、1、2、2、2、3、4、4、5、3、2、2人です。時間が短い順に見ます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.13",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "問5。A列は利用者番号、B列は年齢、C列は貸出冊数、D列は返却冊数、E列は滞在時間です。集計条件はG列が年齢、H列が貸出冊数、I列が滞在時間です。4行目は年齢20歳未満かつ滞在時間120分以上。5行目は年齢20歳未満かつ貸出5冊以上です。総利用人数326人、該当人数は12人と表示されています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
       ],
       "choice_label": null
     },
@@ -312,7 +314,7 @@
       "id": "q6.23",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "表計算の予測と集計の条件に従い、各小問で求める答えを出せ。",
+      "say": "売上予測、座席、走行距離、通勤時間、図書館の5項目について、式の空欄や結果を答えよ。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -743,28 +745,8 @@
       "meaning": "データ量の単位"
     },
     {
-      "literal": "A",
-      "reading": "エー",
-      "meaning": "設問の原表記"
-    },
-    {
-      "literal": "mm",
-      "reading": "エム エム",
-      "meaning": "設問の原表記"
-    },
-    {
-      "literal": "C",
-      "reading": "シー",
-      "meaning": "設問の原表記"
-    },
-    {
-      "literal": "B4",
-      "reading": "ビー ヨン",
-      "meaning": "設問の原表記"
-    },
-    {
-      "literal": "B123",
-      "reading": "ビー イチ ニ サン",
+      "literal": "F3",
+      "reading": "エフ サン",
       "meaning": "設問の原表記"
     },
     {
@@ -778,63 +760,13 @@
       "meaning": "設問の原表記"
     },
     {
-      "literal": "F3",
-      "reading": "エフ サン",
+      "literal": "B4",
+      "reading": "ビー ヨン",
       "meaning": "設問の原表記"
     },
     {
-      "literal": "D",
-      "reading": "ディー",
-      "meaning": "設問の原表記"
-    },
-    {
-      "literal": "km",
-      "reading": "ケー エム",
-      "meaning": "設問の原表記"
-    },
-    {
-      "literal": "G3",
-      "reading": "ジー サン",
-      "meaning": "設問の原表記"
-    },
-    {
-      "literal": "I3",
-      "reading": "アイ サン",
-      "meaning": "設問の原表記"
-    },
-    {
-      "literal": "F4",
-      "reading": "エフ ヨン",
-      "meaning": "設問の原表記"
-    },
-    {
-      "literal": "F5",
-      "reading": "エフ ゴ",
-      "meaning": "設問の原表記"
-    },
-    {
-      "literal": "B34",
-      "reading": "ビー サン ヨン",
-      "meaning": "設問の原表記"
-    },
-    {
-      "literal": "E",
-      "reading": "イー",
-      "meaning": "設問の原表記"
-    },
-    {
-      "literal": "G",
-      "reading": "ジー",
-      "meaning": "設問の原表記"
-    },
-    {
-      "literal": "H",
-      "reading": "エイチ",
-      "meaning": "設問の原表記"
-    },
-    {
-      "literal": "I",
-      "reading": "アイ",
+      "literal": "B123",
+      "reading": "ビー イチ ニ サン",
       "meaning": "設問の原表記"
     },
     {
@@ -873,6 +805,11 @@
       "meaning": "設問の原表記"
     },
     {
+      "literal": "B34",
+      "reading": "ビー サン ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
       "literal": "E5",
       "reading": "イー ゴ",
       "meaning": "設問の原表記"
@@ -900,6 +837,71 @@
     {
       "literal": "E329",
       "reading": "イー サン ニ キュウ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "G3",
+      "reading": "ジー サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "mm",
+      "reading": "エム エム",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "D",
+      "reading": "ディー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "km",
+      "reading": "ケー エム",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "I3",
+      "reading": "アイ サン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "F4",
+      "reading": "エフ ヨン",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "F5",
+      "reading": "エフ ゴ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "E",
+      "reading": "イー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "G",
+      "reading": "ジー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "H",
+      "reading": "エイチ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "I",
+      "reading": "アイ",
       "meaning": "設問の原表記"
     },
     {

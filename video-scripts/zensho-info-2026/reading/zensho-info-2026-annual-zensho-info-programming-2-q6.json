@@ -1,0 +1,729 @@
+{
+  "question_id": "zensho-info-2026-annual-zensho-info-programming-2-q6",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "official_question_label": "【6】",
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/info_75_2_pro.pdf#page=6",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/info_75_2_pro.pdf#page=11",
+    "attribution": "出典：公益財団法人 全国商業高等学校協会 第75回 情報処理検定 プログラミング2級 【6】"
+  },
+  "original": {
+    "prompt": "流れ図の説明を読んで，流れ図の⑴～⑸にあてはまる答えを解答群から選び，記号で答えなさい。",
+    "conditions": [
+      "1日分の映画館の入場者データを読み、入場者分析表と上映作品別分析表を表示します。入力は上映回Jkai、作品番号Jban、料金区分Rk、人数Ninです。上映回は1から5、作品は1から8、全作品に入場者がいます。Jmeiの添字は作品番号です。例では1は名探偵に三角が3つ、2はスターに丸が2つ、7はバツが2つとトピア2、8はひし形が2つとムーンです。料金区分1から6は一般2000円、大学生1500円、高校生1200円、中学生1000円、小学生900円、幼児800円です。RkmeiとNyuryoには区分名と料金を入れます。Rkninは区分別人数を入れて0番に全人数。JninとKninは作品別の全人数と高校生人数です。料金計は区分人数と入場料金の積。入場料金平均は合計料金を全人数で割ります。高校生全体の割合は高校生人数掛ける100を全人数で割ります。作品別も、その作品の高校生人数掛ける100を作品の人数で割ります。25％以上は丸です。データにエラーはありません。表示例は一般1213人、2426000円、幼児185人、148000円、全体3908人、5558000円、平均1422円、高校生22％。作品例は名探偵410人中95人で23％、スター856人中216人で25％、ムーン288人中50人で17％です。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Rknin(0) × 100 ÷ Rknin(3) → Wariai"
+      },
+      {
+        "label_official": "イ",
+        "text": "Ryokei ＋ Rknin(j) → Ryokei"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Jmei(k)，Jnin(k)，Knin(k)，Hiritu，Hantei を表示"
+      },
+      {
+        "label_official": "エ",
+        "text": "Rknin(0) ＋ Nin → Rknin(0)"
+      },
+      {
+        "label_official": "オ",
+        "text": "Ryokei ＋ Rkin → Ryokei"
+      },
+      {
+        "label_official": "カ",
+        "text": "Rknin(Jkai) ＋ Nin → Rknin(Jkai)"
+      },
+      {
+        "label_official": "キ",
+        "text": "Rknin(3) × 100 ÷ Rknin(0) → Wariai"
+      },
+      {
+        "label_official": "ク",
+        "text": "Hiritu ≧ 25"
+      },
+      {
+        "label_official": "ケ",
+        "text": "Jmei(j)，Jnin(j)，Knin(j)，Hiritu，Hantei を表示"
+      },
+      {
+        "label_official": "コ",
+        "text": "Hiritu ＞ 25"
+      }
+    ],
+    "answer_official_label": "エ オ キ ク ウ",
+    "answer_official_by_part": [
+      "エ",
+      "オ",
+      "キ",
+      "ク",
+      "ウ"
+    ],
+    "answer_official_text": "エ オ キ ク ウ"
+  },
+  "ask": {
+    "text": "映画館の入場者集計の空欄1から5に入るものを解答群から選べ。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。映画館の入場者集計。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "流れ図の説明を聞き、空欄1から5にあてはまるものを解答群から選び、記号で答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "1日分の映画館の入場者データを読み、入場者分析表と上映作品別分析表を表示します。入力は上映回Jkai、作品番号Jban、料金区分Rk、人数Ninです。上映回は1から5、作品は1から8、全作品に入場者がいます。Jmeiの添字は作品番号です。例では1は名探偵に三角が3つ、2はスターに丸が2つ、7はバツが2つとトピア2、8はひし形が2つとムーンです。料金区分1から6は一般2000円、大学生1500円、高校生1200円、中学生1000円、小学生900円、幼児800円です。RkmeiとNyuryoには区分名と料金を入れます。Rkninは区分別人数を入れて0番に全人数。JninとKninは作品別の全人数と高校生人数です。料金計は区分人数と入場料金の積。入場料金平均は合計料金を全人数で割ります。高校生全体の割合は高校生人数掛ける100を全人数で割ります。作品別も、その作品の高校生人数掛ける100を作品の人数で割ります。25％以上は丸です。データにエラーはありません。表示例は一般1213人、2426000円、幼児185人、148000円、全体3908人、5558000円、平均1422円、高校生22％。作品例は名探偵410人中95人で23％、スター856人中216人で25％、ムーン288人中50人で17％です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "名前と料金の配列を用意し、人数の配列とRyokeiを初期化します。各データを読み、区分RkのRkninにNinを足し、空欄1を実行します。作品別のJninに人数を足し、Rkが3なら同じ作品のKninにも足します。その後、jを1から6まで動かします。区分jの人数と入場料金を掛けてRkinに入れ、区分名、人数、Rkinを表示して空欄2を実行します。全人数とRyokeiを表示し、Ryokei割る全人数をHeikinに入れて表示します。空欄3を実行してWariaiを表示します。次にkを1から8まで動かし、Kninのk番掛ける100割るJninのk番をHirituに入れます。空欄4を満たせばHanteiに丸、満たさなければ空文字を入れ、空欄5を実行します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。Rknin 括弧開き、0、括弧閉じ 掛ける 100 割る Rknin 括弧開き、3、括弧閉じ を代入する先は Wariai。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q6.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。Ryokei 足す Rknin 括弧開き、j、括弧閉じ を代入する先は Ryokei。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。Jmei 括弧開き、k、括弧閉じ 、Jnin 括弧開き、k、括弧閉じ 、Knin 括弧開き、k、括弧閉じ 、Hiritu、Hantei を表示。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q6.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。Rknin 括弧開き、0、括弧閉じ 足す Nin を代入する先は Rknin 括弧開き、0、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q6.10",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。Ryokei 足す Rkin を代入する先は Ryokei。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q6.11",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。Rknin 括弧開き、Jkai、括弧閉じ 足す Nin を代入する先は Rknin 括弧開き、Jkai、括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "q6.12",
+      "role": "choice",
+      "source_ref": "choices[キ]",
+      "say": "キ。Rknin 括弧開き、3、括弧閉じ 掛ける 100 割る Rknin 括弧開き、0、括弧閉じ を代入する先は Wariai。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "q6.13",
+      "role": "choice",
+      "source_ref": "choices[ク]",
+      "say": "ク。Hiritu 以上 25。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "q6.14",
+      "role": "choice",
+      "source_ref": "choices[ケ]",
+      "say": "ケ。Jmei 括弧開き、j、括弧閉じ 、Jnin 括弧開き、j、括弧閉じ 、Knin 括弧開き、j、括弧閉じ 、Hiritu、Hantei を表示。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ケ"
+    },
+    {
+      "id": "q6.15",
+      "role": "choice",
+      "source_ref": "choices[コ]",
+      "say": "コ。Hiritu より大きい 25。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "コ"
+    },
+    {
+      "id": "q6.16",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "映画館の入場者集計の空欄1から5に入るものを解答群から選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.17",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解です。空欄1はエ、Rknin 括弧開き、0、括弧閉じ 足す Nin を代入する先は Rknin 括弧開き、0、括弧閉じ。空欄2はオ、Ryokei 足す Rkin を代入する先は Ryokei。空欄3はキ、Rknin 括弧開き、3、括弧閉じ 掛ける 100 割る Rknin 括弧開き、0、括弧閉じ を代入する先は Wariai。空欄4はク、Hiritu 以上 25。空欄5はウ、Jmei 括弧開き、k、括弧閉じ 、Jnin 括弧開き、k、括弧閉じ 、Knin 括弧開き、k、括弧閉じ 、Hiritu、Hantei を表示。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.18",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄1。Rkninの0番に全区分の人数を足します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.19",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄2。人数と料金の積で求めたRkinを料金総計に加えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.20",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄3。区分3の高校生人数が分子、全人数が分母です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.21",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄4。25％以上なので、境目の25％も含みます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.22",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄5。現在の作品番号kを使ってその作品の行を表示します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.23",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア、Rknin 括弧開き、0、括弧閉じ 掛ける 100 割る Rknin 括弧開き、3、括弧閉じ を代入する先は Wariai。全人数と高校生人数が逆です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q6.24",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ、Ryokei 足す Rknin 括弧開き、j、括弧閉じ を代入する先は Ryokei。料金の累計に人数を足してしまいます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6.25",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、Jmei 括弧開き、という内容です。作品を示すk番の名前と人数を出すので空欄5です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q6.26",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ、Rknin 括弧開き、0、括弧閉じ 足す Nin を代入する先は Rknin 括弧開き、0、括弧閉じ。どの区分でも全体人数に加えるので空欄1です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q6.27",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オ、Ryokei 足す Rkin を代入する先は Ryokei。区分の料金計を全体の料金計に足すので空欄2です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q6.28",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "カ、Rknin 括弧開き、Jkai、括弧閉じ 足す Nin を代入する先は Rknin 括弧開き、Jkai、括弧閉じ。上映回を料金区分の添字として使っています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "q6.29",
+      "role": "reason",
+      "source_ref": "choices[キ]",
+      "say": "キ、Rknin 括弧開き、3、括弧閉じ 掛ける 100 割る Rknin 括弧開き、0、括弧閉じ を代入する先は Wariai。高校生人数を全人数で割って百分率にするので空欄3です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "q6.30",
+      "role": "reason",
+      "source_ref": "choices[ク]",
+      "say": "ク、Hiritu 以上 25。25％ちょうどを含むので空欄4です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "q6.31",
+      "role": "reason",
+      "source_ref": "choices[ケ]",
+      "say": "ケ、Jmei 括弧開き、という内容です。料金区分のループに使ったjでは作品を選べません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ケ"
+    },
+    {
+      "id": "q6.32",
+      "role": "reason",
+      "source_ref": "choices[コ]",
+      "say": "コ、Hiritu より大きい 25。25％ちょうどが丸になりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "コ"
+    },
+    {
+      "id": "q6.33",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "配列の添字が何を指すかを先に決めると、区分と作品を取り違えません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "Rknin(0) × 100 ÷ Rknin(3) → Wariai",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.23"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "Ryokei ＋ Rknin(j) → Ryokei",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.24"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "Jmei(k)，Jnin(k)，Knin(k)，Hiritu，Hantei を表示",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.25"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "Rknin(0) ＋ Nin → Rknin(0)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.26"
+      ]
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "correct",
+      "judgement_span": "Ryokei ＋ Rkin → Ryokei",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.27"
+      ]
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "Rknin(Jkai) ＋ Nin → Rknin(Jkai)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.28"
+      ]
+    },
+    {
+      "choice_label": "キ",
+      "verdict": "correct",
+      "judgement_span": "Rknin(3) × 100 ÷ Rknin(0) → Wariai",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.29"
+      ]
+    },
+    {
+      "choice_label": "ク",
+      "verdict": "correct",
+      "judgement_span": "Hiritu ≧ 25",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.30"
+      ]
+    },
+    {
+      "choice_label": "ケ",
+      "verdict": "incorrect",
+      "judgement_span": "Jmei(j)，Jnin(j)，Knin(j)，Hiritu，Hantei を表示",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.31"
+      ]
+    },
+    {
+      "choice_label": "コ",
+      "verdict": "incorrect",
+      "judgement_span": "Hiritu ＞ 25",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q6.32"
+      ]
+    }
+  ],
+  "subquestions": [
+    {
+      "label": "1",
+      "answer": "エ"
+    },
+    {
+      "label": "2",
+      "answer": "オ"
+    },
+    {
+      "label": "3",
+      "answer": "キ"
+    },
+    {
+      "label": "4",
+      "answer": "ク"
+    },
+    {
+      "label": "5",
+      "answer": "ウ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "判断に必要な手順を分岐も含めて読む。",
+      "path": "video-scripts/zensho-info-2026/figures/zensho-info-2026-annual-zensho-info-programming-2-q6-1.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q6.18",
+      "kind": "steps",
+      "title": "映画館の入場者集計",
+      "rows": [
+        [
+          "空欄1",
+          "エ"
+        ],
+        [
+          "判断",
+          "Rkninの0番に全区分の人数を足します"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q6.19",
+      "kind": "steps",
+      "title": "映画館の入場者集計",
+      "rows": [
+        [
+          "空欄2",
+          "オ"
+        ],
+        [
+          "判断",
+          "人数と料金の積で求めたRkinを料金総計に加えます"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q6.20",
+      "kind": "steps",
+      "title": "映画館の入場者集計",
+      "rows": [
+        [
+          "空欄3",
+          "キ"
+        ],
+        [
+          "判断",
+          "区分3の高校生人数が分子、全人数が分母です"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q6.21",
+      "kind": "steps",
+      "title": "映画館の入場者集計",
+      "rows": [
+        [
+          "空欄4",
+          "ク"
+        ],
+        [
+          "判断",
+          "25％以上なので、境目の25％も含みます"
+        ]
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q6.22",
+      "kind": "steps",
+      "title": "映画館の入場者集計",
+      "rows": [
+        [
+          "空欄5",
+          "ウ"
+        ],
+        [
+          "判断",
+          "現在の作品番号kを使ってその作品の行を表示します"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "reading": "パーセント",
+      "meaning": "百分率の単位"
+    },
+    {
+      "literal": "Jkai",
+      "reading": "ジェー ケー エー アイ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Jban",
+      "reading": "ジェー ビー エー エヌ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Rk",
+      "reading": "アール ケー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Nin",
+      "reading": "エヌ アイ エヌ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Jmei",
+      "reading": "ジェー エム イー アイ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Rkmei",
+      "reading": "アール ケー エム イー アイ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Nyuryo",
+      "reading": "エヌ ワイ ユー アール ワイ オー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Rknin",
+      "reading": "アール ケー エヌ アイ エヌ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Jnin",
+      "reading": "ジェー エヌ アイ エヌ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Knin",
+      "reading": "ケー エヌ アイ エヌ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Ryokei",
+      "reading": "アール ワイ オー ケー イー アイ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "j",
+      "reading": "ジェー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Rkin",
+      "reading": "アール ケー アイ エヌ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Heikin",
+      "reading": "エイチ イー アイ ケー アイ エヌ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Wariai",
+      "reading": "ダブリュー エー アール アイ エー アイ",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "k",
+      "reading": "ケー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Hiritu",
+      "reading": "エイチ アイ アール アイ ティー ユー",
+      "meaning": "設問の原表記"
+    },
+    {
+      "literal": "Hantei",
+      "reading": "エイチ エー エヌ ティー イー アイ",
+      "meaning": "設問の原表記"
+    }
+  ]
+}
