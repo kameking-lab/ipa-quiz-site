@@ -1,0 +1,360 @@
+{
+  "question_id": "kokuzei-senmonkan-2026-annual-special-a-q24",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018501.pdf#page=24",
+    "answer_url": "https://www.jinji.go.jp/content/000018501.pdf#page=64",
+    "attribution": "人事院「令和8年度 国税専門官採用試験 国税専門A 専門（多肢選択式）」No.24"
+  },
+  "original": {
+    "prompt": "ある同質な財を生産する企業Aと企業Bの2社によって支配されている複占市場を考える。企業Aの費用関数C_Aと企業Bの費用関数C_Bは以下のように与えられる。\nC_A = (1/3)q_A²\nC_B = (1/2)q_B²\n（q_A：企業Aの生産量、q_B：企業Bの生産量）\nまた、この財の市場の需要関数は以下のように与えられる。\nQ = 210 − P（Q：需要量、P：価格）\nこのとき、クールノー均衡における企業Aの生産量q_Aと、クールノー均衡における価格Pの組合せとして最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "40　100"
+      },
+      {
+        "label_official": "2",
+        "text": "40　110"
+      },
+      {
+        "label_official": "3",
+        "text": "50　110"
+      },
+      {
+        "label_official": "4",
+        "text": "60　90"
+      },
+      {
+        "label_official": "5",
+        "text": "60　100"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "この市場のクールノー均衡で、企業Aの生産量と価格の組合せを1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "a24.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。複占市場。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "a24.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある同質な財を生産する企業Aと企業Bの2社によって支配されている複占市場を考える。企業Aの費用は、企業Aの生産量を2乗して3で割った値。企業Bの費用は、企業Bの生産量を2乗して2で割った値。市場の需要量Qは210から価格Pを引いた値。このとき、クールノー均衡における企業Aの生産量と価格の組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "a24.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。企業Aの生産量40、価格100。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "a24.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。企業Aの生産量40、価格110。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "a24.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。企業Aの生産量50、価格110。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "a24.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。企業Aの生産量60、価格90。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "a24.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。企業Aの生産量60、価格100。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "a24.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この市場のクールノー均衡で、企業Aの生産量と価格の組合せを1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "a24.09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は5番。60　100。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "a24.10",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "需要の式から、価格は210から両社の数量を引いた額です。利益は、価格と売った数量を掛けた収入から費用を引いた額。A社の場合は、自社の数量に、210からB社の数量と自社数量の3分の4倍を引いた値を掛けます。この利益は、2つの因数のどちらかが0になる数量で0です。グラフは山形の放物線なので、その2点の真ん中で利益が最大になります。整理すると、A社の数量の3分の8倍とB社の数量の和は210。同様にB社では、A社の数量とB社の数量の3倍の和が210です。同時に解くとA社は60、B社は50。価格は210から60と50を引いて100です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "a24.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、生産量40、価格100です。計算結果の企業Aの生産量60、価格100と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "a24.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、生産量40、価格110です。計算結果の企業Aの生産量60、価格100と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "a24.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、生産量50、価格110です。計算結果の企業Aの生産量60、価格100と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "a24.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、生産量60、価格90です。計算結果の企業Aの生産量60、価格100と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "a24.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、生産量60、価格100です。計算結果の企業Aの生産量60、価格100と一致します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "a24.16",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "2社が数量を決めるときは、互いに相手の数量を一定と見た上で、両社の最適な数量が同時に成り立つ点を探します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "40　100",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "a24.10",
+        "a24.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "40　110",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "a24.10",
+        "a24.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "50　110",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "a24.10",
+        "a24.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "60　90",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "a24.10",
+        "a24.14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "60　100",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "a24.10",
+        "a24.15"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "a24.10",
+      "kind": "calc",
+      "title": "複占市場",
+      "rows": [
+        [
+          "A社の最大利益",
+          "(8/3)q_A + q_B = 210"
+        ],
+        [
+          "B社の最大利益",
+          "q_A + 3q_B = 210"
+        ],
+        [
+          "均衡数量",
+          "q_A = 60、q_B = 50"
+        ],
+        [
+          "均衡価格",
+          "210 − 60 − 50 = 100"
+        ]
+      ],
+      "progressive": true,
+      "caption": "解き方",
+      "pinned_numbers": [
+        "需要量 Q = 210 − P",
+        "費用 C_A = q_A²/3",
+        "費用 C_B = q_B²/2"
+      ]
+    },
+    {
+      "after_segment": [
+        "a24.11",
+        "a24.12",
+        "a24.13",
+        "a24.14",
+        "a24.15"
+      ],
+      "kind": "compare",
+      "title": "選択肢の比較",
+      "rows": [
+        [
+          "1番",
+          "生産量40、価格100"
+        ],
+        [
+          "2番",
+          "生産量40、価格110"
+        ],
+        [
+          "3番",
+          "生産量50、価格110"
+        ],
+        [
+          "4番",
+          "生産量60、価格90"
+        ],
+        [
+          "5番",
+          "生産量60、価格100"
+        ]
+      ],
+      "active": {
+        "a24.11": 0,
+        "a24.12": 1,
+        "a24.13": 2,
+        "a24.14": 3,
+        "a24.15": 4
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "q_A",
+      "meaning": "企業Aの生産量",
+      "reading": "キューエー"
+    },
+    {
+      "literal": "q_B",
+      "meaning": "企業Bの生産量",
+      "reading": "キュービー"
+    },
+    {
+      "literal": "Q",
+      "meaning": "市場の需要量",
+      "reading": "キュー"
+    },
+    {
+      "literal": "P",
+      "meaning": "価格",
+      "reading": "ピー"
+    }
+  ]
+}
