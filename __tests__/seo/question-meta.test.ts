@@ -58,6 +58,15 @@ describe("questionTitle", () => {
     expect(stem).toBe("電界の" + "𠮷".repeat(28) + "…");
   });
 
+  it.each([
+    ["次の文章を読み、問いに答えなさい。ばねで小球を押し出した。小球は斜面を上った。このとき、高さはいくらか。", "ばねで小球を押し出した。"],
+    ["ねじを200本製造した。\n\n---\n\nこのとき、不良品は何本か。", "ねじを200本製造した。"],
+    ["コンデンサを直列に接続した。次のうち、最も適切なものはどれか。", "コンデンサを直列に接続した。"],
+    ["このとき、営業利益率はいくらか。", "営業利益率はいくらか。"],
+  ])("starts with concrete text from %s", (question, lead) => {
+    expect(questionTitle({ ...baseQuestion, question }).startsWith(lead)).toBe(true);
+  });
+
   it("prefers a scan's printed transcript and falls back to its topic when missing", () => {
     const q = { ...baseQuestion, hasImage: true, imageUrls: ["/figure.png"], question: "原本画像の設問を読み、答えなさい。" };
     expect(questionTitle(q)).toContain("情報量・符号化（図表問題）｜");

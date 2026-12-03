@@ -135,15 +135,14 @@ describe("測量士補 private staging (sokuryoshiho)", () => {
     expect(textSha(changed)).not.toBe(rounds[2026][0]!.sourceTextSha256);
   });
 
-  it("flags only 2026 No.12 as reference-only without altering the official key", () => {
-    const ref = all.filter((q) => q.referenceOnly);
-    expect(ref.map((q) => q.id)).toEqual(["sokuryoshiho-2026-annual-gakka-q12"]);
-    const q12 = ref[0]!;
+  it("matches 2026 No.12 to the official key using the whole leveling route", () => {
+    const q12 = rounds[2026][11]!;
+    expect(all.filter((q) => q.referenceOnly)).toEqual([]);
+    expect(q12.computedAnswerNumber).toBe(q12.officialAnswerNumber);
     expect(q12.officialAnswerNumber).toBe(3);
-    expect(q12.computedAnswerNumber).toBe(5);
-    expect(q12.scoringNote).toContain("referenceOnly");
     expect(q12.question).toContain("2.5 mm√S");
-    expect(q12.explanation).toContain("2.5 mm×S");
+    expect(q12.explanation).toContain("4.1 mm");
+    expect(q12.explanation).toContain("2.5√2.2≒3.71 mm");
   });
 
   it("marks the underlined parts of 2026 No.25 explicitly", () => {

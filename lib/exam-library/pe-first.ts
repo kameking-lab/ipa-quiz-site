@@ -49,6 +49,17 @@ function restoreInformationQuestionGrading(question: ExamQuestion): ExamQuestion
   };
 }
 
+function clarifyAppliedScienceQuestion(question: ExamQuestion): ExamQuestion {
+  if (question.number !== 12 || !question.choiceExplanation) return question;
+  const note = "冊子の「芳香族炭化水素」は酸素を含むフェノールには当てはまらず、ここでは芳香族化合物を指します。";
+  const summary = question.choiceExplanation.summary + " " + note;
+  return {
+    ...question,
+    explanation: summary,
+    choiceExplanation: { ...question.choiceExplanation, summary },
+  };
+}
+
 /** Only hash-bound, already reviewed manuscripts in the finite catalog may load. */
 export function loadPeFirstPaper(id: string): readonly ExamQuestion[] | null {
   if (!PE_FIRST_CATALOG.some(entry => entry.id === id)) return null;
@@ -60,7 +71,9 @@ export function loadPeFirstPaper(id: string): readonly ExamQuestion[] | null {
     const pin = [...manifest, ...continuationManifest, ...lq3dManifest, ...electrical2023Pins, ...cloudPins].find(item => item.paperId === id);
     if (pin && createHash("sha256").update(raw).digest("hex") === pin.normalizedSha256) {
       const manuscript = JSON.parse(raw) as ExamQuestion[];
-      questions = id === "pe-first-information-2025" ? manuscript.map(restoreInformationQuestionGrading) : manuscript;
+      questions = manuscript;
+      if (id === "pe-first-information-2025") questions = manuscript.map(restoreInformationQuestionGrading);
+      if (id === "pe-first-applied-science-2025") questions = manuscript.map(clarifyAppliedScienceQuestion);
     }
   } catch { /* An absent or changed packet must not become a different exam. */ }
   cache.set(id, questions);

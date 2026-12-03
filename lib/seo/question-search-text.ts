@@ -3,6 +3,10 @@ import type { Question } from "@/lib/questions/types";
 
 const requestEnding = /(?:[?？]|(?:か|求めよ|求めなさい|答えよ|選べ|選びなさい|述べよ|示せ)[。．]?)$/u;
 const genericRequest = /^(?:(?:[0-9０-９一二三]\s*つ|全て|すべて)(?:選べ|選びなさい)|(?:最も)?(?:正しい|誤っている|適切な|不適切な)(?:もの|の|組合せ)(?:はどれか|を選べ))[。．]?$/u;
+const sentenceBoundary = /(?<=[。！？?])(?=[^」）)])|(?<=[.!])\s+(?=[A-Z])/u;
+const contextualLead = /^(?:(?:この|その|上記の?|以上の?)とき[、，,\s]|(?:この|その|上記の?|以上の?)(?:場合|結果|こと|図|文章|記述|条件|組合せ)(?:[、，,。\s]|について|において|で|の|から|を|が|として)|(?:次|以下|下記)の?うち(?:[、，,。\s]|最も|正しい|誤って)|(?:次|以下|下記)の(?:文|文章|問い|問|記述|表|図)(?:[、，,。\s]|を読|に答)|それぞれ[、，,\s])/u;
+const setupLead = /^(?:(?:図(?:[Ⅰ-ⅫIVX\d０-９]+)?(?:のように|において|に示すように)|(?:次|以下)のように|ここで|いま)[、，,]\s*)+/u;
+const standaloneInstruction = /^(?:次|以下|下記)の[^。]*(?:読み|読んで|を見て|を踏まえ)[^。]*(?:答えよ|答えなさい|答えてください)[。．]?$/u;
 
 function clean(text: string): string {
   return text.replace(/([㐀-鿿々〆]+)｛[^｝]+｝/gu, "$1")
@@ -12,8 +16,23 @@ function clean(text: string): string {
 
 function skipPrefix(text: string): string {
   return text.replace(/^(?:(?:(?:第[\d０-９]+回\s+(?:午前|午後)\s+)?問(?:題)?\s*[\d０-９]+|図\s*[\d０-９]+)[：:．.、\s]+|[●◆■▶※]+\s*)+/u, "")
-    .replace(/^(?:次の|下記の?|以下の)(?:うち[、，,]\s*|[<＜【][^>＞】]{1,32}[>＞】]において[、，,]\s*)?/u, "")
+    .replace(/^(?:次の|下記の?|以下の)(?:うち[、，,]\s*|[<＜【][^>＞】]{1,32}[>＞】]において[、，,]\s*|(?!うち))/u, "")
     .replace(/^図(?:\s*[\d０-９]+)?(?:のような|に示す)\s*/u, "").trim() || text;
+}
+
+function identifyingText(prompt: string, context: string[], q: Question): string {
+  const lead = contextualLead.exec(prompt);
+  if (!lead && !genericRequest.test(prompt)) return prompt;
+  const earlier = context.filter(s => !standaloneInstruction.test(s))
+    .map(s => skipPrefix(s.replace(setupLead, "")))
+    .find(s => s && !contextualLead.test(s) && !genericRequest.test(s));
+  if (earlier) return earlier + " " + prompt;
+
+  // An item may have no printed introduction of its own.
+  const remainder = lead ? prompt.slice(lead[0].length).replace(/^[、，,\s]+/u, "") : "";
+  if (remainder && !contextualLead.test(remainder) && !genericRequest.test(remainder)) return remainder;
+  const topic = q.topicTags.find(tag => tag !== q.exam && tag !== q.category) || q.category;
+  return topic ? topic + " " + prompt : prompt;
 }
 
 /** Use the printed question, including its final request when a case or passage precedes it. */
@@ -40,8 +59,9 @@ export function questionSearchText(q: Question): string {
     }
   }
   // Ignore trailing selection counts, conditions and the statements following a combination question.
-  const sentences = clean(text).split(/(?<=[。！？?])(?=[^」）)])|(?<=[.!])\s+(?=[A-Z])/u)
+  const sentences = clean(text).split(sentenceBoundary)
     .map(s => s.trim()).filter(Boolean);
+  const precedingBlock = blocks.length > 1 ? clean(blocks.slice(0, -1).join(" ")).split(sentenceBoundary).map(s => s.trim()) : [];
   const lastRequest = sentences.filter(s => requestEnding.test(s) && !genericRequest.test(s)).at(-1);
   if (lastRequest) {
     // A reference such as 下線部⒜ needs the words it points at in the passage.
@@ -51,6 +71,10 @@ export function questionSearchText(q: Question): string {
       return clean(text.slice(at + 1).split(/[。⒜-⒵]/u)[0]) + " " + lastRequest;
     }
     const prompt = skipPrefix(lastRequest);
+    const context = sentences.slice(0, sentences.lastIndexOf(lastRequest));
+    if (contextualLead.test(prompt) || genericRequest.test(prompt)) {
+      return identifyingText(prompt, [...context, ...precedingBlock], q);
+    }
     const previous = sentences[sentences.lastIndexOf(lastRequest) - 1];
     if (prompt.length < 26 && previous && /^(?:この|その|[Ａ-ＺA-Z]\s*さん|看護師|外来)/u.test(prompt)) {
       return prompt + " " + previous;
@@ -59,9 +83,9 @@ export function questionSearchText(q: Question): string {
   }
   const context = sentences.filter(s => !genericRequest.test(s));
   if (genericRequest.test(sentences.at(-1) ?? "") && context.length > 1) {
-    return skipPrefix(context.at(-1)! + " " + sentences.at(-1));
+    return identifyingText(skipPrefix(context.at(-1)! + " " + sentences.at(-1)), [...context.slice(0, -1), ...precedingBlock], q);
   }
-  return skipPrefix(context.join(" ") || clean(text));
+  return identifyingText(skipPrefix(context.join(" ") || clean(text)), precedingBlock, q);
 }
 
 /** Count Unicode code points and prefer a nearby word boundary when clipping English. */

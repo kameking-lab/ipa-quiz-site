@@ -64,7 +64,7 @@ function project(row: StagedSurveyQuestion): Question {
   };
 }
 
-/** 令和8・7年 測量士補試験（各28問）。No.21は除外、令和8年No.12は参考扱い（lib/questions/assessment.ts）。 */
+/** 令和8・7年 測量士補試験（各28問）。No.21は除外。 */
 export const SOKURYOSHIHO_QUESTIONS: Question[] = appendReplenishedQuestions([
   ...([...y2026, ...y2025] as unknown as StagedSurveyQuestion[])
     .filter((row) => !SOKURYOSHIHO_EXCLUDED_QNUMBERS.includes(row.qNumber))
