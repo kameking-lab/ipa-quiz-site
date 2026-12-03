@@ -79,7 +79,7 @@
       "id": "q3-3-03",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。(h/2)(f(a)プラスf(c))",
+      "say": "1番。f(a)とf(c)の和に、2分のhを掛けた式。",
       "transform_codes": [
         "format"
       ],
@@ -89,7 +89,7 @@
       "id": "q3-3-04",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。h(f(a)プラスf(c))",
+      "say": "2番。f(a)とf(c)の和に、hを掛けた式。",
       "transform_codes": [
         "format"
       ],
@@ -99,7 +99,7 @@
       "id": "q3-3-05",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。(h/6)(f(a)プラス4f(b)プラスf(c))",
+      "say": "3番。f(a)、f(b)の4倍、f(c)の和に、6分のhを掛けた式。",
       "transform_codes": [
         "format"
       ],
@@ -109,7 +109,7 @@
       "id": "q3-3-06",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。(h/4)(f(a)プラス4f(b)プラスf(c))",
+      "say": "4番。f(a)、f(b)の4倍、f(c)の和に、4分のhを掛けた式。",
       "transform_codes": [
         "format"
       ],
@@ -119,7 +119,7 @@
       "id": "q3-3-07",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。(h/3)(f(a)プラス4f(b)プラスf(c))",
+      "say": "5番。f(a)、f(b)の4倍、f(c)の和に、3分のhを掛けた式。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "q3-3-basis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "シンプソン則は等間隔3点に適合する2次式を積分し、区間幅cマイナスaイコール2hについてh/3空欄f(a)プラス4f(b)プラスf(c)を与えます。",
+      "say": "区間aからbと、bからcは、どちらも幅hです。3点の高さに、両端は1、中央は4の重みを掛けて足します。全体の幅は2hです。この幅を6で割るとhを3で割った値なので、それを重み付きの和に掛けます。",
       "transform_codes": [
         "format"
       ]
@@ -156,7 +156,7 @@
       "id": "q3-3-10",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番。「(h/2)(f(a)プラスf(c))」という選択肢です。中点の関数値を使わず、さらに区間全体の台形則の半分の値です。",
+      "say": "1番。「f(a)とf(c)の和に、2分のhを掛けた式」という選択肢です。中点の関数値を使わず、さらに区間全体の台形則の半分の値です。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "q3-3-11",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番。「h(f(a)プラスf(c))」という選択肢です。これは区間幅2hに対する台形則であり、シンプソン則ではありません。",
+      "say": "2番。「f(a)とf(c)の和に、hを掛けた式」という選択肢です。これは区間幅2hに対する台形則であり、シンプソン則ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "q3-3-12",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番。「(h/6)(f(a)プラス4f(b)プラスf(c))」という選択肢です。係数h/6は正しいh/3の半分です。",
+      "say": "3番。「f(a)、f(b)の4倍、f(c)の和に、6分のhを掛けた式」という選択肢です。係数h/6は正しいh/3の半分です。",
       "transform_codes": [
         "format"
       ],
@@ -186,7 +186,7 @@
       "id": "q3-3-13",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番。「(h/4)(f(a)プラス4f(b)プラスf(c))」という選択肢です。係数h/4では重みの合計が区間幅2hに一致しません。",
+      "say": "4番。「f(a)、f(b)の4倍、f(c)の和に、4分のhを掛けた式」という選択肢です。係数h/4では重みの合計が区間幅2hに一致しません。",
       "transform_codes": [
         "format"
       ],
@@ -196,7 +196,7 @@
       "id": "q3-3-14",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番。「(h/3)(f(a)プラス4f(b)プラスf(c))」という選択肢です。重み1、4、1、係数h/3がシンプソン則です。",
+      "say": "5番。「f(a)、f(b)の4倍、f(c)の和に、3分のhを掛けた式」という選択肢です。重み1、4、1、係数h/3がシンプソン則です。",
       "transform_codes": [
         "format"
       ],
@@ -313,24 +313,23 @@
       "title": "シンプソン法",
       "rows": [
         [
-          "隣接点の間隔",
-          "h"
+          "区間幅",
+          "c − a = 2h"
         ],
         [
-          "全区間",
-          "2h"
+          "各点の重み",
+          "a : b : c = 1 : 4 : 1"
+        ],
+        [
+          "近似積分",
+          "h/3 × (f(a) + 4f(b) + f(c))"
         ]
       ],
       "pinned_numbers": [
-        [
-          "隣接点の間隔",
-          "h"
-        ],
-        [
-          "全区間",
-          "2h"
-        ]
-      ]
+        "隣接点の間隔 h",
+        "全区間 2h"
+      ],
+      "progressive": true
     }
   ]
 }
