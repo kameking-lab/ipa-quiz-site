@@ -1,0 +1,350 @@
+{
+  "question_id": "kokuzei-senmonkan-2026-annual-special-b-q30",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018502.pdf#page=25",
+    "answer_url": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
+    "attribution": "人事院「令和8年度 国税専門官採用試験 国税専門B 専門（多肢選択式）」No.30"
+  },
+  "original": {
+    "prompt": "幼稚園で子供たちが作る二種類のキャンディーの重さ（g）をX、Yと表す。XとYは独立な確率変数で、X～N(3, 2)、Y～N(2, 1)となることが分かっているとする。ここで、N(μ, σ²)は平均μ、分散σ²の正規分布を表す。このとき、2X − Yが従う確率分布として最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "N(2, 5)"
+      },
+      {
+        "label_official": "2",
+        "text": "N(2, 9)"
+      },
+      {
+        "label_official": "3",
+        "text": "N(4, 5)"
+      },
+      {
+        "label_official": "4",
+        "text": "N(4, 7)"
+      },
+      {
+        "label_official": "5",
+        "text": "N(4, 9)"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "独立なXとYの正規分布が指定されたとき、2X引くYの分布を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "b30.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。正規分布の平均と分散。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b30.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "幼稚園で子供たちが作る2種類のキャンディーの重さをグラムで表し、XとYとします。XとYは独立な確率変数で、Xは平均3、分散2、Yは平均2、分散1の正規分布に従います。記号Nの括弧の最初の数は平均、2番目は分散です。このとき、Xを2倍してYを引いた値が従う確率分布として最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b30.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。平均2、分散5の正規分布。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b30.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。平均2、分散9の正規分布。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b30.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。平均4、分散5の正規分布。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b30.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。平均4、分散7の正規分布。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b30.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。平均4、分散9の正規分布。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b30.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "独立なXとYの正規分布が指定されたとき、2X引くYの分布を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b30.09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は5番。平均4、分散9の正規分布。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b30.10",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "Xは平均3、分散2。独立なYは平均2、分散1です。2X引くYの平均は、3の2倍から2を引いて4です。独立な正規分布を足し引きした結果も正規分布です。分散は、各値が平均から離れた距離を2乗して平均したものです。Xを2倍すると分散は4倍、Yにマイナスを付けても分散は変わりません。独立なので両方を足し、8足す1で9になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b30.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、平均2、分散5の正規分布です。計算結果の平均4、分散9の正規分布と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b30.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、平均2、分散9の正規分布です。計算結果の平均4、分散9の正規分布と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b30.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、平均4、分散5の正規分布です。計算結果の平均4、分散9の正規分布と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b30.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、平均4、分散7の正規分布です。計算結果の平均4、分散9の正規分布と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b30.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、平均4、分散9の正規分布です。計算結果の平均4、分散9の正規分布と一致します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b30.16",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "平均には係数をそのまま掛け、独立な値を合わせた分散では係数の2乗を使って足します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "N(2, 5)",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b30.10",
+        "b30.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "N(2, 9)",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b30.10",
+        "b30.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "N(4, 5)",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b30.10",
+        "b30.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "N(4, 7)",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b30.10",
+        "b30.14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "N(4, 9)",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b30.10",
+        "b30.15"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "b30.10",
+      "kind": "calc",
+      "title": "正規分布の平均と分散",
+      "rows": [
+        [
+          "平均",
+          "2 × 3 − 2 = 4"
+        ],
+        [
+          "分散",
+          "2² × 2 + (−1)² × 1 = 9"
+        ],
+        [
+          "分布",
+          "N(4, 9)"
+        ]
+      ],
+      "progressive": true,
+      "caption": "解き方",
+      "pinned_numbers": [
+        "X：平均3 g、分散2 g²",
+        "Y：平均2 g、分散1 g²"
+      ]
+    },
+    {
+      "after_segment": [
+        "b30.11",
+        "b30.12",
+        "b30.13",
+        "b30.14",
+        "b30.15"
+      ],
+      "kind": "compare",
+      "title": "選択肢の比較",
+      "rows": [
+        [
+          "1番",
+          "平均2、分散5の正規分布"
+        ],
+        [
+          "2番",
+          "平均2、分散9の正規分布"
+        ],
+        [
+          "3番",
+          "平均4、分散5の正規分布"
+        ],
+        [
+          "4番",
+          "平均4、分散7の正規分布"
+        ],
+        [
+          "5番",
+          "平均4、分散9の正規分布"
+        ]
+      ],
+      "active": {
+        "b30.11": 0,
+        "b30.12": 1,
+        "b30.13": 2,
+        "b30.14": 3,
+        "b30.15": 4
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "N",
+      "meaning": "正規分布",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "μ",
+      "meaning": "平均",
+      "reading": "ミュー"
+    },
+    {
+      "literal": "σ²",
+      "meaning": "分散",
+      "reading": "シグマの2乗"
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "question_id": "kokuzei-senmonkan-2026-annual-special-b-q17",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018502.pdf#page=16",
+    "answer_url": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
+    "attribution": "人事院「令和8年度 国税専門官採用試験 国税専門B 専門（多肢選択式）」No.17"
+  },
+  "original": {
+    "prompt": "2進法で0.100101と表される数と、8進法で0.65と表される数の和を16進法で表すとき、その和が含まれる範囲として正しいのは次のうちではどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.0未満"
+      },
+      {
+        "label_official": "2",
+        "text": "1.0以上1.2未満"
+      },
+      {
+        "label_official": "3",
+        "text": "1.2以上1.4未満"
+      },
+      {
+        "label_official": "4",
+        "text": "1.4以上1.6未満"
+      },
+      {
+        "label_official": "5",
+        "text": "1.6以上"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "2進数の0.100101と8進数の0.65の和が、16進法でどの範囲に入るか1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "b17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。小数の進法変換。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b17.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2進法で0.100101、つまり小数点以下が1、0、0、1、0、1の数と、8進法で0.65、つまり小数点以下が6、5の数の和を16進法で表します。その和が含まれる範囲として正しいのは次のうちではどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b17.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.0未満。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b17.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1.0以上1.2未満。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b17.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.2以上1.4未満。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b17.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1.4以上1.6未満。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b17.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1.6以上。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b17.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2進数の0.100101と8進数の0.65の和が、16進法でどの範囲に入るか1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b17.09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は5番。16進数で1.6以上。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b17.10",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "2進数の小数の各桁は、2分の1、4分の1という順に小さくなります。0.100101は2分の1、16分の1、64分の1を足して64分の37です。8進数の0.65は8分の6と64分の5で、64分の53です。和は64分の90。1を引いた残りは64分の26で、16を掛けると6.5です。よって16進数で小数第1位が6、小数第2位が8、つまり1.68です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b17.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1.0未満です。計算結果の16進数で1.6以上と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b17.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1.0以上1.2未満です。計算結果の16進数で1.6以上と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b17.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1.2以上1.4未満です。計算結果の16進数で1.6以上と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b17.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、1.4以上1.6未満です。計算結果の16進数で1.6以上と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b17.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、1.6以上です。計算結果の16進数で1.6以上と一致します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b17.16",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "異なる進法の数は、同じ分母の分数にしてから足しましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.0未満",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b17.10",
+        "b17.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1.0以上1.2未満",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b17.10",
+        "b17.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1.2以上1.4未満",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b17.10",
+        "b17.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1.4以上1.6未満",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b17.10",
+        "b17.14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "1.6以上",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b17.10",
+        "b17.15"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "b17.10",
+      "kind": "calc",
+      "title": "小数の進法変換",
+      "rows": [
+        [
+          "2進小数",
+          "37/64"
+        ],
+        [
+          "8進小数",
+          "53/64"
+        ],
+        [
+          "合計",
+          "90/64 → 16進数で1.68"
+        ]
+      ],
+      "progressive": true,
+      "caption": "解き方",
+      "pinned_numbers": [
+        "2進法 0.100101",
+        "8進法 0.65"
+      ]
+    },
+    {
+      "after_segment": [
+        "b17.11",
+        "b17.12",
+        "b17.13",
+        "b17.14",
+        "b17.15"
+      ],
+      "kind": "compare",
+      "title": "選択肢の比較",
+      "rows": [
+        [
+          "1番",
+          "1.0未満"
+        ],
+        [
+          "2番",
+          "1.0以上1.2未満"
+        ],
+        [
+          "3番",
+          "1.2以上1.4未満"
+        ],
+        [
+          "4番",
+          "1.4以上1.6未満"
+        ],
+        [
+          "5番",
+          "1.6以上"
+        ]
+      ],
+      "active": {
+        "b17.11": 0,
+        "b17.12": 1,
+        "b17.13": 2,
+        "b17.14": 3,
+        "b17.15": 4
+      }
+    }
+  ]
+}

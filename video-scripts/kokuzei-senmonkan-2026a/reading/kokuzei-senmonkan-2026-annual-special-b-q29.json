@@ -1,0 +1,363 @@
+{
+  "question_id": "kokuzei-senmonkan-2026-annual-special-b-q29",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018502.pdf#page=24",
+    "answer_url": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
+    "attribution": "人事院「令和8年度 国税専門官採用試験 国税専門B 専門（多肢選択式）」No.29"
+  },
+  "original": {
+    "prompt": "ジョーカーを除く52枚のカードから成る1組のトランプがあり、各カードの表面には4種類のスート（ハート、ダイヤ、スペード、クラブ）及び1～13の数字（エースA、ジャックJ、クイーンQ、キングKはそれぞれ、1、11、12、13とみなす。）が記載されている。\nこのトランプから、無作為に2枚のカードを同時に引き、以下の条件①、②に基づき賞金が支払われる。なお、条件①、②を同時に満たす場合は、条件②のみが適用され、獲得金額は5000円になるものとする。\nこのとき、獲得できる賞金の期待値（小数点以下は切り捨て）として最も妥当なのはどれか。",
+    "conditions": [
+      "①引いたカードに「エースA、ジャックJ、クイーンQ、キングK」が含まれていた場合、1000円獲得できる。",
+      "②引いた2枚のカードに書かれた数字が同じだった場合、5000円獲得できる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "794円"
+      },
+      {
+        "label_official": "2",
+        "text": "800円"
+      },
+      {
+        "label_official": "3",
+        "text": "819円"
+      },
+      {
+        "label_official": "4",
+        "text": "824円"
+      },
+      {
+        "label_official": "5",
+        "text": "833円"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "指定の2条件でトランプ2枚を引くとき、賞金の期待値を小数点以下切り捨てで1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "b29.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。トランプの賞金。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b29.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ジョーカーを除く52枚のカードから成るトランプです。各カードの表には、ハート、ダイヤ、スペード、クラブの4種類のスートのうち1つと、1から13の数字のうち1つが記載されています。エースA、ジャックJ、クイーンQ、キングKはそれぞれ1、11、12、13とみなします。このトランプから無作為に2枚を同時に引き、条件1と条件2に基づき賞金が支払われます。両方を満たす場合は条件2だけが適用され、5,000円を獲得します。このとき獲得できる賞金の期待値を、小数点以下を切り捨てて求めるといくらか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b29.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件1。引いたカードにエースA、ジャックJ、クイーンQ、キングKが含まれていた場合、1,000円獲得できます。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b29.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "条件2。引いた2枚のカードに書かれた数字が同じだった場合、5,000円獲得できます。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b29.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。794円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b29.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。800円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b29.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。819円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b29.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。824円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b29.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。833円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b29.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定の2条件でトランプ2枚を引くとき、賞金の期待値を小数点以下切り捨てで1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b29.11",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は2番。800円。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b29.12",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "52枚から2枚を引く組は、52掛ける51を2で割って1326組です。同じ数字は、13種類それぞれで4枚から2枚を選ぶので78組。ここは5,000円です。エースとジャック、クイーン、キングは計16枚。これらが1枚もない組は残り36枚から2枚の630組なので、1枚以上を含む組は696組です。そこには同じ指定数字を2枚引く24組が含まれ、5,000円の方に数えています。引くと1,000円は672組。78掛ける5,000と672掛ける1,000の和を1326で割り、小数点以下を切り捨てると800円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b29.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、794円です。計算結果の800円と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b29.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、800円です。計算結果の800円と一致します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b29.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、819円です。計算結果の800円と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b29.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、824円です。計算結果の800円と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b29.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、833円です。計算結果の800円と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b29.18",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "賞金の条件が重なるときは、高い賞金の組から先に数え、残りを二重に数えないようにします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "794円",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b29.12",
+        "b29.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "800円",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b29.12",
+        "b29.14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "819円",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b29.12",
+        "b29.15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "824円",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b29.12",
+        "b29.16"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "833円",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b29.12",
+        "b29.17"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "b29.12",
+      "kind": "calc",
+      "title": "トランプの賞金",
+      "rows": [
+        [
+          "全ての組",
+          "52 × 51 ÷ 2 = 1,326"
+        ],
+        [
+          "5,000円",
+          "13 × 6 = 78組"
+        ],
+        [
+          "1,000円",
+          "1,326 − 630 − 24 = 672組"
+        ],
+        [
+          "期待値",
+          "(78 × 5,000 + 672 × 1,000) ÷ 1,326 → 800円"
+        ]
+      ],
+      "progressive": true,
+      "caption": "解き方",
+      "pinned_numbers": [
+        "52枚中2枚",
+        "1,000円",
+        "5,000円"
+      ]
+    },
+    {
+      "after_segment": [
+        "b29.13",
+        "b29.14",
+        "b29.15",
+        "b29.16",
+        "b29.17"
+      ],
+      "kind": "compare",
+      "title": "選択肢の比較",
+      "rows": [
+        [
+          "1番",
+          "794円"
+        ],
+        [
+          "2番",
+          "800円"
+        ],
+        [
+          "3番",
+          "819円"
+        ],
+        [
+          "4番",
+          "824円"
+        ],
+        [
+          "5番",
+          "833円"
+        ]
+      ],
+      "active": {
+        "b29.13": 0,
+        "b29.14": 1,
+        "b29.15": 2,
+        "b29.16": 3,
+        "b29.17": 4
+      }
+    }
+  ]
+}

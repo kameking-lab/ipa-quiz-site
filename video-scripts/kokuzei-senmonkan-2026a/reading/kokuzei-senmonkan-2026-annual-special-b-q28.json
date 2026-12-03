@@ -1,0 +1,334 @@
+{
+  "question_id": "kokuzei-senmonkan-2026-annual-special-b-q28",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018502.pdf#page=23",
+    "answer_url": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
+    "attribution": "人事院「令和8年度 国税専門官採用試験 国税専門B 専門（多肢選択式）」No.28"
+  },
+  "original": {
+    "prompt": "ある市役所において、職員の資格保有状況を調査したところ、職員全体のうち、資格Aを保有している職員が40 %であり、資格Bを保有している職員が30 %である。また、資格A及び資格Bをともに保有している職員は全体の15 %である。ある職員が資格Aを保有していることが分かっているとき、その職員が資格Bを保有している条件付き確率として最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10.5 %"
+      },
+      {
+        "label_official": "2",
+        "text": "27.5 %"
+      },
+      {
+        "label_official": "3",
+        "text": "37.5 %"
+      },
+      {
+        "label_official": "4",
+        "text": "44.5 %"
+      },
+      {
+        "label_official": "5",
+        "text": "50.5%"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "資格Aが40%、Bが30%、両方が15%なら、Aを持つ人がBも持つ確率を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "b28.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。資格保有の条件付き確率。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b28.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある市役所において、職員の資格保有状況を調査したところ、職員全体のうち、資格Aを保有している職員が40 %であり、資格Bを保有している職員が30 %である。また、資格A及び資格Bをともに保有している職員は全体の15 %である。ある職員が資格Aを保有していることが分かっているとき、その職員が資格Bを保有している条件付き確率として最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b28.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10.5 %。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b28.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。27.5 %。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b28.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。37.5 %。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b28.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。44.5 %。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b28.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。50.5%。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b28.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "資格Aが40%、Bが30%、両方が15%なら、Aを持つ人がBも持つ確率を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b28.09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番。37.5パーセント。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b28.10",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "全体を100人と考えます。Aを持つ人が40人、Bを持つ人が30人、両方を持つ人が15人です。すでにAを持つと分かっているので、調べる範囲はAを持つ40人です。そのうち15人がBも持っています。15を40で割って0.375、つまり37.5パーセントです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b28.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、10.5 %です。計算結果の37.5パーセントと一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b28.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、27.5 %です。計算結果の37.5パーセントと一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b28.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、37.5 %です。計算結果の37.5パーセントと一致します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b28.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、44.5 %です。計算結果の37.5パーセントと一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b28.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、50.5%です。計算結果の37.5パーセントと一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b28.16",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "条件付き確率では、条件を満たす人だけを分母にします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10.5 %",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b28.10",
+        "b28.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "27.5 %",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b28.10",
+        "b28.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "37.5 %",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b28.10",
+        "b28.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "44.5 %",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b28.10",
+        "b28.14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "50.5%",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b28.10",
+        "b28.15"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "b28.10",
+      "kind": "calc",
+      "title": "資格保有の条件付き確率",
+      "rows": [
+        [
+          "調べる範囲",
+          "資格Aの40%"
+        ],
+        [
+          "範囲の中で条件に合う人",
+          "両方の資格がある15%"
+        ],
+        [
+          "条件付き確率",
+          "15 ÷ 40 = 37.5%"
+        ]
+      ],
+      "progressive": true,
+      "caption": "解き方",
+      "pinned_numbers": [
+        "A 40%",
+        "B 30%",
+        "両方 15%"
+      ]
+    },
+    {
+      "after_segment": [
+        "b28.11",
+        "b28.12",
+        "b28.13",
+        "b28.14",
+        "b28.15"
+      ],
+      "kind": "compare",
+      "title": "選択肢の比較",
+      "rows": [
+        [
+          "1番",
+          "10.5 %"
+        ],
+        [
+          "2番",
+          "27.5 %"
+        ],
+        [
+          "3番",
+          "37.5 %"
+        ],
+        [
+          "4番",
+          "44.5 %"
+        ],
+        [
+          "5番",
+          "50.5%"
+        ]
+      ],
+      "active": {
+        "b28.11": 0,
+        "b28.12": 1,
+        "b28.13": 2,
+        "b28.14": 3,
+        "b28.15": 4
+      }
+    }
+  ]
+}

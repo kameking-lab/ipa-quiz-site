@@ -1,0 +1,347 @@
+{
+  "question_id": "kokuzei-senmonkan-2026-annual-special-b-q31",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018502.pdf#page=26",
+    "answer_url": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
+    "attribution": "人事院「令和8年度 国税専門官採用試験 国税専門B 専門（多肢選択式）」No.31"
+  },
+  "original": {
+    "prompt": "ある政策に賛成する有権者の母集団比率pを推定したい。事前の予備調査の結果から、その政策に賛成する有権者の比率は0.7であると予想されている。いま、少なくとも0.95の確率で、標本比率p̂と母集団比率pの差を0.02以下にしたい。このとき、調査すべき有権者の最少人数として最も妥当なのはどれか。ただし、標準正規分布の上側5%点は1.64、上側2.5%点は1.96とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "865人"
+      },
+      {
+        "label_official": "2",
+        "text": "1225人"
+      },
+      {
+        "label_official": "3",
+        "text": "1537人"
+      },
+      {
+        "label_official": "4",
+        "text": "2017人"
+      },
+      {
+        "label_official": "5",
+        "text": "2500人"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "比率を0.7と見込み、95%の確率で差を0.02以下にする最少人数を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "b31.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。比率の推定と標本数。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b31.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある政策に賛成する有権者の母集団比率pを推定したい。事前の予備調査の結果から、賛成する有権者の比率は0.7と予想されています。少なくとも0.95の確率で、標本比率と母集団比率pの差を0.02以下にしたい。このときの調査人数の最小値を選びます。ただし標準正規分布の上側5パーセント点は1.64、上側2.5パーセント点は1.96とします。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b31.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。865人。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b31.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1225人。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b31.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1537人。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b31.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2017人。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b31.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2500人。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b31.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "比率を0.7と見込み、95%の確率で差を0.02以下にする最少人数を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b31.09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は4番。2017人。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b31.10",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "比率の予想は0.7で、許す差は0.02です。標本比率のばらつきを正規分布で近似します。中央に95パーセントを残すので、左右の端は2.5パーセントずつです。そこで上側2.5パーセント点の1.96を使います。標本比率の標準誤差は、0.7と0.3を掛け、人数で割った値の平方根です。これを1.96倍して0.02以下にする条件を2乗して解くと、人数は2016.84以上です。整数なので切り上げて2017人です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b31.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、865人です。計算結果の2017人と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b31.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1225人です。計算結果の2017人と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b31.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1537人です。計算結果の2017人と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b31.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、2017人です。計算結果の2017人と一致します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b31.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、2500人です。計算結果の2017人と一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b31.16",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "誤差の範囲を上下に置くときは、残る確率を両端に半分ずつ分け、人数は切り上げます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "865人",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b31.10",
+        "b31.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1225人",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b31.10",
+        "b31.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1537人",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b31.10",
+        "b31.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2017人",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b31.10",
+        "b31.14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2500人",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b31.10",
+        "b31.15"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "b31.10",
+      "kind": "calc",
+      "title": "比率の推定と標本数",
+      "rows": [
+        [
+          "上下の端",
+          "(100% − 95%) ÷ 2 = 2.5%"
+        ],
+        [
+          "誤差の条件",
+          "1.96 × √(0.7 × 0.3 ÷ n) ≦ 0.02"
+        ],
+        [
+          "人数の下限",
+          "2016.84 → 2017人"
+        ]
+      ],
+      "progressive": true,
+      "caption": "解き方",
+      "pinned_numbers": [
+        "事前比率 0.7",
+        "確率 0.95以上",
+        "最大差 0.02",
+        "上側2.5%点 1.96"
+      ]
+    },
+    {
+      "after_segment": [
+        "b31.11",
+        "b31.12",
+        "b31.13",
+        "b31.14",
+        "b31.15"
+      ],
+      "kind": "compare",
+      "title": "選択肢の比較",
+      "rows": [
+        [
+          "1番",
+          "865人"
+        ],
+        [
+          "2番",
+          "1225人"
+        ],
+        [
+          "3番",
+          "1537人"
+        ],
+        [
+          "4番",
+          "2017人"
+        ],
+        [
+          "5番",
+          "2500人"
+        ]
+      ],
+      "active": {
+        "b31.11": 0,
+        "b31.12": 1,
+        "b31.13": 2,
+        "b31.14": 3,
+        "b31.15": 4
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "p",
+      "meaning": "母集団比率",
+      "reading": "ピー"
+    },
+    {
+      "literal": "p̂",
+      "meaning": "標本比率",
+      "reading": "ピーハット"
+    }
+  ]
+}

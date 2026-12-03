@@ -1,0 +1,383 @@
+{
+  "question_id": "kokuzei-senmonkan-2026-annual-special-b-q27",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018502.pdf#page=22",
+    "answer_url": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
+    "attribution": "人事院「令和8年度 国税専門官採用試験 国税専門B 専門（多肢選択式）」No.27"
+  },
+  "original": {
+    "prompt": "ある職場において、A～Dの4人の通勤時間を調査したところ、以下の表のとおりであった。4人の通勤時間の標準偏差の近似値として最も妥当なのはどれか。",
+    "conditions": [
+      "調査対象者　A　B　C　D\n通勤時間（分）　10　20　30　40"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "8.6"
+      },
+      {
+        "label_official": "2",
+        "text": "9.7"
+      },
+      {
+        "label_official": "3",
+        "text": "11.2"
+      },
+      {
+        "label_official": "4",
+        "text": "12.7"
+      },
+      {
+        "label_official": "5",
+        "text": "13.1"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "4人の通勤時間が10、20、30、40分のとき、標準偏差に近い値を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "b27.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。通勤時間の標準偏差。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b27.02",
+      "role": "figure_notice",
+      "source_ref": "b27-figure",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b27.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある職場において、AからDの4人の通勤時間を調査したところ、以下の表のとおりであった。4人の通勤時間の標準偏差の近似値として最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b27.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "調べたのはAからDまでの4人です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b27.05",
+      "role": "figure_overview",
+      "source_ref": "b27-figure",
+      "say": "通勤時間は、Aが10分、Bが20分、Cが30分、Dが40分です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b27.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。8.6。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b27.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。9.7。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b27.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。11.2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b27.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。12.7。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b27.10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。13.1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b27.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "4人の通勤時間が10、20、30、40分のとき、標準偏差に近い値を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b27.12",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番。11.2分くらい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b27.13",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "4人は10、20、30、40分です。合計100分を4で割って平均25分です。平均との差はマイナス15、マイナス5、5、15分。2乗は225、25、25、225です。これを足した500を4で割ると125。平方根を取ると約11.18分で、最も近い肢は11.2です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "b27.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、8.6です。計算結果の11.2分くらいと一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "b27.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、9.7です。計算結果の11.2分くらいと一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "b27.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、11.2です。計算結果の11.2分くらいと一致します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "b27.17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、12.7です。計算結果の11.2分くらいと一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "b27.18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、13.1です。計算結果の11.2分くらいと一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "b27.19",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "標準偏差では、平均との差を2乗して平均し、最後に平方根を取って元の単位に戻します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "8.6",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b27.13",
+        "b27.14"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "9.7",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b27.13",
+        "b27.15"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "11.2",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b27.13",
+        "b27.16"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "12.7",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b27.13",
+        "b27.17"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "13.1",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": [
+        "b27.13",
+        "b27.18"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "b27.13",
+      "kind": "calc",
+      "title": "通勤時間の標準偏差",
+      "rows": [
+        [
+          "平均",
+          "(10 + 20 + 30 + 40) ÷ 4 = 25分"
+        ],
+        [
+          "分散",
+          "(225 + 25 + 25 + 225) ÷ 4 = 125"
+        ],
+        [
+          "標準偏差",
+          "√125 ≈ 11.2分"
+        ]
+      ],
+      "progressive": true,
+      "caption": "解き方",
+      "pinned_numbers": [
+        "A 10分",
+        "B 20分",
+        "C 30分",
+        "D 40分"
+      ]
+    },
+    {
+      "after_segment": [
+        "b27.14",
+        "b27.15",
+        "b27.16",
+        "b27.17",
+        "b27.18"
+      ],
+      "kind": "compare",
+      "title": "選択肢の比較",
+      "rows": [
+        [
+          "1番",
+          "8.6"
+        ],
+        [
+          "2番",
+          "9.7"
+        ],
+        [
+          "3番",
+          "11.2"
+        ],
+        [
+          "4番",
+          "12.7"
+        ],
+        [
+          "5番",
+          "13.1"
+        ]
+      ],
+      "active": {
+        "b27.14": 0,
+        "b27.15": 1,
+        "b27.16": 2,
+        "b27.17": 3,
+        "b27.18": 4
+      }
+    }
+  ],
+  "figures": [
+    {
+      "id": "b27-figure",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の全行、または解答に必要な図中の条件を音声で伝える。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kokuzei-senmonkan-2026-annual-special-b-q27-1.png",
+      "figure_id": "b27-figure"
+    }
+  ]
+}
