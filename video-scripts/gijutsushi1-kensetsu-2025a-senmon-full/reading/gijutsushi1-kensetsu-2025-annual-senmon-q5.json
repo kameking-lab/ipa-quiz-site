@@ -1,0 +1,342 @@
+{
+  "question_id": "gijutsushi1-kensetsu-2025-annual-senmon-q5",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_11.pdf#page=3",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=11"
+  },
+  "original": {
+    "prompt": "長さL［mm］の片持ちばりに対して，固定端から距離a［mm］の位置に集中荷重P［N］が鉛直下向きに静的に作用している。集中荷重P［N］は弾性変形を生じさせるのに十分に大きい正の値である。はりの断面二次モーメントはI［mm⁴］，ヤング率はE［N/mm²］であり，長手方向に一定とする。せん断変形を無視した場合，この片持ちばりの先端のたわみδ［mm］として，最も適切なものはどれか。ただし，距離a［mm］は正の値である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Pa²(3L − a)/(6EI)"
+      },
+      {
+        "label_official": "2",
+        "text": "2Pa³/(3EI)"
+      },
+      {
+        "label_official": "3",
+        "text": "PL³/(6EI)"
+      },
+      {
+        "label_official": "4",
+        "text": "PL²a/(6EI)"
+      },
+      {
+        "label_official": "5",
+        "text": "P(4a³ + L³)/(6EI)"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "せん断変形を無視した片持ちばりで、先端のたわみδはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。片持ちばりのたわみ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "長さL［mm］の片持ちばりに対して，固定端から距離a［mm］の位置に集中荷重P［N］が鉛直下向きに静的に作用している。集中荷重P［N］は弾性変形を生じさせるのに十分に大きい正の値である。はりの断面二次モーメントはI［mm⁴］，ヤング率はE［N/mm²］であり，長手方向に一定とする。せん断変形を無視した場合，この片持ちばりの先端のたわみδ［mm］として，最も適切なものはどれか。ただし，距離a［mm］は正の値である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "左端を壁に固定した長さLのはりです。固定端から右へ距離aの点に、矢印Pが鉛直下向きに作用します。変位を求める先端は右端です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。Pとaの2乗と、3Lからaを引いた値との積を、6EIで割る。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2Pとaの3乗の積を、3EIで割る。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。PとLの3乗の積を、6EIで割る。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。PとLの2乗とaの積を、6EIで割る。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。aの3乗の4倍にLの3乗を足し、それにPを掛けて6EIで割る。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "せん断変形を無視した片持ちばりで、先端のたわみδはどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。「Pとaの2乗と、3Lからaを引いた値との積を、6EIで割る」です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "片持ちばりは片方だけを固定した部材です。固定端からaの位置で、たわみはPaの3乗を3EIで割った値、傾きはPaの2乗を2EIで割った値です。荷重点の先では曲げが生じないので、傾きに残りの長さLからaを引いた値を掛けます。その変位を荷重点のたわみに足します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「Pとaの2乗と、3Lからaを引いた値との積を、6EIで割る」でした。荷重点の変位と、その先で傾いたまま伸びる部分の変位を足すとこの式です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「2Pとaの3乗の積を、3EIで割る」でした。固定端から荷重点までの距離aだけで決まり、荷重点から先端までの長さの影響が入っていません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「PとLの3乗の積を、6EIで割る」でした。荷重の位置aが式に現れず、荷重を固定端へ近づけても同じ値になってしまいます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「PとLの2乗とaの積を、6EIで割る」でした。先端までの距離Lの2乗を使っていますが、荷重点での曲げの影響にはaの2乗が現れます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「aの3乗の4倍にLの3乗を足し、それにPを掛けて6EIで割る」でした。aをゼロへ近づけてもLの3乗の項が残ります。荷重が固定端に近づくほど、たわみはゼロへ近づきます。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "荷重点から先に曲げがなくても、荷重点で生じた傾きは先端の変位に効きます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "Pa²(3L − a)/(6EI)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2Pa³/(3EI)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "PL³/(6EI)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "PL²a/(6EI)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "P(4a³ + L³)/(6EI)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "basis",
+      "kind": "calc",
+      "title": "片持ちばりのたわみ",
+      "rows": [
+        [
+          "荷重点変位",
+          "Pa³/(3EI)"
+        ],
+        [
+          "傾きによる加算",
+          "Pa²(L − a)/(2EI)"
+        ],
+        [
+          "先端変位",
+          "Pa²(3L − a)/(6EI)"
+        ]
+      ]
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/gijutsushi1-kensetsu-2025-annual-senmon-q5-1.png",
+      "source_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_11.pdf#page=3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L",
+      "meaning": "エル",
+      "reading": "エル"
+    },
+    {
+      "literal": "a",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "P",
+      "meaning": "ピー",
+      "reading": "ピー"
+    },
+    {
+      "literal": "I",
+      "meaning": "アイ",
+      "reading": "アイ"
+    },
+    {
+      "literal": "E",
+      "meaning": "イー",
+      "reading": "イー"
+    },
+    {
+      "literal": "δ",
+      "meaning": "デルタ",
+      "reading": "デルタ"
+    },
+    {
+      "literal": "mm",
+      "meaning": "ミリメートル",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "N",
+      "meaning": "ニュートン",
+      "reading": "ニュートン"
+    },
+    {
+      "literal": "mm⁴",
+      "meaning": "ミリメートルの4乗",
+      "reading": "ミリメートルの4乗"
+    },
+    {
+      "literal": "N/mm²",
+      "meaning": "ニュートン毎平方ミリメートル",
+      "reading": "ニュートン毎平方ミリメートル"
+    }
+  ],
+  "pinned_numbers": [
+    "L はり全長［mm］",
+    "a 荷重点までの距離［mm］",
+    "P 荷重［N］",
+    "E ヤング率［N/mm²］",
+    "I 断面二次モーメント［mm⁴］"
+  ]
+}

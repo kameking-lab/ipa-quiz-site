@@ -1,0 +1,346 @@
+{
+  "question_id": "gijutsushi1-kensetsu-2025-annual-senmon-q17",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_11.pdf#page=10",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=11"
+  },
+  "original": {
+    "prompt": "非圧縮性完全流体の定常流れでは，流線上で次式のベルヌーイの定理が成立する。v²/(2g)＋z＋p/(ρ・g)＝一定。ここで，gは重力加速度，ρは水の密度，vは高さzの点における流速，pは高さzの点における水の圧力である。下図のように，水面の水位変化が無視できる十分広い水槽から，水槽に鉛直に取り付けられた断面積一定の細い管路で排水する場合，点Bと点Cの流速は等しくなる。このとき管路中心線上の点Bにおける水の圧力を，ベルヌーイの定理を適用して算出すると，最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ρ・g・z_B"
+      },
+      {
+        "label_official": "2",
+        "text": "ρ・g・(z_A − z_B)"
+      },
+      {
+        "label_official": "3",
+        "text": "ρ・g・(z_C − z_B)"
+      },
+      {
+        "label_official": "4",
+        "text": "2ρ・g・(z_A − z_B)"
+      },
+      {
+        "label_official": "5",
+        "text": "2ρ・g・(z_C − z_B)"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "点BとCの流速が等しいとき、ベルヌーイの定理による点Bの圧力はどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。管路の流れ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "非圧縮性完全流体の定常流れでは，流線上で次式のベルヌーイの定理が成立する。vの2乗を2gで割った値と、zと、pをρとgの積で割った値を足すと一定です。ここで，gは重力加速度，ρは水の密度，vは高さzの点における流速，pは高さzの点における水の圧力である。下図のように，水面の水位変化が無視できる十分広い水槽から，水槽に鉛直に取り付けられた断面積一定の細い管路で排水する場合，点Bと点Cの流速は等しくなる。このとき管路中心線上の点Bにおける水の圧力を，ベルヌーイの定理を適用して算出すると，最も適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "上は広い水槽で、水面がAです。底から下向きに細い管が延び、管内の途中がB、出口がCです。基準面からの高さは上から順にz_A、z_B、z_Cです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ρ、g、z_Bの積。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ρとgを掛け、z_Aからz_Bを引いた値を掛ける。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ρとgを掛け、z_Cからz_Bを引いた値を掛ける。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2、ρ、gを掛け、z_Aからz_Bを引いた値を掛ける。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2、ρ、gを掛け、z_Cからz_Bを引いた値を掛ける。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "点BとCの流速が等しいとき、ベルヌーイの定理による点Bの圧力はどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。「ρとgを掛け、z_Cからz_Bを引いた値を掛ける」です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "一定になるのは速度、高さ、圧力に対応する3つの項の和です。BとCの流速が同じなので、速度の項は差を取ると消えます。Cの圧力を大気圧基準で0とすると、Bの高さと圧力の項の和はCの高さです。残った式にρとgを掛けて圧力に戻します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「ρ、g、z_Bの積」でした。Bの高さそのものではなく、流速が同じBとCの高さの差を使います。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ρとgを掛け、z_Aからz_Bを引いた値を掛ける」でした。水面AとBでは流速が同じという条件がありません。速度の項を省けません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ρとgを掛け、z_Cからz_Bを引いた値を掛ける」でした。同じ流速のBとCを比べ、大気に開いているCの圧力を基準の0にすると、この式になります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「2、ρ、gを掛け、z_Aからz_Bを引いた値を掛ける」でした。流速が等しいのはBとCです。また、圧力と高さの差を結ぶ係数はρとgの積です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「2、ρ、gを掛け、z_Cからz_Bを引いた値を掛ける」でした。使う高さの差は合っていますが、2を掛ける根拠がありません。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "流速が同じ2点を比べれば、速度の値を知らなくても圧力を求められます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ρ・g・z_B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ρ・g・(z_A − z_B)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ρ・g・(z_C − z_B)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2ρ・g・(z_A − z_B)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2ρ・g・(z_C − z_B)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "basis",
+      "kind": "calc",
+      "title": "管路の流れ",
+      "rows": [
+        [
+          "流速",
+          "v_B = v_C"
+        ],
+        [
+          "高さと圧力",
+          "z_B + p_B/(ρg) = z_C"
+        ],
+        [
+          "点Bの圧力",
+          "p_B = ρg(z_C − z_B)"
+        ]
+      ]
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/gijutsushi1-kensetsu-2025-annual-senmon-q17-1.png",
+      "source_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_11.pdf#page=10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "v",
+      "meaning": "ブイ",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "ρ",
+      "meaning": "ロー",
+      "reading": "ロー"
+    },
+    {
+      "literal": "p",
+      "meaning": "ピー",
+      "reading": "ピー"
+    },
+    {
+      "literal": "g",
+      "meaning": "ジー",
+      "reading": "ジー"
+    },
+    {
+      "literal": "z",
+      "meaning": "ゼット",
+      "reading": "ゼット"
+    },
+    {
+      "literal": "z_A",
+      "meaning": "ゼット添字エー",
+      "reading": "ゼット添字エー"
+    },
+    {
+      "literal": "z_B",
+      "meaning": "ゼット添字ビー",
+      "reading": "ゼット添字ビー"
+    },
+    {
+      "literal": "z_C",
+      "meaning": "ゼット添字シー",
+      "reading": "ゼット添字シー"
+    }
+  ],
+  "pinned_numbers": [
+    "B・Cの流速は等しい",
+    "Cは大気開放",
+    "ρ 水の密度",
+    "g 重力加速度"
+  ]
+}

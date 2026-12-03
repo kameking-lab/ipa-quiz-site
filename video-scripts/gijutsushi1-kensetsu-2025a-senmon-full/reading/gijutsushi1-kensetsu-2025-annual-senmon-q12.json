@@ -1,0 +1,272 @@
+{
+  "question_id": "gijutsushi1-kensetsu-2025-annual-senmon-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_11.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=11"
+  },
+  "original": {
+    "prompt": "コンクリート構造物に対する作用や環境と、それから推定される劣化機構の組合せとして、最も不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "凍結防止剤使用：塩害、アルカリシリカ反応"
+      },
+      {
+        "label_official": "2",
+        "text": "繰返し荷重：疲労、すりへり"
+      },
+      {
+        "label_official": "3",
+        "text": "海岸地域：塩害、化学的侵食（硫酸塩劣化）"
+      },
+      {
+        "label_official": "4",
+        "text": "二酸化炭素：中性化と水の浸透に伴う鋼材腐食"
+      },
+      {
+        "label_official": "5",
+        "text": "寒冷地域：すりへり"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "コンクリート構造物の作用や環境と、劣化機構の最も不適切な組合せを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。コンクリートの劣化機構。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンクリート構造物に対する作用や環境と、それから推定される劣化機構の組合せとして、最も不適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。凍結防止剤使用、塩害、アルカリシリカ反応。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。繰返し荷重、疲労、すりへり。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。海岸地域、塩害、化学的侵食、硫酸塩劣化。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。二酸化炭素、中性化と水の浸透に伴う鋼材腐食。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。寒冷地域、すりへり。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンクリート構造物の作用や環境と、劣化機構の最も不適切な組合せを一つ選んでください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。寒冷地域の劣化を、すりへりと組み合わせた選択肢です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、寒冷地域ですりへりが起こるという組合せでした。すりへりは、表面がこすられて削れることです。寒さに関わるのは凍害、つまり中の水が凍って膨らむことで傷む現象です。凍っては解けることが繰り返され、小さなひびや表面のはがれが進みます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09.reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は凍結防止剤を使う場合です。含まれる塩分は鉄筋をさびさせ、土や石の成分が膨らむアルカリシリカ反応にも関係します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は繰返し荷重で、何度も力が加わると疲労が進み、接触面が繰り返しこすれるとすりへります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は海岸地域で、海水の塩化物による鉄筋の腐食や、硫酸塩がコンクリートと反応する化学的侵食につながります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は二酸化炭素で、鉄筋を守るコンクリートのアルカリ性が弱まり、水などが入ると鉄筋がさびやすくなります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "寒さは凍結、すりへりは摩擦と、材料が傷む直接の原因を考えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "凍結防止剤使用：塩害、アルカリシリカ反応",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s09.reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "繰返し荷重：疲労、すりへり",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "海岸地域：塩害、化学的侵食（硫酸塩劣化）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "二酸化炭素：中性化と水の浸透に伴う鋼材腐食",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "すりへり",
+      "error_span": "すりへり",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "コンクリートが傷む原因",
+      "rows": [
+        [
+          "凍害",
+          "内部の水が凍り、膨らむ"
+        ],
+        [
+          "すりへり",
+          "接触で表面が削れる"
+        ],
+        [
+          "中性化",
+          "鉄筋を守るアルカリ性が弱まる"
+        ]
+      ],
+      "caption": "寒冷地では凍結と融解に着目"
+    }
+  ]
+}
