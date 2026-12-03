@@ -1,0 +1,248 @@
+{
+  "question_id": "kokka-sogo-dai-2024-annual-kiso-q11",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007468.pdf#page=19",
+    "answer_url": "https://www.jinji.go.jp/content/000007468.pdf#page=40",
+    "data_path": "data/questions/kokka-sogo-dai/additional-papers.json"
+  },
+  "original": {
+    "prompt": "ある店での商品A～Dの購買状況について、次のことが分かっているとき、論理的に確実にいえるのはどれか。\n\n○ いずれの客も、商品A、B、C、Dのうち少なくとも2種類の商品を購入する。\n○ 商品Aを購入する客は、商品Cを購入する。\n○ 商品Bを購入する客は、商品Bの他に少なくとも2種類の商品を購入する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "商品Aを購入する客は、商品Dを購入しない。"
+      },
+      {
+        "label_official": "2",
+        "text": "商品Aを購入する客は、商品Bを購入する。"
+      },
+      {
+        "label_official": "3",
+        "text": "商品Bを購入する客は、商品Aを購入する。"
+      },
+      {
+        "label_official": "4",
+        "text": "商品Cを購入する客は、商品Dを購入する。"
+      },
+      {
+        "label_official": "5",
+        "text": "商品Dを購入する客は、商品Cを購入する。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "商品AからDの購買条件を満たす客について、論理的に確実にいえるのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "symbols": [],
+  "figures": [],
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。商品の購買条件。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある店での商品A～Dの購買状況について、次のことが分かっているとき、論理的に確実にいえるのはどれか。\n\n○ いずれの客も、商品A、B、C、Dのうち少なくとも2種類の商品を購入する。\n○ 商品Aを購入する客は、商品Cを購入する。\n○ 商品Bを購入する客は、商品Bの他に少なくとも2種類の商品を購入する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。商品Aを購入する客は、商品Dを購入しない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。商品Aを購入する客は、商品Bを購入する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。商品Bを購入する客は、商品Aを購入する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。商品Cを購入する客は、商品Dを購入する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。商品Dを購入する客は、商品Cを購入する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "商品AからDの購買条件を満たす客について、論理的に確実にいえるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は5番。商品Dを購入する客は、商品Cを購入するです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「商品Aを購入する客は、商品Dを購入しない。」。AとCとDを買う客は、Aを買うとCも買うという条件を満たす。Bを買っていないので追加の条件もなく、Dを買わないとは言えない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「商品Aを購入する客は、商品Bを購入する。」。AとCだけを買う客でも、2種類以上買うという条件を満たす。Aを買ったからといってBまで買う必要はない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「商品Bを購入する客は、商品Aを購入する。」。B・C・Dの3種類を買う客は、B以外に少なくとも2種類買うという条件を満たす。この客はAを購入しない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「商品Cを購入する客は、商品Dを購入する。」。AとCの2種類だけを買う客がいても全条件に合う。この場合、Cを買うがDは買っていない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の「商品Dを購入する客は、商品Cを購入する。」。Dを買う客がCを買わないと仮定すると、Aを選べず、Bを選んでもB以外の2種類を確保できない。Dだけでは2種類以上という条件を満たさないため、Dを買う客は必ずCを買う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "Dを買う客がCを買わないと仮定すると、Aを選べず、Bを選んでもB以外の2種類を確保できない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "商品Aを購入する客は、商品Dを購入しない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "商品Aを購入する客は、商品Bを購入する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "商品Bを購入する客は、商品Aを購入する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "商品Cを購入する客は、商品Dを購入する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "商品Dを購入する客は、商品Cを購入する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "visuals": []
+}

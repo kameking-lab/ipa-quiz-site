@@ -1,0 +1,248 @@
+{
+  "question_id": "kokka-sogo-dai-2024-annual-kiso-q18",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007468.pdf#page=26",
+    "answer_url": "https://www.jinji.go.jp/content/000007468.pdf#page=40",
+    "data_path": "data/questions/kokka-sogo-dai/additional-papers.json"
+  },
+  "original": {
+    "prompt": "ある部品を製造する工場において、10％の確率で不良品が発生する。この工場で良品と不良品の別を90％の確率で正しく判定する機械を導入した。良品を検査すると90％で良品、10％で不良品と判定し、不良品を検査すると90％で不良品、10％で良品と判定する。\n\nこの機械による検査で、ある部品が不良品と判定されたとき、この部品が実際に不良品である確率は［A］％である。また同じ部品を再検査して再び不良品と判定されたとき、実際に不良品である確率は［B］％である。A、Bの組合せはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A：10、B：85"
+      },
+      {
+        "label_official": "2",
+        "text": "A：10、B：90"
+      },
+      {
+        "label_official": "3",
+        "text": "A：10、B：95"
+      },
+      {
+        "label_official": "4",
+        "text": "A：50、B：90"
+      },
+      {
+        "label_official": "5",
+        "text": "A：50、B：95"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "不良判定に対し再検査する場合に、実際に不良品である確率の最も妥当な組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "symbols": [],
+  "figures": [],
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。不良品検査の再判定。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある部品を製造する工場において、10％の確率で不良品が発生する。この工場で良品と不良品の別を90％の確率で正しく判定する機械を導入した。良品を検査すると90％で良品、10％で不良品と判定し、不良品を検査すると90％で不良品、10％で良品と判定する。\n\nこの機械による検査で、ある部品が不良品と判定されたとき、この部品が実際に不良品である確率は［A］％である。また同じ部品を再検査して再び不良品と判定されたとき、実際に不良品である確率は［B］％である。A、Bの組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。A：10、B：85",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。A：10、B：90",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。A：10、B：95",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。A：50、B：90",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。A：50、B：95",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "不良判定に対し再検査する場合に、実際に不良品である確率の最も妥当な組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は4番。A：50、B：90です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「A：10、B：85」。10％は検査前に不良品である確率である。1回不良と判定された集合には真の不良と誤判定が同じ割合で入り、検査後は50％になる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「A：10、B：90」。2回連続で不良と判定される場合に真の不良である割合は90％になる。一方、1回目から10％のままではなく、真陽性と偽陽性がともに全体の9％なので50％になる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「A：10、B：95」。一度不良と判定されたときは、実際の不良品0.1×0.9と良品の誤判定0.9×0.1が等しい。2回目も不良と判定されると、両者の比は9：1になり、95％ではない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「A：50、B：90」。初回に不良と判定されるものは、真の不良も誤判定も元の全体の9％ずつなので、不良品の確率は50％である。再検査も不良なら、各判定率90％と10％の比で重み付けし、不良品は90％になる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の「A：50、B：95」。初回の50％は合うが、再検査では真の不良と誤判定の比は0.9と0.1になる。この比が示す不良確率は0.9/(0.9＋0.1)＝90％である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "初回に不良と判定されるものは、真の不良も誤判定も元の全体の9％ずつなので、不良品の確率は50％である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A：10、B：85",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A：10、B：90",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A：10、B：95",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "A：50、B：90",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "A：50、B：95",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "visuals": []
+}

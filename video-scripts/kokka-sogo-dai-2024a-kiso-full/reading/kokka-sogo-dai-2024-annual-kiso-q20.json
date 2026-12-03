@@ -1,0 +1,248 @@
+{
+  "question_id": "kokka-sogo-dai-2024-annual-kiso-q20",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007468.pdf#page=28",
+    "answer_url": "https://www.jinji.go.jp/content/000007468.pdf#page=40",
+    "data_path": "data/questions/kokka-sogo-dai/additional-papers.json"
+  },
+  "original": {
+    "prompt": "2024以下の正の整数のうち、二乗して5で割ると1余るものはいくつあるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "810個"
+      },
+      {
+        "label_official": "2",
+        "text": "814個"
+      },
+      {
+        "label_official": "3",
+        "text": "818個"
+      },
+      {
+        "label_official": "4",
+        "text": "822個"
+      },
+      {
+        "label_official": "5",
+        "text": "826個"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "2024以下の正の整数のうち、二乗して5で割ると1余るものはいくつあるか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "symbols": [],
+  "figures": [],
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。平方数を5で割った余り。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2024以下の正の整数のうち、二乗して5で割ると1余るものはいくつあるか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。810個",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。814個",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。818個",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。822個",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。826個",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2024以下の正の整数のうち、二乗して5で割ると1余るものはいくつあるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は1番。810個です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「810個」。5で割った余りが1または4の整数だけが、二乗すると余り1になる。1～2020に404組×2個、2021～2024に2個あるので合計810個である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「814個」。余り2、3の整数は二乗すると余り4になる。5つごとに該当するのは2個で、末尾の4個にも2個しかない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「818個」。完全な5個組は404組であり、余った整数は2021～2024だけである。818個とするには、余りの部分で10個も数えることになってしまう。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「822個」。2024までの数に対し、各5個組から該当するのは1と4に対応する2個である。404組と最後の2個を足しても822にはならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の「826個」。対象の元の整数を5で割った余りは0～4で、二乗の余りは順に0、1、4、4、1である。全てのブロックを同じ規則で数えると810個となる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "5で割った余りが1または4の整数だけが、二乗すると余り1になる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "810個",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "814個",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "818個",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "822個",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "826個",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "visuals": []
+}

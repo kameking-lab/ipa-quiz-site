@@ -1,0 +1,275 @@
+{
+  "question_id": "kokka-sogo-dai-2024-annual-kiso-q16",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007468.pdf#page=24",
+    "answer_url": "https://www.jinji.go.jp/content/000007468.pdf#page=40",
+    "data_path": "data/questions/kokka-sogo-dai/additional-papers.json"
+  },
+  "original": {
+    "prompt": "あるクイズ大会でAとBが対戦した。クイズは全部で500問あり、1問ずつ出題される。AとBがそれぞれ解答し、正解した人全員に1点が与えられ、不正解でも減点されない。双方が0点の状態から始めて得点の比が表のように推移したとき、500問目解答終了時点でのAとBの得点の合計としてあり得る最小値はいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "46"
+      },
+      {
+        "label_official": "2",
+        "text": "72"
+      },
+      {
+        "label_official": "3",
+        "text": "98"
+      },
+      {
+        "label_official": "4",
+        "text": "124"
+      },
+      {
+        "label_official": "5",
+        "text": "150"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "500問のクイズの得点比が順に変化した。最後のAとBの得点合計としてあり得る最小値はいくらか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "symbols": [],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "full",
+      "path": "figures/kokka-sogo-dai-2024-annual-kiso-q16-1.png"
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。クイズ大会の得点比。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "100問目から100問おきに、A対Bを読みます。100問で7対9、200問で3対2、300問で2対5、400問で7対6、500問で1対1です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるクイズ大会でAとBが対戦した。クイズは全部で500問あり、1問ずつ出題される。AとBがそれぞれ解答し、正解した人全員に1点が与えられ、不正解でも減点されない。双方が0点の状態から始めて得点の比が表のように推移したとき、500問目解答終了時点でのAとBの得点の合計としてあり得る最小値はいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。46",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。72",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。98",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。124",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。150",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "500問のクイズの得点比が順に変化した。最後のAとBの得点合計としてあり得る最小値はいくらか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番。98です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「46」。最終46点なら両者23点だが、中間の3：2でBが9点以上という条件から、次の2：5ではBが最低40点になる。最終得点が23点に下がることはない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「72」。200問目の最低は15対10であり、300問目ではAが15点以上の2：5なので16対40以上となる。その後のBが36点になる最終合計72は不可能である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「98」。得点が減らないため、各段階で最小の整数倍を選ぶと、7：9、15：10、16：40、49：42、49：49と推移する。各100問でどちらの増分も100以内で実現でき、合計最小は98点である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「124」。124点は各62点の合計だが、400問目で49対42以上になったあと両者49点になる進み方がある。したがって124点は最小ではない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の「150」。500問目は両者同点で、400問目の7：6におけるAの最低点49にそろえることができる。両者75点まで上げる必要はない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "得点が減らないため、各段階で最小の整数倍を選ぶと、7：9、15：10、16：40、49：42、49：49と推移する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "46",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "72",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "98",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "124",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "150",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    }
+  ],
+  "visuals": []
+}

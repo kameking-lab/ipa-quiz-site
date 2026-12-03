@@ -1,0 +1,248 @@
+{
+  "question_id": "kokka-sogo-dai-2024-annual-kiso-q13",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007468.pdf#page=21",
+    "answer_url": "https://www.jinji.go.jp/content/000007468.pdf#page=40",
+    "data_path": "data/questions/kokka-sogo-dai/additional-papers.json"
+  },
+  "original": {
+    "prompt": "ある文房具屋では、黒、赤、青、銀、金の色鉛筆を販売しており、A～Eの5人が、互いに異なる1色の色鉛筆を同じ本数だけ購入した。色鉛筆1本当たりの値段は、黒色が100円、赤色が110円、青色が120円、銀色が130円、金色が140円であった。次のことが分かっているとき、確実にいえるのはどれか。\n\n○ AとBの購入額の合計とCとDの購入額の合計は、同じであった。\n○ BとCの購入額の合計とDとEの購入額の合計は、同じであった。\n○ Aの購入額からEの購入額を引いた額と、Bの購入額からCの購入額を引いた額は、どちらも800円であった。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "AとBの購入額の差は、800円であった。"
+      },
+      {
+        "label_official": "2",
+        "text": "CとDの購入額の差は、1,200円であった。"
+      },
+      {
+        "label_official": "3",
+        "text": "Eは、金の色鉛筆を40本購入した。"
+      },
+      {
+        "label_official": "4",
+        "text": "AとBの購入額の合計は、9,200円であった。"
+      },
+      {
+        "label_official": "5",
+        "text": "DとEの購入額の合計は、10,400円であった。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "5人が異なる色の色鉛筆を同じ本数ずつ買った条件から、確実にいえることはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "symbols": [],
+  "figures": [],
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。色鉛筆の購入額。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある文房具屋では、黒、赤、青、銀、金の色鉛筆を販売しており、A～Eの5人が、互いに異なる1色の色鉛筆を同じ本数だけ購入した。色鉛筆1本当たりの値段は、黒色が100円、赤色が110円、青色が120円、銀色が130円、金色が140円であった。次のことが分かっているとき、確実にいえるのはどれか。\n\n○ AとBの購入額の合計とCとDの購入額の合計は、同じであった。\n○ BとCの購入額の合計とDとEの購入額の合計は、同じであった。\n○ Aの購入額からEの購入額を引いた額と、Bの購入額からCの購入額を引いた額は、どちらも800円であった。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。AとBの購入額の差は、800円であった。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。CとDの購入額の差は、1,200円であった。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。Eは、金の色鉛筆を40本購入した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。AとBの購入額の合計は、9,200円であった。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。DとEの購入額の合計は、10,400円であった。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "5人が異なる色の色鉛筆を同じ本数ずつ買った条件から、確実にいえることはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は2番。CとDの購入額の差は、1,200円であったです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「AとBの購入額の差は、800円であった。」。Aは青の120円、Bは銀の130円を40本ずつ買ったので、差は1本10円の40倍で400円である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「CとDの購入額の差は、1,200円であった。」。2組の購入額の等式から、価格順はE、C、A、B、Dの順と求まる。CとDの単価差は30円で、40本分の差は1,200円である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「Eは、金の色鉛筆を40本購入した。」。購入額の等式を整理すると、Cの単価はAとEの中間となり、Eは5人で最も安い色を買ったと分かる。Eの40本は金ではなく黒である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「AとBの購入額の合計は、9,200円であった。」。AとBの単価は120円と130円であり、各40本を買う。合計は250×40＝10,000円になる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の「DとEの購入額の合計は、10,400円であった。」。Dは140円、Eは100円の鉛筆を40本ずつ買う。合計は240×40＝9,600円になる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "2組の購入額の等式から、価格順はE、C、A、B、Dの順と求まる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "AとBの購入額の差は、800円であった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "CとDの購入額の差は、1,200円であった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Eは、金の色鉛筆を40本購入した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "AとBの購入額の合計は、9,200円であった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "DとEの購入額の合計は、10,400円であった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "visuals": []
+}
