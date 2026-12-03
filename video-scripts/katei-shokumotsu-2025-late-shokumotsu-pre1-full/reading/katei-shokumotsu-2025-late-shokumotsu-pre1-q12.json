@@ -1,0 +1,154 @@
+{
+  "question_id": "katei-shokumotsu-2025-late-shokumotsu-pre1-q12",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shokuJ1_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shokuJ1_kaito.pdf#page=1"
+  },
+  "original": {
+    "prompt": "次の食品を準備するとき、何g購入すればよいか計算しなさい。ただし、小数点以下は切り上げて整数で解答欄に記入しなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "63"
+  },
+  "ask": {
+    "text": "食べる部分が50グラム必要で、廃棄率が20パーセントのみかんは何グラム買いますか。切り上げてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。みかんの購入量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食品を準備するとき、何g購入すればよいか計算しなさい。ただし、小数点以下は切り上げて整数で解答欄に記入しなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.figure_overview03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "表では温州みかんの必要な可食部、つまり食べる部分は50グラム。皮など捨てる部分は、買った重さの20パーセントです。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.ask04",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食べる部分が50グラム必要で、廃棄率が20パーセントのみかんは何グラム買いますか。切り上げてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.reveal05",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は63グラムです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.reason06",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "捨てる部分が20パーセントなら、食べる部分は全体の80パーセントです。50グラムが全体の0.8倍なので、50を0.8で割ります。62.5グラムの小数点以下を切り上げると63グラムです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.summary07",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "買う量を知りたいときは、必要な食べる量を、買った重さのうち食べられる割合で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/katei-shokumotsu-2025-late-shokumotsu-pre1-q12-1.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.reason06"
+      ],
+      "kind": "calc",
+      "title": "みかんの購入量",
+      "rows": [
+        [
+          "食べる割合",
+          "100% − 20% = 80%"
+        ],
+        [
+          "購入量",
+          "50 ÷ 0.8 = 62.5 g"
+        ],
+        [
+          "切り上げ",
+          "63 g"
+        ]
+      ],
+      "progressive": true,
+      "caption": "みかんの購入量",
+      "pinned_numbers": [
+        "可食部50 g",
+        "廃棄率20%",
+        "小数点以下を切り上げ"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式解答 63",
+      "source": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shokuJ1_kaito.pdf#page=1"
+    }
+  ]
+}

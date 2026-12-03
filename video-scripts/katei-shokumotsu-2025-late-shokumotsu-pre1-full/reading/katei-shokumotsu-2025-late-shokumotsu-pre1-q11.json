@@ -1,0 +1,279 @@
+{
+  "question_id": "katei-shokumotsu-2025-late-shokumotsu-pre1-q11",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shokuJ1_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shokuJ1_kaito.pdf#page=1"
+  },
+  "original": {
+    "prompt": "次の表は高校生の弁当の献立例である。特に不足しているビタミンはどれか。アからウまでの中から最も適するものを一つ選んで、その記号を解答欄に記入しなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ビタミンA"
+      },
+      {
+        "label_official": "イ",
+        "text": "ビタミンB₁"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ビタミンC"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "米、豚ひき肉、さやいんげん、じゃがいも、きゅうり、いちごなどの弁当で特に不足するビタミンを選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。弁当とビタミン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の表は高校生の弁当の献立例である。特に不足しているビタミンはどれか。アからウまでの中から最も適するものを一つ選んで、その記号を解答欄に記入しなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.figure_overview06",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "表は献立、材料、量の順です。飯は米120グラム。ミートボールは豚ひき肉80、たまねぎ10、パン粉5、スキムミルク5、鶏卵5、揚げ油7グラム。さやいんげんと油揚げのいり煮は、さやいんげん20、油揚げ10グラム。粉ふきいもはじゃがいも40グラム。即席漬はきゅうり20グラム。くだものはいちご30グラムです。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.choice03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ビタミンA。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q11.choice04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ビタミンB₁。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q11.choice05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ビタミンC。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q11.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "米、豚ひき肉、さやいんげん、じゃがいも、きゅうり、いちごなどの弁当で特に不足するビタミンを選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reveal08",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はアです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q11.reason09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "どの食品がどのビタミンの補給源かを考えます。豚肉はB₁、いちごやじゃがいもはCを補います。Aを補うカロテンが多い、にんじんや濃い緑の葉野菜などはこの弁当にありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reason10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ビタミンAです。さやいんげんなどにいくらか含まれますが、量が少なく、Aを補う食材が不足しています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q11.reason11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ビタミンB₁です。ミートボールに使う豚ひき肉が補給源です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q11.reason12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビタミンCです。いちごやじゃがいもが補給源です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q11.summary13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "不足する栄養素は、献立に主な供給源が入っているかを比べて考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "ビタミンA",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンB₁",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason12"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "弁当の全材料と分量の比較に必要。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/katei-shokumotsu-2025-late-shokumotsu-pre1-q11-1.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.reason09"
+      ],
+      "kind": "compare",
+      "title": "弁当とビタミン",
+      "rows": [
+        [
+          "A",
+          "カロテンの多い野菜など"
+        ],
+        [
+          "B₁",
+          "豚ひき肉"
+        ],
+        [
+          "C",
+          "いちご・じゃがいも"
+        ]
+      ],
+      "progressive": false,
+      "caption": "弁当とビタミン"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "ビタミンの記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B₁",
+      "meaning": "ビタミンの記号",
+      "reading": "ビーワン"
+    },
+    {
+      "literal": "C",
+      "meaning": "ビタミンの記号",
+      "reading": "シー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式解答 ア",
+      "source": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7shokuJ1_kaito.pdf#page=1"
+    }
+  ]
+}
