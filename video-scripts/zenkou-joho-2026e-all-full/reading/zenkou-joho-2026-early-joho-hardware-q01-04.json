@@ -1,0 +1,105 @@
+{
+  "question_id": "zenkou-joho-2026-early-joho-hardware-q01-04",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/76joho_kekka.pdf#page=22",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/76joho_kekka.pdf#page=58",
+    "attribution": "出典：全国工業高等学校長協会「第76回情報技術検定試験実施結果」試験問題・標準解答。解説は過去問AI独自作成。"
+  },
+  "original": {
+    "prompt": "「A」と「B」の2種類の文字を使用して1文字以上で、最大n文字並べて符号を作るとき、120通りの符号を作るためのnの最小値を求めなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "6",
+    "answer_policy": "written_response"
+  },
+  "ask": {
+    "text": "AとBを1文字以上並べて120通り作るには、最大で何文字必要ですか。最小値を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。2文字から作る符号。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "AとBの2種類の文字を使います。1文字から最大n文字まで並べて符号を作ります。120通りの符号を作るために必要なnの最小値を答えなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "AとBを1文字以上並べて120通り作るには、最大で何文字必要ですか。最小値を答えてください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "標準解答です。6文字です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "reason",
+      "source_ref": "answer",
+      "say": "文字を置く場所ごとにAかBの2通りです。1文字では2通り、2文字では4通り、3文字では8通りです。最大5文字にすると、2、4、8、16、32の合計で62通りです。6文字の64通りを足すと126通りです。初めて120を超えるのは6文字です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最大の長さだけで数えず、問題が許している短い符号の通り数も足します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "s05",
+      "kind": "calc",
+      "title": "2文字から作る符号",
+      "pinned_numbers": [
+        [
+          "使う文字",
+          "A・B"
+        ],
+        [
+          "最短",
+          "1文字"
+        ],
+        [
+          "必要な符号",
+          "120通り"
+        ]
+      ],
+      "rows": [
+        [
+          "1〜5文字",
+          "2 + 4 + 8 + 16 + 32 = 62通り"
+        ],
+        [
+          "6文字も含める",
+          "62 + 64 = 126通り"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "question_id": "zenkou-joho-2026-early-joho-level3-q02-11",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/76joho_kekka.pdf#page=50",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/76joho_kekka.pdf#page=61",
+    "attribution": "出典：全国工業高等学校長協会「第76回情報技術検定試験実施結果」試験問題・標準解答。解説は過去問AI独自作成。"
+  },
+  "original": {
+    "prompt": "次の表中の空欄①〜⑥に当てはまる数値を答えなさい。\n\n| 2進数 | 10進数 | 16進数 |\n|---|---|---|\n|1111|①|②|\n|③|53|④|\n|⑤|⑥|AB|",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "① 15\n② F\n③ 11 0101\n④ 35\n⑤ 1010 1011\n⑥ 171",
+    "answer_policy": "written_response"
+  },
+  "ask": {
+    "text": "表に示す数を別の基数で表すと、空欄1から6には何が入りますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。2進・10進・16進の変換。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "列は左から2進数、10進数、16進数です。3行分の数を読みます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表の列は左から2進数、10進数、16進数です。1行目は2進数の1、1、1、1、空欄1、空欄2です。2行目は空欄3、10進数の53、空欄4です。3行目は空欄5、空欄6、16進数のABです。空欄1から6を埋めなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "表に示す数を別の基数で表すと、空欄1から6には何が入りますか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "標準解答です。1は15。2はF。3は1、1、0、1、0、1。4は3、5。5は1、0、1、0、1、0、1、1。6は171です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "answer",
+      "say": "2進数の1、1、1、1は8と4と2と1を足して15です。16進数で15はFです。10進数の53は16が3個と残り5なので、16進数の3、5です。2進数では32、16、4、1の位を使います。16進数ABは、Aが10、Bが11なので、10掛ける16に11を足して171です。AとBをそれぞれ4ビットで表すと、1、0、1、0、1、0、1、1です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "何進数かを確認して、位の重みで計算します。16進数1けたと2進数4けたは対応します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/zenkou-joho-2026-early-joho-level3-q02-11-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "calc",
+      "title": "2進・10進・16進の変換",
+      "pinned_numbers": [
+        [
+          "2進数",
+          "1111"
+        ],
+        [
+          "10進数",
+          "53"
+        ],
+        [
+          "16進数",
+          "AB"
+        ]
+      ],
+      "rows": [
+        [
+          "1111₂",
+          "15₁₀・F₁₆"
+        ],
+        [
+          "53₁₀",
+          "11 0101₂・35₁₆"
+        ],
+        [
+          "AB₁₆",
+          "1010 1011₂・171₁₀"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AB",
+      "meaning": "16進数の2けた",
+      "reading": "エービー"
+    },
+    {
+      "literal": "F",
+      "meaning": "16進数の1けた",
+      "reading": "エフ"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "question_id": "zenkou-joho-2026-early-joho-hardware-q01-03",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/76joho_kekka.pdf#page=22",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/76joho_kekka.pdf#page=58",
+    "attribution": "出典：全国工業高等学校長協会「第76回情報技術検定試験実施結果」試験問題・標準解答。解説は過去問AI独自作成。"
+  },
+  "original": {
+    "prompt": "コンピュータで文字データを以下のように扱う。1バイトをゾーンビット4ビットとデータビット4ビットに分け、英字A〜Iはゾーンビットが1100、J〜Rは1101、S〜Zは1110、数値は1111とする。データビットは、ゾーンごとに昇順に並べた文字データを0001から順に当てはめる。ビット0を最下位、ビット7を最上位とし、ビット0〜3をデータビット、ビット4〜7をゾーンビットとする。文字データGを1バイトで表しなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "1100 0111",
+    "answer_policy": "written_response"
+  },
+  "ask": {
+    "text": "指定されたゾーンビットとデータビットを使い、Gを1バイトで表してください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。文字のビット表現。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1バイトをゾーンビット4ビットとデータビット4ビットに分けます。英字AからIのゾーンは、1、1、0、0。JからRは1、1、0、1。SからZは1、1、1、0。数値は1、1、1、1です。データビットはゾーンごとに文字を昇順に並べ、0、0、0、1から順に当てます。ビット0が最下位、ビット7が最上位です。ビット0から3がデータ、ビット4から7がゾーンです。文字Gを1バイトで表しなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定されたゾーンビットとデータビットを使い、Gを1バイトで表してください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "標準解答です。1、1、0、0。続けて、0、1、1、1です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "reason",
+      "source_ref": "answer",
+      "say": "上の4ビットは文字のグループを示します。GはAからIまでのグループなので、ゾーンは1、1、0、0です。下の4ビットはグループ内の順番です。Gは7番目なので、2進数で0、1、1、1です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "文字のグループと、その中で何番目かを別々に求めてから、指定された順に並べます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "s05",
+      "kind": "calc",
+      "title": "文字のビット表現",
+      "pinned_numbers": [
+        [
+          "ゾーン",
+          "上位4ビット"
+        ],
+        [
+          "データ",
+          "下位4ビット"
+        ],
+        [
+          "対象",
+          "G"
+        ]
+      ],
+      "rows": [
+        [
+          "A〜Iのゾーン",
+          "1100"
+        ],
+        [
+          "Gは7番目",
+          "0111"
+        ],
+        [
+          "連結",
+          "1100 0111"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

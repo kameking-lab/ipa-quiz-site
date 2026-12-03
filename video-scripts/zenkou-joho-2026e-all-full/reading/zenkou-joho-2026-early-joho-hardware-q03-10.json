@@ -1,0 +1,159 @@
+{
+  "question_id": "zenkou-joho-2026-early-joho-hardware-q03-10",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/76joho_kekka.pdf#page=25",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/76joho_kekka.pdf#page=58",
+    "attribution": "出典：全国工業高等学校長協会「第76回情報技術検定試験実施結果」試験問題・標準解答。解説は過去問AI独自作成。"
+  },
+  "original": {
+    "prompt": "図に示す磁気ディスク装置において、シリンダ数が18432、1シリンダ当たりのトラック数を10、1トラック当たりの記憶容量を256kバイトとすると、この記憶容量は何Gバイトとなるか。ただし、1Gバイト＝1024Mバイト、1Mバイト＝1024kバイトとする。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "45",
+    "answer_policy": "written_response"
+  },
+  "ask": {
+    "text": "指定されたシリンダ数と各トラックの容量から、ディスクの容量をGバイトで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。磁気ディスクの容量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "磁気ディスクを上から重ねた図です。各記録面の同じ半径にあるトラックを束ねたものが1シリンダです。右に記録面が10面、上にシリンダ数18432と示されています。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "磁気ディスクのシリンダが18432あります。1シリンダは10トラック、1トラックは256 kバイトです。1 Gバイトは1024 Mバイト、1 Mバイトは1024 kバイトとします。記憶容量は何Gバイトか答えなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定されたシリンダ数と各トラックの容量から、ディスクの容量をGバイトで答えてください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "標準解答です。45 Gバイトです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "answer",
+      "say": "シリンダは、同じ位置にある各記録面のトラックをまとめたものです。まず18432に10を掛けて、184320トラックとします。そこに1トラックの256 kバイトを掛けます。次に1024で割ってMバイト、もう一度1024で割ってGバイトに直すと45です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "先に総トラック数を出して容量を掛け、最後に問題が指定した換算率で単位をそろえます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/zenkou-joho-2026-early-joho-hardware-q03-10-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "calc",
+      "title": "磁気ディスクの容量",
+      "pinned_numbers": [
+        [
+          "シリンダ",
+          "18432"
+        ],
+        [
+          "1シリンダ",
+          "10トラック"
+        ],
+        [
+          "1トラック",
+          "256 kバイト"
+        ],
+        [
+          "換算",
+          "1024ずつ"
+        ]
+      ],
+      "rows": [
+        [
+          "全トラック数",
+          "18432 × 10 = 184320"
+        ],
+        [
+          "全容量",
+          "184320 × 256 kバイト"
+        ],
+        [
+          "Gバイトに換算",
+          "184320 × 256 ÷ 1024 ÷ 1024 = 45 Gバイト"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Gバイト",
+      "meaning": "記憶容量の単位",
+      "reading": "ギガバイト"
+    },
+    {
+      "literal": "Mバイト",
+      "meaning": "記憶容量の単位",
+      "reading": "メガバイト"
+    },
+    {
+      "literal": "kバイト",
+      "meaning": "記憶容量の単位",
+      "reading": "キロバイト"
+    }
+  ]
+}

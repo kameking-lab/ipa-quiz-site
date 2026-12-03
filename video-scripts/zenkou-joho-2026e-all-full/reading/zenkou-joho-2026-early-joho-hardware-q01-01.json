@@ -1,0 +1,113 @@
+{
+  "question_id": "zenkou-joho-2026-early-joho-hardware-q01-01",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/76joho_kekka.pdf#page=22",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/76joho_kekka.pdf#page=58",
+    "attribution": "出典：全国工業高等学校長協会「第76回情報技術検定試験実施結果」試験問題・標準解答。解説は過去問AI独自作成。"
+  },
+  "original": {
+    "prompt": "数値A、Bがそれぞれ (0011 1100)₂、(0000 0110)₂ であるとき、(A×B)×(0.5)₁₀ を計算し、8けたの2進数で答えなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "1011 0100",
+    "answer_policy": "written_response"
+  },
+  "ask": {
+    "text": "2進数のAとBを掛けて、さらに10進数の0.5を掛けます。8けたの2進数で答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。2進数の積。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "Aは、2進数で0、0、1、1、1、1、0、0です。Bは、0、0、0、0、0、1、1、0です。AとBの積に、10進数の0.5を掛けます。8けたの2進数で答えなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2進数のAとBを掛けて、さらに10進数の0.5を掛けます。8けたの2進数で答えてください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "標準解答です。1、0、1、1、0、1、0、0です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "reason",
+      "source_ref": "answer",
+      "say": "Aは32と16と8と4の和で、10進数の60です。Bは4と2を足して6です。60に6を掛け、0.5を掛けると180です。180は128、32、16、4を足すと作れます。その4つの位だけ1にします。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "基数の違う値は、まず同じ基数にそろえて計算し、最後に指定された基数とけた数に戻します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "visuals": [
+    {
+      "after_segment": "s05",
+      "kind": "calc",
+      "title": "2進数の積",
+      "pinned_numbers": [
+        [
+          "A",
+          "0011 1100₂"
+        ],
+        [
+          "B",
+          "0000 0110₂"
+        ],
+        [
+          "係数",
+          "0.5₁₀"
+        ],
+        [
+          "指定",
+          "2進数で8けた"
+        ]
+      ],
+      "rows": [
+        [
+          "10進数で計算",
+          "60 × 6 × 0.5 = 180"
+        ],
+        [
+          "180の位",
+          "128 + 32 + 16 + 4"
+        ],
+        [
+          "8けたで表示",
+          "1011 0100"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
