@@ -1,0 +1,152 @@
+{
+  "question_id": "sokuryoshi-2026-annual-pm-q2-b-1",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://web1.gsi.go.jp/common/000278972.pdf#page=14",
+    "answer_url": "https://web1.gsi.go.jp/common/000279272.pdf#page=3"
+  },
+  "original": {
+    "prompt": "図2－2は，既知点に電子基準点のみを用いて，2級基準点測量を行う場合の平均図を模式的に表したものである。以下の条件を考慮して観測計画を立て，解答欄に観測図を作図せよ。観測図の作図において，同時に複数のGNSS測量機を用いて行う観測（以下「セッション」という。）を破線で囲い，セッションごとにアルファベットでAから順（セッションA，セッションB，セッションC，…）に表記する。なお，各セッションを示す破線は，セッションごとの観測点がはっきり識別できるよう，線の引き方などに留意すること。条件：新点には1級GNSS測量機を1台，2級GNSS測量機を3台使用できる。最少のセッション数とする。偏心点はなく，節点を設けない。各測点間の移動時間や機器設置の難易度の差は考慮しない。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "公式作図例は3セッション。A：電子基準点1と新点1、2、3、4。B：電子基準点2と新点2、5、7、8。C：電子基準点3と新点4、5、6、8。",
+    "answer_format": "drawing"
+  },
+  "ask": {
+    "text": "電子基準点だけを既知点とし、新点に使えるGNSS測量機4台で、セッション数が最少になる観測図を作れ。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2-B-1。GNSS観測の組合せ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図2－2は、既知点に電子基準点のみを用いて、2級基準点測量を行う場合の平均図を模式的に表したものである。以下の条件を考慮して観測計画を立て、解答欄に観測図を作図せよ。観測図の作図において、同時に複数のGNSS測量機を用いて行う観測（以下「セッション」という。）を破線で囲い、セッションごとにアルファベットでAから順（セッションA、セッションB、セッションC、…）に表記する。なお、各セッションを示す破線は、セッションごとの観測点がはっきり識別できるよう、線の引き方などに留意すること。条件：新点には1級GNSS測量機を1台、2級GNSS測量機を3台使用できる。最少のセッション数とする。偏心点はなく、節点を設けない。各測点間の移動時間や機器設置の難易度の差は考慮しない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "電子基準点1から新点1までは15.6キロメートル。電子基準点2から新点7までは10.5キロメートル。電子基準点3から新点8までは20.1キロメートルです。新点間の基線は、1と2、1と3、2と4、2と5、3と4、4と6、5と6、5と7、6と8、7と8です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電子基準点だけを既知点とし、新点に使えるGNSS測量機4台で、セッション数が最少になる観測図を作れ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "公式解答例は、公式作図例は3セッション。A：電子基準点1と新点1、2、3、4。B：電子基準点2と新点2、5、7、8。C：電子基準点3と新点4、5、6、8。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "新点を同時に観測できるのは最大4点です。まず基準点1から新点1から4へつなぎ、基準点2側を新点2、5、7、8で観測します。残る基準点3側では新点4、5、6、8を使います。複数のセッションにまたがる点で、観測を結び付けます。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "recap",
+      "role": "summary",
+      "source_ref": "answer",
+      "say": "既知点からの接続と、セッションどうしで共有する新点を確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "GNSS",
+      "meaning": "衛星の信号を使う測位",
+      "reading": "ジーエヌエスエス"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題冊子と選択肢",
+      "source": "https://web1.gsi.go.jp/common/000278972.pdf#page=14"
+    },
+    {
+      "claim": "公式の正答または採点の取扱い",
+      "source": "https://web1.gsi.go.jp/common/000279272.pdf#page=3"
+    },
+    {
+      "claim": "公式図または解答例の作図",
+      "source": "https://web1.gsi.go.jp/common/000278972.pdf#page=14"
+    },
+    {
+      "claim": "公式図または解答例の作図",
+      "source": "https://web1.gsi.go.jp/common/000279272.pdf#page=3"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/sokuryoshi-2026-annual-pm-q2-b-1-1.png",
+      "pdf": "https://web1.gsi.go.jp/common/000278972.pdf",
+      "page": 14,
+      "bbox": [
+        0.252,
+        0.506,
+        0.892,
+        0.885
+      ]
+    }
+  ],
+  "answer_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/sokuryoshi-2026-annual-pm-q2-b-1-2.png",
+      "pdf": "https://web1.gsi.go.jp/common/000279272.pdf",
+      "page": 3,
+      "bbox": [
+        0.532,
+        0.46,
+        0.925,
+        0.9
+      ],
+      "after_segment": "reveal"
+    }
+  ]
+}

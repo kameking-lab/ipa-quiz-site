@@ -1,0 +1,133 @@
+{
+  "question_id": "sokuryoshi-2026-annual-pm-q4-c-2",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://web1.gsi.go.jp/common/000278973.pdf#page=9",
+    "answer_url": "https://web1.gsi.go.jp/common/000279272.pdf#page=8"
+  },
+  "original": {
+    "prompt": "Ａ市では，地震を対象とする指定緊急避難場所（以下「地震時の避難場所」という。）に関する検討を行っている。表4－4に示すGISデータを用いて，地震時の避難場所ごとに，その避難場所が最寄り（居住位置からの直線距離が最短）となる市民のリストを作成することとした。表4－5に示すGISの三つの機能を全て使用してリストを作成する場合，最も適当な順序となるように解答欄の作業順序1～3に機能の名称をそれぞれ記せ。また，各機能を使用して行う具体的な作業内容（どのようなデータを用いて，どのような処理を行うか）について，それぞれ50字以内で解答欄に記せ。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "1 属性検索：指定緊急避難場所の位置データを用いて，属性情報のうち災害種別が地震に該当する点を検索する。2 ボロノイ分割：作業1で検索した地震時の避難場所の各点について，その点が他のどの点よりも近い点となる区域を生成する。3 空間検索：作業2で生成したそれぞれの区域に含まれる市民の居住位置のデータを検索し，市民のリストを作成する。",
+    "answer_format": "written"
+  },
+  "ask": {
+    "text": "地震時の避難場所ごとに最寄りの市民を集めるGISの3機能の順序と、各機能の作業を答えよ。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4-C-2。GISによる避難場所の割当。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "Ａ市では、地震を対象とする指定緊急避難場所（以下「地震時の避難場所」という。）に関する検討を行っている。表4－4に示すGISデータを用いて、地震時の避難場所ごとに、その避難場所が最寄り（居住位置からの直線距離が最短）となる市民のリストを作成することとした。表4－5に示すGISの三つの機能を全て使用してリストを作成する場合、最も適当な順序となるように解答欄の作業順序1から3に機能の名称をそれぞれ記せ。また、各機能を使用して行う具体的な作業内容（どのようなデータを用いて、どのような処理を行うか）について、それぞれ50字以内で解答欄に記せ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "表4－4のデータは2種類です。市民の居住位置は点データで、氏名、住所、電話番号が付きます。指定緊急避難場所の位置も点データで、名称、住所、災害種別が付きます。災害種別は洪水、高潮、地震、火山現象です。表4－5の機能は3つ。空間検索は位置関係で探し、属性検索は点に付いた情報で条件検索します。ボロノイ分割は、各点について他のどの点よりも近い場所の範囲を作ります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "地震時の避難場所ごとに最寄りの市民を集めるGISの3機能の順序と、各機能の作業を答えよ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "公式解答例は、1 属性検索：指定緊急避難場所の位置データを用いて、属性情報のうち災害種別が地震に該当する点を検索する。2 ボロノイ分割：作業1で検索した地震時の避難場所の各点について、その点が他のどの点よりも近い点となる区域を生成する。3 空間検索：作業2で生成したそれぞれの区域に含まれる市民の居住位置のデータを検索し、市民のリストを作成する。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "最初に情報の中身で検索し、災害種別が地震の避難場所だけを選びます。次に、直線距離が最短となる範囲を避難場所ごとに割り振ります。最後に、それぞれの範囲に入る住所の点を検索します。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "recap",
+      "role": "summary",
+      "source_ref": "answer",
+      "say": "対象を選び、最寄りの範囲を作り、その範囲に入る点を集めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "GIS",
+      "meaning": "地理情報を扱う仕組み",
+      "reading": "ジーアイエス"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題冊子と選択肢",
+      "source": "https://web1.gsi.go.jp/common/000278973.pdf#page=9"
+    },
+    {
+      "claim": "公式の正答または採点の取扱い",
+      "source": "https://web1.gsi.go.jp/common/000279272.pdf#page=8"
+    },
+    {
+      "claim": "公式図または解答例の作図",
+      "source": "https://web1.gsi.go.jp/common/000278973.pdf#page=9"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/sokuryoshi-2026-annual-pm-q4-c-2-1.png",
+      "pdf": "https://web1.gsi.go.jp/common/000278973.pdf",
+      "page": 9,
+      "bbox": [
+        0.166,
+        0.336,
+        0.886,
+        0.688
+      ]
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "question_id": "sokuryoshi-2026-annual-pm-q2-c-1",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://web1.gsi.go.jp/common/000278972.pdf#page=17",
+    "answer_url": "https://web1.gsi.go.jp/common/000279272.pdf#page=4"
+  },
+  "original": {
+    "prompt": "図2－3に示す路線において，既知点A，B，Cから新点S，T，Uの標高を求めるために水準測量を実施したところ，表2－6に示す観測結果が得られた。表2－7の路線(1)における観測高低差の残差V₁の観測方程式に倣い，路線(2)～(5)における観測高低差の残差V₂，V₃，V₄，V₅の観測方程式を解答欄に記せ。ただし，既知点A，B，Cの標高をH_A，H_B，H_C，新点S，T，Uの仮定標高をH_S，H_T，H_U，新点S，T，Uの仮定標高に対する補正量をX_S，X_T，X_Uとする。また，図2－3の矢印は観測方向を表す。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": null,
+    "answer_official_text": "V₂ = X_T − H_B + H_T − h₂。V₃ = X_S − X_T + H_S − H_T − h₃。V₄ = X_U − H_C + H_U − h₄。V₅ = X_S − X_U + H_S − H_U − h₅。",
+    "answer_format": "written"
+  },
+  "ask": {
+    "text": "5つの水準測量の路線のうち、例の路線1に倣って、路線2から5の残差の観測方程式を書け。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2-C-1。水準測量の観測方程式。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図2－3の路線で、既知点A、B、Cから新点S、T、Uの標高を水準測量で求めます。観測結果は表2－6です。表2－7の路線1の残差の観測方程式を例に、路線2、3、4、5の方程式を書きなさい。既知点A、B、Cの標高はHにそれぞれA、B、Cを添えた記号です。新点S、T、Uの仮定標高はHにそれぞれS、T、Uを、補正量はXにそれぞれS、T、Uを添えた記号です。図の矢印は観測方向を表します。",
+      "transform_codes": [
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "prompt",
+      "say": "観測方向と観測高低差を順に読みます。路線1はAからSで、小文字のhに添字1。路線2はBからT、添字2。路線3はTからS、添字3。路線4はCからU、添字4。路線5はUからS、添字5です。例の路線1の式は、Sの補正量からAの標高を引き、Sの仮定標高を足し、観測高低差h1を引きます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "5つの水準測量の路線のうち、例の路線1に倣って、路線2から5の残差の観測方程式を書け。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "V2は、Tの補正量からBの標高を引き、Tの仮定標高を足し、観測高低差h2を引きます。V3は、Sの補正量からTの補正量を引き、Sの仮定標高を足し、Tの仮定標高と観測高低差h3を引きます。V4は、Uの補正量からCの標高を引き、Uの仮定標高を足し、観測高低差h4を引きます。V5は、Sの補正量からUの補正量を引き、Sの仮定標高を足し、Uの仮定標高と観測高低差h5を引きます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "残差は、終点の補正後の標高から始点の補正後の標高を引き、さらに観測高低差を引いた値です。既知点の標高はそのまま使います。新点では仮の標高に補正量を足します。路線2はBからT、3はTからS、4はCからU、5はUからSです。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "recap",
+      "role": "summary",
+      "source_ref": "answer",
+      "say": "出発点を引き、到着点を足すと、補正量の符号も決まります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "V₁",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "V₁"
+    },
+    {
+      "literal": "V₂",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "V₂"
+    },
+    {
+      "literal": "V₃",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "V₃"
+    },
+    {
+      "literal": "V₄",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "V₄"
+    },
+    {
+      "literal": "V₅",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "V₅"
+    },
+    {
+      "literal": "H_A",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "H、添字A"
+    },
+    {
+      "literal": "H_B",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "H、添字B"
+    },
+    {
+      "literal": "H_C",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "H、添字C"
+    },
+    {
+      "literal": "H_S",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "H、添字S"
+    },
+    {
+      "literal": "H_T",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "H、添字T"
+    },
+    {
+      "literal": "H_U",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "H、添字U"
+    },
+    {
+      "literal": "X_S",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "X、添字S"
+    },
+    {
+      "literal": "X_T",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "X、添字T"
+    },
+    {
+      "literal": "X_U",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "X、添字U"
+    },
+    {
+      "literal": "h₂",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "h₂"
+    },
+    {
+      "literal": "h₃",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "h₃"
+    },
+    {
+      "literal": "h₄",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "h₄"
+    },
+    {
+      "literal": "h₅",
+      "meaning": "標高・補正量・残差・高低差の記号",
+      "reading": "h₅"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題冊子と選択肢",
+      "source": "https://web1.gsi.go.jp/common/000278972.pdf#page=17"
+    },
+    {
+      "claim": "公式の正答または採点の取扱い",
+      "source": "https://web1.gsi.go.jp/common/000279272.pdf#page=4"
+    },
+    {
+      "claim": "公式図または解答例の作図",
+      "source": "https://web1.gsi.go.jp/common/000278972.pdf#page=17"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/sokuryoshi-2026-annual-pm-q2-c-1-1.png",
+      "pdf": "https://web1.gsi.go.jp/common/000278972.pdf",
+      "page": 17,
+      "bbox": [
+        0.147,
+        0.285,
+        0.81,
+        0.9
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "水準測量の観測方程式",
+      "rows": [
+        [
+          "路線2",
+          "V₂ = X_T − H_B + H_T − h₂"
+        ],
+        [
+          "路線3",
+          "V₃ = X_S − X_T + H_S − H_T − h₃"
+        ],
+        [
+          "路線4",
+          "V₄ = X_U − H_C + H_U − h₄"
+        ],
+        [
+          "路線5",
+          "V₅ = X_S − X_U + H_S − H_U − h₅"
+        ]
+      ],
+      "pinned_numbers": [
+        "路線2 B → T",
+        "路線3 T → S",
+        "路線4 C → U",
+        "路線5 U → S"
+      ],
+      "progressive": true
+    }
+  ]
+}
