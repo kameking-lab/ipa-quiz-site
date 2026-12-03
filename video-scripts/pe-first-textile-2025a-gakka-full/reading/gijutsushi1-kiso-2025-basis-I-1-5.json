@@ -1,0 +1,280 @@
+{
+  "question_id": "gijutsushi1-kiso-2025-basis-I-1-5",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1",
+    "data_path": "data/questions/gijutsushi1-kiso/2025-annual.json"
+  },
+  "original": {
+    "prompt": "ある遊園地に1台の入場券売り場があり、ここで入場券を購入するために到着する訪問者の数は、1時間当たり平均36人のポアソン分布に従う。また、この売り場での1人当たりの処理に要する時間は平均50秒の指数分布に従う。このとき、訪問者が入場券売り場の列に並んでから処理が終わるまでの系内に滞在する時間の平均値として、最も近い値はどれか。\nトラフィック密度（利用率）＝到着率÷サービス率\n平均系内列長＝トラフィック密度÷(1−トラフィック密度)\n平均系内滞在時間＝平均系内列長÷到着率",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0秒"
+      },
+      {
+        "label_official": "2",
+        "text": "25秒"
+      },
+      {
+        "label_official": "3",
+        "text": "50秒"
+      },
+      {
+        "label_official": "4",
+        "text": "75秒"
+      },
+      {
+        "label_official": "5",
+        "text": "100秒"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "このとき、訪問者が入場券売り場の列に並んでから処理が終わるまでの系内に滞在する時間の平均値として、最も近い値はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "symbols": [],
+  "figures": [],
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問Ⅰ－1－5。入場券売り場の待ち行列。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある遊園地に1台の入場券売り場があり、ここで入場券を購入するために到着する訪問者の数は、1時間当たり平均36人のポアソン分布に従う。また、この売り場での1人当たりの処理に要する時間は平均50秒の指数分布に従う。このとき、訪問者が入場券売り場の列に並んでから処理が終わるまでの系内に滞在する時間の平均値として、最も近い値はどれか。\nトラフィック密度（利用率）＝到着率÷サービス率\n平均系内列長＝トラフィック密度÷(1−トラフィック密度)\n平均系内滞在時間＝平均系内列長÷到着率",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0秒",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。25秒",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。50秒",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。75秒",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。100秒",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このとき、訪問者が入場券売り場の列に並んでから処理が終わるまでの系内に滞在する時間の平均値として、最も近い値はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は5番。100秒です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「0秒」。利用率が0ではないので待ちが生じ、処理自体にも平均50秒が必要です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「25秒」。平均処理時間50秒より短く、この系の平均滞在時間は表しません。平均滞在時間には平均待ち時間も加算します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「50秒」。50秒はこの条件での平均処理時間にも平均待ち時間にも等しい値です。系内滞在時間は両者の和100秒です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「75秒」。M/M/1の式で計算した100秒と一致しません。利用率0.5なら平均系内人数は1人です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の「100秒」。適切です。W＝1/(μ−λ)＝1/(0.02−0.01)＝100秒とも求められます。 到着率λ＝36/3600＝0.01人/s、サービス率μ＝1/50＝0.02人/s、利用率ρ＝0.5です。平均系内人数L＝ρ/(1−ρ)＝1人、平均系内滞在時間W＝L/λ＝100秒です。待ち時間だけでなく処理時間も含みます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "到着率λ＝36/3600＝0.01人/s、サービス率μ＝1/50＝0.02人/s、利用率ρ＝0.5です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0秒",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "25秒",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "50秒",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "75秒",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "100秒",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s14",
+      "kind": "calc",
+      "title": "入場券売り場の待ち行列",
+      "pinned_numbers": [
+        [
+          "到着",
+          "36人/時"
+        ],
+        [
+          "処理時間",
+          "50秒/人"
+        ]
+      ],
+      "rows": [
+        [
+          "到着率",
+          "36 ÷ 3,600 ＝ 0.01人/秒"
+        ],
+        [
+          "処理率",
+          "1 ÷ 50 ＝ 0.02人/秒"
+        ],
+        [
+          "平均滞在時間",
+          "1 ÷ (0.02 − 0.01) ＝ 100秒"
+        ]
+      ],
+      "progressive": true,
+      "caption": "条件を順に式へ入れる"
+    }
+  ]
+}
