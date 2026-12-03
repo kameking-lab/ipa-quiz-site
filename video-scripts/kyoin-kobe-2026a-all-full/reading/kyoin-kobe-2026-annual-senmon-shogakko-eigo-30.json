@@ -1,0 +1,228 @@
+{
+  "question_id": "kyoin-kobe-2026-annual-senmon-shogakko-eigo-30",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/85876/04_shoei.pdf#page=26",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/85876/04shoei_kaitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "次の空欄にあてはまる適切なものを選べ。",
+    "conditions": [
+      "(−2)² ÷ 2と2/3 × 3/2 − 0.75 ＝（　）"
+    ],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "−11/4"
+      },
+      {
+        "label_official": "②",
+        "text": "−9/4"
+      },
+      {
+        "label_official": "③",
+        "text": "1/4"
+      },
+      {
+        "label_official": "④",
+        "text": "5/4"
+      },
+      {
+        "label_official": "⑤",
+        "text": "3/2"
+      }
+    ],
+    "answer_official_label": "⑤"
+  },
+  "ask": {
+    "text": "分数と小数の計算について、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。分数と小数の計算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の空欄にあてはまる適切なものを選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "(−2)² ÷ 2と2/3 × 3/2 − 0.75 ＝（　）",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。−11/4。",
+      "transform_codes": [],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。−9/4。",
+      "transform_codes": [],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。1/4。",
+      "transform_codes": [],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。5/4。",
+      "transform_codes": [],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。3/2。",
+      "transform_codes": [],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "分数と小数の計算について、適切なものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "answer-10",
+      "role": "answer",
+      "source_ref": "answer",
+      "say": "公式正答は5番です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まず負の数を括弧ごと2乗して(−2)²＝4とする。帯分数2と2/3は仮分数8/3に直し、割り算は逆数3/8を掛ける。乗除は左から順に処理するので、4×3/8×3/2＝9/4となる。最後に0.75＝3/4を引くと、9/4−3/4＝6/4＝3/2である。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "say": "1番。「−11/4」。指数を計算した時点で(−2)²は正の4になるので、その後に3/4を引いても負の−11/4にはならない。",
+      "transform_codes": [],
+      "choice_label": "①"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "2番。「−9/4」。(−2)²を誤って−4とし、さらに末尾の0.75を引き忘れると−9/4になる。",
+      "transform_codes": [],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "3番。「1/4」。結果が1/4なら引く直前は1だったことになるが、乗除の結果は9/4である。",
+      "transform_codes": [],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "4番。「5/4」。5/4に引いた3/4を戻すと2となる。帯分数を8/3にして得た9/4とは一致しない。",
+      "transform_codes": [],
+      "choice_label": "④"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[⑤]",
+      "say": "5番。「3/2」。帯分数を8/3に直して逆数を掛け、乗除の結果9/4から3/4を引いた値である。",
+      "transform_codes": [],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最後に0.75＝3/4を引くと、9/4−3/4＝6/4＝3/2である。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "−11/4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "−9/4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "1/4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "5/4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "correct",
+      "judgement_span": "3/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-16"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題と採点上の取扱い",
+      "source": "https://www.city.kobe.lg.jp/documents/85876/04shoei_kaitou.pdf#page=1"
+    }
+  ]
+}

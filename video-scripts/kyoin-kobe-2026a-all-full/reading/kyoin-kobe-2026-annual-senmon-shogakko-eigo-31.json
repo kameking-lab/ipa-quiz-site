@@ -1,0 +1,228 @@
+{
+  "question_id": "kyoin-kobe-2026-annual-senmon-shogakko-eigo-31",
+  "source_revision": "15266c12213d62f24a6f1adca6a901ffcd5c07b6",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/85876/04_shoei.pdf#page=26",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/85876/04shoei_kaitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "Aさんは3日ごと、Bさんは4日ごと、Cさんは6日ごとに同じ図書館に通っている。6月15日（月曜日）に3人全員が同じ図書館に行ったとき、次に3人全員が同じ日に、かつ、月曜日に同じ図書館に行く日を選べ。",
+    "conditions": [
+      "注：3日ごとに行くとは、例えば、6月15日の次に行く日が6月18日であることを意味する。"
+    ],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "7月20日"
+      },
+      {
+        "label_official": "②",
+        "text": "8月2日"
+      },
+      {
+        "label_official": "③",
+        "text": "9月7日"
+      },
+      {
+        "label_official": "④",
+        "text": "10月25日"
+      },
+      {
+        "label_official": "⑤",
+        "text": "11月30日"
+      }
+    ],
+    "answer_official_label": "③"
+  },
+  "ask": {
+    "text": "図書館に行く間隔について、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。図書館に行く間隔。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "Aさんは3日ごと、Bさんは4日ごと、Cさんは6日ごとに同じ図書館に通っている。6月15日（月曜日）に3人全員が同じ図書館に行ったとき、次に3人全員が同じ日に、かつ、月曜日に同じ図書館に行く日を選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "注：3日ごとに行くとは、例えば、6月15日の次に行く日が6月18日であることを意味する。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。7月20日。",
+      "transform_codes": [],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。8月2日。",
+      "transform_codes": [],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。9月7日。",
+      "transform_codes": [],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。10月25日。",
+      "transform_codes": [],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。11月30日。",
+      "transform_codes": [],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図書館に行く間隔について、適切なものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "answer-10",
+      "role": "answer",
+      "source_ref": "answer",
+      "say": "公式正答は3番です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "3人の来館が重なるのは、3、4、6の最小公倍数である12日ごとである。さらに月曜日であるには、6月15日からの日数が7の倍数でなければならない。12と7の最小公倍数は84で、6月15日から6月30日までの15日、7月の31日、8月の31日を引くと7日残る。よって最初に重なる月曜日は9月7日である。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "say": "1番。「7月20日」。7月20日は35日後の月曜日だが、35は12の倍数でない。",
+      "transform_codes": [],
+      "choice_label": "①"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "2番。「8月2日」。8月2日は48日後なので3人が来館するが、日曜日に当たる。",
+      "transform_codes": [],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "3番。「9月7日」。9月7日は84日後で、12日周期と7日周期が初めて重なる。",
+      "transform_codes": [],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "4番。「10月25日」。10月25日は132日後で3人の周期は重なるが、曜日は日曜日である。",
+      "transform_codes": [],
+      "choice_label": "④"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[⑤]",
+      "say": "5番。「11月30日」。11月30日は168日後で両条件を満たすが、その84日前にも条件を満たす日がある。",
+      "transform_codes": [],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "よって最初に重なる月曜日は9月7日である。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "7月20日",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "8月2日",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "correct",
+      "judgement_span": "9月7日",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "10月25日",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "11月30日",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-16"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題と採点上の取扱い",
+      "source": "https://www.city.kobe.lg.jp/documents/85876/04shoei_kaitou.pdf#page=1"
+    }
+  ]
+}
