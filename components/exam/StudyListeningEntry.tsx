@@ -13,7 +13,7 @@ const episodesResponse = z.object({ episodes: z.array(listeningEpisode) });
 const playbackResponse = z.object({ url: z.url({ protocol: /^https$/ }), full: z.boolean() });
 const playbackEndpoint = "/api/mobile/listening";
 const speeds = [0.8, 1, 1.2, 1.5];
-const controlClass = "inline-flex min-h-11 flex-wrap items-center justify-center gap-2 rounded-xl border border-border px-3 py-2";
+const controlClass = "inline-flex min-h-[44px] flex-wrap items-center justify-center gap-2 rounded-xl border border-border px-3 py-2";
 
 function clock(seconds: number) {
   return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
@@ -154,9 +154,9 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
     </button>
     {opened && <dialog ref={dialog} onCancel={close} aria-modal="true" aria-labelledby="study-listening-title" data-native-banner-exclude
       className="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-1.5rem)] max-w-lg overflow-y-auto rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-xl backdrop:bg-black/60 sm:p-6">
-      <div className="flex items-center justify-between gap-3">
+      <div className="sticky -top-4 z-10 -mx-4 -mt-4 flex items-center justify-between gap-3 bg-card px-4 py-2 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:px-6">
         <h2 id="study-listening-title" className="text-xl font-bold">聞き流し</h2>
-        <button onClick={() => close()} aria-label="閉じる" className="grid min-h-11 min-w-11 place-items-center rounded-xl hover:bg-accent"><X aria-hidden="true" /></button>
+        <button onClick={() => close()} aria-label="閉じる" className="grid size-[44px] shrink-0 place-items-center rounded-xl hover:bg-accent"><X aria-hidden="true" /></button>
       </div>
       <p className="mt-2 text-balance font-semibold">{episode.title}</p>
       {episodes.length > 1 ?
@@ -172,18 +172,18 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
         }}
           className="flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 py-3 text-center font-semibold text-primary-foreground">続きを聞く　月額{PLAN_OFFER.priceYen}円</Link>
         <button className="min-h-11 underline underline-offset-4" disabled={pending} onClick={() => void start(true)}>最初から聞く</button>
-      </div> : <div className="mt-6 space-y-4">
+      </div> : <div className="mt-4 space-y-3">
         <div className="flex flex-wrap justify-between gap-2">
           <h3 className="text-xl font-bold">{question}</h3>
           <span className="tabular-nums text-muted-foreground">{clock(displayedPosition)} / {clock(duration)}</span>
         </div>
         {active?.seekable && !active.ended && !active.failed ?
           <input type="range" aria-label="再生位置" aria-valuetext={`${clock(displayedPosition)} / ${clock(duration)}`}
-            min={0} max={duration} step={0.1} value={displayedPosition} className="min-h-11 w-full accent-primary"
+            min={0} max={duration} step={0.1} value={displayedPosition} className="min-h-[44px] w-full accent-primary"
             onChange={event => control({ command: "seek", seconds: event.currentTarget.valueAsNumber })} /> :
           <progress aria-label="再生位置" value={displayedPosition} max={duration} className="h-2 w-full accent-primary" />}
         <button type="button" aria-label={playing ? "一時停止" : "再生"} disabled={pending}
-          className="mx-auto grid size-14 place-items-center rounded-full bg-primary text-primary-foreground disabled:opacity-60"
+          className="mx-auto grid size-14 max-h-[72px] max-w-[72px] place-items-center rounded-full bg-primary text-primary-foreground disabled:opacity-60"
           onClick={() => playing ? control({ command: "pause" }) : active && !active.failed && !active.ended ? control({ command: "play" }) : void start()}>
           {playing ? <Pause className="size-6" aria-hidden="true" /> : <Play className="size-6" aria-hidden="true" />}
         </button>
@@ -193,7 +193,9 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
             onClick={() => control({ command: "next" })}><SkipForward className="size-4" aria-hidden="true" />次の問題</button>
         </div>
         <label className="flex flex-wrap items-center gap-2">再生速度
-          <select aria-label="再生速度" className="min-h-11 rounded-xl border border-border bg-background px-3" value={active?.speed ?? 1} disabled={!active} onChange={event => control({ command: "speed", speed: Number(event.target.value) })}>
+          <select aria-label="再生速度" className="min-h-[44px] rounded-xl border border-border bg-background px-3 py-2 text-foreground"
+            style={{ fontSize: "max(1rem, 16px)" }} value={active?.speed ?? 1} disabled={!active}
+            onChange={event => control({ command: "speed", speed: Number(event.target.value) })}>
             {speeds.map(speed => <option key={speed} value={speed}>{speed}倍</option>)}
           </select>
         </label>
