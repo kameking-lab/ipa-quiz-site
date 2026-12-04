@@ -5,7 +5,7 @@ import { refundState } from "../finance";
 import { examDateBeforeEnd, examEndCanBeBooked, fullMonthExamQuoteStart } from "../exam-end";
 import { safeQuizReturn } from "../quiz-return";
 import { sameEventDigest } from "../event-identity";
-import { invoiceCashDue, stripeMinimumYenCharge, terminal, type Account, type AppStorePurchase, type AppStorePurchaseHold, type AppStorePurchaseState, type AppStoreRecovery, type Contract, type EndingChange, type ExamChargeOutstanding, type MonthlyConfig, type MonthlyProvider, type MonthlyStore, type Invoice, type Observation, type PurchaseReviewReason, type Realm, type Signup, type SubscriptionManagement, type Target, type WebhookObservationHint } from "./domain";
+import { holdsPayment, invoiceCardOutstanding, invoiceCashDue, stripeMinimumYenCharge, terminal, type Account, type AppStorePurchase, type AppStorePurchaseHold, type AppStorePurchaseState, type AppStoreRecovery, type Contract, type EndingChange, type ExamChargeOutstanding, type MonthlyConfig, type MonthlyProvider, type MonthlyStore, type Invoice, type Observation, type PurchaseReviewReason, type Realm, type Signup, type SubscriptionManagement, type Target, type WebhookObservationHint } from "./domain";
 
 type ReadAppStorePurchaseStatus = (userId: string, mode: Realm) => Promise<AppStorePurchaseState>;
 
@@ -80,38 +80,35 @@ function closeSignup(a: Account, orderId: string, sessionId: string | null) {
 }
 function disputeHold(a: Account, subscriptionId?: string) {
   return Object.values(a.invoices).filter(i => !subscriptionId || i.subscriptionId === subscriptionId).some(i =>
-    i.payments.some(p => Object.values(a.payments[p.paymentId]?.disputes ?? {}).some(d => d !== "won")));
+    i.payments.some(p => Object.values(a.payments[p.paymentId]?.disputes ?? {}).some(holdsPayment)));
 }
 export function fullyRefunded(a: Account, invoice: Invoice) {
-  return invoice.paid && invoice.amount > 0 && invoice.payments.length > 0
+  const remaining = invoiceOutstanding(a, invoice);
+  return invoice.paid && invoice.amount > 0 && (invoice.payments.length > 0 || (invoice.customerCredit ?? 0) > 0)
     && invoice.payments.reduce((sum, p) => sum + p.amount, 0) === invoiceCashDue(invoice)
-    && invoice.payments.every(p => {
-      const facts = a.payments[p.paymentId];
-      return p.amount > 0 && facts && facts.amount > 0
-        && Object.values(facts.refunds).reduce((sum, r) => sum + (r.state === "succeeded" ? r.amount : 0), 0) === facts.amount;
-    });
+    && remaining?.card === 0 && remaining.balance === 0;
 }
 const openExamReviews = (signup: Signup) => Object.entries(signup.examChargeReviews ?? {})
   .filter(([, state]) => state !== "resolved").map(([id]) => id);
 
-function examChargeOutstanding(a: Account, invoice: Invoice | undefined): ExamChargeOutstanding | null {
+function invoiceOutstanding(a: Account, invoice: Invoice | undefined): ExamChargeOutstanding | null {
   if (!invoice || !invoice.paid && invoice.examCollected === undefined) return null;
-  const allocations = new Map<string, number>();
-  for (const { paymentId, amount } of invoice.payments) allocations.set(paymentId, (allocations.get(paymentId) ?? 0) + amount);
-  let card = 0;
-  for (const [id, amount] of allocations) {
-    const payment = a.payments[id];
-    if (!payment) return null;
-    const refunded = Object.values(payment.refunds).reduce((sum, r) => sum + (r.state === "succeeded" ? r.amount : 0), 0);
-    // A refund on a shared PaymentIntent can cover its other allocations first.
-    card += Math.min(amount, payment.amount - refunded);
-  }
+  const card = invoiceCardOutstanding(invoice, a.payments);
+  if (card === null) return null;
   const balance = Math.max(0, (invoice.customerCredit ?? 0) + (invoice.deferredDebit?.amount ?? 0) - (invoice.examBalanceRestored ?? 0));
   return { card, balance };
 }
 
-function queueExamReview(signup: Signup, invoiceId: string) {
-  if (((signup.examChargeReviews ??= {})[invoiceId] ??= "pending") !== "resolved") delete signup.examFinalChecked;
+function queueExamReview(signup: Signup, invoiceId: string, outstanding?: ExamChargeOutstanding | null) {
+  const reviews = signup.examChargeReviews ??= {};
+  if (reviews[invoiceId] === "resolved") {
+    if (!outstanding?.card && !outstanding?.balance) return;
+    const counts = signup.examChargeReopenCount ??= {};
+    counts[invoiceId] = (counts[invoiceId] ?? 0) + 1;
+    reviews[invoiceId] = "pending";
+  }
+  reviews[invoiceId] ??= "pending";
+  delete signup.examFinalChecked;
 }
 function needsPolicyReview(a: Account) {
   // The old implementation persisted refund/dispute flags without their cause. Never
@@ -127,7 +124,7 @@ function held(a: Account, invoice: Invoice) {
   return invoice.payments.some(p => {
     const facts = a.payments[p.paymentId];
     return !facts
-      || Object.values(facts.disputes).some(d => d !== "won");
+      || Object.values(facts.disputes).some(holdsPayment);
   });
 }
 function examAccessEnd(a: Account, sub: Contract) {
@@ -172,8 +169,8 @@ export function access(a: Account, now: number): { subscriptionId: string; perio
 export class MonthlyService {
   constructor(private store: MonthlyStore, readonly config: MonthlyConfig, private clock = () => new Date(),
     private afterReceive?: (userId: string, options?: { retryOnFailure: boolean }) => Promise<void>,
-    private reviewExamCharge?: (orderId: string, invoiceId: string, outstanding: ExamChargeOutstanding | null) => Promise<boolean>,
-    private reviewPurchase?: (orderId: string, reason: PurchaseReviewReason) => Promise<boolean>) {}
+    private reviewExamCharge?: (orderId: string, invoiceId: string, outstanding: ExamChargeOutstanding | null, reopenCount?: number) => Promise<boolean>,
+    private reviewPurchase?: (orderId: string, reason: PurchaseReviewReason, disputeId?: string) => Promise<boolean>) {}
   private tx<T>(id: string, fn: (a: Account) => Promise<T>, readOnly = false) { return this.store.transaction(id, this.config.mode, this.config.sourceInstance, fn, readOnly); }
   private purchaseTx<T>(id: string, fn: (a: Account, members: Account[], verifiedMembers?: ReadonlySet<string>) => T | Promise<T>) {
     return this.store.purchaseTransaction(id, this.config.mode, this.config.sourceInstance, fn);
@@ -604,7 +601,7 @@ export class MonthlyService {
     await this.flushTrialEnds(userId, provider);
     const upcoming = await this.flushExamEnds(userId, provider, false);
     await this.flushExamWriteOffs(userId, provider);
-    await this.flushExamChargeReviews(userId, undefined, [...overdue, ...upcoming]);
+    await this.flushChargeReviews(userId, undefined, [...overdue, ...upcoming]);
     // Even a duplicate delivery must retry an audit that failed after commit.
     await this.afterReceive?.(userId, { retryOnFailure });
   }
@@ -830,7 +827,7 @@ export class MonthlyService {
         if (!current.memberEnding && signup.examEndAt && terminal(current.status) && (current.examCancelAt || !signup.examEndApplied)) signup.examEndEnforced = true;
         if (current.memberEnding || current.examCancelAt !== undefined || signup.examEndAt && terminal(current.status)) signup.examEndApplied = true;
       }
-      if (terminal(current.status) && a.trialEndJobs) delete a.trialEndJobs[current.id];
+      if ((terminal(current.status) || endsByCurrentPeriod(a.contracts[current.id])) && a.trialEndJobs) delete a.trialEndJobs[current.id];
     }
     const session = observation.session;
     if (session) {
@@ -858,8 +855,8 @@ export class MonthlyService {
       const disputes = { ...old?.disputes };
       for (const [id, state] of Object.entries(p.disputes)) {
         // A stale open result must not undo a previously observed terminal dispute decision.
-        if (!disputes[id] || disputes[id] === "open") disputes[id] = state;
-        else if (state !== "open" && disputes[id] !== state) problem("dispute_conflict");
+        if (!disputes[id] || disputes[id] === "open" || disputes[id] === "won" && state === "prevented") disputes[id] = state;
+        else if (state !== "open" && holdsPayment(disputes[id]) !== holdsPayment(state)) problem("dispute_conflict");
       }
       a.payments[p.id] = { ...p, refunds, disputes };
     }
@@ -926,15 +923,20 @@ export class MonthlyService {
       const invoices = Object.values(a.invoices).filter(i => i.subscriptionId === sub.id);
       const signup = a.signups[sub.signupId];
       const cutoff = !sub.memberEnding && signup?.examEndEnforced && !signup.examFullMonth ? signup.examEndAt ?? Infinity : examAccessEnd(a, sub);
-      if (signup && cutoff !== Infinity) {
+      if (signup) {
         for (const invoice of invoices) {
-          if ((invoice.paid || invoice.examCollected) && !invoice.initial && invoice.periodStart >= cutoff) {
-            const outstanding = examChargeOutstanding(a, invoice);
-            if (outstanding?.card || outstanding?.balance) queueExamReview(signup, invoice.id);
+          if (signup.examChargeReviews?.[invoice.id] || !invoice.initial && invoice.periodStart >= cutoff) {
+            const outstanding = invoiceOutstanding(a, invoice);
+            if (outstanding?.card || outstanding?.balance) queueExamReview(signup, invoice.id, outstanding);
+          }
+          for (const { paymentId } of invoice.payments) {
+            for (const [id, state] of Object.entries(a.payments[paymentId]?.disputes ?? {})) {
+              if (state === "prevented") (signup.preventedDisputeReviews ??= {})[id] ??= "pending";
+            }
           }
         }
       }
-      const disputed = invoices.some(i => i.payments.some(p => Object.values(a.payments[p.paymentId]?.disputes ?? {}).some(d => d !== "won")));
+      const disputed = disputeHold(a, sub.id);
       if (disputed) { sub.renewalBlocked = true; sub.renewalBlockReason = "dispute"; }
       if (sub.renewalBlocked && !terminal(sub.status) && !sub.cancelAtPeriodEnd) {
         a.renewalStopJobs[sub.id] ??= { token: event?.id ?? `reconcile-${sub.id}`, reason: "dispute" };
@@ -1005,19 +1007,22 @@ export class MonthlyService {
   }
 
   async flushTrialEnds(userId: string, provider: MonthlyProvider, onlyOrder?: string) {
-    const now = this.clock().getTime() / 1000;
-    const { jobs, notices } = await this.tx(userId, async a => ({
+    const { notices, subIds } = await this.tx(userId, async a => ({
       notices: trialCardNotices(a, onlyOrder),
-      jobs: Object.entries(a.trialEndJobs ?? {}).flatMap(([subId, token]) => {
-        const sub = a.contracts[subId];
-        if (onlyOrder && sub?.signupId !== onlyOrder) return [];
-        return [{ subId, token, canEnd: sub?.status === "trialing" && now < Math.min(sub.periodEnd, examAccessEnd(a, sub)) }];
-      }),
+      subIds: Object.keys(a.trialEndJobs ?? {}).filter(id => !onlyOrder || a.contracts[id]?.signupId === onlyOrder),
     }), true);
     await this.notifyTrialCardChecks(userId, notices);
-    for (const { subId, token, canEnd } of jobs) {
-      if (canEnd) await provider.endTrial(subId, token);
-      await this.tx(userId, async a => { if (a.trialEndJobs?.[subId] === token) delete a.trialEndJobs[subId]; });
+    for (const subId of subIds) {
+      // Serialize the provider write with a member's ending change.
+      await this.tx(userId, async a => {
+        const jobs = a.trialEndJobs, token = jobs?.[subId];
+        if (!jobs || !token) return;
+        const sub = a.contracts[subId];
+        const now = this.clock().getTime() / 1000;
+        if (sub?.status === "trialing" && !sub.renewalBlocked && !endsByCurrentPeriod(sub)
+          && now < Math.min(sub.periodEnd, examAccessEnd(a, sub))) await provider.endTrial(subId, token, now);
+        delete jobs[subId];
+      });
     }
   }
   private async flushExamEnds(userId: string, provider: MonthlyProvider, overdue: boolean) {
@@ -1039,16 +1044,30 @@ export class MonthlyService {
     return pending;
   }
 
-  private async flushExamChargeReviews(userId: string, onlyOrder?: string, skipOrders: string[] = []) {
-    const orders = await this.tx(userId, async a => Object.values(a.signups).filter(s => (!onlyOrder || onlyOrder === s.id) && !skipOrders.includes(s.id))
-      .flatMap(s => openExamReviews(s).map(id => ({ order: s.id, id, outstanding: examChargeOutstanding(a, a.invoices[id]) }))), true);
-    for (const { order, id, outstanding } of orders) {
+  private async flushChargeReviews(userId: string, onlyOrder?: string, skipOrders: string[] = []) {
+    const { orders, prevented } = await this.tx(userId, async a => {
+      const signups = Object.values(a.signups).filter(s => (!onlyOrder || onlyOrder === s.id) && !skipOrders.includes(s.id));
+      return {
+        orders: signups.flatMap(s => openExamReviews(s).map(id => ({ order: s.id, id, outstanding: invoiceOutstanding(a, a.invoices[id]),
+          reopenCount: s.examChargeReopenCount?.[id] }))),
+        prevented: signups.flatMap(s => Object.entries(s.preventedDisputeReviews ?? {}).filter(([, state]) => state === "pending")
+          .map(([id]) => ({ order: s.id, id }))),
+      };
+    }, true);
+    for (const { order, id, outstanding, reopenCount } of orders) {
       if (outstanding && outstanding.card === 0 && outstanding.balance === 0) {
         await this.tx(userId, async a => {
-          const latest = examChargeOutstanding(a, a.invoices[id]);
+          const latest = invoiceOutstanding(a, a.invoices[id]);
           if (latest && latest.card === 0 && latest.balance === 0) a.signups[order].examChargeReviews![id] = "resolved";
         });
-      } else await this.reviewExamCharge?.(order, id, outstanding);
+      } else await this.reviewExamCharge?.(order, id, outstanding, ...(reopenCount ? [reopenCount] as const : []));
+    }
+    for (const { order, id } of prevented) {
+      console.warn("billing_dispute_prevented", { orderId: order, disputeId: id });
+      if (await this.reviewPurchase?.(order, "dispute_prevented", id).catch(() => false)) await this.tx(userId, async a => {
+        const reviews = a.signups[order]?.preventedDisputeReviews;
+        if (reviews?.[id] === "pending") reviews[id] = "notified";
+      });
     }
   }
 
@@ -1078,7 +1097,8 @@ export class MonthlyService {
       if (!s || (s.examEndCheckAt ?? 0) > now) return;
       s.examEndCheckAt = now + 600;
       return { checkTrial: s.trialCardCheck && (s.trialCardCheck.status === "pending" || !s.trialCardCheck.notified),
-        endTrial: s.subscriptionId && !!a.trialEndJobs?.[s.subscriptionId] };
+        endTrial: s.subscriptionId && !!a.trialEndJobs?.[s.subscriptionId],
+        reviewDispute: Object.values(s.preventedDisputeReviews ?? {}).includes("pending") };
     });
     if (!claimed) return;
     if (claimed.checkTrial) await this.retryTrialCardCheck(userId, orderId, provider, now);
@@ -1088,6 +1108,7 @@ export class MonthlyService {
       throw error;
     });
     if (claimed.endTrial) await this.flushTrialEnds(userId, provider, orderId);
+    if (claimed.reviewDispute) await this.flushChargeReviews(userId, orderId);
     await this.tx(userId, async a => {
       const s = a.signups[orderId];
       if (s?.examEndCheckAt === now + 600) {
@@ -1111,7 +1132,7 @@ export class MonthlyService {
     const reviewIds = openExamReviews(signup);
     if (contract && reviewIds.length) {
       await this.observeCustomer(userId, provider, { customerId, subscriptionIds: [contract.id], invoiceIds: reviewIds, examReviewInvoiceIds: reviewIds });
-      await this.flushExamChargeReviews(userId, signupId);
+      await this.flushChargeReviews(userId, signupId);
     }
     const now = this.clock().getTime() / 1000;
     if (contract?.memberEnding) {
@@ -1122,7 +1143,7 @@ export class MonthlyService {
         await this.observeCustomer(userId, provider, { customerId, subscriptionIds: [contract.id], invoiceIds: [] });
       }
       await this.flushExamWriteOffs(userId, provider, signupId);
-      await this.flushExamChargeReviews(userId, signupId);
+      await this.flushChargeReviews(userId, signupId);
       return;
     }
     if (!signup.examEndAt) return;
@@ -1137,7 +1158,7 @@ export class MonthlyService {
         }
       }
       await this.flushExamWriteOffs(userId, provider, signupId);
-      if (!reviewIds.length) await this.flushExamChargeReviews(userId, signupId);
+      if (!reviewIds.length) await this.flushChargeReviews(userId, signupId);
       return;
     }
     if (signup.examEndApplied && (signup.examEndAt > now || !contract?.examCancelAt)) return;
@@ -1180,7 +1201,7 @@ export class MonthlyService {
     }
     if (!signup.examEndApplied || stillScheduled) await this.observeCustomer(userId, provider, target);
     await this.flushExamWriteOffs(userId, provider, signupId);
-    await this.flushExamChargeReviews(userId, signupId);
+    await this.flushChargeReviews(userId, signupId);
   }
 
   private async reconcileFullMonthEnd(userId: string, orderId: string, provider: MonthlyProvider) {
@@ -1231,7 +1252,7 @@ export class MonthlyService {
         } catch { /* Leave the unresolved invoice in the next scan. */ }
       }
       return true;
-    }).finally(() => this.flushExamChargeReviews(userId, orderId));
+    }).finally(() => this.flushChargeReviews(userId, orderId));
     if (ending.kind === "ended" && now >= ending.cutoff + 2 * 3600)
       await this.tx(userId, async a => {
         const signup = a.signups[orderId];

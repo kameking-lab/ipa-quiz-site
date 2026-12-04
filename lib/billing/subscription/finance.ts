@@ -1,5 +1,5 @@
 import "server-only";
-import { invoiceCashDue, type Account, type Realm } from "./domain";
+import { holdsPayment, invoiceCashDue, type Account, type Realm } from "./domain";
 /** Separate version from one-time orders. Never exports customer identity, signup URLs, credentials or raw events. */
 export function projectMonthlyFinanceSnapshot(accounts: Account[], sourceInstance: string, realm: Realm, generatedAt: string) {
   if (!Number.isFinite(Date.parse(generatedAt))) throw new Error("Invalid snapshot timestamp");
@@ -23,7 +23,7 @@ export function projectMonthlyFinanceSnapshot(accounts: Account[], sourceInstanc
         return { refundId: r.id, amountJPY: r.amount, state: r.state, succeededAt: null };
       });
       payments.push({ paymentId: p.id, settledJPY: p.amount, recordedInvoiceAllocationsJPY: allocated.get(p.id) ?? 0, refunds,
-        disputeHold: Object.values(p.disputes).some(d => d !== "won") });
+        disputeHold: Object.values(p.disputes).some(holdsPayment) });
     }
   }
   const completeAllocation = payments.every(p => p.settledJPY === p.recordedInvoiceAllocationsJPY);

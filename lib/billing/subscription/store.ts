@@ -48,6 +48,7 @@ export class PostgresMonthlyStore implements MonthlyStore {
               AND signup.value->>'examFinalChecked' IS DISTINCT FROM 'true'
               AND (signup.value->>'examEndEnforced' = 'true' OR linked.contract->>'examCancelAt' IS NOT NULL))))
           OR EXISTS (SELECT 1 FROM jsonb_each_text(signup.value->'examChargeReviews') AS review WHERE review.value IN ('pending', 'notified'))
+          OR EXISTS (SELECT 1 FROM jsonb_each_text(signup.value->'preventedDisputeReviews') AS review WHERE review.value='pending')
           OR jsonb_array_length(COALESCE(signup.value->'examWriteOffJobs', '[]'::jsonb)) > 0
           OR signup.value#>>'{trialCardCheck,status}'='pending'
           OR (signup.value ? 'trialCardCheck' AND signup.value#>>'{trialCardCheck,notified}' IS DISTINCT FROM 'true')

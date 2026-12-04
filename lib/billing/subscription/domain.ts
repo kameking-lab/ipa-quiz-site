@@ -43,6 +43,8 @@ export interface Signup {
   examEndCheckAt?: number;
   /** Legacy `notified` entries still need verification of compensation. */
   examChargeReviews?: Record<string, "pending" | "notified" | "resolved">;
+  examChargeReopenCount?: Record<string, number>;
+  preventedDisputeReviews?: Record<string, "pending" | "notified">;
   examWriteOffJobs?: string[];
   examFinalChecked?: true;
   examDescriptionChecked?: true;
@@ -54,7 +56,7 @@ export type TrialCardCheck =
   | { status: "pending"; reason: "trial_card_fingerprint" | "trial_card_claim"; retryUntil: number;
       paymentMethodId?: string; hash?: string; notified?: true }
   | { status: "duplicate" | "unresolved"; reason: "trial_card_duplicate" | "trial_card_unresolved"; notified?: true };
-export type PurchaseReviewReason = "exam_writeoff" | "customer_balance" | "exam_end" | TrialCardCheck["reason"];
+export type PurchaseReviewReason = "exam_writeoff" | "customer_balance" | "exam_end" | "dispute_prevented" | TrialCardCheck["reason"];
 export interface Contract {
   id: string; customerId: string; signupId: string; priceId: string; amount: number;
   /** Missing subscription defaults are unknown; only independently verified paid invoices grant access. */
@@ -72,9 +74,11 @@ export interface Contract {
   trialRevoked?: true;
 }
 export interface Refund { id: string; amount: number; state: RefundState }
+export type DisputeState = "open" | "won" | "lost" | "prevented";
+export const holdsPayment = (state: DisputeState) => state === "open" || state === "lost";
 export interface Payment {
   id: string; customerId: string; amount: number; refunds: Record<string, Refund>;
-  disputes: Record<string, "open" | "won" | "lost">;
+  disputes: Record<string, DisputeState>;
 }
 export interface Invoice {
   id: string; subscriptionId: string; customerId: string; priceId: string;
@@ -94,13 +98,26 @@ export interface Invoice {
   customerCredit?: number;
   /** Card amount collected on a post-end invoice that has not been fully paid. */
   examCollected?: number;
-  /** Invoice-linked balance compensation, verified during overcharge review. */
+  /** Verified invoice-linked customer balance compensation. Also used for exam overcharge reviews. */
   examBalanceRestored?: number;
   /** Paid allocations, not an assumption that a PaymentIntent belongs to exactly one invoice. */
   payments: { id: string; paymentId: string; amount: number }[];
 }
 export const invoiceCashDue = (invoice: Invoice) => invoice.amount + (invoice.carryover?.amount ?? 0)
   - (invoice.customerCredit ?? 0) - (invoice.deferredDebit?.amount ?? 0);
+export function invoiceCardOutstanding(invoice: Invoice, payments: Readonly<Record<string, Payment>>): number | null {
+  const allocations = new Map<string, number>();
+  for (const { paymentId, amount } of invoice.payments) allocations.set(paymentId, (allocations.get(paymentId) ?? 0) + amount);
+  let card = 0;
+  for (const [id, amount] of allocations) {
+    const payment = payments[id];
+    if (!payment) return null;
+    const refunded = Object.values(payment.refunds).reduce((sum, r) => sum + (r.state === "succeeded" ? r.amount : 0), 0);
+    // A refund on a shared PaymentIntent can cover its other allocations first.
+    card += Math.min(amount, Math.max(0, payment.amount - refunded));
+  }
+  return card;
+}
 export interface ExamChargeOutstanding { card: number; balance: number }
 export interface AppStorePurchase {
   id: string; expiresAt: string; attemptId?: string;
@@ -182,7 +199,7 @@ export interface MonthlyProvider {
   changeEnding?(subscriptionId: string, customerId: string, signup: Signup, change: EndingChange, now: number, beforeExtension?: () => Promise<void>): Promise<void>;
   endMemberExam?(subscriptionId: string, customerId: string, signup: Signup, now: number): Promise<void>;
   /** End a trial now so Stripe charges the first month immediately. */
-  endTrial(subscriptionId: string, eventId: string): Promise<void>;
+  endTrial(subscriptionId: string, eventId: string, now: number): Promise<void>;
 }
 export const terminal = (status: ContractStatus) => status === "canceled" || status === "incomplete_expired";
 export const emptyAccount = (userId: string, mode: Realm, sourceInstance: string): Account => ({

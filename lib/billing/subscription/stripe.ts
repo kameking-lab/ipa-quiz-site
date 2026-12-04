@@ -4,7 +4,7 @@ import { z } from "zod";
 import { BillingError } from "../domain";
 import { refundState } from "../finance";
 import { examCheckoutWindowEnd, examDateBeforeEnd, examDateLabel, fullMonthExamFixedDates, fullMonthExamPaymentTerms, fullMonthExamQuoteLabels, monthlyBoundaryAtOrAfter, nextJstDate, trialFirstChargeAt } from "../exam-end";
-import { stripeMinimumYenCharge, terminal, type EndingChange, type FullMonthEndCheck, type Invoice, type MemberEnding, type MonthlyConfig, type MonthlyProvider, type Observation, type Payment, type Signup, type Target, type WebhookObservationHint } from "./domain";
+import { holdsPayment, invoiceCardOutstanding, stripeMinimumYenCharge, terminal, type DisputeState, type EndingChange, type FullMonthEndCheck, type Invoice, type MemberEnding, type MonthlyConfig, type MonthlyProvider, type Observation, type Payment, type Signup, type Target, type WebhookObservationHint } from "./domain";
 
 const id = z.string().regex(/^[a-z]+_[A-Za-z0-9_]+$/);
 const money = z.number().int().nonnegative();
@@ -55,6 +55,11 @@ const lineSchema = z.object({ id, amount: money, currency: z.literal("jpy"), qua
   pricing: z.object({ type: z.literal("price_details"), price_details: z.object({ price: ref }) }),
   parent: z.object({ type: z.literal("subscription_item_details"), subscription_item_details: z.object({ subscription: ref, proration: z.boolean() }) }) });
 const paymentSchema = z.object({ id, livemode: z.boolean(), customer: ref, status: z.literal("succeeded"), amount: money, amount_received: money, currency: z.literal("jpy") });
+const disputeStatus = z.enum(["warning_needs_response", "warning_under_review", "warning_closed", "needs_response", "under_review", "won", "lost", "prevented"]);
+function disputeState(status: z.infer<typeof disputeStatus>): DisputeState {
+  if (status === "lost" || status === "prevented") return status;
+  return status === "won" || status === "warning_closed" ? "won" : "open";
+}
 const allocationSchema = z.object({ id, livemode: z.boolean(), invoice: ref, amount_paid: money, currency: z.literal("jpy"), status: z.literal("paid"),
   payment: z.object({ type: z.literal("payment_intent"), payment_intent: ref }) });
 const customerBalanceSchema = z.object({ id, livemode: z.boolean(), balance: z.number().int(), currency: z.literal("jpy").nullable() });
@@ -343,7 +348,7 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     }
     const kind = e.type.startsWith("refund.") ? "refund" : e.type.startsWith("charge.dispute.") ? "dispute" : null;
     const signed = kind === "refund" ? z.object({ amount: money, currency: z.literal("jpy"), status: z.enum(["pending", "requires_action", "succeeded", "failed", "canceled"]) }).safeParse(object)
-      : z.object({ status: z.enum(["won", "lost", "warning_closed", "warning_needs_response", "warning_under_review", "needs_response", "under_review"]) }).safeParse(object);
+      : z.object({ status: disputeStatus }).safeParse(object);
     return { customerId, subscriptionIds: [...subscriptions], invoiceIds: [...invoices], ...(kind ? { risk: { kind, id: object.id, paymentId,
       ...(signed.success ? { signed: { state: signed.data.status, ...("amount" in signed.data ? { amount: signed.data.amount } : {}) } } : {}) } } : {}) };
   }
@@ -373,16 +378,17 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     const disputes = await this.list("disputes", { payment_intent: pi.id });
     if (risk?.kind === "dispute" && risk.paymentId === pi.id) disputes.push(await this.api(`disputes/${encodeURIComponent(risk.id)}`));
     for (const raw of disputes) {
-      const d = z.object({ id, livemode: z.boolean(), payment_intent: ref, status: z.enum(["warning_needs_response", "warning_under_review", "warning_closed", "needs_response", "under_review", "won", "lost"]) }).parse(raw); this.mode(d);
+      const d = z.object({ id, livemode: z.boolean(), payment_intent: ref, status: disputeStatus }).parse(raw); this.mode(d);
       if (d.payment_intent !== pi.id) throw new BillingError("dispute_mismatch", 503);
-      let state: "won" | "lost" | "open" = d.status === "won" || d.status === "warning_closed" ? "won" : d.status === "lost" ? "lost" : "open";
+      let state = disputeState(d.status);
       if (risk?.kind === "dispute" && risk.id === d.id && risk.signed) {
-        const signedState = risk.signed.state;
-        const correction = signedState === "won" || signedState === "warning_closed" ? "won" : signedState === "lost" ? "lost" : "open";
-        if (state !== "open" && correction !== "open" && state !== correction) throw new BillingError("dispute_conflict", 503);
-        if (correction !== "open") state = correction;
+        const correction = disputeState(disputeStatus.parse(risk.signed.state));
+        if (state !== "open" && correction !== "open" && holdsPayment(state) !== holdsPayment(correction))
+          throw new BillingError("dispute_conflict", 503);
+        if (correction === "prevented" || state === "open") state = correction;
       }
-      if (!payment.disputes[d.id] || payment.disputes[d.id] === "open") payment.disputes[d.id] = state;
+      if (!payment.disputes[d.id] || payment.disputes[d.id] === "open" || state === "prevented" && payment.disputes[d.id] === "won")
+        payment.disputes[d.id] = state;
     }
     return payment;
   }
@@ -530,11 +536,15 @@ export class StripeMonthlyProvider implements MonthlyProvider {
       }
       result.invoices.push(invoice);
     }
+    const payments = Object.fromEntries(observedPayments);
     for (const invoice of result.invoices) {
-      if (!target.examReviewInvoiceIds?.includes(invoice.id) || !invoice.customerCredit) continue;
+      if (!invoice.customerCredit) continue;
+      const examReview = target.examReviewInvoiceIds?.includes(invoice.id);
+      if (!examReview && (!invoice.paid || invoiceCardOutstanding(invoice, payments) !== 0)) continue;
       // Only accept a reversal Stripe links to this invoice or a manual
       // adjustment that the operator explicitly attributed to this invoice.
-      const entries = await balanceLedger();
+      const entries = await (examReview ? balanceLedger() : balanceLedger().catch(() => null));
+      if (!entries) continue;
       const firstApplication = entries.findLastIndex(entry => entry.invoice === invoice.id && entry.type === "applied_to_invoice" && entry.amount > 0);
       const laterEntries = firstApplication < 0 ? entries : entries.slice(0, firstApplication);
       invoice.examBalanceRestored = Math.max(0, -laterEntries.filter(entry =>
@@ -631,8 +641,11 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     const fingerprint = pm.card?.fingerprint;
     return fingerprint ? createHash("sha256").update(`kakomon-trial-card:v1:${fingerprint}`).digest("hex") : null;
   }
-  async endTrial(subscriptionId: string, eventId: string) {
-    if ((await this.subscription(subscriptionId)).status !== "trialing") return;
+  async endTrial(subscriptionId: string, eventId: string, now: number) {
+    const current = await this.subscription(subscriptionId);
+    if (current.status !== "trialing" || current.cancel_at_period_end || current.cancel_at !== null
+      || current.metadata.member_ending && current.metadata.member_ending !== "renew"
+      || !current.trial_end || current.trial_end <= now || current.trial_end !== current.items.data[0].current_period_end) return;
     const s = z.object({ id, livemode: z.boolean(), status: z.string() }).parse(await this.api(`subscriptions/${encodeURIComponent(subscriptionId)}`,
       { trial_end: "now", proration_behavior: "none" }, `${this.c.sourceInstance}:trial-end:${eventId}:${subscriptionId}`)); this.mode(s);
     if (s.id !== subscriptionId) throw new BillingError("subscription_mismatch", 503);

@@ -1,14 +1,15 @@
 import { vi } from "vitest";
 import { StripeMonthlyProvider } from "@/lib/billing/subscription/stripe";
 import { MonthlyService, monthlyTerms } from "@/lib/billing/subscription/service";
+import type { ExamChargeOutstanding, PurchaseReviewReason } from "@/lib/billing/subscription/domain";
 import { monthlyBoundaryAtOrAfter } from "@/lib/billing/exam-end";
 import { MonthlyMemoryStore, monthlyFixtureConfig } from "./monthly-fixture";
-import { expectStripeRequest } from "./stripe-request-contract";
+import { checkedStripeFetch } from "./stripe-request-contract";
 
 /** Public API-shaped fixture; no credential, network, Stripe account or database is used. */
 export async function monthlyStripeFixture(options: { trialDays?: number; examEndAt?: number; exam?: string; examFullMonth?: boolean; startedAt?: string;
-  returnTo?: string; reviewExamCharge?: (order: string, invoice: string) => Promise<boolean>;
-  reviewPurchase?: (order: string, reason: string) => Promise<boolean> } = {}) {
+  returnTo?: string; reviewExamCharge?: (order: string, invoice: string, outstanding: ExamChargeOutstanding | null, reopenCount?: number) => Promise<boolean>;
+  reviewPurchase?: (order: string, reason: PurchaseReviewReason, disputeId?: string) => Promise<boolean> } = {}) {
   const config = { ...structuredClone(monthlyFixtureConfig), ...(options.trialDays ? { trialDays: options.trialDays } : {}),
     examFullMonth: options.examFullMonth ?? false }, store = new MonthlyMemoryStore();
   const price = { id: config.priceId, active: true, livemode: false, unit_amount: 980, currency: "jpy", recurring: { interval: "month", interval_count: 1, usage_type: "licensed" }, billing_scheme: "per_unit", tax_behavior: "unspecified" };
@@ -16,7 +17,7 @@ export async function monthlyStripeFixture(options: { trialDays?: number; examEn
   const meta = { signup_id: "00000000-0000-4000-8000-000000000001", source_instance: config.sourceInstance, terms_hash: monthlyTerms(config),
     exam_end_at: undefined as string | undefined, exam_billing: undefined as string | undefined, member_ending: undefined as string | undefined };
   const sub = { id: "sub_monthly", customer: "cus_monthly", livemode: false, status: "active", metadata: meta, cancel_at_period_end: false, billing_cycle_anchor: start,
-    description: "",
+    description: "", cancel_at: null as number | null,
     automatic_tax: { enabled: false }, default_tax_rates: [], latest_invoice: "in_monthly", trial_end: null, collection_method: "charge_automatically", pause_collection: null,
     items: { data: [{ id: "si_monthly", price, quantity: 1, tax_rates: [], current_period_start: start, current_period_end: end }], has_more: false } };
   const session = { id: "cs_test_monthly", livemode: false, mode: "subscription", customer: "cus_monthly", metadata: meta,
@@ -57,7 +58,6 @@ export async function monthlyStripeFixture(options: { trialDays?: number; examEn
   let allocationsVisible: boolean | undefined;
   const list = (data: unknown[]) => ({ data, has_more: false });
   const fetcher = vi.fn(async (input: string | URL | Request, options?: RequestInit) => {
-    expectStripeRequest(input, options);
     const url = new URL(String(input)), path = url.pathname.replace("/v1/", "");
     if (failPath === path && (!failMethod || options?.method === failMethod)) return new Response("fixture error", { status: 500 });
     if (path === "customers" && options?.method === "POST") return Response.json(customer);
@@ -158,7 +158,7 @@ export async function monthlyStripeFixture(options: { trialDays?: number; examEn
     if (path.startsWith("disputes/")) return Response.json(disputes.find(d => d.id === path.split("/")[1]));
     throw new Error(`Unexpected fixture request: ${path}`);
   }) as unknown as typeof fetch;
-  const provider = new StripeMonthlyProvider(config, "rk_test_public_fixture_not_a_key", fetcher);
+  const provider = new StripeMonthlyProvider(config, "rk_test_public_fixture_not_a_key", checkedStripeFetch(fetcher));
   const service = new MonthlyService(store, config, () => clock, undefined, options.reviewExamCharge, options.reviewPurchase);
   const result = await service.checkout("alice", monthlyTerms(config), provider, undefined, undefined, undefined, options.examEndAt, options.exam, options.returnTo); visible = true;
   const event = (type = "invoice.paid", objectId = invoice.id, eventId = "evt_monthly") => {

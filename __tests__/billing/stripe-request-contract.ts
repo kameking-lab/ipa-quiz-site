@@ -1,5 +1,6 @@
 import { expect } from "vitest";
 import stripeSpec from "./fixtures/stripe-endive-requests.json";
+import stripeExpansions from "./fixtures/stripe-endive-expansions.json";
 
 type Schema = {
   type?: string;
@@ -9,6 +10,9 @@ type Schema = {
 type Operation = { path?: Record<string, Schema>; query?: Schema; form?: Schema };
 type Value = string | Fields;
 type Fields = Map<string, Value>;
+type ExpansionNode = { expandable?: string[]; fields?: Record<string, number[]> };
+const expansionNodes: ExpansionNode[] = stripeExpansions.nodes;
+const expansionRoots: Record<string, number[]> = stripeExpansions.responses;
 const object: Schema = { type: "object", properties: {} };
 const routes = Object.entries(stripeSpec.operations as unknown as Record<string, Operation>).map(([operation, schema]) => {
   const [method, path] = operation.split(" ");
@@ -98,6 +102,24 @@ function checkoutConstraints(form: Fields, at: string) {
   if (trial?.has("trial_period_days") && trial.has("trial_end")) invalid(at, "trial_period_days and trial_end are mutually exclusive");
 }
 
+function expandable(nodes: number[], [field, ...rest]: string[]): boolean {
+  return nodes.some(index => {
+    const node = expansionNodes[index];
+    if (rest.length === 0) return node.expandable?.includes(field);
+    return expandable(Object.hasOwn(node.fields ?? {}, field) ? node.fields![field] : [], rest);
+  });
+}
+
+function validateExpansion(params: Fields, operation: string) {
+  const expansions = params.get("expand");
+  if (!(expansions instanceof Map)) return;
+  for (const value of expansions.values()) {
+    const path = (value as string).split(".");
+    if (path.length > 4 || !expandable(expansionRoots[operation] ?? [], path))
+      invalid(operation, `response field is not expandable: ${value}`);
+  }
+}
+
 export function validateStripeRequest(input: string | URL | Request, init?: RequestInit) {
   const url = new URL(String(input));
   const headers = new Headers(init?.headers);
@@ -114,6 +136,9 @@ export function validateStripeRequest(input: string | URL | Request, init?: Requ
     const query = schema.query ?? (method === "DELETE" ? schema.form : undefined);
     const queryParams = unpack(url.searchParams);
     validate(queryParams, query ?? object, `${operation} query`);
+    const limit = queryParams.get("limit");
+    if (typeof limit === "string" && (Number(limit) < 1 || Number(limit) > 100))
+      invalid(operation, "limit must be between 1 and 100");
     if (queryParams.has("starting_after") && queryParams.has("ending_before"))
       invalid(operation, "starting_after and ending_before are mutually exclusive");
     if (init?.body !== undefined) {
@@ -122,13 +147,19 @@ export function validateStripeRequest(input: string | URL | Request, init?: Requ
     }
     const form = unpack((init?.body as URLSearchParams | undefined) ?? new URLSearchParams());
     validate(form, (method === "DELETE" ? undefined : schema.form) ?? object, `${operation} form`);
+    validateExpansion(queryParams, operation);
+    validateExpansion(form, operation);
     if (operation === "POST /v1/checkout/sessions") checkoutConstraints(form, operation);
     return operation;
   }
   invalid(request, "operation absent from the Stripe request fixture");
 }
 
-/** Record a contract failure even when the provider intentionally catches a request failure. */
-export function expectStripeRequest(input: string | URL | Request, init?: RequestInit) {
-  expect.soft(() => validateStripeRequest(input, init)).not.toThrow();
+/** Validate before dispatching to the mock, including overrides that return early. */
+export function checkedStripeFetch(respond: typeof fetch): typeof fetch {
+  return (input, init) => {
+    // Record a failure even when the adapter intentionally catches a request error.
+    expect.soft(() => validateStripeRequest(input, init)).not.toThrow();
+    return respond(input, init);
+  };
 }

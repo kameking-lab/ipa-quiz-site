@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { monthlyStripeFixture } from "./monthly-stripe-fixture";
+import { checkedStripeFetch } from "./stripe-request-contract";
 import { MonthlyService } from "@/lib/billing/subscription/service";
 import { StripeMonthlyProvider } from "@/lib/billing/subscription/stripe";
 
@@ -54,7 +55,7 @@ describe("monthly signed HTTP recovery across runtime reconstruction (offline me
     // JSON round-trip plus new objects models loss of runtime state, not a real process/DB restart.
     f.store.accounts.set("stripe-test:alice", saved);
     const service = new MonthlyService(f.store, f.config, () => new Date("2026-02-01T00:00:00Z"));
-    const provider = new StripeMonthlyProvider(f.config, "rk_test_public_fixture_not_a_key", f.fetcher);
+    const provider = new StripeMonthlyProvider(f.config, "rk_test_public_fixture_not_a_key", checkedStripeFetch(f.fetcher));
     wiring.runtime = { ...f, service, provider };
     expect((await webhook(request(event))).status).toBe(200);
     expect((await service.status("alice")).entitled).toBe(false);
