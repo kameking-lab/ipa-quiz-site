@@ -11,13 +11,19 @@ export type ListeningState = {
   failed: boolean;
   online: boolean;
   full: boolean;
+  seekable?: boolean;
 };
+
+export type PlaybackCommand =
+  | { command: "play" | "pause" | "back" | "next" }
+  | { command: "speed"; speed: number }
+  | { command: "seek"; seconds: number };
 
 interface StudyListeningBridge extends Plugin {
   position(input: { id: string }): Promise<{ seconds: number }>;
   state(): Promise<ListeningState>;
   open(input: { id: string; url: string; full: boolean; title: string; edition: string; duration: number; chapters: number[]; restart: boolean }): Promise<ListeningState>;
-  control(input: { id: string; command: "play" | "pause" | "back" | "next" | "speed"; speed?: number }): Promise<ListeningState>;
+  control(input: { id: string } & PlaybackCommand): Promise<ListeningState>;
   stop(): Promise<void>;
   clearSaved(): Promise<void>;
   haptic(): Promise<void>;
