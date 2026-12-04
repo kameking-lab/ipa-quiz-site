@@ -51,6 +51,15 @@ describe("冬の資格の年度別入口", () => {
     }
   });
 
+  it("柔道整復師の必修50問と午前の一般78問は公式の問番号で分かれる", async () => {
+    const links = editionPracticeLinks(edition("judo-seifukushi", 2025, "annual"), "/judo-seifukushi");
+    expect(links.map(link => link.count)).toEqual([50, 78, 122]);
+    for (const [topicTag, count] of [["必修問題", 50], ["一般問題", 78]] as const) {
+      const ids = await getPoolIds({ exam: "judo-seifukushi", year: 2025, season: "annual", session: "am", mode: "year", topicTag });
+      expect(ids).toHaveLength(count);
+    }
+  });
+
   it("公表された申込期間の最終日と試験方式を区別する", () => {
     const nutrition = officialExamSchedules["kanri-eiyoshi"]!;
     expect(registrationTiming(nutrition.application?.start, nutrition.application?.end, "2026-12-04").countdown)

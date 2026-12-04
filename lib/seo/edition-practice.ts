@@ -46,10 +46,11 @@ export function editionPracticeLinks(pool: readonly Question[], returnTo: string
   }
   if (exam === "judo-seifukushi") {
     const morning = pool.filter(q => q.session === "am");
-    const general = morning.filter(q => q.category !== "必修問題");
+    const required = "必修問題";
+    const general = "一般問題";
     return [
-      ...quizLink(morning.filter(q => q.category === "必修問題"), "必修", returnTo, { category: "必修問題" }),
-      ...quizLink(general, "一般（午前）", returnTo, { categoryGroup: [...new Set(general.map(q => q.category))].join(",") }),
+      ...quizLink(morning.filter(q => q.topicTags.includes(required)), "必修", returnTo, { topic: required }),
+      ...quizLink(morning.filter(q => q.topicTags.includes(general)), "一般（午前）", returnTo, { topic: general }),
       ...quizLink(pool.filter(q => q.session === "pm"), "一般（午後）", returnTo),
     ];
   }
