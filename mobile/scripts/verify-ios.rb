@@ -20,6 +20,7 @@ end
 plist = Xcodeproj::Plist.read_from_path('ios/App/App/Info.plist')
 raise 'Info.plist Bundle ID mismatch' unless plist['CFBundleIdentifier'] == '$(PRODUCT_BUNDLE_IDENTIFIER)'
 raise 'Info.plist marketing version must use Xcode setting' unless plist['CFBundleShortVersionString'] == '$(MARKETING_VERSION)'
+raise 'Background audio missing' unless Array(plist['UIBackgroundModes']).include?('audio')
 raise 'Info.plist build number must use Xcode setting' unless plist['CFBundleVersion'] == '$(CURRENT_PROJECT_VERSION)'
 privacy = Xcodeproj::Plist.read_from_path('ios/App/App/PrivacyInfo.xcprivacy')
 if plist['KakomonAdsEnabled'] == true

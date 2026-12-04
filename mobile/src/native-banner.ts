@@ -6,10 +6,10 @@ import type { TrackingStatus } from "./tracking";
 type BannerMode = "personalized" | "nonPersonalized";
 export type InterstitialResult = { dismissed: boolean; showPlanHint?: boolean };
 export interface NativeBannerBridge {
-  config(): Promise<{ enabled: boolean; privacyOptionsRequired: boolean; interstitialEnabled?: boolean }>;
+  config(): Promise<{ enabled: boolean; privacyOptionsRequired: boolean; interstitialEnabled?: boolean; siteBannerPages?: boolean }>;
   prepareBanner(options: { productId: string }): Promise<{ consent: boolean; tracking?: TrackingStatus }>;
   showBanner(options: { mode: BannerMode }): Promise<void>;
-  hideBanner(): Promise<void>;
+  hideBanner(options?: { retain: boolean }): Promise<void>;
   preloadInterstitial(options: { productId: string }): Promise<{ loaded: boolean }>;
   interstitialReady(options: { productId: string }): Promise<{ ready: boolean }>;
   showInterstitial(options: { productId: string }): Promise<InterstitialResult>;
@@ -18,6 +18,7 @@ export interface NativeBannerBridge {
 }
 export const NativeBanner = registerPlugin<NativeBannerBridge>("KakomonBannerAds");
 let bannerGeneration = 0;
+let preparation: Promise<unknown> = Promise.resolve();
 
 const browseRoots = new Set(["/", "/ip", "/fe", "/sg", "/ap", "/sc", "/pm", "/db", "/es", "/au", "/nw", "/st", "/sa", "/sm"]);
 export function isBannerPage(path: string) {
@@ -33,7 +34,11 @@ export async function loadFreeBanner(
 ) {
   if (access?.entitled !== false || access.source !== "free" || !productId ||
     !(await bridge.config()).enabled || !current() || !(await verifyFree()) || !current()) return;
-  const { consent, tracking } = await bridge.prepareBanner({ productId });
+  const prepared = preparation.then(() => current() ? bridge.prepareBanner({ productId }) : null);
+  preparation = prepared.catch(() => {});
+  const result = await prepared;
+  if (!result) return;
+  const { consent, tracking } = result;
   if (!current() || !consent) return;
   if (tracking === "authorized") await bridge.showBanner({ mode: "personalized" });
   if (tracking === "denied") await bridge.showBanner({ mode: "nonPersonalized" });
@@ -58,9 +63,9 @@ export async function verifyFreeNativeAccess(userId: string | null, productId: s
     (userId === null || !!entitlement.appUserId) && !!configuration?.sdkKey && configuration.productId === productId;
 }
 
-export function hideNativeBanner() {
+export function hideNativeBanner(retain = false) {
   bannerGeneration += 1;
-  if (hasNativeBanner()) void NativeBanner.hideBanner().catch(() => {});
+  if (hasNativeBanner()) void NativeBanner.hideBanner({ retain }).catch(() => {});
 }
 
 export function useNativeBanner(access: MobileEntitlement | null, productId: string, eligible: boolean, pathname: string) {
@@ -76,41 +81,57 @@ export function useNativeBanner(access: MobileEntitlement | null, productId: str
     };
     const restorePage = (event: PageTransitionEvent) => { if (event.persisted) refreshVisibility(); };
     document.addEventListener("visibilitychange", refreshVisibility);
-    window.addEventListener("offline", hideNativeBanner);
+    const hideImmediately = () => hideNativeBanner();
+    window.addEventListener("offline", hideImmediately);
     window.addEventListener("online", refreshVisibility);
-    window.addEventListener("pagehide", hideNativeBanner);
+    window.addEventListener("pagehide", hideImmediately);
     window.addEventListener("pageshow", restorePage);
     return () => {
       document.removeEventListener("visibilitychange", refreshVisibility);
-      window.removeEventListener("offline", hideNativeBanner);
+      window.removeEventListener("offline", hideImmediately);
       window.removeEventListener("online", refreshVisibility);
-      window.removeEventListener("pagehide", hideNativeBanner);
+      window.removeEventListener("pagehide", hideImmediately);
       window.removeEventListener("pageshow", restorePage);
     };
   }, []);
   useEffect(() => {
-    if (!hasNativeBanner() || !eligible || document.hidden || !navigator.onLine || !isBannerPage(pathname) ||
+    if (!hasNativeBanner() || !eligible || document.hidden || !navigator.onLine ||
       entitled !== false || source !== "free" || userId === undefined) return;
-    const abort = new AbortController();
-    const generation = bannerGeneration;
-    const isExcluded = () => !!document.querySelector('meta[name="robots"][content*="noindex"], [data-native-banner-exclude]');
-    let excluded = isExcluded();
-    const observer = new MutationObserver(() => {
-      const next = isExcluded();
-      if (next === excluded) return;
-      excluded = next;
-      if (excluded) hideNativeBanner();
-      else setForeground(value => value + 1);
-    });
+    let attempt: AbortController | undefined;
+    let active = true;
+    let sitePages: boolean | undefined;
+    const isAllowed = () => sitePages !== undefined && location.pathname === pathname &&
+      !document.querySelector('meta[name="robots"][content*="noindex"], [data-native-banner-exclude], dialog[open]') &&
+      (sitePages ? !!document.querySelector("[data-native-banner-page]") : isBannerPage(pathname));
+    const update = () => {
+      if (!isAllowed()) {
+        if (attempt) { attempt.abort(); attempt = undefined; hideNativeBanner(sitePages === true); }
+        return;
+      }
+      if (attempt || !active || document.hidden || !navigator.onLine) return;
+      const abort = new AbortController();
+      attempt = abort;
+      const generation = bannerGeneration;
+      const current = () => generation === bannerGeneration && !abort.signal.aborted &&
+        !document.hidden && navigator.onLine && isAllowed();
+      void loadFreeBanner(NativeBanner, { entitled, source }, productId, current, async () => {
+        const timeout = window.setTimeout(() => abort.abort(), 12_000);
+        return verifyFreeNativeAccess(userId, productId, abort.signal).finally(() => clearTimeout(timeout));
+      }).catch(() => {});
+    };
+    const observer = new MutationObserver(update);
     observer.observe(document.documentElement, {
-      childList: true, subtree: true, attributes: true, attributeFilter: ["content", "data-native-banner-exclude"],
+      childList: true, subtree: true, attributes: true, attributeFilter: ["content", "data-native-banner-exclude", "data-native-banner-page", "open"],
     });
-    const current = () => generation === bannerGeneration && !abort.signal.aborted && !document.hidden && !isExcluded();
-    if (current()) void loadFreeBanner(NativeBanner, { entitled, source }, productId, current, async () => {
-      const timeout = window.setTimeout(() => abort.abort(), 12_000);
-      return verifyFreeNativeAccess(userId, productId, abort.signal).finally(() => clearTimeout(timeout));
-    }).catch(() => {});
-    return () => { observer.disconnect(); abort.abort(); hideNativeBanner(); };
+    void NativeBanner.config().then(config => { sitePages = config.siteBannerPages === true; update(); }).catch(() => {});
+    return () => {
+      active = false;
+      observer.disconnect();
+      if (attempt) {
+        attempt.abort();
+        hideNativeBanner(sitePages === true && location.pathname !== pathname && navigator.onLine && !document.hidden);
+      }
+    };
   }, [eligible, entitled, source, userId, productId, pathname, foreground]);
 }
 

@@ -17,7 +17,7 @@ export default function Denko2SkillIndex() {
   if (!isExamPublished("denko2")) notFound();
   const dates = [...new Set(DENKO2_SKILL_PROBLEMS.map((problem) => problem.date))];
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
+    <main data-native-banner-page className="mx-auto max-w-5xl px-4 py-8">
       <Link className="text-sm text-blue-700 hover:underline" href="/denko2">← 第二種電気工事士へ</Link>
       <h1 className="mt-4 text-3xl font-bold">技能試験の公表問題</h1>
       <p className="mt-2 text-sm text-slate-700">試験日を選び、No.1〜13の問題図・施工条件・公式完成例を確認できます。作品の自動採点ではありません。</p>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "@/components/navigation/IntentLink";
+import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { PRACTICE_BREAK_SIZE, type PracticeAds } from "@/mobile/src/native-interstitial";
 
 type ContinueProps = {
@@ -47,7 +48,7 @@ export function PracticeContinue({ ads, onContinue, className, children }: Conti
       {children}
     </button>
     {dismissed && <div className="col-span-full flex flex-wrap justify-center gap-x-4 text-xs text-muted-foreground">
-      {showPlanHint && <Link href="/billing" data-monthly-plan className="inline-flex min-h-11 items-center underline underline-offset-4">広告なしで続ける：月額プラン</Link>}
+      {showPlanHint && <Link href="/billing" data-monthly-plan className="inline-flex min-h-11 items-center underline underline-offset-4">広告なし・無制限で解く　月額{PLAN_OFFER.priceYen}円</Link>}
       <Link href="/contact" className="inline-flex min-h-11 items-center underline underline-offset-4">広告を報告</Link>
     </div>}
   </>;

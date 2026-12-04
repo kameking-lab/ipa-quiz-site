@@ -52,6 +52,8 @@ class QualificationBridgeViewController: CAPBridgeViewController {
     func showAdPanel(_ banner: UIView) {
         // The ad has its own native area, with a non-interactive gap from the
         // WebView's bottom navigation. It cannot cover the WebView.
+        if banner.superview === adPanel && !adPanel.isHidden { return }
+        reserveAdPanel()
         adPanel.subviews.forEach { $0.removeFromSuperview() }
         let report = UIButton(type: .system)
         report.setTitle("広告を報告", for: .normal)
@@ -116,6 +118,7 @@ class QualificationBridgeViewController: CAPBridgeViewController {
         if NativeBannerAds.configured { bridge?.registerPluginInstance(NativeBannerAds()) }
         #endif
         bridge?.registerPluginInstance(StudyReviewPlugin())
+        bridge?.registerPluginInstance(StudyListening())
         #if ASC_CAPTURE && DEBUG && targetEnvironment(simulator)
         if ASCCapture.isActive, let webView = webView {
             // Let the existing capture helper decide when to leave the bundled screen.
@@ -178,6 +181,8 @@ public class StudyReviewPlugin: CAPPlugin, CAPBridgedPlugin {
             guard let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
                   !version.isEmpty, !versions.contains(version),
                   calendar.startOfDay(for: firstUse) < calendar.startOfDay(for: now),
+                  !(defaults.array(forKey: "practice-interstitial.displays") as? [Date] ?? []).contains(where: { calendar.isDate($0, inSameDayAs: now) }),
+                  !StudyListening.blocksInterstitial,
                   let host = self.bridge?.viewController, host.presentedViewController == nil,
                   let scene = host.viewIfLoaded?.window?.windowScene, scene.activationState == .foregroundActive else {
                 call.resolve(["requested": false])
@@ -185,6 +190,7 @@ public class StudyReviewPlugin: CAPPlugin, CAPBridgedPlugin {
             }
             versions.append(version)
             defaults.set(versions, forKey: self.requestedVersionsKey)
+            defaults.set(now, forKey: "study-review.last-request")
             if #available(iOS 16.0, *) {
                 AppStore.requestReview(in: scene)
             } else {

@@ -25,7 +25,7 @@ export default async function SafetySearchPage({ searchParams }: { searchParams:
   const subject = subjects.some(s => s.value === params.subject) ? params.subject! : "";
   const words = q.normalize("NFKC").toLowerCase().split(/\s+/).filter(Boolean);
   const results = words.length ? EXAM_CATALOG.filter(p => !subject || `${p.group}:${p.subject}` === subject).flatMap(p => (loadExamPaper(p.id) ?? []).filter(question => words.every(word => question.text.normalize("NFKC").toLowerCase().includes(word))).map(question => ({ paper:p, question }))) : [];
-  return <main className="mx-auto w-full max-w-3xl px-4 py-6">
+  return <main data-native-banner-page className="mx-auto w-full max-w-3xl px-4 py-6">
     <Link href="/e-learning/exams" className="inline-flex min-h-11 items-center text-sm text-muted-foreground">← 試験一覧</Link>
     <h1 className="mt-3 text-2xl font-bold">公表試験の問題検索</h1>
     <p className="mt-2 text-sm text-muted-foreground">キーワードで問題を探し、その問題から解き始められます。</p>

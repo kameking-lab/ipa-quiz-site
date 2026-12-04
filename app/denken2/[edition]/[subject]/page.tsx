@@ -31,7 +31,7 @@ export default async function Page({ params }: Props) {
   if (!parsed) notFound();
   const questions = getNativeSubjectQuestions(parsed.year, parsed.subject);
   const fields = questions.reduce((sum, q) => sum + (q.year === 2026 && q.subject === "machine" && q.number === 7 ? 10 : 5), 0);
-  return <main className="mx-auto max-w-4xl px-4 py-8 sm:py-12">
+  return <main data-native-banner-page className="mx-auto max-w-4xl px-4 py-8 sm:py-12">
     <ElectricalPaperTrail exam="電験二種" examPath="/denken2" paper={`${parsed.year}年度 一次試験 ${electricalSubjectNames[parsed.subject]}`} paperPath={nativeSubjectPath(parsed.year, parsed.subject)} />
     <Link href="/denken2" className="text-primary underline">← 電験二種へ戻る</Link>
     <h1 className="mt-6 text-2xl font-bold sm:text-3xl">電験二種 {parsed.year}年度 一次試験 {electricalSubjectNames[parsed.subject]}</h1>

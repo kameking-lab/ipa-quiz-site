@@ -9,7 +9,7 @@ export const metadata = {
 const subjects = { ippan: '学科一般', senmon: '学科専門', pm1: '実技1', pm2: '実技2' } as const;
 
 export default function KishoPage() {
-  return <main className="mx-auto max-w-4xl space-y-6 p-4">
+  return <main data-native-banner-page className="mx-auto max-w-4xl space-y-6 p-4">
     <Link href="/qualifications" className="underline">資格一覧へ</Link>
     <h1 className="text-2xl font-bold">気象予報士 第65・66回</h1>
     <p>学科60問・全300肢の解説、実技18問・237回答欄。実技は公式解答例・作図と見比べて自己採点します。</p>

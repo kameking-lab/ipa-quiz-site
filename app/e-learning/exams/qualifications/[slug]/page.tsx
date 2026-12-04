@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 
 import { ExamSourceNotes } from "@/components/exam-library/exam-source-notes";
+import { StudyListeningEntry } from "@/components/exam/StudyListeningEntry";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -107,7 +108,7 @@ export default async function QualificationHubPage({ params, searchParams }: Qua
   ];
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+    <div data-native-banner-page className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
       <JsonLd data={schemas} />
       <TsuginoWelcome href={latest ? examPath(latest.entry.id) : null} qualification={hub.name} />
 
@@ -140,6 +141,7 @@ export default async function QualificationHubPage({ params, searchParams }: Qua
             </Link>
           </Button>
         ) : null}
+        <StudyListeningEntry key={hub.slug} exam={hub.slug} />
       </header>
 
       <section aria-labelledby="qualification-papers-heading">

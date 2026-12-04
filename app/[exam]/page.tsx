@@ -34,6 +34,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import dynamic from "next/dynamic";
 import { FirstPracticeEntry, FIRST_PRACTICE_EXAMS } from "@/components/exam/FirstPracticeEntry";
+import { StudyListeningEntry } from "@/components/exam/StudyListeningEntry";
 import { ExamBrowseTabs } from "@/components/exam/ExamBrowseTabs";
 import { ExamTopBrowse } from "@/components/exam/ExamTopBrowse";
 import { ExamTopGuide } from "@/components/exam/ExamTopGuide";
@@ -186,7 +187,7 @@ export default async function ExamTopPage({
 
 
   return (
-    <main className="p3-page p3-exam flex-1">
+    <main data-native-banner-page className="p3-page p3-exam flex-1">
       <div className="study-column pb-12">
         <JsonLd data={jsonLd} />
       {!isExamEntryCode(code) && code !== "takken" && <TsuginoWelcome href={referralPracticeHref(questions, '/' + exam)} qualification={examLabel(code)} />}
@@ -282,6 +283,7 @@ export default async function ExamTopPage({
             </Button>
           )}
         </section>}
+          <StudyListeningEntry key={code} exam={code} />
           <NextExamSchedule exam={code} />
           {isExamEntryCode(code) && <ExamCbtSummary exam={code} />}
           <div className="mt-3 flex flex-wrap gap-2 text-xs">

@@ -133,7 +133,7 @@ export default async function ExamTopicPage({
   };
 
   return (
-    <main className="relative flex-1">
+    <main data-native-banner-page className="relative flex-1">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-radial-spotlight"

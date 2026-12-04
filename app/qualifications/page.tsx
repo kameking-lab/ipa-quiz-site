@@ -37,7 +37,7 @@ const fp3PracticalCount = FP3_PRACTICAL_EDITIONS.reduce(
 export default function QualificationsPage() {
   const groups = new Map(getPublishedQualificationGroups().map(({ group, children }) => [group.slug, children.length]));
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-16 pt-6 sm:px-6 sm:pt-10">
+    <main data-native-banner-page className="mx-auto w-full max-w-3xl flex-1 px-4 pb-16 pt-6 sm:px-6 sm:pt-10">
       <header className="mb-6">
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">その他資格の過去問</h1>
       </header>

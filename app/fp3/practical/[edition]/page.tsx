@@ -21,7 +21,7 @@ export default async function Fp3PracticalEdition({ params }: { params: Promise<
   if (!data) notFound();
   const source = practicalSourceUrls(edition);
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
+    <main data-native-banner-page className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
       <nav className="mb-5 text-sm text-muted-foreground"><Link href="/fp3" className="hover:underline">FP3級</Link> / <Link href="/fp3/practical" className="hover:underline">実技</Link> / {data.label}</nav>
       <h1 className="text-3xl font-bold text-foreground">{data.label} 実技20問</h1>
       <p className="mt-3 text-sm text-muted-foreground">法令基準日 {data.lawReferenceDate}。問1から順番に解き、各ページで公式模範解答を開けます。</p>

@@ -23,7 +23,10 @@ public final class NativeBannerAds: CAPPlugin, CAPBridgedPlugin, BannerViewDeleg
         CAPPluginMethod(name: "privacyOptions", returnType: CAPPluginReturnPromise)
     ]
 
-    private static let browseRoots: Set<String> = ["/", "/ip", "/fe", "/sg", "/ap", "/sc", "/pm", "/db", "/es", "/au", "/nw", "/st", "/sa", "/sm"]
+    private static let excludedSegments: Set<String> = [
+        "quiz", "q", "billing", "auth", "login", "account", "member", "members", "membership",
+        "settings", "limit", "quota", "error", "404", "500"
+    ]
     private static var sdkStart: Task<Bool, Never>?
     private var generation = 0
     private var readyGeneration: Int?
@@ -36,6 +39,10 @@ public final class NativeBannerAds: CAPPlugin, CAPBridgedPlugin, BannerViewDeleg
     private var loadingObservation: NSKeyValueObservation?
     private var backgroundObserver: NSObjectProtocol?
     private var banner: BannerView?
+    private var bannerReceived = false
+    private var bannerTracking: ATTrackingManager.AuthorizationStatus?
+    private var bannerSuspendedAt: TimeInterval?
+    private var approvedBannerPath: String?
     private let launchedAt = ProcessInfo.processInfo.systemUptime
     private let breakFrequency = PracticeBreakFrequency()
     private var interstitialGeneration = 0
@@ -81,19 +88,40 @@ public final class NativeBannerAds: CAPPlugin, CAPBridgedPlugin, BannerViewDeleg
         return url.scheme == "https" && url.host == "www.kakomon-ai.jp" && url.port == nil
     }
 
-    @MainActor private var placementAllowed: Bool {
+    @MainActor private var eligibleBannerPath: String? {
         guard Self.configured, trustedPage, UIApplication.shared.applicationState == .active,
               let host = host, host.viewIfLoaded?.window != nil, host.presentedViewController == nil,
-              let path = bridge?.webView?.url?.path else { return false }
-        return Self.browseRoots.contains(path) ||
-            path.range(of: #"^/(?:blog|qualifications|e-learning/exams/qualifications)/[^/]+$"#, options: .regularExpression) != nil
+              let web = bridge?.webView, !web.isLoading, let path = web.url?.path,
+              path.lowercased().split(separator: "/").allSatisfy({ !Self.excludedSegments.contains(String($0)) }) else { return nil }
+        return path
+    }
+
+    @MainActor private var placementAllowed: Bool {
+        guard let path = eligibleBannerPath else { return false }
+        return path == approvedBannerPath
+    }
+
+    @MainActor private func siteAllowsBanner() async -> Bool {
+        guard let path = eligibleBannerPath, let web = bridge?.webView else { return false }
+        let script = """
+        !!document.querySelector('[data-native-banner-page]') &&
+        !document.querySelector('meta[name="robots"][content*="noindex"], [data-native-banner-exclude], dialog[open]')
+        """
+        guard (try? await web.evaluateJavaScript(script)) as? Bool == true, eligibleBannerPath == path else { return false }
+        approvedBannerPath = path
+        return true
     }
 
     public override func load() {
+        breakFrequency.rememberInstall(at: Date())
         urlObservation = bridge?.webView?.observe(\.url, options: [.old, .new]) { [weak self] _, change in
             guard (change.oldValue ?? nil)?.path != (change.newValue ?? nil)?.path ||
                 (change.oldValue ?? nil)?.host != (change.newValue ?? nil)?.host else { return }
-            DispatchQueue.main.async { self?.removeBanner(); self?.clearInterstitial() }
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                if self.trustedPage { self.suspendBanner() } else { self.removeBanner() }
+                self.clearInterstitial()
+            }
         }
         loadingObservation = bridge?.webView?.observe(\.isLoading, options: .new) { [weak self] _, change in
             if change.newValue == true { DispatchQueue.main.async { self?.removeBanner(); self?.clearInterstitial() } }
@@ -110,11 +138,19 @@ public final class NativeBannerAds: CAPPlugin, CAPBridgedPlugin, BannerViewDeleg
     }
 
     @MainActor private func removeBanner() {
+        suspendBanner()
+        banner?.delegate = nil
+        banner = nil
+        bannerReceived = false
+        bannerTracking = nil
+        bannerSuspendedAt = nil
+    }
+
+    @MainActor private func suspendBanner() {
         generation += 1
         readyGeneration = nil
-        banner?.delegate = nil
-        banner?.removeFromSuperview()
-        banner = nil
+        approvedBannerPath = nil
+        if banner != nil && bannerSuspendedAt == nil { bannerSuspendedAt = ProcessInfo.processInfo.systemUptime }
         host?.removeAdPanel()
     }
 
@@ -151,6 +187,7 @@ public final class NativeBannerAds: CAPPlugin, CAPBridgedPlugin, BannerViewDeleg
             call.resolve([
                 "enabled": enabled,
                 "interstitialEnabled": enabled && Self.interstitialId != nil,
+                "siteBannerPages": true,
                 "privacyOptionsRequired": enabled && ConsentInformation.shared.privacyOptionsRequirementStatus == .required
             ])
         }
@@ -160,13 +197,13 @@ public final class NativeBannerAds: CAPPlugin, CAPBridgedPlugin, BannerViewDeleg
         Task { @MainActor in
             var result: [String: Any] = ["consent": false]
             defer { call.resolve(result) }
-            guard placementAllowed, !preparing, !privacyOptionsOpen, let host = host,
+            guard eligibleBannerPath != nil, !preparing, !privacyOptionsOpen, let host = host,
                   let productId = call.getString("productId"), !productId.isEmpty else { return }
             preparing = true
             defer { preparing = false }
             let attempt = generation
             watchPurchases(productId)
-            guard !(await deviceHasAccess(productId)), attempt == generation, placementAllowed else { return }
+            guard await siteAllowsBanner(), !(await deviceHasAccess(productId)), attempt == generation, placementAllowed else { return }
             do {
                 if !consentUpdated {
                     try await ConsentInformation.shared.requestConsentInfoUpdate(with: RequestParameters())
@@ -179,7 +216,7 @@ public final class NativeBannerAds: CAPPlugin, CAPBridgedPlugin, BannerViewDeleg
             if ATTrackingManager.trackingAuthorizationStatus == .notDetermined {
                 _ = await ATTrackingManager.requestTrackingAuthorization()
             }
-            guard attempt == generation, placementAllowed else { return }
+            guard attempt == generation, await siteAllowsBanner(), attempt == generation else { return }
             switch ATTrackingManager.trackingAuthorizationStatus {
             case .authorized: result = ["consent": true, "tracking": "authorized"]
             case .denied: result = ["consent": true, "tracking": "denied"]
@@ -195,13 +232,23 @@ public final class NativeBannerAds: CAPPlugin, CAPBridgedPlugin, BannerViewDeleg
             let attempt = generation
             let initialTracking = ATTrackingManager.trackingAuthorizationStatus
             let personalized = initialTracking == .authorized
-            guard readyGeneration == attempt, placementAllowed, !privacyOptionsOpen, banner == nil,
+            guard readyGeneration == attempt, placementAllowed, !privacyOptionsOpen,
                   ConsentInformation.shared.canRequestAds, let productId = productId,
                   initialTracking == .authorized || initialTracking == .denied,
                   call.getString("mode") == (personalized ? "personalized" : "nonPersonalized"),
-                  !(await deviceHasAccess(productId)), attempt == generation, placementAllowed,
+                  !(await deviceHasAccess(productId)), attempt == generation, await siteAllowsBanner(), attempt == generation,
                   ATTrackingManager.trackingAuthorizationStatus == initialTracking else { return }
             readyGeneration = nil
+            if let cached = banner, bannerTracking == initialTracking,
+               bannerSuspendedAt.map({ ProcessInfo.processInfo.systemUptime - $0 < 20 }) ?? true {
+                bannerSuspendedAt = nil
+                if bannerReceived { host?.showAdPanel(cached) }
+                return
+            }
+            // Discard an expired or consent-mismatched response without changing the current placement.
+            banner?.delegate = nil
+            banner = nil
+            bannerReceived = false
             let sdk = MobileAds.shared
             sdk.requestConfiguration.maxAdContentRating = GADMaxAdContentRating.general
             sdk.requestConfiguration.setPublisherFirstPartyIDEnabled(false)
@@ -228,7 +275,8 @@ public final class NativeBannerAds: CAPPlugin, CAPBridgedPlugin, BannerViewDeleg
             view.rootViewController = host
             view.delegate = self
             banner = view
-            host.reserveAdPanel()
+            bannerTracking = initialTracking
+            bannerSuspendedAt = nil
             view.load(adRequest(personalized: personalized))
         }
     }
@@ -245,6 +293,7 @@ public final class NativeBannerAds: CAPPlugin, CAPBridgedPlugin, BannerViewDeleg
 
     @MainActor private var interstitialHost: QualificationBridgeViewController? {
         guard Self.configured, Self.interstitialId != nil, trustedPage, consentUpdated,
+              !StudyListening.blocksInterstitial,
               !preparing, !privacyOptionsOpen, ConsentInformation.shared.canRequestAds,
               UIApplication.shared.applicationState == .active, bridge?.webView?.isLoading == false,
               let path = bridge?.webView?.url?.path, ["/quiz", "/quiz/today", "/quiz/stream"].contains(path),
@@ -257,7 +306,7 @@ public final class NativeBannerAds: CAPPlugin, CAPBridgedPlugin, BannerViewDeleg
     @MainActor private func clearInterstitial(pause: Bool = false) {
         interstitialGeneration += 1
         cachedInterstitial = nil
-        if pause { blockedUntil = ProcessInfo.processInfo.systemUptime + 60 }
+        if pause { blockedUntil = ProcessInfo.processInfo.systemUptime + 300 }
     }
 
     @MainActor private func readyInterstitial(productId: String) -> CachedInterstitial? {
@@ -351,7 +400,10 @@ public final class NativeBannerAds: CAPPlugin, CAPBridgedPlugin, BannerViewDeleg
     }
 
     @objc func hideBanner(_ call: CAPPluginCall) {
-        Task { @MainActor in removeBanner(); call.resolve() }
+        Task { @MainActor in
+            if call.getBool("retain") == true && trustedPage { suspendBanner() } else { removeBanner() }
+            call.resolve()
+        }
     }
 
     @objc func privacyOptions(_ call: CAPPluginCall) {
@@ -372,11 +424,14 @@ public final class NativeBannerAds: CAPPlugin, CAPBridgedPlugin, BannerViewDeleg
 
     @MainActor public func bannerViewDidReceiveAd(_ bannerView: BannerView) {
         guard bannerView === banner else { return }
-        guard placementAllowed, ConsentInformation.shared.canRequestAds else {
-            removeBanner()
-            return
+        bannerReceived = true
+        let attempt = generation
+        Task { @MainActor in
+            guard bannerView === banner, bannerSuspendedAt == nil, placementAllowed,
+                  ConsentInformation.shared.canRequestAds, bannerTracking == ATTrackingManager.trackingAuthorizationStatus,
+                  await siteAllowsBanner(), attempt == generation, bannerView === banner else { return }
+            host?.showAdPanel(bannerView)
         }
-        host?.showAdPanel(bannerView)
     }
 
     @MainActor public func bannerView(_ bannerView: BannerView, didFailToReceiveAdWithError error: Error) {
@@ -388,6 +443,8 @@ private struct PracticeBreakFrequency {
     private let defaults = UserDefaults.standard
     private let displayKey = "practice-interstitial.displays"
     private let hintKey = "practice-interstitial.plan-hint"
+    private let installKey = "study-review.first-use"
+    private let reviewKey = "study-review.last-request"
     private let calendar: Calendar = {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 9 * 3600)!
@@ -396,12 +453,19 @@ private struct PracticeBreakFrequency {
 
     private var displays: [Date] { defaults.array(forKey: displayKey) as? [Date] ?? [] }
 
+    func rememberInstall(at now: Date) {
+        if defaults.object(forKey: installKey) == nil { defaults.set(now, forKey: installKey) }
+    }
+
     func hasDailySlot(at now: Date) -> Bool {
-        displays.filter { calendar.isDate($0, inSameDayAs: now) }.count < 2
+        guard let first = defaults.object(forKey: installKey) as? Date,
+              calendar.startOfDay(for: first) < calendar.startOfDay(for: now) else { return false }
+        if let review = defaults.object(forKey: reviewKey) as? Date, calendar.isDate(review, inSameDayAs: now) { return false }
+        return !displays.contains { calendar.isDate($0, inSameDayAs: now) }
     }
 
     func canShow(at now: Date) -> Bool {
-        hasDailySlot(at: now) && displays.allSatisfy { now.timeIntervalSince($0) >= 600 }
+        hasDailySlot(at: now)
     }
 
     func recordDisplay(at now: Date) {

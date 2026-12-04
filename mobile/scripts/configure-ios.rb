@@ -25,6 +25,8 @@ native_source = group.files.find { |file| file.path == 'QualificationBridgeViewC
 target.source_build_phase.add_file_reference(native_source, true)
 speech_source = group.files.find { |file| file.path == 'KakomonSpeech.swift' } || group.new_file('KakomonSpeech.swift')
 target.source_build_phase.add_file_reference(speech_source, true)
+listening_source = group.files.find { |file| file.path == 'StudyListening.swift' } || group.new_file('StudyListening.swift')
+target.source_build_phase.add_file_reference(listening_source, true)
 tracking_source = group.files.find { |file| file.path == 'TrackingTransparencyPlugin.swift' } || group.new_file('TrackingTransparencyPlugin.swift')
 target.source_build_phase.add_file_reference(tracking_source, true)
 banner_source = group.files.find { |file| file.path == 'NativeBannerAds.swift' } || group.new_file('NativeBannerAds.swift')
@@ -65,6 +67,7 @@ plist['CFBundleDevelopmentRegion'] = 'ja'
 plist['CFBundleLocalizations'] = ['ja']
 plist['CFBundleDisplayName'] = '過去問AI'
 plist['ITSAppUsesNonExemptEncryption'] = false
+plist['UIBackgroundModes'] = (Array(plist['UIBackgroundModes']) | ['audio'])
 enabled, app_id, banner_id, interstitial_id = IosAdsConfig.read.values_at(:enabled, :app_id, :banner_id, :interstitial_id)
 plist.delete_if { |key, _| key.start_with?('GAD', 'KakomonAdsense') || key == 'KakomonAdsCMPScriptURL' }
 plist.delete('KakomonAdMobInterstitialID')

@@ -1,6 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { MobileEntitlement } from "../shared/contracts";
 import { hasNativeBanner, NativeBanner, verifyFreeNativeAccess, type InterstitialResult, type NativeBannerBridge } from "./native-banner";
+import { loadStudyFlags, studyListening, supportsStudyListening } from "./study-listening";
 
 export const PRACTICE_BREAK_SIZE = 10;
 const practiceRoutes = new Set(["/quiz", "/quiz/today", "/quiz/stream"]);
@@ -19,6 +20,7 @@ export async function practiceAdsFor(
   productId: string,
   current: () => boolean,
   verifyFree: (timeoutMs: number) => Promise<boolean>,
+  allowsInterstitial: () => Promise<boolean> = async () => true,
 ): Promise<PracticeAds | null> {
   const config = await bridge.config();
   if (!config.enabled || config.interstitialEnabled !== true || !current()) return null;
@@ -26,14 +28,14 @@ export async function practiceAdsFor(
   return {
     async preload() {
       try {
-        if (!current() || !(await verifyFree(4000)) || !current()) return false;
+        if (!current() || !(await allowsInterstitial()) || !(await verifyFree(4000)) || !current()) return false;
         return (await bridge.preloadInterstitial(options)).loaded && current();
       } catch { return false; }
     },
     async show() {
       try {
         if (!current() || !(await bridge.interstitialReady(options)).ready || !current() ||
-            !(await verifyFree(1800)) || !current()) return skipped;
+            !(await allowsInterstitial()) || !(await verifyFree(1800)) || !current()) return skipped;
         return await bridge.showInterstitial(options);
       } catch { return skipped; }
     },
@@ -59,7 +61,7 @@ function publish(ads: PracticeAds | null) {
 
 export function pausePracticeAds() {
   if (!hasNativeBanner()) return;
-  pauseUntil = Date.now() + 60_000;
+  pauseUntil = Date.now() + 300_000;
   try { sessionStorage.setItem(pauseKey, String(pauseUntil)); } catch { /* Native also keeps the pause. */ }
   generation += 1;
   if (supportsInterstitial) void NativeBanner.cancelInterstitial({ pause: true }).catch(() => {});
@@ -107,6 +109,10 @@ export function useNativeInterstitial(access: MobileEntitlement | null, productI
         clearTimeout(timeout);
         scope.signal.removeEventListener("abort", cancel);
       }
+    }, async () => {
+      if (!supportsStudyListening() || !(await loadStudyFlags(scope.signal)).interstitial) return false;
+      const playback = await studyListening.state();
+      return !playback.playing && !playback.waiting;
     }).then(ads => {
       if (!onPage() || !ads) return;
       supportsInterstitial = true;

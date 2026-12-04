@@ -10,10 +10,13 @@ import { listPacePlans } from "@/lib/study-plan/pace-storage";
 import { nativeClient } from "../shared/contracts";
 import {
   canRemindForPlan, DEFAULT_STUDY_REMINDER_TIME, isStudyReminderId, isStudyReminderTime, studyReminderNotifications,
-  studyReminderPlan, studyReminderTap, type StudyReminderSetting,
+  studyReminderPlan, studyReminderTap, type StudyReminderSetting, nextFreePracticeReminder, sameReminderDay,
 } from "../shared/study-reminder-plan";
+import { loadStudyFlags, supportsStudyListening } from "./study-listening";
 
 const KEY = "kakomon:study-reminders:v1";
+const FREE_REMINDER_ID = 11999;
+const FREE_PERMISSION_KEY = "kakomon:free-practice-reminder:asked";
 export const STUDY_REMINDER_CHANGED = "mobile:study-reminder-changed";
 export const NOTIFICATION_SETTINGS_MESSAGE = "iPhoneの「設定」で過去問AIの通知を許可してください。";
 const settingsSchema = z.array(z.object({
@@ -46,6 +49,11 @@ async function applySettings(next: readonly StudyReminderSetting[], now: Date) {
   const granted = enabled && (await LocalNotifications.checkPermissions()).display === "granted";
   const otherPending = pending.filter(({ id }) => !isStudyReminderId(id)).length;
   const wanted = granted ? studyReminderNotifications(next, now, otherPending) : [];
+  const free = pending.find(item => item.id === FREE_REMINDER_ID);
+  const freeAt = reminderDate(free?.extra);
+  if (freeAt && wanted.some(item => sameReminderDay(item.schedule.at, freeAt))) {
+    await LocalNotifications.cancel({ notifications: [{ id: FREE_REMINDER_ID }] });
+  }
   const wantedIds = new Set(wanted.map(({ id }) => id));
   const cancel = pending.filter(({ id }) => isStudyReminderId(id) && !wantedIds.has(id)).map(({ id }) => ({ id }));
   if (cancel.length) await LocalNotifications.cancel({ notifications: cancel });
@@ -60,6 +68,54 @@ async function applySettings(next: readonly StudyReminderSetting[], now: Date) {
       current.schedule?.repeats !== false || studyReminderTap("tap", current)?.planId !== item.extra.planId;
   });
   if (schedule.length) await LocalNotifications.schedule({ notifications: schedule });
+}
+
+function reminderDate(extra: unknown) {
+  const parsed = z.object({ at: z.number().finite() }).safeParse(extra);
+  return parsed.success ? new Date(parsed.data.at) : null;
+}
+
+export function clearFreePracticeReminder() {
+  return LocalNotifications.cancel({ notifications: [{ id: FREE_REMINDER_ID }] });
+}
+
+export function scheduleFreePracticeReminder() {
+  return serialize(async () => {
+    if (!supportsStudyListening() || !supportsStudyReminders() || !(await loadStudyFlags()).reminder) return "unavailable";
+    const now = new Date();
+    const date = nextFreePracticeReminder(now);
+    const { notifications } = await LocalNotifications.getPending();
+    const settings = currentWebSettings(await readSettings(), now);
+    if (studyReminderNotifications(settings, now).some(item => sameReminderDay(item.schedule.at, date))) return "study-plan";
+    if (notifications.some(item => item.id === FREE_REMINDER_ID && sameReminderDay(reminderDate(item.extra) ?? now, date))) return "scheduled";
+    if (notifications.length >= 64) return "unavailable";
+    let { display } = await LocalNotifications.checkPermissions();
+    if (display === "prompt" || display === "prompt-with-rationale") {
+      if ((await Preferences.get({ key: FREE_PERMISSION_KEY })).value) return "blocked";
+      await Preferences.set({ key: FREE_PERMISSION_KEY, value: "1" });
+      ({ display } = await LocalNotifications.requestPermissions());
+    }
+    if (display !== "granted") return "blocked";
+    if (!(await loadStudyFlags()).reminder) return "unavailable";
+    await LocalNotifications.schedule({ notifications: [{
+      id: FREE_REMINDER_ID, title: "過去問AI", body: "今日の10問が使えます",
+      schedule: { at: date, repeats: false }, extra: { at: date.getTime() },
+    }] });
+    return "scheduled";
+  });
+}
+
+function reconcileFreePracticeReminder(openedApp: boolean) {
+  return serialize(async () => {
+    if (!supportsStudyListening() || !supportsStudyReminders()) return;
+    const { notifications } = await LocalNotifications.getPending();
+    const pending = notifications.find(item => item.id === FREE_REMINDER_ID);
+    if (!pending) return;
+    const date = reminderDate(pending.extra);
+    if (!date || (openedApp && sameReminderDay(date, new Date())) || !(await loadStudyFlags()).reminder) {
+      await clearFreePracticeReminder();
+    }
+  });
 }
 
 function currentWebSettings(settings: readonly StudyReminderSetting[], now: Date) {
@@ -134,6 +190,7 @@ export async function observeStudyReminderTap(open: (path: string) => void) {
   if (!supportsStudyReminders()) return () => {};
   let stopped = false;
   const listener = await LocalNotifications.addListener("localNotificationActionPerformed", ({ actionId, notification }) => {
+    if (actionId === "tap" && notification.id === FREE_REMINDER_ID && !stopped) { open("/quiz/today"); return; }
     const tap = studyReminderTap(actionId, notification);
     if (!tap) return;
     void operations.then(readSettings).then(settings => {
@@ -151,8 +208,12 @@ export function startWebStudyReminders(href: (path: string) => void, report: (er
   const keep = (dispose: () => void) => { if (stopped) dispose(); else disposers.push(dispose); };
   const refresh = () => { void refreshStudyReminders(true).catch(report); };
   const clear = () => { void clearStudyReminders().catch(report); };
+  const checkFree = (opened: boolean) => { void reconcileFreePracticeReminder(opened).catch(report); };
   refresh();
-  void App.addListener("appStateChange", state => { if (state.isActive) refresh(); })
+  checkFree(true);
+  const timer = window.setInterval(() => { if (!document.hidden) checkFree(false); }, 30_000);
+  keep(() => window.clearInterval(timer));
+  void App.addListener("appStateChange", state => { if (state.isActive) { refresh(); checkFree(true); } })
     .then(listener => keep(() => { void listener.remove(); })).catch(report);
   void observeStudyReminderTap(href).then(keep).catch(report);
   const events = ["study-plan:changed", "study-plan:synced", "study-activity:synced", "storage"];
