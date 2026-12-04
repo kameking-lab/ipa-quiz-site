@@ -1694,9 +1694,9 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.hoyokyo.or.jp/exam/pasttest/past-test.html",
     officialReuseTermsUrl: "https://www.hoyokyo.or.jp/terms/",
     status: "live",
-    reuseSummary: "令和8年度前期の筆記試験9科目・1回分157問を収録。",
+    reuseSummary: "令和5年前期〜令和8年度後期の筆記試験8回分・1097問を収録（楽譜等の非公表問題・公式の全員正解問題・確認中の問題を除く。2024年後期の子どもの保健・子どもの食と栄養、2023年後期の子どもの食と栄養は問題PDF未入手のため未収録）。",
     attributionTemplate: "出典：一般社団法人全国保育士養成協議会 令和○年度○期保育士試験 筆記試験「○○」問○",
-    remainingWork: ["問題転載の許諾根拠を再確認", "令和7年度後期の残5科目・全肢解説・独立査読を準備", "法改正・指針改定の継続確認", "第三者の楽譜・図版の権利と再現性を設問単位で確認"],
+    remainingWork: ["問題転載の許諾根拠を再確認", "根拠確認が残る問題（reviewStatus REVIEW）の公的資料での確認", "2024年後期の子どもの保健・子どもの食と栄養、2023年後期の子どもの食と栄養の問題PDF入手", "法改正・指針改定の継続確認", "第三者の楽譜・図版の権利と再現性を設問単位で確認"],
 },
   {
     slug: "mankan",
