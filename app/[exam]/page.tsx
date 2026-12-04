@@ -100,7 +100,7 @@ export async function generateMetadata({
   const code = exam as ExamCode;
   const count = getQuestionsByExamStrict(code).length;
   const coverageDescription = code === "sharoushi"
-    ? `第58・57回の全156原問から、択一式${count}原問と選択式${PUBLISHED_SENTAKU.length}原問、計${count + PUBLISHED_SENTAKU.length}原問を部分収録。選択式は1原問5空欄の原形で、公式正答と解説を確認できます。`
+    ? `第55〜58回の択一式${count}原問（第56・58回は各全70問）と別掲載の選択式${PUBLISHED_SENTAKU.length}原問を収録。公式正答と解説を確認できます。`
     : examMetaDescription(code, count);
   const { title, description } = examSearchMetadata(code, count + (code === "sharoushi" ? PUBLISHED_SENTAKU.length : 0), coverageDescription);
   const ogParams = new URLSearchParams({
@@ -459,7 +459,7 @@ export default async function ExamTopPage({
           {code === "civil1" && <p className="mt-3 text-sm text-muted-foreground">令和8年度（7月5日実施）の第一次検定を収録。試験問題AはNo.1〜5が必須、No.6〜20から12問、No.21〜54から10問、No.55〜66から8問を選び、試験問題BはNo.1〜35の全問が必須です。演習では全問を自由に解けます。問題BのNo.7は未収録です。</p>}
           {code === "mankan" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">公益財団法人マンション管理センターが公表した令和6年度・令和7年度のマンション管理士試験（各50問・四肢択一）から{questions.length}問を収録。法令・制度は各年度の問題冊子が示す基準日（令和6年度は2024年4月1日、令和7年度は2025年4月1日）時点です。令和6年度問40は未収録です。出典：公益財団法人マンション管理センター。解説は過去問AIの独自作成で、同センターとは関係ありません。</p>}
           {code === "kashikin" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">一般社団法人日本貸金業協会が公表した第20回（令和7年度）・第19回（令和6年度）の貸金業務取扱主任者資格試験問題（各回50問・四肢択一）から{questions.length}問を収録。法令・制度は各回の試験実施日時点です。出典：一般社団法人日本貸金業協会。解説は過去問AIの独自作成で、日本貸金業協会とは関係ありません。</p>}
-          {code === "sharoushi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第58・57回の全156原問のうち、択一式{questions.length}原問と選択式{PUBLISHED_SENTAKU.length}原問、計{questions.length + PUBLISHED_SENTAKU.length}原問を部分収録しています。選択式は1原問に5空欄です。択一式は各回7科目70問で、科目ごとに問1〜10があります。このサイトでは科目別に番号を保持し、選択式とは分けて表示します。選択肢は原本どおりA〜Eで表示します。法令・行政解釈は第58回が2026年4月10日、第57回が2025年4月11日時点です。統計問題は各問題文が指定する調査年度の原表に基づきます。出典：全国社会保険労務士会連合会 試験センター（問題・正答）。解説は過去問AIの独自作成です。</p>}
+          {code === "sharoushi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第55〜58回の択一式{questions.length}原問（第56・58回は各全70問）と、第57・58回の選択式{PUBLISHED_SENTAKU.length}原問を収録しています。選択式は1原問に5空欄です。択一式は各回7科目70問で、科目ごとに問1〜10があります。このサイトでは科目別に番号を保持し、選択式とは分けて表示します。選択肢は原本どおりA〜Eで表示します。法令・行政解釈の基準日は第56回が2024年4月12日、第57回が2025年4月11日、第58回が2026年4月10日です。統計問題は各問題文が指定する調査年度に基づきます。出典：全国社会保険労務士会連合会 試験センター（問題・正答）。解説は過去問AIの独自作成です。</p>}
           {code === "kangoshi" && externalQualification && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{externalQualification.reuseSummary}</p>}
           {rigakuCoverage && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第61・60回の午前・午後、計400原問のうち{rigakuCoverage.sixtyFirstAm + rigakuCoverage.sixtyFirstPm + rigakuCoverage.sixtiethAm + rigakuCoverage.sixtiethPm}原問を収録しています（第61回は午前{rigakuCoverage.sixtyFirstAm}問・午後{rigakuCoverage.sixtyFirstPm}問、第60回は午前{rigakuCoverage.sixtiethAm}問・午後{rigakuCoverage.sixtiethPm}問）。それ以前の回も収録しています。出典：厚生労働省。解説は過去問AIの独自作成です。</p>}
           {code === "sagyo-ryohoshi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{questions.length}原問を部分収録しています。うち第61・60回の午前・午後は400原問中{latestTwoRoundCount}原問で、未収録は{400 - latestTwoRoundCount}原問です。出典：厚生労働省。解説は過去問AIの独自作成です。</p>}

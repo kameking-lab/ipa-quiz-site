@@ -11,6 +11,7 @@ import type { ExamCode } from "@/lib/questions/types";
 const sets: {code: ExamCode; year: number; count: number}[] = [
   {code: "kikai-hozen-denki3", year: 2025, count: 30},
   {code: "kikai-hozen1", year: 2024, count: 49},
+  {code: "kikai-hozen1", year: 2025, count: 50},
   {code: "kikai-hozen-denki1", year: 2024, count: 50},
 ];
 
@@ -22,10 +23,12 @@ describe.each(sets)("c4-11 $code $year round2", ({code, year, count}) => {
     const loaded = (await getQuestionsForExam(code)).filter(q => q.year === year && q.season === "round2");
     expect(loaded).toEqual(questions);
     expect(questions).toHaveLength(count);
+    expect(source.questionCount).toBe(count);
     const missing = new Set((source.missingQuestions ?? []).map((q: {qNumber: number}) => q.qNumber));
     expect(questions.map(q => q.qNumber)).toEqual(Array.from({length: source.originalQuestionCount ?? count}, (_, i) => i + 1).filter(n => !missing.has(n)));
     expect(EXAM_CONFIGS[code].seasons).toContain("round2");
     expect(EXAM_CONFIGS[code].yearRange.start).toBeLessThanOrEqual(year);
+    expect(EXAM_CONFIGS[code].yearRange.end).toBeGreaterThanOrEqual(year);
     for (const q of questions) expect(isPracticeReadyQuestion(q), q.id).toBe(true);
   });
 
