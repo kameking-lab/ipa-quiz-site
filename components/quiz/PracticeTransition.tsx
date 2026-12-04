@@ -16,6 +16,7 @@ import { latestAnswers } from "@/lib/study-plan/pace";
 import { examDateLabel, firstCheckoutExamDate } from "@/lib/billing/exam-end";
 import { fetchPublishedExamDates, readCheckoutExamPlan } from "@/lib/billing/exam-end-client";
 import dynamic from "next/dynamic";
+import { FreePracticeReminder } from "./FreePracticeReminder";
 const FeedbackUnlock = dynamic(() => import("./FeedbackUnlock").then(m => m.FeedbackUnlock), { ssr: false });
 
 export function PracticeLoading({ index = 0, total = 0 }: { index?: number; total?: number }) {
@@ -125,6 +126,7 @@ export function PracticeDailyLimit({ resumeHref, exam, freeDaily = PLAN_OFFER.fr
       <MonthlyPlanLink returnTo={resumeHref} onClick={start} label="月額プランで続きを解く" fromLimit keepClickInApp />
     </DailyLimitActions>
     <DailyLimitConditions native={native} examFullMonth={examFullMonth && examSignupsOpen === true} examDate={date} quotedAt={now} />
+    {free === 10 && <FreePracticeReminder />}
     <FeedbackUnlock onUnlocked={onUnlocked ?? (() => window.location.reload())} />
   </section>;
 }

@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 
 import { ExamSourceNotes } from "@/components/exam-library/exam-source-notes";
 import { RegionalExamScheduleLink } from "@/components/exam/RegionalExamScheduleLink";
+import { StudyListeningEntry } from "@/components/exam/StudyListeningEntry";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -173,6 +174,7 @@ export default async function QualificationHubPage({ params, searchParams }: Qua
           </Button>
         ) : null}
         {hub.scheduleUrl && <RegionalExamScheduleLink href={hub.scheduleUrl} />}
+        <StudyListeningEntry key={hub.slug} exam={hub.slug} />
       </header>
 
       <section aria-labelledby="qualification-papers-heading">

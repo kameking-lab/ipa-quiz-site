@@ -30,7 +30,7 @@ export function ExamListeningLink({ exam }: { exam: string }) {
         </span>
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-bold">聞き流し動画</span>
+        <span className="block text-sm font-bold">YouTubeで見る</span>
         <span className="block text-sm text-muted-foreground">{video.edition}</span>
       </span>
       <span className="mr-1 grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground" aria-hidden="true">

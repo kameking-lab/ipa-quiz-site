@@ -15,6 +15,15 @@ RUBY = os.environ.get("ASC_TEST_RUBY") or shutil.which("ruby")
 
 
 class RepositoryWorkflowTest(unittest.TestCase):
+    def test_ios104_simulator_can_only_run_manually_and_keeps_evidence(self):
+        workflow = yaml.safe_load((ROOT.parent / "codemagic.yaml").read_text(encoding="utf-8"))["workflows"]["kakomon-ios104-simulator"]
+        for key in ("triggering", "publishing", "integrations"):
+            self.assertNotIn(key, workflow)
+        scripts = "\n".join(step["script"] for step in workflow["scripts"])
+        self.assertIn("PlaybackRuleChecks.swift", scripts)
+        self.assertIn("tests/ios104/simulate.py", scripts)
+        self.assertIn("mobile/build/ios104-simulator/**/*", workflow["artifacts"])
+
     def test_ios_build_captures_a_simulator_before_app_store_signing(self):
         workflow = yaml.safe_load((ROOT.parent / "codemagic.yaml").read_text(encoding="utf-8"))["workflows"]["kakomon-ios-testflight"]
         scripts = [step["script"] for step in workflow["scripts"]]

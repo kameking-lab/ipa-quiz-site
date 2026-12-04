@@ -53,6 +53,8 @@ import { readSettings } from "@/lib/storage/settings";
 import { evaluateAchievementsAfterAnswer } from "@/lib/gamification/achievements";
 import { tsuginoScheduleUrl } from "@/lib/tsugino-qualification";
 import { onBrowserIdle } from "@/lib/performance/browser-idle";
+import { isPracticeBreak, PRACTICE_BREAK_SIZE, usePracticeBreakAds } from "@/mobile/src/native-interstitial";
+import { PracticeBreak } from "./PracticeBreak";
 
 // Decorations must not ship the animation runtime before the learner needs it.
 const FireworksBurst = dynamic(() => import("@/components/motivation/FireworksBurst").then(module => module.FireworksBurst), { ssr: false });
@@ -86,6 +88,7 @@ interface Props {
   quiet?: boolean;
   managesPracticeGrant?: boolean;
   answerPending?: boolean;
+  practiceBreaks?: boolean;
 }
 
 
@@ -112,6 +115,7 @@ function ScoredQuizPlayer({
   onReviewed,
   quiet = false,
   answerPending = false,
+  practiceBreaks = false,
 }: Props) {
   const pet = usePetLearning();
   const router = useRouter();
@@ -135,6 +139,9 @@ function ScoredQuizPlayer({
   const questionStartRef = React.useRef<HTMLDivElement>(null);
   const answerResultRef = React.useRef<HTMLDivElement>(null);
   const [stats, setStats] = React.useState(() => onFinish ? sessionScore() : { answered: 0, correct: 0 });
+  const [breakScore, setBreakScore] = React.useState<number | null>(null);
+  const lastBreak = React.useRef(0);
+  const breakAds = usePracticeBreakAds(practiceBreaks && index + 1 < total ? Math.ceil(stats.answered / PRACTICE_BREAK_SIZE) : 0);
   const [showKeyboardHelp, setShowKeyboardHelp] = React.useState(false);
   const [elapsed, setElapsed] = React.useState(0);
   const [combo, setCombo] = React.useState(0);
@@ -215,7 +222,7 @@ function ScoredQuizPlayer({
   }, [answerPending, index, onPrevious, leaveQuestion]);
 
   const goNext = React.useCallback(() => {
-    if (answerPending) return;
+    if (answerPending || breakScore !== null) return;
     leaveQuestion();
     if (index + 1 >= total) {
       onFinish?.();
@@ -223,8 +230,16 @@ function ScoredQuizPlayer({
       window.scrollTo?.({ top: 0, behavior: "instant" });
       return;
     }
+    if (practiceBreaks && revealed && lastBreak.current < stats.answered && isPracticeBreak(stats.answered, true)) {
+      lastBreak.current = stats.answered;
+      const recent = Array.from(finalizedAttempts.current.values()).slice(-PRACTICE_BREAK_SIZE);
+      if (breakAds && recent.length === PRACTICE_BREAK_SIZE) {
+        setBreakScore(recent.filter(answer => answer.correct).length);
+        return;
+      }
+    }
     onNext();
-  }, [answerPending, index, total, onNext, onFinish, leaveQuestion]);
+  }, [answerPending, breakScore, index, total, onNext, onFinish, leaveQuestion, practiceBreaks, revealed, stats.answered, breakAds]);
 
   const commitAnswer = React.useCallback(
     (selection: string, correct: boolean, petAnswer: Extract<PetLearningSubmission, { source: "question" }>["answer"], nativeBResult?: NativeBGrade) => {
@@ -319,7 +334,7 @@ function ScoredQuizPlayer({
 
   React.useLayoutEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if (!question || answerPending || isSelfReviewedDescriptiveQuestion(question)) return;
+      if (!question || answerPending || breakScore !== null || isSelfReviewedDescriptiveQuestion(question)) return;
       if (e.isComposing || e.keyCode === 229) return;
       if (e.target instanceof HTMLElement) {
         if (e.target.isContentEditable || e.target.closest('[contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"]')) return;
@@ -358,7 +373,7 @@ function ScoredQuizPlayer({
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [question, answerPending, revealed, onSelect, goNext, showKeyboardHelp]);
+  }, [question, answerPending, breakScore, revealed, onSelect, goNext, showKeyboardHelp]);
 
   const touchStart = React.useRef<{ x: number; y: number; at: number } | null>(null);
   const suppressClickUntil = React.useRef(0);
@@ -393,6 +408,13 @@ function ScoredQuizPlayer({
       {showNext && <Button variant="primary" className="min-h-12 flex-1" disabled={answerPending} onClick={goNext}>{isLastQuestion ? nextLabel : "次の問題"}</Button>}
     </nav>
   );
+
+  if (breakScore !== null) {
+    return <PracticeBreak ads={breakAds} correct={breakScore} backHref={backHref} backLabel={backLabel} onContinue={() => {
+      setBreakScore(null);
+      onNext();
+    }} />;
+  }
 
   if (total === 0) {
     return (

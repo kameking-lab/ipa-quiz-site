@@ -322,6 +322,7 @@ export function QuizClient({
       key={sessionSignature}
       quiet
       managesPracticeGrant
+      practiceBreaks
       answerPending={requiresGrant && !access}
       question={current}
       index={index}
