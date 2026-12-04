@@ -82,7 +82,7 @@ describe("new Web exam bookings charge full months", () => {
     const monthly = await monthlyStripeFixture({ examFullMonth: true, trialDays: 7 });
     expect(checkoutBody(monthly).get("subscription_data[trial_period_days]")).toBe("7");
     monthly.session.payment_status = "no_payment_required";
-    Object.assign(monthly.sub, { status: "trialing", trial_end: seconds("2026-02-07T00:00:00Z") });
+    Object.assign(monthly.sub, { status: "trialing", trial_end: seconds("2026-02-07T00:00:00Z"), default_payment_method: "pm_trial" });
     monthly.sub.items.data[0].current_period_end = seconds("2026-02-07T00:00:00Z");
     Object.assign(monthly.invoice, { total: 0, amount_paid: 0, amount_due: 0 });
     await monthly.service.receive(monthly.event("checkout.session.completed", monthly.session.id), "trial", monthly.provider);
