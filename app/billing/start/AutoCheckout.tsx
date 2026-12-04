@@ -152,7 +152,7 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
   const quote = quotedAt ? new Date(quotedAt) : null;
   const firstCharge = quote && chargeDateLabel(trialFirstChargeAt(Math.floor(quote.getTime() / 1000), trialDays));
   const trialTerms = trialDays > 0
-    ? `初回${trialDays}日間無料。${firstCharge ? `${firstCharge}に` : "無料期間の終了日に"}${price}円、以後毎月。解約は契約管理から。`
+    ? <>{`初回${trialDays}日間無料。${firstCharge ? `${firstCharge}に` : "無料期間の終了日に"}${price}円、以後毎月。`}<span className="inline-block max-w-full">解約は契約管理から。</span></>
     : `今日${price}円、以後毎月。`;
   const offeredDate = renewal === "exam" ? valid ? selectedDate : null : planDate ?? defaultSession?.date ?? null;
   return <form onSubmit={submit} className="mx-auto w-full max-w-md space-y-4 sm:py-4">

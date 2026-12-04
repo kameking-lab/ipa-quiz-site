@@ -84,7 +84,7 @@ export function PracticeDailyLimit({ resumeHref, exam, freeDaily = PLAN_OFFER.fr
     try { saveQuizReturn(window.sessionStorage, resumeHref); } catch { /* The link itself carries the return path. */ }
   };
   return <section aria-labelledby="practice-limit-title" className="p3-page p3-limit study-column space-y-3 pb-8">
-    <div className="p3-landscape p3-hero min-h-[6.75rem]! grid-cols-[minmax(0,1fr)_4.75rem]! items-center! gap-2! px-3! py-2! sm:grid-cols-[minmax(0,1fr)_5.5rem]! sm:px-4!">
+    <div className="p3-landscape p3-hero min-h-[6.75rem]! grid-cols-[minmax(0,1fr)_4.75rem]! items-center! gap-2! overflow-hidden px-3! py-2! sm:grid-cols-[minmax(0,1fr)_5.5rem]! sm:px-4!">
       <div>
         <h2 id="practice-limit-title" className="text-lg font-bold sm:text-xl">
           {correct === null ? `今日の無料${free}問はここまで` : `${free}問中 ${correct}問正解`}
