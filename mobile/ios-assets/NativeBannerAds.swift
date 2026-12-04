@@ -458,10 +458,8 @@ private struct PracticeBreakFrequency {
     }
 
     func hasDailySlot(at now: Date) -> Bool {
-        guard let first = defaults.object(forKey: installKey) as? Date,
-              calendar.startOfDay(for: first) < calendar.startOfDay(for: now) else { return false }
-        if let review = defaults.object(forKey: reviewKey) as? Date, calendar.isDate(review, inSameDayAs: now) { return false }
-        return !displays.contains { calendar.isDate($0, inSameDayAs: now) }
+        practiceAdDailySlot(now: now, installed: defaults.object(forKey: installKey) as? Date,
+            displayed: displays, lastReview: defaults.object(forKey: reviewKey) as? Date)
     }
 
     func canShow(at now: Date) -> Bool {

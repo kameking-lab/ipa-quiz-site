@@ -75,8 +75,9 @@ function reminderDate(extra: unknown) {
   return parsed.success ? new Date(parsed.data.at) : null;
 }
 
-export function clearFreePracticeReminder() {
-  return LocalNotifications.cancel({ notifications: [{ id: FREE_REMINDER_ID }] });
+export async function clearFreePracticeReminder() {
+  if (!supportsStudyListening() || !supportsStudyReminders()) return;
+  await LocalNotifications.cancel({ notifications: [{ id: FREE_REMINDER_ID }] });
 }
 
 export function scheduleFreePracticeReminder() {

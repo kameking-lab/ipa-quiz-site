@@ -5,7 +5,7 @@ import { z } from "zod";
 import { Headphones, Pause, Play, RotateCcw, SkipForward, X } from "lucide-react";
 import Link from "@/components/navigation/IntentLink";
 import { listeningEpisode, type ListeningEpisode } from "@/mobile/shared/listening";
-import { loadStudyFlags, questionAt, studyListening, supportsStudyListening, type ListeningState } from "@/mobile/src/study-listening";
+import { questionAt, studyListening, supportsStudyListening, type ListeningState } from "@/mobile/src/study-listening";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { posthogCapture } from "@/lib/posthog";
 
@@ -36,20 +36,15 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
   useEffect(() => {
     if (!supportsStudyListening()) return;
     const controller = new AbortController();
-    let enabled = true;
     const update = async () => {
       if (document.hidden || !navigator.onLine) return;
-      const flags = await loadStudyFlags(controller.signal);
-      if (controller.signal.aborted) return;
-      if (!flags.listening) {
-        if (enabled) { setEpisodes([]); setOpened(false); }
-        enabled = false;
-        return;
-      }
       const response = await fetch(`${playbackEndpoint}?exam=${encodeURIComponent(exam)}`, { cache: "no-store", signal: controller.signal });
       if (!response.ok) return;
       const list = episodesResponse.parse(await response.json()).episodes;
-      if (!controller.signal.aborted) { enabled = true; setEpisodes(list); }
+      if (!controller.signal.aborted) {
+        setEpisodes(list);
+        if (!list.length) setOpened(false);
+      }
     };
     const refresh = () => { void update().catch(() => {}); };
     const listener = studyListening.addListener("change", setState);
@@ -77,7 +72,10 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
   }, [id, opened]);
 
   useEffect(() => {
-    if (opened && dialog.current && !dialog.current.open) dialog.current.showModal();
+    if (opened && dialog.current && !dialog.current.open) {
+      if (typeof dialog.current.showModal === "function") dialog.current.showModal();
+      else dialog.current.setAttribute("open", "");
+    }
     if (!opened) return;
     const controller = new AbortController();
     void fetch("/api/mobile/entitlement", { cache: "no-store", signal: controller.signal }).then(response =>
@@ -140,7 +138,7 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
       <span>聞き流し</span>
       <span className="text-muted-foreground">{progress > 1 && progress < episode.duration - 1 && question ? `問${question}の続きから` : `${episode.edition}　${Math.ceil(episode.duration / 60)}分`}</span>
     </button>
-    {opened && <dialog ref={dialog} onCancel={close} aria-labelledby="study-listening-title" data-native-banner-exclude
+    {opened && <dialog ref={dialog} onCancel={close} aria-modal="true" aria-labelledby="study-listening-title" data-native-banner-exclude
       className="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-1.5rem)] max-w-lg overflow-y-auto rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-xl backdrop:bg-black/60 sm:p-6">
       <div className="flex items-center justify-between gap-3">
         <h2 id="study-listening-title" className="text-xl font-bold">聞き流し</h2>

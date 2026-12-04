@@ -1,0 +1,38 @@
+require 'fileutils'
+require 'xcodeproj'
+
+project_path = 'ios/App/App.xcodeproj'
+project = Xcodeproj::Project.open(project_path)
+app = project.targets.find { |target| target.name == 'App' } or abort 'Missing App target'
+abort 'Regenerate the project before adding the simulator target' if project.targets.any? { |target| target.name == 'Ios104Journey' }
+group = project.main_group.find_subpath('App', false) or abort 'Missing App group'
+app_dir = 'ios/App/App'
+source = File.join(__dir__, 'Ios104Simulation.swift')
+FileUtils.cp(source, app_dir)
+app.source_build_phase.add_file_reference(group.new_file(File.basename(source)), true)
+%w[ios104-sample.wav ios104-full.wav].each do |name|
+  FileUtils.cp("build/ios104-fixture/#{name}", app_dir)
+  app.resources_build_phase.add_file_reference(group.new_file(name), true)
+end
+FileUtils.mkdir_p("#{app_dir}/public/ios104")
+FileUtils.cp_r(Dir['build/ios104-fixture/*'], "#{app_dir}/public/ios104")
+
+tests = project.new_target(:ui_test_bundle, 'Ios104Journey', :ios, '15.0')
+tests.add_dependency(app)
+tests.build_configurations.each do |configuration|
+  settings = configuration.build_settings
+  settings['PRODUCT_BUNDLE_IDENTIFIER'] = 'jp.kakomon-ai.app.ios104journey'
+  settings['GENERATE_INFOPLIST_FILE'] = 'YES'
+  settings['SWIFT_VERSION'] = '5.0'
+  settings['TEST_TARGET_NAME'] = app.name
+end
+%w[Ios104Journey.swift Ios104.storekit].each do |name|
+  FileUtils.cp(File.join(__dir__, name), app_dir)
+end
+tests.source_build_phase.add_file_reference(group.new_file('Ios104Journey.swift'), true)
+tests.resources_build_phase.add_file_reference(group.new_file('Ios104.storekit'), true)
+project.save
+
+scheme = Xcodeproj::XCScheme.new
+scheme.configure_with_targets(app, tests, launch_target: true)
+scheme.save_as(project_path, 'Ios104Journey', true)

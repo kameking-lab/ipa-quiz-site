@@ -8,7 +8,7 @@ import UIKit
 public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "StudyListening"
     public let jsName = "StudyListening"
-    public let pluginMethods: [CAPPluginMethod] = ["state", "position", "open", "control", "stop", "haptic"].map {
+    public let pluginMethods: [CAPPluginMethod] = ["state", "position", "open", "control", "stop", "clearSaved", "haptic"].map {
         CAPPluginMethod(name: $0, returnType: CAPPluginReturnPromise)
     }
 
@@ -57,9 +57,7 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
         network.pathUpdateHandler = { [weak self] path in
             DispatchQueue.main.async {
                 guard let self = self else { return }
-                self.online = path.status == .satisfied
-                if !self.online && self.wantsPlayback { self.failPlayback() }
-                else { self.publish() }
+                self.networkChanged(path.status == .satisfied)
             }
         }
         network.start(queue: DispatchQueue(label: "jp.kakomon-ai.listening-network"))
@@ -76,6 +74,9 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
 
     private var onSite: Bool {
         guard let url = bridge?.webView?.url else { return false }
+        #if IOS104_SIM && DEBUG && targetEnvironment(simulator)
+        if Ios104Simulation.isFixture(url) { return true }
+        #endif
         return url.scheme == "https" && url.host == Self.site && url.port == nil
     }
 
@@ -149,7 +150,16 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
             self.failed = false
             self.lastSave = -1
             let start = call.getBool("restart") == true ? 0 : self.preferences.double(forKey: self.progressKey(id))
-            let item = AVPlayerItem(url: url)
+            var assetURL = url
+            #if IOS104_SIM && DEBUG && targetEnvironment(simulator)
+            if Ios104Simulation.isFixture(self.bridge?.webView?.url) {
+                guard let fixture = Bundle.main.url(forResource: "ios104-\(kind)", withExtension: "wav") else {
+                    call.reject("fixture_missing"); return
+                }
+                assetURL = fixture
+            }
+            #endif
+            let item = AVPlayerItem(url: assetURL)
             self.player.replaceCurrentItem(with: item)
             self.itemStatus = item.observe(\.status) { [weak self, weak item] _, _ in
                 DispatchQueue.main.async {
@@ -173,8 +183,8 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
             switch command {
             case "play": self.play()
             case "pause": self.pause()
-            case "back": self.seek(self.elapsed - 15)
-            case "next": self.skipNext()
+            case "back": self.execute(.skipBackward)
+            case "next": self.execute(.next)
             case "speed":
                 guard let value = call.getDouble("speed"), [0.8, 1, 1.2, 1.5].contains(value) else { call.reject("invalid_speed"); return }
                 self.speed = Float(value)
@@ -194,6 +204,20 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
+    @objc func clearSaved(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            let page = self.bridge?.webView?.url
+            guard self.onSite || (page?.scheme == "capacitor" && page?.host == "localhost") else {
+                call.reject("unavailable"); return
+            }
+            self.stopPlayback()
+            for key in self.preferences.dictionaryRepresentation().keys where key.hasPrefix("study-listening.position.") {
+                self.preferences.removeObject(forKey: key)
+            }
+            call.resolve()
+        }
+    }
+
     private func seek(_ seconds: Double) {
         guard !ended, !failed else { return }
         let time = CMTime(seconds: min(max(0, duration - 0.1), max(0, seconds)), preferredTimescale: 600)
@@ -202,8 +226,13 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    private func skipNext() {
-        if let next = chapters.first(where: { $0 > elapsed + 0.5 }) { seek(next) }
+    private func execute(_ command: ListeningRemoteCommand) {
+        switch command.action(elapsed: elapsed, chapters: chapters, wantsPlayback: wantsPlayback) {
+        case .play: play()
+        case .pause: pause()
+        case .seek(let seconds): seek(seconds)
+        case nil: break
+        }
     }
 
     private func play() {
@@ -255,7 +284,16 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
         pause()
     }
 
+    private func networkChanged(_ connected: Bool) {
+        online = connected
+        if !online && wantsPlayback { failPlayback() }
+        else { publish() }
+    }
+
     private func checkHealth() {
+        #if IOS104_SIM && DEBUG && targetEnvironment(simulator)
+        if Ios104Simulation.isActive { return }
+        #endif
         guard healthCheck == nil, let url = URL(string: "https://www.kakomon-ai.jp/api/mobile/study-features") else { return }
         let id = episodeId
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 5)
@@ -272,6 +310,12 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
         }
         healthCheck?.resume()
     }
+
+    #if IOS104_SIM && DEBUG && targetEnvironment(simulator)
+    func simulateNetworkChange(_ connected: Bool) {
+        if Ios104Simulation.isFixture(bridge?.webView?.url) { networkChanged(connected) }
+    }
+    #endif
 
     @objc private func interruption(_ notification: Notification) {
         let info = notification.userInfo
@@ -331,7 +375,8 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
         commands.pauseCommand.isEnabled = playable
         commands.togglePlayPauseCommand.isEnabled = playable
         commands.skipBackwardCommand.isEnabled = playable
-        commands.nextTrackCommand.isEnabled = playable && chapters.contains(where: { $0 > elapsed + 0.5 })
+        commands.nextTrackCommand.isEnabled = playable &&
+            ListeningRemoteCommand.next.action(elapsed: elapsed, chapters: chapters, wantsPlayback: wantsPlayback) != nil
         if episodeId != nil {
             MPNowPlayingInfoCenter.default().nowPlayingInfo = [
                 MPMediaItemPropertyTitle: title, MPMediaItemPropertyAlbumTitle: edition,
@@ -346,17 +391,17 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
         guard remoteTargets.isEmpty else { return }
         let commands = MPRemoteCommandCenter.shared()
         commands.skipBackwardCommand.preferredIntervals = [15]
-        add(commands.playCommand) { $0.play() }
-        add(commands.pauseCommand) { $0.pause() }
-        add(commands.togglePlayPauseCommand) { $0.wantsPlayback ? $0.pause() : $0.play() }
-        add(commands.skipBackwardCommand) { $0.seek($0.elapsed - 15) }
-        add(commands.nextTrackCommand) { $0.skipNext() }
+        add(commands.playCommand, .play)
+        add(commands.pauseCommand, .pause)
+        add(commands.togglePlayPauseCommand, .toggle)
+        add(commands.skipBackwardCommand, .skipBackward)
+        add(commands.nextTrackCommand, .next)
     }
 
-    private func add(_ command: MPRemoteCommand, action: @escaping (StudyListening) -> Void) {
+    private func add(_ command: MPRemoteCommand, _ behavior: ListeningRemoteCommand) {
         let target = command.addTarget { [weak self] _ in
             guard let self = self else { return .commandFailed }
-            DispatchQueue.main.async { action(self); self.publish() }
+            DispatchQueue.main.async { self.execute(behavior); self.publish() }
             return .success
         }
         remoteTargets.append((command, target))

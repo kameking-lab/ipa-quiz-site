@@ -58,7 +58,7 @@ const rejects = (cwd, message, ...args) => {
 };
 
 test("generated native sources match the checked plugin contracts and are compiled by App", () => {
-  const sources = ["QualificationBridgeViewController.swift", "TrackingTransparencyPlugin.swift", "NativeBannerAds.swift", "KakomonSpeech.swift", "StudyListening.swift"];
+  const sources = ["QualificationBridgeViewController.swift", "TrackingTransparencyPlugin.swift", "NativeBannerAds.swift", "KakomonSpeech.swift", "StudyListening.swift", "StudyPlaybackRules.swift"];
   for (const source of sources) {
     assert.equal(readFileSync(join(mobile, "ios/App/App", source), "utf8"),
       readFileSync(join(mobile, "ios-assets", source), "utf8"), `${source}: rerun ios:prepare`);
@@ -163,8 +163,7 @@ test("interstitials share consent and recheck readiness and StoreKit before pres
   assert.match(show, /readyInterstitial[\s\S]*deviceHasAccess[\s\S]*attempt == interstitialGeneration[\s\S]*canPresent[\s\S]*\.present\(/);
   assert.doesNotMatch(show, /InterstitialAd\.load/);
   assert.match(source, /uptime - launchedAt >= 60/);
-  assert.match(source, /calendar\.startOfDay\(for: first\) < calendar\.startOfDay\(for: now\)/);
-  assert.match(source, /return !displays\.contains/);
+  assert.match(source, /practiceAdDailySlot\(now: now, installed:/);
   assert.match(source, /!StudyListening\.blocksInterstitial/);
   assert.match(source, /adDidDismissFullScreenContent[\s\S]*displayed && breakFrequency\.takeHint/);
 });

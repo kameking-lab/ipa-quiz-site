@@ -1,0 +1,111 @@
+#if IOS104_SIM && DEBUG && targetEnvironment(simulator)
+import Capacitor
+import GoogleMobileAds
+import StoreKit
+import UIKit
+import UserNotifications
+import WebKit
+
+@objc(Ios104Simulation)
+final class Ios104Simulation: CAPPlugin, CAPBridgedPlugin, FullScreenContentDelegate {
+    let identifier = "Ios104Simulation"
+    let jsName = "Ios104Simulation"
+    let pluginMethods: [CAPPluginMethod] = ["showAd", "purchase", "member", "pending", "network"].map {
+        CAPPluginMethod(name: $0, returnType: CAPPluginReturnPromise)
+    }
+    static var isActive: Bool { ProcessInfo.processInfo.arguments.contains("-ios104-simulator") }
+    static func isFixture(_ url: URL?) -> Bool {
+        isActive && url?.scheme == "capacitor" && url?.host == "localhost" && url?.path == "/ios104/index.html"
+    }
+    private let productId = "ios104.fixture.monthly"
+    private var previewAd: InterstitialAd?
+    private var adCall: CAPPluginCall?
+
+    @objc func showAd(_ call: CAPPluginCall) {
+        Task { @MainActor in
+            guard Self.isFixture(bridge?.webView?.url), let host = bridge?.viewController, adCall == nil else {
+                call.reject("fixture unavailable"); return
+            }
+            adCall = call
+            let sdk = MobileAds.shared
+            sdk.requestConfiguration.maxAdContentRating = GADMaxAdContentRating.general
+            sdk.requestConfiguration.setPublisherFirstPartyIDEnabled(false)
+            sdk.requestConfiguration.publisherPrivacyPersonalizationState = .disabled
+            sdk.disableMediationInitialization()
+            _ = await sdk.start()
+            do {
+                let extras = Extras()
+                extras.additionalParameters = ["npa": "1"]
+                let request = Request()
+                request.register(extras)
+                let ad = try await InterstitialAd.load(with: "ca-app-pub-3940256099942544/4411468910", request: request)
+                previewAd = ad
+                ad.fullScreenContentDelegate = self
+                try ad.canPresent(from: host)
+                ad.present(from: host)
+            } catch { endAd(false) }
+        }
+    }
+
+    @MainActor private func endAd(_ displayed: Bool) {
+        if displayed { adCall?.resolve(["dismissed": true, "showPlanHint": true]) }
+        else { adCall?.reject("Google interstitial test ad failed") }
+        previewAd = nil
+        adCall = nil
+    }
+
+    @MainActor func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) { endAd(true) }
+    @MainActor func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) { endAd(false) }
+
+    @objc func purchase(_ call: CAPPluginCall) {
+        Task { @MainActor in
+            guard Self.isFixture(bridge?.webView?.url) else { call.reject("fixture unavailable"); return }
+            do {
+                guard let product = try await Product.products(for: [productId]).first else {
+                    call.reject("StoreKit fixture unavailable"); return
+                }
+                if case let .success(.verified(transaction)) = try await product.purchase() {
+                    await transaction.finish()
+                }
+                call.resolve(["member": await hasMembership()])
+            } catch { call.reject("StoreKit fixture failed") }
+        }
+    }
+
+    @objc func member(_ call: CAPPluginCall) {
+        Task { @MainActor in
+            guard Self.isFixture(bridge?.webView?.url) else { call.reject("fixture unavailable"); return }
+            call.resolve(["member": await hasMembership()])
+        }
+    }
+
+    private func hasMembership() async -> Bool {
+        for await item in StoreKit.Transaction.currentEntitlements {
+            if case let .verified(transaction) = item, transaction.productID == productId { return true }
+        }
+        return false
+    }
+
+    @objc func pending(_ call: CAPPluginCall) {
+        guard Self.isFixture(bridge?.webView?.url) else { call.reject("fixture unavailable"); return }
+        UNUserNotificationCenter.current().getPendingNotificationRequests { requests in
+            guard let request = requests.first(where: { $0.identifier == "11999" }),
+                  let date = (request.trigger as? UNCalendarNotificationTrigger)?.nextTriggerDate() else {
+                call.resolve(); return
+            }
+            call.resolve(["body": request.content.body, "date": ISO8601DateFormatter().string(from: date)])
+        }
+    }
+
+    @objc func network(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard Self.isFixture(self.bridge?.webView?.url),
+                  let listening = self.bridge?.plugin(withName: "StudyListening") as? StudyListening else {
+                call.reject("fixture unavailable"); return
+            }
+            listening.simulateNetworkChange(call.getBool("online") == true)
+            call.resolve()
+        }
+    }
+}
+#endif

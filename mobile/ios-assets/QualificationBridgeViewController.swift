@@ -119,6 +119,11 @@ class QualificationBridgeViewController: CAPBridgeViewController {
         #endif
         bridge?.registerPluginInstance(StudyReviewPlugin())
         bridge?.registerPluginInstance(StudyListening())
+        #if IOS104_SIM && DEBUG && targetEnvironment(simulator)
+        if Ios104Simulation.isActive {
+            bridge?.registerPluginInstance(Ios104Simulation())
+        }
+        #endif
         #if ASC_CAPTURE && DEBUG && targetEnvironment(simulator)
         if ASCCapture.isActive, let webView = webView {
             // Let the existing capture helper decide when to leave the bundled screen.
@@ -129,6 +134,21 @@ class QualificationBridgeViewController: CAPBridgeViewController {
         }
         #endif
     }
+
+    #if IOS104_SIM && DEBUG && targetEnvironment(simulator)
+    private var openedFixture = false
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        let maxText = traitCollection.preferredContentSizeCategory == .accessibilityExtraExtraExtraLarge ||
+            ProcessInfo.processInfo.arguments.contains("-ios104-max-text")
+        let resize = maxText ? "?textScale=max" : ""
+        guard Ios104Simulation.isActive, !openedFixture,
+              let url = URL(string: "capacitor://localhost/ios104/index.html" + resize) else { return }
+        openedFixture = true
+        webView?.load(URLRequest(url: url))
+    }
+    #endif
 
     // The WebView is edge-to-edge (contentInset "never"). Publish the real
     // status bar / Dynamic Island and home-indicator insets to CSS as

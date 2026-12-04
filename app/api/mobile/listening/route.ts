@@ -1,5 +1,5 @@
 import { issueSignedToken, presignUrl } from "@vercel/blob";
-import { json, optionalBillingSession, sameOrigin } from "@/lib/billing/runtime";
+import { billingFailure, json, optionalBillingSession, sameOrigin } from "@/lib/billing/runtime";
 import { mobileEntitlement } from "@/mobile/server/entitlement";
 import { mobileListeningCatalog, mobileStudyFlags } from "@/mobile/server/study-features";
 import { listeningId } from "@/mobile/shared/listening";
@@ -19,8 +19,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  try { sameOrigin(request); }
+  catch (error) { return billingFailure(error); }
   try {
-    sameOrigin(request);
     const id = listeningId.safeParse(new URL(request.url).searchParams.get("id"));
     if (!id.success) return json({ error: "invalid_episode" }, 400);
     if (!(await mobileStudyFlags()).listening) return json({ error: "listening_unavailable" }, 503);

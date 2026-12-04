@@ -19,6 +19,7 @@ export const studyListening = registerPlugin<{
   open(input: { id: string; url: string; full: boolean; title: string; edition: string; duration: number; chapters: number[]; restart: boolean }): Promise<ListeningState>;
   control(input: { id: string; command: "play" | "pause" | "back" | "next" | "speed"; speed?: number }): Promise<ListeningState>;
   stop(): Promise<void>;
+  clearSaved(): Promise<void>;
   haptic(): Promise<void>;
   addListener(event: "change", listener: (state: ListeningState) => void): Promise<PluginListenerHandle>;
 }>("StudyListening");
