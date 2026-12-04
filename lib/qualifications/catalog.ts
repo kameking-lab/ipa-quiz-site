@@ -313,7 +313,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     domain: "welfare", administrator: "キャリアコンサルティング協議会",
     officialQuestionsUrl: "https://www.career-kentei.org/about/learninfo/",
     officialReuseTermsUrl: "https://www.career-kentei.org/about/learninfo/", status: "live",
-    reuseSummary: "2025年度前期（第34回）の2級学科試験50問を収録。",
+    reuseSummary: "2025年度前期・後期と2026年度前期の2級学科試験を計150問収録。",
     remainingWork: [],
   },
   {"slug": "gijutsushi1-kensetsu", "examCode": "gijutsushi1-kensetsu", "shortName": "技術士第一次試験（建設部門）", "fullName": "技術士第一次試験（建設部門）", "domain": "construction", "administrator": "日本技術士会", "officialQuestionsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "officialReuseTermsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "status": "live", "reuseSummary": "2023年度の建設部門・専門科目を収録。", "remainingWork": []},
