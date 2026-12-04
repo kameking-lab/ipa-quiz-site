@@ -1476,7 +1476,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "第36〜38回（令和5〜7年度）の全375問（総合問題・図の問題を含む）と全選択肢の解説を収録。",
+    reuseSummary: "第34〜38回（令和3〜7年度）の全625問（総合問題・図の問題を含む）と全選択肢の解説を収録。",
 
     attributionTemplate: "出典：公益財団法人社会福祉振興・試験センター 第○回介護福祉士国家試験 問題○",
 
