@@ -51,9 +51,9 @@ for (const state of ["authenticated", "loading", "unauthenticated"] as const) {
       expect(container.querySelector('a[href*="/auth/signin"]') !== null).toBe(guest);
       expect(screen.queryByRole("link", { name: "アカウント" }) !== null).toBe(state === "authenticated");
     });
-    it("keeps the existing plan offer and hides login advice at the daily limit", () => {
+    it("keeps the existing plan offer and hides login advice at the daily limit", async () => {
       const { container } = render(<PracticeDailyLimit resumeHref="/quiz?mode=year&question=q1" />);
-      expect(screen.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
+      expect(await screen.findByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
       expect(container.querySelector('a[href^="/billing/start?"]')).toBeVisible();
       expect(screen.queryByText(/購入したときと同じ方法/)).toBeNull();
     });

@@ -32,10 +32,11 @@ it("refreshes the earliest exam date if checkout crosses the booking cutoff", as
   render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2026-11-19" />);
   expect(screen.getByRole("radio", { name: "毎月更新" })).not.toBeChecked();
   expect(screen.getByRole("radio", { name: "試験日まで" })).not.toBeChecked();
-  expect(screen.getByRole("button", { name: "決済へ進む" })).toBeDisabled();
+  expect(screen.getByRole("button", { name: "期間を選んでください" })).toBeDisabled();
   expect(screen.queryByLabelText("受験日")).toBeNull();
   fireEvent.click(screen.getByRole("radio", { name: "試験日まで" }));
   const date = await screen.findByLabelText("受験日");
+  expect(screen.getByRole("button", { name: "受験日を選んでください" })).toBeDisabled();
   expect(date).toHaveAttribute("min", "2026-11-19");
   fireEvent.change(date, { target: { value: "2026-11-19" } });
   fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
