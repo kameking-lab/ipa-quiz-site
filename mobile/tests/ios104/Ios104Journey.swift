@@ -190,8 +190,12 @@ final class Ios104Journey: XCTestCase {
         let cancelPattern = "^(キャンセル|Cancel|閉じる|Close)$"
         let localCancel = button(in: app, matching: cancelPattern)
         let systemCancel = button(in: springboard, matching: cancelPattern)
-        let cancel = localCancel.waitForExistence(timeout: 10) ? localCancel : systemCancel
-        _ = try XCTUnwrap(cancel.waitForExistence(timeout: 15) ? cancel : nil, "StoreKit Testing confirmation did not open")
+        let sheetDeadline = Date().addingTimeInterval(45)
+        while Date() < sheetDeadline && !localCancel.exists && !systemCancel.exists {
+            try await Task.sleep(nanoseconds: 500_000_000)
+        }
+        let cancel = localCancel.exists ? localCancel : systemCancel
+        _ = try XCTUnwrap(cancel.exists ? cancel : nil, "StoreKit Testing confirmation did not open")
         XCTAssertFalse(springboard.staticTexts.containing(NSPredicate(format: "label CONTAINS[c] %@", "Apple Account")).firstMatch.exists,
                        "StoreKit Testing must use the local fixture")
         save("08-storekit-sheet")
