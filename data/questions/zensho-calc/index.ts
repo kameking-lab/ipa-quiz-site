@@ -29,10 +29,18 @@ import questions20261533ordinary from "./2026-153-3-ordinary.json";
 import ordinary2026 from "./2026-152-ordinary2.json";
 
 import business2026 from "./2026-153-business3.json";
+import ordinary2From151 from "./2025-151-2-gakka.json";
+import business3From152 from "./2026-152-business.json";
+import business1From153 from "./2026-153-1-business.json";
+import business2From153 from "./2026-153-grade2-business.json";
 
 
 export const ZENSHO_CALC_QUESTIONS = appendReplenishedQuestions([...paper0, ...source, ...business, ...initial, ...source2026Round2, ...paper1, ...paper2, ...questions, ...questions20261533ordinary, ...ordinary2026, ...business2026] as Question[], [
   data,
+  ordinary2From151,
+  business3From152,
+  business1From153,
+  business2From153,
 ]);
 
 import rows from "./151-2.json";
