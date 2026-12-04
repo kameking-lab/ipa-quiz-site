@@ -44,6 +44,15 @@ final class Ios104Journey: XCTestCase {
         XCTAssertTrue(text("聞き流し").waitForExistence(timeout: 10))
     }
 
+    private func tapQuizButton(_ label: String, shows next: XCUIElement) -> Bool {
+        let control = app.buttons[label]
+        for _ in 0..<2 where !next.exists {
+            if control.isHittable { control.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+            if next.waitForExistence(timeout: 5) { return true }
+        }
+        return next.exists
+    }
+
     private func revealPlayerControl(_ control: XCUIElement) {
         let screen = app.frame
         let upper = app.coordinate(withNormalizedOffset: CGVector(dx: 0.11, dy: 0.41))
@@ -152,16 +161,17 @@ final class Ios104Journey: XCTestCase {
                           "The qualification screen did not open")
         save("02-qualification")
         tap("今すぐ解く")
+        let resultHeading = text("10問中10問正解")
         for question in 1...10 {
             let heading = text("問\(question)")
             _ = try XCTUnwrap(heading.waitForExistence(timeout: 10) ? heading : nil, "Question \(question) did not open")
-            tap("解答する")
             let correct = text("正解")
-            _ = try XCTUnwrap(correct.waitForExistence(timeout: 10) ? correct : nil, "Question \(question) did not show the result")
+            _ = try XCTUnwrap(tapQuizButton("解答する", shows: correct) ? correct : nil, "Question \(question) did not show the result")
             if [1, 5, 10].contains(question) { save(String(format: "03-answer-%02d", question)) }
-            tap(question == 10 ? "結果を見る" : "次の問題")
+            let next = question == 10 ? resultHeading : text("問\(question + 1)")
+            let nextAction = question == 10 ? "結果を見る" : "次の問題"
+            _ = try XCTUnwrap(tapQuizButton(nextAction, shows: next) ? next : nil, "Could not continue after question \(question)")
         }
-        XCTAssertTrue(text("10問中10問正解").waitForExistence(timeout: 15))
         save("04-result")
 
         let freeLimit = text("今日の無料10問はここまで")
