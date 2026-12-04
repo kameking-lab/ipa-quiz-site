@@ -191,6 +191,9 @@ final class Ios104Journey: XCTestCase {
         XCTAssertTrue(text("問3").waitForExistence(timeout: 10))
         let speed = app.otherElements.matching(NSPredicate(format: "label == %@ AND value ENDSWITH %@", "再生速度", "倍")).firstMatch
         _ = try XCTUnwrap(speed.waitForExistence(timeout: 10) ? speed : nil, "The playback speed selector did not open")
+        // At maximum text size the selector can be only partly visible at the bottom of the dialog.
+        app.swipeUp()
+        save("09a-speed-control")
         tap(speed)
         let speedWheel = app.pickerWheels.firstMatch
         if speedWheel.waitForExistence(timeout: 3) {
