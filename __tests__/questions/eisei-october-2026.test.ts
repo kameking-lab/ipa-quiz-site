@@ -4,6 +4,7 @@ import { EISEI1_QUESTIONS } from "@/data/questions/eisei1";
 import { EISEI2_QUESTIONS } from "@/data/questions/eisei2";
 import source1 from "@/data/questions/eisei1/2026-october-source.json";
 import source2 from "@/data/questions/eisei2/2026-october-source.json";
+import sourceApril2024 from "@/data/exam-library/papers/lckohyo-LC20241115.json";
 import { getQuestionsForExam } from "@/lib/questions/get-questions";
 import { filterQuestions, isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { questionSourceEdition } from "@/lib/questions/source-label";
@@ -28,7 +29,7 @@ const FIRST_CLASS_ANSWERS = [
 describe("衛生管理者2026年10月公表版", () => {
   for (const [exam, all, source, first, total, answers] of [
     ["eisei1", EISEI1_QUESTIONS, source1, 1, 176, FIRST_CLASS_ANSWERS],
-    ["eisei2", EISEI2_QUESTIONS, source2, 1, 120, SECOND_CLASS_ANSWERS],
+    ["eisei2", EISEI2_QUESTIONS, source2, 1, 150, SECOND_CLASS_ANSWERS],
   ] as const) {
     it(`${exam}: 収録範囲と旧版の法令適用時点を併記する`, () => {
       // https://www.exam.or.jp/lckohyo/ （2026-11-10確認）
@@ -153,7 +154,57 @@ describe("第二種衛生管理者2023年10月公表版", () => {
     expect(edition?.textContent).toContain("収録 30 問");
     for (const description of [EXAM_DESCRIPTIONS.eisei2, examMetaDescription("eisei2", getQuestionsByExamStrict("eisei2").length)]) {
       expect(description).toContain("2023年10月");
-      expect(description).toContain("計120問");
+      expect(description).toContain("計150問");
+    }
+  });
+});
+
+describe("第二種衛生管理者2024年4月公表版", () => {
+  it("学科30問の出典・全肢解説・科目を保持する", () => {
+    const paper = filterQuestions(getQuestionsByExamStrict("eisei2"), {
+      mode: "year", exam: "eisei2", year: 2024, season: "april", inOrder: true,
+    });
+    expect(paper.map(q => q.qNumber)).toEqual(Array.from({ length: 30 }, (_, index) => index + 1));
+    expect(paper.map(q => q.category)).toEqual([
+      ...Array(10).fill("関係法令（有害業務以外）"), ...Array(10).fill("労働衛生（有害業務以外）"), ...Array(10).fill("労働生理"),
+    ]);
+    const pdf = "https://www.exam.or.jp/wp-content/uploads/2024/08/LC20241115.pdf";
+    expect(paper).toHaveLength(sourceApril2024.length);
+    for (const [index, question] of paper.entries()) {
+      const original = sourceApril2024[index];
+      const [page] = original.sourcePages;
+      expect(question.sourcePdfUrl).toBe(`${pdf}#page=${page}`);
+      expect(question.sourceAnswerUrl).toBe(pdf);
+      expect(question.sourceArchiveUrl).toBe(`https://web.archive.org/web/20250119094409id_/${pdf}#page=${page}`);
+      expect(question.sourceAnswerArchiveUrl).toBe(question.sourceArchiveUrl);
+      expect(questionSourceEdition(question)).toBe("2024年4月公表問題");
+      expect(question.answer).toBe(KEYS[original.correctChoice - 1]);
+      expect(question.officialAnswerNumber).toBe(String(original.correctChoice));
+      expect(Object.keys(question.choiceExplanations ?? {})).toEqual(KEYS);
+      expect(isPracticeReadyQuestion(question)).toBe(true);
+    }
+    expect(paper[9].answer).toBe("オ");
+    expect(paper[9].choices?.オ).toBe("14日");
+    expect(paper[9].explanation).toContain("30時間未満ではないため比例付与ではなく通常付与");
+    expect(paper[15].question).toContain("| 疾病無し | 200 | 775 |");
+    expect(paper[15].answer).toBe("イ");
+    expect(paper[15].choices?.イ).toBe("20.5 ／ 20.0");
+    expect(paper.filter(q => q.hasImage).map(q => q.qNumber)).toEqual([16]);
+    expect(paper[15].imageUrls).toEqual(["/questions/eisei2/2024-april-q16-table.webp"]);
+    expect(paper[26].choices?.オ).toBe("副腎皮質刺激ホルモン ／ 下垂体 ／ 副腎皮質の活性化");
+    expect(questionPagePath(paper[0])).toBe("/q/eisei2/2024-april/gakka/q1");
+    expect(parseQuestionRoute({ exam: "eisei2", yearSeason: "2024-april", section: "gakka", qnum: "q1" })?.season).toBe("april");
+  });
+
+  it("年度別学習画面とSEO説明に2024年4月公表版を表示する", async () => {
+    const html = renderToStaticMarkup(await YearModePage({ searchParams: Promise.resolve({ exam: "eisei2" }) }));
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const edition = Array.from(doc.querySelectorAll("a")).find(link => link.textContent?.includes("2024年4月公表問題"));
+    expect(edition?.href).toContain("season=april");
+    expect(edition?.textContent).toContain("収録 30 問");
+    for (const description of [EXAM_DESCRIPTIONS.eisei2, examMetaDescription("eisei2", getQuestionsByExamStrict("eisei2").length)]) {
+      expect(description).toContain("2024年4月");
+      expect(description).toContain("計150問");
     }
   });
 });

@@ -1650,7 +1650,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "2023年10月・2025年10月・2026年4月・10月公表版を各30問、計120問収録。",
+    reuseSummary: "2023年10月・2024年4月・2025年10月・2026年4月・10月公表版を各30問、計150問収録。",
 
     attributionTemplate: "出典：安全衛生技術試験協会 令和○年○月公表 第二種衛生管理者免許試験",
 

@@ -527,7 +527,7 @@ const OTHER_CARDS: readonly OtherCardDef[] = [
   { code: "chizai2", name: "知的財産管理技能検定2級", sub: "第53・54回 学科・実技160原問と全肢解説", domain: "money" },
   { code: "kanri", name: "管理業務主任者", sub: "2024・2025年度の公式公開問題", domain: "money" },
   { code: "eisei1", name: "第一種衛生管理者", sub: "2025年・2026年の4月・10月公表（4回計176問）", domain: "safety" },
-  { code: "eisei2", name: "第二種衛生管理者", sub: "2023年10月〜2026年10月公表（4回計120問）", domain: "safety" },
+  { code: "eisei2", name: "第二種衛生管理者", sub: "2023年10月〜2026年10月公表（5回計150問）", domain: "safety" },
   { code: "soukan", name: "技術士 総合技術監理部門", sub: "第二次試験 択一式（令和7・8年度）", domain: "construction" },
   { code: "hoikushi", name: "保育士試験", sub: "筆記9科目（令和8年度前期・157問）", domain: "welfare" },
   { code: "mankan", name: "マンション管理士", sub: "年度別の公式過去問", domain: "money" },
