@@ -1,4 +1,5 @@
 import type { ChoiceKey, Question, Season, Session } from "@/lib/questions/types";
+import source2023early from "./2023-early.json";
 import source2023late from "./2023-late.json";
 import source2024early from "./2024-early.json";
 import source2024late from "./2024-late.json";
@@ -117,4 +118,6 @@ export const HOIKUSHI_2024_EARLY_QUESTIONS: Question[] = buildRound(source2024ea
 
 export const HOIKUSHI_2023_LATE_QUESTIONS: Question[] = buildRound(source2023late as HoikushiSource);
 
-export const HOIKUSHI_QUESTIONS: Question[] = [...HOIKUSHI_2026_LATE_QUESTIONS, ...HOIKUSHI_2026_EARLY_QUESTIONS, ...HOIKUSHI_2025_LATE_QUESTIONS, ...HOIKUSHI_2025_EARLY_QUESTIONS, ...HOIKUSHI_2024_LATE_QUESTIONS, ...HOIKUSHI_2024_EARLY_QUESTIONS, ...HOIKUSHI_2023_LATE_QUESTIONS];
+export const HOIKUSHI_2023_EARLY_QUESTIONS: Question[] = buildRound(source2023early as HoikushiSource);
+
+export const HOIKUSHI_QUESTIONS: Question[] = [...HOIKUSHI_2026_LATE_QUESTIONS, ...HOIKUSHI_2026_EARLY_QUESTIONS, ...HOIKUSHI_2025_LATE_QUESTIONS, ...HOIKUSHI_2025_EARLY_QUESTIONS, ...HOIKUSHI_2024_LATE_QUESTIONS, ...HOIKUSHI_2024_EARLY_QUESTIONS, ...HOIKUSHI_2023_LATE_QUESTIONS, ...HOIKUSHI_2023_EARLY_QUESTIONS];
