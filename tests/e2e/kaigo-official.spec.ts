@@ -48,6 +48,7 @@ test.describe("介護福祉士 第34回〜第38回", () => {
     const source = page.getByRole("group", { name: "出典", exact: true });
     await expect(source.getByRole("link", { name: "公式問題PDF（保存版）", exact: true }))
       .toHaveAttribute("href", /\/k_am_01_34\.pdf$/);
+    await source.locator("summary").filter({ hasText: "出典の詳細" }).click();
     await expect(source.getByRole("link", { name: "公式正答PDF（保存版）", exact: true }))
       .toHaveAttribute("href", /\/k_kijun_seitou\.pdf$/);
   });

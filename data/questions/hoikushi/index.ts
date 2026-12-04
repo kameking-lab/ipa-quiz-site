@@ -34,6 +34,7 @@ type HoikushiSourceSubject = {
   subjectName: string;
   sourcePdfUrl: string;
   sourceAnswerUrl: string;
+  sourceArchiveUrl?: string;
   questions: HoikushiSourceQuestion[];
 };
 
@@ -82,6 +83,7 @@ function toQuestion(item: HoikushiSourceQuestion, subjectSlug: string, subject: 
     imageAltTexts: item.imageAltText ? [item.imageAltText] : undefined,
     sourcePdfUrl: subject.sourcePdfUrl,
     sourceAnswerUrl: subject.sourceAnswerUrl,
+    ...(subject.sourceArchiveUrl && { sourceArchiveUrl: subject.sourceArchiveUrl }),
     sourceAttribution: `出典：一般社団法人全国保育士養成協議会 ${data.examLabel} 筆記試験「${subject.subjectName}」問${item.number}。${HOIKUSHI_INDEPENDENCE_NOTICE}`,
     license: "HOYOKYO-attributed",
     lawReferenceDate: data.lawReferenceDate,

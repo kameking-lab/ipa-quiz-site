@@ -36,10 +36,10 @@
 
 | 問題 | 公式正答 | 照合結果 | 原典 |
 |---|---|---|---|
-| 介護福祉士 第34回 問1 | 4 | 引用元の著書名、出題指示と5人の選択肢、公式正答が一致。 | [問題](https://www.sssc.or.jp/kaigo/past_exam/pdf/no34/k_am_01_34.pdf#page=1)・[正答](https://www.sssc.or.jp/kaigo/past_exam/pdf/no34/k_kijun_seitou.pdf) |
-| 社会福祉士 第35回 共通問79 | 2 | 利益相反の事例と5肢を照合。公式正答を維持し、本人の申立資格を解説に明記。 | [問題](https://www.sssc.or.jp/shakai/past_exam/pdf/no35/sp_am_11_35.pdf#page=2)・[正答](https://www.jaswe.jp/doc/20230307_35shakai_happyou.pdf)・[裁判所の手続案内](https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_25_05/index.html) |
-| 精神保健福祉士 第25回 専門問1 | 5 | 設問の改正年、注記と5肢を公式問題・正答表に照合。 | [問題](https://www.sssc.or.jp/seishin/past_exam/pdf/no25/se_pm_01_25.pdf#page=1)・[正答](https://www.sssc.or.jp/seishin/past_exam/pdf/no25/se_kijun_seitou.pdf) |
-| 管理栄養士 第38回 午前問66 | 3 | 紙面の⑤はκ。文字層の誤認と区別し、本文、全5肢、解説にκが反映されていることを確認。 | [問題](https://www.mhlw.go.jp/content/10900000/001218343.pdf#page=25)・[正答](https://www.mhlw.go.jp/content/10904750/001232977.pdf) |
+| 介護福祉士 第34回 問1 | 4 | 引用元の著書名、出題指示と5人の選択肢、公式正答が一致。 | [問題](https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/a8b62d32937c4f3cc5e5976b1c819f74fca77ecf/kaigo/34/k_am_01_34.pdf#page=1)・[正答](https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/a8b62d32937c4f3cc5e5976b1c819f74fca77ecf/kaigo/34/k_kijun_seitou.pdf) |
+| 社会福祉士 第35回 共通問79 | 2 | 利益相反の事例と5肢を照合。公式正答を維持し、本人の申立資格を解説に明記。 | [問題](https://web.archive.org/web/20230522201928id_/https://www.sssc.or.jp/shakai/past_exam/pdf/no35/sp_am_11_35.pdf#page=2)・[正答](https://www.jaswe.jp/doc/20230307_35shakai_happyou.pdf)・[裁判所の手続案内](https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_25_05/index.html) |
+| 精神保健福祉士 第25回 専門問1 | 5 | 設問の改正年、注記と5肢を公式問題・正答表に照合。 | [問題](https://web.archive.org/web/20230522195009id_/https://www.sssc.or.jp/seishin/past_exam/pdf/no25/se_pm_01_25.pdf#page=1)・[正答](https://web.archive.org/web/20240819091243id_/https://www.sssc.or.jp/seishin/past_exam/pdf/no25/se_kijun_seitou.pdf) |
+| 管理栄養士 第38回 午前問66 | 3 | 紙面の⑤はκ。文字層の誤認と区別し、本文、全5肢、解説にκが反映されていることを確認。 | [問題](https://web.archive.org/web/20240602080306id_/https://www.mhlw.go.jp/content/10900000/001218343.pdf#page=25)・[正答](https://www.mhlw.go.jp/content/10904750/001232977.pdf) |
 | 宅建 令和8年度 問27 | 2または3 | 正解番号表の補足どおり設問アの正誤を問わず、2か3のどちらか1肢を受理。 | [問題](https://goukaku.retio.or.jp/exam/pass_2026_1_L2mkgU6Vw4/2026question.pdf#page=14)・[正答](https://goukaku.retio.or.jp/exam/pass_2026_1_L2mkgU6Vw4/2026answer.pdf) |
 | 宅建 令和8年度 問47 | 1 | 距離1,500mは原問の事実。肢4の解説は最寄り駅を理由としている。 | [問題](https://goukaku.retio.or.jp/exam/pass_2026_1_L2mkgU6Vw4/2026question.pdf#page=25)・[正答](https://goukaku.retio.or.jp/exam/pass_2026_1_L2mkgU6Vw4/2026answer.pdf) |
 | 介護支援専門員 第29回 問57 | 1・2・4 | 紙面の3肢指定・全5肢と別添(1)正答表を照合。肢5の解説では設備と外出機会を区別。 | [問題](https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/r8shikenmondai#page=33)・[正答](https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/r8seitoubangou-pdf) |
