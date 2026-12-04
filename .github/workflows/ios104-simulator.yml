@@ -2,6 +2,12 @@ name: iOS 1.0.4 Simulator QA
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS runner image
+        type: choice
+        options: [macos-26, xcode-27]
+        default: macos-26
   push:
     branches: ['qa/ios104-*']
 
@@ -16,7 +22,8 @@ jobs:
   journey:
     name: iPhone ${{ matrix.size }}
     if: startsWith(github.ref, 'refs/heads/qa/ios104-')
-    runs-on: xcode-27
+    # Xcode 27.2 built the test bundle, but its simulator service exited on launch.
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 40
     strategy:
       fail-fast: false
@@ -62,6 +69,7 @@ jobs:
           export DEVELOPER_DIR="$xcode_app/Contents/Developer"
           echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
           xcodebuild -version | tee build/ios104-simulator/xcode.log
+          xcrun simctl runtime list > build/ios104-simulator/runtime-mounts.log
           xcrun simctl list -j > build/ios104-simulator/simulators.json
 
       - name: Install locked dependencies
@@ -94,6 +102,15 @@ jobs:
         env:
           PYTHONPATH: scripts
         run: python3 -u tests/ios104/simulate.py --size '${{ matrix.size }}'
+
+      - name: Record simulator service diagnostics
+        if: failure()
+        working-directory: mobile
+        run: |
+          mkdir -p build/ios104-simulator
+          /usr/bin/log show --last 15m --style compact \
+            --predicate 'process == "simdiskimaged" OR process == "SimLaunchHost-arm64"' \
+            > build/ios104-simulator/host-simulator.log
 
       - name: Upload simulator evidence
         if: always()

@@ -12,7 +12,7 @@ import wave
 from asc_simulators import TYPE_PREFIX, RUNTIME_PREFIX, compatible, version_number
 
 SIZES = {
-    "se": ("iPhone-SE-3rd-generation", "iPhone-SE-2nd-generation"),
+    "se": ("iPhone-SE-3rd-generation", "iPhone-SE--2nd-generation-", "iPhone-SE-2nd-generation"),
     "standard": ("iPhone-17", "iPhone-16", "iPhone-15"),
     "large": ("iPhone-18-Pro-Max", "iPhone-17-Pro-Max", "iPhone-16-Pro-Max", "iPhone-15-Pro-Max"),
 }
