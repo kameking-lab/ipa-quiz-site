@@ -7,6 +7,7 @@ const PENDING = "kakomon:auth-pkce:v1";
 const RETURNED = "kakomon:auth-return:v1";
 const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 export async function beginLogin(origin: string, returnTo = location.pathname+location.search+location.hash, reauthenticate: boolean | "switch-account" = false) {
+  globalThis.dispatchEvent?.(new Event("mobile:auth-transition"));
   const verifier = b64(crypto.getRandomValues(new Uint8Array(32))), state = b64(crypto.getRandomValues(new Uint8Array(32)));
   const challenge = b64(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))));
   if(!returnTo.startsWith("/")||returnTo.startsWith("//")||returnTo.startsWith("/\\"))returnTo="/";
@@ -40,6 +41,7 @@ export async function finishLogin(url: string, origin: string, onStart?: () => v
   if (parsed.searchParams.get("state") !== pending.state) { if (fromLaunch) return false; throw new Error("ログインの応答を確認できません（state 不一致）。もう一度ログインしてください。"); }
   if (Date.now() - pending.createdAt > 600000) throw new Error("ログインの有効時間（10分）を過ぎました。もう一度ログインしてください。");
   if (!/^[\w-]{43}$/.test(parsed.searchParams.get("code") ?? "")) throw new Error("ログインの応答を確認できません（code 不正）。");
+  globalThis.dispatchEvent?.(new Event("mobile:auth-transition"));
   onStart?.();
   if (location.origin !== origin) {
     // Bundled shell (capacitor://localhost): a cross-origin exchange would put

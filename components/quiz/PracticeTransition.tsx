@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { sendConversion } from "@/lib/billing/conversion-client";
 import { posthogCapture } from "@/lib/posthog";
 import dynamic from "next/dynamic";
+import { FreePracticeReminder } from "./FreePracticeReminder";
 const FeedbackUnlock = dynamic(() => import("./FeedbackUnlock").then(m => m.FeedbackUnlock), { ssr: false });
 
 export function PracticeLoading({ index = 0, total = 0 }: { index?: number; total?: number }) {
@@ -55,6 +56,7 @@ export function PracticeDailyLimit({ resumeHref, freeDaily, onUnlocked }: { rese
       <MonthlyPlanLink returnTo={resumeHref} onClick={start} />
     </DailyLimitActions>
     <MonthlyConditions keepPracticeOpen />
+    {free === 10 && <FreePracticeReminder />}
     <FeedbackUnlock onUnlocked={onUnlocked ?? (() => window.location.reload())} />
   </section>;
 }

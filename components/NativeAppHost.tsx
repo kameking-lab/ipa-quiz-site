@@ -13,11 +13,25 @@ export function NativeAppHost() {
     void import("@/mobile/src/NativeTools").then(m=>setTools(()=>m.NativeTools)).catch(error=>console.error("[native] tools failed to load",error));
     let stopped = false;
     let stopReminders: (() => void) | undefined;
+    const stopListening = () => {
+      void import("@/mobile/src/study-listening").then(({ supportsStudyListening, studyListening }) => {
+        if (supportsStudyListening()) return studyListening.stop();
+      }).catch(() => {});
+    };
+    window.addEventListener("mobile:auth-transition", stopListening);
+    window.addEventListener("mobile:signing-out", stopListening);
+    window.addEventListener("mobile:account-deleted", stopListening);
     const report = (error: unknown) => console.error("[native] study reminders failed", error);
     void import("@/mobile/src/study-reminders").then(({ startWebStudyReminders }) => {
       if (!stopped) stopReminders = startWebStudyReminders(path => router.push(path), report);
     }).catch(report);
-    return () => { stopped = true; stopReminders?.(); };
+    return () => {
+      stopped = true;
+      stopReminders?.();
+      window.removeEventListener("mobile:auth-transition", stopListening);
+      window.removeEventListener("mobile:signing-out", stopListening);
+      window.removeEventListener("mobile:account-deleted", stopListening);
+    };
   }, [router]);
   if (pathname.startsWith("/billing")) return null;
   // Until the tools chunk arrives, hold the height of their first row (only

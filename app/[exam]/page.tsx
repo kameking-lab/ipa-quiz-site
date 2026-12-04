@@ -43,6 +43,7 @@ import { Button } from "@/components/ui/button";
 import dynamic from "next/dynamic";
 import { FirstPracticeEntry, FIRST_PRACTICE_EXAMS } from "@/components/exam/FirstPracticeEntry";
 import { ExamBrowseTabs, ExamYearLink } from "@/components/exam/ExamBrowseTabs";
+import { StudyListeningEntry } from "@/components/exam/StudyListeningEntry";
 import { ExamTopBrowse } from "@/components/exam/ExamTopBrowse";
 import { ExamTopGuide } from "@/components/exam/ExamTopGuide";
 import { ExamPastQuestionGuide } from "@/components/exam/ExamPastQuestionGuide";
@@ -300,6 +301,7 @@ export default async function ExamTopPage({
             </Button>
           )}
         </section>}
+          <StudyListeningEntry key={code} exam={code} />
           <ExamListeningLink exam={code} />
           {latest && hygiene && <ul className="mt-3" aria-label="最新の公表問題"><ExamYearLink item={latest} exam={code} /></ul>}
           {!regionalScheduleUrl && <NextExamSchedule exam={code} />}

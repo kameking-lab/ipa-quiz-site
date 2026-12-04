@@ -38,6 +38,8 @@ export type PostHogEventName =
   | "referral_practice_clicked"
   | "practice_free_limit_reached"
   | "practice_upgrade_clicked"
+  | "study_listening_started"
+  | "study_listening_upgrade_clicked"
   | "checkout_started"
   | "checkout_completed"
   | "question_answered"

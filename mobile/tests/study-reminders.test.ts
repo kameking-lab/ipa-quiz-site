@@ -3,14 +3,14 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createPacePlan, type PacePlan } from "@/lib/study-plan/pace";
 import {
   changeStudyReminder, clearStudyReminders, observeStudyReminderTap, readStudyReminder, refreshStudyReminders,
-  startWebStudyReminders, supportsStudyReminders,
+  scheduleFreePracticeReminder, startWebStudyReminders, supportsStudyReminders,
 } from "../src/study-reminders";
 
 const mocks = vi.hoisted(() => ({
   device: { isNativePlatform: vi.fn(), getPlatform: vi.fn(), isPluginAvailable: vi.fn() },
   app: { addListener: vi.fn() },
   plugin: { getPending: vi.fn(), cancel: vi.fn(), schedule: vi.fn(), checkPermissions: vi.fn(), requestPermissions: vi.fn(), addListener: vi.fn() },
-  storage: { get: vi.fn(), set: vi.fn() }, plans: vi.fn(), attempts: vi.fn(),
+  storage: { get: vi.fn(), set: vi.fn() }, plans: vi.fn(), attempts: vi.fn(), flags: vi.fn(),
 }));
 vi.mock("@capacitor/core", () => ({ Capacitor: mocks.device }));
 vi.mock("@capacitor/app", () => ({ App: mocks.app }));
@@ -18,6 +18,10 @@ vi.mock("@capacitor/local-notifications", () => ({ LocalNotifications: mocks.plu
 vi.mock("@capacitor/preferences", () => ({ Preferences: mocks.storage }));
 vi.mock("@/lib/study-plan/pace-storage", () => ({ listPacePlans: mocks.plans }));
 vi.mock("@/lib/study-plan/client", () => ({ paceAttempts: mocks.attempts }));
+vi.mock("../src/study-listening", () => ({
+  loadStudyFlags: mocks.flags,
+  supportsStudyListening: () => mocks.device.isPluginAvailable("StudyListening"),
+}));
 
 const now = new Date(2026, 10, 23, 9);
 const { plugin, storage } = mocks;
@@ -34,7 +38,8 @@ beforeEach(() => {
   vi.stubGlobal("window", Object.assign(new EventTarget(), { Capacitor: mocks.device }));
   mocks.device.isNativePlatform.mockReturnValue(true);
   mocks.device.getPlatform.mockReturnValue("ios");
-  mocks.device.isPluginAvailable.mockReturnValue(true);
+  mocks.device.isPluginAvailable.mockImplementation(name => name === "LocalNotifications");
+  mocks.flags.mockResolvedValue({ reminder: true });
   mocks.plans.mockReturnValue([plan]);
   mocks.attempts.mockReturnValue([]);
   store = null;
@@ -53,6 +58,19 @@ beforeEach(() => {
 });
 
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+it("reserves tomorrow only once on the supported app and skips a disabled reminder", async () => {
+  mocks.device.isPluginAvailable.mockReturnValue(true);
+  mocks.flags.mockResolvedValueOnce({ reminder: false });
+  expect(await scheduleFreePracticeReminder()).toBe("unavailable");
+  expect(plugin.schedule).not.toHaveBeenCalled();
+  expect(await scheduleFreePracticeReminder()).toBe("scheduled");
+  expect(await scheduleFreePracticeReminder()).toBe("scheduled");
+  expect(plugin.schedule).toHaveBeenCalledOnce();
+  expect(pending.get(11999)).toMatchObject({
+    body: "今日の10問が使えます", schedule: { at: new Date(2026, 10, 24, 9), repeats: false },
+  });
+});
 
 it("only prompts when enabling and sends one-shot iOS payloads with exact IDs, times and text", async () => {
   plugin.checkPermissions.mockResolvedValue({ display: "prompt" });
