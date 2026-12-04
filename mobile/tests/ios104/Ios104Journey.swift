@@ -1,3 +1,4 @@
+import Darwin
 import StoreKitTest
 import XCTest
 
@@ -7,10 +8,10 @@ final class Ios104Journey: XCTestCase {
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
 
     private func save(_ stage: String) {
-        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        shot.name = stage
-        shot.lifetime = .keepAlways
-        add(shot)
+        // The host captures the display without a blocking XCTest screenshot request.
+        print("IOS104_SCREENSHOT \(stage)")
+        fflush(stdout)
+        Thread.sleep(forTimeInterval: 2)
     }
 
     private func text(_ label: String) -> XCUIElement {
@@ -92,7 +93,7 @@ final class Ios104Journey: XCTestCase {
             tap("解答する")
             let correct = text("正解")
             _ = try XCTUnwrap(correct.waitForExistence(timeout: 10) ? correct : nil, "Question \(question) did not show the result")
-            save(String(format: "03-answer-%02d", question))
+            if [1, 5, 10].contains(question) { save(String(format: "03-answer-%02d", question)) }
             tap(question == 10 ? "結果を見る" : "次の問題")
         }
         XCTAssertTrue(text("10問中10問正解").waitForExistence(timeout: 15))

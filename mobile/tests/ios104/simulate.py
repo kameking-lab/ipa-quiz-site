@@ -5,9 +5,11 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import signal
 import struct
 import subprocess
+from threading import Event, Thread
 import wave
 
 from asc_simulators import TYPE_PREFIX, RUNTIME_PREFIX, compatible, version_number
@@ -63,6 +65,29 @@ def run_logged(path, command, timeout, env=None):
                 print(line.decode(errors="replace"), end="", flush=True)
 
 
+def capture_stages(test_log, output, udid, done, captures):
+    images = output / "screenshots"
+    images.mkdir()
+    marker = re.compile(r"\bIOS104_SCREENSHOT ([0-9]{2}[a-z]?-[a-z0-9-]+)\b")
+    with test_log.open(encoding="utf-8", errors="replace") as activity, (output / "screenshots.log").open("wb") as log:
+        while True:
+            line = activity.readline()
+            if not line:
+                if done.wait(0.1):
+                    break
+                continue
+            if match := marker.search(line):
+                stage = match[1]
+                path = images / f"{stage}.png"
+                try:
+                    result = subprocess.run(["xcrun", "simctl", "io", udid, "screenshot", str(path)],
+                                            stdout=log, stderr=subprocess.STDOUT, timeout=8)
+                    captures[stage] = result.returncode == 0 and path.is_file() and path.stat().st_size > 0
+                except (OSError, subprocess.TimeoutExpired) as error:
+                    log.write(f"{stage}: {error}\n".encode())
+                    captures[stage] = False
+
+
 def run_journey(size, model, runtime):
     output = Path("build/ios104-simulator") / size
     output.mkdir(parents=True, exist_ok=False)
@@ -90,8 +115,21 @@ def run_journey(size, model, runtime):
                 ["xcrun", "simctl", "io", udid, "recordVideo", "--codec=h264", str(output / "journey.mp4")],
                 stdout=log, stderr=subprocess.STDOUT,
             )
-        status = run_logged(output / "test.log", [*command, "-resultBundlePath", str(result), "test-without-building"],
-                            timeout=900, env={**os.environ, "TEST_RUNNER_IOS104_MAX_TEXT": "1"})
+        test_log = output / "test.log"
+        test_log.touch()
+        done = Event()
+        captures = {}
+        reader = Thread(target=capture_stages, args=(test_log, output, udid, done, captures), daemon=True)
+        reader.start()
+        try:
+            status = run_logged(test_log, [*command, "-resultBundlePath", str(result), "test-without-building"],
+                                timeout=900, env={**os.environ, "TEST_RUNNER_IOS104_MAX_TEXT": "1"})
+        finally:
+            done.set()
+            reader.join(timeout=15)
+        if status == 0 and (reader.is_alive() or "17-online-resumed" not in captures or not all(captures.values())):
+            print(f"Missing or failed stage screenshots: {captures}", flush=True)
+            status = 1
         if result.is_dir():
             with (output / "summary.json").open("w") as summary:
                 subprocess.call(["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(result)],
