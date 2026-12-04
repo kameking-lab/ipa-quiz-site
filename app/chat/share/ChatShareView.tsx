@@ -66,7 +66,7 @@ export function ChatShareView() {
   }
 
   const examName = examLabel(payload.exam);
-  const yearSeason = formatYearSeason(payload.year, payload.season);
+  const yearSeason = formatYearSeason(payload.year, payload.season, payload.exam);
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">

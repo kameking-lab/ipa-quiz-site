@@ -1,5 +1,6 @@
 "use client";
 
+import { SiteAnchor } from "@/components/navigation/SiteLink";
 import * as React from "react";
 import { Layers } from "lucide-react";
 import type { RelatedQuestion } from "@/lib/copilot/header-codec";
@@ -44,7 +45,7 @@ function RelatedQuestionRow({
   messageIndex?: number;
 }) {
   return (
-    <a
+    <SiteAnchor
       href={item.url}
       target="_blank"
       rel="noopener noreferrer"
@@ -76,6 +77,6 @@ function RelatedQuestionRow({
           {item.preview}
         </p>
       </div>
-    </a>
+    </SiteAnchor>
   );
 }

@@ -17,6 +17,7 @@ import { isPracticeReadyQuestion, shuffleChoices } from "@/lib/questions/filter"
 import { choiceDisplayLabel } from "@/lib/questions/display";
 import { defaultPracticeSession, parsePracticeSession } from "@/lib/questions/practice-session";
 import { GET as assetGET } from "@/app/api/qualification-assets/khk-kagaku/[file]/route";
+import { checkedPreviousExplanation } from "../fixtures/updated-explanations";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -68,11 +69,12 @@ describe("KHK official-source and practice registration", () => {
     expect(published2026).toHaveLength(205);
     expect(published2026.every(q => q.year === 2026 && q.publicAllowed && !q.needsReview)).toBe(true);
     const approved = [...PUBLIC_KHK_KAGAKU_QUESTIONS, ...published2026];
-    expect(QUESTIONS_BY_EXAM["khk-kagaku"]).toEqual(approved);
+    const synchronous = QUESTIONS_BY_EXAM["khk-kagaku"];
+    expect(synchronous?.map(question => checkedPreviousExplanation(question))).toEqual(approved);
     expect(ALL_QUIZ_EXAM_CODES).toContain("khk-kagaku");
     expect(getRegisteredExamCodes()).toContain("khk-kagaku");
     expect(getAvailableExams()).toContain("khk-kagaku");
-    expect(await getQuestionsForExam("khk-kagaku")).toEqual(approved);
+    expect(await getQuestionsForExam("khk-kagaku")).toEqual(synchronous);
   });
 
   it("references all 49 original images and blocks every image when publication is closed", async () => {

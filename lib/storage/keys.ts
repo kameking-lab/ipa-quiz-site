@@ -4,6 +4,7 @@ export const LS_KEYS = {
   mobileInstalled: "ipa-quiz:mobile-installed:v1",
   mobileInstallNudge: "ipa-quiz:mobile-install-nudge:v1",
   achievementFirstDay: "ipa-quiz:achievement-first-day:v1",
+  achievementPassDay: "ipa-quiz:achievement-pass-day:v1",
   achievementGoalDays: "ipa-quiz:achievement-goal-days:v1",
   achievementCardDay: "ipa-quiz:achievement-card-day:v1",
   achievementStreakDay: "ipa-quiz:achievement-streak-day:v1",

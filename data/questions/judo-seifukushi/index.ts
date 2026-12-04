@@ -27,4 +27,8 @@ export const JUDO_SEIFUKUSHI_QUESTIONS: Question[] = appendReplenishedQuestions(
   afternoon2023,
   round31Afternoon,
   pm2021,
-]);
+]).map(question => {
+  if (question.session !== "am") return question;
+  const tag = question.qNumber <= 50 ? "必修問題" : "一般問題";
+  return question.topicTags.includes(tag) ? question : { ...question, topicTags: [...question.topicTags, tag] };
+});

@@ -2,6 +2,7 @@ import Link from "@/components/navigation/IntentLink";
 import { ChevronRight } from "lucide-react";
 import type { ExamCode } from "@/lib/questions/types";
 import { isMockExamCode } from "@/lib/mock-exam/config";
+import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 
 export interface YearItem {
   key: string;
@@ -22,7 +23,7 @@ interface Props {
   categories: CategoryItem[];
 }
 
-function YearLink({ exam, item: g }: { exam: ExamCode; item: YearItem }) {
+export function ExamYearLink({ exam, item: g }: { exam: ExamCode; item: YearItem }) {
   return <li><Link prefetch={false} href={`/${exam}/${g.key}`} className="group flex min-h-16 items-center justify-between gap-3 rounded-xl border border-border bg-card p-3.5 text-sm transition hover:border-primary/40 hover:shadow-sm"><span className="min-w-0 font-medium">{g.label}{g.coverage && <span className="mt-1 block text-xs font-normal text-muted-foreground">{g.coverage}</span>}{g.missingSpecialist && <span className="mt-1 block text-xs font-normal text-amber-700 dark:text-amber-300">午前IIは未収録</span>}</span><span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground"><span className="rounded-full bg-muted px-2 py-0.5 font-semibold">{g.count}問</span><ChevronRight aria-hidden="true" className="h-4 w-4" /></span></Link></li>;
 }
 
@@ -36,8 +37,8 @@ export function ExamBrowseTabs({ exam, years, categories }: Props) {
           </p>
         ) : (
           <div>
-            <ul className="grid gap-2 sm:grid-cols-2">{years.slice(0, 4).map((item) => <YearLink key={item.key} item={item} exam={exam} />)}</ul>
-            {years.length > 4 && <details className="group mt-3 rounded-xl border border-border"><summary className="flex min-h-12 cursor-pointer items-center justify-between px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">以前の年度・回も見る（残り{years.length - 4}件）<ChevronRight aria-hidden="true" className="h-4 w-4 transition group-open:rotate-90" /></summary><ul className="grid gap-2 p-3 pt-0 sm:grid-cols-2">{years.slice(4).map((item) => <YearLink key={item.key} item={item} exam={exam} />)}</ul></details>}
+            <ul className="grid gap-2 sm:grid-cols-2">{years.slice(0, 4).map((item) => <ExamYearLink key={item.key} item={item} exam={exam} />)}</ul>
+            {years.length > 4 && <details className="group mt-3 rounded-xl border border-border"><summary className="flex min-h-12 cursor-pointer items-center justify-between px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">以前の年度・回も見る（残り{years.length - 4}件）<ChevronRight aria-hidden="true" className="h-4 w-4 transition group-open:rotate-90" /></summary><ul className="grid gap-2 p-3 pt-0 sm:grid-cols-2">{years.slice(4).map((item) => <ExamYearLink key={item.key} item={item} exam={exam} />)}</ul></details>}
           </div>
         )}
       </section>
@@ -56,7 +57,7 @@ export function ExamBrowseTabs({ exam, years, categories }: Props) {
                   prefetch={false}
                   className="group flex min-h-16 items-center justify-between gap-3 rounded-xl border border-border bg-card p-3.5 text-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
                 >
-                  <span className="min-w-0 break-words font-medium text-foreground">{c.category}</span>
+                  <span className="min-w-0 break-words font-medium text-foreground">{practiceCategoryLabel(c.category, exam)}</span>
                   <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
                     <span className="rounded-full bg-muted px-2 py-0.5 font-semibold">
                       {c.count}問

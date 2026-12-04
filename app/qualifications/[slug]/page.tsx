@@ -30,5 +30,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function QualificationGroupPage({ params }: Props) {
   const { group, children } = await findGroup(params);
-  return <QualificationGroupOptions name={group.name} selectLabel={group.selectLabel} options={children} backHref="/qualifications" backLabel="資格一覧" />;
+  return <QualificationGroupOptions name={group.name} selectLabel={group.selectLabel} options={children} backHref="/qualifications" backLabel="資格一覧" scheduleUrl={group.scheduleUrl} />;
 }

@@ -9,14 +9,12 @@ import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { questionPagePath } from "@/lib/seo/question-url";
 import { getQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
 import { createPublicRelationResources } from "./catalog.mjs";
-import { selectCuratedRelations, type CuratedEdge } from "./curated.mjs";
+import { selectCuratedRelations } from "./curated.mjs";
+import { CURATED_EDGES, hasCuratedLearningRelations } from "./curated-origins";
 import type { RelationResource } from "./model.mjs";
-import authored from "./curated-data.json";
 
-const edges = authored as readonly CuratedEdge[];
-const questionIds = new Set(edges.flatMap(edge => [edge.source, edge.target])
+const questionIds = new Set(CURATED_EDGES.flatMap(edge => [edge.source, edge.target])
   .filter(resource => resource.kind === "question").map(resource => resource.id));
-const origins = new Set(edges.map(edge => JSON.stringify([edge.source.kind, edge.source.id])));
 
 // Use current application admission and URL rules. The author fixture is never imported.
 const resources = cache(() => {
@@ -32,6 +30,6 @@ const resources = cache(() => {
 });
 
 export function currentLearningRelations(origin: Pick<RelationResource, "kind" | "id">, placement?: string) {
-  if (!origins.has(JSON.stringify([origin.kind, origin.id]))) return null;
-  return selectCuratedRelations(resources(), edges, origin, placement);
+  if (!hasCuratedLearningRelations(origin)) return null;
+  return selectCuratedRelations(resources(), CURATED_EDGES, origin, placement);
 }

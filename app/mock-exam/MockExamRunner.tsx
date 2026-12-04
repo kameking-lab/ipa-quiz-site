@@ -1,6 +1,7 @@
 "use client";
 import { useNativeQuestionGrant, NativeAccessState } from "@/mobile/shared/NativeQuestionGate";
-import { isAcceptedAnswer, formatAcceptedAnswers, getChoiceKeys } from "@/lib/questions/answers";
+import { isAcceptedAnswer, getChoiceKeys } from "@/lib/questions/answers";
+import { choiceDisplayLabel } from "@/lib/questions/display";
 
 import * as React from "react";
 import Link from "@/components/navigation/IntentLink";
@@ -303,7 +304,7 @@ export function MockExamRunner({ questions, config, onFinish, resumeFrom }: Prop
                     }`}
                   >
                     <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-xs font-bold dark:bg-zinc-800">
-                      {k}
+                      {choiceDisplayLabel(config.exam, k)}
                     </span>
                     {text}
                   </button>
@@ -636,7 +637,8 @@ function ResultView({
               aria-labelledby="result-wrong"
             >
               {displayWrong.map(({ q, i, userAns }) => {
-                const correctKey = formatAcceptedAnswers(q.answer);
+                const correctKey = (Array.isArray(q.answer) ? q.answer : [q.answer])
+                  .map(key => choiceDisplayLabel(config.exam, key as ChoiceKey)).join("・");
                 const correctText = (Array.isArray(q.answer) ? q.answer : [q.answer]).map(key => q.choices?.[key as ChoiceKey]).filter(Boolean).join(" ／ ");
                 const userText = userAns ? q.choices?.[userAns] : undefined;
                 return (
@@ -655,7 +657,7 @@ function ResultView({
                       {userAns ? (
                         <div className="flex items-start gap-1 text-rose-600 dark:text-rose-400">
                           <span className="mt-0.5 shrink-0 font-bold" aria-hidden="true">✗</span>
-                          <span>あなたの回答: {userAns} — {userText ?? ""}</span>
+                          <span>あなたの回答: {choiceDisplayLabel(config.exam, userAns)} — {userText ?? ""}</span>
                         </div>
                       ) : (
                         <div className="text-zinc-400">未回答</div>

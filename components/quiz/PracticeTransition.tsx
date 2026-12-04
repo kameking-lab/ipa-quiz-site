@@ -42,7 +42,7 @@ export function PracticeDailyLimit({ resumeHref, freeDaily, onUnlocked }: { rese
     posthogCapture("practice_upgrade_clicked", { source: "daily_limit" });
     try { saveQuizReturn(window.sessionStorage, resumeHref); } catch { /* The link itself carries the return path. */ }
   };
-  return <section aria-labelledby="practice-limit-title" className="p3-page p3-limit study-column space-y-4 pb-8">
+  return <section data-native-banner-exclude aria-labelledby="practice-limit-title" className="p3-page p3-limit study-column space-y-4 pb-8">
     <div className="p3-landscape p3-hero">
       <h2 id="practice-limit-title" className="self-center text-xl font-bold">今日の無料{free}問はここまで</h2>
       <P3Mascot exam="" />

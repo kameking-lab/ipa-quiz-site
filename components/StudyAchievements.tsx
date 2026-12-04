@@ -4,23 +4,21 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import Image from "next/image";
 import { StudyShareButton } from "./StudyShareButton";
 import { MobileInstallNudge } from "@/components/pwa/MobileInstallNudge";
-import { trackEvent } from "@/lib/analytics/events";
+import { StudyReviewAfterResult } from "@/components/StudyReviewAfterResult";
 import { readSession } from "@/lib/motivation/session";
 import { CARD_LABELS, cardImagePath, cardQualification, cardSharePath, type StudyCard } from "@/lib/sharing/card";
-import { countGoalDay, initializeStudyMilestones, reserveStudyCard, shownStreakToday } from "@/lib/sharing/milestone-storage";
-import { achievementKind, completedDailyGoal, qualifiesForReview, rangeProgress } from "@/lib/sharing/milestones";
+import { countGoalDay, initializeStudyMilestones, rememberStudyPass, reserveStudyCard, shownStreakToday } from "@/lib/sharing/milestone-storage";
+import { achievementKind, completedDailyGoal, rangeProgress } from "@/lib/sharing/milestones";
 import { jstDateString } from "@/lib/streak/core";
 import { readStreak, recordStudyToday, STREAK_100_DAY_EVENT } from "@/lib/streak/storage";
 import { readSettings } from "@/lib/storage/settings";
 import { listPacePlans } from "@/lib/study-plan/pace-storage";
 import { loadPlanCatalog, paceAttempts } from "@/lib/study-plan/client";
 import { orderedPlanQuestions, planOldestYear, type PacePlan, type PlanQuestion } from "@/lib/study-plan/pace";
-import { nativeClient } from "@/mobile/shared/contracts";
 
-export type StudyMoment = { exam: string; at: number; streak: number; id?: string; passed?: boolean };
+export type StudyMoment = { exam: string; at: number; streak: number; id?: string; passed?: boolean; correct?: boolean };
 export type PlanStudyScope = { plan: PacePlan; catalog: readonly PlanQuestion[]; ids: string[]; day: string };
 export const PlanStudyContext = createContext<PlanStudyScope | null>(null);
-const REVIEW_DELAY_MS = 1500;
 const MAX_MOMENT_AGE = 5 * 60_000;
 
 export function useAnswerStudyMoment() {
@@ -29,7 +27,7 @@ export function useAnswerStudyMoment() {
     if (!readSettings().recordHistory) { setMoment(undefined); return; }
     const { state, reachedMilestone } = recordStudyToday();
     if (reachedMilestone === 100) window.dispatchEvent(new Event(STREAK_100_DAY_EVENT));
-    setMoment(correct ? { exam, id, at, streak: state.currentStreak } : undefined);
+    setMoment({ exam, id, at, correct, streak: state.currentStreak });
   }, []);
   return { moment, recordMoment };
 }
@@ -38,9 +36,13 @@ export function AnswerStudyShare({ moment, id, path, title }: { moment?: StudyMo
   const scope = useContext(PlanStudyContext);
   const deferToResults = scope?.ids.at(-1) === id;
   const questionShare = <StudyShareButton key={id} kind="question" path={path} title={title} />;
-  return moment?.id === id && !deferToResults
-    ? <StudyAchievement key={moment.at} moment={moment} scope={scope} fallback={questionShare} immediateFallback />
-    : questionShare;
+  const answer = moment?.id === id && !deferToResults ? moment : undefined;
+  return <>
+    {answer && <StudyReviewAfterResult dailyAnswerAt={answer.at} />}
+    {answer?.correct
+      ? <StudyAchievement key={answer.at} moment={answer} scope={scope} fallback={questionShare} immediateFallback />
+      : questionShare}
+  </>;
 }
 
 export function PlanCompletionShare({ answered }: { answered: number }) {
@@ -65,11 +67,13 @@ export function StudyAchievement({ moment, scope, goal = false, fallback = null,
   moment: StudyMoment; scope?: PlanStudyScope | null; goal?: boolean; fallback?: ReactNode; immediateFallback?: boolean;
 }) {
   const [result, setResult] = useState<StudyCard | null>();
-  const [review, setReview] = useState(false);
   const exam = moment.exam;
   useEffect(() => {
     const today = jstDateString();
-    const goalCount = goal && jstDateString(new Date(moment.at)) === today ? countGoalDay(today) : 0;
+    if (jstDateString(new Date(moment.at)) === today) {
+      if (goal) countGoalDay(today);
+      if (moment.passed) rememberStudyPass(today);
+    }
     if (Date.now() - moment.at > MAX_MOMENT_AGE || jstDateString(new Date(moment.at)) !== today
       || !initializeStudyMilestones(today)) {
       setResult(null);
@@ -78,7 +82,6 @@ export function StudyAchievement({ moment, scope, goal = false, fallback = null,
     const controller = new AbortController();
     const streak = shownStreakToday(today) ? 0 : moment.streak;
     const plan = scope?.plan ?? listPacePlans().find(plan => plan.exam === exam && (!plan.result || moment.passed));
-    if (qualifiesForReview({ passed: !!moment.passed, streak, goalCount }) && nativeClient()) setReview(true);
     const snapshot = async () => {
       if (!plan && !achievementKind({ passed: !!moment.passed, lap: false, streak, goal })) return null;
       const catalog = scope?.catalog ?? await loadPlanCatalog(exam, controller.signal);
@@ -100,19 +103,6 @@ export function StudyAchievement({ moment, scope, goal = false, fallback = null,
     });
     return () => controller.abort();
   }, [exam, goal, moment, scope]);
-
-  useEffect(() => {
-    if (!review) return;
-    let active = true;
-    const timer = window.setTimeout(() => {
-      if (document.visibilityState !== "visible" || location.pathname.startsWith("/billing")
-        || document.querySelector("#native-settings, [role=dialog][data-state=open]")) return;
-      void import("@/mobile/src/study-review").then(async ({ requestStudyReview }) => {
-        if (active && await requestStudyReview()) trackEvent({ name: "review_prompt" });
-      }).catch(() => {});
-    }, REVIEW_DELAY_MS);
-    return () => { active = false; window.clearTimeout(timer); };
-  }, [review]);
 
   if (!result) return result === null || immediateFallback ? fallback : null;
   const qualification = cardQualification(exam)!;

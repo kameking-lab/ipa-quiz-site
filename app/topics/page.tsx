@@ -81,7 +81,7 @@ export default function TopicsIndexPage() {
   };
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
+    <main data-native-banner-page className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
       <JsonLd data={jsonLd} />
 
       <nav aria-label="パンくずリスト" className="mb-4 text-xs text-muted-foreground">

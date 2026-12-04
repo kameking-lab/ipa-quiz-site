@@ -209,7 +209,7 @@ export function HomeReturningHeader({ recommendationPool }: Props) {
             続きから解く
           </h1>
           <p className="mt-1 text-sm font-medium text-foreground">
-            {formatYearSeason(lastQuestion.year, lastQuestion.season)}{" "}
+            {formatYearSeason(lastQuestion.year, lastQuestion.season, lastQuestion.exam)}{" "}
             {examLabel(lastQuestion.exam)} 問 {lastQuestion.qNumber}{lastQuestion.part ? `(${lastQuestion.part})` : ""}
           </p>
           {(accuracy || streak > 0) && (
@@ -268,7 +268,7 @@ export function HomeReturningHeader({ recommendationPool }: Props) {
                     {r.exam}
                   </span>
                   <span className="ml-1 text-foreground">
-                    {formatYearSeason(r.year, r.season)} 問 {r.qNumber}
+                    {formatYearSeason(r.year, r.season, r.exam)} 問 {r.qNumber}
                   </span>
                   <span className="mt-1 block truncate text-[11px] text-muted-foreground">
                     {r.category}

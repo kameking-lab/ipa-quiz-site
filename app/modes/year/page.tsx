@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { examLabel, formatYearSeason } from "@/lib/utils";
 import type { ExamCode, Season, Session } from "@/lib/questions/types";
-import { practiceSessionLabel } from "@/lib/questions/practice-session";
+import { questionPracticeSessionLabel } from "@/lib/questions/practice-session";
 import { countByExam, examMetaDescription } from "@/lib/seo/exam-meta";
 import { questionSourceEdition } from "@/lib/questions/source-label";
 
@@ -38,39 +38,12 @@ function isExamCode(s: unknown): s is ExamCode {
   return typeof s === "string" && (VALID_EXAMS as string[]).includes(s);
 }
 
-function sessionLabel(session: Session, exam: ExamCode): string {
-  if (exam === "kisho" || exam === "kenchiku-setsubishi" || exam === "chizai2" || exam === "kanteishi" || exam === "kaikeishi") return practiceSessionLabel(session, exam);
-  if (exam === "gijutsushi1-kikai" || exam.startsWith("khk-reito-")) return practiceSessionLabel(session, exam);
-  if (session === "houki" || session === "hoki" || session === "kogaku" || session === "kiso" || session === "kogaku-a" || session === "kogaku-b") return practiceSessionLabel(session);
-  if (["keizai", "zaimu", "kigyo", "unei", "keiei-houmu", "keiei-joho", "chusho-seisaku"].includes(session)) return practiceSessionLabel(session);
-  if (session === "rousai" || session === "koyou" || session === "kenpo" || session === "kounen" || session === "kokunen" || session === "ippan" || session === "sentaku") return practiceSessionLabel(session);
-  switch (session) {
-    case "am":
-      return "午前";
-    case "am1":
-      return "午前I";
-    case "am2":
-      return "午前II";
-    case "kamoku-a":
-      return "科目A";
-    case "kamoku-b":
-      return "科目B";
-    case "pm":
-      return "午後";
-    case "pm1":
-      return "午後I";
-    case "pm2":
-      return "午後II";
-    default:
-      return session;
-  }
-}
-
 interface YearGroup {
   year: number;
   season: Season;
   session: Session;
   count: number;
+  sessionLabels: Set<string>;
   sourceLabel?: string;
 }
 
@@ -89,13 +62,16 @@ export default async function YearModePage({
     if (q.session === "pm" || q.session === "pm1" || q.session === "pm2") continue;
     const key = `${q.year}-${q.season}-${q.session}`;
     const existing = groups.get(key);
-    if (existing) existing.count++;
-    else
+    if (existing) {
+      existing.count++;
+      existing.sessionLabels.add(questionPracticeSessionLabel(q));
+    } else
       groups.set(key, {
         year: q.year,
         season: q.season,
         session: q.session,
         count: 1,
+        sessionLabels: new Set([questionPracticeSessionLabel(q)]),
         sourceLabel: exam === "eisei1" || exam === "eisei2" ? questionSourceEdition(q) : undefined,
       });
   }
@@ -108,7 +84,7 @@ export default async function YearModePage({
   const total = items.reduce((acc, it) => acc + it.count, 0);
 
   return (
-    <main className="relative flex-1">
+    <main data-native-banner-page className="relative flex-1">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-radial-spotlight"
@@ -156,10 +132,10 @@ export default async function YearModePage({
                       #{String(idx + 1).padStart(2, "0")}
                     </div>
                     <div className="text-base font-semibold text-foreground">
-                      {label} {sessionLabel(item.session, exam)}
+                      {label} {[...item.sessionLabels].join("・")}
                     </div>
                     <div className="mt-1 text-lg font-bold text-primary">
-                      {item.sourceLabel ?? (exam === "riku-tech1" && item.season === "july" ? `${item.year}年7月試験` : formatYearSeason(item.year, item.season))}
+                      {item.sourceLabel ?? (exam === "riku-tech1" && item.season === "july" ? `${item.year}年7月試験` : formatYearSeason(item.year, item.season, exam))}
                     </div>
                     <div className="mt-1 text-xs text-muted-foreground">
                       収録 {item.count} 問

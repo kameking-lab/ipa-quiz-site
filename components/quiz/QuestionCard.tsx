@@ -1,3 +1,4 @@
+import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
 import { QuestionFigures } from "./QuestionFigures";
 import { hasUnrenderableContent } from "@/lib/questions/content-quality";
@@ -32,7 +33,7 @@ export function QuestionCard({
             ? <strong className="basis-full font-display text-3xl leading-tight tabular-nums">{questionDisplayNumber(question)}</strong>
             : <Badge variant="default">{questionDisplayNumber(question)}</Badge>}
           {question.explanationCoverage === "official-summary" && <Badge variant="outline">公式正答と一般解説</Badge>}
-          <Badge variant="default">{question.category}</Badge>
+          <Badge variant="default">{practiceCategoryLabel(question.category, question.exam)}</Badge>
           {question.topicTags.slice(0, 3).map((t) => (
             <Badge key={t} variant="outline">
               #{t}

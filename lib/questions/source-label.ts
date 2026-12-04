@@ -2,10 +2,11 @@ import type { Question } from "./types";
 import { isTokyoRegistrationSource } from "./source-link";
 import { examLabelAt } from "@/lib/exam-naming/history";
 import { formatYearSeason } from "@/lib/utils";
+import { isIpaTop } from "@/lib/seo/ipa-top";
 
 /** exam is the learning filter; the shared AM1 paper is not that exam's AM2. */
 export function questionSourceExam(q: Pick<Question, "exam" | "year" | "season" | "session">): string {
-  return q.session === "am1" && q.exam !== "kenchiku-setsubishi" ? "高度試験共通" : examLabelAt(q.exam, q.year, q.season);
+  return q.session === "am1" && isIpaTop(q.exam) ? "高度試験共通" : examLabelAt(q.exam, q.year, q.season);
 }
 
 /** 公式冊子の表紙で照合した回次・実施年。保存年や既存URLは年度/実施年が混在するため表示に使わない。 */
@@ -44,6 +45,12 @@ const VERIFIED_MEDICAL_EDITIONS: Readonly<Record<string, Readonly<Record<string,
 };
 
 export function questionSourceEdition(q: Pick<Question, "year" | "season" | "sourcePdfUrl"> & Partial<Pick<Question, "exam" | "fiscalYear">>): string {
+  if (q.exam === "eisei1" || q.exam === "eisei2") {
+    const archivedEdition = /\/LC(20\d{2})(11|21)(14|15)\.pdf(?:#page=\d+)?$/i.exec(q.sourcePdfUrl);
+    if (archivedEdition && Number(archivedEdition[1]) === q.year) {
+      return `${q.year}年${archivedEdition[2] === "21" ? 10 : 4}月公表問題`;
+    }
+  }
   if (q.exam === "kenchiku-daiku3" && q.year === 2025 && q.season === "early") {
     return "2025年度前期（2025年7月13日実施）";
   }
@@ -96,6 +103,8 @@ if (q.exam === "biyoshi" && q.year === 2026) {
     if (q.season === "second")
         return "第54回（2026年9月6日実施）";
 }
+if (q.exam === "kikenbutsu-otsu4" && q.year === 2025 && q.season === "published")
+    return "2025年11月公開の出題例";
 if ((q.exam?.startsWith("kikenbutsu-") || q.exam?.startsWith("shobo-setsubishi-")) && q.season === "published")
     return "2026年6月公表版（個別の出題年・回は非公表）";
 if (q.exam?.startsWith("jken-katsuyo")) {
@@ -171,5 +180,5 @@ if (q.year === 2025 && q.season === "annual" &&
   if (q.exam === "tohan" && q.season === "annual" && isTokyoRegistrationSource(q.sourcePdfUrl)) {
     return formatYearSeason(q.year, "tokyo");
   }
-  return formatYearSeason(q.year, q.season);
+  return formatYearSeason(q.year, q.season, q.exam);
 }

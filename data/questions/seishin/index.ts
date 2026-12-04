@@ -1,6 +1,8 @@
 import type { Question } from "@/lib/questions/types";
-import { SHAKAI_2025_SOURCE } from "../shakai";
+import { SHAKAI_2021_SOURCE, SHAKAI_2022_SOURCE, SHAKAI_2025_SOURCE } from "../shakai";
 import { type SsscSource, toSsscQuestion } from "../sssc-welfare";
+import source2021 from "./2021-annual.json";
+import source2022 from "./2022-annual.json";
 import source2024 from "./2024-annual.json";
 import source from "./2025-annual.json";
 
@@ -27,4 +29,26 @@ const SEISHIN_2025_QUESTIONS: Question[] = [
 const SEISHIN_2024_QUESTIONS: Question[] = SEISHIN_2024_SOURCE.questions.map((item) =>
   toSsscQuestion("seishin", SEISHIN_2024_SOURCE, SEISHIN_2024_SOURCE.questionPdfs, item));
 
-export const SEISHIN_QUESTIONS: Question[] = [...SEISHIN_2025_QUESTIONS, ...SEISHIN_2024_QUESTIONS];
+/** 第25回（令和4年度）精神保健福祉士国家試験。専門科目80問と、社会福祉士第35回と同一の共通科目（問76は公式が全員に得点としたため除外）。 */
+const SEISHIN_2022_SOURCE = source2022 as SsscSource;
+const SEISHIN_2022_QUESTIONS: Question[] = [
+  ...SEISHIN_2022_SOURCE.questions.map((item) =>
+    toSsscQuestion("seishin", SEISHIN_2022_SOURCE, SEISHIN_2022_SOURCE.questionPdfs, item)),
+  ...SHAKAI_2022_SOURCE.questions
+    .filter((item) => item.session === "kyotsu")
+    .map((item) => toSsscQuestion("seishin", SEISHIN_2022_SOURCE, SHAKAI_2022_SOURCE.questionPdfs, item)),
+];
+
+/** 第24回（令和3年度）精神保健福祉士国家試験。専門科目80問と、社会福祉士第34回と同一の共通科目83問。 */
+const SEISHIN_2021_SOURCE = source2021 as SsscSource;
+const SEISHIN_2021_QUESTIONS: Question[] = [
+  ...SEISHIN_2021_SOURCE.questions.map((item) =>
+    toSsscQuestion("seishin", SEISHIN_2021_SOURCE, SEISHIN_2021_SOURCE.questionPdfs, item)),
+  ...SHAKAI_2021_SOURCE.questions
+    .filter((item) => item.session === "kyotsu")
+    .map((item) => toSsscQuestion("seishin", SEISHIN_2021_SOURCE, SHAKAI_2021_SOURCE.questionPdfs, item)),
+];
+
+export const SEISHIN_QUESTIONS: Question[] = [
+  ...SEISHIN_2025_QUESTIONS, ...SEISHIN_2024_QUESTIONS, ...SEISHIN_2022_QUESTIONS, ...SEISHIN_2021_QUESTIONS,
+];

@@ -24,9 +24,6 @@ import selected2024 from "./2024-am-selected.json";
 import completed2025am from "./2025-annual-am-plan5-qe4.json";
 
 
-import selected2024am from "./2024-am-selected.json";
-
-
 import supplement2024am from "./2024-am-supplement.json";
 
 import remaining9 from "./pr759-remaining9.json";
@@ -39,9 +36,6 @@ import reused30 from "./2026-pm-plan5-reused30.json";
 import completion45 from "./2026-pm-plan5-completion45.json";
 
 import completed2025pm from "./2025-annual-pm-completion.json";
-
-const morning2024 = [...selected2024am, ...supplement2024am].sort((a, b) => a.qNumber - b.qNumber);
-
 
 import plan5Am2023 from "./2023-annual-am-plan5.json";
 
@@ -57,6 +51,7 @@ export const RINSHO_KENSAGISHI_QUESTIONS: Question[] = appendReplenishedQuestion
 ].filter(question => question.needsReview === false), [
   lab70Afternoon,
   round69Afternoon,
+  supplement2024am,
   completed2025am,
   plan5Completion,
   reused30,

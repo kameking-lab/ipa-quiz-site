@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, type ComponentProps, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import { useSyncIdentity } from "@/lib/sync/use-sync-identity";
 
 type AccountStatus = "loading" | "authenticated" | "unauthenticated";

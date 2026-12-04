@@ -7,6 +7,9 @@ import additional from "@/data/questions/maritime1/additional-papers.json";
 import { getQuestionsForExam } from "@/lib/questions/get-questions";
 import { gradeNativeB, nativeBQuestionIssue } from "@/lib/questions/native-b";
 import { getQualificationByExamCode } from "@/lib/qualifications/catalog";
+import figureUpdates from "../fixtures/updated-radio-figures.json";
+
+const revisedFigures: Record<string, string[]> = figureUpdates;
 vi.mock("server-only", () => ({}));
 import { GET } from "@/app/api/search/questions/route";
 
@@ -28,10 +31,14 @@ describe("maritime1 accepted local registration", () => {
 
   it("preserves original figures and exact five-slot native B scoring", () => {
     const urls = MARITIME1_QUESTIONS.flatMap((q) => q.imageUrls ?? []);
-    expect(urls).toHaveLength(209);
-    for (const url of urls) {
-      expect(url.startsWith("/questions/maritime1/2026/"), url).toBe(true);
-      expect(existsSync(join(process.cwd(), "public", url.slice(1))), url).toBe(true);
+    expect(urls).toHaveLength(175);
+    for (const q of MARITIME1_QUESTIONS) {
+      const expected = revisedFigures[q.id];
+      const images = q.imageUrls ?? [];
+      if (expected) expect(images, q.id).toEqual(expected);
+      else expect(images.every(url => url.startsWith("/questions/maritime1/2026/")), q.id).toBe(true);
+      expect(q.hasImage, q.id).toBe(images.length > 0);
+      for (const url of images) expect(existsSync(join(process.cwd(), "public", url.slice(1))), url).toBe(true);
     }
     const native = MARITIME1_QUESTIONS.filter((q) => q.nativeB);
     expect(native).toHaveLength(40);

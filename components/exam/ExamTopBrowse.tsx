@@ -1,7 +1,8 @@
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import type { ExamEntryCode } from "@/lib/seo/exam-entry";
 import type { CategoryItem, YearItem } from "@/components/exam/ExamBrowseTabs";
 import { isMockExamCode } from "@/lib/mock-exam/config";
+import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 
 const linkClass = "flex min-h-14 items-center justify-between gap-3 rounded-xl border border-hairline bg-card px-3 py-2 text-sm hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
@@ -22,7 +23,7 @@ export function ExamTopBrowse({ exam, years, categories }: {
   const categoryLink = (item: CategoryItem) => (
     <li key={item.category}>
       <Link prefetch={false} href={`/${exam}/topic/${encodeURIComponent(item.category)}`} className={linkClass}>
-        <span className="min-w-0 font-medium">{item.category}</span>
+        <span className="min-w-0 font-medium">{practiceCategoryLabel(item.category, exam)}</span>
         <span className="shrink-0 text-xs text-muted-foreground">{item.count}問 →</span>
       </Link>
     </li>

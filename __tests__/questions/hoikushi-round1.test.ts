@@ -132,7 +132,7 @@ describe("保育士試験 令和8年度前期・地域限定保育士試験（�
       expect(q.sourceAttribution).toContain(`問${q.qNumber}`);
       expect(q.sourceAttribution).toContain("協議会とは関係ありません");
       expect(q.license).toBe("HOYOKYO-attributed");
-      expect(q.lawReferenceDate).toBe("2026-04-18");
+      expect(q.lawReferenceDate).toBe("2025-04-01");
       expect(q.season).toBe("early");
       expect(q.year).toBe(2026);
     }

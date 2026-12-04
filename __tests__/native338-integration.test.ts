@@ -2,6 +2,7 @@ import { restoreNichimuSourceUrls } from "./fixtures/nichimu-archive";
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { ALL_QUESTIONS, QUESTIONS_BY_EXAM } from "@/data/questions";
 import { RIKU_TECH1_QUESTIONS } from "@/data/questions/riku-tech1";
@@ -121,7 +122,8 @@ describe("three qualification native338 integration", () => {
         assets.add(url);
       }
     }
-    expect(assets.size).toBe(206);
+    expect(assets.size).toBe(185);
+    expect(createHash("sha256").update([...assets].sort().join("\n")).digest("hex")).toBe("f6928e3fb5cc6496ee32386cbf0cf4bedd9bdd59d011e03fd33b3415a717c38e");
     expect(getQualificationByExamCode("land-special1")?.reuseSummary).toContain("13:30 B版72問は未収録");
   });
 });

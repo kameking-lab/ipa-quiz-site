@@ -3,7 +3,7 @@ import { CHUSHO_SECONDARY_ORIGINAL_COUNT } from "@/lib/chusho-secondary/data";
 import { HomeQualificationFinder } from "@/components/home/landing/HomeQualificationFinder";
 import { getHomeDirectory } from "@/lib/home/home-directory";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import { ExternalLink } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -37,7 +37,7 @@ const fp3PracticalCount = FP3_PRACTICAL_EDITIONS.reduce(
 export default function QualificationsPage() {
   const groups = new Map(getPublishedQualificationGroups().map(({ group, children }) => [group.slug, children.length]));
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-16 pt-6 sm:px-6 sm:pt-10">
+    <main data-native-banner-page className="mx-auto w-full max-w-3xl flex-1 px-4 pb-16 pt-6 sm:px-6 sm:pt-10">
       <header className="mb-6">
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">その他資格の過去問</h1>
       </header>

@@ -10,7 +10,7 @@ export const metadata: Metadata = withCanonicalSocialMetadata({
 });
 
 export default function Page() {
-  return <main className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
+  return <main data-native-banner-page className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
     <Link href="/denken2" className="inline-flex min-h-11 items-center text-sm text-primary underline">← 電験二種の一次・二次一覧</Link>
     <h1 className="mt-3 text-3xl font-bold sm:text-4xl">電験二種 二次試験の過去問</h1>
     <p className="mt-4 max-w-3xl leading-8 text-muted-foreground">2025年度（2025/11/16）・2024年度（2024/11/10）の全{SECONDARY_QUESTIONS.length}原問を収録。公式問題の図・数式と標準解答、全小問の解説を確認できます。解答を記入してから正答を開き、記述や計算過程を比較できます。</p>

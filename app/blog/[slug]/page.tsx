@@ -246,7 +246,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
   ) : <BlogPractice key={practice.question.id} {...practice} slug={slug} explanation={<Markdown>{practice.question.explanation}</Markdown>} />);
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-6 sm:py-10">
+    <main data-native-banner-page className="mx-auto w-full max-w-2xl px-4 py-6 sm:py-10">
       <ViewTracker event="blog_viewed" props={{ slug, exam: post.exam ?? null }} />
       <BlogScrollTracker slug={slug} exam={post.exam} />
       <JsonLd data={jsonLd} />
@@ -409,7 +409,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
                       {examLabel(rq.exam)}
                     </span>
                     <span>
-                      {formatYearSeason(rq.year, rq.season)} 問{rq.qNumber}・{rq.category}
+                      {formatYearSeason(rq.year, rq.season, rq.exam)} 問{rq.qNumber}・{rq.category}
                     </span>
                   </div>
                   <p className="line-clamp-2 text-sm leading-relaxed text-zinc-800 group-hover:text-sky-700 dark:text-zinc-100 dark:group-hover:text-sky-300">

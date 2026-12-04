@@ -1,4 +1,5 @@
 import Link from "@/components/navigation/IntentLink";
+import { SiteAnchor } from "@/components/navigation/SiteLink";
 import type { ReactNode } from "react";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { planStartHref } from "@/lib/billing/quiz-return";
@@ -23,10 +24,10 @@ export function DailyLimitActions({ children }: { children: ReactNode }) {
 export function MonthlyPlanLink({ returnTo, onClick, label, describedBy = "monthly-price-amount monthly-terms", keepClickInApp }: {
   returnTo: string; onClick?: () => void; label?: string; describedBy?: string; keepClickInApp?: boolean;
 }) {
-  return <a data-monthly-plan data-keep-click-in-app={keepClickInApp ? "" : undefined} href={planStartHref(returnTo)} onClick={onClick} aria-label={label ?? "月額プランに申し込む"} aria-describedby={describedBy}
+  return <SiteAnchor data-monthly-plan data-keep-click-in-app={keepClickInApp ? "" : undefined} href={planStartHref(returnTo)} onClick={onClick} aria-label={label ?? "月額プランに申し込む"} aria-describedby={describedBy}
     className={monthlyActionClass + " bg-primary text-primary-foreground hover:bg-primary/90"}>
     {label ?? "申し込む"}
-  </a>;
+  </SiteAnchor>;
 }
 
 export function MonthlyConditions({ showTrial = true, keepPracticeOpen = false, signup, contract = false }: { showTrial?: boolean; keepPracticeOpen?: boolean; contract?: boolean;

@@ -2,6 +2,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { cn } from "@/lib/utils";
 import type { Element, RootContent } from "hast";
+import { SiteAnchor } from "@/components/navigation/SiteLink";
 
 // Match only the existing site-authored article notice; quotations retain their style.
 const articleNotices = new Set([
@@ -73,9 +74,10 @@ export function BlogMarkdown({
           ),
           em: ({ ...p }) => <em className="italic" {...p} />,
           a: ({ href, ...p }) => {
+            delete p.node;
             const isInternal = href?.startsWith("/");
             return (
-              <a
+              <SiteAnchor
                 href={href}
                 className="text-sky-700 underline underline-offset-2 hover:text-sky-900 dark:text-sky-300 dark:hover:text-sky-200"
                 {...(isInternal

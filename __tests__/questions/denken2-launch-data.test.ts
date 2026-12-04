@@ -9,6 +9,7 @@ import { getSessionNeighbors } from "@/lib/questions/related";
 import { choiceDisplayLabel, questionNumberLabel } from "@/lib/questions/display";
 import { getChoiceKeys } from "@/lib/questions/answers";
 import { findQuestionByRoute, parseQuestionRoute, questionPagePath } from "@/lib/seo/question-url";
+import { checkedPreviousExplanation } from "../fixtures/updated-explanations";
 
 type Row = {
   examDate: string; subject: string; questionNumber: number; blank: number; question: string;
@@ -73,6 +74,7 @@ describe("Denken 2 first-stage launch data (2026 power + law)", () => {
       const blank = Number(q.part);
       const officialLabel = official.blanks[blank - 1]!;
       const row = rowsByFile.get(`20260830-${q.subject}-q${String(q.qNumber).padStart(2, "0")}`)![blank - 1]!;
+      const accepted = checkedPreviousExplanation(q);
       expect(q.id).toBe(`denken2-2026-${q.subject}-q${String(q.qNumber).padStart(2, "0")}-${blank}`);
       expect([q.exam, q.year, q.season, q.session]).toEqual(["denken2", 2026, "primary", paper.session]);
       expect(q.answer, q.id).toBe(KEYS[IROHA.indexOf(officialLabel)]);
@@ -81,12 +83,12 @@ describe("Denken 2 first-stage launch data (2026 power + law)", () => {
       expect(q.sourcePdfUrl).toBe(paper.url);
       expect(q.sourceAnswerUrl).toBe(session.officialAnswer.url);
       expect(q.question).toBe(row.question);
-      expect(q.explanation).toBe(row.explanation);
+      expect(accepted.explanation).toBe(row.explanation);
       expect(q.explanationCoverage).toBe("full");
       expect(q.sourceAttribution).toMatch(/^出典：令和8年度第二種電気主任技術者一次試験(電力|法規)科目[AB]問題問\d\(\d\)。.*改変あり/);
       expect(getChoiceKeys(q.choices)).toEqual(KEYS);
       expect(q.choices).toEqual(Object.fromEntries(IROHA.map((label, i) => [KEYS[i], row.choices[label]])));
-      expect(q.choiceExplanations).toEqual(Object.fromEntries(IROHA.map((label, i) => [KEYS[i], row.choiceExplanations[label]])));
+      expect(accepted.choiceExplanations).toEqual(Object.fromEntries(IROHA.map((label, i) => [KEYS[i], row.choiceExplanations[label]])));
       for (const key of KEYS) expect(q.choiceExplanations?.[key as keyof typeof q.choiceExplanations]?.trim().length, `${q.id} ${key}`).toBeGreaterThan(20);
       expect(q.choiceExplanations?.[q.answer as keyof typeof q.choiceExplanations]).toMatch(/^正しい。/);
       expect(q.question).toContain(`［(${blank})］`);

@@ -21,7 +21,7 @@ export default async function ChushoCasePage({ params }: Props) {
   const value = await params;
   const p = getChushoCase(Number(value.year), value.case);
   if (!p) notFound();
-  return <main className="mx-auto max-w-4xl px-4 pb-20 pt-8">
+  return <main data-native-banner-page className="mx-auto max-w-4xl px-4 pb-20 pt-8">
     <Link href="/chusho-secondary" className="text-sm font-semibold text-primary hover:underline">← 二次試験の年度・事例一覧</Link>
     <h1 className="mt-5 text-3xl font-bold">{p.year}年度 {p.caseTitle}：{p.domain}</h1>
     <p className="mt-3 text-sm leading-7 text-muted-foreground">{INDEPENDENT_EXAMPLE_NOTICE}</p>

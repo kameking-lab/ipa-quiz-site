@@ -879,9 +879,14 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
     code: "ishi", nameFull: "医師国家試験", urlSlug: "ishi", level: "specialist",
 
-    sessions: [{ session: "mondai-a", urlSlug: "mondai-a", expectedQuestions: 75, label: "問題A（問1〜15を収録）", categories: ["消化器・外科", "腎・泌尿器", "循環器", "呼吸器", "整形外科", "薬理・治療", "神経", "産婦人科", "耳鼻咽喉科", "内分泌・代謝"] }, { session: "mondai-c", urlSlug: "mondai-c", expectedQuestions: 75, label: "問題C", categories: ["一般問題", "臨床問題", "問題C"] }, { session: "mondai-d", urlSlug: "mondai-d", expectedQuestions: 75, label: "問題D", categories: ["整形外科", "産婦人科", "耳鼻咽喉科", "循環器", "内分泌・代謝", "神経", "小児科", "皮膚科", "公衆衛生", "免疫・膠原病", "血液", "眼科", "消化器・外科", "呼吸器", "精神科", "腎・泌尿器"] }, { session: "mondai-f", urlSlug: "mondai-f", expectedQuestions: 75, label: "問題F", categories: ["問題F"] },
-  { session: "mondai-b", urlSlug: "mondai-b", expectedQuestions: 50, label: "問題B", categories: ["乳腺", "予防医学", "医療倫理", "医療制度", "医療安全", "医療面接", "呼吸器", "問題B", "婦人科", "小児・周産期", "小児・神経", "循環器", "感染対策", "救急医学", "産科", "皮膚科", "研究倫理", "社会保障", "神経診察", "精神医学", "老年医学", "腎臓", "臨床検査", "臨床薬理", "診療手技", "診療記録", "身体診察"] },
-  { session: "mondai-e", urlSlug: "mondai-e", expectedQuestions: 50, label: "問題E", categories: ["スポーツ医学", "予防医学", "医療倫理", "医療制度", "医療面接", "周術期管理", "呼吸器", "問題E", "婦人科", "循環器", "救急医学", "泌尿器", "災害医療", "産科", "疫学", "眼科・神経", "研究倫理", "神経診察", "腎臓", "膠原病", "臨床検査", "血液", "行動科学", "解剖・手技", "診療手技", "身体診察"] },],
+    sessions: [
+      { session: "mondai-a", urlSlug: "mondai-a", expectedQuestions: 75, label: "問題A", categories: ["消化器・外科", "腎・泌尿器", "循環器", "呼吸器", "整形外科", "薬理・治療", "神経", "産婦人科", "耳鼻咽喉科", "内分泌・代謝"] },
+      { session: "mondai-b", urlSlug: "mondai-b", expectedQuestions: 50, label: "問題B", categories: ["乳腺", "予防医学", "医療倫理", "医療制度", "医療安全", "医療面接", "呼吸器", "問題B", "婦人科", "小児・周産期", "小児・神経", "循環器", "感染対策", "救急医学", "産科", "皮膚科", "研究倫理", "社会保障", "神経診察", "精神医学", "老年医学", "腎臓", "臨床検査", "臨床薬理", "診療手技", "診療記録", "身体診察"] },
+      { session: "mondai-c", urlSlug: "mondai-c", expectedQuestions: 75, label: "問題C", categories: ["一般問題", "臨床問題", "問題C"] },
+      { session: "mondai-d", urlSlug: "mondai-d", expectedQuestions: 75, label: "問題D", categories: ["整形外科", "産婦人科", "耳鼻咽喉科", "循環器", "内分泌・代謝", "神経", "小児科", "皮膚科", "公衆衛生", "免疫・膠原病", "血液", "眼科", "消化器・外科", "呼吸器", "精神科", "腎・泌尿器"] },
+      { session: "mondai-e", urlSlug: "mondai-e", expectedQuestions: 50, label: "問題E", categories: ["スポーツ医学", "予防医学", "医療倫理", "医療制度", "医療面接", "周術期管理", "呼吸器", "問題E", "婦人科", "循環器", "救急医学", "泌尿器", "災害医療", "産科", "疫学", "眼科・神経", "研究倫理", "神経診察", "腎臓", "膠原病", "臨床検査", "血液", "行動科学", "解剖・手技", "診療手技", "身体診察"] },
+      { session: "mondai-f", urlSlug: "mondai-f", expectedQuestions: 75, label: "問題F", categories: ["問題F"] },
+    ],
 
     seasons: ["annual"], yearRange: { start: 2022, end: 2026 },
 
@@ -916,7 +921,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     urlSlug: "dekyo-charge-3",
     level: "specialist",
     seasons: ["round1", "round2"],
-    yearRange: {"start": 2026, "end": 2026},
+    yearRange: {"start": 2025, "end": 2026},
     sessions: [
       {"session": "kiso", "urlSlug": "kiso", "expectedQuestions": 22, "label": "電気通信技術の基礎", "categories": ["電気通信技術の基礎"]},
       {"session": "theory", "urlSlug": "theory", "expectedQuestions": 25, "label": "端末設備の接続のための技術及び理論", "categories": ["端末設備の接続のための技術及び理論"]},
@@ -1086,13 +1091,13 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
   "diecast1": {"code": "diecast1", "nameFull": "技能検定 1級ダイカスト（ホットチャンバダイカスト作業）学科試験", "urlSlug": "diecast1", "level": "advanced", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 50, "label": "学科（A群 真偽法・B群 多肢択一法）", "categories": ["鋳造機・油圧", "材料・熱処理", "溶解・溶湯管理", "鋳造条件・方案", "金型・保全", "生産管理", "鋳造欠陥・検査", "鋳造法", "電気・安全衛生", "仕上げ加工", "製図"]}], "seasons": ["early"], "yearRange": { start: 2025, end: 2025 }},
   "flower3": {"code":"flower3","nameFull":"技能検定 3級フラワー装飾（フラワー装飾作業）学科試験","urlSlug":"flower3","level":"basic","sessions":[{"session":"gakka","urlSlug":"gakka","expectedQuestions":30,"label":"学科（真偽法）","categories":["意匠・色彩","装飾・デザイン","製作技法","花材管理","資材・工具","花材・形態","植物・生理","植物・分類","安全衛生","装飾の歴史・行事","デザイン・色彩","水揚げ・品質管理","植物の分類・性質","安全・法規"]}],"seasons":["early"],"yearRange":{ start: 2023, end: 2025 }},
   "flower1": {"code":"flower1","nameFull":"技能検定 1級フラワー装飾（フラワー装飾作業）学科試験","urlSlug":"flower1","level":"advanced","sessions":[{"session":"gakka","urlSlug":"gakka","expectedQuestions":50,"label":"学科（A群 真偽法・B群 多肢択一法）","categories":["意匠・色彩","装飾・デザイン","製作技法","資材・工具","花材管理","植物・分類","植物・生理","安全衛生","花材・形態","植物・形態","装飾の歴史・行事","デザイン・色彩","植物の分類・性質","水揚げ・品質管理"]}],"seasons":["early"],"yearRange":{ start: 2023, end: 2025 }},
-  "unko-kanrisha-ryokaku": {"code": "unko-kanrisha-ryokaku", "nameFull": "運行管理者（旅客）", "urlSlug": "unko-kanrisha-ryokaku", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 30, "label": "学科", "categories": ["道路運送法", "道路運送車両法", "道路交通法", "労働基準法", "実務上の知識・能力"]}], "seasons": ["cbt", "round2"], "yearRange": { start: 2020, end: 2024 }},
+  "unko-kanrisha-ryokaku": {"code": "unko-kanrisha-ryokaku", "nameFull": "運行管理者（旅客）", "urlSlug": "unko-kanrisha-ryokaku", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 30, "label": "学科", "categories": ["道路運送法", "道路運送車両法", "道路交通法", "労働基準法", "実務上の知識・能力"]}], "seasons": ["cbt", "round2"], "yearRange": { start: 2020, end: 2025 }},
   "shobo-setsubishi-kou1": {"code": "shobo-setsubishi-kou1", "nameFull": "消防設備士 甲種第1類", "urlSlug": "shobo-setsubishi-kou1", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 19, "label": "筆記公表問題", "categories": ["消防関係法令", "機械の基礎知識", "電気の基礎知識", "構造・機能・工事・整備"]}, {"session": "practical", "urlSlug": "practical", "expectedQuestions": 7, "label": "実技公表問題", "categories": ["実技・鑑別", "実技・製図"]}], "seasons": ["published"], "yearRange": { start: 2026, end: 2026 }},
   "kikenbutsu-kou": {"code": "kikenbutsu-kou", "nameFull": "危険物取扱者 甲種", "urlSlug": "kikenbutsu-kou", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 45, "label": "筆記公表問題", "categories": ["危険物に関する法令", "物理学及び化学", "危険物の性質・火災予防・消火"]}], "seasons": ["published"], "yearRange": { start: 2026, end: 2026 }},
   "kikenbutsu-hei": {"code": "kikenbutsu-hei", "nameFull": "危険物取扱者 丙種", "urlSlug": "kikenbutsu-hei", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 25, "label": "公表問題", "categories": ["危険物に関する法令", "燃焼及び消火に関する基礎知識", "危険物の性質・火災予防・消火"]}], "seasons": ["published"], "yearRange": { start: 2026, end: 2026 }},
   "shobo-setsubishi-kou4": {"code": "shobo-setsubishi-kou4", "nameFull": "消防設備士 甲種第4類", "urlSlug": "shobo-setsubishi-kou4", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 13, "label": "筆記公表問題", "categories": ["構造・機能・整備", "消防関係法令", "電気の基礎知識"]}, {"session": "practical", "urlSlug": "practical", "expectedQuestions": 2, "label": "実技公表問題", "categories": ["実技"]}], "seasons": ["published"], "yearRange": { start: 2026, end: 2026 }},
   "shobo-setsubishi-otsu6": {"code": "shobo-setsubishi-otsu6", "nameFull": "消防設備士 乙種第6類", "urlSlug": "shobo-setsubishi-otsu6", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 14, "label": "筆記公表問題", "categories": ["構造・機能・整備", "機械の基礎知識", "消防関係法令"]}, {"session": "practical", "urlSlug": "practical", "expectedQuestions": 2, "label": "実技公表問題", "categories": ["実技"]}], "seasons": ["published"], "yearRange": { start: 2026, end: 2026 }},
-  "unko-kanrisha-kamotsu": {"code": "unko-kanrisha-kamotsu", "nameFull": "運行管理者（貨物）", "urlSlug": "unko-kanrisha-kamotsu", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 30, "label": "学科", "categories": ["労働基準法", "実務上の知識・能力", "貨物自動車運送事業法", "道路交通法", "道路運送車両法"]}], "seasons": ["cbt", "round2"], "yearRange": { start: 2020, end: 2024 }},
+  "unko-kanrisha-kamotsu": {"code": "unko-kanrisha-kamotsu", "nameFull": "運行管理者（貨物）", "urlSlug": "unko-kanrisha-kamotsu", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 30, "label": "学科", "categories": ["労働基準法", "実務上の知識・能力", "貨物自動車運送事業法", "道路交通法", "道路運送車両法"]}], "seasons": ["cbt", "round2"], "yearRange": { start: 2020, end: 2025 }},
   "kikenbutsu-otsu4": {"code": "kikenbutsu-otsu4", "nameFull": "危険物取扱者 乙種第4類", "urlSlug": "kikenbutsu-otsu4", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 35, "label": "筆記公表問題", "categories": ["危険物に関する法令", "危険物の性質・火災予防・消火", "基礎的な物理学・化学"]}], "seasons": ["published"], "yearRange": { start: 2025, end: 2026 }},
   "benrishi": {"code": "benrishi", "nameFull": "弁理士（短答式）", "urlSlug": "benrishi", "level": "specialist", "sessions": [{"session": "patent", "urlSlug": "patent", "expectedQuestions": 20, "label": "特許・実用新案", "categories": ["特許・実用新案"]}, {"session": "design", "urlSlug": "design", "expectedQuestions": 10, "label": "意匠", "categories": ["意匠"]}, {"session": "trademark", "urlSlug": "trademark", "expectedQuestions": 10, "label": "商標", "categories": ["商標"]}, {"session": "treaty", "urlSlug": "treaty", "expectedQuestions": 10, "label": "条約", "categories": ["条約"]}, {"session": "copyright", "urlSlug": "copyright", "expectedQuestions": 10, "label": "著作権法・不正競争防止法", "categories": ["著作権法・不正競争防止法"]}], "seasons": ["annual"], "yearRange": { start: 2025, end: 2026 }},
   "sokuryoshi": {"code": "sokuryoshi", "nameFull": "測量士", "urlSlug": "sokuryoshi", "level": "specialist", "sessions": [{"session": "am", "urlSlug": "am", "expectedQuestions": 28, "label": "午前", "categories": ["測量法の定義", "ITRFの座標軸", "公共測量の計画と製品仕様", "事故対応と作業安全", "正規分布", "測量の基準", "TSの気象補正と観測点検", "Y座標の誤差伝播", "準天頂衛星と観測衛星数", "GNSS基線解析", "ジオイド傾斜と標高比較", "水準観測と器械誤差", "水準環の閉合差", "現地測量と地形描画", "GNSSによる現地測量", "地上レーザ測量", "UAV写真の重複度", "衛星リモートセンシング", "UAV写真・レーザ測量", "三次元点群の作成", "地形図判読", "地図投影のひずみ", "防災GIS", "基盤地図情報", "クロソイドの交角", "用地測量と仮杭", "境界点の座標と面積", "河川・海浜測量の用語", "ITRFと測地系", "精度管理と成果検定", "現場安全と法令遵守", "二次元回転", "斜距離の基準面への補正", "TS基準点測量の規定", "GNSS観測と誤差", "楕円体高と標高", "水準測量", "GNSS標高測量", "標尺補正と重量平均", "現地測量のGNSS・TS", "高低差の誤差伝播", "地上レーザ計測", "航空写真のコース重複度", "写真地図とDTM", "航空レーザの走査間隔", "UAVレーザ測量", "地図投影法", "DTMの利用", "地図編集の作業工程", "基本型クロソイドの路線長", "用地測量", "等積による境界整正", "河川測量"]}, {"session": "pm", "urlSlug": "pm", "expectedQuestions": 5, "label": "午後（記述・作図の自己確認）", "categories": ["測量法と技術者の責務", "TS・電子基準点・水準点管理", "航空写真・UAV・車載レーザ", "地図編集・図郭・GIS機能", "路線設計と用地測量", "測量法・公共測量の制度と管理", "基準点・GNSS・水準測量", "現地・写真・点群測量", "地図編集・投影・GIS", "路線・用地・河川測量"]}], "seasons": ["annual"], "yearRange": { start: 2022, end: 2026 }},
@@ -1711,7 +1716,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
         }],
     seasons: ["october", "december", "late"],
-    yearRange: { start: 2016, end: 2025 },
+    yearRange: { start: 2016, end: 2026 },
     legacySeasons: ["october"],
     legacyYearRange: { start: 2017, end: 2017 },
 },
@@ -1902,7 +1907,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
     seasons: ["annual"],
 
-    yearRange: { start: 2023, end: 2025 },
+    yearRange: { start: 2021, end: 2025 },
 
 },
   civil1: {
@@ -1995,7 +2000,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
     ],
     seasons: ["annual"],
-    yearRange: { start: 2023, end: 2025 },
+    yearRange: { start: 2021, end: 2025 },
 },
   seishin: {
 
@@ -2047,7 +2052,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
     seasons: ["annual"],
 
-    yearRange: { start: 2023, end: 2025 },
+    yearRange: { start: 2021, end: 2025 },
 
 },
   tohan: {
@@ -2218,7 +2223,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
     seasons: ["early", "late"],
 
-    yearRange: { start: 2025, end: 2026 },
+    yearRange: { start: 2023, end: 2026 },
 
 },
   mankan: {
@@ -2297,33 +2302,45 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
     sessions: [{
 
-            session: "gakka", urlSlug: "gakka", expectedQuestions: 10, label: "択一式・労働基準法及び労働安全衛生法（収録中の一部10問）",
+            session: "gakka", urlSlug: "gakka", expectedQuestions: 10, label: "択一式・労働基準法及び労働安全衛生法",
 
             categories: ["労働基準法", "労働安全衛生法"],
 
         }, {
 
-            session: "rousai", urlSlug: "rousai", expectedQuestions: 10, label: "択一式・労災保険法及び徴収法（収録中の一部10問）",
+            session: "rousai", urlSlug: "rousai", expectedQuestions: 10, label: "択一式・労災保険法及び徴収法",
 
             categories: ["労働者災害補償保険法", "労働保険徴収法"],
 
         }, {
 
-            session: "koyou", urlSlug: "koyou", expectedQuestions: 10, label: "択一式・雇用保険法及び徴収法（収録中の一部10問）",
+            session: "koyou", urlSlug: "koyou", expectedQuestions: 10, label: "択一式・雇用保険法及び徴収法",
 
             categories: ["雇用保険法", "労働保険徴収法"],
 
         }, {
 
-            session: "kenpo", urlSlug: "kenpo", expectedQuestions: 10, label: "択一式・健康保険法（収録中の一部10問）",
+            session: "kenpo", urlSlug: "kenpo", expectedQuestions: 10, label: "択一式・健康保険法",
 
             categories: ["健康保険法"],
 
         }, {
 
-            session: "ippan", urlSlug: "ippan", expectedQuestions: 10, label: "択一式・一般常識（収録中の一部10問）",
+            session: "ippan", urlSlug: "ippan", expectedQuestions: 10, label: "択一式・一般常識",
 
             categories: ["労務管理その他の労働及び社会保険に関する一般常識"],
+
+        }, {
+
+            session: "kounen", urlSlug: "kounen", expectedQuestions: 10, label: "択一式・厚生年金保険法",
+
+            categories: ["厚生年金保険法"],
+
+        }, {
+
+            session: "kokunen", urlSlug: "kokunen", expectedQuestions: 10, label: "択一式・国民年金法",
+
+            categories: ["国民年金法"],
 
         }],
 
@@ -2912,6 +2929,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "kogaku", urlSlug: "kogaku", expectedQuestions: 12, label: "無線工学", categories: ["無線工学"] },
 
         { session: "houki", urlSlug: "houki", expectedQuestions: 12, label: "法規", categories: ["法規"] },
+
+        { session: "eigo-kaiwa", urlSlug: "eigo-kaiwa", expectedQuestions: 5, label: "英会話", categories: ["英会話"] },
 
     ],
 
@@ -3750,7 +3769,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
         { session: "pm", urlSlug: "pm", expectedQuestions: 103, label: "午後", categories: ["栄養教育論", "臨床栄養学", "公衆栄養学", "給食経営管理論", "応用力試験"] },
 
-    ], seasons: ["annual"], yearRange: { start: 2026, end: 2026 },
+    ], seasons: ["annual"], yearRange: { start: 2022, end: 2026 },
 
 },
   "sogo-ryoko": {
@@ -3824,7 +3843,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
     sessions: [{ session: "gakka", urlSlug: "gakka", expectedQuestions: 60, label: "試験問題", categories: ["介護支援分野", "保健医療サービスの知識等", "福祉サービスの知識等"] }],
 
-    seasons: ["annual"], yearRange: { start: 2021, end: 2025 },
+    seasons: ["annual"], yearRange: { start: 2021, end: 2026 },
 
 },
   "kensetsu-kikai-seibi2": {
@@ -4010,7 +4029,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
   "fujin-kodomofuku1": {"code":"fujin-kodomofuku1","nameFull":"技能検定 1級婦人子供服製造（婦人子供注文服製作作業）学科試験","urlSlug":"fujin-kodomofuku1","level":"advanced","sessions":[{"session":"gakka","urlSlug":"gakka","expectedQuestions":50,"label":"学科（A群 真偽法・B群 多肢択一法）","categories":["服装の歴史・様式","縫製・仕上げ","繊維・生地","糸・副資材","デザイン・色彩","製図・採寸","安全衛生","裁断・仮縫い"]}],"seasons":["early"],"yearRange":{ start: 2023, end: 2025 }},
   "kikai-hozen-denki1": {"code":"kikai-hozen-denki1","nameFull":"機械保全技能検定 1級（電気系保全作業 学科）","urlSlug":"kikai-hozen-denki1","level":"advanced","sessions":[{"session":"gakka","urlSlug":"gakka","expectedQuestions":50,"label":"学科","categories":["機械一般","電気一般","機械保全法一般","材料一般","安全衛生","電気系保全法","電動機・変圧器","半導体・電子回路","論理回路","測定・診断","開閉器・接点保護","接地・配線","PLC","絶縁・配線","機械要素","油圧・空気圧"]}],"seasons":["round2"],"yearRange":{ start: 2023, end: 2025 }},
   "kikai-hozen-setsubi1": {"code":"kikai-hozen-setsubi1","nameFull":"機械保全技能検定 1級（設備診断作業 学科）","urlSlug":"kikai-hozen-setsubi1","level":"advanced","sessions":[{"session":"gakka","urlSlug":"gakka","expectedQuestions":50,"label":"学科","categories":["機械一般","電気一般","機械保全法一般","材料一般","安全衛生","機械診断","振動診断","非破壊検査","絶縁診断","ひずみ測定","設備保全"]}],"seasons":["round2"],"yearRange":{ start: 2023, end: 2025 }},
-  "kikai-hozen1": { code: "kikai-hozen1", nameFull: "機械保全技能検定 1級（機械系保全作業 学科）", urlSlug: "kikai-hozen1", level: "advanced", sessions: [{ session: "gakka", urlSlug: "gakka", expectedQuestions: 50, label: "学科", categories: ["機械一般", "電気一般", "機械保全法一般", "材料一般", "安全衛生", "機械要素", "測定・診断", "潤滑管理", "工作・接合", "油圧・空気圧", "材料・表面処理", "材料力学", "製図"] }], seasons: ["round2"], yearRange: { start: 2023, end: 2024 } },
+  "kikai-hozen1": { code: "kikai-hozen1", nameFull: "機械保全技能検定 1級（機械系保全作業 学科）", urlSlug: "kikai-hozen1", level: "advanced", sessions: [{ session: "gakka", urlSlug: "gakka", expectedQuestions: 50, label: "学科", categories: ["機械一般", "電気一般", "機械保全法一般", "材料一般", "安全衛生", "機械要素", "測定・診断", "潤滑管理", "工作・接合", "油圧・空気圧", "材料・表面処理", "材料力学", "製図"] }], seasons: ["round2"], yearRange: { start: 2023, end: 2025 } },
   "toso2": {"code":"toso2","nameFull":"技能検定 2級塗装（建築塗装作業）学科試験","urlSlug":"toso2","level":"basic","sessions":[{"session":"gakka","urlSlug":"gakka","expectedQuestions":50,"label":"学科（A群 真偽法・B群 多肢択一法）","categories":["塗料・乾燥","塗装方法・工具","色彩・測色","塗膜試験・欠陥","養生・施工","研磨・材料","溶剤・安全衛生","建築材料・構造","素地調整・仕様","塗装の目的"]}],"seasons":["early"],"yearRange":{ start: 2023, end: 2025 }},
   "diecast2": {
 

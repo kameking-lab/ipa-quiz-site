@@ -28,10 +28,13 @@ import { TAKKEN_2024_QUESTIONS } from "./2024";
 
 import { TAKKEN_2025_QUESTIONS } from "./2025";
 
+import { TAKKEN_2026_QUESTIONS } from "./2026";
+
 import official2020LateGakka from "./official-2020-late-gakka.json";
 
 export const TAKKEN_QUESTIONS: Question[] = [
   ...(official2020LateGakka as Question[]),
+  ...TAKKEN_2026_QUESTIONS,
   ...TAKKEN_2025_QUESTIONS,
   ...TAKKEN_2024_QUESTIONS,
   ...TAKKEN_2023_QUESTIONS,

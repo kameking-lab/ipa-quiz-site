@@ -20,7 +20,7 @@ function documentFor(html: string) {
 
 describe("dedicated electrical-exam hubs link to existing year archives", () => {
   it("renders the third-class landing with no request parameters", () => {
-    expect(renderToStaticMarkup(Denken3Page())).toContain("2025年度 下期の科目を選ぶ");
+    expect(renderToStaticMarkup(Denken3Page())).toContain("2026年度 上期の科目を選ぶ");
   });
 
   it.each(["denken3", "denken2", "denken1"] as const)("%s links exactly its practice-ready years, with a return link", async (exam) => {
@@ -29,7 +29,10 @@ describe("dedicated electrical-exam hubs link to existing year archives", () => 
     const years = groupByYearSeason(getQuestionsByExamStrict(exam));
     const links = [...doc.querySelectorAll(`[aria-labelledby="${exam}-year-archives"] a`)]
       .map(a => a.getAttribute("href"));
-    expect(links).toEqual(years.map(y => `/${exam}/${y.key}`));
+    const archives = years.map(y => `/${exam}/${y.key}`);
+    expect(links).toEqual(exam === "denken3"
+      ? ["/denken3?year=2026&season=first#denken3-subjects", ...archives]
+      : archives);
     expect(new Set(links).size).toBe(links.length);
     const staticParams = await generateStaticParams();
     for (const year of years) {

@@ -3,6 +3,7 @@ import { KANGOSHI_QUESTIONS } from "@/data/questions/kangoshi";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import type { Question } from "@/lib/questions/types";
 import previousExplanations from "./kangoshi-before-explanation-revisions.json";
+import { checkedPreviousExplanation } from "./updated-explanations";
 
 const completionKeys = new Map<string, string>([
   ["kangoshi-2024-annual-am-q98", "3"],
@@ -27,14 +28,14 @@ const archivedExplanations: Readonly<Record<string, Pick<Question, "explanation"
 
 export function withArchivedNurseExplanation(question: Question): Question {
   const archived = archivedExplanations[question.id];
-  return archived ? { ...question, ...archived } : question;
+  return archived ? { ...question, ...archived } : checkedPreviousExplanation(question, true);
 }
 
 // The registration receipts predate the explanation revisions. Recreate their
 // explanation fields while checking all other fields against the current data.
 export const KANGOSHI_BEFORE_COMPLETION = KANGOSHI_QUESTIONS
   .filter(question => (question.year === 2024 || question.year === 2025) && !completionKeys.has(question.id))
-  .map(withArchivedNurseExplanation);
+  .map(question => withArchivedNurseExplanation(checkedPreviousExplanation(question)));
 
 export function expectKangoshiCompletion(): void {
   const current = KANGOSHI_QUESTIONS.filter(question => question.year === 2024 || question.year === 2025);

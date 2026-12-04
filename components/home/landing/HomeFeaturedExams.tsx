@@ -1,5 +1,6 @@
 "use client";
 
+import { SiteAnchor } from "@/components/navigation/SiteLink";
 import { useId, useLayoutEffect, useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import type { HomeDirectoryItem, HomeDomainId } from "@/lib/home/home-directory";
@@ -14,13 +15,13 @@ import { REFERENCE_ONLY_QUESTION_IDS } from "@/lib/questions/assessment";
 export type QualificationCardItem = HomeDirectoryItem & { domainId: HomeDomainId };
 const shortDate = (date: string) => `${Number(date.slice(5, 7))}/${Number(date.slice(8))}`;
 export function QualificationCard({ item, onChoose, date }: { item: QualificationCardItem; onChoose: () => void; date?: FeaturedExamDate }) {
-  return <a href={item.href} className={`study-qualification study-card-${item.domainId}`} onClick={onChoose}>
+  return <SiteAnchor href={item.href} className={`study-qualification study-card-${item.domainId}`} onClick={onChoose}>
     <span className="min-w-0"><span className={`study-qualification-name${/[\s・]/u.test(item.name) ? " study-qualification-name-separated" : ""}`}>{item.name}</span><span className="study-qualification-meta">{item.questionCount.toLocaleString("ja-JP")}問{date ? <time className="study-qualification-date" dateTime={date.date} aria-label={`${date.date}${date.endDate ? `から${date.endDate}` : ""}${date.note ? `（${date.note}）` : " 試験"}`}> · {item.children ? "直近 " : ""}{shortDate(date.date)}{date.endDate ? `〜${shortDate(date.endDate)}` : date.note ? `（${date.note}）` : " 試験"}</time> : item.periodLabel && <span className="study-qualification-period"> · {item.periodLabel}</span>}</span>
     </span>
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img aria-hidden="true" alt="" className="study-mascot study-card-mascot" src={qualificationStudyArt(item.children?.[0]?.key ?? item.key)} width={256} height={256} loading="lazy" decoding="async" />
     <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0" />
-  </a>;
+  </SiteAnchor>;
 }
 
 export function HomeFeaturedExams({ items, onChoose }: { items: readonly QualificationCardItem[]; onChoose: () => void }) {

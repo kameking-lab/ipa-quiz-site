@@ -78,7 +78,8 @@ describe("とび技能士1級 追加年度の原本・採点・表示", () => {
     expect(qs[6].explanation).toContain("温度が2℃");
     expect(qs[26].officialAnswerNumber).toBe("イ");
     expect(qs[26].answer).toBe("ア");
-    expect(qs[26].choiceExplanations?.ア).toContain("高さ2m以内");
+    expect(qs[26].choiceExplanations?.ア).toContain("高さが3.5mを超える場合");
+    expect(qs[26].choiceExplanations?.ア).toContain("上下の間隔2m以内");
   });
 });
 

@@ -556,7 +556,13 @@ export function seasonLabel(season: string): string {
     return SEASON_LABELS[season] ?? season;
 }
 
-export function formatYearSeason(year: number, season: string): string {
+export function formatYearSeason(year: number, season: string, exam?: string): string {
+    if (exam === "kyotsu-joho1" && (season === "first" || season === "second")) {
+      return `令和${year - 2018}年度 ${season === "first" ? "本試験" : "追・再試験"}`;
+    }
+    if (exam === "suken" && (season === "second" || season === "primary" || season === "published")) {
+      return `${year}年公開問題`;
+    }
     const label = seasonLabel(season);
     if (MONTH_SEASONS.includes(season) || season === "published") return `${year}年${label}`;
     const reiwa = year - 2018;

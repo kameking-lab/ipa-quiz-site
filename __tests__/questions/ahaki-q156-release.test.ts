@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { AHAKI_HARI_KYUU_QUESTIONS } from "@/data/questions/ahaki";
 import { getQuestionsForExam } from "@/lib/questions/get-questions";
 import receipt from "@/docs/evidence/hari-kyu-q156-20261023/INTEGRATION.json";
+import { checkedPreviousExplanation } from "../fixtures/updated-explanations";
 
 function canonical(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
@@ -15,7 +16,8 @@ function canonical(value: unknown): string {
 describe("accepted Q156 integration", () => {
   it("retains all 359 baseline objects and registers the one independently accepted original", async () => {
     const previous = AHAKI_HARI_KYUU_QUESTIONS.filter(q => [2025, 2026].includes(q.year) && q.id !== receipt.id)
-      .sort((a, b) => a.year - b.year || a.qNumber - b.qNumber);
+      .sort((a, b) => a.year - b.year || a.qNumber - b.qNumber)
+      .map(q => checkedPreviousExplanation(q));
     expect(previous).toHaveLength(359);
     expect(createHash("sha256").update(canonical(previous)).digest("hex")).toBe(receipt.preservedExistingCanonicalSha256);
     const pool = await getQuestionsForExam("ahaki-hari-kyu");

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "@/components/navigation/IntentLink";
 import { PlanCompletionShare } from "@/components/StudyAchievements";
+import { StudyReviewAfterResult } from "@/components/StudyReviewAfterResult";
 import { ExamQuestionPlayer } from "@/components/exam-library/exam-question-player";
 import { fetchPracticeQuestion } from "@/lib/billing/guest-client";
 import type { ExamQuestion } from "@/lib/exam-library-model";
@@ -26,6 +27,7 @@ export function TodayLibrary({ questions, exam, backHref, backLabel, showPlanIns
   const [score, setScore] = useState(sessionScore);
   const group = groups[part];
   if (!group) return <section className="p-8 text-center">
+    <StudyReviewAfterResult answered={score.answered} correct={score.correct} />
     <h2 className="text-xl font-bold">{score.answered}問中{score.correct}問正解</h2>
     <Link className="study-link mt-4" href={backHref}>{backLabel}</Link>
     {showPlanInstall && <PlanCompletionShare answered={score.answered} />}

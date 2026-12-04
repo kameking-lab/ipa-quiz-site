@@ -1,5 +1,5 @@
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import { JsonLd } from "./JsonLd";
 import { SITE_BASE_URL } from "@/lib/seo/config";
 import { cn } from "@/lib/utils";

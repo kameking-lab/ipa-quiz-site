@@ -12,7 +12,7 @@ export const metadata: Metadata = withCanonicalSocialMetadata({
 
 export default function Fp2PracticalHome() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
+    <main data-native-banner-page className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
       <nav className="mb-5 text-sm text-muted-foreground"><Link href="/fp2" className="hover:underline">FP2級</Link> / 実技</nav>
       <h1 className="text-3xl font-bold text-foreground">FP2級 実技の過去問</h1>
       <p className="mt-3 leading-relaxed text-muted-foreground">日本FP協会が公表した2024年・2025年・2026年の全5セット、各40問。計算、複数の空欄、○×問題も公式模範解答の単位と組合せを保って掲載しています。</p>
