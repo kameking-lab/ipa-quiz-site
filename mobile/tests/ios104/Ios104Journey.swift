@@ -47,7 +47,13 @@ final class Ios104Journey: XCTestCase {
     private func movePosition(_ fraction: CGFloat) {
         let slider = app.sliders["再生位置"]
         XCTAssertTrue(slider.waitForExistence(timeout: 10))
-        for _ in 0..<3 where !slider.isHittable { app.swipeDown() }
+        let screen = app.frame
+        for _ in 0..<3 {
+            let center = slider.frame.midY
+            if center < screen.minY + screen.height * 0.28 { app.swipeDown() }
+            else if center > screen.maxY - screen.height * 0.22 { app.swipeUp() }
+            else { break }
+        }
         XCTAssertTrue(slider.isHittable)
         slider.coordinate(withNormalizedOffset: CGVector(dx: fraction, dy: 0.5)).tap()
     }
@@ -63,12 +69,12 @@ final class Ios104Journey: XCTestCase {
     }
 
     private func elapsed() throws -> Int {
-        let clock = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", #"\d+:\d{2} / \d+:\d{2}"#)).firstMatch
-        XCTAssertTrue(clock.waitForExistence(timeout: 10))
-        let time = try XCTUnwrap(clock.label.split(separator: " ").first)
+        let slider = app.sliders["再生位置"]
+        let value = try XCTUnwrap(slider.waitForExistence(timeout: 10) ? slider.value as? String : nil,
+                                  "The playback slider did not expose its time")
+        let time = try XCTUnwrap(value.split(separator: " ").first)
         let parts = time.split(separator: ":").compactMap { Int($0) }
-        XCTAssertEqual(parts.count, 2)
-        return parts[0] * 60 + parts[1]
+        return try XCTUnwrap(parts.count == 2 ? parts[0] * 60 + parts[1] : nil, "Invalid playback time: \(value)")
     }
 
     private func verifyNextDayAdvertisement(freeLimit: XCUIElement, reportAd: XCUIElement) async throws {
@@ -209,7 +215,9 @@ final class Ios104Journey: XCTestCase {
         _ = try XCTUnwrap(fasterSpeed.waitForExistence(timeout: 8) ? fasterSpeed : nil, "The playback speed did not change to 1.5×")
         save("09b-speed")
         movePosition(0.94)
-        XCTAssertTrue(text("問10").waitForExistence(timeout: 8))
+        let lastSampleQuestion = text("問10")
+        _ = try XCTUnwrap(lastSampleQuestion.waitForExistence(timeout: 8) ? lastSampleQuestion : nil,
+                          "The playback slider did not reach the tenth free question")
         tap("再生")
         let sampleEnd = text("無料の10問を聞き終えました")
         _ = try XCTUnwrap(sampleEnd.waitForExistence(timeout: 12) ? sampleEnd : nil, "The free audio did not stop after ten questions")
