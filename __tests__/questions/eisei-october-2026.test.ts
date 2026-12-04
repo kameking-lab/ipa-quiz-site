@@ -25,11 +25,16 @@ const FIRST_CLASS_ANSWERS = [
   1, 5, 4, 3, 2, 1, 2, 3, 4, 4, 5, 5, 1, 5,
   ...PHYSIOLOGY_ANSWERS,
 ];
+const SECOND_CLASS_OCTOBER_2024_ANSWERS = [
+  3, 4, 5, 2, 4, 4, 5, 1, 1, 4,
+  4, 1, 3, 5, 1, 1, 2, 3, 1, 2,
+  4, 3, 3, 3, 5, 4, 1, 5, 5, 4,
+];
 
 describe("衛生管理者2026年10月公表版", () => {
   for (const [exam, all, source, first, total, answers] of [
     ["eisei1", EISEI1_QUESTIONS, source1, 1, 176, FIRST_CLASS_ANSWERS],
-    ["eisei2", EISEI2_QUESTIONS, source2, 1, 150, SECOND_CLASS_ANSWERS],
+    ["eisei2", EISEI2_QUESTIONS, source2, 1, 180, SECOND_CLASS_ANSWERS],
   ] as const) {
     it(`${exam}: 収録範囲と旧版の法令適用時点を併記する`, () => {
       // https://www.exam.or.jp/lckohyo/ （2026-11-10確認）
@@ -154,7 +159,7 @@ describe("第二種衛生管理者2023年10月公表版", () => {
     expect(edition?.textContent).toContain("収録 30 問");
     for (const description of [EXAM_DESCRIPTIONS.eisei2, examMetaDescription("eisei2", getQuestionsByExamStrict("eisei2").length)]) {
       expect(description).toContain("2023年10月");
-      expect(description).toContain("計150問");
+      expect(description).toContain("計180問");
     }
   });
 });
@@ -204,7 +209,59 @@ describe("第二種衛生管理者2024年4月公表版", () => {
     expect(edition?.textContent).toContain("収録 30 問");
     for (const description of [EXAM_DESCRIPTIONS.eisei2, examMetaDescription("eisei2", getQuestionsByExamStrict("eisei2").length)]) {
       expect(description).toContain("2024年4月");
-      expect(description).toContain("計150問");
+      expect(description).toContain("計180問");
+    }
+  });
+});
+
+describe("第二種衛生管理者2024年10月公表版", () => {
+  it("学科30問を4月版と分離して配信し、出典・正答・全肢解説を保持する", async () => {
+    const options = { mode: "year", exam: "eisei2", year: 2024, season: "october", inOrder: true } as const;
+    const all = getQuestionsByExamStrict("eisei2");
+    const paper = filterQuestions(all, options);
+    expect(filterQuestions(await getQuestionsForExam("eisei2"), options)).toEqual(paper);
+    expect(paper).toHaveLength(SECOND_CLASS_OCTOBER_2024_ANSWERS.length);
+    expect(paper.map(q => q.qNumber)).toEqual(Array.from({ length: 30 }, (_, index) => index + 1));
+    expect(paper.map(q => q.category)).toEqual([
+      ...Array(10).fill("関係法令（有害業務以外）"), ...Array(10).fill("労働衛生（有害業務以外）"), ...Array(10).fill("労働生理"),
+    ]);
+    const pdf = "https://www.exam.or.jp/wp-content/uploads/2024/12/LC20242115.pdf";
+    const pages = [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 16, 17];
+    expect(all.filter(q => q.sourcePdfUrl.split("#")[0] === pdf)).toHaveLength(30);
+    expect(new Set(all.map(q => q.id)).size).toBe(all.length);
+    for (const [index, question] of paper.entries()) {
+      expect(question.id).toBe(`eisei2-2024-october-gakka-q${index + 1}`);
+      expect(question.sourcePdfUrl).toBe(`${pdf}#page=${pages[index]}`);
+      expect(question.sourceAnswerUrl).toBe(pdf);
+      expect(question.sourceArchiveUrl).toBe(`https://web.archive.org/web/20250119104642id_/${question.sourcePdfUrl}`);
+      expect(question.sourceAnswerArchiveUrl).toBe(question.sourceArchiveUrl);
+      expect(questionSourceEdition(question)).toBe("2024年10月公表問題");
+      const officialAnswer = SECOND_CLASS_OCTOBER_2024_ANSWERS[index];
+      expect(question.answer).toBe(KEYS[officialAnswer - 1]);
+      expect(question.officialAnswerNumber).toBe(String(officialAnswer));
+      expect(Object.keys(question.choiceExplanations ?? {})).toEqual(KEYS);
+      expect(question.hasImage).toBe(false);
+      expect(isPracticeReadyQuestion(question)).toBe(true);
+    }
+    expect(paper[9].question).toContain("４年６か月");
+    expect(paper[9].choices?.エ).toBe("16日");
+    expect(paper[9].answer).toBe("エ");
+    expect(paper[10].choices?.エ).toBe("24人");
+    expect(paper[10].answer).toBe("エ");
+    expect(paper[10].isCalculation).toBe(true);
+    expect(questionPagePath(paper[0])).toBe("/q/eisei2/2024-october/gakka/q1");
+    expect(parseQuestionRoute({ exam: "eisei2", yearSeason: "2024-october", section: "gakka", qnum: "q1" })?.season).toBe("october");
+  });
+
+  it("年度別学習画面とSEO説明に2024年10月公表版を表示する", async () => {
+    const html = renderToStaticMarkup(await YearModePage({ searchParams: Promise.resolve({ exam: "eisei2" }) }));
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const edition = Array.from(doc.querySelectorAll("a")).find(link => link.textContent?.includes("2024年10月公表問題"));
+    expect(edition?.href).toContain("season=october");
+    expect(edition?.textContent).toContain("収録 30 問");
+    for (const description of [EXAM_DESCRIPTIONS.eisei2, examMetaDescription("eisei2", getQuestionsByExamStrict("eisei2").length)]) {
+      expect(description).toContain("2024年10月");
+      expect(description).toContain("計180問");
     }
   });
 });
