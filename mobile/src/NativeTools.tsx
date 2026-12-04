@@ -18,6 +18,7 @@ import { beginLogin, observeLogin } from "./login";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { PURCHASE_MESSAGES } from "@/lib/billing/purchase-messages";
 import { sendConversion } from "@/lib/billing/conversion-client";
+import { sendFunnelEvent } from "@/lib/billing/funnel-client";
 import { observeReminderTap, setReminder } from "./platform";
 import { persistStudy, restoreStudy } from "./portable-storage";
 import { cachedImage } from "./images";
@@ -283,6 +284,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     if (action === "buy") sendConversion("signin_viewed");
     await Preferences.set({key:INTENT_KEY,value:JSON.stringify({action,owner,createdAt:Date.now(),returnTo:purchaseReturn.current})});
     setSigningIn("opening");
+    if (action === "buy") sendFunnelEvent("purchase_signin_started");
     try { await signIn(returnHere()); } finally { scheduleSignInReset(); }
     setNotice(action==="buy"?"ログインが終わると、そのまま購入画面に進みます。":"ログインが終わると、そのまま購入を復元します。");
   };

@@ -3,7 +3,8 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import { BillingError } from "../domain";
 import { refundState } from "../finance";
-import { examDateBeforeEnd, examDateLabel, fullMonthExamChargeCount, fullMonthExamEndTerms, monthlyBoundaryAtOrAfter, nextJstDate } from "../exam-end";
+import { examCheckoutWindowEnd, examDateBeforeEnd, examDateLabel, fullMonthExamEndTerms, fullMonthExamQuote, monthlyBoundaryAtOrAfter, nextJstDate, trialFirstChargeAt } from "../exam-end";
+import { jstDateString } from "@/lib/streak/core";
 import { stripeMinimumYenCharge, terminal, type EndingChange, type Invoice, type MemberEnding, type MonthlyConfig, type MonthlyProvider, type Observation, type Payment, type Signup, type Target, type WebhookObservationHint } from "./domain";
 
 const id = z.string().regex(/^[a-z]+_[A-Za-z0-9_]+$/);
@@ -141,20 +142,23 @@ export class StripeMonthlyProvider implements MonthlyProvider {
       const date = examDateBeforeEnd(signup.examEndAt);
       const deadline = `${examDateLabel(date)}まで利用可（${examDateLabel(nextJstDate(date))} 0時に自動終了・日本時間）。`;
       const created = Math.floor(Date.parse(signup.createdAt) / 1000);
-      const expires = Math.min(signup.examEndAt, created + 23 * 3600);
-      const firstCharge = signup.examEndAt <= created + trialDays * 86400 ? "無料期間内に終了する場合は請求なし。" : "無料期間の終了日に初回請求。";
+      const expires = examCheckoutWindowEnd(created, signup.examEndAt);
+      const firstCharge = signup.examEndAt <= trialFirstChargeAt(created, trialDays) ? "無料期間内に終了する場合は請求なし。" : "無料期間の終了日に初回請求。";
       body["custom_text[submit][message]"] = `${deadline}${trialDays
         ? `初回${trialDays}日間無料。${firstCharge}以前に無料期間を使ったカードではすぐに${signup.amount}円（税込）を請求します。`
         : `初回は${signup.amount}円（税込）を今すぐ請求します。`} 終了まで月額${signup.amount}円（税込）。終了前の最終更新分は日割りで、50円未満なら請求しません。${this.c.seller.refund} [利用条件](${this.c.origin}/billing/terms)`;
       if (signup.examFullMonth) {
         const summary = `受験日 ${date}。申込時と以後1か月ごとに${signup.amount}円（税込）。${fullMonthExamEndTerms}`;
-        const earliest = fullMonthExamChargeCount(created, signup.examEndAt);
-        const latest = fullMonthExamChargeCount(expires, signup.examEndAt);
+        const { count: earliest, countAtExpiry: latest, end, endAtExpiry } = fullMonthExamQuote(created, signup.examEndAt);
+        const firstEnd = jstDateString(new Date(Math.min(end, endAtExpiry) * 1000));
+        const lastEnd = jstDateString(new Date(Math.max(end, endAtExpiry) * 1000));
+        const endDate = firstEnd === lastEnd ? `${examDateLabel(firstEnd)}。`
+          : `${examDateLabel(firstEnd)}〜${examDateLabel(lastEnd)}（決済時刻で確定）。`;
         const total = (count: number) => `${count}回・${(count * signup.amount).toLocaleString("ja-JP")}円`;
         const commitment = earliest === latest ? `支払総額 ${total(earliest)}（税込）。`
           : `支払総額 ${total(latest)}〜${total(earliest)}（税込・決済時刻で確定）。`;
         body["subscription_data[description]"] = `${summary}終了日時・契約管理 ${this.c.origin}/billing`;
-        body["custom_text[submit][message]"] = `${summary}${commitment}次回更新の停止は契約管理から。 [契約管理](${this.c.origin}/billing) · [利用条件・特商法表示](${this.c.origin}/billing/terms)`;
+        body["custom_text[submit][message]"] = `${summary}終了予定日は${endDate}${commitment}次回更新の停止は契約管理から。 [契約管理](${this.c.origin}/billing) · [利用条件・特商法表示](${this.c.origin}/billing/terms)`;
       }
       body.expires_at = String(expires);
     }

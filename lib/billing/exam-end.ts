@@ -33,13 +33,32 @@ export function monthlyBoundaryAtOrAfter(anchor: number, at: number) {
   return thisMonth >= target.getTime() / 1000 ? thisMonth : boundary(1);
 }
 
-export const fullMonthExamEndTerms = "受験日の翌日0時（日本時間）以降、最初の更新日時に自動終了し、その回は請求しません。最終月も満額で、日割り・日割返金はありません。";
+export const fullMonthExamEndTerms = "受験日の翌日以降、最初の更新日に自動終了し、その回は請求しません。最後に払った1か月の終わりまで利用できます。最終月も満額で、日割り・日割返金はありません。";
 
 /** Number of full paid periods before the cancellation boundary. */
 export function fullMonthExamChargeCount(anchor: number, examEnd: number) {
   const start = new Date(anchor * 1000);
   const end = new Date(monthlyBoundaryAtOrAfter(anchor, examEnd) * 1000);
   return (end.getUTCFullYear() - start.getUTCFullYear()) * 12 + end.getUTCMonth() - start.getUTCMonth();
+}
+
+export function examCheckoutWindowEnd(anchor: number, examEnd: number) {
+  return Math.min(examEnd, anchor + 23 * 3600);
+}
+
+export function trialFirstChargeAt(anchor: number, trialDays: number) {
+  return anchor + trialDays * 86_400;
+}
+
+export function fullMonthExamQuote(anchor: number, examEnd: number) {
+  const expires = examCheckoutWindowEnd(anchor, examEnd);
+  return {
+    count: fullMonthExamChargeCount(anchor, examEnd),
+    countAtExpiry: fullMonthExamChargeCount(expires, examEnd),
+    firstRenewal: monthlyBoundaryAtOrAfter(anchor, anchor + 1),
+    end: monthlyBoundaryAtOrAfter(anchor, examEnd),
+    endAtExpiry: monthlyBoundaryAtOrAfter(expires, examEnd),
+  };
 }
 
 export function examEndCanBeBooked(endAt: number, now: Date) {
@@ -62,7 +81,7 @@ export function memberExamEndTimestamp(date: string, now: Date): number | null {
   return Date.parse(`${nextJstDate(date)}T00:00:00+09:00`) / 1000;
 }
 
-export type ExamDatePlan = Pick<PacePlan, "exam" | "examDate" | "result"> & Partial<Pick<PacePlan, "updatedAt">>;
+export type ExamDatePlan = Pick<PacePlan, "exam" | "examDate" | "result" | "examDateSource"> & Partial<Pick<PacePlan, "updatedAt">>;
 export function datedPlan(plans: readonly ExamDatePlan[], today: string, exam?: string | null) {
   const upcoming = plans.filter(plan => !plan.result && plan.examDate && plan.examDate >= today);
   return upcoming.find(plan => plan.exam === exam) ?? upcoming[0];

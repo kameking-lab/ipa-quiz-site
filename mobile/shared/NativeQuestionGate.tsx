@@ -5,6 +5,7 @@ import { fetchPracticeQuestion } from "@/lib/billing/guest-client";
 import Link from "@/components/navigation/IntentLink";
 import { PracticeDailyLimit } from "@/components/quiz/PracticeTransition";
 import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
+import { recordExam } from "@/lib/me/records";
 interface Permission { id: string; allowed: boolean; error: string }
 export function useNativeQuestionGrant(id?: string, paper?: string, cacheOnlineGrants = false) {
   const grantedIds = useRef(new Set<string>());
@@ -41,19 +42,20 @@ export function useNativeQuestionGrant(id?: string, paper?: string, cacheOnlineG
   const blocked=!!error && (error==="daily_limit" || (typeof location!=="undefined" && location.protocol==="capacitor:"));
   return { allowed:!nativeClient() || !id || !blocked, error, retry:()=>setAttempt(n=>n+1) };
 }
-export function NativeAccessState({ permission }: { permission: ReturnType<typeof useNativeQuestionGrant> }) {
+export function NativeAccessState({ permission, exam }: { permission: ReturnType<typeof useNativeQuestionGrant>; exam?: string | null }) {
   // Legacy players keep keyboard handlers while their content is gated.
   // Stop those handlers during the gate, preserving native button activation.
   useEffect(()=>{ const block=(event:KeyboardEvent)=>event.stopImmediatePropagation();window.addEventListener("keydown",block,true);return()=>window.removeEventListener("keydown",block,true); },[]);
   // Same path as the web after the free 10: feedback once for +10 (login only there), then the plan.
-  if(permission.error==="daily_limit") return <PracticeDailyLimit reset={null} resumeHref={typeof location==="undefined"?"/":location.pathname+location.search} backHref="/" freeDaily={10} onUnlocked={permission.retry}/>;
+  if(permission.error==="daily_limit") return <PracticeDailyLimit resumeHref={typeof location==="undefined"?"/":location.pathname+location.search} exam={exam} onUnlocked={permission.retry}/>;
   const action="flex min-h-11 w-full items-center justify-center rounded-xl border border-border bg-background px-4 text-sm font-medium";
   return <section className="mx-auto max-w-lg space-y-4 p-6" aria-live="polite"><h2 className="text-lg font-bold">保存した問題を開けません</h2>{permission.error&&<><p className="break-words">{permission.error === "daily_limit" ? "本日の無料10問を使い切りました。日本時間0時に更新されます。有料会員は全問題を無制限で利用できます。" : permission.error}</p><button className={action} onClick={permission.retry}>再確認</button><Link className="flex min-h-11 w-full items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground" href="/billing">App Storeの月額プラン・購入復元</Link><Link className={action} href="/review">学習メニューへ</Link></>}</section>;
 }
 /** webQuota: a standalone study page (essay, reader) that also counts toward the web's shared daily free 10. */
 export function NativeQuestionGate({id,paper,webQuota=false,children}:{id?:string;paper?:string;webQuota?:boolean;children:ReactNode}) {
   const permission=useNativeQuestionGrant(id,paper);
+  const exam=id ? recordExam(id) : null;
   // Web: same quota as /q pages (full text for crawlers, declared paywalled). Players inside an already-counted page leave webQuota off.
-  if(!nativeClient()) return webQuota && id ? <QuestionPracticeGate id={id} paper={paper} enabled declarePaywall>{children}</QuestionPracticeGate> : children;
-  return permission.allowed ? children : <NativeAccessState permission={permission}/>;
+  if(!nativeClient()) return webQuota && id ? <QuestionPracticeGate id={id} exam={exam ?? undefined} paper={paper} enabled declarePaywall>{children}</QuestionPracticeGate> : children;
+  return permission.allowed ? children : <NativeAccessState permission={permission} exam={exam}/>;
 }

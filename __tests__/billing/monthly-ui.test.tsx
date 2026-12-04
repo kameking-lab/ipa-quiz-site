@@ -13,12 +13,12 @@ describe("monthly purchase copy and status", () => {
     vi.stubGlobal("location", { ...window.location, replace });
     render(<AutoCheckout terms={"a".repeat(64)} returnTo="/q/ap/2023-spring/am/1" fallback="/billing" today="2026-11-19" exam="ap"
       officialDates={[{ key: "first", date: "2026-12-06", label: "公式日程のテスト", sourceUrl: "https://example.invalid/exam" }]} quotedAt="2026-11-19T00:00:00Z" />);
-    expect(screen.getByRole("radio", { name: "試験日で自動終了" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "試験日まで" })).toBeChecked();
     expect(fetchMock).not.toHaveBeenCalled();
     expect(screen.getByRole("combobox", { name: "試験の回" })).toHaveValue("first");
-    expect(screen.getByText(/申込時に980円（税込）・終了予定 12月19日/)).toBeInTheDocument();
-    expect(screen.queryByText(/初回7日間無料/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/毎月自動更新/)).not.toBeInTheDocument();
+    expect(screen.getByText("今日980円。試験後の12月19日に自動終了。")).toBeInTheDocument();
+    expect(screen.getByText(/初回7日間無料。11月26日に980円、以後毎月。/)).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "毎月更新" })).not.toBeChecked();
     fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
     await waitFor(() => expect(replace).toHaveBeenCalledWith("https://checkout.stripe.com/c/pay/cs_test_fixture"));
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -34,6 +34,13 @@ describe("monthly purchase copy and status", () => {
     fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("契約済みか、支払確認中の申込があります。");
     expect(screen.getByRole("link", { name: "料金・契約の画面へ" })).toHaveAttribute("href", "/billing");
+  });
+  it("omits the total when the charge count can change before Checkout expires", () => {
+    render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2026-12-04" exam="kaigo"
+      quotedAt="2026-12-04T09:30:00Z" officialDates={[{ key: "boundary", date: "2027-01-04", label: "試験日", sourceUrl: "https://example.invalid/exam" }]} />);
+    expect(screen.getByRole("radio", { name: "試験日まで" })).toBeChecked();
+    expect(screen.getByText(/今日980円、1月4日に980円。試験後の2月4日に自動終了。/)).toBeInTheDocument();
+    expect(screen.queryByText(/合計/)).not.toBeInTheDocument();
   });
   it.each([["duplicate_purchase_google","Google"],["duplicate_purchase_apple","Apple"],["duplicate_purchase_google_apple","Google / Apple"]])("shows only the other login method for %s", async (code,provider) => {
     vi.stubGlobal("fetch", vi.fn(async()=>Response.json({error:code},{status:409})));

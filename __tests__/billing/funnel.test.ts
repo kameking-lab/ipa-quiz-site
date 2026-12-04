@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CLIENT_FUNNEL_EVENTS, FUNNEL_EVENTS, funnelKey, readFunnel, readFunnelSources, saveOrderAttribution, readOrderAttribution } from "@/lib/billing/funnel";
+import { CLIENT_FUNNEL_EVENTS, FUNNEL_EVENTS, funnelKey, readFunnel, readFunnelSources, readLimitCohorts, saveOrderAttribution, readOrderAttribution } from "@/lib/billing/funnel";
 let recordFunnel: typeof import("@/lib/billing/funnel").recordFunnel;
 
 const NOW = Date.parse("2026-11-07T15:30:00Z"); // 2026-11-08 00:30 JST
@@ -79,6 +79,23 @@ describe("purchase funnel counter (KV, per JST day, distinct visitors)", () => {
     expect(result.days).toHaveLength(4);
     expect(result.days.find(r => r.day === "2026-11-08" && r.utm_content === "sc.hero")?.counts.checkout_completed).toBe(2);
     expect(result.days.find(r => r.utm_content === "ap.hero")?.counts.checkout_completed).toBe(0);
+  });
+  it("counts the same daily visitor in global totals and the measured limit cohort", async () => {
+    const batches: string[][][] = [];
+    vi.stubGlobal("fetch", vi.fn(async (_url: string, init?: RequestInit) => {
+      const commands = JSON.parse(String(init?.body)) as string[][];
+      batches.push(commands);
+      return Response.json(commands.map(([verb, key]) => ({ result: verb !== "SCARD" || key.endsWith(":ios_known") ? 1 : 0 })));
+    }));
+    expect(await recordFunnel("paywall_plan_click", "guest:private", NOW, null, "ios_known")).toBe(true);
+    const [ordinary, grouped] = batches[0].filter(([verb]) => verb === "SADD");
+    expect(grouped).toEqual(["SADD", ordinary[1] + ":limit:ios_known", ordinary[2]]);
+    expect(JSON.stringify(batches)).not.toContain("private");
+    const result = await readLimitCohorts(1, NOW);
+    expect(result.available).toBe(true);
+    expect(result.rows).toHaveLength(8);
+    expect(result.rows).toContainEqual({ day: "2026-11-08", event: "paywall_plan_click", cohort: "ios_known", count: 1 });
+    expect(result.rows).toContainEqual({ day: "2026-11-08", event: "paywall_plan_click", cohort: "web_known", count: 0 });
   });
   it("adds the visitor's keyed hash to the JST day's set in one awaited pipeline, never the raw identifier", async () => {
     const fetcher = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(async () => Response.json([{ result: 1 }, { result: 1 }]));

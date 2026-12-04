@@ -1,18 +1,22 @@
 "use client";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "@/components/navigation/IntentLink";
-import { planStartHref, saveQuizReturn, studyCheckoutHeading } from "@/lib/billing/quiz-return";
+import { planStartHref, saveQuizReturn } from "@/lib/billing/quiz-return";
 import { trackDailyFunnel } from "@/lib/analytics/daily-funnel-client";
 import { posthogCapture } from "@/lib/posthog";
 import { flushJourney, observeJourney } from "@/lib/billing/journey-client";
 import { PURCHASE_MESSAGES, purchaseNeedsSignIn } from "@/lib/billing/purchase-messages";
 import { Button } from "@/components/ui/button";
-import { MonthlyConditions, MonthlyPrice } from "@/components/billing/MonthlyOffer";
-import { ExamEndFields, type ExamEndSelection, type PublishedExamDates } from "@/components/billing/ExamEndFields";
+import { MonthlyLegalLinks, MonthlyPrice } from "@/components/billing/MonthlyOffer";
+import { ExamEndFields, type RenewalChoice, type PublishedExamDates } from "@/components/billing/ExamEndFields";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { dayNumber } from "@/lib/study-plan/pace";
-import { examDateLabel, examEndTimestamp, monthlyBoundaryAtOrAfter } from "@/lib/billing/exam-end";
+import { defaultPublishedExamDate, examDateLabel, examEndTimestamp, fullMonthExamQuote, nextJstDate, trialFirstChargeAt } from "@/lib/billing/exam-end";
 import { jstDateString } from "@/lib/streak/core";
+import { fetchPublishedExamDates, readCheckoutExamPlan } from "@/lib/billing/exam-end-client";
+import { createHistoryStore } from "@/lib/storage/history";
+import { readLastQuestion } from "@/lib/storage/last-question";
+import { recordExam } from "@/lib/me/records";
 
 const MESSAGES: Record<string, string> = {
   ...PURCHASE_MESSAGES,
@@ -25,23 +29,74 @@ const MESSAGES: Record<string, string> = {
   customer_balance_due: "前回のお支払いを確認しています。",
 };
 
+const price = PLAN_OFFER.priceYen.toLocaleString("ja-JP");
+const chargeDateLabel = (seconds: number) => examDateLabel(jstDateString(new Date(seconds * 1000)));
+
+function examPaymentTerms(date: string | null, quote: Date | null, fullMonth: boolean, trialDays: number) {
+  const requestedEnd = date && quote ? examEndTimestamp(date, quote) : null;
+  const anchor = quote ? Math.floor(quote.getTime() / 1000) : null;
+  if (!fullMonth) {
+    const payment = trialDays > 0
+      ? `初回${trialDays}日間無料。${requestedEnd && anchor !== null && requestedEnd <= trialFirstChargeAt(anchor, trialDays)
+        ? "無料期間内に終了する場合は請求なし。" : `無料期間が終わる日に${price}円。`}`
+      : `今日${price}円。`;
+    return `${payment}${date ? `${examDateLabel(nextJstDate(date))} 0時に自動終了（日本時間）。` : "受験日の翌日に自動終了。"}終了前の最終更新分は日割りです。`;
+  }
+  if (anchor === null || !requestedEnd) {
+    return `今日${price}円、以後毎月。受験日の翌日以降、最初の更新日に自動終了。`;
+  }
+  const { count, countAtExpiry, end, firstRenewal } = fullMonthExamQuote(anchor, requestedEnd);
+  const total = count === countAtExpiry && count > 1
+    ? `（${count > 2 ? `全${count}回・` : ""}合計${(count * PLAN_OFFER.priceYen).toLocaleString("ja-JP")}円）` : "";
+  const renewals = count === 1 ? "" : `、${chargeDateLabel(firstRenewal)}${count > 2 ? "から毎月" : "に"}${price}円`;
+  return `今日${price}円${renewals}${total}。試験後の${chargeDateLabel(end)}に自動終了。`;
+}
+
 export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate = today, exam, officialDates, quotedAt,
-  examFullMonth = true, trialDays = PLAN_OFFER.trialDays, testMode = false }: {
+  examFullMonth = true, trialDays = PLAN_OFFER.trialDays, testMode = false, fromLimit = false }: {
   terms: string; returnTo: string | null; fallback: string; today: string; firstExamDate?: string; exam?: string;
-  officialDates?: PublishedExamDates; quotedAt?: string; examFullMonth?: boolean; trialDays?: number; testMode?: boolean;
+  officialDates?: PublishedExamDates; quotedAt?: string; examFullMonth?: boolean; trialDays?: number; testMode?: boolean; fromLimit?: boolean;
 }) {
   const started = useRef(false);
   const [pending, setPending] = useState(false);
-  const [selection, setSelection] = useState<ExamEndSelection>({ date: officialDates?.[0]?.date ?? null, exam: exam ?? null,
-    loading: officialDates === undefined, automatic: !!officialDates?.length });
+  const [dates, setDates] = useState<{ exam?: string | null; planDate?: string | null; sessions: PublishedExamDates } | null>(null);
+  const [chosenRenewal, setChosenRenewal] = useState<RenewalChoice | null>(null);
+  const [chosenDateOption, setChosenDateOption] = useState<string | null>(null);
+  const [manualDate, setManualDate] = useState("");
   const [earliestDate, setEarliestDate] = useState(firstExamDate);
   const [error, setError] = useState<{ message: string; signIn?: boolean } | null>(null);
-  const self = planStartHref(returnTo ?? "");
-  const heading = studyCheckoutHeading(returnTo) ?? "月額プランのお申し込み";
+  const self = planStartHref(returnTo ?? "", fromLimit);
+
+  useEffect(() => {
+    const lastAnswer = exam ? undefined : createHistoryStore().getAllEntries().sort((a, b) => b.at - a.at)
+      .map(entry => recordExam(entry.id)).find(Boolean);
+    const recent = exam ?? lastAnswer ?? readLastQuestion()?.exam;
+    const plan = readCheckoutExamPlan(firstExamDate, exam, recent);
+    const currentExam = plan?.exam ?? recent;
+    if (officialDates || !currentExam) {
+      setDates({ exam: currentExam, planDate: plan?.examDate, sessions: officialDates ?? [] });
+      return;
+    }
+    const controller = new AbortController();
+    void fetchPublishedExamDates(currentExam, firstExamDate, controller.signal).then(sessions => {
+      if (!controller.signal.aborted) setDates({ exam: currentExam, planDate: plan?.examDate, sessions });
+    });
+    return () => controller.abort();
+  }, [exam, firstExamDate, officialDates]);
+
+  const sessions = dates?.sessions.filter(choice => choice.date >= earliestDate) ?? [];
+  const planDate = dates?.planDate && dates.planDate >= earliestDate ? dates.planDate : null;
+  const defaultSession = defaultPublishedExamDate(sessions);
+  const renewal = chosenRenewal ?? (planDate || defaultSession ? "exam" : null);
+  const dateOption = chosenDateOption ?? (planDate ? "plan" : defaultSession?.key ?? "manual");
+  const selectedDate = (dateOption === "plan" ? planDate : dateOption === "manual" ? manualDate
+    : sessions.find(session => session.key === dateOption)?.date) || null;
+  const valid = selectedDate !== null && selectedDate >= earliestDate && selectedDate < "9999-12-31" && dayNumber(selectedDate) !== null;
+  const canSubmit = !!dates && (renewal === "monthly" || renewal === "exam" && valid);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (started.current || selection.loading || selection.automatic && !selection.date) return;
-    const examDate = selection.date;
+    if (started.current || !canSubmit) return;
+    const examDate = renewal === "exam" ? selectedDate : null;
     started.current = true;
     setPending(true);
     setError(null);
@@ -50,7 +105,7 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
       const response = await fetch("/api/billing/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ terms, examDate, ...(examDate && selection.exam ? { exam: selection.exam } : {}), ...(returnTo ? { returnTo } : {}) }),
+        body: JSON.stringify({ terms, examDate, ...(examDate && dates.exam ? { exam: dates.exam } : {}), ...(returnTo ? { returnTo } : {}) }),
       });
       const value: unknown = await response.json().catch(() => ({}));
       const body = value && typeof value === "object" ? value as { url?: unknown; orderId?: unknown; error?: unknown; recovered?: unknown; firstExamDate?: unknown } : {};
@@ -59,6 +114,9 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
         if (code === "invalid_exam_date" && typeof body.firstExamDate === "string" && dayNumber(body.firstExamDate) !== null
           && examDate && examDate < body.firstExamDate) {
           setEarliestDate(body.firstExamDate);
+          setChosenRenewal("exam");
+          setChosenDateOption(null);
+          setManualDate("");
           setError({ message: `${examDateLabel(examDate)}を受験日とする申込受付は終了しました。受験日を選び直してください。` });
           return;
         }
@@ -88,23 +146,28 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
       if (!navigating) { started.current = false; setPending(false); }
     }
   }
-  const examDay = selection.date ? dayNumber(selection.date) : null;
-  const endsDuringTrial = examDay !== null && examDay - (dayNumber(today) ?? examDay) < trialDays;
-  const fullMonth = examFullMonth && selection.automatic;
   const quote = quotedAt ? new Date(quotedAt) : null;
-  const requestedEnd = fullMonth && quote && selection.date ? examEndTimestamp(selection.date, quote) : null;
-  const estimatedEnd = quote && requestedEnd ? jstDateString(new Date(monthlyBoundaryAtOrAfter(Math.floor(quote.getTime() / 1000), requestedEnd) * 1000)) : undefined;
-  return <form onSubmit={submit} className="mx-auto w-full max-w-md space-y-5 py-5 sm:py-10">
-    <div className="space-y-2"><h1 className="text-xl font-bold">{heading}</h1><MonthlyPrice /></div>
-    <ExamEndFields key={`${exam ?? ""}:${earliestDate}`} today={earliestDate} examHint={exam} officialDates={officialDates}
-      chooseExam={earliestDate !== firstExamDate} disabled={pending} onSelection={setSelection} />
-    <MonthlyConditions signup={{ date: selection.date, trialDays: fullMonth ? 0 : trialDays, endsDuringTrial,
-      automatic: selection.automatic, fullMonth, estimatedEnd, loading: selection.loading }} />
-    {error && <p role="alert" className="text-sm font-semibold text-destructive">{error.message}</p>}
-    {error?.signIn
-      ? <Button asChild className="min-h-12 w-full"><Link href={`/auth/signin?switchAccount=1&callbackUrl=${encodeURIComponent(self)}`}>ログインし直す</Link></Button>
-      : <Button type="submit" disabled={pending || selection.loading || selection.automatic && !selection.date} aria-describedby="monthly-terms"
-        className="min-h-12 w-full">{pending ? "決済画面へ移動しています…" : selection.loading ? "確認中…" : "決済へ進む"}</Button>}
-    {error && !error.signIn && <Link href={fallback} className="text-sm underline">料金・契約の画面へ</Link>}
+  const firstCharge = quote && chargeDateLabel(trialFirstChargeAt(Math.floor(quote.getTime() / 1000), trialDays));
+  const trialTerms = trialDays > 0
+    ? `初回${trialDays}日間無料。${firstCharge ? `${firstCharge}に` : "無料期間の終了日に"}${price}円、以後毎月。解約は契約管理から。`
+    : `今日${price}円、以後毎月。`;
+  const offeredDate = renewal === "exam" ? valid ? selectedDate : null : planDate ?? defaultSession?.date ?? null;
+  return <form onSubmit={submit} className="mx-auto w-full max-w-md space-y-4 sm:py-4">
+    <div className="space-y-1"><h1 className="text-2xl font-bold">使う期間を選ぶ</h1><MonthlyPrice compact /></div>
+    {!dates && <div role="status" className="min-h-56 rounded-xl border border-border bg-card"><span className="sr-only">使う期間を読み込んでいます</span></div>}
+    {dates && <>
+      <ExamEndFields today={earliestDate} exam={dates.exam} planDate={planDate} sessions={sessions}
+        renewal={renewal} onRenewal={setChosenRenewal} dateOption={dateOption} onDateOption={setChosenDateOption}
+        manualDate={manualDate} onManualDate={setManualDate} disabled={pending}
+        examTerms={examPaymentTerms(offeredDate, quote, examFullMonth, trialDays)} monthlyTerms={trialTerms} />
+      {error && <p role="alert" className="text-sm font-semibold text-destructive">{error.message}</p>}
+      {error?.signIn
+        ? <Button asChild className="min-h-12 w-full"><Link href={`/auth/signin?switchAccount=1&callbackUrl=${encodeURIComponent(self)}`}>ログインし直す</Link></Button>
+        : <Button type="submit" disabled={pending || !canSubmit}
+          aria-describedby={renewal === "exam" ? "exam-billing-summary" : renewal === "monthly" ? "monthly-billing-summary" : undefined}
+          className="min-h-12 w-full">{pending ? "決済画面へ移動しています…" : "決済へ進む"}</Button>}
+      <MonthlyLegalLinks />
+      {error && !error.signIn && <Link href={fallback} className="text-sm underline">料金・契約の画面へ</Link>}
+    </>}
   </form>;
 }

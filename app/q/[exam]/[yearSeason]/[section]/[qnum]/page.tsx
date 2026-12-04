@@ -387,7 +387,7 @@ export default async function QuestionPage({
       {/* Question, answer and explanation: past the shared daily free 10 a person
           sees the limit screen here instead (crawlers keep the full text; the
           part is declared paywalled in JSON-LD — flexible sampling). */}
-      <QuestionPracticeGate id={q.id} enabled={gateEnabled ?? false}>
+      <QuestionPracticeGate id={q.id} exam={q.exam} enabled={gateEnabled ?? false}>
       <section
         aria-label="問題文"
         data-auto-ad-keep-clear="question-body"

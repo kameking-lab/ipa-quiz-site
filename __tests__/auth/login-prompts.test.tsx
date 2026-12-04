@@ -131,7 +131,7 @@ for (const state of ["authenticated", "loading", "unauthenticated"] as const) {
         resolveQuestion={resolveQuestion} pdfUrl="" indexUrl="" />);
       if (error === "daily_limit") {
         await screen.findByRole("heading", { name: "今日の無料10問はここまで" });
-        const purchase = screen.getByRole("link", { name: "月額プランに申し込む" });
+        const purchase = screen.getByRole("link", { name: "月額プランで続きを解く" });
         const destination = new URL(purchase.getAttribute("href")!, location.origin);
         expect(destination.pathname).toBe("/billing/start");
         expect(destination.searchParams.get("returnTo")).toBe(location.pathname + location.search);

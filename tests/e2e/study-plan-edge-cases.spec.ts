@@ -310,10 +310,10 @@ for (const native of [false, true]) {
     });
     await page.goto("/quiz/today?plan=edge-plan");
     await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "月額プランに申し込む", exact: true })).toHaveAttribute("href", /returnTo=/);
+    await expect(page.getByRole("link", { name: "月額プランで続きを解く", exact: true })).toHaveAttribute("href", /returnTo=/);
     await expect(page.getByRole("radio")).toHaveCount(0);
     expect(grants).toBeGreaterThan(0);
-    await expect(page.getByText("月額プランは演習回数が無制限になり、広告も出なくなります。", { exact: true })).toBeVisible();
+    await expect(page.getByText(/何問でも.*広告なし。/)).toBeVisible();
     await expect(page.getByText(/初回7日間無料/)).toBeVisible({ visible: !native });
     restored = true;
     await page.evaluate(() => window.dispatchEvent(new Event("mobile:entitlement-changed")));

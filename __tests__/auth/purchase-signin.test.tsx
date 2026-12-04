@@ -22,8 +22,9 @@ it("shows provider authentication for an existing session only when explicit rea
 });
 
 it("on the way to Checkout shows only the title, the provider buttons (Apple and Google) and one-line notes", async () => {
-  const html = renderToStaticMarkup(await SignInPage({ searchParams: Promise.resolve({ callbackUrl: "/billing/start?returnTo=%2Fq%2Fap%2F2023-spring%2Fam%2Fq12" }) }));
-  expect(text(html)).toContain("ログインして決済へ");
+  const html = renderToStaticMarkup(await SignInPage({ searchParams: Promise.resolve({ callbackUrl: "/billing/start?returnTo=%2Fq%2Fap%2F2023-spring%2Fam%2Fq12&from=limit" }) }));
+  expect(text(html)).toContain("ログインして続ける");
+  expect(text(html)).toContain("ログインだけでは請求されません。");
   expect(text(html)).toContain("Appleでサインイン");
   expect(text(html)).toContain("Google でログイン");
   expect(html).toContain("data-purchase-focus");

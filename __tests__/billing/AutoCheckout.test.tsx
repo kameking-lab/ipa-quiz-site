@@ -30,9 +30,11 @@ it("keeps the plan fallback for a checkout service error", async () => {
 it("refreshes the earliest exam date if checkout crosses the booking cutoff", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error: "invalid_exam_date", firstExamDate: "2026-11-20" }, { status: 400 })));
   render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2026-11-19" />);
-  expect(screen.getByRole("radio", { name: "毎月更新" })).toBeChecked();
+  expect(screen.getByRole("radio", { name: "毎月更新" })).not.toBeChecked();
+  expect(screen.getByRole("radio", { name: "試験日まで" })).not.toBeChecked();
+  expect(screen.getByRole("button", { name: "決済へ進む" })).toBeDisabled();
   expect(screen.queryByLabelText("受験日")).toBeNull();
-  fireEvent.click(screen.getByRole("radio", { name: "試験日で自動終了" }));
+  fireEvent.click(screen.getByRole("radio", { name: "試験日まで" }));
   const date = await screen.findByLabelText("受験日");
   expect(date).toHaveAttribute("min", "2026-11-19");
   fireEvent.change(date, { target: { value: "2026-11-19" } });

@@ -13,9 +13,9 @@ import type { PracticeAccess } from "@/lib/billing/practice-contract";
 import { MEMBERSHIP_CHECK_PENDING, MEMBERSHIP_CHECK_PENDING_MESSAGE } from "@/lib/billing/domain";
 import { posthogCapture } from "@/lib/posthog";
 import { nativeClient } from "@/mobile/shared/contracts";
-import { jstResetLabel } from "@/lib/billing/reset-time";
 import { clearBatchQuestion } from "@/lib/study-plan/client";
 import { SignedOutOnly, useAccountStatus } from "@/components/account/AccountNavigation";
+import { recordExam } from "@/lib/me/records";
 
 const MAX_POOL = 80;
 import { getMockExamHistory } from "@/lib/mock-exam/storage";
@@ -29,12 +29,6 @@ async function fetchQuestion(id: string, shuffle: boolean, start: boolean, signa
   const res = await fetch(`/api/questions/next?${qs.toString()}`, { signal });
   if (!res.ok) throw new Error(`fetch question failed: ${res.status}`);
   return { question: (await res.json()) as Question, access: null };
-}
-
-function resetLabel(access: PracticeAccess | null) {
-  if (!access) return null;
-  // The quota policy is "next 00:00 JST"; never display another time of day.
-  return jstResetLabel(access.resetAt);
 }
 
 export function QuizClient({
@@ -285,11 +279,11 @@ export function QuizClient({
   }
 
   const renderLoadError = () => {
-    const reset = resetLabel(access);
     const loginHref = `/auth/signin?callbackUrl=${encodeURIComponent(window.location.pathname + window.location.search)}`;
     if (accessError === "daily_limit") {
-      return <div ref={transitionHost} tabIndex={-1} aria-label="本日の無料演習の終了" className="min-h-[100dvh] scroll-mt-24 outline-none">
-        <PracticeDailyLimit reset={reset} resumeHref={window.location.pathname + window.location.search} backHref={backHref} freeDaily={access?.freeDaily} onUnlocked={retryQuestion} />
+      return <div data-quiz-limit ref={transitionHost} tabIndex={-1} aria-label="本日の無料演習の終了" className="min-h-[100dvh] scroll-mt-24 outline-none">
+        <PracticeDailyLimit resumeHref={window.location.pathname + window.location.search} exam={exam === "search" ? recordExam(sessionIds[index]) : exam}
+          freeDaily={access?.freeDaily} onUnlocked={retryQuestion} />
       </div>;
     }
     const checkingMembership = accessError === MEMBERSHIP_CHECK_PENDING;
