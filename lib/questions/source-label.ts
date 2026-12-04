@@ -163,6 +163,10 @@ if (q.year === 2025 && q.season === "annual" &&
   }
   if (q.year === 2011 && /tokubetsu/.test(q.sourcePdfUrl)) return "2011年度 特別試験";
   if (q.year === 2020 && q.season === "autumn") return "令和2年度 10月試験";
+  if (q.exam === "eisei2" && q.year === 2023 && q.season === "october" &&
+      q.sourcePdfUrl.split("#")[0] === "https://www.exam.or.jp/lc_r052/LC20232115.pdf") {
+    return "2023年10月公表問題";
+  }
   if (q.season === "published" ||
       (q.season === "april" && q.exam === "eisei1") ||
       (q.season === "october" && (q.exam === "eisei1" || q.exam === "eisei2"))) {

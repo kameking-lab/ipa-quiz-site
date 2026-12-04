@@ -2158,7 +2158,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
     seasons: ["published", "october"],
 
-    yearRange: { start: 2025, end: 2026 },
+    yearRange: { start: 2023, end: 2026 },
 
 },
   soukan: {

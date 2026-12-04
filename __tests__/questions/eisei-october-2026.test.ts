@@ -28,19 +28,20 @@ const FIRST_CLASS_ANSWERS = [
 describe("衛生管理者2026年10月公表版", () => {
   for (const [exam, all, source, first, total, answers] of [
     ["eisei1", EISEI1_QUESTIONS, source1, 1, 176, FIRST_CLASS_ANSWERS],
-    ["eisei2", EISEI2_QUESTIONS, source2, 1, 90, SECOND_CLASS_ANSWERS],
+    ["eisei2", EISEI2_QUESTIONS, source2, 1, 120, SECOND_CLASS_ANSWERS],
   ] as const) {
     it(`${exam}: 収録範囲と旧版の法令適用時点を併記する`, () => {
       // https://www.exam.or.jp/lckohyo/ （2026-11-10確認）
       for (const description of [EXAM_DESCRIPTIONS[exam], examMetaDescription(exam, total)]) {
         expect(description).toContain("2026年10月公表版");
-        const olderEditions = exam === "eisei1" ? "2025年4月・10月と2026年4月" : "2025年10月・2026年4月";
-        expect(description).toContain(`${olderEditions}公表版の法令問題は2026年1月以降施行の法令には対応していません。`);
+        expect(description).toContain(exam === "eisei1"
+          ? "2025年4月・10月と2026年4月公表版の法令問題は2026年1月以降施行の法令には対応していません。"
+          : "2026年4月以前の公表版は2026年1月以降施行の法令には対応していません。");
       }
     });
 
     it(`${exam}: 原本・公式正答・全肢解説を保つ`, () => {
-      const paper = all.filter(q => q.season === "october");
+      const paper = all.filter(q => q.year === 2026 && q.season === "october");
       expect(all).toHaveLength(total);
       expect(paper).toHaveLength(answers.length);
       expect(paper.map(q => q.qNumber)).toEqual(Array.from({ length: answers.length }, (_, i) => first + i));
@@ -116,5 +117,43 @@ describe("衛生管理者2026年10月公表版", () => {
     expect(description).toContain("全体で308問収録");
     expect(description).toContain("直近4回");
     expect(description).toContain("各44問、計176問");
+  });
+});
+
+describe("第二種衛生管理者2023年10月公表版", () => {
+  it("学科30問を公表回で分離し、出典ページと全肢解説を持つ", () => {
+    const paper = filterQuestions(getQuestionsByExamStrict("eisei2"), {
+      mode: "year", exam: "eisei2", year: 2023, season: "october", inOrder: true,
+    });
+    expect(paper.map(q => q.qNumber)).toEqual(Array.from({ length: 30 }, (_, index) => index + 1));
+    expect(paper.map(q => q.category)).toEqual([
+      ...Array(10).fill("関係法令（有害業務以外）"), ...Array(10).fill("労働衛生（有害業務以外）"), ...Array(10).fill("労働生理"),
+    ]);
+    const pdf = "https://www.exam.or.jp/lc_r052/LC20232115.pdf";
+    for (const [index, question] of paper.entries()) {
+      expect(question.sourcePdfUrl).toBe(`${pdf}#page=${Math.floor(index / 2) + 2}`);
+      expect(question.sourceAnswerUrl).toBe(pdf);
+      expect(questionSourceEdition(question)).toBe("2023年10月公表問題");
+      expect(question.answer).toBe(KEYS[Number(question.officialAnswerNumber) - 1]);
+      expect(Object.keys(question.choiceExplanations ?? {})).toEqual(KEYS);
+      expect(isPracticeReadyQuestion(question)).toBe(true);
+    }
+    expect(paper[7].question).toContain("Ａ ／ Ｂ");
+    expect(paper[11].question).toContain("室内二酸化炭素基準濃度(％)－外気の二酸化炭素濃度(％)）× 100");
+    expect(paper[29].choices?.オ).toBe("副腎皮質刺激ホルモン ／ 下垂体 ／ 副腎皮質の活性化");
+    expect(questionPagePath(paper[0])).toBe("/q/eisei2/2023-october/gakka/q1");
+    expect(parseQuestionRoute({ exam: "eisei2", yearSeason: "2023-october", section: "gakka", qnum: "q1" })?.year).toBe(2023);
+  });
+
+  it("年度別学習画面とSEO説明に2023年10月公表版を表示する", async () => {
+    const html = renderToStaticMarkup(await YearModePage({ searchParams: Promise.resolve({ exam: "eisei2" }) }));
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const edition = Array.from(doc.querySelectorAll("a")).find(link => link.textContent?.includes("2023年10月公表問題"));
+    expect(edition?.href).toContain("season=october");
+    expect(edition?.textContent).toContain("収録 30 問");
+    for (const description of [EXAM_DESCRIPTIONS.eisei2, examMetaDescription("eisei2", getQuestionsByExamStrict("eisei2").length)]) {
+      expect(description).toContain("2023年10月");
+      expect(description).toContain("計120問");
+    }
   });
 });

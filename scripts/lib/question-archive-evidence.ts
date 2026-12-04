@@ -14,6 +14,7 @@ export const OFFICIAL_ARCHIVE_HOSTS: Readonly<Record<string, readonly string[]>>
   maritime3: NICHIMU, "aviation-comm": NICHIMU,
   "riku-tech1": NICHIMU, "riku-tech2": NICHIMU,
   "cfp-realestate": JAFP, "cfp-souzoku": JAFP, fp2: JAFP,
+  eisei2: ["www.exam.or.jp"],
   "kogai-01": JEMAI, "kogai-taiki-gairon": JEMAI, "kogai-taiki-tokuron": JEMAI,
   "kogai-04": JEMAI, "kogai-taiki-yugai": JEMAI, "kogai-06": JEMAI,
   "kogai-07": JEMAI, "kogai-08": JEMAI, "kogai-09": JEMAI, "kogai-large-water": JEMAI,
@@ -201,8 +202,9 @@ export function verifiedArchiveSource(
       verifiedDocument(paper.question, captureOriginal(withoutFragment(q.sourcePdfUrl), true), q.sourcePdfUrl, hosts, false, true) &&
       verifiedDocument(paper.answer, captureOriginal(q.sourceAnswerUrl, true), q.sourceAnswerUrl, hosts, false, true);
   }
+  const allowIdentityCapture = q.exam === "eisei2";
   return Boolean(q.sourceArchiveUrl) &&
-    verifiedDocument(paper.question, q.sourcePdfUrl, q.sourceArchiveUrl, hosts, storedQuestion) &&
-    verifiedDocument(paper.answer, q.sourceAnswerUrl, q.sourceAnswerArchiveUrl, hosts, storedAnswer) &&
+    verifiedDocument(paper.question, q.sourcePdfUrl, q.sourceArchiveUrl, hosts, storedQuestion, allowIdentityCapture) &&
+    verifiedDocument(paper.answer, q.sourceAnswerUrl, q.sourceAnswerArchiveUrl, hosts, storedAnswer, allowIdentityCapture) &&
     (Boolean(q.sourceAnswerArchiveUrl) || (q.sourceAnswerUrl?.startsWith("https://") === true && !sourceUrlRule(q.sourceAnswerUrl)));
 }
