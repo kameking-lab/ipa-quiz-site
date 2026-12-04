@@ -25,7 +25,7 @@ describe("第35回介護福祉士・公式照合", () => {
       expect(requiredSelectionCount(question), question.id).toBe(1);
       expect(isPracticeReadyQuestion(question), question.id).toBe(true);
       expect(question.explanation.length, question.id).toBeGreaterThanOrEqual(50);
-      expect(Object.values(question.choices), question.id).toHaveLength(5);
+      expect(Object.values(question.choices ?? {}), question.id).toHaveLength(5);
       const explanations = Object.values(question.choiceExplanations ?? {});
       expect(explanations, question.id).toHaveLength(5);
       expect(explanations.every((text) => text.length >= 25), question.id).toBe(true);
