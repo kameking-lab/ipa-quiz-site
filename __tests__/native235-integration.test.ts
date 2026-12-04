@@ -1,6 +1,7 @@
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
 import { integrationOracle, runtimeFingerprint } from './fixtures/native-integration-oracle';
 import { restoreNichimuSourceUrls } from './fixtures/nichimu-archive';
+import { checkedPreviousExplanation } from './fixtures/updated-explanations';
 import { describe,it,expect } from 'vitest';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -25,14 +26,20 @@ import { GET as searchGET } from '@/app/api/search/questions/route';
 import { POST as duePOST } from '@/app/api/review/due/route';
 const hold='radio21-amateur1-2026-05-kogaku-q19';
 const am = AMATEUR1_QUESTIONS.filter(q => q.year === 2026 && (q.season === 'may' || q.season === 'august'));
-const cases=[{exam:'amateur1',qs:am,stored:120,ready:119,periodCounts:[59,60]},{exam:'maritime-special1',qs:sea,stored:48,ready:48,periodCounts:[24,24]}] as const;
+const cases=[{exam:'amateur1',qs:am,stored:120,ready:119,periodCounts:[59,60]},{exam:'maritime-special1',qs:sea,stored:53,ready:53,periodCounts:[24,29]}] as const;
 describe('235-ready separated candidate integration',()=>{
- it('keeps 243 stored originals, 242 ready, one exact protected HOLD and the combined registered exam codes',()=>{const all=[...avi,...am,...sea];expect(all).toHaveLength(243);expect(new Set(all.map(q=>q.id)).size).toBe(243);expect(all.filter(isPracticeReadyQuestion)).toHaveLength(242);expect(all.filter(q=>!isPracticeReadyQuestion(q)).map(q=>q.id)).toEqual([hold]);expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));});
+ it('keeps 248 stored originals, 247 ready, one exact protected HOLD and the combined registered exam codes',()=>{const all=[...avi,...am,...sea];expect(all).toHaveLength(248);expect(new Set(all.map(q=>q.id)).size).toBe(248);expect(all.filter(isPracticeReadyQuestion)).toHaveLength(247);expect(all.filter(q=>!isPracticeReadyQuestion(q)).map(q=>q.id)).toEqual([hold]);expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));});
  for(const {exam,qs,stored,ready,periodCounts} of cases){
   it(`${exam}: preserves exact normalized final data and every source asset`,async()=>{
    const publicPool = await getQuestionsForExam(exam);
    const reviewedIds = new Set(qs.map(q => q.id));
-   expect(runtimeFingerprint(restoreNichimuSourceUrls(qs))).toBe(integrationOracle.producers[exam].normalizedRuntimeSha256);
+   const initial = qs.filter(q => q.session !== 'eigo-kaiwa');
+   expect(runtimeFingerprint(restoreNichimuSourceUrls(initial.map(q => checkedPreviousExplanation(q))))).toBe(integrationOracle.producers[exam].normalizedRuntimeSha256);
+   if (exam === 'maritime-special1') {
+    const english = qs.filter(q => q.session === 'eigo-kaiwa');
+    expect(english.map(q => q.id)).toEqual([1, 2, 3, 4, 5].map(n => 'radio21-maritime-special1-2026-06-english-q0' + n));
+    expect(english.map(q => q.answer)).toEqual(['ウ', 'ア', 'エ', 'エ', 'ウ']);
+   }
    expect(qs).toHaveLength(stored);
    expect(publicPool.filter(q => reviewedIds.has(q.id))).toEqual(qs);
    expect(QUESTIONS_BY_EXAM[exam]).toEqual(publicPool.filter(isPracticeReadyQuestion));

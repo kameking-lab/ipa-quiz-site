@@ -2913,6 +2913,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
         { session: "houki", urlSlug: "houki", expectedQuestions: 12, label: "法規", categories: ["法規"] },
 
+        { session: "eigo-kaiwa", urlSlug: "eigo-kaiwa", expectedQuestions: 5, label: "英会話", categories: ["英会話"] },
+
     ],
 
     seasons: ["february", "june"], yearRange: { start: 2026, end: 2026 },

@@ -1,4 +1,5 @@
 import { NextExamSchedule } from "@/components/exam/NextExamSchedule";
+import { ExamListeningLink } from "@/components/youtube/ExamListeningLink";
 import { formatExamSearchMetadata } from "@/lib/seo/exam-search-metadata";
 import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
@@ -39,6 +40,7 @@ export default function Denken1Page() {
         令和8年度（2026/08/30実施）の一次試験から、理論2原問と電力・機械・法規の各1原問を収録しています。
         原問の空欄(1)〜(5)を1問ずつ、公式の解答群(イ)〜(ヨ)の15肢から選ぶ形式で、全{total}空欄に全肢の解説があります。
       </p>
+      <ExamListeningLink exam="denken1" />
       <section aria-labelledby="denken1-subjects" className="mt-8">
         <h2 id="denken1-subjects" className="text-xl font-bold">令和8年度 一次試験の科目を選ぶ</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

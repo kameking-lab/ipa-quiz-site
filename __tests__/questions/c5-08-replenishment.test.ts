@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import sharp from "sharp";
 import path from "node:path";
 import { QUESTIONS_BY_EXAM } from "@/data/questions";
 import { getQuestionsForExam } from "@/lib/questions/get-questions";
@@ -68,9 +70,16 @@ describe.each(editions)("c5-08 $exam $year", ({ exam: code, year, answers, pages
       expect(q.hasImage).toBe(figures.includes(q.qNumber));
       if (q.hasImage) for (const url of q.imageUrls!) {
         expect(q.imageAltTexts).toHaveLength(q.imageUrls!.length);
-        const png = readFileSync(path.join(process.cwd(), "public", url));
-        expect(png.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
-        expect(png.readUInt32BE(16)).toBeGreaterThan(30);
+        const bytes = readFileSync(path.join(process.cwd(), "public", url));
+        const metadata = await sharp(bytes).metadata();
+        if (q.id === "tekkin-zumen1-2024-late-gakka-b-004") {
+          expect(url).toBe("/images/questions/tekkin-zumen1/tekkin-zumen1-2024-late-029-diagrams.webp");
+          expect(metadata.format).toBe("webp");
+          expect(createHash("sha256").update(bytes).digest("hex")).toBe("a67f53b810861eb2bb5e4414df424067f7c1317ce959d55a85b4326384f622d0");
+        } else {
+          expect(metadata.format).toBe("png");
+        }
+        expect(metadata.width).toBeGreaterThan(30);
       }
     }
   });

@@ -7,6 +7,7 @@ vi.mock("server-only", () => ({}));
 import { AUTOMOTIVE_QUESTIONS, getAutomotiveQuestions } from "@/data/questions/automotive";
 import metadata from "@/data/questions/automotive/qualifications.json";
 import reviewed from "@/data/questions/automotive/reviewed.json";
+import editorialExplanations from "@/data/questions/automotive/editorial-explanations.json";
 import priorSittings from "@/data/questions/automotive/prior-sittings.json";
 import recovery from "@/data/qualification-staging/automotive/latest-two/qa/lq1b-recovery-ledger.json";
 import continuation from "@/data/qualification-staging/automotive/latest-two/qa/lq1c-progress.json";
@@ -22,7 +23,7 @@ import { questionSourceEdition } from "@/lib/questions/source-label";
 import { defaultPracticeSession } from "@/lib/questions/practice-session";
 import { findQuestionById, getPoolIds } from "@/lib/questions/pool-server";
 import { getHomeDirectory } from "@/lib/home/home-directory";
-import type { AutomotiveExamCode } from "@/lib/questions/types";
+import type { AutomotiveExamCode, Question } from "@/lib/questions/types";
 
 describe("recovered automotive release", () => {
   it("admits the exact continuation candidates only with matching independent PASS receipts", () => {
@@ -100,13 +101,14 @@ describe("recovered automotive release", () => {
 
   it("matches each official answer and retains all four explanations and required image bytes", () => {
     const tables = official.tables as Record<string, Record<string, { answers: Array<{ qNumber: number; answer: string | string[] }> }>>;
+    const revisions: Record<string, Pick<Partial<Question>, "explanation" | "choiceExplanations"> | undefined> = editorialExplanations;
     for (const q of reviewed) {
       const table = tables[`jaspa-${q.fiscalYear}-${q.term}`][q.subject];
       expect(table.answers.find((r) => r.qNumber === q.qNumber)?.answer, q.id).toEqual(q.answer);
       const released = AUTOMOTIVE_QUESTIONS.find((r) => r.id === q.id)!;
       expect(released.question, q.id).toBe(q.question);
       expect(released.choices, q.id).toEqual(q.choices);
-      expect(released.choiceExplanations, q.id).toEqual(q.choiceExplanations);
+      expect(released.choiceExplanations, q.id).toEqual(revisions[q.id]?.choiceExplanations ?? q.choiceExplanations);
       expect(questionSourceEdition(released), q.id).toContain(q.term === "first" ? "第1回" : "第2回");
       expect(EXAM_CONFIGS[released.exam].sessions[0].categories, q.id).toContain(q.category);
       for (const key of ["ア", "イ", "ウ", "エ"] as const) expect(q.choiceExplanations[key].trim().length, q.id).toBeGreaterThan(0);

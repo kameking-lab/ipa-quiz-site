@@ -1,4 +1,5 @@
 import Link from "@/components/navigation/IntentLink";
+import { ExamListeningLink } from "@/components/youtube/ExamListeningLink";
 import { KISHO_STUDY_QUESTIONS } from '@/lib/kisho-study';
 
 export const metadata = {
@@ -13,6 +14,7 @@ export default function KishoPage() {
     <Link href="/qualifications" className="underline">資格一覧へ</Link>
     <h1 className="text-2xl font-bold">気象予報士 第65・66回</h1>
     <p>学科60問・全300肢の解説、実技18問・237回答欄。実技は公式解答例・作図と見比べて自己採点します。</p>
+    <ExamListeningLink exam="kisho" />
     {([66, 65] as const).map(round => <section key={round} className="space-y-4 rounded border p-4">
       <h2 className="text-xl font-bold">第{round}回（{round === 65 ? '2026年1月25日・令和7年度第2回' : '2026年8月23日・令和8年度第1回'}）</h2>
       {Object.entries(subjects).map(([session, name]) => <div key={session}>
