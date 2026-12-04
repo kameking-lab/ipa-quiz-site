@@ -26,11 +26,12 @@ export type SsscSource = {
   fiscalYear: number;
   examDate: string;
   answerUrl: string;
+  answerArchiveUrl?: string;
   /** 法改正注意書きに表示する出題時点（省略時は第38回・第28回の「令和8年1〜2月」）。 */
   lawNoticePeriod?: string;
   /** 解説の最終更新日（省略時は 2026-09-26）。 */
   lastUpdated?: string;
-  questionPdfs: Record<string, { url: string; sha256: string }>;
+  questionPdfs: Record<string, { url: string; sha256: string; archiveUrl?: string }>;
   /** 公開データから除外した問題（原文と一次資料から公式正答を一意に説明できないもの）。 */
   withheld?: { session: SsscSourceItem["session"]; number: number; status: string; reason: string }[];
   questions: SsscSourceItem[];
@@ -46,7 +47,7 @@ const SESSION_LABEL: Record<SsscSourceItem["session"], string> = { kyotsu: "共�
 
 export function toSsscQuestion(
   exam: ExamCode,
-  edition: Pick<SsscSource, "title" | "fiscalYear" | "examDate" | "answerUrl" | "lawNoticePeriod" | "lastUpdated">,
+  edition: Pick<SsscSource, "title" | "fiscalYear" | "examDate" | "answerUrl" | "answerArchiveUrl" | "lawNoticePeriod" | "lastUpdated">,
   pdfs: SsscSource["questionPdfs"],
   item: SsscSourceItem,
 ): Question {
@@ -81,6 +82,8 @@ export function toSsscQuestion(
     hasImage: false,
     sourcePdfUrl: pdf.url,
     sourceAnswerUrl: edition.answerUrl,
+    ...(pdf.archiveUrl && { sourceArchiveUrl: pdf.archiveUrl }),
+    ...(edition.answerArchiveUrl && { sourceAnswerArchiveUrl: edition.answerArchiveUrl }),
     officialReferenceUrls: item.officialReferenceUrls,
     sourceAttribution: `出典：公益財団法人社会福祉振興・試験センター ${edition.title} ${SESSION_LABEL[item.session]} 問題${item.number}。${SSSC_INDEPENDENCE_NOTICE}`,
     license: "SSSC-reuse",

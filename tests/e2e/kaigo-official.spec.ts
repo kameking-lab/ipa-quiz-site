@@ -43,6 +43,15 @@ test.describe("介護福祉士 第34回〜第38回", () => {
     await expect(page.getByText(/社会福祉振興・試験センターとは関係ありません/).filter({ visible: true }).first()).toBeVisible();
   });
 
+  test("older paper and answer links are labeled as saved copies", async ({ page }) => {
+    await page.goto("/q/kaigo/2021-annual/gakka/q1");
+    const source = page.getByRole("group", { name: "出典", exact: true });
+    await expect(source.getByRole("link", { name: "公式問題PDF（保存版）", exact: true }))
+      .toHaveAttribute("href", /\/k_am_01_34\.pdf$/);
+    await expect(source.getByRole("link", { name: "公式正答PDF（保存版）", exact: true }))
+      .toHaveAttribute("href", /\/k_kijun_seitou\.pdf$/);
+  });
+
   test("figure-only choices of question 49 render the cropped official figures", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.goto("/q/kaigo/2025-annual/gakka/q49");

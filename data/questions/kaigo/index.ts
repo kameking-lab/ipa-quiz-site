@@ -30,7 +30,8 @@ type KaigoSource = {
   fiscalYear: number;
   examDate: string;
   answerUrl: string;
-  questionPdfs: Record<string, { url: string; sha256: string }>;
+  answerArchiveUrl?: string;
+  questionPdfs: Record<string, { url: string; sha256: string; archiveUrl?: string }>;
   lastUpdated?: string;
   questions: KaigoSourceItem[];
 };
@@ -80,6 +81,8 @@ function toQuestion(item: KaigoSourceItem, data: KaigoSource): Question {
       : undefined,
     sourcePdfUrl: pdf.url,
     sourceAnswerUrl: data.answerUrl,
+    ...(pdf.archiveUrl && { sourceArchiveUrl: pdf.archiveUrl }),
+    ...(data.answerArchiveUrl && { sourceAnswerArchiveUrl: data.answerArchiveUrl }),
     sourceAttribution: `出典：公益財団法人社会福祉振興・試験センター ${data.title} 問題${item.number}。${figureNote}${KAIGO_INDEPENDENCE_NOTICE}`,
     license: "SSSC-reuse",
     lastUpdated: data.lastUpdated ?? (data.fiscalYear === 2024 ? "2026-09-28" : "2026-09-26"),

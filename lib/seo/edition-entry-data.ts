@@ -25,11 +25,15 @@ export const editionEntries: Readonly<Partial<Record<ExamCode, Readonly<Record<s
     "2025-annual": { round: 38, calendarYear: 2026, sourceUrl: "https://www.sssc.or.jp/shakai/past_exam/index.html" },
     "2024-annual": { round: 37, calendarYear: 2025, total: 129 },
     "2023-annual": { round: 36, calendarYear: 2024 },
+    "2022-annual": { round: 35, calendarYear: 2023 },
+    "2021-annual": { round: 34, calendarYear: 2022 },
   },
   seishin: {
     "2025-annual": { round: 28, calendarYear: 2026, sourceUrl: "https://www.sssc.or.jp/seishin/past_exam/index.html" },
     "2024-annual": { round: 27, calendarYear: 2025, total: 132 },
     "2023-annual": { round: 26, calendarYear: 2024 },
+    "2022-annual": { round: 25, calendarYear: 2023 },
+    "2021-annual": { round: 24, calendarYear: 2022 },
   },
   fp1: {
     "2026-september": { applied: { key: "202609", count: 15 } },
