@@ -40,9 +40,15 @@ def make_audio():
 def devices(sizes):
     inventory = json.loads(xcrun("simctl", "list", "-j"))
     types = {entry["identifier"]: entry for entry in inventory["devicetypes"]}
+    # StoreKit Test configuration updates fail on the installed iOS 26.5
+    # runtime. Keep iOS 27 runtimes eligible on the matching Xcode runner.
+    def runtime_priority(runtime):
+        version = version_number(runtime["version"])
+        return runtime["version"] == "26.2" or version >= version_number("27.0"), version
+
     runtimes = sorted(
         (r for r in inventory["runtimes"] if r["isAvailable"] and r["identifier"].startswith(RUNTIME_PREFIX)),
-        key=lambda runtime: version_number(runtime["version"]), reverse=True,
+        key=runtime_priority, reverse=True,
     )
     for size in sizes:
         names = SIZES[size]
