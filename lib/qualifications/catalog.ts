@@ -330,7 +330,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.dekyo.or.jp/shiken/charge/exam",
     officialReuseTermsUrl: "https://www.dekyo.or.jp/shiken/charge/exam",
     status: "live",
-    reuseSummary: "令和8年度第1回の全3科目・72問を収録。",
+    reuseSummary: "2025年度第1回と2026年度第1回は全3科目、2025年度第2回は本文・選択肢を確認できる問題を収録。",
     attributionTemplate: "出典：日本データ通信協会 工事担任者試験 第一級デジタル通信。",
     remainingWork: [],
   },

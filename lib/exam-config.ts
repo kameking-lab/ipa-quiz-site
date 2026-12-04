@@ -921,7 +921,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     urlSlug: "dekyo-charge-3",
     level: "specialist",
     seasons: ["round1", "round2"],
-    yearRange: {"start": 2026, "end": 2026},
+    yearRange: {"start": 2025, "end": 2026},
     sessions: [
       {"session": "kiso", "urlSlug": "kiso", "expectedQuestions": 22, "label": "電気通信技術の基礎", "categories": ["電気通信技術の基礎"]},
       {"session": "theory", "urlSlug": "theory", "expectedQuestions": 25, "label": "端末設備の接続のための技術及び理論", "categories": ["端末設備の接続のための技術及び理論"]},
