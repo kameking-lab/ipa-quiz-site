@@ -9,7 +9,8 @@ const JEMAI = ["www.jemai.or.jp"];
 const SSSC = ["www.sssc.or.jp", "www.jaswe.jp"];
 const HOYOKYO = ["www.hoyokyo.or.jp"];
 const RAW_ARCHIVE_HOSTS = ["www.sssc.or.jp", ...HOYOKYO, "www.mhlw.go.jp"];
-const HOIKUSHI_ANSWER_PAGES: Readonly<Record<string, number>> = {
+const HOIKUSHI_ANSWER_PAGES: Readonly<Record<string, number | string>> = {
+  "2026-late": "08-2",
   "2023-early": 47, "2023-late": 48, "2024-early": 49,
   "2024-late": 50, "2025-early": 51, "2025-late": 52,
 };

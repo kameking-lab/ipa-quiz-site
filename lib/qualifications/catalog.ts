@@ -1694,7 +1694,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.hoyokyo.or.jp/exam/pasttest/past-test.html",
     officialReuseTermsUrl: "https://www.hoyokyo.or.jp/terms/",
     status: "live",
-    reuseSummary: "令和5年度前期〜令和8年度前期の筆記試験7回分・949問を収録。令和5年度後期は8科目、令和6年度後期は7科目です。",
+    reuseSummary: "令和5年度前期〜令和8年度後期の筆記試験8回分・1,106問を収録。令和5年度後期は8科目、令和6年度後期は7科目です。令和8年度後期は157問を収録し、全員正解の2問は解説を掲載しています。",
     attributionTemplate: "出典：一般社団法人全国保育士養成協議会 令和○年度○期保育士試験 筆記試験「○○」問○",
     remainingWork: ["問題転載の許諾根拠を再確認", "令和7年度後期の残5科目・全肢解説・独立査読を準備", "法改正・指針改定の継続確認", "第三者の楽譜・図版の権利と再現性を設問単位で確認"],
 },
