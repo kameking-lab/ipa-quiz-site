@@ -171,6 +171,16 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.hoyokyo.or.jp/07AP9-1.pdf": "number",
   "https://www.hoyokyo.or.jp/07AP9-2.pdf": "number",
 
+  "https://www.hoyokyo.or.jp/08AP1-1.pdf": "number",
+  "https://www.hoyokyo.or.jp/08AP2-1.pdf": "number",
+  "https://www.hoyokyo.or.jp/08AP3-1.pdf": "number",
+  "https://www.hoyokyo.or.jp/08AP4-1.pdf": "number",
+  "https://www.hoyokyo.or.jp/08AP5-1.pdf": "number",
+  "https://www.hoyokyo.or.jp/08AP6-1.pdf": "number",
+  "https://www.hoyokyo.or.jp/08AP7-1.pdf": "number",
+  "https://www.hoyokyo.or.jp/08AP8-1.pdf": "number",
+  "https://www.hoyokyo.or.jp/08AP9-1.pdf": "number",
+
   // kanri-eiyoshi, 第36〜40回 午前・午後
   "https://www.mhlw.go.jp/content/10900000/000903362.pdf": "parenthesized-number",
   "https://www.mhlw.go.jp/content/10900000/000903363.pdf": "parenthesized-number",

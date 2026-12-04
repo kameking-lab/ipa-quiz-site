@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { HOIKUSHI_QUESTIONS } from "@/data/questions/hoikushi";
+import { HOIKUSHI_QUESTIONS, HOIKUSHI_2026_EARLY_QUESTIONS } from "@/data/questions/hoikushi";
+import { questionChoiceLabels } from "@/lib/questions/display";
 import { getQualificationByExamCode } from "@/lib/qualifications/catalog";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 
@@ -11,6 +12,16 @@ describe("保育士の案内と公開年度の一致", () => {
     expect([...new Set(ready.map((q) => `${q.year}-${q.season}`))].sort()).toEqual(["2023-early", "2023-late", "2024-early", "2024-late", "2025-early", "2025-late", "2026-early"]);
     expect(ready).toHaveLength(949);
     expect(new Set(ready.map((q) => q.session)).size).toBe(9);
+  });
+  it("令和8年度前期の社会福祉では、選択肢を本文の末尾に重ねずに番号で表示する", () => {
+    const corrected = HOIKUSHI_2026_EARLY_QUESTIONS.filter(q =>
+      q.session === "shakai-fukushi" && [4, 5, 7, 8, 11, 19].includes(q.qNumber),
+    );
+    expect(corrected).toHaveLength(6);
+    for (const question of corrected) {
+      expect(question.question).not.toMatch(/\n[ 　]*[5５][.． 　]/u);
+      expect(Object.values(questionChoiceLabels(question))).toEqual(["1", "2", "3", "4", "5"]);
+    }
   });
   it("公開紹介は収録範囲どおりで、転載許諾を先取りしない", () => {
     const entry = getQualificationByExamCode("hoikushi");
