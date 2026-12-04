@@ -11,7 +11,7 @@ final class Ios104Journey: XCTestCase {
         // Keep the stage visible while the host simulator records it.
         print("IOS104_SCREENSHOT \(stage) \(Date().timeIntervalSince1970)")
         fflush(stdout)
-        Thread.sleep(forTimeInterval: 3)
+        Thread.sleep(forTimeInterval: 4)
     }
 
     private func text(_ label: String) -> XCUIElement {
@@ -71,6 +71,37 @@ final class Ios104Journey: XCTestCase {
         return parts[0] * 60 + parts[1]
     }
 
+    private func verifyNextDayAdvertisement(freeLimit: XCUIElement, reportAd: XCUIElement) async throws {
+        tap("翌日に進める")
+        let advanced = text("翌日に変更しました")
+        _ = try XCTUnwrap(advanced.waitForExistence(timeout: 10) ? advanced : nil, "Could not advance the ad calendar")
+        tap("結果に戻る", scrollDown: false)
+        tap("次の問題へ")
+        let closeAd = button(in: app, matching: ".*(close|dismiss|閉じる|閉じて).*")
+        let adOpen = closeAd.waitForExistence(timeout: 75)
+        let adError = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Google interstitial test ad failed")).firstMatch
+        _ = try XCTUnwrap(adOpen ? closeAd : nil, adError.exists ? adError.label : "Google interstitial test ad did not open")
+        // Some Google test creatives expose the close control before it is enabled.
+        let closeDeadline = Date().addingTimeInterval(60)
+        while Date() < closeDeadline && (!closeAd.isEnabled || !closeAd.isHittable) {
+            try await Task.sleep(nanoseconds: 500_000_000)
+        }
+        _ = try XCTUnwrap(closeAd.isHittable && closeAd.isEnabled ? closeAd : nil, "Google interstitial close control did not become available")
+        save("05-google-test-ad")
+        for _ in 0..<3 where !reportAd.exists {
+            if closeAd.isEnabled && closeAd.isHittable { closeAd.tap() }
+            if reportAd.waitForExistence(timeout: 5) { break }
+        }
+        _ = try XCTUnwrap(reportAd.exists ? reportAd : nil, "Google interstitial remained open")
+        save("06-ad-dismissed")
+        tap("次の問題へ")
+        XCTAssertTrue(freeLimit.waitForExistence(timeout: 15))
+        tap("結果に戻る")
+        tap("次の問題へ")
+        XCTAssertTrue(freeLimit.waitForExistence(timeout: 15), "Only one interstitial per Japan calendar day")
+        XCTAssertFalse(reportAd.exists)
+    }
+
     func testJourney() async throws {
         continueAfterFailure = false
         let file = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "Ios104", withExtension: "storekit"))
@@ -110,33 +141,20 @@ final class Ios104Journey: XCTestCase {
         XCTAssertTrue(freeLimit.waitForExistence(timeout: 15), "Install day must have zero interstitials")
         XCTAssertFalse(reportAd.exists)
         save("05a-first-day-no-ad")
-        tap("翌日に進める")
-        XCTAssertTrue(text("翌日に変更しました").waitForExistence(timeout: 10))
-        tap("結果に戻る", scrollDown: false)
-        tap("次の問題へ")
-        let closeAd = button(in: app, matching: ".*(close|dismiss|閉じる|閉じて).*")
-        let adOpen = closeAd.waitForExistence(timeout: 75)
-        let adError = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Google interstitial test ad failed")).firstMatch
-        _ = try XCTUnwrap(adOpen ? closeAd : nil, adError.exists ? adError.label : "Google interstitial test ad did not open")
-        // Some Google test creatives expose the close control before it is enabled.
-        let closeDeadline = Date().addingTimeInterval(60)
-        while Date() < closeDeadline && (!closeAd.isEnabled || !closeAd.isHittable) {
-            try await Task.sleep(nanoseconds: 500_000_000)
+        continueAfterFailure = true
+        do {
+            try await verifyNextDayAdvertisement(freeLimit: freeLimit, reportAd: reportAd)
+        } catch {
+            // XCTest retains the ad failure. Resume the remaining checks from the persisted quota.
+            if !freeLimit.exists {
+                app.terminate()
+                app.launch()
+                tap("FP2級")
+                tap("今すぐ解く")
+            }
         }
-        _ = try XCTUnwrap(closeAd.isHittable && closeAd.isEnabled ? closeAd : nil, "Google interstitial close control did not become available")
-        save("05-google-test-ad")
-        for _ in 0..<3 where !reportAd.exists {
-            if closeAd.isEnabled && closeAd.isHittable { closeAd.tap() }
-            if reportAd.waitForExistence(timeout: 5) { break }
-        }
-        _ = try XCTUnwrap(reportAd.exists ? reportAd : nil, "Google interstitial remained open")
-        save("06-ad-dismissed")
-        tap("次の問題へ")
-        XCTAssertTrue(freeLimit.waitForExistence(timeout: 15))
-        tap("結果に戻る")
-        tap("次の問題へ")
-        XCTAssertTrue(freeLimit.waitForExistence(timeout: 15), "Only one interstitial per Japan calendar day")
-        XCTAssertFalse(reportAd.exists)
+        continueAfterFailure = false
+        _ = try XCTUnwrap(freeLimit.waitForExistence(timeout: 15) ? freeLimit : nil, "The finished free quota was unavailable")
         save("07-free-limit")
 
         tap("月額プランを開く")

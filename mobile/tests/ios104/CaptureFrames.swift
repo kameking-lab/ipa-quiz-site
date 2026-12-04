@@ -31,7 +31,7 @@ struct CaptureFrames {
                 continue
             }
             let name = String(parts[0])
-            let time = CMTime(seconds: timestamp - startedAt + 0.75, preferredTimescale: 600)
+            let time = CMTime(seconds: timestamp - startedAt + 1.75, preferredTimescale: 600)
             do {
                 let (image, actualTime) = try await generator.image(at: time)
                 guard let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) else {
