@@ -47,7 +47,7 @@ export function PracticeContinue({ ads, onContinue, className, children }: Conti
       {children}
     </button>
     {dismissed && <div className="col-span-full flex flex-wrap justify-center gap-x-4 text-xs text-muted-foreground">
-      {showPlanHint && ads && <Link href="/billing" data-monthly-plan className="inline-flex min-h-11 items-center underline underline-offset-4">広告なしで続ける：月額プラン</Link>}
+      {showPlanHint && <Link href="/billing" data-monthly-plan className="inline-flex min-h-11 items-center underline underline-offset-4">広告なしで続ける：月額プラン</Link>}
       <Link href="/contact" className="inline-flex min-h-11 items-center underline underline-offset-4">広告を報告</Link>
     </div>}
   </>;
