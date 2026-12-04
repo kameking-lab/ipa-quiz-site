@@ -336,9 +336,15 @@ final class Ios104Journey: XCTestCase {
         )).firstMatch
         XCTAssertTrue(youtubeDomain.waitForExistence(timeout: 20))
         save("14-youtube-open")
-        closeYoutube.tap()
-        XCTAssertTrue(youtubeCard.waitForExistence(timeout: 15))
-        XCTAssertTrue(text("過去問・解説").exists)
+        for _ in 0..<3 where closeYoutube.exists {
+            closeYoutube.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            if closeYoutube.waitForNonExistence(timeout: 5) { break }
+        }
+        _ = try XCTUnwrap(!closeYoutube.exists && youtubeCard.waitForExistence(timeout: 15) ? youtubeCard : nil,
+                          "Closing YouTube did not restore the qualification page")
+        let returnedPage = text("過去問・解説")
+        _ = try XCTUnwrap(returnedPage.waitForExistence(timeout: 10) ? returnedPage : nil,
+                          "The qualification page was unavailable after closing YouTube")
         save("15-youtube-return")
         for _ in 0..<3 { app.swipeDown() }
         openListening()
