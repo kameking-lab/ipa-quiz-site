@@ -211,11 +211,11 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialReuseTermsUrl: "https://www.mhlw.go.jp/chosakuken/index.html", status: "live",
 
-    reuseSummary: "第120回（2026年）問題Aの問1〜15を、公式問題・正答と全肢の独自解説付きで部分収録。",
+    reuseSummary: "第120回（2026年）と第119回（2025年）の問題A〜Fを各400問、公式問題・正答と独自解説付きで収録。",
 
-    attributionTemplate: "出典：厚生労働省『第120回医師国家試験』問題・正答。解説は過去問AIの独自作成。",
+    attributionTemplate: "出典：厚生労働省「医師国家試験問題および正答」。解説は過去問AIの独自作成。",
 
-    remainingWork: ["問題Aの問16〜75と問題B〜Fの補充", "問題A・B・D・E・Fの補充", "問題A・B・C・E・Fの補充", "他の回・区分の補充"],
+    remainingWork: ["第118回以前の未収録問題の補充"],
 
   },
   {
@@ -304,7 +304,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     attributionTemplate: "出典：全国商業高等学校協会。",
     remainingWork: [],
   },
-  {"slug": "zensho-calc", "examCode": "zensho-calc", "shortName": "全商ビジネス計算実務検定", "fullName": "全商ビジネス計算実務検定", "domain": "accounting", "administrator": "全国商業高等学校協会", "officialQuestionsUrl": "https://zensho.or.jp/examination/pastexams/calculating/", "officialReuseTermsUrl": "https://zensho.or.jp/examination/pastexams/calculating/", "status": "live", "reuseSummary": "第151回の3級普通計算を収録。", attributionTemplate: "出典：全国商業高等学校協会。", "remainingWork": []},
+  {"slug": "zensho-calc", "examCode": "zensho-calc", "shortName": "全商ビジネス計算実務検定", "fullName": "全商ビジネス計算実務検定", "domain": "accounting", "administrator": "全国商業高等学校協会", "officialQuestionsUrl": "https://zensho.or.jp/examination/pastexams/calculating/", "officialReuseTermsUrl": "https://zensho.or.jp/examination/pastexams/calculating/", "status": "live", "reuseSummary": "第151〜153回などの普通計算・ビジネス計算を、公式解答と解説付きで収録。", attributionTemplate: "出典：全国商業高等学校協会。", "remainingWork": []},
   {"slug": "suken", "examCode": "suken", "shortName": "実用数学技能検定", "fullName": "実用数学技能検定", "domain": "welfare", "administrator": "日本数学検定協会", "officialQuestionsUrl": "https://www.su-gaku.net/suken/support/past_questions/", "officialReuseTermsUrl": "https://www.su-gaku.net/suken/support/past_questions/", "status": "live", "reuseSummary": "公式公表問題を収録。", attributionTemplate: "出典：日本数学検定協会。", "remainingWork": []},
   {"slug": "gijutsushi1-kiso", "examCode": "gijutsushi1-kiso", "shortName": "技術士第一次・基礎科目", "fullName": "技術士第一次試験・基礎科目", "domain": "construction", "administrator": "公益社団法人日本技術士会", "officialQuestionsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "officialReuseTermsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "status": "live", "reuseSummary": "令和4年度・令和5年度の基礎科目を各5群30問収録。", "remainingWork": []},
   {"slug": "jlpt", "examCode": "jlpt", "shortName": "日本語能力試験（JLPT）", "fullName": "日本語能力試験（JLPT）", "domain": "welfare", "administrator": "国際交流基金・日本国際教育支援協会", "officialQuestionsUrl": "https://www.jlpt.jp/samples/sampleindex.html", "officialReuseTermsUrl": "https://www.jlpt.jp/samples/sampleindex.html", "status": "live", "reuseSummary": "2018年発行の公式問題集から言語知識・読解を収録。", attributionTemplate: "出典：国際交流基金・日本国際教育支援協会。", "remainingWork": []},
@@ -313,7 +313,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     domain: "welfare", administrator: "キャリアコンサルティング協議会",
     officialQuestionsUrl: "https://www.career-kentei.org/about/learninfo/",
     officialReuseTermsUrl: "https://www.career-kentei.org/about/learninfo/", status: "live",
-    reuseSummary: "2025年度前期（第34回）の2級学科試験50問を収録。",
+    reuseSummary: "2025年度前期・後期と2026年度前期の2級学科試験を計150問収録。",
     remainingWork: [],
   },
   {"slug": "gijutsushi1-kensetsu", "examCode": "gijutsushi1-kensetsu", "shortName": "技術士第一次試験（建設部門）", "fullName": "技術士第一次試験（建設部門）", "domain": "construction", "administrator": "日本技術士会", "officialQuestionsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "officialReuseTermsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "status": "live", "reuseSummary": "2023年度の建設部門・専門科目を収録。", "remainingWork": []},
@@ -330,7 +330,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.dekyo.or.jp/shiken/charge/exam",
     officialReuseTermsUrl: "https://www.dekyo.or.jp/shiken/charge/exam",
     status: "live",
-    reuseSummary: "令和8年度第1回の全3科目・72問を収録。",
+    reuseSummary: "2025年度第1回と2026年度第1回は全3科目、2025年度第2回は本文・選択肢を確認できる問題を収録。",
     attributionTemplate: "出典：日本データ通信協会 工事担任者試験 第一級デジタル通信。",
     remainingWork: [],
   },
@@ -1261,7 +1261,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.shiken.or.jp/chief/first/qa/",
     officialReuseTermsUrl: "https://www.shiken.or.jp/shiken/faq/faq08/000082.html",
     status: "live",
-    reuseSummary: "2026年度一次試験の従来5原問・25空欄を保持し、2024〜2026年度の理論・電力・機械43原問・245回答欄（2024年度理論は全7原問）を原問単位でも収録。重複2原問を除いた固有の掲載原問は46件です。公式原図・解答群と各欄の解説を確認できます。",
+    reuseSummary: "2026年度一次試験の従来5原問・25空欄を保持し、2024〜2026年度の理論・電力・機械43原問・245回答欄（2024年度理論は全7原問）を原問単位でも収録。一次試験は公式原図・解答群と各欄の解説を掲載。令和3年度二次の電力・管理は全6題の問題と標準解答を確認できます。",
     attributionTemplate: "出典：令和○年度第一種電気主任技術者試験（試験区分・科目・問番号）",
     remainingWork: ["2024年度の理論以外と2025・2026年度の未収録原問", "一次試験の未収録原問", "二次試験の未収録年度・科目", "2025・2026年度一次の未収録原問", "2023年度電力・管理以外の二次試験"],
 },
@@ -1997,8 +1997,8 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-07b_01.pdf",
     officialReuseTermsUrl: "https://www.mhlw.go.jp/chosakuken/index.html",
     status: "live",
-    reuseSummary: "第71・72回（2025・2026年実施）の午前・午後から115原問を部分収録。必要な公式原図も掲載しています。解説は独自作成です。",
-    remainingWork: ["第71回午後と第72回午前・午後の残問", "第68回の午後の補充", "第71・72回の午前・午後の残問"],
+    reuseSummary: "第70回・第71回の午前は各100問を収録。ほかの回の午前・午後も、公式問題・正答と解説付きで演習できます。",
+    remainingWork: ["過年度の未収録問題の補充"],
 },
   {
     slug: "shinryo-hoshasengishi",
@@ -2087,7 +2087,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "2025・2026年の学科I〜IV各年100問と、2024年の学科I（建築計画）25問を収録。計225問の公式問題・正答と独自解説を確認できます。2024年の学科II〜IVと設計製図は対象外です。問題・正答は公式原本、解説は過去問AIの独自作成です。",
+    reuseSummary: "2022年などの学科I〜IVを、公式問題・正答と独自解説付きで収録。問題・正答は公式原本、解説は過去問AIの独自作成です。",
 
     remainingWork: [],
 
@@ -3300,7 +3300,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
 },
   {"slug":"chintai","examCode":"chintai","shortName":"賃貸不動産経営管理士","fullName":"賃貸不動産経営管理士","domain":"real-estate","administrator":"賃貸不動産経営管理士協議会","officialQuestionsUrl":"https://www.chintaikanrishi.jp/exam/past","officialReuseTermsUrl":"https://www.chintaikanrishi.jp/exam/past","status":"live","reuseSummary":"2022・2024・2025年度の148問を演習できます。2022年度の問32と2025年度の問9は公式に全員正解です。","remainingWork":[]},
-  {"slug":"kyusui","examCode":"kyusui","shortName":"給水装置工事主任技術者","fullName":"給水装置工事主任技術者","domain":"construction","administrator":"給水工事技術振興財団","officialQuestionsUrl":"https://www.kyuukou.or.jp/shiken/jyuken-kakomon.html","officialReuseTermsUrl":"https://www.kyuukou.or.jp/shiken/jyuken-kakomon.html","status":"live","reuseSummary":"2025・2026年度の学科と2024年度の学科試験2を収録。通常演習139問。2025年問18は公式全員正解のため通常採点対象外です。","remainingWork":[]},
+  {"slug":"kyusui","examCode":"kyusui","shortName":"給水装置工事主任技術者","fullName":"給水装置工事主任技術者","domain":"construction","administrator":"給水工事技術振興財団","officialQuestionsUrl":"https://www.kyuukou.or.jp/shiken/jyuken-kakomon.html","officialReuseTermsUrl":"https://www.kyuukou.or.jp/shiken/jyuken-kakomon.html","status":"live","reuseSummary":"2021・2024年度の学科試験1・2など、公式過去問を解説付きで収録。2025年問18は公式全員正解のため通常採点対象外です。","remainingWork":[]},
   {"slug":"biru-kan","examCode":"biru-kan","shortName":"建築物環境衛生管理技術者","fullName":"建築物環境衛生管理技術者","domain":"construction","administrator":"日本建築衛生管理教育センター","officialQuestionsUrl":"https://www.jahmec.or.jp/kokka/","officialReuseTermsUrl":"https://www.jahmec.or.jp/kokka/","status":"live","reuseSummary":"第54〜56回（2024〜2026年度）540問。公式問題・公式正答・全肢解説・必要図を収録しています。","remainingWork":[]},
   {"slug":"gijutsushi1-kikai","examCode":"gijutsushi1-kikai","shortName":"技術士第一次試験・機械部門","fullName":"技術士第一次試験・機械部門","domain":"construction","administrator":"日本技術士会","officialQuestionsUrl":"https://www.engineer.or.jp/c_categories/index02021.html","officialReuseTermsUrl":"https://www.engineer.or.jp/c_categories/index02021.html","status":"live","reuseSummary":"2023年度の機械専門35問と、2024・2025年度の基礎・適性・機械専門158問を演習できます。","remainingWork":[]},
   {"slug":"hoshasen-1","examCode":"hoshasen-1","shortName":"第一種放射線取扱主任者","fullName":"第一種放射線取扱主任者","domain":"safety","administrator":"原子力安全技術センター","officialQuestionsUrl":"https://www.nustec.or.jp/syunin/syunin05.html","officialReuseTermsUrl":"https://www.nustec.or.jp/syunin/syunin05.html","status":"live","reuseSummary":"2025・2026年の原問を解答欄単位で演習。複数の解答欄を含む原問は全文を保持して欄ごとに表示します。公式全員正解1欄は通常採点対象外。","remainingWork":[]},

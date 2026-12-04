@@ -879,9 +879,14 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
     code: "ishi", nameFull: "医師国家試験", urlSlug: "ishi", level: "specialist",
 
-    sessions: [{ session: "mondai-a", urlSlug: "mondai-a", expectedQuestions: 75, label: "問題A（問1〜15を収録）", categories: ["消化器・外科", "腎・泌尿器", "循環器", "呼吸器", "整形外科", "薬理・治療", "神経", "産婦人科", "耳鼻咽喉科", "内分泌・代謝"] }, { session: "mondai-c", urlSlug: "mondai-c", expectedQuestions: 75, label: "問題C", categories: ["一般問題", "臨床問題", "問題C"] }, { session: "mondai-d", urlSlug: "mondai-d", expectedQuestions: 75, label: "問題D", categories: ["整形外科", "産婦人科", "耳鼻咽喉科", "循環器", "内分泌・代謝", "神経", "小児科", "皮膚科", "公衆衛生", "免疫・膠原病", "血液", "眼科", "消化器・外科", "呼吸器", "精神科", "腎・泌尿器"] }, { session: "mondai-f", urlSlug: "mondai-f", expectedQuestions: 75, label: "問題F", categories: ["問題F"] },
-  { session: "mondai-b", urlSlug: "mondai-b", expectedQuestions: 50, label: "問題B", categories: ["乳腺", "予防医学", "医療倫理", "医療制度", "医療安全", "医療面接", "呼吸器", "問題B", "婦人科", "小児・周産期", "小児・神経", "循環器", "感染対策", "救急医学", "産科", "皮膚科", "研究倫理", "社会保障", "神経診察", "精神医学", "老年医学", "腎臓", "臨床検査", "臨床薬理", "診療手技", "診療記録", "身体診察"] },
-  { session: "mondai-e", urlSlug: "mondai-e", expectedQuestions: 50, label: "問題E", categories: ["スポーツ医学", "予防医学", "医療倫理", "医療制度", "医療面接", "周術期管理", "呼吸器", "問題E", "婦人科", "循環器", "救急医学", "泌尿器", "災害医療", "産科", "疫学", "眼科・神経", "研究倫理", "神経診察", "腎臓", "膠原病", "臨床検査", "血液", "行動科学", "解剖・手技", "診療手技", "身体診察"] },],
+    sessions: [
+      { session: "mondai-a", urlSlug: "mondai-a", expectedQuestions: 75, label: "問題A", categories: ["消化器・外科", "腎・泌尿器", "循環器", "呼吸器", "整形外科", "薬理・治療", "神経", "産婦人科", "耳鼻咽喉科", "内分泌・代謝"] },
+      { session: "mondai-b", urlSlug: "mondai-b", expectedQuestions: 50, label: "問題B", categories: ["乳腺", "予防医学", "医療倫理", "医療制度", "医療安全", "医療面接", "呼吸器", "問題B", "婦人科", "小児・周産期", "小児・神経", "循環器", "感染対策", "救急医学", "産科", "皮膚科", "研究倫理", "社会保障", "神経診察", "精神医学", "老年医学", "腎臓", "臨床検査", "臨床薬理", "診療手技", "診療記録", "身体診察"] },
+      { session: "mondai-c", urlSlug: "mondai-c", expectedQuestions: 75, label: "問題C", categories: ["一般問題", "臨床問題", "問題C"] },
+      { session: "mondai-d", urlSlug: "mondai-d", expectedQuestions: 75, label: "問題D", categories: ["整形外科", "産婦人科", "耳鼻咽喉科", "循環器", "内分泌・代謝", "神経", "小児科", "皮膚科", "公衆衛生", "免疫・膠原病", "血液", "眼科", "消化器・外科", "呼吸器", "精神科", "腎・泌尿器"] },
+      { session: "mondai-e", urlSlug: "mondai-e", expectedQuestions: 50, label: "問題E", categories: ["スポーツ医学", "予防医学", "医療倫理", "医療制度", "医療面接", "周術期管理", "呼吸器", "問題E", "婦人科", "循環器", "救急医学", "泌尿器", "災害医療", "産科", "疫学", "眼科・神経", "研究倫理", "神経診察", "腎臓", "膠原病", "臨床検査", "血液", "行動科学", "解剖・手技", "診療手技", "身体診察"] },
+      { session: "mondai-f", urlSlug: "mondai-f", expectedQuestions: 75, label: "問題F", categories: ["問題F"] },
+    ],
 
     seasons: ["annual"], yearRange: { start: 2022, end: 2026 },
 
@@ -916,7 +921,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     urlSlug: "dekyo-charge-3",
     level: "specialist",
     seasons: ["round1", "round2"],
-    yearRange: {"start": 2026, "end": 2026},
+    yearRange: {"start": 2025, "end": 2026},
     sessions: [
       {"session": "kiso", "urlSlug": "kiso", "expectedQuestions": 22, "label": "電気通信技術の基礎", "categories": ["電気通信技術の基礎"]},
       {"session": "theory", "urlSlug": "theory", "expectedQuestions": 25, "label": "端末設備の接続のための技術及び理論", "categories": ["端末設備の接続のための技術及び理論"]},

@@ -1,4 +1,5 @@
 import { appendReplenishedQuestions } from "../published";
+import { DENKEN1_2021_POWER_MANAGEMENT } from "./2021-annual-senmon";
 import official2022Secondary from "./official-2022-second-power-management.json";
 
 import official2021Secondary from "./official-2021-second-machine-control.json";
@@ -36,6 +37,7 @@ import official2024SecondKikai from "./official-2024-second-kikai.json";
 
 export const DENKEN1_QUESTIONS = [
   ...DENKEN1_PRIMARY_QUESTIONS,
+  ...DENKEN1_2021_POWER_MANAGEMENT,
   ...official2021Secondary,
   ...official2022SecondMachineControl,
   ...official2022Secondary,

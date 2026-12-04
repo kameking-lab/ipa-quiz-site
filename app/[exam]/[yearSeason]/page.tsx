@@ -5,7 +5,7 @@ import { allowsAnnualQuiz } from "@/lib/questions/annual-quiz";
 import { answerInputIssue } from "@/lib/questions/answer-input";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 
 import type { ExamCode, Question } from "@/lib/questions/types";
@@ -168,7 +168,10 @@ export default async function ExamYearSeasonPage({
   const pool = all
     .filter((q) => q.year === parsed.year && q.season === parsed.season)
     .sort((a, b) => (a.session === b.session ? a.qNumber - b.qNumber : a.session.localeCompare(b.session)));
-  if (pool.length === 0) notFound();
+  if (pool.length === 0) {
+    if (code === "ishi" && yearSeason === "2024-annual") permanentRedirect("/ishi/2025-annual");
+    notFound();
+  }
 
   const label = entryEditionLabel(pool);
   const commonOnly = isCommonMorning(pool);
@@ -412,6 +415,14 @@ export default async function ExamYearSeasonPage({
         {practiceLinks.length > 0 && <EditionPracticeLinks title="出題範囲を選ぶ" links={practiceLinks} />}
         <section aria-label="クイズを始める" className="mb-4">
           <div className="grid gap-2 sm:grid-cols-2">
+            {code === "ishi" && sessionMap.size === 6 ? (
+              <Button asChild variant="gradient" size="lg" className="w-full min-h-12 sm:col-span-2">
+                <Link href={`/quiz?mode=year&scope=edition&exam=ishi&year=${parsed.year}&season=${parsed.season}&order=1&returnTo=${encodeURIComponent(`/${exam}/${yearSeason}`)}`}>
+                  A〜Fを通して解く
+                  <ChevronRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            ) : null}
             {[...sessionMap.entries()].filter(([, items]) => items.some(usesYearQuiz)).map(([session, items]) => (
               <Button key={session} asChild variant="gradient" size="lg" className="w-full min-h-12 min-w-11 h-auto whitespace-normal py-2.5">
                 <ReferralPracticeLink qualification={histLabel} referralHref={referralPracticeHref(items, `/${exam}/${yearSeason}`)} href={`/quiz?mode=year&exam=${exam}&year=${parsed.year}&season=${parsed.season}&session=${session}&order=1&returnTo=${encodeURIComponent(`/${exam}/${yearSeason}`)}`}>

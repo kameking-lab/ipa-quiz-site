@@ -26,6 +26,13 @@ export function isPracticeReadyQuestion(q: Question): boolean {
   return !q.officialScoring && q.publicAllowed !== false && !isReferenceOnlyQuestionId(q.id) && !nativeBQuestionIssue(q) && !numericQuestionIssue(q) && !orderingQuestionIssue(q) && !hasUnrenderableContent(q) && !q.needsReview && !isPlaceholderExplanation(q);
 }
 
+export function compareInOrderQuestions(a: Question, b: Question, filter: Pick<QuizFilter, "exam" | "year" | "session">): number {
+  const bookletOrder = filter.exam === "ishi" && filter.year !== undefined && !filter.session
+    ? a.session.localeCompare(b.session)
+    : 0;
+  return bookletOrder || a.qNumber - b.qNumber;
+}
+
 export function isPlanScorableQuestion(q: Question): boolean {
   if (!isPracticeReadyQuestion(q)) return false;
   if (q.type === "native-b") return !!q.nativeB;
@@ -87,7 +94,7 @@ export function filterQuestions(
   if (filter.mode === "random") {
     shuffle(pool);
   } else if (filter.inOrder) {
-    pool.sort((a, b) => a.qNumber - b.qNumber || (a.part ?? "").localeCompare(b.part ?? ""));
+    pool.sort((a, b) => compareInOrderQuestions(a, b, filter) || (a.part ?? "").localeCompare(b.part ?? ""));
   }
 
   return pool;

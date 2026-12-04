@@ -192,6 +192,11 @@ const nextConfig: NextConfig = {
         destination: `/blog/${canonical}`,
         statusCode: 301 as const,
       })),
+      {
+        source: "/q/ishi/2024-annual/mondai-e/:question(q[0-9]+)",
+        destination: "/q/ishi/2025-annual/mondai-e/:question",
+        permanent: true,
+      },
       // /quiz with no mode query → home (broken entry point)
       {
         source: "/quiz",

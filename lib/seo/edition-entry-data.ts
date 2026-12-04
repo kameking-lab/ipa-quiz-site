@@ -34,7 +34,10 @@ export const editionEntries: Readonly<Partial<Record<ExamCode, Readonly<Record<s
     "2026-may": { applied: { key: "202605", count: 15 } },
   },
   "shika-ishi": { "2026-annual": { round: 119, calendarYear: 2026, sourceUrl: `${medicalPapers}02.html` } },
-  ishi: { "2026-annual": { round: 120, calendarYear: 2026, total: 400, coverage: "問題Aは問1〜15を収録", sourceUrl: `${medicalPapers}01.html` } },
+  ishi: {
+    "2026-annual": { round: 120, calendarYear: 2026, total: 400, sourceUrl: `${medicalPapers}01.html` },
+    "2025-annual": { round: 119, calendarYear: 2025, total: 400, sourceUrl: "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-01.html" },
+  },
   josanshi: { "2025-annual": { round: 109, calendarYear: 2026, total: 110, sourceUrl: nursingPapers } },
   hokenshi: { "2025-annual": { round: 112, calendarYear: 2026, total: 110, sourceUrl: nursingPapers } },
   kangoshi: { "2025-annual": { round: 115, calendarYear: 2026, dates: "2026-02-15", total: 240, sessionSize: 120, sourceUrl: nursingPapers } },
