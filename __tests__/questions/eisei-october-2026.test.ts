@@ -34,7 +34,7 @@ const SECOND_CLASS_OCTOBER_2024_ANSWERS = [
 describe("衛生管理者2026年10月公表版", () => {
   for (const [exam, all, source, first, total, answers] of [
     ["eisei1", EISEI1_QUESTIONS, source1, 1, 176, FIRST_CLASS_ANSWERS],
-    ["eisei2", EISEI2_QUESTIONS, source2, 1, 180, SECOND_CLASS_ANSWERS],
+    ["eisei2", EISEI2_QUESTIONS, source2, 1, 210, SECOND_CLASS_ANSWERS],
   ] as const) {
     it(`${exam}: 収録範囲と旧版の法令適用時点を併記する`, () => {
       // https://www.exam.or.jp/lckohyo/ （2026-11-10確認）
@@ -159,7 +159,7 @@ describe("第二種衛生管理者2023年10月公表版", () => {
     expect(edition?.textContent).toContain("収録 30 問");
     for (const description of [EXAM_DESCRIPTIONS.eisei2, examMetaDescription("eisei2", getQuestionsByExamStrict("eisei2").length)]) {
       expect(description).toContain("2023年10月");
-      expect(description).toContain("計180問");
+      expect(description).toContain("計210問");
     }
   });
 });
@@ -209,7 +209,7 @@ describe("第二種衛生管理者2024年4月公表版", () => {
     expect(edition?.textContent).toContain("収録 30 問");
     for (const description of [EXAM_DESCRIPTIONS.eisei2, examMetaDescription("eisei2", getQuestionsByExamStrict("eisei2").length)]) {
       expect(description).toContain("2024年4月");
-      expect(description).toContain("計180問");
+      expect(description).toContain("計210問");
     }
   });
 });
@@ -261,7 +261,56 @@ describe("第二種衛生管理者2024年10月公表版", () => {
     expect(edition?.textContent).toContain("収録 30 問");
     for (const description of [EXAM_DESCRIPTIONS.eisei2, examMetaDescription("eisei2", getQuestionsByExamStrict("eisei2").length)]) {
       expect(description).toContain("2024年10月");
-      expect(description).toContain("計180問");
+      expect(description).toContain("計210問");
+    }
+  });
+});
+
+describe("第二種衛生管理者2025年4月公表版", () => {
+  it("学科30問を10月版と分離し、原本ページ・正答・全肢解説を保持する", async () => {
+    const options = { mode: "year", exam: "eisei2", year: 2025, season: "april", inOrder: true } as const;
+    const all = getQuestionsByExamStrict("eisei2");
+    const paper = filterQuestions(all, options);
+    const answers = [1, 5, 3, 1, 4, 1, 5, 2, 2, 4, 5, 1, 2, 5, 5, 5, 3, 4, 2, 1, 5, 1, 5, 4, 2, 4, 5, 2, 3, 2];
+    expect(filterQuestions(await getQuestionsForExam("eisei2"), options)).toEqual(paper);
+    expect(paper.map(q => q.qNumber)).toEqual(Array.from({ length: 30 }, (_, index) => index + 1));
+    expect(paper.map(q => q.category)).toEqual([
+      ...Array(10).fill("関係法令（有害業務以外）"), ...Array(10).fill("労働衛生（有害業務以外）"), ...Array(10).fill("労働生理"),
+    ]);
+    const pdf = "https://www.exam.or.jp/wp-content/uploads/2025/04/LC20251115.pdf";
+    const octoberPdf = "https://www.exam.or.jp/wp-content/uploads/2025/10/LC20252115.pdf";
+    expect(all.filter(q => q.sourcePdfUrl.split("#")[0] === pdf)).toEqual(paper);
+    expect(all.filter(q => q.year === 2025 && q.season !== "april").map(q => q.sourcePdfUrl)).toEqual(Array(30).fill(octoberPdf));
+    expect(new Set(all.map(q => q.id)).size).toBe(all.length);
+    for (const [index, question] of paper.entries()) {
+      expect(question.id).toBe(`eisei2-2025-april-gakka-q${index + 1}`);
+      expect(question.sourcePdfUrl).toBe(`${pdf}#page=${Math.floor(index / 2) + 2}`);
+      expect(question.sourceAnswerUrl).toBe(pdf);
+      expect(questionSourceEdition(question)).toBe("2025年4月公表問題");
+      expect(question.answer).toBe(KEYS[answers[index] - 1]);
+      expect(question.officialAnswerNumber).toBe(String(answers[index]));
+      expect(Object.keys(question.choiceExplanations ?? {})).toEqual(KEYS);
+      expect(question.hasImage).toBe(false);
+      expect(isPracticeReadyQuestion(question)).toBe(true);
+    }
+    expect(paper[9].choices?.エ).toContain("３年６か月間");
+    expect(paper[9].explanation).toContain("週所定労働時間が30時間ちょうどなら比例付与ではなく通常付与");
+    expect(paper[9].explanation).toContain("14労働日");
+    expect(paper[18].choices?.イ).toBe("26");
+    expect(paper[18].explanation).toContain("約26.12");
+    expect(questionPagePath(paper[0])).toBe("/q/eisei2/2025-april/gakka/q1");
+    expect(parseQuestionRoute({ exam: "eisei2", yearSeason: "2025-april", section: "gakka", qnum: "q1" })?.season).toBe("april");
+  });
+
+  it("年度別学習画面とSEO説明に2025年4月公表版を表示する", async () => {
+    const html = renderToStaticMarkup(await YearModePage({ searchParams: Promise.resolve({ exam: "eisei2" }) }));
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const edition = Array.from(doc.querySelectorAll("a")).find(link => link.textContent?.includes("2025年4月公表問題"));
+    expect(edition?.href).toContain("season=april");
+    expect(edition?.textContent).toContain("収録 30 問");
+    for (const description of [EXAM_DESCRIPTIONS.eisei2, examMetaDescription("eisei2", getQuestionsByExamStrict("eisei2").length)]) {
+      expect(description).toContain("2025年4月");
+      expect(description).toContain("計210問");
     }
   });
 });

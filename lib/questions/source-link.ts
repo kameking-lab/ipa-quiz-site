@@ -35,6 +35,14 @@ export function questionSourceLinks(question: Question) {
     : rawUrl && !isIpaSourceHost(rawUrl.hostname) ? rawUrl : catalogUrl;
   const rawAnswer = httpsUrl(question.sourceAnswerArchiveUrl ?? question.sourceAnswerUrl);
   const answerUrl = httpsUrl(getOfficialAnswerPdfUrl(question.sourcePdfUrl, rawAnswer?.href));
+  const listingArchive = question.exam === "eisei2" && question.year === 2025 &&
+    question.season === "april" && question.session === "gakka" &&
+    question.sourcePdfUrl.split("#")[0] === "https://www.exam.or.jp/wp-content/uploads/2025/04/LC20251115.pdf"
+    ? {
+        href: "https://web.archive.org/web/20250423082755id_/https://www.exam.or.jp/lckohyo/",
+        label: "公式掲載一覧（保存版）",
+      }
+    : undefined;
 
   function link(url: URL, kind: "問題" | "正答", archived: boolean) {
     const host = normalizedHost(url);
@@ -59,5 +67,6 @@ export function questionSourceLinks(question: Question) {
     question: publicUrl && link(publicUrl, "問題", Boolean(question.sourceArchiveUrl)),
     answer: answerUrl && (ipaExam || !isIpaSourceHost(answerUrl.hostname)) && answerUrl.href !== publicUrl?.href
       ? link(answerUrl, "正答", Boolean(question.sourceAnswerArchiveUrl)) : undefined,
+    listingArchive,
   };
 }

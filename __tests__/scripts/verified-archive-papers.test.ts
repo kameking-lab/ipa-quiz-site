@@ -43,4 +43,35 @@ describe("保存版から復元した公開問題", () => {
     expect(html).toContain("公式正答PDF（保存版）");
     expect(html).toContain(q.sourceAnswerArchiveUrl);
   });
+
+  it("2025年4月公表の第二種衛生管理者の索引保存版をPDFの保存版と区別する", async () => {
+    const id = "eisei2-2025-april-gakka-q1";
+    const record = evidence.get(id);
+    const questions = await getQuestionsForExam("eisei2");
+    const question = questions.find(q => q.id === id);
+    if (!record || !question) throw new Error(`出典台帳または問題が見つかりません: ${id}`);
+    expect(record.paper.sourceIndexUrl).toBe("https://web.archive.org/web/20250423082755id_/https://www.exam.or.jp/lckohyo/");
+    expect(record.paper.question.archiveUrl).toBeUndefined();
+    expect(question.sourceArchiveUrl).toBeUndefined();
+    expect(question.sourceAnswerArchiveUrl).toBeUndefined();
+    expect(verifiedArchiveSource(question, evidence)).toBe(true);
+    expect(verifiedArchiveSource({ ...question, sourceAnswerUrl: question.sourceAnswerUrl?.replace("LC20251115", "LC20252115") }, evidence)).toBe(false);
+
+    const aprilQuestions = questions.filter(q => q.year === 2025 && q.season === "april");
+    expect(aprilQuestions).toHaveLength(30);
+    for (const aprilQuestion of aprilQuestions) {
+      const html = renderToStaticMarkup(createElement(AiTransparencyDisclaimer, { question: aprilQuestion }));
+      expect(html).toContain(`href="${aprilQuestion.sourcePdfUrl}"`);
+      expect(html).toContain(`href="${aprilQuestion.sourceAnswerUrl}"`);
+      expect(html).toContain(`href="${record.paper.sourceIndexUrl}"`);
+      expect(html).toContain("公式掲載一覧（保存版）");
+      expect(html).not.toContain("PDF（保存版）");
+    }
+
+    const previousQuestion = questions.find(q => q.id === "eisei2-2023-october-gakka-q1");
+    if (!previousQuestion) throw new Error("2023年10月公表の問題が見つかりません");
+    const previousHtml = renderToStaticMarkup(createElement(AiTransparencyDisclaimer, { question: previousQuestion }));
+    expect(previousHtml).toContain("公式問題PDF（保存版）");
+    expect(previousHtml).not.toContain("公式掲載一覧（保存版）");
+  });
 });

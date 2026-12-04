@@ -175,6 +175,10 @@ if (q.year === 2025 && q.season === "annual" &&
       q.sourcePdfUrl.split("#")[0] === "https://www.exam.or.jp/wp-content/uploads/2024/12/LC20242115.pdf") {
     return "2024年10月公表問題";
   }
+  if (q.exam === "eisei2" && q.year === 2025 && q.season === "april" &&
+      q.sourcePdfUrl.split("#")[0] === "https://www.exam.or.jp/wp-content/uploads/2025/04/LC20251115.pdf") {
+    return "2025年4月公表問題";
+  }
   if (q.season === "published" ||
       (q.season === "april" && q.exam === "eisei1") ||
       (q.season === "october" && (q.exam === "eisei1" || q.exam === "eisei2"))) {

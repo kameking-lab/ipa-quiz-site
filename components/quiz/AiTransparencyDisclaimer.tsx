@@ -4,11 +4,12 @@ import { questionSourceLinks } from "@/lib/questions/source-link";
 import type { Question } from "@/lib/questions/types";
 
 export function AiTransparencyDisclaimer({ question }: { question: Question }) {
-  const { question: source, answer } = questionSourceLinks(question);
+  const { question: source, answer, listingArchive } = questionSourceLinks(question);
   const references = [...new Set(question.officialReferenceUrls)].filter(url =>
-    url !== source?.href && url !== question.sourcePdfUrl && url !== answer?.href && url !== question.sourceAnswerUrl,
+    url !== source?.href && url !== question.sourcePdfUrl && url !== answer?.href && url !== question.sourceAnswerUrl &&
+    url !== listingArchive?.href,
   );
-  if (!source && !answer && references.length === 0 && !question.sourceAttribution) return null;
+  if (!source && !answer && !listingArchive && references.length === 0 && !question.sourceAttribution) return null;
 
   return (
     <div id="question-source" role="group" aria-label="出典" className="mt-4 scroll-mt-20 text-xs text-muted-foreground">
@@ -17,7 +18,7 @@ export function AiTransparencyDisclaimer({ question }: { question: Question }) {
         <ExternalLink className="h-3 w-3" aria-hidden="true" />
       </a>}
       {question.sourceAttribution && <p>{question.sourceAttribution}</p>}
-      {(answer || references.length > 0) && (
+      {(answer || listingArchive || references.length > 0) && (
         <details className="mt-2">
           <summary className="min-h-11 cursor-pointer py-3">出典の詳細</summary>
           <ul className="space-y-2">
@@ -25,6 +26,13 @@ export function AiTransparencyDisclaimer({ question }: { question: Question }) {
               <li>
                 <a href={answer.href} target="_blank" rel="noopener noreferrer" className="underline">
                   {answer.label}
+                </a>
+              </li>
+            )}
+            {listingArchive && (
+              <li>
+                <a href={listingArchive.href} target="_blank" rel="noopener noreferrer" className="underline">
+                  {listingArchive.label}
                 </a>
               </li>
             )}

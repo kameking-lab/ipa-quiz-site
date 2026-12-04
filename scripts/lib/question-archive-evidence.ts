@@ -44,6 +44,7 @@ export interface ArchivePaperEvidence {
   season: string;
   session: string;
   edition: string;
+  sourceIndexUrl?: string;
   question: OfficialPdf;
   answer: OfficialPdf;
   questions: {
@@ -203,6 +204,12 @@ export function verifiedArchiveSource(
       verifiedDocument(paper.answer, captureOriginal(q.sourceAnswerUrl, true), q.sourceAnswerUrl, hosts, false, true);
   }
   const allowIdentityCapture = q.exam === "eisei2";
+  if (allowIdentityCapture && captureOriginal(paper.sourceIndexUrl, true) === "https://www.exam.or.jp/lckohyo/" &&
+      !q.sourceArchiveUrl && !q.sourceAnswerArchiveUrl) {
+    return paper.question.originalUrl === paper.answer.originalUrl && paper.question.sha256 === paper.answer.sha256 &&
+      verifiedDocument(paper.question, q.sourcePdfUrl, undefined, hosts, false) &&
+      verifiedDocument(paper.answer, q.sourceAnswerUrl, undefined, hosts, false);
+  }
   return Boolean(q.sourceArchiveUrl) &&
     verifiedDocument(paper.question, q.sourcePdfUrl, q.sourceArchiveUrl, hosts, storedQuestion, allowIdentityCapture) &&
     verifiedDocument(paper.answer, q.sourceAnswerUrl, q.sourceAnswerArchiveUrl, hosts, storedAnswer, allowIdentityCapture) &&
