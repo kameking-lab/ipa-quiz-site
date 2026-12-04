@@ -7,19 +7,16 @@ export interface ShareOgParams {
   badge?: string;
 }
 
-import { SITE_BASE_URL } from "@/lib/seo/config";
-
-const BASE_URL = SITE_BASE_URL;
+import { socialImageUrl } from "@/lib/seo/og-image";
 
 export function buildOgImageUrl(params: ShareOgParams): string {
-  const u = new URL(`${BASE_URL}/api/og`);
-  u.searchParams.set("type", params.type);
-  if (params.title) u.searchParams.set("title", params.title);
-  if (params.streak !== undefined) u.searchParams.set("streak", String(params.streak));
-  if (params.accuracy !== undefined) u.searchParams.set("accuracy", String(params.accuracy));
-  if (params.count !== undefined) u.searchParams.set("count", String(params.count));
-  if (params.badge) u.searchParams.set("badge", params.badge);
-  return u.toString();
+  const query = new URLSearchParams({ type: params.type });
+  if (params.title) query.set("title", params.title);
+  if (params.streak !== undefined) query.set("streak", String(params.streak));
+  if (params.accuracy !== undefined) query.set("accuracy", String(params.accuracy));
+  if (params.count !== undefined) query.set("count", String(params.count));
+  if (params.badge) query.set("badge", params.badge);
+  return socialImageUrl(query);
 }
 
 export function buildLineShareUrl(text: string, url: string): string {

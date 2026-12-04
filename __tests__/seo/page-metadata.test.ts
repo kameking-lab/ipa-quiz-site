@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/og-image";
 
 describe("canonical social metadata", () => {
-  it("uses a question's own title, description and canonical instead of the home card", () => {
+  it("uses the page identity and the default Chihuahua artwork", () => {
     const result = withCanonicalSocialMetadata({ title: "電験一種 2025年度 問3", description: "公式原問と解説", alternates: { canonical: "/denken1/2025-primary/machine/q3" } });
     expect(result.openGraph).toMatchObject({ title: result.title, description: result.description, url: result.alternates?.canonical, siteName: "過去問AI" });
-    expect(result.openGraph).toHaveProperty("images");
-    expect(result.twitter).toMatchObject({ title: result.title, description: result.description, card: "summary_large_image" });
+    expect(result.openGraph).toHaveProperty("images", [DEFAULT_OG_IMAGE]);
+    expect(result.twitter).toMatchObject({ title: result.title, description: result.description, card: "summary_large_image", images: [DEFAULT_OG_IMAGE] });
   });
 
   it("retains indexability, alternate links and an existing dedicated image", () => {

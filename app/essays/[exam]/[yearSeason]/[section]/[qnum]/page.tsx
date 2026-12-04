@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { ContentPage } from "@/mobile/server/ContentPage";
 import type { Metadata } from "next";
@@ -20,7 +21,7 @@ import {
   parseYearSeason,
 } from "@/lib/essays/load";
 import { examLabel } from "@/lib/utils";
-import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
+import { SITE_NAME } from "@/lib/seo/config";
 
 import EssayIndustryTabs from "./_components/EssayIndustryTabs";
 
@@ -82,7 +83,7 @@ export async function generateMetadata({
   const canonical = `/essays/${resolved.exam}/${resolved.yearSeason}/${resolved.section}/${resolved.qnum}`;
   const title = `${question.theme} | ${examLabel(resolved.exam)} 独自練習 業種別参考答案 ${question.year}年${seasonLabel}期`;
   const description = `${examLabel(resolved.exam)} ${question.year}年${seasonLabel}期 独自練習 問${question.qNumber}「${question.theme}」の業種別参考答案サンプル。業種別の論述例（序論・本論・結論）を掲載。AI 生成の参考例（査読推奨）。`;
-  const ogImageUrl = `${SITE_BASE_URL}/api/og?${new URLSearchParams({ type: "essay", title: title.slice(0, 80) }).toString()}`;
+  const ogImageUrl = socialImageUrl({ type: "essay", title: title.slice(0, 80) });
   return {
     title,
     description,

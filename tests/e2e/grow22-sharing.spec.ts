@@ -128,6 +128,32 @@ test("a lap completed with a wrong answer waits for another correct answer", asy
   await expect(page.locator('[data-study-achievement="lap"]')).toHaveCount(1);
 });
 
+test("puts the Chihuahua card metadata in the HTML head for share crawlers", async ({ request }) => {
+  const userAgents = [
+    "facebookexternalhit/1.1;line-poker/1.0",
+    "Mozilla/5.0 (compatible; Applebot/0.1)",
+    "Twitterbot/1.0",
+    "Discordbot/2.0",
+    "Slackbot-LinkExpanding 1.0",
+  ];
+  for (const userAgent of userAgents) {
+    const headers = { "User-Agent": userAgent };
+    const home = await request.get("/", { headers });
+    expect(home.ok(), userAgent).toBe(true);
+    const head = (await home.text()).split("</head>")[0];
+    expect(head).toMatch(/<meta property="og:image" content="[^"]+\/brand\/og-chihuahua-[^"]+\.png"/);
+    expect(head).toContain('property="og:image:width" content="1200"');
+    expect(head).toContain('property="og:image:height" content="630"');
+    expect(head).toContain('property="og:image:alt" content="過去問AIのチワワ');
+    expect(head).toContain('name="twitter:card" content="summary_large_image"');
+
+    const question = await request.get(questionPath, { headers });
+    expect(question.ok(), userAgent).toBe(true);
+    const questionHead = (await question.text()).split("</head>")[0];
+    expect(questionHead).toMatch(/<meta property="og:image" content="[^"]+\/api\/og\?type=question[^"]+v=chihuahua-/);
+  }
+});
+
 test("an answered question shares its public path and spoiler-free OGP", async ({ page }) => {
   await page.goto(questionPath);
   await expect(page.getByRole("button", { name: "この問題を共有" })).toHaveCount(0);
@@ -141,7 +167,7 @@ test("an answered question shares its public path and spoiler-free OGP", async (
   const landing = new URL(intent.searchParams.get("url")!);
   expect(landing.pathname).toBe(questionPath);
   expect(landing.search).toBe("?utm_source=share&utm_medium=question");
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /^.{8,}｜答えと解説$/);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /^.+ 問1$/);
   const socialImage = new URL((await page.locator('meta[property="og:image"]').getAttribute("content"))!);
   const image = await page.request.get(socialImage.pathname + socialImage.search);
   expect(image.headers()["content-type"]).toBe("image/png");

@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import type { Metadata } from "next";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 
@@ -8,7 +9,7 @@ const OG_IMAGE = (() => {
     subtitle: "保存した問題をタグで整理",
     body: "復習したい問題をいつでも呼び出せるパーソナル学習ハブ。",
   });
-  return `${SITE_BASE_URL}/api/og?${params.toString()}`;
+  return socialImageUrl(params);
 })();
 
 const DESCRIPTION =

@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/og-image";
 import type { Metadata, Viewport } from "next";
 import { PurchaseJourney } from "@/components/analytics/PurchaseJourney";
 import { ActivityTracker } from "@/components/analytics/ActivityTracker";
@@ -57,7 +58,7 @@ const geistMono = Geist_Mono({
 
 const BASE_URL = SITE_BASE_URL;
 
-const ROOT_DESCRIPTION = `IPA・FP・電気・医療・福祉・不動産等の資格の公開過去問と学習用解説。資格・実施回ごとに公式出典を確認し、無料で演習・復習を進められます。`;
+const ROOT_DESCRIPTION = "資格の公開過去問を、実施回や分野から選んで学習。公式出典・正答と学習用解説を確認でき、1日10問まで無料で演習できます。";
 
 export const metadata: Metadata = {
   title: {
@@ -92,20 +93,13 @@ export const metadata: Metadata = {
     locale: "ja_JP",
     siteName: "過去問AI",
     url: BASE_URL,
-    images: [
-      {
-        url: `${BASE_URL}/opengraph-image`,
-        width: 1200,
-        height: 630,
-        alt: "過去問AI — 資格の過去問演習",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "過去問AI — 資格の過去問演習",
     description: ROOT_DESCRIPTION,
-    images: [`${BASE_URL}/opengraph-image`],
+    images: [DEFAULT_OG_IMAGE],
   },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,

@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/og-image";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
 import { EXAM_CATALOG } from "@/lib/exam-library-catalog";
@@ -10,11 +11,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
   alternates: { canonical: "/e-learning/search" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "公表試験の過去問検索",
     description: "公表過去問を資格・科目とキーワードで検索。",
     url: "/e-learning/search",
     type: "website",
   },
+  twitter: { card: "summary_large_image", images: [DEFAULT_OG_IMAGE] },
 };
 export default async function SafetySearchPage({ searchParams }: { searchParams: Promise<{ q?: string; subject?: string }> }) {
   const params = await searchParams;

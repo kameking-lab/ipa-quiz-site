@@ -1,3 +1,4 @@
+import { socialImageUrl, OG_IMAGE_SIZE } from "@/lib/seo/og-image";
 import { SITE_BASE_URL } from "@/lib/seo/config";
 
 export type ShareKind = "card" | "question";
@@ -16,8 +17,8 @@ export function questionShareTitle(stem: string): string {
   return lead ? `${lead}｜答えと解説` : "答えと解説";
 }
 
-export function questionShareImage(title: string): string {
-  return `${SITE_BASE_URL}/api/og?${new URLSearchParams({ type: "question", title, subtitle: "答えと解説" })}`;
+export function questionShareImage(title: string) {
+  return { url: socialImageUrl({ type: "question", title }), ...OG_IMAGE_SIZE, alt: title + " 答えと解説" };
 }
 
 export function libraryQuestionSharePath(paper: string, id: string): string {

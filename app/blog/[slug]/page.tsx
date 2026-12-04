@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import { publicBlogDates, isBlogAdEligible } from "@/lib/blog/editorial";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     subtitle: post.exam ? `${examLabel(post.exam)} ブログ` : "ブログ",
     body: post.description,
   });
-  const ogImageUrl = `${SITE_BASE_URL}/api/og?${ogParams.toString()}`;
+  const ogImageUrl = socialImageUrl(ogParams);
   return {
     title: post.title,
     description: post.description,
@@ -115,7 +116,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
     subtitle: post.exam ? `${examLabel(post.exam)} ブログ` : "ブログ",
     body: post.description,
   });
-  const articleImage = `${SITE_BASE_URL}/api/og?${articleOgParams.toString()}`;
+  const articleImage = socialImageUrl(articleOgParams);
 
   const howToSteps = slug.endsWith("-yoru-tokurensyu")
     ? extractHowToSteps(post.body)

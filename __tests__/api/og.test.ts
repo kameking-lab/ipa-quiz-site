@@ -3,20 +3,19 @@ import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import sharp from "sharp";
+import { DEFAULT_OG_PATH } from "@/lib/seo/og-image";
 
 vi.mock("node:fs/promises", { spy: true });
 
+const defaultPng = readFileSync("public" + DEFAULT_OG_PATH);
+
 beforeEach(() => {
   vi.resetModules();
-  // The built-in renderer downloads emoji SVGs. Supply an SVG locally in unit
-  // tests so the PNG assertion does not depend on that CDN.
+  vi.mocked(readFile).mockClear();
   const fetch = globalThis.fetch;
   vi.stubGlobal("fetch", vi.fn(async (...args: Parameters<typeof fetch>) => {
-    if (!String(args[0]).startsWith("https://cdn.jsdelivr.net/gh/twitter/twemoji@")) return fetch(...args);
-    return new Response(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="white"/></svg>',
-      { headers: { "Content-Type": "image/svg+xml" } },
-    );
+    if (String(args[0]).startsWith("data:")) return fetch(...args);
+    throw new Error("The OG renderer requested a remote asset");
   }));
 });
 
@@ -26,10 +25,10 @@ afterEach(() => {
 });
 
 const request = new Request("http://localhost/api/og?" + new URLSearchParams({
-  type: "question", title: "調理師の過去問", body: "食品衛生学",
+  type: "topic", title: "調理師 食品衛生学 √ ⁻ ℃ ○ ∩ ⁺", count: "625",
 }));
 
-it("renders a 1200×630 PNG with the local Japanese WOFF", async () => {
+it("renders Japanese and scientific symbols with local fonts and a long cache", async () => {
   const { GET } = await import("@/app/api/og/route");
   const response = await GET(request);
   const png = Buffer.from(await response.arrayBuffer());
@@ -38,15 +37,17 @@ it("renders a 1200×630 PNG with the local Japanese WOFF", async () => {
   expect(response.headers.get("Cache-Control")).toContain("immutable");
   expect(png.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
-  expect(png.equals(readFileSync("app/api/og/default.png"))).toBe(false);
+  expect(png.equals(defaultPng)).toBe(false);
+  expect(response.headers.get("Cache-Control")).toContain("s-maxage=31536000");
+  expect(vi.mocked(globalThis.fetch).mock.calls.filter(([url]) => !String(url).startsWith("data:"))).toEqual([]);
 });
 
 it("paints the qualification's WebP artwork into the achievement PNG", async () => {
   const art = await sharp({ create: { width: 80, height: 100, channels: 3, background: "#d01070" } })
     .webp({ lossless: true }).toBuffer();
-  vi.mocked(readFile)
-    .mockResolvedValueOnce(readFileSync("public/fonts/noto-sans-jp-700.woff"))
-    .mockResolvedValueOnce(art);
+  const originalReadFile = (await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises")).readFile;
+  vi.mocked(readFile).mockImplementation((path, ...options) =>
+    String(path).endsWith("ip-study.webp") ? Promise.resolve(art) : originalReadFile(path, ...options));
   const { GET } = await import("@/app/api/og/route");
   const response = await GET(new Request("http://localhost/api/og?type=study-card&exam=ip&card=streak&mastered=120&total=233&streak=7"));
   expect(response.status).toBe(200);
@@ -68,6 +69,14 @@ it.each(["unreadable", "unsupported"] as const)("returns a cacheable default PNG
   expect(response.status).toBe(200);
   expect(response.headers.get("Content-Type")).toBe("image/png");
   expect(response.headers.get("Cache-Control")).toBe("public, no-transform, max-age=300, s-maxage=3600");
-  expect(Buffer.from(await response.arrayBuffer()).equals(readFileSync("app/api/og/default.png"))).toBe(true);
+  expect(Buffer.from(await response.arrayBuffer()).equals(defaultPng)).toBe(true);
   expect(error).toHaveBeenCalledOnce();
+});
+
+it("uses the static, compact default card without loading fonts for an unsupported title", async () => {
+  const { GET } = await import("@/app/api/og/route");
+  const response = await GET(new Request("http://localhost/api/og?" + new URLSearchParams({ title: "🧪" })));
+  expect(Buffer.from(await response.arrayBuffer())).toEqual(defaultPng);
+  expect(defaultPng.length).toBeLessThanOrEqual(300_000);
+  expect(readFile).toHaveBeenCalledTimes(1);
 });
