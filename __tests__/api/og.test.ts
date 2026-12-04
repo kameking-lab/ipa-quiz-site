@@ -11,6 +11,7 @@ const defaultPng = readFileSync("public" + DEFAULT_OG_PATH);
 
 beforeEach(() => {
   vi.resetModules();
+  vi.mocked(readFile).mockClear();
   const fetch = globalThis.fetch;
   vi.stubGlobal("fetch", vi.fn(async (...args: Parameters<typeof fetch>) => {
     if (String(args[0]).startsWith("data:")) return fetch(...args);
