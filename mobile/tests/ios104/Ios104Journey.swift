@@ -82,14 +82,21 @@ final class Ios104Journey: XCTestCase {
         let adError = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Google interstitial test ad failed")).firstMatch
         _ = try XCTUnwrap(adOpen ? closeAd : nil, adError.exists ? adError.label : "Google interstitial test ad did not open")
         // Some Google test creatives expose the close control before it is enabled.
-        let closeDeadline = Date().addingTimeInterval(60)
+        let closeDeadline = Date().addingTimeInterval(36)
         while Date() < closeDeadline && (!closeAd.isEnabled || !closeAd.isHittable) {
             try await Task.sleep(nanoseconds: 500_000_000)
         }
-        _ = try XCTUnwrap(closeAd.isHittable && closeAd.isEnabled ? closeAd : nil, "Google interstitial close control did not become available")
+        _ = try XCTUnwrap(closeAd.exists ? closeAd : nil, "Google interstitial close control disappeared")
         save("05-google-test-ad")
         for _ in 0..<3 where !reportAd.exists {
             if closeAd.isEnabled && closeAd.isHittable { closeAd.tap() }
+            else if closeAd.exists {
+                // Video creatives can leave the AX flag disabled after the X is drawn.
+                let frame = closeAd.frame
+                if !frame.isEmpty && app.frame.contains(frame) {
+                    closeAd.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+                }
+            }
             if reportAd.waitForExistence(timeout: 5) { break }
         }
         _ = try XCTUnwrap(reportAd.exists ? reportAd : nil, "Google interstitial remained open")
@@ -228,6 +235,7 @@ final class Ios104Journey: XCTestCase {
         tap("一時停止")
         movePosition(0.1)
         tap("再生")
+        let startedMeasurement = ProcessInfo.processInfo.systemUptime
         let beforeLock = try elapsed()
 
         XCUIDevice.shared.press(.home)
@@ -241,8 +249,10 @@ final class Ios104Journey: XCTestCase {
         XCTAssertTrue(device.responds(to: lock), "Simulator lock control is unavailable")
         _ = device.perform(lock)
         try await lockState(token, isLocked: true)
+        let confirmedLockedAt = ProcessInfo.processInfo.systemUptime
         try await Task.sleep(nanoseconds: 6_000_000_000)
         save("10a-locked")
+        let wakingAt = ProcessInfo.processInfo.systemUptime
         device.press(.home)
         try await Task.sleep(nanoseconds: 1_000_000_000)
         device.press(.home)
@@ -251,7 +261,11 @@ final class Ios104Journey: XCTestCase {
         let progressed = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "問([3-9]|1[0-6])")).firstMatch
         XCTAssertTrue(progressed.waitForExistence(timeout: 8))
         let afterLock = try elapsed()
-        XCTAssertGreaterThanOrEqual(afterLock - beforeLock, 6)
+        let measurementDuration = ProcessInfo.processInfo.systemUptime - startedMeasurement
+        let lockedDuration = wakingAt - confirmedLockedAt
+        let possibleUnlockedProgress = (measurementDuration - lockedDuration) * 1.5
+        XCTAssertGreaterThan(Double(afterLock - beforeLock), possibleUnlockedProgress + 1,
+                             "Playback did not progress beyond the time available while unlocked")
         tap("一時停止")
         save("11-background-progress")
         app.terminate()

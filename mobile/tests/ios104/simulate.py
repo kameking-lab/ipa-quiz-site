@@ -92,7 +92,7 @@ def capture_stages(test_log, output, started_at):
         return False
     (output / "stage-frames.tsv").write_text("".join(f"{stage}\t{offset:.3f}\n" for stage, offset in stages.items()))
     status = run_logged(output / "screenshots.log", ["build/ios104-capture-frames", str(output), str(started_at)], timeout=90)
-    return status == 0 and "17-online-resumed" in stages
+    return status == 0 and {"05-google-test-ad", "06-ad-dismissed", "17-online-resumed"} <= stages.keys()
 
 
 def run_journey(size, model, runtime):
