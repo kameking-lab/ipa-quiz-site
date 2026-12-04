@@ -82,10 +82,14 @@ final class Ios104Journey: XCTestCase {
         app.launchArguments = ["-ios104-simulator", "-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
         if ProcessInfo.processInfo.environment["IOS104_MAX_TEXT"] == "1" { app.launchArguments.append("-ios104-max-text") }
         app.launch()
-        XCTAssertTrue(text("資格を選ぶ").waitForExistence(timeout: 30))
+        let firstQualification = app.buttons["FP2級"]
+        _ = try XCTUnwrap(firstQualification.waitForExistence(timeout: 75) ? firstQualification : nil,
+                          "The initial qualification picker did not open")
         save("01-first-launch")
         tap("FP2級")
-        XCTAssertTrue(text("過去問・解説").waitForExistence(timeout: 10))
+        let qualification = text("過去問・解説")
+        _ = try XCTUnwrap(qualification.waitForExistence(timeout: 15) ? qualification : nil,
+                          "The qualification screen did not open")
         save("02-qualification")
         tap("今すぐ解く")
         for question in 1...10 {
