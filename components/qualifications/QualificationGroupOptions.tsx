@@ -9,7 +9,7 @@ export function QualificationGroupOptions({ name, selectLabel, options, backHref
   backLabel: string;
   scheduleUrl?: string;
 }) {
-  return <main className="mx-auto w-full max-w-[640px] flex-1 px-4 pb-10 pt-6 sm:px-6">
+  return <main data-native-banner-page className="mx-auto w-full max-w-[640px] flex-1 px-4 pb-10 pt-6 sm:px-6">
     <Link href={backHref} className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:underline">← {backLabel}</Link>
     <h1 className="mt-2 text-2xl font-bold tracking-tight">{name}</h1>
     {scheduleUrl && <RegionalExamScheduleLink href={scheduleUrl} />}

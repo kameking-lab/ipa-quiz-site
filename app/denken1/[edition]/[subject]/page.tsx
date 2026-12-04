@@ -24,7 +24,7 @@ export default async function Page({ params }: Props) {
   const part = resolve(edition, subject);
   if (!part) notFound();
   const fields = part.questions.reduce((sum, q) => sum + q.slots.length, 0);
-  return <main className="mx-auto max-w-4xl px-4 py-8 sm:py-12">
+  return <main data-native-banner-page className="mx-auto max-w-4xl px-4 py-8 sm:py-12">
     <ElectricalPaperTrail exam="電験一種" examPath="/denken1" paper={`${part.year}年度 一次試験 ${electricalSubjectNames[part.subject]}`} paperPath={denken1NativeSubjectPath(part.year, part.subject)} />
     <Link href="/denken1" className="text-primary underline">← 電験一種へ戻る</Link>
     <h1 className="mt-6 text-2xl font-bold sm:text-3xl">電験一種 {part.year}年度 一次試験 {electricalSubjectNames[part.subject]}</h1>

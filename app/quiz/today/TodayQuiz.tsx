@@ -12,6 +12,7 @@ import { calculatePace, weakQuestions } from "@/lib/study-plan/pace";
 import { createHistoryStore } from "@/lib/storage/history";
 import { japanDate } from "@/lib/home/featured-exams";
 import { PlanCompletionShare, PlanStudyContext, type PlanStudyScope } from "@/components/StudyAchievements";
+import { StudyReviewAfterResult } from "@/components/StudyReviewAfterResult";
 import { Button } from "@/components/ui/button";
 import { LS_KEYS } from "@/lib/storage/keys";
 import { readSession, sessionScore, startSession } from "@/lib/motivation/session";
@@ -92,6 +93,7 @@ export function TodayQuiz({ planId, weakExam, billingGateEnabled }: { planId: st
   const backLabel = weakExam ? "苦手リストへ" : "ホームへ";
   const title = weakExam ? "苦手演習" : "計画の問題";
   if (finished) return <main className="mx-auto max-w-[640px] p-8 text-center">
+    <StudyReviewAfterResult answered={finished.answered} correct={finished.correct} />
     <h1 className="text-xl font-bold">{finished.answered}問中{finished.correct}問正解</h1>
     <Link className="study-link mt-4" href={backHref}>{backLabel}</Link>
     {!weakExam && <PlanStudyContext.Provider value={studyScope}>

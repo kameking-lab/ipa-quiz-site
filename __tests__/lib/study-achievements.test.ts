@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { parseStudyCard, cardImagePath, cardQualification } from "@/lib/sharing/card";
 import { studyCardDetails, studyCardMetadata } from "@/lib/sharing/card-metadata";
 import { questionShareTitle, shareLink } from "@/lib/sharing/links";
-import { achievementKind, canOfferAchievement, completedDailyGoal, qualifiesForReview, rangeProgress } from "@/lib/sharing/milestones";
+import { achievementKind, canOfferAchievement, completedDailyGoal, dailyReviewProgress, qualifiesForReview, rangeProgress } from "@/lib/sharing/milestones";
 import { countGoalDay, hasCardToday, reserveStudyCard } from "@/lib/sharing/milestone-storage";
 import { LS_KEYS } from "@/lib/storage/keys";
 
@@ -50,11 +50,32 @@ describe("milestone scheduling", () => {
     expect(canOfferAchievement("2026-02-30", day)).toBe(false);
     expect(countGoalDay("2026-11-20")).toBe(1);
     expect(countGoalDay("2026-11-20")).toBe(1);
-    expect(qualifiesForReview({ passed: false, streak: 6, goalCount: countGoalDay("2026-11-21") })).toBe(false);
-    expect(qualifiesForReview({ passed: false, streak: 0, goalCount: countGoalDay(day) })).toBe(true);
-    expect(qualifiesForReview({ passed: true, streak: 0, goalCount: 0 })).toBe(true);
-    expect(qualifiesForReview({ passed: false, streak: 7, goalCount: 0 })).toBe(true);
-    expect(qualifiesForReview({ passed: false, streak: 14, goalCount: 0 })).toBe(false);
+    expect(countGoalDay("2026-11-21")).toBe(2);
+    expect(countGoalDay(day)).toBe(3);
+  });
+
+  it("uses six of the first ten distinct JST answers, even when the tenth is wrong", () => {
+    const answers = Array.from({ length: 10 }, (_, i) => answer(String(i), i < 6, i));
+    const daily = dailyReviewProgress([...answers, answer("9", true, 10), answer("yesterday", true, -1)], day);
+    expect(daily).toMatchObject({ answered: 10, correct: 6, tenthAt: now + 9 });
+    const input = { daily, ageDays: 1, at: now + 9, paid: false, streak: 0, passed: false, goalCount: 0 };
+    expect(qualifiesForReview(input)).toBe("daily_ten");
+    expect(qualifiesForReview({ ...input, ageDays: 0 })).toBeNull();
+    expect(qualifiesForReview({ ...input, at: now + 10 })).toBeNull();
+    expect(qualifiesForReview({ ...input, daily: dailyReviewProgress([...answers, answer("extra", false, 11)], day) })).toBeNull();
+  });
+
+  it("evaluates paid, streak, pass and goal milestones on a successful completion", () => {
+    const daily = dailyReviewProgress([answer("a", true), answer("b", true, 1)], day);
+    const input = { daily, ageDays: 2, paid: false, streak: 0, passed: false, goalCount: 0 };
+    const score = { answered: 2, correct: 2 };
+    expect(qualifiesForReview({ ...input, streak: 4 })).toBeNull();
+    expect(qualifiesForReview({ ...input, score, ageDays: 1, paid: true })).toBeNull();
+    expect(qualifiesForReview({ ...input, score, paid: true })).toBe("paid_completion");
+    for (const streak of [3, 4, 7, 14]) expect(qualifiesForReview({ ...input, score, streak })).toBe("streak");
+    expect(qualifiesForReview({ ...input, score, passed: true })).toBe("passed_exam");
+    expect(qualifiesForReview({ ...input, score, goalCount: 3 })).toBe("daily_goal");
+    expect(qualifiesForReview({ ...input, score: { ...score, correct: 1 }, paid: true, streak: 4 })).toBeNull();
   });
 
   it("suppresses a card after an install invitation and reserves the opposite order", () => {

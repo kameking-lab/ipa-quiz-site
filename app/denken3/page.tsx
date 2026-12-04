@@ -57,7 +57,7 @@ export default function Denken3Page() {
   const originalCount = DENKEN3_PUBLISHED_ORIGINAL_COUNT;
   const schedule = <NextExamSchedule exam="denken3" />;
   return (
-    <main className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:pt-12">
+    <main data-native-banner-page className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:pt-12">
       <Suspense fallback={<Denken3Practice periods={periods} originalCount={originalCount} selected={periods[0]} schedule={schedule} />}>
         <Denken3PracticeSelection periods={periods} originalCount={originalCount} schedule={schedule} />
       </Suspense>

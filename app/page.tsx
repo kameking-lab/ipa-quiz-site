@@ -25,7 +25,7 @@ export default function HomePage() {
   const domains = getHomeDirectory();
 
   return (
-    <main className={`${styles.home} p3-page p3-home study-column flex-1`}>
+    <main data-native-banner-page className={`${styles.home} p3-page p3-home study-column flex-1`}>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [buildWebsiteNode(description), buildOrgNode()] }} />
       <HomePace domains={domains} planExamKeys={planCatalogKeys()} initialDate={japanDate(new Date())} showDirectory>
         <HomeStudyRoom poseFiles={CAFE_POSE_FILES} />

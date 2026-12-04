@@ -11,10 +11,11 @@
 
 import { inject, track } from "@vercel/analytics";
 import { nativeClient } from "@/mobile/shared/contracts";
+import type { StudyReviewReason } from "@/lib/sharing/milestones";
 
 export type AnalyticsEvent =
   | { name: "share"; kind: "card" | "question" }
-  | { name: "review_prompt" }
+  | { name: "review_prompt"; reason: StudyReviewReason }
   | { name: "quiz_start"; exam: string; mode: string }
   | { name: "quiz_answer"; exam: string; correct: boolean }
   | { name: "quiz_complete"; exam: string; total: number; accuracy: number }
@@ -59,8 +60,7 @@ export function trackEvent(event: AnalyticsEvent): void {
         nativeMilestoneAnalytics = true;
       }
     }
-    if (name === "review_prompt") track(name);
-    else track(name, rest as Record<string, string | number | boolean | null>);
+    track(name, rest as Record<string, string | number | boolean | null>);
   } catch {
     // analytics must never throw
   }

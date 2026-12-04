@@ -203,7 +203,7 @@ export default async function ExamTopPage({
 
 
   return (
-    <main className="p3-page p3-exam flex-1">
+    <main data-native-banner-page className="p3-page p3-exam flex-1">
       <div className="study-column pb-12">
         <JsonLd data={jsonLd} />
       {!isExamEntryCode(code) && code !== "takken" && <TsuginoWelcome href={referralPracticeHref(questions, '/' + exam)} qualification={examLabel(code)} />}

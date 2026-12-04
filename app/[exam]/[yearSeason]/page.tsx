@@ -288,7 +288,7 @@ export default async function ExamYearSeasonPage({
   };
 
   return (
-    <main className="p3-page p3-year flex-1">
+    <main data-native-banner-page className="p3-page p3-year flex-1">
       <div className="study-column pb-12">
         <JsonLd data={jsonLd} />
 

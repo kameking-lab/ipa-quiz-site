@@ -139,7 +139,7 @@ export default async function QualificationHubPage({ params, searchParams }: Qua
   ];
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+    <div data-native-banner-page className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
       <JsonLd data={schemas} />
       <TsuginoWelcome href={latest?.href ?? null} qualification={hub.name} />
 
