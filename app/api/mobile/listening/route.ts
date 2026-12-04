@@ -27,15 +27,17 @@ export async function POST(request: Request) {
     if (!(await mobileStudyFlags()).listening) return json({ error: "listening_unavailable" }, 503);
     const episode = (await mobileListeningCatalog()).find(row => row.id === id.data);
     if (!episode) return json({ error: "episode_missing" }, 404);
+    const sample = { url: episode.sample, full: false };
+    if (episode.chapters.length <= 10) return json(sample);
     const session = await optionalBillingSession();
     const userId = session?.user?.id ?? null;
     const access = await mobileEntitlement(userId, true, session?.mobileSession ? "app" : "web");
-    if (!access.entitled || !access.expiresAt || episode.chapters.length <= 10) {
-      return json({ url: episode.sample, full: false });
-    }
+    if (!access.entitled || !access.expiresAt) return json(sample);
     const now = Date.now();
-    const validUntil = Math.min(now + 3600_000, Date.parse(access.expiresAt));
-    if (!(validUntil > now)) return json({ url: episode.sample, full: false });
+    // Cover a complete session at 0.8×, including short pauses, within the membership period.
+    const playbackWindow = Math.ceil(episode.duration / 0.8) * 1000 + 600_000;
+    const validUntil = Math.min(now + playbackWindow, Date.parse(access.expiresAt));
+    if (!(validUntil > now)) return json(sample);
     const pathname = `ios-audio/${episode.id}.full.m4a`;
     const signed = await issueSignedToken({ pathname, operations: ["get"], validUntil, abortSignal: AbortSignal.timeout(5000) });
     const { presignedUrl } = await presignUrl(signed, { pathname, operation: "get", access: "private" });

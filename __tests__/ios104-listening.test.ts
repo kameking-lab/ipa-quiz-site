@@ -28,7 +28,7 @@ import { GET, POST } from "@/app/api/mobile/listening/route";
 const base = "https://www.kakomon-ai.jp";
 const trial = "https://samples.public.blob.vercel-storage.com/ios-audio/demo.sample.m4a";
 const full = "https://episodes.private.blob.vercel-storage.com/ios-audio/demo.full.m4a";
-const episode = { id: "demo", exam: "fp2", sample: trial, chapters: Array.from({ length: 11 }, () => ({ start: 5 })) };
+const episode = { id: "demo", exam: "fp2", duration: 1000, sample: trial, chapters: Array.from({ length: 11 }, () => ({ start: 5 })) };
 const post = (origin = base, query = "id=demo") =>
   POST(new Request(`${base}/api/mobile/listening?${query}`, { method: "POST", headers: { origin } }));
 
@@ -52,6 +52,13 @@ describe("iOS listening routes", () => {
     const response = await post();
     expect(await response.json()).toEqual({ url: trial, full: false });
     expect(mocks.issue).not.toHaveBeenCalled();
+  });
+
+  it("plays an episode with at most ten questions even if account lookup is interrupted", async () => {
+    mocks.catalog.mockResolvedValueOnce([{ ...episode, chapters: episode.chapters.slice(0, 10) }]);
+    mocks.session.mockRejectedValueOnce(new Error("auth offline"));
+    expect(await (await post()).json()).toEqual({ url: trial, full: false });
+    expect(mocks.session).not.toHaveBeenCalled();
   });
 
   it("issues a scoped and expiring full-episode URL after fresh membership verification", async () => {

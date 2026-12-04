@@ -3,6 +3,7 @@ import Capacitor
 import MediaPlayer
 import Network
 import UIKit
+import WebKit
 
 @objc(StudyListening)
 public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
