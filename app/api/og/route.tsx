@@ -22,10 +22,10 @@ for (const [advance, characters] of Object.entries(glyphAdvances)) {
   for (const character of characters) advances.set(character, Number(advance) / 1000);
 }
 
-function localAsset(path: string) {
+function localAsset(read: () => Promise<Buffer>) {
   let cached: Promise<Buffer> | undefined;
   return () => {
-    cached ??= readFile(join(process.cwd(), path)).catch((error: unknown) => {
+    cached ??= read().catch((error: unknown) => {
       cached = undefined;
       throw error;
     });
@@ -33,10 +33,10 @@ function localAsset(path: string) {
   };
 }
 
-const loadJapaneseFont = localAsset("public/fonts/noto-sans-jp-700.woff");
-const loadSymbolFont = localAsset("app/api/og/og-symbols.ttf");
-const loadMascot = localAsset("app/api/og/chihuahua.png");
-const loadDefault = localAsset("public" + DEFAULT_OG_PATH);
+const loadJapaneseFont = localAsset(() => readFile(join(process.cwd(), "public/fonts/noto-sans-jp-700.woff")));
+const loadSymbolFont = localAsset(() => readFile(join(process.cwd(), "app/api/og/og-symbols.ttf")));
+const loadMascot = localAsset(() => readFile(join(process.cwd(), "app/api/og/chihuahua.png")));
+const loadDefault = localAsset(() => readFile(join(process.cwd(), "public/brand", basename(DEFAULT_OG_PATH))));
 let fonts: ReturnType<typeof readFonts> | undefined;
 
 async function readFonts() {
