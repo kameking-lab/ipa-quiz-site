@@ -1,3 +1,4 @@
+import { qualificationOgImage } from "@/lib/seo/og-image";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import { questionNumberLabel } from "@/lib/questions/display";
@@ -66,11 +67,7 @@ export async function generateMetadata({
   const title = `${topic} 過去問・解説`;
   const subject = examName === categoryLabel ? examName : `${examName}の「${categoryLabel}」`;
   const description = `${subject}の過去問${questionCount.toLocaleString("ja-JP")}問を掲載。出題年度と問題文から選び、答えと解説を確認できます。`;
-  const ogImageUrl = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
-    type: "topic",
-    title: categoryLabel,
-    subtitle: `${examLabel(exam as ExamCode)} 分野別`,
-  }).toString()}`;
+  const image = qualificationOgImage(topic, questionCount, "topic");
   return {
     title,
     description,
@@ -83,9 +80,9 @@ export async function generateMetadata({
       type: "website",
       siteName: SITE_NAME,
       locale: "ja_JP",
-      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: title }],
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title, description, images: [ogImageUrl] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 

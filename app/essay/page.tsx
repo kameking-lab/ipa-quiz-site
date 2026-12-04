@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -8,7 +9,7 @@ import { examLabel } from "@/lib/utils";
 const title = "IPA 論文対策";
 const description = "ST・SA・PM・AU・SMの論述練習問題と、設問ア・イ・ウの解答骨子。";
 const url = SITE_BASE_URL + "/essay";
-const ogImage = SITE_BASE_URL + "/api/og?" + new URLSearchParams({ type: "essay", title, body: description });
+const ogImage = socialImageUrl({ type: "essay", title, body: description });
 
 const ESSAY_GUIDE_POSTS = [
   { slug: "koudo-ronjutsu-kakikata-kotsu", label: "論文の構成と書き方" },

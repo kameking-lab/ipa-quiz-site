@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import { AI_ACCESS_DESCRIPTION, AI_COUNTING_DESCRIPTION, BROWSER_AUDIO_DESCRIPTION, LEGACY_AI_COPY, aiAccessClaimsEnabled } from "@/lib/ai/quota-copy";
 import { MONTHLY_PUBLIC_OFFER } from "@/lib/billing/subscription/public-offer";
 import type { Metadata } from "next";
@@ -15,11 +16,11 @@ const PAGE_TITLE = "過去問AI を選ぶ理由 ── IPA 試験対策サービ
 const PAGE_DESCRIPTION =
   "IPA 情報処理技術者試験の過去問対策サービスを比較。AI コパイロット、論述の練習教材、PWA 対応など、サービスごとの学習機能を紹介します。";
 
-const OG_IMAGE_URL = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
+const OG_IMAGE_URL = socialImageUrl({
   type: "feature",
   title: "過去問AI を選ぶ理由",
   subtitle: "サービス比較",
-}).toString()}`;
+});
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

@@ -66,6 +66,13 @@ function questionSearchIdentity(q: Question): string {
   return [exam, edition, field, session, qualifier, number].filter(Boolean).join(" ");
 }
 
+export function questionSocialTitle(q: Question): string {
+  const name = q.exam === "takken" ? "宅建" : searchSourceExam(q);
+  const session = q.session === "gakka" ? "" : questionSessionContext(q);
+  const edition = questionSourceEdition(q).replace(/(?<=月)試験$/u, "");
+  return [name, edition, session, questionDisplayNumber(q)].filter(Boolean).join(" ");
+}
+
 export function questionTitle(q: Question): string {
   const stem = searchExcerpt(questionSearchText(q), STEM_MAX);
   const figure = isImageOnlyQuestion(q) ? "（図表問題）" : "";

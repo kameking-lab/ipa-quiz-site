@@ -6,6 +6,7 @@ import { BLOG_ARTICLE_ALIASES } from "./lib/blog/article-aliases";
 import { EXAM_CODE_ALIASES } from "./lib/questions/exam-aliases";
 import { QUESTION_CORPUS_DIR, STATIC_CORPUS_FILE } from "./lib/questions/corpus-files";
 import { QUESTION_PAGE_INDEX_FILE } from "./lib/questions/question-page-index";
+import { DEFAULT_OG_PATH } from "./lib/seo/og-image";
 
 const isDev = process.env.NODE_ENV === "development";
 // Inlined into both the client and the prerendered worker on every build.
@@ -157,7 +158,8 @@ const nextConfig: NextConfig = {
     // Question bodies are shared with the per-exam files from question-corpus.
     "/api/copilot": ["./generated/copilot/**/*"],
     "/api/copilot/exam-library": ["./data/exam-library/pe-first/*.json"],
-    "/api/og": ["./public/fonts/noto-sans-jp-700.woff", "./public/fonts/noto-sans-jp-OFL.txt", "./app/api/og/default.png",
+    "/api/og": ["./public/fonts/noto-sans-jp-700.woff", "./public/fonts/noto-sans-jp-OFL.txt",
+      "./app/api/og/og-symbols.ttf", "./app/api/og/og-symbols-LICENSE.txt", "./app/api/og/chihuahua.png", "./public" + DEFAULT_OG_PATH,
       "./public/images/home/study-room-mascots/*-study.webp", "./public/images/home/study-room-mascots/generic-8.webp"],
     "/e-learning/search": ["./data/exam-library/pe-first/*.json"],
     "/e-learning/exams/*": ["./data/exam-library/papers/*.json", "./data/exam-library/presentation/*.json", "./data/exam-library/pe-first/*.json"],
@@ -180,6 +182,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/opengraph-image", destination: DEFAULT_OG_PATH, permanent: true },
       ...QUALIFICATION_GROUPS.filter(group => !Object.hasOwn(group.members, group.slug)).map(group => ({
         source: "/" + group.slug, destination: qualificationGroupPath(group.slug), permanent: true as const,
       })),
@@ -313,6 +316,10 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/favicon.svg",
+        headers: [longCacheImmutable],
+      },
+      {
+        source: DEFAULT_OG_PATH,
         headers: [longCacheImmutable],
       },
       {

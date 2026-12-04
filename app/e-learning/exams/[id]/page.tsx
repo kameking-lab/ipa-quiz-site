@@ -22,7 +22,7 @@ import {
 import { listAvailableExamIds, loadExamPaper } from "@/lib/exam-library-papers";
 import { examLibraryHref } from "@/lib/exam-library-navigation";
 import { SITE_BASE_URL as SITE_URL } from "@/lib/seo/config";
-import { libraryQuestionSharePath, questionShareImage, questionShareTitle, shareLink } from "@/lib/sharing/links";
+import { libraryQuestionSharePath, questionShareImage, shareLink } from "@/lib/sharing/links";
 
 interface ExamPageProps {
   params: Promise<{ id: string }>;
@@ -75,12 +75,12 @@ export async function generateMetadata({ params, searchParams }: ExamPageProps):
   const question = !strictContentGateEnabled() && typeof query?.question === "string"
     ? questions.find(value => value.id === query.question) : undefined;
   if (!question) return metadata;
-  const title = questionShareTitle(question.text);
+  const title = examTitle(entry) + " 問" + question.number;
   const image = questionShareImage(title);
   return {
     ...metadata,
     openGraph: { ...metadata.openGraph, title, url: shareLink(libraryQuestionSharePath(id, question.id), "question"),
-      images: [{ url: image, width: 1200, height: 630, alt: title }] },
+      images: [image] },
     twitter: { card: "summary_large_image", title, description: metadata.description ?? undefined, images: [image] },
   };
 }

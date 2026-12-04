@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
 import { Hash, Tag } from "lucide-react";
@@ -15,7 +16,7 @@ const OG_IMAGE = (() => {
     subtitle: "試験区分横断のキーワード集約",
     body: `${APPROX_QUESTION_COUNT_LABEL}+ 問題から共通テーマを抽出した横断検索ハブ。`,
   });
-  return `${SITE_BASE_URL}/api/og?${params.toString()}`;
+  return socialImageUrl(params);
 })();
 
 export function generateMetadata(): Metadata {

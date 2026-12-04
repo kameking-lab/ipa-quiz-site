@@ -1,3 +1,4 @@
+import { qualificationOgImage } from "@/lib/seo/og-image";
 import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLink";
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import { practiceSessionCoverageLabel, practiceSessionLabel } from "@/lib/questions/practice-session";
@@ -131,11 +132,7 @@ export async function generateMetadata({
   const size = parsed.season === "published" || editionEntries[exam as ExamCode]?.[yearSeason] || exam === "eisei1" || exam === "eisei2" ? pool.length.toLocaleString("ja-JP") + "問" : "";
   const title = `${histLabel} ${label} ${kind}${size}・解説`;
   const description = `${histLabel}の${kind}から、${editionDescriptionLabel(label)}の${pool.length.toLocaleString("ja-JP")}問を収録。問題番号から演習や解説を選べます。`;
-  const ogImageUrl = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
-    type: "exam",
-    title: `${label} ${histLabel}`,
-    subtitle: "過去問一覧",
-  }).toString()}`;
+  const image = qualificationOgImage(histLabel + " " + label, pool.length, "exam", kind);
   return {
     title,
     description,
@@ -147,9 +144,9 @@ export async function generateMetadata({
       type: "website",
       siteName: SITE_NAME,
       locale: "ja_JP",
-      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: title }],
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title, description, images: [ogImageUrl] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 

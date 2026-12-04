@@ -1,3 +1,5 @@
+import { SITE_DESCRIPTION as description } from "@/lib/seo/config";
+import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
 import type { Metadata } from "next";
 import { HomePace } from "@/components/home/pace/HomePace";
 import { HomeStudyRoom } from "@/components/home/pace/HomeStudyRoom";
@@ -11,13 +13,10 @@ import styles from "./HomePage.module.css";
 import { HomeAppPromo } from "@/components/app-store/HomeAppPromo";
 
 const title = "資格の公開過去問と学習用解説 — 過去問AI";
-const description = "IPA・FP・電気・医療・福祉・不動産・安全衛生等の資格の公開過去問を無料で学習。資格と実施回から問題を選び、公式出典・正答と学習用解説を確認して演習・復習を進められます。";
-export const metadata: Metadata = {
+export const metadata: Metadata = withCanonicalSocialMetadata({
   title, description,
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
-  openGraph: { title, description, url: "/" },
-  twitter: { title, description },
-};
+});
 
 export const revalidate = 300;
 

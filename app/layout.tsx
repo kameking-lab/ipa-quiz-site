@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/og-image";
 import type { Metadata, Viewport } from "next";
 import { PurchaseJourney } from "@/components/analytics/PurchaseJourney";
 import { ActivityTracker } from "@/components/analytics/ActivityTracker";
@@ -35,7 +36,7 @@ import { Suspense } from "react";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import { StudyPresence } from "@/components/StudyPresence";
 import { EmergencyBanner } from "@/components/EmergencyBanner";
-import { SITE_BASE_URL } from "@/lib/seo/config";
+import { SITE_BASE_URL, SITE_DESCRIPTION } from "@/lib/seo/config";
 import { FeedbackAccountClaim } from "@/components/quiz/FeedbackAccountClaim";
 import { appStoreItunesMetadata } from "@/lib/app-store";
 import { AppStorePromo } from "@/components/app-store/AppStorePromo";
@@ -57,14 +58,12 @@ const geistMono = Geist_Mono({
 
 const BASE_URL = SITE_BASE_URL;
 
-const ROOT_DESCRIPTION = `IPA・FP・電気・医療・福祉・不動産等の資格の公開過去問と学習用解説。資格・実施回ごとに公式出典を確認し、無料で演習・復習を進められます。`;
-
 export const metadata: Metadata = {
   title: {
     default: "過去問AI — 資格の過去問演習",
     template: "%s | 過去問AI",
   },
-  description: ROOT_DESCRIPTION,
+  description: SITE_DESCRIPTION,
   applicationName: "過去問AI",
   metadataBase: new URL(BASE_URL),
   manifest: "/manifest.webmanifest",
@@ -78,7 +77,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.png?v=appicon-20261107", type: "image/png", sizes: "64x64" },
+      { url: "/favicon.png?v=face-20261205", type: "image/png", sizes: "96x96" },
       { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
     ],
     apple: [
@@ -87,25 +86,18 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "過去問AI — 資格の過去問演習",
-    description: ROOT_DESCRIPTION,
+    description: SITE_DESCRIPTION,
     type: "website",
     locale: "ja_JP",
     siteName: "過去問AI",
     url: BASE_URL,
-    images: [
-      {
-        url: `${BASE_URL}/opengraph-image`,
-        width: 1200,
-        height: 630,
-        alt: "過去問AI — 資格の過去問演習",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "過去問AI — 資格の過去問演習",
-    description: ROOT_DESCRIPTION,
-    images: [`${BASE_URL}/opengraph-image`],
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,

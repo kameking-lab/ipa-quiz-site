@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
 import { ArrowRight } from "lucide-react";
@@ -14,11 +15,11 @@ const FEATURES_DESCRIPTION =
 // Page-specific OG card. The /api/og route reserves a "feature" type style for
 // this page; without an explicit images entry the openGraph override would drop
 // the site-wide default image, leaving this page with no social/SERP card.
-const FEATURES_OG_URL = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
+const FEATURES_OG_URL = socialImageUrl({
   type: "feature",
   title: "機能特集",
   body: "問題への質問・論述の見直し・模試・学習計画の使い方。",
-}).toString()}`;
+});
 
 export const metadata: Metadata = {
   title: FEATURES_TITLE,

@@ -38,7 +38,7 @@ import {
 } from "@/lib/seo/question-url";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { questionBreadcrumbItems, sessionLabel } from "@/lib/seo/question-jsonld";
-import { questionHeadingContext, questionSnippet, questionTitle } from "@/lib/seo/question-meta";
+import { questionHeadingContext, questionSnippet, questionTitle, questionSocialTitle } from "@/lib/seo/question-meta";
 import { questionSearchText, searchExcerpt } from "@/lib/seo/question-search-text";
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { hasCuratedLearningRelations } from "@/lib/term-relations/curated-origins";
@@ -60,7 +60,7 @@ import { KamokuBStudyHint } from "@/components/quiz/KamokuBStudyHint";
 import { CategoryStudyTip } from "@/components/quiz/CategoryStudyTip";
 import { topicTagToSlug } from "@/lib/seo/topic-names";
 import styles from "./QuestionPage.module.css";
-import { questionShareImage, questionShareTitle } from "@/lib/sharing/links";
+import { questionShareImage } from "@/lib/sharing/links";
 
 // Every question page renders on its first request and is then cached (ISR)
 // until the next deployment / revalidate window. dynamicParams=true lets the
@@ -103,8 +103,8 @@ export async function generateMetadata({
   const description = questionSnippet(q, hasPublicAnswer(q, questionPracticeGate()));
   const canonical = questionPageCanonicalPath(q);
   const indexable = isPracticeReadyQuestion(q);
-  const socialTitle = isImageOnlyQuestion(q) ? title : questionShareTitle(q.question);
-  const ogImageUrl = questionShareImage(socialTitle);
+  const socialTitle = questionSocialTitle(q);
+  const image = questionShareImage(socialTitle);
 
   return {
     title: { absolute: title },
@@ -120,13 +120,13 @@ export async function generateMetadata({
       type: "article",
       siteName: SITE_NAME,
       locale: "ja_JP",
-      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: socialTitle }],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: [ogImageUrl],
+      images: [image],
     },
   };
 }

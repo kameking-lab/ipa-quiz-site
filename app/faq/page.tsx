@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
 import { HelpCircle, MessageCircle } from "lucide-react";
@@ -19,9 +20,9 @@ const FAQ_OG = (() => {
     type: "faq",
     title: "よくある質問",
     subtitle: "過去問AI の使い方",
-    body: `対象試験・AI 解説・申込手続・各試験区分・学習方法など ${FAQ_COUNT} 問。`,
+    count: String(FAQ_COUNT),
   });
-  return `${SITE_BASE_URL}/api/og?${params.toString()}`;
+  return socialImageUrl(params);
 })();
 
 export const metadata: Metadata = {

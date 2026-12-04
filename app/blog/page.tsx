@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import { publicBlogDates } from "@/lib/blog/editorial";
 import { Rss } from "lucide-react";
 import type { Metadata } from "next";
@@ -8,12 +9,12 @@ import { getAllBlogSummaries } from "@/data/blog";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import { examLabel } from "@/lib/utils";
 
-const BLOG_OG_IMAGE = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
+const BLOG_OG_IMAGE = socialImageUrl({
   type: "blog",
   title: "IPA試験ブログ",
   subtitle: "全13区分の合格戦略・勉強法・出題傾向",
   body: "IPA情報処理技術者試験13区分の合格戦略・勉強法・出題傾向を網羅した学習ブログ。",
-}).toString()}`;
+});
 
 export const metadata: Metadata = {
   title: "IPA試験ブログ｜全13区分の合格戦略・勉強法・出題傾向",
