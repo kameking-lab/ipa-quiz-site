@@ -1,4 +1,5 @@
 """Run the simulator journey serially and retain captures, even on test failures."""
+import argparse
 import json
 import math
 import os
@@ -6,7 +7,6 @@ from pathlib import Path
 import signal
 import struct
 import subprocess
-import sys
 import wave
 
 from asc_simulators import TYPE_PREFIX, RUNTIME_PREFIX, compatible, version_number
@@ -14,7 +14,7 @@ from asc_simulators import TYPE_PREFIX, RUNTIME_PREFIX, compatible, version_numb
 SIZES = {
     "se": ("iPhone-SE-3rd-generation", "iPhone-SE-2nd-generation"),
     "standard": ("iPhone-17", "iPhone-16", "iPhone-15"),
-    "large": ("iPhone-17-Pro-Max", "iPhone-16-Pro-Max", "iPhone-15-Pro-Max"),
+    "large": ("iPhone-18-Pro-Max", "iPhone-17-Pro-Max", "iPhone-16-Pro-Max", "iPhone-15-Pro-Max"),
 }
 
 
@@ -34,14 +34,15 @@ def make_audio():
             ))
 
 
-def devices():
+def devices(sizes):
     inventory = json.loads(xcrun("simctl", "list", "-j"))
     types = {entry["identifier"]: entry for entry in inventory["devicetypes"]}
     runtimes = sorted(
         (r for r in inventory["runtimes"] if r["isAvailable"] and r["identifier"].startswith(RUNTIME_PREFIX)),
         key=lambda runtime: version_number(runtime["version"]), reverse=True,
     )
-    for size, names in SIZES.items():
+    for size in sizes:
+        names = SIZES[size]
         pair = next(((TYPE_PREFIX + model, runtime["identifier"])
                      for runtime in runtimes for model in names
                      if TYPE_PREFIX + model in types and compatible(types[TYPE_PREFIX + model], runtime)), None)
@@ -53,6 +54,7 @@ def devices():
 def run_journey(size, model, runtime):
     output = Path("build/ios104-simulator") / size
     output.mkdir(parents=True, exist_ok=False)
+    print(f"{size}: {model}, {runtime}", flush=True)
     udid = xcrun("simctl", "create", f"Kakomon iOS104 {size}", model, runtime)
     video = None
     result = output / "journey.xcresult"
@@ -60,19 +62,29 @@ def run_journey(size, model, runtime):
         xcrun("simctl", "boot", udid)
         xcrun("simctl", "bootstatus", udid, "-b")
         xcrun("simctl", "ui", udid, "content_size", "accessibility-extra-extra-extra-large")
+        xcrun("simctl", "ui", udid, "appearance", "dark")
         with (output / "recording.log").open("wb") as log:
             video = subprocess.Popen(
                 ["xcrun", "simctl", "io", udid, "recordVideo", "--codec=h264", str(output / "journey.mp4")],
                 stdout=log, stderr=subprocess.STDOUT,
             )
-            status = subprocess.call([
+        with (output / "xcodebuild.log").open("wb") as log:
+            build = subprocess.Popen([
                 "xcodebuild", "-workspace", "ios/App/App.xcworkspace", "-scheme", "Ios104Journey",
                 "-configuration", "Debug", "-destination", f"platform=iOS Simulator,id={udid}",
                 "-parallel-testing-enabled", "NO", "-resultBundlePath", str(result),
                 "-derivedDataPath", "build/ios104-derived", "CODE_SIGNING_ALLOWED=NO",
                 "SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) DEBUG IOS104_SIM", "test",
-            ], env={**os.environ, "TEST_RUNNER_IOS104_MAX_TEXT": "1"})
+            ], env={**os.environ, "TEST_RUNNER_IOS104_MAX_TEXT": "1"},
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            for line in build.stdout:
+                log.write(line)
+                print(line.decode(errors="replace"), end="", flush=True)
+            status = build.wait()
         if result.is_dir():
+            with (output / "summary.json").open("w") as summary:
+                subprocess.call(["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(result)],
+                                stdout=summary)
             subprocess.call(["xcrun", "xcresulttool", "export", "attachments", "--path", str(result),
                              "--output-path", str(output / "images")])
         return status
@@ -89,11 +101,16 @@ def run_journey(size, model, runtime):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 2 and sys.argv[1] == "--make-audio":
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--make-audio", action="store_true")
+    mode.add_argument("--size", choices=SIZES)
+    args = parser.parse_args()
+    if args.make_audio:
         make_audio()
     else:
         failures = {}
-        for simulator in devices():
+        for simulator in devices((args.size,) if args.size else SIZES):
             try:
                 if code := run_journey(*simulator):
                     failures[simulator[0]] = code
