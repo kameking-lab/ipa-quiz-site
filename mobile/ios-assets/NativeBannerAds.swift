@@ -274,7 +274,7 @@ public final class NativeBannerAds: CAPPlugin, CAPBridgedPlugin, BannerViewDeleg
             var loaded = false
             defer { call.resolve(["loaded": loaded]) }
             let tracking = ATTrackingManager.trackingAuthorizationStatus
-            guard interstitialHost != nil, !loadingInterstitial, breakFrequency.canShow(at: Date()),
+            guard interstitialHost != nil, !loadingInterstitial, breakFrequency.hasDailySlot(at: Date()),
                   let id = Self.interstitialId, let productId = call.getString("productId"), !productId.isEmpty,
                   tracking == .authorized || tracking == .denied,
                   let sdkStart = Self.sdkStart else { return }
@@ -396,10 +396,12 @@ private struct PracticeBreakFrequency {
 
     private var displays: [Date] { defaults.array(forKey: displayKey) as? [Date] ?? [] }
 
+    func hasDailySlot(at now: Date) -> Bool {
+        displays.filter { calendar.isDate($0, inSameDayAs: now) }.count < 2
+    }
+
     func canShow(at now: Date) -> Bool {
-        let previous = displays
-        return previous.filter { calendar.isDate($0, inSameDayAs: now) }.count < 2 &&
-            previous.allSatisfy { now.timeIntervalSince($0) >= 600 }
+        hasDailySlot(at: now) && displays.allSatisfy { now.timeIntervalSince($0) >= 600 }
     }
 
     func recordDisplay(at now: Date) {
