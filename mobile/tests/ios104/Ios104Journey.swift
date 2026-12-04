@@ -302,7 +302,11 @@ final class Ios104Journey: XCTestCase {
         let restored = try elapsed()
         XCTAssertGreaterThanOrEqual(restored, afterLock)
         save("12-resume-after-relaunch")
-        try tapPlayerButton("一時停止")
+        if restored < 45 {
+            try tapPlayerButton("一時停止")
+        } else {
+            XCTAssertTrue(text("再生が終わりました").waitForExistence(timeout: 20), "The restored audio did not finish")
+        }
         tap("閉じる", scrollDown: false)
         store.clearTransactions()
 
