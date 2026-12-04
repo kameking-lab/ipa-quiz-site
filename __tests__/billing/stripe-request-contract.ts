@@ -10,7 +10,7 @@ type Schema = {
 type Operation = { path?: Record<string, Schema>; query?: Schema; form?: Schema };
 type Value = string | Fields;
 type Fields = Map<string, Value>;
-type ExpansionNode = { expandable?: string[]; fields?: Record<string, number[]> };
+type ExpansionNode = { expandable?: string[]; fields?: Partial<Record<string, number[]>> };
 const expansionNodes: ExpansionNode[] = stripeExpansions.nodes;
 const expansionRoots: Record<string, number[]> = stripeExpansions.responses;
 const object: Schema = { type: "object", properties: {} };
@@ -106,7 +106,8 @@ function expandable(nodes: number[], [field, ...rest]: string[]): boolean {
   return nodes.some(index => {
     const node = expansionNodes[index];
     if (rest.length === 0) return node.expandable?.includes(field);
-    return expandable(Object.hasOwn(node.fields ?? {}, field) ? node.fields![field] : [], rest);
+    if (!node.fields || !Object.hasOwn(node.fields, field)) return false;
+    return expandable(node.fields[field] ?? [], rest);
   });
 }
 
