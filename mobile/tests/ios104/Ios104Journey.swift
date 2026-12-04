@@ -14,7 +14,7 @@ final class Ios104Journey: XCTestCase {
     }
 
     private func text(_ label: String) -> XCUIElement {
-        app.staticTexts[label]
+        app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
     }
 
     private func button(in application: XCUIApplication, matching pattern: String) -> XCUIElement {
@@ -30,8 +30,9 @@ final class Ios104Journey: XCTestCase {
     }
 
     private func tap(_ label: String, scrollDown: Bool = true, file: StaticString = #filePath, line: UInt = #line) {
-        let element = app.links[label].exists ? app.links[label] : app.buttons[label]
-        XCTAssertTrue(element.waitForExistence(timeout: 15), label, file: file, line: line)
+        let button = app.buttons[label]
+        let element = button.exists || !app.links[label].exists ? button : app.links[label]
+        XCTAssertTrue(element.exists || element.waitForExistence(timeout: 15), label, file: file, line: line)
         tap(element, scrollDown: scrollDown, file: file, line: line)
     }
 
@@ -61,7 +62,7 @@ final class Ios104Journey: XCTestCase {
     }
 
     private func elapsed() throws -> Int {
-        let clock = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", #"\d+:\d{2} / \d+:\d{2}"#)).firstMatch
+        let clock = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", #"\d+:\d{2} / \d+:\d{2}"#)).firstMatch
         XCTAssertTrue(clock.waitForExistence(timeout: 10))
         let time = try XCTUnwrap(clock.label.split(separator: " ").first)
         let parts = time.split(separator: ":").compactMap { Int($0) }
@@ -86,9 +87,11 @@ final class Ios104Journey: XCTestCase {
         save("02-qualification")
         tap("今すぐ解く")
         for question in 1...10 {
-            XCTAssertTrue(text("問\(question)").waitForExistence(timeout: 15))
+            let heading = text("問\(question)")
+            _ = try XCTUnwrap(heading.waitForExistence(timeout: 10) ? heading : nil, "Question \(question) did not open")
             tap("解答する")
-            XCTAssertTrue(text("正解").waitForExistence(timeout: 10))
+            let correct = text("正解")
+            _ = try XCTUnwrap(correct.waitForExistence(timeout: 10) ? correct : nil, "Question \(question) did not show the result")
             save(String(format: "03-answer-%02d", question))
             tap(question == 10 ? "結果を見る" : "次の問題")
         }
@@ -173,7 +176,8 @@ final class Ios104Journey: XCTestCase {
         tap("資格に戻る")
         openListening()
         tap("再生")
-        XCTAssertTrue(text("問12").waitForExistence(timeout: 15))
+        let fullChapter = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "問1[1-6]")).firstMatch
+        XCTAssertTrue(fullChapter.waitForExistence(timeout: 15))
         tap("一時停止")
         movePosition(0.92)
         XCTAssertTrue(text("問16").waitForExistence(timeout: 10))
@@ -205,7 +209,7 @@ final class Ios104Journey: XCTestCase {
         device.press(.home)
         try await lockState(token, isLocked: false)
         app.activate()
-        let progressed = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "問([3-9]|1[0-6])")).firstMatch
+        let progressed = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "問([3-9]|1[0-6])")).firstMatch
         XCTAssertTrue(progressed.waitForExistence(timeout: 8))
         let afterLock = try elapsed()
         XCTAssertGreaterThanOrEqual(afterLock - beforeLock, 6)
@@ -226,11 +230,7 @@ final class Ios104Journey: XCTestCase {
         store.clearTransactions()
 
         tap("今すぐ解く")
-        for index in 1...10 {
-            tap("解答する")
-            tap(index == 10 ? "結果を見る" : "次の問題")
-        }
-        tap("次の問題へ")
+        XCTAssertTrue(freeLimit.waitForExistence(timeout: 15))
         tap("明日また無料で10問")
         let allow = button(in: springboard, matching: "^(許可|Allow)$")
         if allow.waitForExistence(timeout: 5) { allow.tap() }

@@ -51,6 +51,7 @@ window.fetch = async (input, init) => {
 
 const button = "min-h-11 rounded-xl border border-border px-4 py-2 text-left font-medium";
 const cta = "min-h-12 w-full rounded-xl bg-primary px-4 py-2 font-semibold text-primary-foreground";
+const completedPractice = "ios104-qa-practice-completed";
 const views = { home: "資格を選ぶ", exam: "資格", quiz: "演習", result: "結果", limit: "上限", member: "会員" };
 type View = keyof typeof views;
 
@@ -107,12 +108,15 @@ function Fixture() {
           <h1 className="text-2xl font-bold">FP2級</h1>
           <p className="mt-1 text-muted-foreground">過去問・解説</p>
         </header>
-        <button className={cta} onClick={() => { setQuestion(1); setView("quiz"); }}>今すぐ解く</button>
+        <button className={cta} onClick={() => {
+          setQuestion(1);
+          setView(localStorage.getItem(completedPractice) ? "limit" : "quiz");
+        }}>今すぐ解く</button>
         <StudyListeningEntry exam="fixture" />
         <ExamListeningLink exam="fp2" />
       </>}
       {view === "quiz" && <>
-        <h1 className="text-2xl font-bold">問{question}</h1>
+        <h1 className="text-2xl font-bold">{`問${question}`}</h1>
         <p>解答操作の確認</p>
         {!answered ? <button className={button} onClick={() => {
           correctAnswerFeedback(true);
@@ -120,8 +124,10 @@ function Fixture() {
         }}>解答する</button> : <>
           <p role="status">正解</p>
           <button className={cta} onClick={() => {
-            if (question === 10) setView("result");
-            else setQuestion(question + 1);
+            if (question === 10) {
+              localStorage.setItem(completedPractice, "true");
+              setView("result");
+            } else setQuestion(question + 1);
             setAnswered(false);
           }}>{question === 10 ? "結果を見る" : "次の問題"}</button>
         </>}
