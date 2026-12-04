@@ -63,6 +63,7 @@ describe("eight prepared qualifications are published", () => {
     const isInitialFile = (name: string) => (
       (!isTransport || (name !== "2022.json" && name !== "additional-papers.json"))
       && (exam !== "kikenbutsu-otsu4" || name === "published-202606.json")
+      && (exam !== "unko-kanrisha-kamotsu" || name !== "2025.json")
     );
     const questions = files.flatMap(name => {
       const rows: Question[] = JSON.parse(readFileSync(join(dir, name), "utf8"));
@@ -77,7 +78,7 @@ describe("eight prepared qualifications are published", () => {
       expect(getQualificationByExamCode(exam)?.status).toBe("live");
       expect(isExamPublished(exam)).toBe(true);
       expect(original).toHaveLength(counts[exam]);
-      if (isTransport) expect(questions).toHaveLength(exam === "unko-kanrisha-ryokaku" ? 228 : 221);
+      if (isTransport) expect(questions).toHaveLength(exam === "unko-kanrisha-ryokaku" ? 228 : 263);
       const current = getQuestionsByExamStrict(exam);
       const originalIds = new Set(original.map(q => q.id));
       expect(byId(current.filter(q => originalIds.has(q.id)))).toEqual(byId(original));
@@ -224,6 +225,30 @@ describe("eight prepared qualifications are published", () => {
           const keys = Array.isArray(q.answer) ? q.answer : [q.answer];
           expect(keys.map(key => "アイウエオカキク".indexOf(key) + 1).join(",")).toBe(q.officialAnswerNumber);
         }
+      }
+    }
+  });
+
+  it("貨物 2025 preserves all 30 official questions and 42 grading rows", async () => {
+    const exam = "unko-kanrisha-kamotsu";
+    const all = await getQuestionsForExam(exam);
+    const questions = all.filter(question => question.year === 2025);
+    const official = "24 2/2/1 24 12 34 12 24 12 24 1 2/2/1/2 4 4 34 2/1/1 2 1 14 14 2/1/2/1 24 24 23 24 24 123 14 23 2/1/2 3".split(" ");
+    const normalized = (text: string) => text.normalize("NFKC").replace(/\s+/g, "");
+    const previous = new Set(all.filter(question => question.year !== 2025).map(question => normalized(question.question)));
+    expect(questions).toHaveLength(42);
+    expect(new Set(questions.map(question => normalized(question.question))).size).toBe(42);
+    for (const [index, group] of official.entries()) {
+      const number = index + 1;
+      const rows = questions.filter(question => question.qNumber === number);
+      expect(rows.map(question => String(question.officialAnswerNumber).replaceAll(",", "")).join("/")).toBe(group);
+      for (const question of rows) {
+        const keys = Array.isArray(question.answer) ? question.answer : [question.answer];
+        expect(keys.map(key => "アイウエオカ".indexOf(key) + 1).join(",")).toBe(question.officialAnswerNumber);
+        expect(question.sourcePdfUrl).toMatch(new RegExp(`#page=${number}$`));
+        expect(question.hasImage).toBe([22, 23, 29, 30].includes(number));
+        expect(question.question).not.toContain("公式原問画像");
+        expect(previous.has(normalized(question.question))).toBe(false);
       }
     }
   });
