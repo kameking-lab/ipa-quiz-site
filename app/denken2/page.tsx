@@ -46,7 +46,7 @@ export default function Denken2Page() {
   const native2025PowerAndLaw = native2025Total - native2025TheoryAndMachine;
   const originalCount2026 = total / 5 + (native2026?.questions.length ?? 0);
   return (
-    <main className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:pt-12">
+    <main data-native-banner-page className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:pt-12">
       <TsuginoWelcome href={referralPracticeHref(launchQuestions, "/denken2")} qualification="電験二種" />
       <div className="mb-6">
         <Link href="/qualifications" className="text-sm font-medium text-primary hover:underline">← 資格一覧へ戻る</Link>

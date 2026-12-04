@@ -2,6 +2,7 @@
 
 import { SiteAnchor } from "@/components/navigation/SiteLink";
 import { AnswerStudyShare, useAnswerStudyMoment } from "@/components/StudyAchievements";
+import { StudyReviewAfterResult } from "@/components/StudyReviewAfterResult";
 import { libraryQuestionSharePath, questionShareTitle } from "@/lib/sharing/links";
 import Link from "@/components/navigation/IntentLink";
 import { useQuestionActivity } from "@/lib/study-plan/use-question-activity";
@@ -681,6 +682,8 @@ export function ExamQuestionPlayer({
             >
               {retryRound ? "解き直しの結果" : "結果と見直し"}
             </h2>
+            {initialView !== "summary" && summary.answered === summary.total && summary.pending === 0 &&
+              <StudyReviewAfterResult answered={scoredAnswered} correct={summary.correct} />}
             {summary.pending > 0 && <p role="status">{reviewError ? `${summary.pending}問の採点を確認できません。問題を開くと再確認できます。` : `${summary.pending}問の採点を確認しています。`}<button type="button" onClick={()=>setContentAttempt(n=>n+1)}>結果を再確認</button></p>}
             <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[

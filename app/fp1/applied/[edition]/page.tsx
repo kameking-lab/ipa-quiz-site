@@ -27,7 +27,7 @@ export default async function Fp1AppliedEditionPage({ params }: { params: Promis
     const extension = getFp1PublishedExtension(edition);
     if (!extension) notFound();
     const questions = getFp1ExtensionQuestions(edition);
-    return <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
+    return <main data-native-banner-page className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
       <nav className="mb-5 text-sm text-muted-foreground"><Link href="/fp1" className="hover:underline">FP1級</Link> / <Link href="/fp1/applied" className="hover:underline">学科応用編</Link> / 2026年9月試験</nav>
       <h1 className="text-2xl font-bold sm:text-3xl">2026年9月 学科応用編</h1>
       <p className="mt-2 text-sm text-muted-foreground">法令基準日 {extension.lawReferenceDate}（この日の制度で解答）</p>
@@ -36,7 +36,7 @@ export default async function Fp1AppliedEditionPage({ params }: { params: Promis
       <p className="mt-6 text-xs leading-6 text-muted-foreground">{extension.sourceAttribution}</p>
     </main>;
   }
-  return <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
+  return <main data-native-banner-page className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
     <nav className="mb-5 text-sm text-muted-foreground"><Link href="/fp1" className="hover:underline">FP1級</Link> / <Link href="/fp1/applied" className="hover:underline">学科応用編</Link> / {data.label}</nav>
     <h1 className="text-2xl font-bold sm:text-3xl">{data.label} 学科応用編</h1>
     <p className="mt-2 text-sm text-muted-foreground">法令基準日 {data.lawReferenceDate}（この日の制度で解答）</p>

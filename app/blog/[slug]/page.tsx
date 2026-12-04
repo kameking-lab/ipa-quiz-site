@@ -246,7 +246,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
   ) : <BlogPractice key={practice.question.id} {...practice} slug={slug} explanation={<Markdown>{practice.question.explanation}</Markdown>} />);
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-6 sm:py-10">
+    <main data-native-banner-page className="mx-auto w-full max-w-2xl px-4 py-6 sm:py-10">
       <ViewTracker event="blog_viewed" props={{ slug, exam: post.exam ?? null }} />
       <BlogScrollTracker slug={slug} exam={post.exam} />
       <JsonLd data={jsonLd} />

@@ -33,6 +33,7 @@ import { AfternoonEssayHint } from "./AfternoonEssayHint";
 import { useQuizChoiceRoving } from "@/lib/a11y/use-quiz-choice-roving";
 import { ExplanationCard } from "./ExplanationCard";
 import { AnswerStudyShare, PlanCompletionShare, useAnswerStudyMoment } from "@/components/StudyAchievements";
+import { StudyReviewAfterResult } from "@/components/StudyReviewAfterResult";
 import { questionShareTitle } from "@/lib/sharing/links";
 import { questionPagePath } from "@/lib/seo/question-url";
 import { createHistoryStore } from "@/lib/storage/history";
@@ -756,6 +757,7 @@ export function QuizCompleteScreen({
   }, []);
   return (
     <main className="flex flex-1 flex-col items-center justify-center bg-background px-4 py-12">
+      {!unanswered && <StudyReviewAfterResult answered={stats.answered} correct={stats.correct} />}
       <div className="w-full max-w-md rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-8">
         <div className="mb-6 text-center">
           <ChihuahuaMascot pose="celebrate" size={100} className="mx-auto mb-2" />

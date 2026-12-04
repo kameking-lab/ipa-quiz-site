@@ -67,12 +67,33 @@ describe("iOS banner requests", () => {
     expect(bridge.showBanner).not.toHaveBeenCalled();
   });
 
-  it("keeps exercise, account, payment, and help routes free of banners", () => {
-    for (const path of ["/", "/ap", "/blog/article", "/qualifications/takken", "/e-learning/exams/qualifications/takken"]) {
-      expect(isBannerPage(path), path).toBe(true);
-    }
-    for (const path of ["/quiz", "/q/ap/2020-spring/am/q1", "/ap/2020-spring", "/review", "/billing", "/account", "/privacy", "/contact"]) {
-      expect(isBannerPage(path), path).toBe(false);
-    }
+  it("requires the browse marker and lets an exclusion override it", () => {
+    const querySelector = vi.fn<(selectors: string) => Element | null>();
+    const page = { querySelector };
+    querySelector.mockReturnValueOnce(null);
+    expect(isBannerPage(page)).toBe(false);
+    const element = {} as Element;
+    querySelector.mockReturnValueOnce(element).mockReturnValueOnce(null);
+    expect(isBannerPage(page)).toBe(true);
+    querySelector.mockReturnValueOnce(element).mockReturnValueOnce(element);
+    expect(isBannerPage(page)).toBe(false);
+  });
+
+  it("lets the next page prepare after the previous consent call settles", async () => {
+    const { bridge, verify } = fixture();
+    let active = true;
+    let finishConsent!: (value: { consent: boolean; tracking: "authorized" }) => void;
+    bridge.prepareBanner.mockImplementationOnce(() => new Promise(resolve => { finishConsent = resolve; }));
+    const first = loadFreeBanner(bridge, free, "product", () => active, verify);
+    await vi.waitFor(() => expect(bridge.prepareBanner).toHaveBeenCalledTimes(1));
+    active = false;
+    const second = loadFreeBanner(bridge, free, "product", () => true, verify);
+    await vi.waitFor(() => expect(verify).toHaveBeenCalledTimes(2));
+    expect(bridge.prepareBanner).toHaveBeenCalledTimes(1);
+    finishConsent({ consent: true, tracking: "authorized" });
+    await expect(first).resolves.toBe(false);
+    await expect(second).resolves.toBe(true);
+    expect(bridge.prepareBanner).toHaveBeenCalledTimes(2);
+    expect(bridge.showBanner).toHaveBeenCalledTimes(1);
   });
 });

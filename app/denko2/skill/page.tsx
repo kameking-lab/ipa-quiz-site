@@ -27,7 +27,7 @@ export default function Denko2SkillIndex() {
   const dates = [...new Set(DENKO2_SKILL_PROBLEMS.map((problem) => problem.date))]
     .filter((date) => date !== current.practiceDate).sort((a, b) => b.localeCompare(a));
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
+    <main data-native-banner-page className="mx-auto max-w-5xl px-4 py-8">
       <Link className="text-sm text-blue-700 hover:underline" href="/denko2">← 第二種電気工事士へ</Link>
       <h1 className="mt-4 text-3xl font-bold">技能試験の公表問題</h1>
       <section id={current.id} className="mt-6 scroll-mt-20 rounded-2xl border border-blue-200 bg-blue-50 p-4 text-slate-950" aria-labelledby="candidate-problems-heading">

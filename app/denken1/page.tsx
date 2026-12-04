@@ -31,7 +31,7 @@ const SUBJECTS: { session: Session; name: string; original: string; description:
 export default function Denken1Page() {
   const total = DENKEN1_PRIMARY_QUESTIONS.length;
   return (
-    <main className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:pt-12">
+    <main data-native-banner-page className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:pt-12">
       <NextExamSchedule exam="denken1" />
       <TsuginoWelcome href={referralPracticeHref(DENKEN1_PRIMARY_QUESTIONS, "/denken1")} qualification="電験一種" />
       <div className="mb-6"><Link href="/qualifications" className="text-sm font-medium text-primary hover:underline">← 資格一覧へ戻る</Link></div>
