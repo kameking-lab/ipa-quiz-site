@@ -71,15 +71,6 @@ def run_logged(path, command, timeout, env=None):
                 print(line.decode(errors="replace"), end="", flush=True)
 
 
-def wait_for_recording(video, log):
-    deadline = time.monotonic() + 20
-    while time.monotonic() < deadline and video.poll() is None:
-        if "Recording started" in log.read_text(errors="replace"):
-            return time.time()
-        time.sleep(0.1)
-    raise OSError("simctl did not start recording")
-
-
 def stop_recording(video):
     if video.poll() is None:
         video.send_signal(signal.SIGINT)
@@ -96,11 +87,11 @@ def capture_stages(test_log, output, started_at):
     with test_log.open(encoding="utf-8", errors="replace") as activity:
         for line in activity:
             if match := marker.search(line):
-                stages[match[1]] = float(match[2]) - started_at + 0.75
-    if not stages:
+                stages[match[1]] = float(match[2])
+    if not stages or not (output / "journey.mp4").is_file():
         return False
     (output / "stage-frames.tsv").write_text("".join(f"{stage}\t{offset:.3f}\n" for stage, offset in stages.items()))
-    status = run_logged(output / "screenshots.log", ["build/ios104-capture-frames", str(output)], timeout=90)
+    status = run_logged(output / "screenshots.log", ["build/ios104-capture-frames", str(output), str(started_at)], timeout=90)
     return status == 0 and "17-online-resumed" in stages
 
 
@@ -127,12 +118,12 @@ def run_journey(size, model, runtime):
         xcrun("simctl", "ui", udid, "content_size", "accessibility-extra-extra-extra-large")
         xcrun("simctl", "ui", udid, "appearance", "dark")
         recording_log = output / "recording.log"
+        started_at = time.time()
         with recording_log.open("wb") as log:
             video = subprocess.Popen(
                 ["xcrun", "simctl", "io", udid, "recordVideo", "--codec=h264", str(output / "journey.mp4")],
                 stdout=log, stderr=subprocess.STDOUT,
             )
-        started_at = wait_for_recording(video, recording_log)
         test_log = output / "test.log"
         try:
             status = run_logged(test_log, [*command, "-resultBundlePath", str(result), "test-without-building"],
@@ -142,9 +133,6 @@ def run_journey(size, model, runtime):
             status = 1
         finally:
             stop_recording(video)
-        if not capture_stages(test_log, output, started_at) and status == 0:
-            print("Missing or failed stage screenshots", flush=True)
-            status = 1
         if result.is_dir():
             summary_path = output / "summary.json"
             with summary_path.open("w") as summary:
@@ -156,6 +144,9 @@ def run_journey(size, model, runtime):
                     print(failure["failureText"], flush=True)
             subprocess.call(["xcrun", "xcresulttool", "export", "attachments", "--path", str(result),
                              "--output-path", str(output / "images")])
+        if not capture_stages(test_log, output, started_at) and status == 0:
+            print("Missing or failed stage screenshots", flush=True)
+            status = 1
         return status
     finally:
         if video is not None:
