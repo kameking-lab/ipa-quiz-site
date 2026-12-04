@@ -101,9 +101,7 @@ jobs:
         working-directory: mobile
         env:
           PYTHONPATH: scripts
-        run: |
-          xcrun swiftc -parse-as-library tests/ios104/CaptureFrames.swift -o build/ios104-capture-frames
-          python3 -u tests/ios104/simulate.py --size '${{ matrix.size }}'
+        run: python3 -u tests/ios104/simulate.py --size '${{ matrix.size }}'
 
       - name: Record simulator service diagnostics
         if: failure()

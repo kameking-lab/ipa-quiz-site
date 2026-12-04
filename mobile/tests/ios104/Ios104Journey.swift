@@ -118,6 +118,10 @@ final class Ios104Journey: XCTestCase {
         let adOpen = closeAd.waitForExistence(timeout: 75)
         let adError = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Google interstitial test ad failed")).firstMatch
         _ = try XCTUnwrap(adOpen ? closeAd : nil, adError.exists ? adError.label : "Google interstitial test ad did not open")
+        for _ in 0..<8 where !closeAd.isHittable || !closeAd.isEnabled {
+            try await Task.sleep(nanoseconds: 500_000_000)
+        }
+        _ = try XCTUnwrap(closeAd.isHittable && closeAd.isEnabled ? closeAd : nil, "Google interstitial close control did not become available")
         save("05-google-test-ad")
         for _ in 0..<3 where !reportAd.exists {
             if closeAd.isEnabled && closeAd.isHittable { closeAd.tap() }
@@ -151,14 +155,15 @@ final class Ios104Journey: XCTestCase {
         tap("一時停止")
         XCTAssertTrue(app.buttons["再生"].waitForExistence(timeout: 10))
         movePosition(0.76)
-        XCTAssertTrue(text("問8").waitForExistence(timeout: 10))
+        let moved = text("問8")
+        _ = try XCTUnwrap(moved.waitForExistence(timeout: 10) ? moved : nil, "The playback slider did not reach question 8")
         save("09a-position-changed")
         tap("15秒戻る")
         XCTAssertTrue(text("問2").waitForExistence(timeout: 10))
         tap("次の問題")
         XCTAssertTrue(text("問3").waitForExistence(timeout: 10))
-        let speed = app.descendants(matching: .any)["再生速度"].firstMatch
-        XCTAssertTrue(speed.waitForExistence(timeout: 10))
+        let speed = app.otherElements.matching(NSPredicate(format: "label == %@ AND value ENDSWITH %@", "再生速度", "倍")).firstMatch
+        _ = try XCTUnwrap(speed.waitForExistence(timeout: 10) ? speed : nil, "The playback speed selector did not open")
         tap(speed)
         let speedWheel = app.pickerWheels.firstMatch
         if speedWheel.waitForExistence(timeout: 3) {
@@ -167,15 +172,17 @@ final class Ios104Journey: XCTestCase {
             if done.exists { done.tap() }
         } else {
             let faster = app.descendants(matching: .any)["1.5倍"].firstMatch
-            XCTAssertTrue(faster.waitForExistence(timeout: 5))
+            _ = try XCTUnwrap(faster.waitForExistence(timeout: 5) ? faster : nil, "The 1.5× playback option did not open")
             faster.tap()
         }
-        XCTAssertTrue((speed.value as? String)?.contains("1.5") == true || text("1.5倍").exists)
+        let fasterSpeed = app.otherElements.matching(NSPredicate(format: "label == %@ AND value == %@", "再生速度", "1.5倍")).firstMatch
+        _ = try XCTUnwrap(fasterSpeed.waitForExistence(timeout: 8) ? fasterSpeed : nil, "The playback speed did not change to 1.5×")
         save("09b-speed")
         movePosition(0.94)
         XCTAssertTrue(text("問10").waitForExistence(timeout: 8))
         tap("再生")
-        XCTAssertTrue(text("無料の10問を聞き終えました").waitForExistence(timeout: 12))
+        let sampleEnd = text("無料の10問を聞き終えました")
+        _ = try XCTUnwrap(sampleEnd.waitForExistence(timeout: 12) ? sampleEnd : nil, "The free audio did not stop after ten questions")
         XCTAssertFalse(text("問11").exists)
         save("09c-sample-end")
         tap("閉じる", scrollDown: false)
@@ -183,12 +190,13 @@ final class Ios104Journey: XCTestCase {
         store.disableDialogs = true
         _ = try await store.buyProduct(identifier: "ios104.fixture.monthly")
         tap("会員状態を確認")
-        XCTAssertTrue(text("月額プラン利用中").waitForExistence(timeout: 15))
+        let membership = text("月額プラン利用中")
+        _ = try XCTUnwrap(membership.waitForExistence(timeout: 15) ? membership : nil, "The local StoreKit purchase did not unlock the monthly plan")
         tap("資格に戻る")
         openListening()
         tap("再生")
         let fullChapter = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "問1[1-6]")).firstMatch
-        XCTAssertTrue(fullChapter.waitForExistence(timeout: 15))
+        _ = try XCTUnwrap(fullChapter.waitForExistence(timeout: 15) ? fullChapter : nil, "Member audio did not continue past the free limit")
         tap("一時停止")
         movePosition(0.94)
         XCTAssertTrue(text("問16").waitForExistence(timeout: 10))

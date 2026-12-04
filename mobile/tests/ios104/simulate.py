@@ -173,6 +173,8 @@ if __name__ == "__main__":
     if args.make_audio:
         make_audio()
     else:
+        subprocess.run(["xcrun", "swiftc", "-parse-as-library", "tests/ios104/CaptureFrames.swift", "-o",
+                        "build/ios104-capture-frames"], check=True, timeout=120)
         failures = {}
         for simulator in devices((args.size,) if args.size else SIZES):
             try:
