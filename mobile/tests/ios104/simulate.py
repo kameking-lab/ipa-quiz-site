@@ -51,6 +51,16 @@ def devices(sizes):
         yield size, *pair
 
 
+def run_logged(path, command, env=None):
+    with path.open("wb") as log, subprocess.Popen(
+        command, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    ) as process:
+        for line in process.stdout:
+            log.write(line)
+            print(line.decode(errors="replace"), end="", flush=True)
+        return process.wait()
+
+
 def run_journey(size, model, runtime):
     output = Path("build/ios104-simulator") / size
     output.mkdir(parents=True, exist_ok=False)
@@ -58,9 +68,19 @@ def run_journey(size, model, runtime):
     udid = xcrun("simctl", "create", f"Kakomon iOS104 {size}", model, runtime)
     video = None
     result = output / "journey.xcresult"
+    command = [
+        "xcodebuild", "-workspace", "ios/App/App.xcworkspace", "-scheme", "Ios104Journey",
+        "-configuration", "Debug", "-destination", f"platform=iOS Simulator,id={udid}",
+        "-parallel-testing-enabled", "NO", "-derivedDataPath", "build/ios104-derived", "CODE_SIGNING_ALLOWED=NO",
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) DEBUG IOS104_SIM",
+    ]
     try:
         xcrun("simctl", "boot", udid)
-        xcrun("simctl", "bootstatus", udid, "-b")
+        status = run_logged(output / "xcodebuild.log", [*command,
+                            "-resultBundlePath", str(output / "build.xcresult"), "build-for-testing"])
+        if status:
+            return status
+        subprocess.run(["xcrun", "simctl", "bootstatus", udid, "-b"], check=True, timeout=300)
         xcrun("simctl", "ui", udid, "content_size", "accessibility-extra-extra-extra-large")
         xcrun("simctl", "ui", udid, "appearance", "dark")
         with (output / "recording.log").open("wb") as log:
@@ -68,19 +88,8 @@ def run_journey(size, model, runtime):
                 ["xcrun", "simctl", "io", udid, "recordVideo", "--codec=h264", str(output / "journey.mp4")],
                 stdout=log, stderr=subprocess.STDOUT,
             )
-        with (output / "xcodebuild.log").open("wb") as log:
-            build = subprocess.Popen([
-                "xcodebuild", "-workspace", "ios/App/App.xcworkspace", "-scheme", "Ios104Journey",
-                "-configuration", "Debug", "-destination", f"platform=iOS Simulator,id={udid}",
-                "-parallel-testing-enabled", "NO", "-resultBundlePath", str(result),
-                "-derivedDataPath", "build/ios104-derived", "CODE_SIGNING_ALLOWED=NO",
-                "SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) DEBUG IOS104_SIM", "test",
-            ], env={**os.environ, "TEST_RUNNER_IOS104_MAX_TEXT": "1"},
-                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-            for line in build.stdout:
-                log.write(line)
-                print(line.decode(errors="replace"), end="", flush=True)
-            status = build.wait()
+        status = run_logged(output / "test.log", [*command, "-resultBundlePath", str(result), "test-without-building"],
+                            env={**os.environ, "TEST_RUNNER_IOS104_MAX_TEXT": "1"})
         if result.is_dir():
             with (output / "summary.json").open("w") as summary:
                 subprocess.call(["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(result)],

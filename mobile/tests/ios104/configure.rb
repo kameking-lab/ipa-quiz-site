@@ -33,7 +33,7 @@ end
 FileUtils.mkdir_p("#{app_dir}/public/ios104")
 FileUtils.cp_r(Dir['build/ios104-fixture/*'], "#{app_dir}/public/ios104")
 
-tests = project.new_target(:ui_test_bundle, 'Ios104Journey', :ios, '15.0')
+tests = project.new_target(:ui_test_bundle, 'Ios104Journey', :ios, '17.0')
 tests.add_dependency(app)
 tests.build_configurations.each do |configuration|
   settings = configuration.build_settings
@@ -41,10 +41,11 @@ tests.build_configurations.each do |configuration|
   settings['PRODUCT_BUNDLE_IDENTIFIER'] = 'jp.kakomon-ai.app.ios104journey'
   settings['GENERATE_INFOPLIST_FILE'] = 'YES'
   settings['SWIFT_VERSION'] = '5.0'
+  settings['SWIFT_OBJC_BRIDGING_HEADER'] = 'App/Ios104Journey-Bridging-Header.h'
   settings['TEST_TARGET_NAME'] = app.name
   settings['TARGETED_DEVICE_FAMILY'] = '1'
 end
-%w[Ios104Journey.swift Ios104.storekit].each do |name|
+%w[Ios104Journey.swift Ios104Journey-Bridging-Header.h Ios104.storekit].each do |name|
   FileUtils.cp(File.join(__dir__, name), app_dir)
 end
 tests.source_build_phase.add_file_reference(group.new_file('Ios104Journey.swift'), true)

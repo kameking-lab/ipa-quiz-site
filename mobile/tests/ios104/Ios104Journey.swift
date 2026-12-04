@@ -1,4 +1,3 @@
-import Darwin
 import StoreKitTest
 import XCTest
 
