@@ -44,16 +44,27 @@ final class Ios104Journey: XCTestCase {
         XCTAssertTrue(text("聞き流し").waitForExistence(timeout: 10))
     }
 
-    private func movePosition(_ fraction: CGFloat) {
-        let slider = app.sliders["再生位置"]
-        XCTAssertTrue(slider.waitForExistence(timeout: 10))
+    private func revealPlayerControl(_ control: XCUIElement) {
         let screen = app.frame
         for _ in 0..<3 {
-            let center = slider.frame.midY
-            if center < screen.minY + screen.height * 0.28 { app.swipeDown() }
+            let center = control.frame.midY
+            if center < screen.minY + screen.height * 0.22 { app.swipeDown() }
             else if center > screen.maxY - screen.height * 0.22 { app.swipeUp() }
             else { break }
         }
+    }
+
+    private func tapPlayerButton(_ label: String) throws {
+        let control = app.buttons[label]
+        _ = try XCTUnwrap(control.waitForExistence(timeout: 10) ? control : nil, "Missing playback button: \(label)")
+        revealPlayerControl(control)
+        tap(control)
+    }
+
+    private func movePosition(_ fraction: CGFloat) {
+        let slider = app.sliders["再生位置"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 10))
+        revealPlayerControl(slider)
         XCTAssertTrue(slider.isHittable)
         slider.coordinate(withNormalizedOffset: CGVector(dx: fraction, dy: 0.5)).tap()
     }
@@ -182,18 +193,18 @@ final class Ios104Journey: XCTestCase {
         cancel.tap()
         tap("資格に戻る")
         openListening()
-        tap("再生")
+        try tapPlayerButton("再生")
         XCTAssertTrue(text("問2").waitForExistence(timeout: 15))
         save("09-playing")
-        tap("一時停止")
+        try tapPlayerButton("一時停止")
         XCTAssertTrue(app.buttons["再生"].waitForExistence(timeout: 10))
         movePosition(0.76)
         let moved = text("問8")
         _ = try XCTUnwrap(moved.waitForExistence(timeout: 10) ? moved : nil, "The playback slider did not reach question 8")
         save("09a-position-changed")
-        tap("15秒戻る")
+        try tapPlayerButton("15秒戻る")
         XCTAssertTrue(text("問2").waitForExistence(timeout: 10))
-        tap("次の問題")
+        try tapPlayerButton("次の問題")
         XCTAssertTrue(text("問3").waitForExistence(timeout: 10))
         let speed = app.otherElements.matching(NSPredicate(format: "label == %@ AND value ENDSWITH %@", "再生速度", "倍")).firstMatch
         _ = try XCTUnwrap(speed.waitForExistence(timeout: 10) ? speed : nil, "The playback speed selector did not open")
@@ -218,7 +229,7 @@ final class Ios104Journey: XCTestCase {
         let lastSampleQuestion = text("問10")
         _ = try XCTUnwrap(lastSampleQuestion.waitForExistence(timeout: 8) ? lastSampleQuestion : nil,
                           "The playback slider did not reach the tenth free question")
-        tap("再生")
+        try tapPlayerButton("再生")
         let sampleEnd = text("無料の10問を聞き終えました")
         _ = try XCTUnwrap(sampleEnd.waitForExistence(timeout: 12) ? sampleEnd : nil, "The free audio did not stop after ten questions")
         XCTAssertFalse(text("問11").exists)
@@ -227,26 +238,27 @@ final class Ios104Journey: XCTestCase {
         store.disableDialogs = true
         let upgrade = app.links.matching(NSPredicate(format: "label BEGINSWITH %@", "続きを聞く")).firstMatch
         _ = try XCTUnwrap(upgrade.waitForExistence(timeout: 10) ? upgrade : nil, "The listening upgrade was unavailable")
+        revealPlayerControl(upgrade)
         tap(upgrade)
         let membership = text("月額プラン利用中")
         _ = try XCTUnwrap(membership.waitForExistence(timeout: 30) ? membership : nil, "The local StoreKit purchase did not unlock the monthly plan")
         XCTAssertTrue(store.allTransactions().contains { $0.productIdentifier == "ios104.fixture.monthly" })
         tap("資格に戻る")
         openListening()
-        tap("再生")
+        try tapPlayerButton("再生")
         let fullChapter = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "問1[1-6]")).firstMatch
         _ = try XCTUnwrap(fullChapter.waitForExistence(timeout: 15) ? fullChapter : nil, "Member audio did not continue past the free limit")
-        tap("一時停止")
+        try tapPlayerButton("一時停止")
         movePosition(0.94)
         XCTAssertTrue(text("問16").waitForExistence(timeout: 10))
         save("09d-member-full")
-        tap("再生")
+        try tapPlayerButton("再生")
         XCTAssertTrue(text("再生が終わりました").waitForExistence(timeout: 12))
         save("09e-member-end")
-        tap("再生")
-        tap("一時停止")
+        try tapPlayerButton("再生")
+        try tapPlayerButton("一時停止")
         movePosition(0.1)
-        tap("再生")
+        try tapPlayerButton("再生")
         let startedMeasurement = ProcessInfo.processInfo.systemUptime
         let beforeLock = try elapsed()
 
@@ -278,19 +290,19 @@ final class Ios104Journey: XCTestCase {
         let possibleUnlockedProgress = (measurementDuration - lockedDuration) * 1.5
         XCTAssertGreaterThan(Double(afterLock - beforeLock), possibleUnlockedProgress + 1,
                              "Playback did not progress beyond the time available while unlocked")
-        tap("一時停止")
+        try tapPlayerButton("一時停止")
         save("11-background-progress")
         app.terminate()
         app.launch()
         tap("FP2級")
         XCTAssertTrue(button(in: app, matching: "^聞き流し.*続きから.*").waitForExistence(timeout: 20))
         openListening()
-        tap("再生")
+        try tapPlayerButton("再生")
         XCTAssertTrue(app.buttons["一時停止"].waitForExistence(timeout: 10))
         let restored = try elapsed()
         XCTAssertGreaterThanOrEqual(restored, afterLock)
         save("12-resume-after-relaunch")
-        tap("一時停止")
+        try tapPlayerButton("一時停止")
         tap("閉じる", scrollDown: false)
         store.clearTransactions()
 
@@ -330,7 +342,7 @@ final class Ios104Journey: XCTestCase {
         save("15-youtube-return")
         for _ in 0..<3 { app.swipeDown() }
         openListening()
-        tap("再生")
+        try tapPlayerButton("再生")
         XCTAssertTrue(app.buttons["一時停止"].waitForExistence(timeout: 10))
         tap("閉じる", scrollDown: false)
         tap("接続を切る")
@@ -342,7 +354,7 @@ final class Ios104Journey: XCTestCase {
         tap("接続を戻す")
         for _ in 0..<3 { app.swipeDown() }
         openListening()
-        tap("再生")
+        try tapPlayerButton("再生")
         XCTAssertTrue(app.buttons["一時停止"].waitForExistence(timeout: 10))
         save("17-online-resumed")
     }
