@@ -1,10 +1,11 @@
 import { test, expect } from "./helpers/fixtures";
 
 test.describe("精神保健福祉士 第27回", () => {
-  test("the 2024 year page lists the specialized and common subjects and names the held questions", async ({ page }) => {
+  test("the 2024 year page lists all 48 specialized and 84 common questions", async ({ page }) => {
     await page.goto("/seishin/2024-annual");
     await expect(page.getByText(/第27回（試験日 令和7年2月1日・2日）/).first()).toBeVisible();
-    await expect(page.getByText(/問題4・69・76/).first()).toBeVisible();
+    await expect(page.getByText(/専門科目48問と共通科目84問/)).toBeVisible();
+    await expect(page.getByText("132 問", { exact: true })).toBeVisible();
     await expect(page.getByText(/専門科目・精神医学と精神医療 問題/).first()).toBeVisible();
     await expect(page.getByText(/共通科目・医学概論 問題/).first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
