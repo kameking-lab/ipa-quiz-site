@@ -1,7 +1,22 @@
 import type { Question } from "@/lib/questions/types";
-import am from "@/data/qualification-staging/kanri-eiyoshi/round40-am.json";
-import pm from "@/data/qualification-staging/kanri-eiyoshi/round40-pm.json";
+import round36Am from "@/data/qualification-staging/kanri-eiyoshi/round36-am.json";
+import round36Pm from "@/data/qualification-staging/kanri-eiyoshi/round36-pm.json";
+import round37Am from "@/data/qualification-staging/kanri-eiyoshi/round37-am.json";
+import round37Pm from "@/data/qualification-staging/kanri-eiyoshi/round37-pm.json";
+import round38Am from "@/data/qualification-staging/kanri-eiyoshi/round38-am.json";
+import round38Pm from "@/data/qualification-staging/kanri-eiyoshi/round38-pm.json";
+import round39Am from "@/data/qualification-staging/kanri-eiyoshi/round39-am.json";
+import round39Pm from "@/data/qualification-staging/kanri-eiyoshi/round39-pm.json";
+import round40Am from "@/data/qualification-staging/kanri-eiyoshi/round40-am.json";
+import round40Pm from "@/data/qualification-staging/kanri-eiyoshi/round40-pm.json";
 import { projectStagedQuestions } from "../batch4/project-staged";
 
-/** 第40回 全200問。表・図・構造式は原本ページ画像を public/images/questions/kanri-eiyoshi に配置。 */
-export const KANRI_EIYOSHI_QUESTIONS: Question[] = projectStagedQuestions([...am, ...pm], "/images/questions/kanri-eiyoshi");
+const rows = [...round40Am, ...round40Pm, ...round39Am, ...round39Pm, ...round38Am, ...round38Pm, ...round37Am, ...round37Pm, ...round36Am, ...round36Pm];
+
+export const KANRI_EIYOSHI_QUESTIONS: Question[] = projectStagedQuestions(
+  rows.filter((row) => !("scoring" in row && row.scoring === "all-correct"))
+    .map((row) => "sharedContext" in row && row.sharedContext
+      ? { ...row, question: [row.caseLabel, row.sharedContext, row.question].join("\n\n") }
+      : row),
+  "/images/questions/kanri-eiyoshi",
+);
