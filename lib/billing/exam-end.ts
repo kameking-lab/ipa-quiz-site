@@ -35,7 +35,7 @@ export function monthlyBoundaryAtOrAfter(anchor: number, at: number) {
 
 export function fullMonthExamPaymentTerms(amount: number) {
   const price = amount.toLocaleString("ja-JP");
-  return `申込時に${price}円（税込）、以後1か月ごとに${price}円（税込）。受験日の翌日以降、最初の更新日に自動終了し、その回は請求しません。無料期間はありません。`;
+  return `申込時に${price}円（税込）を請求し、以後1か月ごとに${price}円（税込）を請求します。受験日の翌日以降、最初の更新日に自動終了し、その回は請求しません。無料期間はありません。`;
 }
 
 /** Number of full paid periods before the cancellation boundary. */
