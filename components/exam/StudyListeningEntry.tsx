@@ -164,6 +164,7 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
           onChange={event => { setSelected(event.target.value); setSeconds(0); setMessage(""); }}>
           {episodes.map(row => <option key={row.id} value={row.id}>{row.edition}　{Math.ceil(row.duration / 60)}分</option>)}
         </select> : <p className="mt-1 text-muted-foreground">{episode.edition}</p>}
+      {(message || status) && <p role="status" className="mt-3 text-muted-foreground">{message || status}</p>}
       {atSampleEnd ? <div className="mt-6 space-y-3">
         <p role="status">無料の10問を聞き終えました</p>
         <Link href="/billing" data-keep-click-in-app data-monthly-plan onClick={() => {
@@ -203,7 +204,6 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
           </select>
         </label>
       </div>}
-      {(message || status) && <p role="status" className="mt-3 text-muted-foreground">{message || status}</p>}
     </dialog>}
   </>;
 }
