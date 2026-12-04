@@ -165,6 +165,9 @@ export default async function ExamYearSeasonPage({
 
   const code = exam as ExamCode;
   const all = getQuestionsByExamStrict(code);
+  const scoringNotes = code === "hoikushi"
+    ? all.filter(q => q.year === parsed.year && q.season === parsed.season && q.officialScoring?.kind === "credit-for-all")
+    : [];
   const pool = all
     .filter((q) => q.year === parsed.year && q.season === parsed.season)
     .sort((a, b) => (a.session === b.session ? a.qNumber - b.qNumber : a.session.localeCompare(b.session)));
@@ -452,6 +455,20 @@ export default async function ExamYearSeasonPage({
           </aside>
         )}
 
+        {scoringNotes.length > 0 && (
+          <aside aria-label="公式採点のお知らせ" className="mb-4 rounded-xl border border-border px-4 py-3 text-sm">
+            <h2 className="font-semibold">公式採点で全員正解となった問題</h2>
+            <ul className="flex flex-wrap gap-x-4">
+              {scoringNotes.map(q => (
+                <li key={q.id}>
+                  <Link href={questionPagePath(q)} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
+                    {q.subject} 問{q.qNumber}の解説
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
         <VideoExplanations videos={videos} />
         <QuestionListWithFilter groups={sessionGroups} exam={code} showSectionNavigation={!!civil2Sections || subjectSections || code === "civil1" || code === "zoen1" || code === "tsushin1"} />
         <details className="rounded-xl border border-border px-4 text-sm">
