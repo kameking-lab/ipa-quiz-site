@@ -8,7 +8,9 @@ test("skill exam: date → question diagram and figure 2 → official answer →
   expect(response?.status()).toBe(200);
   await expect(page.getByRole("heading", { name: "技能試験の公表問題" })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/denko2\/skill$/);
-  await expect(page.getByRole("link", { name: /2024年上期・2024-07-20/ })).toBeVisible();
+  const date = page.getByRole("link", { name: /上期・2024年7月20日（土）/ });
+  await expect(date).toHaveAttribute("href", "#date-2024-07-20");
+  await expect(date.locator("time")).toHaveAttribute("datetime", "2024-07-20");
 
   await page.goto("/denko2/skill/denko2-2024-07-20-skill-03");
   await expect(page.getByRole("heading", { name: "技能試験 No.3" })).toBeVisible();
