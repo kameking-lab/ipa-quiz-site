@@ -43,6 +43,7 @@ export function PracticeDailyLimit({ resumeHref, exam, freeDaily = PLAN_OFFER.fr
     const examFullMonth = typeof document === "undefined" || !document.documentElement.hasAttribute("data-exam-end-legacy");
     const firstExamDate = firstCheckoutExamDate(now, examFullMonth);
     return {
+      now,
       correct: free === PLAN_OFFER.freeDaily && answers.size === free && correct >= 5 ? correct : null,
       native: nativeClient(),
       examFullMonth,
@@ -51,19 +52,25 @@ export function PracticeDailyLimit({ resumeHref, exam, freeDaily = PLAN_OFFER.fr
     };
   });
   const [officialDate, setOfficialDate] = useState<string | null | undefined>();
-  const [examSignupsOpen, setExamSignupsOpen] = useState(false);
-  const { correct, native, examFullMonth, firstExamDate, planDate } = snapshot;
+  const [examSignupsOpen, setExamSignupsOpen] = useState<boolean | null>(null);
+  const { now, correct, native, examFullMonth, firstExamDate, planDate } = snapshot;
   const date = planDate ?? (exam ? officialDate : null);
   useEffect(() => {
-    if (native) return;
+    if (native || !examFullMonth) return;
     const controller = new AbortController();
+    const timeout = setTimeout(() => {
+      setExamSignupsOpen(false);
+      controller.abort();
+    }, 3000);
     void fetch("/api/billing/exam-signups", { signal: controller.signal, cache: "no-store" })
-      .then(async response => {
-        if (response.ok && (await response.json() as { open?: boolean }).open === true && !controller.signal.aborted)
-          setExamSignupsOpen(true);
-      }).catch(() => { /* Monthly renewal remains available. */ });
-    return () => controller.abort();
-  }, [native]);
+      .then(async response => response.ok && (await response.json() as { open?: boolean }).open === true)
+      .catch(() => false)
+      .then(open => {
+        clearTimeout(timeout);
+        if (!controller.signal.aborted) setExamSignupsOpen(open);
+      });
+    return () => { clearTimeout(timeout); controller.abort(); };
+  }, [native, examFullMonth]);
   useEffect(() => {
     if (planDate || !exam) return;
     const controller = new AbortController();
@@ -78,16 +85,17 @@ export function PracticeDailyLimit({ resumeHref, exam, freeDaily = PLAN_OFFER.fr
   const cohort = date === undefined ? undefined : native
     ? date ? "ios_known" : "ios_unknown"
     : date ? "web_known" : "web_unknown";
+  const signupReady = native || !examFullMonth || examSignupsOpen !== null;
   const measured = useRef(false);
   useEffect(() => {
-    if (!cohort || measured.current) return;
+    if (!cohort || !signupReady || measured.current) return;
     measured.current = true;
     sendFunnelEvent("free_limit_reached", cohort);
     sendConversion("offer_viewed");
     posthogCapture("practice_limit_viewed", { freeDaily: free, platform: native ? "ios" : "web", exam_date_known: !!date });
-  }, [cohort, date, free, native]);
+  }, [cohort, date, free, native, signupReady]);
 
-  if (!cohort) return <PracticeLoading />;
+  if (!cohort || !signupReady) return <PracticeLoading />;
 
   const start = () => {
     if (!native) sendConversion("plan_clicked");
@@ -96,26 +104,26 @@ export function PracticeDailyLimit({ resumeHref, exam, freeDaily = PLAN_OFFER.fr
     try { saveQuizReturn(window.sessionStorage, resumeHref); } catch { /* The link itself carries the return path. */ }
   };
   return <section aria-labelledby="practice-limit-title" className="p3-page p3-limit study-column space-y-3 pb-8">
-    <div className="p3-landscape p3-hero min-h-[6.75rem]! grid-cols-[minmax(0,1fr)_4.75rem]! items-center! gap-2! overflow-hidden px-3! py-2! sm:grid-cols-[minmax(0,1fr)_5.5rem]! sm:px-4!">
-      <div>
-        <h2 id="practice-limit-title" className="text-lg font-bold sm:text-xl">
+    <div className="p3-landscape p3-hero min-h-[6.75rem]! grid-cols-[minmax(0,1fr)_4.75rem]! items-start! gap-2! overflow-hidden px-3! py-2! sm:grid-cols-[minmax(0,1fr)_5.5rem]! sm:px-4!">
+      <div className="pt-2">
+        <h2 id="practice-limit-title" className="text-lg leading-snug font-bold sm:text-xl">
           {correct === null ? `今日の無料${free}問はここまで` : `${free}問中 ${correct}問正解`}
         </h2>
-        {correct !== null && <p className="mt-1 text-sm">今日の無料分はここまで。</p>}
+        {correct !== null && <p className="mt-0.5 text-sm leading-5 font-medium">今日の無料分はここまで。</p>}
       </div>
       <P3Mascot exam="" />
     </div>
     <div className="p3-listed space-y-1 px-4 py-3">
       <MonthlyPrice compact />
-      <p className="text-sm leading-5">
-        {native ? "過去問を何問でも解けます。" : !examSignupsOpen ? "何問でも解けて、広告なし。" : date ? `${examDateLabel(date)}の試験まで、何問でも。広告なし。`
-          : <>何問でも解けて、広告なし。<span className="inline-block max-w-full">試験日で自動終了もできます。</span></>}
-      </p>
+      <div className="text-sm leading-5">
+        <p>何問でも解けて、広告なし。</p>
+        {!native && examSignupsOpen && date && <p>{examDateLabel(date)}の試験後に自動終了できます。</p>}
+      </div>
     </div>
     <DailyLimitActions free={free}>
       <MonthlyPlanLink returnTo={resumeHref} onClick={start} label="月額プランで続きを解く" fromLimit keepClickInApp />
     </DailyLimitActions>
-    <DailyLimitConditions native={native} examFullMonth={examFullMonth && examSignupsOpen} />
+    <DailyLimitConditions native={native} examFullMonth={examFullMonth && examSignupsOpen === true} examDate={date} quotedAt={now} />
     <FeedbackUnlock onUnlocked={onUnlocked ?? (() => window.location.reload())} />
   </section>;
 }

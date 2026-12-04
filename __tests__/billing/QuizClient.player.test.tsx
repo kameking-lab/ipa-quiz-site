@@ -131,7 +131,7 @@ describe("QuizClient with the real player and local learning stores", () => {
     const resume = start.searchParams.get("returnTo");
     expect(resume).toBe(`/quiz?mode=year&exam=fp3&question=${fp[5].id}`);
     expect(limit).toHaveTextContent("無料期間中の解約は請求なし。解約は契約管理から。");
-    await waitFor(() => expect(limit).toHaveTextContent("何問でも解けて、広告なし。試験日で自動終了もできます。"));
+    expect(limit).toHaveTextContent("何問でも解けて、広告なし。");
     expect(limit).not.toHaveTextContent("このボタンだけで課金は始まりません");
     expect(screen.queryByRole("link", { name: "保存済みの履歴を無料で復習する" })).toBeNull();
     expect(document.activeElement).toHaveAttribute("aria-label", "本日の無料演習の終了");

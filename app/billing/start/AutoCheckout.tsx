@@ -11,8 +11,7 @@ import { MonthlyLegalLinks, MonthlyPrice } from "@/components/billing/MonthlyOff
 import { ExamEndFields, type RenewalChoice, type PublishedExamDates } from "@/components/billing/ExamEndFields";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { dayNumber } from "@/lib/study-plan/pace";
-import { defaultPublishedExamDate, examDateLabel, examEndTimestamp, fullMonthExamPaymentTerms, fullMonthExamQuoteLabels, fullMonthExamQuoteStart, nextJstDate, trialFirstChargeAt } from "@/lib/billing/exam-end";
-import { jstDateString } from "@/lib/streak/core";
+import { defaultPublishedExamDate, examDateLabel, examEndTimestamp, fullMonthExamFixedDates, fullMonthExamPaymentTerms, fullMonthExamQuoteLabels, fullMonthExamQuoteStart, nextJstDate, trialFirstChargeAt } from "@/lib/billing/exam-end";
 import { fetchPublishedExamDates, readCheckoutExamPlan } from "@/lib/billing/exam-end-client";
 import { createHistoryStore } from "@/lib/storage/history";
 import { readLastQuestion } from "@/lib/storage/last-question";
@@ -30,7 +29,7 @@ const MESSAGES: Record<string, string> = {
 };
 
 const price = PLAN_OFFER.priceYen.toLocaleString("ja-JP");
-const chargeDateLabel = (seconds: number) => examDateLabel(jstDateString(new Date(seconds * 1000)));
+const monthlyAmount = <span className="whitespace-nowrap">{price}円</span>;
 
 function examPaymentTerms(date: string | null, quote: Date | null, fullMonth: boolean, trialDays: number) {
   const requestedEnd = date && quote ? examEndTimestamp(date, quote, fullMonth) : null;
@@ -43,11 +42,13 @@ function examPaymentTerms(date: string | null, quote: Date | null, fullMonth: bo
     return `${payment}${date ? `${examDateLabel(nextJstDate(date))} 0時に自動終了（日本時間）。` : "受験日の翌日に自動終了。"}終了前の最終更新分は日割りです。`;
   }
   if (anchor === null || !requestedEnd) {
-    return fullMonthExamPaymentTerms(PLAN_OFFER.priceYen);
+    return <>今日{monthlyAmount}、以後1か月ごとに{monthlyAmount}。受験日のあと、次の更新日に請求なしで終了。</>;
   }
   const { charges, ending } = fullMonthExamQuoteLabels(anchor, requestedEnd, PLAN_OFFER.priceYen);
+  const renewal = fullMonthExamFixedDates(anchor, requestedEnd, PLAN_OFFER.priceYen)?.renewal;
   return <>
     {fullMonthExamPaymentTerms(PLAN_OFFER.priceYen)}
+    {renewal && <span className="block">更新の請求日は{renewal}です。</span>}
     <span className="block">支払総額 {charges}（税込）</span>
     <span className="block">終了予定日 {ending}。決済時刻で終了日・回数が確定します。</span>
   </>;
@@ -164,12 +165,14 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
       if (!navigating) { started.current = false; setPending(false); }
     }
   }
-  const firstCharge = quote && chargeDateLabel(trialFirstChargeAt(Math.floor(quote.getTime() / 1000), trialDays));
-  const trialTerms = trialDays > 0
-    ? <>{`初回${trialDays}日間無料。${firstCharge ? `${firstCharge}に` : "無料期間の終了日に"}${price}円、以後毎月。`}<span className="inline-block max-w-full">解約は契約管理から。</span></>
-    : `今日${price}円、以後毎月。`;
+  const trialTerms = <>
+    {trialDays > 0
+      ? <>初回{trialDays}日間無料（アカウント・カード<span className="whitespace-nowrap">各1回</span>）。無料期間終了時に{monthlyAmount}、以後毎月{monthlyAmount}を自動更新。期間内の解約は請求なし。以前に無料期間を使ったカードでは申込時に{monthlyAmount}。</>
+      : <>今日{monthlyAmount}、以後毎月{monthlyAmount}を自動更新。</>}
+    解約は契約管理から。
+  </>;
   const offeredDate = renewal === "exam" ? valid ? selectedDate : null : planDate ?? defaultSession?.date ?? null;
-  return <form onSubmit={submit} className="mx-auto w-full max-w-md space-y-4 sm:py-4">
+  return <form onSubmit={submit} className="p3-page p3-limit mx-auto w-full max-w-md space-y-4 sm:py-4">
     <div className="space-y-1"><h1 className="text-2xl font-bold">使う期間を選ぶ</h1><MonthlyPrice compact /></div>
     {!ready && <div role="status" className="min-h-56 rounded-xl border border-border bg-card"><span className="sr-only">使う期間を読み込んでいます</span></div>}
     {ready && <>
@@ -182,7 +185,9 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
         ? <Button asChild className="min-h-12 w-full"><Link href={`/auth/signin?switchAccount=1&callbackUrl=${encodeURIComponent(self)}`}>ログインし直す</Link></Button>
         : <Button type="submit" disabled={pending || !canSubmit}
           aria-describedby={renewal === "exam" ? "exam-billing-summary" : renewal === "monthly" ? "monthly-billing-summary" : undefined}
-          className="min-h-12 w-full">{pending ? "決済画面へ移動しています…" : "決済へ進む"}</Button>}
+          className="h-auto min-h-12 w-full whitespace-normal py-2 disabled:opacity-100 disabled:bg-[#DDE4DC] disabled:text-[#44564C] dark:disabled:bg-primary-soft dark:disabled:text-primary-soft-foreground">
+          {pending ? "決済画面へ移動しています…" : !renewal ? "期間を選んでください" : !canSubmit ? "受験日を選んでください" : "決済へ進む"}
+        </Button>}
       <MonthlyLegalLinks />
       {error && !error.signIn && <Link href={fallback} className="text-sm underline">料金・契約の画面へ</Link>}
     </>}

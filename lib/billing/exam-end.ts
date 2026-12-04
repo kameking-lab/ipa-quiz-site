@@ -58,7 +58,7 @@ export function fullMonthExamQuoteStart(at: number) {
   return Math.floor(at / 3600) * 3600;
 }
 
-export function fullMonthExamQuote(at: number, examEnd: number) {
+function fullMonthExamQuoteWindow(at: number, examEnd: number) {
   const start = fullMonthExamQuoteStart(at);
   const expires = start + 2 * 3600;
   const last = expires - 1;
@@ -71,6 +71,11 @@ export function fullMonthExamQuote(at: number, examEnd: number) {
       if (boundary > start && boundary <= last) anchors.push(boundary - 1, boundary);
     }
   }
+  return { expires, anchors };
+}
+
+export function fullMonthExamQuote(at: number, examEnd: number) {
+  const { expires, anchors } = fullMonthExamQuoteWindow(at, examEnd);
   const counts = anchors.map(anchor => fullMonthExamChargeCount(anchor, examEnd));
   const ends = anchors.map(anchor => monthlyBoundaryAtOrAfter(anchor, examEnd));
   return {
@@ -82,11 +87,45 @@ export function fullMonthExamQuote(at: number, examEnd: number) {
   };
 }
 
+const examQuoteAmount = (count: number, amount: number) => `${(count * amount).toLocaleString("ja-JP")}円`;
+
+/** Calendar dates for a fixed quote. Local dates may change within the Checkout window. */
+export function fullMonthExamFixedDates(at: number, examEnd: number, amount: number) {
+  const { anchors } = fullMonthExamQuoteWindow(at, examEnd);
+  const localDate = (seconds: number) => jstDateString(new Date(seconds * 1000));
+  const dates = (anchor: number) => {
+    const count = fullMonthExamChargeCount(anchor, examEnd);
+    const end = monthlyBoundaryAtOrAfter(anchor, examEnd);
+    const firstRenewal = count > 1 ? localDate(monthlyBoundaryAtOrAfter(anchor, anchor + 1)) : null;
+    // The last paid period starts one UTC month before the cancellation boundary.
+    const lastMonth = new Date(end * 1000);
+    lastMonth.setUTCDate(1);
+    lastMonth.setUTCMonth(lastMonth.getUTCMonth() - 1);
+    const lastRenewal = count > 2 ? localDate(monthlyBoundaryAtOrAfter(anchor, lastMonth.getTime() / 1000)) : null;
+    return { count, start: localDate(anchor), firstRenewal, lastRenewal, end: localDate(end) };
+  };
+  const first = dates(anchors[0]);
+  const fixed = anchors.slice(1).every(anchor => {
+    const other = dates(anchor);
+    // For longer schedules, a UTC date change can move an intermediate
+    // charge even if both displayed renewal dates are clamped in short months.
+    const sameUtcDay = Math.floor(anchor / 86_400) === Math.floor(anchors[0] / 86_400);
+    return other.count === first.count && other.start === first.start && other.end === first.end
+      && other.firstRenewal === first.firstRenewal && other.lastRenewal === first.lastRenewal
+      && (first.count < 4 || sameUtcDay);
+  });
+  if (!fixed) return null;
+  const renewal = !first.firstRenewal ? null : first.lastRenewal
+    ? `${examDateLabel(first.firstRenewal)}から${examDateLabel(first.lastRenewal)}まで1か月ごと`
+    : examDateLabel(first.firstRenewal);
+  return { total: examQuoteAmount(first.count, amount), end: examDateLabel(first.end), renewal };
+}
+
 export function fullMonthExamQuoteLabels(at: number, examEnd: number, amount: number) {
   const { expires, minCount, maxCount, minEnd, maxEnd } = fullMonthExamQuote(at, examEnd);
   const earliest = jstDateString(new Date(minEnd * 1000));
   const latest = jstDateString(new Date(maxEnd * 1000));
-  const money = (count: number) => `${(count * amount).toLocaleString("ja-JP")}円`;
+  const money = (count: number) => examQuoteAmount(count, amount);
   return {
     expires,
     charges: minCount === maxCount ? `${minCount}回・${money(minCount)}` : `${minCount}〜${maxCount}回・${money(minCount)}〜${money(maxCount)}`,

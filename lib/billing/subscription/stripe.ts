@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import { BillingError } from "../domain";
 import { refundState } from "../finance";
-import { examCheckoutWindowEnd, examDateBeforeEnd, examDateLabel, fullMonthExamPaymentTerms, fullMonthExamQuoteLabels, monthlyBoundaryAtOrAfter, nextJstDate, trialFirstChargeAt } from "../exam-end";
+import { examCheckoutWindowEnd, examDateBeforeEnd, examDateLabel, fullMonthExamFixedDates, fullMonthExamPaymentTerms, fullMonthExamQuoteLabels, monthlyBoundaryAtOrAfter, nextJstDate, trialFirstChargeAt } from "../exam-end";
 import { stripeMinimumYenCharge, terminal, type EndingChange, type FullMonthEndCheck, type Invoice, type MemberEnding, type MonthlyConfig, type MonthlyProvider, type Observation, type Payment, type Signup, type Target, type WebhookObservationHint } from "./domain";
 
 const id = z.string().regex(/^[a-z]+_[A-Za-z0-9_]+$/);
@@ -150,10 +150,11 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     if (signup.examFullMonth && signup.examEndAt !== undefined) {
       const created = Math.floor(Date.parse(signup.createdAt) / 1000);
       const { expires, charges, ending } = fullMonthExamQuoteLabels(created, signup.examEndAt, signup.amount);
+      const renewal = fullMonthExamFixedDates(created, signup.examEndAt, signup.amount)?.renewal;
       body.expires_at = String(expires);
       body["payment_method_types[0]"] = "card";
       body["subscription_data[description]"] = "過去問AI 月額プラン";
-      body["custom_text[submit][message]"] = `受験日 ${examDateBeforeEnd(signup.examEndAt)}。${fullMonthExamPaymentTerms(signup.amount)}終了予定日 ${ending}。支払総額 ${charges}（税込）。決済時刻で終了日・回数が確定します。日割り・日割返金はありません。[契約管理](${this.c.origin}/billing) · [利用条件・特商法表示](${this.c.origin}/billing/terms)`;
+      body["custom_text[submit][message]"] = `受験日 ${examDateBeforeEnd(signup.examEndAt)}。${fullMonthExamPaymentTerms(signup.amount)}${renewal ? `更新の請求日は${renewal}です。` : ""}終了予定日 ${ending}。支払総額 ${charges}（税込）。決済時刻で終了日・回数が確定します。日割り・日割返金はありません。[契約管理](${this.c.origin}/billing) · [利用条件・特商法表示](${this.c.origin}/billing/terms)`;
     } else if (signup.examEndAt !== undefined) {
       const date = examDateBeforeEnd(signup.examEndAt);
       const deadline = `${examDateLabel(date)}まで利用可（${examDateLabel(nextJstDate(date))} 0時に自動終了・日本時間）。`;
