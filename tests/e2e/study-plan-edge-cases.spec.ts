@@ -37,16 +37,27 @@ test("the first-paint goal matches the hydrated goal and stays fixed during home
       hydrationErrors.push(message.text());
     }
   });
+  // The home page is a shared cached page, so the goal is picked on the device
+  // before the first paint and must not change when React hydrates or updates.
+  await page.addInitScript(() => {
+    const seen: string[] = [];
+    Object.assign(window, { __goals: seen });
+    new MutationObserver(() => {
+      const goal = document.documentElement.dataset.homeGoal;
+      if (goal && goal !== seen.at(-1)) seen.push(goal);
+    }).observe(document, { attributes: true, subtree: true, attributeFilter: ["data-home-goal"] });
+  });
   const response = await page.goto("/");
   expect(response?.ok()).toBe(true);
-  const html = await response!.text();
-  const goal = html.match(/<image href="(\/images\/home\/goal\/goal-[145]\.webp)"/)?.[1];
-  expect(goal).toBeDefined();
   await expect(page.locator("#today")).toHaveAttribute("data-home-state", "new");
-  const image = page.locator("[data-pace-finish] image");
-  await expect(image).toHaveAttribute("href", goal!);
+  const goal = await page.locator("html").getAttribute("data-home-goal");
+  expect(goal).toMatch(/^[145]$/);
+  const art = page.locator("[data-pace-finish] foreignObject > div");
+  const artwork = new RegExp(`/images/home/goal/goal-${goal}\.webp`);
+  await expect(art).toHaveCSS("background-image", artwork);
   await page.getByRole("searchbox", { name: "資格名・略称で検索" }).fill("ITパスポート");
-  await expect(image).toHaveAttribute("href", goal!);
+  await expect(art).toHaveCSS("background-image", artwork);
+  expect(await page.evaluate(() => (window as unknown as { __goals: string[] }).__goals)).toEqual([goal]);
   expect(hydrationErrors).toEqual([]);
 });
 
