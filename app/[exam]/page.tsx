@@ -39,7 +39,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import dynamic from "next/dynamic";
 import { FirstPracticeEntry, FIRST_PRACTICE_EXAMS } from "@/components/exam/FirstPracticeEntry";
-import { ExamBrowseTabs } from "@/components/exam/ExamBrowseTabs";
+import { ExamBrowseTabs, ExamYearLink } from "@/components/exam/ExamBrowseTabs";
 import { ExamTopBrowse } from "@/components/exam/ExamTopBrowse";
 import { ExamTopGuide } from "@/components/exam/ExamTopGuide";
 import { ExamPastQuestionGuide } from "@/components/exam/ExamPastQuestionGuide";
@@ -164,9 +164,10 @@ export default async function ExamTopPage({
     };
   });
   const latest = years[0];
+  const hygiene = code === "eisei1" || code === "eisei2";
   const latestPool = latest ? questions.filter(q => q.year === latest.year && q.season === latest.season) : [];
   const latestLinks = latestPool.length ? editionPracticeLinks(latestPool, `/${code}`) : [];
-  const regionalScheduleUrl = code === "eisei1" || code === "eisei2" ? HYGIENE_SCHEDULE_URL
+  const regionalScheduleUrl = hygiene ? HYGIENE_SCHEDULE_URL
     : code === "kikenbutsu-otsu4" ? regionalExamScheduleUrls.hazard
     : code.startsWith("shobo-setsubishi-") ? regionalExamScheduleUrls.fireEquipment : null;
   const nursingRegion = Object.hasOwn(juniorNursingEntries, code) ? juniorNursingEntries[code as keyof typeof juniorNursingEntries] : null;
@@ -295,11 +296,7 @@ export default async function ExamTopPage({
             </Button>
           )}
         </section>}
-          {latest && (code === "eisei1" || code === "eisei2") && (
-            <Link href={`/${code}/${latest.key}`} prefetch={false} className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">
-              {latest.label}（{latest.count}問）
-            </Link>
-          )}
+          {latest && hygiene && <ul className="mt-3" aria-label="最新の公表問題"><ExamYearLink item={latest} exam={code} /></ul>}
           {!regionalScheduleUrl && <NextExamSchedule exam={code} />}
           {latest && <EditionPracticeLinks title={`${latest.label}・${latest.count}問`} href={`/${code}/${latest.key}`} links={latestLinks} />}
           {regionalScheduleUrl && <RegionalExamScheduleLink href={regionalScheduleUrl} />}
@@ -399,7 +396,7 @@ export default async function ExamTopPage({
 
         {/* Browse tabs */}
         {isExamEntryCode(code) ? <ExamTopBrowse exam={code} years={years} categories={topicPages} /> : <section aria-label="問題を探す" className="mb-8">
-          <ExamBrowseTabs exam={code} years={years} categories={topicPages} />
+          <ExamBrowseTabs exam={code} years={hygiene ? years.slice(1) : years} categories={topicPages} />
         </section>}
 
         <VideoExplanations videos={listLatestExamVideos(code)} />

@@ -55,11 +55,11 @@ const periods = [
 
 export default function Denken3Page() {
   const originalCount = DENKEN3_PUBLISHED_ORIGINAL_COUNT;
+  const schedule = <NextExamSchedule exam="denken3" />;
   return (
     <main className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:pt-12">
-      <NextExamSchedule exam="denken3" />
-      <Suspense fallback={<Denken3Practice periods={periods} originalCount={originalCount} selected={periods[0]} />}>
-        <Denken3PracticeSelection periods={periods} originalCount={originalCount} />
+      <Suspense fallback={<Denken3Practice periods={periods} originalCount={originalCount} selected={periods[0]} schedule={schedule} />}>
+        <Denken3PracticeSelection periods={periods} originalCount={originalCount} schedule={schedule} />
       </Suspense>
       <section aria-labelledby="denken3-native" className="mt-9">
         <h2 id="denken3-native" className="text-xl font-bold">原本画像付きの原問演習</h2>

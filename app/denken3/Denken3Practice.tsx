@@ -4,6 +4,7 @@ import Link from "@/components/navigation/IntentLink";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, BookOpenCheck } from "lucide-react";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
+import type { ReactNode } from "react";
 
 export interface PracticePeriod {
   year: 2024 | 2025 | 2026;
@@ -16,6 +17,7 @@ export interface PracticePeriod {
 interface Props {
   periods: readonly [PracticePeriod, ...PracticePeriod[]];
   originalCount: number;
+  schedule?: ReactNode;
 }
 
 export function Denken3PracticeSelection(props: Props) {
@@ -35,7 +37,7 @@ function landingPath(year: number, season: string) {
   return `/denken3?year=${year}&season=${season}`;
 }
 
-export function Denken3Practice({ periods, originalCount, selected }: Props & { selected: PracticePeriod }) {
+export function Denken3Practice({ periods, originalCount, selected, schedule }: Props & { selected: PracticePeriod }) {
   const { year, season, examDate, referralPractice, subjects } = selected;
   const period = `${year}年度 ${season === "first" ? "上期" : "下期"}`;
 
@@ -48,6 +50,7 @@ export function Denken3Practice({ periods, originalCount, selected }: Props & { 
     <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
       理論・電力・機械・法規の過去問を{originalCount}原問収録しています。
     </p>
+    {schedule}
 
     <section aria-label="年度と期を選ぶ" className="mt-7 rounded-2xl border border-border bg-card p-4 sm:p-5">
       <h2 className="text-base font-bold">年度・期</h2>
