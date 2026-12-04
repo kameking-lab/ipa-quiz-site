@@ -67,6 +67,18 @@ describe("user-scoped completion metadata", () => {
     expect(postSync).not.toHaveBeenCalled();
     expect(syncBookmarks).not.toHaveBeenCalled();
   });
+  it("shares an active sync for the same owner and allows a new sync after it finishes", async () => {
+    drive("ok", "ok", "ok", "ok");
+    const automatic = syncAll({ expectedUserId: USER });
+    const manual = syncAll({ expectedUserId: USER, confirmUnowned: true });
+    const results = await Promise.all([automatic, manual]);
+    expect(results.map(({ overall }) => overall)).toEqual(["ok", "ok"]);
+    expect(postSync).toHaveBeenCalledTimes(1);
+    expect(syncBookmarks).toHaveBeenCalledTimes(1);
+
+    expect((await syncAll()).overall).toBe("ok");
+    expect(postSync).toHaveBeenCalledTimes(2);
+  });
   it("does not stamp completion when session changes while wrappers finish", async () => {
     drive("ok", "ok", "ok", "ok");
     vi.mocked(syncBookmarks).mockImplementationOnce(async () => {
