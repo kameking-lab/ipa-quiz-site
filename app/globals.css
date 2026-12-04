@@ -745,3 +745,17 @@ html.native-app [role="dialog"].inset-y-0 > button.absolute.top-4 { top: calc(va
    one-line notes only. The page renders [data-purchase-focus]. */
 body:has([data-purchase-focus]) .site-footer,
 body:has([data-purchase-focus]) .mobile-bottom-nav { display: none; }
+
+/* iPhone の Safari は日付欄を独自の最小幅で描き、枠からはみ出す。幅を親に合わせ、値は左にそろえる。 */
+@layer base {
+  input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  input[type="date"]::-webkit-date-and-time-value {
+    text-align: start;
+  }
+}
