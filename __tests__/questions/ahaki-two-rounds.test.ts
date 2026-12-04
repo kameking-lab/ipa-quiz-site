@@ -5,7 +5,7 @@ import { EXAM_CONFIGS } from "@/lib/exam-config";
 import { isExamPublished } from "@/lib/qualifications/catalog";
 import { choiceDisplayLabel } from "@/lib/questions/display";
 import { getAvailableExams } from "@/lib/seo/exam-meta";
-import source from "@/data/questions/ahaki/source-manifest.json";
+import source from "@/data/qualification-staging/ahaki/source-manifest.json";
 import coverage from "@/data/questions/ahaki/held-ids.json";
 
 const latestTwo = (year: number) => year === 2025 || year === 2026;
