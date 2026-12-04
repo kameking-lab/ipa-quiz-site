@@ -532,7 +532,7 @@ const OTHER_CARDS: readonly OtherCardDef[] = [
   { code: "hoikushi", name: "保育士試験", sub: "筆記9科目（令和8年度前期・157問）", domain: "welfare" },
   { code: "mankan", name: "マンション管理士", sub: "年度別の公式過去問", domain: "money" },
   { code: "kashikin", name: "貸金業務取扱主任者", sub: "第18〜20回公式問題（150問）", domain: "money" },
-  { code: "sharoushi", name: "社会保険労務士", sub: "第58・57回と第56回の労基・安衛を収録", domain: "welfare" },
+  { code: "sharoushi", name: "社会保険労務士", sub: "第55〜58回の択一式（第56・58回は全問）と選択式を収録", domain: "welfare" },
   { code: "kangoshi", name: "看護師", sub: "第113回239問・第115・114回午前午後を収録", domain: "welfare" },
   { code: "biyoshi", name: "美容師", sub: "第53・54回の106問", domain: "welfare" },
   { code: "kikenbutsu-otsu1", name: "危険物取扱者 乙種第1類", sub: "2026年6月公表版・性質/消火の実出題抜粋10問", domain: "safety" },

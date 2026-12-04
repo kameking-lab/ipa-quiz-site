@@ -31,7 +31,7 @@ describe("immutable late six national-pension originals", () => {
       expect(sha(JSON.stringify(canonical(SHAROUSHI_SOURCE_QUESTIONS.find(q => q.id === prior.id)))), prior.id).toBe(prior.sha256);
     }
     const priorIds = new Set(baseline.previousMcObjectHashes.map(question => question.id));
-    expect(SHAROUSHI_QUESTIONS.filter(question => question.session === "kokunen" && !priorIds.has(question.id)).map(question => question.id).toSorted()).toEqual(expectedIds.toSorted());
+    expect(recent.filter(question => question.session === "kokunen" && !priorIds.has(question.id)).map(question => question.id).toSorted()).toEqual(expectedIds.toSorted());
     expect(recent).toHaveLength(134);
     expect(byId.size).toBe(SHAROUSHI_QUESTIONS.length);
     expect(recent.reduce((count, question) => count + Object.keys(question.choices ?? {}).length, 0)).toBe(670);
@@ -65,8 +65,8 @@ describe("immutable late six national-pension originals", () => {
 
   it("exposes the complete ten original numbers in each national-pension year and exact SSR quiz pools", async () => {
     const all = SHAROUSHI_QUESTIONS.filter(question => question.session === "kokunen");
-    expect(all).toHaveLength(20);
-    for (const year of [2025, 2026]) {
+    expect(all).toHaveLength(30);
+    for (const year of [2024, 2025, 2026]) {
       const questions = all.filter(question => question.year === year);
       expect(questions.map(question => question.qNumber).toSorted((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
       const page = await QuizPage({ searchParams: Promise.resolve({ exam: "sharoushi", mode: "year", year: `${year}`, season: "annual", session: "kokunen" }) });
@@ -78,9 +78,11 @@ describe("immutable late six national-pension originals", () => {
 
   it("states the qualification partial total and national-pension completion precisely", () => {
     const catalog = QUALIFICATION_CATALOG.find(row => row.slug === "sharoushi")!;
-    expect(catalog.reuseSummary).toContain("第58・57回の択一式130原問");
+    const published = ALL_QUESTIONS.filter(question => question.exam === "sharoushi");
+    expect(published).toHaveLength(214);
+    expect(catalog.reuseSummary).toContain("択一式214原問・全1,070肢");
     expect(catalog.reuseSummary).toContain("選択式16原問・80空欄");
     expect(recent.filter(q => q.session === "kokunen")).toHaveLength(20);
-    expect(catalog.remainingWork).toContain("未収録10原問（択一式のみ）の原典・正答・試験時点資料を確認");
+    expect(catalog.remainingWork).toContain("第57回の択一式で未収録の6原問について、原典・正答・試験時点資料を確認");
   });
 });

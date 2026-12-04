@@ -12,7 +12,7 @@ const answers: Record<number, Record<number, string>> = {
 
 describe("社労士一般常識の指定統計6問", () => {
   it("各年度の公式問1～3だけを科目別ルートに載せる", () => {
-    const pool = SHAROUSHI_QUESTIONS.filter((q) => q.session === "ippan" && q.qNumber <= 3);
+    const pool = SHAROUSHI_QUESTIONS.filter((q) => q.session === "ippan" && q.qNumber <= 3 && (q.year === 2025 || q.year === 2026));
     expect(pool).toHaveLength(6);
     expect(SHAROUSHI_QUESTIONS.length).toBeGreaterThanOrEqual(101);
     for (const q of pool) {
