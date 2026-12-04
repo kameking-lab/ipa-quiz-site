@@ -118,7 +118,9 @@ final class Ios104Journey: XCTestCase {
         let adOpen = closeAd.waitForExistence(timeout: 75)
         let adError = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Google interstitial test ad failed")).firstMatch
         _ = try XCTUnwrap(adOpen ? closeAd : nil, adError.exists ? adError.label : "Google interstitial test ad did not open")
-        for _ in 0..<8 where !closeAd.isHittable || !closeAd.isEnabled {
+        // Some Google test creatives expose the close control before it is enabled.
+        let closeDeadline = Date().addingTimeInterval(60)
+        while Date() < closeDeadline && (!closeAd.isEnabled || !closeAd.isHittable) {
             try await Task.sleep(nanoseconds: 500_000_000)
         }
         _ = try XCTUnwrap(closeAd.isHittable && closeAd.isEnabled ? closeAd : nil, "Google interstitial close control did not become available")
