@@ -4,14 +4,13 @@ import Link from "@/components/navigation/IntentLink";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, BookOpenCheck } from "lucide-react";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
-import type { Session } from "@/lib/questions/types";
 
 export interface PracticePeriod {
-  year: 2024 | 2025;
+  year: 2024 | 2025 | 2026;
   season: "first" | "second";
   examDate?: string;
   referralPractice: string | null;
-  subjects: { session: Session; name: string; description: string; count: number }[];
+  subjects: { name: string; description: string; count: number; href: string; originals?: boolean }[];
 }
 
 interface Props {
@@ -21,9 +20,12 @@ interface Props {
 
 export function Denken3PracticeSelection(props: Props) {
   const query = useSearchParams();
-  const year = query.getAll("year").length === 1 && query.get("year") === "2024" ? 2024 : 2025;
-  const season = query.getAll("season").length === 1 && query.get("season") === "first" ? "first" : "second";
-  const selected = props.periods.find(item => item.year === year && item.season === season);
+  const years = query.getAll("year");
+  const seasons = query.getAll("season");
+  const selected = years.length || seasons.length
+    ? props.periods.find(item => item.year === (years.length === 1 && years[0] === "2026" ? 2026 : years.length === 1 && years[0] === "2024" ? 2024 : 2025)
+      && item.season === (seasons.length === 1 && seasons[0] === "first" ? "first" : "second"))
+    : undefined;
   return <Denken3Practice {...props} selected={selected ?? props.periods[0]} />;
 }
 
@@ -34,7 +36,6 @@ function landingPath(year: number, season: string) {
 export function Denken3Practice({ periods, originalCount, selected }: Props & { selected: PracticePeriod }) {
   const { year, season, examDate, referralPractice, subjects } = selected;
   const period = `${year}年度 ${season === "first" ? "上期" : "下期"}`;
-  const returnTo = landingPath(year, season);
 
   return <>
     <TsuginoWelcome href={referralPractice} qualification="電験三種" />
@@ -69,14 +70,13 @@ export function Denken3Practice({ periods, originalCount, selected }: Props & { 
     <section aria-labelledby="denken3-subjects" className="mt-8">
       <h2 id="denken3-subjects" className="text-xl font-bold">{period}の科目を選ぶ</h2>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        {subjects.map(({ session, name, description, count }) => {
-          const href = `/quiz?${new URLSearchParams({ mode: "year", exam: "denken3", year: String(year), season, session, order: "1", returnTo }).toString()}`;
+        {subjects.map(({ href, name, description, count, originals }) => {
           return (
-            <Link key={session} href={href} className="group flex min-h-36 items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40">
+            <Link key={href} href={href} className="group flex min-h-36 items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40">
               <div>
                 <span className="inline-flex items-center gap-2 text-xl font-bold"><BookOpenCheck className="h-5 w-5 text-primary" aria-hidden="true" />{name}</span>
                 <p className="mt-2 text-sm text-muted-foreground">{description}</p>
-                <p className="mt-2 text-sm font-semibold text-primary">{period}・{count}問</p>
+                <p className="mt-2 text-sm font-semibold text-primary">{count}{originals ? "原問" : "問"}</p>
                 <span className="mt-2 inline-block text-sm font-bold text-primary">{name}を解く</span>
               </div>
               <ArrowRight className="h-6 w-6 shrink-0 text-primary transition group-hover:translate-x-1" aria-hidden="true" />

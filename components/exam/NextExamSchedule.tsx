@@ -9,6 +9,8 @@ import { listPacePlans } from "@/lib/study-plan/pace-storage";
 import type { ExamDateSource } from "@/lib/study-plan/pace";
 import { qualificationIdsForExam, type ExamSchedule } from "@/lib/study-plan/schedule";
 import { examLabel } from "@/lib/utils";
+import { officialExamSchedules, type OfficialExamSchedule } from "@/lib/study-plan/official-exam-schedules";
+import { registrationTiming } from "@/lib/study-plan/countdown";
 
 function subscribeToPlans(refresh: () => void) {
   const events = ["study-plan:changed", "study-plan:synced", "storage", "pageshow"];
@@ -31,8 +33,10 @@ function ExamScheduleRow({ exam }: { exam: string }) {
     () => listPacePlans().some(plan => plan.exam === exam), serverPlanStatus);
   const [schedule, setSchedule] = useState<ExamSchedule>();
   const [today, setToday] = useState(() => japanDate(new Date()));
+  const configured = officialExamSchedules[exam];
+  const official = configured?.exams.some(window => (window.end ?? window.start) >= today) ? configured : undefined;
   useEffect(() => {
-    if (hasPlan !== false) return;
+    if (hasPlan !== false && !configured) return;
     const refresh = () => setToday(japanDate(new Date()));
     refresh();
     const timer = window.setInterval(refresh, 60_000);
@@ -41,9 +45,9 @@ function ExamScheduleRow({ exam }: { exam: string }) {
       window.clearInterval(timer);
       window.removeEventListener("focus", refresh);
     };
-  }, [hasPlan]);
+  }, [hasPlan, configured]);
   useEffect(() => {
-    if (hasPlan !== false || !qualificationIdsForExam(exam).length) return;
+    if (official || hasPlan !== false || !qualificationIdsForExam(exam).length) return;
     const controller = new AbortController();
     void fetch("/api/exam-schedule/" + encodeURIComponent(exam), { signal: controller.signal })
       .then(async response => {
@@ -53,8 +57,9 @@ function ExamScheduleRow({ exam }: { exam: string }) {
       })
       .catch(() => {});
     return () => controller.abort();
-  }, [exam, hasPlan]);
+  }, [exam, hasPlan, official]);
 
+  if (official) return <OfficialScheduleRow exam={exam} schedule={official} today={today} allowPlan={hasPlan === false} />;
   if (hasPlan !== false) return null;
   const sessions = schedule?.exam === exam && schedule.source === "tsugino" ? schedule.sessions : [];
   const upcoming = examTopSchedule(exam, search, sessions, today);
@@ -64,7 +69,8 @@ function ExamScheduleRow({ exam }: { exam: string }) {
   const dates = scheduled?.dates;
   const registration = scheduled?.registration;
   const countdown = registration?.countdown;
-  const registrationStatus = registration?.state === "open" ? "受付中" : registration?.state === "closed" ? "受付終了" : null;
+  const dueToday = countdown?.kind === "deadline" && countdown.days === 0;
+  const registrationStatus = dueToday ? "本日締切" : registration?.state === "open" ? "受付中" : registration?.state === "closed" ? "受付終了" : null;
   const applicationEstimate = dates?.applicationBasisYear ? "（見込み）" : "";
   const basisYears = new Set([examCountdown?.basisYear, dates?.applicationBasisYear].filter(Boolean));
 
@@ -89,7 +95,7 @@ function ExamScheduleRow({ exam }: { exam: string }) {
       {registrationStatus && <p className={registration?.state === "open" ? "font-medium text-foreground" : undefined}>
         {registrationStatus}{applicationEstimate}
       </p>}
-      {countdown && <p className="font-medium text-foreground">{countdown.kind === "start" ? `あと${countdown.days}日で申込開始`
+      {countdown && !dueToday && <p className="font-medium text-foreground">{countdown.kind === "start" ? `あと${countdown.days}日で申込開始`
         : `申込締切まであと${countdown.days}日`}{!registrationStatus && applicationEstimate}</p>}
     </div>}
     {[...basisYears].map(year => <p key={year} className="text-xs">{year}年度の同じ回をもとに推定</p>)}
@@ -99,6 +105,33 @@ function ExamScheduleRow({ exam }: { exam: string }) {
       <a className="study-focus inline-flex min-h-8 items-center rounded text-xs underline underline-offset-4"
         href={tsuginoQualificationHref(qualificationId, "exam_schedule")}>申込方法は次の資格で確認</a>
     </div>
+  </section>;
+}
+
+function ScheduleDates({ start, end }: { start: string; end?: string }) {
+  return <><time dateTime={start}>{start}</time>{end && end !== start && <>〜<time dateTime={end}>{end}</time></>}</>;
+}
+
+function OfficialScheduleRow({ exam, schedule, today, allowPlan }: { exam: string; schedule: OfficialExamSchedule; today: string; allowPlan: boolean }) {
+  const windows = [...(schedule.application ? [{ label: "申込期間", ...schedule.application }] : []),
+    ...(schedule.reservation ? [{ label: "CBT会場予約", ...schedule.reservation }] : [])];
+  const examDay = !schedule.regional && schedule.exams.length === 1 && !schedule.exams[0].end ? schedule.exams[0].start : null;
+  return <section className="my-4 space-y-1 border-t border-border pt-3 text-sm text-muted-foreground" aria-label="試験日程">
+    <div className="flex flex-wrap items-center justify-between gap-x-3">
+      <h2 className="font-semibold text-foreground">次の試験 {schedule.name}</h2>
+      <a className="inline-flex min-h-8 items-center text-xs underline underline-offset-4" href={schedule.sourceUrl}>公式の試験案内</a>
+    </div>
+    {schedule.exams.map(window => <p className="tabular-nums" key={window.label}>{window.label} <ScheduleDates {...window} /></p>)}
+    {windows.map(window => {
+      const status = registrationTiming(window.start, window.end, today);
+      const label = status.countdown?.kind === "deadline" && status.countdown.days === 0 ? "本日締切"
+        : status.state === "open" ? "受付中" : status.state === "closed" ? "受付終了" : "受付前";
+      return <p className="flex flex-wrap gap-x-2 tabular-nums" key={window.label}>
+        <span>{window.label} <ScheduleDates {...window} /></span><strong className="font-medium text-foreground">{label}</strong>
+      </p>;
+    })}
+    {schedule.details?.map(window => <p className="tabular-nums" key={window.label}>{window.label} <ScheduleDates {...window} /></p>)}
+    {allowPlan && examDay && <ExamPlanButton exam={exam} examDate={examDay} dateSource="official" />}
   </section>;
 }
 
