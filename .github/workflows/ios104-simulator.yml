@@ -1,0 +1,140 @@
+name: iOS 1.0.4 Simulator QA
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS runner image
+        type: choice
+        options: [macos-26, xcode-27]
+        default: macos-26
+  push:
+    branches: ['qa/ios104-*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios104-simulator-${{ inputs.runner || 'macos-26' }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  journey:
+    name: iPhone ${{ matrix.size }}
+    if: startsWith(github.ref, 'refs/heads/qa/ios104-')
+    # Xcode 27.2 built the test bundle, but its simulator service exited on launch.
+    runs-on: ${{ inputs.runner || 'macos-26' }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [se, standard, large]
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            app
+            components
+            data/exam-library
+            data/qualification-staging/khk-kagaku
+            data/youtube
+            lib
+            mobile
+            test-stubs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Select Xcode and record available simulators
+        working-directory: mobile
+        run: |
+          mkdir -p build/ios104-simulator
+          xcode_app=$(python3 - <<'PY'
+          from pathlib import Path
+          from plistlib import load
+
+          def version(app):
+              with (app / 'Contents' / 'Info.plist').open('rb') as info:
+                  return tuple(map(int, load(info)['CFBundleShortVersionString'].split('.')))
+
+          apps = list(Path('/Applications').glob('Xcode*.app'))
+          print(max(apps, key=lambda app: (version(app)[:2] == (27, 2), version(app))))
+          PY
+          )
+          export DEVELOPER_DIR="$xcode_app/Contents/Developer"
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          xcodebuild -version | tee build/ios104-simulator/xcode.log
+          xcrun simctl runtime list > build/ios104-simulator/runtime-mounts.log
+          xcrun simctl list -j > build/ios104-simulator/simulators.json
+
+      - name: Install locked dependencies
+        run: |
+          npx --yes pnpm@10.33.0 install --frozen-lockfile --ignore-scripts
+          npm --prefix mobile ci --no-audit --no-fund
+
+      - name: Prepare the unsigned simulator fixture
+        working-directory: mobile
+        env:
+          PYTHONPATH: scripts
+        run: |
+          {
+            node node_modules/vite/bin/vite.js build --config tests/ios104/vite.config.mts
+            python3 tests/ios104/simulate.py --make-audio
+            mkdir -p dist
+            printf '%s\n' '<!doctype html><meta charset=utf-8><title>iOS 1.0.4 Simulator QA</title>' > dist/index.html
+            npm run ios:prepare
+            ruby tests/ios104/configure.rb
+          } 2>&1 | tee build/ios104-simulator/prepare.log
+
+      - name: Check playback and calendar rules
+        working-directory: mobile
+        run: |
+          xcrun swiftc ios-assets/StudyPlaybackRules.swift tests/ios104/PlaybackRuleChecks.swift -o build/ios104-rules
+          build/ios104-rules | tee build/ios104-simulator/remote-command-tests.log
+
+      - name: Run the iPhone journey
+        working-directory: mobile
+        env:
+          PYTHONPATH: scripts
+        run: python3 -u tests/ios104/simulate.py --size '${{ matrix.size }}'
+
+      - name: Record simulator service diagnostics
+        if: failure()
+        working-directory: mobile
+        run: |
+          mkdir -p build/ios104-simulator
+          /usr/bin/log show --last 15m --style compact \
+            --predicate 'process == "simdiskimaged" OR process == "SimLaunchHost-arm64"' \
+            > build/ios104-simulator/host-simulator.log
+
+      - name: Upload simulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios104-${{ matrix.size }}
+          path: |
+            mobile/build/ios104-simulator/*.log
+            mobile/build/ios104-simulator/simulators.json
+            mobile/build/ios104-simulator/${{ matrix.size }}/*.log
+            mobile/build/ios104-simulator/${{ matrix.size }}/summary.json
+            mobile/build/ios104-simulator/${{ matrix.size }}/stage-frames.tsv
+            mobile/build/ios104-simulator/${{ matrix.size }}/screenshots/*.png
+            mobile/build/ios104-simulator/${{ matrix.size }}/images/*.png
+            mobile/build/ios104-simulator/${{ matrix.size }}/images/*.txt
+            mobile/build/ios104-simulator/${{ matrix.size }}/images/manifest.json
+          retention-days: 7
+
+      - name: Upload recording and Xcode result bundles
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios104-${{ matrix.size }}-recording
+          path: |
+            mobile/build/ios104-simulator/${{ matrix.size }}/journey.mp4
+            mobile/build/ios104-simulator/${{ matrix.size }}/*.xcresult/
+          retention-days: 7

@@ -101,7 +101,7 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
         var data: [String: Any] = [
             "seconds": elapsed, "playing": player.timeControlStatus == .playing,
             "waiting": wantsPlayback && player.timeControlStatus != .playing && !interrupted,
-            "ended": ended, "failed": failed, "online": online, "full": full, "speed": speed,
+            "ended": ended, "failed": failed, "online": online, "full": full, "speed": speed, "seekable": true,
         ]
         if let episodeId = episodeId { data["id"] = episodeId }
         return data
@@ -195,6 +195,13 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
             case "pause": self.pause()
             case "back": self.execute(.skipBackward)
             case "next": self.execute(.next)
+            case "seek":
+                guard let seconds = call.getDouble("seconds"), seconds.isFinite,
+                      seconds >= 0, seconds <= self.duration, !self.ended, !self.failed else {
+                    call.reject("invalid_position"); return
+                }
+                self.seek(seconds) { call.resolve($0) }
+                return
             case "speed":
                 guard let value = call.getDouble("speed"), [0.8, 1, 1.2, 1.5].contains(value) else { call.reject("invalid_speed"); return }
                 self.speed = value
@@ -228,11 +235,15 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    private func seek(_ seconds: Double) {
+    private func seek(_ seconds: Double, completion: (([String: Any]) -> Void)? = nil) {
         guard !ended, !failed else { return }
         let time = CMTime(seconds: min(max(0, duration - 0.1), max(0, seconds)), preferredTimescale: 600)
         player.seek(to: time, toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] finished in
-            if finished { DispatchQueue.main.async { self?.flush(); self?.publish() } }
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                if finished { self.flush(); self.publish() }
+                completion?(self.payload())
+            }
         }
     }
 
