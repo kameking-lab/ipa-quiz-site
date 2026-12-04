@@ -381,6 +381,14 @@ export default async function ExamYearSeasonPage({
 
         <section aria-label="クイズを始める" className="mb-4">
           <div className="grid gap-2 sm:grid-cols-2">
+            {code === "ishi" && sessionMap.size === 6 ? (
+              <Button asChild variant="gradient" size="lg" className="w-full min-h-12 sm:col-span-2">
+                <Link href={`/quiz?mode=year&scope=edition&exam=ishi&year=${parsed.year}&season=${parsed.season}&order=1&returnTo=${encodeURIComponent(`/${exam}/${yearSeason}`)}`}>
+                  A〜Fを通して解く
+                  <ChevronRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            ) : null}
             {[...sessionMap.entries()].filter(([, items]) => items.some((q) => (q.type === "multiple-choice" || q.type === "numeric"))).map(([session, items]) => (
               <Button key={session} asChild variant="gradient" size="lg" className="w-full min-h-12 min-w-11 h-auto whitespace-normal py-2.5">
                 <ReferralPracticeLink qualification={histLabel} referralHref={referralPracticeHref(items, `/${exam}/${yearSeason}`)} href={`/quiz?mode=year&exam=${exam}&year=${parsed.year}&season=${parsed.season}&session=${session}&order=1&returnTo=${encodeURIComponent(`/${exam}/${yearSeason}`)}`}>

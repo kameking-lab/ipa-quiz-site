@@ -211,11 +211,11 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialReuseTermsUrl: "https://www.mhlw.go.jp/chosakuken/index.html", status: "live",
 
-    reuseSummary: "第120回（2026年）問題Aの問1〜15を、公式問題・正答と全肢の独自解説付きで部分収録。",
+    reuseSummary: "第120回（2026年）の問題A〜F全400問を、公式問題・正答と独自解説付きで収録。",
 
     attributionTemplate: "出典：厚生労働省『第120回医師国家試験』問題・正答。解説は過去問AIの独自作成。",
 
-    remainingWork: ["問題Aの問16〜75と問題B〜Fの補充", "問題A・B・D・E・Fの補充", "問題A・B・C・E・Fの補充", "他の回・区分の補充"],
+    remainingWork: ["第119回の未収録問題と第118回以前の補充"],
 
   },
   {
