@@ -117,5 +117,23 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ios104-${{ matrix.size }}
-          path: mobile/build/ios104-simulator/
+          path: |
+            mobile/build/ios104-simulator/*.log
+            mobile/build/ios104-simulator/simulators.json
+            mobile/build/ios104-simulator/${{ matrix.size }}/*.log
+            mobile/build/ios104-simulator/${{ matrix.size }}/summary.json
+            mobile/build/ios104-simulator/${{ matrix.size }}/screenshots/*.png
+            mobile/build/ios104-simulator/${{ matrix.size }}/images/*.png
+            mobile/build/ios104-simulator/${{ matrix.size }}/images/*.txt
+            mobile/build/ios104-simulator/${{ matrix.size }}/images/manifest.json
+          retention-days: 7
+
+      - name: Upload recording and Xcode result bundles
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios104-${{ matrix.size }}-recording
+          path: |
+            mobile/build/ios104-simulator/${{ matrix.size }}/journey.mp4
+            mobile/build/ios104-simulator/${{ matrix.size }}/*.xcresult/
           retention-days: 7

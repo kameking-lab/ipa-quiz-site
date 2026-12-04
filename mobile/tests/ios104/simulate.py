@@ -137,9 +137,14 @@ def run_journey(size, model, runtime):
             print(f"Missing or failed stage screenshots: {captures}", flush=True)
             status = 1
         if result.is_dir():
-            with (output / "summary.json").open("w") as summary:
-                subprocess.call(["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(result)],
-                                stdout=summary)
+            summary_path = output / "summary.json"
+            with summary_path.open("w") as summary:
+                summary_status = subprocess.call(["xcrun", "xcresulttool", "get", "test-results", "summary",
+                                                  "--path", str(result)], stdout=summary)
+            if summary_status == 0:
+                summary = json.loads(summary_path.read_text())
+                for failure in summary.get("testFailures", []):
+                    print(failure["failureText"], flush=True)
             subprocess.call(["xcrun", "xcresulttool", "export", "attachments", "--path", str(result),
                              "--output-path", str(output / "images")])
         return status
