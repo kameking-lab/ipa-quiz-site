@@ -2,6 +2,9 @@ import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { NextExamSchedule } from "@/components/exam/NextExamSchedule";
 import { RegionalExamScheduleLink } from "@/components/exam/RegionalExamScheduleLink";
 import { HYGIENE_SCHEDULE_URL } from "@/lib/exam-qualification-hubs";
+import { EditionPracticeLinks } from "@/components/exam/EditionPracticeLinks";
+import { editionPracticeLinks } from "@/lib/seo/edition-practice";
+import { juniorNursingEntries, regionalExamScheduleUrls } from "@/lib/qualifications/groups";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLink";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
@@ -14,7 +17,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ChevronRight, Clock, Code2, PenLine, TrendingUp } from "lucide-react";
 
 import type { ExamCode } from "@/lib/questions/types";
-import { entryEditionLabel } from "@/lib/seo/entry-edition";
+import { entryEditionCoverage, entryEditionLabel, orderedEntrySessions } from "@/lib/seo/entry-edition";
 import { publicExamLabel as examLabel } from "@/lib/exam-naming/history";
 import { entryExamName } from "@/lib/seo/exam-entry-copy";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
@@ -143,22 +146,30 @@ export default async function ExamTopPage({
   const publishedOriginalCount = questions.length + (code === "sharoushi" ? PUBLISHED_SENTAKU.length : 0);
   const years = groupByYearSeason(questions).map((group) => {
     const items = questions.filter((q) => q.year === group.year && q.season === group.season);
-    const sessions = [...new Set(items.map((q) => q.session))];
+    const sessions = orderedEntrySessions(code, items.map(q => q.session));
     const coverageLabels = sessions.map((session) => practiceSessionLabel(session, code));
+    const limited = entryEditionCoverage(items);
     return {
       ...group,
       label: entryEditionLabel(items),
       // The card's badge owns the total question count. Keep this line for the
       // covered range only so assistive technology and visual readers do not
       // encounter a duplicated value such as "67問 67問".
-      coverage: code === "zoen2" || code === "zoen1" || code === "tsushin2" || code === "tsushin1"
+      coverage: limited ?? (code === "zoen2" || code === "zoen1" || code === "tsushin2" || code === "tsushin1"
         ? "第一次検定の収録済み設問"
         : coverageLabels.length === 1
-          ? `${coverageLabels[0]}のみ`
-          : coverageLabels.join("・"),
+          ? code === "fp1" ? coverageLabels[0] : `${coverageLabels[0]}のみ`
+          : coverageLabels.join("・")),
       missingSpecialist: sessions.includes("am1") && !sessions.includes("am2"),
     };
   });
+  const latest = years[0];
+  const latestPool = latest ? questions.filter(q => q.year === latest.year && q.season === latest.season) : [];
+  const latestLinks = latestPool.length ? editionPracticeLinks(latestPool, `/${code}`) : [];
+  const regionalScheduleUrl = code === "eisei1" || code === "eisei2" ? HYGIENE_SCHEDULE_URL
+    : code === "kikenbutsu-otsu4" ? regionalExamScheduleUrls.hazard
+    : code.startsWith("shobo-setsubishi-") ? regionalExamScheduleUrls.fireEquipment : null;
+  const nursingRegion = Object.hasOwn(juniorNursingEntries, code) ? juniorNursingEntries[code as keyof typeof juniorNursingEntries] : null;
   const categories = groupByCategory(questions);
   const topicPages = categories.filter(c => !mergedTopic(exam, c.category));
   const absUrl = `${SITE_BASE_URL}/${exam}`;
@@ -220,7 +231,7 @@ export default async function ExamTopPage({
           <div className="p3-landscape p3-hero p3-exam-hero" data-auto-ad-keep-clear="exam-hero">
             <div className="min-w-0 self-center">
               <h1 className="text-[clamp(1.35rem,5.65vw,1.625rem)] font-bold leading-tight tracking-tight wrap-anywhere sm:text-3xl">
-                <span className="block text-balance">{name}</span>{" "}
+                <span className="block text-balance">{name}{code === "junkango-kansai" && "（関西広域連合）"}</span>{" "}
                 <span className="block text-xl">{code === "literas" ? "公式例題・解説" : "過去問・解説"}</span>
               </h1>
               <p className="mt-2 text-sm leading-relaxed">{years[0]?.label} ／ 収録{publishedOriginalCount.toLocaleString("ja-JP")}問。登録なしで1日{PLAN_OFFER.freeDaily}問まで無料。</p>
@@ -284,14 +295,19 @@ export default async function ExamTopPage({
             </Button>
           )}
         </section>}
-          {(code === "eisei1" || code === "eisei2") ? (
-            <div className="mt-3">
-              <Link href={`/${code}/${years[0].key}`} prefetch={false} className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">
-                {years[0].label}（{years[0].count}問）
-              </Link>
-              <RegionalExamScheduleLink href={HYGIENE_SCHEDULE_URL} />
-            </div>
-          ) : <NextExamSchedule exam={code} />}
+          {latest && (code === "eisei1" || code === "eisei2") && (
+            <Link href={`/${code}/${latest.key}`} prefetch={false} className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">
+              {latest.label}（{latest.count}問）
+            </Link>
+          )}
+          {!regionalScheduleUrl && <NextExamSchedule exam={code} />}
+          {latest && <EditionPracticeLinks title={`${latest.label}・${latest.count}問`} href={`/${code}/${latest.key}`} links={latestLinks} />}
+          {regionalScheduleUrl && <RegionalExamScheduleLink href={regionalScheduleUrl} />}
+          {nursingRegion && <nav aria-label="ほかの准看護師試験" className="flex flex-wrap gap-x-4 text-sm">
+            {Object.entries(juniorNursingEntries).filter(([exam]) => exam !== code).map(([exam, region]) =>
+              <Link key={exam} href={`/${exam}`} prefetch={false} className="inline-flex min-h-11 items-center underline">{region}の過去問</Link>
+            )}
+          </nav>}
           {isExamEntryCode(code) && <ExamCbtSummary exam={code} />}
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
             <Badge variant="outline">{years.length} 期分</Badge>
@@ -301,10 +317,6 @@ export default async function ExamTopPage({
           {code === "fp1" && <p className="mt-3 text-sm">
             <Link href="/fp1/applied/202605" className="inline-flex min-h-[44px] items-center text-primary underline">2026年5月 学科応用編の問題一覧を見る（問51〜65・15原問・62回答欄）</Link>
           </p>}
-          {code === "fp1" && <p className="mt-2 text-sm">
-            <Link href="/fp1/2026-september" className="inline-flex min-h-[44px] items-center text-primary underline">2026年9月 学科基礎編を解く（50問）</Link>
-          </p>}
-          {code === "fp1" && <p className="mt-2 text-sm"><Link href="/fp1/applied/202609" className="inline-flex min-h-[44px] items-center text-primary underline">2026年9月 学科応用編を解く（問51–65・15原問57回答欄）</Link></p>}
           {code === "denko1" && <p className="mt-3 text-sm text-muted-foreground">令和7年度下期の学科試験50問と、令和8年度上期CBT方式で試験センターが公表した出題例50問を収録しています。いずれも一般問題40問・配線図問題10問です。</p>}
           {code === "shakai" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第36回〜第38回（令和5〜7年度）の社会福祉士国家試験を収録しています。第37回は126問です。「2つ選びなさい」の問題は2つ選ぶと採点します。出典は公益財団法人社会福祉振興・試験センター。解説は過去問AIが独自に作成したもので、同センターとは関係ありません。過去問題には、その後の法改正等により現時点では問題として成立していないものが含まれる場合があります。</p>}
           {code === "seishin" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第27回・第28回（令和6・7年度）精神保健福祉士国家試験の専門科目（各48問）と、社会福祉士と同じ共通科目（第28回84問、第27回は81問）を収録しています。出典は公益財団法人社会福祉振興・試験センター。解説は過去問AIが独自に作成したもので、同センターとは関係ありません。過去問題には、その後の法改正等により現時点では問題として成立していないものが含まれる場合があります。</p>}

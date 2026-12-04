@@ -231,6 +231,10 @@ export function configuredPracticeSessionLabel(session: Session, exam?: ExamCode
 }
 
 export function practiceSessionLabel(session: Session, exam?: ExamCode): string {
+  if (exam === "fp1") {
+    const label = configuredPracticeSessionLabel(session, exam);
+    if (label) return label;
+  }
   if (exam?.startsWith("zensho-")) {
     const label = configuredPracticeSessionLabel(session, exam);
     if (label) return label;
@@ -375,6 +379,8 @@ tiri: "地理",
 "mondai-b": "問題B",
 "mondai-c": "問題C",
 "mondai-d": "問題D",
+"mondai-e": "問題E",
+"mondai-f": "問題F",
 kyotsu: "共通科目",
 senmon: "専門科目",
 "hoiku-genri": "保育原理",

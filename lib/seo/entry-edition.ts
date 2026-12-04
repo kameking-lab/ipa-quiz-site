@@ -1,6 +1,8 @@
-import type { Question } from "@/lib/questions/types";
+import type { ExamCode, Question, Session } from "@/lib/questions/types";
 import { isIpaTop } from "./ipa-top";
 import { questionSourceEdition } from "@/lib/questions/source-label";
+import { editionEntries, entrySessionOrder } from "./edition-entry-data";
+import { practiceSessionLabel } from "@/lib/questions/practice-session";
 
 const monthNumber: Readonly<Record<string, number>> = {
   january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
@@ -16,7 +18,11 @@ export function editionOrder(q: Question): number {
 
 export function entryEditionLabel(pool: readonly Question[]): string {
   const q = pool[0];
+  const entry = editionEntries[q.exam]?.[`${q.year}-${q.season}`];
+  if (entry?.round && entry.calendarYear) return `第${entry.round}回（${entry.calendarYear}年実施）`;
   const label = questionSourceEdition(q);
+  if (q.exam === "kikenbutsu-otsu4" && q.season === "published") return label.split("（")[0];
+  if (entry?.dates && q.exam.startsWith("junkango-")) return `${entry.dates.slice(0, 4)}年実施`;
   if (isIpaTop(q.exam) && (q.season === "spring" || q.season === "autumn") && q.year <= 2019 && !label.includes("特別")) {
     const era = q.year === 2019 && q.season === "autumn" ? "令和元" : "平成" + (q.year - 1988);
     return era + "年度 " + (q.season === "spring" ? "春期" : "秋期");
@@ -42,6 +48,28 @@ export function entryEditionLabel(pool: readonly Question[]): string {
   if (q.exam === "gengo-chokakushi" || q.exam === "topik1") return `第${numbers.join("・")}回（${q.year}年）`;
   const period = q.season.startsWith("round") ? q.year + "年度" : label;
   return `${period}（第${numbers.join("・")}回）`;
+}
+
+export function entryEditionCoverage(pool: readonly Question[]): string | undefined {
+  const q = pool[0];
+  const entry = editionEntries[q.exam]?.[`${q.year}-${q.season}`];
+  const expected = entry?.total;
+  if (q.exam === "seishin" && q.year === 2023) return "専門科目のみ";
+  if (expected && pool.length < expected) return entry.coverage ?? `一部収録（全${expected}問）`;
+  if (q.exam.startsWith("kikenbutsu-") || q.exam.startsWith("shobo-setsubishi-")) return "公式の公開抜粋";
+}
+
+export function orderedEntrySessions(exam: ExamCode, sessions: Iterable<Session>): Session[] {
+  const present = new Set(sessions);
+  const ordered = (entrySessionOrder[exam] ?? []).filter(session => present.delete(session));
+  return [...ordered, ...present];
+}
+
+export function entryTopicSessionLabel(exam: ExamCode, session: Session): string {
+  if (exam === "ap" && session === "am") return "科目A（旧午前）";
+  if (isIpaTop(exam) && session === "am2") return "科目A-2（旧午前II）";
+  if (isIpaTop(exam) && session === "am1") return "科目A-1（旧午前I）";
+  return practiceSessionLabel(session, exam);
 }
 
 /** Keep verified sittings (and publication dates) intact. Add the Western year

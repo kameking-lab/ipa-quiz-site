@@ -20,6 +20,8 @@ import questions from "./2024-annual-mondai-e.json";
 
 import source2026D from "./2026-annual-mondai-d.json";
 import source2026C from "./2026-annual-mondai-c.json";
+import source2026B from "./2026-annual-mondai-b.json";
+import source2026F from "./2026-annual-mondai-f.json";
 
 import source2025C from "./2025-annual-mondai-c.json";
 
@@ -31,5 +33,7 @@ export const ISHI_QUESTIONS = appendReplenishedQuestions(data as Question[], [
   questions,
   source2026C,
   source2026D,
+  source2026B,
+  source2026F,
   source2025C,
 ]);

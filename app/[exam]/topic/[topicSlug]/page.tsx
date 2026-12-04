@@ -1,7 +1,10 @@
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import { questionNumberLabel } from "@/lib/questions/display";
-import { practiceCategoryLabel, practiceSessionLabel } from "@/lib/questions/practice-session";
+import { practiceCategoryLabel } from "@/lib/questions/practice-session";
+import { EditionPracticeLinks } from "@/components/exam/EditionPracticeLinks";
+import { editionPracticeLinks, topicPracticeSessions } from "@/lib/seo/edition-practice";
+import { entryEditionLabel } from "@/lib/seo/entry-edition";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
@@ -96,13 +99,19 @@ export default async function ExamTopicPage({
   const category = decodeRouteSegment(topicSlug);
   if (category === undefined || mergedTopic(exam, category)) notFound();
   const code = exam as ExamCode;
-  const pool = getQuestionsByExamStrict(code)
+  const questions = getQuestionsByExamStrict(code);
+  const pool = questions
     .filter((q) => q.category === category)
     .sort((a, b) => (b.year !== a.year ? b.year - a.year : a.qNumber - b.qNumber));
   if (pool.length === 0) notFound();
   const categoryLabel = practiceCategoryLabel(category, code);
   const examName = examLabel(code);
   const topic = topicHeading(examName, categoryLabel);
+  const relatedEdition = (
+    (code === "kaigo" && category === "生活支援技術") ||
+    (code === "sagyo-ryohoshi" && category === "身体障害作業療法")
+  ) ? questions.filter(q => q.year === pool[0].year && q.season === pool[0].season) : [];
+  const topicPath = `/${exam}/topic/${encodeURIComponent(category)}`;
 
   const context = topicContext(pool, category, `/${exam}/topic/${encodeURIComponent(category)}`);
   const absUrl = `${SITE_BASE_URL}/${exam}/topic/${encodeURIComponent(category)}`;
@@ -190,15 +199,18 @@ export default async function ExamTopicPage({
 
         <section aria-label="クイズを始める" className="mb-8">
           <div className="flex flex-wrap gap-2">
-            {[...new Set(pool.filter((q) => q.type === "multiple-choice").map((q) => q.session))].map((session) => (
+            {topicPracticeSessions(code, pool).map(({ session, label }) => (
               <Button className="min-h-12 min-w-11 h-auto whitespace-normal py-2.5" key={session} asChild variant="gradient" size="lg">
                 <Link href={`/quiz?mode=topic&exam=${exam}&category=${encodeURIComponent(category)}&session=${session}&returnTo=${encodeURIComponent(`/${exam}/topic/${topicSlug}`)}`}>
-                  {practiceSessionLabel(session, exam as ExamCode)}・この分野を解く<ChevronRight className="h-4 w-4" />
+                  {label}・この分野を解く<ChevronRight className="h-4 w-4" />
                 </Link>
               </Button>
             ))}
           </div>
         </section>
+        {relatedEdition.length > 0 && <EditionPracticeLinks title={entryEditionLabel(relatedEdition)}
+          href={`/${code}/${relatedEdition[0].year}-${relatedEdition[0].season}`}
+          links={editionPracticeLinks(relatedEdition, topicPath)} />}
 
         <ul className="space-y-2">
           {pool.map((q) => {

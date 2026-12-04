@@ -22,9 +22,11 @@ export function Denken3PracticeSelection(props: Props) {
   const query = useSearchParams();
   const years = query.getAll("year");
   const seasons = query.getAll("season");
+  const requestedYear = years.length === 1 ? Number(years[0]) : 2025;
+  const year = requestedYear === 2024 || requestedYear === 2026 ? requestedYear : 2025;
+  const season = seasons.length === 1 && seasons[0] === "first" ? "first" : "second";
   const selected = years.length || seasons.length
-    ? props.periods.find(item => item.year === (years.length === 1 && years[0] === "2026" ? 2026 : years.length === 1 && years[0] === "2024" ? 2024 : 2025)
-      && item.season === (seasons.length === 1 && seasons[0] === "first" ? "first" : "second"))
+    ? props.periods.find(item => item.year === year && item.season === season)
     : undefined;
   return <Denken3Practice {...props} selected={selected ?? props.periods[0]} />;
 }
