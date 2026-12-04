@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import { QuizAction } from "@/components/navigation/QuizAction";
 import { examLabel } from "@/lib/utils";
 import { LS_KEYS } from "@/lib/storage/keys";

@@ -11,7 +11,7 @@ import { questionSourceEdition, questionSourceExam } from "@/lib/questions/sourc
 import { QuestionFigures } from "@/components/quiz/QuestionFigures";
 import { hasUnrenderableContent, isImageOnlyQuestion } from "@/lib/questions/content-quality";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import { notFound, redirect } from "next/navigation";
 import {
   AlertTriangle,

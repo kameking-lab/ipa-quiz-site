@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import { useState, type ComponentProps } from "react";
 
 /** Keep the native anchor and Next navigation. Warm the route on interaction. */

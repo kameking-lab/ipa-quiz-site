@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import type { ExamEntryCode } from "@/lib/seo/exam-entry";
 import type { CategoryItem, YearItem } from "@/components/exam/ExamBrowseTabs";
 import { isMockExamCode } from "@/lib/mock-exam/config";

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import { ChevronRight, Flame } from "lucide-react";
 import {
   Dialog,

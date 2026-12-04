@@ -2,7 +2,7 @@ import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { ContentPage } from "@/mobile/server/ContentPage";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { ExamStructuredData } from "@/components/exam-library/exam-structured-data";

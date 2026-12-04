@@ -1,5 +1,5 @@
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLink";
