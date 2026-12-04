@@ -44,6 +44,12 @@ const VERIFIED_MEDICAL_EDITIONS: Readonly<Record<string, Readonly<Record<string,
 };
 
 export function questionSourceEdition(q: Pick<Question, "year" | "season" | "sourcePdfUrl"> & Partial<Pick<Question, "exam" | "fiscalYear">>): string {
+  if (q.exam === "eisei1" || q.exam === "eisei2") {
+    const archivedEdition = /\/LC(20\d{2})(11|21)(14|15)\.pdf(?:#page=\d+)?$/i.exec(q.sourcePdfUrl);
+    if (archivedEdition && Number(archivedEdition[1]) === q.year) {
+      return `${q.year}年${archivedEdition[2] === "21" ? 10 : 4}月公表問題`;
+    }
+  }
   if (q.exam === "kenchiku-daiku3" && q.year === 2025 && q.season === "early") {
     return "2025年度前期（2025年7月13日実施）";
   }

@@ -1,5 +1,7 @@
 import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { NextExamSchedule } from "@/components/exam/NextExamSchedule";
+import { RegionalExamScheduleLink } from "@/components/exam/RegionalExamScheduleLink";
+import { HYGIENE_SCHEDULE_URL } from "@/lib/exam-qualification-hubs";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLink";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
@@ -282,7 +284,14 @@ export default async function ExamTopPage({
             </Button>
           )}
         </section>}
-          <NextExamSchedule exam={code} />
+          {(code === "eisei1" || code === "eisei2") ? (
+            <div className="mt-3">
+              <Link href={`/${code}/${years[0].key}`} prefetch={false} className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">
+                {years[0].label}（{years[0].count}問）
+              </Link>
+              <RegionalExamScheduleLink href={HYGIENE_SCHEDULE_URL} />
+            </div>
+          ) : <NextExamSchedule exam={code} />}
           {isExamEntryCode(code) && <ExamCbtSummary exam={code} />}
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
             <Badge variant="outline">{years.length} 期分</Badge>
