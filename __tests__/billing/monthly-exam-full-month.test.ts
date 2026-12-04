@@ -165,12 +165,13 @@ describe("new Web exam bookings charge full months", () => {
     expect((await f.service.status("alice")).entitled).toBe(false);
     if (status === "paid") {
       expect(f.invoice.status).toBe("paid");
-      expect(review).toHaveBeenCalledExactlyOnceWith(f.result.orderId, f.invoice.id);
-      expect(account(f).signups[f.result.orderId].examChargeReviews).toEqual({ in_late: "notified" });
+      expect(review).toHaveBeenCalledExactlyOnceWith(f.result.orderId, f.invoice.id, { card: 980, balance: 0 });
+      expect(account(f).signups[f.result.orderId].examChargeReviews).toEqual({ in_late: "pending" });
       const refund = { id: "re_late", payment_intent: f.payment.id, amount: 980, currency: "jpy", status: "succeeded" };
       f.refunds.push(refund);
       await f.service.receive(f.event("refund.updated", refund.id, "evt_reviewed_refund"), "refunded", f.provider);
       expect(account(f).payments[f.payment.id].refunds.re_late).toMatchObject({ amount: 980, state: "succeeded" });
+      expect(account(f).signups[f.result.orderId].examChargeReviews).toEqual({ in_late: "resolved" });
       expect(review).toHaveBeenCalledTimes(1);
     } else {
       expect(f.invoice).toMatchObject({ status: "void", auto_advance: false });

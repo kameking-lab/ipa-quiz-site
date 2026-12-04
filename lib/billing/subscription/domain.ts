@@ -7,7 +7,7 @@ export type EndingChange = { kind: "cancel" | "renew" } | { kind: "exam"; at: nu
 export type MemberEnding = { kind: "cancel"; at: number } | { kind: "renew" } | { kind: "exam"; at: number; renewalEnd: number };
 export type FullMonthEndCheck =
   | { kind: "pending" | "scheduled" | "superseded" }
-  | { kind: "ended"; cutoff: number; invoiceIds: string[]; reviewInvoiceIds: string[] };
+  | { kind: "ended"; cutoff: number; invoiceIds: string[]; reviewInvoiceIds: string[]; invoiceCheckFailed?: true };
 export interface SubscriptionManagement {
   orderId: string;
   periodEnd: string;
@@ -41,10 +41,11 @@ export interface Signup {
   examEndEnforced?: true;
   /** Next scheduled retry, including the lease held by an in-flight cron run. */
   examEndCheckAt?: number;
-  /** Invoice IDs awaiting the existing manual refund review. */
-  examChargeReviews?: Record<string, "pending" | "notified">;
+  /** Legacy `notified` entries still need verification of compensation. */
+  examChargeReviews?: Record<string, "pending" | "notified" | "resolved">;
   examWriteOffJobs?: string[];
   examFinalChecked?: true;
+  examDescriptionChecked?: true;
   /** Verified overlap retained for billing review after renewal is resolved. */
   appStoreOverlap?: { appStoreUserId: string; detectedAt: string; renewal: "pending" | "stopped" | "already_ending" | "discarded"; renewalAttempt?: number };
 }
@@ -85,11 +86,16 @@ export interface Invoice {
   examWaived?: true;
   /** Customer credit verified on this invoice. Cash allocations exclude this amount. */
   customerCredit?: number;
+  /** Card amount collected on a post-end invoice that has not been fully paid. */
+  examCollected?: number;
+  /** Invoice-linked balance compensation, verified during overcharge review. */
+  examBalanceRestored?: number;
   /** Paid allocations, not an assumption that a PaymentIntent belongs to exactly one invoice. */
   payments: { id: string; paymentId: string; amount: number }[];
 }
 export const invoiceCashDue = (invoice: Invoice) => invoice.amount + (invoice.carryover?.amount ?? 0)
   - (invoice.customerCredit ?? 0) - (invoice.deferredDebit?.amount ?? 0);
+export interface ExamChargeOutstanding { card: number; balance: number }
 export interface AppStorePurchase {
   id: string; expiresAt: string; attemptId?: string;
   /** Older reservations have no phase. Treat them as potentially presented to StoreKit. */
@@ -124,8 +130,11 @@ export interface MonthlyStore {
   purchaseTransaction<T>(userId: string, mode: Realm, sourceInstance: string, fn: (account: Account, members: Account[], verifiedMembers?: ReadonlySet<string>) => T | Promise<T>): Promise<T>;
   /** Another account (if any) that already started a free trial with this hashed card. */
   trialCardOwner(cardHash: string, mode: Realm, exceptUserId: string): Promise<string | null>;
+  claimTrialCard(cardHash: string, mode: Realm, subscriptionId: string): Promise<boolean>;
 }
 export interface Target { customerId: string; subscriptionIds: string[]; invoiceIds: string[]; sessionId?: string;
+  examReviewInvoiceIds?: string[];
+  skipLatestInvoice?: true;
   /** A verified refund/PI may be stored before its paid invoice allocation is visible. */
   unallocatedRefund?: true;
   risk?: { kind: "refund" | "dispute"; id: string; paymentId: string; signed?: { amount?: number; state: string } };
@@ -161,6 +170,7 @@ export interface MonthlyProvider {
   stopAppStoreOverlapRenewal?(subscriptionId: string, customerId: string, signup: Signup): Promise<number | null>;
   scheduleExamEnd?(subscriptionId: string, customerId: string, signup: Signup, now: number): Promise<"scheduled" | "ended" | "conflict" | "superseded">;
   checkFullMonthEnd?(subscriptionId: string, customerId: string, signup: Signup, now: number): Promise<FullMonthEndCheck>;
+  repairExamDescription?(subscriptionId: string, customerId: string, signup: Signup): Promise<void>;
   changeEnding?(subscriptionId: string, customerId: string, signup: Signup, change: EndingChange, now: number, beforeExtension?: () => Promise<void>): Promise<void>;
   endMemberExam?(subscriptionId: string, customerId: string, signup: Signup, now: number): Promise<void>;
   /** End a trial now so Stripe charges the first month immediately. */

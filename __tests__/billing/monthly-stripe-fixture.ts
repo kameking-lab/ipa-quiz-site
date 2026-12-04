@@ -107,6 +107,7 @@ export async function monthlyStripeFixture(options: { trialDays?: number; examEn
           Object.assign(sub, { cancel_at: cancelAt });
           sub.items.data[0].current_period_end = Math.min(sub.items.data[0].current_period_end, cancelAt);
         }
+        else if (body.has("description")) sub.description = body.get("description")!;
         else sub.cancel_at_period_end = true;
       }
       if (options?.method === "DELETE") Object.assign(sub, { status: "canceled", ended_at: clock.getTime() / 1000 });

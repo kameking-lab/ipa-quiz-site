@@ -4,9 +4,15 @@ import { MonthlyService, monthlyTerms } from "@/lib/billing/subscription/service
 
 export class MonthlyMemoryStore implements MonthlyStore {
   accounts = new Map<string, Account>(); fail = false; private queue = Promise.resolve();
+  private trialClaims = new Map<string, string>();
   async owner(customerId: string, mode: Realm) { return [...this.accounts.values()].find(a => a.mode === mode && a.customer?.id === customerId)?.userId ?? null; }
   async trialCardOwner(cardHash: string, mode: Realm, exceptUserId: string) {
     return [...this.accounts.values()].find(a => a.mode === mode && a.userId !== exceptUserId && a.trialCards?.[cardHash])?.userId ?? null;
+  }
+  async claimTrialCard(cardHash: string, mode: Realm, subscriptionId: string) {
+    const key = `${mode}:${cardHash}`;
+    if (!this.trialClaims.has(key)) this.trialClaims.set(key, subscriptionId);
+    return this.trialClaims.get(key) === subscriptionId;
   }
   purchaseTransaction<T>(userId: string, mode: Realm, source: string, fn: (account: Account, members: Account[]) => T | Promise<T>) {
     return this.transaction<T>(userId, mode, source, async account => fn(account, [account]));
