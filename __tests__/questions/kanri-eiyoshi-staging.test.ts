@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import round36Am from "@/data/qualification-staging/kanri-eiyoshi/round36-am.json";
+import round36Pm from "@/data/qualification-staging/kanri-eiyoshi/round36-pm.json";
 import round37Am from "@/data/qualification-staging/kanri-eiyoshi/round37-am.json";
 import round37Pm from "@/data/qualification-staging/kanri-eiyoshi/round37-pm.json";
 import round38Am from "@/data/qualification-staging/kanri-eiyoshi/round38-am.json";
@@ -24,17 +26,21 @@ const EXPECTED_38 =
   "55345324441333541525211244134122413534334232455353242313253325435342521222324323334442433353524255344144324224354442324555414553324533121223515212122232541223134253524144244132342243222334434343133324";
 const EXPECTED_37 =
   "51353412423511232123221354455345244235323332521331542434245432555324441145152245254532445423253354253444214233544355242552243242431451433545251224324453342542423141321214344311424443434523523244324424";
+const EXPECTED_36 =
+  "413412X2545432322235355555452313152554414341453254455433541252125544343441354532232241143332544542452144333441221322442441545433223541414422544222451454352523224322434452134422122441131323314122423424";
 const KEYS = ["ア", "イ", "ウ", "エ", "オ"] as const;
 const DIR = "data/qualification-staging/kanri-eiyoshi";
 
 interface Row {
   id: string; year: number; examDate: string; qNumber: number; session: string; question: string; choices: Record<string, string>;
-  answer: string; officialAnswerNumber: number; explanation: string; choiceExplanations: Record<string, string>;
+  answer: string | null; officialAnswerNumber: number | null; explanation: string; choiceExplanations: Record<string, string>;
   publicAllowed: boolean; hasImage: boolean; imageUrls?: string[]; sharedContext?: string; sourceTextSha256: string;
   caseLabel?: string; requiredSelections: number; sourcePages: number[];
 }
 
 describe.each([
+  { round: "36", year: 2022, examDate: "2022-02-27", am: round36Am, pm: round36Pm, expected: EXPECTED_36,
+    figures: [4, 50, 138, 171, 172, 180, 181, 182, 188, 189, 190, 191, 192, 193, 195, 197, 198] },
   { round: "37", year: 2023, examDate: "2023-02-26", am: round37Am, pm: round37Pm, expected: EXPECTED_37,
     figures: [4, 48, 67, 82, 88, 138, 139, 147, 152, 160, 161, 163, 174, 175, 176, 187, 188, 189, 190, 192, 198, 199, 200] },
   { round: "38", year: 2024, examDate: "2024-03-03", am: round38Am, pm: round38Pm, expected: EXPECTED_38,
@@ -64,11 +70,15 @@ describe.each([
   });
 
   it("matches every official answer", () => {
-    expect(rows.map(q => q.officialAnswerNumber).join("")).toBe(expected);
-    expect(officialAnswers[round].join("")).toBe(expected);
+    expect(rows.map(q => q.officialAnswerNumber ?? "X").join("")).toBe(expected);
+    expect(officialAnswers[round].map(answer => answer ?? "X").join("")).toBe(expected);
     for (const q of rows) {
+      if (q.officialAnswerNumber === null) {
+        expect(q.answer).toBeNull();
+        continue;
+      }
       expect(q.answer).toBe(KEYS[q.officialAnswerNumber - 1]);
-      expect(q.choices[q.answer]).toBeTruthy();
+      expect(q.choices[KEYS[q.officialAnswerNumber - 1]]).toBeTruthy();
       expect(q.requiredSelections).toBe(1);
     }
   });
@@ -102,7 +112,7 @@ describe.each([
 
   it("retains each shared case in the live questions", () => {
     const live = KANRI_EIYOSHI_QUESTIONS.filter(question => question.year === year);
-    expect(live).toHaveLength(200);
+    expect(live).toHaveLength(round === "36" ? 199 : 200);
     for (const row of rows.slice(170)) {
       expect(row.caseLabel).toContain(`「${row.qNumber}」`);
       expect(row.sharedContext?.length).toBeGreaterThan(30);
@@ -112,15 +122,20 @@ describe.each([
   });
 });
 
-it("includes all four rounds without exclusions or duplicate IDs", () => {
-  expect(manifest.sittings.map(sitting => sitting.round)).toEqual([40, 39, 38, 37]);
+it("includes five rounds with only the documented all-correct question excluded from live practice", () => {
+  expect(manifest.sittings.map(sitting => sitting.round)).toEqual([40, 39, 38, 37, 36]);
   expect(manifest.excludedSittings).toEqual([]);
-  expect(manifest.expectedQuestions).toBe(800);
-  expect(KANRI_EIYOSHI_QUESTIONS).toHaveLength(800);
-  expect(new Set(KANRI_EIYOSHI_QUESTIONS.map(question => question.id)).size).toBe(800);
+  expect(manifest.expectedQuestions).toBe(1000);
+  expect(KANRI_EIYOSHI_QUESTIONS).toHaveLength(manifest.expectedLiveQuestions);
+  expect(new Set(KANRI_EIYOSHI_QUESTIONS.map(question => question.id)).size).toBe(999);
+  const notice = manifest.sourceFiles.find(source => source.round === 36 && source.kind === "notice");
+  expect(round36Am[6]).toMatchObject({ qNumber: 7, answer: null, officialAnswerNumber: null, scoring: "all-correct", scoringNoticeUrl: notice?.url });
+  expect(sourceAudit.round36.scoringExceptions).toEqual([expect.objectContaining({ qNumber: 7, officialAnswerText: "解なし", excludedFromLive: true })]);
+  expect(KANRI_EIYOSHI_QUESTIONS.some(question => question.id === round36Am[6].id)).toBe(false);
 });
 
 it.each([
+  { round: 36, rows: [...round36Am, ...round36Pm] },
   { round: 37, rows: [...round37Am, ...round37Pm] },
   { round: 38, rows: [...round38Am, ...round38Pm] },
 ])("keeps 第$round 回 provenance on both staging and live questions", ({ round, rows }) => {
@@ -135,9 +150,19 @@ it.each([
       subject: `第${round}回 ${row.session === "am" ? "午前" : "午後"}`, sourcePdfUrl: pdfUrl, sourceAnswerUrl: answerUrl,
     });
     const projected = KANRI_EIYOSHI_QUESTIONS.find(question => question.id === row.id);
+    if (round === 36 && row.qNumber === 7) continue;
     expect(projected).toMatchObject({ sourcePdfUrl: pdfUrl, sourceAnswerUrl: answerUrl });
     expect(projected).not.toHaveProperty("publicationStatus");
   }
+});
+
+it("preserves 第36回 formula images, printed units and prior-question context", () => {
+  expect(round36Am[49]).toMatchObject({ hasImage: true, imageUrls: ["assets/36-am-p18.webp"] });
+  expect(round36Am[58].choices.イ).toContain("γ─アミノ酪酸");
+  expect(round36Pm[126 - 97].question).toContain("m²");
+  expect(round36Pm[130 - 97].choices.ウ).toBe("ビタミン D 4 μg");
+  expect(round36Pm[180 - 97]).toMatchObject({ sharedContext: expect.stringContaining("【問180の優先する改善項目】水分"), imageUrls: ["assets/36-pm-p37.webp"] });
+  expect(round36Pm[189 - 97]).toMatchObject({ sharedContext: expect.stringContaining("98％"), imageUrls: ["assets/36-pm-p43.webp"] });
 });
 
 it("preserves 第37回 printed units and wrapped columns", () => {
