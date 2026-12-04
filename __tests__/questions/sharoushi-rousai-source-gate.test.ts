@@ -4,11 +4,13 @@ import { SHAROUSHI_QUESTIONS } from "@/data/questions/sharoushi";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { findQuestionByRoute, questionPagePath } from "@/lib/seo/question-url";
 import { getSitemapQuestions } from "@/lib/seo/sitemap-pagination";
+import { getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
 
 describe("社労士 労災保険法・徴収法の公式根拠ゲート", () => {
   it("公式正答Bの2025年問7を独立した労災セッションで保持する", () => {
     const rousai = SHAROUSHI_QUESTIONS.filter((q) => q.session === "rousai" && (q.year === 2025 || q.year === 2026));
-    expect(rousai.map((q) => `${q.year}-${q.qNumber}`)).toEqual(["2026-1", "2026-2", "2026-3", "2026-4", "2026-5", "2026-6", "2026-7", "2026-8", "2026-9", "2026-10", "2025-1", "2025-2", "2025-3", "2025-4", "2025-5", "2025-6", "2025-7", "2025-9", "2025-10"]);
+    expect(rousai.map((q) => `${q.year}-${q.qNumber}`)).toEqual([2026, 2025].flatMap(year =>
+      Array.from({ length: 10 }, (_, index) => `${year}-${index + 1}`)));
     const q = rousai.find((item) => item.year === 2025 && item.qNumber === 7)!;
     expect(q.officialAnswerNumber).toBe("B");
     expect(q.answer).toBe("イ");
@@ -60,19 +62,22 @@ describe("社労士 労災保険法・徴収法の公式根拠ゲート", () => 
       { year: 2026, session: "koyou", qNumber: 9, officialAnswerNumber: "E" },
       { year: 2025, session: "kenpo", qNumber: 9, officialAnswerNumber: "B" },
     ];
-    const published = SHAROUSHI_QUESTIONS.filter((q) => q.session === "koyou" || q.session === "kenpo");
-    expect(published).toHaveLength(76);
-    expect(published.map(({ year, session, qNumber, officialAnswerNumber }) => ({ year, session, qNumber, officialAnswerNumber }))).toEqual(expect.arrayContaining(expected));
-    for (const q of published) {
+    const questions = SHAROUSHI_QUESTIONS.filter((q) => q.session === "koyou" || q.session === "kenpo");
+    const publicQuestions = getQuestionsByExamStrict("sharoushi");
+    expect(questions).toHaveLength(80);
+    expect(publicQuestions.filter((q) => q.session === "koyou" || q.session === "kenpo")).toHaveLength(79);
+    expect(questions.map(({ year, session, qNumber, officialAnswerNumber }) => ({ year, session, qNumber, officialAnswerNumber }))).toEqual(expect.arrayContaining(expected));
+    for (const q of questions) {
       expect(Object.keys(q.choices ?? {})).toEqual(["ア", "イ", "ウ", "エ", "オ"]);
       expect(Object.keys(q.choiceExplanations ?? {})).toEqual(["ア", "イ", "ウ", "エ", "オ"]);
-      expect(isPracticeReadyQuestion(q)).toBe(true);
-      expect(findQuestionByRoute(ALL_QUESTIONS, {
+      const shouldPublish = q.id !== "sharoushi-2025-annual-koyou-q2";
+      expect(isPracticeReadyQuestion(q), q.id).toBe(shouldPublish);
+      expect(findQuestionByRoute(publicQuestions, {
         exam: "sharoushi", yearSeason: `${q.year}-annual`, section: q.session, qnum: `q${q.qNumber}`,
-      })?.id).toBe(q.id);
-      expect(getSitemapQuestions().some((item) => item.id === q.id)).toBe(true);
+      })?.id, q.id).toBe(shouldPublish ? q.id : undefined);
+      expect(getSitemapQuestions().some((item) => item.id === q.id), q.id).toBe(shouldPublish);
     }
-    const late = published.find((q) => q.year === 2026 && q.session === "koyou" && q.qNumber === 9)!;
+    const late = questions.find((q) => q.year === 2026 && q.session === "koyou" && q.qNumber === 9)!;
     expect(late.explanation).toContain("1,380円");
     expect(late.explanation).toContain("1,320円");
     expect(late.explanation).toContain("1,300円");

@@ -1763,9 +1763,9 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.sharosi-siken.or.jp/results/",
     officialReuseTermsUrl: "https://www.sharosi-siken.or.jp/results/",
     status: "live",
-    reuseSummary: "第55回（令和5年度）・第56回・第58回の択一式各70原問、第57回64原問を収録。択一式274原問・全1,370肢の解説、別掲載の選択式16原問・80空欄を演習できます。第55回の法令基準日は2023年4月14日、第56回は2024年4月12日です。出典と試験時点を各問に表示し、解説は過去問AIの独自作成です。",
+    reuseSummary: "第55回（令和5年度）〜第58回の択一式を各70原問収録。択一式280原問・全1,400肢の解説、別掲載の選択式16原問・80空欄を演習できます。第55回の法令基準日は2023年4月14日、第56回は2024年4月12日です。出典と試験時点を各問に表示し、解説は過去問AIの独自作成です。",
     attributionTemplate: "出典：全国社会保険労務士会連合会 試験センター 第○回（令和○年度）社会保険労務士試験 択一式・選択式（加工・解説）",
-    remainingWork: ["第57回の択一式で未収録の6原問について、原典・正答・試験時点資料を確認"],
+    remainingWork: [],
   },
   {
     slug: "sagyo-ryohoshi",

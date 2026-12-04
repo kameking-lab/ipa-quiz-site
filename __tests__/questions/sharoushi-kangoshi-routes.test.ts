@@ -13,6 +13,7 @@ const questionsForExam = (exam: (typeof exams)[number]) =>
   exam === "sharoushi" ? SHAROUSHI_QUESTIONS : KANGOSHI_QUESTIONS;
 const allQuestions = [...SHAROUSHI_QUESTIONS, ...KANGOSHI_QUESTIONS];
 const questionsById = new Map(allQuestions.map((q) => [q.id, q] as const));
+const heldQuestionIds = new Set(["sharoushi-2025-annual-koyou-q2", "sharoushi-2025-annual-ippan-q5"]);
 const routeCases = allQuestions.map((q) => [
   q.id,
   { exam: q.exam, yearSeason: q.year + "-" + q.season, section: q.session, qnum: "q" + q.qNumber },
@@ -27,12 +28,18 @@ const poolCases = exams.flatMap((exam) => [
 ]);
 
 describe("merged labor consultant and nurse routes", () => {
-  it.each(routeCases)("%s serves its question route", async (id, route) => {
+  it.each(routeCases)("%s respects its question route visibility", async (id, route) => {
     const q = questionsById.get(id);
     if (!q) throw new Error("Missing question: " + id);
     const params = Promise.resolve(route);
-    expect((await generateMetadata({ params })).alternates?.canonical).toContain(questionPagePath(q));
-    expect(isValidElement(await QuestionPage({ params }))).toBe(true);
+    const metadata = await generateMetadata({ params });
+    expect(metadata.alternates?.canonical).toContain(questionPagePath(q));
+    if (heldQuestionIds.has(id)) {
+      expect(metadata.robots).toMatchObject({ index: false });
+      await expect(QuestionPage({ params })).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+    } else {
+      expect(isValidElement(await QuestionPage({ params }))).toBe(true);
+    }
   });
 
   it.each(poolCases)("$label keeps the selected quiz pool", async ({ exam, session }) => {

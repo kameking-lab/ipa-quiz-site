@@ -48,6 +48,7 @@ import ippan2026 from "./ippan-2026-annual.json";
 import remainingVerified from "./remaining-verified-20261011.json";
 
 import supplement2026 from "./2026-annual-supplement.json";
+import supplement2025 from "./2025-annual-supplement.json";
 
 const correctedExplanations: Partial<Record<string, Pick<Question, "explanation" | "choiceExplanations">>> = explanationCorrections;
 
@@ -84,6 +85,7 @@ export const SHAROUSHI_SOURCE_QUESTIONS: Question[] = [
   ...(kokunen2025 as Question[]),
   ...(kokunen2026 as Question[]),
   ...(remainingVerified as Question[]),
+  ...(supplement2025 as Question[]),
   ...(supplement2026 as Question[]),
 ].sort((a, b) => b.year - a.year || a.session.localeCompare(b.session) || a.qNumber - b.qNumber);
 

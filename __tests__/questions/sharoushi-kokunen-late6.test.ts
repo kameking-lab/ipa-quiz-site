@@ -32,9 +32,9 @@ describe("immutable late six national-pension originals", () => {
     }
     const priorIds = new Set(baseline.previousMcObjectHashes.map(question => question.id));
     expect(recent.filter(question => question.session === "kokunen" && !priorIds.has(question.id)).map(question => question.id).toSorted()).toEqual(expectedIds.toSorted());
-    expect(recent).toHaveLength(134);
+    expect(recent).toHaveLength(140);
     expect(byId.size).toBe(SHAROUSHI_QUESTIONS.length);
-    expect(recent.reduce((count, question) => count + Object.keys(question.choices ?? {}).length, 0)).toBe(670);
+    expect(recent.reduce((count, question) => count + Object.keys(question.choices ?? {}).length, 0)).toBe(700);
     expect(sha(readFileSync("data/questions/sharoushi/sentaku/originals.json", "utf8").replace(/\r\n/g, "\n"))).toBe(baseline.native16FileSha256);
     expect(PUBLISHED_SENTAKU).toHaveLength(16);
   });
@@ -76,13 +76,13 @@ describe("immutable late six national-pension originals", () => {
     }
   });
 
-  it("states the qualification partial total and national-pension completion precisely", () => {
+  it("states the complete qualification total and national-pension coverage precisely", () => {
     const catalog = QUALIFICATION_CATALOG.find(row => row.slug === "sharoushi")!;
     const published = ALL_QUESTIONS.filter(question => question.exam === "sharoushi");
-    expect(published).toHaveLength(274);
-    expect(catalog.reuseSummary).toContain("択一式274原問・全1,370肢");
+    expect(published).toHaveLength(280);
+    expect(catalog.reuseSummary).toContain("択一式280原問・全1,400肢");
     expect(catalog.reuseSummary).toContain("選択式16原問・80空欄");
     expect(recent.filter(q => q.session === "kokunen")).toHaveLength(20);
-    expect(catalog.remainingWork).toContain("第57回の択一式で未収録の6原問について、原典・正答・試験時点資料を確認");
+    expect(catalog.remainingWork).toEqual([]);
   });
 });

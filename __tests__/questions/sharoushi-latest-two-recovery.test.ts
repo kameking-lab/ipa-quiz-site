@@ -5,6 +5,7 @@ import type { Question } from "@/lib/questions/types";
 import { SHAROUSHI_QUESTIONS } from "@/data/questions/sharoushi";
 import { ALL_QUESTIONS } from "@/data/questions";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
+import { getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
 import { findQuestionByRoute } from "@/lib/seo/question-url";
 import { getSitemapQuestions } from "@/lib/seo/sitemap-pagination";
 import recovered from "@/docs/candidates/sharoushi-latest-two-20261011/questions.json";
@@ -14,9 +15,13 @@ import literalQa from "@/docs/candidates/sharoushi-latest-two-20261011/source-li
 import official from "@/docs/candidates/sharoushi-latest-two-20261011/official-answer-tables.json";
 import held from "@/docs/candidates/sharoushi-latest-two-20261011/review-held-20261110.json";
 import ready from "@/data/questions/sharoushi/remaining-verified-20261011.json";
+import sources2025 from "@/data/questions/sharoushi/2025-annual-sources.json";
+import { EXAM_CONFIGS } from "@/lib/exam-config";
 
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 const kana = ["ア", "イ", "ウ", "エ", "オ"];
+const held2025 = new Set(["sharoushi-2025-annual-koyou-q2", "sharoushi-2025-annual-ippan-q5"]);
+const verified2025 = new Set(sources2025.selectedQuestions.map(row => row.id).filter(id => !held2025.has(id)));
 const verified2026: Record<string, string> = {
   "sharoushi-2026-annual-ippan-q5": "A",
   "sharoushi-2026-annual-ippan-q8": "B",
@@ -63,15 +68,16 @@ describe("Sharoushi saved-original recovery", () => {
 
   it("keeps the remaining unresolved questions out of public routes and sitemap", () => {
     expect(recovered).toHaveLength(2);
-    const publicIds = new Set(ALL_QUESTIONS.map(q => q.id));
+    const publicQuestions = getQuestionsByExamStrict("sharoushi");
+    const publicIds = new Set(publicQuestions.map(q => q.id));
     const sitemapIds = new Set(getSitemapQuestions().map(q => q.id));
     for (const question of [...recovered, ...held] as Question[]) {
       expect(question.needsReview).toBe(true);
       expect(isPracticeReadyQuestion(question)).toBe(false);
-      if (!Object.hasOwn(verified2026, question.id)) {
+      if (!verified2025.has(question.id) && !Object.hasOwn(verified2026, question.id)) {
         expect(publicIds.has(question.id)).toBe(false);
         expect(sitemapIds.has(question.id)).toBe(false);
-        expect(findQuestionByRoute(ALL_QUESTIONS, {exam: "sharoushi", yearSeason: `${question.year}-annual`, section: question.session, qnum: `q${question.qNumber}`})).toBeUndefined();
+        expect(findQuestionByRoute(publicQuestions, {exam: "sharoushi", yearSeason: `${question.year}-annual`, section: question.session, qnum: `q${question.qNumber}`})).toBeUndefined();
       }
       expect(Object.keys(question.choices ?? {})).toEqual(kana);
       expect(Object.keys(question.choiceExplanations ?? {})).toEqual(kana);
@@ -86,11 +92,42 @@ describe("Sharoushi saved-original recovery", () => {
     const stopped = manifest.rows.filter(q => !q.recoveredPayload);
     expect(stopped.map(q => q.id).sort()).toEqual(["sharoushi-2025-annual-ippan-q5", "sharoushi-2026-annual-ippan-q5"]);
     for (const row of stopped) {
-      if (!Object.hasOwn(verified2026, row.id)) expect(publicIds.has(row.id)).toBe(false);
+      if (!verified2025.has(row.id) && !Object.hasOwn(verified2026, row.id)) expect(publicIds.has(row.id)).toBe(false);
       expect(recovered.some(q => q.id === row.id)).toBe(false);
     }
     expect(manifest.externalSendStoppedChoices).toHaveLength(3);
     expect(manifest.additionalSameReasonStopsPreserved).toEqual(["sharoushi-2025-annual-koyou-q2:dated-manual", "sharoushi-2026-annual-kounen-q4:E-period"]);
+  });
+
+  it("completes the 2025 source paper and publishes four of its six additions", () => {
+    const paper = SHAROUSHI_QUESTIONS.filter(question => question.year === 2025 && question.season === "annual");
+    const byId = new Map(paper.map(question => [question.id, question]));
+    expect(paper).toHaveLength(70);
+    expect(byId.size).toBe(70);
+    for (const { session, expectedQuestions } of EXAM_CONFIGS.sharoushi.sessions) {
+      expect(paper.filter(question => question.session === session).map(question => question.qNumber))
+        .toEqual(Array.from({ length: expectedQuestions }, (_, index) => index + 1));
+    }
+    expect(sources2025.selectedQuestions).toHaveLength(6);
+    expect(verified2025.size).toBe(4);
+    const publicQuestions = getQuestionsByExamStrict("sharoushi");
+    const sitemapIds = new Set(getSitemapQuestions().map(question => question.id));
+    for (const row of sources2025.selectedQuestions) {
+      const question = byId.get(row.id)!;
+      expect(question.sourcePdfUrl).toBe(`${sources2025.questionSource.url}#page=${row.pdfPage}`);
+      expect(question.sourceAnswerUrl).toBe(sources2025.answerSource.url);
+      expect(question.officialAnswerNumber).toBe(row.officialAnswerNumber);
+      expect(question.answer).toBe(kana["ABCDE".indexOf(row.officialAnswerNumber)]);
+      expect(question.lawReferenceDate).toBe(sources2025.lawReferenceDate);
+      expect(Object.keys(question.choiceExplanations ?? {})).toEqual(kana);
+      const shouldPublish = !held2025.has(row.id);
+      expect(Boolean(question.needsReview), row.id).toBe(!shouldPublish);
+      expect(isPracticeReadyQuestion(question), row.id).toBe(shouldPublish);
+      expect(sitemapIds.has(row.id), row.id).toBe(shouldPublish);
+      expect(findQuestionByRoute(publicQuestions, {
+        exam: "sharoushi", yearSeason: "2025-annual", section: row.session, qnum: `q${row.qNumber}`,
+      })?.id, row.id).toBe(shouldPublish ? row.id : undefined);
+    }
   });
 
   it("fills the four verified gaps with official answers and complete explanations", () => {
