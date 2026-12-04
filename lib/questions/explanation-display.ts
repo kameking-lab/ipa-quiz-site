@@ -1,6 +1,6 @@
 import { CHOICE_KEYS } from "./answers";
 import { choiceDisplayLabel, officialChoiceStyle } from "./display";
-import type { ChoiceKey, Question } from "./types";
+import type { ChoiceKey, ExamCode, Question } from "./types";
 
 const kana = "[アイウエオカキクケコサシスセソタ]";
 const explicitChoice = new RegExp(`(選択肢[ 　]*)(?:「(${kana})」|[（(](${kana})[）)]|(${kana})(?![ァ-ヿー]))`, "gu");
@@ -14,11 +14,14 @@ function comparableLabel(label: string) {
 }
 
 /** Relabel explicit choice references. Bare kana can identify statements or blanks in the question. */
-export function displayQuestionExplanation(question: Pick<Question, "exam" | "sourcePdfUrl" | "choices" | "answer" | "type"> & Partial<Pick<Question, "qNumber">>, text: string | undefined, omitAnswerLead = false): string {
-  const original = question.exam === "kaikeishi"
+type ExplanationQuestion = Pick<Question, "exam" | "sourcePdfUrl" | "choices" | "answer" | "type"> & Partial<Pick<Question, "qNumber">>;
+
+export function displayQuestionExplanation(question: ExamCode | ExplanationQuestion, text: string | undefined, omitAnswerLead = false): string {
+  const exam = typeof question === "string" ? question : question.exam;
+  const original = exam === "kaikeishi"
     ? (text ?? "").replaceAll("個々の根拠はstatementAssessmentsを参照。", "各記述の解説を参照。")
     : text ?? "";
-  if (question.type !== "multiple-choice" || !question.choices || !original) return original;
+  if (typeof question === "string" || question.type !== "multiple-choice" || !question.choices || !original) return original;
   const display = (key: ChoiceKey) => choiceDisplayLabel(question, key);
   let prose = original.replace(explicitChoice, (match, prefix: string, quoted?: ChoiceKey, wrapped?: ChoiceKey, bare?: ChoiceKey) => {
     const key = (quoted ?? wrapped ?? bare)!;

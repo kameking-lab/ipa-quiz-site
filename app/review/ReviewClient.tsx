@@ -14,11 +14,11 @@ import { usePlanCatalog } from "@/lib/study-plan/use-plan-catalog";
 import { readLastQuestion } from "@/lib/storage/last-question";
 import { examLabel, formatYearSeason } from "@/lib/utils";
 import { quizBackHref, practiceSessionLabel } from "@/lib/questions/practice-session";
-import type { Session } from "@/lib/questions/types";
+import type { ExamCode, Session } from "@/lib/questions/types";
 
 function questionLabel(q: CatalogQuestion) {
   if (q.paperTitle) return [q.year + "年度", q.paperTitle, "問" + q.qNumber].join(" ");
-  return [formatYearSeason(q.year, q.season, q.exam), practiceSessionLabel(q.session as Session, q.exam), "問" + q.qNumber + (q.part ?? "")].join(" ");
+  return [formatYearSeason(q.year, q.season, q.exam), practiceSessionLabel(q.session as Session, q.exam as ExamCode), "問" + q.qNumber + (q.part ?? "")].join(" ");
 }
 
 export function ReviewClient({ examFromQuery, returnTo, items = [] }: {
