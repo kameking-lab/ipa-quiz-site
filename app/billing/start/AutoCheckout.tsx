@@ -11,7 +11,7 @@ import { MonthlyLegalLinks, MonthlyPrice } from "@/components/billing/MonthlyOff
 import { ExamEndFields, type RenewalChoice, type PublishedExamDates } from "@/components/billing/ExamEndFields";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { dayNumber } from "@/lib/study-plan/pace";
-import { defaultPublishedExamDate, examDateLabel, examEndTimestamp, fullMonthExamFixedDates, fullMonthExamPaymentTerms, fullMonthExamQuoteLabels, fullMonthExamQuoteStart, nextJstDate, trialFirstChargeAt } from "@/lib/billing/exam-end";
+import { defaultPublishedExamDate, examDateLabel, examEndTimestamp, fullMonthExamFixedDates, fullMonthExamQuote, fullMonthExamQuoteStart, nextJstDate, trialFirstChargeAt } from "@/lib/billing/exam-end";
 import { fetchPublishedExamDates, readCheckoutExamPlan } from "@/lib/billing/exam-end-client";
 import { createHistoryStore } from "@/lib/storage/history";
 import { readLastQuestion } from "@/lib/storage/last-question";
@@ -44,14 +44,12 @@ function examPaymentTerms(date: string | null, quote: Date | null, fullMonth: bo
   if (anchor === null || !requestedEnd) {
     return <>今日{monthlyAmount}、以後1か月ごとに{monthlyAmount}。受験日のあと、次の更新日に請求なしで終了。</>;
   }
-  const { charges, ending } = fullMonthExamQuoteLabels(anchor, requestedEnd, PLAN_OFFER.priceYen);
-  const renewal = fullMonthExamFixedDates(anchor, requestedEnd, PLAN_OFFER.priceYen)?.renewal;
-  return <>
-    {fullMonthExamPaymentTerms(PLAN_OFFER.priceYen)}
-    {renewal && <span className="block">更新の請求日は{renewal}です。</span>}
-    <span className="block">支払総額 {charges}（税込）</span>
-    <span className="block">終了予定日 {ending}。決済時刻で終了日・回数が確定します。</span>
-  </>;
+  const fixed = fullMonthExamFixedDates(anchor, requestedEnd, PLAN_OFFER.priceYen);
+  if (fixed) return <>今日{monthlyAmount}{fixed.renewal && <>、{fixed.renewal}に{monthlyAmount}</>}
+    <span className="whitespace-nowrap">（合計{fixed.total}）</span>。<span className="whitespace-nowrap">試験後の{fixed.end}</span>に自動終了。</>;
+  const { minCount, maxCount } = fullMonthExamQuote(anchor, requestedEnd);
+  const count = minCount === maxCount ? minCount : `${minCount}〜${maxCount}`;
+  return <>今日{monthlyAmount}{maxCount > 1 && <>、以後1か月ごとに{monthlyAmount}</>}（終了までに<span className="whitespace-nowrap">計{count}回</span>）。試験後の更新日に自動終了。</>;
 }
 
 export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate = today, exam, officialDates, quotedAt,
@@ -165,12 +163,9 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
       if (!navigating) { started.current = false; setPending(false); }
     }
   }
-  const trialTerms = <>
-    {trialDays > 0
-      ? <>初回{trialDays}日間無料（アカウント・カード<span className="whitespace-nowrap">各1回</span>）。無料期間終了時に{monthlyAmount}、以後毎月{monthlyAmount}を自動更新。期間内の解約は請求なし。以前に無料期間を使ったカードでは申込時に{monthlyAmount}。</>
-      : <>今日{monthlyAmount}、以後毎月{monthlyAmount}を自動更新。</>}
-    解約は契約管理から。
-  </>;
+  const trialTerms = trialDays > 0
+    ? <>初回{trialDays}日間無料（アカウント・カード<span className="whitespace-nowrap">各1回</span>）。<span className="whitespace-nowrap">無料が終わる日に{monthlyAmount}</span>、以後毎月{monthlyAmount}を自動更新。期間内の解約は請求なし。</>
+    : <>今日{monthlyAmount}、以後毎月{monthlyAmount}を自動更新。</>;
   const offeredDate = renewal === "exam" ? valid ? selectedDate : null : planDate ?? defaultSession?.date ?? null;
   return <form onSubmit={submit} className="p3-page p3-limit mx-auto w-full max-w-md space-y-4 sm:py-4">
     <div className="space-y-1"><h1 className="text-2xl font-bold">使う期間を選ぶ</h1><MonthlyPrice compact /></div>
