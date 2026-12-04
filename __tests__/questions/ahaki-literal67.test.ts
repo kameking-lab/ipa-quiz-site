@@ -44,10 +44,14 @@ describe("Ahaki original-image literal delta", () => {
     expect(pair).toContain("脳梗塞");
     expect(pair.split("78 歳の男性")).toHaveLength(2);
   });
-  it("retains verified Greek glyphs and excludes the original still on hold", () => {
+  it("retains verified Greek glyphs and the rechecked 2025 afternoon question", () => {
     expect(byId.get("ahaki-anma-2025-annual-am-q29")!.choices).toEqual({ ア: "α 波", イ: "β 波", ウ: "θ 波", エ: "δ 波" });
     expect(byId.get("ahaki-hari-kyu-2026-annual-pm-q179")!.choices?.ウ).toBe("Aδ線維");
-    expect(byId.has("ahaki-anma-2025-annual-pm-q124")).toBe(false);
+    expect(byId.get("ahaki-anma-2025-annual-pm-q124")).toMatchObject({
+      answer: "イ",
+      sourcePdfUrl: "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_33_anma_pm.pdf#page=13",
+      sourceAnswerUrl: "https://ahaki.or.jp/examination/2025/33/seito-a.html",
+    });
     expect(proof.newModelRequests).toBe(0);
     expect(proof.publication).toBe(false);
   });

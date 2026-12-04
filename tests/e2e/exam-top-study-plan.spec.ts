@@ -27,7 +27,8 @@ test("an official date opens the shared sheet on the exam hub", async ({ page })
   await mockSchedule(page, [officialSession]);
   await page.goto("/fe");
   const row = page.getByRole("region", { name: "試験日程" });
-  await expect(row).toContainText("試験日 2027-02-28");
+  await expect(row).toContainText("試験日 2027年2月28日（日）");
+  await expect(row.locator("time").first()).toHaveAttribute("datetime", publishedDate);
   await expect(row).toContainText("試験まであと98日");
   await expect(row.getByRole("link", { name: "申込方法は次の資格で確認" }))
     .toHaveAttribute("href", /tsugino-shikaku\.jp\/shikaku\/kihon-joho\?/);
@@ -54,8 +55,9 @@ test("the incoming date takes priority and the saved plan hides the row on retur
   const url = "/fe?examDate=" + linkedDate + "&utm_source=tsugino";
   await page.goto(url);
   const row = page.getByRole("region", { name: "試験日程" });
-  await expect(row).toContainText("受験予定日 2027-03-12");
-  await expect(row).toContainText("試験まであと110日");
+  await expect(row).toContainText("受験予定日 2027年3月12日（金）");
+  await expect(row.locator("time").first()).toHaveAttribute("datetime", linkedDate);
+  await expect(row.getByText(/試験まであと/)).toHaveCount(0);
   await row.getByRole("button", { name: planButton }).click();
   const sheet = page.getByRole("dialog", { name: "学習計画を作る" });
   await expect(sheet.getByRole("combobox", { name: "受ける資格" })).toHaveValue("fe");
@@ -108,12 +110,13 @@ for (const scenario of [
     await expect(row.getByRole("link")).toHaveCount(1);
     await expect(row.getByRole("button")).toHaveCount(1);
     if ("estimated" in scenario) {
-      await expect(row.getByText("試験まであと98日（見込み）", { exact: true })).toBeVisible();
+      await expect(row).toContainText("試験日 2027年2月28日（日）（見込み）");
+      await expect(row.getByText(/試験まであと/)).toHaveCount(0);
       await expect(row.getByText("2025年度の同じ回をもとに推定", { exact: true })).toHaveCount(1);
       expect((await row.innerText()).match(/（見込み）/g)).toHaveLength(2);
     }
     if (scenario.name === "04-open") {
-      await expect(row).toContainText("申込期間 2026-11-18〜2026-11-26");
+      await expect(row).toContainText("申込期間 2026年11月18日〜26日");
       await expect(row.getByText("申込締切まであと4日", { exact: true })).toBeVisible();
     }
     if (scenario.name === "05-closed") await expect(row.getByText(/申込締切まであと/)).toHaveCount(0);

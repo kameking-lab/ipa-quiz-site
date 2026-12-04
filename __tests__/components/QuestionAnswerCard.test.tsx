@@ -34,7 +34,7 @@ describe("QuestionAnswerCard — solve in place", () => {
   it("shows the official circle answer for a mixed-format mechanical-maintenance paper", () => {
     const q = KIKAI_HOZEN_DENKI1_QUESTIONS.find(q => q.officialAnswerNumber === "○" && Object.keys(q.choices ?? {}).length === 2)!;
     render(<QuestionAnswerCard {...baseProps} question={q} questionId={q.id} choices={q.choices!} answerKey={q.answer as ChoiceKey} exam={q.exam} year={q.year} season={q.season} session={q.session} qNumber={q.qNumber} />);
-    fireEvent.click(screen.getByRole("radio", { name: /選択肢 イ/ }));
+    fireEvent.click(screen.getByRole("radio", { name: /^選択肢 ×:/ }));
     expect(feedback().getByText("不正解 — 正解は ○")).toBeVisible();
   });
   it("answers a public five-choice Denken3 question with official labels and keyboard 5", () => {

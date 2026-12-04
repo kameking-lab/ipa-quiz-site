@@ -39,17 +39,20 @@ describe("ExplanationCard learning continuity", () => {
     expect(screen.getByText(/正解: b・c \/ あなた: b・c/)).toBeInTheDocument();
   });
   it.each([
-    ["tohan", "ウ", "結論: 正解は(3)です。"],
-    ["denken3", "ウ", "結論: 正解は(3)です。"],
-    ["kaigo", "ウ", "結論: 正解は3です。"],
-    ["st", "イ", "結論: 正解はイです。"],
-  ] as const)("shows the complete conclusion for %s", (exam, answer, conclusion) => {
-    render(<ExplanationCard {...props} question={{ ...question, exam, answer }} />);
-    expect(screen.getByText(conclusion, { exact: true })).toBeInTheDocument();
+    ["tohan", "ウ", "(3)"],
+    ["denken3", "ウ", "(3)"],
+    ["kaigo", "ウ", "3"],
+    ["st", "イ", "イ"],
+  ] as const)("shows the printed answer once with the substantive explanation for %s", (exam, answer, label) => {
+    const explanation = `結論: 正解は${answer}です。プロモーションに対応するのはコミュニケーションです。`;
+    render(<ExplanationCard {...props} selected="" question={{ ...question, exam, answer, explanation }} />);
+    expect(screen.getByText(`正解: ${label}`, { exact: true })).toBeInTheDocument();
+    expect(screen.getByText("プロモーションに対応するのはコミュニケーションです。")).toBeInTheDocument();
+    expect(screen.queryByText(/結論: 正解は/)).not.toBeInTheDocument();
   });
   it("shows a substantive explanation even when it starts with the correct answer", () => {
     render(<ExplanationCard {...props} />);
-    expect(screen.getByText(question.explanation)).toBeInTheDocument();
+    expect(screen.getByText("プロモーションに対応するのはコミュニケーションです。")).toBeInTheDocument();
     expect(screen.queryByText(/解説は準備中/)).not.toBeInTheDocument();
   });
   it("shows the selected wrong choice reason before the all-choice list", () => {

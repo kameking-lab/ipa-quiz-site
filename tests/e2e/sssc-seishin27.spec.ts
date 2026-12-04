@@ -24,8 +24,11 @@ test.describe("精神保健福祉士 第27回", () => {
     const html = await (await request.get("/q/seishin/2024-annual/kyotsu/q1")).text();
     expect(html).toMatch(/<link rel="canonical" href="[^"]*\/q\/shakai\/2024-annual\/kyotsu\/q1"/);
     for (const n of [4, 69, 76]) {
-      expect((await request.get(`/q/seishin/2024-annual/kyotsu/q${n}`)).status(), `q${n}`).toBe(404);
-      expect((await request.get(`/q/shakai/2024-annual/kyotsu/q${n}`)).status(), `shakai q${n}`).toBe(404);
+      const canonical = `/q/shakai/2024-annual/kyotsu/q${n}`;
+      const shared = await request.get(`/q/seishin/2024-annual/kyotsu/q${n}`);
+      expect(shared.status(), `seishin q${n}`).toBe(200);
+      expect(await shared.text()).toContain(`<link rel="canonical" href="https://www.kakomon-ai.jp${canonical}"`);
+      expect((await request.get(canonical)).status(), `shakai q${n}`).toBe(200);
     }
   });
 });

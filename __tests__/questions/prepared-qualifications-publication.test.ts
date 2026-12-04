@@ -14,6 +14,8 @@ import { choiceDisplayLabel } from "@/lib/questions/display";
 import { questionSourceEdition } from "@/lib/questions/source-label";
 import { getHomeDirectory } from "@/lib/home/home-directory";
 import QualificationsPage from "@/app/qualifications/page";
+import QualificationGroupPage from "@/app/qualifications/[slug]/page";
+import { qualificationGroupMember, qualificationGroupPath } from "@/lib/qualifications/groups";
 import { generateStaticParams, generateMetadata } from "@/app/[exam]/page";
 import { getAvailableExams, getQuestionsByExamStrict, groupByYearSeason } from "@/lib/seo/exam-meta";
 import { questionPagePath, findQuestionByRoute } from "@/lib/seo/question-url";
@@ -34,7 +36,7 @@ describe("eight prepared qualifications are published", () => {
   const examSitemap = renderExamsSitemapXml();
   const questionSitemap = questionSitemapChunks().map(({ id }) => renderQuestionsSitemapChunkXml(id)).join("");
 
-  it("renders all eight qualification cards and includes each hub in static generation", async () => {
+  it("links to all eight qualifications from the directory and includes each hub in static generation", async () => {
     const doc = new DOMParser().parseFromString(renderToStaticMarkup(createElement(QualificationsPage)), "text/html");
     const params = await generateStaticParams();
     const directory = getHomeDirectory().flatMap(domain => [...domain.featured, ...domain.compact]);
@@ -43,10 +45,17 @@ describe("eight prepared qualifications are published", () => {
       const publicCount = getQuestionsByExamStrict(exam).length;
       expect(directory.find(item => item.key === exam)).toMatchObject({ href: `/${exam}`, questionCount: publicCount });
       const qualification = getQualificationByExamCode(exam)!;
-      const card = [...doc.querySelectorAll("article")].find(article => article.querySelector("h2")?.textContent === qualification.shortName);
-      expect(card?.textContent).toContain(`収録 ${publicCount}問`);
-      expect(card?.querySelector(`a[href="${qualification.officialQuestionsUrl}"]`)).not.toBeNull();
-      expect(card?.textContent).not.toMatch(/非公開で保管|許可待ち/);
+      const group = qualificationGroupMember(exam)?.group;
+      if (group) {
+        expect(doc.querySelector(`a[href="${qualificationGroupPath(group.slug)}"]`)).not.toBeNull();
+        const groupPage = await QualificationGroupPage({ params: Promise.resolve({ slug: group.slug }) });
+        const groupDoc = new DOMParser().parseFromString(renderToStaticMarkup(groupPage), "text/html");
+        expect(groupDoc.querySelector(`a[href="/${exam}"]`)).not.toBeNull();
+      } else {
+        const card = [...doc.querySelectorAll("article")].find(article => article.querySelector("h2")?.textContent === qualification.shortName);
+        expect(card?.textContent).toContain(`収録 ${publicCount}問`);
+        expect(card?.querySelector(`a[href="${qualification.officialQuestionsUrl}"]`)).not.toBeNull();
+      }
       const metadata = await generateMetadata({ params: Promise.resolve({ exam }) });
       expect(metadata.alternates?.canonical).toBe(`/${exam}`);
       expect(metadata.robots).toBeUndefined();
@@ -120,7 +129,7 @@ describe("eight prepared qualifications are published", () => {
         } else {
           expect(q.sourceAttribution).toContain("独自作成");
         }
-        if (q.season === "published") expect(questionSourceEdition(q)).toContain("2026年6月公表版");
+        if (q.season === "published") expect(questionSourceEdition(q)).toContain(q.year === 2025 ? "2025年11月公開の出題例" : "2026年6月公表版");
         expect(EXAM_CONFIGS[q.exam].seasons).toContain(q.season);
         expect(EXAM_CONFIGS[q.exam].sessions.find(s => s.session === q.session)?.categories).toContain(q.category);
         expect(defaultPracticeSession(q.exam)).toBe("gakka");
@@ -258,7 +267,8 @@ describe("eight prepared qualifications are published", () => {
     const questions = all.filter(question => question.year === 2025);
     const official = "12 2/1/2 134 124 4 13 12 24 24 4 1/2/2/1 3 4 1 2/1/1 3 24 13 12 2/1/2/1 24 24 3 34 12 23 12 1/2/2/1 1/1/1 5".split(" ");
     const normalized = (text: string) => text.normalize("NFKC").replace(/\s+/g, "");
-    const previous = new Set(all.filter(question => question.year !== 2025).map(question => normalized(question.question)));
+    const previous = all.filter(question => question.year === 2024);
+    const repeatedPrompts: number[] = [];
     expect(questions).toHaveLength(45);
     expect(new Set(questions.map(question => normalized(question.question))).size).toBe(45);
     for (const [index, group] of official.entries()) {
@@ -272,9 +282,16 @@ describe("eight prepared qualifications are published", () => {
         expect(question.sourcePdfUrl).toMatch(new RegExp(`#page=${number}$`));
         expect(question.hasImage).toBe([22, 23, 29, 30].includes(number));
         expect(question.question).not.toContain("公式原問画像");
-        expect(previous.has(normalized(question.question))).toBe(false);
+        const prior = previous.find(row => normalized(row.question) === normalized(question.question));
+        if (prior) {
+          repeatedPrompts.push(number);
+          expect(prior.qNumber).toBe(number);
+          expect(prior.choices).not.toEqual(question.choices);
+          expect(prior.sourcePdfUrl).not.toBe(question.sourcePdfUrl);
+        }
       }
     }
+    expect(repeatedPrompts).toEqual([3, 4, 5, 8, 12, 13, 24, 25, 26, 27]);
     expect(Object.keys(questions.find(question => question.qNumber === 30)?.choices ?? {})).toHaveLength(8);
   });
 

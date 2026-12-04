@@ -24,10 +24,11 @@ case "$mode" in
     mkdir -p "$artifact"
     build_inputs > "$artifact/inputs.txt"
     test -s .next/BUILD_ID
-    # Keep runtime output and both generated indexes. Cache and diagnostic
+    test -s generated/question-page-index.v8.gz
+    # Keep runtime output and the generated search and question indexes. Cache and diagnostic
     # files are unnecessary for next start. Never bundle working-tree config.
     tar --exclude='.next/cache' --exclude='.next/diagnostics' --exclude='.env*' \
-      -I 'gzip -1' -cf "$artifact/build.tar.gz" .next generated/question-corpus generated/copilot
+      -I 'gzip -1' -cf "$artifact/build.tar.gz" .next generated/question-corpus generated/copilot generated/question-page-index.v8.gz
     (cd "$artifact" && sha256sum build.tar.gz > build.sha256)
     ;;
   restore)
@@ -35,6 +36,7 @@ case "$mode" in
     (cd "$artifact" && sha256sum --check build.sha256)
     tar -xzf "$artifact/build.tar.gz"
     test -s .next/BUILD_ID
+    test -s generated/question-page-index.v8.gz
     ;;
   *)
     echo "Usage: $0 {pack|restore} artifact-directory checkout-sha" >&2

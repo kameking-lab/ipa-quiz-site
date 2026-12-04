@@ -467,8 +467,8 @@ export default async function ExamTopPage({
           {code === "judo-seifukushi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第34・33回の午前128問・午後122問、各250原問のうち{questions.length}問を収録しています。必修は各回の午前問1〜50、一般は午前問51〜128と午後全問です。二つ選ぶ問題は両肢を選択し、第34回午前問67・第33回午前問39は公式に認められたいずれか一肢を選ぶ形式です。出典：公益財団法人柔道整復研修試験財団（問題）、厚生労働省（最終正答）。解説は過去問AIの独自作成です。</p>}
           {code === "rinsho-kogishi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第39・38回の午前・午後を{latestTwoRoundCount}問収録しています。出典：公益財団法人医療機器センター。解説は過去問AIの独自作成です。</p>}
           {(code === "gas-kou" || code === "gas-otsu" || code === "gas-hei") && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">令和8・7年度の法令・基礎・ガス技術を科目別に収録しています。各年度の原問は法令16問、基礎15問、ガス技術27問です。実試験では法令16問に加え、基礎から10問、ガス技術から20問を選んで解答します。演習では全問を自由に解けます。出典：一般財団法人日本ガス機器検査協会。解説は過去問AIの独自作成です。 <Link href={`/${code}/essay`} className="font-medium underline">論述原問8題と独自解答例を読む</Link></p>}
-          {code === "ahaki-anma" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第34・33回の全320原問から{questions.length}原問を部分収録しています（第34回159問・第33回159問）。出典：公益財団法人東洋療法研修試験財団。解説は過去問AIの独自作成です。</p>}
-          {code === "ahaki-hari-kyu" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第34・33回の全360原問から{questions.length}原問を部分収録しています（第34回180問・第33回179問）。午後問161〜170ははり師専用、問171〜180はきゅう師専用です。出典：公益財団法人東洋療法研修試験財団。解説は過去問AIの独自作成です。</p>}
+          {code === "ahaki-anma" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第34・33回の各160問と、第32回の午前を収録しています。出典：公益財団法人東洋療法研修試験財団。解説は過去問AIの独自作成です。</p>}
+          {code === "ahaki-hari-kyu" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第34・33回の各180問と、第32回の午前・午後を収録しています。午後問161〜170ははり師専用、問171〜180はきゅう師専用です。出典：公益財団法人東洋療法研修試験財団。解説は過去問AIの独自作成です。</p>}
           {(code === "ahaki-anma" || code === "ahaki-hari-kyu") && (
             <details className="mt-3 rounded-xl border border-border p-3 text-sm text-muted-foreground">
               <summary className="min-h-11 cursor-pointer py-2 text-foreground">未収録の原問番号</summary>

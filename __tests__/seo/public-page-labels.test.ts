@@ -66,7 +66,6 @@ describe("public page labels", () => {
   it.each([
     "/q/ip/2016-spring/am/q53",
     "/q/db/2017-spring/am2/q24",
-    "/q/unko-kanrisha-ryokaku/2024-cbt/gakka/q1",
   ])("leaves image-only placeholders out of search results for %s", path => {
     const question = byPath.get(path)!;
     const title = questionTitle(question);
@@ -74,5 +73,15 @@ describe("public page labels", () => {
     expect(title).toContain("（図表問題）");
     expect(questionSnippet(question)).toContain("原本画像");
     expect(JSON.stringify(graph)).not.toMatch(/"@type":"Question"|原本の[アイウエ]/);
+  });
+
+  it("uses the transcribed 2024 passenger question text in search metadata", () => {
+    const path = "/q/unko-kanrisha-ryokaku/2024-cbt/gakka/q1";
+    const question = byPath.get(path)!;
+    const title = questionTitle(question);
+    const graph = buildQuestionJsonLd({ question, pageUrlAbs: `https://www.kakomon-ai.jp${path}`, title });
+    expect(title).toContain("一般旅客自動車運送事業者");
+    expect(questionSnippet(question)).toContain("正しいものを２つ選びなさい");
+    expect(JSON.stringify(graph)).toContain('"@type":"Question"');
   });
 });

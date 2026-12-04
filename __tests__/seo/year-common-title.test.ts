@@ -74,9 +74,10 @@ describe("edition labels in search results", () => {
   });
 });
 
-it("distinguishes question sets from the same public edition without inventing an exam year", async () => {
+it("distinguishes question sets by their published editions", async () => {
   const titles = await Promise.all(["2025-published", "2026-published"].map(async yearSeason =>
     (await generateMetadata({ params: Promise.resolve({ exam: "kikenbutsu-otsu4", yearSeason }) })).title));
   expect(new Set(titles).size).toBe(2);
-  for (const title of titles) expect(title).toContain("個別の出題年・回は非公表");
+  expect(titles[0]).toContain("2025年11月公開の出題例");
+  expect(titles[1]).toContain("2026年6月公表版（個別の出題年・回は非公表）");
 });

@@ -6,6 +6,7 @@ import { gzipSync } from "node:zlib";
 import { serialize } from "node:v8";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { openQuestionCorpus, QUESTION_CORPUS_DIR, type QuestionCorpusManifest } from "@/lib/questions/corpus-files";
+import { questionPagePath } from "@/lib/seo/question-url";
 import { QUESTION_PAGE_INDEX_FILE, type QuestionPageIndex } from "@/lib/questions/question-page-index";
 import type { ExamCode, Question } from "@/lib/questions/types";
 
@@ -118,6 +119,23 @@ describe("prebuilt question corpus", () => {
     expect(pages.questionPageExamPool("__proto__" as ExamCode)).toEqual([]);
     expect(pages.questionPageCanonicalPath(current)).toBe("/q/canonical");
     expect(pages.questionPageCrossExam(current, 2)).toEqual({ questions: [second, first], mode: "topic" });
+  });
+
+  it("keeps canonical and related links when the question-page index is missing", async () => {
+    const f = fixture();
+    const question = { ...f.question, topicTags: ["electrical circuits"] };
+    const related = { ...question, id: "related", exam: "haiden-seigyo3" as const };
+    f.manifest.staticExams = { denken3: f.entry([question]), "haiden-seigyo3": f.entry([related]) };
+    f.save();
+    const corpus = openQuestionCorpus(f.root);
+    vi.doMock("@/lib/questions/corpus-files", () => ({ getQuestionCorpus: () => corpus }));
+    vi.doMock("@/lib/questions/question-page-index", async importOriginal => {
+      const original = await importOriginal<typeof import("@/lib/questions/question-page-index")>();
+      return { ...original, readQuestionPageIndex: () => original.readQuestionPageIndex(f.root) };
+    });
+    const pages = await import("@/lib/questions/runtime-question-page-data");
+    expect(pages.questionPageCanonicalPath(question)).toBe(questionPagePath(question));
+    expect(pages.questionPageCrossExam(question, 2)).toEqual({ questions: [related], mode: "topic" });
   });
 
   it("rejects invalid versions, paths, and question counts", () => {
