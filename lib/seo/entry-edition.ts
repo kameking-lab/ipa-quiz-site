@@ -55,8 +55,16 @@ export function entryEditionCoverage(pool: readonly Question[]): string | undefi
   const entry = editionEntries[q.exam]?.[`${q.year}-${q.season}`];
   const expected = entry?.total;
   if (q.exam === "seishin" && q.year === 2023) return "専門科目のみ";
-  if (expected && pool.length < expected) return entry.coverage ?? `一部収録（全${expected}問）`;
+  if (expected && pool.length < expected) return entry?.coverage ?? `一部収録（全${expected}問）`;
   if (q.exam.startsWith("kikenbutsu-") || q.exam.startsWith("shobo-setsubishi-")) return "公式の公開抜粋";
+}
+
+export function entryMissingNumbers(pool: readonly Question[], sessionSize: number): string[] {
+  return (["am", "pm"] as const).flatMap(session => {
+    const present = new Set(pool.filter(q => q.session === session).map(q => q.qNumber));
+    const missing = Array.from({ length: sessionSize }, (_, index) => index + 1).filter(n => !present.has(n));
+    return missing.length ? [`${practiceSessionLabel(session)} 問${missing.join("・")}`] : [];
+  });
 }
 
 export function orderedEntrySessions(exam: ExamCode, sessions: Iterable<Session>): Session[] {

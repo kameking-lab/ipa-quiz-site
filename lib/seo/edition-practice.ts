@@ -34,7 +34,7 @@ export function editionPracticeLinks(pool: readonly Question[], returnTo: string
     const applied = editionEntries.fp1?.[key]?.applied;
     return applied ? [
       ...quizLink(pool.filter(q => q.session === "gakka"), "基礎編", returnTo),
-      { href: `/fp1/applied/${applied}`, label: "応用編" },
+      { href: `/fp1/applied/${applied.key}`, label: "応用編", count: applied.count },
     ] : [];
   }
   if (exam === "kikenbutsu-otsu4" && key === "2026-published") {

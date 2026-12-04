@@ -6,8 +6,9 @@ export interface EditionEntry {
   total?: number;
   dates?: string;
   coverage?: string;
+  sessionSize?: number;
   sourceUrl?: string;
-  applied?: string;
+  applied?: { key: string; count: number };
 }
 
 const medicalPapers = "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp260424-";
@@ -29,20 +30,20 @@ export const editionEntries: Readonly<Partial<Record<ExamCode, Readonly<Record<s
     "2023-annual": { round: 26, calendarYear: 2024 },
   },
   fp1: {
-    "2026-september": { applied: "202609" },
-    "2026-may": { applied: "202605" },
+    "2026-september": { applied: { key: "202609", count: 15 } },
+    "2026-may": { applied: { key: "202605", count: 15 } },
   },
   "shika-ishi": { "2026-annual": { round: 119, calendarYear: 2026, sourceUrl: `${medicalPapers}02.html` } },
   ishi: { "2026-annual": { round: 120, calendarYear: 2026, total: 400, coverage: "問題Aは問1〜15を収録", sourceUrl: `${medicalPapers}01.html` } },
   josanshi: { "2025-annual": { round: 109, calendarYear: 2026, total: 110, sourceUrl: nursingPapers } },
   hokenshi: { "2025-annual": { round: 112, calendarYear: 2026, total: 110, sourceUrl: nursingPapers } },
-  kangoshi: { "2025-annual": { round: 115, calendarYear: 2026, dates: "2026-02-15", total: 240, sourceUrl: nursingPapers } },
+  kangoshi: { "2025-annual": { round: 115, calendarYear: 2026, dates: "2026-02-15", total: 240, sessionSize: 120, sourceUrl: nursingPapers } },
   yakuzaishi: { "2026-annual": { round: 111, calendarYear: 2026, dates: "2026-02-21〜22", total: 345, sourceUrl: "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000198929.html" } },
-  "rigaku-ryohoshi": { "2026-annual": { round: 61, calendarYear: 2026, total: 200, sourceUrl: `${medicalPapers}08_09.html` } },
-  "sagyo-ryohoshi": { "2025-annual": { round: 61, calendarYear: 2026, total: 200, sourceUrl: `${medicalPapers}08_09.html` } },
-  "shino-kunrenshi": { "2025-annual": { round: 56, calendarYear: 2026, total: 150, sourceUrl: `${medicalPapers}10.html` } },
-  "rinsho-kensagishi": { "2026-annual": { round: 72, calendarYear: 2026, total: 200, sourceUrl: `${medicalPapers}07.html` } },
-  "shinryo-hoshasengishi": { "2026-annual": { round: 78, calendarYear: 2026, total: 200, sourceUrl: `${medicalPapers}06.html` } },
+  "rigaku-ryohoshi": { "2026-annual": { round: 61, calendarYear: 2026, total: 200, sessionSize: 100, sourceUrl: `${medicalPapers}08_09.html` } },
+  "sagyo-ryohoshi": { "2025-annual": { round: 61, calendarYear: 2026, total: 200, sessionSize: 100, sourceUrl: `${medicalPapers}08_09.html` } },
+  "shino-kunrenshi": { "2025-annual": { round: 56, calendarYear: 2026, total: 150, sessionSize: 75, sourceUrl: `${medicalPapers}10.html` } },
+  "rinsho-kensagishi": { "2026-annual": { round: 72, calendarYear: 2026, total: 200, sessionSize: 100, sourceUrl: `${medicalPapers}07.html` } },
+  "shinryo-hoshasengishi": { "2026-annual": { round: 78, calendarYear: 2026, total: 200, sessionSize: 100, sourceUrl: `${medicalPapers}06.html` } },
   "kanri-eiyoshi": { "2026-annual": { round: 40, calendarYear: 2026, sourceUrl: "https://www.mhlw.go.jp/stf/newpage_71616.html" } },
   "judo-seifukushi": { "2025-annual": { round: 34, calendarYear: 2026, total: 250, sourceUrl: "https://www.zaijusei.com/2026_shikenmondai.html" } },
   "rinsho-kogishi": { "2025-annual": { round: 39, calendarYear: 2026, total: 180, sourceUrl: "https://jaame.or.jp/ce/past-test.html" } },

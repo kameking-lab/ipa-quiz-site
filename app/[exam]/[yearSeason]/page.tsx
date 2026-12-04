@@ -11,7 +11,7 @@ import { ChevronRight } from "lucide-react";
 import type { ExamCode, Question } from "@/lib/questions/types";
 import { examLabelAt, publicExamLabel as examLabel } from "@/lib/exam-naming/history";
 import { editionExamDates, sessionAnswerSource } from "@/lib/seo/edition-facts";
-import { entryEditionLabel, editionDescriptionLabel, entryEditionCoverage, orderedEntrySessions } from "@/lib/seo/entry-edition";
+import { entryEditionLabel, editionDescriptionLabel, entryEditionCoverage, entryMissingNumbers, orderedEntrySessions } from "@/lib/seo/entry-edition";
 import { editionEntries } from "@/lib/seo/edition-entry-data";
 import { editionPracticeLinks, editionSessionAnchor } from "@/lib/seo/edition-practice";
 import { EditionPracticeLinks } from "@/components/exam/EditionPracticeLinks";
@@ -183,6 +183,7 @@ export default async function ExamYearSeasonPage({
   const editionEntry = editionEntries[code]?.[yearSeason];
   const examDates = editionEntry?.dates ?? editionExamDates(pool);
   const coverage = entryEditionCoverage(pool);
+  const missingNumbers = coverage && editionEntry?.sessionSize ? entryMissingNumbers(pool, editionEntry.sessionSize) : [];
   const practiceLinks = code === "kaigo" || code === "fp1" || code === "kikenbutsu-otsu4" || code === "judo-seifukushi"
     ? editionPracticeLinks(pool, `/${code}/${yearSeason}`)
     : [];
@@ -330,6 +331,7 @@ export default async function ExamYearSeasonPage({
             {coverage && <span>{coverage}</span>}
             {editionEntry?.sourceUrl && <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={editionEntry.sourceUrl}>公式の問題・正答</a>}
           </p>}
+          {missingNumbers.length > 0 && <p className="text-sm text-muted-foreground">未収録 {missingNumbers.join("、")}</p>}
           {code === "shakai" && (
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {parsed.year === 2023
