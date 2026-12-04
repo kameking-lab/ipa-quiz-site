@@ -65,8 +65,8 @@ describe("immutable late six national-pension originals", () => {
 
   it("exposes the complete ten original numbers in each national-pension year and exact SSR quiz pools", async () => {
     const all = SHAROUSHI_QUESTIONS.filter(question => question.session === "kokunen");
-    expect(all).toHaveLength(30);
-    for (const year of [2024, 2025, 2026]) {
+    expect(all).toHaveLength(40);
+    for (const year of [2023, 2024, 2025, 2026]) {
       const questions = all.filter(question => question.year === year);
       expect(questions.map(question => question.qNumber).toSorted((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
       const page = await QuizPage({ searchParams: Promise.resolve({ exam: "sharoushi", mode: "year", year: `${year}`, season: "annual", session: "kokunen" }) });
@@ -79,8 +79,8 @@ describe("immutable late six national-pension originals", () => {
   it("states the qualification partial total and national-pension completion precisely", () => {
     const catalog = QUALIFICATION_CATALOG.find(row => row.slug === "sharoushi")!;
     const published = ALL_QUESTIONS.filter(question => question.exam === "sharoushi");
-    expect(published).toHaveLength(214);
-    expect(catalog.reuseSummary).toContain("択一式214原問・全1,070肢");
+    expect(published).toHaveLength(274);
+    expect(catalog.reuseSummary).toContain("択一式274原問・全1,370肢");
     expect(catalog.reuseSummary).toContain("選択式16原問・80空欄");
     expect(recent.filter(q => q.session === "kokunen")).toHaveLength(20);
     expect(catalog.remainingWork).toContain("第57回の択一式で未収録の6原問について、原典・正答・試験時点資料を確認");
