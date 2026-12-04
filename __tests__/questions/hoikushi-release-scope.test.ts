@@ -12,6 +12,10 @@ describe("保育士の案内と公開年度の一致", () => {
     expect([...new Set(ready.map((q) => `${q.year}-${q.season}`))].sort()).toEqual(["2023-early", "2023-late", "2024-early", "2024-late", "2025-early", "2025-late", "2026-early"]);
     expect(ready).toHaveLength(949);
     expect(new Set(ready.map((q) => q.session)).size).toBe(9);
+    for (const question of ready) {
+      const basisYear = question.season === "early" ? question.year - 1 : question.year;
+      expect(question.lawReferenceDate).toBe(`${basisYear}-04-01`);
+    }
   });
   it("令和8年度前期の社会福祉では、選択肢を本文の末尾に重ねずに番号で表示する", () => {
     const corrected = HOIKUSHI_2026_EARLY_QUESTIONS.filter(q =>
@@ -33,6 +37,6 @@ describe("保育士の案内と公開年度の一致", () => {
     expect(description).toContain("令和5年度前期〜令和8年度前期の7回分・949問収録");
     const home = readFileSync(path.join(process.cwd(), "lib/home/home-directory.ts"), "utf8");
     const line = home.split("\n").find((value) => value.includes('code: "hoikushi"'));
-    expect(line).toContain("令和5〜8年度・7回分949問");
+    expect(line).toContain("令和5〜8年度の筆記7回分949問");
   });
 });

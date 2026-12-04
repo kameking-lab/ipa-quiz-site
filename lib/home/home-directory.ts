@@ -529,7 +529,7 @@ const OTHER_CARDS: readonly OtherCardDef[] = [
   { code: "eisei1", name: "第一種衛生管理者", sub: "2025年10月・2026年4月公表（88問）", domain: "safety" },
   { code: "eisei2", name: "第二種衛生管理者", sub: "2025年10月・2026年4月公表（60問）", domain: "safety" },
   { code: "soukan", name: "技術士 総合技術監理部門", sub: "第二次試験 択一式（令和7・8年度）", domain: "construction" },
-  { code: "hoikushi", name: "保育士試験", sub: "筆記9科目（令和5〜8年度・7回分949問）", domain: "welfare" },
+  { code: "hoikushi", name: "保育士試験", sub: "令和5〜8年度の筆記7回分949問", domain: "welfare" },
   { code: "mankan", name: "マンション管理士", sub: "年度別の公式過去問", domain: "money" },
   { code: "kashikin", name: "貸金業務取扱主任者", sub: "第18〜20回公式問題（150問）", domain: "money" },
   { code: "sharoushi", name: "社会保険労務士", sub: "第55〜58回の択一式（第56・58回は全問）と選択式を収録", domain: "welfare" },

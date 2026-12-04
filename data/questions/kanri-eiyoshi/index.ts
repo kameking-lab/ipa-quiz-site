@@ -25,8 +25,13 @@ export const KANRI_EIYOSHI_QUESTIONS: Question[] = projectStagedQuestions(
 ).map((question) => {
   const sourceArchiveUrl = archiveBySource.get(question.sourcePdfUrl ?? "");
   const sourceAnswerArchiveUrl = archiveBySource.get(question.sourceAnswerUrl ?? "");
+  const explanation = question.explanation.replace(/(公式正答：([1-5]))（([アイウエオ])）(?=。\s*$)/u,
+    (original, numberedAnswer: string, number: string, key: string) =>
+      question.answer === key && Number(number) === "アイウエオ".indexOf(key) + 1 ? numberedAnswer : original,
+  );
   return {
     ...question,
+    explanation,
     ...(sourceArchiveUrl && { sourceArchiveUrl }),
     ...(sourceAnswerArchiveUrl && { sourceAnswerArchiveUrl }),
   };
