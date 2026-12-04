@@ -1,10 +1,10 @@
 import { test, expect } from "./helpers/fixtures";
 
-test.describe("介護福祉士 第35回〜第38回", () => {
-  test("exam hub shows 500 questions and each year shows 125 with the independence notice", async ({ page }) => {
+test.describe("介護福祉士 第34回〜第38回", () => {
+  test("exam hub shows 625 questions and each year shows 125 with the independence notice", async ({ page }) => {
     await page.goto("/kaigo");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("介護福祉士");
-    await expect(page.getByText(/収録\s*500\s*問/u)).toBeVisible();
+    await expect(page.getByText(/収録\s*625\s*問/u)).toBeVisible();
     await expect(page.getByText(/同センターとは関係ありません/).filter({ visible: true }).first()).toBeVisible();
     await page.goto("/kaigo/2024-annual");
     await expect(page.getByText("125 問", { exact: true })).toBeVisible();
@@ -23,6 +23,10 @@ test.describe("介護福祉士 第35回〜第38回", () => {
     await expect(page.getByText("125 問", { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toContainText("令和4年度");
     await expect(page.getByText(/第35回（試験日 令和5年1月29日）の全125問/)).toBeVisible();
+    await page.goto("/kaigo/2021-annual");
+    await expect(page.getByText("125 問", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("令和3年度");
+    await expect(page.getByText(/第34回（試験日 令和4年1月30日）の全125問/)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 

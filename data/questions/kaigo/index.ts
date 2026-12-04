@@ -1,4 +1,5 @@
 import type { ChoiceKey, Question } from "@/lib/questions/types";
+import source2021 from "./2021-annual.json";
 import source2022 from "./2022-annual.json";
 import source2023 from "./2023-annual.json";
 import source2024 from "./2024-annual.json";
@@ -49,7 +50,8 @@ function toQuestion(item: KaigoSourceItem, data: KaigoSource): Question {
       ? `選択肢の図は公式問題PDF（${item.figureSource.printedPage}ページ）、選択肢の文は同センターの音声読み上げ用試験問題の説明文。`
       : `図は公式問題PDF（${item.figureSource.printedPage}ページ）から引用。`
     : "";
-  const lawNotice = `※出題時点（令和${data.fiscalYear - 2017}年1月）の制度に基づく解説です。その後の法改正等で結論が変わる場合があります。`;
+  const lawExamPeriod = data.fiscalYear === 2021 ? "令和3年度・令和4年1月30日実施" : `令和${data.fiscalYear - 2017}年1月`;
+  const lawNotice = `※出題時点（${lawExamPeriod}）の制度に基づく解説です。その後の法改正等で結論が変わる場合があります。`;
   return {
     id: `kaigo-${data.fiscalYear}-annual-gakka-q${item.number}`,
     exam: "kaigo",
@@ -95,4 +97,6 @@ export const KAIGO_2023_QUESTIONS: Question[] = (source2023 as KaigoSource).ques
 
 export const KAIGO_2022_QUESTIONS: Question[] = (source2022 as KaigoSource).questions.map((item) => toQuestion(item, source2022 as KaigoSource));
 
-export const KAIGO_QUESTIONS: Question[] = [...KAIGO_2025_QUESTIONS, ...KAIGO_2024_QUESTIONS, ...KAIGO_2023_QUESTIONS, ...KAIGO_2022_QUESTIONS];
+export const KAIGO_2021_QUESTIONS: Question[] = (source2021 as KaigoSource).questions.map((item) => toQuestion(item, source2021 as KaigoSource));
+
+export const KAIGO_QUESTIONS: Question[] = [...KAIGO_2025_QUESTIONS, ...KAIGO_2024_QUESTIONS, ...KAIGO_2023_QUESTIONS, ...KAIGO_2022_QUESTIONS, ...KAIGO_2021_QUESTIONS];

@@ -11,9 +11,9 @@ import { findQuestionByRoute, questionPagePath } from "@/lib/seo/question-url";
 const answers = "4 3 2 3 4 3 5 5 2 1 4 4 1 2 4 4 1 1 4 1 3 1 4 3 2 5 5 2 2 5 4 5 1 2 5 3 2 5 2 1 2 3 4 4 1 3 3 5 1 3 4 5 3 1 2 5 3 5 3 1 2 4 5 3 5 2 4 1 4 1 5 2 3 1 2 1 3 4 5 5 1 4 5 2 5 3 5 1 3 4 1 4 2 3 4 4 3 5 3 4 1 2 5 2 1 5 5 4 2 1 3 4 3 4 2 3 2 5 1 3 5 2 2 1 1".split(" ");
 
 describe("第35回介護福祉士・公式照合", () => {
-  it("公式正答表と一致する125問を含む4回分を新しい年度順に収録する", () => {
-    expect(KAIGO_QUESTIONS).toHaveLength(500);
-    expect([...new Set(KAIGO_QUESTIONS.map((question) => question.year))]).toEqual([2025, 2024, 2023, 2022]);
+  it("公式正答表と一致する125問を含む5回分を新しい年度順に収録する", () => {
+    expect(KAIGO_QUESTIONS).toHaveLength(625);
+    expect([...new Set(KAIGO_QUESTIONS.map((question) => question.year))]).toEqual([2025, 2024, 2023, 2022, 2021]);
     expect(KAIGO_2022_QUESTIONS).toHaveLength(125);
     expect(answers).toHaveLength(125);
     expect(source.answerSha256).toBe("a3461d69bcbd978096d663b97d2edf5fe617227786a3cb9e82bdcec07ed6e7de");
