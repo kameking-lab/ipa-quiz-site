@@ -240,14 +240,15 @@ export function ExamQuestionPlayer({
   const nativePermission = useNativeQuestionGrant(resolveQuestion ? undefined : current?.id, examId);
   const currentAnswer = currentId ? answers[currentId] : undefined;
   const referenceOnly = Boolean(current && isExamReferenceOnly(current));
+  const contentPending = !!resolveQuestion && view === "question" && !!currentId && !granted[currentId];
   const startedExam = useRef<string | null>(null);
   useEffect(() => {
-    if (!current || referenceOnly || view !== "question" || startedExam.current === examId) return;
+    if (!current || referenceOnly || contentPending || view !== "question" || startedExam.current === examId) return;
     startedExam.current = examId;
     const entry = findExamEntry(examId);
     posthogCapture("quiz_started", { exam: entry?.subject ?? examId, examId,
-      player: "exam_library", year: entry?.date.slice(0, 4), hubSlug, total: practiceQuestions.length });
-  }, [current, referenceOnly, view, examId, hubSlug, practiceQuestions.length]);
+      player: "exam_library", year: entry?.date.slice(0, 4), hubSlug, total: practiceQuestions.length, question_displayed: true });
+  }, [current, referenceOnly, contentPending, view, examId, hubSlug, practiceQuestions.length]);
   const submitted = !referenceOnly && Boolean(currentAnswer?.submitted);
   const { recordAnswer: recordPaceAnswer, recordExplanation: recordPaceExplanation, endRef: paceEndRef } = useQuestionActivity(
     current && isScorableQuestion(current) && (!resolveQuestion || granted[current.id])
@@ -277,7 +278,6 @@ export function ExamQuestionPlayer({
     ...(view === "question" && currentId ? [currentId] : []),
   ])] : [];
   const neededKey = neededIds.join("|");
-  const contentPending = !!resolveQuestion && view === "question" && !!currentId && !granted[currentId];
   useEffect(() => {
     if (!paceSession || !currentId) return;
     const url = new URL(location.href);
