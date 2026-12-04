@@ -2223,7 +2223,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
     seasons: ["early", "late"],
 
-    yearRange: { start: 2025, end: 2026 },
+    yearRange: { start: 2023, end: 2026 },
 
 },
   mankan: {
@@ -3769,7 +3769,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
         { session: "pm", urlSlug: "pm", expectedQuestions: 103, label: "午後", categories: ["栄養教育論", "臨床栄養学", "公衆栄養学", "給食経営管理論", "応用力試験"] },
 
-    ], seasons: ["annual"], yearRange: { start: 2026, end: 2026 },
+    ], seasons: ["annual"], yearRange: { start: 2022, end: 2026 },
 
 },
   "sogo-ryoko": {
