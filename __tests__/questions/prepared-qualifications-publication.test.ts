@@ -74,11 +74,10 @@ describe("eight prepared qualifications are published", () => {
       && (exam !== "kikenbutsu-otsu4" || name === "published-202606.json")
       && (!isTransport || name !== "2025.json")
     );
-    const questions = files.flatMap(name => {
-      const rows: Question[] = JSON.parse(readFileSync(join(dir, name), "utf8"));
-      // The additional-papers file also contains the already registered 2022 rows.
-      return name === "additional-papers.json" ? rows.filter(q => q.year < 2022) : rows;
-    });
+    // The published additional-papers file contains the revised 2022 rows.
+    const questions: Question[] = files
+      .filter(name => !isTransport || name !== "2022.json")
+      .flatMap(name => JSON.parse(readFileSync(join(dir, name), "utf8")));
     const original: Question[] = files.filter(isInitialFile)
       .flatMap(name => JSON.parse(readFileSync(join(dir, name), "utf8")));
     const byId = (items: Question[]) => [...items].sort((a, b) => a.id.localeCompare(b.id));

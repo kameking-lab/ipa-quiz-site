@@ -8,15 +8,15 @@ import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { EXAM_CONFIGS } from "@/lib/exam-config";
 import type { ExamCode } from "@/lib/questions/types";
 
-const sets: {code: ExamCode; year: number; count: number}[] = [
+const sets: {code: ExamCode; year: number; count: number; sourceRoot?: string}[] = [
   {code: "kikai-hozen-denki3", year: 2025, count: 30},
   {code: "kikai-hozen1", year: 2024, count: 49},
-  {code: "kikai-hozen1", year: 2025, count: 50},
+  {code: "kikai-hozen1", year: 2025, count: 50, sourceRoot: "data/qualification-staging"},
   {code: "kikai-hozen-denki1", year: 2024, count: 50},
 ];
 
-describe.each(sets)("c4-11 $code $year round2", ({code, year, count}) => {
-  const source = JSON.parse(readFileSync(`data/questions/${code}/sources-${year}-round2.json`, "utf8"));
+describe.each(sets)("c4-11 $code $year round2", ({code, year, count, sourceRoot = "data/questions"}) => {
+  const source = JSON.parse(readFileSync(`${sourceRoot}/${code}/sources-${year}-round2.json`, "utf8"));
   const questions = QUESTIONS_BY_EXAM[code]!.filter(q => q.year === year && q.season === "round2");
 
   it("loads every official question through the practice loader and lists the sitting", async () => {
