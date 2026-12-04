@@ -1,4 +1,10 @@
 import type { ChoiceKey, Question, Season, Session } from "@/lib/questions/types";
+import source2023early from "./2023-early.json";
+import source2023late from "./2023-late.json";
+import source2024early from "./2024-early.json";
+import source2024late from "./2024-late.json";
+import source2025early from "./2025-early.json";
+import source2025late from "./2025-late.json";
 import source2026early from "./2026-early.json";
 
 const keys: readonly ChoiceKey[] = ["ア", "イ", "ウ", "エ", "オ"];
@@ -10,7 +16,7 @@ type HoikushiSourceQuestion = {
   number: number;
   question: string;
   choices: string[];
-  officialAnswer: number[];
+  officialAnswer?: number[];
   requiredSelections?: number;
   choiceExplanations: string[];
   topicTags: string[];
@@ -41,7 +47,8 @@ type HoikushiSource = {
 };
 
 function toQuestion(item: HoikushiSourceQuestion, subjectSlug: string, subject: HoikushiSourceSubject, data: HoikushiSource): Question {
-  const answerKeys = item.officialAnswer.map((n) => keys[n - 1]).filter((k): k is ChoiceKey => Boolean(k));
+  const answerNumbers = item.officialAnswer ?? [];
+  const answerKeys = answerNumbers.map((n) => keys[n - 1]).filter((k): k is ChoiceKey => Boolean(k));
   if (item.choices.length < 2 || item.choiceExplanations.length !== item.choices.length || answerKeys.length === 0) {
     throw new Error(`Invalid hoikushi source record ${subjectSlug} 問${item.number}`);
   }
@@ -58,7 +65,7 @@ function toQuestion(item: HoikushiSourceQuestion, subjectSlug: string, subject: 
     season: data.season,
     qNumber: item.number,
     subject: subject.subjectName,
-    officialAnswerNumber: item.officialAnswer.join(","),
+    officialAnswerNumber: answerNumbers.join(","),
     type: "multiple-choice",
     category: subject.subjectName,
     topicTags: item.topicTags,
@@ -98,4 +105,21 @@ function buildRound(data: HoikushiSource): Question[] {
 /** 令和8年度前期・地域限定保育士試験（筆記9科目）。 */
 export const HOIKUSHI_2026_EARLY_QUESTIONS: Question[] = buildRound(source2026early as HoikushiSource);
 
-export const HOIKUSHI_QUESTIONS: Question[] = [...HOIKUSHI_2026_EARLY_QUESTIONS];
+export const HOIKUSHI_2025_LATE_QUESTIONS: Question[] = buildRound(source2025late as HoikushiSource);
+
+export const HOIKUSHI_2025_EARLY_QUESTIONS: Question[] = buildRound(source2025early as HoikushiSource);
+
+export const HOIKUSHI_2024_LATE_QUESTIONS: Question[] = buildRound(source2024late as HoikushiSource);
+
+export const HOIKUSHI_2024_EARLY_QUESTIONS: Question[] = buildRound(source2024early as HoikushiSource);
+
+export const HOIKUSHI_2023_LATE_QUESTIONS: Question[] = buildRound(source2023late as HoikushiSource);
+
+export const HOIKUSHI_2023_EARLY_QUESTIONS: Question[] = buildRound(source2023early as HoikushiSource);
+
+export const HOIKUSHI_QUESTIONS: Question[] = [
+  ...HOIKUSHI_2026_EARLY_QUESTIONS,
+  ...HOIKUSHI_2025_LATE_QUESTIONS, ...HOIKUSHI_2025_EARLY_QUESTIONS,
+  ...HOIKUSHI_2024_LATE_QUESTIONS, ...HOIKUSHI_2024_EARLY_QUESTIONS,
+  ...HOIKUSHI_2023_LATE_QUESTIONS, ...HOIKUSHI_2023_EARLY_QUESTIONS,
+];
