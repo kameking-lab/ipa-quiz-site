@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ inputs.runner || 'macos-26' }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -63,7 +63,9 @@ jobs:
                   return tuple(map(int, load(info)['CFBundleShortVersionString'].split('.')))
 
           apps = list(Path('/Applications').glob('Xcode*.app'))
-          print(max(apps, key=lambda app: (version(app)[:2] == (27, 2), version(app))))
+          # 26.6 stopped producing build output while packaging the test runner.
+          preferred = (27, 2) if any(version(app)[0] == 27 for app in apps) else (26, 5)
+          print(max(apps, key=lambda app: (version(app)[:2] == preferred, version(app))))
           PY
           )
           export DEVELOPER_DIR="$xcode_app/Contents/Developer"

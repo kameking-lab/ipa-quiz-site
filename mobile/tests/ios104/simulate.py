@@ -1,5 +1,6 @@
 """Run the simulator journey serially and retain captures, even on test failures."""
 import argparse
+from collections import deque
 import json
 import math
 import os
@@ -19,7 +20,7 @@ SIZES = {
 
 
 def xcrun(*args):
-    return subprocess.check_output(["xcrun", *args], text=True).strip()
+    return subprocess.check_output(["xcrun", *args], text=True, timeout=120).strip()
 
 
 def make_audio():
@@ -51,14 +52,15 @@ def devices(sizes):
         yield size, *pair
 
 
-def run_logged(path, command, env=None):
-    with path.open("wb") as log, subprocess.Popen(
-        command, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-    ) as process:
-        for line in process.stdout:
-            log.write(line)
-            print(line.decode(errors="replace"), end="", flush=True)
-        return process.wait()
+def run_logged(path, command, timeout, env=None):
+    print(f"{command[-1]} → {path}", flush=True)
+    try:
+        with path.open("wb") as log:
+            return subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=timeout).returncode
+    finally:
+        with path.open("rb") as log:
+            for line in deque(log, maxlen=50):
+                print(line.decode(errors="replace"), end="", flush=True)
 
 
 def run_journey(size, model, runtime):
@@ -77,7 +79,7 @@ def run_journey(size, model, runtime):
     try:
         xcrun("simctl", "boot", udid)
         status = run_logged(output / "xcodebuild.log", [*command,
-                            "-resultBundlePath", str(output / "build.xcresult"), "build-for-testing"])
+                            "-resultBundlePath", str(output / "build.xcresult"), "build-for-testing"], timeout=900)
         if status:
             return status
         subprocess.run(["xcrun", "simctl", "bootstatus", udid, "-b"], check=True, timeout=300)
@@ -89,7 +91,7 @@ def run_journey(size, model, runtime):
                 stdout=log, stderr=subprocess.STDOUT,
             )
         status = run_logged(output / "test.log", [*command, "-resultBundlePath", str(result), "test-without-building"],
-                            env={**os.environ, "TEST_RUNNER_IOS104_MAX_TEXT": "1"})
+                            timeout=900, env={**os.environ, "TEST_RUNNER_IOS104_MAX_TEXT": "1"})
         if result.is_dir():
             with (output / "summary.json").open("w") as summary:
                 subprocess.call(["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(result)],
