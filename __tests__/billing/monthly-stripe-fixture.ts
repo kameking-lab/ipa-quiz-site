@@ -1,23 +1,26 @@
 import { vi } from "vitest";
 import { StripeMonthlyProvider } from "@/lib/billing/subscription/stripe";
 import { MonthlyService, monthlyTerms } from "@/lib/billing/subscription/service";
+import { monthlyBoundaryAtOrAfter } from "@/lib/billing/exam-end";
 import { MonthlyMemoryStore, monthlyFixtureConfig } from "./monthly-fixture";
 
 /** Public API-shaped fixture; no credential, network, Stripe account or database is used. */
-export async function monthlyStripeFixture(options: { trialDays?: number; examEndAt?: number; exam?: string;
+export async function monthlyStripeFixture(options: { trialDays?: number; examEndAt?: number; exam?: string; examFullMonth?: boolean; startedAt?: string;
   returnTo?: string; reviewExamCharge?: (order: string, invoice: string) => Promise<boolean>;
   reviewPurchase?: (order: string, reason: string) => Promise<boolean> } = {}) {
-  const config = { ...structuredClone(monthlyFixtureConfig), ...(options.trialDays ? { trialDays: options.trialDays } : {}) }, store = new MonthlyMemoryStore();
+  const config = { ...structuredClone(monthlyFixtureConfig), ...(options.trialDays ? { trialDays: options.trialDays } : {}),
+    examFullMonth: options.examFullMonth ?? false }, store = new MonthlyMemoryStore();
   const price = { id: config.priceId, active: true, livemode: false, unit_amount: 980, currency: "jpy", recurring: { interval: "month", interval_count: 1, usage_type: "licensed" }, billing_scheme: "per_unit", tax_behavior: "unspecified" };
-  const start = Date.parse("2026-01-31T00:00:00Z") / 1000, end = Date.parse("2026-02-28T00:00:00Z") / 1000;
+  const start = Math.floor(Date.parse(options.startedAt ?? "2026-01-31T00:00:00Z") / 1000), end = monthlyBoundaryAtOrAfter(start, start + 1);
   const meta = { signup_id: "00000000-0000-4000-8000-000000000001", source_instance: config.sourceInstance, terms_hash: monthlyTerms(config),
-    exam_end_at: undefined as string | undefined, member_ending: undefined as string | undefined };
+    exam_end_at: undefined as string | undefined, exam_billing: undefined as string | undefined, member_ending: undefined as string | undefined };
   const sub = { id: "sub_monthly", customer: "cus_monthly", livemode: false, status: "active", metadata: meta, cancel_at_period_end: false, billing_cycle_anchor: start,
     automatic_tax: { enabled: false }, default_tax_rates: [], latest_invoice: "in_monthly", trial_end: null, collection_method: "charge_automatically", pause_collection: null,
     items: { data: [{ id: "si_monthly", price, quantity: 1, tax_rates: [], current_period_start: start, current_period_end: end }], has_more: false } };
   const session = { id: "cs_test_monthly", livemode: false, mode: "subscription", customer: "cus_monthly", metadata: meta,
     automatic_tax: { enabled: false }, currency: "jpy", amount_subtotal: 980, amount_total: 980, total_details: { amount_tax: 0, amount_discount: 0, amount_shipping: 0 },
-    client_reference_id: meta.signup_id, status: "complete", subscription: "sub_monthly", url: "https://checkout.stripe.com/c/pay/monthly" };
+    client_reference_id: meta.signup_id, status: "complete", payment_status: undefined as string | undefined,
+    subscription: "sub_monthly", url: "https://checkout.stripe.com/c/pay/monthly" };
   const invoice = { id: "in_monthly", customer: "cus_monthly", livemode: false, currency: "jpy", total: 980, amount_paid: 980, amount_due: 980,
     automatic_tax: { enabled: false }, default_tax_rates: [], total_taxes: [], amount_remaining: 0, starting_balance: 0, ending_balance: 0, status: "paid", collection_method: "charge_automatically", billing_reason: "subscription_create", discounts: [],
     pre_payment_credit_notes_amount: 0, post_payment_credit_notes_amount: 0,
@@ -46,7 +49,7 @@ export async function monthlyStripeFixture(options: { trialDays?: number; examEn
     subscription_update: { enabled: false }, payment_method_update: { enabled: true }, invoice_history: { enabled: true },
     subscription_cancel: { enabled: true, mode: "at_period_end", proration_behavior: "none", retention: null },
   } };
-  let visible = false, failPath = "", clock = new Date("2026-02-01T00:00:00Z");
+  let visible = false, failPath = "", clock = new Date(options.startedAt ?? "2026-02-01T00:00:00Z");
   const card = { fingerprint: "fp_fixture_card" }, trialEnds: URLSearchParams[] = [];
   let allocationsVisible: boolean | undefined;
   const list = (data: unknown[]) => ({ data, has_more: false });
@@ -72,7 +75,9 @@ export async function monthlyStripeFixture(options: { trialDays?: number; examEn
     if (path === "checkout/sessions" && options?.method === "POST") {
       const body = options.body as URLSearchParams;
       meta.signup_id = body.get("metadata[signup_id]")!; session.client_reference_id = meta.signup_id;
+      meta.terms_hash = body.get("metadata[terms_hash]")!;
       meta.exam_end_at = body.get("metadata[exam_end_at]") ?? undefined;
+      meta.exam_billing = body.get("metadata[exam_billing]") ?? undefined;
       return Response.json({ ...session, status: "open", subscription: null });
     }
     if (path === "checkout/sessions") return Response.json(list([session]));

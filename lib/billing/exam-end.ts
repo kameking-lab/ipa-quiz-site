@@ -12,6 +12,36 @@ export function examDateBeforeEnd(endAt: number): string {
 
 export const examDateLabel = (date: string) => `${Number(date.slice(5, 7))}月${Number(date.slice(8, 10))}日`;
 
+export function billingDateTime(value: string) {
+  return new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo", year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", hourCycle: "h23",
+  }).format(new Date(value));
+}
+
+/** Stripe's monthly anchor uses UTC and clamps short months to their last day. */
+export function monthlyBoundaryAtOrAfter(anchor: number, at: number) {
+  const from = new Date(anchor * 1000);
+  const target = new Date(Math.max(anchor + 1, at) * 1000);
+  const boundary = (offset: number) => {
+    const date = new Date(from);
+    const month = target.getUTCMonth() + offset;
+    const lastDay = new Date(Date.UTC(target.getUTCFullYear(), month + 1, 0)).getUTCDate();
+    date.setUTCFullYear(target.getUTCFullYear(), month, Math.min(from.getUTCDate(), lastDay));
+    return date.getTime() / 1000;
+  };
+  const thisMonth = boundary(0);
+  return thisMonth >= target.getTime() / 1000 ? thisMonth : boundary(1);
+}
+
+export const fullMonthExamEndTerms = "受験日の翌日0時（日本時間）以降、最初の更新日時に自動終了し、その回は請求しません。最終月も満額で、日割り・日割返金はありません。";
+
+/** Number of full paid periods before the cancellation boundary. */
+export function fullMonthExamChargeCount(anchor: number, examEnd: number) {
+  const start = new Date(anchor * 1000);
+  const end = new Date(monthlyBoundaryAtOrAfter(anchor, examEnd) * 1000);
+  return (end.getUTCFullYear() - start.getUTCFullYear()) * 12 + end.getUTCMonth() - start.getUTCMonth();
+}
+
 export function examEndCanBeBooked(endAt: number, now: Date) {
   return Number.isSafeInteger(endAt) && endAt * 1000 > now.getTime() + 31 * 60_000;
 }

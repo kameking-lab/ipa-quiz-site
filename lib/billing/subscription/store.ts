@@ -25,7 +25,8 @@ export class PostgresMonthlyStore implements MonthlyStore {
           (linked.contract#>>'{memberEnding,kind}'='exam'
             AND linked.contract->>'status' NOT IN ('canceled','incomplete_expired')
             AND linked.contract->>'cancelAtPeriodEnd' IS DISTINCT FROM 'true'
-            AND (linked.contract#>>'{memberEnding,at}')::bigint <= $3)
+            AND (CASE WHEN signup.value->>'examFullMonth'='true' THEN linked.contract#>>'{memberEnding,renewalEnd}'
+              ELSE linked.contract#>>'{memberEnding,at}' END)::bigint <= $3)
           OR (jsonb_typeof(signup.value->'examEndAt')='number' AND linked.contract->'memberEnding' IS NULL AND (
             (signup.value->>'state'='pending' AND signup.value->>'sessionId' IS NOT NULL)
             OR (signup.value->>'state'='attached'

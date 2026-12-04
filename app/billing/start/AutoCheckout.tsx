@@ -8,10 +8,11 @@ import { flushJourney, observeJourney } from "@/lib/billing/journey-client";
 import { PURCHASE_MESSAGES, purchaseNeedsSignIn } from "@/lib/billing/purchase-messages";
 import { Button } from "@/components/ui/button";
 import { MonthlyConditions, MonthlyPrice } from "@/components/billing/MonthlyOffer";
-import { ExamEndFields, type ExamEndSelection } from "@/components/billing/ExamEndFields";
+import { ExamEndFields, type ExamEndSelection, type PublishedExamDates } from "@/components/billing/ExamEndFields";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { dayNumber } from "@/lib/study-plan/pace";
-import { examDateLabel } from "@/lib/billing/exam-end";
+import { examDateLabel, examEndTimestamp, monthlyBoundaryAtOrAfter } from "@/lib/billing/exam-end";
+import { jstDateString } from "@/lib/streak/core";
 
 const MESSAGES: Record<string, string> = {
   ...PURCHASE_MESSAGES,
@@ -24,12 +25,15 @@ const MESSAGES: Record<string, string> = {
   customer_balance_due: "前回のお支払いを確認しています。",
 };
 
-export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate = today, exam, trialDays = PLAN_OFFER.trialDays, testMode = false }: {
-  terms: string; returnTo: string | null; fallback: string; today: string; firstExamDate?: string; exam?: string; trialDays?: number; testMode?: boolean;
+export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate = today, exam, officialDates, quotedAt,
+  examFullMonth = true, trialDays = PLAN_OFFER.trialDays, testMode = false }: {
+  terms: string; returnTo: string | null; fallback: string; today: string; firstExamDate?: string; exam?: string;
+  officialDates?: PublishedExamDates; quotedAt?: string; examFullMonth?: boolean; trialDays?: number; testMode?: boolean;
 }) {
   const started = useRef(false);
   const [pending, setPending] = useState(false);
-  const [selection, setSelection] = useState<ExamEndSelection>({ date: null, exam: null, loading: true, automatic: true });
+  const [selection, setSelection] = useState<ExamEndSelection>({ date: officialDates?.[0]?.date ?? null, exam: exam ?? null,
+    loading: officialDates === undefined, automatic: !!officialDates?.length });
   const [earliestDate, setEarliestDate] = useState(firstExamDate);
   const [error, setError] = useState<{ message: string; signIn?: boolean } | null>(null);
   const self = planStartHref(returnTo ?? "");
@@ -86,14 +90,21 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
   }
   const examDay = selection.date ? dayNumber(selection.date) : null;
   const endsDuringTrial = examDay !== null && examDay - (dayNumber(today) ?? examDay) < trialDays;
+  const fullMonth = examFullMonth && selection.automatic;
+  const quote = quotedAt ? new Date(quotedAt) : null;
+  const requestedEnd = fullMonth && quote && selection.date ? examEndTimestamp(selection.date, quote) : null;
+  const estimatedEnd = quote && requestedEnd ? jstDateString(new Date(monthlyBoundaryAtOrAfter(Math.floor(quote.getTime() / 1000), requestedEnd) * 1000)) : undefined;
   return <form onSubmit={submit} className="mx-auto w-full max-w-md space-y-5 py-5 sm:py-10">
     <div className="space-y-2"><h1 className="text-xl font-bold">{heading}</h1><MonthlyPrice /></div>
-    <ExamEndFields key={`${exam ?? ""}:${earliestDate}`} today={earliestDate} examHint={exam} disabled={pending} onSelection={setSelection} />
+    <ExamEndFields key={`${exam ?? ""}:${earliestDate}`} today={earliestDate} examHint={exam} officialDates={officialDates}
+      chooseExam={earliestDate !== firstExamDate} disabled={pending} onSelection={setSelection} />
+    <MonthlyConditions signup={{ date: selection.date, trialDays: fullMonth ? 0 : trialDays, endsDuringTrial,
+      automatic: selection.automatic, fullMonth, estimatedEnd, loading: selection.loading }} />
     {error && <p role="alert" className="text-sm font-semibold text-destructive">{error.message}</p>}
     {error?.signIn
       ? <Button asChild className="min-h-12 w-full"><Link href={`/auth/signin?switchAccount=1&callbackUrl=${encodeURIComponent(self)}`}>ログインし直す</Link></Button>
-      : <Button type="submit" disabled={pending || selection.loading} className="min-h-12 w-full">{pending ? "決済画面へ移動しています…" : selection.loading ? "確認中…" : "決済へ進む"}</Button>}
-    <MonthlyConditions signup={{ date: selection.date, trialDays, endsDuringTrial, automatic: selection.automatic }} />
+      : <Button type="submit" disabled={pending || selection.loading || selection.automatic && !selection.date} aria-describedby="monthly-terms"
+        className="min-h-12 w-full">{pending ? "決済画面へ移動しています…" : selection.loading ? "確認中…" : "決済へ進む"}</Button>}
     {error && !error.signIn && <Link href={fallback} className="text-sm underline">料金・契約の画面へ</Link>}
   </form>;
 }

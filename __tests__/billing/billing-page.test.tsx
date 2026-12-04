@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ status: vi.fn(), identity: vi.fn(), config: { mode: "stripe-live", enabled: true, termsVersion: "approved", priceYen: 980, freeDaily: 10 } }));
 vi.mock("@/lib/billing/runtime", () => ({ billingIdentity: mocks.identity }));
 vi.mock("@/lib/billing/subscription/runtime", () => ({ monthlyRuntime: () => ({ service: { status: mocks.status } }) }));
-vi.mock("@/lib/billing/subscription/config", () => ({ monthlyConfig: () => mocks.config }));
+vi.mock("@/lib/billing/subscription/config", async importOriginal => ({ ...await importOriginal<typeof import("@/lib/billing/subscription/config")>(), monthlyConfig: () => mocks.config }));
 import BillingPage from "@/app/billing/page";
 import BillingTermsPage from "@/app/billing/terms/page";
 const page = async (returnTo?: string) => renderToStaticMarkup(await BillingPage({ searchParams: Promise.resolve(returnTo ? { returnTo } : {}) }));
@@ -64,6 +64,6 @@ describe("monthly billing page: one button, one line of terms", () => {
   });
   it("moves the full conditions and the 特商法 items to /billing/terms", () => {
     const t = text(renderToStaticMarkup(<BillingTermsPage />));
-    for (const required of ["特定商取引法に基づく表示", "販売価格", "月額980円（税込）", "毎月自動更新", "契約管理から次回更新を停止", "支払・提供期間", "初回と毎月の更新日に決済画面で示す方法で請求します", "確認済みの利用期間を超えて利用権は延長されません", "日割返金はありません", "ご請求があれば遅滞なく開示します", "kenshi.ycc@gmail.com", "1日10問", "対応端末・ブラウザーの読み上げは無料"]) expect(t).toContain(required);
+    for (const required of ["特定商取引法に基づく表示", "販売価格", "月額980円（税込）", "毎月自動更新", "契約管理から次回更新を停止", "支払・提供期間", "申込時に980円（税込）を請求し、以後1か月ごとに980円（税込）を請求します", "確認済みの利用期間を超えて利用権は延長されません", "日割返金はありません", "ご請求があれば遅滞なく開示します", "kenshi.ycc@gmail.com", "1日10問", "対応端末・ブラウザーの読み上げは無料"]) expect(t).toContain(required);
   });
 });

@@ -11,24 +11,26 @@ describe("monthly purchase copy and status", () => {
     vi.stubGlobal("fetch", fetchMock);
     const replace = vi.fn();
     vi.stubGlobal("location", { ...window.location, replace });
-    render(<AutoCheckout terms={"a".repeat(64)} returnTo="/q/ap/2023-spring/am/1" fallback="/billing" today="2026-11-19" />);
-    expect(screen.getByRole("radio", { name: "試験日の翌日に自動で終わる" })).toBeChecked();
+    render(<AutoCheckout terms={"a".repeat(64)} returnTo="/q/ap/2023-spring/am/1" fallback="/billing" today="2026-11-19" exam="ap"
+      officialDates={[{ key: "first", date: "2026-12-06", label: "公式日程のテスト", sourceUrl: "https://example.invalid/exam" }]} quotedAt="2026-11-19T00:00:00Z" />);
+    expect(screen.getByRole("radio", { name: "試験日で自動終了" })).toBeChecked();
     expect(fetchMock).not.toHaveBeenCalled();
-    fireEvent.change(screen.getByLabelText("受験日"), { target: { value: "2026-12-06" } });
-    expect(screen.getByText(/12月6日まで利用可/)).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "試験の回" })).toHaveValue("first");
+    expect(screen.getByText(/申込時に980円（税込）・終了予定 12月19日/)).toBeInTheDocument();
+    expect(screen.queryByText(/初回7日間無料/)).not.toBeInTheDocument();
     expect(screen.queryByText(/毎月自動更新/)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
     await waitFor(() => expect(replace).toHaveBeenCalledWith("https://checkout.stripe.com/c/pay/cs_test_fixture"));
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith("/api/billing/checkout", expect.objectContaining({ method: "POST",
-      body: JSON.stringify({ terms: "a".repeat(64), examDate: "2026-12-06", returnTo: "/q/ap/2023-spring/am/1" }) }));
+      body: JSON.stringify({ terms: "a".repeat(64), examDate: "2026-12-06", exam: "ap", returnTo: "/q/ap/2023-spring/am/1" }) }));
     expect(readQuizReturn(sessionStorage, Date.now(), "order-1")).toBe("/q/ap/2023-spring/am/1");
     expect(readQuizReturn(sessionStorage)).toBe("/q/ap/2023-spring/am/1");
   });
   it("shows one short error and a way to the plan page when checkout cannot open", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error: "subscription_exists" }, { status: 409 })));
     render(<AutoCheckout terms={"a".repeat(64)} returnTo={null} fallback="/billing" today="2026-11-19" />);
-    fireEvent.click(screen.getByRole("radio", { name: "自動で終わらせない" }));
+    fireEvent.click(screen.getByRole("radio", { name: "毎月更新" }));
     fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("契約済みか、支払確認中の申込があります。");
     expect(screen.getByRole("link", { name: "料金・契約の画面へ" })).toHaveAttribute("href", "/billing");
@@ -36,7 +38,7 @@ describe("monthly purchase copy and status", () => {
   it.each([["duplicate_purchase_google","Google"],["duplicate_purchase_apple","Apple"],["duplicate_purchase_google_apple","Google / Apple"]])("shows only the other login method for %s", async (code,provider) => {
     vi.stubGlobal("fetch", vi.fn(async()=>Response.json({error:code},{status:409})));
     render(<AutoCheckout terms={"a".repeat(64)} returnTo={null} fallback="/billing" today="2026-11-19" />);
-    fireEvent.click(screen.getByRole("radio", { name: "自動で終わらせない" }));
+    fireEvent.click(screen.getByRole("radio", { name: "毎月更新" }));
     fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(`このメールアドレスの別のアカウント（${provider}）で購入済みです。そちらでログインしてください。`);
   });

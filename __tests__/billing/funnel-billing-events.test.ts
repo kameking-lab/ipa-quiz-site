@@ -133,7 +133,7 @@ describe("Stripe Checkout stays minimal", () => {
     const session = calls.find(c => c.path === "checkout/sessions")!.body!;
     expect(session.get("locale")).toBe("ja");
     expect(session.get("payment_method_types[0]")).toBeNull();
-    expect(session.get("custom_text[submit][message]")).toContain("月額980円（税込）・毎月自動更新・いつでも解約可（期間末まで利用可）。");
+    expect(session.get("custom_text[submit][message]")).toContain("申込時に980円（税込）を請求し、以後1か月ごとに980円（税込）で自動更新。契約管理で次回更新を停止できます（期間末まで利用可）。");
     expect(session.get("custom_text[submit][message]")).toContain(`[利用条件](${f.config.origin}/billing/terms)`);
   });
   it("never blocks the purchase when the email prefill fails", async () => {

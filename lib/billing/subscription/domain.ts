@@ -10,12 +10,16 @@ export interface SubscriptionManagement {
   periodEnd: string;
   examDate: string | null;
   cancelAtPeriodEnd: boolean;
+  examEndsAt?: string;
+  examEndPending?: true;
+  nextCharge?: { at: string; amount: number };
 }
 export interface MonthlyConfig {
   mode: Realm; sourceInstance: string; origin: string; enabled: boolean;
   priceId: string; priceYen: number; freeDaily: number; portalConfigurationId: string;
   /** Free days on the first contract of an account; 0 disables the trial. */
   trialDays: number;
+  examFullMonth: boolean;
   termsVersion: string; seller: { name: string; address: string; phone: string; support: string; refund: string };
 }
 export interface Signup {
@@ -26,6 +30,8 @@ export interface Signup {
   /** Trial offered with this signup (first contract only). Missing on older signups = no trial. */
   trialDays?: number;
   examEndAt?: number;
+  examFullMonth?: true;
+  checkoutPayment?: "paid" | "no_payment_required";
   exam?: string;
   returnTo?: string;
   examEndApplied?: true;
@@ -45,6 +51,8 @@ export interface Contract {
   subscriptionTaxState?: "unknown";
   status: ContractStatus; periodStart: number; periodEnd: number; cancelAtPeriodEnd: boolean;
   examCancelAt?: number;
+  /** Original exam booking's whole-month boundary, derived from Stripe's anchor. */
+  examFullMonthEnd?: number;
   memberEnding?: MemberEnding;
   /** A dispute decision never silently resumes renewal when it later clears. */
   renewalBlocked: boolean;
@@ -61,6 +69,7 @@ export interface Payment {
 export interface Invoice {
   id: string; subscriptionId: string; customerId: string; priceId: string;
   periodStart: number; periodEnd: number; amount: number; paid: boolean;
+  initial?: true;
   examFinalCycle?: true;
   /** Legacy observations saved before automatic write-off. */
   deferredBalance?: string;
@@ -123,7 +132,8 @@ export interface Observation {
     /** Hashed fingerprint of the trial's card; null when Stripe shows no card. Only on trialing contracts. */
     trialCard?: string | null })[];
   invoices: Invoice[]; payments: Payment[];
-  session?: { id: string; signupId: string; customerId: string; terms: string; state: "open" | "complete" | "expired"; subscriptionId: string | null };
+  session?: { id: string; signupId: string; customerId: string; terms: string; state: "open" | "complete" | "expired"; subscriptionId: string | null;
+    paymentStatus?: "paid" | "unpaid" | "no_payment_required" };
 }
 export interface WebhookObservationHint {
   customerId: string;

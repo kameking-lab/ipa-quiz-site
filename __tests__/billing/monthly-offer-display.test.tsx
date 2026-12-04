@@ -2,7 +2,7 @@
 import {renderToStaticMarkup} from "react-dom/server";
 import {afterEach,beforeEach,expect,it,vi} from "vitest";
 const state=vi.hoisted(()=>({config:null as unknown}));
-vi.mock("@/lib/billing/subscription/config",()=>({monthlyConfig:()=>{if(!state.config)throw Error("unconfigured");return state.config;}}));
+vi.mock("@/lib/billing/subscription/config",async importOriginal=>({...await importOriginal<typeof import("@/lib/billing/subscription/config")>(),monthlyConfig:()=>{if(!state.config)throw Error("unconfigured");return state.config;}}));
 vi.mock("@/lib/billing/runtime",()=>({billingIdentity:async()=>{throw Error("not_signed_in");}}));
 vi.mock("@/lib/billing/subscription/runtime",()=>({monthlyRuntime:()=>{throw Error("storage_unavailable");}}));
 import BillingPage from "@/app/billing/page";

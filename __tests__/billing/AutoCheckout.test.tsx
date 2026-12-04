@@ -8,7 +8,7 @@ it.each(["purchase_email_unverified", "duplicate_purchase_google", "duplicate_pu
   vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error: code }, { status: 409 })));
   const returnTo = "/q/ap/2023-spring/am/q12";
   render(<AutoCheckout terms="terms" returnTo={returnTo} fallback="/billing" today="2026-11-19" />);
-  fireEvent.click(screen.getByRole("radio", { name: "自動で終わらせない" }));
+  fireEvent.click(screen.getByRole("radio", { name: "毎月更新" }));
   fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
   expect(await screen.findByRole("alert")).toHaveTextContent(/ログイン/);
   const link = await screen.findByRole("link", { name: "ログインし直す" });
@@ -21,7 +21,7 @@ it.each(["purchase_email_unverified", "duplicate_purchase_google", "duplicate_pu
 it("keeps the plan fallback for a checkout service error", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error: "purchase_check_unavailable" }, { status: 503 })));
   render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2026-11-19" />);
-  fireEvent.click(screen.getByRole("radio", { name: "自動で終わらせない" }));
+  fireEvent.click(screen.getByRole("radio", { name: "毎月更新" }));
   fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
   expect(await screen.findByRole("link", { name: "料金・契約の画面へ" })).toHaveAttribute("href", "/billing");
   expect(screen.queryByRole("link", { name: "ログインし直す" })).toBeNull();
@@ -30,7 +30,9 @@ it("keeps the plan fallback for a checkout service error", async () => {
 it("refreshes the earliest exam date if checkout crosses the booking cutoff", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error: "invalid_exam_date", firstExamDate: "2026-11-20" }, { status: 400 })));
   render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2026-11-19" />);
-  expect(screen.getByRole("radio", { name: "試験日の翌日に自動で終わる" })).toBeChecked();
+  expect(screen.getByRole("radio", { name: "毎月更新" })).toBeChecked();
+  expect(screen.queryByLabelText("受験日")).toBeNull();
+  fireEvent.click(screen.getByRole("radio", { name: "試験日で自動終了" }));
   const date = await screen.findByLabelText("受験日");
   expect(date).toHaveAttribute("min", "2026-11-19");
   fireEvent.change(date, { target: { value: "2026-11-19" } });
