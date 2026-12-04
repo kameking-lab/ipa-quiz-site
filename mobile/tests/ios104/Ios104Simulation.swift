@@ -23,6 +23,7 @@ final class Ios104Simulation: CAPPlugin, CAPBridgedPlugin, FullScreenContentDele
         isActive && url?.scheme == "capacitor" && url?.host == "localhost" && url?.path == "/ios104/index.html"
     }
     private let productId = "ios104.fixture.monthly"
+    private let testAdUnit = "ca-app-pub-3940256099942544/4411468910"
     private var previewAd: InterstitialAd?
     private var adCall: CAPPluginCall?
     private let installed = ISO8601DateFormatter().date(from: "2026-12-05T23:59:59+09:00")!
@@ -58,17 +59,30 @@ final class Ios104Simulation: CAPPlugin, CAPBridgedPlugin, FullScreenContentDele
                 extras.additionalParameters = ["npa": "1"]
                 let request = Request()
                 request.register(extras)
-                let ad = try await InterstitialAd.load(with: "ca-app-pub-3940256099942544/4411468910", request: request)
+                let ad = try await loadTestAd(request)
                 previewAd = ad
                 ad.fullScreenContentDelegate = self
                 try ad.canPresent(from: host)
                 ad.present(from: host)
-            } catch { endAd(false) }
+            } catch { endAd(false, error: error) }
         }
     }
 
-    @MainActor private func endAd(_ displayed: Bool) {
+    @MainActor private func loadTestAd(_ request: Request) async throws -> InterstitialAd {
+        let retryDelays: [UInt64] = [1_000_000_000, 3_000_000_000]
+        for delay in retryDelays {
+            do { return try await InterstitialAd.load(with: testAdUnit, request: request) }
+            catch {
+                NSLog("iOS 1.0.4 test ad load failed: %@", error.localizedDescription)
+                try await Task.sleep(nanoseconds: delay)
+            }
+        }
+        return try await InterstitialAd.load(with: testAdUnit, request: request)
+    }
+
+    @MainActor private func endAd(_ displayed: Bool, error: Error? = nil) {
         if displayed { adCall?.resolve(["dismissed": true, "showPlanHint": true]) }
+        else if let error { adCall?.reject("Google interstitial test ad failed: \(error.localizedDescription)") }
         else { adCall?.reject("Google interstitial test ad failed") }
         previewAd = nil
         adCall = nil
@@ -76,7 +90,7 @@ final class Ios104Simulation: CAPPlugin, CAPBridgedPlugin, FullScreenContentDele
 
     @MainActor func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) { endAd(true) }
     @MainActor func adWillPresentFullScreenContent(_ ad: FullScreenPresentingAd) { displayed.append(now) }
-    @MainActor func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) { endAd(false) }
+    @MainActor func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) { endAd(false, error: error) }
 
     @objc func purchase(_ call: CAPPluginCall) {
         Task { @MainActor in

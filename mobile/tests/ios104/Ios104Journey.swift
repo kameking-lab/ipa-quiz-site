@@ -109,8 +109,10 @@ final class Ios104Journey: XCTestCase {
         XCTAssertTrue(text("翌日に変更しました").waitForExistence(timeout: 10))
         tap("結果に戻る", scrollDown: false)
         tap("次の問題へ")
-        let closeAd = button(in: app, matching: ".*(close|閉じる|閉じて).*")
-        XCTAssertTrue(closeAd.waitForExistence(timeout: 60), "Google interstitial test ad did not open")
+        let closeAd = button(in: app, matching: ".*(close|dismiss|閉じる|閉じて).*")
+        let adOpen = closeAd.waitForExistence(timeout: 60)
+        let adError = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Google interstitial test ad failed")).firstMatch
+        _ = try XCTUnwrap(adOpen ? closeAd : nil, adError.exists ? adError.label : "Google interstitial test ad did not open")
         save("05-google-test-ad")
         closeAd.tap()
         XCTAssertTrue(reportAd.waitForExistence(timeout: 15))
@@ -128,7 +130,7 @@ final class Ios104Journey: XCTestCase {
         let localCancel = button(in: app, matching: cancelPattern)
         let systemCancel = button(in: springboard, matching: cancelPattern)
         let cancel = localCancel.waitForExistence(timeout: 10) ? localCancel : systemCancel
-        XCTAssertTrue(cancel.waitForExistence(timeout: 15), "StoreKit Testing confirmation did not open")
+        _ = try XCTUnwrap(cancel.waitForExistence(timeout: 15) ? cancel : nil, "StoreKit Testing confirmation did not open")
         XCTAssertFalse(springboard.staticTexts.containing(NSPredicate(format: "label CONTAINS[c] %@", "Apple Account")).firstMatch.exists,
                        "StoreKit Testing must use the local fixture")
         save("08-storekit-sheet")
