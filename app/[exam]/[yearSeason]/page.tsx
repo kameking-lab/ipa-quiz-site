@@ -15,6 +15,7 @@ import { entryEditionLabel, editionDescriptionLabel, entryEditionCoverage, entry
 import { editionEntries } from "@/lib/seo/edition-entry-data";
 import { editionPracticeLinks, editionSessionAnchor } from "@/lib/seo/edition-practice";
 import { EditionPracticeLinks } from "@/components/exam/EditionPracticeLinks";
+import { DENKO2_2026_SKILL } from "@/lib/denko2/skill-entry";
 import { isIpaTop } from "@/lib/seo/ipa-top";
 import { entryExamName } from "@/lib/seo/exam-entry-copy";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
@@ -334,6 +335,11 @@ export default async function ExamYearSeasonPage({
             {editionEntry?.sourceUrl && <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={editionEntry.sourceUrl}>公式の問題・正答</a>}
           </p>}
           {missingNumbers.length > 0 && <p className="text-sm text-muted-foreground">未収録 {missingNumbers.join("、")}</p>}
+          {code === "denko2" && parsed.year === 2026 && parsed.season === "second" && (
+            <Button asChild variant="outline" className="mt-3 min-h-11 h-auto whitespace-normal py-2.5">
+              <Link href={DENKO2_2026_SKILL.href}>{DENKO2_2026_SKILL.title} <ChevronRight className="h-4 w-4" /></Link>
+            </Button>
+          )}
           {code === "shakai" && (
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {parsed.year === 2023

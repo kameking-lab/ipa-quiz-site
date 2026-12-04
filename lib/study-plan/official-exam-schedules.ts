@@ -1,7 +1,10 @@
+import { DENKO2_2026_SKILL } from "@/lib/denko2/skill-entry";
+
 interface ExamDateWindow {
   label: string;
   start: string;
   end?: string;
+  alternative?: boolean;
 }
 
 export interface OfficialExamSchedule {
@@ -37,6 +40,14 @@ const advancedIpa: OfficialExamSchedule = {
 };
 
 export const officialExamSchedules: Readonly<Partial<Record<string, OfficialExamSchedule>>> = {
+  denko2: {
+    name: "令和8年度下期",
+    sourceUrl: DENKO2_2026_SKILL.scheduleUrl,
+    exams: [{
+      label: "技能試験", start: DENKO2_2026_SKILL.date, end: DENKO2_2026_SKILL.alternateDate, alternative: true,
+    }],
+    application: application("2026-08-17", "2026-09-03"),
+  },
   denken3: {
     name: "令和8年度下期",
     sourceUrl: "https://www.shiken.or.jp/chief/upload/r08_T2_Examination_Guide1102.pdf",

@@ -10,7 +10,8 @@ import type { ExamDateSource } from "@/lib/study-plan/pace";
 import { qualificationIdsForExam, type ExamSchedule } from "@/lib/study-plan/schedule";
 import { examLabel } from "@/lib/utils";
 import { officialExamSchedules, type OfficialExamSchedule } from "@/lib/study-plan/official-exam-schedules";
-import { registrationTiming } from "@/lib/study-plan/countdown";
+import { dateCountdown, registrationTiming } from "@/lib/study-plan/countdown";
+import { ScheduleDates } from "./ScheduleDates";
 
 function subscribeToPlans(refresh: () => void) {
   const events = ["study-plan:changed", "study-plan:synced", "storage", "pageshow"];
@@ -22,6 +23,20 @@ function subscribeToPlans(refresh: () => void) {
 
 const serverPlanStatus = () => null;
 const emptySearch = new URLSearchParams();
+const currentJapanDate = () => japanDate(new Date());
+// Shared HTML and RSC payloads contain no countdown or date-dependent status.
+const serverJapanDate = () => null;
+
+function subscribeToJapanDate(refresh: () => void) {
+  const timer = window.setInterval(refresh, 60_000);
+  window.addEventListener("focus", refresh);
+  window.addEventListener("pageshow", refresh);
+  return () => {
+    window.clearInterval(timer);
+    window.removeEventListener("focus", refresh);
+    window.removeEventListener("pageshow", refresh);
+  };
+}
 
 export function NextExamSchedule({ exam }: { exam: string }) {
   return <Suspense><ExamScheduleRow key={exam} exam={exam} /></Suspense>;
@@ -32,20 +47,9 @@ function ExamScheduleRow({ exam }: { exam: string }) {
   const hasPlan = useSyncExternalStore(subscribeToPlans,
     () => listPacePlans().some(plan => plan.exam === exam), serverPlanStatus);
   const [schedule, setSchedule] = useState<ExamSchedule>();
-  const [today, setToday] = useState(() => japanDate(new Date()));
+  const today = useSyncExternalStore(subscribeToJapanDate, currentJapanDate, serverJapanDate);
   const configured = officialExamSchedules[exam];
-  const official = configured?.exams.some(window => (window.end ?? window.start) >= today) ? configured : undefined;
-  useEffect(() => {
-    if (hasPlan !== false && !configured) return;
-    const refresh = () => setToday(japanDate(new Date()));
-    refresh();
-    const timer = window.setInterval(refresh, 60_000);
-    window.addEventListener("focus", refresh);
-    return () => {
-      window.clearInterval(timer);
-      window.removeEventListener("focus", refresh);
-    };
-  }, [hasPlan, configured]);
+  const official = !today || configured?.exams.some(window => (window.end ?? window.start) >= today) ? configured : undefined;
   useEffect(() => {
     if (official || hasPlan !== false || !qualificationIdsForExam(exam).length) return;
     const controller = new AbortController();
@@ -60,7 +64,7 @@ function ExamScheduleRow({ exam }: { exam: string }) {
   }, [exam, hasPlan, official]);
 
   if (official) return <OfficialScheduleRow exam={exam} schedule={official} today={today} allowPlan={hasPlan === false} />;
-  if (hasPlan !== false) return null;
+  if (hasPlan !== false || !today) return null;
   const sessions = schedule?.exam === exam && schedule.source === "tsugino" ? schedule.sessions : [];
   const upcoming = examTopSchedule(exam, search, sessions, today);
   if (!upcoming) return null;
@@ -72,25 +76,22 @@ function ExamScheduleRow({ exam }: { exam: string }) {
   const dueToday = countdown?.kind === "deadline" && countdown.days === 0;
   const registrationStatus = dueToday ? "本日締切" : registration?.state === "open" ? "受付中" : registration?.state === "closed" ? "受付終了" : null;
   const applicationEstimate = dates?.applicationBasisYear ? "（見込み）" : "";
+  const applicationDate = dates?.applicationStart ?? dates?.applicationDeadline;
   const basisYears = new Set([examCountdown?.basisYear, dates?.applicationBasisYear].filter(Boolean));
 
   return <section className="my-4 space-y-1 border-t border-border pt-3 text-sm text-muted-foreground" aria-label="試験日程">
     <h2 className="font-semibold text-foreground">次の試験</h2>
     {examCountdown && <div className="flex flex-wrap gap-x-3 tabular-nums">
-      <p>{scheduled ? "試験日" : "受験予定日"} <time dateTime={examCountdown.date}>{examCountdown.date}</time></p>
-      <p className="font-medium text-foreground">{examCountdown.days === 0 && !examCountdown.basisYear
-        ? "試験は今日です" : `試験まであと${examCountdown.days}日${examCountdown.basisYear ? "（見込み）" : ""}`}</p>
+      <p>{scheduled ? "試験日" : "受験予定日"} <ScheduleDates start={examCountdown.date} />{examCountdown.basisYear && "（見込み）"}</p>
+      {scheduled && !examCountdown.basisYear && <ExamDaysRemaining days={examCountdown.days} />}
     </div>}
     {scheduled?.windows.map(window => <p className="tabular-nums" key={window.label + window.start}>
       {window.label && <span className="mr-1">{window.label}</span>}
-      <time dateTime={window.start}>{window.start}</time>
-      {window.end && window.end !== window.start && <>〜<time dateTime={window.end}>{window.end}</time></>}
+      <ScheduleDates start={window.start} end={window.end} />
     </p>)}
-    {dates && (dates.applicationStart || dates.applicationDeadline) && <div className="flex flex-wrap gap-x-3 tabular-nums">
+    {dates && applicationDate && <div className="flex flex-wrap gap-x-3 tabular-nums">
       <p>{dates.applicationStart && dates.applicationDeadline ? "申込期間" : dates.applicationStart ? "申込開始" : "申込締切"}
-        {" "}{dates.applicationStart && <time dateTime={dates.applicationStart}>{dates.applicationStart}</time>}
-        {dates.applicationStart && dates.applicationDeadline && "〜"}
-        {dates.applicationDeadline && <time dateTime={dates.applicationDeadline}>{dates.applicationDeadline}</time>}
+        {" "}<ScheduleDates start={applicationDate} end={dates.applicationStart ? dates.applicationDeadline : undefined} />
         {!registrationStatus && !countdown && applicationEstimate}</p>
       {registrationStatus && <p className={registration?.state === "open" ? "font-medium text-foreground" : undefined}>
         {registrationStatus}{applicationEstimate}
@@ -108,30 +109,35 @@ function ExamScheduleRow({ exam }: { exam: string }) {
   </section>;
 }
 
-function ScheduleDates({ start, end }: { start: string; end?: string }) {
-  return <><time dateTime={start}>{start}</time>{end && end !== start && <>〜<time dateTime={end}>{end}</time></>}</>;
+function ExamDaysRemaining({ days }: { days: number }) {
+  return <span className="font-medium text-foreground">{days === 0 ? "試験は今日です" : `試験まであと${days}日`}</span>;
 }
 
-function OfficialScheduleRow({ exam, schedule, today, allowPlan }: { exam: string; schedule: OfficialExamSchedule; today: string; allowPlan: boolean }) {
+function OfficialScheduleRow({ exam, schedule, today, allowPlan }: { exam: string; schedule: OfficialExamSchedule; today: string | null; allowPlan: boolean }) {
   const windows = [...(schedule.application ? [{ label: "申込期間", ...schedule.application }] : []),
     ...(schedule.reservation ? [{ label: "CBT会場予約", ...schedule.reservation }] : [])];
-  const examDay = !schedule.regional && schedule.exams.length === 1 && !schedule.exams[0].end ? schedule.exams[0].start : null;
+  const [first] = schedule.exams;
+  const examDay = !schedule.regional && schedule.exams.length === 1 && (!first.end || first.end === first.start) ? first.start : null;
+  const countdown = today && dateCountdown(examDay, today);
   return <section className="my-4 space-y-1 border-t border-border pt-3 text-sm text-muted-foreground" aria-label="試験日程">
     <div className="flex flex-wrap items-center justify-between gap-x-3">
       <h2 className="font-semibold text-foreground">次の試験 {schedule.name}</h2>
       <a className="inline-flex min-h-8 items-center text-xs underline underline-offset-4" href={schedule.sourceUrl}>公式の試験案内</a>
     </div>
-    {schedule.exams.map(window => <p className="tabular-nums" key={window.label}>{window.label} <ScheduleDates {...window} /></p>)}
+    {schedule.exams.map(window => <p className="flex flex-wrap gap-x-3 tabular-nums" key={window.label}>
+      <span>{window.label} <ScheduleDates {...window} /></span>
+      {countdown && <ExamDaysRemaining days={countdown.days} />}
+    </p>)}
     {windows.map(window => {
-      const status = registrationTiming(window.start, window.end, today);
-      const label = status.countdown?.kind === "deadline" && status.countdown.days === 0 ? "本日締切"
+      const status = today && registrationTiming(window.start, window.end, today);
+      const label = !status ? null : status.countdown?.kind === "deadline" && status.countdown.days === 0 ? "本日締切"
         : status.state === "open" ? "受付中" : status.state === "closed" ? "受付終了" : "受付前";
       return <p className="flex flex-wrap gap-x-2 tabular-nums" key={window.label}>
-        <span>{window.label} <ScheduleDates {...window} /></span><strong className="font-medium text-foreground">{label}</strong>
+        <span>{window.label} <ScheduleDates {...window} /></span>{label && <strong className="font-medium text-foreground">{label}</strong>}
       </p>;
     })}
     {schedule.details?.map(window => <p className="tabular-nums" key={window.label}>{window.label} <ScheduleDates {...window} /></p>)}
-    {allowPlan && examDay && <ExamPlanButton exam={exam} examDate={examDay} dateSource="official" />}
+    {allowPlan && countdown && <ExamPlanButton exam={exam} examDate={countdown.date} dateSource="official" />}
   </section>;
 }
 

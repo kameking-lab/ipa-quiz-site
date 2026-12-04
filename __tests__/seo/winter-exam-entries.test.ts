@@ -3,7 +3,7 @@ import { generateMetadata as hubMetadata } from "@/app/e-learning/exams/qualific
 import { getPoolIds } from "@/lib/questions/pool-server";
 import { allowsAnnualQuiz } from "@/lib/questions/annual-quiz";
 import { getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
-import { entryEditionLabel, orderedEntrySessions } from "@/lib/seo/entry-edition";
+import { entryEditionCoverage, entryEditionLabel, orderedEntrySessions } from "@/lib/seo/entry-edition";
 import { editionPracticeLinks, topicPracticeSessions } from "@/lib/seo/edition-practice";
 import { officialExamSchedules } from "@/lib/study-plan/official-exam-schedules";
 import { registrationTiming } from "@/lib/study-plan/countdown";
@@ -45,6 +45,10 @@ describe("冬の資格の年度別入口", () => {
   });
 
   it("医師第120回では公式正答を確認済みの問題B・Fも解ける", async () => {
+    const physician = edition("ishi", 2026, "annual");
+    expect(physician.filter(question => question.session === "mondai-a").map(question => question.qNumber))
+      .toEqual(Array.from({ length: 15 }, (_, index) => index + 1));
+    expect(entryEditionCoverage(physician)).toBe("問題Aは問1〜15を収録");
     for (const [session, count] of [["mondai-b", 50], ["mondai-f", 75]] as const) {
       const ids = await getPoolIds({ exam: "ishi", year: 2026, season: "annual", session, mode: "year" });
       expect(ids).toHaveLength(count);
