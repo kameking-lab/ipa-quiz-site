@@ -11,7 +11,7 @@ import { MonthlyLegalLinks, MonthlyPrice } from "@/components/billing/MonthlyOff
 import { ExamEndFields, type RenewalChoice, type PublishedExamDates } from "@/components/billing/ExamEndFields";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { dayNumber } from "@/lib/study-plan/pace";
-import { defaultPublishedExamDate, examDateLabel, examEndTimestamp, fullMonthExamFixedDates, fullMonthExamQuote, fullMonthExamQuoteStart, nextJstDate, trialFirstChargeAt } from "@/lib/billing/exam-end";
+import { defaultPublishedExamDate, examDateLabel, examEndTimestamp, fullMonthExamFixedDates, fullMonthExamQuoteLabels, fullMonthExamQuoteStart, nextJstDate, trialFirstChargeAt } from "@/lib/billing/exam-end";
 import { fetchPublishedExamDates, readCheckoutExamPlan } from "@/lib/billing/exam-end-client";
 import { createHistoryStore } from "@/lib/storage/history";
 import { readLastQuestion } from "@/lib/storage/last-question";
@@ -47,9 +47,8 @@ function examPaymentTerms(date: string | null, quote: Date | null, fullMonth: bo
   const fixed = fullMonthExamFixedDates(anchor, requestedEnd, PLAN_OFFER.priceYen);
   if (fixed) return <>今日{monthlyAmount}{fixed.renewal && <>、{fixed.renewal}に{monthlyAmount}</>}
     <span className="whitespace-nowrap">（合計{fixed.total}）</span>。<span className="whitespace-nowrap">試験後の{fixed.end}</span>に自動終了。</>;
-  const { minCount, maxCount } = fullMonthExamQuote(anchor, requestedEnd);
-  const count = minCount === maxCount ? minCount : `${minCount}〜${maxCount}`;
-  return <>今日{monthlyAmount}{maxCount > 1 && <>、以後1か月ごとに{monthlyAmount}</>}（終了までに<span className="whitespace-nowrap">計{count}回</span>）。試験後の更新日に自動終了。</>;
+  const { maxCount, charges, ending } = fullMonthExamQuoteLabels(anchor, requestedEnd, PLAN_OFFER.priceYen);
+  return <>今日{monthlyAmount}{maxCount > 1 && <>、以後1か月ごとに{monthlyAmount}</>}（<span className="whitespace-nowrap">計{charges}</span>）。<span className="whitespace-nowrap">{ending}</span>に自動終了。</>;
 }
 
 export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate = today, exam, officialDates, quotedAt,

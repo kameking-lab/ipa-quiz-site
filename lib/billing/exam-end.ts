@@ -126,9 +126,12 @@ export function fullMonthExamQuoteLabels(at: number, examEnd: number, amount: nu
   const earliest = jstDateString(new Date(minEnd * 1000));
   const latest = jstDateString(new Date(maxEnd * 1000));
   const money = (count: number) => examQuoteAmount(count, amount);
+  const count = minCount === maxCount ? String(minCount) : `${minCount}〜${maxCount}`;
+  const total = minCount === maxCount ? money(minCount) : `${money(minCount).slice(0, -1)}〜${money(maxCount)}`;
   return {
     expires,
-    charges: minCount === maxCount ? `${minCount}回・${money(minCount)}` : `${minCount}〜${maxCount}回・${money(minCount)}〜${money(maxCount)}`,
+    maxCount,
+    charges: `${count}回・${total}`,
     ending: earliest === latest ? examDateLabel(earliest) : `${examDateLabel(earliest)}〜${examDateLabel(latest)}`,
   };
 }

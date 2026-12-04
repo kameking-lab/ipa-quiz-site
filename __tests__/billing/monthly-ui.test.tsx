@@ -42,7 +42,7 @@ describe("monthly purchase copy and status", () => {
     render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2027-01-31" exam="kaigo"
       quotedAt="2027-01-30T23:59:00Z" officialDates={[{ key: "boundary", date: "2027-02-28", label: "試験日", sourceUrl: "https://example.invalid/exam" }]} />);
     expect(screen.getByRole("radio", { name: "試験日まで" })).toBeChecked();
-    expect(screen.getByRole("radio", { name: "試験日まで" })).toHaveAccessibleDescription(/終了までに\s*計1〜2回\s*）。試験後の更新日に自動終了。/);
+    expect(screen.getByRole("radio", { name: "試験日まで" })).toHaveAccessibleDescription(/計1〜2回・980〜1,960円\s*）。\s*3月1日〜3月31日\s*に自動終了。/);
   });
   it("requires another submit after the price and end date quote changes", async () => {
     const fetchMock = vi.fn(async () => Response.json({ error: "exam_quote_changed", quotedAt: "2027-01-31T00:00:00Z" }, { status: 409 }));

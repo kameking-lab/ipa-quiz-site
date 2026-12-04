@@ -8,6 +8,17 @@ import { PostgresMonthlyStore } from "./store";
 import { StripeMonthlyProvider } from "./stripe";
 import { auditDuplicatePurchases } from "../duplicate-purchase-runtime";
 import { notifyOpsOnce } from "@/lib/notify/ops-alert";
+import type { PurchaseReviewReason } from "./domain";
+
+const purchaseReviewMessages: Record<PurchaseReviewReason, string> = {
+  exam_end: "試験日終了の予約・更新請求の照合を確認してください",
+  exam_writeoff: "再申込に影響する最終請求を確認してください",
+  customer_balance: "再申込に影響する顧客残高を確認してください",
+  trial_card_fingerprint: "試用のカード指紋を取得できません。利用を有効にし、照合を再試行します",
+  trial_card_claim: "試用のカード使用履歴を確定できません。利用を有効にし、照合を再試行します",
+  trial_card_duplicate: "試用の再照合で同じカードの使用履歴が見つかりました。元の請求予定を維持しています",
+  trial_card_unresolved: "試用のカード照合が期限までに完了しませんでした",
+};
 
 export function monthlyRuntime(requireSales = false, deadline?: AbortSignal) {
   const config = monthlyConfig();
@@ -28,9 +39,7 @@ export function monthlyRuntime(requireSales = false, deadline?: AbortSignal) {
     });
   }, (orderId, reason) => notifyOpsOnce({
     key: `billing:purchase-review:${config.mode}:${orderId}:${reason}`,
-    text: reason === "exam_end"
-      ? `[過去問AI] 試験日終了の予約・更新請求の照合を確認してください（${config.mode}）。注文 ${orderId}`
-      : `[過去問AI] 再申込に影響する請求を確認してください（${config.mode}）。注文 ${orderId} / ${reason}`,
+    text: `[過去問AI] ${purchaseReviewMessages[reason]}（${config.mode}）。注文 ${orderId}`,
   }));
   return { config, store, service, provider: new StripeMonthlyProvider(config, key, fetch, deadline) };
 }

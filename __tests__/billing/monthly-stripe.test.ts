@@ -4,12 +4,14 @@ import { monthlyTerms } from "@/lib/billing/subscription/service";
 beforeEach(() => vi.stubGlobal("fetch", () => { throw new Error("External fetch forbidden"); }));
 afterEach(() => vi.unstubAllGlobals());
 describe("monthly Stripe adapter (public API fixtures)", () => {
-  it("creates only recurring Checkout with durable idempotency and no payment method allowlist", async () => {
+  it("creates recurring Checkout with durable idempotency and a card allowlist", async () => {
     const f = await monthlyStripeFixture();
     const call = vi.mocked(f.fetcher).mock.calls.find(([url]) => String(url).endsWith("/checkout/sessions"))!;
     const body = call[1]?.body as URLSearchParams;
     expect(body.get("mode")).toBe("subscription"); expect(body.get("line_items[0][price]")).toBe("price_monthly");
-    expect(body.get("customer")).toBe("cus_monthly"); expect(body.get("payment_method_types")).toBeNull();
+    expect(body.get("customer")).toBe("cus_monthly");
+    expect(body.get("allowed_payment_method_types[0]")).toBe("card");
+    expect(body.get("payment_method_types[0]")).toBeNull();
     expect(body.get("integration_identifier")).toMatch(/^kakomon-monthly-[a-z]{8}$/);
     expect((call[1]?.headers as Record<string, string>)["Idempotency-Key"]).toContain(f.result.orderId);
   });
@@ -66,6 +68,19 @@ describe("monthly Stripe adapter (public API fixtures)", () => {
     await expect(f.service.checkout("alice", monthlyTerms(f.config), f.provider)).resolves.toMatchObject({ recovered: true, orderId: signup.id });
     expect((await f.service.status("alice", signup.id)).entitled).toBe(true);
     expect(vi.mocked(f.fetcher).mock.calls.filter(([url, init]) => String(url).endsWith("/checkout/sessions") && init?.method === "POST")).toHaveLength(1);
+  });
+  it.each(["paid", "open", "wrong customer", "wrong subscription"])("handles an ended exam contract with a zero-yen change invoice (%s)", async scenario => {
+    const f = await monthlyStripeFixture({ examFullMonth: true, examEndAt: Date.parse("2026-02-03T15:00:00Z") / 1000 });
+    f.session.payment_status = "paid";
+    await f.service.receive(f.event(), "paid", f.provider);
+    f.setClock(new Date("2026-03-01T00:00:00Z"));
+    await f.service.recoverElapsedExamEnds("alice", f.provider);
+    Object.assign(f.invoice, { billing_reason: "subscription_update", total: 0, amount_paid: 0, amount_due: 0,
+      ...(scenario === "open" ? { status: "open" } : {}), ...(scenario === "wrong customer" ? { customer: "cus_other" } : {}) });
+    if (scenario === "wrong subscription") f.invoice.parent.subscription_details.subscription = "sub_other";
+    const result = f.service.checkout("alice", monthlyTerms(f.config), f.provider);
+    if (scenario === "paid") await expect(result).resolves.toMatchObject({ url: f.session.url });
+    else await expect(result).rejects.toThrow();
   });
   it("a fully expired checkout with no subscription closes the pending reservation", async () => {
     const f = await monthlyStripeFixture(); f.session.status = "expired"; (f.session as { subscription: string | null }).subscription = null;

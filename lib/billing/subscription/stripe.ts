@@ -46,6 +46,9 @@ const invoiceSchema = z.object({ id, livemode: z.boolean(), customer: ref, curre
   status_transitions: z.object({ finalized_at: seconds.nullable() }).optional(),
   parent: z.object({ type: z.literal("subscription_details"), subscription_details: z.object({ subscription: ref }) }) });
 const invoiceReason = z.object({ billing_reason: z.string().nullable() });
+const zeroChangeInvoice = invoiceSchema.extend({ billing_reason: z.literal("subscription_update"),
+  status: z.literal("paid"), total: z.literal(0), amount_paid: z.literal(0), amount_due: z.literal(0),
+  amount_remaining: z.literal(0), starting_balance: z.literal(0), ending_balance: z.literal(0).nullable().optional() });
 const monthlyDescription = "過去問AI 月額プラン";
 const lineSchema = z.object({ id, amount: money, currency: z.literal("jpy"), quantity: z.literal(1), taxes: nullableNoTaxEntries,
   period: z.object({ start: seconds, end: seconds }),
@@ -120,15 +123,12 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     if (existing.some(raw => { const s = z.object({ status: z.string() }).parse(raw); return !["canceled", "incomplete_expired"].includes(s.status); })) throw new BillingError("subscription_exists");
     if (existing.length) {
       // A draft final invoice can still add a debit even if today's balance is zero.
-      const previous = z.object({ latest_invoice: ref.nullable().optional(),
+      const previous = z.object({ id, latest_invoice: ref.nullable().optional(),
         metadata: z.object({ source_instance: z.string().optional(), exam_end_at: z.string().optional() }).optional() });
       for (const raw of existing) {
         const prior = previous.parse(raw);
         if (prior.metadata?.source_instance !== this.c.sourceInstance || !prior.metadata.exam_end_at || !prior.latest_invoice) continue;
-        const invoice = await this.invoice(prior.latest_invoice);
-        if (invoice.customer !== customerId) throw new BillingError("invoice_owner_mismatch", 503);
-        if (["draft", "open", "uncollectible"].includes(invoice.status) && invoice.total > 0 && invoice.total < stripeMinimumYenCharge)
-          throw new BillingError("exam_writeoff_pending", 503);
+        await this.checkPreviousExamInvoice(prior.latest_invoice, customerId, prior.id);
       }
       // Stripe applies debits to the next invoice. Customer credits can reduce
       // the payment without changing the configured monthly price.
@@ -143,7 +143,7 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     const body: Record<string, string> = { mode: "subscription", integration_identifier: `kakomon-monthly-${suffix}`, customer: customerId, client_reference_id: signup.id,
       "line_items[0][price]": signup.priceId, "line_items[0][quantity]": "1", "adaptive_pricing[enabled]": "false", "automatic_tax[enabled]": "false",
       success_url: `${this.c.origin}/billing/success?order=${signup.id}`, cancel_url: `${this.c.origin}/billing/cancel?order=${signup.id}`,
-      locale: "ja", "branding_settings[display_name]": "過去問AI",
+      locale: "ja", "branding_settings[display_name]": "過去問AI", "allowed_payment_method_types[0]": "card",
       // One line of required terms next to Stripe's pay button (price, renewal, cancellation, refund, terms link).
       "custom_text[submit][message]": trialDays
         ? `初回${trialDays}日間無料（アカウント・カード各1回）。無料期間が終わる日（申込から${trialDays}日後）に${signup.amount}円（税込）を請求し、以後毎月自動更新。無料期間中に契約管理から解約すれば請求はありません。以前に無料期間を使ったカードでは申込時に${signup.amount}円（税込）を請求します。${this.c.seller.refund} [利用条件](${this.c.origin}/billing/terms)`
@@ -155,7 +155,6 @@ export class StripeMonthlyProvider implements MonthlyProvider {
       const { expires, charges, ending } = fullMonthExamQuoteLabels(created, signup.examEndAt, signup.amount);
       const renewal = fullMonthExamFixedDates(created, signup.examEndAt, signup.amount)?.renewal;
       body.expires_at = String(expires);
-      body["payment_method_types[0]"] = "card";
       body["subscription_data[description]"] = monthlyDescription;
       body["custom_text[submit][message]"] = `受験日 ${examDateBeforeEnd(signup.examEndAt)}。${fullMonthExamPaymentTerms(signup.amount)}${renewal ? `更新の請求日は${renewal}です。` : ""}終了予定日 ${ending}。支払総額 ${charges}（税込）。決済時刻で終了日・回数が確定します。日割り・日割返金はありません。[契約管理](${this.c.origin}/billing) · [利用条件・特商法表示](${this.c.origin}/billing/terms)`;
     } else if (signup.examEndAt !== undefined) {
@@ -260,6 +259,15 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     if (skipUnrelated && !["subscription_create", "subscription_cycle"].includes(invoiceReason.parse(raw).billing_reason ?? "")) return;
     const invoice = invoiceSchema.parse(raw); this.mode(invoice);
     if (invoice.id !== invoiceId) throw new BillingError("invoice_mismatch", 503); return invoice;
+  }
+  private async checkPreviousExamInvoice(invoiceId: string, customerId: string, subscriptionId: string) {
+    const raw = await this.api(`invoices/${encodeURIComponent(invoiceId)}`);
+    const invoice = zeroChangeInvoice.safeParse(raw).data ?? invoiceSchema.parse(raw);
+    this.mode(invoice);
+    if (invoice.id !== invoiceId || invoice.customer !== customerId || invoice.parent.subscription_details.subscription !== subscriptionId)
+      throw new BillingError("invoice_owner_mismatch", 503);
+    if (["draft", "open", "uncollectible"].includes(invoice.status) && invoice.total > 0 && invoice.total < stripeMinimumYenCharge)
+      throw new BillingError("exam_writeoff_pending", 503);
   }
   private async session(sessionId: string) {
     const s = sessionSchema.parse(await this.api(`checkout/sessions/${encodeURIComponent(sessionId)}`)); this.mode(s);
@@ -410,6 +418,8 @@ export class StripeMonthlyProvider implements MonthlyProvider {
       if (invoiceExamEnd && !examFullMonthEnd) examEnds.set(s.id, invoiceExamEnd);
       if (s.cancel_at != null && s.cancel_at !== item.current_period_end && !examEnd && ending?.kind !== "exam" && !terminal(s.status))
         throw new BillingError("unsupported_subscription_cancellation", 503);
+      const retry = target.trialCardRetry?.subscriptionId === s.id ? target.trialCardRetry : undefined;
+      const trialMethod = retry?.paymentMethodId ?? (s.status === "trialing" ? s.default_payment_method : null);
       result.contracts.push({ id: s.id, customerId: s.customer, signupId: s.metadata.signup_id, priceId: item.price.id, amount: item.price.unit_amount,
         status: s.status, periodStart: item.current_period_start, periodEnd: item.current_period_end,
         cancelAtPeriodEnd: s.cancel_at_period_end || ending?.kind !== "exam" && s.cancel_at === item.current_period_end,
@@ -419,7 +429,8 @@ export class StripeMonthlyProvider implements MonthlyProvider {
           ? { fullMonthEndScheduled: true as const } : {}),
         ...(ending ? { memberEnding: ending } : {}),
         sourceInstance: s.metadata.source_instance, terms: s.metadata.terms_hash,
-        ...(s.status === "trialing" ? { trialCard: await this.cardHash(s.default_payment_method ?? null) } : {}),
+        ...(s.status === "trialing" || retry ? { trialCard: await this.cardHash(trialMethod),
+          ...(trialMethod ? { trialPaymentMethodId: trialMethod } : {}) } : {}),
         ...(s.default_tax_rates === undefined ? { subscriptionTaxState: "unknown" as const } : {}) });
       if (s.latest_invoice && !target.skipLatestInvoice) invoiceIds.add(s.latest_invoice);
     }
@@ -610,14 +621,18 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     if (!matches(adjustment)) throw new BillingError("exam_writeoff_conflict", 503);
   }
   /** Irreversible per-card key for the one-trial-per-card rule; the raw fingerprint is never stored. */
-  private async cardHash(paymentMethodId: string | null) {
+  private async cardHash(paymentMethodId: string | null | undefined) {
     if (!paymentMethodId) return null;
-    const pm = z.object({ id, livemode: z.boolean(), card: z.object({ fingerprint: z.string().min(1) }).nullable().optional() })
-      .parse(await this.api(`payment_methods/${encodeURIComponent(paymentMethodId)}`)); this.mode(pm);
+    const raw = await this.api(`payment_methods/${encodeURIComponent(paymentMethodId)}`).catch(() => null);
+    if (raw === null) return null;
+    const pm = z.object({ id, livemode: z.boolean(), card: z.object({ fingerprint: z.string().nullish() }).nullish() })
+      .parse(raw); this.mode(pm);
     if (pm.id !== paymentMethodId) throw new BillingError("payment_method_mismatch", 503);
-    return pm.card ? createHash("sha256").update(`kakomon-trial-card:v1:${pm.card.fingerprint}`).digest("hex") : null;
+    const fingerprint = pm.card?.fingerprint;
+    return fingerprint ? createHash("sha256").update(`kakomon-trial-card:v1:${fingerprint}`).digest("hex") : null;
   }
   async endTrial(subscriptionId: string, eventId: string) {
+    if ((await this.subscription(subscriptionId)).status !== "trialing") return;
     const s = z.object({ id, livemode: z.boolean(), status: z.string() }).parse(await this.api(`subscriptions/${encodeURIComponent(subscriptionId)}`,
       { trial_end: "now", proration_behavior: "none" }, `${this.c.sourceInstance}:trial-end:${eventId}:${subscriptionId}`)); this.mode(s);
     if (s.id !== subscriptionId) throw new BillingError("subscription_mismatch", 503);

@@ -17,7 +17,7 @@ export default function BillingTermsPage() {
     <dl className="divide-y divide-border rounded-2xl border border-border bg-card px-5 text-sm leading-7 [&>div]:py-4 [&_dt]:mb-1 [&_dt]:font-semibold [&_dd]:text-muted-foreground">
       <div><dt>販売価格</dt><dd>月額{price.toLocaleString("ja-JP")}円（税込）。毎月更新を選んだ場合とApp Storeで購入した場合は、解約まで毎月自動更新します。</dd></div>
       <div><dt>試験日で自動終了（ウェブ）</dt><dd>{fullMonth
-        ? <>{fullMonthExamPaymentTerms(price)}最後に払った1か月の終わりまで利用できます。最終月も日割り・日割返金はありません。受験日を選ぶと申込画面に支払回数または総額と終了の目安を表示します。決済画面では支払総額と終了予定日を確認でき、決済時刻で終了日と支払回数が確定します。</>
+        ? <>{fullMonthExamPaymentTerms(price)}最後に払った1か月の終わりまで利用できます。最終月も日割り・日割返金はありません。受験日を選ぶと、申込画面と決済画面に支払総額と終了予定日を表示します。決済時刻によって変わる場合は範囲で表示し、決済時に確定します。</>
         : <>受験日の翌日0時（日本時間）に自動終了します。終了前の最終更新分は日割りになり、50円未満の場合は請求しません。</>}
         <p>申込済みの契約には、申込時の料金と終了条件が適用されます。</p></dd></div>
       {trialDays > 0 && <div><dt>無料期間</dt><dd>ウェブで{fullMonth ? "毎月更新を選んで" : ""}初めて契約する方は、最初の{trialDays}日間が無料です（1アカウント・カード各1回）。申込時にカードの登録が必要です。無料期間内に解約{!fullMonth && "または自動終了"}した場合は請求しません。無料期間が終わる日（申込から{trialDays}日後）に初回の{price}円（税込）を請求します。以前に無料期間を使ったカードでは申込時に{price}円（税込）を請求します。申込時の条件は決済画面、契約後の利用期限は契約管理で確認できます。App Storeの購入にはこの無料期間はありません。</dd></div>}

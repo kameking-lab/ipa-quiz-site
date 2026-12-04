@@ -34,6 +34,7 @@ describe("monthly Checkout seller name and first-contract free trial", () => {
     const f = await monthlyStripeFixture({ trialDays: 7 });
     const [body] = checkoutBodies(f);
     expect(body.get("subscription_data[trial_period_days]")).toBe("7");
+    expect(body.get("allowed_payment_method_types[0]")).toBe("card");
     expect(body.get("branding_settings[display_name]")).toBe("過去問AI");
     expect(body.get("custom_text[submit][message]")).toContain("初回7日間無料");
     expect(body.get("custom_text[submit][message]")).toContain("無料期間中に契約管理から解約すれば請求はありません");
@@ -95,16 +96,76 @@ describe("monthly Checkout seller name and first-contract free trial", () => {
     expect(f.trialEnds).toHaveLength(0);
   });
 
-  it("retries a trial observation after the card check fails without granting access or charging early", async () => {
-    const f = await monthlyStripeFixture({ trialDays: 7 });
+  it("preserves trial access across an ambiguous KV write and reconciles the original claim", async () => {
+    const review = vi.fn(async () => true);
+    const f = await monthlyStripeFixture({ trialDays: 7, reviewPurchase: review });
     startTrial(f);
-    const claim = vi.spyOn(f.store, "claimTrialCard").mockRejectedValueOnce(new Error("KV timeout"));
-    await expect(f.service.receive(f.event(), "invoice", f.provider)).rejects.toThrow("KV timeout");
-    expect((await f.service.status("alice")).entitled).toBe(false);
-    expect(f.trialEnds).toHaveLength(0);
+    const write = f.store.claimTrialCard.bind(f.store);
+    const claim = vi.spyOn(f.store, "claimTrialCard").mockImplementationOnce(async (...args) => {
+      await write(...args);
+      throw new Error("KV timed out after writing");
+    });
     await expect(f.service.receive(f.event(), "invoice", f.provider)).resolves.toBe("processed");
-    expect(claim).toHaveBeenCalledTimes(2);
     expect((await f.service.status("alice")).entitled).toBe(true);
+    expect(review).toHaveBeenCalledExactlyOnceWith(f.result.orderId, "trial_card_claim");
+    expect(f.trialEnds).toHaveLength(0);
+    await expect(f.service.receive(f.event(), "invoice", f.provider)).resolves.toBe("duplicate");
+    await f.service.runExamEndCheck("alice", f.result.orderId, f.provider, async () => null);
+    expect(claim).toHaveBeenCalledTimes(2);
+    expect(claim.mock.calls[1]).toEqual(claim.mock.calls[0]);
+    const account = f.store.accounts.get("stripe-test:alice")!;
+    expect(account.signups[f.result.orderId].trialCardCheck).toBeUndefined();
+    expect(Object.values(account.trialCards ?? {})).toEqual([f.sub.id]);
+    expect((await f.service.status("alice")).entitled).toBe(true);
+  });
+
+  it.each(["link", "null fingerprint", "absent fingerprint", "unavailable payment method"])("unlocks a verified trial with %s and records the outcome", async scenario => {
+    const review = vi.fn(async () => true);
+    const f = await monthlyStripeFixture({ trialDays: 7, reviewPurchase: review });
+    startTrial(f);
+    if (scenario === "link") f.card.type = "link";
+    else if (scenario === "null fingerprint") f.card.fingerprint = null;
+    else if (scenario === "absent fingerprint") f.card.fingerprint = undefined;
+    else f.fail("payment_methods/pm_trial");
+    await f.service.receive(f.event("checkout.session.completed", f.session.id), "checkout", f.provider);
+    expect(await f.service.grant("alice", "eleventh-question")).toEqual({ kind: "pass", remaining: null });
+    expect(f.trialEnds).toHaveLength(0);
+    expect(review).toHaveBeenCalledExactlyOnceWith(f.result.orderId, "trial_card_fingerprint");
+    expect(f.store.accounts.get("stripe-test:alice")!.signups[f.result.orderId].trialCardCheck)
+      .toMatchObject({ status: "pending", notified: true });
+  });
+
+  it("records a duplicate found after access was granted and keeps the originally scheduled charge", async () => {
+    const review = vi.fn(async () => true);
+    const f = await monthlyStripeFixture({ trialDays: 7, reviewPurchase: review });
+    const { end } = startTrial(f);
+    const fingerprint = f.card.fingerprint!;
+    f.card.fingerprint = null;
+    await f.service.receive(f.event(), "invoice", f.provider);
+    const hash = createHash("sha256").update(`kakomon-trial-card:v1:${fingerprint}`).digest("hex");
+    f.store.accounts.set("stripe-test:bob", { ...emptyAccount("bob", "stripe-test", f.config.sourceInstance), trialCards: { [hash]: "sub_old" } });
+    f.card.fingerprint = fingerprint;
+    await f.service.runExamEndCheck("alice", f.result.orderId, f.provider, async () => null);
+    expect(f.store.accounts.get("stripe-test:alice")!.signups[f.result.orderId].trialCardCheck)
+      .toMatchObject({ status: "duplicate", notified: true });
+    expect(review).toHaveBeenLastCalledWith(f.result.orderId, "trial_card_duplicate");
+    expect(await f.service.status("alice")).toMatchObject({ entitled: true, expiresAt: new Date(end * 1000).toISOString() });
+    expect(f.trialEnds).toHaveLength(0);
+  });
+
+  it.each([false, true])("retries a known duplicate's provider write only before the trial expires (%s)", async expired => {
+    const f = await monthlyStripeFixture({ trialDays: 7 });
+    const { end } = startTrial(f);
+    const hash = createHash("sha256").update(`kakomon-trial-card:v1:${f.card.fingerprint}`).digest("hex");
+    f.store.accounts.set("stripe-test:bob", { ...emptyAccount("bob", "stripe-test", f.config.sourceInstance), trialCards: { [hash]: "sub_old" } });
+    f.fail(`subscriptions/${f.sub.id}`, "POST");
+    await expect(f.service.receive(f.event(), "invoice", f.provider)).rejects.toMatchObject({ code: "payment_provider_unavailable" });
+    expect(f.store.accounts.get("stripe-test:alice")!.trialEndJobs).toMatchObject({ [f.sub.id]: "evt_monthly" });
+    if (expired) f.setClock(new Date(end * 1000));
+    f.fail("");
+    await f.service.runExamEndCheck("alice", f.result.orderId, f.provider, async () => null);
+    expect(f.trialEnds).toHaveLength(expired ? 0 : 1);
+    expect(f.store.accounts.get("stripe-test:alice")!.trialEndJobs).toEqual({});
   });
 
   it("lets only one simultaneous trial claim win and allows retries by the same Stripe subscription", async () => {

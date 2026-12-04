@@ -46,9 +46,15 @@ export interface Signup {
   examWriteOffJobs?: string[];
   examFinalChecked?: true;
   examDescriptionChecked?: true;
+  trialCardCheck?: TrialCardCheck;
   /** Verified overlap retained for billing review after renewal is resolved. */
   appStoreOverlap?: { appStoreUserId: string; detectedAt: string; renewal: "pending" | "stopped" | "already_ending" | "discarded"; renewalAttempt?: number };
 }
+export type TrialCardCheck =
+  | { status: "pending"; reason: "trial_card_fingerprint" | "trial_card_claim"; retryUntil: number;
+      paymentMethodId?: string; hash?: string; notified?: true }
+  | { status: "duplicate" | "unresolved"; reason: "trial_card_duplicate" | "trial_card_unresolved"; notified?: true };
+export type PurchaseReviewReason = "exam_writeoff" | "customer_balance" | "exam_end" | TrialCardCheck["reason"];
 export interface Contract {
   id: string; customerId: string; signupId: string; priceId: string; amount: number;
   /** Missing subscription defaults are unknown; only independently verified paid invoices grant access. */
@@ -135,6 +141,8 @@ export interface MonthlyStore {
 export interface Target { customerId: string; subscriptionIds: string[]; invoiceIds: string[]; sessionId?: string;
   examReviewInvoiceIds?: string[];
   skipLatestInvoice?: true;
+  /** Retry the original trial card even if the subscription has since renewed or ended. */
+  trialCardRetry?: { subscriptionId: string; paymentMethodId?: string };
   /** A verified refund/PI may be stored before its paid invoice allocation is visible. */
   unallocatedRefund?: true;
   risk?: { kind: "refund" | "dispute"; id: string; paymentId: string; signed?: { amount?: number; state: string } };
@@ -142,8 +150,8 @@ export interface Target { customerId: string; subscriptionIds: string[]; invoice
 export interface Observation {
   contracts: (Omit<Contract, "renewalBlocked" | "renewalBlockReason" | "trialRevoked"> & { sourceInstance: string; terms: string;
     fullMonthEndScheduled?: true;
-    /** Hashed fingerprint of the trial's card; null when Stripe shows no card. Only on trialing contracts. */
-    trialCard?: string | null })[];
+    /** Hashed fingerprint of the trial's card; null when unavailable. */
+    trialCard?: string | null; trialPaymentMethodId?: string })[];
   invoices: Invoice[]; payments: Payment[];
   session?: { id: string; signupId: string; customerId: string; terms: string; state: "open" | "complete" | "expired"; subscriptionId: string | null;
     paymentStatus?: "paid" | "unpaid" | "no_payment_required" };

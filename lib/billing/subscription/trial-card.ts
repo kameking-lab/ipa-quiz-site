@@ -20,6 +20,6 @@ export async function claimTrialCard(scope: Pick<MonthlyConfig, "mode" | "source
       if (!body.error && (body.result === null || body.result === subscriptionId)) return true;
       if (!body.error && typeof body.result === "string" && /^sub_[A-Za-z0-9_]+$/.test(body.result)) return false;
     }
-  } catch { /* Retry the observation without granting access or ending the trial. */ }
+  } catch { /* The caller records an unresolved claim for retry. */ }
   throw new BillingError("trial_card_check_unavailable", 503);
 }

@@ -18,13 +18,14 @@ describe("new Web exam bookings charge full months", () => {
     const body = checkoutBody(f);
     expect(body.has("subscription_data[trial_period_days]")).toBe(false);
     expect(body.get("subscription_data[metadata][exam_billing]")).toBe("full_month");
+    expect(body.get("allowed_payment_method_types[0]")).toBe("card");
     expect(body.get("subscription_data[description]")).toBe("過去問AI 月額プラン");
     expect(body.get("custom_text[submit][message]")).toContain("1回・980円");
     expect(account(f).signups[f.result.orderId]).not.toHaveProperty("trialDays");
     f.session.payment_status = "paid";
     await f.service.receive(f.event("checkout.session.completed", f.session.id), "checkout", f.provider);
     const final = "2026-02-28T00:00:00.000Z";
-    expect(f.sub).toMatchObject({ cancel_at: seconds(final) });
+    expect(f.sub).toMatchObject({ cancel_at: seconds(final), description: "過去問AI 月額プラン" });
     expect(await f.service.status("alice", f.result.orderId)).toMatchObject({ expiresAt: final,
       management: { examDate: "2026-02-03", examEndsAt: final }, purchase: { paidAtSignup: 980 } });
     expect(checkoutBillingStats([account(f)]).exam).toEqual({ checkout: 1, charged: 1, noCharge: 0, unknown: 0 });
@@ -119,7 +120,7 @@ describe("new Web exam bookings charge full months", () => {
     const cutoff = seconds("2027-02-28T15:00:00Z");
     const f = await monthlyStripeFixture({ examFullMonth: true, examEndAt: cutoff, startedAt });
     const quote = fullMonthExamQuoteLabels(seconds(startedAt), cutoff, 980);
-    expect(quote).toMatchObject({ charges: "1〜2回・980円〜1,960円", ending: "3月1日〜3月31日" });
+    expect(quote).toMatchObject({ charges: "1〜2回・980〜1,960円", ending: "3月1日〜3月31日" });
     expect(checkoutBody(f).get("custom_text[submit][message]")).toContain(`支払総額 ${quote.charges}`);
     expect(checkoutBody(f).get("custom_text[submit][message]")).toContain(`終了予定日 ${quote.ending}`);
   });

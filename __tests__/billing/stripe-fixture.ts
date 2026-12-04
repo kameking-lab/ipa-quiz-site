@@ -4,6 +4,7 @@ import { billingConfig } from "@/lib/billing/config";
 import { MemoryStore } from "./memory-store";
 import type { Purchase } from "@/lib/billing/domain";
 import { liveEnv } from "./live-fixture";
+import { expectStripeRequest } from "./stripe-request-contract";
 const id = "d2977380-e15a-4f9d-962d-111111111111";
 const metadata = { order_id: id, user_id: "alice", terms_hash: "a".repeat(64) };
 export const order: Purchase = { id, userId: "alice", mode: "stripe-test", createdAt: "2026-10-25T00:00:00Z", amount: 980, days: 30,
@@ -18,6 +19,7 @@ export function fixture(live = false) {
   if (live) { intent.livemode = true; intent.latest_charge.livemode = true; session.livemode = true; session.id = "cs_live_fixture"; session.url = "https://checkout.stripe.com/c/pay/cs_live_fixture"; }
   const price = { id: "price_fixture", livemode: true, active: true, unit_amount: 980, currency: "jpy", recurring: null as null | { interval: string }, billing_scheme: "per_unit", tax_behavior: "inclusive" };
   const fetcher = vi.fn(async (input: string | URL | Request, opts?: RequestInit) => {
+    expectStripeRequest(input, opts);
     const url = String(input);
     return Response.json(opts?.method === "POST" ? { id: session.id, livemode: live, url: session.url }
       : url.includes("/refunds?") ? { data: refunds, has_more: false } : url.includes("/prices/") ? price : url.includes("/checkout/sessions/") ? session : url.includes("/refunds/") ? refund : intent);

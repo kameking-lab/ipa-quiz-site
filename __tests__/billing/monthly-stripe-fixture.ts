@@ -3,6 +3,7 @@ import { StripeMonthlyProvider } from "@/lib/billing/subscription/stripe";
 import { MonthlyService, monthlyTerms } from "@/lib/billing/subscription/service";
 import { monthlyBoundaryAtOrAfter } from "@/lib/billing/exam-end";
 import { MonthlyMemoryStore, monthlyFixtureConfig } from "./monthly-fixture";
+import { expectStripeRequest } from "./stripe-request-contract";
 
 /** Public API-shaped fixture; no credential, network, Stripe account or database is used. */
 export async function monthlyStripeFixture(options: { trialDays?: number; examEndAt?: number; exam?: string; examFullMonth?: boolean; startedAt?: string;
@@ -52,10 +53,11 @@ export async function monthlyStripeFixture(options: { trialDays?: number; examEn
     subscription_cancel: { enabled: true, mode: "at_period_end", proration_behavior: "none", retention: null },
   } };
   let visible = false, failPath = "", failMethod: string | undefined, clock = new Date(options.startedAt ?? "2026-02-01T00:00:00Z");
-  const card = { fingerprint: "fp_fixture_card" }, trialEnds: URLSearchParams[] = [];
+  const card = { fingerprint: "fp_fixture_card" as string | null | undefined, type: "card" }, trialEnds: URLSearchParams[] = [];
   let allocationsVisible: boolean | undefined;
   const list = (data: unknown[]) => ({ data, has_more: false });
   const fetcher = vi.fn(async (input: string | URL | Request, options?: RequestInit) => {
+    expectStripeRequest(input, options);
     const url = new URL(String(input)), path = url.pathname.replace("/v1/", "");
     if (failPath === path && (!failMethod || options?.method === failMethod)) return new Response("fixture error", { status: 500 });
     if (path === "customers" && options?.method === "POST") return Response.json(customer);
@@ -85,6 +87,10 @@ export async function monthlyStripeFixture(options: { trialDays?: number; examEn
         ...(body.has("expires_at") ? { expires_at: Number(body.get("expires_at")) } : {}) });
     }
     if (path === "checkout/sessions") return Response.json(list([session]));
+    if (path === `checkout/sessions/${session.id}/expire`) {
+      session.status = "expired";
+      return Response.json(session);
+    }
     if (path === "billing_portal/sessions") return Response.json({ url: "https://billing.stripe.com/p/session/monthly" });
     if (path === "billing_portal/configurations/bpc_fixture") return Response.json(portalConfiguration);
     if (path === "subscriptions") return Response.json(list(visible ? [sub] : []));
@@ -113,7 +119,8 @@ export async function monthlyStripeFixture(options: { trialDays?: number; examEn
       if (options?.method === "DELETE") Object.assign(sub, { status: "canceled", ended_at: clock.getTime() / 1000 });
       return Response.json(sub);
     }
-    if (path === "payment_methods/pm_trial") return Response.json({ id: "pm_trial", livemode: false, card: { fingerprint: card.fingerprint } });
+    if (path === "payment_methods/pm_trial") return Response.json({ id: "pm_trial", livemode: false, type: card.type,
+      ...(card.type === "card" ? { card: { fingerprint: card.fingerprint } } : {}) });
     if (path === `prices/${price.id}`) return Response.json(price);
     if (path === `checkout/sessions/${session.id}`) return Response.json(session);
     if (path === "invoices") {
@@ -144,6 +151,7 @@ export async function monthlyStripeFixture(options: { trialDays?: number; examEn
     }
     if (path === "invoice_payments") return Response.json(list((allocationsVisible ?? invoice.status === "paid") ? [allocation] : []));
     if (path === `payment_intents/${payment.id}`) return Response.json(payment);
+    if (path === "charges/ch_monthly") return Response.json({ id: "ch_monthly", livemode: false, payment_intent: payment.id });
     if (path === "refunds") return Response.json(list(refunds));
     if (path.startsWith("refunds/")) return Response.json(refundDetails.get(path.split("/")[1]) ?? refunds.find(r => r.id === path.split("/")[1]));
     if (path === "disputes") return Response.json(list(disputes));
