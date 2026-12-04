@@ -3,6 +3,7 @@ import Capacitor
 import MediaPlayer
 import Network
 import UIKit
+import UserNotifications
 import WebKit
 
 @objc(StudyListening)
@@ -47,6 +48,7 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
         center.addObserver(self, selector: #selector(interruption(_:)), name: AVAudioSession.interruptionNotification, object: session)
         center.addObserver(self, selector: #selector(routeChange(_:)), name: AVAudioSession.routeChangeNotification, object: session)
         center.addObserver(self, selector: #selector(flush), name: UIApplication.didEnterBackgroundNotification, object: nil)
+        center.addObserver(self, selector: #selector(cancelOpenedDayReminder), name: UIApplication.didBecomeActiveNotification, object: nil)
         center.addObserver(self, selector: #selector(itemEnded(_:)), name: .AVPlayerItemDidPlayToEndTime, object: nil)
         center.addObserver(self, selector: #selector(itemFailed(_:)), name: .AVPlayerItemFailedToPlayToEndTime, object: nil)
         playerStatus = player.observe(\.timeControlStatus) { [weak self] _, _ in
@@ -62,6 +64,7 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
             }
         }
         network.start(queue: DispatchQueue(label: "jp.kakomon-ai.listening-network"))
+        cancelOpenedDayReminder()
     }
 
     deinit {
@@ -360,6 +363,16 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
 
     @objc private func flush() {
         if let id = episodeId { preferences.set(ended ? duration : elapsed, forKey: progressKey(id)) }
+    }
+
+    @objc private func cancelOpenedDayReminder() {
+        let center = UNUserNotificationCenter.current()
+        center.getPendingNotificationRequests { requests in
+            guard let reminder = requests.first(where: { $0.identifier == "11999" }),
+                  let date = (reminder.trigger as? UNTimeIntervalNotificationTrigger)?.nextTriggerDate(),
+                  Calendar.current.isDateInToday(date) else { return }
+            center.removePendingNotificationRequests(withIdentifiers: [reminder.identifier])
+        }
     }
 
     private func tick() {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { listeningEpisode } from "../shared/listening";
 import { nextFreePracticeReminder, sameReminderDay } from "../shared/study-reminder-plan";
-import { questionAt } from "../src/study-listening";
+import { listeningQuestionLabel } from "../src/study-listening";
 
 const episode = {
   id: "test-episode",
@@ -27,9 +27,10 @@ describe("listening boundaries", () => {
 
   it("keeps published question labels even when their numbering is non-consecutive", () => {
     const chapters = [{ question: 21, start: 2 }, { question: 27, start: 40 }];
-    expect(questionAt(chapters, 0)).toBe(21);
-    expect(questionAt(chapters, 39.99)).toBe(21);
-    expect(questionAt(chapters, 40)).toBe(27);
+    expect(listeningQuestionLabel(chapters, 0)).toBe("問21");
+    expect(listeningQuestionLabel(chapters, 39.99)).toBe("問21");
+    expect(listeningQuestionLabel(chapters, 40)).toBe("問27");
+    expect(listeningQuestionLabel([...chapters, { question: 21, start: 80 }], 80)).toBe("問21（収録3問目）");
   });
 });
 

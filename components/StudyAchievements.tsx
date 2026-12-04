@@ -16,7 +16,6 @@ import { listPacePlans } from "@/lib/study-plan/pace-storage";
 import { loadPlanCatalog, paceAttempts } from "@/lib/study-plan/client";
 import { orderedPlanQuestions, planOldestYear, type PacePlan, type PlanQuestion } from "@/lib/study-plan/pace";
 import { nativeClient } from "@/mobile/shared/contracts";
-import { correctAnswerFeedback } from "@/mobile/src/study-listening";
 
 export type StudyMoment = { exam: string; at: number; streak: number; id?: string; passed?: boolean };
 export type PlanStudyScope = { plan: PacePlan; catalog: readonly PlanQuestion[]; ids: string[]; day: string };
@@ -27,7 +26,8 @@ const MAX_MOMENT_AGE = 5 * 60_000;
 export function useAnswerStudyMoment() {
   const [moment, setMoment] = useState<StudyMoment>();
   const recordMoment = useCallback((exam: string, id: string, correct: boolean, at = Date.now()) => {
-    correctAnswerFeedback(correct);
+    if (correct && nativeClient()) void import("@/mobile/src/study-listening")
+      .then(({ correctAnswerFeedback }) => correctAnswerFeedback(true)).catch(() => {});
     if (!readSettings().recordHistory) { setMoment(undefined); return; }
     const { state, reachedMilestone } = recordStudyToday();
     if (reachedMilestone === 100) window.dispatchEvent(new Event(STREAK_100_DAY_EVENT));

@@ -5,7 +5,7 @@ import { z } from "zod";
 import { Headphones, Pause, Play, RotateCcw, SkipForward, X } from "lucide-react";
 import Link from "@/components/navigation/IntentLink";
 import { listeningEpisode, type ListeningEpisode } from "@/mobile/shared/listening";
-import { questionAt, studyListening, supportsStudyListening, type ListeningState } from "@/mobile/src/study-listening";
+import { listeningQuestionLabel, studyListening, supportsStudyListening, type ListeningState } from "@/mobile/src/study-listening";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { posthogCapture } from "@/lib/posthog";
 
@@ -89,7 +89,7 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
   const duration = active?.full ? episode.duration : episode.sampleDuration;
   const atSampleEnd = !member && episode.chapters.length > 10 && (active?.ended && !active.full ||
     !active && progress >= episode.sampleDuration && progress < episode.duration - 0.5);
-  const question = questionAt(episode.chapters, progress);
+  const question = listeningQuestionLabel(episode.chapters, progress);
   const status = active?.failed ? active.online ? "再生できませんでした。もう一度お試しください。" : "オフラインです。接続が戻ったら再開できます。" :
     active?.waiting ? "読み込み中…" : active?.ended ? "再生が終わりました" : "";
 
@@ -136,7 +136,7 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
       onClick={() => { setMessage(""); setMember(false); setOpened(true); }}>
       <Headphones className="size-5 shrink-0" aria-hidden="true" />
       <span>聞き流し</span>
-      <span className="text-muted-foreground">{progress > 1 && progress < episode.duration - 1 && question ? `問${question}の続きから` : `${episode.edition}　${Math.ceil(episode.duration / 60)}分`}</span>
+      <span className="text-muted-foreground">{progress > 1 && progress < episode.duration - 1 && question ? `${question}の続きから` : `${episode.edition}　${Math.ceil(episode.duration / 60)}分`}</span>
     </button>
     {opened && <dialog ref={dialog} onCancel={close} aria-modal="true" aria-labelledby="study-listening-title" data-native-banner-exclude
       className="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-1.5rem)] max-w-lg overflow-y-auto rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-xl backdrop:bg-black/60 sm:p-6">
@@ -160,7 +160,7 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
         <button className="min-h-11 underline underline-offset-4" disabled={pending} onClick={() => void start(true)}>最初から聞く</button>
       </div> : <div className="mt-6 space-y-4">
         <div className="flex flex-wrap justify-between gap-2">
-          <span className="font-semibold">{question ? `問${question}` : ""}</span>
+          <span className="font-semibold">{question}</span>
           <span className="tabular-nums text-muted-foreground">{clock(Math.min(progress, duration))} / {clock(duration)}</span>
         </div>
         <progress aria-label="再生位置" value={Math.min(progress, duration)} max={duration} className="h-2 w-full accent-primary" />

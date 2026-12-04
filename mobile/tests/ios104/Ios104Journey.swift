@@ -95,9 +95,18 @@ final class Ios104Journey: XCTestCase {
         tap("明日また無料で10問")
         let allow = button(in: springboard, matching: "^(許可|Allow)$")
         if allow.waitForExistence(timeout: 5) { allow.tap() }
+        else {
+            let localAllow = button(in: app, matching: "^(許可|Allow)$")
+            if localAllow.exists { localAllow.tap() }
+        }
         XCTAssertTrue(app.staticTexts["明日のお知らせを予約しました"].waitForExistence(timeout: 15))
         tap("通知予約を確認")
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "今日の10問が使えます ")).firstMatch.waitForExistence(timeout: 10))
+        let reminderLabel = "今日の10問が使えます "
+        let notification = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", reminderLabel)).firstMatch
+        XCTAssertTrue(notification.waitForExistence(timeout: 10))
+        let scheduledAt = try XCTUnwrap(ISO8601DateFormatter().date(from: String(notification.label.dropFirst(reminderLabel.count))))
+        let tomorrow = try XCTUnwrap(Calendar.current.date(byAdding: .day, value: 1, to: Date()))
+        XCTAssertTrue(Calendar.current.isDate(scheduledAt, inSameDayAs: tomorrow))
         save("13-notification-reserved")
         tap("資格に戻る")
         listeningEntry.tap()

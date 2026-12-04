@@ -89,8 +89,10 @@ final class Ios104Simulation: CAPPlugin, CAPBridgedPlugin, FullScreenContentDele
     @objc func pending(_ call: CAPPluginCall) {
         guard Self.isFixture(bridge?.webView?.url) else { call.reject("fixture unavailable"); return }
         UNUserNotificationCenter.current().getPendingNotificationRequests { requests in
-            guard let request = requests.first(where: { $0.identifier == "11999" }),
-                  let date = (request.trigger as? UNCalendarNotificationTrigger)?.nextTriggerDate() else {
+            guard let request = requests.first(where: { $0.identifier == "11999" }) else { call.resolve(); return }
+            let date = (request.trigger as? UNTimeIntervalNotificationTrigger)?.nextTriggerDate()
+                ?? (request.trigger as? UNCalendarNotificationTrigger)?.nextTriggerDate()
+            guard let date else {
                 call.resolve(); return
             }
             call.resolve(["body": request.content.body, "date": ISO8601DateFormatter().string(from: date)])

@@ -113,7 +113,8 @@ function reconcileFreePracticeReminder(openedApp: boolean) {
     const pending = notifications.find(item => item.id === FREE_REMINDER_ID);
     if (!pending) return;
     const date = reminderDate(pending.extra);
-    if (!date || (openedApp && sameReminderDay(date, new Date())) || !(await loadStudyFlags()).reminder) {
+    if (!date || (openedApp && sameReminderDay(date, new Date())) ||
+        (navigator.onLine && !(await loadStudyFlags()).reminder)) {
       await clearFreePracticeReminder();
     }
   });

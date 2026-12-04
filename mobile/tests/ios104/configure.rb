@@ -35,4 +35,6 @@ project.save
 
 scheme = Xcodeproj::XCScheme.new
 scheme.configure_with_targets(app, tests, launch_target: true)
+scheme.launch_action.xml_element.add_element('StoreKitConfigurationFileReference',
+  { 'identifier' => '../../App/Ios104.storekit' })
 scheme.save_as(project_path, 'Ios104Journey', true)

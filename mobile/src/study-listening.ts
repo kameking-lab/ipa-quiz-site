@@ -48,11 +48,13 @@ export async function loadStudyFlags(signal?: AbortSignal) {
   }
 }
 
-export function questionAt(chapters: readonly { question: number; start: number }[], seconds: number) {
-  for (let index = chapters.length - 1; index >= 0; index -= 1) {
-    if (chapters[index].start <= seconds) return chapters[index].question;
-  }
-  return chapters[0]?.question;
+export function listeningQuestionLabel(chapters: readonly { question: number; start: number }[], seconds: number) {
+  let index = chapters.length - 1;
+  while (index > 0 && chapters[index].start > seconds) index -= 1;
+  const number = chapters[index]?.question;
+  if (number === undefined) return "";
+  const repeated = chapters.some((chapter, otherIndex) => index !== otherIndex && chapter.question === number);
+  return repeated ? `問${number}（収録${index + 1}問目）` : `問${number}`;
 }
 
 export function correctAnswerFeedback(correct: boolean) {
