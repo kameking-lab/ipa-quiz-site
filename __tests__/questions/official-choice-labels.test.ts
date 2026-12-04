@@ -1,0 +1,55 @@
+import { describe, expect, it } from "vitest";
+import { TAKKEN_2025_QUESTIONS } from "@/data/questions/takken/2025";
+import eikenQuestions from "@/data/questions/eiken2/2026-session2.json";
+import { isAcceptedAnswer } from "@/lib/questions/answers";
+import { choiceDisplayLabel, formatQuestionAnswerForDisplay, questionChoiceLabels } from "@/lib/questions/display";
+import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
+import { shuffleChoices } from "@/lib/questions/filter";
+import { practiceSessionCoverageLabel, practiceSessionLabel } from "@/lib/questions/practice-session";
+import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
+import type { Question } from "@/lib/questions/types";
+
+describe("printed choice labels", () => {
+  const takken = TAKKEN_2025_QUESTIONS[0];
+
+  it("uses the verified booklet while keeping grades and saved choice keys", () => {
+    expect(questionChoiceLabels(takken)).toEqual({ ア: "1", イ: "2", ウ: "3", エ: "4" });
+    expect(takken.answer).toBe("ウ");
+    expect(isAcceptedAnswer(takken.answer, "ウ")).toBe(true);
+    expect(formatQuestionAnswerForDisplay(takken, "ウ")).toBe("3");
+    expect(formatQuestionAnswerForDisplay(takken, "ア・ウ")).toBe("1・3");
+    expect(shuffleChoices({ ...takken, officialAnswerNumber: undefined }).answer).toBe("ウ");
+    expect(choiceDisplayLabel({ ...takken, sourcePdfUrl: "https://example.com/question.pdf" }, "ウ")).toBe("ウ");
+  });
+
+  it("preserves statement labels and collapses only an equivalent answer lead", () => {
+    const q = TAKKEN_2025_QUESTIONS[2];
+    expect(q.question).toContain("\nア　");
+    expect(displayQuestionExplanation(q, q.explanation)).toContain("ア：心裡留保");
+    expect(displayQuestionExplanation(q, "正解はウです。正解は3。選択肢ウの理由。記述ウも参照。")).toBe("正解は3です。選択肢3の理由。記述ウも参照。");
+    expect(displayQuestionExplanation(q, "正解は3。理由です。", true)).toBe("理由です。");
+    expect(displayQuestionExplanation(q, "正解は2。確認対象です。", true)).toBe("正解は2。確認対象です。");
+  });
+
+  it("reads the base official URL when a question links to a particular PDF page", () => {
+    const q = eikenQuestions[0] as Question;
+    expect(q.sourcePdfUrl).toContain("#page=");
+    expect(choiceDisplayLabel(q, "エ")).toBe("4");
+    expect(formatQuestionAnswerForDisplay(q, q.answer)).toBe("4");
+  });
+});
+
+describe("official edition and subject headings", () => {
+  it("labels separate official booklets even when they share one session key", () => {
+    const questions = [
+      { exam: "kounin", session: "gakka", sourcePdfUrl: "https://www.mext.go.jp/content/20260326-mxt_syogai02-mext_000044185_05.pdf" },
+      { exam: "kounin", session: "gakka", sourcePdfUrl: "https://www.mext.go.jp/content/20260326-mxt_syogai02-mext_000044185_08.pdf" },
+    ] as const;
+    expect(practiceSessionCoverageLabel(questions)).toBe("数学・化学基礎");
+    expect(practiceSessionLabel("theory", "kounin")).toBe("物理基礎");
+    expect(practiceSessionLabel("practical", "toukei1")).toBe("統計応用（記述式）");
+    expect(questionSourceExam({ exam: "suken", session: "am1", year: 2024, season: "published" })).toContain("数学");
+    expect(questionSourceEdition({ exam: "kyotsu-joho1", year: 2026, season: "first", sourcePdfUrl: "" })).toBe("令和8年度 本試験");
+    expect(questionSourceEdition({ exam: "kyotsu-joho1", year: 2026, season: "second", sourcePdfUrl: "" })).toBe("令和8年度 追・再試験");
+  });
+});

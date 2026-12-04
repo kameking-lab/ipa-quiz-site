@@ -18,7 +18,7 @@ import type { Session } from "@/lib/questions/types";
 
 function questionLabel(q: CatalogQuestion) {
   if (q.paperTitle) return [q.year + "年度", q.paperTitle, "問" + q.qNumber].join(" ");
-  return [formatYearSeason(q.year, q.season), practiceSessionLabel(q.session as Session), "問" + q.qNumber + (q.part ?? "")].join(" ");
+  return [formatYearSeason(q.year, q.season, q.exam), practiceSessionLabel(q.session as Session, q.exam), "問" + q.qNumber + (q.part ?? "")].join(" ");
 }
 
 export function ReviewClient({ examFromQuery, returnTo, items = [] }: {

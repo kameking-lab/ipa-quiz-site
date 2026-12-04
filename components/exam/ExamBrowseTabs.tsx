@@ -2,6 +2,7 @@ import Link from "@/components/navigation/IntentLink";
 import { ChevronRight } from "lucide-react";
 import type { ExamCode } from "@/lib/questions/types";
 import { isMockExamCode } from "@/lib/mock-exam/config";
+import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 
 export interface YearItem {
   key: string;
@@ -56,7 +57,7 @@ export function ExamBrowseTabs({ exam, years, categories }: Props) {
                   prefetch={false}
                   className="group flex min-h-16 items-center justify-between gap-3 rounded-xl border border-border bg-card p-3.5 text-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
                 >
-                  <span className="min-w-0 break-words font-medium text-foreground">{c.category}</span>
+                  <span className="min-w-0 break-words font-medium text-foreground">{practiceCategoryLabel(c.category, exam)}</span>
                   <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
                     <span className="rounded-full bg-muted px-2 py-0.5 font-semibold">
                       {c.count}問

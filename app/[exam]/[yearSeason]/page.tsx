@@ -1,6 +1,6 @@
 import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLink";
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
-import { practiceSessionLabel } from "@/lib/questions/practice-session";
+import { practiceSessionCoverageLabel, practiceSessionLabel } from "@/lib/questions/practice-session";
 import { allowsAnnualQuiz } from "@/lib/questions/annual-quiz";
 import { answerInputIssue } from "@/lib/questions/answer-input";
 import type { Metadata } from "next";
@@ -193,6 +193,7 @@ export default async function ExamYearSeasonPage({
   let sessionGroups: SessionGroup[] = [...sessionMap.entries()].map(
     ([session, items]) => ({
       session,
+      label: practiceSessionCoverageLabel(items),
       id: editionSessionAnchor(session),
       items: items.map((q) => ({
         id: q.id,
@@ -393,7 +394,7 @@ export default async function ExamYearSeasonPage({
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
             {[...sessionMap.entries()].map(([session, items]) => {
               const answer = sessionAnswerSource(items);
-              const label = `${practiceSessionLabel(session as typeof pool[number]["session"], code)} ${items.length}問`;
+              const label = `${practiceSessionCoverageLabel(items)} ${items.length}問`;
               return <Badge key={session} variant="outline">{answer
                 ? <a href={answer.href} className="underline">{label}・{answer.label}</a>
                 : label}</Badge>;
@@ -408,7 +409,7 @@ export default async function ExamYearSeasonPage({
             {[...sessionMap.entries()].filter(([, items]) => items.some(usesYearQuiz)).map(([session, items]) => (
               <Button key={session} asChild variant="gradient" size="lg" className="w-full min-h-12 min-w-11 h-auto whitespace-normal py-2.5">
                 <ReferralPracticeLink qualification={histLabel} referralHref={referralPracticeHref(items, `/${exam}/${yearSeason}`)} href={`/quiz?mode=year&exam=${exam}&year=${parsed.year}&season=${parsed.season}&session=${session}&order=1&returnTo=${encodeURIComponent(`/${exam}/${yearSeason}`)}`}>
-                  {practiceSessionLabel(session as typeof pool[number]["session"], code)}を解く
+                  {practiceSessionCoverageLabel(items)}を解く
                   <ChevronRight className="h-4 w-4" />
                 </ReferralPracticeLink>
               </Button>
@@ -434,9 +435,9 @@ export default async function ExamYearSeasonPage({
         <QuestionListWithFilter groups={sessionGroups} exam={code} showSectionNavigation={!!civil2Sections || subjectSections || code === "civil1" || code === "zoen1" || code === "tsushin1"} />
         <details className="rounded-xl border border-border px-4 text-sm">
           <summary className="min-h-11 cursor-pointer py-3 font-semibold">問題別の解説</summary>
-          {sessionGroups.map(({ id, session, items }) => (
+          {sessionGroups.map(({ id, session, label: sessionLabel, items }) => (
             <section key={id ?? session} className="pb-4">
-              <h2 className="mb-2 font-medium">{displayQuestionGroupLabel(session, code)}</h2>
+              <h2 className="mb-2 font-medium">{sessionLabel ?? displayQuestionGroupLabel(session, code)}</h2>
               <ul className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
                 {items.map((item) => item.explanationHref && (
                   <li key={item.id}>

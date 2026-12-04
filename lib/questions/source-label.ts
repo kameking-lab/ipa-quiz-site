@@ -2,10 +2,11 @@ import type { Question } from "./types";
 import { isTokyoRegistrationSource } from "./source-link";
 import { examLabelAt } from "@/lib/exam-naming/history";
 import { formatYearSeason } from "@/lib/utils";
+import { isIpaTop } from "@/lib/seo/ipa-top";
 
 /** exam is the learning filter; the shared AM1 paper is not that exam's AM2. */
 export function questionSourceExam(q: Pick<Question, "exam" | "year" | "season" | "session">): string {
-  return q.session === "am1" && q.exam !== "kenchiku-setsubishi" ? "高度試験共通" : examLabelAt(q.exam, q.year, q.season);
+  return q.session === "am1" && isIpaTop(q.exam) ? "高度試験共通" : examLabelAt(q.exam, q.year, q.season);
 }
 
 /** 公式冊子の表紙で照合した回次・実施年。保存年や既存URLは年度/実施年が混在するため表示に使わない。 */
@@ -179,5 +180,5 @@ if (q.year === 2025 && q.season === "annual" &&
   if (q.exam === "tohan" && q.season === "annual" && isTokyoRegistrationSource(q.sourcePdfUrl)) {
     return formatYearSeason(q.year, "tokyo");
   }
-  return formatYearSeason(q.year, q.season);
+  return formatYearSeason(q.year, q.season, q.exam);
 }

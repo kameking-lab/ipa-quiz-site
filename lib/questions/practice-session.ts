@@ -1,7 +1,7 @@
 import { EXAM_CONFIGS } from "@/lib/exam-config";
 
 
-import type { ExamCode, Session } from "./types";
+import type { ExamCode, Question, Session } from "./types";
 
 export const SPECIALIST_EXAMS: readonly ExamCode[] = ["st", "sa", "pm", "nw", "db", "es", "sc", "sm", "au"];
 
@@ -132,6 +132,16 @@ export function parsePracticeSession(value?: string): Session | undefined {
 }
 
 export function practiceCategoryLabel(category: string, exam?: ExamCode): string {
+  if (exam === "biru-kan") {
+    if (category === "am") return "午前";
+    if (category === "pm") return "午後";
+  }
+  if (exam?.startsWith("gijutsushi1-")) {
+    if (category === "basis") return "基礎科目";
+    if (category === "aptitude") return "適性科目";
+    if (category === "mechanical") return "専門科目（機械部門）";
+  }
+  if (exam === "dekyo-digital2" && category === "ping") return "pingコマンド";
   if (exam === "gijutsushi1-kikai") {
     return EXAM_CONFIGS[exam].sessions.find(item => item.categories.includes(category))?.label ?? category;
   }
@@ -239,7 +249,10 @@ export function practiceSessionLabel(session: Session, exam?: ExamCode): string 
     const label = configuredPracticeSessionLabel(session, exam);
     if (label) return label;
   }
-  if (exam === "toukei1" && session === "gakka") return "統計数理（記述式）";
+  if (exam === "toukei1") {
+    if (session === "gakka") return "統計数理（記述式）";
+    if (session === "practical") return "統計応用（記述式）";
+  }
   if (exam === "literas" && session === "gakka") return "社会理解力の公式例題";
   if (exam === "cfp" && session === "gakka") return "金融資産運用設計";
   if ((exam === "kokka-sogo-dai" || exam === "kokka-ippan-dai" || exam === "kokka-sogo-in") && session === "kiso") return "基礎能力試験";
@@ -252,8 +265,22 @@ export function practiceSessionLabel(session: Session, exam?: ExamCode): string 
     if (labels[session]) return labels[session]!;
   }
   if (exam && ["khk-reito-1", "khk-reito-2", "khk-reito-3", "shuwa"].includes(exam)) return EXAM_CONFIGS[exam].sessions.find(item => item.session === session)?.label ?? session;
-  if (exam === "kounin") return EXAM_CONFIGS[exam].sessions.find((item) => item.session === session)?.label ?? session;
-  if (exam === "suken") return EXAM_CONFIGS[exam].sessions.find((item) => item.session === session)?.label ?? session;
+  if (exam === "kounin") {
+    if (session === "theory") return "物理基礎";
+    if (session === "senmon") return "生物基礎";
+    return EXAM_CONFIGS[exam].sessions.find(item => item.session === session)?.label ?? "科目";
+  }
+  if (exam === "suken") {
+    if (session === "mondai-a") return "5級 1次 計算技能検定";
+    if (session === "mondai-b") return "5級 2次 数理技能検定";
+    if (session === "suken-grade-2-first") return "2級 1次 計算技能検定";
+    if (session === "suken-grade-8") return "算数検定8級";
+    return EXAM_CONFIGS[exam].sessions.find(item => item.session === session)?.label ?? "検定問題";
+  }
+  if (exam === "kenchikushi2") {
+    if (session === "kozo") return "学科III（建築構造）";
+    if (session === "sekou") return "学科IV（建築施工）";
+  }
   if (exam === "jlpt") return EXAM_CONFIGS[exam].sessions.find((item) => item.session === session)?.label ?? session;
   if (exam && ["gijutsushi1-kensetsu", "gijutsushi1-tekisei", "gijutsushi1-kikai", "khk-kikai-kou", "khk-kikai-otsu"].includes(exam)) return EXAM_CONFIGS[exam].sessions.find(item => item.session === session)?.label ?? session;
   if (exam === "kenchiku-setsubishi") {
@@ -426,6 +453,37 @@ seipan: "製パン（選択）",
 "suken-grade-2-first": "2級 1次",
 "zensho-boki-100-grade-1-accounting": "1級 会計"} as Partial<Record<Session, string>>)[session]
     ?? (exam && EXAM_CONFIGS[exam]?.sessions.find(item => item.session === session)?.label) ?? session;
+}
+
+// A few imported exams use one session code for different official booklets.
+// Use their source reference wherever a question or a full edition is available.
+const highSchoolSubjects: Readonly<Record<string, string>> = {
+  "01": "国語", "02": "地理", "03": "歴史", "04": "公共", "05": "数学",
+  "06": "科学と人間生活", "07": "物理基礎", "08": "化学基礎", "09": "生物基礎",
+  "10": "地学基礎", "11": "英語",
+};
+
+export function sourcePracticeSessionLabel(q: Pick<Question, "exam" | "session" | "sourcePdfUrl">): string | undefined {
+  if (q.exam === "kounin") {
+    const subject = /^https:\/\/www\.mext\.go\.jp\/content\/\d{8}-mxt_syogai02-mext_0000(?:37385|38763|44185|45679)_(\d{2})(?:_1)?\.pdf(?:#.*)?$/u.exec(q.sourcePdfUrl)?.[1];
+    if (subject && highSchoolSubjects[subject]) return highSchoolSubjects[subject];
+  }
+  if (q.exam === "suken") {
+    const booklet = /^https:\/\/www\.su-gaku\.net\/suken\/wp-content\/themes\/su-ken\/pdf\/support\/past_question\/pdfjs\/web\/(?:2020|2022|2023|2024)\/(j?)(\d+)q_que(?:_([12])ji)?\.pdf(?:#.*)?$/u.exec(q.sourcePdfUrl);
+    if (booklet) {
+      const [, junior, grade, step] = booklet;
+      if (!step) return `算数検定${grade}級`;
+      return `${junior ? "準" : ""}${grade}級 ${step}次 ${step === "1" ? "計算技能検定" : "数理技能検定"}`;
+    }
+  }
+}
+
+export function questionPracticeSessionLabel(q: Pick<Question, "exam" | "session" | "sourcePdfUrl">): string {
+  return sourcePracticeSessionLabel(q) ?? practiceSessionLabel(q.session, q.exam);
+}
+
+export function practiceSessionCoverageLabel(questions: readonly Pick<Question, "exam" | "session" | "sourcePdfUrl">[]): string {
+  return [...new Set(questions.map(questionPracticeSessionLabel))].join("・");
 }
 
 export function quizBackHref({ exam, mode, returnTo }: { exam: string; mode?: string; returnTo?: string }): string {

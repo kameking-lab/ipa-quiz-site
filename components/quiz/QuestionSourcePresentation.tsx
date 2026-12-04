@@ -66,7 +66,7 @@ export function QuestionSourcePresentation({
                 <dl aria-label="原問の選択肢" className="mt-3 space-y-2">
                   {originalChoices.map(([key, value]) => (
                     <div key={key} className="grid grid-cols-[2rem_1fr] gap-2">
-                      <dt className="font-semibold">{choiceDisplayLabel(question.exam, key as ChoiceKey)}</dt>
+                      <dt className="font-semibold">{choiceDisplayLabel(question, key as ChoiceKey)}</dt>
                       <dd><QuestionBody text={value} /></dd>
                     </div>
                   ))}

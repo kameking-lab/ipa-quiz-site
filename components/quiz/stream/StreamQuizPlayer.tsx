@@ -1,5 +1,7 @@
 "use client";
 
+import { practiceCategoryLabel } from "@/lib/questions/practice-session";
+
 import { AnswerStudyShare, useAnswerStudyMoment } from "@/components/StudyAchievements";
 import { questionShareTitle } from "@/lib/sharing/links";
 import { questionPagePath } from "@/lib/seo/question-url";
@@ -14,21 +16,22 @@ import * as React from "react";
 import { usePetLearning } from "@/components/pet/usePetLearning";
 import { LearningPetCorner } from "@/components/pet/LearningPetCorner";
 import type { NativeBGrade } from "@/lib/questions/types";
-import { gradeNativeB, serializeNativeBSelections, formatNativeBAnswer, type NativeBSelections } from "@/lib/questions/native-b";
+import { gradeNativeB, serializeNativeBSelections, type NativeBSelections } from "@/lib/questions/native-b";
 import { NativeBAnswerInput, NativeBFeedback } from "../NativeBAnswer";
 import { DescriptiveAnswerCard } from "../DescriptiveAnswerCard";
 import { QuestionCard } from "../QuestionCard";
 import { QuestionBody } from "../QuestionBody";
 import { QuestionFigures } from "../QuestionFigures";
-import { isAcceptedAnswer, formatAcceptedAnswers, CHOICE_SHORTCUTS, getChoiceKeys } from "@/lib/questions/answers";
+import { isAcceptedAnswer, CHOICE_SHORTCUTS, getChoiceKeys } from "@/lib/questions/answers";
 import Link from "@/components/navigation/IntentLink";
 import { useRouter } from "next/navigation";
 import type { ChoiceKey, Question } from "@/lib/questions/types";
-import { choiceDisplayLabel, questionDisplayNumber } from "@/lib/questions/display";
-import { formatOrderingAnswer, isOrderingAnswerCorrect } from "@/lib/questions/ordering";
+import { choiceDisplayLabel, formatQuestionAnswerForDisplay, questionDisplayNumber } from "@/lib/questions/display";
+import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
+import { isOrderingAnswerCorrect } from "@/lib/questions/ordering";
 import { OrderingAnswerInput } from "../OrderingAnswerInput";
 import { NumericAnswerInput } from "../NumericAnswerInput";
-import { formatNumericAnswer, isNumericAnswerCorrect } from "@/lib/questions/numeric";
+import { isNumericAnswerCorrect } from "@/lib/questions/numeric";
 import { createHistoryStore } from "@/lib/storage/history";
 import { FOCUSABLE_SELECTOR, trapTabTarget } from "@/lib/a11y/focus-trap";
 import { ArrowLeft, ChevronUp, ChevronDown, Check, X, Flame } from "lucide-react";
@@ -190,7 +193,7 @@ export function StreamQuizPlayer({ questions, backHref = "/ipa" }: { questions: 
     recordAnswer(correct, at);
     recordMoment(question.exam, question.id, correct, at);
     reportStudyAnswer(question.exam);
-    const display = formatOrderingAnswer(question.exam, value);
+    const display = value.filter(Boolean).join("→");
     setRevealed(true);
     setAnswers((previous) => [...previous, { questionId: question.id, selected: display, correct }]);
     if (readSettings().recordHistory) history.record({ id: question.id, selected: value.join("→"), correct, at });
@@ -292,7 +295,7 @@ export function StreamQuizPlayer({ questions, backHref = "/ipa" }: { questions: 
     );
   }
 
-  const answerKey = question.type === "native-b" ? formatNativeBAnswer(question.nativeB!) : question.type === "ordering" ? formatOrderingAnswer(question.exam, question.answer as ChoiceKey[]) : question.type === "numeric" ? formatNumericAnswer(question) : formatAcceptedAnswers(question.answer);
+  const answerKey = formatQuestionAnswerForDisplay(question, question.answer);
 
   return (
     <div
@@ -346,7 +349,7 @@ export function StreamQuizPlayer({ questions, backHref = "/ipa" }: { questions: 
             {questionDisplayNumber(question)}
           </span>
           <span className="rounded-full bg-primary-soft px-2 py-1 text-primary-soft-foreground">
-            {question.category}
+            {practiceCategoryLabel(question.category, question.exam)}
           </span>
         </div>
 
@@ -388,7 +391,7 @@ export function StreamQuizPlayer({ questions, backHref = "/ipa" }: { questions: 
                             : "bg-muted"
                     }`}
                   >
-                    {choiceDisplayLabel(question.exam, key)}
+                    {choiceDisplayLabel(question, key)}
                   </span>
                   <span className="flex-1 pt-0.5">{question.choices![key]}</span>
                   {revealed && isCorrect && (
@@ -411,7 +414,7 @@ export function StreamQuizPlayer({ questions, backHref = "/ipa" }: { questions: 
               </span>
               <span className="text-muted-foreground">読んだら次の問題へ</span>
             </div>
-            <div className="mt-2 text-foreground/85"><QuestionBody text={question.explanation || "解説は準備中です。"} /></div>
+            <div className="mt-2 text-foreground/85"><QuestionBody text={displayQuestionExplanation(question, question.explanation, true) || "解説は準備中です。"} /></div>
             <AnswerStudyShare moment={moment} id={question.id} path={questionPagePath(question)} title={questionShareTitle(question.question)} />
             <span ref={endRef} aria-hidden="true" className="block h-px" />
           </div>
@@ -490,7 +493,7 @@ function ReviewOverlay({
     }
   };
 
-  const answerKey = question.type === "native-b" ? formatNativeBAnswer(question.nativeB!) : question.type === "ordering" ? formatOrderingAnswer(question.exam, question.answer as ChoiceKey[]) : question.type === "numeric" ? formatNumericAnswer(question) : formatAcceptedAnswers(question.answer);
+  const answerKey = formatQuestionAnswerForDisplay(question, question.answer);
 
   return (
     <div
@@ -525,7 +528,7 @@ function ReviewOverlay({
             {questionDisplayNumber(question)}
           </span>
           <span className="rounded-full bg-primary-soft px-2 py-1 text-primary-soft-foreground">
-            {question.category}
+            {practiceCategoryLabel(question.category, question.exam)}
           </span>
         </div>
 
@@ -535,7 +538,7 @@ function ReviewOverlay({
         </div>
 
         <div className="mb-4 space-y-2">
-          {question.type === "native-b" ? <NativeBFeedback data={question.nativeB!} result={answer.nativeBResult} /> : question.type === "ordering" ? <div className="rounded-xl border border-border p-4 text-sm">あなたの回答: {answer.selected ?? "—"}</div> : question.choices &&
+          {question.type === "native-b" ? <NativeBFeedback data={question.nativeB!} result={answer.nativeBResult} /> : question.type === "ordering" ? <div className="rounded-xl border border-border p-4 text-sm">あなたの回答: {answer.selected ? formatQuestionAnswerForDisplay(question, answer.selected) : "—"}</div> : question.choices &&
             getChoiceKeys(question.choices).map((key) => {
               const isCorrect = isAcceptedAnswer(question.answer, key);
               const isSelected = answer.selected === key;
@@ -548,7 +551,7 @@ function ReviewOverlay({
                   className={`flex w-full items-start gap-3 rounded-2xl border-2 px-4 py-3 text-left text-sm leading-snug ${cls}`}
                 >
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-bold">
-                    {choiceDisplayLabel(question.exam, key)}
+                    {choiceDisplayLabel(question, key)}
                   </span>
                   <span className="flex-1 pt-0.5">{question.choices![key]}</span>
                   {isCorrect && <Check className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300" />}
@@ -564,11 +567,11 @@ function ReviewOverlay({
           <div className="mb-2 flex flex-wrap items-start justify-between gap-2 text-xs">
             <span className="font-semibold text-emerald-700 dark:text-emerald-300">正解: {answerKey}</span>
             <span className={answer.correct ? "text-emerald-700 dark:text-emerald-300" : "text-red-700 dark:text-red-300"}>
-              あなたの回答: {question.type === "native-b" ? `正答枠数 ${answer.nativeBResult?.correctSlots ?? 0}/5` : answer.selected ?? "—"} / {answer.correct ? "正解" : "不正解"}
+              あなたの回答: {question.type === "native-b" ? `正答枠数 ${answer.nativeBResult?.correctSlots ?? 0}/5` : answer.selected ? formatQuestionAnswerForDisplay(question, answer.selected) : "—"} / {answer.correct ? "正解" : "不正解"}
             </span>
           </div>
           <div className="whitespace-pre-wrap leading-relaxed text-foreground/85">
-            <QuestionBody text={question.explanation || "解説は準備中です。"} />
+            <QuestionBody text={displayQuestionExplanation(question, question.explanation, true) || "解説は準備中です。"} />
           </div>
         </div>
       </div>

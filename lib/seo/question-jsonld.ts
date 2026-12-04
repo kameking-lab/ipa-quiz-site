@@ -6,13 +6,10 @@ import { PAYWALLED_SELECTOR } from "@/lib/billing/paywall";
 import { getQualificationByExamCode } from "@/lib/qualifications/catalog";
 import { questionPagePath } from "@/lib/seo/question-url";
 import { recordedContentDate } from "@/lib/questions/last-updated";
-import { formatNativeBAnswer } from "@/lib/questions/native-b";
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
-import { formatNumericAnswer } from "@/lib/questions/numeric";
-import { formatOrderingAnswer } from "@/lib/questions/ordering";
 import { configuredPracticeSessionLabel, parsePracticeSession, practiceSessionLabel } from "@/lib/questions/practice-session";
 import type { ChoiceKey, ExamCode, Question } from "@/lib/questions/types";
-import { choiceDisplayLabel, formatQuestionAnswerForDisplay, questionDisplayNumber } from "@/lib/questions/display";
+import { formatQuestionAnswerForDisplay, questionDisplayNumber } from "@/lib/questions/display";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import { ORG_ID, SITE_ID, STUDENT_AUDIENCE } from "@/lib/seo/structured-data";
 import { isIpaTop } from "@/lib/seo/ipa-top";
@@ -30,6 +27,7 @@ function toJstDateTimeISO(iso: string): string {
 /** Human-readable label for an exam session segment. */
 export function sessionLabel(session: string, exam?: ExamCode): string {
   const parsed = parsePracticeSession(session);
+  if (parsed && (exam === "kounin" || exam === "suken" || exam === "toukei1" || exam === "kenchikushi2")) return practiceSessionLabel(parsed, exam);
   const configured = parsed && configuredPracticeSessionLabel(parsed, exam);
   if (configured) return configured;
   if (parsed && exam === "gijutsushi1-kikai") return practiceSessionLabel(parsed, exam);
@@ -390,7 +388,9 @@ export function buildQuestionJsonLd({
   // The accepted answer links to the in-page explanation anchor (#explanation).
   const acceptedAnswers = answerKeys.map(answerKey => ({
     "@type": "Answer",
-    text: q.type === "native-b" ? formatNativeBAnswer(q.nativeB!) : q.type === "ordering" ? formatOrderingAnswer(q.exam, q.answer as ChoiceKey[]) : q.type === "numeric" ? formatNumericAnswer(q, String(answerKey)) : q.choices?.[answerKey as ChoiceKey] ? `${(q.exam === "kikai-kensa3" || q.exam === "kinzoku-press1" || q.exam === "plant-haikan2" || q.exam === "haikan-kenchiku3" || q.exam === "plant-haikan1" || q.exam === "kinzoku-press2" || q.exam === "bousui-frp2" || q.exam === "pan-seizo1" || q.exam === "kikai-shiage1" || q.exam === "plant-haikan-seizu1" || q.exam === "kikai-seizu2" || q.exam === "kikai-seizu-cad2" || q.exam === "kikai-shiage2" || q.exam === "pan-seizo2" || q.exam === "naiso-carpet2" || q.exam === "naiso-plastic1" || q.exam === "naiso-plastic2" || q.exam === "naiso-kosei2" || q.exam === "bousui-urethane2" || q.exam === "sakan2" || q.exam === "sakan1" || q.exam === "zoen-gino1" || q.exam === "zoen-gino2" || q.exam === "sakan3" || q.exam === "zoen-gino3" || q.exam === "kikai-shiage3" || q.exam === "kikai-seizu3" || q.exam === "kikai-seizu-cad3" || q.exam === "kensetsu-kikai-seibi1" || q.exam === "kenchiku-bankin2" || q.exam === "haiden-seigyo3" || q.exam === "haiden-seigyo1" || q.exam === "sequence1" || q.exam === "chuzo2" || q.exam === "chuzo1" || q.exam === "kaiten-denki2" || q.exam === "kaiten-denki1" || q.exam === "sequence3" || q.exam === "chuzo3" || q.exam === "sequence2" || q.exam === "kogyo-hoso2" || q.exam === "kikai-kensa2" || q.exam === "tekkin-zumen1" || q.exam === "katawaku1" || q.exam === "tekkin-zumen2" || q.exam === "katawaku2" || q.exam === "kogyo-hoso1" || q.exam === "kikai-kensa1" || q.exam === "tekkin-zumen3" || q.exam === "katawaku3" || q.exam === "engei-soshoku3" || q.exam === "flower3" || q.exam === "insatsu2" || q.exam === "sasshi2" || q.exam === "sasshi1" || q.exam === "kyoka-plastic2" || q.exam === "chikuro2" || q.exam === "chikuro1" || q.exam === "kagaku-bunseki1" || q.exam === "futsu-senban3" || q.exam === "shashutsu3" || q.exam === "kagaku-bunseki3" || q.exam === "kyoka-plastic1" || q.exam === "engei-soshoku1" || q.exam === "insatsu1" || q.exam === "flower1" || q.exam === "flower2" || q.exam === "kagu2" || q.exam === "kagu1" || q.exam === "kagu3" || q.exam === "mekki1" || q.exam === "kojo-bankin1" || q.exam === "kenchiku-bankin1" || q.exam === "kojo-bankin3" || q.exam === "kojo-bankin2" || q.exam === "mekki3" || q.exam === "diecast1" || q.exam === "tetsudo-sharyo1" || q.exam === "futsu-senban1" || q.exam === "shashutsu1" || q.exam === "tekkin3" || q.exam === "tekkin2" || q.exam === "kikai-seizu-tegaki1" || q.exam === "reito-seko2" || q.exam === "reito-seko1" || q.exam === "kuukiatsu-kumitate2" || q.exam === "kuukiatsu-kumitate1" || q.exam === "henatsuki-kumitate2" || q.exam === "henatsuki-kumitate1" || q.exam === "haidenban-kumitate3" || q.exam === "kikai-seizu-cad1" || q.exam === "plant-haikan-seizu2" || q.exam === "reito-seko3" || q.exam === "netsuzetsuen2" || q.exam === "hiseshoku-jokyo1" || q.exam === "tategu1" || q.exam === "shohin-soshoku1" || q.exam === "kogaku-glass1" || q.exam === "sangyo-sharyo1" || q.exam === "yogashi1" || q.exam === "block-kenchiku3" || q.exam === "block-kenchiku1" || q.exam === "shuzo1" || q.exam === "fraise1" || q.exam === "fraise2" || q.exam === "fraise3" || q.exam === "haikan-plant2" || q.exam === "bousui-frp1" || q.exam === "naiso-carpet1" || q.exam === "haikan-plant1" || q.exam === "shashutsu2" || q.exam === "kagaku-bunseki2" || q.exam === "engei-soshoku2" || q.exam === "mekki2" || q.exam === "kinzoku-netsushori1" || q.exam === "kinzoku-netsushori3" || q.exam === "tekko1") ? formatQuestionAnswerForDisplay(q, answerKey) : choiceDisplayLabel(q.exam, answerKey as ChoiceKey)}: ${q.choices[answerKey as ChoiceKey]}` : String(answerKey),
+    text: q.choices?.[answerKey as ChoiceKey] && q.type === "multiple-choice"
+      ? `${formatQuestionAnswerForDisplay(q, answerKey)}: ${q.choices[answerKey as ChoiceKey]}`
+      : formatQuestionAnswerForDisplay(q, q.type === "ordering" ? q.answer : answerKey),
     inLanguage: "ja",
     url: `${pageUrlAbs}#explanation`,
     author: siteAuthor,

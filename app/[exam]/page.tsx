@@ -10,7 +10,8 @@ import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLin
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import { PUBLISHED_SENTAKU } from "@/lib/sharoushi/sentaku";
-import { practiceSessionLabel } from "@/lib/questions/practice-session";
+import { practiceSessionCoverageLabel, questionPracticeSessionLabel } from "@/lib/questions/practice-session";
+import { isIpaTop } from "@/lib/seo/ipa-top";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
@@ -147,7 +148,8 @@ export default async function ExamTopPage({
   const years = groupByYearSeason(questions).map((group) => {
     const items = questions.filter((q) => q.year === group.year && q.season === group.season);
     const sessions = orderedEntrySessions(code, items.map(q => q.session));
-    const coverageLabels = sessions.map((session) => practiceSessionLabel(session, code));
+    const coverageLabels = [...new Set(sessions.flatMap(session =>
+      items.filter(q => q.session === session).map(questionPracticeSessionLabel)))];
     const limited = entryEditionCoverage(items);
     return {
       ...group,
@@ -160,7 +162,7 @@ export default async function ExamTopPage({
         : coverageLabels.length === 1
           ? code === "fp1" ? coverageLabels[0] : `${coverageLabels[0]}のみ`
           : coverageLabels.join("・")),
-      missingSpecialist: sessions.includes("am1") && !sessions.includes("am2"),
+      missingSpecialist: isIpaTop(code) && sessions.includes("am1") && !sessions.includes("am2"),
     };
   });
   const latest = years[0];
@@ -260,7 +262,7 @@ export default async function ExamTopPage({
                 {(["am1", "am2", "pm"] as const).map(session => (
                   <Button className="min-h-12 min-w-11 h-auto whitespace-normal py-2.5" key={session} asChild variant="outline" size="lg">
                     <Link href={`/quiz?mode=random&exam=${code}&session=${session}`}>
-                      {practiceSessionLabel(session, code)}
+                      {practiceSessionCoverageLabel(questions.filter(q => q.session === session))}
                     </Link>
                   </Button>
                 ))}

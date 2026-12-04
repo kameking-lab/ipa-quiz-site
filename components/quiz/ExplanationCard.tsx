@@ -41,13 +41,13 @@ export function ExplanationCard({
   if (question.type === "native-b" && question.nativeB) return <div className="space-y-4" role="region" aria-label="五枠の解説">
     <NativeBFeedback data={question.nativeB} result={nativeBResult} />
     <LearningPetCorner qualificationId={question.exam} questionId={question.id} compact />
-    <QuestionBody text={displayQuestionExplanation(question.exam, question.explanation)} linkReferences />
+    <QuestionBody text={displayQuestionExplanation(question, question.explanation)} linkReferences />
     <QuestionSourcePresentation question={question} phase="after" />
     <AiTransparencyDisclaimer question={question} />
     <Button onClick={onNext} className="min-h-11">{nextLabel}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Button>
   </div>;
   const selectedChoiceExplanation = selected && question.type !== "ordering"
-    ? displayQuestionExplanation(question.exam, question.choiceExplanations?.[selected as ChoiceKey])
+    ? displayQuestionExplanation(question, question.choiceExplanations?.[selected as ChoiceKey])
     : undefined;
   const answerLabel = formatQuestionAnswerForDisplay(question, question.answer);
   const remainingChoiceExplanations = Object.entries(question.choiceExplanations ?? {}).filter(([key]) =>
@@ -100,13 +100,7 @@ export function ExplanationCard({
         </div>
       ) : (
         <div className="selectable-content mb-4 min-w-0 text-sm leading-7 text-zinc-800 [overflow-wrap:anywhere] dark:text-zinc-100">
-          <p className={cn(
-            "mb-2 font-semibold",
-            isCorrect ? "text-emerald-700 dark:text-emerald-300" : "text-red-700 dark:text-red-300",
-          )}>
-            {`結論: 正解は${answerLabel}です。`}
-          </p>
-          <QuestionBody text={displayQuestionExplanation(question.exam, question.explanation)} linkReferences />
+          <QuestionBody text={displayQuestionExplanation(question, question.explanation, true)} linkReferences />
         </div>
       )}
 
@@ -118,7 +112,7 @@ export function ExplanationCard({
           aria-label="あなたが選んだ誤答の理由"
           className="mb-4 rounded-xl border border-red-300 bg-red-50 p-3 text-sm leading-relaxed text-red-950 dark:border-red-800 dark:bg-red-950/40 dark:text-red-100"
         >
-          <h3 className="mb-1 font-semibold">あなたが選んだ「{choiceDisplayLabel(question.exam, selected as ChoiceKey)}」が違う理由</h3>
+          <h3 className="mb-1 font-semibold">あなたが選んだ「{choiceDisplayLabel(question, selected as ChoiceKey)}」が違う理由</h3>
           <p><QuestionInlineText text={selectedChoiceExplanation} linkReferences /></p>
         </section>
       )}
@@ -141,9 +135,9 @@ export function ExplanationCard({
                     : undefined,
                 )}
               >
-                <dt className="font-bold text-zinc-900 dark:text-zinc-100">{choiceDisplayLabel(question.exam, key as ChoiceKey)}</dt>
+                <dt className="font-bold text-zinc-900 dark:text-zinc-100">{choiceDisplayLabel(question, key as ChoiceKey)}</dt>
                 <dd className="text-zinc-700 dark:text-zinc-300">
-                  <QuestionInlineText text={displayQuestionExplanation(question.exam, explanation)} linkReferences />
+                  <QuestionInlineText text={displayQuestionExplanation(question, explanation)} linkReferences />
                 </dd>
               </div>
             ))}

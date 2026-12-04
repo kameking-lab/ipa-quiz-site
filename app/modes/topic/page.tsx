@@ -1,5 +1,5 @@
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
-import { defaultPracticeSession, parsePracticeSession, PRACTICE_SESSIONS } from "@/lib/questions/practice-session";
+import { defaultPracticeSession, parsePracticeSession, practiceCategoryLabel, PRACTICE_SESSIONS } from "@/lib/questions/practice-session";
 import { PracticeSessionTabs } from "@/components/quiz/PracticeSessionTabs";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
@@ -171,7 +171,7 @@ export default async function TopicModePage({
                   <div className="min-w-0 flex-1">
                     <div className="mb-1.5 flex items-center gap-2">
                       <span className="text-base font-semibold text-foreground">
-                        {category}
+                        {practiceCategoryLabel(category, exam)}
                       </span>
                       <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[11px] font-bold text-primary-soft-foreground">
                         {v.count}問

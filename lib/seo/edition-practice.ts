@@ -1,6 +1,6 @@
 import type { ExamCode, Question, Session } from "@/lib/questions/types";
 import { answerInputIssue } from "@/lib/questions/answer-input";
-import { practiceSessionLabel } from "@/lib/questions/practice-session";
+import { practiceSessionCoverageLabel } from "@/lib/questions/practice-session";
 import { editionEntries, entrySessionOrder } from "./edition-entry-data";
 import { entryTopicSessionLabel, orderedEntrySessions } from "./entry-edition";
 import { isIpaTop } from "./ipa-top";
@@ -58,7 +58,7 @@ export function editionPracticeLinks(pool: readonly Question[], returnTo: string
   const sessions = orderedEntrySessions(exam, pool.map(q => q.session)).flatMap(session => {
     const items = pool.filter(q => q.session === session);
     const historical = isIpaTop(exam) && ["am", "am1", "am2", "pm", "pm1", "pm2"].includes(session);
-    const label = (historical ? "旧" : "") + practiceSessionLabel(session, exam);
+    const label = (historical ? "旧" : "") + practiceSessionCoverageLabel(items);
     if (items.every(q => q.type === "descriptive" || q.type === "essay") ||
       (exam.startsWith("shobo-setsubishi-") && items.some(q => q.type === "descriptive"))) {
       return [{ href: `/${exam}/${key}#${editionSessionAnchor(session)}`, label, count: items.length }];

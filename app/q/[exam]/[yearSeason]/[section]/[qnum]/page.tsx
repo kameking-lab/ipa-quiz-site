@@ -245,18 +245,18 @@ export default async function QuestionPage({
       <h2 className="mb-3 text-xl font-bold">解説</h2>
       {showRealExplanation ? (
         <>
-          <ExplanationLayers explanation={displayQuestionExplanation(q.exam, q.explanation)} />
+          <ExplanationLayers explanation={displayQuestionExplanation(q, q.explanation)} />
           {q.choiceExplanations && q.choices && (
             <div className="mt-6">
               <h3 className="mb-2 font-bold text-foreground">各選択肢の解説</h3>
               <dl className="divide-y divide-hairline text-sm leading-[1.75]">
                 {Object.entries(q.choices).map(([key, choice]) => (
                   <div key={key} className={`grid grid-cols-[26px_minmax(0,1fr)] gap-2 rounded-lg py-2.5 px-2 ${answerKeys.includes(key as ChoiceKey) ? "bg-success-soft" : ""}`}>
-                    <dt className="font-bold text-primary">{choiceDisplayLabel(q.exam, key as ChoiceKey)}</dt>
+                    <dt className="font-bold text-primary">{choiceDisplayLabel(q, key as ChoiceKey)}</dt>
                     <dd>
                       <div className="font-medium text-foreground"><QuestionBody text={choice} /></div>
                       <p className="mt-1 text-muted-foreground">
-                        <QuestionInlineText text={displayQuestionExplanation(q.exam, q.choiceExplanations?.[key as ChoiceKey])} linkReferences />
+                        <QuestionInlineText text={displayQuestionExplanation(q, q.choiceExplanations?.[key as ChoiceKey])} linkReferences />
                       </p>
                     </dd>
                   </div>
