@@ -128,6 +128,7 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
 
   function close(event?: SyntheticEvent<HTMLDialogElement>) {
     event?.preventDefault();
+    dialog.current?.close?.();
     setOpened(false);
   }
 

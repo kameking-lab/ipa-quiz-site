@@ -28,14 +28,15 @@ export function supportsStudyListening() {
   return Capacitor.getPlatform() === "ios" && Capacitor.isPluginAvailable("StudyListening");
 }
 
-export async function loadStudyFlags(signal?: AbortSignal) {
+export async function loadStudyFlags(signal?: AbortSignal, feature?: "interstitial") {
   const controller = new AbortController();
   const cancel = () => controller.abort();
   const timer = window.setTimeout(cancel, 3300);
   if (signal?.aborted) cancel();
   else signal?.addEventListener("abort", cancel, { once: true });
   try {
-    const response = await fetch(IOS_STUDY_FEATURES_PATH, {
+    const path = feature === "interstitial" ? `${IOS_STUDY_FEATURES_PATH}?for=interstitial` : IOS_STUDY_FEATURES_PATH;
+    const response = await fetch(path, {
       cache: "no-store",
       signal: controller.signal,
     });

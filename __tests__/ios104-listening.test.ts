@@ -24,6 +24,7 @@ vi.mock("@/mobile/server/entitlement", () => ({ mobileEntitlement: mocks.access 
 vi.mock("@vercel/blob", () => ({ issueSignedToken: mocks.issue, presignUrl: mocks.sign }));
 
 import { GET, POST } from "@/app/api/mobile/listening/route";
+import { GET as GET_FLAGS } from "@/app/api/mobile/study-features/route";
 
 const base = "https://www.kakomon-ai.jp";
 const trial = "https://samples.public.blob.vercel-storage.com/ios-audio/demo.sample.m4a";
@@ -91,4 +92,12 @@ describe("iOS listening routes", () => {
     expect((await post(base, "id=../other")).status).toBe(400);
     expect(mocks.issue).not.toHaveBeenCalled();
   });
+});
+
+it("holds interstitial delivery until there is an audio catalog", async () => {
+  mocks.flags.mockResolvedValue({ listening: true, interstitial: true, reminder: true });
+  mocks.catalog.mockResolvedValueOnce([]);
+  const request = () => new Request(`${base}/api/mobile/study-features?for=interstitial`);
+  expect(await (await GET_FLAGS(request())).json()).toEqual({ listening: true, interstitial: false, reminder: true });
+  expect(await (await GET_FLAGS(request())).json()).toEqual({ listening: true, interstitial: true, reminder: true });
 });

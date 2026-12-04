@@ -110,7 +110,7 @@ export function useNativeInterstitial(access: MobileEntitlement | null, productI
         scope.signal.removeEventListener("abort", cancel);
       }
     }, async () => {
-      if (!supportsStudyListening() || !(await loadStudyFlags(scope.signal)).interstitial) return false;
+      if (!supportsStudyListening() || !(await loadStudyFlags(scope.signal, "interstitial")).interstitial) return false;
       const playback = await studyListening.state();
       return !playback.playing && !playback.waiting;
     }).then(ads => {
