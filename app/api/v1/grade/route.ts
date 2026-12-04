@@ -2,6 +2,8 @@ import { requiresPracticeContentGrant } from "@/lib/billing/practice-access";
 import { contentGrant } from "@/lib/billing/content-grant";
 import { isCompleteSelectionCorrect, requiredSelectionCount } from "@/lib/questions/answers";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
+import { formatQuestionAnswerForDisplay } from "@/lib/questions/display";
+import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -83,7 +85,8 @@ export async function POST(req: Request) {
     {
       correct,
       correctAnswer,
-      explanation: q.explanation,
+      correctAnswerLabel: formatQuestionAnswerForDisplay(q, correctAnswer),
+      explanation: displayQuestionExplanation(q, q.explanation),
       ...publicQuestionSource(q),
     },
     { headers: {...buildRateLimitHeaders(rl),"Cache-Control":"private, no-store"} },

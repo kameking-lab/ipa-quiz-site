@@ -9,8 +9,7 @@ import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
 import { DENKEN3_QUESTIONS } from "@/data/questions/denken3";
 import { ExamYearArchiveLinks } from "@/components/seo/ExamYearArchiveLinks";
-import type { Session } from "@/lib/questions/types";
-import { DENKEN3_NATIVE_QUESTIONS, DENKEN3_NATIVE_SUBJECTS, DENKEN3_PUBLISHED_ORIGINAL_COUNT, denken3NativeSittingLabel, denken3NativeSubjectPath } from "@/lib/denken3/native";
+import { DENKEN3_NATIVE_QUESTIONS, DENKEN3_NATIVE_SUBJECTS, DENKEN3_PUBLISHED_ORIGINAL_COUNT, denken3NativeSittingLabel, denken3NativeSubjectPath, getDenken3NativePart } from "@/lib/denken3/native";
 
 const searchMetadata = formatExamSearchMetadata(
   "電験三種", DENKEN3_PUBLISHED_ORIGINAL_COUNT,
@@ -21,34 +20,47 @@ export const metadata: Metadata = {
   title: { absolute: searchMetadata.title },
 };
 
-const SUBJECTS: { session: Session; name: string; description: string }[] = [
-  { session: "riron", name: "理論", description: "電気・電子の基礎と計測" },
-  { session: "denryoku", name: "電力", description: "発電・変電・送配電" },
-  { session: "kikai", name: "機械", description: "電気機器と応用" },
-  { session: "houki", name: "法規", description: "法令と電気施設管理" },
-];
+const SUBJECTS = [
+  { session: "riron", native: "theory", name: "理論", description: "電気・電子の基礎と計測" },
+  { session: "denryoku", native: "power", name: "電力", description: "発電・変電・送配電" },
+  { session: "kikai", native: "machine", name: "機械", description: "電気機器と応用" },
+  { session: "houki", native: "law", name: "法規", description: "法令と電気施設管理" },
+] as const;
 
 function practicePeriod(year: PracticePeriod["year"], season: PracticePeriod["season"]): PracticePeriod {
   const questions = DENKEN3_QUESTIONS.filter(q => q.year === year && q.season === season);
+  const returnTo = `/denken3?year=${year}&season=${season}`;
   return {
     year, season, examDate: questions[0]?.examDate,
     referralPractice: referralPracticeHref(questions, "/denken3"),
-    subjects: SUBJECTS.map(subject => ({ ...subject, count: questions.filter(q => q.session === subject.session).length })),
+    subjects: SUBJECTS.map(({ session, name, description }) => ({
+      name, description,
+      count: questions.filter(q => q.session === session).length,
+      href: `/quiz?${new URLSearchParams({ mode: "year", exam: "denken3", year: String(year), season, session, order: "1", returnTo })}`,
+    })),
   };
 }
 
+const latestSitting = "2026-upper";
 const periods = [
+  {
+    year: 2026, season: "first", examDate: "2026-08-30", referralPractice: null,
+    subjects: SUBJECTS.flatMap(({ native, name, description }) => {
+      const part = getDenken3NativePart(latestSitting, native);
+      return part ? [{ name, description, count: part.questions.length, href: denken3NativeSubjectPath(latestSitting, native), originals: true }] : [];
+    }),
+  },
   practicePeriod(2025, "second"), practicePeriod(2025, "first"),
   practicePeriod(2024, "second"), practicePeriod(2024, "first"),
-] as const;
+] as const satisfies readonly [PracticePeriod, ...PracticePeriod[]];
 
 export default function Denken3Page() {
   const originalCount = DENKEN3_PUBLISHED_ORIGINAL_COUNT;
+  const schedule = <NextExamSchedule exam="denken3" />;
   return (
     <main className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:pt-12">
-      <NextExamSchedule exam="denken3" />
-      <Suspense fallback={<Denken3Practice periods={periods} originalCount={originalCount} selected={periods[0]} />}>
-        <Denken3PracticeSelection periods={periods} originalCount={originalCount} />
+      <Suspense fallback={<Denken3Practice periods={periods} originalCount={originalCount} selected={periods[0]} schedule={schedule} />}>
+        <Denken3PracticeSelection periods={periods} originalCount={originalCount} schedule={schedule} />
       </Suspense>
       <ExamListeningLink exam="denken3" />
       <section aria-labelledby="denken3-native" className="mt-9">
@@ -63,7 +75,10 @@ export default function Denken3Page() {
           </Link>;
         })}</div>
       </section>
-      <ExamYearArchiveLinks exam="denken3" />
+      <ExamYearArchiveLinks exam="denken3" featured={{
+        href: "/denken3?year=2026&season=first#denken3-subjects",
+        label: `${denken3NativeSittingLabel(latestSitting)}の問題一覧`,
+      }} />
       <p className="mt-7 text-sm leading-relaxed text-muted-foreground">
         問題・正答の出典：一般財団法人 電気技術者試験センター。電力1問は公式正答と一般解説を掲載し、選択肢ごとの解説は図表の根拠を確認後に追加します。
       </p>

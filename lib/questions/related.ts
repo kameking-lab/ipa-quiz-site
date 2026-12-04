@@ -5,7 +5,9 @@ import type { ExamCode, Question } from "./types";
 /** 共通カリキュラム横断学習が成立する午前知識問題のセッション。 */
 const MORNING_KNOWLEDGE_SESSIONS = new Set(["am", "am1", "am2", "kamoku-a"]);
 
-function isMorningKnowledge(q: Question): boolean {
+export type CrossExamCandidate = Pick<Question, "id" | "exam" | "session" | "type" | "year" | "category" | "topicTags">;
+
+function isMorningKnowledge(q: CrossExamCandidate): boolean {
   return (q.type === "multiple-choice" || q.type === "numeric" || q.type === "ordering") && MORNING_KNOWLEDGE_SESSIONS.has(q.session);
 }
 
@@ -102,8 +104,8 @@ export function getSameExamOtherYears(
 
 export type CrossExamMode = "topic" | "category";
 
-export interface CrossExamRelated {
-  questions: Question[];
+export interface CrossExamRelated<T = Question> {
+  questions: T[];
   mode: CrossExamMode;
 }
 
@@ -119,11 +121,12 @@ export function getSharedSubjectTopics(current: Question, related: readonly Ques
  * しか共有しない関連の薄い問題が複数タグ共有の問題を押し出す relevance-leak が
  * 起きる。共有タグ数の降順（同点は配列順を保つ安定ソート）で採る。
  */
-function byTopicTags(
-  current: Question,
-  allQuestions: Question[],
+function byTopicTags<T extends CrossExamCandidate>(
+  current: CrossExamCandidate,
+  allQuestions: T[],
   limit: number,
-): Question[] {
+  canLink: (question: T) => boolean,
+): T[] {
   const tagSet = new Set(current.topicTags.filter(isSubjectTopicTag));
   if (tagSet.size === 0) return [];
   return allQuestions
@@ -132,7 +135,7 @@ function byTopicTags(
         x.id !== current.id &&
         x.exam !== current.exam &&
         x.topicTags.some((t) => tagSet.has(t)) &&
-        isLinkableTarget(x),
+        canLink(x),
     )
     .map((x) => ({
       q: x,
@@ -150,11 +153,12 @@ function byTopicTags(
  * 「ストラテジ」）で横断クロスリンクを張り、/q 面の内部リンク網を補強する。
  * 高度試験など共通カリキュラム外の区分は対象外（空を返す）。
  */
-function byCategoryGroup(
-  current: Question,
-  allQuestions: Question[],
+function byCategoryGroup<T extends CrossExamCandidate>(
+  current: CrossExamCandidate,
+  allQuestions: T[],
   limit: number,
-): Question[] {
+  canLink: (question: T) => boolean,
+): T[] {
   if (!AP_GROUP_EXAMS.includes(current.exam)) return [];
   if (!isMorningKnowledge(current)) return [];
 
@@ -174,11 +178,11 @@ function byCategoryGroup(
   if (otherExamCats.size === 0) return [];
 
   // 各他区分から最新年度の代表 1 問を採り、特定区分が枠を独占しないようにする。
-  const repByExam = new Map<ExamCode, Question>();
+  const repByExam = new Map<ExamCode, T>();
   for (const x of allQuestions) {
     if (x.exam === current.exam || x.id === current.id) continue;
     const cats = otherExamCats.get(x.exam);
-    if (!cats?.has(x.category) || !isMorningKnowledge(x) || !isLinkableTarget(x)) continue;
+    if (!cats?.has(x.category) || !isMorningKnowledge(x) || !canLink(x)) continue;
     const cur = repByExam.get(x.exam);
     if (!cur || x.year > cur.year) repByExam.set(x.exam, x);
   }
@@ -198,11 +202,21 @@ export function getCrossExamRelatedQuestions(
   allQuestions: Question[],
   limit: number,
 ): CrossExamRelated {
+  return selectCrossExamRelatedQuestions(current, allQuestions, limit, isLinkableTarget);
+}
+
+/** The generated question-page index has already applied the linkability check. */
+export function selectCrossExamRelatedQuestions<T extends CrossExamCandidate>(
+  current: CrossExamCandidate,
+  candidates: T[],
+  limit: number,
+  canLink: (question: T) => boolean = () => true,
+): CrossExamRelated<T> {
   if (current.topicTags.some(isSubjectTopicTag)) {
-    return { questions: byTopicTags(current, allQuestions, limit), mode: "topic" };
+    return { questions: byTopicTags(current, candidates, limit, canLink), mode: "topic" };
   }
   return {
-    questions: byCategoryGroup(current, allQuestions, limit),
+    questions: byCategoryGroup(current, candidates, limit, canLink),
     mode: "category",
   };
 }

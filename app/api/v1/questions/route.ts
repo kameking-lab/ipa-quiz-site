@@ -5,6 +5,8 @@ import { z } from "zod";
 import { getQuestionsForExam } from "@/lib/questions/get-questions";
 import { publicQuestionSource } from "@/lib/api/question-source";
 import { buildRateLimitHeaders, checkApiRateLimit } from "@/lib/api/rate-limit";
+import { formatQuestionAnswerForDisplay, questionChoiceLabels } from "@/lib/questions/display";
+import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
 import type { ExamCode, Question, Season } from "@/lib/questions/types";
 
 export const runtime = "nodejs";
@@ -116,8 +118,10 @@ function toPublic(q: Question) {
     difficulty: q.difficulty,
     question: q.question,
     choices: q.choices,
+    ...(q.choices && { choiceLabels: questionChoiceLabels(q) }),
     answer: q.answer,
-    explanation: q.explanation,
+    answerLabel: formatQuestionAnswerForDisplay(q, q.answer),
+    explanation: displayQuestionExplanation(q, q.explanation),
     hasImage: q.hasImage,
     imageUrls: q.imageUrls,
     ...publicQuestionSource(q),

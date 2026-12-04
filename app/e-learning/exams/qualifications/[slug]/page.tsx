@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 
 import { ExamSourceNotes } from "@/components/exam-library/exam-source-notes";
+import { RegionalExamScheduleLink } from "@/components/exam/RegionalExamScheduleLink";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,6 +25,10 @@ import {
 } from "@/lib/exam-library-model";
 import { getExamPaperStats } from "@/lib/exam-library-papers";
 import { SITE_BASE_URL } from "@/lib/seo/config";
+import { getQuestionsForExam } from "@/lib/questions/get-questions";
+import { answerInputIssue } from "@/lib/questions/answer-input";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
+import { questionSourceEdition } from "@/lib/questions/source-label";
 
 interface QualificationHubPageProps {
   params: Promise<{ slug: string }>;
@@ -31,7 +36,10 @@ interface QualificationHubPageProps {
 }
 
 interface HubPaper {
-  entry: ExamCatalogEntry;
+  subject: string;
+  date: string;
+  dateKind: ExamCatalogEntry["dateKind"];
+  href: string;
   questionCount: number;
   scoredCount: number;
 }
@@ -42,28 +50,56 @@ export function generateStaticParams() {
   return QUALIFICATION_HUBS.map((hub) => ({ slug: hub.slug }));
 }
 
-function getHubPapers(hub: QualificationHub): HubPaper[] {
-  return getQualificationHubEntries(hub).flatMap((entry) => {
+async function getHubPapers(hub: QualificationHub): Promise<HubPaper[]> {
+  const papers = getQualificationHubEntries(hub).flatMap((entry) => {
     const stats = getExamPaperStats(entry.id);
-    return stats
-      ? [{ entry, questionCount: stats.questionCount, scoredCount: stats.scoredCount }]
-      : [];
+    return stats ? [{
+      subject: entry.subject, date: entry.date, dateKind: entry.dateKind, href: examPath(entry.id), ...stats,
+    }] : [];
   });
+  if (!hub.practiceExam) return papers;
+
+  // Both entrances use the same published practice pool for overlapping editions.
+  const editions = new Map<string, HubPaper>();
+  const questions = await getQuestionsForExam(hub.practiceExam);
+  for (const question of questions) {
+    if (!isPracticeReadyQuestion(question) || answerInputIssue(question)) continue;
+    const month = /^(\d{4})年(\d{1,2})月公表問題$/.exec(questionSourceEdition(question));
+    if (!month) continue;
+    const date = `${month[1]}-${month[2].padStart(2, "0")}`;
+    const paper = editions.get(date) ?? {
+      subject: hub.name, date, dateKind: "publication", href: `/${hub.practiceExam}/${question.year}-${question.season}`,
+      questionCount: 0, scoredCount: 0,
+    };
+    paper.questionCount++;
+    paper.scoredCount++;
+    editions.set(date, paper);
+  }
+  return [...editions.values(), ...papers.filter(paper => !editions.has(paper.date))]
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 function hubDescription(hub: QualificationHub, papers: readonly HubPaper[]): string {
-  const subjectCount = new Set(papers.map(({ entry }) => entry.subject)).size;
+  const subjectCount = new Set(papers.map(paper => paper.subject)).size;
   const questionCount = papers.reduce((sum, paper) => sum + paper.questionCount, 0);
   return `${hub.description} 現在、${subjectCount}科目・${papers.length}回・${questionCount.toLocaleString("ja-JP")}問を掲載しています。`;
 }
 
-export async function generateMetadata({ params }: QualificationHubPageProps): Promise<Metadata> {
+async function selectedHubPapers(hub: QualificationHub, searchParams: QualificationHubPageProps["searchParams"]) {
+  const query = await searchParams;
+  const subject = Array.isArray(query?.subject) ? query.subject[0] : query?.subject;
+  const year = Array.isArray(query?.year) ? query.year[0] : query?.year;
+  return filterReferralPapers(await getHubPapers(hub), subject, year);
+}
+
+export async function generateMetadata({ params, searchParams }: QualificationHubPageProps): Promise<Metadata> {
   const { slug } = await params;
   const hub = findQualificationHub(slug);
   if (!hub) return {};
-  const papers = getHubPapers(hub);
+  const papers = await selectedHubPapers(hub, searchParams);
+  const questionCount = papers.reduce((sum, paper) => sum + paper.questionCount, 0);
   return withCanonicalSocialMetadata({
-    title: `${hub.name}の過去問｜公表問題を無料で演習`,
+    title: `${hub.name}の過去問 ${questionCount.toLocaleString("ja-JP")}問｜公表問題を無料で演習`,
     description: hubDescription(hub, papers),
     alternates: { canonical: qualificationHubPath(hub.slug) },
     robots: { index: true, follow: true },
@@ -75,17 +111,13 @@ export default async function QualificationHubPage({ params, searchParams }: Qua
   const hub = findQualificationHub(slug);
   if (!hub) notFound();
 
-  const query = await searchParams;
-  const subject = Array.isArray(query?.subject) ? query.subject[0] : query?.subject;
-  const year = Array.isArray(query?.year) ? query.year[0] : query?.year;
-  const selected = filterReferralPapers(getHubPapers(hub).map(paper => ({ ...paper, ...paper.entry })), subject, year);
-  const papers: HubPaper[] = selected;
+  const papers = await selectedHubPapers(hub, searchParams);
   if (papers.length === 0) notFound();
 
-  const subjects = [...new Set(papers.map(({ entry }) => entry.subject))];
+  const subjects = [...new Set(papers.map(paper => paper.subject))];
   const questionCount = papers.reduce((sum, paper) => sum + paper.questionCount, 0);
   const scoredCount = papers.reduce((sum, paper) => sum + paper.scoredCount, 0);
-  const latest = [...papers].sort((a, b) => b.entry.date.localeCompare(a.entry.date))[0];
+  const latest = [...papers].sort((a, b) => b.date.localeCompare(a.date))[0];
   const path = qualificationHubPath(hub.slug);
   const url = `${SITE_BASE_URL}${path}`;
   const description = hubDescription(hub, papers);
@@ -109,7 +141,7 @@ export default async function QualificationHubPage({ params, searchParams }: Qua
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
       <JsonLd data={schemas} />
-      <TsuginoWelcome href={latest ? examPath(latest.entry.id) : null} qualification={hub.name} />
+      <TsuginoWelcome href={latest?.href ?? null} qualification={hub.name} />
 
       <nav aria-label="パンくずリスト" className="mb-5 text-sm text-muted-foreground">
         <Link
@@ -134,12 +166,13 @@ export default async function QualificationHubPage({ params, searchParams }: Qua
         </div>
         {latest ? (
           <Button asChild variant="primary" size="lg" className="mt-5">
-            <Link href={examPath(latest.entry.id)} prefetch={false}>
-              最新の公表問題を解く
+            <Link href={latest.href} prefetch={false}>
+              {latest.dateKind === "publication" ? `${describeExamDate(latest)}の問題を解く（${latest.questionCount}問）` : "最新の問題を解く"}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>
         ) : null}
+        {hub.scheduleUrl && <RegionalExamScheduleLink href={hub.scheduleUrl} />}
       </header>
 
       <section aria-labelledby="qualification-papers-heading">
@@ -152,30 +185,30 @@ export default async function QualificationHubPage({ params, searchParams }: Qua
 
         <div className="mt-6 space-y-8">
           {subjects.map((subject) => {
-            const subjectPapers = papers.filter(({ entry }) => entry.subject === subject);
+            const subjectPapers = papers.filter(paper => paper.subject === subject);
             return (
               <section key={subject} id={`subject-section-${subject}`} aria-labelledby={`subject-${subject}`} className="scroll-mt-24">
                 <h3 id={`subject-${subject}`} className="text-lg font-semibold">
                   {subject}
                 </h3>
                 <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {subjectPapers.map(({ entry, questionCount: count, scoredCount: scored }) => (
-                    <li key={entry.id}>
+                  {subjectPapers.map((paper) => (
+                    <li key={paper.href}>
                       <Link
-                        href={examPath(entry.id)}
+                        href={paper.href}
                         prefetch={false}
                         className="group flex min-h-20 items-center justify-between gap-3 rounded-xl border border-border bg-card p-3.5 text-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
                       >
                         <span>
                           <span className="block font-medium text-foreground">
-                            {describeExamDate(entry)}
+                            {describeExamDate(paper)}
                           </span>
                           <span className="mt-1 block text-xs text-muted-foreground">
-                            {scored > 0 ? `公式正答で採点 ${scored}問` : "模範解答で自己確認"}
+                            {paper.scoredCount > 0 ? `公式正答で採点 ${paper.scoredCount}問` : "模範解答で自己確認"}
                           </span>
                         </span>
                         <span className="flex shrink-0 items-center gap-2">
-                          <Badge>{count}問</Badge>
+                          <Badge>{paper.questionCount}問</Badge>
                           <ChevronRight
                             className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5"
                             aria-hidden="true"

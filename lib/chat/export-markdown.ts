@@ -1,6 +1,8 @@
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
 import type { ChatSession } from "./types";
-import type { Question } from "@/lib/questions/types";
+import { choiceDisplayLabel, formatQuestionAnswerForDisplay } from "@/lib/questions/display";
+import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
+import type { ChoiceKey, Question } from "@/lib/questions/types";
 import { SITE_BASE_URL } from "@/lib/seo/config";
 
 export function buildMarkdown(session: ChatSession, question: Question): string {
@@ -9,13 +11,11 @@ export function buildMarkdown(session: ChatSession, question: Question): string 
 
   const choicesText = question.choices
     ? Object.entries(question.choices)
-        .map(([k, v]) => `- **${k}**: ${v}`)
+        .map(([k, v]) => `- **${choiceDisplayLabel(question, k as ChoiceKey)}**: ${v}`)
         .join("\n")
     : "";
 
-  const answerText = Array.isArray(question.answer)
-    ? question.answer.join("・")
-    : question.answer;
+  const answerText = formatQuestionAnswerForDisplay(question, question.answer);
 
   const lines: string[] = [
     `# IPA過去問 - ${examName} ${yearSeason} 問${question.qNumber}`,
@@ -41,7 +41,7 @@ export function buildMarkdown(session: ChatSession, question: Question): string 
     ``,
     `## 解説`,
     ``,
-    question.explanation,
+    displayQuestionExplanation(question, question.explanation),
     ``,
     `---`,
     ``,

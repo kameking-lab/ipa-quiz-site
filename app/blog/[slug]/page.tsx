@@ -409,7 +409,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
                       {examLabel(rq.exam)}
                     </span>
                     <span>
-                      {formatYearSeason(rq.year, rq.season)} 問{rq.qNumber}・{rq.category}
+                      {formatYearSeason(rq.year, rq.season, rq.exam)} 問{rq.qNumber}・{rq.category}
                     </span>
                   </div>
                   <p className="line-clamp-2 text-sm leading-relaxed text-zinc-800 group-hover:text-sky-700 dark:text-zinc-100 dark:group-hover:text-sky-300">

@@ -9,6 +9,9 @@ import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { buildTopicRedirects } from "@/lib/seo/build-topic-redirects";
 import { getAllQuestionsLazy, getQuestionsForExam, getRegisteredExamCodes } from "@/lib/questions/get-questions";
 import { openQuestionCorpus, QUESTION_CORPUS_DIR, STATIC_CORPUS_FILE, type QuestionCorpusManifest } from "@/lib/questions/corpus-files";
+import { QUESTION_PAGE_INDEX_FILE, type QuestionPageIndex } from "@/lib/questions/question-page-index";
+import { getQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
+import { questionPagePath } from "@/lib/seo/question-url";
 import type { ExamCode, Question } from "@/lib/questions/types";
 
 async function main() {
@@ -38,9 +41,22 @@ async function main() {
     }
     return { file, count: questions.length };
   }
+  const pageIndex: QuestionPageIndex = { canonicalPaths: new Map(), candidates: [] };
   for (const [exam, questions] of Object.entries(QUESTIONS_BY_EXAM)) {
     manifest.staticExams[exam as ExamCode] = store(questions);
+    for (const [offset, question] of questions.entries()) {
+      const { id, exam: questionExam, session, type, year, category, topicTags } = question;
+      if (questionExam !== exam) throw new Error(`Question ${id} is in the wrong static exam pool: ${exam}`);
+      const canonical = getQuestionCanonicalRepresentative(ALL_QUESTIONS, question);
+      if (canonical !== question) pageIndex.canonicalPaths.set(id, questionPagePath(canonical));
+      if (isPracticeReadyQuestion(question)) {
+        pageIndex.candidates.push({ id, exam: questionExam, offset, session, type, year, category, topicTags });
+      }
+    }
   }
+  const pageIndexBytes = gzipSync(serialize(pageIndex), { level: 6 });
+  writeFileSync(join(root, QUESTION_PAGE_INDEX_FILE), pageIndexBytes);
+  bytes += pageIndexBytes.length;
   manifest.staticCorpus = store(ALL_QUESTIONS, STATIC_CORPUS_FILE);
   const lazy = new Map<ExamCode, Question[]>();
   for (const exam of getRegisteredExamCodes()) {

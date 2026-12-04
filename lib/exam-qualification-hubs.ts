@@ -18,7 +18,11 @@ export interface QualificationHub {
   group: ExamGroupId;
   description: string;
   scope: QualificationHubScope;
+  practiceExam?: "eisei1" | "eisei2";
+  scheduleUrl?: string;
 }
+
+export const HYGIENE_SCHEDULE_URL = "https://www.exam.or.jp/schedule/h_nittei502/";
 
 /**
  * 検索需要が高く、公式カタログに複数の公表問題がある資格だけを恒久URLにする。
@@ -34,6 +38,8 @@ export const QUALIFICATION_HUBS: readonly QualificationHub[] = [
     description:
       "第一種衛生管理者の公表過去問を公表回別に解けます。公式正答を確認できる問題はその場で採点し、間違えた問題を解き直せます。",
     scope: { kind: "subjects", names: ["第一種衛生管理者"] },
+    practiceExam: "eisei1",
+    scheduleUrl: HYGIENE_SCHEDULE_URL,
   },
   {
     slug: "dai-2-shu-eisei-kanrisha",
@@ -42,6 +48,8 @@ export const QUALIFICATION_HUBS: readonly QualificationHub[] = [
     description:
       "第二種衛生管理者の公表過去問を公表回別に解けます。公式正答を確認できる問題はその場で採点し、間違えた問題を解き直せます。",
     scope: { kind: "subjects", names: ["第二種衛生管理者"] },
+    practiceExam: "eisei2",
+    scheduleUrl: HYGIENE_SCHEDULE_URL,
   },
   {
     slug: "ni-kyu-boiler-gishi",
@@ -50,6 +58,7 @@ export const QUALIFICATION_HUBS: readonly QualificationHub[] = [
     description:
       "二級ボイラー技士の公表過去問を公表回別に解けます。公式正答を確認できる問題はその場で採点し、間違えた問題を解き直せます。",
     scope: { kind: "subjects", names: ["二級ボイラー技士"] },
+    scheduleUrl: "https://www.exam.or.jp/schedule/h_nittei122/",
   },
   {
     slug: "crane-derrick-unlimited",

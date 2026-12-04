@@ -1,6 +1,8 @@
 import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLink";
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
-import { practiceSessionLabel } from "@/lib/questions/practice-session";
+import { practiceSessionCoverageLabel, practiceSessionLabel } from "@/lib/questions/practice-session";
+import { allowsAnnualQuiz } from "@/lib/questions/annual-quiz";
+import { answerInputIssue } from "@/lib/questions/answer-input";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
@@ -9,7 +11,11 @@ import { ChevronRight } from "lucide-react";
 import type { ExamCode, Question } from "@/lib/questions/types";
 import { examLabelAt, publicExamLabel as examLabel } from "@/lib/exam-naming/history";
 import { editionExamDates, sessionAnswerSource } from "@/lib/seo/edition-facts";
-import { entryEditionLabel, editionDescriptionLabel } from "@/lib/seo/entry-edition";
+import { entryEditionLabel, editionDescriptionLabel, entryEditionCoverage, entryMissingNumbers, orderedEntrySessions } from "@/lib/seo/entry-edition";
+import { editionEntries } from "@/lib/seo/edition-entry-data";
+import { editionPracticeLinks, editionSessionAnchor } from "@/lib/seo/edition-practice";
+import { EditionPracticeLinks } from "@/components/exam/EditionPracticeLinks";
+import { DENKO2_2026_SKILL } from "@/lib/denko2/skill-entry";
 import { isIpaTop } from "@/lib/seo/ipa-top";
 import { entryExamName } from "@/lib/seo/exam-entry-copy";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
@@ -89,6 +95,11 @@ function editionExamName(pool: readonly Question[], commonOnly: boolean): string
   return historical === examLabel(exam) ? entryExamName(exam) : historical;
 }
 
+function usesYearQuiz(question: Question): boolean {
+  return (question.type === "multiple-choice" || question.type === "numeric") &&
+    allowsAnnualQuiz(question.exam, String(question.year), question.season, question.session) && !answerInputIssue(question);
+}
+
 export async function generateStaticParams(): Promise<RouteParams[]> {
   const out: RouteParams[] = [];
   for (const exam of getAvailableExams()) {
@@ -117,7 +128,7 @@ export async function generateMetadata({
   const commonOnly = isCommonMorning(pool);
   const histLabel = editionExamName(pool, commonOnly);
   const kind = exam === "literas" ? "公式例題" : "過去問";
-  const size = parsed.season === "published" ? pool.length.toLocaleString("ja-JP") + "問" : "";
+  const size = parsed.season === "published" || editionEntries[exam as ExamCode]?.[yearSeason] || exam === "eisei1" || exam === "eisei2" ? pool.length.toLocaleString("ja-JP") + "問" : "";
   const title = `${histLabel} ${label} ${kind}${size}・解説`;
   const description = `${histLabel}の${kind}から、${editionDescriptionLabel(label)}の${pool.length.toLocaleString("ja-JP")}問を収録。問題番号から演習や解説を選べます。`;
   const ogImageUrl = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
@@ -164,17 +175,27 @@ export default async function ExamYearSeasonPage({
   const histLabel = editionExamName(pool, commonOnly);
   const absUrl = `${SITE_BASE_URL}/${exam}/${yearSeason}`;
 
-  const sessionMap = new Map<string, typeof pool>();
+  const sessionMap = new Map<Question["session"], typeof pool>();
+  for (const session of orderedEntrySessions(code, pool.map(q => q.session))) sessionMap.set(session, []);
   for (const q of pool) {
     if (!sessionMap.has(q.session)) sessionMap.set(q.session, []);
     sessionMap.get(q.session)!.push(q);
   }
-  const examDates = editionExamDates(pool);
+  const editionEntry = editionEntries[code]?.[yearSeason];
+  const examDates = editionEntry?.dates ?? editionExamDates(pool);
+  const coverage = entryEditionCoverage(pool);
+  const missingNumbers = coverage && editionEntry?.sessionSize ? entryMissingNumbers(pool, editionEntry.sessionSize) : [];
+  const practiceLinks = code === "kaigo" || code === "fp1" || code === "kikenbutsu-otsu4" || code === "judo-seifukushi"
+    ? editionPracticeLinks(pool, `/${code}/${yearSeason}`)
+    : [];
+  const sessionCodes: ReadonlySet<string> = new Set(sessionMap.keys());
   const videos = listEditionVideos(code, parsed.year, parsed.season)
-    .filter((video) => sessionMap.has(video.sessionCode));
+    .filter((video) => sessionCodes.has(video.sessionCode));
   let sessionGroups: SessionGroup[] = [...sessionMap.entries()].map(
     ([session, items]) => ({
       session,
+      label: practiceSessionCoverageLabel(items),
+      id: editionSessionAnchor(session),
       items: items.map((q) => ({
         id: q.id,
         qNumber: q.qNumber,
@@ -186,7 +207,7 @@ export default async function ExamYearSeasonPage({
           q.question.length > 140
             ? `${q.question.slice(0, 140)}…`
             : q.question,
-        href: (q.type === "multiple-choice" || q.type === "numeric")
+        href: usesYearQuiz(q)
           ? `/quiz?${new URLSearchParams({ mode: "year", exam: q.exam, year: String(q.year), season: q.season, session: q.session, question: q.id, order: "1", returnTo: `/${exam}/${yearSeason}` }).toString()}`
           : questionPagePath(q),
         explanationHref: isPracticeReadyQuestion(q) ? questionPagePath(q) : undefined,
@@ -308,9 +329,17 @@ export default async function ExamYearSeasonPage({
             </div>
             <P3Mascot exam={code} className="p3-year-mascot" />
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">
-            {examDates ? `収録問題の試験日：${examDates}` : `${label}の収録問題を、問題番号と問題文から選べます。`}
-          </p>
+          {(examDates || coverage || editionEntry?.sourceUrl) && <p className="mt-3 flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
+            {examDates && <span>収録問題の試験日 {examDates}</span>}
+            {coverage && <span>{coverage}</span>}
+            {editionEntry?.sourceUrl && <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={editionEntry.sourceUrl}>公式の問題・正答</a>}
+          </p>}
+          {missingNumbers.length > 0 && <p className="text-sm text-muted-foreground">未収録 {missingNumbers.join("、")}</p>}
+          {code === "denko2" && parsed.year === 2026 && parsed.season === "second" && (
+            <Button asChild variant="outline" className="mt-3 min-h-11 h-auto whitespace-normal py-2.5">
+              <Link href={DENKO2_2026_SKILL.href}>{DENKO2_2026_SKILL.title} <ChevronRight className="h-4 w-4" /></Link>
+            </Button>
+          )}
           {code === "shakai" && (
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {parsed.year === 2023
@@ -324,7 +353,8 @@ export default async function ExamYearSeasonPage({
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {parsed.year === 2024
                 ? "第27回（試験日 令和7年2月1日・2日）の専門科目48問と共通科目81問です。共通科目は社会福祉士第37回と同じ問題で、問題4・69・76は未収録です。"
-                : "第28回（試験日 令和8年1月31日・2月1日）の専門科目48問と共通科目84問です。共通科目は社会福祉士第38回と同じ問題です。"}出典は公益財団法人社会福祉振興・試験センター。解説は過去問AIが独自に作成したもので、同センターとは関係ありません。過去問題には、その後の法改正等により現時点では問題として成立していないものが含まれる場合があります。
+                : parsed.year === 2023 ? "第26回は専門科目を収録しています。"
+                  : "第28回（試験日 令和8年1月31日・2月1日）の専門科目48問と共通科目84問です。共通科目は社会福祉士第38回と同じ問題です。"}出典は公益財団法人社会福祉振興・試験センター。解説は過去問AIが独自に作成したもので、同センターとは関係ありません。過去問題には、その後の法改正等により現時点では問題として成立していないものが含まれる場合があります。
             </p>
           )}
           {code === "kaigo" && (
@@ -370,7 +400,7 @@ export default async function ExamYearSeasonPage({
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
             {[...sessionMap.entries()].map(([session, items]) => {
               const answer = sessionAnswerSource(items);
-              const label = `${practiceSessionLabel(session as typeof pool[number]["session"], code)} ${items.length}問`;
+              const label = `${practiceSessionCoverageLabel(items)} ${items.length}問`;
               return <Badge key={session} variant="outline">{answer
                 ? <a href={answer.href} className="underline">{label}・{answer.label}</a>
                 : label}</Badge>;
@@ -379,12 +409,13 @@ export default async function ExamYearSeasonPage({
           </div>
         </header>
 
+        {practiceLinks.length > 0 && <EditionPracticeLinks title="出題範囲を選ぶ" links={practiceLinks} />}
         <section aria-label="クイズを始める" className="mb-4">
           <div className="grid gap-2 sm:grid-cols-2">
-            {[...sessionMap.entries()].filter(([, items]) => items.some((q) => (q.type === "multiple-choice" || q.type === "numeric"))).map(([session, items]) => (
+            {[...sessionMap.entries()].filter(([, items]) => items.some(usesYearQuiz)).map(([session, items]) => (
               <Button key={session} asChild variant="gradient" size="lg" className="w-full min-h-12 min-w-11 h-auto whitespace-normal py-2.5">
                 <ReferralPracticeLink qualification={histLabel} referralHref={referralPracticeHref(items, `/${exam}/${yearSeason}`)} href={`/quiz?mode=year&exam=${exam}&year=${parsed.year}&season=${parsed.season}&session=${session}&order=1&returnTo=${encodeURIComponent(`/${exam}/${yearSeason}`)}`}>
-                  {practiceSessionLabel(session as typeof pool[number]["session"], code)}を解く
+                  {practiceSessionCoverageLabel(items)}を解く
                   <ChevronRight className="h-4 w-4" />
                 </ReferralPracticeLink>
               </Button>
@@ -410,9 +441,9 @@ export default async function ExamYearSeasonPage({
         <QuestionListWithFilter groups={sessionGroups} exam={code} showSectionNavigation={!!civil2Sections || subjectSections || code === "civil1" || code === "zoen1" || code === "tsushin1"} />
         <details className="rounded-xl border border-border px-4 text-sm">
           <summary className="min-h-11 cursor-pointer py-3 font-semibold">問題別の解説</summary>
-          {sessionGroups.map(({ id, session, items }) => (
+          {sessionGroups.map(({ id, session, label: sessionLabel, items }) => (
             <section key={id ?? session} className="pb-4">
-              <h2 className="mb-2 font-medium">{displayQuestionGroupLabel(session, code)}</h2>
+              <h2 className="mb-2 font-medium">{sessionLabel ?? displayQuestionGroupLabel(session, code)}</h2>
               <ul className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
                 {items.map((item) => item.explanationHref && (
                   <li key={item.id}>

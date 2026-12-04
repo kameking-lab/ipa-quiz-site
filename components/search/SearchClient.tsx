@@ -13,6 +13,7 @@ import { StudySearchField } from "@/components/ui/StudySearchField";
 import { QualificationSelect } from "@/components/qualifications/QualificationSelect";
 import { examLabel, seasonLabel, formatYearSeason } from "@/lib/utils";
 import { questionPagePath } from "@/lib/seo/question-url";
+import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { LS_KEYS } from "@/lib/storage/keys";
 import { extractRecentlyViewedIds } from "@/lib/search/recently-viewed";
 import { MAX_EXPLICIT_POOL_IDS } from "@/lib/questions/explicit-pool";
@@ -446,7 +447,7 @@ function ResultItem({ hit, tokens }: { hit: SearchHit; tokens: string[] }) {
               {examLabel(hit.exam)}
             </Badge>
             <span className="text-[11px] font-medium text-muted-foreground">
-              {hit.sourceEdition ?? formatYearSeason(hit.year, hit.season)} {hit.officialQuestionLabel ?? `問${hit.qNumber}`}
+              {hit.sourceEdition ?? formatYearSeason(hit.year, hit.season, hit.exam)} {hit.officialQuestionLabel ?? `問${hit.qNumber}`}
             </span>
             <span className="text-[10px] text-muted-foreground">★{hit.difficulty}</span>
           </div>
@@ -455,7 +456,7 @@ function ResultItem({ hit, tokens }: { hit: SearchHit; tokens: string[] }) {
           </p>
           <div className="mt-2 flex flex-wrap gap-1">
             <span className="rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
-              {hit.category}
+              {practiceCategoryLabel(hit.category, hit.exam)}
             </span>
             {hit.topicTags.slice(0, 3).map((t) => (
               <span

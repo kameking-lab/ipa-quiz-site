@@ -17,6 +17,13 @@ export function examSearchMetadata(exam: ExamCode, count: number, coverageDescri
     title: "リテラス論理言語力検定の公式例題｜2級・3級の社会理解力と解説",
     description: coverageDescription + "演習は1日" + PLAN_OFFER.freeDaily + "問まで無料です。",
   };
+  if (exam === "kikenbutsu-otsu4") {
+    const latest = questions.filter(q => q.year === 2026 && q.season === "published").length;
+    return {
+      title: entryTitle(name, count, "年度別", 0),
+      description: `${name}の公式公開問題を${count}問収録。2026年6月公表版${latest}問と2025年11月公開の出題例${count - latest}問を、正答・解説付きで学べます。`,
+    };
+  }
   if ((exam.startsWith("kikenbutsu-") || exam.startsWith("shobo-setsubishi-")) &&
       questions.length && questions.every(q => q.season === "published")) {
     const edition = questionSourceEdition(questions[0]).split("（")[0];
