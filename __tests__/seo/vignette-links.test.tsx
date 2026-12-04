@@ -53,7 +53,7 @@ function representativeHref(node: ts.Node | undefined): string | undefined {
 it("requires the shared component for new Next links and literal protected anchor destinations", () => {
   const violations: string[] = [];
   for (const root of ["app", "components", "mobile/shared"]) {
-    for (const name of readdirSync(root, { recursive: true })) {
+    for (const name of readdirSync(root, { encoding: "utf8", recursive: true })) {
       if (!name.endsWith(".tsx")) continue;
       const path = `${root}/${name.replaceAll("\\", "/")}`;
       if (path === "components/navigation/SiteLink.tsx") continue;
