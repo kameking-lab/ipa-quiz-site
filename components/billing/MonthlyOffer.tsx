@@ -1,4 +1,5 @@
 import Link from "@/components/navigation/IntentLink";
+import { SiteAnchor } from "@/components/navigation/SiteLink";
 import type { ReactNode } from "react";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { examEndTimestamp, fullMonthExamFixedDates } from "@/lib/billing/exam-end";
@@ -26,10 +27,10 @@ export function DailyLimitActions({ children, free }: { children: ReactNode; fre
 export function MonthlyPlanLink({ returnTo, onClick, label, describedBy = "monthly-price-amount monthly-terms", keepClickInApp, fromLimit }: {
   returnTo: string; onClick?: () => void; label?: string; describedBy?: string; keepClickInApp?: boolean; fromLimit?: boolean;
 }) {
-  return <a data-monthly-plan data-keep-click-in-app={keepClickInApp ? "" : undefined} href={planStartHref(returnTo, fromLimit)} onClick={onClick} aria-label={label ?? "月額プランに申し込む"} aria-describedby={describedBy}
+  return <SiteAnchor data-monthly-plan data-keep-click-in-app={keepClickInApp ? "" : undefined} href={planStartHref(returnTo, fromLimit)} onClick={onClick} aria-label={label ?? "月額プランに申し込む"} aria-describedby={describedBy}
     className={monthlyActionClass + " bg-primary text-primary-foreground hover:bg-primary/90"}>
     {label ?? "申し込む"}
-  </a>;
+  </SiteAnchor>;
 }
 
 export function MonthlyConditions({ showTrial = true, contract = false }: { showTrial?: boolean; contract?: boolean }) {

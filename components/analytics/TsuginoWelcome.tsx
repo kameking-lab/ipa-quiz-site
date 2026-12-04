@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import { Button } from "@/components/ui/button";
 import { currentReferral, isTsuginoReferral } from "@/lib/analytics/referral";
 import { LS_KEYS } from "@/lib/storage/keys";

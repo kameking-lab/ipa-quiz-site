@@ -105,7 +105,9 @@ export function buildOpenApiSpec(baseUrl: string) {
               additionalProperties: { type: "string" },
               example: { ア: "選択肢A", イ: "選択肢B", ウ: "選択肢C", エ: "選択肢D" },
             },
-            answer: { description: "正解。文字列または配列", oneOf: [{ type: "string" }, { type: "array", items: { type: "string" } }] },
+            choiceLabels: { type: "object", description: "採点用の選択肢キーと画面に表示する記号の対応", additionalProperties: { type: "string" }, example: { ア: "1", イ: "2", ウ: "3", エ: "4" } },
+            answerLabel: { type: "string", description: "画面に表示する正答の記号" },
+            answer: { description: "採点用の正答キー。文字列または配列", oneOf: [{ type: "string" }, { type: "array", items: { type: "string" } }] },
             explanation: { type: "string" },
             sourcePdfUrl: { type: "string", format: "uri" },
             sourceArchiveUrl: { type: "string", format: "uri", description: "当該回の公式問題PDF（保存版）" },
@@ -120,7 +122,7 @@ export function buildOpenApiSpec(baseUrl: string) {
           properties: {
             questionId: { type: "string", example: "ap-2024a-am-q1" },
             answer: {
-              description: "受験者の解答（多肢選択は ア/イ/ウ/エ、複数解答は配列）",
+              description: "受験者の解答。多肢選択は choices のキー、複数解答はキーの配列。",
               oneOf: [{ type: "string" }, { type: "array", items: { type: "string" } }],
             },
           },
@@ -130,7 +132,8 @@ export function buildOpenApiSpec(baseUrl: string) {
           required: ["correct", "correctAnswer", "explanation"],
           properties: {
             correct: { type: "boolean" },
-            correctAnswer: { oneOf: [{ type: "string" }, { type: "array", items: { type: "string" } }] },
+            correctAnswerLabel: { type: "string", description: "画面に表示する正答の記号" },
+            correctAnswer: { description: "採点用の正答キー", oneOf: [{ type: "string" }, { type: "array", items: { type: "string" } }] },
             explanation: { type: "string" },
             sourcePdfUrl: { type: "string", format: "uri" },
             sourceArchiveUrl: { type: "string", format: "uri", description: "当該回の公式問題PDF（保存版）" },

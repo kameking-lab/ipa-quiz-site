@@ -129,7 +129,7 @@ function BookmarkCard({ entry, onRemove }: BookmarkCardProps) {
           <span className="rounded-full bg-zinc-100 px-2 py-0.5 font-medium dark:bg-zinc-800">
             {examLabel(entry.exam)}
           </span>
-          <span>{formatYearSeason(entry.year, entry.season)}</span>
+          <span>{formatYearSeason(entry.year, entry.season, entry.exam)}</span>
           <span>問{entry.qNumber}</span>
           {entry.category && (
             <span className="rounded-full bg-zinc-100 px-2 py-0.5 dark:bg-zinc-800">

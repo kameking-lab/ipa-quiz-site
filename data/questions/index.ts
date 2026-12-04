@@ -199,7 +199,7 @@ import { GIJUTSUSHI1_TEKISEI_QUESTIONS } from "./gijutsushi1-tekisei";
 import { JUISHI_QUESTIONS } from "./juishi";
 
 
-import {DEKYO_DIGITAL1_QUESTIONS, DEKYO_CHARGE_3_QUESTIONS} from "./dekyo-charge-3";
+import { DEKYO_CHARGE_3_QUESTIONS } from "./dekyo-charge-3";
 
 import { KOKUZEI_SENMONKAN_QUESTIONS } from "./kokuzei-senmonkan";
 
@@ -1389,7 +1389,6 @@ export const QUESTIONS_BY_EXAM: Partial<Record<ExamCode, Question[]>> = {
 
   ...(isExamPublished("eiken1") ? { "eiken1": EIKEN1_QUESTIONS } : {}),
   ...(isExamPublished("ishi") ? { "ishi": ISHI_QUESTIONS } : {}),
-  ...(isExamPublished("dekyo-charge-3") ? { "dekyo-charge-3": DEKYO_DIGITAL1_QUESTIONS } : {}),
   ...(isExamPublished("zensho-eco-78") ? { "zensho-eco-78": ZENSHO_ECO_78_QUESTIONS } : {}),
   ...(isExamPublished("dekyo-charge-5") ? { "dekyo-charge-5": DEKYO_CHARGE_5_QUESTIONS } : {}),
   ...(isExamPublished("eikenp2plus") ? { "eikenp2plus": EIKENP2PLUS_QUESTIONS } : {}),

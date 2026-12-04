@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "@/components/navigation/IntentLink";
 import { Share2, RotateCw, Home } from "lucide-react";
+import { StudyReviewAfterResult } from "@/components/StudyReviewAfterResult";
 
 interface AnswerLog {
   questionId: string;
@@ -65,6 +66,7 @@ export function StreamSummary({
 
   return (
     <main className="flex min-h-[calc(100dvh-3.5rem)] flex-col items-center justify-center bg-background px-6 py-10 text-foreground">
+      <StudyReviewAfterResult answered={recentAnswers.length} correct={correctCount} />
       <div className="w-full max-w-md">
         <div className="mb-2 text-center text-xs uppercase tracking-widest text-muted-foreground">
           今回の結果

@@ -2,7 +2,7 @@
 
 import { LS_KEYS } from "@/lib/storage/keys";
 import type { SyncStatus } from "./client";
-import { beginSync, isSyncContextCurrent, ownsSyncContext, type SyncOptions } from "./ownership";
+import { beginSync, isSyncContextCurrent, ownsSyncContext, type SyncContext, type SyncOptions } from "./ownership";
 import { syncHistoryWithContext } from "./history-sync";
 import { syncBookmarks } from "./bookmark-sync";
 import { syncCustomTags } from "./custom-tag-sync";
@@ -44,6 +44,8 @@ export interface SyncAllResult {
   byType: Record<SyncDataType, SyncStatus>;
 }
 
+const activeSyncs = new Map<string, Promise<SyncAllResult>>();
+
 /**
  * Sync all four opt-in data types. Returns per-type status plus an overall
  * verdict. Safe for signed-out users — every endpoint returns 401 and we
@@ -58,6 +60,18 @@ export async function syncAll(options: SyncOptions = {}): Promise<SyncAllResult>
     } };
   }
   const context = started.context;
+  const active = activeSyncs.get(context.ownerToken);
+  if (active) return active;
+  const sync = syncOwnedData(context);
+  activeSyncs.set(context.ownerToken, sync);
+  try {
+    return await sync;
+  } finally {
+    activeSyncs.delete(context.ownerToken);
+  }
+}
+
+async function syncOwnedData(context: SyncContext): Promise<SyncAllResult> {
   const [history, bookmarks, customTags, studyPlans] = await Promise.all([
     syncHistoryWithContext(context),
     syncBookmarks(context),

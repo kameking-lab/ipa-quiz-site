@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { syncAll, readSyncMeta, type SyncAllResult } from "@/lib/sync";
 import { useSyncIdentity } from "@/lib/sync/use-sync-identity";
 import { SyncOwnershipNotice } from "@/components/sync/SyncOwnershipNotice";
+import { LS_KEYS } from "@/lib/storage/keys";
 
 const DATA_LABELS: Record<string, string> = {
   history: "学習履歴",
@@ -47,6 +48,11 @@ export function CloudSyncPanel() {
         expectedUserId: identity.account.id,
         confirmUnowned: identity.confirmedFor === identity.account.id,
       });
+      if (r.overall === "ok" && r.userId) {
+        try {
+          sessionStorage.setItem(LS_KEYS.syncSessionSuccessPrefix + encodeURIComponent(r.userId), "1");
+        } catch { /* optional guard */ }
+      }
       setResult(r);
       setLastSyncedAt(readSyncMeta(identity.account.id).lastSyncedAt);
     } finally {

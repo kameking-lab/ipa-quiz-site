@@ -1,6 +1,14 @@
 import { formatNativeBAnswer } from "./native-b";
 import type { ChoiceKey, ExamCode, Question } from "./types";
 import { formatNumericAnswer } from "./numeric";
+import { CHOICE_KEYS, getChoiceKeys } from "./answers";
+import { officialChoiceStyles } from "./official-choice-labels";
+
+type ChoiceContext = Pick<Question, "exam" | "sourcePdfUrl"> & Partial<Pick<Question, "choices" | "type" | "qNumber">>;
+
+export function officialChoiceStyle(question: ChoiceContext) {
+  return officialChoiceStyles[(question.sourcePdfUrl ?? "").split("#", 1)[0]];
+}
 
 const DENKEN_CHOICE_KEYS: readonly ChoiceKey[] = ["ア", "イ", "ウ", "エ", "オ"];
 /** 電験一種・二種一次試験の解答群は公式どおり(イ)〜(ヨ)の15肢。内部キー ア〜ソ と順番で対応させる。 */
@@ -203,7 +211,27 @@ const IROHA_CHOICE_EXAMS = new Set<ExamCode>([
   "tobi2", "tetsudo-sharyo2", "diecast2",
 ]);
 
-export function choiceDisplayLabel(exam: ExamCode, key: ChoiceKey): string {
+export function choiceDisplayLabel(context: ExamCode | ChoiceContext, key: ChoiceKey): string {
+  const exam = typeof context === "string" ? context : context.exam;
+  if (typeof context !== "string") {
+    const style = officialChoiceStyle(context);
+    const position = CHOICE_KEYS.indexOf(key);
+    if (style && position >= 0) {
+      if (style === "kana") return key;
+      if (style === "fp3-academic") {
+        if (context.qNumber !== undefined && context.qNumber <= 30) return key === "ア" ? "○" : key === "イ" ? "×" : key;
+        return `${position + 1})`;
+      }
+      if (style === "lowercase-letter" && position < 26) return String.fromCharCode(97 + position);
+      if (style === "circled-number" && position < 20) return String.fromCharCode(0x2460 + position);
+      if (style === "parenthesized-number") return `(${position + 1})`;
+      if (style === "number-close") return `${position + 1})`;
+      if (style === "number") return String(position + 1);
+    }
+    if (TRUE_FALSE_ANSWER_EXAMS.has(exam) && context.type === "multiple-choice" && getChoiceKeys(context.choices).length === 2) {
+      return key === "ア" ? "○" : key === "イ" ? "×" : key;
+    }
+  }
   if (exam === "kyotsu-joho1") {
     const index = "アイウエオカキクケコサシスセソタ".indexOf(key);
     return index >= 0 ? index.toString(16).toUpperCase() : key;
@@ -250,26 +278,30 @@ export function formatQuestionAnswerForDisplay(question: Question, value: string
       choices.every(key => value.includes(key) && accepted.includes(key))) {
     return "全員正解";
   }
-  if ((TRUE_FALSE_ANSWER_EXAMS.has(question.exam)) && choices.length === 2) {
-    const key = String(value);
-    return key === "ア" ? "○" : key === "イ" ? "×" : key;
-  }
   const separator = question.type === "ordering" ? "→" : multiSeparator;
   const text = Array.isArray(value) ? value.join(separator) : String(value);
   return text.split(/([・→,]\s*)/).map((part) => {
     const key = part.trim() as ChoiceKey;
-    return key && question.choices?.[key] !== undefined ? choiceDisplayLabel(question.exam, key) : part;
+    return key && question.choices?.[key] !== undefined ? choiceDisplayLabel(question, key) : part;
   }).join("");
 }
 
 /** 図だけで示された選択肢の代替テキスト。既存の回路図問題は呼び出し側の既定文言を使う。 */
-export function choiceImageAlt(exam: ExamCode, key: ChoiceKey): string | undefined {
-  if (exam === "hyoso1" || exam === "tairu2" || exam === "sekizai1" || exam === "hyoso2") return `選択肢${choiceDisplayLabel(exam, key)}の図（公式問題PDFより）`;
+export function choiceImageAlt(context: ExamCode | ChoiceContext, key: ChoiceKey): string | undefined {
+  const exam = typeof context === "string" ? context : context.exam;
+  if ((typeof context !== "string" && officialChoiceStyle(context)) || exam === "hyoso1" || exam === "tairu2" || exam === "sekizai1" || exam === "hyoso2") return `選択肢${choiceDisplayLabel(context, key)}の図（公式問題PDFより）`;
   if (!PLAIN_NUMBER_CHOICE_EXAMS.includes(exam) && !ALPHABET_CHOICE_EXAMS.includes(exam) && exam !== "eisei1" && exam !== "eisei2" && exam !== "soukan" && exam !== "hoikushi" && exam !== "kashikin") return undefined;
-  return `選択肢${choiceDisplayLabel(exam, key)}の図（公式問題PDFより）`;
+  return `選択肢${choiceDisplayLabel(context, key)}の図（公式問題PDFより）`;
 }
 
 /** 選択肢を原本どおり番号（電験一種・二種は(イ)〜(ヨ)、社労士はA〜E）で表示する試験（ア〜エ表記ではない）。 */
-export function usesNumberedChoices(exam: ExamCode): boolean {
+export function usesNumberedChoices(context: ExamCode | ChoiceContext): boolean {
+  if (typeof context !== "string" && officialChoiceStyle(context)) return true;
+  const exam = typeof context === "string" ? context : context.exam;
   return NUMBERED_CHOICE_EXAMS.has(exam) || PLAIN_NUMBER_CHOICE_EXAMS.includes(exam) || ALPHABET_CHOICE_EXAMS.includes(exam);
+}
+
+/** Label metadata is keyed by the same stable keys accepted by grading and history. */
+export function questionChoiceLabels(question: ChoiceContext): Partial<Record<ChoiceKey, string>> {
+  return Object.fromEntries(getChoiceKeys(question.choices).map(key => [key, choiceDisplayLabel(question, key)]));
 }

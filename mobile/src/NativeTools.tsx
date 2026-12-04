@@ -3,7 +3,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { App } from "@capacitor/app";
 import { Browser } from "@capacitor/browser";
 import { Share } from "@capacitor/share";
-import { rememberStudyReviewPurchase } from "./study-review";
+import { rememberStudyReviewPurchase, setStudyReviewPaid } from "./study-review";
 import { Capacitor } from "@capacitor/core";
 import { Purchases, type PurchasesPackage } from "@revenuecat/purchases-capacitor";
 import { Preferences } from "@capacitor/preferences";
@@ -86,7 +86,8 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
   // `notice` so a later success removes it instead of leaving a stale banner.
   const [statusError,setStatusError]=useState("");
   const pathname = usePathname();
-  useNativeBanner(access, config?.productId ?? "", !membershipOnly && !open && !busy && !statusError && !purchasePending, pathname);
+  const showRemoveAds = useNativeBanner(access, config?.productId ?? "",
+    !membershipOnly && !open && !busy && !statusError && !purchasePending && !signingIn, pathname);
   const adPrivacyOptions = useAdPrivacyOptions(open);
   // Bumped whenever something other than the 「会員・設定」 button opens the panel
   // (a /billing link, a blocked web checkout, returning from sign-in). The panel
@@ -114,6 +115,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     const response = await fetch("/api/mobile/entitlement", { method: fresh ? "POST" : "GET", cache: "no-store" }).catch(()=>null);
     if (!response?.ok) {
       hideNativeBanner();
+      setStudyReviewPaid(false);
       // Keep what we last knew (signed in / member): replacing it with a login
       // button made a signed-in buyer look signed out right after paying.
       setOffer(null);
@@ -149,6 +151,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     if(accessSignature.current!==signature) { accessSignature.current=signature;window.dispatchEvent(new Event("mobile:entitlement-changed")); }
     if (signingOut.current) throw new StatusError("ログアウト中です。");
     setAccess(result.entitlement); setConfig(result.configuration);
+    setStudyReviewPaid(!result.requiresAppLogin && result.entitlement.entitled);
     if (result.entitlement.entitled && result.entitlement.lease) await downloads.updateRights(result.entitlement, result.configuration.leasePublicKey).catch(()=>{setNotice("オフライン用の検証キーは配布設定待ちです。オンラインの学習・会員権利は利用できます。");});
     else if (!result.entitlement.entitled && !result.requiresAppLogin) await downloads.invalidate();
     else {
@@ -203,7 +206,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     void observeReminderTap(()=>window.location.assign(`${SITE_ORIGIN}/review`)).then(keep);
     void Purchases.addCustomerInfoUpdateListener(()=>{ void refresh(true).catch(report); }).then(id=>keep(()=>{ void Purchases.removeCustomerInfoUpdateListener({ listenerToRemove: id }); })).catch(()=>{});
     const interval = window.setInterval(()=>{ void refresh().catch(report); },60000);
-    const deleted=()=>{hideNativeBanner();studyReady.current=false;user.current=null;abort.current?.abort();setAccess(null);setOffer(null);clearInterval(interval);};
+    const deleted=()=>{hideNativeBanner();setStudyReviewPaid(false);studyReady.current=false;user.current=null;abort.current?.abort();setAccess(null);setOffer(null);clearInterval(interval);};
     window.addEventListener("mobile:account-deleted",deleted);
     const signingOutNow=()=>{signingOut.current=true;deleted();};
     window.addEventListener("mobile:signing-out",signingOutNow);
@@ -290,6 +293,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
   };
   const purchase = (expectedOwner?: string)=>void run(async()=>{
     hideNativeBanner();
+    rememberStudyReviewPurchase();
     const r=await refresh(true);
     if (expectedOwner && expectedOwner !== r.entitlement.userId) return;
     if(r.entitlement.entitled)throw new Error("すでに有料会員です。追加購入は不要です。");
@@ -377,6 +381,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
   });
   const restore = (expectedOwner?: string)=>void run(async()=>{
     hideNativeBanner();
+    rememberStudyReviewPurchase();
     storeKitRunning.current = true;
     try {
       const r=await refresh(true);
@@ -412,6 +417,9 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
   const secondary = "inline-flex min-h-11 items-center justify-center rounded-xl border border-border bg-background px-4 text-sm font-medium disabled:opacity-50";
   const card = "space-y-3 rounded-2xl border border-border bg-card p-4";
   return <aside aria-label="iPhoneの学習機能" className="native-tools-bar border-b border-border bg-background px-4 py-2 text-sm">
+    {showRemoveAds && <div className="native-banner-plan">
+      <Link href="/billing" prefetch={false} className="inline-flex min-h-11 items-center px-3 text-xs text-muted-foreground underline underline-offset-4">広告を消す</Link>
+    </div>}
     {!membershipOnly && <div className="mx-auto flex max-w-2xl items-center gap-2">
       {/* Home is the site's own logo link; only app-specific actions live here. */}
       <button className={`${pill} ml-auto`} aria-expanded={open} aria-controls="native-settings" onClick={()=>setOpen(!open)}>会員・設定</button>
@@ -482,6 +490,8 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
         {access && <p><Link className="inline-flex min-h-11 items-center font-medium underline underline-offset-4" href={access.userId ? "/account" : "/auth/signin?callbackUrl=/account"}>{access.userId ? "アカウント（ログアウト・削除）" : "ログイン"}</Link></p>}
         <p><Link className="inline-flex min-h-11 items-center font-medium text-destructive underline underline-offset-4" href="/account/delete">アカウント・学習データを削除</Link></p>
       </section>
+      <a className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4"
+        href="https://apps.apple.com/app/id6830358918?action=write-review">App Store で評価する</a>
     </section>}
   </aside>;
 }

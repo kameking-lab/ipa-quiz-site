@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/chusho-secondary" },
 };
 export default function ChushoSecondaryPage() {
-  return <main className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:pt-12">
+  return <main data-native-banner-page className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:pt-12">
     <TsuginoWelcome href={chushoQuestionPath(CHUSHO_SECONDARY_CASES[0].year, CHUSHO_SECONDARY_CASES[0].case, CHUSHO_SECONDARY_CASES[0].questions[0].number)} qualification="中小企業診断士 二次試験" />
     <Link href="/qualifications" className="text-sm font-semibold text-primary hover:underline">← 資格一覧</Link>
     <h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">中小企業診断士 二次試験</h1>

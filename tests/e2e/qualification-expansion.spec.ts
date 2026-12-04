@@ -97,7 +97,8 @@ test("denko2 publishes five full sittings with wrong-choice explanations and ret
   for (const sitting of ["2024-first", "2024-second", "2025-first", "2025-second", "2026-first"]) {
     await expect(page.locator(`a[href='/denko2/${sitting}']`)).toBeVisible();
   }
-  await expect(page.locator("a[href='/denko2/skill']")).toBeVisible();
+  await expect(page.getByRole("link", { name: "2026年度の技能試験 候補問題13問" }))
+    .toHaveAttribute("href", "/denko2/skill#candidates-2026");
   await page.locator("a[href='/denko2/2024-first']").click();
   await page.locator('a[href*="question=denko2-2024-first-gakka-q1&"]').click();
   const selected = new URL(page.url());

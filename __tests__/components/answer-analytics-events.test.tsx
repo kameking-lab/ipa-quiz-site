@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
@@ -73,6 +73,25 @@ describe("QuestionAnswerCard (/q/*) — question_answered", () => {
 });
 
 describe("ExamQuestionPlayer — exam_library_answered", () => {
+  it("reports the first display only after the question body is granted", async () => {
+    const first = libraryQuestion(1);
+    let grant!: (question: ExamQuestion) => void;
+    const content = new Promise<ExamQuestion>(resolve => { grant = resolve; });
+    const resolveQuestion = vi.fn(() => content);
+    render(<ExamQuestionPlayer examId={EXAM_ID} examTitle="第一種衛生管理者"
+      pdfUrl="https://www.exam.or.jp/wp-content/uploads/2026/04/TEST.pdf" indexUrl="https://www.exam.or.jp/lckohyo/"
+      questions={[]} questionIndex={[{ id: first.id, number: 1, choiceCount: 5, answerAuthority: "official", scorable: true }]}
+      resolveQuestion={resolveQuestion} />);
+
+    await screen.findByRole("status");
+    expect(resolveQuestion).toHaveBeenCalled();
+    expect(posthogCapture).not.toHaveBeenCalledWith("quiz_started", expect.anything());
+    await act(async () => { grant(first); });
+    await screen.findByRole("heading", { name: /問1/ });
+    const displays = posthogCapture.mock.calls.filter(([name]) => name === "quiz_started");
+    expect(displays).toEqual([["quiz_started", expect.objectContaining({ hubSlug: HUB_SLUG, question_displayed: true })]]);
+  });
+
   it("emits exam_library_answered with examId and the qualification hub slug only", () => {
     render(
       <ExamQuestionPlayer

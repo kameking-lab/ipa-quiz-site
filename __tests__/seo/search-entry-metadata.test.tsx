@@ -67,7 +67,7 @@ describe("search entry metadata", () => {
     expect(metadata.description).toContain("無料");
   });
 
-  it.each([["rinsho-kensagishi", 929], ["shinryo-hoshasengishi", 995]] as const)("describes the expanded public corpus for %s", (exam, count) => {
+  it.each([["rinsho-kensagishi", 999], ["shinryo-hoshasengishi", 995]] as const)("describes the expanded public corpus for %s", (exam, count) => {
     const questions = getQuestionsByExamStrict(exam);
     expect(questions).toHaveLength(count);
     const yearCount = new Set(questions.map(question => question.year)).size;

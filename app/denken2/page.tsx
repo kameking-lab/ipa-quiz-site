@@ -1,4 +1,5 @@
 import { NextExamSchedule } from "@/components/exam/NextExamSchedule";
+import { ExamListeningLink } from "@/components/youtube/ExamListeningLink";
 import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
@@ -45,7 +46,7 @@ export default function Denken2Page() {
   const native2025PowerAndLaw = native2025Total - native2025TheoryAndMachine;
   const originalCount2026 = total / 5 + (native2026?.questions.length ?? 0);
   return (
-    <main className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:pt-12">
+    <main data-native-banner-page className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:pt-12">
       <TsuginoWelcome href={referralPracticeHref(launchQuestions, "/denken2")} qualification="電験二種" />
       <div className="mb-6">
         <Link href="/qualifications" className="text-sm font-medium text-primary hover:underline">← 資格一覧へ戻る</Link>
@@ -56,6 +57,7 @@ export default function Denken2Page() {
         電力・法規は空欄ごとの演習、理論・機械は原問単位の演習で、公式問題の図・数式・正答を確認できます。
       </p>
 
+      <ExamListeningLink exam="denken2" />
       <section aria-labelledby="denken2-subjects" className="mt-8">
         <h2 id="denken2-subjects" className="text-xl font-bold">令和8年度 一次試験の科目を選ぶ</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">

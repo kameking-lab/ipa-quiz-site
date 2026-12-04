@@ -1,6 +1,7 @@
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
 import { describe,expect,it } from 'vitest';
 import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { ALL_QUESTIONS,QUESTIONS_BY_EXAM } from '@/data/questions';
 import { MARITIME3_QUESTIONS } from '@/data/questions/maritime3';
@@ -63,9 +64,10 @@ describe('separate next166 local candidate integration',()=>{
   for(const q of native){const b=q.nativeB!;slots+=b.slots.length;expect(q.answer).toBe('');expect(q.choices).toBeUndefined();expect(questionNumberLabel(q)).toBe(b.officialLabel);const selected=Object.fromEntries(b.slots.map(s=>[s.label,s.answer]));expect(gradeNativeB(b,selected).correctSlots).toBe(5);delete selected[b.slots[0]!.label];expect(gradeNativeB(b,selected).correctSlots).toBe(4);selected[b.slots[0]!.label]='invalid';expect(gradeNativeB(b,selected).isCorrect).toBe(false);if(new Set(b.slots.map(s=>s.answer)).size<5)repeats++;}
   expect(slots).toBe(90);expect(repeats).toBeGreaterThan(0);
  });
- it('keeps numbered choices and original ordering, all82 assets and Nichimu authorship',()=>{
+ it('keeps numbered choices and original ordering, the reviewed figures and Nichimu authorship',()=>{
   const assets=new Set<string>();
   for(const q of all){expect(usesNumberedChoices(q.exam)).toBe(true);expect(choiceDisplayLabel(q.exam,'ア')).toBe('1');expect(shuffleChoices(q)).toBe(q);expect(['NICHIMU-educational-reuse','NICHIMU-past-question-study-use']).toContain(q.license);for(const url of [...q.imageUrls??[],...q.nativeB?.bankImageUrls??[]]){expect(existsSync(path.join(process.cwd(),'public',url.slice(1)))).toBe(true);assets.add(url);}const ld=buildQuestionJsonLd({question:q,pageUrlAbs:`https://www.kakomon-ai.jp${questionPagePath(q)}`,title:'候補',lastUpdatedISO:'2026-10-15'})['@graph'][0] as {creator:{name:string}};expect(ld.creator.name).toContain('日本無線協会');}
-  expect(assets.size).toBe(82);
+  expect(assets.size).toBe(77);
+  expect(createHash('sha256').update([...assets].sort().join('\n')).digest('hex')).toBe('07529332f59fc78ec7cd9b6ef17827e5ed55df02646c5112a5dd6f498e07eaa7');
  });
 });

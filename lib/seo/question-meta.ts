@@ -7,6 +7,7 @@ import { isImageOnlyQuestion } from "@/lib/questions/content-quality";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { getExamNameHistory } from "@/lib/exam-naming/history";
 import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
+import { sourcePracticeSessionLabel } from "@/lib/questions/practice-session";
 import { questionContinuation, questionSearchText, searchExcerpt } from "./question-search-text";
 
 const STEM_MAX = 32;
@@ -33,7 +34,7 @@ export function questionHeadingContext(q: Question): string {
 }
 
 function questionSessionContext(q: Question): string {
-  const session = sessionLabel(q.session, q.exam);
+  const session = sourcePracticeSessionLabel(q) ?? sessionLabel(q.session, q.exam);
   const number = questionDisplayNumber(q);
   if (number === session || number.startsWith(session + " ")) return "";
   if (/^(午前|午後) 問/u.test(number) && session === "試験問題（午前・午後）") return "";
@@ -61,7 +62,7 @@ function questionSearchIdentity(q: Question): string {
   const number = numberedItem ? "問" + numberedItem[1] + numberedItem[2]
     : qualifiedItem ? `${qualifiedItem[2]} ${qualifiedItem[1]}`
     : printedNumber;
-  const session = numberedItem ? sessionLabel(q.session, q.exam) : questionSessionContext(q);
+  const session = numberedItem ? sourcePracticeSessionLabel(q) ?? sessionLabel(q.session, q.exam) : questionSessionContext(q);
   return [exam, edition, field, session, qualifier, number].filter(Boolean).join(" ");
 }
 
@@ -72,7 +73,7 @@ export function questionTitle(q: Question): string {
 }
 
 function explanationConclusion(q: Question): string {
-  const explanation = displayQuestionExplanation(q.exam, q.explanation).trim();
+  const explanation = displayQuestionExplanation(q, q.explanation).trim();
   const sentences = explanation.match(/[^。\n]+(?:。|$)/gu) ?? [];
   const first = sentences[0]?.trim() ?? "";
   // A bare choice key has no meaning in a result that doesn't show the choices.

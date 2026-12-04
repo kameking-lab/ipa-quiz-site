@@ -129,7 +129,7 @@ const EXAM_LOADERS: Partial<Record<ExamCode, () => Promise<Question[]>>> = {
   "building-cleaning-1": async () => isExamPublished("building-cleaning-1") ? (await import("@/data/questions/building-cleaning-1")).BUILDING_CLEANING_1_QUESTIONS : [],
   "gijutsushi1-tekisei": async () => isExamPublished("gijutsushi1-tekisei") ? (await import("@/data/questions/gijutsushi1-tekisei")).GIJUTSUSHI1_TEKISEI_QUESTIONS : [],
   "juishi": async () => isExamPublished("juishi") ? (await import("@/data/questions/juishi")).JUISHI_QUESTIONS : [],
-  "dekyo-charge-3": async () => isExamPublished("dekyo-charge-3") ? (await import("@/data/questions/dekyo-charge-3")).DEKYO_DIGITAL1_QUESTIONS : [],
+  "dekyo-charge-3": async () => isExamPublished("dekyo-charge-3") ? (await import("@/data/questions/dekyo-charge-3")).DEKYO_CHARGE_3_QUESTIONS : [],
   "zensho-eco-78": async () => isExamPublished("zensho-eco-78") ? (await import("@/data/questions/zensho-eco-78")).ZENSHO_ECO_78_QUESTIONS : [],
   "dekyo-charge-5": async () => isExamPublished("dekyo-charge-5") ? (await import("@/data/questions/dekyo-charge-5")).DEKYO_CHARGE_5_QUESTIONS : [],
   "eikenp2plus": async () => isExamPublished("eikenp2plus") ? (await import("@/data/questions/eikenp2plus")).EIKENP2PLUS_QUESTIONS : [],

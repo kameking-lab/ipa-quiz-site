@@ -1,5 +1,6 @@
 "use client";
 
+import { SiteAnchor } from "@/components/navigation/SiteLink";
 import * as React from "react";
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { displayQuestionGroupLabel } from "./question-list-label";
@@ -23,6 +24,7 @@ export interface QuestionListItem {
 
 export interface SessionGroup {
   session: string;
+  label?: string;
   id?: string;
   items: QuestionListItem[];
 }
@@ -86,7 +88,7 @@ export function QuestionListWithFilter({ groups, exam, showSectionNavigation = f
       {hydrated && answered > 0 && (
         <div className="mb-5 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
           <span>{answered} / {total} 解答済み</span>
-          {wrong > 0 && exam && <a href={'/quiz?' + new URLSearchParams({ exam, mode: "review", reviewKind: "wrong" })} className="inline-flex min-h-11 items-center underline">間違えた問題を復習</a>}
+          {wrong > 0 && exam && <SiteAnchor href={'/quiz?' + new URLSearchParams({ exam, mode: "review", reviewKind: "wrong" })} className="inline-flex min-h-11 items-center underline">間違えた問題を復習</SiteAnchor>}
         </div>
       )}
 
@@ -96,27 +98,27 @@ export function QuestionListWithFilter({ groups, exam, showSectionNavigation = f
           <div className="grid gap-2 sm:grid-cols-2">
             {visibleSectionGroups.map((group) => (
               <a key={group.id} href={`#${group.id}`} className="rounded-xl border border-border px-3 py-2.5 text-sm font-medium text-foreground hover:border-primary/40 hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                {displayQuestionGroupLabel(group.session, exam)}
+                {group.label ?? displayQuestionGroupLabel(group.session, exam)}
               </a>
             ))}
           </div>
         </nav>
       )}
 
-      {groups.map(({ session, id, items }) => {
+      {groups.map(({ session, label = displayQuestionGroupLabel(session, exam), id, items }) => {
         if (items.length === 0) return null;
         return (
-          <section key={session} id={id} aria-label={displayQuestionGroupLabel(session, exam)} className="p3-listed mb-4 scroll-mt-16">
+          <section key={id ?? session} id={id} aria-label={label} className="p3-listed mb-4 scroll-mt-16">
             <h2 className="flex items-center gap-2 border-b border-hairline bg-primary-soft px-3 py-2.5 text-sm font-bold text-primary-soft-foreground">
               <span className="h-1 w-1 rounded-full bg-primary" />
-              {displayQuestionGroupLabel(session, exam)}
+              {label}
             </h2>
             <ul className="divide-y divide-hairline">
               {items.map((q) => {
                 const status = solved[q.id];
                 return (
                   <li key={q.id}>
-                    <a
+                    <SiteAnchor
                       href={q.href}
                       aria-label={`${q.officialQuestionLabel ?? `問${q.qNumber}`}を解く`}
                       className={cn(
@@ -173,7 +175,7 @@ export function QuestionListWithFilter({ groups, exam, showSectionNavigation = f
                         </span>
                       </span>
                       <span className="flex shrink-0 items-center gap-1 text-xs font-medium text-primary">解く<ChevronRight className="size-4" aria-hidden="true" /></span>
-                    </a>
+                    </SiteAnchor>
                   </li>
                 );
               })}

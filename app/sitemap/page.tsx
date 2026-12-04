@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getHomeDirectory, type HomeDirectoryItem } from "@/lib/home/home-directory";

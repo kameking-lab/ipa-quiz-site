@@ -22,6 +22,7 @@ type Explanations = {
 const KEYS: readonly ChoiceKey[] = ["ア", "イ", "ウ", "エ", "オ"];
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 const compose = (q: SourceQuestion) => [...(q.case ? [q.case] : []), q.stem, ...q.notes].join("\n");
+// 2026-12-04 に追加した共通科目3問（当初は保留）。文字照合の転記台帳は第37回（2026-09-28）時点のため、追加3問は sssc-welfare-20261204.test.ts で検査する。
 const HELD_KYOTSU = [4, 69, 76];
 
 describe("第37回（令和6年度）社会福祉士国家試験", () => {
@@ -29,17 +30,18 @@ describe("第37回（令和6年度）社会福祉士国家試験", () => {
   const keys = readJson<{ sourceFile: { sha256: string }; answers: Record<string, number[]> }>("answer-keys.json");
   const manifest = readJson<{ files: Record<string, { url: string; sha256: string }>; examDate: string }>("sources.json");
   const explanations = readJson<Explanations>("explanations-senmon.json");
-  const shakai2024 = SHAKAI_QUESTIONS.filter((q) => q.year === 2024);
+  const shakai2024All = SHAKAI_QUESTIONS.filter((q) => q.year === 2024);
+  const shakai2024 = shakai2024All.filter((q) => !(q.session === "kyotsu" && HELD_KYOTSU.includes(q.qNumber)));
   const byNumber = new Map(source.questions.map((q) => [q.number, q]));
 
-  it("共通科目81問（保留3問を除く）と専門科目45問を公開し、第38回129問と並ぶ", () => {
-    expect(shakai2024.filter((q) => q.session === "kyotsu").map((q) => q.qNumber)).toEqual(range(1, 84).filter((n) => !HELD_KYOTSU.includes(n)));
+  it("共通科目84問（保留だった3問を追加済み）と専門科目45問を公開し、第38回129問と並ぶ", () => {
+    expect(shakai2024All.filter((q) => q.session === "kyotsu").map((q) => q.qNumber)).toEqual(range(1, 84));
     expect(shakai2024.filter((q) => q.session === "senmon").map((q) => q.qNumber)).toEqual(range(85, 129));
     expect(SHAKAI_QUESTIONS.filter((q) => q.year === 2025)).toHaveLength(129);
     expect(new Set(SHAKAI_QUESTIONS.map((q) => q.id)).size).toBe(SHAKAI_QUESTIONS.length);
-    expect(SHAKAI_2024_WITHHELD.map((w) => w.number)).toEqual(HELD_KYOTSU);
-    for (const n of HELD_KYOTSU) expect(ALL_QUESTIONS.some((q) => q.id === `shakai-2024-annual-kyotsu-q${n}`)).toBe(false);
-    expect(shakai2024.every((q) => q.examDate === manifest.examDate && q.season === "annual")).toBe(true);
+    expect(SHAKAI_2024_WITHHELD).toEqual([]);
+    for (const n of HELD_KYOTSU) expect(ALL_QUESTIONS.some((q) => q.id === `shakai-2024-annual-kyotsu-q${n}`)).toBe(true);
+    expect(shakai2024All.every((q) => q.examDate === manifest.examDate && q.season === "annual")).toBe(true);
   });
 
   it("問題文・選択肢は文字照合済みの転記と一字一句同じ", () => {

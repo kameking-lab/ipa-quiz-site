@@ -26,7 +26,9 @@ test.describe("safety qualification hubs", () => {
       "href",
       `https://www.kakomon-ai.jp${FIRST_HUB}`,
     );
-    await expect(page.locator('a[href^="/e-learning/exams/lckohyo-"]').first()).toBeVisible();
+    const paper = page.getByRole("region", { name: "科目・公表回を選ぶ" }).locator('a[href^="/eisei1/"]').first();
+    await expect(paper).toBeVisible();
+    expect((await page.request.get((await paper.getAttribute("href"))!)).status()).toBe(200);
 
     const html = await page.content();
     const schemas = jsonLd(html) as Array<Record<string, unknown>>;

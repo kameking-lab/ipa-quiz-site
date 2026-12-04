@@ -15,15 +15,30 @@ import { questionSourceEdition } from "@/lib/questions/source-label";
 import { buildQuestionJsonLd, sessionLabel } from "@/lib/seo/question-jsonld";
 import { defaultPracticeSession, practiceSessionLabel } from "@/lib/questions/practice-session";
 
+const revisedExplanationHashes = new Map([
+  ["chizai2-2026-07-12-practical-q2", "0a4d267fd2cce7c93f85c7c33f8ed7dd4a13acca9ab909a33d2893415ae88a14"],
+  ["chizai2-2026-07-12-practical-q5", "5e750b22024dbe3dcfde9146bf3ca8d8acac37efd3a14e3058e11bdca6774129"],
+  ["chizai2-2026-07-12-practical-q7", "511ec5e91921be444399e461eba1e7513718d249d2c33ce5ff792a4c6c6fc9ea"],
+  ["chizai2-2026-07-12-practical-q8", "10b621b5d01bcceaf047507d00b7ed035c8627df54d76caf74b85060f48402c7"],
+]);
+
 describe("知財2級 第53・54回の固定原問採用", () => {
-  it("reuses the independently reviewed fixed bytes and original text, choices, explanations and sources", () => {
+  it("reuses the independently reviewed fixed bytes, text, choices, answers and sources with the four revised explanations", () => {
     expect(createHash("sha256").update(readFileSync("data/prepared-chizai2/questions.json")).digest("hex")).toBe("b4a9242837388454e5e3a53c7533e03ac1cced88d2416a3d61c9445328061323");
     expect(questions).toHaveLength(160);
     expect(new Set(questions.map(q => q.id)).size).toBe(160);
     for (const q of questions) {
       const original = originals.find(o => o.id === q.id)!;
-      for (const field of ["question", "answer", "officialAnswerNumber", "explanation", "sourcePdfUrl", "sourceAnswerUrl", "sourceAttribution", "lawReferenceDate"] as const) {
+      for (const field of ["question", "answer", "officialAnswerNumber", "sourcePdfUrl", "sourceAnswerUrl", "sourceAttribution", "lawReferenceDate"] as const) {
         expect(q[field], `${q.id}.${field}`).toEqual(original[field]);
+      }
+      const revisedHash = revisedExplanationHashes.get(q.id);
+      if (revisedHash) {
+        const content = JSON.stringify({ explanation: q.explanation, choiceExplanations: q.choiceExplanations });
+        expect(createHash("sha256").update(content).digest("hex"), q.id).toBe(revisedHash);
+      } else {
+        expect(q.explanation, q.id).toEqual(original.explanation);
+        expect(q.choiceExplanations, q.id).toEqual(q.type === "multiple-choice" ? original.choiceExplanations : undefined);
       }
       const fixed = receipt.questions.find(row => row.id === q.id)!;
       expect(q.officialAnswerNumber).toBe(fixed.officialAnswer);
@@ -33,7 +48,6 @@ describe("知財2級 第53・54回の固定原問採用", () => {
       expect(shuffleChoices(q)).toBe(q);
       if (q.type === "multiple-choice") {
         expect(q.choices).toEqual(original.choices);
-        expect(q.choiceExplanations).toEqual(original.choiceExplanations);
         expect(Object.keys(q.choices!).sort()).toEqual(Object.keys(q.choiceExplanations!).sort());
         expect(Object.values(q.choiceExplanations!).every(reason => reason!.trim())).toBe(true);
         expect(isAcceptedAnswer(q.answer, String(q.answer))).toBe(true);

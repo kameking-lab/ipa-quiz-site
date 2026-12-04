@@ -11,7 +11,7 @@ export const metadata: Metadata = withCanonicalSocialMetadata({
 });
 
 export default function Fp1AppliedIndex() {
-  return <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
+  return <main data-native-banner-page className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
     <nav className="mb-5 text-sm text-muted-foreground"><Link href="/fp1" className="hover:underline">FP1級</Link> / 学科応用編</nav>
     <h1 className="text-2xl font-bold sm:text-3xl">FP1級 学科応用編</h1>
     <p className="mt-3 text-sm leading-7 text-muted-foreground">原問の空欄・選択肢と計算条件を保ち、公式模範解答と独自解説で確認できます。2026年5月と9月の収録済み問題を年度別に掲載しています。</p>

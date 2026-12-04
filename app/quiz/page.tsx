@@ -1,4 +1,5 @@
 import { defaultPracticeSession, parsePracticeSession, quizBackHref, PRACTICE_SESSIONS } from "@/lib/questions/practice-session";
+import { allowsAnnualQuiz, requiresAnnualQuiz } from "@/lib/questions/annual-quiz";
 import { PracticeSessionTabs } from "@/components/quiz/PracticeSessionTabs";
 import { ALL_QUIZ_EXAM_CODES, EXAM_CONFIGS } from "@/lib/exam-config";
 import type { Metadata } from "next";
@@ -96,31 +97,19 @@ export default async function QuizPage({
   const exam: ExamCode = ALL_QUIZ_EXAM_CODES.includes(sp.exam as ExamCode) ? sp.exam as ExamCode : "ap";
   // A weakness session uses explicit IDs from the existing published question
   // pool. The restrictions below still apply to ordinary annual sessions.
-  if (!isWeaknessPool && exam === "denken3" && (
-    mode !== "year" ||
-    !["2024", "2025"].includes(sp.year ?? "") ||
-    !["first", "second"].includes(sp.season ?? "") ||
-    !["riron", "denryoku", "kikai", "houki"].includes(sp.session ?? "")
-  )) redirect("/denken3");
-  if (!isWeaknessPool && exam === "denken2" && (
-    mode !== "year" ||
-    sp.year !== "2026" ||
-    sp.season !== "primary" ||
-    !["denryoku", "houki"].includes(sp.session ?? "")
-  )) redirect("/denken2");
-  if (!isWeaknessPool && exam === "denken1" && (
-    mode !== "year" ||
-    sp.year !== "2026" ||
-    sp.season !== "primary" ||
-    !["riron", "denryoku", "kikai", "houki"].includes(sp.session ?? "")
-  )) redirect("/denken1");
+  if (!isWeaknessPool && requiresAnnualQuiz(exam) &&
+      (mode !== "year" || !allowsAnnualQuiz(exam, sp.year ?? "", sp.season ?? "", sp.session ?? ""))) {
+    redirect(`/${exam}`);
+  }
   const isSearchPool = sp.source === "search";
   const isExplicitPool = isSearchPool || isWeaknessPool;
+  const isIshiEdition = exam === "ishi" && mode === "year" && sp.scope === "edition" && !!sp.year && sp.season === "annual";
   const session = isExplicitPool || (mode === "review" && sp.scope === "exam")
     ? undefined
-    : parsePracticeSession(sp.session) ?? (examGroup?.length || sp.category || sp.categoryGroup || sp.topic ? undefined : defaultPracticeSession(exam, sp.year ? Number(sp.year) : undefined));
+    : parsePracticeSession(sp.session) ?? (isIshiEdition || examGroup?.length || sp.category || sp.categoryGroup || sp.topic ? undefined : defaultPracticeSession(exam, sp.year ? Number(sp.year) : undefined));
   const examQuestions = isExplicitPool ? [] : await getQuestionsForExam(exam);
-  const sessions = PRACTICE_SESSIONS.filter((s) => examQuestions.some((q) => q.session === s && (!sp.year || q.year === Number(sp.year)) && (!sp.season || q.season === sp.season) && !answerInputIssue(q)));
+  const sessionOptions = exam === "ishi" ? EXAM_CONFIGS.ishi.sessions.map(({ session }) => session) : PRACTICE_SESSIONS;
+  const sessions = sessionOptions.filter((s) => examQuestions.some((q) => q.session === s && (!sp.year || q.year === Number(sp.year)) && (!sp.season || q.season === sp.season) && !answerInputIssue(q)));
   const filter: QuizFilter = {
     mode,
     exam: examGroup?.length ? undefined : exam,

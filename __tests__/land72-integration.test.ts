@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { restoreNichimuSourceUrls } from "./fixtures/nichimu-archive";
+import { checkedPreviousExplanation } from "./fixtures/updated-explanations";
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -47,7 +48,7 @@ describe("land special1 72 A-booklet candidate", () => {
     expect(EXAM_CONFIGS[EXAM].sessions.map(s => s.expectedQuestions)).toEqual([12, 24]);
   });
 
-  it("retains all320 accepted reason bytes, every key and original choice numbers through shuffle", () => {
+  it("checks all 320 accepted reasons, the reviewed revision, and the original answer and choice numbers", () => {
     let reasons = 0;
     expect(usesNumberedChoices(EXAM)).toBe(true);
     expect(keys.map(k => choiceDisplayLabel(EXAM, k))).toEqual(["1", "2", "3", "4", "5"]);
@@ -60,11 +61,12 @@ describe("land special1 72 A-booklet candidate", () => {
       expect(Object.keys(q.choices!)).toEqual(keys.slice(0, binding.reasonBindings.length));
       expect(Object.keys(q.choiceExplanations!)).toEqual(Object.keys(q.choices!));
       expect(shuffleChoices(q)).toBe(q);
+      const accepted = checkedPreviousExplanation(q);
       for (const b of binding.reasonBindings) {
-        expect(hash(q.choiceExplanations![b.runtimeChoiceKey as ChoiceKey]!)).toBe(b.nativeReasonSha256);
+        expect(hash(accepted.choiceExplanations![b.runtimeChoiceKey as ChoiceKey]!)).toBe(b.nativeReasonSha256);
         reasons++;
       }
-      expect(q.explanation).toBe(q.choiceExplanations![q.answer as ChoiceKey]);
+      expect(accepted.explanation).toBe(accepted.choiceExplanations![q.answer as ChoiceKey]);
     }
     expect(reasons).toBe(320);
     expect(LAND_SPECIAL1_QUESTIONS.filter(q => Object.keys(q.choices!).length === 4)).toHaveLength(40);

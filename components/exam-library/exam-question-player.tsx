@@ -1,6 +1,8 @@
 "use client";
 
+import { SiteAnchor } from "@/components/navigation/SiteLink";
 import { AnswerStudyShare, useAnswerStudyMoment } from "@/components/StudyAchievements";
+import { StudyReviewAfterResult } from "@/components/StudyReviewAfterResult";
 import { libraryQuestionSharePath, questionShareTitle } from "@/lib/sharing/links";
 import Link from "@/components/navigation/IntentLink";
 import { useQuestionActivity } from "@/lib/study-plan/use-question-activity";
@@ -239,14 +241,15 @@ export function ExamQuestionPlayer({
   const nativePermission = useNativeQuestionGrant(resolveQuestion ? undefined : current?.id, examId);
   const currentAnswer = currentId ? answers[currentId] : undefined;
   const referenceOnly = Boolean(current && isExamReferenceOnly(current));
+  const contentPending = !!resolveQuestion && view === "question" && !!currentId && !granted[currentId];
   const startedExam = useRef<string | null>(null);
   useEffect(() => {
-    if (!current || referenceOnly || view !== "question" || startedExam.current === examId) return;
+    if (!current || referenceOnly || contentPending || view !== "question" || startedExam.current === examId) return;
     startedExam.current = examId;
     const entry = findExamEntry(examId);
     posthogCapture("quiz_started", { exam: entry?.subject ?? examId, examId,
-      player: "exam_library", year: entry?.date.slice(0, 4), hubSlug, total: practiceQuestions.length });
-  }, [current, referenceOnly, view, examId, hubSlug, practiceQuestions.length]);
+      player: "exam_library", year: entry?.date.slice(0, 4), hubSlug, total: practiceQuestions.length, question_displayed: true });
+  }, [current, referenceOnly, contentPending, view, examId, hubSlug, practiceQuestions.length]);
   const submitted = !referenceOnly && Boolean(currentAnswer?.submitted);
   const { recordAnswer: recordPaceAnswer, recordExplanation: recordPaceExplanation, endRef: paceEndRef } = useQuestionActivity(
     current && isScorableQuestion(current) && (!resolveQuestion || granted[current.id])
@@ -276,7 +279,6 @@ export function ExamQuestionPlayer({
     ...(view === "question" && currentId ? [currentId] : []),
   ])] : [];
   const neededKey = neededIds.join("|");
-  const contentPending = !!resolveQuestion && view === "question" && !!currentId && !granted[currentId];
   useEffect(() => {
     if (!paceSession || !currentId) return;
     const url = new URL(location.href);
@@ -622,7 +624,7 @@ export function ExamQuestionPlayer({
   </section>;
   if (contentPending) return <section className="space-y-4" aria-live="polite">
     {contentError ? <p role="alert">{contentError === "sign_in_required" ? accountStatus === "unauthenticated" ? "無料枠を端末間で共有するためログインが必要です。" : "利用状態を確認できません。もう一度お試しください。" : contentError}</p> : <p role="status">利用枠と回答済みの問題を確認しています…</p>}
-    {contentError && <><button type="button" onClick={()=>setContentAttempt(n=>n+1)}>再確認</button><p><SignedOutOnly><a href={`/auth/signin?callbackUrl=${encodeURIComponent(`/e-learning/exams/${examId}?question=${currentId ?? ""}`)}`}>ログイン・本人確認</a> · </SignedOutOnly><Link href="/billing">有料会員・購入復元</Link></p></>}
+    {contentError && <><button type="button" onClick={()=>setContentAttempt(n=>n+1)}>再確認</button><p><SignedOutOnly><SiteAnchor href={`/auth/signin?callbackUrl=${encodeURIComponent(`/e-learning/exams/${examId}?question=${currentId ?? ""}`)}`}>ログイン・本人確認</SiteAnchor> · </SignedOutOnly><Link href="/billing">有料会員・購入復元</Link></p></>}
     {blockedNavigation}
   </section>;
   if (questions.length === 0) return null;
@@ -680,6 +682,8 @@ export function ExamQuestionPlayer({
             >
               {retryRound ? "解き直しの結果" : "結果と見直し"}
             </h2>
+            {initialView !== "summary" && summary.answered === summary.total && summary.pending === 0 &&
+              <StudyReviewAfterResult answered={scoredAnswered} correct={summary.correct} />}
             {summary.pending > 0 && <p role="status">{reviewError ? `${summary.pending}問の採点を確認できません。問題を開くと再確認できます。` : `${summary.pending}問の採点を確認しています。`}<button type="button" onClick={()=>setContentAttempt(n=>n+1)}>結果を再確認</button></p>}
             <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[

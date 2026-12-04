@@ -3,7 +3,7 @@ import "server-only";
 import type { ExamCode, Question, QuizFilter } from "./types";
 import { canonicalExamCode } from "./exam-aliases";
 import { getAllQuestionsLazy, getQuestionsForExam } from "@/lib/questions/get-questions";
-import { isPlanScorableQuestion, isPracticeReadyQuestion } from "./filter";
+import { compareInOrderQuestions, isPlanScorableQuestion, isPracticeReadyQuestion } from "./filter";
 import { parseExplicitPoolIds, selectExplicitPoolIds } from "./explicit-pool";
 import { answerInputIssue } from "./answer-input";
 
@@ -46,7 +46,7 @@ async function loadServerPool(filter: QuizFilter): Promise<Question[]> {
   pool = pool.filter((q) => !answerInputIssue(q));
 
   if (filter.inOrder) {
-    pool = [...pool].sort((a, b) => a.qNumber - b.qNumber);
+    pool = [...pool].sort((a, b) => compareInOrderQuestions(a, b, filter));
   }
 
   return pool;

@@ -9,12 +9,12 @@ import { getCards } from "@/lib/learning/spaced-repetition";
 
 beforeEach(()=>{cleanup();localStorage.clear();});
 describe("integrated tsushin2 normal study in isolated jsdom storage",()=>{
-  it.each([2025,2026])("%i Q1 answer → explanation → next → revisit retains ordinary history",year=>{
+  it.each([[2025, 3], [2026, 1]])("%i Q1 answer → explanation → next → revisit retains ordinary history",(year, officialLabel)=>{
     const q=TSUSHIN2_QUESTIONS.find(q=>q.year===year && q.qNumber===1)!;
     const next=TSUSHIN2_QUESTIONS.find(q=>q.year===year && q.qNumber===2)!;
     const onNext=vi.fn();
     const view=render(<QuizPlayer question={q} index={0} total={65} mode="year" onNext={onNext}/>);
-    fireEvent.click(screen.getByRole("radio",{name:new RegExp(`^選択肢 ${q.answer}:`)}));
+    fireEvent.click(screen.getByRole("radio",{name:new RegExp(`^選択肢 \\(${officialLabel}\\):`)}));
     expect(screen.getByRole("region",{name:"正解の解説"})).toBeTruthy();
     expect(createHistoryStore().getAllEntries()).toEqual([expect.objectContaining({id:q.id,correct:true,selected:q.answer})]);
     expect(getCards()).toEqual([]);

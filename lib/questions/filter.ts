@@ -26,6 +26,13 @@ export function isPracticeReadyQuestion(q: Question): boolean {
   return !q.officialScoring && q.publicAllowed !== false && !isReferenceOnlyQuestionId(q.id) && !nativeBQuestionIssue(q) && !numericQuestionIssue(q) && !orderingQuestionIssue(q) && !hasUnrenderableContent(q) && !q.needsReview && !isPlaceholderExplanation(q);
 }
 
+export function compareInOrderQuestions(a: Question, b: Question, filter: Pick<QuizFilter, "exam" | "year" | "session">): number {
+  const bookletOrder = filter.exam === "ishi" && filter.year !== undefined && !filter.session
+    ? a.session.localeCompare(b.session)
+    : 0;
+  return bookletOrder || a.qNumber - b.qNumber;
+}
+
 export function isPlanScorableQuestion(q: Question): boolean {
   if (!isPracticeReadyQuestion(q)) return false;
   if (q.type === "native-b") return !!q.nativeB;
@@ -87,7 +94,7 @@ export function filterQuestions(
   if (filter.mode === "random") {
     shuffle(pool);
   } else if (filter.inOrder) {
-    pool.sort((a, b) => a.qNumber - b.qNumber || (a.part ?? "").localeCompare(b.part ?? ""));
+    pool.sort((a, b) => compareInOrderQuestions(a, b, filter) || (a.part ?? "").localeCompare(b.part ?? ""));
   }
 
   return pool;
@@ -104,7 +111,7 @@ export function shuffle<T>(arr: T[]): T[] {
 export function shuffleChoices(q: Question): Question {
   if (q.exam === "bousui-frp2" || q.exam === "pan-seizo1" || q.exam === "pan-seizo2") return q;
   // Printed numbers and official answer fields refer to the original order.
-  if (usesNumberedChoices(q.exam) || q.officialAnswerNumber !== undefined) return q;
+  if (usesNumberedChoices(q) || q.officialAnswerNumber !== undefined) return q;
   if (["chintai", "kyusui", "biru-kan", "gijutsushi1-kikai", "hoshasen-1", "hoshasen-2", "khk-kikai-kou", "khk-kikai-otsu", "energy-kanri", "reform-mgr", "shohi-sodan"].includes(q.exam)) return q;
   if (["denki1","kisho","kenchiku-setsubishi","chizai2","kanteishi","kaikeishi","judo-seifukushi","riku-toku-kokunai","kai-toku2","kai-toku3","koku-toku","land-special1","riku-tech1","maritime4","aviation-comm","amateur1","maritime-special1","riku-tech2","amateur2","maritime-radar","maritime3","maritime2","maritime1","general3","general2","general1","land-special2","land-special3","biyoshi","tsushin2","shuwa","shinrishi"].includes(q.exam) || q.exam.startsWith("kikenbutsu-otsu")) return q;
   if (q.exam === "kikenbutsu-otsu4") return q;

@@ -6,11 +6,14 @@ import { gzipSync } from "node:zlib";
 import { serialize } from "node:v8";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { openQuestionCorpus, QUESTION_CORPUS_DIR, type QuestionCorpusManifest } from "@/lib/questions/corpus-files";
-import type { Question } from "@/lib/questions/types";
+import { questionPagePath } from "@/lib/seo/question-url";
+import { QUESTION_PAGE_INDEX_FILE, type QuestionPageIndex } from "@/lib/questions/question-page-index";
+import type { ExamCode, Question } from "@/lib/questions/types";
 
 const roots: string[] = [];
 afterEach(() => {
   vi.doUnmock("@/lib/questions/corpus-files");
+  vi.doUnmock("@/lib/questions/question-page-index");
   vi.resetModules();
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
 });
@@ -85,6 +88,54 @@ describe("prebuilt question corpus", () => {
     expect(corpus.staticExam("haiden-seigyo3")).toBe(lazy);
     expect(corpus.staticExam("denken3").map(q => q.id)).toEqual(["second", f.question.id]);
     expect(corpus.lazyExam("haiden-seigyo3")).toBe(corpus.staticExam("denken3"));
+  });
+
+  it("serves question-page pools, canonical URLs and ordered cross-exam links without the full snapshot", async () => {
+    const f = fixture();
+    const { session, type, year, category } = f.question;
+    const topicTags = ["electrical circuits"];
+    const current = { ...f.question, topicTags };
+    const first = { ...current, id: "first", exam: "haiden-seigyo3" as const };
+    const second = { ...first, id: "second" };
+    f.manifest.staticExams = { denken3: f.entry([current]), "haiden-seigyo3": f.entry([first, second]) };
+    f.manifest.staticCorpus = { file: "static-corpus.v8.gz", count: 3 };
+    writeFileSync(join(f.dir, f.manifest.staticCorpus.file), "unreadable snapshot");
+    f.save();
+    const index: QuestionPageIndex = {
+      canonicalPaths: new Map([[current.id, "/q/canonical"]]),
+      candidates: [1, 0].map(offset => ({
+        id: [first, second][offset].id, exam: "haiden-seigyo3", offset, session, type, year, category, topicTags,
+      })),
+    };
+    writeFileSync(join(f.root, QUESTION_PAGE_INDEX_FILE), gzipSync(serialize(index)));
+    const corpus = openQuestionCorpus(f.root);
+    vi.doMock("@/lib/questions/corpus-files", () => ({ getQuestionCorpus: () => corpus }));
+    vi.doMock("@/lib/questions/question-page-index", async importOriginal => {
+      const original = await importOriginal<typeof import("@/lib/questions/question-page-index")>();
+      return { ...original, readQuestionPageIndex: () => original.readQuestionPageIndex(f.root) };
+    });
+    const pages = await import("@/lib/questions/runtime-question-page-data");
+    expect(pages.questionPageExamPool("denken3")).toEqual([current]);
+    expect(pages.questionPageExamPool("__proto__" as ExamCode)).toEqual([]);
+    expect(pages.questionPageCanonicalPath(current)).toBe("/q/canonical");
+    expect(pages.questionPageCrossExam(current, 2)).toEqual({ questions: [second, first], mode: "topic" });
+  });
+
+  it("keeps canonical and related links when the question-page index is missing", async () => {
+    const f = fixture();
+    const question = { ...f.question, topicTags: ["electrical circuits"] };
+    const related = { ...question, id: "related", exam: "haiden-seigyo3" as const };
+    f.manifest.staticExams = { denken3: f.entry([question]), "haiden-seigyo3": f.entry([related]) };
+    f.save();
+    const corpus = openQuestionCorpus(f.root);
+    vi.doMock("@/lib/questions/corpus-files", () => ({ getQuestionCorpus: () => corpus }));
+    vi.doMock("@/lib/questions/question-page-index", async importOriginal => {
+      const original = await importOriginal<typeof import("@/lib/questions/question-page-index")>();
+      return { ...original, readQuestionPageIndex: () => original.readQuestionPageIndex(f.root) };
+    });
+    const pages = await import("@/lib/questions/runtime-question-page-data");
+    expect(pages.questionPageCanonicalPath(question)).toBe(questionPagePath(question));
+    expect(pages.questionPageCrossExam(question, 2)).toEqual({ questions: [related], mode: "topic" });
   });
 
   it("rejects invalid versions, paths, and question counts", () => {

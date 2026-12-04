@@ -20,7 +20,7 @@ export default async function Page({ params }: Props) {
   const part = getDenken3NativePart(edition, subject);
   if (!part) notFound();
   const label = denken3NativeSittingLabel(part.sitting);
-  return <main className="mx-auto max-w-4xl px-4 py-8 sm:py-12">
+  return <main data-native-banner-page className="mx-auto max-w-4xl px-4 py-8 sm:py-12">
     <ElectricalPaperTrail exam="電験三種" examPath="/denken3" paper={`${label} ${electricalSubjectNames[part.subject]}`} paperPath={denken3NativeSubjectPath(part.sitting, part.subject)} />
     <Link href="/denken3" className="text-primary underline">← 電験三種へ戻る</Link>
     <h1 className="mt-6 text-2xl font-bold sm:text-3xl">電験三種 {label} {electricalSubjectNames[part.subject]}</h1>

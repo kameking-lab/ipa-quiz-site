@@ -15,7 +15,7 @@ import { usePetLearning } from "@/components/pet/usePetLearning";
 import { LearningPetCorner } from "@/components/pet/LearningPetCorner";
 import type { PetLearningSubmission } from "@/lib/pet/client/learning-submission-contracts";
 import type { NativeBGrade } from "@/lib/questions/types";
-import { gradeNativeB, serializeNativeBSelections, formatNativeBAnswer, type NativeBSelections } from "@/lib/questions/native-b";
+import { gradeNativeB, serializeNativeBSelections, type NativeBSelections } from "@/lib/questions/native-b";
 import { NativeBAnswerInput, NativeBFeedback } from "./NativeBAnswer";
 import { QuestionAiFollowup } from "./QuestionAiFollowup";
 import { isAcceptedAnswer, formatAcceptedAnswers, CHOICE_SHORTCUTS, getChoiceKeys, isCompleteSelectionCorrect, formatSelection, selectionInstruction } from "@/lib/questions/answers";
@@ -24,8 +24,8 @@ import { Button } from "@/components/ui/button";
 import { ChoiceButton } from "./ChoiceButton";
 import { NumericAnswerInput } from "./NumericAnswerInput";
 import { OrderingAnswerInput } from "./OrderingAnswerInput";
-import { formatOrderingAnswer, isOrderingAnswerCorrect } from "@/lib/questions/ordering";
-import { formatNumericAnswer, isNumericAnswerCorrect } from "@/lib/questions/numeric";
+import { isOrderingAnswerCorrect } from "@/lib/questions/ordering";
+import { isNumericAnswerCorrect } from "@/lib/questions/numeric";
 import { useQuizChoiceRoving } from "@/lib/a11y/use-quiz-choice-roving";
 import { createHistoryStore } from "@/lib/storage/history";
 import { writeLastQuestion } from "@/lib/storage/last-question";
@@ -95,9 +95,9 @@ export function QuestionAnswerCard(props: Props) {
     return <><section aria-label="参照専用の選択肢">
       <p role="note">この問題は参照専用です。採点・学習記録・報酬の対象には含まれません。</p>
       <dl className="mt-3 space-y-3">{Object.entries(props.choices ?? props.question?.choices ?? {}).map(([key, text]) => (
-        <div key={key} className="rounded-lg border border-border p-3"><dt className="font-semibold">{choiceDisplayLabel(props.exam, key as ChoiceKey)}</dt><dd><QuestionBody text={text} /></dd></div>
+        <div key={key} className="rounded-lg border border-border p-3"><dt className="font-semibold">{choiceDisplayLabel(props.question ?? props.exam, key as ChoiceKey)}</dt><dd><QuestionBody text={text} /></dd></div>
       ))}</dl>
-      <p className="mt-3 font-semibold">公式正答（参照）: {props.question?.officialAnswerNumber ?? formatAcceptedAnswers(props.answerKey)}</p>
+      <p className="mt-3 font-semibold">公式正答（参照）: {props.question?.officialAnswerNumber ?? (props.question ? formatQuestionAnswerForDisplay(props.question, props.answerKey) : formatAcceptedAnswers(props.answerKey))}</p>
     </section>{props.explanation}{props.source}</>;
   }
   return <NativeQuestionGate id={props.questionId}><ScoredQuestionAnswerCard key={props.questionId} {...props} /></NativeQuestionGate>;
@@ -242,9 +242,8 @@ function ScoredQuestionAnswerCard({
 
   const answered = native ? nativeBResult !== undefined : ordering ? orderedSelected !== undefined : numeric ? numericSelected !== undefined : multiSelect ? revealed && picked.length > 0 : selected !== undefined;
   const isCorrect = native ? nativeBResult?.isCorrect === true : ordering ? isOrderingAnswerCorrect(question!, orderedSelected ?? []) : numeric ? isNumericAnswerCorrect(question!, numericSelected ?? "") : multiSelect ? isCompleteSelectionCorrect(answerKey, picked, requiredSelections, question?.acceptedAnswerCombinations) : isAcceptedAnswer(answerKey, selected);
-  const answerLabel = native ? formatNativeBAnswer(question!.nativeB!) : ordering ? formatOrderingAnswer(exam, answerKey as ChoiceKey[]) : numeric ? formatNumericAnswer(question!) : usesNumberedChoices(exam)
-    ? question ? formatQuestionAnswerForDisplay(question, answerKey as ChoiceKey | ChoiceKey[])
-      : (Array.isArray(answerKey) ? answerKey : [answerKey]).map((key) => choiceDisplayLabel(exam, key as ChoiceKey)).join("・")
+  const answerLabel = question ? formatQuestionAnswerForDisplay(question, answerKey) : usesNumberedChoices(exam)
+    ? (Array.isArray(answerKey) ? answerKey : [answerKey]).map(key => choiceDisplayLabel(exam, key as ChoiceKey)).join("・")
     : formatAcceptedAnswers(answerKey);
 
   return (
@@ -277,10 +276,10 @@ function ScoredQuestionAnswerCard({
           <ChoiceButton
             key={key}
             choiceKey={key}
-            displayLabel={choiceDisplayLabel(exam, key)}
+            displayLabel={choiceDisplayLabel(question ?? exam, key)}
             text={choices![key]!}
             imageUrl={choiceImageUrls?.[key]}
-            imageAlt={choiceImageAlt(exam, key)}
+            imageAlt={choiceImageAlt(question ?? exam, key)}
             revealed={revealed}
             selected={multiSelect ? picked.includes(key) : selected === key}
             correct={isAcceptedAnswer(answerKey, key)}
@@ -333,7 +332,7 @@ function ScoredQuestionAnswerCard({
                   )}
                   {isCorrect ? "正解！" : `不正解 — 正解は ${answerLabel}`}
                 </span>
-                {isCorrect && usesNumberedChoices(exam) && <span>正答は {answerLabel}</span>}
+                {isCorrect && usesNumberedChoices(question ?? exam) && <span>正答は {answerLabel}</span>}
               </div>
             )}
             {answerText && (answerText.includes("\n") ? (

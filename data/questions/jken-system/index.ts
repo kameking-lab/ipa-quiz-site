@@ -17,12 +17,15 @@ export const JKEN_SYSTEM_QUESTIONS: Question[] = JKEN_SYSTEM_PAPERS.flatMap(pape
     ordinal += 1;
     const law = paper.id === "260913-js03" && (original.number === 1 || original.number === 5);
     const transcript = "figureTranscript" in original ? `\n\n${original.figureTranscript}` : "";
+    const formattedText = "textFormat" in original && original.textFormat === "question-body"
+      ? original.text
+      : `\`\`\`text\n${original.text}\n\`\`\``;
     return {
       id: `jken-system-${paper.id}-q${original.number}-${slot.number}`,
       exam: "jken-system", session: paper.session as Session, year: paper.year, season: paper.season as Season,
       qNumber: ordinal, type: "multiple-choice", category: paper.subject,
       topicTags: [paper.subject, `大問${original.number}`], difficulty: 2,
-      question: `${paper.label} ${paper.subject} 大問${original.number} 解答欄(${slot.number})\n\n以下の原文を読み，解答欄(${slot.number})に答えてください。\n\n\`\`\`text\n${original.text}\n\`\`\`${transcript}`,
+      question: `${paper.label} ${paper.subject} 大問${original.number} 解答欄(${slot.number})\n\n以下の原文を読み，解答欄(${slot.number})に答えてください。\n\n${formattedText}${transcript}`,
       choices: bank.choices,
       answer: slot.answer as ChoiceKey,
       officialAnswerNumber: slot.answer,

@@ -10,12 +10,13 @@ import dynamic from "next/dynamic";
 import { LearningPetCorner } from "@/components/pet/LearningPetCorner";
 import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
 import type { NativeBGrade } from "@/lib/questions/types";
-import { gradeNativeB, serializeNativeBSelections, formatNativeBAnswer, type NativeBSelections } from "@/lib/questions/native-b";
+import { gradeNativeB, serializeNativeBSelections, type NativeBSelections } from "@/lib/questions/native-b";
 import { NativeBAnswerInput } from "./NativeBAnswer";
-import { isAcceptedAnswer, formatAcceptedAnswers, CHOICE_SHORTCUTS, getChoiceKeys, requiredSelectionCount, isCompleteSelectionCorrect, formatSelection, selectionInstruction } from "@/lib/questions/answers";
+import { isAcceptedAnswer, CHOICE_SHORTCUTS, getChoiceKeys, requiredSelectionCount, isCompleteSelectionCorrect, formatSelection, selectionInstruction } from "@/lib/questions/answers";
 import { useRouter } from "next/navigation";
 import type { Question, ChoiceKey, ExamCode } from "@/lib/questions/types";
-import { choiceDisplayLabel, choiceImageAlt, formatQuestionAnswerForDisplay, usesNumberedChoices } from "@/lib/questions/display";
+import { choiceDisplayLabel, choiceImageAlt, formatQuestionAnswerForDisplay } from "@/lib/questions/display";
+import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
 import { PracticeLoading } from "./PracticeTransition";
 import { ChihuahuaMascot } from "@/components/ChihuahuaMascot";
 import { recordStudyReward } from "@/lib/study-reward";
@@ -25,13 +26,14 @@ import { QuestionCard } from "./QuestionCard";
 import { DescriptiveAnswerCard } from "./DescriptiveAnswerCard";
 import { NumericAnswerInput } from "./NumericAnswerInput";
 import { OrderingAnswerInput } from "./OrderingAnswerInput";
-import { formatOrderingAnswer, isOrderingAnswerCorrect } from "@/lib/questions/ordering";
-import { formatNumericAnswer, isNumericAnswerCorrect } from "@/lib/questions/numeric";
+import { isOrderingAnswerCorrect } from "@/lib/questions/ordering";
+import { isNumericAnswerCorrect } from "@/lib/questions/numeric";
 import { ChoiceButton } from "./ChoiceButton";
 import { AfternoonEssayHint } from "./AfternoonEssayHint";
 import { useQuizChoiceRoving } from "@/lib/a11y/use-quiz-choice-roving";
 import { ExplanationCard } from "./ExplanationCard";
 import { AnswerStudyShare, PlanCompletionShare, useAnswerStudyMoment } from "@/components/StudyAchievements";
+import { StudyReviewAfterResult } from "@/components/StudyReviewAfterResult";
 import { questionShareTitle } from "@/lib/sharing/links";
 import { questionPagePath } from "@/lib/seo/question-url";
 import { createHistoryStore } from "@/lib/storage/history";
@@ -470,7 +472,7 @@ function ScoredQuizPlayer({
           <QuestionCard question={question} progress={{ current: index, total }} />
         </div>
         <section aria-label="解説" className="space-y-4 rounded-2xl border border-border bg-card p-5">
-          <Markdown>{question.explanation}</Markdown>
+          <Markdown>{displayQuestionExplanation(question, question.explanation)}</Markdown>
           <Button onClick={goNext} className="min-h-11">{nextLabel}</Button>
         </section>
         {renderNavigation(false)}
@@ -481,15 +483,13 @@ function ScoredQuizPlayer({
   const native = question.type === "native-b";
   const numeric = question.type === "numeric";
   const ordering = question.type === "ordering";
-  const answerKey = native ? formatNativeBAnswer(question.nativeB!) : ordering ? formatOrderingAnswer(question.exam, question.answer as ChoiceKey[]) : numeric ? formatNumericAnswer(question) : usesNumberedChoices(question.exam)
-    ? formatQuestionAnswerForDisplay(question, question.answer as ChoiceKey | ChoiceKey[])
-    : formatAcceptedAnswers(question.answer);
+  const answerKey = formatQuestionAnswerForDisplay(question, question.answer);
   const requiredSelections = requiredSelectionCount(question);
   const multiSelect = !ordering && requiredSelections > 1;
   const isCorrect = native ? nativeBResult?.isCorrect === true : ordering ? isOrderingAnswerCorrect(question, orderedSelected ?? []) : numeric ? isNumericAnswerCorrect(question, numericSelected ?? "") : multiSelect
     ? isCompleteSelectionCorrect(question.answer, picked, requiredSelections, question.acceptedAnswerCombinations)
     : isAcceptedAnswer(question.answer, selected);
-  const selectionLabel = native ? nativeBResult?.slotResults.map((slot) => `${slot.label}: ${slot.selectedCandidateId ?? "未回答"}`).join(" / ") : ordering ? (orderedSelected ? formatOrderingAnswer(question.exam, orderedSelected) : undefined) : numeric ? numericSelected : multiSelect ? (picked.length > 0 ? formatSelection(picked) : undefined) : selected;
+  const selectionLabel = native ? nativeBResult?.slotResults.map((slot) => `${slot.label}: ${slot.selectedCandidateId ?? "未回答"}`).join(" / ") : ordering ? (orderedSelected?.filter(Boolean).join("→")) : numeric ? numericSelected : multiSelect ? (picked.length > 0 ? formatSelection(picked) : undefined) : selected;
 
   return (
     <div className="p3-page p3-quiz flex min-h-[calc(100dvh-3.5rem)] flex-col bg-background" data-revealed={revealed || undefined}>
@@ -597,10 +597,10 @@ function ScoredQuizPlayer({
                   <ChoiceButton
                     key={key}
                     choiceKey={key}
-                    displayLabel={choiceDisplayLabel(question.exam, key)}
+                    displayLabel={choiceDisplayLabel(question, key)}
                     text={question.choices![key]!}
                     imageUrl={question.choiceImageUrls?.[key]}
-                    imageAlt={choiceImageAlt(question.exam, key)}
+                    imageAlt={choiceImageAlt(question, key)}
                     revealed={revealed}
                     selected={multiSelect ? picked.includes(key) : selected === key}
                     correct={isAcceptedAnswer(question.answer, key)}
@@ -757,6 +757,7 @@ export function QuizCompleteScreen({
   }, []);
   return (
     <main className="flex flex-1 flex-col items-center justify-center bg-background px-4 py-12">
+      {!unanswered && <StudyReviewAfterResult answered={stats.answered} correct={stats.correct} />}
       <div className="w-full max-w-md rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-8">
         <div className="mb-6 text-center">
           <ChihuahuaMascot pose="celebrate" size={100} className="mx-auto mb-2" />

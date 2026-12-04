@@ -5,6 +5,7 @@ import { randomUUID } from "node:crypto";
 import { BLOG_ARTICLE_ALIASES } from "./lib/blog/article-aliases";
 import { EXAM_CODE_ALIASES } from "./lib/questions/exam-aliases";
 import { QUESTION_CORPUS_DIR, STATIC_CORPUS_FILE } from "./lib/questions/corpus-files";
+import { QUESTION_PAGE_INDEX_FILE } from "./lib/questions/question-page-index";
 
 const isDev = process.env.NODE_ENV === "development";
 // Inlined into both the client and the prerendered worker on every build.
@@ -13,6 +14,7 @@ const useQuestionCorpus = process.env.NODE_ENV === "production";
 const questionAliases: Record<string, string> = useQuestionCorpus ? {
   "@/data/questions": "./lib/questions/runtime-registry.ts",
   "@/lib/questions/get-questions": "./lib/questions/runtime-loaders.ts",
+  "@/lib/questions/question-page-data": "./lib/questions/runtime-question-page-data.ts",
 } : {};
 const gatedAliases: Record<string, string> = process.env.WEB_STRICT_CONTENT_GATE === "true" ? {
   "@/lib/kisho-study": "./mobile/shared/gated-kisho-study.ts",
@@ -93,6 +95,10 @@ const nextConfig: NextConfig = {
         /[\\/]lib[\\/]questions[\\/]get-questions\.ts$/,
         resolve(process.cwd(), "lib/questions/runtime-loaders.ts"),
       ));
+      config.plugins.push(new webpack.NormalModuleReplacementPlugin(
+        /[\\/]lib[\\/]questions[\\/]question-page-data\.ts$/,
+        resolve(process.cwd(), "lib/questions/runtime-question-page-data.ts"),
+      ));
     }
     if (process.env.WEB_STRICT_CONTENT_GATE === "true") {
       config.resolve.alias["@/lib/kisho-study$"] = resolve(process.cwd(), "mobile/shared/gated-kisho-study.ts");
@@ -143,6 +149,7 @@ const nextConfig: NextConfig = {
     "/sw.js": ["./lib/pwa/sw.js"],
     // OG images are generated from their own assets and have no question corpus dependency.
     "!/api/og": [`./${QUESTION_CORPUS_DIR}/**/*`],
+    "/q/**": [`./${QUESTION_PAGE_INDEX_FILE}`],
     "/e-learning/exams": ["./data/exam-library/papers/*.json", "./data/exam-library/presentation/*.json", "./data/exam-library/pe-first/*.json"],
     "/api/home/resume": ["./data/exam-library/pe-first/*.json"],
     "/api/study-plan/catalog/*": ["./data/exam-library/papers/*.json", "./data/exam-library/pe-first/*.json", "./data/exam-library/presentation/*.json"],
@@ -185,6 +192,11 @@ const nextConfig: NextConfig = {
         destination: `/blog/${canonical}`,
         statusCode: 301 as const,
       })),
+      {
+        source: "/q/ishi/2024-annual/mondai-e/:question(q[0-9]+)",
+        destination: "/q/ishi/2025-annual/mondai-e/:question",
+        permanent: true,
+      },
       // /quiz with no mode query → home (broken entry point)
       {
         source: "/quiz",

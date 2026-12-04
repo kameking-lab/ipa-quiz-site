@@ -72,7 +72,7 @@ export function openQuestionCorpus(root = process.cwd()) {
     staticCodes: () => Object.keys(manifest.staticExams) as ExamCode[],
     lazyCodes: () => Object.keys(manifest.lazyExams) as ExamCode[],
     staticExam,
-    staticExamFile: (exam: ExamCode) => read(manifest.staticExams[exam]),
+    staticExamFile: (exam: ExamCode) => Object.hasOwn(manifest.staticExams, exam) ? read(manifest.staticExams[exam]) : [],
     lazyExam: (exam: ExamCode) => read(manifest.lazyExams[exam]),
     lazyCount: (exam: ExamCode) => manifest.lazyExams[exam]?.count ?? 0,
   };

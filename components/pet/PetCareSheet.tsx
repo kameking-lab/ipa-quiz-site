@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import { QuizAction } from "@/components/navigation/QuizAction";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { PetProfileDocument } from "@/lib/pet/v1/profile";

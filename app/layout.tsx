@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { PurchaseJourney } from "@/components/analytics/PurchaseJourney";
 import { ActivityTracker } from "@/components/analytics/ActivityTracker";
 import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import { SourceRelationshipFooter } from "@/components/question-provenance/SourceRelationshipFooter";
 import { HomeFooterNavigation } from "@/components/HomeFooterNavigation";
 import "./globals.css";

@@ -103,7 +103,7 @@ export function PracticeDailyLimit({ resumeHref, exam, freeDaily = PLAN_OFFER.fr
     posthogCapture("practice_upgrade_clicked", { source: "daily_limit", platform: native ? "ios" : "web", exam_date_known: !!date });
     try { saveQuizReturn(window.sessionStorage, resumeHref); } catch { /* The link itself carries the return path. */ }
   };
-  return <section aria-labelledby="practice-limit-title" className="p3-page p3-limit study-column space-y-3 pb-8">
+  return <section data-native-banner-exclude aria-labelledby="practice-limit-title" className="p3-page p3-limit study-column space-y-3 pb-8">
     <div className="p3-landscape p3-hero min-h-[6.75rem]! grid-cols-[minmax(0,1fr)_4.75rem]! items-start! gap-2! overflow-hidden px-3! py-2! sm:grid-cols-[minmax(0,1fr)_5.5rem]! sm:px-4!">
       <div className="pt-2">
         <h2 id="practice-limit-title" className="text-lg leading-snug font-bold sm:text-xl">

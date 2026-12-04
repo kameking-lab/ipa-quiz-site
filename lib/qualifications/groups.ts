@@ -1,9 +1,21 @@
+export const regionalExamScheduleUrls = {
+  hazard: "https://shinsei.shoubo-shiken.or.jp/shoubou_ia/iajs9001.do?menjo_kbn=1",
+  fireEquipment: "https://shinsei.shoubo-shiken.or.jp/shoubou_ia/iajs9001.do?menjo_kbn=2",
+};
+
+export const juniorNursingEntries = {
+  "junkango-saitama": "埼玉県",
+  "junkango-kansai": "関西広域連合",
+  "junkango-b": "B日程",
+} as const;
+
 interface QualificationGroup {
   slug: string;
   name: string;
   kind: string;
   selectLabel: string;
   members: Readonly<Record<string, string>>;
+  scheduleUrl?: string;
   library?: { group: string; subjectPrefix: string; labelSuffix: string };
 }
 
@@ -37,7 +49,16 @@ export const QUALIFICATION_GROUPS: readonly QualificationGroup[] = [
   },
   {
     slug: "junkango", name: "准看護師試験", kind: "地域・日程別", selectLabel: "地域・日程",
-    members: { "junkango-saitama": "埼玉県", "junkango-kansai": "関西広域連合", "junkango-b": "B日程" },
+    members: juniorNursingEntries,
+  },
+  {
+    slug: "shobo-setsubishi", name: "消防設備士", kind: "類別", selectLabel: "種類",
+    scheduleUrl: regionalExamScheduleUrls.fireEquipment,
+    members: {
+      "shobo-setsubishi-kou1": "甲種第1類", "shobo-setsubishi-kou2": "甲種第2類", "shobo-setsubishi-kou3": "甲種第3類",
+      "shobo-setsubishi-kou4": "甲種第4類", "shobo-setsubishi-kou5": "甲種第5類",
+      "shobo-setsubishi-otsu4": "乙種第4類", "shobo-setsubishi-otsu6": "乙種第6類", "shobo-setsubishi-otsu7": "乙種第7類",
+    },
   },
   {
     slug: "dokugeki", name: "毒物劇物取扱者試験", kind: "都道府県別", selectLabel: "地域",

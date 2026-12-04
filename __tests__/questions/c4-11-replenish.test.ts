@@ -8,24 +8,27 @@ import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { EXAM_CONFIGS } from "@/lib/exam-config";
 import type { ExamCode } from "@/lib/questions/types";
 
-const sets: {code: ExamCode; year: number; count: number}[] = [
+const sets: {code: ExamCode; year: number; count: number; sourceRoot?: string}[] = [
   {code: "kikai-hozen-denki3", year: 2025, count: 30},
   {code: "kikai-hozen1", year: 2024, count: 49},
+  {code: "kikai-hozen1", year: 2025, count: 50, sourceRoot: "data/qualification-staging"},
   {code: "kikai-hozen-denki1", year: 2024, count: 50},
 ];
 
-describe.each(sets)("c4-11 $code $year round2", ({code, year, count}) => {
-  const source = JSON.parse(readFileSync(`data/questions/${code}/sources-${year}-round2.json`, "utf8"));
+describe.each(sets)("c4-11 $code $year round2", ({code, year, count, sourceRoot = "data/questions"}) => {
+  const source = JSON.parse(readFileSync(`${sourceRoot}/${code}/sources-${year}-round2.json`, "utf8"));
   const questions = QUESTIONS_BY_EXAM[code]!.filter(q => q.year === year && q.season === "round2");
 
   it("loads every official question through the practice loader and lists the sitting", async () => {
     const loaded = (await getQuestionsForExam(code)).filter(q => q.year === year && q.season === "round2");
     expect(loaded).toEqual(questions);
     expect(questions).toHaveLength(count);
+    expect(source.questionCount).toBe(count);
     const missing = new Set((source.missingQuestions ?? []).map((q: {qNumber: number}) => q.qNumber));
     expect(questions.map(q => q.qNumber)).toEqual(Array.from({length: source.originalQuestionCount ?? count}, (_, i) => i + 1).filter(n => !missing.has(n)));
     expect(EXAM_CONFIGS[code].seasons).toContain("round2");
     expect(EXAM_CONFIGS[code].yearRange.start).toBeLessThanOrEqual(year);
+    expect(EXAM_CONFIGS[code].yearRange.end).toBeGreaterThanOrEqual(year);
     for (const q of questions) expect(isPracticeReadyQuestion(q), q.id).toBe(true);
   });
 

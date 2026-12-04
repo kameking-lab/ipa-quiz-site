@@ -11,10 +11,41 @@ export function achievementKind({ passed, lap, streak, goal }: {
   return goal ? "goal" : null;
 }
 
-export function qualifiesForReview({ passed, streak, goalCount }: {
-  passed: boolean; streak: number; goalCount: number;
-}) {
-  return passed || streak === 7 || goalCount >= 3;
+export type StudyReviewReason = "daily_ten" | "paid_completion" | "streak" | "passed_exam" | "daily_goal";
+
+export function qualifiesForReview({
+  ageDays, daily, score, at, paid, streak, passed, goalCount,
+}: {
+  ageDays: number; daily: ReturnType<typeof dailyReviewProgress>;
+  score?: { answered: number; correct: number }; at?: number;
+  paid: boolean; streak: number; passed: boolean; goalCount: number;
+}): StudyReviewReason | null {
+  if (ageDays < 1 || daily.answered === 0 || daily.correct * 5 < daily.answered * 3) return null;
+  if (score && (score.answered === 0 || score.correct * 5 < score.answered * 3)) return null;
+  const passedDailyTen = daily.tenthAt !== undefined && daily.firstTenCorrect >= 6;
+  if (!score) return passedDailyTen && daily.tenthAt === at ? "daily_ten" : null;
+  if (passedDailyTen) return "daily_ten";
+  if (paid && ageDays >= 2) return "paid_completion";
+  if (streak >= 3) return "streak";
+  if (passed) return "passed_exam";
+  return goalCount >= 3 ? "daily_goal" : null;
+}
+
+export function dailyReviewProgress(answers: readonly AnswerAttempt[], today: string) {
+  const start = Date.parse(`${today}T00:00:00+09:00`);
+  const attempts = answers.filter(answer => answer.at >= start && answer.at < start + 86_400_000
+    && typeof answer.correct === "boolean").sort((a, b) => a.at - b.at);
+  const firstAnswers = new Map<string, AnswerAttempt>();
+  for (const attempt of attempts) if (!firstAnswers.has(attempt.id)) firstAnswers.set(attempt.id, attempt);
+  const distinct = [...firstAnswers.values()];
+  const firstTen = distinct.slice(0, 10);
+  return {
+    answered: distinct.length,
+    correct: distinct.filter(answer => answer.correct).length,
+    firstTenCorrect: firstTen.filter(answer => answer.correct).length,
+    tenthAt: firstTen[9]?.at,
+    lastAt: attempts.at(-1)?.at,
+  };
 }
 
 export function completedDailyGoal(answers: readonly AnswerAttempt[], goal: number, today: string): boolean {

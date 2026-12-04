@@ -6,7 +6,7 @@ import { readInstallNudge } from "@/lib/pwa/install-nudge";
 import { LS_KEYS } from "@/lib/storage/keys";
 import { canOfferAchievement } from "./milestones";
 
-export function initializeStudyMilestones(today = jstDateString()): boolean {
+function firstStudyDay(today: string) {
   try {
     let first = localStorage.getItem(LS_KEYS.achievementFirstDay);
     if (!first) {
@@ -15,8 +15,34 @@ export function initializeStudyMilestones(today = jstDateString()): boolean {
       first = previous ?? today;
       localStorage.setItem(LS_KEYS.achievementFirstDay, first);
     }
-    return canOfferAchievement(first, today);
-  } catch { return false; }
+    return first;
+  } catch { return null; }
+}
+
+export function initializeStudyMilestones(today = jstDateString()): boolean {
+  const first = firstStudyDay(today);
+  return first !== null && canOfferAchievement(first, today);
+}
+
+export function studyAgeDays(today: string) {
+  const first = firstStudyDay(today);
+  const firstNumber = first === null ? null : dayNumber(first);
+  const todayNumber = dayNumber(today);
+  return todayNumber === null || firstNumber === null ? 0 : todayNumber - firstNumber;
+}
+
+export function rememberStudyPass(today: string) {
+  try { localStorage.setItem(LS_KEYS.achievementPassDay, today); } catch { /* optional prompt */ }
+}
+
+export function studyReviewMilestones(today: string) {
+  try {
+    const goal = JSON.parse(localStorage.getItem(LS_KEYS.achievementGoalDays) ?? "null");
+    return {
+      goalCount: goal?.day === today && Number.isInteger(goal.count) ? goal.count as number : 0,
+      passed: localStorage.getItem(LS_KEYS.achievementPassDay) === today,
+    };
+  } catch { return { passed: false, goalCount: 0 }; }
 }
 
 export function countGoalDay(today: string): number {

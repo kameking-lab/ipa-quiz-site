@@ -1,5 +1,6 @@
 import source from "@/data/questions/denko2/skills-draft.json";
 import { DENKO2_ARCHIVED_SKILLS } from "@/data/questions/denko2/skill-archive";
+import candidates2026 from "@/data/questions/denko2/skill-archive/2026-07-18.json";
 
 export interface Denko2SkillProblem {
   id: string;
@@ -23,6 +24,8 @@ export interface Denko2SkillProblem {
   answerExampleImage: string;
   defectCriteriaUrl: string;
 }
+
+export const DENKO2_2026_SKILL_PROBLEMS: readonly Denko2SkillProblem[] = candidates2026 as Denko2SkillProblem[];
 
 /** Callers must enforce the exam release gate. */
 export const DENKO2_SKILL_PROBLEMS: Denko2SkillProblem[] = [
@@ -54,7 +57,7 @@ export function getSkillDefectChecks(problem: Denko2SkillProblem): string[] {
     "ケーブル外装・絶縁被覆・心線に欠陥となる傷を付けていないか（同5）。",
   ];
   if (/リングスリーブ/.test(material + conditions)) {
-    checks.push("リングスリーブの種類・刻印・圧着位置は電線の組合せに合うか。心線端の見え方と被覆の露出も確認したか（同6）。");
+    checks.push("リングスリーブの種類と刻印は電線の組合せに合うか。圧着マークが欠けず、上から見て全ての心線端が見えるか（同6）。");
   }
   if (/差込形コネクタ/.test(material + conditions)) {
     checks.push("差込形コネクタの先端側から心線が見え、下端側から心線が露出していないか（同7）。");
@@ -63,13 +66,19 @@ export function getSkillDefectChecks(problem: Denko2SkillProblem): string[] {
     checks.push("器具の端子に電線を確実に結線し、心線を露出させ過ぎていないか（同8）。");
   }
   if (/金属管|ねじなし電線管|ねじなしボックスコネクタ/.test(material + conditions)) {
-    checks.push("金属管・コネクタ・ボックスの配置、接続、止めねじ、必要なボンド線を確認したか（同9）。");
+    checks.push("金属管・コネクタ・絶縁ブッシングを指定の位置に取り付け、管が抜けず、止めねじをねじ切ったか（同9）。");
+    if (!/電気的に接続することは省略/.test(problem.instructionText)) {
+      checks.push("ボンド工事が指定されている場合は、指定のボンド線を所定の位置に固定したか（同9）。");
+    }
   }
   if (/合成樹脂製可とう電線管|PF管/.test(material + conditions)) {
     checks.push("可とう電線管とコネクタ・ボックスが指定の位置で確実につながっているか（同10）。");
   }
   if (/取付枠/.test(material + conditions)) {
     checks.push("取付枠の向きと器具の取り付け位置・固定が施工条件どおりか（同11）。");
+  }
+  if (/ゴムブッシング/.test(material)) {
+    checks.push("ケーブルを通すボックスの穴に、穴径と合うゴムブッシングを取り付けたか（同12）。");
   }
   checks.push("支給品以外の材料や不要な追加工事がなく、器具を破損していないか（同12）。");
   return checks;
