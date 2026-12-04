@@ -198,6 +198,8 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     const report=(e:unknown)=>{ if(!(e instanceof StatusError))setNotice(noticeText(e)); };
     keep(installNativePetSupport());
     keep(observePetStudyWrites(()=>({ready:studyReady.current,owner:user.current}),e=>setNotice(noticeText(e))));
+    window.addEventListener("mobile:auth-transition", pausePracticeAds);
+    keep(() => window.removeEventListener("mobile:auth-transition", pausePracticeAds));
     void refresh().catch(report);
     void observeLogin(SITE_ORIGIN, e=>{setSigningIn("");setNotice(noticeText(e));}, ()=>{setOpen(true);setRevealTick(n=>n+1);setSigningIn("finishing");}).then(keep);
     void App.addListener("appStateChange", s=>{
