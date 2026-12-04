@@ -105,6 +105,7 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-01e_01.pdf": "lowercase-letter",
   "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220502-01b_01.pdf": "lowercase-letter",
   "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220502-01e_01.pdf": "lowercase-letter",
+  "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01a_01.pdf": "lowercase-letter",
   "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01b_01.pdf": "lowercase-letter",
   "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01c_01.pdf": "lowercase-letter",
   "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01d_01.pdf": "lowercase-letter",
@@ -116,6 +117,18 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf": "lowercase-letter",
   "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf": "lowercase-letter",
   "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01f_01.pdf": "lowercase-letter",
+
+  // kanri-eiyoshi, 第36〜40回 午前・午後
+  "https://www.mhlw.go.jp/content/10900000/000903362.pdf": "parenthesized-number",
+  "https://www.mhlw.go.jp/content/10900000/000903363.pdf": "parenthesized-number",
+  "https://www.mhlw.go.jp/content/10900000/001063776.pdf": "parenthesized-number",
+  "https://www.mhlw.go.jp/content/10900000/001063778.pdf": "parenthesized-number",
+  "https://www.mhlw.go.jp/content/10900000/001218343.pdf": "parenthesized-number",
+  "https://www.mhlw.go.jp/content/10900000/001218344.pdf": "parenthesized-number",
+  "https://www.mhlw.go.jp/content/10900000/001428960.pdf": "parenthesized-number",
+  "https://www.mhlw.go.jp/content/10900000/001428961.pdf": "parenthesized-number",
+  "https://www.mhlw.go.jp/content/10900000/001663681.pdf": "parenthesized-number",
+  "https://www.mhlw.go.jp/content/10900000/001663682.pdf": "parenthesized-number",
 
   // JASPA, written examinations
   "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_1k.pdf": "parenthesized-number",
@@ -253,6 +266,7 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.retio.or.jp/wp-content/uploads/2025/03/R5_qestion_answer%E3%80%80.pdf": "number",
   "https://www.retio.or.jp/wp-content/uploads/2025/03/R6_question_answer.pdf": "number",
   "https://www.retio.or.jp/wp-content/uploads/2025/12/R7_question_answer.pdf": "number",
+  "https://goukaku.retio.or.jp/exam/pass_2026_1_L2mkgU6Vw4/2026question.pdf": "number",
 
   // tsushin1
   "https://dobokujira.com/wp-content/uploads/2025/10/R7_1denkitsushin_01_mondaiA.pdf": "parenthesized-number",

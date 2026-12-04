@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { TAKKEN_2025_QUESTIONS } from "@/data/questions/takken/2025";
+import { TAKKEN_2026_QUESTIONS } from "@/data/questions/takken/2026";
+import { KANRI_EIYOSHI_QUESTIONS } from "@/data/questions/kanri-eiyoshi";
 import eikenQuestions from "@/data/questions/eiken2/2026-session2.json";
 import { isAcceptedAnswer } from "@/lib/questions/answers";
 import { choiceDisplayLabel, formatQuestionAnswerForDisplay, questionChoiceLabels } from "@/lib/questions/display";
@@ -29,6 +31,20 @@ describe("printed choice labels", () => {
     expect(displayQuestionExplanation(q, "正解はウです。正解は3。選択肢ウの理由。記述ウも参照。")).toBe("正解は3です。選択肢3の理由。記述ウも参照。");
     expect(displayQuestionExplanation(q, "正解は3。理由です。", true)).toBe("理由です。");
     expect(displayQuestionExplanation(q, "正解は2。確認対象です。", true)).toBe("正解は2。確認対象です。");
+  });
+
+  it("keeps statement labels distinct from the verified choices on newly added papers", () => {
+    const q35 = TAKKEN_2026_QUESTIONS.find(q => q.qNumber === 35)!;
+    expect(q35.question).toMatch(/\n\s*ア/u);
+    expect(questionChoiceLabels(q35)).toEqual({ ア: "1", イ: "2", ウ: "3", エ: "4" });
+    expect(displayQuestionExplanation(q35, "選択肢アは記述アを含む。")).toBe("選択肢1は記述アを含む。");
+
+    for (const year of [2022, 2023, 2024, 2025, 2026]) {
+      for (const session of ["am", "pm"]) {
+        const question = KANRI_EIYOSHI_QUESTIONS.find(q => q.year === year && q.session === session)!;
+        expect(choiceDisplayLabel(question, "ア")).toBe("(1)");
+      }
+    }
   });
 
   it("reads the base official URL when a question links to a particular PDF page", () => {

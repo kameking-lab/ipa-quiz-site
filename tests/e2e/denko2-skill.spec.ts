@@ -17,6 +17,8 @@ test("skill exam: date → question diagram and figure 2 → official answer →
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/denko2\/skill\/denko2-2024-07-20-skill-03$/);
   await expect(page.getByRole("heading", { name: "問題図" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "図2・端子台などの説明図" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /公式問題図$/ })).toHaveAttribute("loading", "eager");
+  await expect(page.getByRole("img", { name: /公式図2$/ })).toHaveAttribute("loading", "lazy");
   await expect(page.getByRole("heading", { name: "施工条件" })).toBeVisible();
   const answer = page.getByText("公式の解答・完成例を見る");
   await answer.click();

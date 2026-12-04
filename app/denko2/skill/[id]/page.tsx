@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function diagram(src: string, alt: string) {
-  return <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`${alt}を拡大して見る`} className="block overflow-hidden rounded-xl border bg-white p-2 hover:border-blue-600"><Image src={src} alt={alt} width={1200} height={1000} className="h-auto w-full object-contain" unoptimized /></a>;
+function diagram(src: string, alt: string, loading: "eager" | "lazy" = "lazy") {
+  return <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`${alt}を拡大して見る`} className="block overflow-hidden rounded-xl border bg-white p-2 hover:border-blue-600"><Image src={src} alt={alt} width={1200} height={1000} loading={loading} className="h-auto w-full object-contain" unoptimized /></a>;
 }
 
 export default async function Denko2SkillProblemPage({ params }: Props) {
@@ -56,7 +56,7 @@ export default async function Denko2SkillProblemPage({ params }: Props) {
       <section className="mt-6 rounded-2xl border border-slate-200 p-4">
         <h2 className="text-xl font-bold">問題図</h2>
         <p className="mb-3 mt-1 text-sm text-slate-600">配線と寸法は、図をタップして拡大できます。</p>
-        {diagram(problem.diagramImage, `${title}の公式問題図`)}
+        {diagram(problem.diagramImage, `${title}の公式問題図`, "eager")}
         <p className="mt-3 whitespace-pre-line text-sm leading-7">{problem.instructionText}</p>
         <p className="mt-3 whitespace-pre-line text-xs leading-6 text-slate-600">{problem.diagramNotesText}</p>
         {problem.secondFigureImage && <div className="mt-4"><h3 className="mb-2 font-semibold">図2・端子台などの説明図</h3>{diagram(problem.secondFigureImage, `${title}の公式図2`)}</div>}
