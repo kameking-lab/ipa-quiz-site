@@ -1557,7 +1557,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "2023〜2025年度の公式問題150問・正解番号表を掲載し、各年度の解説に法令基準日を表示。",
+    reuseSummary: "2023〜2026年度の公式問題200問・正解番号表を掲載し、各年度の解説に法令基準日を表示。",
 
     remainingWork: [],
 

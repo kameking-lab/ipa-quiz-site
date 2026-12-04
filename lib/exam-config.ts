@@ -1711,7 +1711,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
         }],
     seasons: ["october", "december", "late"],
-    yearRange: { start: 2016, end: 2025 },
+    yearRange: { start: 2016, end: 2026 },
     legacySeasons: ["october"],
     legacyYearRange: { start: 2017, end: 2017 },
 },

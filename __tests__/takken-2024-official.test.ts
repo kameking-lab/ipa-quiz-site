@@ -22,9 +22,9 @@ const source = JSON.parse(readFileSync(
 
 describe("RETIO 2024 takken paper", () => {
   it("describes the expanded collection with a law date for each year", () => {
-    expect(EXAM_CONFIGS.takken.yearRange).toEqual({ start: 2016, end: 2025 });
+    expect(EXAM_CONFIGS.takken.yearRange).toEqual({ start: 2016, end: 2026 });
     const description = examMetaDescription("takken", TAKKEN_QUESTIONS.length);
-    expect(description).toContain("2024・2025年度");
+    expect(description).toContain("2024〜2026年度");
     expect(description).toContain("年度ごとの法令基準日");
     expect(description).not.toContain("2025年4月1日時点の法令基準日");
   });
@@ -33,8 +33,8 @@ describe("RETIO 2024 takken paper", () => {
     expect(source.sourceSha256).toBe("82a95815f991567ebc4982b05a15a71f6ec942bd6794c3bafe3bcf9c2e985bae");
     expect(source.lawReferenceDate).toBe("2024-04-01");
     expect(TAKKEN_2024_QUESTIONS).toHaveLength(50);
-    expect(TAKKEN_QUESTIONS).toHaveLength(600);
-    expect(new Set(TAKKEN_QUESTIONS.map((question) => question.id)).size).toBe(600);
+    expect(TAKKEN_QUESTIONS).toHaveLength(650);
+    expect(new Set(TAKKEN_QUESTIONS.map((question) => question.id)).size).toBe(650);
     expect(TAKKEN_2024_QUESTIONS.map((question) => question.qNumber)).toEqual(
       Array.from({ length: 50 }, (_, index) => index + 1),
     );
