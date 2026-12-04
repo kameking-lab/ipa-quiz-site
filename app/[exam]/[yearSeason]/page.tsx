@@ -187,8 +187,9 @@ export default async function ExamYearSeasonPage({
   const practiceLinks = code === "kaigo" || code === "fp1" || code === "kikenbutsu-otsu4" || code === "judo-seifukushi"
     ? editionPracticeLinks(pool, `/${code}/${yearSeason}`)
     : [];
+  const sessionCodes: ReadonlySet<string> = new Set(sessionMap.keys());
   const videos = listEditionVideos(code, parsed.year, parsed.season)
-    .filter((video) => sessionMap.has(video.sessionCode));
+    .filter((video) => sessionCodes.has(video.sessionCode));
   let sessionGroups: SessionGroup[] = [...sessionMap.entries()].map(
     ([session, items]) => ({
       session,
