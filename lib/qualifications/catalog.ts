@@ -2087,7 +2087,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "2025・2026年の学科I〜IV各年100問と、2024年の学科I（建築計画）25問を収録。計225問の公式問題・正答と独自解説を確認できます。2024年の学科II〜IVと設計製図は対象外です。問題・正答は公式原本、解説は過去問AIの独自作成です。",
+    reuseSummary: "2022年などの学科I〜IVを、公式問題・正答と独自解説付きで収録。問題・正答は公式原本、解説は過去問AIの独自作成です。",
 
     remainingWork: [],
 
