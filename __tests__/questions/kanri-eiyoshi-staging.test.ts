@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import round38Am from "@/data/qualification-staging/kanri-eiyoshi/round38-am.json";
+import round38Pm from "@/data/qualification-staging/kanri-eiyoshi/round38-pm.json";
 import round39Am from "@/data/qualification-staging/kanri-eiyoshi/round39-am.json";
 import round39Pm from "@/data/qualification-staging/kanri-eiyoshi/round39-pm.json";
 import round40Am from "@/data/qualification-staging/kanri-eiyoshi/round40-am.json";
@@ -9,12 +11,15 @@ import officialAnswers from "@/data/qualification-staging/kanri-eiyoshi/official
 import manifest from "@/data/qualification-staging/kanri-eiyoshi/manifest.json";
 import sourceAudit from "@/data/qualification-staging/kanri-eiyoshi/source-audit.json";
 import { KANRI_EIYOSHI_QUESTIONS } from "@/data/questions/kanri-eiyoshi";
+import { getQualificationByExamCode } from "@/lib/qualifications/catalog";
 
 // Independently transcribed from the official 第40回 正答表 (問1→問200).
 const EXPECTED_40 =
   "44355344555211234155254553344212152414524332254253233552215152532241153334525122155132542455244312452431333433554225351245213424541323341522332254511155541313442353342123222142322312244432443431311144";
 const EXPECTED_39 =
   "55554242354434253123521524532335531554353444533444532444451233133313522353512431422114555213355211324443334232242444154242532555433345243451234353533244332515425343333442443333342244233443432323412314";
+const EXPECTED_38 =
+  "55345324441333541525211244134122413534334232455353242313253325435342521222324323334442433353524255344144324224354442324555414553324533121223515212122232541223134253524144244132342243222334434343133324";
 const KEYS = ["ア", "イ", "ウ", "エ", "オ"] as const;
 const DIR = "data/qualification-staging/kanri-eiyoshi";
 
@@ -26,6 +31,8 @@ interface Row {
 }
 
 describe.each([
+  { round: "38", year: 2024, examDate: "2024-03-03", am: round38Am, pm: round38Pm, expected: EXPECTED_38,
+    figures: [3, 5, 48, 57, 67, 85, 92, 100, 138, 148, 166, 167, 174, 175, 178, 179, 180, 182, 187, 192, 194, 195, 196, 197, 198, 199, 200] },
   { round: "39", year: 2025, examDate: "2025-03-02", am: round39Am, pm: round39Pm, expected: EXPECTED_39,
     figures: [4, 5, 47, 66, 67, 93, 121, 139, 148, 159, 161, 166, 167, 171, 172, 174, 175, 176, 177, 182, 188, 191, 192, 196, 199, 200] },
   { round: "40", year: 2026, examDate: "2026-03-01", am: round40Am, pm: round40Pm, expected: EXPECTED_40,
@@ -99,12 +106,63 @@ describe.each([
   });
 });
 
-it("includes both sittings without exclusions or duplicate IDs", () => {
-  expect(manifest.sittings.map(sitting => sitting.round)).toEqual([40, 39]);
+it("includes all three rounds without exclusions or duplicate IDs", () => {
+  expect(manifest.sittings.map(sitting => sitting.round)).toEqual([40, 39, 38]);
   expect(manifest.excludedSittings).toEqual([]);
-  expect(manifest.expectedQuestions).toBe(400);
-  expect(KANRI_EIYOSHI_QUESTIONS).toHaveLength(400);
-  expect(new Set(KANRI_EIYOSHI_QUESTIONS.map(question => question.id)).size).toBe(400);
+  expect(manifest.expectedQuestions).toBe(600);
+  expect(KANRI_EIYOSHI_QUESTIONS).toHaveLength(600);
+  expect(new Set(KANRI_EIYOSHI_QUESTIONS.map(question => question.id)).size).toBe(600);
+});
+
+it("keeps 第38回 provenance on both staging and live questions", () => {
+  const sources = manifest.sourceFiles.filter(source => source.round === 38);
+  expect(sources.map(source => source.kind)).toEqual(["questions-am", "questions-pm", "notice", "answers"]);
+  expect(getQualificationByExamCode("kanri-eiyoshi")).toMatchObject({ status: "live" });
+  for (const row of [...round38Am, ...round38Pm]) {
+    const pdfUrl = sources.find(source => source.kind === `questions-${row.session}`)?.url;
+    const answerUrl = sources.find(source => source.kind === "answers")?.url;
+    expect(row).toMatchObject({
+      publicationStatus: "staging", publicAllowed: false, license: "MHLW-attributed",
+      subject: `第38回 ${row.session === "am" ? "午前" : "午後"}`, sourcePdfUrl: pdfUrl, sourceAnswerUrl: answerUrl,
+    });
+    const projected = KANRI_EIYOSHI_QUESTIONS.find(question => question.id === row.id);
+    expect(projected).toMatchObject({ sourcePdfUrl: pdfUrl, sourceAnswerUrl: answerUrl });
+    expect(projected).not.toHaveProperty("publicationStatus");
+  }
+});
+
+it("preserves 第38回 wrapped cells, symbols and the boundary between choices and figures", () => {
+  expect(round38Am[24].choices.オ).toContain("α─アミラーゼ");
+  expect(round38Am[56].choices.オ).toBe("a：48　b：11　c：0");
+  expect(round38Am[65].choices.オ).toContain("κ─カラギーナン");
+  expect(round38Am[65].choiceExplanations.オ).toContain("κ（カッパ）");
+  expect(round38Pm[117 - 98].choices.ウ).toBe("項目：体重（kg）　入院日：55　4日目：52");
+  expect(round38Pm[138 - 98].choices.イ).toBe("a：脂質　b：動物性たんぱく質　c：エネルギー　d：炭水化物");
+  expect(round38Pm[167 - 98].choices.オ).toBe("⒠");
+  const texts = ([...round38Am, ...round38Pm] as Row[])
+    .map(row => [row.question, row.sharedContext, ...Object.values(row.choices)].join("\n"));
+  expect(texts.some(text => text.includes("68 mL/分/1.73 m²"))).toBe(true);
+  expect(texts.filter(text => /\bm2\b/.test(text))).toEqual([]);
+});
+
+it("preserves the printed 第38回 ammonia units in the live case and follow-up", () => {
+  const caseQuestions = KANRI_EIYOSHI_QUESTIONS.filter(question =>
+    question.year === 2024 && question.qNumber >= 188 && question.qNumber <= 190);
+  expect(caseQuestions).toHaveLength(3);
+  for (const question of caseQuestions) {
+    expect(question.question).toContain("アンモニア 65 μg/dL（基準値 30～80 μg/dL）");
+    expect(question.question).not.toContain("ng/dL");
+  }
+  expect(caseQuestions.find(question => question.qNumber === 190)?.question).toContain("アンモニア 106 μg/dL");
+});
+
+it("makes 第38回 follow-up questions usable without the preceding screen", () => {
+  const live = KANRI_EIYOSHI_QUESTIONS.filter(question => question.year === 2024);
+  const question180 = live.find(question => question.qNumber === 180);
+  expect(question180?.question).toContain("【問179の優先すべき改善項目】たんぱく質量");
+  expect(question180?.imageUrls).toEqual(["/images/questions/kanri-eiyoshi/38-pm-p41.webp"]);
+  expect(live.find(question => question.qNumber === 189)?.question).toContain("Child-Pugh 分類の C");
+  expect(live.find(question => question.qNumber === 195)?.imageUrls).toEqual(["/images/questions/kanri-eiyoshi/38-pm-p52.webp"]);
 });
 
 it("preserves 第39回 wrapped combination cells and the last choice by a shared table", () => {

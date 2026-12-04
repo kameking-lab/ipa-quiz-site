@@ -6,9 +6,11 @@ PDF bytes are temporary and are not committed.
 For --round 40 (default), use PyMuPDF 1.28 and 40_am.pdf, 40_pm.pdf, 40_answers.pdf.
 For --round 39, use the archived 2025 directory with original numeric PDF names
 and Poppler (pdftotext, pdftoppm) plus Pillow for rendering.
+For --round 38, use the archived 2024 directory, pypdfium2 and Pillow for the
+question PDFs (Japanese CID fonts), and Poppler for the answer sheet.
 --render writes page images (webp, 110 dpi, grayscale) for questions whose figures/tables
-are needed, into data/qualification-staging/kanri-eiyoshi/assets/. Round 39
-also copies the assets to public/images/questions/kanri-eiyoshi/.
+are needed, into data/qualification-staging/kanri-eiyoshi/assets/. Rounds 38
+and 39 also copy the assets to public/images/questions/kanri-eiyoshi/.
 """
 import argparse
 import hashlib
@@ -36,6 +38,7 @@ CHART_AXIS_PREFIX = {171: '身長体重'}
 FIG = re.compile(r'^[表図][　 ]')
 CTRL = re.compile(r'[\x00-\x1f]')
 FILES_39 = {'am': '001428960.pdf', 'pm': '001428961.pdf', 'answers': '001466575.pdf'}
+FILES_38 = {'am': '001218343.pdf', 'pm': '001218344.pdf', 'answers': '001232977.pdf'}
 LAYOUT_QUESTION = re.compile(r'^\s*(\d{1,3}) +(.+)$')
 LAYOUT_CHOICE = re.compile(r'^\s*([⑴⑵⑶⑷⑸]) *(.*)$')
 LAYOUT_CAPTION = re.compile(r'^\s*([図表][１-９1-9]?)[ 　]+(\S.*)$')
@@ -69,6 +72,27 @@ WRAPPED_COLUMNS_39 = {
     160: {1: 'merchandising', 2: 'product portfolio management', 3: 'point of sales',
           4: 'place', 5: 'promotion'},
 }
+FIGURE_PAGES_38 = {
+    3: [5], 5: [6], 48: [19], 57: [22], 67: [26], 85: [32], 92: [34],
+    100: [5], 138: [20], 148: [24], 166: [31], 167: [32],
+    174: [37], 175: [37], 178: [40], 179: [41], 180: [41], 182: [44],
+    187: [46], 192: [50], 194: [52], 195: [52], 196: [53], 197: [53],
+    198: [55], 199: [55], 200: [55],
+}
+CONTEXT_FIGURES_38 = {174, 175, 180, 195, 196, 197, 198, 199, 200}
+WRAPPED_CAPTIONS_38 = {5, 67, 198, 199, 200}
+COMBINATION_HEADERS_38 = {
+    5: ('相対危険', '寄与危険割合'), 57: ('a', 'b', 'c'),
+    100: ('刺激', '反応（行動）', '結果（次の刺激）'),
+    117: ('項目', '入院日', '4日目'),
+    122: ('エネルギー（kcal/日）', 'たんぱく質（g/日）'),
+    125: ('エネルギー（kcal/日）', 'たんぱく質（g/日）', '脂肪（g/日）'),
+    126: ('たんぱく質（g/日）', '脂肪（g/日）', '飽和脂肪酸（％E）'),
+    130: ('エネルギー（kcal/日）', 'たんぱく質（g/日）'),
+    138: ('a', 'b', 'c', 'd'),
+    189: ('エネルギー（kcal/日）', 'たんぱく質（g/日）'),
+}
+FIGURE_AFTER_LAST_CHOICE_38 = {57, 100, 138, 148, 166, 167}
 
 
 def sha(data: bytes) -> str:
@@ -359,10 +383,129 @@ def parse_39(pdf, first, last):
         yield row
 
 
+def files_for_round(round_number):
+    return {38: FILES_38, 39: FILES_39}.get(round_number) or {
+        kind: f'40_{kind}.pdf' for kind in ('am', 'pm', 'answers')
+    }
+
+
+def merge_38(lines):
+    text = merge_layout(lines).translate(str.maketrans({'．': '.', '，': ',', '#': '×', '伷': '梗', '伹': '叉', '佂': '釜'}))
+    text = re.sub(r'\bb(?= (?:シート|酸化|溶血|遮断)|─(?:カロテン|グルカン))', 'β', text)
+    text = re.sub(r'a(?=─アミラーゼ|, 25)', 'α', text)
+    text = text.replace('c 線照射', 'γ 線照射').replace('l ─カラギーナン', 'κ─カラギーナン')
+    text = text.replace('アンモニア 65 ng/dL（基準値 30～80 ng/dL）', 'アンモニア 65 μg/dL（基準値 30～80 μg/dL）')
+    text = text.replace('アンモニア 106 ng/dL', 'アンモニア 106 μg/dL')
+    text = re.sub(r'(\b[BG]) ?([1-9][0-9]?)(?=\b|期)', lambda hit: hit[1] + hit[2].translate(
+        str.maketrans('0123456789', '₀₁₂₃₄₅₆₇₈₉')), text)
+    text = re.sub(r'\bm2\b', 'm²', text)
+    return re.sub(r'[ 　]*1 つ選べ。', '１つ選べ。', text)
+
+
+def captions_38(pages, image_pages, number):
+    for image_page in image_pages:
+        lines = pages[image_page - 1]
+        for index, line in enumerate(lines):
+            if hit := LAYOUT_CAPTION.match(line):
+                title = [hit[2]]
+                if number in WRAPPED_CAPTIONS_38:
+                    title.extend(lines[index + 1:index + 2])
+                yield f'{hit[1]}　{merge_38(title)}'
+
+
+def parse_38(pdf, first, last):
+    import pypdfium2
+
+    with pypdfium2.PdfDocument(pdf) as document:
+        pages = [page.get_textpage().get_text_bounded().splitlines() if index >= 3 else []
+                 for index, page in enumerate(document)]
+    lines = [(index, line.strip()) for index, page in enumerate(pages, 1) for line in page[1:]
+             if line.strip() and line.strip() not in ('試験問題は以上です。', '入院日')]
+    starts = []
+    number = first
+    for index, (_, line) in enumerate(lines):
+        if CASE.match(line):
+            starts.append((index, None))
+        elif (hit := re.match(r'^(\d{1,3})[ 　]+(.+)$', line)) and int(hit[1]) == number <= last:
+            starts.append((index, number))
+            number += 1
+    assert number == last + 1, (pdf, number)
+    contexts = {}
+    for (start, number), (end, _) in zip(starts, starts[1:] + [(len(lines), None)]):
+        page, first_line = lines[start]
+        segment = lines[start + 1:end]
+        if number is None:
+            paragraph = []
+            for _, line in segment:
+                if LAYOUT_CAPTION.match(line):
+                    break
+                paragraph.append(line)
+            for member in re.findall(r'「(\d+)」', first_line):
+                contexts[int(member)] = (first_line, merge_38(paragraph), page)
+            continue
+
+        markers = [(index, hit) for index, (_, line) in enumerate(segment)
+                   if (hit := CMARK.match(line))]
+        keys = [NUM[hit[1]] for _, hit in markers]
+        assert keys in ([1, 2, 3, 4], [1, 2, 3, 4, 5]), (number, keys)
+        body = merge_38([re.sub(r'^\d+[ 　]+', '', first_line),
+                         *(line for _, line in segment[:markers[0][0]])])
+        question, _ = re.split(r'(?<=１つ選べ。)', body, maxsplit=1)
+        choices = {}
+        for offset, (index, hit) in enumerate(markers):
+            next_index = markers[offset + 1][0] if offset + 1 < len(markers) else len(segment)
+            parts = [hit[2]]
+            for line_page, line in segment[index + 1:next_index]:
+                if offset == len(markers) - 1 and number in FIGURE_AFTER_LAST_CHOICE_38:
+                    if number == 138:
+                        parts.append(line)
+                    break
+                if LAYOUT_CAPTION.match(line) or line_page != segment[index][0]:
+                    break
+                parts.append(line)
+            cells = [merge_38([cell]) for cell in re.split(r'[ 　]{2,}', clean(parts[0]))]
+            if number == 48:
+                choice = f'構造式{hit[1]}（原本ページ画像の{hit[1]}を参照）'
+            elif headers := COMBINATION_HEADERS_38.get(number):
+                if number == 138:
+                    cells = re.findall(r'動物性たんぱく質|脂質|炭水化物|エネルギー', merge_38(parts))
+                elif number == 117 and len(cells) == 2:
+                    left, right = re.split(r'[ 　]{2,}', clean(parts[0]))
+                    cells = [merge_38([cell]) for cell in (*left.rsplit(' ', 1), right)]
+                elif len(cells) == 1:
+                    cells = cells[0].split()
+                assert len(cells) == len(headers), (number, cells)
+                choice = '　'.join(f'{head}：{cell}' for head, cell in zip(headers, cells))
+            elif number in (101, 103):
+                choice = merge_38(parts).replace('。', '。　―　', 1)
+                choice = re.sub(r'(?<=―)[ 　]+', '　', choice)
+            elif number in (112, 118, 140) and len(cells) == 1:
+                left, right = (parts[0].rsplit(' ', 1) if number == 140 else parts[0].split(' ', 1))
+                choice = f'{merge_38([left])}　―　{merge_38([right, *parts[1:]])}'
+            elif len(cells) > 1 and '組合せ' in question:
+                cells[-1] = merge_38([cells[-1], *parts[1:]])
+                choice = '　―　'.join(cells)
+            else:
+                choice = merge_38(parts)
+            assert choice, number
+            choices[KEYS[offset]] = choice
+        row = {'n': number, 'pages': sorted({page, *(segment[index][0] for index, _ in markers)}),
+               'question': question, 'choices': choices}
+        if number in contexts:
+            row['caseLabel'], row['sharedContext'], case_page = contexts[number]
+            row['pages'] = sorted({*row['pages'], case_page})
+        if image_pages := FIGURE_PAGES_38.get(number):
+            row['pages'] = sorted({*row['pages'], *image_pages})
+            captions = list(captions_38(pages, image_pages, number))
+            if captions:
+                row['contextFigureCaptions' if number in CONTEXT_FIGURES_38 else 'figureCaptions'] = captions
+        yield row
+
+
 def skeleton(src: Path, round_number=40):
-    files = FILES_39 if round_number == 39 else {kind: f'40_{kind}.pdf' for kind in ('am', 'pm', 'answers')}
-    ans = (parse_answers_39 if round_number == 39 else parse_answers)(src / files['answers'])
-    parser = parse_39 if round_number == 39 else parse
+    files = files_for_round(round_number)
+    ans = (parse_answers if round_number == 40 else parse_answers_39)(src / files['answers'])
+    parser = {38: parse_38, 39: parse_39, 40: parse}[round_number]
     rows = []
     for sess, lo, hi in (('am', 1, 97), ('pm', 98, 200)):
         for q in parser(src / files[sess], lo, hi):
@@ -383,6 +526,21 @@ def skeleton(src: Path, round_number=40):
             if 'sharedContext' in q:
                 r['caseLabel'] = q['caseLabel']
                 r['sharedContext'] = q['sharedContext']
+            if round_number == 38:
+                number = q['n']
+                preceding_choices = {
+                    173: (172, '減量計画'), 180: (179, '優先すべき改善項目'),
+                    183: (182, 'インスリン療法開始前の指導'),
+                    184: (183, '低血糖予防の指導'), 200: (199, '社員食堂での取組'),
+                }
+                if number in preceding_choices:
+                    preceding, label = preceding_choices[number]
+                    previous = rows[preceding - 1]
+                    choice = previous['choices'][previous['answer']]
+                    r['sharedContext'] += f'\n\n【問{preceding}の{label}】{choice}'
+                if number in (189, 190):
+                    diagnosis = rows[187]['question'].split('。', 1)[0]
+                    r['sharedContext'] += f'\n\n【問188の精査結果】{diagnosis}。'
             if round_number == 39 and q['n'] == 189:
                 previous = rows[-1]
                 instruction = previous['choices'][previous['answer']]
@@ -403,6 +561,18 @@ def render(src: Path, pages_by_session, round_number=40):
 
     (DEST / 'assets').mkdir(parents=True, exist_ok=True)
     for sess, pages in pages_by_session.items():
+        if round_number == 38:
+            import pypdfium2
+
+            PUBLIC_IMAGES.mkdir(parents=True, exist_ok=True)
+            with pypdfium2.PdfDocument(src / FILES_38[sess]) as document:
+                for page in sorted(pages):
+                    name = f'38-{sess}-p{page:02d}.webp'
+                    asset = DEST / 'assets' / name
+                    document[page - 1].render(scale=110 / 72, grayscale=True).to_pil().save(
+                        asset, 'WEBP', quality=70, method=6)
+                    shutil.copyfile(asset, PUBLIC_IMAGES / name)
+            continue
         if round_number == 39:
             PUBLIC_IMAGES.mkdir(parents=True, exist_ok=True)
             for page in sorted(pages):
@@ -442,7 +612,7 @@ def check(src: Path, round_number=40):
     if answers[str(round_number)] != [row['officialAnswerNumber'] for row in rows]:
         errors.append('official-answers.json differs')
     fields = ('question', 'choices', 'answer', 'officialAnswerNumber', 'sourceTextSha256')
-    if round_number == 39:
+    if round_number in (38, 39):
         fields += ('session', 'sourcePages', 'caseLabel', 'sharedContext', 'figureCaptions', 'contextFigureCaptions')
     for r in rows:
         s = saved.get(r['qNumber'])
@@ -458,7 +628,7 @@ def check(src: Path, round_number=40):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('--round', type=int, choices=[39, 40], default=40)
+    ap.add_argument('--round', type=int, choices=[38, 39, 40], default=40)
     ap.add_argument('--source-dir', required=True, type=Path)
     ap.add_argument('--skeleton', type=Path)
     ap.add_argument('--render', help='JSON {"am":[pages],"pm":[pages]}')
