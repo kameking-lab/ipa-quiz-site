@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import { CurrentLearningLinks } from "@/components/term-relations/CurrentLearningLinks";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
@@ -50,7 +51,7 @@ export async function generateMetadata({
     subtitle: "学習トピック特集",
     body: page.description,
   });
-  const ogImageUrl = `${SITE_BASE_URL}/api/og?${ogParams.toString()}`;
+  const ogImageUrl = socialImageUrl(ogParams);
   return {
     title: page.title,
     description: page.description,
@@ -107,7 +108,7 @@ export default async function KeywordPage({
     subtitle: "学習トピック特集",
     body: page.description,
   });
-  const articleImage = `${SITE_BASE_URL}/api/og?${articleOgParams.toString()}`;
+  const articleImage = socialImageUrl(articleOgParams);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [

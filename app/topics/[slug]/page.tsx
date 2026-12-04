@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
 import { notFound } from "next/navigation";
@@ -58,7 +59,7 @@ export async function generateMetadata({
     body: description,
     count: String(topic.count),
   });
-  const ogImageUrl = `${SITE_BASE_URL}/api/og?${ogParams.toString()}`;
+  const ogImageUrl = socialImageUrl(ogParams);
   return {
     title,
     description,

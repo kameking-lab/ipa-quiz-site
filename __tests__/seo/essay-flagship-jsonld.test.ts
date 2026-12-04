@@ -51,7 +51,7 @@ describe("flagship /essay structured data", () => {
     expect(SOURCE).toContain("openGraph:");
     expect(SOURCE).toContain("twitter:");
     expect(SOURCE).toContain('card: "summary_large_image"');
-    expect(SOURCE).toContain("/api/og?");
+    expect(SOURCE).toContain("socialImageUrl(");
     expect(SOURCE).toContain('type: "essay"');
   });
 
@@ -139,7 +139,7 @@ describe("flagship /essay/[exam]/[questionId] structured data", () => {
     expect(DEEP_SOURCE).toContain("openGraph:");
     expect(DEEP_SOURCE).toContain("twitter:");
     expect(DEEP_SOURCE).toContain('card: "summary_large_image"');
-    expect(DEEP_SOURCE).toContain("/api/og?");
+    expect(DEEP_SOURCE).toContain("socialImageUrl(");
     expect(DEEP_SOURCE).toContain('type: "essay"');
   });
 

@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import { AI_ACCESS_DESCRIPTION, AI_COUNTING_DESCRIPTION, BROWSER_AUDIO_DESCRIPTION, LEGACY_AI_COPY, aiAccessClaimsEnabled } from "@/lib/ai/quota-copy";
 import { AI_QUOTA_COPY } from "@/lib/constants/ai-quota";
 import Link from "@/components/navigation/IntentLink";
@@ -12,12 +13,12 @@ const PAGE_URL = `${SITE_BASE_URL}/about`;
 const PAGE_DESCRIPTION =
   "過去問AIは、IPA・FP・電気・医療・福祉・不動産等の公開過去問を資格ごとに学べるサービスです。各問題に公式出典を表示し、無料の学習機能と月額プランを提供しています。";
 
-const ABOUT_OG_URL = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
+const ABOUT_OG_URL = socialImageUrl({
   type: "home",
   title: "過去問AIについて",
   subtitle: "教育貢献プロジェクト",
   body: "資格別の過去問・復習と、無料枠・月額プランを提供。",
-}).toString()}`;
+});
 
 export const metadata: Metadata = {
   title: "過去問 AI プロジェクトについて",

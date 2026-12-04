@@ -1,3 +1,4 @@
+import { qualificationOgImage } from "@/lib/seo/og-image";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { NextExamSchedule } from "@/components/exam/NextExamSchedule";
 import { RegionalExamScheduleLink } from "@/components/exam/RegionalExamScheduleLink";
@@ -104,14 +105,12 @@ export async function generateMetadata({
     ? `第55〜58回の択一式${count}原問（第56・58回は各全70問）と別掲載の選択式${PUBLISHED_SENTAKU.length}原問を収録。公式正答と解説を確認できます。`
     : examMetaDescription(code, count);
   const { title, description } = examSearchMetadata(code, count + (code === "sharoushi" ? PUBLISHED_SENTAKU.length : 0), coverageDescription);
-  const ogParams = new URLSearchParams({
-    type: "exam",
-    title: entryExamName(code),
-    subtitle: `${entryExamName(code)} 問題一覧`,
-    body: description,
-    count: String(count + (code === "sharoushi" ? PUBLISHED_SENTAKU.length : 0)),
-  });
-  const ogImageUrl = `${SITE_BASE_URL}/api/og?${ogParams.toString()}`;
+  const image = qualificationOgImage(
+    code === "takken" ? "宅建" : examLabel(code),
+    count + (code === "sharoushi" ? PUBLISHED_SENTAKU.length : 0),
+    "exam",
+    code === "literas" ? "公式例題" : "過去問",
+  );
   return {
     title: { absolute: title },
     description,
@@ -123,9 +122,9 @@ export async function generateMetadata({
       type: "website",
       siteName: SITE_NAME,
       locale: "ja_JP",
-      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: title }],
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title, description, images: [ogImageUrl] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 

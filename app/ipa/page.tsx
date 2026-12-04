@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/og-image";
 import { searchBreadcrumbs } from "@/lib/seo/search-breadcrumbs";
 import * as React from "react";
 import Link from "@/components/navigation/IntentLink";
@@ -40,11 +41,14 @@ export const metadata: Metadata = {
   // landing page get the same keyword-rich title/description users see in
   // SERPs, not the generic site-wide fallback.
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: HOME_SOCIAL_TITLE,
     description: HOME_DESCRIPTION,
     url: "/ipa",
   },
   twitter: {
+    card: "summary_large_image",
+    images: [DEFAULT_OG_IMAGE],
     title: HOME_SOCIAL_TITLE,
     description: HOME_DESCRIPTION,
   },

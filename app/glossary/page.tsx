@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import { GlossaryFinder } from "@/components/glossary/GlossaryFinder";
 import { CurrentLearningLinks } from "@/components/term-relations/CurrentLearningLinks";
 import type { Metadata } from "next";
@@ -17,7 +18,7 @@ const OG_IMAGE = (() => {
     subtitle: "情報処理技術者試験 頻出用語",
     body: "30+ 用語を定義・関連トピック・出題傾向とともに整理。",
   });
-  return `${SITE_BASE_URL}/api/og?${params.toString()}`;
+  return socialImageUrl(params);
 })();
 
 export const metadata: Metadata = {

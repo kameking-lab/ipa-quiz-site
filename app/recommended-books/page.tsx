@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
 import { ArrowLeft, BookOpen } from "lucide-react";
@@ -28,11 +29,11 @@ const EXAM_ORDER: ExamCode[] = [
 // Page-specific OG card. The /api/og route reserves a "books" type style for
 // this page; without an explicit images entry the openGraph override would drop
 // the site-wide default image, leaving this page with no social/SERP card.
-const BOOKS_OG_URL = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
+const BOOKS_OG_URL = socialImageUrl({
   type: "books",
   title: "おすすめ問題集・参考書",
   body: "IPA 全13区分の定番問題集・参考書を試験別に厳選。",
-}).toString()}`;
+});
 
 export const metadata: Metadata = {
   title: "IPA試験 おすすめ問題集・参考書",

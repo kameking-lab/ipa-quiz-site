@@ -6,7 +6,7 @@ import { FAQS } from "@/data/faq";
 /**
  * /faq advertised FAQ count must track the registry (review K-2).
  *
- * The OG-image body and meta description used to hardcode "79問" while FAQS
+ * The OG-image count and meta description used to hardcode "79問" while FAQS
  * already held 80 items — an off-by-one that drifts every time a FAQ is added
  * or removed. The page now derives the count from FAQS.length; this pins it so
  * a future hardcode regresses loudly instead of silently going stale.
@@ -20,9 +20,6 @@ describe("/faq metadata — advertised FAQ count tracks the registry", () => {
 
   it("states the live FAQS.length, not a stale literal", () => {
     expect(desc).toContain(`${FAQS.length}問`);
-    // the OG image is /api/og?...&body=...{count} 問 — URLSearchParams encodes
-    // spaces as "+", so normalise before matching.
-    const ogBody = decodeURIComponent(ogImage).replace(/\+/g, " ");
-    expect(ogBody).toContain(`${FAQS.length} 問`);
+    expect(new URL(ogImage).searchParams.get("count")).toBe(String(FAQS.length));
   });
 });

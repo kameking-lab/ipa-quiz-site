@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import type { Metadata } from "next";
 import { HISTORY_PRIVACY_COPY, AI_RATE_LIMIT_PRIVACY_COPY } from "@/lib/privacy/disclosure";
 import Link from "@/components/navigation/IntentLink";
@@ -11,12 +12,12 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import { buildWebPageNode } from "@/lib/seo/structured-data";
 
-const TRANSPARENCY_OG_URL = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
+const TRANSPARENCY_OG_URL = socialImageUrl({
   type: "default",
   title: "運営の透明性レポート",
   subtitle: "運営方針と公開指標",
   body: "運営方針・利用指標・AI の使い方を公開。",
-}).toString()}`;
+});
 
 export const metadata: Metadata = {
   title: "運営の透明性レポート",

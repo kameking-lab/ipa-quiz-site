@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import type { Metadata } from "next";
 import { AI_RATE_LIMIT_PRIVACY_COPY } from "@/lib/privacy/disclosure";
 import Link from "@/components/navigation/IntentLink";
@@ -21,12 +22,12 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import { buildWebPageNode } from "@/lib/seo/structured-data";
 
-const PRIVACY_OG_URL = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
+const PRIVACY_OG_URL = socialImageUrl({
   type: "default",
   title: "プライバシーポリシー",
   subtitle: "データ保護方針",
   body: "匿名利用の学習履歴はブラウザに保存。クラウド同期・AI 利用時のデータ管理・Cookie・削除方法について。",
-}).toString()}`;
+});
 
 const PRIVACY_DESC =
   "過去問AI のプライバシーポリシー。匿名利用の学習履歴はブラウザに保存。ログイン時のクラウド同期・AI コパイロット利用時のデータ送信・Cookie・データ削除方法について。";

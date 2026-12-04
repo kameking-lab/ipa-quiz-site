@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
 import { Badge } from "@/components/ui/badge";
@@ -6,12 +7,12 @@ import { ContactForm } from "./ContactForm";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 
-const CONTACT_OG_URL = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
+const CONTACT_OG_URL = socialImageUrl({
   type: "default",
   title: "お問い合わせ",
   subtitle: "教育貢献プロジェクト",
   body: "改善要望・バグ報告・教育機関活用ご相談・メディア対応。すべての投稿に目を通します。",
-}).toString()}`;
+});
 
 export const metadata: Metadata = {
   title: "お問い合わせ",

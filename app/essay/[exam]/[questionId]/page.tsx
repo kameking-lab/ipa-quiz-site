@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { ContentPage } from "@/mobile/server/ContentPage";
 import type { Metadata } from "next";
@@ -45,11 +46,11 @@ export async function generateMetadata({
   const title = `${examLabel(q.exam)} 独自論述練習 ${formatYearSeason(q.year, q.season)} 問${q.qNumber}`;
   const description = `${q.title} — 論述の練習問題と設問ア・イ・ウの解答骨子。`;
   const canonical = `/essay/${q.exam}/${q.id}`;
-  const ogImage = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
+  const ogImage = socialImageUrl({
     type: "essay",
     title: `${examLabel(q.exam)} 午後II 問${q.qNumber}`,
     body: q.title,
-  }).toString()}`;
+  });
   return {
     title,
     description,

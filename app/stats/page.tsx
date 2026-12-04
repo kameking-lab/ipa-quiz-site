@@ -1,3 +1,4 @@
+import { socialImageUrl } from "@/lib/seo/og-image";
 import type { Metadata } from "next";
 import { HISTORY_PRIVACY_COPY, AI_RATE_LIMIT_PRIVACY_COPY } from "@/lib/privacy/disclosure";
 import { getHomeDirectory } from "@/lib/home/home-directory";
@@ -38,12 +39,12 @@ import {
 } from "./StatsCharts";
 import { ViewTracker } from "@/components/analytics/ViewTracker";
 
-const STATS_OG_URL = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
+const STATS_OG_URL = socialImageUrl({
   type: "default",
   title: "公開統計ダッシュボード",
   subtitle: "透明性レポート",
   body: "検索表示回数・問題数・AI 利用状況をリアルタイム公開。教育貢献プロジェクトの運営状況をオープンに。",
-}).toString()}`;
+});
 
 export const metadata: Metadata = {
   title: "公開統計ダッシュボード",
