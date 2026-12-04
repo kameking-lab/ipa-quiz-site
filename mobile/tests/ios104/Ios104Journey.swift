@@ -46,11 +46,15 @@ final class Ios104Journey: XCTestCase {
 
     private func revealPlayerControl(_ control: XCUIElement) {
         let screen = app.frame
-        for _ in 0..<3 {
+        let upper = app.coordinate(withNormalizedOffset: CGVector(dx: 0.11, dy: 0.41))
+        let lower = app.coordinate(withNormalizedOffset: CGVector(dx: 0.11, dy: 0.64))
+        for _ in 0..<4 {
             let center = control.frame.midY
-            if center < screen.minY + screen.height * 0.22 { app.swipeDown() }
-            else if center > screen.maxY - screen.height * 0.22 { app.swipeUp() }
-            else { break }
+            if center < screen.minY + screen.height * 0.25 {
+                upper.press(forDuration: 0.05, thenDragTo: lower, withVelocity: .slow, thenHoldForDuration: 0.1)
+            } else if center > screen.maxY - screen.height * 0.25 {
+                lower.press(forDuration: 0.05, thenDragTo: upper, withVelocity: .slow, thenHoldForDuration: 0.1)
+            } else { break }
         }
     }
 
@@ -58,7 +62,8 @@ final class Ios104Journey: XCTestCase {
         let control = app.buttons[label]
         _ = try XCTUnwrap(control.waitForExistence(timeout: 10) ? control : nil, "Missing playback button: \(label)")
         revealPlayerControl(control)
-        tap(control)
+        _ = try XCTUnwrap(control.isHittable ? control : nil, "Could not reveal playback button: \(label)")
+        control.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
     }
 
     private func movePosition(_ fraction: CGFloat) {
@@ -246,8 +251,8 @@ final class Ios104Journey: XCTestCase {
         tap("資格に戻る")
         openListening()
         try tapPlayerButton("再生")
-        let fullChapter = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "問1[1-6]")).firstMatch
-        _ = try XCTUnwrap(fullChapter.waitForExistence(timeout: 15) ? fullChapter : nil, "Member audio did not continue past the free limit")
+        let fullSlider = app.sliders.matching(NSPredicate(format: "label == %@ AND value ENDSWITH %@", "再生位置", " / 1:00")).firstMatch
+        _ = try XCTUnwrap(fullSlider.waitForExistence(timeout: 15) ? fullSlider : nil, "Member audio did not open the full recording")
         try tapPlayerButton("一時停止")
         movePosition(0.94)
         XCTAssertTrue(text("問16").waitForExistence(timeout: 10))
