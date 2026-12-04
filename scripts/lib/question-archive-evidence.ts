@@ -8,6 +8,7 @@ const JAFP = ["jafp.or.jp", "www.jafp.or.jp"];
 const JEMAI = ["www.jemai.or.jp"];
 const SSSC = ["www.sssc.or.jp", "www.jaswe.jp"];
 const HOYOKYO = ["www.hoyokyo.or.jp"];
+const RAW_ARCHIVE_HOSTS = ["www.sssc.or.jp", ...HOYOKYO, "www.mhlw.go.jp"];
 const HOIKUSHI_ANSWER_PAGES: Readonly<Record<string, number>> = {
   "2023-early": 47, "2023-late": 48, "2024-early": 49,
   "2024-late": 50, "2025-early": 51, "2025-late": 52,
@@ -137,12 +138,13 @@ function officialPdfUrl(raw: string | undefined, hosts: readonly string[]) {
 }
 
 function captureOriginal(raw: string | undefined): string | undefined {
-  const capture = /^https:\/\/web\.archive\.org\/web\/(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:id_)?\/(https?:\/\/.+)$/u.exec(raw ?? "");
+  const capture = /^https:\/\/web\.archive\.org\/web\/(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(id_)?\/(https?:\/\/.+)$/u.exec(raw ?? "");
   if (!capture || !parseUrl(raw)) return;
-  const [, year, month, day, hour, minute, second] = capture;
+  const [, year, month, day, hour, minute, second, rawMode, original] = capture;
+  if (rawMode && !RAW_ARCHIVE_HOSTS.includes(parseUrl(original)?.hostname ?? "")) return;
   const iso = `${year}-${month}-${day}T${hour}:${minute}:${second}.000Z`;
   const date = new Date(iso);
-  return Number.isFinite(date.getTime()) && date.toISOString() === iso ? capture[7] : undefined;
+  return Number.isFinite(date.getTime()) && date.toISOString() === iso ? original : undefined;
 }
 
 function verifiedDocument(
