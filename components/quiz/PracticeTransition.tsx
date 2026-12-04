@@ -40,12 +40,13 @@ export function PracticeDailyLimit({ resumeHref, exam, freeDaily = PLAN_OFFER.fr
     const todayStart = Date.parse(`${today}T00:00:00+09:00`);
     const answers = latestAnswers(createHistoryStore().getAllEntries().filter(entry => entry.at >= todayStart), now.getTime());
     const correct = [...answers.values()].filter(answer => answer.correct).length;
-    const examFullMonth = typeof document === "undefined" || !document.documentElement.hasAttribute("data-exam-end-legacy");
+    const root = typeof document === "undefined" ? undefined : document.documentElement;
+    const examFullMonth = !root?.hasAttribute("data-exam-end-legacy");
     const firstExamDate = firstCheckoutExamDate(now, examFullMonth);
     return {
       now,
       correct: free === PLAN_OFFER.freeDaily && answers.size === free && correct >= 5 ? correct : null,
-      native: nativeClient(),
+      native: nativeClient() || root?.classList.contains("native-app") === true,
       examFullMonth,
       firstExamDate,
       planDate: readCheckoutExamPlan(firstExamDate, exam)?.examDate,

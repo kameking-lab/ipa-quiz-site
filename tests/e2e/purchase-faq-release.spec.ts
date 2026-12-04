@@ -10,7 +10,7 @@ test("purchase offer is one button with one line of terms, and the full conditio
   await page.goto("/billing");
   const offer = page.locator('section[aria-labelledby="monthly-price"]');
   await expect(offer).toContainText("月額980円（税込）");
-  await expect(offer.getByText(/毎月自動更新/)).toBeVisible();
+  await expect(offer.getByText("継続する場合は毎月自動更新。解約は契約管理から。", { exact: true })).toBeVisible();
   await expect(offer.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", "/terms");
   await expect(offer.getByRole("link", { name: "プライバシーポリシー" })).toHaveAttribute("href", "/privacy");
   await expect(offer.getByText(/返信を受けて内容を確認してから|申込前に返信/)).toHaveCount(0);
@@ -19,8 +19,10 @@ test("purchase offer is one button with one line of terms, and the full conditio
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await terms.click();
   await expect(page.getByRole("heading", { name: /特定商取引法に基づく表示/ })).toBeVisible();
-  await expect(page.getByText(/法令上の権利は制限しません/)).toBeVisible();
-  await expect(page.getByText(/日割返金はありません/)).toBeVisible();
+  const refund = page.locator("dl > div").filter({ has: page.getByText("返金・異議申し立て", { exact: true }) });
+  await expect(refund).toBeVisible();
+  await expect(refund).toContainText("法令上の権利は制限しません");
+  await expect(refund).toContainText("日割返金はありません");
   await expect(page.getByText(/ご請求があれば遅滞なく開示します/)).toBeVisible();
 });
 
