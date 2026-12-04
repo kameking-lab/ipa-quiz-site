@@ -24,7 +24,7 @@ def xcrun(*args):
 
 def make_audio():
     root = Path("build/ios104-fixture")
-    for name, length in (("sample", 28), ("full", 45)):
+    for name, length in (("sample", 28), ("full", 60)):
         # Short tones at each boundary let the simulator exercise actual background media.
         with wave.open(str(root / f"ios104-{name}.wav"), "wb") as sound:
             sound.setparams((1, 2, 8000, 0, "NONE", "not compressed"))

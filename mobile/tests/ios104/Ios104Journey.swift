@@ -1,6 +1,8 @@
+import Darwin
 import StoreKitTest
 import XCTest
 
+@MainActor
 final class Ios104Journey: XCTestCase {
     private let app = XCUIApplication(bundleIdentifier: "jp.kakomon-ai.app")
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -12,17 +14,63 @@ final class Ios104Journey: XCTestCase {
         add(shot)
     }
 
-    private func tap(_ label: String, timeout: TimeInterval = 15, file: StaticString = #filePath, line: UInt = #line) {
-        let element = app.buttons[label].exists ? app.buttons[label] : app.links[label].exists ? app.links[label] : app.buttons[label]
-        XCTAssertTrue(element.waitForExistence(timeout: timeout), label, file: file, line: line)
-        element.tap()
+    private func text(_ label: String) -> XCUIElement {
+        app.staticTexts[label]
     }
 
     private func button(in application: XCUIApplication, matching pattern: String) -> XCUIElement {
         application.buttons.matching(NSPredicate(format: "label MATCHES[c] %@", pattern)).firstMatch
     }
 
-    @MainActor func testJourney() async throws {
+    private func tap(_ element: XCUIElement, scrollDown: Bool = true, file: StaticString = #filePath, line: UInt = #line) {
+        for _ in 0..<4 where !element.isHittable {
+            if scrollDown { app.swipeUp() } else { app.swipeDown() }
+        }
+        XCTAssertTrue(element.isHittable, "Unreachable: \(element)", file: file, line: line)
+        element.tap()
+    }
+
+    private func tap(_ label: String, scrollDown: Bool = true, file: StaticString = #filePath, line: UInt = #line) {
+        let element = app.links[label].exists ? app.links[label] : app.buttons[label]
+        XCTAssertTrue(element.waitForExistence(timeout: 15), label, file: file, line: line)
+        tap(element, scrollDown: scrollDown, file: file, line: line)
+    }
+
+    private func openListening() {
+        let entry = button(in: app, matching: "^聞き流し.*")
+        XCTAssertTrue(entry.waitForExistence(timeout: 15))
+        tap(entry)
+        XCTAssertTrue(text("聞き流し").waitForExistence(timeout: 10))
+    }
+
+    private func movePosition(_ fraction: CGFloat) {
+        let slider = app.sliders["再生位置"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 10))
+        for _ in 0..<3 where !slider.isHittable { app.swipeDown() }
+        XCTAssertTrue(slider.isHittable)
+        slider.adjust(toNormalizedSliderPosition: fraction)
+    }
+
+    private func lockState(_ token: Int32, isLocked: Bool) async throws {
+        for _ in 0..<20 {
+            var state: UInt64 = 0
+            XCTAssertEqual(notify_get_state(token, &state), 0)
+            if (state != 0) == isLocked { return }
+            try await Task.sleep(nanoseconds: 250_000_000)
+        }
+        XCTFail("Simulator did not reach expected lock state: \(isLocked)")
+    }
+
+    private func elapsed() throws -> Int {
+        let clock = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", #"\d+:\d{2} / \d+:\d{2}"#)).firstMatch
+        XCTAssertTrue(clock.waitForExistence(timeout: 10))
+        let time = try XCTUnwrap(clock.label.split(separator: " ").first)
+        let parts = time.split(separator: ":").compactMap { Int($0) }
+        XCTAssertEqual(parts.count, 2)
+        return parts[0] * 60 + parts[1]
+    }
+
+    func testJourney() async throws {
         continueAfterFailure = false
         let file = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "Ios104", withExtension: "storekit"))
         let store = try SKTestSession(contentsOf: file)
@@ -33,83 +81,152 @@ final class Ios104Journey: XCTestCase {
         app.launchArguments = ["-ios104-simulator", "-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
         if ProcessInfo.processInfo.environment["IOS104_MAX_TEXT"] == "1" { app.launchArguments.append("-ios104-max-text") }
         app.launch()
-        XCTAssertTrue(app.staticTexts["資格を選ぶ"].waitForExistence(timeout: 30))
+        XCTAssertTrue(text("資格を選ぶ").waitForExistence(timeout: 30))
         save("01-first-launch")
         tap("FP2級")
         save("02-qualification")
-        let youtubeCard = app.links.matching(NSPredicate(format: "label CONTAINS %@", "YouTubeで見る")).firstMatch
-        XCTAssertTrue(youtubeCard.waitForExistence(timeout: 15))
-        for _ in 0..<3 where !youtubeCard.isHittable { app.swipeUp() }
-        XCTAssertTrue(youtubeCard.isHittable)
-        youtubeCard.tap()
-        let closeYoutube = button(in: app, matching: "^(完了|Done|閉じる|Close)$")
-        XCTAssertTrue(closeYoutube.waitForExistence(timeout: 20), "YouTube did not open in the in-app browser")
-        let youtubeDomain = app.descendants(matching: .any).matching(NSPredicate(
-            format: "label CONTAINS[c] %@ OR value CONTAINS[c] %@", "youtube.com", "youtube.com"
-        )).firstMatch
-        XCTAssertTrue(youtubeDomain.waitForExistence(timeout: 20))
-        save("02a-youtube-open")
-        closeYoutube.tap()
-        XCTAssertTrue(youtubeCard.waitForExistence(timeout: 15))
-        XCTAssertTrue(app.staticTexts["過去問・解説"].exists)
-        save("02b-youtube-return")
-        let startQuiz = app.buttons["今すぐ解く"]
-        for _ in 0..<3 where !startQuiz.isHittable { app.swipeDown() }
         tap("今すぐ解く")
         for question in 1...10 {
-            XCTAssertTrue(app.staticTexts["問\(question)"].waitForExistence(timeout: 15))
+            XCTAssertTrue(text("問\(question)").waitForExistence(timeout: 15))
             tap("解答する")
-            XCTAssertTrue(app.staticTexts["正解"].waitForExistence(timeout: 10))
+            XCTAssertTrue(text("正解").waitForExistence(timeout: 10))
             save(String(format: "03-answer-%02d", question))
             tap(question == 10 ? "結果を見る" : "次の問題")
         }
-        XCTAssertTrue(app.staticTexts["10問中10問正解"].waitForExistence(timeout: 15))
+        XCTAssertTrue(text("10問中10問正解").waitForExistence(timeout: 15))
         save("04-result")
+
+        let freeLimit = text("今日の無料10問はここまで")
+        let reportAd = app.links["広告を報告"]
         tap("次の問題へ")
-        let closeAd = button(in: app, matching: ".*(close|閉じる).*")
-        XCTAssertTrue(closeAd.waitForExistence(timeout: 50), "Google interstitial test ad did not open")
+        XCTAssertTrue(freeLimit.waitForExistence(timeout: 15), "Install day must have zero interstitials")
+        XCTAssertFalse(reportAd.exists)
+        save("05a-first-day-no-ad")
+        tap("翌日に進める")
+        XCTAssertTrue(text("翌日に変更しました").waitForExistence(timeout: 10))
+        tap("結果に戻る", scrollDown: false)
+        tap("次の問題へ")
+        let closeAd = button(in: app, matching: ".*(close|閉じる|閉じて).*")
+        XCTAssertTrue(closeAd.waitForExistence(timeout: 60), "Google interstitial test ad did not open")
         save("05-google-test-ad")
         closeAd.tap()
-        XCTAssertTrue(app.links["広告を報告"].waitForExistence(timeout: 15))
+        XCTAssertTrue(reportAd.waitForExistence(timeout: 15))
         save("06-ad-dismissed")
         tap("次の問題へ")
-        XCTAssertTrue(app.staticTexts["今日の無料10問はここまで"].waitForExistence(timeout: 15))
+        XCTAssertTrue(freeLimit.waitForExistence(timeout: 15))
+        tap("結果に戻る")
+        tap("次の問題へ")
+        XCTAssertTrue(freeLimit.waitForExistence(timeout: 15), "Only one interstitial per Japan calendar day")
+        XCTAssertFalse(reportAd.exists)
         save("07-free-limit")
 
         tap("月額プランを開く")
-        let cancel = button(in: springboard, matching: ".*(キャンセル|Cancel|閉じる|Close).*")
-        let localCancel = button(in: app, matching: ".*(キャンセル|Cancel|閉じる|Close).*")
-        let cancelPurchase = cancel.waitForExistence(timeout: 12) ? cancel : localCancel
-        XCTAssertTrue(cancelPurchase.waitForExistence(timeout: 12), "StoreKit Testing confirmation did not open")
+        let cancelPattern = "^(キャンセル|Cancel|閉じる|Close)$"
+        let localCancel = button(in: app, matching: cancelPattern)
+        let systemCancel = button(in: springboard, matching: cancelPattern)
+        let cancel = localCancel.waitForExistence(timeout: 10) ? localCancel : systemCancel
+        XCTAssertTrue(cancel.waitForExistence(timeout: 15), "StoreKit Testing confirmation did not open")
         XCTAssertFalse(springboard.staticTexts.containing(NSPredicate(format: "label CONTAINS[c] %@", "Apple Account")).firstMatch.exists,
                        "StoreKit Testing must use the local fixture")
         save("08-storekit-sheet")
-        cancelPurchase.tap()
+        cancel.tap()
         tap("資格に戻る")
-        let listeningEntry = button(in: app, matching: "^聞き流し.*")
-        XCTAssertTrue(listeningEntry.waitForExistence(timeout: 15))
-        listeningEntry.tap()
+        openListening()
         tap("再生")
-        XCTAssertTrue(app.staticTexts["問2"].waitForExistence(timeout: 20))
+        XCTAssertTrue(text("問2").waitForExistence(timeout: 15))
         save("09-playing")
+        tap("一時停止")
+        XCTAssertTrue(app.buttons["再生"].waitForExistence(timeout: 10))
+        movePosition(0.76)
+        XCTAssertTrue(text("問8").waitForExistence(timeout: 10))
+        save("09a-position-changed")
+        tap("15秒戻る")
+        XCTAssertTrue(text("問2").waitForExistence(timeout: 10))
+        tap("次の問題")
+        XCTAssertTrue(text("問3").waitForExistence(timeout: 10))
+        let speed = app.descendants(matching: .any)["再生速度"].firstMatch
+        XCTAssertTrue(speed.waitForExistence(timeout: 10))
+        tap(speed)
+        let speedWheel = app.pickerWheels.firstMatch
+        if speedWheel.waitForExistence(timeout: 3) {
+            speedWheel.adjust(toPickerWheelValue: "1.5倍")
+            let done = button(in: app, matching: "^(完了|Done)$")
+            if done.exists { done.tap() }
+        } else {
+            let faster = app.descendants(matching: .any)["1.5倍"].firstMatch
+            XCTAssertTrue(faster.waitForExistence(timeout: 5))
+            faster.tap()
+        }
+        XCTAssertTrue((speed.value as? String)?.contains("1.5") == true || text("1.5倍").exists)
+        save("09b-speed")
+        movePosition(0.92)
+        XCTAssertTrue(text("問10").waitForExistence(timeout: 8))
+        tap("再生")
+        XCTAssertTrue(text("無料の10問を聞き終えました").waitForExistence(timeout: 12))
+        XCTAssertFalse(text("問11").exists)
+        save("09c-sample-end")
+        tap("閉じる", scrollDown: false)
+
+        store.disableDialogs = true
+        _ = try await store.buyProduct(identifier: "ios104.fixture.monthly")
+        tap("会員状態を確認")
+        XCTAssertTrue(text("月額プラン利用中").waitForExistence(timeout: 15))
+        tap("資格に戻る")
+        openListening()
+        tap("再生")
+        XCTAssertTrue(text("問12").waitForExistence(timeout: 15))
+        tap("一時停止")
+        movePosition(0.92)
+        XCTAssertTrue(text("問16").waitForExistence(timeout: 10))
+        save("09d-member-full")
+        movePosition(0.1)
+        tap("再生")
+        let beforeLock = try elapsed()
+
         XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 5))
         save("10-home-background")
-        try await Task.sleep(nanoseconds: 4_000_000_000)
+        var token: Int32 = 0
+        XCTAssertEqual(notify_register_check("com.apple.springboard.lockstate", &token), 0)
+        defer { notify_cancel(token) }
+        let lock = NSSelectorFromString("pressLockButton")
+        let device = XCUIDevice.shared
+        XCTAssertTrue(device.responds(to: lock), "Simulator lock control is unavailable")
+        _ = device.perform(lock)
+        try await lockState(token, isLocked: true)
+        try await Task.sleep(nanoseconds: 6_000_000_000)
+        save("10a-locked")
+        device.press(.home)
+        try await Task.sleep(nanoseconds: 1_000_000_000)
+        device.press(.home)
+        try await lockState(token, isLocked: false)
         app.activate()
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "問([3-9]|10)")).firstMatch.waitForExistence(timeout: 8))
+        let progressed = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "問([3-9]|1[0-6])")).firstMatch
+        XCTAssertTrue(progressed.waitForExistence(timeout: 8))
+        let afterLock = try elapsed()
+        XCTAssertGreaterThanOrEqual(afterLock - beforeLock, 6)
+        tap("一時停止")
         save("11-background-progress")
         app.terminate()
         app.launch()
         tap("FP2級")
         XCTAssertTrue(button(in: app, matching: "^聞き流し.*続きから.*").waitForExistence(timeout: 20))
+        openListening()
+        tap("再生")
+        XCTAssertTrue(app.buttons["一時停止"].waitForExistence(timeout: 10))
+        let restored = try elapsed()
+        XCTAssertGreaterThanOrEqual(restored, afterLock)
         save("12-resume-after-relaunch")
+        tap("一時停止")
+        tap("閉じる", scrollDown: false)
+        store.clearTransactions()
 
         tap("今すぐ解く")
         for index in 1...10 {
             tap("解答する")
             tap(index == 10 ? "結果を見る" : "次の問題")
         }
-        tap("本日の無料枠を確認")
+        tap("次の問題へ")
         tap("明日また無料で10問")
         let allow = button(in: springboard, matching: "^(許可|Allow)$")
         if allow.waitForExistence(timeout: 5) { allow.tap() }
@@ -117,7 +234,7 @@ final class Ios104Journey: XCTestCase {
             let localAllow = button(in: app, matching: "^(許可|Allow)$")
             if localAllow.exists { localAllow.tap() }
         }
-        XCTAssertTrue(app.staticTexts["明日のお知らせを予約しました"].waitForExistence(timeout: 15))
+        XCTAssertTrue(text("明日のお知らせを予約しました").waitForExistence(timeout: 15))
         tap("通知予約を確認")
         let reminderLabel = "今日の10問が使えます "
         let notification = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", reminderLabel)).firstMatch
@@ -126,20 +243,38 @@ final class Ios104Journey: XCTestCase {
         let tomorrow = try XCTUnwrap(Calendar.current.date(byAdding: .day, value: 1, to: Date()))
         XCTAssertTrue(Calendar.current.isDate(scheduledAt, inSameDayAs: tomorrow))
         save("13-notification-reserved")
-        tap("資格に戻る")
-        listeningEntry.tap()
+
+        tap("資格に戻る", scrollDown: false)
+        let youtubeCard = app.links.matching(NSPredicate(format: "label CONTAINS %@", "YouTubeで見る")).firstMatch
+        XCTAssertTrue(youtubeCard.waitForExistence(timeout: 15))
+        tap(youtubeCard)
+        let closeYoutube = button(in: app, matching: "^(完了|Done|閉じる|Close)$")
+        XCTAssertTrue(closeYoutube.waitForExistence(timeout: 20), "YouTube did not open in the in-app browser")
+        let youtubeDomain = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label CONTAINS[c] %@ OR value CONTAINS[c] %@", "youtube.com", "youtube.com"
+        )).firstMatch
+        XCTAssertTrue(youtubeDomain.waitForExistence(timeout: 20))
+        save("14-youtube-open")
+        closeYoutube.tap()
+        XCTAssertTrue(youtubeCard.waitForExistence(timeout: 15))
+        XCTAssertTrue(text("過去問・解説").exists)
+        save("15-youtube-return")
+        for _ in 0..<3 { app.swipeDown() }
+        openListening()
         tap("再生")
-        tap("閉じる")
+        XCTAssertTrue(app.buttons["一時停止"].waitForExistence(timeout: 10))
+        tap("閉じる", scrollDown: false)
         tap("接続を切る")
-        listeningEntry.tap()
-        XCTAssertTrue(app.staticTexts["オフラインです。接続が戻ったら再開できます。"].waitForExistence(timeout: 10))
-        save("14-offline")
-        tap("閉じる")
+        for _ in 0..<3 { app.swipeDown() }
+        openListening()
+        XCTAssertTrue(text("オフラインです。接続が戻ったら再開できます。").waitForExistence(timeout: 10))
+        save("16-offline")
+        tap("閉じる", scrollDown: false)
         tap("接続を戻す")
-        store.disableDialogs = true
-        _ = try await store.buyProduct(identifier: "ios104.fixture.monthly")
-        tap("会員状態を確認")
-        XCTAssertTrue(app.staticTexts["月額プラン利用中"].waitForExistence(timeout: 15))
-        save("15-member")
+        for _ in 0..<3 { app.swipeDown() }
+        openListening()
+        tap("再生")
+        XCTAssertTrue(app.buttons["一時停止"].waitForExistence(timeout: 10))
+        save("17-online-resumed")
     }
 }

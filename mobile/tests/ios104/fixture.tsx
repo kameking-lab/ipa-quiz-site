@@ -14,13 +14,14 @@ const demo = {
   exam: "fixture",
   title: "ファイナンシャル・プランニング技能検定2級",
   edition: "2025年度",
-  duration: 45,
+  duration: 60,
   sampleDuration: 28,
   sample: "https://fixture.public.blob.vercel-storage.com/ios-audio/ios104-test.sample.m4a",
   chapters: Array.from({ length: 16 }, (_, i) => ({ question: i + 1, start: 3 + i * 2.5 })),
 };
 const simulator = registerPlugin<{
   showAd(): Promise<{ dismissed: boolean; showPlanHint: boolean }>;
+  advanceAdDay(): Promise<void>;
   purchase(): Promise<{ member: boolean }>;
   member(): Promise<{ member: boolean }>;
   network(input: { online: boolean }): Promise<void>;
@@ -63,6 +64,9 @@ function Fixture() {
 
   useEffect(() => {
     document.documentElement.classList.add("native-app");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.classList.toggle("dark", dark);
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
     if (textScale === "max") document.documentElement.style.fontSize = "200%";
     const followLink = (event: MouseEvent) => {
       const anchor = (event.target as Element)?.closest?.<HTMLAnchorElement>("a[href]");
@@ -79,6 +83,8 @@ function Fixture() {
     document.addEventListener("click", followLink, true);
     return () => document.removeEventListener("click", followLink, true);
   }, [textScale]);
+
+  useEffect(() => { window.scrollTo(0, 0); }, [view]);
 
   async function purchase() {
     try {
@@ -126,15 +132,19 @@ function Fixture() {
           show: () => simulator.showAd().catch(error => { setStatus(String(error)); return { dismissed: false }; }),
         }}
         correct={10} onContinue={() => setView("limit")} backHref="#" backLabel="終了" />
-        <button className={button} onClick={() => setView("limit")}>本日の無料枠を確認</button>
       </>}
       {view === "limit" && <>
         <h1 className="text-2xl font-bold">今日の無料10問はここまで</h1>
         <button className={cta} onClick={() => void purchase()}>月額プランを開く</button>
         <FreePracticeReminder />
         <button className={button} onClick={() => setView("exam")}>資格に戻る</button>
+        <button className={button} onClick={() => setView("result")}>結果に戻る</button>
+        <button className={button} onClick={() => void simulator.advanceAdDay().then(() => setStatus("翌日に変更しました"))}>翌日に進める</button>
       </>}
-      {view === "member" && <h1 className="text-2xl font-bold">月額プラン利用中</h1>}
+      {view === "member" && <>
+        <h1 className="text-2xl font-bold">月額プラン利用中</h1>
+        <button className={button} onClick={() => setView("exam")}>資格に戻る</button>
+      </>}
       {!screenshot && <>
         <button className={button} onClick={() => void simulator.pending().then(result => setStatus(
           result.body && result.date ? `${result.body} ${result.date}` : "通知予約なし"

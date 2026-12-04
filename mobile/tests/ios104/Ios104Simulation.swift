@@ -12,6 +12,7 @@ final class Ios104Simulation: CAPPlugin, CAPBridgedPlugin, FullScreenContentDele
     let jsName = "Ios104Simulation"
     let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "showAd", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "advanceAdDay", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "purchase", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "member", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "pending", returnType: CAPPluginReturnPromise),
@@ -24,11 +25,26 @@ final class Ios104Simulation: CAPPlugin, CAPBridgedPlugin, FullScreenContentDele
     private let productId = "ios104.fixture.monthly"
     private var previewAd: InterstitialAd?
     private var adCall: CAPPluginCall?
+    private let installed = ISO8601DateFormatter().date(from: "2026-12-05T23:59:59+09:00")!
+    private var clockOffset: TimeInterval = 0
+    private var displayed: [Date] = []
+    private var now: Date { installed.addingTimeInterval(clockOffset) }
+
+    @objc func advanceAdDay(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard Self.isFixture(self.bridge?.webView?.url) else { call.reject("fixture unavailable"); return }
+            self.clockOffset = 2
+            call.resolve()
+        }
+    }
 
     @objc func showAd(_ call: CAPPluginCall) {
         Task { @MainActor in
             guard Self.isFixture(bridge?.webView?.url), let host = bridge?.viewController, adCall == nil else {
                 call.reject("fixture unavailable"); return
+            }
+            guard practiceAdDailySlot(now: now, installed: installed, displayed: displayed, lastReview: nil) else {
+                call.resolve(["dismissed": false]); return
             }
             adCall = call
             let sdk = MobileAds.shared
@@ -59,6 +75,7 @@ final class Ios104Simulation: CAPPlugin, CAPBridgedPlugin, FullScreenContentDele
     }
 
     @MainActor func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) { endAd(true) }
+    @MainActor func adWillPresentFullScreenContent(_ ad: FullScreenPresentingAd) { displayed.append(now) }
     @MainActor func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) { endAd(false) }
 
     @objc func purchase(_ call: CAPPluginCall) {
