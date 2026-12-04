@@ -74,7 +74,7 @@ function Fixture() {
       if (!anchor) return;
       const url = new URL(anchor.href);
       const siteOrigin = new URL(location.href).origin;
-      if (url.origin === siteOrigin && url.pathname === "/billing") {
+      if (url.pathname === "/billing" && anchor.hasAttribute("data-monthly-plan")) {
         event.preventDefault();
         void purchase();
       } else if (!screenshot) {
