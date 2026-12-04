@@ -41,7 +41,7 @@ export function ExamEndFields({ today, exam, planDate, sessions, renewal, onRene
         </label>}
         {selected && <a href={selected.sourceUrl} className="inline-flex min-h-8 items-center text-muted-foreground underline" target="_blank" rel="noreferrer">公式日程</a>}
       </div>}
-      <p id="exam-billing-summary" className="px-3.5 pb-3 pl-10 text-sm leading-6 text-muted-foreground">{examTerms}</p>
+      <p id="exam-billing-summary" className="px-3.5 pb-3 text-sm leading-6 text-muted-foreground">{examTerms}</p>
     </div>
     <div className={card}>
       <label className="flex min-h-11 cursor-pointer gap-2.5 px-3.5 py-3 font-semibold">
@@ -49,7 +49,7 @@ export function ExamEndFields({ today, exam, planDate, sessions, renewal, onRene
           aria-describedby="monthly-billing-summary" className={radio} />
         毎月更新
       </label>
-      <p id="monthly-billing-summary" className="px-3.5 pb-3 pl-10 text-sm leading-6 text-muted-foreground">{monthlyTerms}</p>
+      <p id="monthly-billing-summary" className="px-3.5 pb-3 text-sm leading-6 text-muted-foreground">{monthlyTerms}</p>
     </div>
   </fieldset>;
 }

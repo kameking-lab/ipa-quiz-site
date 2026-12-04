@@ -46,10 +46,13 @@ function examPaymentTerms(date: string | null, quote: Date | null, fullMonth: bo
     return `今日${price}円、以後毎月。受験日の翌日以降、最初の更新日に自動終了。`;
   }
   const { count, countAtExpiry, end, firstRenewal } = fullMonthExamQuote(anchor, requestedEnd);
-  const total = count === countAtExpiry && count > 1
-    ? `（${count > 2 ? `全${count}回・` : ""}合計${(count * PLAN_OFFER.priceYen).toLocaleString("ja-JP")}円）` : "";
-  const renewals = count === 1 ? "" : `、${chargeDateLabel(firstRenewal)}${count > 2 ? "から毎月" : "に"}${price}円`;
-  return `今日${price}円${renewals}${total}。試験後の${chargeDateLabel(end)}に自動終了。`;
+  const total = count === countAtExpiry && count > 1 ? (count * PLAN_OFFER.priceYen).toLocaleString("ja-JP") : null;
+  return <>
+    <span className="whitespace-nowrap">今日{price}円</span>
+    {count > 1 && <>、{chargeDateLabel(firstRenewal)}{count > 2 ? "から毎月" : "に"}<span className="whitespace-nowrap">{price}円</span></>}
+    {total && <>（{count > 2 && `全${count}回・`}<span className="whitespace-nowrap">合計{total}円</span>）</>}
+    。<span className="block">試験後の<span className="whitespace-nowrap">{chargeDateLabel(end)}</span>に自動終了。</span>
+  </>;
 }
 
 export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate = today, exam, officialDates, quotedAt,

@@ -16,7 +16,7 @@ describe("monthly purchase copy and status", () => {
     expect(screen.getByRole("radio", { name: "試験日まで" })).toBeChecked();
     expect(fetchMock).not.toHaveBeenCalled();
     expect(screen.getByRole("combobox", { name: "試験の回" })).toHaveValue("first");
-    expect(screen.getByText("今日980円。試験後の12月19日に自動終了。")).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "試験日まで" })).toHaveAccessibleDescription(/今日980円\s*。\s*試験後の\s*12月19日\s*に自動終了。/);
     expect(screen.getByText(/初回7日間無料。11月26日に980円、以後毎月。/)).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "毎月更新" })).not.toBeChecked();
     fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
@@ -39,7 +39,7 @@ describe("monthly purchase copy and status", () => {
     render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2026-12-04" exam="kaigo"
       quotedAt="2026-12-04T09:30:00Z" officialDates={[{ key: "boundary", date: "2027-01-04", label: "試験日", sourceUrl: "https://example.invalid/exam" }]} />);
     expect(screen.getByRole("radio", { name: "試験日まで" })).toBeChecked();
-    expect(screen.getByText(/今日980円、1月4日に980円。試験後の2月4日に自動終了。/)).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "試験日まで" })).toHaveAccessibleDescription(/今日980円\s*、1月4日に\s*980円\s*。\s*試験後の\s*2月4日\s*に自動終了。/);
     expect(screen.queryByText(/合計/)).not.toBeInTheDocument();
   });
   it.each([["duplicate_purchase_google","Google"],["duplicate_purchase_apple","Apple"],["duplicate_purchase_google_apple","Google / Apple"]])("shows only the other login method for %s", async (code,provider) => {

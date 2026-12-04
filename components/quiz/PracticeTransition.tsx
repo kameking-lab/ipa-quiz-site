@@ -96,7 +96,8 @@ export function PracticeDailyLimit({ resumeHref, exam, freeDaily = PLAN_OFFER.fr
     <div className="p3-listed space-y-1 px-4 py-3">
       <MonthlyPrice compact />
       <p className="text-sm leading-5">
-        {native ? "過去問を何問でも解けます。" : date ? `${examDateLabel(date)}の試験まで、何問でも。広告なし。` : "何問でも解けて、広告なし。試験日で自動終了もできます。"}
+        {native ? "過去問を何問でも解けます。" : date ? `${examDateLabel(date)}の試験まで、何問でも。広告なし。`
+          : <>何問でも解けて、広告なし。<span className="inline-block max-w-full">試験日で自動終了もできます。</span></>}
       </p>
     </div>
     <DailyLimitActions free={free}>

@@ -6,6 +6,21 @@ import { FeedbackUnlock } from "@/components/quiz/FeedbackUnlock";
 import { PracticeDailyLimit } from "@/components/quiz/PracticeTransition";
 beforeEach(() => { window.history.replaceState({}, "", "/quiz"); vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", ""); vi.clearAllMocks(); sessionStorage.clear(); });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
+it("waits for the official date before showing the offer copy", async () => {
+  let finish!: (response: Response) => void;
+  vi.stubGlobal("fetch", vi.fn((url: string) => url === "/api/exam-schedule/kaigo"
+    ? new Promise<Response>(resolve => { finish = resolve; })
+    : Promise.resolve(Response.json({ eligible: false }))));
+  render(<PracticeDailyLimit exam="kaigo" resumeHref="/quiz?exam=kaigo&question=q1" />);
+  expect(screen.queryByRole("heading")).toBeNull();
+  expect(screen.queryByText(/今日の無料/)).toBeNull();
+  await act(async () => finish(Response.json({ sessions: [{
+    qualificationId: "kaigo", id: "fixture", label: "公式日程のテスト", examDate: "2099-01-31", scheduleStatus: "official",
+    sourceUrl: "https://example.invalid/exam",
+  }] })));
+  expect(screen.getByText("1月31日の試験まで、何問でも。広告なし。")).toBeVisible();
+  expect(screen.queryByText("何問でも解けて、広告なし。")).toBeNull();
+});
 it("puts the plan first and the feedback bonus second, accepts multiple choices, and resumes only after storage success", async () => {
   const resume = vi.fn();
   let finish: (r: Response) => void = () => {};
@@ -17,7 +32,7 @@ it("puts the plan first and the feedback bonus second, accepts multiple choices,
   expect(purchase).toHaveAttribute("href", "/billing/start?returnTo=" + encodeURIComponent("/quiz?mode=year&question=q1") + "&from=limit");
   expect(purchase.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(screen.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeTruthy();
-  expect(screen.getByText("何問でも解けて、広告なし。試験日で自動終了もできます。")).toBeTruthy();
+  expect(screen.getByText("何問でも解けて、広告なし。")).toHaveTextContent("何問でも解けて、広告なし。試験日で自動終了もできます。");
   expect(purchase.classList.contains("bg-primary")).toBe(true);
   expect(screen.getByRole("link", { name: "条件・特商法表示" })).toHaveAttribute("target", "_blank");
   // Offer, disclosure and policies share the original return-to-question flow.
