@@ -36,7 +36,7 @@ import { Suspense } from "react";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import { StudyPresence } from "@/components/StudyPresence";
 import { EmergencyBanner } from "@/components/EmergencyBanner";
-import { SITE_BASE_URL } from "@/lib/seo/config";
+import { SITE_BASE_URL, SITE_DESCRIPTION } from "@/lib/seo/config";
 import { FeedbackAccountClaim } from "@/components/quiz/FeedbackAccountClaim";
 import { appStoreItunesMetadata } from "@/lib/app-store";
 import { AppStorePromo } from "@/components/app-store/AppStorePromo";
@@ -58,14 +58,12 @@ const geistMono = Geist_Mono({
 
 const BASE_URL = SITE_BASE_URL;
 
-const ROOT_DESCRIPTION = "資格の公開過去問を、実施回や分野から選んで学習。公式出典・正答と学習用解説を確認でき、1日10問まで無料で演習できます。";
-
 export const metadata: Metadata = {
   title: {
     default: "過去問AI — 資格の過去問演習",
     template: "%s | 過去問AI",
   },
-  description: ROOT_DESCRIPTION,
+  description: SITE_DESCRIPTION,
   applicationName: "過去問AI",
   metadataBase: new URL(BASE_URL),
   manifest: "/manifest.webmanifest",
@@ -88,7 +86,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "過去問AI — 資格の過去問演習",
-    description: ROOT_DESCRIPTION,
+    description: SITE_DESCRIPTION,
     type: "website",
     locale: "ja_JP",
     siteName: "過去問AI",
@@ -98,7 +96,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "過去問AI — 資格の過去問演習",
-    description: ROOT_DESCRIPTION,
+    description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
   verification: {

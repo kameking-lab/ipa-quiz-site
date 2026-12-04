@@ -1,3 +1,4 @@
+import { SITE_DESCRIPTION as description } from "@/lib/seo/config";
 import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
 import type { Metadata } from "next";
 import { HomePace } from "@/components/home/pace/HomePace";
@@ -12,7 +13,6 @@ import styles from "./HomePage.module.css";
 import { HomeAppPromo } from "@/components/app-store/HomeAppPromo";
 
 const title = "資格の公開過去問と学習用解説 — 過去問AI";
-const description = "資格の公開過去問を、実施回や分野から選んで学習。公式出典・正答と学習用解説を確認でき、1日10問まで無料で演習できます。";
 export const metadata: Metadata = withCanonicalSocialMetadata({
   title, description,
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
