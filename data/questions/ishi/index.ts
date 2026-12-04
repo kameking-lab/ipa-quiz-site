@@ -7,11 +7,12 @@ import paper2026C from "./2026-annual-mondai-c.json";
 import paper2026D from "./2026-annual-mondai-d.json";
 import paper2026E from "./2026-annual-mondai-e.json";
 import paper2026F from "./2026-annual-mondai-f.json";
+import paper2025A from "./2025-annual-mondai-a.json";
 import paper2025B from "./2025-annual-mondai-b.json";
 import paper2025C from "./2025-annual-mondai-c.json";
 import paper2025D from "./2025-annual-mondai-d.json";
+import paper2025E from "./2025-annual-mondai-e.json";
 import paper2025F from "./2025-annual-mondai-f.json";
-import paper119E from "./2024-annual-mondai-e.json";
 
 export const ISHI_QUESTIONS = appendReplenishedQuestions(paper2026A as Question[], [
   paper2026ASupplement,
@@ -20,9 +21,10 @@ export const ISHI_QUESTIONS = appendReplenishedQuestions(paper2026A as Question[
   paper2026D,
   paper2026E,
   paper2026F,
+  paper2025A,
   paper2025B,
   paper2025C,
   paper2025D,
+  paper2025E,
   paper2025F,
-  paper119E,
 ]);

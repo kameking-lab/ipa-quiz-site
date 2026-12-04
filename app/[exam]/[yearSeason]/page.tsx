@@ -3,7 +3,7 @@ import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import { practiceSessionLabel } from "@/lib/questions/practice-session";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 
 import type { ExamCode, Question } from "@/lib/questions/types";
@@ -157,7 +157,10 @@ export default async function ExamYearSeasonPage({
   const pool = all
     .filter((q) => q.year === parsed.year && q.season === parsed.season)
     .sort((a, b) => (a.session === b.session ? a.qNumber - b.qNumber : a.session.localeCompare(b.session)));
-  if (pool.length === 0) notFound();
+  if (pool.length === 0) {
+    if (code === "ishi" && yearSeason === "2024-annual") permanentRedirect("/ishi/2025-annual");
+    notFound();
+  }
 
   const label = entryEditionLabel(pool);
   const commonOnly = isCommonMorning(pool);
