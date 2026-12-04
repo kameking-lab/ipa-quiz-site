@@ -44,14 +44,22 @@ describe("冬の資格の年度別入口", () => {
     expect(allowsAnnualQuiz("denken3", "2023", "first", "riron")).toBe(false);
   });
 
-  it("医師第120回では公式正答を確認済みの問題B・Fも解ける", async () => {
-    const physician = edition("ishi", 2026, "annual");
-    expect(physician.filter(question => question.session === "mondai-a").map(question => question.qNumber))
-      .toEqual(Array.from({ length: 15 }, (_, index) => index + 1));
-    expect(entryEditionCoverage(physician)).toBe("問題Aは問1〜15を収録");
-    for (const [session, count] of [["mondai-b", 50], ["mondai-f", 75]] as const) {
-      const ids = await getPoolIds({ exam: "ishi", year: 2026, season: "annual", session, mode: "year" });
-      expect(ids).toHaveLength(count);
+  it("医師第119・120回は全400問を冊子別にも通しでも解ける", async () => {
+    for (const year of [2025, 2026]) {
+      const physician = edition("ishi", year, "annual");
+      expect(physician).toHaveLength(400);
+      expect(entryEditionCoverage(physician)).toBeUndefined();
+      const filter = { exam: "ishi", year, season: "annual", mode: "year", inOrder: true } as const;
+      const ids = await getPoolIds(filter);
+      expect(ids).toHaveLength(400);
+      const byId = new Map(physician.map(question => [question.id, question]));
+      expect([...new Set(ids.map(id => byId.get(id)?.session))])
+        .toEqual(["mondai-a", "mondai-b", "mondai-c", "mondai-d", "mondai-e", "mondai-f"]);
+      for (const [session, count] of [["mondai-a", 75], ["mondai-b", 50], ["mondai-f", 75]] as const) {
+        const paperIds = await getPoolIds({ ...filter, session });
+        expect(paperIds.map(id => byId.get(id)?.qNumber))
+          .toEqual(Array.from({ length: count }, (_, index) => index + 1));
+      }
     }
   });
 
