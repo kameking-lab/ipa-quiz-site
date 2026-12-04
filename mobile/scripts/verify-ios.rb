@@ -26,6 +26,11 @@ if plist['KakomonAdsEnabled'] == true
   raise 'WebView-only Ads SDK exemption present' if plist.key?('GADIntegrationManager')
   raise 'ATT usage description missing' if plist['NSUserTrackingUsageDescription'].to_s.empty?
   raise 'Invalid AdMob IDs' unless IosAdsConfig.valid_ids?(plist['GADApplicationIdentifier'].to_s, plist['KakomonAdMobBannerID'].to_s)
+  if plist.key?('KakomonAdMobInterstitialID')
+    interstitial = plist['KakomonAdMobInterstitialID'].to_s
+    raise 'Invalid AdMob interstitial ID' unless interstitial != plist['KakomonAdMobBannerID'] &&
+      IosAdsConfig.valid_ids?(plist['GADApplicationIdentifier'].to_s, interstitial)
+  end
   raise 'Ad measurement must wait for initialization' unless plist['GADDelayAppMeasurementInit'] == true
   networks = plist.fetch('SKAdNetworkItems', []).map { |entry| entry['SKAdNetworkIdentifier'] }
   raise 'Invalid SKAdNetwork list' unless networks.include?('cstr6suwn9.skadnetwork') && networks.uniq == networks &&
@@ -33,7 +38,7 @@ if plist['KakomonAdsEnabled'] == true
 else
   raise 'ATT usage description present with ads disabled' if plist.key?('NSUserTrackingUsageDescription')
   raise 'GAD settings present with ads disabled' if plist.keys.any? { |key| key.start_with?('GAD') }
-  raise 'AdMob settings present with ads disabled' if plist.key?('KakomonAdMobBannerID') || plist.key?('SKAdNetworkItems')
+  raise 'AdMob settings present with ads disabled' if plist.keys.any? { |key| key.start_with?('KakomonAdMob') } || plist.key?('SKAdNetworkItems')
   raise 'Privacy tracking enabled with ads disabled' unless privacy['NSPrivacyTracking'] == false
   raise 'Privacy tracking domains present with ads disabled' unless privacy.fetch('NSPrivacyTrackingDomains', []).empty?
   raise 'Collected data tracking enabled with ads disabled' if privacy.fetch('NSPrivacyCollectedDataTypes', []).any? { |data| data['NSPrivacyCollectedDataTypeTracking'] == true }

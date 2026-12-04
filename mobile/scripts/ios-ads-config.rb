@@ -5,7 +5,9 @@ module IosAdsConfig
     banner_id = env.fetch('MOBILE_ADMOB_BANNER_ID', '').strip
     enabled = env['MOBILE_ADS_ENABLED'] == 'true' &&
       env['MOBILE_ADS_NATIVE_CONSENT_READY'] == 'true' && valid_ids?(app_id, banner_id)
-    { enabled: enabled, app_id: app_id, banner_id: banner_id }
+    interstitial_id = env.fetch('MOBILE_ADMOB_INTERSTITIAL_ID', '').strip
+    interstitial_id = nil unless enabled && valid_ids?(app_id, interstitial_id) && interstitial_id != banner_id
+    { enabled: enabled, app_id: app_id, banner_id: banner_id, interstitial_id: interstitial_id }
   end
 
   def self.valid_ids?(app_id, banner_id)

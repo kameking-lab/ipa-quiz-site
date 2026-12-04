@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 const { checkAppId } = require("../node_modules/@capacitor/cli/dist/common.js");
 const { loadConfig } = require("../node_modules/@capacitor/cli/dist/config.js");
 const runWithEnvironment = (cwd, script, environment, ...args) => {
-  const options = { cwd, encoding: "utf8", env: { ...process.env, BUILD_NUMBER: "37", MOBILE_ADS_ENABLED: "", MOBILE_ADS_NATIVE_CONSENT_READY: "", MOBILE_ADMOB_BANNER_ID: "", MOBILE_GAD_APPLICATION_ID: "", ...environment } };
+  const options = { cwd, encoding: "utf8", env: { ...process.env, BUILD_NUMBER: "37", MOBILE_ADS_ENABLED: "", MOBILE_ADS_NATIVE_CONSENT_READY: "", MOBILE_ADMOB_BANNER_ID: "", MOBILE_ADMOB_INTERSTITIAL_ID: "", MOBILE_GAD_APPLICATION_ID: "", ...environment } };
   if (script === "configure-ios.rb") {
     const pods = spawnSync(process.execPath, [join(mobile, "scripts/configure-ads-pods.mjs")], options);
     if (pods.status !== 0) return pods;
@@ -154,6 +154,19 @@ test("native banner requests enforce consent, local StoreKit rights and ATT agai
   assert.match(show, /if !personalized \{[\s\S]*\["npa": "1"\]/);
 });
 
+test("interstitials share consent and recheck readiness and StoreKit before presenting", () => {
+  const source = readFileSync(join(mobile, "ios-assets/NativeBannerAds.swift"), "utf8");
+  const load = source.slice(source.indexOf("@objc func preloadInterstitial"), source.indexOf("@objc func interstitialReady"));
+  assert.match(load, /interstitialHost != nil[\s\S]*deviceHasAccess[\s\S]*InterstitialAd\.load/);
+  assert.doesNotMatch(load, /requestTrackingAuthorization|loadAndPresentIfRequired/);
+  const show = source.slice(source.indexOf("@objc func showInterstitial"), source.indexOf("@objc func cancelInterstitial"));
+  assert.match(show, /readyInterstitial[\s\S]*deviceHasAccess[\s\S]*attempt == interstitialGeneration[\s\S]*canPresent[\s\S]*\.present\(/);
+  assert.doesNotMatch(show, /InterstitialAd\.load/);
+  assert.match(source, /uptime - launchedAt >= 60/);
+  assert.match(source, /\.count < 2[\s\S]*timeIntervalSince\(\$0\) >= 600/);
+  assert.match(source, /adDidDismissFullScreenContent[\s\S]*displayed && breakFrequency\.takeHint/);
+});
+
 test("optional ads configuration enables only complete publisher settings and clears stale values", t => {
   const cwd = fixture(t);
   const read = () => JSON.parse(ruby(cwd, "puts JSON.generate(Xcodeproj::Plist.read_from_path('ios/App/App/Info.plist'))"));
@@ -180,6 +193,15 @@ test("optional ads configuration enables only complete publisher settings and cl
   assert.equal(read().GADIntegrationManager, undefined);
   assert.equal(read().GADDelayAppMeasurementInit, true);
   assert.equal(read().KakomonAdMobBannerID, settings.MOBILE_ADMOB_BANNER_ID);
+  assert.equal(read().KakomonAdMobInterstitialID, undefined);
+  const interstitial = "ca-app-pub-1234567890123456/4575151668";
+  for (const [id, expected] of [[interstitial, interstitial],
+    [settings.MOBILE_ADMOB_BANNER_ID, undefined], ["ca-app-pub-3940256099942544/4411468910", undefined]]) {
+    success(runWithEnvironment(cwd, "configure-ios.rb", { ...settings, MOBILE_ADMOB_INTERSTITIAL_ID: id }));
+    assert.equal(read().KakomonAdsEnabled, true);
+    assert.equal(read().KakomonAdMobInterstitialID, expected);
+    success(run(cwd, "verify-ios.rb"));
+  }
   assert.ok(read().SKAdNetworkItems.some(entry => entry.SKAdNetworkIdentifier === "cstr6suwn9.skadnetwork"));
   assert.ok(read().NSUserTrackingUsageDescription.length > 0);
   const template = JSON.parse(ruby(cwd, `puts JSON.generate(Xcodeproj::Plist.read_from_path(${JSON.stringify(join(mobile, "ios-assets/PrivacyInfo.xcprivacy").replaceAll("\\", "/"))}))`));

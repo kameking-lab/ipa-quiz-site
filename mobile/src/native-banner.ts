@@ -4,14 +4,19 @@ import type { MobileEntitlement } from "../shared/contracts";
 import type { TrackingStatus } from "./tracking";
 
 type BannerMode = "personalized" | "nonPersonalized";
+export type InterstitialResult = { dismissed: boolean; showPlanHint?: boolean };
 export interface NativeBannerBridge {
-  config(): Promise<{ enabled: boolean; privacyOptionsRequired: boolean }>;
+  config(): Promise<{ enabled: boolean; privacyOptionsRequired: boolean; interstitialEnabled?: boolean }>;
   prepareBanner(options: { productId: string }): Promise<{ consent: boolean; tracking?: TrackingStatus }>;
   showBanner(options: { mode: BannerMode }): Promise<void>;
   hideBanner(): Promise<void>;
+  preloadInterstitial(options: { productId: string }): Promise<{ loaded: boolean }>;
+  interstitialReady(options: { productId: string }): Promise<{ ready: boolean }>;
+  showInterstitial(options: { productId: string }): Promise<InterstitialResult>;
+  cancelInterstitial(options: { pause: boolean }): Promise<void>;
   privacyOptions(): Promise<void>;
 }
-const NativeBanner = registerPlugin<NativeBannerBridge>("KakomonBannerAds");
+export const NativeBanner = registerPlugin<NativeBannerBridge>("KakomonBannerAds");
 let bannerGeneration = 0;
 
 const browseRoots = new Set(["/", "/ip", "/fe", "/sg", "/ap", "/sc", "/pm", "/db", "/es", "/au", "/nw", "/st", "/sa", "/sm"]);
@@ -20,7 +25,7 @@ export function isBannerPage(path: string) {
 }
 
 export async function loadFreeBanner(
-  bridge: NativeBannerBridge,
+  bridge: Pick<NativeBannerBridge, "config" | "prepareBanner" | "showBanner">,
   access: Pick<MobileEntitlement, "entitled" | "source"> | null,
   productId: string,
   current: () => boolean,
@@ -34,8 +39,23 @@ export async function loadFreeBanner(
   if (tracking === "denied") await bridge.showBanner({ mode: "nonPersonalized" });
 }
 
-function hasNativeBanner() {
+export function hasNativeBanner() {
   return Capacitor.getPlatform() === "ios" && Capacitor.isPluginAvailable("KakomonBannerAds");
+}
+
+export async function verifyFreeNativeAccess(userId: string | null, productId: string, signal: AbortSignal) {
+  // GET can fall back to cached study rights during a RevenueCat outage.
+  const response = await fetch("/api/mobile/entitlement", { method: "POST", cache: "no-store", signal });
+  if (!response.ok) return false;
+  const result = await response.json() as {
+    entitlement?: MobileEntitlement;
+    requiresAppLogin?: boolean;
+    configuration?: { sdkKey?: string; productId?: string };
+  } | null;
+  if (!result || result.requiresAppLogin) return false;
+  const { entitlement, configuration } = result;
+  return entitlement?.userId === userId && entitlement.entitled === false && entitlement.source === "free" &&
+    (userId === null || !!entitlement.appUserId) && !!configuration?.sdkKey && configuration.productId === productId;
 }
 
 export function hideNativeBanner() {
@@ -87,19 +107,8 @@ export function useNativeBanner(access: MobileEntitlement | null, productId: str
     });
     const current = () => generation === bannerGeneration && !abort.signal.aborted && !document.hidden && !isExcluded();
     if (current()) void loadFreeBanner(NativeBanner, { entitled, source }, productId, current, async () => {
-      // POST is the existing authoritative Web + RevenueCat check. GET can
-      // fall back to cached study rights during a RevenueCat outage.
       const timeout = window.setTimeout(() => abort.abort(), 12_000);
-      const result = await fetch("/api/mobile/entitlement", { method: "POST", cache: "no-store", signal: abort.signal })
-        .then(response => response.ok ? response.json() : null).finally(() => clearTimeout(timeout)) as {
-        entitlement?: MobileEntitlement;
-        requiresAppLogin?: boolean;
-        configuration?: { sdkKey?: string; productId?: string };
-      } | null;
-      if (!result || result.requiresAppLogin) return false;
-      const { entitlement, configuration } = result;
-      return entitlement?.userId === userId && entitlement.entitled === false && entitlement.source === "free" &&
-        (userId === null || !!entitlement.appUserId) && !!configuration?.sdkKey && configuration.productId === productId;
+      return verifyFreeNativeAccess(userId, productId, abort.signal).finally(() => clearTimeout(timeout));
     }).catch(() => {});
     return () => { observer.disconnect(); abort.abort(); hideNativeBanner(); };
   }, [eligible, entitled, source, userId, productId, pathname, foreground]);

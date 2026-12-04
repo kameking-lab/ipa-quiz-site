@@ -65,14 +65,16 @@ plist['CFBundleDevelopmentRegion'] = 'ja'
 plist['CFBundleLocalizations'] = ['ja']
 plist['CFBundleDisplayName'] = '過去問AI'
 plist['ITSAppUsesNonExemptEncryption'] = false
-enabled, app_id, banner_id = IosAdsConfig.read.values_at(:enabled, :app_id, :banner_id)
+enabled, app_id, banner_id, interstitial_id = IosAdsConfig.read.values_at(:enabled, :app_id, :banner_id, :interstitial_id)
 plist.delete_if { |key, _| key.start_with?('GAD', 'KakomonAdsense') || key == 'KakomonAdsCMPScriptURL' }
+plist.delete('KakomonAdMobInterstitialID')
 plist['KakomonAdsEnabled'] = enabled
 puts "iOS banner ads #{enabled ? 'configured' : 'disabled (optional settings absent or invalid)'}"
 if enabled
   plist['GADApplicationIdentifier'] = app_id
   plist['GADDelayAppMeasurementInit'] = true
   plist['KakomonAdMobBannerID'] = banner_id
+  plist['KakomonAdMobInterstitialID'] = interstitial_id if interstitial_id
   # Google demand and participating buyers from the Google iOS quick-start.
   networks = File.readlines(File.expand_path('../ios-assets/admob-skadnetwork.txt', __dir__), chomp: true)
   plist['SKAdNetworkItems'] = networks.map { |id| { 'SKAdNetworkIdentifier' => id } }

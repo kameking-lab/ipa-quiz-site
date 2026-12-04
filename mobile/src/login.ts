@@ -1,12 +1,14 @@
 import { Browser } from "@capacitor/browser";
 import { App } from "@capacitor/app";
 import { Preferences } from "@capacitor/preferences";
+import { pausePracticeAds } from "./native-interstitial";
 const PENDING = "kakomon:auth-pkce:v1";
 // A sign-in return that reached the bundled offline shell is finished by the
 // website itself, so the session cookie lands in the WebView's own cookie jar.
 const RETURNED = "kakomon:auth-return:v1";
 const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 export async function beginLogin(origin: string, returnTo = location.pathname+location.search+location.hash, reauthenticate: boolean | "switch-account" = false) {
+  pausePracticeAds();
   const verifier = b64(crypto.getRandomValues(new Uint8Array(32))), state = b64(crypto.getRandomValues(new Uint8Array(32)));
   const challenge = b64(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))));
   if(!returnTo.startsWith("/")||returnTo.startsWith("//")||returnTo.startsWith("/\\"))returnTo="/";
@@ -40,6 +42,7 @@ export async function finishLogin(url: string, origin: string, onStart?: () => v
   if (parsed.searchParams.get("state") !== pending.state) { if (fromLaunch) return false; throw new Error("ログインの応答を確認できません（state 不一致）。もう一度ログインしてください。"); }
   if (Date.now() - pending.createdAt > 600000) throw new Error("ログインの有効時間（10分）を過ぎました。もう一度ログインしてください。");
   if (!/^[\w-]{43}$/.test(parsed.searchParams.get("code") ?? "")) throw new Error("ログインの応答を確認できません（code 不正）。");
+  pausePracticeAds();
   onStart?.();
   if (location.origin !== origin) {
     // Bundled shell (capacitor://localhost): a cross-origin exchange would put

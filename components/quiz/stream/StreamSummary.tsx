@@ -3,6 +3,8 @@
 import * as React from "react";
 import Link from "@/components/navigation/IntentLink";
 import { Share2, RotateCw, Home } from "lucide-react";
+import { PracticeContinue } from "../PracticeBreak";
+import type { PracticeAds } from "@/mobile/src/native-interstitial";
 
 interface AnswerLog {
   questionId: string;
@@ -26,12 +28,14 @@ export function StreamSummary({
   totalAnswered,
   onContinue,
   canContinue,
+  breakAds,
 }: {
   backHref?: string;
   recentAnswers: AnswerLog[];
   totalAnswered: number;
   onContinue: () => void;
   canContinue: boolean;
+  breakAds?: PracticeAds | null;
 }) {
   const correctCount = recentAnswers.filter((a) => a.correct).length;
   const total = recentAnswers.length || 1;
@@ -92,12 +96,13 @@ export function StreamSummary({
             <Home className="h-4 w-4" /> 戻る
           </Link>
           {canContinue ? (
-            <button
-              onClick={onContinue}
+            <PracticeContinue
+              ads={breakAds ?? null}
+              onContinue={onContinue}
               className="flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-sky-700 py-3 text-sm font-semibold text-white transition hover:bg-sky-800 dark:bg-sky-400 dark:text-sky-950 dark:hover:bg-sky-300"
             >
               <RotateCw className="h-4 w-4" /> もう10問
-            </button>
+            </PracticeContinue>
           ) : (
             <Link
               href={typeof window !== "undefined" ? window.location.pathname + window.location.search : "/quiz/stream"}
