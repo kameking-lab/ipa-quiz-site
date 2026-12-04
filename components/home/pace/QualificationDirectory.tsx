@@ -1,3 +1,4 @@
+import { SiteAnchor } from "@/components/navigation/SiteLink";
 import type { HomeDirectoryDomain, HomeDirectoryItem } from "@/lib/home/home-directory";
 import { qualificationGroupMember } from "@/lib/qualifications/groups";
 import { BriefcaseBusiness, CarFront, ChevronDown, ChevronRight, Construction, HeartPulse, House, Laptop, MapPin, Scale, ShieldCheck, Zap } from "lucide-react";
@@ -33,11 +34,11 @@ export function QualificationDirectory({ domains, challengeHref, tiles = false, 
       <ul className="divide-y divide-hairline border-l border-hairline pl-3">
         {[...domain.featured, ...domain.compact].map(item => (
           <li key={item.key}>
-            <a className="study-row study-focus hover:text-primary" href={challengeHref?.(item) ?? item.href}>
+            <SiteAnchor className="study-row study-focus hover:text-primary" href={challengeHref?.(item) ?? item.href}>
               <span className="min-w-0 wrap-anywhere">{item.name}</span>
               {compactMarkup ? <span className={styles.count}>{item.questionCount}問</span> :
                 <span className="flex shrink-0 items-center gap-1 text-[13px] text-muted-foreground tabular-nums">{item.questionCount}問 <ChevronRight aria-hidden="true" className="size-4" /></span>}
-            </a>
+            </SiteAnchor>
           </li>
         ))}
       </ul>
@@ -52,9 +53,9 @@ export function QualificationDirectory({ domains, challengeHref, tiles = false, 
       </summary>
       <ul className="divide-y divide-hairline px-2">
         {regionalItems.map(item => <li key={item.key}>
-          <a href={item.href} className="study-row study-focus text-sm hover:text-primary">
+          <SiteAnchor href={item.href} className="study-row study-focus text-sm hover:text-primary">
             <span>{item.name}</span><ChevronRight aria-hidden="true" className="size-4 shrink-0" />
-          </a>
+          </SiteAnchor>
         </li>)}
       </ul>
     </details>}

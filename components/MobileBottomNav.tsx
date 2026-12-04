@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import { usePathname } from "next/navigation";
 import { Home, Menu, Search } from "lucide-react";
 import { isLearningFocusRoute } from "@/lib/navigation/learning-focus";

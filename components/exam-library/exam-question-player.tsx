@@ -1,5 +1,6 @@
 "use client";
 
+import { SiteAnchor } from "@/components/navigation/SiteLink";
 import { AnswerStudyShare, useAnswerStudyMoment } from "@/components/StudyAchievements";
 import { libraryQuestionSharePath, questionShareTitle } from "@/lib/sharing/links";
 import Link from "@/components/navigation/IntentLink";
@@ -622,7 +623,7 @@ export function ExamQuestionPlayer({
   </section>;
   if (contentPending) return <section className="space-y-4" aria-live="polite">
     {contentError ? <p role="alert">{contentError === "sign_in_required" ? accountStatus === "unauthenticated" ? "無料枠を端末間で共有するためログインが必要です。" : "利用状態を確認できません。もう一度お試しください。" : contentError}</p> : <p role="status">利用枠と回答済みの問題を確認しています…</p>}
-    {contentError && <><button type="button" onClick={()=>setContentAttempt(n=>n+1)}>再確認</button><p><SignedOutOnly><a href={`/auth/signin?callbackUrl=${encodeURIComponent(`/e-learning/exams/${examId}?question=${currentId ?? ""}`)}`}>ログイン・本人確認</a> · </SignedOutOnly><Link href="/billing">有料会員・購入復元</Link></p></>}
+    {contentError && <><button type="button" onClick={()=>setContentAttempt(n=>n+1)}>再確認</button><p><SignedOutOnly><SiteAnchor href={`/auth/signin?callbackUrl=${encodeURIComponent(`/e-learning/exams/${examId}?question=${currentId ?? ""}`)}`}>ログイン・本人確認</SiteAnchor> · </SignedOutOnly><Link href="/billing">有料会員・購入復元</Link></p></>}
     {blockedNavigation}
   </section>;
   if (questions.length === 0) return null;

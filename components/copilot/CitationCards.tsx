@@ -1,5 +1,6 @@
 "use client";
 
+import { SiteAnchor } from "@/components/navigation/SiteLink";
 import * as React from "react";
 import { BookOpen, ExternalLink, ScrollText } from "lucide-react";
 import {
@@ -175,7 +176,7 @@ function CitationDetailModal({
               {citation.snippet}
             </div>
             <div className="flex flex-wrap gap-2">
-              <a
+              <SiteAnchor
                 href={citation.url}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -189,9 +190,9 @@ function CitationDetailModal({
               >
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 {citation.kind === "question" ? "問題ページへ" : "用語集ページへ"}
-              </a>
+              </SiteAnchor>
               {citation.kind === "question" && citation.fullSourceUrl && citation.fullSourceUrl !== citation.url && (
-                <a
+                <SiteAnchor
                   href={citation.fullSourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -199,7 +200,7 @@ function CitationDetailModal({
                 >
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   {citation.question?.archivedSource ? "公式PDF（保存版）" : "IPA 原典 PDF"}
-                </a>
+                </SiteAnchor>
               )}
             </div>
             <p className="text-[10px] text-zinc-400 dark:text-zinc-500">

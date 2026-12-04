@@ -3,7 +3,7 @@ import { CHUSHO_SECONDARY_ORIGINAL_COUNT } from "@/lib/chusho-secondary/data";
 import { HomeQualificationFinder } from "@/components/home/landing/HomeQualificationFinder";
 import { getHomeDirectory } from "@/lib/home/home-directory";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import { ExternalLink } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";

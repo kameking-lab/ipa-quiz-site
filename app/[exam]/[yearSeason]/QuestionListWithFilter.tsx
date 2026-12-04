@@ -1,5 +1,6 @@
 "use client";
 
+import { SiteAnchor } from "@/components/navigation/SiteLink";
 import * as React from "react";
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { displayQuestionGroupLabel } from "./question-list-label";
@@ -87,7 +88,7 @@ export function QuestionListWithFilter({ groups, exam, showSectionNavigation = f
       {hydrated && answered > 0 && (
         <div className="mb-5 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
           <span>{answered} / {total} 解答済み</span>
-          {wrong > 0 && exam && <a href={'/quiz?' + new URLSearchParams({ exam, mode: "review", reviewKind: "wrong" })} className="inline-flex min-h-11 items-center underline">間違えた問題を復習</a>}
+          {wrong > 0 && exam && <SiteAnchor href={'/quiz?' + new URLSearchParams({ exam, mode: "review", reviewKind: "wrong" })} className="inline-flex min-h-11 items-center underline">間違えた問題を復習</SiteAnchor>}
         </div>
       )}
 
@@ -117,7 +118,7 @@ export function QuestionListWithFilter({ groups, exam, showSectionNavigation = f
                 const status = solved[q.id];
                 return (
                   <li key={q.id}>
-                    <a
+                    <SiteAnchor
                       href={q.href}
                       aria-label={`${q.officialQuestionLabel ?? `問${q.qNumber}`}を解く`}
                       className={cn(
@@ -174,7 +175,7 @@ export function QuestionListWithFilter({ groups, exam, showSectionNavigation = f
                         </span>
                       </span>
                       <span className="flex shrink-0 items-center gap-1 text-xs font-medium text-primary">解く<ChevronRight className="size-4" aria-hidden="true" /></span>
-                    </a>
+                    </SiteAnchor>
                   </li>
                 );
               })}

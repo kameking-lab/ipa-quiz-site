@@ -1,4 +1,5 @@
 "use client";
+import { SiteAnchor } from "@/components/navigation/SiteLink";
 import Link from "@/components/navigation/IntentLink";
 import { DailyLimitActions, MonthlyPrice, monthlyActionClass } from "@/components/billing/MonthlyOffer";
 import { SignedOutOnly, useAccountStatus } from "@/components/account/AccountNavigation";
@@ -54,7 +55,7 @@ function AuthorizedSingleContent({items,paper,material=false,initialId,explanati
     {error ? <section role="alert" className="space-y-3">
       <p>{error === "daily_limit" ? "本日の無料10問を使い切りました。日本時間0時に更新されます。"
         : error === "sign_in_required" ? accountStatus === "unauthenticated" ? "無料枠を端末間で共有するためログインが必要です。" : "利用状態を確認できません。もう一度お試しください。" : error}</p>
-      <SignedOutOnly><a href={`/auth/signin?callbackUrl=${encodeURIComponent(typeof location==="undefined"?"/quiz?mode=random":location.pathname+location.search)}`}>ログイン・本人確認</a></SignedOutOnly>
+      <SignedOutOnly><SiteAnchor href={`/auth/signin?callbackUrl=${encodeURIComponent(typeof location==="undefined"?"/quiz?mode=random":location.pathname+location.search)}`}>ログイン・本人確認</SiteAnchor></SignedOutOnly>
       {error === "daily_limit" ? <>
         <MonthlyPrice />
         <DailyLimitActions>
