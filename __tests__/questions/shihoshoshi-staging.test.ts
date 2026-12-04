@@ -3,8 +3,8 @@ import { SHIHOSHOSHI_QUESTIONS as corpus } from "@/data/questions/shihoshoshi";
 import excluded from "@/data/questions/shihoshoshi/excluded.json";
 import holds from "@/data/questions/shihoshoshi/editorial/holds.json";
 import legalSources from "@/data/questions/shihoshoshi/editorial/legal-sources.json";
-import sources2024pm from "@/data/questions/shihoshoshi/2024-pm-sources.json";
-import editorial2024pm from "@/data/questions/shihoshoshi/editorial/2024-pm.json";
+import sources2024pm from "@/data/qualification-staging/shihoshoshi/2024-pm-sources.json";
+import editorial2024pm from "@/data/qualification-staging/shihoshoshi/2024-pm-editorial.json";
 import { ALL_QUIZ_EXAM_CODES, ALL_EXAM_CODES, EXAM_CONFIGS } from "@/lib/exam-config";
 import { QUESTIONS_BY_EXAM } from "@/data/questions";
 import { getQuestionsForExam } from "@/lib/questions/get-questions";
@@ -18,7 +18,7 @@ const SHIHOSHOSHI_QUESTIONS = corpus.filter(q => q.year === 2025 || q.year === 2
 
 describe("司法書士 令和6年度 午後の部・択一式", () => {
   const questions = corpus.filter(q => q.year === 2024 && q.session === "pm");
-  const directory = "data/questions/shihoshoshi/source-text";
+  const directory = "data/qualification-staging/shihoshoshi";
   const expectedNumbers = Array.from({ length: 35 }, (_, index) => index + 1);
   const normalize = (text: string) => text.normalize("NFKC").replace(/\s/g, "");
 

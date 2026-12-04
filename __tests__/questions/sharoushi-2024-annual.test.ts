@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import sources from "@/data/questions/sharoushi/2024-annual-sources.json";
+import sources from "@/data/qualification-staging/sharoushi/2024-annual-sources.json";
 import { SHAROUSHI_QUESTIONS } from "@/data/questions/sharoushi";
 import { EXAM_CONFIGS } from "@/lib/exam-config";
 import { getChoiceKeys, isAcceptedAnswer, requiredSelectionCount } from "@/lib/questions/answers";
