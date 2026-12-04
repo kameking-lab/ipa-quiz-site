@@ -1995,7 +1995,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
     ],
     seasons: ["annual"],
-    yearRange: { start: 2023, end: 2025 },
+    yearRange: { start: 2021, end: 2025 },
 },
   seishin: {
 
@@ -2047,7 +2047,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
     seasons: ["annual"],
 
-    yearRange: { start: 2023, end: 2025 },
+    yearRange: { start: 2021, end: 2025 },
 
 },
   tohan: {

@@ -1,6 +1,8 @@
 import type { Question } from "@/lib/questions/types";
 import seishin2024 from "../seishin/2024-annual.json";
 import { type SsscSource, toSsscQuestion } from "../sssc-welfare";
+import source2021 from "./2021-annual.json";
+import source2022 from "./2022-annual.json";
 import source2023 from "./2023-annual.json";
 import source2024 from "./2024-annual.json";
 import source from "./2025-annual.json";
@@ -29,4 +31,19 @@ const SHAKAI_2023_SOURCE = source2023 as SsscSource;
 const SHAKAI_2023_QUESTIONS: Question[] = SHAKAI_2023_SOURCE.questions.map((item) =>
   toSsscQuestion("shakai", SHAKAI_2023_SOURCE, SHAKAI_2023_SOURCE.questionPdfs, item));
 
-export const SHAKAI_QUESTIONS: Question[] = [...SHAKAI_2025_QUESTIONS, ...SHAKAI_2024_QUESTIONS, ...SHAKAI_2023_QUESTIONS];
+/**
+ * 第35回（令和4年度）社会福祉士国家試験。共通科目（問題1〜83）は第25回精神保健福祉士と同一の問題・同一の公式正答で、
+ * このJSONに保存し精神保健福祉士第25回でも参照する。問76は公式が全員に得点としたため除外。専門科目は問題84〜150。
+ */
+export const SHAKAI_2022_SOURCE = source2022 as SsscSource;
+const SHAKAI_2022_QUESTIONS: Question[] = SHAKAI_2022_SOURCE.questions.map((item) =>
+  toSsscQuestion("shakai", SHAKAI_2022_SOURCE, SHAKAI_2022_SOURCE.questionPdfs, item));
+
+/** 第34回（令和3年度）社会福祉士国家試験。共通科目（問題1〜83）は第24回精神保健福祉士と共有。専門科目は問題84〜150。 */
+export const SHAKAI_2021_SOURCE = source2021 as SsscSource;
+const SHAKAI_2021_QUESTIONS: Question[] = SHAKAI_2021_SOURCE.questions.map((item) =>
+  toSsscQuestion("shakai", SHAKAI_2021_SOURCE, SHAKAI_2021_SOURCE.questionPdfs, item));
+
+export const SHAKAI_QUESTIONS: Question[] = [
+  ...SHAKAI_2025_QUESTIONS, ...SHAKAI_2024_QUESTIONS, ...SHAKAI_2023_QUESTIONS, ...SHAKAI_2022_QUESTIONS, ...SHAKAI_2021_QUESTIONS,
+];

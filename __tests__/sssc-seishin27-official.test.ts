@@ -30,51 +30,36 @@ const SESSIONS: readonly Session[] = ["senmon", "kyotsu"];
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 const compose = (q: Transcribed) => [...(q.case ? [q.case] : []), q.stem, ...q.notes].join("\n");
 
-const SEISHIN_2024 = ALL_SEISHIN_QUESTIONS.filter((q) => q.year === 2024);
+// 社会福祉士第37回の同一問題で当初 PARTIAL_HOLD だった問題。2026-12-04 に公式正答に従って追加済み。転記台帳は 2026-09-29 時点のため、この3問は sssc-welfare-20261204.test.ts で検査する。
+const HELD_KYOTSU = [4, 69, 76];
+const SEISHIN_2024_ALL = ALL_SEISHIN_QUESTIONS.filter((q) => q.year === 2024);
+const SEISHIN_2024 = SEISHIN_2024_ALL.filter((q) => !(q.session === "kyotsu" && HELD_KYOTSU.includes(q.qNumber)));
 const bySession = (session: Session) => SEISHIN_2024.filter((q) => q.session === session);
 const keys = readJson<{ sourceFile: { file: string; sha256: string }; kyotsuEqualsShakai37Questions1to84: boolean } & Record<Session, Record<string, number[]>>>("answer-keys.json");
 const sources = readJson<{ termsUrl: string; round: number; fiscalYear: number; examDate: string; files: Record<string, { url: string; sha256: string }> }>("sources.json");
 const hold = readJson<Hold>("hold.json");
 const transcription = (session: Session) => readJson<Transcription>(`${session}-source-transcription.json`);
 const shakai37 = path.join(process.cwd(), "reports/sssc-shakai37-20260928");
-// 社会福祉士第37回の同一問題で PARTIAL_HOLD の問題（司令塔の判断なしに解除しない）。
-const HELD_KYOTSU = [4, 69, 76];
 
 describe("第27回（令和6年度）精神保健福祉士の公式照合", () => {
-  it("件数ゲート: 専門科目48問、共通科目は保留3問を除く81問を第27回として公開する", () => {
+  it("件数ゲート: 専門科目48問、共通科目84問（保留だった3問を追加済み）を第27回として公開する", () => {
     expect(bySession("senmon").map((q) => q.qNumber)).toEqual(range(1, 48));
-    expect(bySession("kyotsu").map((q) => q.qNumber)).toEqual(range(1, 84).filter((n) => !HELD_KYOTSU.includes(n)));
-    expect(SEISHIN_2024).toHaveLength(129);
+    expect(SEISHIN_2024_ALL.filter((q) => q.session === "kyotsu").map((q) => q.qNumber)).toEqual(range(1, 84));
+    expect(SEISHIN_2024_ALL).toHaveLength(132);
     expect(ALL_SEISHIN_QUESTIONS.filter((q) => q.year === 2025)).toHaveLength(132);
     expect(new Set(ALL_SEISHIN_QUESTIONS.map((q) => q.id)).size).toBe(ALL_SEISHIN_QUESTIONS.length);
     expect(SEISHIN_2024.every((q) => q.examDate === "2025-02-01/2025-02-02" && q.season === "annual")).toBe(true);
-    expect(EXAM_CONFIGS.seishin.yearRange).toEqual({ start: 2023, end: 2025 });
+    expect(EXAM_CONFIGS.seishin.yearRange).toEqual({ start: 2021, end: 2025 });
     expect(sources).toMatchObject({ round: 27, fiscalYear: 2024, examDate: "2025-02-01/2025-02-02" });
-    // 社会福祉士第37回は共通科目をこのJSONと共有する（保留3問は社会福祉士側でも出さない）。
+    // 社会福祉士第37回は共通科目をこのJSONと共有する。
     const shakai2024 = SHAKAI_QUESTIONS.filter((q) => q.year === 2024);
-    expect(shakai2024.filter((q) => q.session === "kyotsu").map((q) => q.qNumber)).toEqual(range(1, 84).filter((n) => !HELD_KYOTSU.includes(n)));
+    expect(shakai2024.filter((q) => q.session === "kyotsu").map((q) => q.qNumber)).toEqual(range(1, 84));
   });
 
-  it("保留問題は公開データ・全問題プールのどこにも出さず、理由を台帳に残す", () => {
-    expect(Object.keys(hold.senmon)).toEqual([]);
-    expect(Object.keys(hold.kyotsu).map(Number)).toEqual(HELD_KYOTSU);
-    for (const [number, entry] of Object.entries(hold.kyotsu)) {
-      expect(entry).toMatchObject({ origin: "inherited-shakai37", status: "PARTIAL_HOLD" });
-      expect(entry.reason.length, number).toBeGreaterThan(30);
-    }
-    expect(SEISHIN_2024_SOURCE.withheld?.map((w) => [w.session, w.number, w.status])).toEqual(
-      HELD_KYOTSU.map((n) => ["kyotsu", n, "PARTIAL_HOLD"]),
-    );
-    const heldIds = HELD_KYOTSU.map((n) => `seishin-2024-annual-kyotsu-q${n}`);
-    for (const id of heldIds) {
-      expect(ALL_SEISHIN_QUESTIONS.some((q) => q.id === id), id).toBe(false);
-      expect(ALL_QUESTIONS.some((q) => q.id === id), id).toBe(false);
-    }
-    const published = readFileSync(path.join(process.cwd(), "data/questions/seishin/2024-annual.json"), "utf8");
-    const kyotsu = transcription("kyotsu");
+  it("当初の保留3問は公式正答に従って公開済みで、保留の記載は残っていない", () => {
+    expect(SEISHIN_2024_SOURCE.withheld).toBeUndefined();
     for (const n of HELD_KYOTSU) {
-      const stem = kyotsu.questions.find((q) => q.number === n)!.stem;
-      expect(published.includes(JSON.stringify(stem).slice(1, -1)), `held 問題${n}`).toBe(false);
+      expect(ALL_SEISHIN_QUESTIONS.some((q) => q.id === `seishin-2024-annual-kyotsu-q${n}`), String(n)).toBe(true);
     }
   });
 
