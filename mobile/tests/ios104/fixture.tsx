@@ -160,10 +160,6 @@ function Fixture() {
           setOnline(!online);
           setStatus(online ? "オフライン" : "オンライン");
         })}>{online ? "接続を切る" : "接続を戻す"}</button>
-        <button className={button} onClick={() => void simulator.member().then(result => {
-          if (result.member) setView("member");
-          else setStatus("無料会員");
-        })}>会員状態を確認</button>
       </>}
       {status && <p role="status">{status}</p>}
     </main>

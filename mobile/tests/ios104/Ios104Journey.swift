@@ -223,13 +223,14 @@ final class Ios104Journey: XCTestCase {
         _ = try XCTUnwrap(sampleEnd.waitForExistence(timeout: 12) ? sampleEnd : nil, "The free audio did not stop after ten questions")
         XCTAssertFalse(text("問11").exists)
         save("09c-sample-end")
-        tap("閉じる", scrollDown: false)
 
         store.disableDialogs = true
-        _ = try await store.buyProduct(identifier: "ios104.fixture.monthly")
-        tap("会員状態を確認")
+        let upgrade = app.links.matching(NSPredicate(format: "label BEGINSWITH %@", "続きを聞く")).firstMatch
+        _ = try XCTUnwrap(upgrade.waitForExistence(timeout: 10) ? upgrade : nil, "The listening upgrade was unavailable")
+        tap(upgrade)
         let membership = text("月額プラン利用中")
-        _ = try XCTUnwrap(membership.waitForExistence(timeout: 15) ? membership : nil, "The local StoreKit purchase did not unlock the monthly plan")
+        _ = try XCTUnwrap(membership.waitForExistence(timeout: 30) ? membership : nil, "The local StoreKit purchase did not unlock the monthly plan")
+        XCTAssertTrue(store.allTransactions().contains { $0.productIdentifier == "ios104.fixture.monthly" })
         tap("資格に戻る")
         openListening()
         tap("再生")
