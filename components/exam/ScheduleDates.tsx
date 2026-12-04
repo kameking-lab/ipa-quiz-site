@@ -12,12 +12,12 @@ function dateLabel(date: string, prefix: string, showWeekday: boolean) {
 }
 
 export function ScheduleDates({ start, end, alternative = false }: { start: string; end?: string | null; alternative?: boolean }) {
-  if (!end || end === start) return <time dateTime={start}>{dateLabel(start, "", true)}</time>;
+  if (!end || end === start) return <time className="whitespace-nowrap" dateTime={start}>{dateLabel(start, "", true)}</time>;
   const prefix = start.slice(0, 7) === end.slice(0, 7) && end.length > 7 ? end.slice(0, 7)
     : start.slice(0, 4) === end.slice(0, 4) && end.length > 4 ? end.slice(0, 4) : "";
   return <>
-    <time dateTime={start}>{dateLabel(start, "", alternative)}</time>
+    <time className="whitespace-nowrap" dateTime={start}>{dateLabel(start, "", alternative)}</time>
     {alternative ? "または" : "〜"}
-    <time dateTime={end}>{dateLabel(end, prefix, alternative)}</time>
+    <time className="whitespace-nowrap" dateTime={end}>{dateLabel(end, prefix, alternative)}</time>
   </>;
 }

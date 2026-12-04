@@ -51,7 +51,7 @@ export default async function Denko2SkillProblemPage({ params }: Props) {
       </nav>
       <h1 className="mt-4 text-2xl font-bold sm:text-3xl">技能試験 No.{problem.number}</h1>
       <p className="mt-1 text-sm text-slate-700">
-        {problem.year}年度{problem.season === "first" ? "上期" : "下期"}・<ScheduleDates start={problem.date} />実施・試験時間40分
+        <ScheduleDates start={problem.date} />実施（{problem.season === "first" ? "上期" : "下期"}）<span className="whitespace-nowrap">・試験時間40分</span>
       </p>
       <section className="mt-6 rounded-2xl border border-slate-200 p-4">
         <h2 className="text-xl font-bold">問題図</h2>
