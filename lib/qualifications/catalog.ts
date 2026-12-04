@@ -1557,7 +1557,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "2023〜2025年度の公式問題150問・正解番号表を掲載し、各年度の解説に法令基準日を表示。",
+    reuseSummary: "2023〜2026年度の公式問題200問・正解番号表を掲載し、各年度の解説に法令基準日を表示。",
 
     remainingWork: [],
 
@@ -2814,7 +2814,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.moj.go.jp/shikaku_saiyo_index3.html",
     officialReuseTermsUrl: "https://www.moj.go.jp/hisho06_00280.html",
     status: "live",
-    reuseSummary: "令和8・7年度の午前・午後の択一139問を保存。令和7年度午後第33問は公式に全員正解のため通常採点から除外。全選択肢の独自解説付きで129問を演習できます。",
+    reuseSummary: "令和6〜8年度の午前・午後の択一209問を収録。うち199問を全選択肢の独自解説付きで演習できます。令和7年度午後第33問は公式に全員正解のため通常採点から除外。令和4年度の午前・午後と令和5年度の午後も掲載しています。",
     attributionTemplate: "出典：法務省 令和○年度司法書士試験 午前・午後 第○問。解説は過去問AIが独自作成。",
     remainingWork: ["バッチ1対象外の保留10問の公開範囲を別途判断", "令和7年度の公式法令基準日の確認（問題PDFは403で取得不能）", "公式PDFと問題文・図表の公開前最終照合", "独立レビューのFAIL指摘への修正内容の再レビュー合格", "指定の質問検証・型検査・関連テストの完了"],
 },
@@ -3292,11 +3292,11 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "第24回（2021年度）から第28回（2025年度）までの全国共通問題を各60問収録。公式正答と解説を確認しながら演習できます。",
+    reuseSummary: "第29回（2026年度）の全国共通問題60問を収録。過年度の問題も、公式正答と解説を確認しながら演習できます。",
 
     attributionTemplate: "出典：第○回介護支援専門員実務研修受講試験 問題○（○○掲載）",
 
-    remainingWork: ["第29回（2026-10-11）は正答公表（合格発表 2026-11-24 予定）後に追加", "法改正・報酬改定で成立しなくなった問題の失効管理"],
+    remainingWork: ["法改正・報酬改定で成立しなくなった問題の失効管理"],
 
 },
   {"slug":"chintai","examCode":"chintai","shortName":"賃貸不動産経営管理士","fullName":"賃貸不動産経営管理士","domain":"real-estate","administrator":"賃貸不動産経営管理士協議会","officialQuestionsUrl":"https://www.chintaikanrishi.jp/exam/past","officialReuseTermsUrl":"https://www.chintaikanrishi.jp/exam/past","status":"live","reuseSummary":"2022・2024・2025年度の148問を演習できます。2022年度の問32と2025年度の問9は公式に全員正解です。","remainingWork":[]},

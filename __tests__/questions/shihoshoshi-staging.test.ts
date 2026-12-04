@@ -3,14 +3,146 @@ import { SHIHOSHOSHI_QUESTIONS as corpus } from "@/data/questions/shihoshoshi";
 import excluded from "@/data/questions/shihoshoshi/excluded.json";
 import holds from "@/data/questions/shihoshoshi/editorial/holds.json";
 import legalSources from "@/data/questions/shihoshoshi/editorial/legal-sources.json";
+import sources2024pm from "@/data/questions/shihoshoshi/2024-pm-sources.json";
+import editorial2024pm from "@/data/questions/shihoshoshi/editorial/2024-pm.json";
 import { ALL_QUIZ_EXAM_CODES, ALL_EXAM_CODES, EXAM_CONFIGS } from "@/lib/exam-config";
 import { QUESTIONS_BY_EXAM } from "@/data/questions";
 import { getQuestionsForExam } from "@/lib/questions/get-questions";
 import { getQualificationByExamCode, isExamPublished } from "@/lib/qualifications/catalog";
 import { choiceDisplayLabel } from "@/lib/questions/display";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { parseQuestionBlocks } from "@/components/quiz/QuestionBody";
+import { questionContentDates } from "@/lib/seo/question-content-date";
 
 const SHIHOSHOSHI_QUESTIONS = corpus.filter(q => q.year === 2025 || q.year === 2026);
+
+describe("司法書士 令和6年度 午後の部・択一式", () => {
+  const questions = corpus.filter(q => q.year === 2024 && q.session === "pm");
+  const directory = "data/questions/shihoshoshi/source-text";
+  const expectedNumbers = Array.from({ length: 35 }, (_, index) => index + 1);
+  const normalize = (text: string) => text.normalize("NFKC").replace(/\s/g, "");
+
+  it("公開レジストリで全35問を演習でき、既存の採点除外・保留は変わらない", async () => {
+    expect(questions.map(q => q.qNumber)).toEqual(expectedNumbers);
+    const is2024pm = (q: { year: number; session: string }) => q.year === 2024 && q.session === "pm";
+    for (const pool of [QUESTIONS_BY_EXAM.shihoshoshi, await getQuestionsForExam("shihoshoshi")]) {
+      expect(pool?.filter(is2024pm)).toEqual(questions);
+    }
+    const dates = questionContentDates(questions);
+    expect(excluded.some(is2024pm)).toBe(false);
+    for (const q of questions) {
+      expect(q.id).toBe(`shihoshoshi-2024-pm-q${q.qNumber}`);
+      expect(q.needsReview).toBeUndefined();
+      expect(q.explanationCoverage).toBe("full");
+      expect(Object.keys(q.choiceExplanations ?? {})).toEqual(["ア", "イ", "ウ", "エ", "オ"]);
+      expect(q.sourcePdfUrl).toBe(sources2024pm.documents[0].url);
+      expect(q.sourceAnswerUrl).toBe(sources2024pm.documents[1].url);
+      expect(q.examDate).toBe("2024-07-07");
+      expect(q.explanation).toContain("令和6年度試験の出題時点");
+      expect(dates.get(q.id)?.added).toBe(sources2024pm.checkedOn);
+    }
+  });
+
+  it("正答表の午後欄だけを読み、全35問の正答番号と表示を照合する", () => {
+    const text = readFileSync(`${directory}/2024-answers.txt`, "utf8").normalize("NFKC");
+    const rows = [...text.matchAll(/^\s*第(\d+)問\s+[1-5]\s+第(\d+)問\s+([1-5])\s*$/gm)];
+    expect(rows.map(row => Number(row[2]))).toEqual(expectedNumbers);
+    expect(Object.fromEntries(rows.map(row => [row[2], Number(row[3])]))).toEqual(sources2024pm.officialAnswers);
+    for (const [, morningNumber, afternoonNumber, answer] of rows) {
+      expect(morningNumber).toBe(afternoonNumber);
+      const q = questions[Number(afternoonNumber) - 1];
+      expect(q.officialAnswerNumber, q.id).toBe(answer);
+      expect(choiceDisplayLabel("shihoshoshi", q.answer as "ア"), q.id).toBe(answer);
+    }
+  });
+
+  it("冊子の本文・選択肢と一致し、共通前提・別ページの参考・表を落とさない", () => {
+    const pages = readFileSync(`${directory}/2024-pm.txt`, "utf8").split("\f");
+    const pageNumbers = sources2024pm.transcription.pdfPages as Record<string, number[]>;
+    const premise = sources2024pm.transcription.sharedPremise;
+    expect(pages).toHaveLength(37);
+    expect(normalize(pages[28])).toContain(`第28問から第35問までの試験問題については、${premise}`);
+    for (const q of questions) {
+      const source = pageNumbers[q.qNumber].map(page => pages[page - 1].replace(/^.*AQ\s*―\s*B.*$/gm, "")).join("\n");
+      const heading = new RegExp(`^第${q.qNumber}問[ \\t]+`, "m");
+      const body = normalize(source.normalize("NFKC").split(heading)[1]);
+      const choices = Object.values(q.choices ?? {}).map((choice, index) => `${index + 1}${normalize(choice)}`).join("");
+      const transcript = normalize(q.originalContent?.body ?? "");
+      expect(transcript + choices, q.id).toBe(body);
+      expect(q.originalContent?.choices, q.id).toEqual(q.choices);
+      if (q.qNumber >= 28) expect(q.question.startsWith(`${premise}\n\n`), q.id).toBe(true);
+      const question = normalize(q.question).slice(q.qNumber >= 28 ? premise.length : 0);
+      if (q.qNumber === 24) {
+        const tables = parseQuestionBlocks(q.question).filter(block => block.kind === "table");
+        const sale = "Ｂが、Ｃに対して、順位番号２番で仮登記がされた所有権を売却した。";
+        const reservation = "Ｂ及びＣが、順位番号２番で仮登記がされた所有権の売買の予約をした。";
+        expect(tables, q.id).toEqual([
+          {
+            kind: "table",
+            header: ["順位番号", "登記の目的", "受付年月日・受付番号", "権利者その他の事項"],
+            rows: [
+              ["１", "所有権移転", "令和６年４月１日 第4000号", "原因 令和６年４月１日贈与 所有者 Ａ"],
+              ["2", "所有権移転仮登記", "令和６年５月１日 第5000号", "原因 令和６年５月１日売買 権利者 Ｂ"],
+              ["", "余白", "余白", "余白"],
+            ],
+          },
+          {
+            kind: "table",
+            header: ["", "第１欄", "第２欄"],
+            rows: [
+              ["ア", sale, "登記は、本登記によってされる。"],
+              ["イ", reservation, "登記は、付記登記によってされる。"],
+              ["ウ", sale, "添付情報として、Ｂの登記識別情報の提供を要する。"],
+              ["エ", reservation, "添付情報として、Ｃの住所を証する情報の提供を要しない。"],
+              ["オ", sale, "登録免許税の額は、不動産の価額に1000分の10を乗じた額である。"],
+            ],
+          },
+        ]);
+        expect([...question.replace(/[|\-]/g, "")].sort()).toEqual([...transcript].sort());
+      } else {
+        expect(question, q.id).toBe(transcript);
+      }
+    }
+    const imageQuestions = questions.filter(q => q.hasImage);
+    expect(imageQuestions.map(q => q.qNumber)).toEqual([24]);
+    expect(imageQuestions[0].imageUrls).toHaveLength(1);
+    expect(existsSync(`public${imageQuestions[0].imageUrls?.[0]}`)).toBe(true);
+  });
+
+  it("公式正答が選ぶ記述と原稿・表示の正誤を照合し、各理由を組合せ選択肢にも反映する", () => {
+    const drafts: Record<string, (string | string[])[]> = editorial2024pm;
+    const officialAnswers: Record<string, number> = sources2024pm.officialAnswers;
+    const labels = ["ア", "イ", "ウ", "エ", "オ"] as const;
+    for (const q of questions) {
+      const [summary, reasons, currentLawNote] = drafts[q.qNumber];
+      if (typeof summary !== "string" || !Array.isArray(reasons)) throw new Error(`Invalid editorial entry: ${q.id}`);
+      const target = normalize(q.question).match(/(正しい|誤っている|主登記によってする)ものの組合せ/)?.[1];
+      const officialChoice = labels[officialAnswers[q.qNumber] - 1];
+      const selected = q.choices?.[officialChoice];
+      if (!target || !selected) throw new Error(`Missing prompt or official combination: ${q.id}`);
+      expect(q.explanation, q.id).toContain(summary);
+      if (currentLawNote !== undefined) {
+        expect(currentLawNote, q.id).toMatch(/^現在の制度：/);
+        expect(q.explanation.split("\n\n").at(-1), q.id).toBe(currentLawNote);
+      }
+      expect(reasons).toHaveLength(5);
+      for (const [index, label] of labels.entries()) {
+        const isCorrect = selected.includes(label) !== (target === "誤っている");
+        const judgment = isCorrect ? "正しい。" : "誤り。";
+        const reason = reasons[index];
+        const prefix = `記述${label}：`;
+        const detail = q.explanation.split("\n\n").find(paragraph => paragraph.startsWith(prefix));
+        expect(reason, `${q.id} ${label}`).toMatch(new RegExp(`^${judgment}.{20,}$`));
+        expect(detail, `${q.id} ${label}`).toEqual(expect.stringMatching(`^${prefix}${judgment}`));
+        expect(detail, `${q.id} ${label}`).toBe(`${prefix}${reason}`);
+      }
+      for (const [choice, combination] of Object.entries(q.choices ?? {})) {
+        const expected = [...combination].map(label => `記述${label}：${reasons[labels.findIndex(key => key === label)]}`).join("\n\n");
+        expect(q.choiceExplanations?.[choice as "ア"], q.id).toBe(expected);
+      }
+    }
+  });
+});
 
 describe("司法書士公式2回分の未公開登録", () => {
   it("batch1公開後: keeps synchronous, lazy and public exam registries closed", async () => {
