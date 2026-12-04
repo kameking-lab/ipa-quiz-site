@@ -23,8 +23,7 @@ import { observeReminderTap, setReminder } from "./platform";
 import { persistStudy, restoreStudy } from "./portable-storage";
 import { cachedImage } from "./images";
 import { NativePageQualificationActions } from "./QualificationActions";
-import { isQualificationUrl } from "../shared/qualification-schedules";
-import { openQualificationUrl } from "./qualification-platform";
+import { handleNativeExternalLink } from "./external-link";
 import { ManageSubscriptionButton } from "@/app/billing/ManageSubscriptionButton";
 import { blocksNativeWebPurchase } from "../shared/native-billing-policy";
 import { installNativePetSupport, observePetStudyWrites, persistStudyAfterPets } from "./pet-support";
@@ -242,7 +241,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
         if (!a.hasAttribute("data-keep-click-in-app")) e.stopPropagation();
         setOpen(true); setRevealTick(n=>n+1);
       }
-      else if (url.origin !== SITE_ORIGIN && url.protocol === "https:") { e.preventDefault(); e.stopPropagation(); void (isQualificationUrl(url.href) ? openQualificationUrl(url.href) : Browser.open({ url: url.href })).catch(()=>setNotice("リンクを開けませんでした。再度お試しください。")); }
+      else handleNativeExternalLink(e, url, SITE_ORIGIN, () => setNotice("リンクを開けませんでした。再度お試しください。"));
     };
     document.addEventListener("click",click,true);
     return ()=>{ window.removeEventListener("mobile:signing-out",signingOutNow);window.removeEventListener("mobile:account-deleted",deleted);disposed=true; disposers.forEach(fn=>fn()); clearInterval(interval);clearInterval(mirror);imageObserver.disconnect();document.removeEventListener("load",cacheVisibleImages,true); window.fetch=original; document.removeEventListener("click",click,true); abort.current?.abort(); };

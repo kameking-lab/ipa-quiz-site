@@ -4,6 +4,8 @@ import { createRoot } from "react-dom/client";
 import { StudyListeningEntry } from "@/components/exam/StudyListeningEntry";
 import { PracticeBreak } from "@/components/quiz/PracticeBreak";
 import { FreePracticeReminder } from "@/components/quiz/FreePracticeReminder";
+import { ExamListeningLink } from "@/components/youtube/ExamListeningLink";
+import { handleNativeExternalLink } from "../../src/external-link";
 import { correctAnswerFeedback, studyListening } from "../../src/study-listening";
 import "../../src/native.css";
 
@@ -62,14 +64,20 @@ function Fixture() {
   useEffect(() => {
     document.documentElement.classList.add("native-app");
     if (textScale === "max") document.documentElement.style.fontSize = "200%";
-    const billing = (event: MouseEvent) => {
-      const anchor = (event.target as Element).closest("a[href]");
-      if (!anchor || new URL((anchor as HTMLAnchorElement).href).pathname !== "/billing") return;
-      event.preventDefault();
-      void purchase();
+    const followLink = (event: MouseEvent) => {
+      const anchor = (event.target as Element)?.closest?.<HTMLAnchorElement>("a[href]");
+      if (!anchor) return;
+      const url = new URL(anchor.href);
+      const siteOrigin = new URL(location.href).origin;
+      if (url.origin === siteOrigin && url.pathname === "/billing") {
+        event.preventDefault();
+        void purchase();
+      } else if (!screenshot) {
+        handleNativeExternalLink(event, url, siteOrigin, () => setStatus("リンクを開けませんでした"));
+      }
     };
-    document.addEventListener("click", billing);
-    return () => document.removeEventListener("click", billing);
+    document.addEventListener("click", followLink, true);
+    return () => document.removeEventListener("click", followLink, true);
   }, [textScale]);
 
   async function purchase() {
@@ -95,6 +103,7 @@ function Fixture() {
         </header>
         <button className={cta} onClick={() => { setQuestion(1); setView("quiz"); }}>今すぐ解く</button>
         <StudyListeningEntry exam="fixture" />
+        <ExamListeningLink exam="fp2" />
       </>}
       {view === "quiz" && <>
         <h1 className="text-2xl font-bold">問{question}</h1>

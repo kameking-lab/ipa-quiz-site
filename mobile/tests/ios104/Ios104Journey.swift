@@ -37,6 +37,24 @@ final class Ios104Journey: XCTestCase {
         save("01-first-launch")
         tap("FP2級")
         save("02-qualification")
+        let youtubeCard = app.links.matching(NSPredicate(format: "label CONTAINS %@", "YouTubeで見る")).firstMatch
+        XCTAssertTrue(youtubeCard.waitForExistence(timeout: 15))
+        for _ in 0..<3 where !youtubeCard.isHittable { app.swipeUp() }
+        XCTAssertTrue(youtubeCard.isHittable)
+        youtubeCard.tap()
+        let closeYoutube = button(in: app, matching: "^(完了|Done|閉じる|Close)$")
+        XCTAssertTrue(closeYoutube.waitForExistence(timeout: 20), "YouTube did not open in the in-app browser")
+        let youtubeDomain = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label CONTAINS[c] %@ OR value CONTAINS[c] %@", "youtube.com", "youtube.com"
+        )).firstMatch
+        XCTAssertTrue(youtubeDomain.waitForExistence(timeout: 20))
+        save("02a-youtube-open")
+        closeYoutube.tap()
+        XCTAssertTrue(youtubeCard.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["過去問・解説"].exists)
+        save("02b-youtube-return")
+        let startQuiz = app.buttons["今すぐ解く"]
+        for _ in 0..<3 where !startQuiz.isHittable { app.swipeDown() }
         tap("今すぐ解く")
         for question in 1...10 {
             XCTAssertTrue(app.staticTexts["問\(question)"].waitForExistence(timeout: 15))
