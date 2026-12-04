@@ -5,6 +5,8 @@ import y2024 from "@/data/qualification-staging/caremanager/2024.json";
 
 import y2025 from "@/data/qualification-staging/caremanager/2025.json";
 
+import y2026 from "@/data/qualification-staging/caremanager/2026.json";
+
 import y2023 from "./2023-annual.json";
 
 import y2021 from "./2021.json";
@@ -74,6 +76,7 @@ const fullPapers = [...(y2025 as unknown as Item[]), ...(y2024 as unknown as Ite
 
 /** 全国共通の介護支援専門員実務研修受講試験。 */
 export const CAREMANAGER_QUESTIONS: Question[] = appendReplenishedQuestions([
+  ...(y2026 as Item[]),
   ...(y2025 as unknown as Item[]),
   ...(y2024 as unknown as Item[]),
   ...(y2023 as unknown as Item[]),

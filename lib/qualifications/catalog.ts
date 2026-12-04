@@ -3292,11 +3292,11 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "第24回（2021年度）から第28回（2025年度）までの全国共通問題を各60問収録。公式正答と解説を確認しながら演習できます。",
+    reuseSummary: "第29回（2026年度）の全国共通問題60問を収録。過年度の問題も、公式正答と解説を確認しながら演習できます。",
 
     attributionTemplate: "出典：第○回介護支援専門員実務研修受講試験 問題○（○○掲載）",
 
-    remainingWork: ["第29回（2026-10-11）は正答公表（合格発表 2026-11-24 予定）後に追加", "法改正・報酬改定で成立しなくなった問題の失効管理"],
+    remainingWork: ["法改正・報酬改定で成立しなくなった問題の失効管理"],
 
 },
   {"slug":"chintai","examCode":"chintai","shortName":"賃貸不動産経営管理士","fullName":"賃貸不動産経営管理士","domain":"real-estate","administrator":"賃貸不動産経営管理士協議会","officialQuestionsUrl":"https://www.chintaikanrishi.jp/exam/past","officialReuseTermsUrl":"https://www.chintaikanrishi.jp/exam/past","status":"live","reuseSummary":"2022・2024・2025年度の148問を演習できます。2022年度の問32と2025年度の問9は公式に全員正解です。","remainingWork":[]},
