@@ -8,6 +8,16 @@ abort 'Regenerate the project before adding the simulator target' if project.tar
 group = project.main_group.find_subpath('App', false) or abort 'Missing App group'
 app_dir = 'ios/App/App'
 
+# Keep the bundled splash during fixture startup while omitting the app entry
+# script, which would navigate from the local shell to the production site.
+splash_script = '<script type="module" src="/src/main.tsx"></script>'
+splash = File.binread('index.html')
+abort 'Missing bundled splash entry point' unless splash.include?(splash_script)
+public_dir = "#{app_dir}/public"
+File.binwrite("#{public_dir}/index.html", splash.sub(splash_script, ''))
+FileUtils.mkdir_p("#{public_dir}/src/assets")
+FileUtils.cp('src/assets/launch-chihuahua.webp', "#{public_dir}/src/assets/launch-chihuahua.webp")
+
 # The distribution preparation rejects Google's sample publisher. Add the SDK
 # and its sample App ID only to this generated QA project.
 system('node', '--input-type=module', '--eval', <<~JS, exception: true)
