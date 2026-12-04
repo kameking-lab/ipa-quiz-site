@@ -19,16 +19,15 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-import { ALL_QUESTIONS, QUESTIONS_BY_EXAM } from "@/data/questions";
+import { questionPageCanonicalPath, questionPageCrossExam, questionPageExamPool } from "@/lib/questions/question-page-data";
 import { getRelatedBlogPosts } from "@/lib/blog/related-content";
 import { isPlaceholderExplanation, isPracticeReadyQuestion } from "@/lib/questions/filter";
 import {
-  getCrossExamRelatedQuestions,
   getSameExamOtherYears,
   getSameExamRelatedQuestions,
   getSessionNeighbors,
 } from "@/lib/questions/related";
-import type { ChoiceKey, Question } from "@/lib/questions/types";
+import type { ChoiceKey, ExamCode, Question } from "@/lib/questions/types";
 import { choiceDisplayLabel, questionDisplayNumber } from "@/lib/questions/display";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import {
@@ -38,12 +37,11 @@ import {
   type QuestionRouteParams,
 } from "@/lib/seo/question-url";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
-import { examTopicPageExists } from "@/lib/seo/exam-meta";
 import { questionBreadcrumbItems, sessionLabel } from "@/lib/seo/question-jsonld";
 import { questionHeadingContext, questionSnippet, questionTitle } from "@/lib/seo/question-meta";
 import { questionSearchText, searchExcerpt } from "@/lib/seo/question-search-text";
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
-import { CurrentLearningLinks } from "@/components/term-relations/CurrentLearningLinks";
+import { hasCuratedLearningRelations } from "@/lib/term-relations/curated-origins";
 import { QuestionPageAnswerCard } from "@/components/quiz/QuestionAnswerCard";
 import { RememberOfflineQuestion } from "@/components/offline/RememberOfflineQuestion";
 import { offlineQuestionLink } from "@/lib/pwa/offline-questions";
@@ -60,9 +58,8 @@ import { AiTransparencyDisclaimer } from "@/components/quiz/AiTransparencyDiscla
 import { AfternoonEssayHint } from "@/components/quiz/AfternoonEssayHint";
 import { KamokuBStudyHint } from "@/components/quiz/KamokuBStudyHint";
 import { CategoryStudyTip } from "@/components/quiz/CategoryStudyTip";
-import { topicTagToSlug } from "@/lib/seo/topics";
+import { topicTagToSlug } from "@/lib/seo/topic-names";
 import styles from "./QuestionPage.module.css";
-import { getQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
 import { questionShareImage, questionShareTitle } from "@/lib/sharing/links";
 
 // Every question page renders on its first request and is then cached (ISR)
@@ -98,15 +95,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   if(strictContentGateEnabled())return {title:"問題・教材の演習",description:"ログインしてウェブ・アプリ共通の無料1日10問、または有料会員の演習を利用できます。",robots:{index:false,follow:true}};
   const p = await params;
-  const q = findQuestionByRoute(ALL_QUESTIONS, p);
+  const q = findQuestionByRoute(questionPageExamPool(p.exam as ExamCode), p);
   if (!q) {
     return { title: "問題が見つかりません", robots: { index: false, follow: false } };
   }
   const title = questionTitle(q);
   const description = questionSnippet(q, hasPublicAnswer(q, questionPracticeGate()));
-  const canonical = questionPagePath(
-    getQuestionCanonicalRepresentative(ALL_QUESTIONS, q),
-  );
+  const canonical = questionPageCanonicalPath(q);
   const indexable = isPracticeReadyQuestion(q);
   const socialTitle = isImageOnlyQuestion(q) ? title : questionShareTitle(q.question);
   const ogImageUrl = questionShareImage(socialTitle);
@@ -136,14 +131,14 @@ export async function generateMetadata({
   };
 }
 
-function findFallbackQuestion(p: QuestionRouteParams): Question | undefined {
+function findFallbackQuestion(p: QuestionRouteParams, examPool: Question[]): Question | undefined {
   const yearSeasonMatch = /^(\d{4})-(spring|autumn|cbt|published|first|second|round1|round2|early|may|september|january|october|late|annual|july|primary|kansai|march)$/.exec(p.yearSeason);
   if (!yearSeasonMatch) return undefined;
   const year = Number(yearSeasonMatch[1]);
   const segment = parseQuestionNumberSegment(p.exam, p.qnum);
   if (!segment) return undefined;
 
-  return ALL_QUESTIONS.find(
+  return examPool.find(
     (q) =>
       q.exam === p.exam &&
       q.year === year &&
@@ -162,9 +157,10 @@ export default async function QuestionPage({
   if (strictContentGateEnabled()) { const gatedParams=await params; return <ContentPage path={`/q/${gatedParams.exam}/${gatedParams.yearSeason}/${gatedParams.section}/${gatedParams.qnum}`}/>; }
 
   const p = await params;
-  const q = findQuestionByRoute(ALL_QUESTIONS, p);
+  const examPool = questionPageExamPool(p.exam as ExamCode);
+  const q = findQuestionByRoute(examPool, p);
   if (!q) {
-    const fallback = findFallbackQuestion(p);
+    const fallback = findFallbackQuestion(p, examPool);
     if (fallback) redirect(questionPagePath(fallback));
     // No question and no fallback: this URL points at nothing real.
     // Return a real 404 so search engines drop the URL instead of treating
@@ -180,14 +176,10 @@ export default async function QuestionPage({
   const questionContext = questionHeadingContext(q);
   const showRealExplanation = !isPlaceholderExplanation(q);
 
-  // Same-exam lists iterate the pre-grouped exam pool (~hundreds–few-thousand)
-  // instead of re-scanning all ~14k questions per render. Results are identical
-  // — every filter below already required x.exam === q.exam. (perf: TTFB)
-  const examPool = QUESTIONS_BY_EXAM[q.exam] ?? [];
-
   // 分野見出しリンクは /[exam]/topic/[category] へ張るが、そのページは
   // サイトマップに載る分野だけにリンクする。統合済みの分野は文字で表示する。
-  const topicPageExists = !mergedTopic(q.exam, q.category) && examTopicPageExists(q.exam, q.category);
+  const topicPageExists = !mergedTopic(q.exam, q.category) &&
+    examPool.some(candidate => candidate.category === q.category && isPracticeReadyQuestion(candidate));
   const categoryLabel = practiceCategoryLabel(q.category, q.exam);
 
   // Sequential prev/next nav skips needsReview questions: their pages
@@ -228,16 +220,18 @@ export default async function QuestionPage({
   // category groups (AP/FE/IP/SG shared curriculum) so the rail still seeds
   // cross-exam internal links from /q instead of staying empty. Indexable
   // targets only — never links to needsReview (404) or placeholder pages.
-  const { questions: crossExamByTopic, mode: crossExamMode } =
-    getCrossExamRelatedQuestions(q, ALL_QUESTIONS, 5);
+  const { questions: crossExamByTopic, mode: crossExamMode } = questionPageCrossExam(q, 5);
 
   const relatedBlogPosts = getRelatedBlogPosts(q.exam, 4, [q.category, ...q.topicTags]);
+  const learningOrigin = { kind: "question", id: q.id } as const;
+  const LearningLinks = hasCuratedLearningRelations(learningOrigin)
+    ? (await import("@/components/term-relations/CurrentLearningLinks")).CurrentLearningLinks
+    : null;
 
   // Structured-data identities follow rel=canonical. The visible page, links,
   // breadcrumbs and quiz return target continue to use q, preserving the exam
   // context in which the visitor opened this shared morning-I question.
-  const canonicalQuestion = getQuestionCanonicalRepresentative(ALL_QUESTIONS, q);
-  const canonicalPageUrlAbs = `${SITE_BASE_URL}${questionPagePath(canonicalQuestion)}`;
+  const canonicalPageUrlAbs = `${SITE_BASE_URL}${questionPageCanonicalPath(q)}`;
   const requestedPageUrlAbs = `${SITE_BASE_URL}${questionPagePath(q)}`;
 
   const breadcrumbItems = questionBreadcrumbItems(q, requestedPageUrlAbs);
@@ -442,7 +436,7 @@ export default async function QuestionPage({
           <CategoryStudyTip category={q.category} exam={q.exam} topicTags={q.topicTags} hasTopicPage={topicPageExists} />
           <AfternoonEssayHint exam={q.exam} />
           <KamokuBStudyHint exam={q.exam} session={q.session} />
-          <CurrentLearningLinks origin={{kind: "question", id: q.id}} headingId="question-learning-links" />
+          {LearningLinks && <LearningLinks origin={learningOrigin} headingId="question-learning-links" />}
           {[
             { title: "関連する問題", questions: related },
             { title: crossExamMode === "topic" ? "他試験の同テーマ問題" : "他試験区分の同分野問題", questions: crossExamByTopic },

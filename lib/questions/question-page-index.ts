@@ -1,0 +1,17 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { deserialize } from "node:v8";
+import { gunzipSync } from "node:zlib";
+import type { CrossExamCandidate } from "./related";
+
+export const QUESTION_PAGE_INDEX_FILE = "generated/question-page-index.v8.gz";
+
+export interface QuestionPageIndex {
+  canonicalPaths: Map<string, string>;
+  candidates: Array<CrossExamCandidate & { offset: number }>;
+}
+
+export function readQuestionPageIndex(root = process.cwd()): QuestionPageIndex {
+  const bytes = readFileSync(join(root, QUESTION_PAGE_INDEX_FILE));
+  return deserialize(gunzipSync(bytes)) as QuestionPageIndex;
+}
