@@ -57,9 +57,8 @@ function toQuestion(item: HoikushiSourceQuestion, subjectSlug: string, subject: 
   const answerNumbers = item.officialAnswer ?? [];
   const answerKeys = answerNumbers.map((n) => keys[n - 1]).filter((k): k is ChoiceKey => Boolean(k));
   const creditForAll = Boolean(item.officialScoringReason);
-  const hasIndividualExplanations = item.choiceExplanations.length === item.choices.length;
   if (item.choices.length < 2 ||
-      (!hasIndividualExplanations && (item.choiceExplanations.length !== 0 || !item.explanation)) ||
+      item.choiceExplanations.length !== item.choices.length ||
       (creditForAll ? answerKeys.length !== 0 : answerKeys.length === 0)) {
     throw new Error(`Invalid hoikushi source record ${subjectSlug} 問${item.number}`);
   }
@@ -89,10 +88,8 @@ function toQuestion(item: HoikushiSourceQuestion, subjectSlug: string, subject: 
     answer: creditForAll || requiredSelections ? answerKeys : (answerKeys[0] ?? "ア"),
     requiredSelections,
     explanation: `${item.explanation ?? correctExplanations.join(" ")}${lawNotice}`,
-    ...(hasIndividualExplanations && {
-      choiceExplanations: Object.fromEntries(keys.slice(0, item.choices.length).map((key, index) => [key, item.choiceExplanations[index]])),
-    }),
-    explanationCoverage: hasIndividualExplanations ? "full" : "official-summary",
+    choiceExplanations: Object.fromEntries(keys.map((key, index) => [key, item.choiceExplanations[index]]).filter(([, v]) => v !== undefined)),
+    explanationCoverage: "full",
     hasImage: Boolean(item.imageUrl),
     imageUrls: item.imageUrl ? [item.imageUrl] : undefined,
     imageAltTexts: item.imageAltText ? [item.imageAltText] : undefined,

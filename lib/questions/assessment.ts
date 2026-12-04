@@ -2,6 +2,8 @@
  * carry no assessment metadata. Never infer this status from an exam or prefix.
  */
 export const REFERENCE_ONLY_QUESTION_IDS: ReadonlySet<string> = new Set([
+  "hoikushi-2026-late-shakai-fukushi-q16",
+  "hoikushi-2026-late-kodomo-hoken-q18",
   "gijutsushi1-kensetsu-2025-annual-senmon-q13",
   "tsushin2-2025-late-gakka-q21",
   "kenchiku-setsubishi-2026-annual-am2-q18",

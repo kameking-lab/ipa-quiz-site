@@ -5,6 +5,7 @@ import { HOIKUSHI_QUESTIONS, HOIKUSHI_2026_EARLY_QUESTIONS, HOIKUSHI_2026_LATE_Q
 import { questionChoiceLabels } from "@/lib/questions/display";
 import { getQualificationByExamCode } from "@/lib/qualifications/catalog";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
+import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
 
 describe("保育士の案内と公開年度の一致", () => {
   it("演習可能な公開問題は令和5年度前期〜令和8年度後期の8回・1,104問・9科目である", () => {
@@ -19,6 +20,7 @@ describe("保育士の案内と公開年度の一致", () => {
   });
   it("令和8年度後期は公式の全員正解を正答番号なしで掲載する", () => {
     expect(HOIKUSHI_2026_LATE_QUESTIONS).toHaveLength(157);
+    expect(HOIKUSHI_2026_LATE_QUESTIONS.filter(q => isReferenceOnlyQuestionId(q.id))).toHaveLength(2);
     expect(HOIKUSHI_2026_LATE_QUESTIONS.filter(q => q.officialScoring?.kind === "credit-for-all").map(q => ({
       id: q.id, answer: q.answer, officialAnswerNumber: q.officialAnswerNumber,
     }))).toEqual([
