@@ -7,6 +7,22 @@ app = project.targets.find { |target| target.name == 'App' } or abort 'Missing A
 abort 'Regenerate the project before adding the simulator target' if project.targets.any? { |target| target.name == 'Ios104Journey' }
 group = project.main_group.find_subpath('App', false) or abort 'Missing App group'
 app_dir = 'ios/App/App'
+
+# The distribution preparation rejects Google's sample publisher. Add the SDK
+# and its sample App ID only to this generated QA project.
+system('node', '--input-type=module', '--eval', <<~JS, exception: true)
+  import { readFileSync, writeFileSync } from 'node:fs';
+  import { configureAdsPods } from './scripts/configure-ads-pods.mjs';
+  const podfile = 'ios/App/Podfile';
+  writeFileSync(podfile, configureAdsPods(readFileSync(podfile, 'utf8'), true));
+JS
+debug = app.build_configurations.find { |configuration| configuration.name == 'Debug' } or abort 'Missing App Debug configuration'
+plist_path = debug.build_settings.fetch('INFOPLIST_FILE')
+plist = Xcodeproj::Plist.read_from_path(File.join('ios/App', plist_path))
+plist['GADApplicationIdentifier'] = 'ca-app-pub-3940256099942544~1458002511'
+debug.build_settings['INFOPLIST_FILE'] = 'App/Ios104Info.plist'
+Xcodeproj::Plist.write_to_path(plist, "#{app_dir}/Ios104Info.plist")
+
 source = File.join(__dir__, 'Ios104Simulation.swift')
 FileUtils.cp(source, app_dir)
 app.source_build_phase.add_file_reference(group.new_file(File.basename(source)), true)
@@ -40,3 +56,4 @@ scheme.configure_with_targets(app, tests, launch_target: true)
 scheme.launch_action.xml_element.add_element('StoreKitConfigurationFileReference',
   { 'identifier' => '../../App/Ios104.storekit' })
 scheme.save_as(project_path, 'Ios104Journey', true)
+system('pod', 'install', '--project-directory=ios/App', exception: true)
