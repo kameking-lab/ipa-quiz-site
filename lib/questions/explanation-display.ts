@@ -6,6 +6,8 @@ const kana = "[アイウエオカキクケコサシスセソタ]";
 const explicitChoice = new RegExp(`(選択肢[ 　]*)(?:「(${kana})」|[（(](${kana})[）)]|(${kana})(?![ァ-ヿー]))`, "gu");
 const numericChoice = /(選択肢[ 　]*)(?:「([1-9１-９])」|[（(]([1-9１-９])[）)]|([1-9１-９])(?![0-9０-９.]|番目))/gu;
 const exactAnswerLead = /^(?:結論[：:]\s*)?(?:正解|正答)(?:は|[：:]\s*)(?:「([^」]+)」|([（(][0-9０-９a-zA-ZＡ-Ｚａ-ｚァ-ヿ]+[）)])|([0-9０-９①-⑳a-zA-ZＡ-Ｚａ-ｚァ-ヿ]+))(?:です)?(?:。|\.(?!\d))\s*/u;
+const pairedAnswer = new RegExp(`((?:正解|正答)は)(${kana}[（(](?:原図の)?[1-9１-９][）)](?:[と・、]${kana}[（(][1-9１-９][）)])*)(?=です|[。]|$)`, "gu");
+const pairedLabel = new RegExp(`(${kana})[（(](原図の)?([1-9１-９])[）)]`, "gu");
 
 function comparableLabel(label: string) {
   return label.normalize("NFKC").replace(/^\((.*)\)$/u, "$1").replace(/^(\d+)\)$/u, "$1");
@@ -33,6 +35,15 @@ export function displayQuestionExplanation(question: Pick<Question, "exam" | "so
       return prefix + (quoted ? `「${label}」` : label);
     });
   }
+  const accepted = Array.isArray(question.answer) ? question.answer : [question.answer];
+  prose = prose.replace(pairedAnswer, (_match, prefix: string, pairs: string) => prefix + pairs.replace(
+    pairedLabel,
+    (match, key: ChoiceKey, figure: string | undefined, number: string) => {
+      const label = display(key);
+      if (!accepted.includes(key) || comparableLabel(label) !== comparableLabel(number)) return match;
+      return (figure ?? "") + label;
+    },
+  ));
   if (typeof question.answer !== "string" || !Object.hasOwn(question.choices, question.answer)) return prose;
   const answer = question.answer as ChoiceKey;
   const label = display(answer);

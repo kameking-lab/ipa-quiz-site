@@ -27,7 +27,7 @@ function toJstDateTimeISO(iso: string): string {
 /** Human-readable label for an exam session segment. */
 export function sessionLabel(session: string, exam?: ExamCode): string {
   const parsed = parsePracticeSession(session);
-  if (parsed && (exam === "kounin" || exam === "suken" || exam === "toukei1" || exam === "kenchikushi2")) return practiceSessionLabel(parsed, exam);
+  if (parsed && (exam === "kounin" || exam === "suken" || exam === "toukei1" || exam === "kenchikushi2" || exam?.startsWith("eiken"))) return practiceSessionLabel(parsed, exam);
   const configured = parsed && configuredPracticeSessionLabel(parsed, exam);
   if (configured) return configured;
   if (parsed && exam === "gijutsushi1-kikai") return practiceSessionLabel(parsed, exam);

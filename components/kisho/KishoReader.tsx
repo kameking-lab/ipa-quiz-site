@@ -65,6 +65,10 @@ export function KishoReader({ resolvePrivateImage, initialQuestionId, study = fa
   }, []);
   const active = questions.find((item) => item.raw.id === activeId)!;
   const activeIndex = questions.indexOf(active);
+  const academicChoiceLabel = (symbol: string) => {
+    const index = Object.keys(active.raw.choices ?? {}).indexOf(symbol);
+    return study ? (["①", "②", "③", "④", "⑤"][index] ?? symbol) : symbol;
+  };
   const answered = useMemo(() => questions.filter((item) => item.raw.type === "multiple-choice"
     ? Boolean(selections[item.raw.id]) : item.fields.some(({ raw }) => Boolean(writtenAnswers[`${raw.questionId}/${raw.field}`]?.trim()))).length,
   [questions, selections, writtenAnswers]);
@@ -98,16 +102,16 @@ export function KishoReader({ resolvePrivateImage, initialQuestionId, study = fa
       {active.raw.type === "multiple-choice" ? <section className="space-y-3" aria-label="学科の選択と判定">
         <fieldset disabled={!draftLoaded}><legend className="font-semibold">選択肢</legend>{Object.entries(active.raw.choices ?? {}).map(([symbol, label]) => <label key={symbol} className="block rounded border p-2">
           <input type="radio" name={active.raw.id} value={symbol} checked={selections[active.raw.id] === symbol}
-            onChange={() => setSelections((before) => ({ ...before, [active.raw.id]: symbol }))} /> {study ? ["①", "②", "③", "④", "⑤"][Object.keys(active.raw.choices ?? {}).indexOf(symbol)] : symbol} {label}
+            onChange={() => setSelections((before) => ({ ...before, [active.raw.id]: symbol }))} /> {academicChoiceLabel(symbol)} {label}
         </label>)}</fieldset>
         <button type="button" className="rounded border p-2" onClick={() => setRevealed((before) => ({ ...before, [active.raw.id]: true }))}>答え合わせ</button>
         {revealed[active.raw.id] && <div role="status" className="rounded border p-3">
           <strong>{selections[active.raw.id] ? active.raw.answer === selections[active.raw.id] ? "正解" : "不正解" : "選択してください"}</strong>
-          <p>正答: {active.raw.answer}（公式番号 {active.raw.officialAnswerNumber}）</p>
+          <p>正答: {academicChoiceLabel(active.raw.answer ?? "")}</p>
           <p style={textStyle}>{active.raw.explanation}</p>
           {selections[active.raw.id] && <p style={textStyle}>{active.raw.choiceExplanations?.[selections[active.raw.id] ?? ""]}</p>}
           <details><summary>全5肢の理由</summary>{Object.entries(active.raw.choiceExplanations ?? {}).map(([symbol, explanation]) =>
-            <p key={symbol} style={textStyle}><strong>{symbol}:</strong> {explanation}</p>)}</details>
+            <p key={symbol} style={textStyle}><strong>{academicChoiceLabel(symbol)}:</strong> {explanation}</p>)}</details>
         </div>}
       </section> : <section aria-label="実技の記述と手動照合" className="space-y-6">
         <p>記述答案は自動採点しません。各欄の例解・理由と公式解答例画像を照合し、自分で照合済みにしてください。</p>

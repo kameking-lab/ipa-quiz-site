@@ -239,13 +239,14 @@ export default async function QuestionPage({
   const nextLabel = next ? "次の問題へ" : "年度の問題一覧へ戻る";
   const gateEnabled = questionPracticeGate();
   const jsonLd = questionSearchGraph(breadcrumbItems, canonicalPageUrlAbs, gateEnabled === true && !hasPublicAnswer(q, gateEnabled));
+  const hasAnswerCard = (q.type === "native-b" || q.type === "numeric" || q.choices) && !hasUnrenderableContent(q);
 
   const explanation = (
     <section id="explanation" aria-label="解説" className="p3-listed mt-4 scroll-mt-20 p-3.5">
       <h2 className="mb-3 text-xl font-bold">解説</h2>
       {showRealExplanation ? (
         <>
-          <ExplanationLayers explanation={displayQuestionExplanation(q, q.explanation)} />
+          <ExplanationLayers explanation={displayQuestionExplanation(q, q.explanation, Boolean(hasAnswerCard))} />
           {q.choiceExplanations && q.choices && (
             <div className="mt-6">
               <h3 className="mb-2 font-bold text-foreground">各選択肢の解説</h3>
@@ -281,7 +282,6 @@ export default async function QuestionPage({
   );
   const selfReviewed = isSelfReviewedDescriptiveQuestion(q);
   const source = !selfReviewed && <AiTransparencyDisclaimer question={q} />;
-  const hasAnswerCard = (q.type === "native-b" || q.type === "numeric" || q.choices) && !hasUnrenderableContent(q);
 
   return (
     <>

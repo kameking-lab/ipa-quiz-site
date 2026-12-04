@@ -3,6 +3,7 @@ import { questionSourceExam, questionSourceEdition } from "@/lib/questions/sourc
 import { getChoiceKeys } from "@/lib/questions/answers";
 import { formatNumericAnswer } from "@/lib/questions/numeric";
 import { choiceDisplayLabel, formatQuestionAnswerForDisplay } from "@/lib/questions/display";
+import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
 
 export const COPILOT_SYSTEM_PROMPT = `あなたは資格試験を受験する学習者のための AI 学習アシスタントです。現在の問題に書かれた資格・年度・正答を優先し、他資格の制度や出題形式を混同しません。
 単なる解説ボットではなく、学習効果を最大化するパーソナルチューターとして振る舞います。
@@ -156,7 +157,7 @@ export function buildQuestionContext(
     lines.push(`## 選択肢`);
     for (const key of getChoiceKeys(question.choices)) {
       const c = question.choices[key];
-      if (c) lines.push(`- ${choiceDisplayLabel(question.exam, key)}: ${c}`);
+      if (c) lines.push(`- ${choiceDisplayLabel(question, key)}: ${c}`);
     }
   }
   lines.push("");
@@ -169,7 +170,7 @@ export function buildQuestionContext(
   );
   lines.push("");
   lines.push(`## サイト掲載の解説（参考・公式見解とは限らない）`);
-  lines.push(question.explanation);
+  lines.push(displayQuestionExplanation(question, question.explanation));
   if (question.choiceExplanations && question.choices) {
     const explainedChoices = getChoiceKeys(question.choices)
       .map((key) => ({ key, explanation: question.choiceExplanations?.[key] }))
@@ -178,7 +179,7 @@ export function buildQuestionContext(
       lines.push("");
       lines.push("## サイト掲載の選択肢別解説（参考・公式見解とは限らない）");
       for (const { key, explanation } of explainedChoices) {
-        lines.push(`- ${choiceDisplayLabel(question.exam, key)}: ${explanation}`);
+        lines.push(`- ${choiceDisplayLabel(question, key)}: ${displayQuestionExplanation(question, explanation)}`);
       }
     }
   }

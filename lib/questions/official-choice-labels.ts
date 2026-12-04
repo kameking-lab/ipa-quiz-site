@@ -1,6 +1,6 @@
 // Official booklets checked for their printed choice labels. Page fragments
 // identify individual questions in the same booklet.
-export type OfficialChoiceStyle = "number" | "parenthesized-number" | "circled-number" | "lowercase-letter" | "kana" | "fp3-academic";
+export type OfficialChoiceStyle = "number" | "number-close" | "parenthesized-number" | "circled-number" | "lowercase-letter" | "kana" | "fp3-academic";
 
 export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoiceStyle>>> = {
   // biru-kan
@@ -73,6 +73,10 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   // eju
   "https://www.jasso.go.jp/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/01/28/2021_1question_science.pdf": "circled-number",
 
+  // FP1 学科 基礎編。2024年5月・9月は冊子の保存版を照合。
+  "https://products.kinzai.or.jp/wp-content/uploads/2026/11/fp01_g_kiso_202405.pdf": "number-close",
+  "https://products.kinzai.or.jp/wp-content/uploads/2026/11/fp01_g_kiso_202409.pdf": "number-close",
+
   // fp2
   "https://web.archive.org/web/20230528150928id_/https://www.jafp.or.jp/exam/mohan/files/g2_202209_q.pdf": "number",
   "https://web.archive.org/web/20240916225815id_/https://www.jafp.or.jp/exam/mohan/files/g2_202301_q.pdf": "number",
@@ -112,6 +116,14 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf": "lowercase-letter",
   "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf": "lowercase-letter",
   "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01f_01.pdf": "lowercase-letter",
+
+  // JASPA, written examinations
+  "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_1k.pdf": "parenthesized-number",
+  "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_2c.pdf": "parenthesized-number",
+  "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_3n.pdf": "parenthesized-number",
+  "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_el.pdf": "parenthesized-number",
+  "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20251005_2n.pdf": "parenthesized-number",
+  "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf": "parenthesized-number",
 
   // juishi
   "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-140.pdf": "number",
@@ -249,6 +261,8 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaib.pdf": "parenthesized-number",
 
   // tsushin2
+  // The preserved 2025 booklet matches questionSha256 in data/questions/tsushin2/sources.
+  "https://www.jctc.jp/wjctcp/wp-content/uploads/2025/11/20251117e_mondaia.pdf": "parenthesized-number",
   "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608e_mondai.pdf": "parenthesized-number",
   "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116e_mondaia.pdf": "parenthesized-number",
 

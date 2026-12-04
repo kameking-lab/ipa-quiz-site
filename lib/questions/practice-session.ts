@@ -253,11 +253,17 @@ export function practiceSessionLabel(session: Session, exam?: ExamCode): string 
     if (session === "gakka") return "統計数理（記述式）";
     if (session === "practical") return "統計応用（記述式）";
   }
+  if (exam === "kyotsu-joho1" && session === "kyotsu") return "情報Ⅰ";
+  if (exam?.startsWith("eiken") && session === "gakka") return "一次試験";
   if (exam === "literas" && session === "gakka") return "社会理解力の公式例題";
   if (exam === "cfp" && session === "gakka") return "金融資産運用設計";
   if ((exam === "kokka-sogo-dai" || exam === "kokka-ippan-dai" || exam === "kokka-sogo-in") && session === "kiso") return "基礎能力試験";
   if (exam && ["unko-kanrisha-ryokaku", "shobo-setsubishi-kou1", "kikenbutsu-kou", "kikenbutsu-hei", "kikenbutsu-otsu4", "unko-kanrisha-kamotsu", "shobo-setsubishi-otsu6", "shobo-setsubishi-kou4"].includes(exam)) {
     return EXAM_CONFIGS[exam].sessions.find(item => item.session === session)?.label ?? session;
+  }
+  if (exam === "kenchikushi2") {
+    if (session === "kozo") return "学科III（建築構造）";
+    if (session === "sekou") return "学科IV（建築施工）";
   }
   if (exam && ["benrishi", "sokuryoshi", "dokugeki-chiba", "jokaso-setsubishi", "chiiki-ryoko", "junkango-kansai", "kukaku-seiri", "dojo-osen", "kenchikushi2", "mokuzo-kenchikushi"].includes(exam)) return EXAM_CONFIGS[exam].sessions.find(item => item.session === session)?.label ?? session;
   if (exam?.startsWith("khk-reito-")) {
@@ -266,6 +272,7 @@ export function practiceSessionLabel(session: Session, exam?: ExamCode): string 
   }
   if (exam && ["khk-reito-1", "khk-reito-2", "khk-reito-3", "shuwa"].includes(exam)) return EXAM_CONFIGS[exam].sessions.find(item => item.session === session)?.label ?? session;
   if (exam === "kounin") {
+    if (session === "gakka") return "科目別問題";
     if (session === "theory") return "物理基礎";
     if (session === "senmon") return "生物基礎";
     return EXAM_CONFIGS[exam].sessions.find(item => item.session === session)?.label ?? "科目";
@@ -276,10 +283,6 @@ export function practiceSessionLabel(session: Session, exam?: ExamCode): string 
     if (session === "suken-grade-2-first") return "2級 1次 計算技能検定";
     if (session === "suken-grade-8") return "算数検定8級";
     return EXAM_CONFIGS[exam].sessions.find(item => item.session === session)?.label ?? "検定問題";
-  }
-  if (exam === "kenchikushi2") {
-    if (session === "kozo") return "学科III（建築構造）";
-    if (session === "sekou") return "学科IV（建築施工）";
   }
   if (exam === "jlpt") return EXAM_CONFIGS[exam].sessions.find((item) => item.session === session)?.label ?? session;
   if (exam && ["gijutsushi1-kensetsu", "gijutsushi1-tekisei", "gijutsushi1-kikai", "khk-kikai-kou", "khk-kikai-otsu"].includes(exam)) return EXAM_CONFIGS[exam].sessions.find(item => item.session === session)?.label ?? session;
@@ -465,6 +468,8 @@ const highSchoolSubjects: Readonly<Record<string, string>> = {
 
 export function sourcePracticeSessionLabel(q: Pick<Question, "exam" | "session" | "sourcePdfUrl">): string | undefined {
   if (q.exam === "kounin") {
+    if (/^https:\/\/www\.mext\.go\.jp\/content\/\d{8}-mxt_syogai02-mext_\d+_14eigo\.pdf(?:#.*)?$/u.test(q.sourcePdfUrl)) return "英語";
+    if (/^https:\/\/www\.mext\.go\.jp\/content\/20260828-mxt_syogai02-000051899\.pdf(?:#.*)?$/u.test(q.sourcePdfUrl)) return "情報";
     const subject = /^https:\/\/www\.mext\.go\.jp\/content\/\d{8}-mxt_syogai02-mext_0000(?:37385|38763|44185|45679)_(\d{2})(?:_1)?\.pdf(?:#.*)?$/u.exec(q.sourcePdfUrl)?.[1];
     if (subject && highSchoolSubjects[subject]) return highSchoolSubjects[subject];
   }

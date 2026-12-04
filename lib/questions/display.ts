@@ -225,6 +225,7 @@ export function choiceDisplayLabel(context: ExamCode | ChoiceContext, key: Choic
       if (style === "lowercase-letter" && position < 26) return String.fromCharCode(97 + position);
       if (style === "circled-number" && position < 20) return String.fromCharCode(0x2460 + position);
       if (style === "parenthesized-number") return `(${position + 1})`;
+      if (style === "number-close") return `${position + 1})`;
       if (style === "number") return String(position + 1);
     }
     if (TRUE_FALSE_ANSWER_EXAMS.has(exam) && context.type === "multiple-choice" && getChoiceKeys(context.choices).length === 2) {
