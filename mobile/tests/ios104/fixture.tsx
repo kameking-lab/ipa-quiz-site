@@ -6,7 +6,7 @@ import { PracticeBreak } from "@/components/quiz/PracticeBreak";
 import { FreePracticeReminder } from "@/components/quiz/FreePracticeReminder";
 import { ExamListeningLink } from "@/components/youtube/ExamListeningLink";
 import { handleNativeExternalLink } from "../../src/external-link";
-import { correctAnswerFeedback, studyListening } from "../../src/study-listening";
+import { correctAnswerFeedback } from "../../src/study-listening";
 import "../../src/native.css";
 
 const demo = {
@@ -50,7 +50,7 @@ window.fetch = async (input, init) => {
 };
 
 const button = "min-h-11 rounded-xl border border-border px-4 py-2 text-left font-medium";
-const cta = "min-h-12 w-full rounded-xl bg-primary px-4 py-2 font-semibold text-primary-foreground";
+const cta = "min-h-12 w-full rounded-xl bg-primary px-4 py-2 text-balance font-semibold text-primary-foreground";
 const completedPractice = "ios104-qa-practice-completed";
 const views = { home: "資格を選ぶ", exam: "資格", quiz: "演習", result: "結果", limit: "上限", member: "会員" };
 type View = keyof typeof views;
@@ -151,16 +151,15 @@ function Fixture() {
         <h1 className="text-2xl font-bold">月額プラン利用中</h1>
         <button className={button} onClick={() => setView("exam")}>資格に戻る</button>
       </>}
-      {!screenshot && <>
+      {!screenshot && view === "limit" &&
         <button className={button} onClick={() => void simulator.pending().then(result => setStatus(
           result.body && result.date ? `${result.body} ${result.date}` : "通知予約なし"
-        ))}>通知予約を確認</button>
+        ))}>通知予約を確認</button>}
+      {!screenshot && view === "exam" && <>
         <button className={button} onClick={() => void simulator.network({ online: !online }).then(() => {
           setOnline(!online);
           setStatus(online ? "オフライン" : "オンライン");
         })}>{online ? "接続を切る" : "接続を戻す"}</button>
-        <button className={button} onClick={() => void studyListening.state().then(value =>
-          setStatus(`${value.playing ? "再生中" : "停止中"} ${Math.floor(value.seconds)}秒`))}>再生状態を確認</button>
         <button className={button} onClick={() => void simulator.member().then(result => {
           if (result.member) setView("member");
           else setStatus("無料会員");

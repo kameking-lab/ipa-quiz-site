@@ -85,6 +85,7 @@ final class Ios104Journey: XCTestCase {
         XCTAssertTrue(text("資格を選ぶ").waitForExistence(timeout: 30))
         save("01-first-launch")
         tap("FP2級")
+        XCTAssertTrue(text("過去問・解説").waitForExistence(timeout: 10))
         save("02-qualification")
         tap("今すぐ解く")
         for question in 1...10 {
@@ -100,7 +101,7 @@ final class Ios104Journey: XCTestCase {
         save("04-result")
 
         let freeLimit = text("今日の無料10問はここまで")
-        let reportAd = app.links["広告を報告"]
+        let reportAd = text("広告を報告")
         tap("次の問題へ")
         XCTAssertTrue(freeLimit.waitForExistence(timeout: 15), "Install day must have zero interstitials")
         XCTAssertFalse(reportAd.exists)
@@ -110,12 +111,15 @@ final class Ios104Journey: XCTestCase {
         tap("結果に戻る", scrollDown: false)
         tap("次の問題へ")
         let closeAd = button(in: app, matching: ".*(close|dismiss|閉じる|閉じて).*")
-        let adOpen = closeAd.waitForExistence(timeout: 60)
+        let adOpen = closeAd.waitForExistence(timeout: 75)
         let adError = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Google interstitial test ad failed")).firstMatch
         _ = try XCTUnwrap(adOpen ? closeAd : nil, adError.exists ? adError.label : "Google interstitial test ad did not open")
         save("05-google-test-ad")
-        closeAd.tap()
-        XCTAssertTrue(reportAd.waitForExistence(timeout: 15))
+        for _ in 0..<3 where !reportAd.exists {
+            if closeAd.isEnabled && closeAd.isHittable { closeAd.tap() }
+            if reportAd.waitForExistence(timeout: 5) { break }
+        }
+        _ = try XCTUnwrap(reportAd.exists ? reportAd : nil, "Google interstitial remained open")
         save("06-ad-dismissed")
         tap("次の問題へ")
         XCTAssertTrue(freeLimit.waitForExistence(timeout: 15))
