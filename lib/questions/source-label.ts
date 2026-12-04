@@ -43,6 +43,11 @@ const VERIFIED_MEDICAL_EDITIONS: Readonly<Record<string, Readonly<Record<string,
   },
 };
 
+export function officialExamUploadMonth(q: Pick<Question, "year" | "sourcePdfUrl">): number | undefined {
+  const upload = /^https:\/\/www\.exam\.or\.jp\/wp-content\/uploads\/(20\d{2})\/(0[1-9]|1[0-2])\//.exec(q.sourcePdfUrl);
+  return upload && Number(upload[1]) === q.year ? Number(upload[2]) : undefined;
+}
+
 export function questionSourceEdition(q: Pick<Question, "year" | "season" | "sourcePdfUrl"> & Partial<Pick<Question, "exam" | "fiscalYear">>): string {
   if (q.exam === "kenchiku-daiku3" && q.year === 2025 && q.season === "early") {
     return "2025年度前期（2025年7月13日実施）";
@@ -158,10 +163,12 @@ if (q.year === 2025 && q.season === "annual" &&
   }
   if (q.year === 2011 && /tokubetsu/.test(q.sourcePdfUrl)) return "2011年度 特別試験";
   if (q.year === 2020 && q.season === "autumn") return "令和2年度 10月試験";
-  if (q.season === "published" || (q.season === "october" && (q.exam === "eisei1" || q.exam === "eisei2"))) {
-    const officialUpload = /^https:\/\/www\.exam\.or\.jp\/wp-content\/uploads\/(20\d{2})\/(0[1-9]|1[0-2])\//.exec(q.sourcePdfUrl);
-    if (officialUpload && Number(officialUpload[1]) === q.year) {
-      return `${q.year}年${Number(officialUpload[2])}月公表問題`;
+  if (q.season === "published" ||
+      (q.season === "april" && q.exam === "eisei1") ||
+      (q.season === "october" && (q.exam === "eisei1" || q.exam === "eisei2"))) {
+    const month = officialExamUploadMonth(q);
+    if (month !== undefined) {
+      return `${q.year}年${month}月公表問題`;
     }
     const jafpEdition = /^https:\/\/www\.jafp\.or\.jp\/exam\/mohan\/files\/g[23]_(20\d{2})(0[1-9]|1[0-2])_/.exec(q.sourcePdfUrl);
     if (jafpEdition && Number(jafpEdition[1]) === q.year) {

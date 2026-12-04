@@ -27,14 +27,15 @@ const FIRST_CLASS_ANSWERS = [
 
 describe("衛生管理者2026年10月公表版", () => {
   for (const [exam, all, source, first, total, answers] of [
-    ["eisei1", EISEI1_QUESTIONS, source1, 1, 132, FIRST_CLASS_ANSWERS],
+    ["eisei1", EISEI1_QUESTIONS, source1, 1, 176, FIRST_CLASS_ANSWERS],
     ["eisei2", EISEI2_QUESTIONS, source2, 1, 90, SECOND_CLASS_ANSWERS],
   ] as const) {
     it(`${exam}: 収録範囲と旧版の法令適用時点を併記する`, () => {
       // https://www.exam.or.jp/lckohyo/ （2026-11-10確認）
       for (const description of [EXAM_DESCRIPTIONS[exam], examMetaDescription(exam, total)]) {
         expect(description).toContain("2026年10月公表版");
-        expect(description).toContain("2025年10月・2026年4月公表版の法令問題は2026年1月以降施行の法令には対応していません。");
+        const olderEditions = exam === "eisei1" ? "2025年4月・10月と2026年4月" : "2025年10月・2026年4月";
+        expect(description).toContain(`${olderEditions}公表版の法令問題は2026年1月以降施行の法令には対応していません。`);
       }
     });
 
@@ -80,6 +81,13 @@ describe("衛生管理者2026年10月公表版", () => {
       expect(groupByYearSeason(sync).slice(0, 3).map(g => g.label)).toEqual([
         "2026年10月公表問題", "2026年4月公表問題", "2025年10月公表問題",
       ]);
+      if (exam === "eisei1") {
+        const april = filterQuestions(sync, { mode: "year", exam, year: 2025, season: "april", inOrder: true });
+        expect(april).toHaveLength(EXAM_CONFIGS.eisei1.sessions[0].expectedQuestions);
+        expect(EXAM_CONFIGS[exam].seasons).toContain("april");
+        expect(questionPagePath(april[0])).toBe("/q/eisei1/2025-april/gakka/q1");
+        expect(parseQuestionRoute({ exam, yearSeason: "2025-april", section: "gakka", qnum: "q1" })?.season).toBe("april");
+      }
       expect(new Set(sync.map(questionPagePath)).size).toBe(sync.length);
       expect(questionPagePath(october[0])).toBe(`/q/${exam}/2026-october/gakka/q${first}`);
       expect(parseQuestionRoute({ exam, yearSeason: "2026-october", section: "gakka", qnum: `q${first}` })).not.toBeNull();
@@ -93,6 +101,20 @@ describe("衛生管理者2026年10月公表版", () => {
       expect(october?.textContent).toContain(`収録 ${answers.length} 問`);
       expect(october?.textContent).not.toContain("10月試験");
       expect(doc.body.textContent).toContain("2026年4月公表問題");
+      if (exam === "eisei1") {
+        const april = Array.from(doc.querySelectorAll("a")).find(link => link.href.includes("season=april"));
+        expect(april?.textContent).toContain("2025年4月公表問題");
+        expect(april?.textContent).toContain("収録 44 問");
+      }
     });
   }
+
+  it("第一種のSEO説明は直近4回の小計と全体の収録数を区別する", () => {
+    const total = getQuestionsByExamStrict("eisei1").length;
+    expect(total).toBe(308);
+    const description = examMetaDescription("eisei1", total);
+    expect(description).toContain("全体で308問収録");
+    expect(description).toContain("直近4回");
+    expect(description).toContain("各44問、計176問");
+  });
 });

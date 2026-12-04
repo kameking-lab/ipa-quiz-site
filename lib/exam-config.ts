@@ -2133,7 +2133,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
         }],
 
-    seasons: ["published", "october"],
+    seasons: ["published", "october", "april"],
 
     yearRange: { start: 2023, end: 2026 },
 

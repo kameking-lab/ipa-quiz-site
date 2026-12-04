@@ -160,7 +160,7 @@ export type Session = "cfp-risk" | "reading" | "writing" | "listening" | "eju-bi
 
 export const QUESTION_SEASONS = [
   "spring", "autumn", "cbt", "published", "first", "second", "early",
-  "may", "september", "january", "round3", "november", "october", "december",
+  "april", "may", "september", "january", "round3", "november", "october", "december",
   "late", "annual", "july", "primary", "kansai", "tokyo", "february",
   "june", "august", "march", "round1", "round2", "round4", "session1",
   "session2", "session3",

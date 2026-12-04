@@ -19,7 +19,35 @@ describe("first-class health supervisor published papers", () => {
       "2026年10月公表問題",
       "2026年4月公表問題",
       "2025年10月公表問題",
+      "2025年4月公表問題",
     ]);
+  });
+  it("keeps the April 2025 source, question numbers and answer labels separate", () => {
+    const paper = EISEI1_QUESTIONS.filter((q) => q.year === 2025 && q.season === "april");
+    expect(paper.map((q) => q.qNumber)).toEqual(Array.from({ length: 44 }, (_, index) => index + 1));
+    const aprilSource = "https://www.exam.or.jp/wp-content/uploads/2025/04/LC20251114.pdf";
+    for (const question of paper) {
+      expect(question.sourcePdfUrl).toMatch(/^https:\/\/www\.exam\.or\.jp\/wp-content\/uploads\/2025\/04\/LC20251114\.pdf#page=(?:[2-9]|1\d|2[0-4])$/);
+      expect(question.sourceAnswerUrl).toBe(aprilSource);
+      expect(question.answer).toBe(KEYS[Number(question.officialAnswerNumber) - 1]);
+      expect(Object.keys(question.choiceExplanations ?? {})).toEqual(KEYS);
+      expect(question.lastUpdated).toBe("2026-12-04");
+      if (question.category.startsWith("関係法令")) {
+        expect(question.explanation).toContain("出題時点（令和7年4月公表分）");
+      }
+    }
+    expect(paper.at(-1)?.choices?.エ).toBe("インスリン ／ 膵臓 ／ 血糖量の減少");
+  });
+  it("keeps the April order for the repeated question and the scope of the overtime restriction", () => {
+    const april = EISEI1_QUESTIONS.filter((q) => q.year === 2025 && q.season === "april");
+    const april24 = april.find((q) => q.qNumber === 24);
+    const october24 = EISEI1_QUESTIONS.find((q) => q.year === 2025 && q.season === "published" && q.qNumber === 24);
+    expect(october24?.answer).toBe("ア");
+    expect(april24?.answer).toBe("エ");
+    expect(KEYS.map((key) => april24?.choices?.[key])).toEqual(
+      (["イ", "オ", "ウ", "ア", "エ"] as const).map((key) => october24?.choices?.[key]),
+    );
+    expect(april.find((q) => q.qNumber === 26)?.choiceExplanations?.エ).toContain("管理監督者等の場合を除き");
   });
   it("offers all 44 questions from both the 2025 October and 2026 April publications", () => {
     for (const year of [2025, 2026]) {

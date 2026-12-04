@@ -1,6 +1,6 @@
 import type { Question } from "@/lib/questions/types";
 import { isIpaTop } from "./ipa-top";
-import { questionSourceEdition } from "@/lib/questions/source-label";
+import { officialExamUploadMonth, questionSourceEdition } from "@/lib/questions/source-label";
 
 const monthNumber: Readonly<Record<string, number>> = {
   january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
@@ -11,6 +11,10 @@ const monthNumber: Readonly<Record<string, number>> = {
 
 export function editionOrder(q: Question): number {
   if (q.examDate && /^\d{4}-\d{2}-\d{2}$/.test(q.examDate)) return Number(q.examDate.replaceAll("-", ""));
+  if (q.season === "published" && (q.exam === "eisei1" || q.exam === "eisei2")) {
+    const month = officialExamUploadMonth(q);
+    if (month !== undefined) return q.year * 10000 + month * 100;
+  }
   return q.year * 10000 + (monthNumber[q.season] ?? 0) * 100;
 }
 
