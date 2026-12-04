@@ -8,10 +8,10 @@ final class Ios104Journey: XCTestCase {
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
 
     private func save(_ stage: String) {
-        // The host captures the display without a blocking XCTest screenshot request.
-        print("IOS104_SCREENSHOT \(stage)")
+        // Keep the stage visible while the host simulator records it.
+        print("IOS104_SCREENSHOT \(stage) \(Date().timeIntervalSince1970)")
         fflush(stdout)
-        Thread.sleep(forTimeInterval: 2)
+        Thread.sleep(forTimeInterval: 3)
     }
 
     private func text(_ label: String) -> XCUIElement {
@@ -49,7 +49,7 @@ final class Ios104Journey: XCTestCase {
         XCTAssertTrue(slider.waitForExistence(timeout: 10))
         for _ in 0..<3 where !slider.isHittable { app.swipeDown() }
         XCTAssertTrue(slider.isHittable)
-        slider.adjust(toNormalizedSliderPosition: fraction)
+        slider.coordinate(withNormalizedOffset: CGVector(dx: fraction, dy: 0.5)).tap()
     }
 
     private func lockState(_ token: Int32, isLocked: Bool) async throws {
@@ -172,7 +172,7 @@ final class Ios104Journey: XCTestCase {
         }
         XCTAssertTrue((speed.value as? String)?.contains("1.5") == true || text("1.5倍").exists)
         save("09b-speed")
-        movePosition(0.92)
+        movePosition(0.94)
         XCTAssertTrue(text("問10").waitForExistence(timeout: 8))
         tap("再生")
         XCTAssertTrue(text("無料の10問を聞き終えました").waitForExistence(timeout: 12))
@@ -190,7 +190,7 @@ final class Ios104Journey: XCTestCase {
         let fullChapter = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "問1[1-6]")).firstMatch
         XCTAssertTrue(fullChapter.waitForExistence(timeout: 15))
         tap("一時停止")
-        movePosition(0.92)
+        movePosition(0.94)
         XCTAssertTrue(text("問16").waitForExistence(timeout: 10))
         save("09d-member-full")
         tap("再生")

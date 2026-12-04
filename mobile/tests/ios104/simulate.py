@@ -9,7 +9,7 @@ import re
 import signal
 import struct
 import subprocess
-from threading import Event, Thread
+import time
 import wave
 
 from asc_simulators import TYPE_PREFIX, RUNTIME_PREFIX, compatible, version_number
@@ -71,27 +71,37 @@ def run_logged(path, command, timeout, env=None):
                 print(line.decode(errors="replace"), end="", flush=True)
 
 
-def capture_stages(test_log, output, udid, done, captures):
-    images = output / "screenshots"
-    images.mkdir()
-    marker = re.compile(r"\bIOS104_SCREENSHOT ([0-9]{2}[a-z]?-[a-z0-9-]+)\b")
-    with test_log.open(encoding="utf-8", errors="replace") as activity, (output / "screenshots.log").open("wb") as log:
-        while True:
-            line = activity.readline()
-            if not line:
-                if done.wait(0.1):
-                    break
-                continue
+def wait_for_recording(video, log):
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline and video.poll() is None:
+        if "Recording started" in log.read_text(errors="replace"):
+            return time.time()
+        time.sleep(0.1)
+    raise OSError("simctl did not start recording")
+
+
+def stop_recording(video):
+    if video.poll() is None:
+        video.send_signal(signal.SIGINT)
+        try:
+            video.wait(15)
+        except subprocess.TimeoutExpired:
+            video.terminate()
+            video.wait(5)
+
+
+def capture_stages(test_log, output, started_at):
+    marker = re.compile(r"\bIOS104_SCREENSHOT ([0-9]{2}[a-z]?-[a-z0-9-]+) ([0-9]+\.[0-9]+)\b")
+    stages = {}
+    with test_log.open(encoding="utf-8", errors="replace") as activity:
+        for line in activity:
             if match := marker.search(line):
-                stage = match[1]
-                path = images / f"{stage}.png"
-                try:
-                    result = subprocess.run(["xcrun", "simctl", "io", udid, "screenshot", str(path)],
-                                            stdout=log, stderr=subprocess.STDOUT, timeout=8)
-                    captures[stage] = result.returncode == 0 and path.is_file() and path.stat().st_size > 0
-                except (OSError, subprocess.TimeoutExpired) as error:
-                    log.write(f"{stage}: {error}\n".encode())
-                    captures[stage] = False
+                stages[match[1]] = float(match[2]) - started_at + 0.75
+    if not stages:
+        return False
+    (output / "stage-frames.tsv").write_text("".join(f"{stage}\t{offset:.3f}\n" for stage, offset in stages.items()))
+    status = run_logged(output / "screenshots.log", ["build/ios104-capture-frames", str(output)], timeout=90)
+    return status == 0 and "17-online-resumed" in stages
 
 
 def run_journey(size, model, runtime):
@@ -116,25 +126,24 @@ def run_journey(size, model, runtime):
         subprocess.run(["xcrun", "simctl", "bootstatus", udid, "-b"], check=True, timeout=300)
         xcrun("simctl", "ui", udid, "content_size", "accessibility-extra-extra-extra-large")
         xcrun("simctl", "ui", udid, "appearance", "dark")
-        with (output / "recording.log").open("wb") as log:
+        recording_log = output / "recording.log"
+        with recording_log.open("wb") as log:
             video = subprocess.Popen(
                 ["xcrun", "simctl", "io", udid, "recordVideo", "--codec=h264", str(output / "journey.mp4")],
                 stdout=log, stderr=subprocess.STDOUT,
             )
+        started_at = wait_for_recording(video, recording_log)
         test_log = output / "test.log"
-        test_log.touch()
-        done = Event()
-        captures = {}
-        reader = Thread(target=capture_stages, args=(test_log, output, udid, done, captures), daemon=True)
-        reader.start()
         try:
             status = run_logged(test_log, [*command, "-resultBundlePath", str(result), "test-without-building"],
-                                timeout=900, env={**os.environ, "TEST_RUNNER_IOS104_MAX_TEXT": "1"})
+                                timeout=1080, env={**os.environ, "TEST_RUNNER_IOS104_MAX_TEXT": "1"})
+        except subprocess.TimeoutExpired:
+            print("The iPhone journey timed out", flush=True)
+            status = 1
         finally:
-            done.set()
-            reader.join(timeout=15)
-        if status == 0 and (reader.is_alive() or "17-online-resumed" not in captures or not all(captures.values())):
-            print(f"Missing or failed stage screenshots: {captures}", flush=True)
+            stop_recording(video)
+        if not capture_stages(test_log, output, started_at) and status == 0:
+            print("Missing or failed stage screenshots", flush=True)
             status = 1
         if result.is_dir():
             summary_path = output / "summary.json"
@@ -149,13 +158,8 @@ def run_journey(size, model, runtime):
                              "--output-path", str(output / "images")])
         return status
     finally:
-        if video is not None and video.poll() is None:
-            video.send_signal(signal.SIGINT)
-            try:
-                video.wait(10)
-            except subprocess.TimeoutExpired:
-                video.terminate()
-                video.wait(5)
+        if video is not None:
+            stop_recording(video)
         subprocess.call(["xcrun", "simctl", "shutdown", udid])
         subprocess.call(["xcrun", "simctl", "delete", udid])
 

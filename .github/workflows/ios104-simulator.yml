@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ios104-simulator-${{ inputs.runner || 'macos-26' }}-${{ github.ref }}
+  group: ios104-simulator-frames-${{ inputs.runner || 'macos-26' }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -101,7 +101,9 @@ jobs:
         working-directory: mobile
         env:
           PYTHONPATH: scripts
-        run: python3 -u tests/ios104/simulate.py --size '${{ matrix.size }}'
+        run: |
+          xcrun swiftc -parse-as-library tests/ios104/CaptureFrames.swift -o build/ios104-capture-frames
+          python3 -u tests/ios104/simulate.py --size '${{ matrix.size }}'
 
       - name: Record simulator service diagnostics
         if: failure()
@@ -122,6 +124,7 @@ jobs:
             mobile/build/ios104-simulator/simulators.json
             mobile/build/ios104-simulator/${{ matrix.size }}/*.log
             mobile/build/ios104-simulator/${{ matrix.size }}/summary.json
+            mobile/build/ios104-simulator/${{ matrix.size }}/stage-frames.tsv
             mobile/build/ios104-simulator/${{ matrix.size }}/screenshots/*.png
             mobile/build/ios104-simulator/${{ matrix.size }}/images/*.png
             mobile/build/ios104-simulator/${{ matrix.size }}/images/*.txt
