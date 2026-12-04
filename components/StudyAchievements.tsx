@@ -15,6 +15,7 @@ import { readSettings } from "@/lib/storage/settings";
 import { listPacePlans } from "@/lib/study-plan/pace-storage";
 import { loadPlanCatalog, paceAttempts } from "@/lib/study-plan/client";
 import { orderedPlanQuestions, planOldestYear, type PacePlan, type PlanQuestion } from "@/lib/study-plan/pace";
+import { nativeClient } from "@/mobile/shared/contracts";
 
 export type StudyMoment = { exam: string; at: number; streak: number; id?: string; passed?: boolean; correct?: boolean };
 export type PlanStudyScope = { plan: PacePlan; catalog: readonly PlanQuestion[]; ids: string[]; day: string };
