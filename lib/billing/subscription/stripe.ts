@@ -48,7 +48,7 @@ const invoiceSchema = z.object({ id, livemode: z.boolean(), customer: ref, curre
 const invoiceReason = z.object({ billing_reason: z.string().nullable() });
 const zeroChangeInvoice = invoiceSchema.extend({ billing_reason: z.literal("subscription_update"),
   status: z.literal("paid"), total: z.literal(0), amount_paid: z.literal(0), amount_due: z.literal(0),
-  amount_remaining: z.literal(0), starting_balance: z.literal(0), ending_balance: z.literal(0).nullable().optional() });
+  amount_remaining: z.literal(0) }).refine(i => i.ending_balance == null || i.ending_balance === i.starting_balance);
 const monthlyDescription = "過去問AI 月額プラン";
 const lineSchema = z.object({ id, amount: money, currency: z.literal("jpy"), quantity: z.literal(1), taxes: nullableNoTaxEntries,
   period: z.object({ start: seconds, end: seconds }),

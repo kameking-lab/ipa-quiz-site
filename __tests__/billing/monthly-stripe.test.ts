@@ -69,7 +69,7 @@ describe("monthly Stripe adapter (public API fixtures)", () => {
     expect((await f.service.status("alice", signup.id)).entitled).toBe(true);
     expect(vi.mocked(f.fetcher).mock.calls.filter(([url, init]) => String(url).endsWith("/checkout/sessions") && init?.method === "POST")).toHaveLength(1);
   });
-  it.each(["paid", "open", "wrong customer", "wrong subscription"])("handles an ended exam contract with a zero-yen change invoice (%s)", async scenario => {
+  it.each(["paid", "paid with unused credit", "open", "wrong customer", "wrong subscription"])("handles an ended exam contract with a zero-yen change invoice (%s)", async scenario => {
     const f = await monthlyStripeFixture({ examFullMonth: true, examEndAt: Date.parse("2026-02-03T15:00:00Z") / 1000 });
     f.session.payment_status = "paid";
     await f.service.receive(f.event(), "paid", f.provider);
@@ -77,9 +77,13 @@ describe("monthly Stripe adapter (public API fixtures)", () => {
     await f.service.recoverElapsedExamEnds("alice", f.provider);
     Object.assign(f.invoice, { billing_reason: "subscription_update", total: 0, amount_paid: 0, amount_due: 0,
       ...(scenario === "open" ? { status: "open" } : {}), ...(scenario === "wrong customer" ? { customer: "cus_other" } : {}) });
+    if (scenario === "paid with unused credit") {
+      f.addBalance("adjustment", -200, null);
+      Object.assign(f.invoice, { starting_balance: -200, ending_balance: -200 });
+    }
     if (scenario === "wrong subscription") f.invoice.parent.subscription_details.subscription = "sub_other";
     const result = f.service.checkout("alice", monthlyTerms(f.config), f.provider);
-    if (scenario === "paid") await expect(result).resolves.toMatchObject({ url: f.session.url });
+    if (scenario.startsWith("paid")) await expect(result).resolves.toMatchObject({ url: f.session.url });
     else await expect(result).rejects.toThrow();
   });
   it("a fully expired checkout with no subscription closes the pending reservation", async () => {
