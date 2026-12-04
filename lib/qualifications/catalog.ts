@@ -2814,7 +2814,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.moj.go.jp/shikaku_saiyo_index3.html",
     officialReuseTermsUrl: "https://www.moj.go.jp/hisho06_00280.html",
     status: "live",
-    reuseSummary: "令和8・7年度の午前・午後の択一139問を保存。令和7年度午後第33問は公式に全員正解のため通常採点から除外。全選択肢の独自解説付きで129問を演習できます。",
+    reuseSummary: "令和6〜8年度の午前・午後の択一209問を収録。うち199問を全選択肢の独自解説付きで演習できます。令和7年度午後第33問は公式に全員正解のため通常採点から除外。令和4年度の午前・午後と令和5年度の午後も掲載しています。",
     attributionTemplate: "出典：法務省 令和○年度司法書士試験 午前・午後 第○問。解説は過去問AIが独自作成。",
     remainingWork: ["バッチ1対象外の保留10問の公開範囲を別途判断", "令和7年度の公式法令基準日の確認（問題PDFは403で取得不能）", "公式PDFと問題文・図表の公開前最終照合", "独立レビューのFAIL指摘への修正内容の再レビュー合格", "指定の質問検証・型検査・関連テストの完了"],
 },
