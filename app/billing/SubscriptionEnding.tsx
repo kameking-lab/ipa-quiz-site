@@ -53,7 +53,7 @@ export function SubscriptionEnding({ initial, today }: { initial: SubscriptionMa
 
   return <section aria-label="契約の更新設定" className="space-y-3 rounded-xl border border-border px-4 py-3 text-sm">
     <p role="status" className="font-semibold">{ending ? subscriptionEndingLabel(ending) : "契約は終了しました"}</p>
-    {ending?.nextCharge && <p>{billingDateTime(ending.nextCharge.at)}に{ending.nextCharge.amount.toLocaleString("ja-JP")}円（税込）を請求予定</p>}
+    {ending?.nextRenewal && <p>次回更新日 {billingDateTime(ending.nextRenewal.at)} · 月額{ending.nextRenewal.monthlyAmount.toLocaleString("ja-JP")}円（税込）</p>}
     {ending?.examEndsAt && Date.parse(ending.examEndsAt) <= Date.parse(ending.periodEnd) && <p>次回の更新分の請求はありません。</p>}
     {ending && !ending.cancelAtPeriodEnd && (editing ? <form className="space-y-3 border-t border-border pt-3" onSubmit={save}>
       <fieldset className="space-y-1" disabled={busy}>

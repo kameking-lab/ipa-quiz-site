@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { PurchaseStatus } from "@/app/billing/PurchaseStatus";
 import { AutoCheckout } from "@/app/billing/start/AutoCheckout";
+import { SubscriptionEnding } from "@/app/billing/SubscriptionEnding";
 import { readQuizReturn } from "@/lib/billing/quiz-return";
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); sessionStorage.clear(); localStorage.clear(); });
 describe("monthly purchase copy and status", () => {
@@ -16,14 +17,15 @@ describe("monthly purchase copy and status", () => {
     expect(screen.getByRole("radio", { name: "試験日まで" })).toBeChecked();
     expect(fetchMock).not.toHaveBeenCalled();
     expect(screen.getByRole("combobox", { name: "試験の回" })).toHaveValue("first");
-    expect(screen.getByRole("radio", { name: "試験日まで" })).toHaveAccessibleDescription(/今日980円\s*。\s*試験後の\s*12月19日\s*に自動終了。/);
+    expect(screen.getByRole("radio", { name: "試験日まで" })).toHaveAccessibleDescription(/支払総額 1回・980円（税込）.*終了予定日 12月19日/);
     expect(screen.getByText(/初回7日間無料。11月26日に980円、以後毎月。/)).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "毎月更新" })).not.toBeChecked();
     fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
     await waitFor(() => expect(replace).toHaveBeenCalledWith("https://checkout.stripe.com/c/pay/cs_test_fixture"));
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith("/api/billing/checkout", expect.objectContaining({ method: "POST",
-      body: JSON.stringify({ terms: "a".repeat(64), examDate: "2026-12-06", exam: "ap", returnTo: "/q/ap/2023-spring/am/1" }) }));
+      body: JSON.stringify({ terms: "a".repeat(64), examDate: "2026-12-06", exam: "ap", quoteStart: Date.parse("2026-11-19T00:00:00Z") / 1000,
+        returnTo: "/q/ap/2023-spring/am/1" }) }));
     expect(readQuizReturn(sessionStorage, Date.now(), "order-1")).toBe("/q/ap/2023-spring/am/1");
     expect(readQuizReturn(sessionStorage)).toBe("/q/ap/2023-spring/am/1");
   });
@@ -35,12 +37,40 @@ describe("monthly purchase copy and status", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("契約済みか、支払確認中の申込があります。");
     expect(screen.getByRole("link", { name: "料金・契約の画面へ" })).toHaveAttribute("href", "/billing");
   });
-  it("omits the total when the charge count can change before Checkout expires", () => {
-    render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2026-12-04" exam="kaigo"
-      quotedAt="2026-12-04T09:30:00Z" officialDates={[{ key: "boundary", date: "2027-01-04", label: "試験日", sourceUrl: "https://example.invalid/exam" }]} />);
+  it("shows a total range and both end dates when the charge count can change", () => {
+    render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2027-01-31" exam="kaigo"
+      quotedAt="2027-01-30T23:59:00Z" officialDates={[{ key: "boundary", date: "2027-02-28", label: "試験日", sourceUrl: "https://example.invalid/exam" }]} />);
     expect(screen.getByRole("radio", { name: "試験日まで" })).toBeChecked();
-    expect(screen.getByRole("radio", { name: "試験日まで" })).toHaveAccessibleDescription(/今日980円\s*、1月4日に\s*980円\s*。\s*試験後の\s*2月4日\s*に自動終了。/);
-    expect(screen.queryByText(/合計/)).not.toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "試験日まで" })).toHaveAccessibleDescription(/支払総額 1〜2回・980円〜1,960円（税込）.*終了予定日 3月1日〜3月31日/);
+  });
+  it("requires another submit after the price and end date quote changes", async () => {
+    const fetchMock = vi.fn(async () => Response.json({ error: "exam_quote_changed", quotedAt: "2027-01-31T00:00:00Z" }, { status: 409 }));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2027-01-31" exam="kaigo"
+      quotedAt="2027-01-30T23:59:00Z" officialDates={[{ key: "boundary", date: "2027-02-28", label: "試験日", sourceUrl: "https://example.invalid/exam" }]} />);
+    fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("終了予定日と支払総額が更新されました");
+    expect(screen.getByRole("radio", { name: "試験日まで" })).toHaveAccessibleDescription(/支払総額 2回・1,960円（税込）.*終了予定日 3月31日/);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+  it("requires a new confirmation when an already-open signup is paused", async () => {
+    const fetchMock = vi.fn(async () => Response.json({ error: "exam_signup_paused" }, { status: 409 }));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2027-01-31" exam="kaigo"
+      officialDates={[{ key: "boundary", date: "2027-02-28", label: "試験日", sourceUrl: "https://example.invalid/exam" }]} />);
+    fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("受付を休止しています");
+    expect(screen.queryByRole("radio", { name: "試験日まで" })).toBeNull();
+    expect(screen.getByRole("radio", { name: "毎月更新" })).toBeChecked();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+  it("labels legacy recurring billing as a renewal date and the monthly rate", () => {
+    render(<SubscriptionEnding today="2026-02-01" initial={{
+      orderId: "order", periodEnd: "2026-02-28T00:00:00Z", examDate: null, cancelAtPeriodEnd: false,
+      nextRenewal: { at: "2026-02-28T00:00:00Z", monthlyAmount: 980 },
+    }} />);
+    expect(screen.getByText(/次回更新日.*月額980円（税込）/)).toBeInTheDocument();
+    expect(screen.queryByText(/請求予定/)).toBeNull();
   });
   it.each([["duplicate_purchase_google","Google"],["duplicate_purchase_apple","Apple"],["duplicate_purchase_google_apple","Google / Apple"]])("shows only the other login method for %s", async (code,provider) => {
     vi.stubGlobal("fetch", vi.fn(async()=>Response.json({error:code},{status:409})));

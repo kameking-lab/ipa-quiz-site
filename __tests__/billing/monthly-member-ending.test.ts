@@ -38,6 +38,14 @@ describe("member controls for an existing Stripe subscription", () => {
     expect(await f.state()).toMatchObject({ entitled: false, management: null, subscription: { status: "canceled" } });
   });
 
+  it("keeps the monthly rate separate from the renewal amount for existing members with a credit", async () => {
+    const f = await paidFixture();
+    f.addBalance("adjustment", -200, null);
+    expect(await f.state()).toMatchObject({ management: {
+      nextRenewal: { at: new Date(f.line.period.end * 1000).toISOString(), monthlyAmount: 980 },
+    } });
+  });
+
   it("sets, moves earlier, extends and removes the exam cutoff without touching the paid invoice", async () => {
     const f = await paidFixture();
     for (const day of ["2026-02-20", "2026-02-12", "2026-03-14"]) {

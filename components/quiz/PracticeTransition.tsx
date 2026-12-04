@@ -40,18 +40,30 @@ export function PracticeDailyLimit({ resumeHref, exam, freeDaily = PLAN_OFFER.fr
     const todayStart = Date.parse(`${today}T00:00:00+09:00`);
     const answers = latestAnswers(createHistoryStore().getAllEntries().filter(entry => entry.at >= todayStart), now.getTime());
     const correct = [...answers.values()].filter(answer => answer.correct).length;
-    const firstExamDate = firstCheckoutExamDate(now);
+    const examFullMonth = typeof document === "undefined" || !document.documentElement.hasAttribute("data-exam-end-legacy");
+    const firstExamDate = firstCheckoutExamDate(now, examFullMonth);
     return {
       correct: free === PLAN_OFFER.freeDaily && answers.size === free && correct >= 5 ? correct : null,
       native: nativeClient(),
-      examFullMonth: typeof document === "undefined" || !document.documentElement.hasAttribute("data-exam-end-legacy"),
+      examFullMonth,
       firstExamDate,
       planDate: readCheckoutExamPlan(firstExamDate, exam)?.examDate,
     };
   });
   const [officialDate, setOfficialDate] = useState<string | null | undefined>();
+  const [examSignupsOpen, setExamSignupsOpen] = useState(false);
   const { correct, native, examFullMonth, firstExamDate, planDate } = snapshot;
   const date = planDate ?? (exam ? officialDate : null);
+  useEffect(() => {
+    if (native) return;
+    const controller = new AbortController();
+    void fetch("/api/billing/exam-signups", { signal: controller.signal, cache: "no-store" })
+      .then(async response => {
+        if (response.ok && (await response.json() as { open?: boolean }).open === true && !controller.signal.aborted)
+          setExamSignupsOpen(true);
+      }).catch(() => { /* Monthly renewal remains available. */ });
+    return () => controller.abort();
+  }, [native]);
   useEffect(() => {
     if (planDate || !exam) return;
     const controller = new AbortController();
@@ -96,14 +108,14 @@ export function PracticeDailyLimit({ resumeHref, exam, freeDaily = PLAN_OFFER.fr
     <div className="p3-listed space-y-1 px-4 py-3">
       <MonthlyPrice compact />
       <p className="text-sm leading-5">
-        {native ? "過去問を何問でも解けます。" : date ? `${examDateLabel(date)}の試験まで、何問でも。広告なし。`
+        {native ? "過去問を何問でも解けます。" : !examSignupsOpen ? "何問でも解けて、広告なし。" : date ? `${examDateLabel(date)}の試験まで、何問でも。広告なし。`
           : <>何問でも解けて、広告なし。<span className="inline-block max-w-full">試験日で自動終了もできます。</span></>}
       </p>
     </div>
     <DailyLimitActions free={free}>
       <MonthlyPlanLink returnTo={resumeHref} onClick={start} label="月額プランで続きを解く" fromLimit keepClickInApp />
     </DailyLimitActions>
-    <DailyLimitConditions native={native} examFullMonth={examFullMonth} />
+    <DailyLimitConditions native={native} examFullMonth={examFullMonth && examSignupsOpen} />
     <FeedbackUnlock onUnlocked={onUnlocked ?? (() => window.location.reload())} />
   </section>;
 }

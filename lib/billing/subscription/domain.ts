@@ -5,6 +5,9 @@ export const stripeMinimumYenCharge = 50;
 export type ContractStatus = "incomplete" | "incomplete_expired" | "trialing" | "active" | "past_due" | "unpaid" | "canceled" | "paused";
 export type EndingChange = { kind: "cancel" | "renew" } | { kind: "exam"; at: number };
 export type MemberEnding = { kind: "cancel"; at: number } | { kind: "renew" } | { kind: "exam"; at: number; renewalEnd: number };
+export type FullMonthEndCheck =
+  | { kind: "pending" | "scheduled" | "superseded" }
+  | { kind: "ended"; cutoff: number; invoiceIds: string[]; reviewInvoiceIds: string[] };
 export interface SubscriptionManagement {
   orderId: string;
   periodEnd: string;
@@ -12,7 +15,7 @@ export interface SubscriptionManagement {
   cancelAtPeriodEnd: boolean;
   examEndsAt?: string;
   examEndPending?: true;
-  nextCharge?: { at: string; amount: number };
+  nextRenewal?: { at: string; monthlyAmount: number };
 }
 export interface MonthlyConfig {
   mode: Realm; sourceInstance: string; origin: string; enabled: boolean;
@@ -129,6 +132,7 @@ export interface Target { customerId: string; subscriptionIds: string[]; invoice
 }
 export interface Observation {
   contracts: (Omit<Contract, "renewalBlocked" | "renewalBlockReason" | "trialRevoked"> & { sourceInstance: string; terms: string;
+    fullMonthEndScheduled?: true;
     /** Hashed fingerprint of the trial's card; null when Stripe shows no card. Only on trialing contracts. */
     trialCard?: string | null })[];
   invoices: Invoice[]; payments: Payment[];
@@ -142,7 +146,7 @@ export interface WebhookObservationHint {
 }
 export interface MonthlyProvider {
   customer(attemptId: string): Promise<string>;
-  checkout(customerId: string, signup: Signup, email?: string): Promise<{ id: string; url: string }>;
+  checkout(customerId: string, signup: Signup, email?: string, beforeCreate?: () => Promise<void>): Promise<{ id: string; url: string }>;
   checkoutSession(customerId: string, signup: Signup): Promise<{ id: string; status: "open" | "complete" | "expired"; subscriptionId?: string } | null>;
   /** Close an unpaid Checkout session; rejects with subscription_exists if it was completed. */
   expireCheckout(sessionId: string): Promise<void>;
@@ -156,6 +160,7 @@ export interface MonthlyProvider {
   /** Stop an overlapping Web contract at period end, returning the scheduled cutoff, if changed. */
   stopAppStoreOverlapRenewal?(subscriptionId: string, customerId: string, signup: Signup): Promise<number | null>;
   scheduleExamEnd?(subscriptionId: string, customerId: string, signup: Signup, now: number): Promise<"scheduled" | "ended" | "conflict" | "superseded">;
+  checkFullMonthEnd?(subscriptionId: string, customerId: string, signup: Signup, now: number): Promise<FullMonthEndCheck>;
   changeEnding?(subscriptionId: string, customerId: string, signup: Signup, change: EndingChange, now: number, beforeExtension?: () => Promise<void>): Promise<void>;
   endMemberExam?(subscriptionId: string, customerId: string, signup: Signup, now: number): Promise<void>;
   /** End a trial now so Stripe charges the first month immediately. */

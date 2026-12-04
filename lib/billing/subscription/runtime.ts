@@ -19,10 +19,12 @@ export function monthlyRuntime(requireSales = false, deadline?: AbortSignal) {
   const key = (config.mode === "stripe-live" ? process.env.BILLING_STRIPE_LIVE_SECRET_KEY : process.env.BILLING_STRIPE_TEST_SECRET_KEY) ?? "";
   const service = new MonthlyService(store, config, undefined, auditDuplicatePurchases, (orderId, invoiceId) => notifyOpsOnce({
     key: `billing:exam-charge:${config.mode}:${invoiceId}`,
-    text: `[過去問AI] 自動終了後の請求を確認してください（${config.mode}）。注文 ${orderId} / <https://dashboard.stripe.com/${config.mode === "stripe-test" ? "test/" : ""}invoices/${encodeURIComponent(invoiceId)}|請求書 ${invoiceId}>`,
+    text: `[過去問AI] 自動終了後の入金済み・一部入金済みの請求を確認し、返金してください（${config.mode}）。注文 ${orderId} / <https://dashboard.stripe.com/${config.mode === "stripe-test" ? "test/" : ""}invoices/${encodeURIComponent(invoiceId)}|請求書 ${invoiceId}>`,
   }), (orderId, reason) => notifyOpsOnce({
     key: `billing:purchase-review:${config.mode}:${orderId}:${reason}`,
-    text: `[過去問AI] 再申込に影響する請求を確認してください（${config.mode}）。注文 ${orderId} / ${reason}`,
+    text: reason === "exam_end"
+      ? `[過去問AI] 試験日終了の予約・更新請求の照合を確認してください（${config.mode}）。注文 ${orderId}`
+      : `[過去問AI] 再申込に影響する請求を確認してください（${config.mode}）。注文 ${orderId} / ${reason}`,
   }));
   return { config, store, service, provider: new StripeMonthlyProvider(config, key, fetch, deadline) };
 }

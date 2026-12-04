@@ -22,12 +22,18 @@ export class PostgresMonthlyStore implements MonthlyStore {
         AND NOT (signup.key = ANY($4::text[]))
         AND (signup.value#>>'{appStoreOverlap,renewal}'='pending' OR
           COALESCE((signup.value->>'examEndCheckAt')::bigint, 0) <= $3 AND (
-          (linked.contract#>>'{memberEnding,kind}'='exam'
+          (signup.value->>'examFullMonth'='true' AND (
+            signup.value->>'state'='pending'
+            OR (signup.value->>'state'='attached'
+              AND COALESCE(linked.contract#>>'{memberEnding,kind}', 'exam')='exam'
+              AND (signup.value->>'examEndApplied' IS DISTINCT FROM 'true'
+                OR (signup.value->>'examFinalChecked' IS DISTINCT FROM 'true'
+                  AND COALESCE(linked.contract#>>'{memberEnding,renewalEnd}', linked.contract->>'examFullMonthEnd')::bigint <= $3 + 14400)))))
+          OR (signup.value->>'examFullMonth' IS DISTINCT FROM 'true' AND linked.contract#>>'{memberEnding,kind}'='exam'
             AND linked.contract->>'status' NOT IN ('canceled','incomplete_expired')
             AND linked.contract->>'cancelAtPeriodEnd' IS DISTINCT FROM 'true'
-            AND (CASE WHEN signup.value->>'examFullMonth'='true' THEN linked.contract#>>'{memberEnding,renewalEnd}'
-              ELSE linked.contract#>>'{memberEnding,at}' END)::bigint <= $3)
-          OR (jsonb_typeof(signup.value->'examEndAt')='number' AND linked.contract->'memberEnding' IS NULL AND (
+            AND (linked.contract#>>'{memberEnding,at}')::bigint <= $3)
+          OR (signup.value->>'examFullMonth' IS DISTINCT FROM 'true' AND jsonb_typeof(signup.value->'examEndAt')='number' AND linked.contract->'memberEnding' IS NULL AND (
             (signup.value->>'state'='pending' AND signup.value->>'sessionId' IS NOT NULL)
             OR (signup.value->>'state'='attached'
               AND linked.contract->>'status' NOT IN ('canceled','incomplete_expired')
@@ -42,9 +48,11 @@ export class PostgresMonthlyStore implements MonthlyStore {
           OR jsonb_array_length(COALESCE(signup.value->'examWriteOffJobs', '[]'::jsonb)) > 0
         ))
       ORDER BY CASE WHEN signup.value#>>'{appStoreOverlap,renewal}'='pending' THEN -1
+          WHEN signup.value->>'examFullMonth'='true'
+            AND COALESCE(linked.contract#>>'{memberEnding,renewalEnd}', linked.contract->>'examFullMonthEnd')::bigint <= $3 + 3600 THEN 0
           WHEN signup.value->>'state'='attached' AND linked.contract->>'status' NOT IN ('canceled','incomplete_expired')
-          AND signup.value->>'examEndApplied' IS DISTINCT FROM 'true' THEN 0
-          WHEN signup.value->>'state'='attached' THEN 1 ELSE 2 END,
+          AND signup.value->>'examEndApplied' IS DISTINCT FROM 'true' THEN 1
+          WHEN signup.value->>'state'='attached' THEN 2 ELSE 3 END,
         COALESCE((signup.value->>'examEndCheckAt')::bigint, 0), (signup.value->>'examEndAt')::bigint, a.user_id, signup.key
       LIMIT 24`, [this.source, mode, Math.floor(now), scanned]);
   }

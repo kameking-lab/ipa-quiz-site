@@ -126,7 +126,7 @@ export function PurchaseStatus({ order, canceled = false, closeCheckout = false,
             : examCancelAt ? <p>自動終了日時 {billingDateTime(examCancelAt)}（日本時間）</p>
             : status.subscription?.cancelAtPeriodEnd ? <p>期間末の解約予約済みです。次回の自動更新は停止します。</p>
             : status.subscription && !["canceled", "incomplete_expired"].includes(status.subscription.status) && <p>毎月自動更新です。次回更新の停止は契約管理から行えます。</p>}
-          {status.management?.nextCharge && <p>次回請求 {billingDateTime(status.management.nextCharge.at)}に{status.management.nextCharge.amount.toLocaleString("ja-JP")}円（税込）</p>}
+          {status.management?.nextRenewal && <p>次回更新日 {billingDateTime(status.management.nextRenewal.at)} · 月額{status.management.nextRenewal.monthlyAmount.toLocaleString("ja-JP")}円（税込）</p>}
           {status.management ? <Link href="/billing" className="inline-flex min-h-11 items-center underline">契約管理</Link>
             : status.canManage && <ManageSubscriptionButton />}
         </> : status && <p>自動更新はありません。</p>}

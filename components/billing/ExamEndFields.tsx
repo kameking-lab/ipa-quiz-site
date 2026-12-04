@@ -12,16 +12,16 @@ const card = "rounded-xl border border-border bg-card has-checked:border-primary
 const radio = "mt-1 size-4 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 export function ExamEndFields({ today, exam, planDate, sessions, renewal, onRenewal, dateOption, onDateOption,
-  manualDate, onManualDate, examTerms, monthlyTerms, disabled }: {
+  manualDate, onManualDate, examTerms, monthlyTerms, disabled, allowExam = true }: {
   today: string; exam?: string | null; planDate?: string | null; sessions: PublishedExamDates;
   renewal: RenewalChoice | null; onRenewal: (value: RenewalChoice) => void;
   dateOption: string; onDateOption: (value: string) => void; manualDate: string; onManualDate: (value: string) => void;
-  examTerms: ReactNode; monthlyTerms: ReactNode; disabled: boolean;
+  examTerms: ReactNode; monthlyTerms: ReactNode; disabled: boolean; allowExam?: boolean;
 }) {
   const selected = sessions.find(session => session.key === dateOption);
   return <fieldset className="space-y-2.5" disabled={disabled}>
     <legend className="sr-only">使う期間</legend>
-    <div className={card}>
+    {allowExam && <div className={card}>
       <label className="flex min-h-11 cursor-pointer gap-2.5 px-3.5 py-3 font-semibold">
         <input type="radio" name="renewal" value="exam" checked={renewal === "exam"} onChange={() => onRenewal("exam")}
           aria-describedby="exam-billing-summary" className={radio} />
@@ -42,7 +42,7 @@ export function ExamEndFields({ today, exam, planDate, sessions, renewal, onRene
         {selected && <a href={selected.sourceUrl} className="inline-flex min-h-8 items-center text-muted-foreground underline" target="_blank" rel="noreferrer">公式日程</a>}
       </div>}
       <p id="exam-billing-summary" className="px-3.5 pb-3 text-sm leading-6 text-muted-foreground">{examTerms}</p>
-    </div>
+    </div>}
     <div className={card}>
       <label className="flex min-h-11 cursor-pointer gap-2.5 px-3.5 py-3 font-semibold">
         <input type="radio" name="renewal" value="continue" checked={renewal === "monthly"} onChange={() => onRenewal("monthly")}

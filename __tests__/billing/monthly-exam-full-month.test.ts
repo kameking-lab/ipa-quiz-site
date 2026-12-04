@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { monthlyBoundaryAtOrAfter } from "@/lib/billing/exam-end";
+import { examEndTimestamp, fullMonthExamQuoteLabels, monthlyBoundaryAtOrAfter } from "@/lib/billing/exam-end";
 import { monthlyTerms } from "@/lib/billing/subscription/service";
 import { checkoutBillingStats } from "@/lib/billing/subscription/trial-stats";
 import { examFullMonthEnabled } from "@/lib/billing/subscription/config";
@@ -18,7 +18,7 @@ describe("new Web exam bookings charge full months", () => {
     const body = checkoutBody(f);
     expect(body.has("subscription_data[trial_period_days]")).toBe(false);
     expect(body.get("subscription_data[metadata][exam_billing]")).toBe("full_month");
-    expect(body.get("subscription_data[description]")).toContain("申込時と以後1か月ごとに980円");
+    expect(body.get("subscription_data[description]")).toBe("過去問AI 月額プラン");
     expect(body.get("custom_text[submit][message]")).toContain("1回・980円");
     expect(account(f).signups[f.result.orderId]).not.toHaveProperty("trialDays");
     f.session.payment_status = "paid";
@@ -45,7 +45,7 @@ describe("new Web exam bookings charge full months", () => {
     await f.service.receive(f.event(), "first", f.provider);
     const final = "2026-03-31T00:00:00.000Z";
     const renewal = "2026-02-28T00:00:00.000Z";
-    expect(await f.service.status("alice")).toMatchObject({ management: { examEndsAt: final, nextCharge: { at: renewal, amount: 980 } } });
+    expect(await f.service.status("alice")).toMatchObject({ management: { examEndsAt: final, nextRenewal: { at: renewal, monthlyAmount: 980 } } });
     expect(f.sub).toMatchObject({ cancel_at: seconds(final) });
     f.setClock(new Date(renewal));
     Object.assign(f.invoice, { id: "in_renewal", billing_reason: "subscription_cycle" });
@@ -56,7 +56,7 @@ describe("new Web exam bookings charge full months", () => {
     f.sub.latest_invoice = f.invoice.id;
     await f.service.receive(f.event("invoice.paid", f.invoice.id, "evt_renewal"), "renewal", f.provider);
     expect(Object.values(account(f).invoices).map(invoice => invoice.amount)).toEqual([980, 980]);
-    expect((await f.service.status("alice")).management).not.toHaveProperty("nextCharge");
+    expect((await f.service.status("alice")).management).not.toHaveProperty("nextRenewal");
     f.setClock(new Date((cutoff + 1) * 1000));
     expect((await f.service.status("alice")).expiresAt).toBe(final);
   });
@@ -97,5 +97,88 @@ describe("new Web exam bookings charge full months", () => {
     const leapDay = seconds("2028-02-29T15:00:00Z");
     expect(monthlyBoundaryAtOrAfter(anchor, leapDay)).toBe(leapDay);
     expect(monthlyBoundaryAtOrAfter(anchor, leapDay + 1)).toBe(seconds("2028-03-31T15:00:00Z"));
+  });
+
+  it("admits today's exam after 23:29 JST and lets Checkout remain open beyond midnight", async () => {
+    const startedAt = "2027-01-31T14:59:00Z";
+    const now = new Date(startedAt);
+    const cutoff = examEndTimestamp("2027-01-31", now, true)!;
+    expect(cutoff).toBe(seconds("2027-01-31T15:00:00Z"));
+    expect(examEndTimestamp("2027-01-31", new Date("2027-01-31T15:00:00Z"), true)).toBeNull();
+    const f = await monthlyStripeFixture({ examFullMonth: true, examEndAt: cutoff, startedAt });
+    expect(checkoutBody(f).get("expires_at")).toBe(String(seconds("2027-01-31T16:00:00Z")));
+    expect(checkoutBody(f).get("custom_text[submit][message]")).toContain("1回・980円");
+    f.session.status = "open";
+    f.setClock(new Date((cutoff + 1) * 1000));
+    await f.service.runExamEndCheck("alice", f.result.orderId, f.provider, async () => null);
+    expect(account(f).signups[f.result.orderId].state).toBe("pending");
+  });
+
+  it("quotes both amounts and both local end dates at a month-clamping boundary", async () => {
+    const startedAt = "2027-01-30T23:59:00Z";
+    const cutoff = seconds("2027-02-28T15:00:00Z");
+    const f = await monthlyStripeFixture({ examFullMonth: true, examEndAt: cutoff, startedAt });
+    const quote = fullMonthExamQuoteLabels(seconds(startedAt), cutoff, 980);
+    expect(quote).toMatchObject({ charges: "1〜2回・980円〜1,960円", ending: "3月1日〜3月31日" });
+    expect(checkoutBody(f).get("custom_text[submit][message]")).toContain(`支払総額 ${quote.charges}`);
+    expect(checkoutBody(f).get("custom_text[submit][message]")).toContain(`終了予定日 ${quote.ending}`);
+  });
+
+  it("retries a missed reservation, rechecks it before renewal, and honors a subsequent explicit change", async () => {
+    const cutoff = seconds("2026-02-03T15:00:00Z");
+    const final = seconds("2026-02-28T00:00:00Z");
+    const f = await monthlyStripeFixture({ examFullMonth: true, examEndAt: cutoff });
+    f.fail("subscriptions/sub_monthly", "POST");
+    await expect(f.service.receive(f.event(), "first", f.provider)).rejects.toMatchObject({ code: "payment_provider_unavailable" });
+    expect(await f.service.status("alice")).toMatchObject({ management: { examEndPending: true } });
+    f.fail("");
+    await f.service.runExamEndCheck("alice", f.result.orderId, f.provider, async () => null);
+    expect(f.sub).toMatchObject({ cancel_at: final });
+    Object.assign(f.sub, { cancel_at: null });
+    f.setClock(new Date((final - 3600) * 1000));
+    await f.service.runExamEndCheck("alice", f.result.orderId, f.provider, async () => null);
+    expect(f.sub).toMatchObject({ cancel_at: final });
+    f.sub.description = "受験日が含まれる既存の説明";
+    await f.service.changeEnding("alice", f.result.orderId, { kind: "exam", at: seconds("2026-03-15T15:00:00Z") }, f.provider);
+    expect(f.sub).toMatchObject({ cancel_at: seconds("2026-03-31T00:00:00Z"), description: "過去問AI 月額プラン" });
+    await f.service.changeEnding("alice", f.result.orderId, { kind: "renew" }, f.provider);
+    expect(f.sub).toMatchObject({ cancel_at: null, description: "過去問AI 月額プラン" });
+  });
+
+  it.each(["draft", "open", "paid"])("stops a late renewal with a %s invoice", async status => {
+    const review = vi.fn(async () => true);
+    const cutoff = seconds("2026-02-28T00:00:00Z");
+    const f = await monthlyStripeFixture({ examFullMonth: true, examEndAt: seconds("2026-02-03T15:00:00Z"), reviewExamCharge: review });
+    const initial = structuredClone(f.invoice);
+    f.earlierInvoices.set(initial.id, { invoice: initial, line: structuredClone(f.line) });
+    const end = seconds("2026-03-31T00:00:00Z");
+    f.setClock(new Date(cutoff * 1000));
+    Object.assign(f.invoice, { id: "in_late", billing_reason: "subscription_cycle", status,
+      amount_paid: status === "paid" ? 980 : 0, amount_remaining: status === "paid" ? 0 : 980 });
+    Object.assign(f.allocation, { invoice: f.invoice.id });
+    Object.assign(f.sub.items.data[0], { current_period_start: cutoff, current_period_end: end });
+    f.sub.latest_invoice = f.invoice.id;
+    f.line.period = { start: cutoff, end };
+    await f.service.receive(f.event(status === "paid" ? "invoice.paid" : "invoice.created"), "late", f.provider);
+    expect(f.sub.status).toBe("canceled");
+    expect(initial.status).toBe("paid");
+    expect((await f.service.status("alice")).entitled).toBe(false);
+    if (status === "paid") {
+      expect(f.invoice.status).toBe("paid");
+      expect(review).toHaveBeenCalledExactlyOnceWith(f.result.orderId, f.invoice.id);
+      expect(account(f).signups[f.result.orderId].examChargeReviews).toEqual({ in_late: "notified" });
+      const refund = { id: "re_late", payment_intent: f.payment.id, amount: 980, currency: "jpy", status: "succeeded" };
+      f.refunds.push(refund);
+      await f.service.receive(f.event("refund.updated", refund.id, "evt_reviewed_refund"), "refunded", f.provider);
+      expect(account(f).payments[f.payment.id].refunds.re_late).toMatchObject({ amount: 980, state: "succeeded" });
+      expect(review).toHaveBeenCalledTimes(1);
+    } else {
+      expect(f.invoice).toMatchObject({ status: "void", auto_advance: false });
+      expect(review).not.toHaveBeenCalled();
+    }
+    await f.service.runExamEndCheck("alice", f.result.orderId, f.provider, async () => null);
+    const calls = vi.mocked(f.fetcher).mock.calls;
+    expect(calls.filter(([url]) => String(url).endsWith("/void"))).toHaveLength(status === "paid" ? 0 : 1);
+    expect(calls.some(([url, init]) => String(url).endsWith("/refunds") && init?.method === "POST")).toBe(false);
   });
 });

@@ -1,6 +1,7 @@
 import Link from "@/components/navigation/IntentLink";
 import type { ReactNode } from "react";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
+import { fullMonthExamPaymentTerms } from "@/lib/billing/exam-end";
 import { planStartHref } from "@/lib/billing/quiz-return";
 
 const price = PLAN_OFFER.priceYen.toLocaleString("ja-JP");
@@ -45,7 +46,7 @@ export function DailyLimitConditions({ native, examFullMonth }: { native: boolea
   return <div className="space-y-1 text-sm leading-5 text-muted-foreground">
     <div id="monthly-terms" className="space-y-1">
       {native ? <p className="text-[13px]">毎月自動更新。解約はApp Storeのサブスクリプションから。</p> : examFullMonth ? <>
-        <p>試験日で自動終了：申込時に<span className="whitespace-nowrap">{price}円</span>、以後1か月ごとに<span className="whitespace-nowrap">{price}円</span>。試験後の更新日に自動終了し、それ以降の請求はありません。無料期間はありません。</p>
+        <p>試験日で自動終了　{fullMonthExamPaymentTerms(PLAN_OFFER.priceYen)}</p>
         <p>毎月更新：初回{PLAN_OFFER.trialDays}日間無料（アカウント・カード各<span className="whitespace-nowrap">1回</span>）。無料期間中の解約は請求なし。<span className="inline-block max-w-full">解約は契約管理から。</span></p>
       </> : <>
         <p>初回{PLAN_OFFER.trialDays}日間無料（アカウント・カード各1回）。無料期間中の解約は請求なし。</p>

@@ -69,6 +69,7 @@ describe("QuizClient with the real player and local learning stores", () => {
     const fetcher = vi.fn(async (url: string, options?: RequestInit) => {
       if (url === "/api/funnel" || url === "/api/activity" || url === "/api/funnel/conversion") return new Response(null, { status: 204 });
       if (url === "/api/auth/session") return Response.json({});
+      if (url === "/api/billing/exam-signups") return Response.json({ open: true });
       if (url.startsWith("/api/exam-schedule/") || url === "/api/questions/related") return Response.json({ questions: [] });
       if (url.startsWith("/api/questions/next?")) {
         return Response.json(questions.get(new URL(url, "http://localhost").searchParams.get("id")!));
@@ -130,7 +131,7 @@ describe("QuizClient with the real player and local learning stores", () => {
     const resume = start.searchParams.get("returnTo");
     expect(resume).toBe(`/quiz?mode=year&exam=fp3&question=${fp[5].id}`);
     expect(limit).toHaveTextContent("無料期間中の解約は請求なし。解約は契約管理から。");
-    expect(limit).toHaveTextContent("何問でも解けて、広告なし。試験日で自動終了もできます。");
+    await waitFor(() => expect(limit).toHaveTextContent("何問でも解けて、広告なし。試験日で自動終了もできます。"));
     expect(limit).not.toHaveTextContent("このボタンだけで課金は始まりません");
     expect(screen.queryByRole("link", { name: "保存済みの履歴を無料で復習する" })).toBeNull();
     expect(document.activeElement).toHaveAttribute("aria-label", "本日の無料演習の終了");
@@ -140,7 +141,7 @@ describe("QuizClient with the real player and local learning stores", () => {
     expect(sessionStorage.getItem(LS_KEYS.studyReward)).toBe(reward);
     expect(JSON.parse(localStorage.getItem(LS_KEYS.studyRewardPreferences)!)).toEqual({ closed: false, paused: true });
     expect(createHistoryStore().getAllEntries().some(entry => entry.id === fp[5].id)).toBe(false);
-    expect(fetcher.mock.calls.every(([url]) => url.startsWith("/api/questions/next?") || url === "/api/billing/question" || url.startsWith("/api/exam-schedule/") || url === "/api/questions/related" || url === "/api/auth/session" || url === "/api/funnel" || url === "/api/activity" || url === "/api/funnel/conversion")).toBe(true);
+    expect(fetcher.mock.calls.every(([url]) => url.startsWith("/api/questions/next?") || url === "/api/billing/question" || url === "/api/billing/exam-signups" || url.startsWith("/api/exam-schedule/") || url === "/api/questions/related" || url === "/api/auth/session" || url === "/api/funnel" || url === "/api/activity" || url === "/api/funnel/conversion")).toBe(true);
     expect(capture.mock.calls.filter(call => call[0] === "referral_landed")).toHaveLength(1);
     const limits = capture.mock.calls.filter(call => call[0] === "practice_free_limit_reached");
     expect(limits).toHaveLength(1);

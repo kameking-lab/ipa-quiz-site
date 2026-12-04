@@ -33,7 +33,10 @@ export function monthlyBoundaryAtOrAfter(anchor: number, at: number) {
   return thisMonth >= target.getTime() / 1000 ? thisMonth : boundary(1);
 }
 
-export const fullMonthExamEndTerms = "受験日の翌日以降、最初の更新日に自動終了し、その回は請求しません。最後に払った1か月の終わりまで利用できます。最終月も満額で、日割り・日割返金はありません。";
+export function fullMonthExamPaymentTerms(amount: number) {
+  const price = amount.toLocaleString("ja-JP");
+  return `申込時に${price}円（税込）、以後1か月ごとに${price}円（税込）。受験日の翌日以降、最初の更新日に自動終了し、その回は請求しません。無料期間はありません。`;
+}
 
 /** Number of full paid periods before the cancellation boundary. */
 export function fullMonthExamChargeCount(anchor: number, examEnd: number) {
@@ -50,30 +53,61 @@ export function trialFirstChargeAt(anchor: number, trialDays: number) {
   return anchor + trialDays * 86_400;
 }
 
-export function fullMonthExamQuote(anchor: number, examEnd: number) {
-  const expires = examCheckoutWindowEnd(anchor, examEnd);
+/** Quotes share an hourly window so a checkout created from the page has the same bounds. */
+export function fullMonthExamQuoteStart(at: number) {
+  return Math.floor(at / 3600) * 3600;
+}
+
+export function fullMonthExamQuote(at: number, examEnd: number) {
+  const start = fullMonthExamQuoteStart(at);
+  const expires = start + 2 * 3600;
+  const last = expires - 1;
+  const day = 86_400;
+  const anchors = [start, last];
+  // In each UTC day the renewal date is fixed and its time increases with
+  // the anchor. The month can change at the exam cutoff's UTC time of day.
+  for (let midnight = Math.floor(start / day) * day; midnight <= last; midnight += day) {
+    for (const boundary of [midnight, midnight + examEnd % day]) {
+      if (boundary > start && boundary <= last) anchors.push(boundary - 1, boundary);
+    }
+  }
+  const counts = anchors.map(anchor => fullMonthExamChargeCount(anchor, examEnd));
+  const ends = anchors.map(anchor => monthlyBoundaryAtOrAfter(anchor, examEnd));
   return {
-    count: fullMonthExamChargeCount(anchor, examEnd),
-    countAtExpiry: fullMonthExamChargeCount(expires, examEnd),
-    firstRenewal: monthlyBoundaryAtOrAfter(anchor, anchor + 1),
-    end: monthlyBoundaryAtOrAfter(anchor, examEnd),
-    endAtExpiry: monthlyBoundaryAtOrAfter(expires, examEnd),
+    expires,
+    minCount: Math.min(...counts),
+    maxCount: Math.max(...counts),
+    minEnd: Math.min(...ends),
+    maxEnd: Math.max(...ends),
   };
 }
 
-export function examEndCanBeBooked(endAt: number, now: Date) {
-  return Number.isSafeInteger(endAt) && endAt * 1000 > now.getTime() + 31 * 60_000;
+export function fullMonthExamQuoteLabels(at: number, examEnd: number, amount: number) {
+  const { expires, minCount, maxCount, minEnd, maxEnd } = fullMonthExamQuote(at, examEnd);
+  const earliest = jstDateString(new Date(minEnd * 1000));
+  const latest = jstDateString(new Date(maxEnd * 1000));
+  const money = (count: number) => `${(count * amount).toLocaleString("ja-JP")}円`;
+  return {
+    expires,
+    charges: minCount === maxCount ? `${minCount}回・${money(minCount)}` : `${minCount}〜${maxCount}回・${money(minCount)}〜${money(maxCount)}`,
+    ending: earliest === latest ? examDateLabel(earliest) : `${examDateLabel(earliest)}〜${examDateLabel(latest)}`,
+  };
 }
 
-export function firstCheckoutExamDate(now: Date) {
+export function examEndCanBeBooked(endAt: number, now: Date, fullMonth = false) {
+  return Number.isSafeInteger(endAt) && endAt * 1000 > now.getTime() + (fullMonth ? 0 : 31 * 60_000);
+}
+
+export function firstCheckoutExamDate(now: Date, fullMonth = false) {
   const today = jstDateString(now);
+  if (fullMonth) return today;
   const midnight = Date.parse(`${nextJstDate(today)}T00:00:00+09:00`) / 1000;
   return examEndCanBeBooked(midnight, now) ? today : nextJstDate(today);
 }
 
-export function examEndTimestamp(date: string, now: Date): number | null {
-  if (dayNumber(date) === null || date < firstCheckoutExamDate(now)) return null;
-  return Date.parse(`${nextJstDate(date)}T00:00:00+09:00`) / 1000;
+export function examEndTimestamp(date: string, now: Date, fullMonth = false): number | null {
+  if (date < firstCheckoutExamDate(now, fullMonth)) return null;
+  return memberExamEndTimestamp(date, now);
 }
 
 export function memberExamEndTimestamp(date: string, now: Date): number | null {

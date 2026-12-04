@@ -10,6 +10,7 @@ it("waits for the official date before showing the offer copy", async () => {
   let finish!: (response: Response) => void;
   vi.stubGlobal("fetch", vi.fn((url: string) => url === "/api/exam-schedule/kaigo"
     ? new Promise<Response>(resolve => { finish = resolve; })
+    : url === "/api/billing/exam-signups" ? Promise.resolve(Response.json({ open: true }))
     : Promise.resolve(Response.json({ eligible: false }))));
   render(<PracticeDailyLimit exam="kaigo" resumeHref="/quiz?exam=kaigo&question=q1" />);
   expect(screen.queryByRole("heading")).toBeNull();
@@ -24,7 +25,9 @@ it("waits for the official date before showing the offer copy", async () => {
 it("puts the plan first and the feedback bonus second, accepts multiple choices, and resumes only after storage success", async () => {
   const resume = vi.fn();
   let finish: (r: Response) => void = () => {};
-  const fetcher = vi.fn(async (url: string, init?: RequestInit) => url === "/api/funnel" ? new Response(null, { status: 204 }) : init?.method === "POST" ? new Promise<Response>(resolve => { finish = resolve; }) : Response.json({ eligible: true, submitted: false, remaining: 0 }));
+  const fetcher = vi.fn(async (url: string, init?: RequestInit) => url === "/api/funnel" ? new Response(null, { status: 204 })
+    : url === "/api/billing/exam-signups" ? Response.json({ open: true })
+    : init?.method === "POST" ? new Promise<Response>(resolve => { finish = resolve; }) : Response.json({ eligible: true, submitted: false, remaining: 0 }));
   vi.stubGlobal("fetch", fetcher);
   render(<PracticeDailyLimit resumeHref="/quiz?mode=year&question=q1" onUnlocked={resume} />);
   const button = await screen.findByRole("button", { name: "意見を送ってあと10問" });
