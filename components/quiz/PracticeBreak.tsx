@@ -68,8 +68,11 @@ export function PracticeBreak({ ads, correct, onContinue, backHref, backLabel }:
   }, []);
 
   return <div className="mx-auto my-8 max-w-md space-y-5 rounded-2xl border border-border bg-card p-5 text-center sm:p-8">
-    <h2 ref={heading} tabIndex={-1} className="text-2xl font-bold outline-none">{PRACTICE_BREAK_SIZE}問中{correct}問正解</h2>
-    <div className="grid grid-cols-2 items-stretch gap-3">
+    <h2 ref={heading} tabIndex={-1} aria-label={`${PRACTICE_BREAK_SIZE}問中${correct}問正解`}
+      className="text-balance text-2xl font-bold outline-none">
+      <span className="whitespace-nowrap">{PRACTICE_BREAK_SIZE}問中</span><wbr /><span className="whitespace-nowrap">{correct}問正解</span>
+    </h2>
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] items-stretch gap-3">
       <Link href={backHref} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-border px-3 py-2 text-sm">{backLabel}</Link>
       <PracticeContinue ads={ads} onContinue={onContinue} className="min-h-11 rounded-xl bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground">次の問題へ</PracticeContinue>
     </div>
