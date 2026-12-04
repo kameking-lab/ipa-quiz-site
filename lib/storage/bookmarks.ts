@@ -1,5 +1,7 @@
 import { LS_KEYS } from "./keys";
 import type { Question } from "@/lib/questions/types";
+import { offlineQuestionLink } from "@/lib/pwa/offline-questions";
+import { saveOfflineQuestions } from "./offline-questions";
 
 export const MAX_TAGS_PER_BOOKMARK = 5;
 
@@ -77,6 +79,7 @@ export function toggleBookmark(question: Question): boolean {
     category: question.category,
   };
   writeRaw(data);
+  saveOfflineQuestions([offlineQuestionLink(question)]);
   return true;
 }
 

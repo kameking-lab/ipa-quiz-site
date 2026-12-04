@@ -27,6 +27,7 @@ export const LS_KEYS = {
   essayWorkshopPreview: "ipa-quiz:essay-workshop-preview:v1:",
   essayWorkshopPreviewCostRead: "ipa-quiz:essay-workshop-preview-cost-read:v1:",
   history: "ipa-quiz:history:v1",
+  offlineQuestions: "ipa-quiz:offline-questions:v1",
   starred: "ipa-quiz:starred:v1",
   premium: "ipa-quiz:premium:v1",
   theme: "ipa-quiz:theme:v1",

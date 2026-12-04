@@ -51,6 +51,14 @@ function worker(version = "build-2") {
 }
 
 describe("build-versioned service worker", () => {
+  it("fetches only the offline shell on install and saves pages when visited", async () => {
+    const w = worker();
+    await w.lifecycle("install");
+    expect(w.fetch).toHaveBeenCalledExactlyOnceWith("/offline", { credentials: "same-origin", cache: "no-cache" });
+    await w.request("/about");
+    expect(await (await w.caches.open("ipa-quiz-pages-build-2")).match("/about")).toBeDefined();
+  });
+
   it("installs immediately and migrates visited pages/chunks before deleting only its own old caches", async () => {
     const w = worker();
     for (const [cache, path] of [["content", "/q/ip/visited"], ["static", "/_next/static/old.js"], ["pages", "/old-page"]]) {

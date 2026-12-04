@@ -3,6 +3,7 @@ import { LS_KEYS } from "@/lib/storage/keys";
 // A layout hint only. HomePace still validates and restores the saved data.
 function reserveHomeStudyLayout(pacePlans: string, lastQuestion: string, history: string, activity: string, paper: string, tab: string) {
   if (location.pathname !== "/") return;
+  document.documentElement.dataset.homeGoal = ["1", "4", "5"][Math.floor(Math.random() * 3)];
 
   function read(key: string) {
     try { return JSON.parse(localStorage.getItem(key) ?? "null"); } catch { return null; }

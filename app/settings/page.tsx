@@ -21,6 +21,7 @@ import { useRovingRadioGroup } from "@/lib/a11y/use-roving-radio";
 import { readSettings, writeSettings, type AppSettings } from "@/lib/storage/settings";
 import { createHistoryStore } from "@/lib/storage/history";
 import { clearLastQuestion } from "@/lib/storage/last-question";
+import { clearOfflineQuestions } from "@/lib/storage/offline-questions";
 import { BookmarkDataControls } from "@/components/account/BookmarkDataControls";
 import { NotificationSettings } from "@/app/account/notifications/NotificationSettings";
 import { CloudSyncPanel } from "@/components/account/CloudSyncPanel";
@@ -165,6 +166,7 @@ export default function SettingsPage() {
     const store = createHistoryStore();
     store.reset();
     clearLastQuestion();
+    clearOfflineQuestions();
     setStats({ total: 0, correct: 0, accuracy: 0, uniqueAnswered: 0 });
     showToast("ok", "履歴を削除しました");
   }

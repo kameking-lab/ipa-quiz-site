@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { StudySearchField } from "@/components/ui/StudySearchField";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import type { HomeDirectoryDomain } from "@/lib/home/home-directory";
-import { groupHomeDirectoryItems } from "@/lib/home/grouped-directory";
+import { groupHomeDirectory, groupHomeDirectoryItems } from "@/lib/home/grouped-directory";
 import { calculatePace, weakQuestions, type AnswerAttempt, type PacePlan } from "@/lib/study-plan/pace";
 import { listPacePlans, savePacePlan, deletePacePlan, retainConfirmedExamDays } from "@/lib/study-plan/pace-storage";
 import { answersToday, homeCalendar } from "@/lib/study-plan/home";
@@ -35,7 +35,8 @@ import { CountdownDate, countdownQualifier, ExamCountdownCalendar, TodayCalendar
 import { PlanCalendarButton } from "./PlanCalendarButton";
 import { PostExamQualifications } from "./PostExamQualifications";
 import { PlanCreateSheet, weekdayLabels } from "./PlanCreateSheet";
-import { PaceTrack, StartTrack, type GoalVariant } from "./PaceTrack";
+import { PaceTrack, StartTrack } from "./PaceTrack";
+import { QualificationDirectory } from "./QualificationDirectory";
 import { HomeEventArt, useHomeEvent } from "@/components/home/HomeEventArt";
 import styles from "./HomePace.module.css";
 
@@ -58,14 +59,15 @@ function HomePlanReferral({ keys, onOpen }: { keys: readonly string[]; onOpen(pr
   return null;
 }
 const shortDate = (date: string) => `${Number(date.slice(5, 7))}/${Number(date.slice(8))}`;
-export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = false, goalVariant = 1, directory, children }: {
+export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = false, showDirectory = false, children }: {
   domains: readonly HomeDirectoryDomain[]; planExamKeys: readonly string[]; initialDate?: string; createOnLoad?: boolean;
-  goalVariant?: GoalVariant; directory?: ReactNode; children?: ReactNode;
+  showDirectory?: boolean; children?: ReactNode;
 }) {
   const router = useRouter();
   const items = useMemo(() => domains.flatMap(d => [...d.featured, ...d.compact]), [domains]);
   const event = useHomeEvent();
   const directoryItems = useMemo(() => groupHomeDirectoryItems(items), [items]);
+  const directoryDomains = useMemo(() => showDirectory ? groupHomeDirectory(domains) : [], [showDirectory, domains]);
   const planItems = useMemo(() => items.filter(item => planExamKeys.includes(item.key)), [items, planExamKeys]);
   const examFor = useMemo(() => historyExamLookup(items.map(item => item.key),
     Object.fromEntries(items.flatMap(item => (item.historyPrefixes ?? []).map(prefix => [prefix, item.key])))), [items]);
@@ -250,7 +252,7 @@ export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = fa
             </div>}
           </div>
           <div className="p3-event-track" data-pace-track="progress">
-            {pace?.total ? <PaceTrack key={plan.id} goalVariant={goalVariant} runArt={qualificationRunArt(plan.exam, planDomain?.id)} mastered={pace.mastered} total={pace.total} stopped={postExam}
+            {pace?.total ? <PaceTrack key={plan.id} runArt={qualificationRunArt(plan.exam, planDomain?.id)} mastered={pace.mastered} total={pace.total} stopped={postExam}
               mood={{ studiedToday: completedToday > 0, finished: postExam || pace.complete, seed: `${plan.id}:${today}` }} /> :
               <div className={styles.planCount}>
                 {catalog === undefined ? <p role="status" className="text-sm p3-scene-muted">問題を読み込み中…</p> : catalog === null ? <>
@@ -316,7 +318,7 @@ export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = fa
           </div>
         </div>
         <div className="p3-event-track">
-          <StartTrack goalVariant={goalVariant} runArt={qualificationRunArt(previousExam ?? "", previousDomain?.id)}
+          <StartTrack runArt={qualificationRunArt(previousExam ?? "", previousDomain?.id)}
             mood={{ studiedToday: completedToday > 0, seed: `${previousExam ?? ""}:${today}` }} />
         </div>
         <div className="p3-event-panel" data-event-panel="actions">
@@ -327,13 +329,13 @@ export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = fa
           <div className="p3-event-panel" data-event-panel="intro">
             <div className={styles.introHead}>
               <h1 aria-label="今日も、ひと問ずつ。" className="text-[34px] leading-[1.18] font-bold">今日も、<br />ひと問ずつ。</h1>
-              <TodayCalendar date={today} compact />
+              <TodayCalendar date={today} compact initializeOnDevice />
             </div>
             <div className="mt-3">{search(false)}</div>
           </div>
           <div className="p3-event-track">
             <button type="button" disabled={restoring} aria-haspopup="dialog" aria-labelledby="home-start-track-description" className="study-focus block w-full rounded-xl px-1" onClick={() => setSheet("create")}>
-              <StartTrack goalVariant={goalVariant} runArt={qualificationRunArt(initialExam)} mood={{ seed: today }} />
+              <StartTrack runArt={qualificationRunArt(initialExam)} mood={{ seed: today }} />
               <span id="home-start-track-description" className="p3-event-inline-panel block text-[13px] font-semibold underline underline-offset-4" data-event-panel="actions">学習計画を作る</span>
             </button>
           </div>
@@ -373,7 +375,12 @@ export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = fa
         {term && !matched.length && <p role="status" className="py-4 text-sm text-muted-foreground">該当する資格が見つかりませんでした。</p>}
       </section>}
       {children && <div className={styles.room}>{children}</div>}
-      {directory && <div className={styles.directory}>{directory}</div>}
+      {showDirectory && <div className={styles.directory}>
+        <details id="home-qualification-directory">
+          <summary className="study-focus min-h-12 cursor-pointer py-3 text-sm underline underline-offset-4 hover:text-primary">資格・区分一覧</summary>
+          <div className="mt-2"><QualificationDirectory domains={directoryDomains} compactMarkup /></div>
+        </details>
+      </div>}
     </section>
     {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
     <PlanCreateSheet open={sheet === "create" || sheet === "edit"} editing={sheet === "edit" ? plan : undefined} onOpenChange={open => { if (!open) { setSheet(null); setPrefill(undefined); } }} items={planItems}

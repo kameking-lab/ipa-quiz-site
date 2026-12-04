@@ -45,6 +45,8 @@ import { questionSearchText, searchExcerpt } from "@/lib/seo/question-search-tex
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { CurrentLearningLinks } from "@/components/term-relations/CurrentLearningLinks";
 import { QuestionPageAnswerCard } from "@/components/quiz/QuestionAnswerCard";
+import { RememberOfflineQuestion } from "@/components/offline/RememberOfflineQuestion";
+import { offlineQuestionLink } from "@/lib/pwa/offline-questions";
 import { DescriptiveAnswerCard } from "@/components/quiz/DescriptiveAnswerCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { QuestionVideoExplanation } from "@/components/youtube/VideoExplanations";
@@ -297,6 +299,7 @@ export default async function QuestionPage({
       )}
     <main data-study-presence-exam={q.exam} className={`${styles.questionPage} p3-page p3-question study-column`}>
       <JsonLd data={jsonLd} />
+      <RememberOfflineQuestion link={offlineQuestionLink(q)} />
 
       {/* Breadcrumb — no viewport prefetch: rarely clicked, and each prefetch
           downloads another page's RSC payload on every question view. */}

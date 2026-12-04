@@ -162,6 +162,15 @@ const nextConfig: NextConfig = {
   // Resolve archive spelling and the slash together in middleware. Other paths
   // keep the usual slash redirect after the specific static redirect rules.
   skipTrailingSlashRedirect: true,
+  async rewrites() {
+    return {
+      beforeFiles: ["year", "topic"].map(mode => ({
+        source: `/modes/${mode}`,
+        missing: [{ type: "query" as const, key: "exam" }],
+        destination: `/modes/${mode}/default-exam`,
+      })),
+    };
+  },
   async redirects() {
     return [
       ...QUALIFICATION_GROUPS.filter(group => !Object.hasOwn(group.members, group.slug)).map(group => ({

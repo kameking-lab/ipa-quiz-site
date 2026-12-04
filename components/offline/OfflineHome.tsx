@@ -5,78 +5,76 @@ import * as React from "react";
 import Link from "@/components/navigation/IntentLink";
 import { WifiOff, BookmarkCheck, History } from "lucide-react";
 import { createHistoryStore } from "@/lib/storage/history";
+import { getAllBookmarks } from "@/lib/storage/bookmarks";
+import { readOfflineQuestions, saveOfflineQuestions } from "@/lib/storage/offline-questions";
+import type { OfflineQuestionLink } from "@/lib/pwa/offline-questions";
 import { readLastQuestion } from "@/lib/storage/last-question";
 import { groupQualifications, qualificationGroupLabel } from "@/lib/qualifications/groups";
 import { questionPagePath } from "@/lib/seo/question-url";
 
-export interface OfflineQuestionLink {
-  id: string;
-  exam: string;
-  href: string;
-  label: string;
-}
-
-export interface OfflineCatalogGroup {
-  exam: string;
-  label: string;
-  hrefPrefix: string;
-  items: [id: string, qNumber: number, suffix?: string][];
-}
-
-export function OfflineHome({catalog=[]}:{catalog?:OfflineCatalogGroup[]}) {
-  const [online, setOnline] = React.useState<boolean>(true);
+export function OfflineHome({ bootstrap }: { bootstrap: string }) {
+  const root = React.useRef<HTMLDivElement>(null);
+  const [online, setOnline] = React.useState(true);
   const [bookmarked, setBookmarked] = React.useState<OfflineQuestionLink[]>([]);
   const [recent, setRecent] = React.useState<OfflineQuestionLink[]>([]);
   const [lastHref, setLastHref] = React.useState<string | null>(null);
 
   React.useEffect(() => {
-    setOnline(typeof navigator !== "undefined" ? navigator.onLine : true);
-    const on = () => setOnline(true);
-    const off = () => setOnline(false);
-    window.addEventListener("online", on);
-    window.addEventListener("offline", off);
+    root.current?.setAttribute("data-offline-ready", "");
+    for (const element of root.current?.querySelectorAll("[data-offline-saved]") ?? []) element.replaceChildren();
+    const history = createHistoryStore();
+    let pending: AbortController | undefined;
 
-    const store = createHistoryStore();
-    const byId = new Map<string, OfflineQuestionLink>();
-    for (const group of catalog) {
-      for (const [id, qNumber, suffix = ""] of group.items) {
-        byId.set(id, { id, exam: group.exam, href: `${group.hrefPrefix}q${qNumber}${suffix}`, label: `${group.label} 問${qNumber}` });
-      }
+    function refresh() {
+      pending?.abort();
+      setOnline(navigator.onLine);
+      const saved = readOfflineQuestions();
+      const last = readLastQuestion();
+      const stars = [...new Set([...history.getStarredIds(), ...getAllBookmarks().map(row => row.questionId)])];
+      const visited = [...saved.values()].filter(row => row.viewedAt).sort((a, b) => b.viewedAt! - a.viewedAt!);
+      const previous = [...visited.map(row => ({ id: row.id, at: row.viewedAt! })), ...history.getAllEntries()]
+        .sort((a, b) => b.at - a.at);
+      const recentIds = [...new Set(previous.map(row => row.id))];
+      const links = (ids: string[], limit: number) => ids.flatMap(id => saved.get(id) ?? []).slice(0, limit);
+      const updateLists = () => {
+        setBookmarked(links(stars, 30));
+        setRecent(links(recentIds, 20));
+      };
+      setLastHref(last ? questionPagePath(last) : null);
+      updateLists();
+
+      const missing = [...new Set([...stars.slice(0, 30), ...recentIds.slice(0, 20)])].filter(id => !saved.has(id));
+      if (!navigator.onLine || !missing.length) return;
+      const controller = new AbortController();
+      pending = controller;
+      void fetch("/api/questions/meta", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids: missing, includeOffline: true }),
+        signal: controller.signal,
+      }).then(async response => {
+        if (!response.ok) return;
+        const { meta } = await response.json() as { meta: { offline?: OfflineQuestionLink }[] };
+        if (controller.signal.aborted) return;
+        const restored = meta.flatMap(row => row.offline ?? []);
+        saveOfflineQuestions(restored);
+        for (const link of restored) saved.set(link.id, link);
+        updateLists();
+      }).catch(() => { /* Keep the already saved labels. */ });
     }
 
-    const starredIds = store.getStarredIds();
-    setBookmarked(
-      starredIds
-        .map((id) => byId.get(id))
-        .filter((q): q is OfflineQuestionLink => Boolean(q))
-        .slice(0, 30),
-    );
-
-    const recentIds = store.getRecentIds(20);
-    const seen = new Set<string>();
-    const recentLinks: OfflineQuestionLink[] = [];
-    for (const id of recentIds) {
-      if (seen.has(id)) continue;
-      seen.add(id);
-      const q = byId.get(id);
-      if (q) recentLinks.push(q);
-      if (recentLinks.length >= 20) break;
-    }
-    setRecent(recentLinks);
-
-    const last = readLastQuestion();
-    if (last) {
-      setLastHref(questionPagePath(last));
-    }
-
+    refresh();
+    window.addEventListener("online", refresh);
+    window.addEventListener("offline", refresh);
     return () => {
-      window.removeEventListener("online", on);
-      window.removeEventListener("offline", off);
+      pending?.abort();
+      window.removeEventListener("online", refresh);
+      window.removeEventListener("offline", refresh);
     };
-  }, [catalog]);
+  }, []);
 
   return (
-    <div className="space-y-6">
+    <div ref={root} className="space-y-6" suppressHydrationWarning>
       <header className="space-y-2">
         <div
           className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium ${
@@ -86,7 +84,7 @@ export function OfflineHome({catalog=[]}:{catalog?:OfflineCatalogGroup[]}) {
           }`}
         >
           <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
-          {online ? "オンラインに復帰しました" : "オフラインモード"}
+          <span data-offline-status suppressHydrationWarning>{online ? "オンラインに復帰しました" : "オフラインモード"}</span>
         </div>
         <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
           オフライン演習
@@ -96,6 +94,8 @@ export function OfflineHome({catalog=[]}:{catalog?:OfflineCatalogGroup[]}) {
           AI コパイロットはオンライン復帰後に利用可能になります。
         </p>
       </header>
+      <div data-offline-saved data-offline-saved-last className="empty:hidden [&_a]:underline"
+        suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "" }} />
 
       {lastHref ? (
         <section
@@ -123,8 +123,10 @@ export function OfflineHome({catalog=[]}:{catalog?:OfflineCatalogGroup[]}) {
           className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-50"
         >
           <BookmarkCheck className="h-4 w-4" aria-hidden="true" />
-          ブックマーク（{bookmarked.length}件）
+          ブックマーク（<span data-offline-bookmark-count suppressHydrationWarning>{bookmarked.length}</span>件）
         </h2>
+        <ul data-offline-saved data-offline-saved-stars className="mb-2 space-y-2 text-sm empty:hidden [&_a]:underline [&:not(:empty)+p]:hidden"
+          suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "" }} />
         {bookmarked.length === 0 ? (
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
             ブックマークした問題はまだありません。オンライン中に各問題の「★」を押すとここに表示されます。
@@ -142,6 +144,8 @@ export function OfflineHome({catalog=[]}:{catalog?:OfflineCatalogGroup[]}) {
           <History className="h-4 w-4" aria-hidden="true" />
           最近開いた問題
         </h2>
+        <ul data-offline-saved data-offline-saved-recent className="mb-2 space-y-2 text-sm empty:hidden [&_a]:underline [&:not(:empty)+p]:hidden"
+          suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "" }} />
         {recent.length === 0 ? (
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
             まだ閲覧履歴がありません。
@@ -173,6 +177,7 @@ export function OfflineHome({catalog=[]}:{catalog?:OfflineCatalogGroup[]}) {
           </li>
         </ul>
       </section>
+      <script dangerouslySetInnerHTML={{ __html: bootstrap }} />
     </div>
   );
 }
