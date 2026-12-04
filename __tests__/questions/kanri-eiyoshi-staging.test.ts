@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import round37Am from "@/data/qualification-staging/kanri-eiyoshi/round37-am.json";
+import round37Pm from "@/data/qualification-staging/kanri-eiyoshi/round37-pm.json";
 import round38Am from "@/data/qualification-staging/kanri-eiyoshi/round38-am.json";
 import round38Pm from "@/data/qualification-staging/kanri-eiyoshi/round38-pm.json";
 import round39Am from "@/data/qualification-staging/kanri-eiyoshi/round39-am.json";
@@ -20,6 +22,8 @@ const EXPECTED_39 =
   "55554242354434253123521524532335531554353444533444532444451233133313522353512431422114555213355211324443334232242444154242532555433345243451234353533244332515425343333442443333342244233443432323412314";
 const EXPECTED_38 =
   "55345324441333541525211244134122413534334232455353242313253325435342521222324323334442433353524255344144324224354442324555414553324533121223515212122232541223134253524144244132342243222334434343133324";
+const EXPECTED_37 =
+  "51353412423511232123221354455345244235323332521331542434245432555324441145152245254532445423253354253444214233544355242552243242431451433545251224324453342542423141321214344311424443434523523244324424";
 const KEYS = ["ア", "イ", "ウ", "エ", "オ"] as const;
 const DIR = "data/qualification-staging/kanri-eiyoshi";
 
@@ -31,6 +35,8 @@ interface Row {
 }
 
 describe.each([
+  { round: "37", year: 2023, examDate: "2023-02-26", am: round37Am, pm: round37Pm, expected: EXPECTED_37,
+    figures: [4, 48, 67, 82, 88, 138, 139, 147, 152, 160, 161, 163, 174, 175, 176, 187, 188, 189, 190, 192, 198, 199, 200] },
   { round: "38", year: 2024, examDate: "2024-03-03", am: round38Am, pm: round38Pm, expected: EXPECTED_38,
     figures: [3, 5, 48, 57, 67, 85, 92, 100, 138, 148, 166, 167, 174, 175, 178, 179, 180, 182, 187, 192, 194, 195, 196, 197, 198, 199, 200] },
   { round: "39", year: 2025, examDate: "2025-03-02", am: round39Am, pm: round39Pm, expected: EXPECTED_39,
@@ -87,7 +93,7 @@ describe.each([
         expect(readFileSync(publicPath).equals(readFileSync(`${DIR}/${url}`)), filename).toBe(true);
       }
       // Table/figure text layers must not leak into the last choice.
-      for (const v of Object.values(q.choices)) expect(v).not.toMatch(/^表　|表　.{10,}$/);
+      for (const v of Object.values(q.choices)) expect(v).not.toMatch(/^表　|表　(?!―　).{10,}$/);
     }
     for (const n of figures) {
       expect(rows[n - 1].hasImage, `q${n}`).toBe(true);
@@ -106,29 +112,56 @@ describe.each([
   });
 });
 
-it("includes all three rounds without exclusions or duplicate IDs", () => {
-  expect(manifest.sittings.map(sitting => sitting.round)).toEqual([40, 39, 38]);
+it("includes all four rounds without exclusions or duplicate IDs", () => {
+  expect(manifest.sittings.map(sitting => sitting.round)).toEqual([40, 39, 38, 37]);
   expect(manifest.excludedSittings).toEqual([]);
-  expect(manifest.expectedQuestions).toBe(600);
-  expect(KANRI_EIYOSHI_QUESTIONS).toHaveLength(600);
-  expect(new Set(KANRI_EIYOSHI_QUESTIONS.map(question => question.id)).size).toBe(600);
+  expect(manifest.expectedQuestions).toBe(800);
+  expect(KANRI_EIYOSHI_QUESTIONS).toHaveLength(800);
+  expect(new Set(KANRI_EIYOSHI_QUESTIONS.map(question => question.id)).size).toBe(800);
 });
 
-it("keeps 第38回 provenance on both staging and live questions", () => {
-  const sources = manifest.sourceFiles.filter(source => source.round === 38);
+it.each([
+  { round: 37, rows: [...round37Am, ...round37Pm] },
+  { round: 38, rows: [...round38Am, ...round38Pm] },
+])("keeps 第$round 回 provenance on both staging and live questions", ({ round, rows }) => {
+  const sources = manifest.sourceFiles.filter(source => source.round === round);
   expect(sources.map(source => source.kind)).toEqual(["questions-am", "questions-pm", "notice", "answers"]);
   expect(getQualificationByExamCode("kanri-eiyoshi")).toMatchObject({ status: "live" });
-  for (const row of [...round38Am, ...round38Pm]) {
+  for (const row of rows) {
     const pdfUrl = sources.find(source => source.kind === `questions-${row.session}`)?.url;
     const answerUrl = sources.find(source => source.kind === "answers")?.url;
     expect(row).toMatchObject({
       publicationStatus: "staging", publicAllowed: false, license: "MHLW-attributed",
-      subject: `第38回 ${row.session === "am" ? "午前" : "午後"}`, sourcePdfUrl: pdfUrl, sourceAnswerUrl: answerUrl,
+      subject: `第${round}回 ${row.session === "am" ? "午前" : "午後"}`, sourcePdfUrl: pdfUrl, sourceAnswerUrl: answerUrl,
     });
     const projected = KANRI_EIYOSHI_QUESTIONS.find(question => question.id === row.id);
     expect(projected).toMatchObject({ sourcePdfUrl: pdfUrl, sourceAnswerUrl: answerUrl });
     expect(projected).not.toHaveProperty("publicationStatus");
   }
+});
+
+it("preserves 第37回 printed units and wrapped columns", () => {
+  expect(round37Am[9].choices.イ).toContain("35 kg/m²");
+  expect(round37Am[21].choices.ア).toContain("7.0 ± 0.05");
+  expect(round37Am[27].choices.ア).toContain("γ─GT");
+  expect(round37Am[38].question.match(/\/μL/g)).toHaveLength(3);
+  expect(round37Am[45].choices.オ).toContain("β─ラクトグロブリン");
+  expect(round37Am[75].choices.ア).toBe("ビタミン B₁　―　アミノ基転移反応");
+  expect(round37Pm[152 - 98].choices.エ).toContain("地元野菜の無料配布会を行う。");
+  expect(round37Pm[160 - 98].choices.オ).toMatch(/廃止する。$/);
+});
+
+it("projects the 第37回 table and prior answers into follow-up questions", () => {
+  const live = KANRI_EIYOSHI_QUESTIONS.filter(question => question.year === 2023);
+  expect(live.find(question => question.qNumber === 176)).toMatchObject({
+    question: expect.stringContaining("【問175の優先すべき改善項目】"),
+    imageUrls: ["/images/questions/kanri-eiyoshi/37-pm-p38.webp"],
+  });
+  expect(live.find(question => question.qNumber === 188)?.question).toContain("【問187の購入機器】スチームコンベクションオーブン");
+  expect(live.find(question => question.qNumber === 194)?.question).toContain("【問193の味噌汁が濃くなる要因】保温時間");
+  expect(live.find(question => question.qNumber === 199)?.imageUrls).toEqual([
+    "/images/questions/kanri-eiyoshi/37-pm-p53.webp", "/images/questions/kanri-eiyoshi/37-pm-p54.webp",
+  ]);
 });
 
 it("preserves 第38回 wrapped cells, symbols and the boundary between choices and figures", () => {

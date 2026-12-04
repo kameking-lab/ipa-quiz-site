@@ -3201,11 +3201,11 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialReuseTermsUrl: "https://www.mhlw.go.jp/chosakuken/index.html", status: "live",
 
-    reuseSummary: "第38回（2024年3月3日）、第39回（2025年3月2日）、第40回（2026年3月1日）の全600問を収録。公式正答と全肢の独自解説付き。表・図・構造式には原本ページ画像を併記。第38・39回の問題は厚生労働省の公式PDFの保存コピーを使用。",
+    reuseSummary: "第37回（2023年2月26日）から第40回（2026年3月1日）までの全800問を収録。公式正答と全肢の独自解説付き。表・図・構造式には原本ページ画像を併記。第37〜39回の問題は厚生労働省の公式PDFの保存コピーを使用。",
 
-    attributionTemplate: "出典：厚生労働省 第38回／第39回／第40回管理栄養士国家試験 午前／午後 問○。第38・39回の問題は公式PDFの保存コピーに基づく。解説は過去問AIの独自作成。",
+    attributionTemplate: "出典：厚生労働省 第37回／第38回／第39回／第40回管理栄養士国家試験 午前／午後 問○。第37〜39回の問題は公式PDFの保存コピーに基づく。解説は過去問AIの独自作成。",
 
-    remainingWork: ["第37回以前は未収録。追加時は公式資料の確保と正答照合が必要。"],
+    remainingWork: ["第36回以前は未収録。追加時は公式資料の確保と正答照合が必要。"],
 
 },
   {
