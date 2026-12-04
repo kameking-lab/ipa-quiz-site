@@ -20,7 +20,7 @@ describe("qualification groups", () => {
     const directory = groupHomeDirectory(getHomeDirectory());
     const cards = directory.flatMap(domain => [...domain.featured, ...domain.compact]);
     expect(Object.fromEntries(groups.map(({ group, children }) => [group.slug, children.length]))).toEqual({
-      chori: 12, "gijutsushi-first": 22, tohan: 6, junkango: 3, dokugeki: 3, kyoin: 11, "kokka-sogo": 3,
+      chori: 12, "gijutsushi-first": 22, tohan: 6, junkango: 3, "shobo-setsubishi": 8, dokugeki: 3, kyoin: 11, "kokka-sogo": 3,
     });
     expect(groups.find(row => row.group.slug === "chori")?.children.map(child => child.item.href))
       .toEqual(expect.arrayContaining(["/chori-ehime", "/chori-nara"]));
