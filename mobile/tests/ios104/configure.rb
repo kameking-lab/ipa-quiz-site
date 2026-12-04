@@ -43,6 +43,16 @@ end
 FileUtils.mkdir_p("#{app_dir}/public/ios104")
 FileUtils.cp_r(Dir['build/ios104-fixture/*'], "#{app_dir}/public/ios104")
 
+# Keep the same boot splash visible during the fixture's own bundle load.
+fixture_index = "#{public_dir}/ios104/index.html"
+fixture_html = File.binread(fixture_index)
+fixture_root = '<div id="root"></div>'
+abort 'Missing simulator fixture root' unless fixture_html.include?(fixture_root)
+splash_style = splash[%r{<style>.*?</style>}m] or abort 'Missing bundled splash styles'
+splash_root = splash[%r{<div id="root">.*?(?=<script type="module")}m] or abort 'Missing bundled splash content'
+splash_root = splash_root.sub('./src/assets/launch-chihuahua.webp', '../src/assets/launch-chihuahua.webp')
+File.binwrite(fixture_index, fixture_html.sub('</head>', "#{splash_style}\n</head>").sub(fixture_root, splash_root))
+
 tests = project.new_target(:ui_test_bundle, 'Ios104Journey', :ios, '17.0')
 tests.add_dependency(app)
 tests.build_configurations.each do |configuration|
