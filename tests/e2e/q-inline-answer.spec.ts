@@ -87,19 +87,20 @@ test.describe("/q inline answer", () => {
   });
 
   test("a multi-select image question keeps checkboxes in SSR and requires both choices before grading", async ({ page, request }) => {
-    const path = "/q/unko-kanrisha-ryokaku/2024-cbt/gakka/q1";
+    const path = "/q/unko-kanrisha-ryokaku/2024-cbt/gakka/q22";
     const response = await request.get(path);
     expect(response.status()).toBe(200);
     const html = await response.text();
     expect(html).toContain('"@type":"BreadcrumbList"');
     expect(html).toContain('role="group"');
     expect((html.match(/role="checkbox"/g) ?? []).length).toBe(4);
-    expect(html).toContain("/images/questions/unko-kanrisha-ryokaku/2024-page-01.png");
+    expect(html).toContain("/images/questions/unko-kanrisha-ryokaku/figures-20261204/unko-kanrisha-ryokaku-2024-cbt-figure-q22-tables.png");
     await page.goto(path);
     const choices = page.getByRole("checkbox");
     await expect(choices).toHaveCount(4);
-    await choices.nth(1).click();
-    await expect(choices.nth(1)).toBeChecked();
+    await choices.first().click();
+    await expect(choices.first()).toBeChecked();
+    await expect(page.getByRole("status").filter({ hasText: "正解です。下に解説があります。" })).toHaveCount(0);
     await choices.nth(2).click();
     await expect(page.getByRole("status").filter({ hasText: "正解です。下に解説があります。" })).toBeAttached();
     expect(new URL(page.url()).pathname).toBe(path);

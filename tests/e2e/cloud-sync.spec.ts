@@ -1,4 +1,5 @@
 import { test, expect } from "./helpers/fixtures";
+import { LS_KEYS } from "../../lib/storage/keys";
 
 // Cloud sync is opt-in. The CI environment has no DATABASE_URL and the default
 // storageState is signed-out, so these tests verify the LocalStorage-first
@@ -11,10 +12,12 @@ test.describe("cloud sync: opt-in, non-intrusive", () => {
   test("restores both history pages and keeps the over-limit answer on the device", async ({ page }) => {
     const historyKey = "ipa-quiz:history:v1";
     const local = { id: "local", at: 2000, correct: false, selected: "ア" };
-    await page.addInitScript(({ key, entry }) => {
+    await page.addInitScript(({ key, entry, autoSyncSuccessKey }) => {
       if (window !== window.top) return;
       localStorage.setItem(key, JSON.stringify({ entries: [entry], starredIds: ["keep"] }));
-    }, { key: historyKey, entry: local });
+      // This case measures a manual sync after the session's automatic sync.
+      sessionStorage.setItem(autoSyncSuccessKey, "1");
+    }, { key: historyKey, entry: local, autoSyncSuccessKey: `${LS_KEYS.syncSessionSuccessPrefix}sync-test` });
     await page.route("**/api/auth/session", route => route.fulfill({ json: { user: { id: "sync-test" } } }));
     for (const name of ["bookmark", "custom-tag", "study-plan"]) {
       await page.route(`**/api/account/${name}-sync`, route => route.fulfill({ json: { entries: [], merged: 0, total: 0 } }));
