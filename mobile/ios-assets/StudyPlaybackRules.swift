@@ -14,7 +14,7 @@ enum ListeningRemoteCommand {
         case .toggle: return wantsPlayback ? .pause : .play
         case .skipBackward: return .seek(max(0, elapsed - 15))
         case .next:
-            return chapters.first(where: { $0 > elapsed + 0.5 }).map(ListeningRemoteAction.seek)
+            return chapters.first(where: { $0 > elapsed }).map(ListeningRemoteAction.seek)
         }
     }
 }

@@ -1,4 +1,4 @@
-import { Capacitor, registerPlugin, type PluginListenerHandle } from "@capacitor/core";
+import { Capacitor, registerPlugin, type Plugin } from "@capacitor/core";
 import { IOS_STUDY_FEATURES_PATH, studyFlags, studyFlagsOff } from "../shared/listening";
 
 export type ListeningState = {
@@ -13,7 +13,7 @@ export type ListeningState = {
   full: boolean;
 };
 
-export const studyListening = registerPlugin<{
+interface StudyListeningBridge extends Plugin {
   position(input: { id: string }): Promise<{ seconds: number }>;
   state(): Promise<ListeningState>;
   open(input: { id: string; url: string; full: boolean; title: string; edition: string; duration: number; chapters: number[]; restart: boolean }): Promise<ListeningState>;
@@ -21,8 +21,9 @@ export const studyListening = registerPlugin<{
   stop(): Promise<void>;
   clearSaved(): Promise<void>;
   haptic(): Promise<void>;
-  addListener(event: "change", listener: (state: ListeningState) => void): Promise<PluginListenerHandle>;
-}>("StudyListening");
+}
+
+export const studyListening = registerPlugin<StudyListeningBridge>("StudyListening");
 
 export function supportsStudyListening() {
   return Capacitor.getPlatform() === "ios" && Capacitor.isPluginAvailable("StudyListening");

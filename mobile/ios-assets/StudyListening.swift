@@ -10,9 +10,15 @@ import WebKit
 public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "StudyListening"
     public let jsName = "StudyListening"
-    public let pluginMethods: [CAPPluginMethod] = ["state", "position", "open", "control", "stop", "clearSaved", "haptic"].map {
-        CAPPluginMethod(name: $0, returnType: CAPPluginReturnPromise)
-    }
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "state", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "position", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "open", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "control", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "stop", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "clearSaved", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "haptic", returnType: CAPPluginReturnPromise)
+    ]
 
     private let player = AVPlayer()
     private let session = AVAudioSession.sharedInstance()
@@ -28,7 +34,7 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
     private var full = false
     private var duration: Double = 0
     private var chapters: [Double] = []
-    private var speed: Float = 1
+    private var speed = 1.0
     private var wantsPlayback = false
     private var interrupted = false
     private var ended = false
@@ -191,8 +197,8 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
             case "next": self.execute(.next)
             case "speed":
                 guard let value = call.getDouble("speed"), [0.8, 1, 1.2, 1.5].contains(value) else { call.reject("invalid_speed"); return }
-                self.speed = Float(value)
-                if self.wantsPlayback && !self.interrupted { self.player.rate = self.speed }
+                self.speed = value
+                if self.wantsPlayback && !self.interrupted { self.player.rate = Float(self.speed) }
             default: call.reject("invalid_command"); return
             }
             self.publish()
@@ -247,7 +253,7 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
             ownsSession = true
             wantsPlayback = true
             Self.playing = true
-            player.playImmediately(atRate: speed)
+            player.playImmediately(atRate: Float(speed))
             if healthTimer == nil {
                 checkHealth()
                 healthTimer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in self?.checkHealth() }

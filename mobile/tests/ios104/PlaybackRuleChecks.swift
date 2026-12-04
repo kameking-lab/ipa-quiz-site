@@ -11,7 +11,7 @@ enum PlaybackRuleChecks {
         precondition(action(.pause, 10, true) == .pause)
         precondition(action(.toggle, 10, true) == .pause && action(.toggle, 10) == .play)
         precondition(action(.skipBackward, 22) == .seek(7) && action(.skipBackward, 2) == .seek(0))
-        precondition(action(.next, 26.9) == .seek(62) && action(.next, 32) == .seek(62))
+        precondition(action(.next, 26.9) == .seek(27) && action(.next, 27) == .seek(62))
         precondition(action(.next, 65) == nil)
 
         let parse = ISO8601DateFormatter()

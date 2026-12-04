@@ -91,7 +91,7 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
     !active && progress >= episode.sampleDuration && progress < episode.duration - 0.5);
   const question = listeningQuestionLabel(episode.chapters, progress);
   const status = active?.failed ? active.online ? "再生できませんでした。もう一度お試しください。" : "オフラインです。接続が戻ったら再開できます。" :
-    active?.waiting ? "読み込み中…" : active?.ended ? "再生が終わりました" : "";
+    active?.waiting ? "読み込み中…" : active?.ended && !atSampleEnd ? "再生が終わりました" : "";
 
   async function start(restart = false) {
     if (!episode || playRequest.current) return;
@@ -145,7 +145,7 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
         <h2 id="study-listening-title" className="text-xl font-bold">聞き流し</h2>
         <button onClick={() => close()} aria-label="閉じる" className="grid min-h-11 min-w-11 place-items-center rounded-xl hover:bg-accent"><X aria-hidden="true" /></button>
       </div>
-      <p className="mt-2 font-semibold">{episode.title}</p>
+      <p className="mt-2 text-balance font-semibold">{episode.title}</p>
       {episodes.length > 1 ?
         <select aria-label="出題回" className="mt-2 min-h-11 w-full rounded-xl border border-border bg-background px-3" value={episode.id}
           onChange={event => { setSelected(event.target.value); setSeconds(0); setMessage(""); }}>
@@ -166,12 +166,12 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
         </div>
         <progress aria-label="再生位置" value={Math.min(progress, duration)} max={duration} className="h-2 w-full accent-primary" />
         <div className="flex flex-wrap gap-2">
-          <button className={`${controlClass} grow bg-primary font-semibold text-primary-foreground`} disabled={pending}
+          <button className={`${controlClass} basis-full bg-primary font-semibold text-primary-foreground`} disabled={pending}
             onClick={() => active?.playing || active?.waiting ? control("pause") : active && !active.failed && !active.ended ? control("play") : void start()}>
             {active?.playing || active?.waiting ? <><Pause className="size-4" aria-hidden="true" />一時停止</> : <><Play className="size-4" aria-hidden="true" />再生</>}
           </button>
-          <button className={controlClass} disabled={!active || active.ended || active.failed} onClick={() => control("back")}><RotateCcw className="size-4" aria-hidden="true" />15秒戻る</button>
-          <button className={controlClass} disabled={!active || active.ended || active.failed || !episode.chapters.some(chapter => chapter.start > progress + 0.5 && chapter.start < duration)}
+          <button className={`${controlClass} grow`} disabled={!active || active.ended || active.failed} onClick={() => control("back")}><RotateCcw className="size-4" aria-hidden="true" />15秒戻る</button>
+          <button className={`${controlClass} grow`} disabled={!active || active.ended || active.failed || !episode.chapters.some(chapter => chapter.start > progress && chapter.start < duration)}
             onClick={() => control("next")}><SkipForward className="size-4" aria-hidden="true" />次の問題</button>
         </div>
         <label className="flex flex-wrap items-center gap-2">再生速度

@@ -213,8 +213,10 @@ export function startWebStudyReminders(href: (path: string) => void, report: (er
   const checkFree = (opened: boolean) => { void reconcileFreePracticeReminder(opened).catch(report); };
   refresh();
   checkFree(true);
-  const timer = window.setInterval(() => { if (!document.hidden) checkFree(false); }, 30_000);
-  keep(() => window.clearInterval(timer));
+  if (supportsStudyListening()) {
+    const timer = window.setInterval(() => { if (!document.hidden) checkFree(false); }, 30_000);
+    keep(() => window.clearInterval(timer));
+  }
   void App.addListener("appStateChange", state => { if (state.isActive) { refresh(); checkFree(true); } })
     .then(listener => keep(() => { void listener.remove(); })).catch(report);
   void observeStudyReminderTap(href).then(keep).catch(report);

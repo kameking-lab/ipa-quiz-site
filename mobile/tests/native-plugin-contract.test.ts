@@ -54,8 +54,8 @@ const registrations = files("src").filter(path => /\.tsx?$/.test(path)).flatMap(
 });
 
 it("inventories every custom native plugin and matches both sides of the bridge", () => {
-  expect(nativeFiles).toHaveLength(4);
-  expect(plugins.map(plugin => plugin.className).sort()).toEqual(["KakomonSpeech", "NativeBannerAds", "QualificationBridgePlugin", "StudyReviewPlugin", "TrackingTransparencyPlugin"]);
+  expect(nativeFiles).toHaveLength(6);
+  expect(plugins.map(plugin => plugin.className).sort()).toEqual(["KakomonSpeech", "NativeBannerAds", "QualificationBridgePlugin", "StudyListening", "StudyReviewPlugin", "TrackingTransparencyPlugin"]);
   expect(new Set(plugins.map(plugin => plugin.identifier)).size).toBe(plugins.length);
   expect(new Set(plugins.map(plugin => plugin.jsName)).size).toBe(plugins.length);
   // The shared reader uses the injected Capacitor proxy so it also works in a browser.

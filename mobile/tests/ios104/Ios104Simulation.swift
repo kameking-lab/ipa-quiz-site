@@ -10,9 +10,13 @@ import WebKit
 final class Ios104Simulation: CAPPlugin, CAPBridgedPlugin, FullScreenContentDelegate {
     let identifier = "Ios104Simulation"
     let jsName = "Ios104Simulation"
-    let pluginMethods: [CAPPluginMethod] = ["showAd", "purchase", "member", "pending", "network"].map {
-        CAPPluginMethod(name: $0, returnType: CAPPluginReturnPromise)
-    }
+    let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "showAd", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "purchase", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "member", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "pending", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "network", returnType: CAPPluginReturnPromise)
+    ]
     static var isActive: Bool { ProcessInfo.processInfo.arguments.contains("-ios104-simulator") }
     static func isFixture(_ url: URL?) -> Bool {
         isActive && url?.scheme == "capacitor" && url?.host == "localhost" && url?.path == "/ios104/index.html"
