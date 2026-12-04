@@ -10,6 +10,7 @@ import { Preferences } from "@capacitor/preferences";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { hideNativeBanner, useAdPrivacyOptions, useNativeBanner } from "./native-banner";
+import { pausePracticeAds, useNativeInterstitial } from "./native-interstitial";
 import type { MobileConfiguration, MobileEntitlement, CatalogEntry } from "../shared/contracts";
 import { downloads, type DownloadIndex } from "./downloads";
 import { Membership, deviceMembership, purchaseError, nativePublicSdkKey, describeStoreError, StoreError, checkNativePurchase, startNativePurchase, recoverNativePurchase } from "./purchases";
@@ -18,12 +19,12 @@ import { beginLogin, observeLogin } from "./login";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { PURCHASE_MESSAGES } from "@/lib/billing/purchase-messages";
 import { sendConversion } from "@/lib/billing/conversion-client";
+import { sendFunnelEvent } from "@/lib/billing/funnel-client";
 import { observeReminderTap, setReminder } from "./platform";
 import { persistStudy, restoreStudy } from "./portable-storage";
 import { cachedImage } from "./images";
 import { NativePageQualificationActions } from "./QualificationActions";
-import { isQualificationUrl } from "../shared/qualification-schedules";
-import { openQualificationUrl } from "./qualification-platform";
+import { handleNativeExternalLink } from "./external-link";
 import { ManageSubscriptionButton } from "@/app/billing/ManageSubscriptionButton";
 import { blocksNativeWebPurchase } from "../shared/native-billing-policy";
 import { installNativePetSupport, observePetStudyWrites, persistStudyAfterPets } from "./pet-support";
@@ -87,6 +88,9 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
   const pathname = usePathname();
   const showRemoveAds = useNativeBanner(access, config?.productId ?? "",
     !membershipOnly && !open && !busy && !statusError && !purchasePending && !signingIn, pathname);
+  useNativeInterstitial(access, config?.productId ?? "",
+    !membershipOnly && !open && !busy && !signingIn && !statusError && !purchasePending, pathname);
+  useEffect(() => { if (membershipOnly) pausePracticeAds(); }, [membershipOnly]);
   const adPrivacyOptions = useAdPrivacyOptions(open);
   // Bumped whenever something other than the 「会員・設定」 button opens the panel
   // (a /billing link, a blocked web checkout, returning from sign-in). The panel
@@ -173,9 +177,10 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     refreshing.current=task.catch(()=>{});
     return task;
   }, [membership, setPurchaseReturn]);
-  const run = useCallback(async (fn: ()=>Promise<void>)=>{
+  const run = useCallback(async (fn: ()=>Promise<void>, options?: { pauseAds: boolean })=>{
     if(running.current || signingOut.current)return;
     running.current=true;
+    if (options?.pauseAds) pausePracticeAds();
     setBusy(true); setNotice(""); setPurchaseSignIn(false); setManageWebPurchase(false);
     try { await fn(); } catch(error) {
       const {cancelled,pending}=purchaseError(error);
@@ -184,7 +189,10 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
       // A failed membership check is already on screen as statusError.
       setNotice(error instanceof StatusError?"":cancelled?"購入をキャンセルしました。":pending?"購入の承認待ちです。再購入せず、承認後に権利を再確認してください。":actionFailureText(error,"処理を完了できませんでした"));
     }
-    finally { running.current=false;setBusy(false); }
+    finally {
+      if (options?.pauseAds) pausePracticeAds();
+      running.current=false;setBusy(false);
+    }
   }, []);
   useEffect(()=>{
     if (!Capacitor.isNativePlatform() || !inSite) return;
@@ -193,6 +201,8 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     const report=(e:unknown)=>{ if(!(e instanceof StatusError))setNotice(noticeText(e)); };
     keep(installNativePetSupport());
     keep(observePetStudyWrites(()=>({ready:studyReady.current,owner:user.current}),e=>setNotice(noticeText(e))));
+    window.addEventListener("mobile:auth-transition", pausePracticeAds);
+    keep(() => window.removeEventListener("mobile:auth-transition", pausePracticeAds));
     void refresh().catch(report);
     void observeLogin(SITE_ORIGIN, e=>{setSigningIn("");setNotice(noticeText(e));}, ()=>{setOpen(true);setRevealTick(n=>n+1);setSigningIn("finishing");}).then(keep);
     void App.addListener("appStateChange", s=>{
@@ -205,7 +215,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     void observeReminderTap(()=>window.location.assign(`${SITE_ORIGIN}/review`)).then(keep);
     void Purchases.addCustomerInfoUpdateListener(()=>{ void refresh(true).catch(report); }).then(id=>keep(()=>{ void Purchases.removeCustomerInfoUpdateListener({ listenerToRemove: id }); })).catch(()=>{});
     const interval = window.setInterval(()=>{ void refresh().catch(report); },60000);
-    const deleted=()=>{hideNativeBanner();setStudyReviewPaid(false);studyReady.current=false;user.current=null;abort.current?.abort();setAccess(null);setOffer(null);clearInterval(interval);};
+    const deleted=()=>{pausePracticeAds();hideNativeBanner();setStudyReviewPaid(false);studyReady.current=false;user.current=null;abort.current?.abort();setAccess(null);setOffer(null);clearInterval(interval);};
     window.addEventListener("mobile:account-deleted",deleted);
     const signingOutNow=()=>{signingOut.current=true;deleted();};
     window.addEventListener("mobile:signing-out",signingOutNow);
@@ -217,13 +227,14 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     const original = window.fetch;
     window.fetch = async (input, init) => {
       const url = new URL(input instanceof Request ? input.url : String(input), location.href);
-      if (blocksNativeWebPurchase(url)) { setOpen(true); setRevealTick(n=>n+1); return Response.json({ error: "use_app_store" }, { status: 403 }); }
+      if (blocksNativeWebPurchase(url)) { pausePracticeAds(); setOpen(true); setRevealTick(n=>n+1); return Response.json({ error: "use_app_store" }, { status: 403 }); }
       return original(input, init);
     };
     const click = (e: MouseEvent)=>{
       const a = (e.target as Element)?.closest?.("a[href]"); if (!a) return;
       const url = new URL(a.getAttribute("href")!, location.href);
       if (url.origin === SITE_ORIGIN && ["/billing", "/billing/start"].includes(url.pathname.replace(/\/$/, ""))) {
+        pausePracticeAds();
         if (a.hasAttribute("data-monthly-plan")) sendConversion("plan_clicked");
         setPurchaseReturn(safeQuizReturn(url.searchParams.get("returnTo")));
         e.preventDefault();
@@ -231,7 +242,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
         if (!a.hasAttribute("data-keep-click-in-app")) e.stopPropagation();
         setOpen(true); setRevealTick(n=>n+1);
       }
-      else if (url.origin !== SITE_ORIGIN && url.protocol === "https:") { e.preventDefault(); e.stopPropagation(); void (isQualificationUrl(url.href) ? openQualificationUrl(url.href) : Browser.open({ url: url.href })).catch(()=>setNotice("リンクを開けませんでした。再度お試しください。")); }
+      else handleNativeExternalLink(e, url, SITE_ORIGIN, () => setNotice("リンクを開けませんでした。再度お試しください。"));
     };
     document.addEventListener("click",click,true);
     return ()=>{ window.removeEventListener("mobile:signing-out",signingOutNow);window.removeEventListener("mobile:account-deleted",deleted);disposed=true; disposers.forEach(fn=>fn()); clearInterval(interval);clearInterval(mirror);imageObserver.disconnect();document.removeEventListener("load",cacheVisibleImages,true); window.fetch=original; document.removeEventListener("click",click,true); abort.current?.abort(); };
@@ -286,6 +297,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     if (action === "buy") sendConversion("signin_viewed");
     await Preferences.set({key:INTENT_KEY,value:JSON.stringify({action,owner,createdAt:Date.now(),returnTo:purchaseReturn.current})});
     setSigningIn("opening");
+    if (action === "buy") sendFunnelEvent("purchase_signin_started");
     try { await signIn(returnHere()); } finally { scheduleSignInReset(); }
     setNotice(action==="buy"?"ログインが終わると、そのまま購入画面に進みます。":"ログインが終わると、そのまま購入を復元します。");
   };
@@ -361,7 +373,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
       confirmed=await refresh(true).catch(()=>null);
     }
     setNotice(confirmed?.entitlement.entitled?"購入を確認しました。有料会員です（ウェブでも同じ会員です）。":"購入は完了しています。会員状態の反映を確認中です。再購入せず、少し待ってから「再確認」を押してください。");
-  });
+  }, { pauseAds: true });
   const retryApproval = () => void run(async () => {
     if (!purchasePending || purchasePending === "processing") return;
     const { entitlement, configuration, pending } = await refresh(true);
@@ -392,7 +404,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     }
     const confirmed=await refresh(true);
     setNotice(confirmed.entitlement.entitled?"購入を復元し、サーバーで権利を確認しました。":"有効な購入をサーバーで確認できませんでした。購入に使用したApple IDとログイン中のアカウントをご確認ください。承認待ちの場合は、承認後に再確認してください。");
-  });
+  }, { pauseAds: true });
   // Latest handlers for the resume effect below (effects run in order).
   const actions=useRef({purchase,restore});
   useEffect(()=>{ actions.current={purchase,restore}; });
@@ -420,7 +432,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     </div>}
     {!membershipOnly && <div className="mx-auto flex max-w-2xl items-center gap-2">
       {/* Home is the site's own logo link; only app-specific actions live here. */}
-      <button className={`${pill} ml-auto`} aria-expanded={open} aria-controls="native-settings" onClick={()=>setOpen(!open)}>会員・設定</button>
+      <button className={`${pill} ml-auto`} aria-expanded={open} aria-controls="native-settings" onClick={()=>{pausePracticeAds();setOpen(!open);}}>会員・設定</button>
       <button className={pill} aria-label="このページを共有" onClick={()=>void run(async()=>{ await Share.share({ title:"過去問AI", url:location.href }); })}>共有</button>
     </div>}
     {!membershipOnly && <Suspense fallback={null}><NativePageQualificationActions collapsed /></Suspense>}
@@ -434,7 +446,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
       {purchaseSignIn && <button type="button" className={secondary} disabled={busy || !!signingIn} onClick={()=>startLogin(true)}>ログインし直す</button>}
       <section aria-labelledby="native-plan" className={card}>
         <h2 id="native-plan" className="font-bold">{!access?.entitled && purchaseHeading ? purchaseHeading : "月額プラン"}</h2>
-        <p className="text-sm">演習は無料で1日{PLAN_OFFER.freeDaily}問、月額プランでは回数無制限になり、広告も出なくなります。</p>
+        <p className="text-sm">演習は無料で1日{PLAN_OFFER.freeDaily}問。月額プランなら何問でも解けて、広告なし。</p>
         {!access ? <>{!statusError && <><p role="status">会員状態を確認しています…</p><button className={secondary} disabled={busy} onClick={()=>void run(async()=>{ await refresh(true); })}>会員状態を再確認</button></>}</> : <>
           <p className="font-semibold">{access.entitled ? access.source === "web" ? "ウェブの有料会員です。追加購入は不要です。" : "App Storeの有料会員です。" : "無料会員"}</p>
           {(access.source === "web" || manageWebPurchase) && <ManageSubscriptionButton label="ウェブ契約の管理・解約"/>}

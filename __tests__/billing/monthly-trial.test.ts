@@ -3,9 +3,10 @@ import { monthlyStripeFixture } from "./monthly-stripe-fixture";
 import { createHash } from "node:crypto";
 import { monthlyTerms } from "@/lib/billing/subscription/service";
 import { emptyAccount } from "@/lib/billing/subscription/domain";
+import { claimTrialCard } from "@/lib/billing/subscription/trial-card";
 
 beforeEach(() => vi.stubGlobal("fetch", () => { throw new Error("External fetch forbidden"); }));
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
 const day = 86400;
 const checkoutBodies = (f: Awaited<ReturnType<typeof monthlyStripeFixture>>) => vi.mocked(f.fetcher).mock.calls
@@ -15,7 +16,7 @@ const checkoutBodies = (f: Awaited<ReturnType<typeof monthlyStripeFixture>>) => 
 function startTrial(f: Awaited<ReturnType<typeof monthlyStripeFixture>>, days = 7) {
   const start = f.sub.items.data[0].current_period_start, end = start + days * day;
   f.session.amount_subtotal = 0; f.session.amount_total = 0;
-  Object.assign(f.sub, { status: "trialing", trial_end: end }); f.sub.items.data[0].current_period_end = end;
+  Object.assign(f.sub, { status: "trialing", trial_end: end, default_payment_method: "pm_trial" }); f.sub.items.data[0].current_period_end = end;
   Object.assign(f.invoice, { total: 0, amount_paid: 0, amount_due: 0, amount_remaining: 0, status: "paid", billing_reason: "subscription_create" });
   return { start, end };
 }
@@ -33,6 +34,7 @@ describe("monthly Checkout seller name and first-contract free trial", () => {
     const f = await monthlyStripeFixture({ trialDays: 7 });
     const [body] = checkoutBodies(f);
     expect(body.get("subscription_data[trial_period_days]")).toBe("7");
+    expect(body.get("allowed_payment_method_types[0]")).toBe("card");
     expect(body.get("branding_settings[display_name]")).toBe("過去問AI");
     expect(body.get("custom_text[submit][message]")).toContain("初回7日間無料");
     expect(body.get("custom_text[submit][message]")).toContain("無料期間中に契約管理から解約すれば請求はありません");
@@ -92,6 +94,99 @@ describe("monthly Checkout seller name and first-contract free trial", () => {
     await f.service.receive(f.event("customer.subscription.updated", f.sub.id, "evt_updated"), "again", f.provider);
     expect((await f.service.status("alice")).entitled).toBe(true);
     expect(f.trialEnds).toHaveLength(0);
+  });
+
+  it("preserves trial access across an ambiguous KV write and reconciles the original claim", async () => {
+    const review = vi.fn(async () => true);
+    const f = await monthlyStripeFixture({ trialDays: 7, reviewPurchase: review });
+    startTrial(f);
+    const write = f.store.claimTrialCard.bind(f.store);
+    const claim = vi.spyOn(f.store, "claimTrialCard").mockImplementationOnce(async (...args) => {
+      await write(...args);
+      throw new Error("KV timed out after writing");
+    });
+    await expect(f.service.receive(f.event(), "invoice", f.provider)).resolves.toBe("processed");
+    expect((await f.service.status("alice")).entitled).toBe(true);
+    expect(review).toHaveBeenCalledExactlyOnceWith(f.result.orderId, "trial_card_claim");
+    expect(f.trialEnds).toHaveLength(0);
+    await expect(f.service.receive(f.event(), "invoice", f.provider)).resolves.toBe("duplicate");
+    await f.service.runExamEndCheck("alice", f.result.orderId, f.provider, async () => null);
+    expect(claim).toHaveBeenCalledTimes(2);
+    expect(claim.mock.calls[1]).toEqual(claim.mock.calls[0]);
+    const account = f.store.accounts.get("stripe-test:alice")!;
+    expect(account.signups[f.result.orderId].trialCardCheck).toBeUndefined();
+    expect(Object.values(account.trialCards ?? {})).toEqual([f.sub.id]);
+    expect((await f.service.status("alice")).entitled).toBe(true);
+  });
+
+  it.each(["link", "null fingerprint", "absent fingerprint", "unavailable payment method"])("unlocks a verified trial with %s and records the outcome", async scenario => {
+    const review = vi.fn(async () => true);
+    const f = await monthlyStripeFixture({ trialDays: 7, reviewPurchase: review });
+    startTrial(f);
+    if (scenario === "link") f.card.type = "link";
+    else if (scenario === "null fingerprint") f.card.fingerprint = null;
+    else if (scenario === "absent fingerprint") f.card.fingerprint = undefined;
+    else f.fail("payment_methods/pm_trial");
+    await f.service.receive(f.event("checkout.session.completed", f.session.id), "checkout", f.provider);
+    expect(await f.service.grant("alice", "eleventh-question")).toEqual({ kind: "pass", remaining: null });
+    expect(f.trialEnds).toHaveLength(0);
+    expect(review).toHaveBeenCalledExactlyOnceWith(f.result.orderId, "trial_card_fingerprint");
+    expect(f.store.accounts.get("stripe-test:alice")!.signups[f.result.orderId].trialCardCheck)
+      .toMatchObject({ status: "pending", notified: true });
+  });
+
+  it("records a duplicate found after access was granted and keeps the originally scheduled charge", async () => {
+    const review = vi.fn(async () => true);
+    const f = await monthlyStripeFixture({ trialDays: 7, reviewPurchase: review });
+    const { end } = startTrial(f);
+    const fingerprint = f.card.fingerprint!;
+    f.card.fingerprint = null;
+    await f.service.receive(f.event(), "invoice", f.provider);
+    const hash = createHash("sha256").update(`kakomon-trial-card:v1:${fingerprint}`).digest("hex");
+    f.store.accounts.set("stripe-test:bob", { ...emptyAccount("bob", "stripe-test", f.config.sourceInstance), trialCards: { [hash]: "sub_old" } });
+    f.card.fingerprint = fingerprint;
+    await f.service.runExamEndCheck("alice", f.result.orderId, f.provider, async () => null);
+    expect(f.store.accounts.get("stripe-test:alice")!.signups[f.result.orderId].trialCardCheck)
+      .toMatchObject({ status: "duplicate", notified: true });
+    expect(review).toHaveBeenLastCalledWith(f.result.orderId, "trial_card_duplicate");
+    expect(await f.service.status("alice")).toMatchObject({ entitled: true, expiresAt: new Date(end * 1000).toISOString() });
+    expect(f.trialEnds).toHaveLength(0);
+  });
+
+  it.each([false, true])("retries a known duplicate's provider write only before the trial expires (%s)", async expired => {
+    const f = await monthlyStripeFixture({ trialDays: 7 });
+    const { end } = startTrial(f);
+    const hash = createHash("sha256").update(`kakomon-trial-card:v1:${f.card.fingerprint}`).digest("hex");
+    f.store.accounts.set("stripe-test:bob", { ...emptyAccount("bob", "stripe-test", f.config.sourceInstance), trialCards: { [hash]: "sub_old" } });
+    f.fail(`subscriptions/${f.sub.id}`, "POST");
+    await expect(f.service.receive(f.event(), "invoice", f.provider)).rejects.toMatchObject({ code: "payment_provider_unavailable" });
+    expect(f.store.accounts.get("stripe-test:alice")!.trialEndJobs).toMatchObject({ [f.sub.id]: "evt_monthly" });
+    if (expired) f.setClock(new Date(end * 1000));
+    f.fail("");
+    await f.service.runExamEndCheck("alice", f.result.orderId, f.provider, async () => null);
+    expect(f.trialEnds).toHaveLength(expired ? 0 : 1);
+    expect(f.store.accounts.get("stripe-test:alice")!.trialEndJobs).toEqual({});
+  });
+
+  it("lets only one simultaneous trial claim win and allows retries by the same Stripe subscription", async () => {
+    vi.stubEnv("KV_REST_API_URL", "https://mock-kv.example.invalid");
+    vi.stubEnv("KV_REST_API_TOKEN", "test-placeholder");
+    const values = new Map<string, string>();
+    vi.stubGlobal("fetch", vi.fn(async (_: string, init: RequestInit) => {
+      const [command, key, subscription, ...options] = JSON.parse(String(init.body));
+      expect([command, ...options]).toEqual(["SET", "NX", "GET"]);
+      const previous = values.get(key) ?? null;
+      if (!previous) values.set(key, subscription);
+      return Response.json({ result: previous });
+    }));
+    const scope = { mode: "stripe-test" as const, sourceInstance: "test-scope" };
+    const claim = (subscription: string) => claimTrialCard(scope, "hashed-card", subscription);
+    expect(await Promise.all([claim("sub_alice"), claim("sub_bob")])).toEqual([true, false]);
+    expect(await claim("sub_alice")).toBe(true);
+    expect(await claim("sub_bob")).toBe(false);
+    expect(await claimTrialCard({ ...scope, mode: "stripe-live" }, "hashed-card", "sub_bob")).toBe(true);
+    vi.stubEnv("KV_REST_API_URL", "");
+    await expect(claim("sub_unknown")).rejects.toMatchObject({ code: "trial_card_check_unavailable" });
   });
 
   it("rejects a trial longer than the one offered", async () => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { DailyLimitActions, MonthlyConditions, MonthlyPlanLink, MonthlyPrice } from "@/components/billing/MonthlyOffer";
+import { DailyLimitActions, DailyLimitConditions, MonthlyPlanLink, MonthlyPrice } from "@/components/billing/MonthlyOffer";
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { QuestionSkeleton } from "./QuestionSkeleton";
 import { saveQuizReturn } from "@/lib/billing/quiz-return";
@@ -9,7 +9,14 @@ import { sendFunnelEvent } from "@/lib/billing/funnel-client";
 import { useEffect, useRef, useState } from "react";
 import { sendConversion } from "@/lib/billing/conversion-client";
 import { posthogCapture } from "@/lib/posthog";
+import { nativeClient } from "@/mobile/shared/contracts";
+import { createHistoryStore } from "@/lib/storage/history";
+import { jstDateString } from "@/lib/streak/core";
+import { latestAnswers } from "@/lib/study-plan/pace";
+import { examDateLabel, firstCheckoutExamDate } from "@/lib/billing/exam-end";
+import { fetchPublishedExamDates, readCheckoutExamPlan } from "@/lib/billing/exam-end-client";
 import dynamic from "next/dynamic";
+import { FreePracticeReminder } from "./FreePracticeReminder";
 const FeedbackUnlock = dynamic(() => import("./FeedbackUnlock").then(m => m.FeedbackUnlock), { ssr: false });
 
 export function PracticeLoading({ index = 0, total = 0 }: { index?: number; total?: number }) {
@@ -23,38 +30,103 @@ export function PracticeLoading({ index = 0, total = 0 }: { index?: number; tota
   </div>;
 }
 
-/**
- * The free-10 limit screen (web and app share it). Purchase first, one line of
- * required terms under the button, the one-time feedback bonus second, nothing
- * else. On the web the plan button goes straight to Stripe Checkout (sign-in
- * first when needed); in the iOS app the native host turns any /billing link
- * into the App Store purchase sheet, so Stripe is never reached there.
- */
-export function PracticeDailyLimit({ resumeHref, freeDaily, onUnlocked }: { reset?: string | null; resumeHref: string; backHref?: string; freeDaily?: number; onUnlocked?: () => void }) {
-  const free = Number.isFinite(freeDaily) && freeDaily! > 0 ? freeDaily! : PLAN_OFFER.freeDaily;
+/** Mounted only after the client receives a daily-limit response. */
+export function PracticeDailyLimit({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, onUnlocked }: {
+  resumeHref: string; exam?: string | null; freeDaily?: number; onUnlocked?: () => void;
+}) {
+  const free = Number.isFinite(freeDaily) && freeDaily > 0 ? freeDaily : PLAN_OFFER.freeDaily;
+  const [snapshot] = useState(() => {
+    const now = new Date();
+    const today = jstDateString(now);
+    const todayStart = Date.parse(`${today}T00:00:00+09:00`);
+    const answers = latestAnswers(createHistoryStore().getAllEntries().filter(entry => entry.at >= todayStart), now.getTime());
+    const correct = [...answers.values()].filter(answer => answer.correct).length;
+    const root = typeof document === "undefined" ? undefined : document.documentElement;
+    const examFullMonth = !root?.hasAttribute("data-exam-end-legacy");
+    const firstExamDate = firstCheckoutExamDate(now, examFullMonth);
+    return {
+      now,
+      correct: free === PLAN_OFFER.freeDaily && answers.size === free && correct >= 5 ? correct : null,
+      native: nativeClient() || root?.classList.contains("native-app") === true,
+      examFullMonth,
+      firstExamDate,
+      planDate: readCheckoutExamPlan(firstExamDate, exam)?.examDate,
+    };
+  });
+  const [officialDate, setOfficialDate] = useState<string | null | undefined>();
+  const [examSignupsOpen, setExamSignupsOpen] = useState<boolean | null>(null);
+  const { now, correct, native, examFullMonth, firstExamDate, planDate } = snapshot;
+  const date = planDate ?? (exam ? officialDate : null);
+  useEffect(() => {
+    if (native || !examFullMonth) return;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => {
+      setExamSignupsOpen(false);
+      controller.abort();
+    }, 3000);
+    void fetch("/api/billing/exam-signups", { signal: controller.signal, cache: "no-store" })
+      .then(async response => response.ok && (await response.json() as { open?: boolean }).open === true)
+      .catch(() => false)
+      .then(open => {
+        clearTimeout(timeout);
+        if (!controller.signal.aborted) setExamSignupsOpen(open);
+      });
+    return () => { clearTimeout(timeout); controller.abort(); };
+  }, [native, examFullMonth]);
+  useEffect(() => {
+    if (planDate || !exam) return;
+    const controller = new AbortController();
+    void fetchPublishedExamDates(exam, firstExamDate, controller.signal).then(sessions => {
+      if (controller.signal.aborted) return;
+      const dates = new Set(sessions.map(session => session.date));
+      setOfficialDate(dates.size === 1 ? sessions[0].date : null);
+    });
+    return () => controller.abort();
+  }, [exam, firstExamDate, planDate]);
+
+  const cohort = date === undefined ? undefined : native
+    ? date ? "ios_known" : "ios_unknown"
+    : date ? "web_known" : "web_unknown";
+  const signupReady = native || !examFullMonth || examSignupsOpen !== null;
   const measured = useRef(false);
-  useEffect(() => { if (!measured.current) { measured.current = true; sendConversion("offer_viewed"); } }, []);
-  // The KV funnel count goes first: it must not depend on the analytics SDK.
-  useEffect(() => { sendFunnelEvent("free_limit_reached"); posthogCapture("practice_limit_viewed", { freeDaily: free }); }, [free]);
+  useEffect(() => {
+    if (!cohort || !signupReady || measured.current) return;
+    measured.current = true;
+    sendFunnelEvent("free_limit_reached", cohort);
+    sendConversion("offer_viewed");
+    posthogCapture("practice_limit_viewed", { freeDaily: free, platform: native ? "ios" : "web", exam_date_known: !!date });
+  }, [cohort, date, free, native, signupReady]);
+
+  if (!cohort || !signupReady) return <PracticeLoading />;
+
   const start = () => {
-    sendConversion("plan_clicked");
-    sendFunnelEvent("paywall_plan_click");
-    posthogCapture("practice_upgrade_clicked", { source: "daily_limit" });
+    if (!native) sendConversion("plan_clicked");
+    sendFunnelEvent("paywall_plan_click", cohort);
+    posthogCapture("practice_upgrade_clicked", { source: "daily_limit", platform: native ? "ios" : "web", exam_date_known: !!date });
     try { saveQuizReturn(window.sessionStorage, resumeHref); } catch { /* The link itself carries the return path. */ }
   };
-  return <section data-native-banner-exclude aria-labelledby="practice-limit-title" className="p3-page p3-limit study-column space-y-4 pb-8">
-    <div className="p3-landscape p3-hero">
-      <h2 id="practice-limit-title" className="self-center text-xl font-bold">今日の無料{free}問はここまで</h2>
+  return <section data-native-banner-exclude aria-labelledby="practice-limit-title" className="p3-page p3-limit study-column space-y-3 pb-8">
+    <div className="p3-landscape p3-hero min-h-[6.75rem]! grid-cols-[minmax(0,1fr)_4.75rem]! items-start! gap-2! overflow-hidden px-3! py-2! sm:grid-cols-[minmax(0,1fr)_5.5rem]! sm:px-4!">
+      <div className="pt-2">
+        <h2 id="practice-limit-title" className="text-lg leading-snug font-bold sm:text-xl">
+          {correct === null ? `今日の無料${free}問はここまで` : `${free}問中 ${correct}問正解`}
+        </h2>
+        {correct !== null && <p className="mt-0.5 text-sm leading-5 font-medium">今日の無料分はここまで。</p>}
+      </div>
       <P3Mascot exam="" />
     </div>
-    <div className="p3-listed space-y-2 px-4 py-3">
-      <MonthlyPrice />
-      <p>月額プランは演習回数が無制限になり、広告も出なくなります。</p>
+    <div className="p3-listed space-y-1 px-4 py-3">
+      <MonthlyPrice compact />
+      <div className="text-sm leading-5">
+        <p>何問でも解けて、広告なし。</p>
+        {!native && examSignupsOpen && date && <p>{examDateLabel(date)}の試験後に自動終了できます。</p>}
+      </div>
     </div>
-    <DailyLimitActions>
-      <MonthlyPlanLink returnTo={resumeHref} onClick={start} />
+    <DailyLimitActions free={free}>
+      <MonthlyPlanLink returnTo={resumeHref} onClick={start} label="月額プランで続きを解く" fromLimit keepClickInApp />
     </DailyLimitActions>
-    <MonthlyConditions keepPracticeOpen />
+    <DailyLimitConditions native={native} examFullMonth={examFullMonth && examSignupsOpen === true} examDate={date} quotedAt={now} />
+    {free === 10 && <FreePracticeReminder />}
     <FeedbackUnlock onUnlocked={onUnlocked ?? (() => window.location.reload())} />
   </section>;
 }

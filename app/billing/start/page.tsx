@@ -3,21 +3,25 @@ import { redirect } from "next/navigation";
 import { optionalBillingIdentity } from "@/lib/billing/runtime";
 import { monthlyConfig, monthlySelected } from "@/lib/billing/subscription/config";
 import { monthlyTerms } from "@/lib/billing/subscription/service";
-import { billingHref, safeQuizReturn } from "@/lib/billing/quiz-return";
+import { billingHref, planStartHref, safeQuizReturn } from "@/lib/billing/quiz-return";
 import { AutoCheckout } from "./AutoCheckout";
 import { jstDateString } from "@/lib/streak/core";
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
-import { firstCheckoutExamDate } from "@/lib/billing/exam-end";
+import { firstCheckoutExamDate, publishedExamSessions } from "@/lib/billing/exam-end";
+import { getExamSchedule } from "@/lib/study-plan/schedule-server";
+import { examSignupState } from "@/lib/billing/subscription/exam-signups";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "月額プランのお申し込み", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "使う期間を選ぶ", robots: { index: false, follow: false } };
 
 /**
  * Collect the exam end preference after sign-in and before opening Checkout.
  */
-export default async function StartCheckoutPage({ searchParams }: { searchParams: Promise<{ returnTo?: string }> }) {
-  const back = safeQuizReturn((await searchParams).returnTo);
-  const self = back ? `/billing/start?returnTo=${encodeURIComponent(back)}` : "/billing/start";
+export default async function StartCheckoutPage({ searchParams }: { searchParams: Promise<{ returnTo?: string; from?: string }> }) {
+  const params = await searchParams;
+  const back = safeQuizReturn(params.returnTo);
+  const fromLimit = params.from === "limit";
+  const self = planStartHref(back ?? "", fromLimit);
   const fallback = back ? billingHref(back) : "/billing";
   let config: ReturnType<typeof monthlyConfig> | null = null;
   try { if (monthlySelected()) config = monthlyConfig(); } catch { /* Not on sale: /billing explains. */ }
@@ -46,6 +50,10 @@ export default async function StartCheckoutPage({ searchParams }: { searchParams
   const examCode = target?.pathname.startsWith("/q/") ? target.pathname.split("/")[2] : target?.searchParams.get("exam");
   const exam = ALL_QUIZ_EXAM_CODES.find(code => code === examCode);
   const now = new Date();
+  const firstExamDate = firstCheckoutExamDate(now, config.examFullMonth);
+  const examSignupsOpen = await examSignupState(config) === "open";
+  const officialDates = examSignupsOpen && exam ? publishedExamSessions((await getExamSchedule(exam)).sessions, firstExamDate, exam) : undefined;
   return <AutoCheckout terms={monthlyTerms(config)} returnTo={back} fallback={fallback} today={jstDateString(now)}
-    firstExamDate={firstCheckoutExamDate(now)} trialDays={trialDays} exam={exam} testMode={config.mode === "stripe-test"} />;
+    firstExamDate={firstExamDate} trialDays={trialDays} exam={exam} officialDates={officialDates} quotedAt={now.toISOString()}
+    examFullMonth={config.examFullMonth} examSignupsOpen={examSignupsOpen} testMode={config.mode === "stripe-test"} fromLimit={fromLimit} />;
 }

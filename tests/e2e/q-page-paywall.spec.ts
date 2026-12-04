@@ -61,7 +61,7 @@ test("/q pages share the free 10; plan → sign-in → Checkout → back to the 
     await page.goto(url);
     await expect(page.getByRole("region", { name: "問題文" })).toBeVisible();
     await expect.poll(() => granted.size, { timeout: 60_000 }).toBe(n);
-    await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: /今日の無料10問はここまで|10問中 (?:[5-9]|10)問正解/ })).toHaveCount(0);
     await expect(page.locator('a[href^="/auth/signin"]:visible')).toHaveCount(0);
     if (n === 1) await shot(page, "01-q-page-free.png");
     visited.push(url);
@@ -72,42 +72,43 @@ test("/q pages share the free 10; plan → sign-in → Checkout → back to the 
   await expect(page.getByRole("region", { name: "問題文" })).toBeVisible();
   await page.waitForTimeout(1000);
   expect(granted.size).toBe(10);
-  await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /今日の無料10問はここまで|10問中 (?:[5-9]|10)問正解/ })).toHaveCount(0);
 
   // The 11th question: the limit screen replaces the question for a person.
   await page.goto(url);
-  const plan = page.getByRole("link", { name: "月額プランに申し込む" });
-  await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible({ timeout: 60_000 });
+  const plan = page.getByRole("link", { name: "月額プランで続きを解く" });
+  await expect(page.getByRole("heading", { name: /今日の無料10問はここまで|10問中 (?:[5-9]|10)問正解/ })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole("region", { name: "問題文" })).toBeHidden();
-  await expect(plan).toHaveAttribute("href", `/billing/start?returnTo=${encodeURIComponent(url)}`);
-  await expect(page.getByText("月額プランは演習回数が無制限になり、広告も出なくなります。", { exact: true })).toBeVisible();
+  await expect(plan).toHaveAttribute("href", `/billing/start?returnTo=${encodeURIComponent(url)}&from=limit`);
+  await expect(page.getByText(/何問でも.*広告なし。/)).toBeVisible();
   // Anonymous and the bonus unused: the second button goes to sign-in, then the feedback form.
   const bonus = page.getByRole("link", { name: "意見を送ってあと10問" });
   await expect(bonus).toBeVisible({ timeout: 60_000 });
   await expect(bonus).toHaveAttribute("href", `/auth/signin?callbackUrl=${encodeURIComponent(`${url}#feedback-unlock`)}`);
-  await page.getByRole("heading", { name: "今日の無料10問はここまで" }).scrollIntoViewIfNeeded();
+  await page.getByRole("heading", { name: /今日の無料10問はここまで|10問中 (?:[5-9]|10)問正解/ }).scrollIntoViewIfNeeded();
   await shot(page, "02-q-11th-limit.png");
   await expect.poll(() => funnel).toContain("free_limit_reached");
 
   // Tap 1: plan → (real /billing/start) → sign-in with the provider buttons only.
   await plan.tap();
   await page.waitForURL(/\/auth\/signin\?/, { timeout: 120_000 });
-  expect(new URL(page.url()).searchParams.get("callbackUrl")).toBe(`/billing/start?returnTo=${encodeURIComponent(url)}`);
+  expect(new URL(page.url()).searchParams.get("callbackUrl")).toBe(`/billing/start?returnTo=${encodeURIComponent(url)}&from=limit`);
   const google = page.getByRole("button", { name: /Google でログイン/ });
   await expect(google).toBeVisible({ timeout: 60_000 });
   if (process.env.E2E_PAYWALL_APPLE === "1") await expect(page.getByRole("button", { name: "Appleでサインイン" })).toBeVisible();
   await expect(page.locator("footer.site-footer")).toBeHidden();
   await expect(page.locator(".mobile-bottom-nav")).toBeHidden();
-  await expect(page.getByRole("heading", { name: "ログインして決済へ" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "ログインして続ける" })).toBeVisible();
   await expect(page.getByRole("textbox")).toHaveCount(0);
   await shot(page, "03-signin-providers-only.png");
   await expect.poll(() => funnel).toEqual(expect.arrayContaining(["paywall_plan_click", "purchase_signin_view"]));
 
-  // Tap 2: Google, tap 3: the Google account → back to /billing/start → Checkout immediately.
+  // The account callback returns to /billing/start before the Stripe stub takes over.
   await google.tap();
   await page.waitForURL(/accounts\.google\.com/, { timeout: 60_000 });
   signedIn = true;
   await page.locator("#account").tap();
+  await expect.poll(() => funnel).toContain("purchase_signin_started");
   await page.waitForURL(/checkout\.stripe\.com/);
   await shot(page, "04-stripe-checkout.png");
 
@@ -117,7 +118,7 @@ test("/q pages share the free 10; plan → sign-in → Checkout → back to the 
   await page.waitForURL(next => next.pathname === url, { timeout: 60_000 });
   await expect(page.getByRole("region", { name: "問題文" })).toBeVisible({ timeout: 60_000 });
   await page.waitForTimeout(1000);
-  await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /今日の無料10問はここまで|10問中 (?:[5-9]|10)問正解/ })).toHaveCount(0);
   await shot(page, "05-back-on-question-paid.png");
   await expect.poll(() => funnel).toContain("purchase_returned");
 });

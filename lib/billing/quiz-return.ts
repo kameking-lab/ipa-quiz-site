@@ -52,8 +52,9 @@ export function billingHref(href: string): string {
   return safe ? `/billing?returnTo=${encodeURIComponent(safe)}` : "/billing";
 }
 
-/** The plan button: straight to Checkout (sign-in first when needed), then back to `href`. */
-export function planStartHref(href: string): string {
+/** The plan button leads to checkout setup and carries the original study location. */
+export function planStartHref(href: string, fromLimit = false): string {
   const safe = safeQuizReturn(href);
-  return safe ? `/billing/start?returnTo=${encodeURIComponent(safe)}` : "/billing/start";
+  if (safe) return `/billing/start?returnTo=${encodeURIComponent(safe)}${fromLimit ? "&from=limit" : ""}`;
+  return fromLimit ? "/billing/start?from=limit" : "/billing/start";
 }

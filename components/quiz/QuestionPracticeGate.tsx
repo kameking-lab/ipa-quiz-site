@@ -19,7 +19,7 @@ const PAGE_PAYWALL_JSON_LD = JSON.stringify({ "@context": "https://schema.org", 
  * outcome (free gate off, paid, bonus, not a quota question, network error)
  * leaves the page as it is.
  */
-export function QuestionPracticeGate({ id, enabled, paper, declarePaywall = false, children }: { id: string; enabled: boolean; paper?: string; declarePaywall?: boolean; children: ReactNode }) {
+export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall = false, children }: { id: string; exam?: string; enabled: boolean; paper?: string; declarePaywall?: boolean; children: ReactNode }) {
   const [limited, setLimited] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [resumeHref, setResumeHref] = useState("/");
@@ -37,6 +37,6 @@ export function QuestionPracticeGate({ id, enabled, paper, declarePaywall = fals
   return <>
     {declarePaywall && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: PAGE_PAYWALL_JSON_LD }} />}
     <div className={PAYWALLED_CLASS} hidden={limited}>{children}</div>
-    {limited && <div role="region" aria-label="本日の無料演習の終了"><PracticeDailyLimit resumeHref={resumeHref} onUnlocked={() => setAttempt(n => n + 1)} /></div>}
+    {limited && <div role="region" aria-label="本日の無料演習の終了"><PracticeDailyLimit exam={exam} resumeHref={resumeHref} onUnlocked={() => setAttempt(n => n + 1)} /></div>}
   </>;
 }

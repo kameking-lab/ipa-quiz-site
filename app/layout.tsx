@@ -11,6 +11,7 @@ import "./p3-weather.css";
 import "./p3-events.css";
 import "./p3.css";
 import "./ui-motion.css";
+import { examFullMonthEnabled } from "@/lib/billing/subscription/config";
 import { ThemeProvider, THEME_BOOTSTRAP_SCRIPT } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { AccountNavigationProvider } from "@/components/account/AccountNavigation";
@@ -138,6 +139,7 @@ export default function RootLayout({
     <html
       lang="ja"
       className={`${geistSans.variable} ${geistMono.variable} p3-web`}
+      data-exam-end-legacy={examFullMonthEnabled() ? undefined : ""}
       suppressHydrationWarning
     >
       <head>

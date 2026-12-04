@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { billingFailure, billingIdentity, billingRuntime, json, sameOrigin } from "@/lib/billing/runtime";
 import { checkoutEmail } from "@/lib/billing/checkout-email";
-import { monthlySelected } from "@/lib/billing/subscription/config";
+import { examFullMonthEnabled, monthlySelected } from "@/lib/billing/subscription/config";
+import { assertExamSignupsOpen } from "@/lib/billing/subscription/exam-signups";
 import { appStorePurchaseCheck } from "@/mobile/server/revenuecat";
 import { mobileConfig } from "@/mobile/server/config";
 import { BillingError } from "@/lib/billing/domain";
@@ -16,12 +17,13 @@ export async function POST(request: Request) {
   try {
     sameOrigin(request);
     const userId = await billingIdentity();
-    const { terms, examDate, exam, returnTo } = z.object({ terms: z.string().length(64), examDate: z.string().length(10).nullish(), returnTo: z.string().max(8192).nullish(),
-      exam: z.enum(ALL_QUIZ_EXAM_CODES).nullish() }).strict().parse(await request.json());
+    const { terms, examDate, exam, returnTo, quoteStart } = z.object({ terms: z.string().length(64), examDate: z.string().length(10).nullish(), returnTo: z.string().max(8192).nullish(),
+      exam: z.enum(ALL_QUIZ_EXAM_CODES).nullish(), quoteStart: z.number().int().positive().optional() }).strict().parse(await request.json());
     let result: { orderId: string; url: string };
     if (monthlySelected()) {
       const { config, service, provider } = (await import("@/lib/billing/subscription/runtime")).monthlyRuntime(true);
-      const examEndAt = examDate ? examEndTimestamp(examDate, new Date()) : null;
+      if (examDate) await assertExamSignupsOpen(config);
+      const examEndAt = examDate ? examEndTimestamp(examDate, new Date(), config.examFullMonth) : null;
       if (examDate && !examEndAt) throw new BillingError("invalid_exam_date", 400);
       await assertNoDuplicatePurchase(userId);
       // Check for duplicate purchases in the same payment environment as this checkout.
@@ -30,7 +32,8 @@ export async function POST(request: Request) {
         const channel = conversionChannel(request);
         await saveConversionChannel(orderId, channel);
         await recordConversion("checkout_created", channel, orderId);
-      }, memberId => appStorePurchaseCheck(memberId, memberId === userId ? undefined : "duplicate_purchase", purchaseRealm), examEndAt ?? undefined, exam ?? undefined, returnTo);
+      }, memberId => appStorePurchaseCheck(memberId, memberId === userId ? undefined : "duplicate_purchase", purchaseRealm),
+      examEndAt ?? undefined, exam ?? undefined, returnTo, { quoteStart, beforeCreate: examDate ? () => assertExamSignupsOpen(config) : undefined });
       if ("recovered" in result) return json(result);
     } else {
       await appStorePurchaseCheck(userId);
@@ -45,8 +48,12 @@ export async function POST(request: Request) {
     } else await recordFunnel("checkout_started", `user:${userId}`);
     return json(result);
   } catch (error) {
-    if (error instanceof BillingError && error.code === "invalid_exam_date")
-      return json({ error: error.code, firstExamDate: firstCheckoutExamDate(new Date()) }, 400);
+    if (error instanceof BillingError && error.code === "invalid_exam_date") {
+      const now = new Date();
+      return json({ error: error.code, firstExamDate: firstCheckoutExamDate(now, examFullMonthEnabled()), quotedAt: now.toISOString() }, 400);
+    }
+    if (error instanceof BillingError && error.code === "exam_quote_changed")
+      return json({ error: error.code, quotedAt: new Date().toISOString() }, 409);
     return billingFailure(error);
   }
 }

@@ -12,19 +12,144 @@ export function examDateBeforeEnd(endAt: number): string {
 
 export const examDateLabel = (date: string) => `${Number(date.slice(5, 7))}月${Number(date.slice(8, 10))}日`;
 
-export function examEndCanBeBooked(endAt: number, now: Date) {
-  return Number.isSafeInteger(endAt) && endAt * 1000 > now.getTime() + 31 * 60_000;
+export function billingDateTime(value: string) {
+  return new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo", year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", hourCycle: "h23",
+  }).format(new Date(value));
 }
 
-export function firstCheckoutExamDate(now: Date) {
+/** Stripe's monthly anchor uses UTC and clamps short months to their last day. */
+export function monthlyBoundaryAtOrAfter(anchor: number, at: number) {
+  const from = new Date(anchor * 1000);
+  const target = new Date(Math.max(anchor + 1, at) * 1000);
+  const boundary = (offset: number) => {
+    const date = new Date(from);
+    const month = target.getUTCMonth() + offset;
+    const lastDay = new Date(Date.UTC(target.getUTCFullYear(), month + 1, 0)).getUTCDate();
+    date.setUTCFullYear(target.getUTCFullYear(), month, Math.min(from.getUTCDate(), lastDay));
+    return date.getTime() / 1000;
+  };
+  const thisMonth = boundary(0);
+  return thisMonth >= target.getTime() / 1000 ? thisMonth : boundary(1);
+}
+
+export function fullMonthExamPaymentTerms(amount: number) {
+  const price = amount.toLocaleString("ja-JP");
+  return `申込時に${price}円（税込）を請求し、以後1か月ごとに${price}円（税込）を請求します。受験日の翌日以降、最初の更新日に自動終了し、その回は請求しません。無料期間はありません。`;
+}
+
+/** Number of full paid periods before the cancellation boundary. */
+export function fullMonthExamChargeCount(anchor: number, examEnd: number) {
+  const start = new Date(anchor * 1000);
+  const end = new Date(monthlyBoundaryAtOrAfter(anchor, examEnd) * 1000);
+  return (end.getUTCFullYear() - start.getUTCFullYear()) * 12 + end.getUTCMonth() - start.getUTCMonth();
+}
+
+export function examCheckoutWindowEnd(anchor: number, examEnd: number) {
+  return Math.min(examEnd, anchor + 23 * 3600);
+}
+
+export function trialFirstChargeAt(anchor: number, trialDays: number) {
+  return anchor + trialDays * 86_400;
+}
+
+/** Quotes share an hourly window so a checkout created from the page has the same bounds. */
+export function fullMonthExamQuoteStart(at: number) {
+  return Math.floor(at / 3600) * 3600;
+}
+
+function fullMonthExamQuoteWindow(at: number, examEnd: number) {
+  const start = fullMonthExamQuoteStart(at);
+  const expires = start + 2 * 3600;
+  const last = expires - 1;
+  const day = 86_400;
+  const anchors = [start, last];
+  // In each UTC day the renewal date is fixed and its time increases with
+  // the anchor. The month can change at the exam cutoff's UTC time of day.
+  for (let midnight = Math.floor(start / day) * day; midnight <= last; midnight += day) {
+    for (const boundary of [midnight, midnight + examEnd % day]) {
+      if (boundary > start && boundary <= last) anchors.push(boundary - 1, boundary);
+    }
+  }
+  return { expires, anchors };
+}
+
+export function fullMonthExamQuote(at: number, examEnd: number) {
+  const { expires, anchors } = fullMonthExamQuoteWindow(at, examEnd);
+  const counts = anchors.map(anchor => fullMonthExamChargeCount(anchor, examEnd));
+  const ends = anchors.map(anchor => monthlyBoundaryAtOrAfter(anchor, examEnd));
+  return {
+    expires,
+    minCount: Math.min(...counts),
+    maxCount: Math.max(...counts),
+    minEnd: Math.min(...ends),
+    maxEnd: Math.max(...ends),
+  };
+}
+
+const examQuoteAmount = (count: number, amount: number) => `${(count * amount).toLocaleString("ja-JP")}円`;
+
+/** Calendar dates for a fixed quote. Local dates may change within the Checkout window. */
+export function fullMonthExamFixedDates(at: number, examEnd: number, amount: number) {
+  const { anchors } = fullMonthExamQuoteWindow(at, examEnd);
+  const localDate = (seconds: number) => jstDateString(new Date(seconds * 1000));
+  const dates = (anchor: number) => {
+    const count = fullMonthExamChargeCount(anchor, examEnd);
+    const end = monthlyBoundaryAtOrAfter(anchor, examEnd);
+    const firstRenewal = count > 1 ? localDate(monthlyBoundaryAtOrAfter(anchor, anchor + 1)) : null;
+    // The last paid period starts one UTC month before the cancellation boundary.
+    const lastMonth = new Date(end * 1000);
+    lastMonth.setUTCDate(1);
+    lastMonth.setUTCMonth(lastMonth.getUTCMonth() - 1);
+    const lastRenewal = count > 2 ? localDate(monthlyBoundaryAtOrAfter(anchor, lastMonth.getTime() / 1000)) : null;
+    return { count, start: localDate(anchor), firstRenewal, lastRenewal, end: localDate(end) };
+  };
+  const first = dates(anchors[0]);
+  const fixed = anchors.slice(1).every(anchor => {
+    const other = dates(anchor);
+    // For longer schedules, a UTC date change can move an intermediate
+    // charge even if both displayed renewal dates are clamped in short months.
+    const sameUtcDay = Math.floor(anchor / 86_400) === Math.floor(anchors[0] / 86_400);
+    return other.count === first.count && other.start === first.start && other.end === first.end
+      && other.firstRenewal === first.firstRenewal && other.lastRenewal === first.lastRenewal
+      && (first.count < 4 || sameUtcDay);
+  });
+  if (!fixed) return null;
+  const renewal = !first.firstRenewal ? null : first.lastRenewal
+    ? `${examDateLabel(first.firstRenewal)}から${examDateLabel(first.lastRenewal)}まで1か月ごと`
+    : examDateLabel(first.firstRenewal);
+  return { total: examQuoteAmount(first.count, amount), end: examDateLabel(first.end), renewal };
+}
+
+export function fullMonthExamQuoteLabels(at: number, examEnd: number, amount: number) {
+  const { expires, minCount, maxCount, minEnd, maxEnd } = fullMonthExamQuote(at, examEnd);
+  const earliest = jstDateString(new Date(minEnd * 1000));
+  const latest = jstDateString(new Date(maxEnd * 1000));
+  const money = (count: number) => examQuoteAmount(count, amount);
+  const count = minCount === maxCount ? String(minCount) : `${minCount}〜${maxCount}`;
+  const total = minCount === maxCount ? money(minCount) : `${money(minCount).slice(0, -1)}〜${money(maxCount)}`;
+  return {
+    expires,
+    maxCount,
+    charges: `${count}回・${total}`,
+    ending: earliest === latest ? examDateLabel(earliest) : `${examDateLabel(earliest)}〜${examDateLabel(latest)}`,
+  };
+}
+
+export function examEndCanBeBooked(endAt: number, now: Date, fullMonth = false) {
+  return Number.isSafeInteger(endAt) && endAt * 1000 > now.getTime() + (fullMonth ? 0 : 31 * 60_000);
+}
+
+export function firstCheckoutExamDate(now: Date, fullMonth = false) {
   const today = jstDateString(now);
+  if (fullMonth) return today;
   const midnight = Date.parse(`${nextJstDate(today)}T00:00:00+09:00`) / 1000;
   return examEndCanBeBooked(midnight, now) ? today : nextJstDate(today);
 }
 
-export function examEndTimestamp(date: string, now: Date): number | null {
-  if (dayNumber(date) === null || date < firstCheckoutExamDate(now)) return null;
-  return Date.parse(`${nextJstDate(date)}T00:00:00+09:00`) / 1000;
+export function examEndTimestamp(date: string, now: Date, fullMonth = false): number | null {
+  if (date < firstCheckoutExamDate(now, fullMonth)) return null;
+  return memberExamEndTimestamp(date, now);
 }
 
 export function memberExamEndTimestamp(date: string, now: Date): number | null {
@@ -32,7 +157,7 @@ export function memberExamEndTimestamp(date: string, now: Date): number | null {
   return Date.parse(`${nextJstDate(date)}T00:00:00+09:00`) / 1000;
 }
 
-export type ExamDatePlan = Pick<PacePlan, "exam" | "examDate" | "result"> & Partial<Pick<PacePlan, "updatedAt">>;
+export type ExamDatePlan = Pick<PacePlan, "exam" | "examDate" | "result" | "examDateSource"> & Partial<Pick<PacePlan, "updatedAt">>;
 export function datedPlan(plans: readonly ExamDatePlan[], today: string, exam?: string | null) {
   const upcoming = plans.filter(plan => !plan.result && plan.examDate && plan.examDate >= today);
   return upcoming.find(plan => plan.exam === exam) ?? upcoming[0];

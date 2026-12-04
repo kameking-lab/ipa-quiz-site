@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { monthlyFixtureConfig } from "./monthly-fixture";
 vi.mock("@/lib/billing/runtime", () => ({ billingIdentity: async () => "alice" }));
-vi.mock("@/lib/billing/subscription/config", () => ({ monthlyConfig: () => monthlyFixtureConfig }));
+vi.mock("@/lib/billing/subscription/config", async importOriginal => ({ ...await importOriginal<typeof import("@/lib/billing/subscription/config")>(), monthlyConfig: () => monthlyFixtureConfig }));
 vi.mock("@/lib/billing/subscription/runtime", () => ({ monthlyRuntime: () => ({ service: { status: async () => ({ canManage: false }) } }) }));
 import BillingTermsPage from "@/app/billing/terms/page";
 describe("candidate disclosure (local server render, not a real browser or approved terms)", () => {

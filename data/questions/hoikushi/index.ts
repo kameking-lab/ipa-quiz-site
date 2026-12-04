@@ -6,6 +6,7 @@ import source2024late from "./2024-late.json";
 import source2025early from "./2025-early.json";
 import source2025late from "./2025-late.json";
 import source2026early from "./2026-early.json";
+import source2026late from "./2026-late.json";
 
 const keys: readonly ChoiceKey[] = ["ア", "イ", "ウ", "エ", "オ"];
 
@@ -19,6 +20,11 @@ type HoikushiSourceQuestion = {
   officialAnswer?: number[];
   requiredSelections?: number;
   choiceExplanations: string[];
+  explanation?: string;
+  officialScoringReason?: string;
+  pdfPage?: number;
+  evidenceUrls?: string[];
+  choiceImageUrls?: Partial<Record<ChoiceKey, string>>;
   topicTags: string[];
   lawSensitive: boolean;
   hold?: boolean;
@@ -50,10 +56,13 @@ type HoikushiSource = {
 function toQuestion(item: HoikushiSourceQuestion, subjectSlug: string, subject: HoikushiSourceSubject, data: HoikushiSource): Question {
   const answerNumbers = item.officialAnswer ?? [];
   const answerKeys = answerNumbers.map((n) => keys[n - 1]).filter((k): k is ChoiceKey => Boolean(k));
-  if (item.choices.length < 2 || item.choiceExplanations.length !== item.choices.length || answerKeys.length === 0) {
+  const creditForAll = Boolean(item.officialScoringReason);
+  if (item.choices.length < 2 ||
+      item.choiceExplanations.length !== item.choices.length ||
+      (creditForAll ? answerKeys.length !== 0 : answerKeys.length === 0)) {
     throw new Error(`Invalid hoikushi source record ${subjectSlug} 問${item.number}`);
   }
-  const requiredSelections = item.requiredSelections && item.requiredSelections > 1 ? item.requiredSelections : undefined;
+  const requiredSelections = !creditForAll && item.requiredSelections && item.requiredSelections > 1 ? item.requiredSelections : undefined;
   const correctExplanations = answerKeys
     .map((key) => item.choiceExplanations[keys.indexOf(key)] ?? "")
     .filter(Boolean);
@@ -66,22 +75,27 @@ function toQuestion(item: HoikushiSourceQuestion, subjectSlug: string, subject: 
     season: data.season,
     qNumber: item.number,
     subject: subject.subjectName,
-    officialAnswerNumber: answerNumbers.join(","),
+    officialAnswerNumber: creditForAll ? null : answerNumbers.join(","),
+    ...(item.officialScoringReason && {
+      officialScoring: { kind: "credit-for-all", reason: item.officialScoringReason },
+    }),
     type: "multiple-choice",
     category: subject.subjectName,
     topicTags: item.topicTags,
     difficulty: 2,
     question: item.question,
     choices: Object.fromEntries(keys.map((key, index) => [key, item.choices[index]]).filter(([, v]) => v !== undefined)),
-    answer: requiredSelections ? answerKeys : (answerKeys[0] ?? "ア"),
+    answer: creditForAll || requiredSelections ? answerKeys : (answerKeys[0] ?? "ア"),
     requiredSelections,
-    explanation: `${correctExplanations.join(" ")}${lawNotice}`,
+    explanation: `${item.explanation ?? correctExplanations.join(" ")}${lawNotice}`,
     choiceExplanations: Object.fromEntries(keys.map((key, index) => [key, item.choiceExplanations[index]]).filter(([, v]) => v !== undefined)),
     explanationCoverage: "full",
     hasImage: Boolean(item.imageUrl),
     imageUrls: item.imageUrl ? [item.imageUrl] : undefined,
     imageAltTexts: item.imageAltText ? [item.imageAltText] : undefined,
-    sourcePdfUrl: subject.sourcePdfUrl,
+    choiceImageUrls: item.choiceImageUrls,
+    sourcePdfUrl: item.pdfPage ? `${subject.sourcePdfUrl}#page=${item.pdfPage}` : subject.sourcePdfUrl,
+    officialReferenceUrls: item.pdfPage ? item.evidenceUrls : undefined,
     sourceAnswerUrl: subject.sourceAnswerUrl,
     ...(subject.sourceArchiveUrl && { sourceArchiveUrl: subject.sourceArchiveUrl }),
     sourceAttribution: `出典：一般社団法人全国保育士養成協議会 ${data.examLabel} 筆記試験「${subject.subjectName}」問${item.number}。${HOIKUSHI_INDEPENDENCE_NOTICE}`,
@@ -119,7 +133,10 @@ export const HOIKUSHI_2023_LATE_QUESTIONS: Question[] = buildRound(source2023lat
 
 export const HOIKUSHI_2023_EARLY_QUESTIONS: Question[] = buildRound(source2023early as HoikushiSource);
 
+export const HOIKUSHI_2026_LATE_QUESTIONS: Question[] = buildRound(source2026late as HoikushiSource);
+
 export const HOIKUSHI_QUESTIONS: Question[] = [
+  ...HOIKUSHI_2026_LATE_QUESTIONS,
   ...HOIKUSHI_2026_EARLY_QUESTIONS,
   ...HOIKUSHI_2025_LATE_QUESTIONS, ...HOIKUSHI_2025_EARLY_QUESTIONS,
   ...HOIKUSHI_2024_LATE_QUESTIONS, ...HOIKUSHI_2024_EARLY_QUESTIONS,

@@ -39,8 +39,8 @@ import { StreamSummary } from "./StreamSummary";
 import { ComboFireworks } from "./ComboFireworks";
 import { useQuestionActivity } from "@/lib/study-plan/use-question-activity";
 import { reportStudyAnswer } from "@/lib/study-presence-client";
+import { isPracticeBreak, PRACTICE_BREAK_SIZE as SUMMARY_AT, usePracticeBreakAds } from "@/mobile/src/native-interstitial";
 
-const SUMMARY_AT = 10;
 
 interface AnswerLog {
   questionId: string;
@@ -61,6 +61,8 @@ export function StreamQuizPlayer({ questions, backHref = "/ipa" }: { questions: 
   const [combo, setCombo] = React.useState(0);
   const [showFireworks, setShowFireworks] = React.useState(false);
   const [showSummary, setShowSummary] = React.useState(false);
+  const hasNext = index + 1 < questions.length;
+  const breakAds = usePracticeBreakAds(hasNext ? Math.ceil(answers.length / SUMMARY_AT) : 0);
   const [transitioning, setTransitioning] = React.useState<"none" | "out">("none");
   const [reviewing, setReviewing] = React.useState(false);
   const answerFinalized = React.useRef(false);
@@ -279,6 +281,7 @@ export function StreamQuizPlayer({ questions, backHref = "/ipa" }: { questions: 
           setShowSummary(false);
         }}
         canContinue={index + 1 < questions.length}
+        breakAds={isPracticeBreak(answers.length, hasNext) ? breakAds : null}
       />
     );
   }

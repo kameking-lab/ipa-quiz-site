@@ -2,10 +2,10 @@ import "server-only";
 import { createHash, randomUUID } from "node:crypto";
 import { BillingError, DailyLimitError, jstDay } from "../domain";
 import { refundState } from "../finance";
-import { examDateBeforeEnd, examEndCanBeBooked } from "../exam-end";
+import { examDateBeforeEnd, examEndCanBeBooked, fullMonthExamQuoteStart } from "../exam-end";
 import { safeQuizReturn } from "../quiz-return";
 import { sameEventDigest } from "../event-identity";
-import { invoiceCashDue, stripeMinimumYenCharge, terminal, type Account, type AppStorePurchase, type AppStorePurchaseHold, type AppStorePurchaseState, type AppStoreRecovery, type Contract, type EndingChange, type MonthlyConfig, type MonthlyProvider, type MonthlyStore, type Invoice, type Observation, type Realm, type Signup, type SubscriptionManagement, type Target, type WebhookObservationHint } from "./domain";
+import { holdsPayment, invoiceCardOutstanding, invoiceCashDue, stripeMinimumYenCharge, terminal, type Account, type AppStorePurchase, type AppStorePurchaseHold, type AppStorePurchaseState, type AppStoreRecovery, type Contract, type EndingChange, type ExamChargeOutstanding, type MonthlyConfig, type MonthlyProvider, type MonthlyStore, type Invoice, type Observation, type PurchaseReviewReason, type Realm, type Signup, type SubscriptionManagement, type Target, type WebhookObservationHint } from "./domain";
 
 type ReadAppStorePurchaseStatus = (userId: string, mode: Realm) => Promise<AppStorePurchaseState>;
 
@@ -13,6 +13,7 @@ export function monthlyTerms(c: MonthlyConfig) {
   return createHash("sha256").update(JSON.stringify({ version: c.termsVersion, price: c.priceYen, priceId: c.priceId,
     freeDaily: c.freeDaily, interval: "month", autoRenew: true, cancel: "period-end", unpaidGraceDays: 0,
     refund: "partial-preserves-access;full-invoice-only;cancel-separate-v2", seller: c.seller,
+    ...(c.examFullMonth ? { exam: "upfront-full-month;end-at-renewal-boundary-v2" } : {}),
     ...(c.trialDays > 0 ? { trialDays: c.trialDays, trial: "first-contract;card-required;cancel-before-end-no-charge" } : {}) })).digest("hex");
 }
 function problem(code: string): never { throw new BillingError(code, 503); }
@@ -22,6 +23,11 @@ const appStoreHoldMs = 30 * 60000;
 const appStoreApprovalMs = 24 * 3600000;
 const legacyAppStoreHoldMs = 25 * 3600000;
 const renewalRecoveryCooldownMs = 60_000;
+const examWatchSeconds = 4 * 3600;
+const trialCardNotices = (a: Account, orderId?: string) => Object.values(a.signups).flatMap(signup => {
+  const check = signup.trialCardCheck;
+  return (!orderId || signup.id === orderId) && check && !check.notified ? [{ id: signup.id, reason: check.reason }] : [];
+});
 const within = (start: number, end: number, now: number) => start <= now && now < end;
 const canRenew = (sub: Contract, now: number) => ["active", "trialing", "past_due"].includes(sub.status) && sub.periodEnd > now;
 function endsByCurrentPeriod(sub: Contract) {
@@ -74,16 +80,35 @@ function closeSignup(a: Account, orderId: string, sessionId: string | null) {
 }
 function disputeHold(a: Account, subscriptionId?: string) {
   return Object.values(a.invoices).filter(i => !subscriptionId || i.subscriptionId === subscriptionId).some(i =>
-    i.payments.some(p => Object.values(a.payments[p.paymentId]?.disputes ?? {}).some(d => d !== "won")));
+    i.payments.some(p => Object.values(a.payments[p.paymentId]?.disputes ?? {}).some(holdsPayment)));
 }
 export function fullyRefunded(a: Account, invoice: Invoice) {
-  return invoice.paid && invoice.amount > 0 && invoice.payments.length > 0
+  const remaining = invoiceOutstanding(a, invoice);
+  return invoice.paid && invoice.amount > 0 && (invoice.payments.length > 0 || (invoice.customerCredit ?? 0) > 0)
     && invoice.payments.reduce((sum, p) => sum + p.amount, 0) === invoiceCashDue(invoice)
-    && invoice.payments.every(p => {
-      const facts = a.payments[p.paymentId];
-      return p.amount > 0 && facts && facts.amount > 0
-        && Object.values(facts.refunds).reduce((sum, r) => sum + (r.state === "succeeded" ? r.amount : 0), 0) === facts.amount;
-    });
+    && remaining?.card === 0 && remaining.balance === 0;
+}
+const openExamReviews = (signup: Signup) => Object.entries(signup.examChargeReviews ?? {})
+  .filter(([, state]) => state !== "resolved").map(([id]) => id);
+
+function invoiceOutstanding(a: Account, invoice: Invoice | undefined): ExamChargeOutstanding | null {
+  if (!invoice || !invoice.paid && invoice.examCollected === undefined) return null;
+  const card = invoiceCardOutstanding(invoice, a.payments);
+  if (card === null) return null;
+  const balance = Math.max(0, (invoice.customerCredit ?? 0) + (invoice.deferredDebit?.amount ?? 0) - (invoice.examBalanceRestored ?? 0));
+  return { card, balance };
+}
+
+function queueExamReview(signup: Signup, invoiceId: string, outstanding?: ExamChargeOutstanding | null) {
+  const reviews = signup.examChargeReviews ??= {};
+  if (reviews[invoiceId] === "resolved") {
+    if (!outstanding?.card && !outstanding?.balance) return;
+    const counts = signup.examChargeReopenCount ??= {};
+    counts[invoiceId] = (counts[invoiceId] ?? 0) + 1;
+    reviews[invoiceId] = "pending";
+  }
+  reviews[invoiceId] ??= "pending";
+  delete signup.examFinalChecked;
 }
 function needsPolicyReview(a: Account) {
   // The old implementation persisted refund/dispute flags without their cause. Never
@@ -99,12 +124,18 @@ function held(a: Account, invoice: Invoice) {
   return invoice.payments.some(p => {
     const facts = a.payments[p.paymentId];
     return !facts
-      || Object.values(facts.disputes).some(d => d !== "won");
+      || Object.values(facts.disputes).some(holdsPayment);
   });
 }
 function examAccessEnd(a: Account, sub: Contract) {
   const signup = a.signups[sub.signupId];
-  if (sub.memberEnding) return sub.memberEnding.kind === "exam" && !sub.cancelAtPeriodEnd ? sub.memberEnding.at : Infinity;
+  if (signup?.examFullMonth) {
+    if (sub.memberEnding && sub.memberEnding.kind !== "exam") return Infinity;
+    const end = sub.memberEnding?.renewalEnd ?? sub.examFullMonthEnd ?? Infinity;
+    return sub.cancelAtPeriodEnd && sub.periodEnd < end ? Infinity : end;
+  }
+  if (sub.memberEnding) return sub.memberEnding.kind === "exam" && !sub.cancelAtPeriodEnd
+    ? sub.memberEnding.at : Infinity;
   // Respect the selected cutoff while Stripe is still applying it. Once
   // applied, the provider can also confirm that the customer withdrew it.
   return sub.examCancelAt ?? (!signup?.examEndApplied ? signup?.examEndAt : undefined) ?? Infinity;
@@ -137,8 +168,9 @@ export function access(a: Account, now: number): { subscriptionId: string; perio
 /** No legacy-account grace. Existing Auth and history records are neither deleted nor rewritten. */
 export class MonthlyService {
   constructor(private store: MonthlyStore, readonly config: MonthlyConfig, private clock = () => new Date(),
-    private afterReceive?: (userId: string, options?: { retryOnFailure: boolean }) => Promise<void>, private reviewExamCharge?: (orderId: string, invoiceId: string) => Promise<boolean>,
-    private reviewPurchase?: (orderId: string, reason: "exam_writeoff" | "customer_balance") => Promise<boolean>) {}
+    private afterReceive?: (userId: string, options?: { retryOnFailure: boolean }) => Promise<void>,
+    private reviewExamCharge?: (orderId: string, invoiceId: string, outstanding: ExamChargeOutstanding | null, reopenCount?: number) => Promise<boolean>,
+    private reviewPurchase?: (orderId: string, reason: PurchaseReviewReason, disputeId?: string) => Promise<boolean>) {}
   private tx<T>(id: string, fn: (a: Account) => Promise<T>, readOnly = false) { return this.store.transaction(id, this.config.mode, this.config.sourceInstance, fn, readOnly); }
   private purchaseTx<T>(id: string, fn: (a: Account, members: Account[], verifiedMembers?: ReadonlySet<string>) => T | Promise<T>) {
     return this.store.purchaseTransaction(id, this.config.mode, this.config.sourceInstance, fn);
@@ -158,17 +190,21 @@ export class MonthlyService {
   }
 
   async checkout(userId: string, terms: string, provider: MonthlyProvider, email?: string, onCreated?: (orderId: string) => Promise<void>,
-    checkAppStore?: (memberId: string) => Promise<void>, examEndAt?: number, exam?: string, returnTo?: string | null) {
+    checkAppStore?: (memberId: string) => Promise<void>, examEndAt?: number, exam?: string, returnTo?: string | null,
+    { quoteStart, beforeCreate }: { quoteStart?: number; beforeCreate?: () => Promise<void> } = {}) {
     if (!this.config.enabled) throw new BillingError("billing_unavailable", 503);
     if (terms !== monthlyTerms(this.config)) throw new BillingError("terms_changed");
-    if (examEndAt !== undefined && !examEndCanBeBooked(examEndAt, this.clock()))
-      throw new BillingError("invalid_exam_date", 400);
+    const fullMonth = examEndAt !== undefined && this.config.examFullMonth;
     await this.recoverElapsedExamEnds(userId, provider, true);
 
     const waitUntil = Date.now() + 2000;
     for (;;) {
       const plan = await this.purchaseTx(userId, (a, members, verifiedMembers) => {
         const now = this.clock().getTime();
+        if (examEndAt !== undefined && !examEndCanBeBooked(examEndAt, new Date(now), fullMonth))
+          throw new BillingError("invalid_exam_date", 400);
+        if (fullMonth && quoteStart !== undefined && quoteStart !== fullMonthExamQuoteStart(now / 1000))
+          throw new BillingError("exam_quote_changed", 409);
         this.assertPurchaseAvailable(a, members, false, now);
         const ids = memberIds(members);
         const other = members.find(member => member !== a && hasPendingSignup(member));
@@ -187,8 +223,9 @@ export class MonthlyService {
           state: "pending", sessionId: null, url: null, subscriptionId: null,
           preparingUntil: new Date(now + purchasePreparationMs).toISOString(),
           ...(examEndAt !== undefined ? { examEndAt, ...(exam ? { exam } : {}) } : {}),
+          ...(fullMonth ? { examFullMonth: true } : {}),
           ...(back ? { returnTo: back } : {}),
-          ...(firstContract(a) && this.config.trialDays > 0 ? { trialDays: this.config.trialDays } : {}) };
+          ...(!fullMonth && firstContract(a) && this.config.trialDays > 0 ? { trialDays: this.config.trialDays } : {}) };
         a.signups[fresh.id] = fresh;
         if (!a.customer || !a.customer.id && now - Date.parse(a.customer.createdAt) >= staleSignupMs)
           a.customer = { attemptId: randomUUID(), createdAt, id: null };
@@ -223,6 +260,7 @@ export class MonthlyService {
           continue;
         }
         const reusable = signup.url && signup.sessionId && signup.terms === terms && signup.examEndAt === examEndAt && signup.exam === exam
+          && (!fullMonth || quoteStart === undefined || fullMonthExamQuoteStart(Date.parse(signup.createdAt) / 1000) === quoteStart)
           && this.clock().getTime() - Date.parse(signup.createdAt) < staleSignupMs;
         if (reusable) {
           await checkMembers(plan.ids, checkAppStore);
@@ -261,7 +299,11 @@ export class MonthlyService {
           if (a.signups[plan.signup.id]?.state !== "pending") throw new BillingError("checkout_conflict");
           a.customer.id = customerId;
         });
-        checkout = await provider.checkout(customerId, plan.signup, email);
+        checkout = await provider.checkout(customerId, plan.signup, email, async () => {
+          await beforeCreate?.();
+          if (fullMonth && fullMonthExamQuoteStart(this.clock().getTime() / 1000) !== fullMonthExamQuoteStart(Date.parse(plan.signup.createdAt) / 1000))
+            throw new BillingError("exam_quote_changed", 409);
+        });
       } catch (error) {
         // No URL was returned to a buyer. A failed customer/session request
         // must not leave an order blocking either purchase channel.
@@ -554,12 +596,12 @@ export class MonthlyService {
 
   private async finishObservation(userId: string, provider: MonthlyProvider, retryOnFailure = false) {
     // Stop overdue contracts before a queued duplicate-card job can bill them.
-    await this.flushExamEnds(userId, provider, true);
+    const overdue = await this.flushExamEnds(userId, provider, true);
     await this.flushRenewalStops(userId, provider);
     await this.flushTrialEnds(userId, provider);
-    await this.flushExamEnds(userId, provider, false);
+    const upcoming = await this.flushExamEnds(userId, provider, false);
     await this.flushExamWriteOffs(userId, provider);
-    await this.flushExamChargeReviews(userId);
+    await this.flushChargeReviews(userId, undefined, [...overdue, ...upcoming]);
     // Even a duplicate delivery must retry an audit that failed after commit.
     await this.afterReceive?.(userId, { retryOnFailure });
   }
@@ -682,7 +724,8 @@ export class MonthlyService {
     const order = await this.tx(userId, async a => {
       const signup = a.signups[orderId];
       const sub = signup?.subscriptionId ? a.contracts[signup.subscriptionId] : undefined;
-      return signup && a.customer?.id ? { signup, customerId: a.customer.id, cutoff: sub ? examAccessEnd(a, sub) : signup.examEndAt ?? Infinity } : null;
+      return signup && a.customer?.id ? { signup, customerId: a.customer.id,
+        cutoff: sub ? examAccessEnd(a, sub) : signup.examFullMonth ? Infinity : signup.examEndAt ?? Infinity } : null;
     }, true);
     if (!order) return saved;
     const { signup, customerId, cutoff } = order;
@@ -754,29 +797,37 @@ export class MonthlyService {
     return result;
   }
   private async applyObservation(a: Account, observation: Observation, customerId: string, event?: { id: string; digest: string }) {
+    const trialChecks: { signup: Signup; sub: Contract; hash?: string | null; method?: string }[] = [];
     for (const current of observation.contracts) {
       const signup = a.signups[current.signupId];
       if (!signup || current.sourceInstance !== a.sourceInstance || current.customerId !== customerId
         || current.terms !== signup.terms || current.amount !== signup.amount || current.priceId !== signup.priceId
         || signup.subscriptionId && signup.subscriptionId !== current.id
+        || !!signup.examFullMonth !== (current.examFullMonthEnd !== undefined)
         || current.examCancelAt !== undefined && current.examCancelAt !== signup.examEndAt) problem("subscription_owner_mismatch");
       const old = a.contracts[current.id];
       if (old && (old.customerId !== current.customerId || old.signupId !== current.signupId)) problem("subscription_identity_conflict");
       // Cancellation is terminal. A late observation never resurrects an old contract.
       if (old && terminal(old.status) && !terminal(current.status)) problem("terminal_subscription_conflict");
-      const { trialCard, ...facts } = current;
+      const { trialCard, trialPaymentMethodId, fullMonthEndScheduled, ...facts } = current;
       a.contracts[current.id] = { ...facts, renewalBlocked: old?.renewalBlocked ?? false,
         ...(old?.renewalBlockReason ? { renewalBlockReason: old.renewalBlockReason } : {}), ...(old?.trialRevoked ? { trialRevoked: true as const } : {}) };
-      // One free trial per card: a card that already started a trial on another account is charged now.
-      if (current.status === "trialing" && trialCard && !old?.trialRevoked) {
-        if (await this.store.trialCardOwner(trialCard, this.config.mode, a.userId)) {
-          a.contracts[current.id].trialRevoked = true; (a.trialEndJobs ??= {})[current.id] ??= event?.id ?? `reconcile-${current.id}`;
-        } else (a.trialCards ??= {})[trialCard] ??= current.id;
-      }
+      if (!old?.trialRevoked && (current.status === "trialing" || trialCard !== undefined))
+        trialChecks.push({ signup, sub: a.contracts[current.id], hash: trialCard, method: trialPaymentMethodId });
       signup.subscriptionId = current.id; signup.state = "attached";
-      if (!current.memberEnding && signup.examEndAt && terminal(current.status) && (current.examCancelAt || !signup.examEndApplied)) signup.examEndEnforced = true;
-      if (current.memberEnding || current.examCancelAt !== undefined || signup.examEndAt && terminal(current.status)) signup.examEndApplied = true;
-      if (terminal(current.status) && a.trialEndJobs) delete a.trialEndJobs[current.id];
+      if (signup.examFullMonth) {
+        const previousEnding = old?.memberEnding, ending = current.memberEnding;
+        if (old && (old.cancelAtPeriodEnd !== current.cancelAtPeriodEnd || terminal(old.status) !== terminal(current.status)
+          || previousEnding?.kind !== ending?.kind
+          || previousEnding?.kind === "exam" && ending?.kind === "exam" && previousEnding.at !== ending.at)) delete signup.examDescriptionChecked;
+        if (fullMonthEndScheduled || terminal(current.status) || examAccessEnd(a, a.contracts[current.id]) === Infinity)
+          signup.examEndApplied = true;
+        else delete signup.examEndApplied;
+      } else {
+        if (!current.memberEnding && signup.examEndAt && terminal(current.status) && (current.examCancelAt || !signup.examEndApplied)) signup.examEndEnforced = true;
+        if (current.memberEnding || current.examCancelAt !== undefined || signup.examEndAt && terminal(current.status)) signup.examEndApplied = true;
+      }
+      if ((terminal(current.status) || endsByCurrentPeriod(a.contracts[current.id])) && a.trialEndJobs) delete a.trialEndJobs[current.id];
     }
     const session = observation.session;
     if (session) {
@@ -784,6 +835,8 @@ export class MonthlyService {
       if (!s || session.customerId !== customerId || s.terms !== session.terms || s.sessionId && s.sessionId !== session.id
         || session.subscriptionId && s.subscriptionId !== session.subscriptionId) problem("checkout_owner_mismatch");
       s.sessionId = session.id;
+      if (session.state === "complete" && (session.paymentStatus === "paid" || session.paymentStatus === "no_payment_required" && s.checkoutPayment !== "paid"))
+        s.checkoutPayment = session.paymentStatus;
       if (session.state === "expired" && !session.subscriptionId && s.state === "pending") s.state = "expired";
     }
     for (const p of observation.payments) {
@@ -802,19 +855,20 @@ export class MonthlyService {
       const disputes = { ...old?.disputes };
       for (const [id, state] of Object.entries(p.disputes)) {
         // A stale open result must not undo a previously observed terminal dispute decision.
-        if (!disputes[id] || disputes[id] === "open") disputes[id] = state;
-        else if (state !== "open" && disputes[id] !== state) problem("dispute_conflict");
+        if (!disputes[id] || disputes[id] === "open" || disputes[id] === "won" && state === "prevented") disputes[id] = state;
+        else if (state !== "open" && holdsPayment(disputes[id]) !== holdsPayment(state)) problem("dispute_conflict");
       }
       a.payments[p.id] = { ...p, refunds, disputes };
     }
     for (const invoice of observation.invoices) {
       const sub = a.contracts[invoice.subscriptionId];
-      const partialExamCycle = sub && invoice.examFinalCycle && invoice.periodEnd === a.signups[sub.signupId]?.examEndAt
+      const signup = sub && a.signups[sub.signupId];
+      const partialExamCycle = sub && !signup?.examFullMonth && invoice.examFinalCycle && invoice.periodEnd === signup?.examEndAt
         && invoice.amount > 0 && invoice.amount < sub.amount;
       if (!sub || invoice.customerId !== customerId || invoice.priceId !== sub.priceId || invoice.amount !== sub.amount && !partialExamCycle
         || invoice.periodStart >= invoice.periodEnd) problem("invoice_owner_mismatch");
       const old = a.invoices[invoice.id];
-      const signup = a.signups[sub.signupId];
+      if (!signup) problem("invoice_owner_mismatch");
       if (old && (old.subscriptionId !== invoice.subscriptionId || old.amount !== invoice.amount
         || old.periodStart !== invoice.periodStart || old.periodEnd !== invoice.periodEnd)) problem("invoice_identity_conflict");
       const canonical = (value: Invoice) => JSON.stringify([...value.payments].sort((a, b) => a.id.localeCompare(b.id)).map(p => [p.id, p.paymentId, p.amount]));
@@ -836,10 +890,16 @@ export class MonthlyService {
       if (invoice.deferredDebit && (!invoice.paid || !invoice.customerCredit || invoice.carryover || invoice.examWriteOff
         || invoice.deferredDebit.amount < 1 || invoice.deferredDebit.amount >= stripeMinimumYenCharge || invoiceCashDue(invoice) !== 0))
         problem("unsupported_invoice_balance");
-      if (invoice.paid && !invoice.examWriteOff && (invoice.payments.reduce((sum, p) => sum + p.amount, 0) !== invoiceCashDue(invoice)
+      if (invoice.examCollected !== undefined && (invoice.paid || invoice.initial || invoice.examCollected < 1 || invoice.examCollected > invoiceCashDue(invoice)))
+        problem("unsupported_invoice_payment");
+      const collected = invoice.paid && !invoice.examWriteOff ? invoiceCashDue(invoice) : invoice.examCollected;
+      if (collected !== undefined && (invoice.payments.reduce((sum, p) => sum + p.amount, 0) !== collected
         || invoice.payments.some(p => !a.payments[p.paymentId]))) problem("invoice_payment_missing");
       // A later failure event cannot erase a previously verified paid invoice.
-      a.invoices[invoice.id] = old?.paid && !invoice.paid ? old : invoice;
+      a.invoices[invoice.id] = !invoice.paid && (old?.paid || old?.examCollected && invoice.examCollected === undefined) ? old : {
+        ...invoice, ...(invoice.examBalanceRestored === undefined && old?.examBalanceRestored !== undefined
+          ? { examBalanceRestored: old.examBalanceRestored } : {}),
+      };
     }
     const debits = new Map(Object.values(a.invoices).filter(i => i.deferredDebit).map(i => [i.deferredDebit!.transactionId, i]));
     const collectedDebits = new Set<string>();
@@ -853,7 +913,7 @@ export class MonthlyService {
       collectedDebits.add(transactionId);
     }
     const allocations = new Set<string>(), totals = new Map<string, number>();
-    for (const i of Object.values(a.invoices).filter(i => i.paid)) for (const allocation of i.payments) {
+    for (const i of Object.values(a.invoices)) for (const allocation of i.payments) {
       if (allocations.has(allocation.id) || allocation.amount < 1) problem("invoice_allocation_conflict");
       allocations.add(allocation.id);
       totals.set(allocation.paymentId, (totals.get(allocation.paymentId) ?? 0) + allocation.amount);
@@ -862,52 +922,152 @@ export class MonthlyService {
     for (const sub of Object.values(a.contracts)) {
       const invoices = Object.values(a.invoices).filter(i => i.subscriptionId === sub.id);
       const signup = a.signups[sub.signupId];
-      const cutoff = sub.memberEnding ? examAccessEnd(a, sub) : signup?.examEndEnforced ? signup.examEndAt ?? Infinity : examAccessEnd(a, sub);
-      if (signup && cutoff !== Infinity) {
+      const cutoff = !sub.memberEnding && signup?.examEndEnforced && !signup.examFullMonth ? signup.examEndAt ?? Infinity : examAccessEnd(a, sub);
+      if (signup) {
         for (const invoice of invoices) {
-          if (invoice.paid && invoice.payments.length && invoice.periodStart >= cutoff && !fullyRefunded(a, invoice))
-            (signup.examChargeReviews ??= {})[invoice.id] ??= "pending";
+          if (signup.examChargeReviews?.[invoice.id] || !invoice.initial && invoice.periodStart >= cutoff) {
+            const outstanding = invoiceOutstanding(a, invoice);
+            if (outstanding?.card || outstanding?.balance) queueExamReview(signup, invoice.id, outstanding);
+          }
+          for (const { paymentId } of invoice.payments) {
+            for (const [id, state] of Object.entries(a.payments[paymentId]?.disputes ?? {})) {
+              if (state === "prevented") (signup.preventedDisputeReviews ??= {})[id] ??= "pending";
+            }
+          }
         }
       }
-      const disputed = invoices.some(i => i.payments.some(p => Object.values(a.payments[p.paymentId]?.disputes ?? {}).some(d => d !== "won")));
+      const disputed = disputeHold(a, sub.id);
       if (disputed) { sub.renewalBlocked = true; sub.renewalBlockReason = "dispute"; }
       if (sub.renewalBlocked && !terminal(sub.status) && !sub.cancelAtPeriodEnd) {
         a.renewalStopJobs[sub.id] ??= { token: event?.id ?? `reconcile-${sub.id}`, reason: "dispute" };
       } else if (terminal(sub.status) || sub.cancelAtPeriodEnd) delete a.renewalStopJobs[sub.id];
     }
+    // Claim only after all ownership and invoice checks succeed.
+    for (const { signup, sub, hash, method } of trialChecks)
+      await this.checkTrialCard(a, signup, sub, hash, method, event?.id);
     if (event) a.events[event.id] = event.digest;
     return "processed" as const;
   }
 
-  async flushTrialEnds(userId: string, provider: MonthlyProvider) {
-    const jobs = await this.tx(userId, async a => structuredClone(a.trialEndJobs ?? {}), true);
-    for (const [subId, token] of Object.entries(jobs)) {
-      await provider.endTrial(subId, token);
-      await this.tx(userId, async a => { if (a.trialEndJobs?.[subId] === token) delete a.trialEndJobs[subId]; });
+  private async checkTrialCard(a: Account, signup: Signup, sub: Contract, observedHash?: string | null, observedMethod?: string, eventId?: string) {
+    const check = signup.trialCardCheck;
+    if (check && check.status !== "pending" || Object.values(a.trialCards ?? {}).includes(sub.id)) return;
+    const method = check?.paymentMethodId ?? observedMethod;
+    const hash = check?.hash ?? (method === observedMethod ? observedHash : null);
+    let claimed: boolean | undefined;
+    if (hash) {
+      const used = a.trialCards?.[hash] || await this.store.trialCardOwner(hash, this.config.mode, a.userId);
+      // A timed-out claim may have succeeded. Retry with the same subscription ID.
+      claimed = used ? false : await this.store.claimTrialCard(hash, this.config.mode, sub.id).catch(() => undefined);
+    }
+    if (claimed === true && hash) {
+      (a.trialCards ??= {})[hash] = sub.id;
+      delete signup.trialCardCheck;
+    } else if (claimed === false) {
+      if (check) {
+        // The member could already be using the verified trial. Keep its original charge date.
+        signup.trialCardCheck = { status: "duplicate", reason: "trial_card_duplicate" };
+      } else {
+        sub.trialRevoked = true;
+        (a.trialEndJobs ??= {})[sub.id] ??= eventId ?? `reconcile-${sub.id}`;
+      }
+    } else {
+      const reason = hash ? "trial_card_claim" : "trial_card_fingerprint";
+      signup.trialCardCheck = { status: "pending", reason, retryUntil: check?.retryUntil ?? sub.periodEnd + 7 * 86400,
+        ...(method ? { paymentMethodId: method } : {}), ...(hash ? { hash } : {}),
+        ...(check?.reason === reason && check.notified ? { notified: true } : {}) };
+    }
+  }
+
+  private async notifyTrialCardChecks(userId: string, checks: ReturnType<typeof trialCardNotices>) {
+    for (const { id, reason } of checks) {
+      console.warn(reason, { orderId: id });
+      if (await this.reviewPurchase?.(id, reason).catch(() => false)) await this.tx(userId, async a => {
+        const check = a.signups[id]?.trialCardCheck;
+        if (check?.reason === reason) check.notified = true;
+      });
+    }
+  }
+
+  private async retryTrialCardCheck(userId: string, orderId: string, provider: MonthlyProvider, now: number) {
+    const work = await this.tx(userId, async a => {
+      const signup = a.signups[orderId];
+      const check = signup?.trialCardCheck;
+      if (check?.status !== "pending" || !signup.subscriptionId || !a.customer?.id) return;
+      if (now >= check.retryUntil) {
+        signup.trialCardCheck = { status: "unresolved", reason: "trial_card_unresolved" };
+        return;
+      }
+      return { customerId: a.customer.id, subscriptionId: signup.subscriptionId, paymentMethodId: check.paymentMethodId };
+    });
+    if (work) await this.observeCustomer(userId, provider, { customerId: work.customerId, subscriptionIds: [work.subscriptionId], invoiceIds: [],
+      skipLatestInvoice: true, trialCardRetry: { subscriptionId: work.subscriptionId, paymentMethodId: work.paymentMethodId } });
+    const notices = await this.tx(userId, async a => trialCardNotices(a, orderId), true);
+    await this.notifyTrialCardChecks(userId, notices);
+  }
+
+  async flushTrialEnds(userId: string, provider: MonthlyProvider, onlyOrder?: string) {
+    const { notices, subIds } = await this.tx(userId, async a => ({
+      notices: trialCardNotices(a, onlyOrder),
+      subIds: Object.keys(a.trialEndJobs ?? {}).filter(id => !onlyOrder || a.contracts[id]?.signupId === onlyOrder),
+    }), true);
+    await this.notifyTrialCardChecks(userId, notices);
+    for (const subId of subIds) {
+      // Serialize the provider write with a member's ending change.
+      await this.tx(userId, async a => {
+        const jobs = a.trialEndJobs, token = jobs?.[subId];
+        if (!jobs || !token) return;
+        const sub = a.contracts[subId];
+        const now = this.clock().getTime() / 1000;
+        if (sub?.status === "trialing" && !sub.renewalBlocked && !endsByCurrentPeriod(sub)
+          && now < Math.min(sub.periodEnd, examAccessEnd(a, sub))) await provider.endTrial(subId, token, now);
+        delete jobs[subId];
+      });
     }
   }
   private async flushExamEnds(userId: string, provider: MonthlyProvider, overdue: boolean) {
     const pending = await this.tx(userId, async a => Object.values(a.contracts).flatMap(sub => {
       const signup = a.signups[sub.signupId];
-      if (!signup || terminal(sub.status)) return [];
+      if (!signup) return [];
+      if (signup.examFullMonth) {
+        const cutoff = examAccessEnd(a, sub);
+        return cutoff !== Infinity && overdue === (cutoff <= this.clock().getTime() / 1000)
+          && (terminal(sub.status) ? overdue && !signup.examFinalChecked : overdue || !signup.examEndApplied) ? [signup.id] : [];
+      }
+      if (terminal(sub.status)) return [];
       if (sub.memberEnding) return overdue && sub.memberEnding.kind === "exam" && examAccessEnd(a, sub) <= this.clock().getTime() / 1000 ? [signup.id] : [];
       return signup.examEndAt && !signup.examEndApplied
         && overdue === (signup.examEndAt <= this.clock().getTime() / 1000)
         && (overdue || !sub.renewalBlocked && !sub.cancelAtPeriodEnd) ? [signup.id] : [];
     }), true);
     for (const signupId of pending) await this.reconcileExamEnd(userId, signupId, provider);
+    return pending;
   }
 
-  private async flushExamChargeReviews(userId: string, onlyOrder?: string) {
-    if (!this.reviewExamCharge) return;
-    const notify = this.reviewExamCharge;
-    const orders = await this.tx(userId, async a => Object.values(a.signups).filter(s => !onlyOrder || onlyOrder === s.id)
-      .flatMap(s => Object.entries(s.examChargeReviews ?? {}).filter(([, state]) => state === "pending")
-        .map(([id]) => ({ order: s.id, id, refunded: !!a.invoices[id] && fullyRefunded(a, a.invoices[id]) }))), true);
-    for (const { order, id, refunded } of orders) {
-      if (refunded || await notify(order, id)) {
-        await this.tx(userId, async a => { a.signups[order].examChargeReviews![id] = "notified"; });
-      }
+  private async flushChargeReviews(userId: string, onlyOrder?: string, skipOrders: string[] = []) {
+    const { orders, prevented } = await this.tx(userId, async a => {
+      const signups = Object.values(a.signups).filter(s => (!onlyOrder || onlyOrder === s.id) && !skipOrders.includes(s.id));
+      return {
+        orders: signups.flatMap(s => openExamReviews(s).map(id => ({ order: s.id, id, outstanding: invoiceOutstanding(a, a.invoices[id]),
+          reopenCount: s.examChargeReopenCount?.[id] }))),
+        prevented: signups.flatMap(s => Object.entries(s.preventedDisputeReviews ?? {}).filter(([, state]) => state === "pending")
+          .map(([id]) => ({ order: s.id, id }))),
+      };
+    }, true);
+    for (const { order, id, outstanding, reopenCount } of orders) {
+      if (outstanding && outstanding.card === 0 && outstanding.balance === 0) {
+        await this.tx(userId, async a => {
+          const latest = invoiceOutstanding(a, a.invoices[id]);
+          if (latest && latest.card === 0 && latest.balance === 0) a.signups[order].examChargeReviews![id] = "resolved";
+        });
+      } else await this.reviewExamCharge?.(order, id, outstanding, ...(reopenCount ? [reopenCount] as const : []));
+    }
+    for (const { order, id } of prevented) {
+      console.warn("billing_dispute_prevented", { orderId: order, disputeId: id });
+      if (await this.reviewPurchase?.(order, "dispute_prevented", id).catch(() => false)) await this.tx(userId, async a => {
+        const reviews = a.signups[order]?.preventedDisputeReviews;
+        if (reviews?.[id] === "pending") reviews[id] = "notified";
+      });
     }
   }
 
@@ -934,18 +1094,26 @@ export class MonthlyService {
     const claimed = await this.tx(userId, async a => {
       const s = a.signups[orderId];
       await this.stopAppStoreOverlap(a, s, provider, readAppStoreStatus);
-      if (!s || (s.examEndCheckAt ?? 0) > now) return false;
+      if (!s || (s.examEndCheckAt ?? 0) > now) return;
       s.examEndCheckAt = now + 600;
-      return true;
+      return { checkTrial: s.trialCardCheck && (s.trialCardCheck.status === "pending" || !s.trialCardCheck.notified),
+        endTrial: s.subscriptionId && !!a.trialEndJobs?.[s.subscriptionId],
+        reviewDispute: Object.values(s.preventedDisputeReviews ?? {}).includes("pending") };
     });
     if (!claimed) return;
-    const result = await this.reconcileExamEnd(userId, orderId, provider);
-    await this.flushExamChargeReviews(userId, orderId);
+    if (claimed.checkTrial) await this.retryTrialCardCheck(userId, orderId, provider, now);
+    const result = await this.reconcileExamEnd(userId, orderId, provider).catch(async error => {
+      const fullMonth = await this.tx(userId, async a => a.signups[orderId]?.examFullMonth, true);
+      if (fullMonth) await this.reviewPurchase?.(orderId, "exam_end").catch(() => {});
+      throw error;
+    });
+    if (claimed.endTrial) await this.flushTrialEnds(userId, provider, orderId);
+    if (claimed.reviewDispute) await this.flushChargeReviews(userId, orderId);
     await this.tx(userId, async a => {
       const s = a.signups[orderId];
       if (s?.examEndCheckAt === now + 600) {
         const sub = s.subscriptionId ? a.contracts[s.subscriptionId] : undefined;
-        const examEnd = sub?.memberEnding?.kind === "exam" ? sub.memberEnding.at : s.examEndAt;
+        const examEnd = sub && (s.examFullMonth || sub.memberEnding?.kind === "exam") ? examAccessEnd(a, sub) : s.examEndAt;
         s.examEndCheckAt = Math.min(now + 2700, examEnd && examEnd > now ? examEnd : Infinity);
       }
     });
@@ -953,22 +1121,29 @@ export class MonthlyService {
   }
 
   async reconcileExamEnd(userId: string, signupId: string, provider: MonthlyProvider) {
-    const { signup, customerId, contract } = await this.tx(userId, async a => {
+    const { signup, customerId, contract, cutoff } = await this.tx(userId, async a => {
       assertPolicyReady(a);
       const signup = a.signups[signupId];
-      return { signup, customerId: a.customer?.id, contract: signup?.subscriptionId ? a.contracts[signup.subscriptionId] : undefined };
+      const contract = signup?.subscriptionId ? a.contracts[signup.subscriptionId] : undefined;
+      return { signup, customerId: a.customer?.id, contract, cutoff: contract ? examAccessEnd(a, contract) : Infinity };
     }, true);
     if (!signup || !customerId) return;
+    if (signup.examFullMonth) return this.reconcileFullMonthEnd(userId, signupId, provider);
+    const reviewIds = openExamReviews(signup);
+    if (contract && reviewIds.length) {
+      await this.observeCustomer(userId, provider, { customerId, subscriptionIds: [contract.id], invoiceIds: reviewIds, examReviewInvoiceIds: reviewIds });
+      await this.flushChargeReviews(userId, signupId);
+    }
     const now = this.clock().getTime() / 1000;
     if (contract?.memberEnding) {
-      if (contract.memberEnding.kind === "exam" && contract.memberEnding.at <= now && !terminal(contract.status)) {
+      if (contract.memberEnding.kind === "exam" && cutoff <= now && !terminal(contract.status)) {
         const end = provider.endMemberExam?.bind(provider);
         if (!end) problem("exam_end_unavailable");
         await this.tx(userId, async () => end(contract.id, customerId, signup, this.clock().getTime() / 1000), true);
         await this.observeCustomer(userId, provider, { customerId, subscriptionIds: [contract.id], invoiceIds: [] });
       }
       await this.flushExamWriteOffs(userId, provider, signupId);
-      await this.flushExamChargeReviews(userId, signupId);
+      await this.flushChargeReviews(userId, signupId);
       return;
     }
     if (!signup.examEndAt) return;
@@ -976,13 +1151,14 @@ export class MonthlyService {
       if (signup.examEndAt <= now && (signup.examEndEnforced || contract.examCancelAt)) {
         try {
           await this.observeCustomer(userId, provider, { customerId, subscriptionIds: [contract.id], invoiceIds: [] });
-          await this.tx(userId, async a => { a.signups[signupId].examFinalChecked = true; });
+          await this.tx(userId, async a => { if (!openExamReviews(a.signups[signupId]).length) a.signups[signupId].examFinalChecked = true; });
         } catch (error) {
           await this.reviewPurchase?.(signupId, "exam_writeoff").catch(() => {});
           throw error;
         }
       }
       await this.flushExamWriteOffs(userId, provider, signupId);
+      if (!reviewIds.length) await this.flushChargeReviews(userId, signupId);
       return;
     }
     if (signup.examEndApplied && (signup.examEndAt > now || !contract?.examCancelAt)) return;
@@ -1025,7 +1201,73 @@ export class MonthlyService {
     }
     if (!signup.examEndApplied || stillScheduled) await this.observeCustomer(userId, provider, target);
     await this.flushExamWriteOffs(userId, provider, signupId);
-    await this.flushExamChargeReviews(userId, signupId);
+    await this.flushChargeReviews(userId, signupId);
+  }
+
+  private async reconcileFullMonthEnd(userId: string, orderId: string, provider: MonthlyProvider) {
+    const check = provider.checkFullMonthEnd?.bind(provider);
+    if (!check) problem("exam_end_unavailable");
+    const result = await this.tx(userId, async a => {
+      assertPolicyReady(a);
+      const signup = a.signups[orderId], customerId = a.customer?.id;
+      if (!signup?.examFullMonth || !customerId) return;
+      const now = Math.floor(this.clock().getTime() / 1000);
+      if (!signup.subscriptionId && signup.state !== "pending") return;
+      if (!signup.subscriptionId && Date.parse(signup.preparingUntil ?? "") > now * 1000) return;
+      const session = signup.subscriptionId ? null : await provider.checkoutSession(customerId, signup);
+      const subscriptionId = signup.subscriptionId ?? (session?.status === "complete" ? session.subscriptionId : undefined);
+      if (!subscriptionId) {
+        // Stripe's session can stay open past midnight on the exam date.
+        if (session?.status === "expired" || !session && !signup.sessionId && Date.parse(signup.createdAt) + staleSignupMs <= now * 1000) {
+          signup.state = "expired";
+          delete signup.preparingUntil;
+        }
+        if (!session && signup.sessionId) problem("checkout_conflict");
+        return;
+      }
+      const ending = await check(subscriptionId, customerId, signup, now);
+      if (ending.kind === "ended") {
+        if (ending.invoiceCheckFailed) delete signup.examFinalChecked;
+        for (const invoiceId of ending.reviewInvoiceIds) queueExamReview(signup, invoiceId);
+      }
+      const reviewIds = openExamReviews(signup);
+      const sub = a.contracts[subscriptionId];
+      return {
+        ending, now, nearCutoff: sub && examAccessEnd(a, sub) <= now + examWatchSeconds,
+        target: { customerId, subscriptionIds: [subscriptionId], invoiceIds: [...new Set([...(ending.kind === "ended" ? ending.invoiceIds : []), ...reviewIds])],
+          examReviewInvoiceIds: reviewIds,
+          ...(session ? { sessionId: session.id } : {}) },
+      };
+    });
+    if (!result) return;
+    const { ending, now, target, nearCutoff } = result;
+    if (ending.kind === "pending" && nearCutoff) await this.reviewPurchase?.(orderId, "exam_end").catch(() => {});
+    const failed = await this.observeCustomer(userId, provider, target).then(() => false, async error => {
+      if (ending.kind !== "ended" || !target.invoiceIds.length) throw error;
+      // An unverified invoice may fail the combined read. Recover each verified
+      // invoice independently so neither allocation errors nor a stale latest_invoice hide it.
+      for (const id of target.invoiceIds) {
+        try {
+          await this.observeCustomer(userId, provider, { ...target, invoiceIds: [id], skipLatestInvoice: true });
+        } catch { /* Leave the unresolved invoice in the next scan. */ }
+      }
+      return true;
+    }).finally(() => this.flushChargeReviews(userId, orderId));
+    if (ending.kind === "ended" && now >= ending.cutoff + 2 * 3600)
+      await this.tx(userId, async a => {
+        const signup = a.signups[orderId];
+        if (!failed && !ending.invoiceCheckFailed && !openExamReviews(signup).length) signup.examFinalChecked = true;
+        else delete signup.examFinalChecked;
+      });
+    if (failed || ending.kind === "ended" && ending.invoiceCheckFailed) problem("exam_overcharge_invoice_unconfirmed");
+    const repair = provider.repairExamDescription?.bind(provider);
+    if (repair) await this.tx(userId, async a => {
+      const signup = a.signups[orderId];
+      const sub = a.contracts[target.subscriptionIds[0]];
+      if (signup.examDescriptionChecked || !sub || terminal(sub.status)) return;
+      await repair(sub.id, target.customerId, signup);
+      signup.examDescriptionChecked = true;
+    });
   }
 
   async recoverElapsedExamEnds(userId: string, provider: MonthlyProvider, includeVerifiedMembers = false) {
@@ -1033,8 +1275,9 @@ export class MonthlyService {
     const elapsedOrders = (a: Account) => {
       const endAt = (s: Signup) => {
         const sub = s.subscriptionId ? a.contracts[s.subscriptionId] : undefined;
+        if (s.examFullMonth && sub) return examAccessEnd(a, sub);
         if (!sub?.memberEnding) return s.examEndAt ?? Infinity;
-        return sub.memberEnding.kind === "exam" ? sub.memberEnding.at : Infinity;
+        return examAccessEnd(a, sub);
       };
       const orders = Object.values(a.signups).filter(s => endAt(s) <= now)
         .sort((left, right) => endAt(right) - endAt(left));
@@ -1043,6 +1286,7 @@ export class MonthlyService {
         if (signup.state === "pending") return !!signup.sessionId;
         const sub = signup.subscriptionId ? a.contracts[signup.subscriptionId] : undefined;
         if (!sub) return false;
+        if (signup.examFullMonth) return !terminal(sub.status) || !signup.examFinalChecked;
         if (sub.memberEnding) return sub.memberEnding.kind === "exam" && !sub.cancelAtPeriodEnd && !terminal(sub.status);
         if (!terminal(sub.status)) return !signup.examEndApplied || !!sub.examCancelAt;
         if (!signup.examEndEnforced && !sub.examCancelAt) return false;
@@ -1080,16 +1324,26 @@ export class MonthlyService {
         : (paid ? a.contracts[paid.subscriptionId] : undefined) ?? Object.values(a.contracts).find(c => !terminal(c.status));
       const activeSignup = sub && a.signups[sub.signupId];
       const cutoff = sub ? examAccessEnd(a, sub) : Infinity;
-      const examDate = cutoff === Infinity ? null : examDateBeforeEnd(cutoff);
+      const selectedEnd = activeSignup?.examFullMonth && cutoff !== Infinity
+        ? sub?.memberEnding?.kind === "exam" ? sub.memberEnding.at : activeSignup.examEndAt : cutoff;
+      const examDate = selectedEnd === Infinity || selectedEnd === undefined ? null : examDateBeforeEnd(selectedEnd);
       const periodEnd = sub ? new Date(sub.periodEnd * 1000).toISOString() : null;
+      const examEndPending = activeSignup?.examFullMonth && !activeSignup.examEndApplied;
+      const examEndsAt = activeSignup?.examFullMonth && !examEndPending && cutoff !== Infinity ? new Date(cutoff * 1000).toISOString() : undefined;
       const management: SubscriptionManagement | null = sub && activeSignup && periodEnd
         && ["active", "trialing", "past_due"].includes(sub.status) && Math.min(sub.periodEnd, cutoff) > this.clock().getTime() / 1000
-        ? { orderId: activeSignup.id, periodEnd, examDate, cancelAtPeriodEnd: sub.cancelAtPeriodEnd && !examDate } : null;
+        ? { orderId: activeSignup.id, periodEnd, examDate, cancelAtPeriodEnd: sub.cancelAtPeriodEnd && !examDate,
+          ...(examEndsAt ? { examEndsAt } : {}),
+          ...(examEndPending ? { examEndPending: true } : {}),
+          ...((!examDate || examEndsAt) && sub.status !== "past_due" && !sub.renewalBlocked && !endsByCurrentPeriod(sub) && cutoff > sub.periodEnd
+            ? { nextRenewal: { at: periodEnd, monthlyAmount: sub.amount } } : {}) } : null;
       const current = sub ? Object.values(a.invoices).filter(i => i.subscriptionId === sub.id && within(i.periodStart, i.periodEnd, this.clock().getTime() / 1000)) : [];
       const refunded = current.some(i => fullyRefunded(a, i));
       const suspended = !!sub && (disputeHold(a, sub.id) || current.some(i => held(a, i)));
       const purchaseStatus = signup?.state === "expired" || signup?.state === "failed" ? "expired" : sub && paid?.subscriptionId === sub.id ? "paid"
         : refunded ? "refunded" : suspended ? "suspended" : sub && terminal(sub.status) ? "expired" : "pending";
+      const paidAtSignup = signup?.examFullMonth && Object.values(a.invoices).find(i => i.initial && i.subscriptionId === sub?.id && i.paid)
+        ?.payments.reduce((amount, payment) => amount + payment.amount, 0);
       return { billingModel: "subscription" as const, entitled: !!paid, transition: false, expiresAt: paid ? new Date(paid.periodEnd * 1000).toISOString() : null,
         trialDays: firstContract(a) ? this.config.trialDays : 0,
         examPlan: paid?.subscriptionId === sub?.id && activeSignup?.exam && examDate
@@ -1097,11 +1351,13 @@ export class MonthlyService {
         management,
         subscription: sub ? { status: sub.status, cancelAtPeriodEnd: sub.cancelAtPeriodEnd, renewalBlocked: sub.renewalBlocked,
           periodEnd: new Date(sub.periodEnd * 1000).toISOString(),
-          ...(sub.memberEnding?.kind === "exam" && examDate || sub.examCancelAt ? { examCancelAt: new Date(cutoff * 1000).toISOString() } : {}) } : null,
+          ...(cutoff !== Infinity && (sub.memberEnding?.kind === "exam" || sub.examCancelAt || examEndsAt)
+            ? { examCancelAt: new Date(cutoff * 1000).toISOString() } : {}) } : null,
         canManage: !!a.customer?.id,
         purchase: signup ? { id: signup.id, status: purchaseStatus,
           ...(signup.returnTo && Date.parse(signup.createdAt) + 48 * 3600000 > this.clock().getTime() ? { returnTo: safeQuizReturn(signup.returnTo) } : {}),
           ...(signup.examEndAt && !signup.examEndApplied ? { examEndPending: true as const } : {}),
+          ...(paidAtSignup ? { paidAtSignup } : {}),
           expiresAt: paid && sub && paid.subscriptionId === sub.id ? new Date(paid.periodEnd * 1000).toISOString() : null, amount: signup.amount } : null };
     }, true);
   }

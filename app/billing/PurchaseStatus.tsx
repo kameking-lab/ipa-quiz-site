@@ -12,8 +12,9 @@ import { useAccountStatus } from "@/components/account/AccountNavigation";
 import { sendConversion } from "@/lib/billing/conversion-client";
 import { subscriptionEndingLabel } from "./SubscriptionEnding";
 import type { SubscriptionManagement } from "@/lib/billing/subscription/domain";
+import { billingDateTime } from "@/lib/billing/exam-end";
 import { notifyWebAdPurchase } from "@/lib/ads/web-ads";
-interface Status { feedbackSubmitted?: boolean; billingModel?: "subscription"; canManage?: boolean; management?: SubscriptionManagement | null; subscription?: { status: string; periodEnd: string; cancelAtPeriodEnd: boolean; examCancelAt?: string }; entitled: boolean; expiresAt: string | null; purchase: { id: string; status: string; expiresAt: string | null; examEndPending?: boolean; returnTo?: string | null } | null }
+interface Status { feedbackSubmitted?: boolean; billingModel?: "subscription"; canManage?: boolean; management?: SubscriptionManagement | null; subscription?: { status: string; periodEnd: string; cancelAtPeriodEnd: boolean; examCancelAt?: string }; entitled: boolean; expiresAt: string | null; purchase: { id: string; status: string; expiresAt: string | null; examEndPending?: boolean; returnTo?: string | null; paidAtSignup?: number } | null }
 export function PurchaseStatus({ order, canceled = false, closeCheckout = false, testMode = true }: { order: string; canceled?: boolean; closeCheckout?: boolean; testMode?: boolean }) {
   const [status, setStatus] = useState<Status | null>(null);
   const [error, setError] = useState("");
@@ -117,13 +118,15 @@ export function PurchaseStatus({ order, canceled = false, closeCheckout = false,
       <summary className="flex min-h-11 cursor-pointer items-center font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">注文・契約の詳細</summary>
       <div className="mt-3 space-y-3 text-sm">
         <p className="break-all">注文番号: {order}</p>
+        {status?.purchase?.paidAtSignup && <p>申込時のお支払い {status.purchase.paidAtSignup.toLocaleString("ja-JP")}円（税込）</p>}
         {status?.purchase?.expiresAt && <p>この注文の有効期限: {new Date(status.purchase.expiresAt).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" })}（日本時間）</p>}
         {status?.billingModel === "subscription" ? <>
-          {status.management ? <p>{subscriptionEndingLabel(status.management)}</p>
-            : examCancelAt ? <p>{new Date(examCancelAt).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" })} 0時（日本時間）に自動終了します。</p>
-            : status.purchase?.examEndPending ? <p>自動終了の設定を確認しています。</p>
+          {status.purchase?.examEndPending ? <p>自動終了の設定を確認しています。</p>
+            : status.management ? <p>{subscriptionEndingLabel(status.management)}</p>
+            : examCancelAt ? <p>自動終了日時 {billingDateTime(examCancelAt)}（日本時間）</p>
             : status.subscription?.cancelAtPeriodEnd ? <p>期間末の解約予約済みです。次回の自動更新は停止します。</p>
             : status.subscription && !["canceled", "incomplete_expired"].includes(status.subscription.status) && <p>毎月自動更新です。次回更新の停止は契約管理から行えます。</p>}
+          {status.management?.nextRenewal && <p>次回更新日 {billingDateTime(status.management.nextRenewal.at)} · 月額{status.management.nextRenewal.monthlyAmount.toLocaleString("ja-JP")}円（税込）</p>}
           {status.management ? <Link href="/billing" className="inline-flex min-h-11 items-center underline">契約管理</Link>
             : status.canManage && <ManageSubscriptionButton />}
         </> : status && <p>自動更新はありません。</p>}

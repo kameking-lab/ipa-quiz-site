@@ -4,6 +4,7 @@ import { BillingError } from "../domain";
 import type { MonthlyConfig, Realm } from "./domain";
 
 export const monthlySelected = (env: Readonly<Record<string, string | undefined>> = process.env) => env.BILLING_PRODUCT === "subscription";
+export const examFullMonthEnabled = (env: Readonly<Record<string, string | undefined>> = process.env) => env.BILLING_EXAM_FULL_MONTH !== "false";
 /** Dormant by default. Product selection is separate from sales and webhook operation. */
 export function monthlyConfig(env: Readonly<Record<string, string | undefined>> = process.env): MonthlyConfig {
   const mode = env.BILLING_WEBHOOK_MODE;
@@ -48,6 +49,6 @@ export function monthlyConfig(env: Readonly<Record<string, string | undefined>> 
       && !!env.DATABASE_URL && /^rk_live_/.test(env.BILLING_STRIPE_LIVE_SECRET_KEY ?? "")
       && /^whsec_\S+$/.test(env.BILLING_STRIPE_LIVE_WEBHOOK_SECRET ?? ""));
   return { mode: mode as Realm, sourceInstance, origin, enabled, priceId, portalConfigurationId,
-    priceYen, freeDaily, trialDays: MONTHLY_PUBLIC_OFFER.trialDays,
+    priceYen, freeDaily, trialDays: MONTHLY_PUBLIC_OFFER.trialDays, examFullMonth: examFullMonthEnabled(env),
     termsVersion: env.BILLING_SUBSCRIPTION_TERMS_VERSION ?? "monthly-draft-v1", seller };
 }

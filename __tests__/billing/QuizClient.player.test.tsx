@@ -69,7 +69,8 @@ describe("QuizClient with the real player and local learning stores", () => {
     const fetcher = vi.fn(async (url: string, options?: RequestInit) => {
       if (url === "/api/funnel" || url === "/api/activity" || url === "/api/funnel/conversion") return new Response(null, { status: 204 });
       if (url === "/api/auth/session") return Response.json({});
-      if (url === "/api/questions/related") return Response.json({ questions: [] });
+      if (url === "/api/billing/exam-signups") return Response.json({ open: true });
+      if (url.startsWith("/api/exam-schedule/") || url === "/api/questions/related") return Response.json({ questions: [] });
       if (url.startsWith("/api/questions/next?")) {
         return Response.json(questions.get(new URL(url, "http://localhost").searchParams.get("id")!));
       }
@@ -123,14 +124,14 @@ describe("QuizClient with the real player and local learning stores", () => {
     const history = localStorage.getItem(LS_KEYS.history);
     const reward = sessionStorage.getItem(LS_KEYS.studyReward);
     fireEvent.click(screen.getByRole("button", { name: "次の問題へ" }));
-    const limit = await screen.findByRole("region", { name: "今日の無料10問はここまで" });
-    const plan = screen.getByRole("link", { name: /月額プランに申し込む/ });
+    const limit = await screen.findByRole("region", { name: /今日の無料10問はここまで|10問中 [5-9]問正解|10問中 10問正解/ });
+    const plan = screen.getByRole("link", { name: /月額プランで続きを解く/ });
     const start = new URL(plan.getAttribute("href")!, window.location.origin);
     expect(start.pathname).toBe("/billing/start");
     const resume = start.searchParams.get("returnTo");
     expect(resume).toBe(`/quiz?mode=year&exam=fp3&question=${fp[5].id}`);
-    expect(limit).toHaveTextContent("毎月自動更新。解約は契約管理から。");
-    expect(limit).toHaveTextContent("月額プランは演習回数が無制限になり、広告も出なくなります。");
+    expect(limit).toHaveTextContent("無料期間中の解約は請求なし。解約は契約管理から。");
+    expect(limit).toHaveTextContent("何問でも解けて、広告なし。");
     expect(limit).not.toHaveTextContent("このボタンだけで課金は始まりません");
     expect(screen.queryByRole("link", { name: "保存済みの履歴を無料で復習する" })).toBeNull();
     expect(document.activeElement).toHaveAttribute("aria-label", "本日の無料演習の終了");
@@ -140,13 +141,13 @@ describe("QuizClient with the real player and local learning stores", () => {
     expect(sessionStorage.getItem(LS_KEYS.studyReward)).toBe(reward);
     expect(JSON.parse(localStorage.getItem(LS_KEYS.studyRewardPreferences)!)).toEqual({ closed: false, paused: true });
     expect(createHistoryStore().getAllEntries().some(entry => entry.id === fp[5].id)).toBe(false);
-    expect(fetcher.mock.calls.every(([url]) => url.startsWith("/api/questions/next?") || url === "/api/billing/question" || url === "/api/questions/related" || url === "/api/auth/session" || url === "/api/funnel" || url === "/api/activity" || url === "/api/funnel/conversion")).toBe(true);
+    expect(fetcher.mock.calls.every(([url]) => url.startsWith("/api/questions/next?") || url === "/api/billing/question" || url === "/api/billing/exam-signups" || url.startsWith("/api/exam-schedule/") || url === "/api/questions/related" || url === "/api/auth/session" || url === "/api/funnel" || url === "/api/activity" || url === "/api/funnel/conversion")).toBe(true);
     expect(capture.mock.calls.filter(call => call[0] === "referral_landed")).toHaveLength(1);
     const limits = capture.mock.calls.filter(call => call[0] === "practice_free_limit_reached");
     expect(limits).toHaveLength(1);
     expect(limits[0][1]).toMatchObject({ utm_source: "tsugino_shikaku", utm_content: "fe.hero", reason: "last_free_question", free_daily: 10 });
     expect(capture.mock.calls.some(call => call[0] === "quiz_started" && call[1].utm_content === "fe.hero")).toBe(true);
-    const upgrade = screen.getByRole("link", { name: /月額プランに申し込む/ });
+    const upgrade = screen.getByRole("link", { name: /月額プランで続きを解く/ });
     upgrade.addEventListener("click", event => event.preventDefault());
     fireEvent.click(upgrade);
     expect(capture.mock.calls.some(call => call[0] === "practice_upgrade_clicked" && call[1].utm_content === "fe.hero")).toBe(true);
@@ -219,12 +220,12 @@ it("submits feedback at the wall, answers bonus questions 11-20, stops at 21 and
     expect(createHistoryStore().getAllEntries()).toHaveLength(n + 1);
     fireEvent.click(screen.getByRole("button", { name: "次の問題へ" }));
   }
-  await screen.findByRole("region", { name: "今日の無料10問はここまで" });
+  await screen.findByRole("region", { name: /今日の無料10問はここまで|10問中 [5-9]問正解|10問中 10問正解/ });
   expect(bonus.size).toBe(10);
   const saved = localStorage.getItem(LS_KEYS.history);
   first.unmount();
   render(<QuizClient billingGateEnabled poolIds={pool.map(q => q.id)} initialQuestionId={pool[20].id} mode="year" exam="fe" backHref="/fe" />);
-  await screen.findByRole("region", { name: "今日の無料10問はここまで" });
+  await screen.findByRole("region", { name: /今日の無料10問はここまで|10問中 [5-9]問正解|10問中 10問正解/ });
   expect(screen.queryByRole("radiogroup")).toBeNull();
   expect(localStorage.getItem(LS_KEYS.history)).toBe(saved);
   expect(bonus.size).toBe(10);

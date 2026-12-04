@@ -1,15 +1,17 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { examDateLabel } from "@/lib/billing/exam-end";
+import { billingDateTime, examDateLabel } from "@/lib/billing/exam-end";
 import type { SubscriptionManagement } from "@/lib/billing/subscription/domain";
 
 const periodLabel = (value: string) => new Intl.DateTimeFormat("ja-JP", {
   timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit",
 }).format(new Date(value));
 
-export function subscriptionEndingLabel(ending: Pick<SubscriptionManagement, "examDate" | "cancelAtPeriodEnd" | "periodEnd">) {
+export function subscriptionEndingLabel(ending: Pick<SubscriptionManagement, "examDate" | "cancelAtPeriodEnd" | "periodEnd" | "examEndsAt" | "examEndPending">) {
   if (ending.cancelAtPeriodEnd) return `${periodLabel(ending.periodEnd)}で終了（解約予約済み）`;
+  if (ending.examEndPending) return "自動終了の設定を確認しています。";
+  if (ending.examEndsAt && ending.examDate) return `${billingDateTime(ending.examEndsAt)}に自動終了（受験日 ${examDateLabel(ending.examDate)}）`;
   if (ending.examDate) return `${examDateLabel(ending.examDate)}で終了`;
   return "毎月更新・いつでも解約可";
 }
@@ -51,6 +53,8 @@ export function SubscriptionEnding({ initial, today }: { initial: SubscriptionMa
 
   return <section aria-label="契約の更新設定" className="space-y-3 rounded-xl border border-border px-4 py-3 text-sm">
     <p role="status" className="font-semibold">{ending ? subscriptionEndingLabel(ending) : "契約は終了しました"}</p>
+    {ending?.nextRenewal && <p>次回更新日 {billingDateTime(ending.nextRenewal.at)} · 月額{ending.nextRenewal.monthlyAmount.toLocaleString("ja-JP")}円（税込）</p>}
+    {ending?.examEndsAt && Date.parse(ending.examEndsAt) <= Date.parse(ending.periodEnd) && <p>次回の更新分の請求はありません。</p>}
     {ending && !ending.cancelAtPeriodEnd && (editing ? <form className="space-y-3 border-t border-border pt-3" onSubmit={save}>
       <fieldset className="space-y-1" disabled={busy}>
         <legend className="sr-only">契約の更新</legend>

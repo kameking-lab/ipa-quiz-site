@@ -11,12 +11,98 @@ class QualificationBridgeViewController: CAPBridgeViewController {
     #if ASC_CAPTURE && DEBUG && targetEnvironment(simulator)
     private var ascCapture: ASCCapture?
     #endif
+    #if canImport(GoogleMobileAds) && canImport(UserMessagingPlatform)
+    private let adPanel = UIView()
+    private var adPanelHeight: NSLayoutConstraint?
+    private var adPanelReserved = false
+
+    private func installAdPanel() {
+        guard NativeBannerAds.configured, let webView = webView else { return }
+        let container = UIView()
+        view = container
+        adPanel.backgroundColor = .secondarySystemBackground
+        adPanel.isHidden = true
+        for child in [webView as UIView, adPanel] {
+            child.translatesAutoresizingMaskIntoConstraints = false
+            container.addSubview(child)
+        }
+        let height = adPanel.heightAnchor.constraint(equalToConstant: 0)
+        adPanelHeight = height
+        NSLayoutConstraint.activate([
+            webView.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            webView.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+            webView.topAnchor.constraint(equalTo: container.topAnchor),
+            webView.bottomAnchor.constraint(equalTo: adPanel.topAnchor),
+            adPanel.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            adPanel.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+            adPanel.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+            height
+        ])
+    }
+
+    private func sizeAdPanel() {
+        adPanelHeight?.constant = adPanelReserved ? 110 + view.safeAreaInsets.bottom : 0
+    }
+
+    func reserveAdPanel() {
+        adPanelReserved = true
+        sizeAdPanel()
+    }
+
+    func showAdPanel(_ banner: UIView) {
+        // The ad has its own native area, with a non-interactive gap from the
+        // WebView's bottom navigation. It cannot cover the WebView.
+        if banner.superview === adPanel && !adPanel.isHidden { return }
+        reserveAdPanel()
+        adPanel.subviews.forEach { $0.removeFromSuperview() }
+        let report = UIButton(type: .system)
+        report.setTitle("広告を報告", for: .normal)
+        report.titleLabel?.font = .preferredFont(forTextStyle: .caption1)
+        report.addTarget(self, action: #selector(reportAd), for: .touchUpInside)
+        for child in [banner, report] {
+            child.translatesAutoresizingMaskIntoConstraints = false
+            adPanel.addSubview(child)
+        }
+        NSLayoutConstraint.activate([
+            banner.topAnchor.constraint(equalTo: adPanel.topAnchor, constant: 16),
+            banner.centerXAnchor.constraint(equalTo: adPanel.centerXAnchor),
+            banner.widthAnchor.constraint(equalToConstant: 320),
+            banner.heightAnchor.constraint(equalToConstant: 50),
+            report.topAnchor.constraint(equalTo: banner.bottomAnchor),
+            report.heightAnchor.constraint(equalToConstant: 44),
+            report.widthAnchor.constraint(greaterThanOrEqualToConstant: 88),
+            report.centerXAnchor.constraint(equalTo: adPanel.centerXAnchor)
+        ])
+        adPanel.isHidden = false
+    }
+
+    func removeAdPanel() {
+        adPanelReserved = false
+        sizeAdPanel()
+        adPanel.isHidden = true
+        adPanel.subviews.forEach { $0.removeFromSuperview() }
+    }
+
+    @objc private func reportAd() {
+        let alert = UIAlertController(title: "広告を報告",
+            message: "お問い合わせフォームに広告名と報告理由を記入してください。", preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "キャンセル", style: .cancel))
+        alert.addAction(UIAlertAction(title: "お問い合わせを開く", style: .default) { [weak self] _ in
+            guard let url = URL(string: "https://www.kakomon-ai.jp/contact") else { return }
+            self?.webView?.load(URLRequest(url: url))
+        })
+        present(alert, animated: true)
+    }
+    #endif
 
     // Capacitor paints the WebView systemBackground (white, or black in dark
     // mode) until index.html draws. Use the launch screen's colour instead so
     // LaunchScreen -> bundled splash -> web home never flashes white/black.
     override func viewDidLoad() {
         super.viewDidLoad()
+        #if canImport(GoogleMobileAds) && canImport(UserMessagingPlatform)
+        installAdPanel()
+        #endif
         let background = UIColor(named: "LaunchBackground")
             ?? UIColor(red: 0.969, green: 0.953, blue: 0.914, alpha: 1)
         view.backgroundColor = background
@@ -26,8 +112,18 @@ class QualificationBridgeViewController: CAPBridgeViewController {
 
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(QualificationBridgePlugin())
+        bridge?.registerPluginInstance(KakomonSpeech())
         bridge?.registerPluginInstance(TrackingTransparencyPlugin())
+        #if canImport(GoogleMobileAds) && canImport(UserMessagingPlatform)
+        if NativeBannerAds.configured { bridge?.registerPluginInstance(NativeBannerAds()) }
+        #endif
         bridge?.registerPluginInstance(StudyReviewPlugin())
+        bridge?.registerPluginInstance(StudyListening())
+        #if IOS104_SIM && DEBUG && targetEnvironment(simulator)
+        if Ios104Simulation.isActive {
+            bridge?.registerPluginInstance(Ios104Simulation())
+        }
+        #endif
         #if ASC_CAPTURE && DEBUG && targetEnvironment(simulator)
         if ASCCapture.isActive, let webView = webView {
             // Let the existing capture helper decide when to leave the bundled screen.
@@ -39,12 +135,30 @@ class QualificationBridgeViewController: CAPBridgeViewController {
         #endif
     }
 
+    #if IOS104_SIM && DEBUG && targetEnvironment(simulator)
+    private var openedFixture = false
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        let maxText = traitCollection.preferredContentSizeCategory == .accessibilityExtraExtraExtraLarge ||
+            ProcessInfo.processInfo.arguments.contains("-ios104-max-text")
+        let resize = maxText ? "?textScale=max" : ""
+        guard Ios104Simulation.isActive, !openedFixture,
+              let url = URL(string: "capacitor://localhost/ios104/index.html" + resize) else { return }
+        openedFixture = true
+        webView?.load(URLRequest(url: url))
+    }
+    #endif
+
     // The WebView is edge-to-edge (contentInset "never"). Publish the real
     // status bar / Dynamic Island and home-indicator insets to CSS as
     // --native-safe-top/bottom so pages never depend on env() alone
     // (app/globals.css takes the larger of the two).
     override func viewSafeAreaInsetsDidChange() {
         super.viewSafeAreaInsetsDidChange()
+        #if canImport(GoogleMobileAds) && canImport(UserMessagingPlatform)
+        sizeAdPanel()
+        #endif
         guard let webView = webView else { return }
         let insets = view.safeAreaInsets
         let source = "(function(){function f(){var r=document.documentElement;if(!r){return false;}"
@@ -87,6 +201,8 @@ public class StudyReviewPlugin: CAPPlugin, CAPBridgedPlugin {
             guard let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
                   !version.isEmpty, !versions.contains(version),
                   calendar.startOfDay(for: firstUse) < calendar.startOfDay(for: now),
+                  !(defaults.array(forKey: "practice-interstitial.displays") as? [Date] ?? []).contains(where: { calendar.isDate($0, inSameDayAs: now) }),
+                  !StudyListening.blocksInterstitial,
                   let host = self.bridge?.viewController, host.presentedViewController == nil,
                   let scene = host.viewIfLoaded?.window?.windowScene, scene.activationState == .foregroundActive else {
                 call.resolve(["requested": false])
@@ -94,6 +210,7 @@ public class StudyReviewPlugin: CAPPlugin, CAPBridgedPlugin {
             }
             versions.append(version)
             defaults.set(versions, forKey: self.requestedVersionsKey)
+            defaults.set(now, forKey: "study-review.last-request")
             if #available(iOS 16.0, *) {
                 AppStore.requestReview(in: scene)
             } else {

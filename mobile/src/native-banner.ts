@@ -5,14 +5,19 @@ import type { TrackingStatus } from "./tracking";
 import { setStudyReviewAdActive, studyReviewAdDelay } from "./study-review";
 
 type BannerMode = "personalized" | "nonPersonalized";
+export type InterstitialResult = { dismissed: boolean; showPlanHint?: boolean };
 export interface NativeBannerBridge {
-  config(): Promise<{ enabled: boolean; privacyOptionsRequired: boolean }>;
+  config(): Promise<{ enabled: boolean; privacyOptionsRequired: boolean; interstitialEnabled?: boolean }>;
   prepareBanner(options: { productId: string }): Promise<{ consent: boolean; tracking?: TrackingStatus }>;
   showBanner(options: { mode: BannerMode }): Promise<void>;
-  hideBanner(): Promise<void>;
+  hideBanner(options?: { retain: boolean }): Promise<void>;
+  preloadInterstitial(options: { productId: string }): Promise<{ loaded: boolean }>;
+  interstitialReady(options: { productId: string }): Promise<{ ready: boolean }>;
+  showInterstitial(options: { productId: string }): Promise<InterstitialResult>;
+  cancelInterstitial(options: { pause: boolean }): Promise<void>;
   privacyOptions(): Promise<void>;
 }
-const NativeBanner = registerPlugin<NativeBannerBridge>("KakomonBannerAds");
+export const NativeBanner = registerPlugin<NativeBannerBridge>("KakomonBannerAds");
 let bannerGeneration = 0;
 let preparation: Promise<unknown> = Promise.resolve();
 const bannerHiddenEvent = "native:banner-hidden";
@@ -23,7 +28,7 @@ export function isBannerPage(root: { querySelector(selectors: string): Element |
 }
 
 export async function loadFreeBanner(
-  bridge: NativeBannerBridge,
+  bridge: Pick<NativeBannerBridge, "config" | "prepareBanner" | "showBanner">,
   access: Pick<MobileEntitlement, "entitled" | "source"> | null,
   productId: string,
   current: () => boolean,
@@ -42,16 +47,31 @@ export async function loadFreeBanner(
   return current();
 }
 
-function hasNativeBanner() {
+export function hasNativeBanner() {
   return Capacitor.getPlatform() === "ios" && Capacitor.isPluginAvailable("KakomonBannerAds");
 }
 
-export function hideNativeBanner() {
+export async function verifyFreeNativeAccess(userId: string | null, productId: string, signal: AbortSignal) {
+  // GET can fall back to cached study rights during a RevenueCat outage.
+  const response = await fetch("/api/mobile/entitlement", { method: "POST", cache: "no-store", signal });
+  if (!response.ok) return false;
+  const result = await response.json() as {
+    entitlement?: MobileEntitlement;
+    requiresAppLogin?: boolean;
+    configuration?: { sdkKey?: string; productId?: string };
+  } | null;
+  if (!result || result.requiresAppLogin) return false;
+  const { entitlement, configuration } = result;
+  return entitlement?.userId === userId && entitlement.entitled === false && entitlement.source === "free" &&
+    (userId === null || !!entitlement.appUserId) && !!configuration?.sdkKey && configuration.productId === productId;
+}
+
+export function hideNativeBanner(retain = false) {
   bannerGeneration += 1;
   if (!hasNativeBanner()) return;
   setStudyReviewAdActive(false);
   window.dispatchEvent(new Event(bannerHiddenEvent));
-  void NativeBanner.hideBanner().catch(() => {});
+  void (retain ? NativeBanner.hideBanner({ retain }) : NativeBanner.hideBanner()).catch(() => {});
 }
 
 export function useNativeBanner(access: MobileEntitlement | null, productId: string, eligible: boolean, pathname: string) {
@@ -67,18 +87,19 @@ export function useNativeBanner(access: MobileEntitlement | null, productId: str
       setForeground(value => value + 1);
     };
     const restorePage = (event: PageTransitionEvent) => { if (event.persisted) refreshVisibility(); };
+    const hideImmediately = () => hideNativeBanner();
     const hideLink = () => setRequestedPath(null);
     document.addEventListener("visibilitychange", refreshVisibility);
-    window.addEventListener("offline", hideNativeBanner);
+    window.addEventListener("offline", hideImmediately);
     window.addEventListener("online", refreshVisibility);
-    window.addEventListener("pagehide", hideNativeBanner);
+    window.addEventListener("pagehide", hideImmediately);
     window.addEventListener("pageshow", restorePage);
     window.addEventListener(bannerHiddenEvent, hideLink);
     return () => {
       document.removeEventListener("visibilitychange", refreshVisibility);
-      window.removeEventListener("offline", hideNativeBanner);
+      window.removeEventListener("offline", hideImmediately);
       window.removeEventListener("online", refreshVisibility);
-      window.removeEventListener("pagehide", hideNativeBanner);
+      window.removeEventListener("pagehide", hideImmediately);
       window.removeEventListener("pageshow", restorePage);
       window.removeEventListener(bannerHiddenEvent, hideLink);
     };
@@ -88,9 +109,12 @@ export function useNativeBanner(access: MobileEntitlement | null, productId: str
       entitled !== false || source !== "free" || userId === undefined) return;
     let abort: AbortController | undefined;
     let retryAfterReview: number | undefined;
+    const canRetain = () => location.pathname !== pathname && navigator.onLine && !document.hidden;
+    const isAllowed = () => location.pathname === pathname && isBannerPage(document) &&
+      !document.querySelector("dialog[open]");
     const update = () => {
-      if (!isBannerPage(document)) {
-        if (abort) { abort.abort(); abort = undefined; hideNativeBanner(); }
+      if (!isAllowed()) {
+        if (abort) { abort.abort(); abort = undefined; hideNativeBanner(canRetain()); }
         return;
       }
       if (abort) return;
@@ -106,20 +130,10 @@ export function useNativeBanner(access: MobileEntitlement | null, productId: str
       abort = attempt;
       const generation = bannerGeneration;
       const current = () => generation === bannerGeneration && !attempt.signal.aborted &&
-        !document.hidden && navigator.onLine && isBannerPage(document) && studyReviewAdDelay() === 0;
+        !document.hidden && navigator.onLine && isAllowed() && studyReviewAdDelay() === 0;
       void loadFreeBanner(NativeBanner, { entitled, source }, productId, current, async () => {
-        // GET can fall back to cached study rights during a RevenueCat outage.
         const timeout = window.setTimeout(() => attempt.abort(), 12_000);
-        const result = await fetch("/api/mobile/entitlement", { method: "POST", cache: "no-store", signal: attempt.signal })
-          .then(response => response.ok ? response.json() : null).finally(() => clearTimeout(timeout)) as {
-          entitlement?: MobileEntitlement;
-          requiresAppLogin?: boolean;
-          configuration?: { sdkKey?: string; productId?: string };
-        } | null;
-        if (!result || result.requiresAppLogin) return false;
-        const { entitlement, configuration } = result;
-        return entitlement?.userId === userId && entitlement.entitled === false && entitlement.source === "free" &&
-          (userId === null || !!entitlement.appUserId) && !!configuration?.sdkKey && configuration.productId === productId;
+        return verifyFreeNativeAccess(userId, productId, attempt.signal).finally(() => clearTimeout(timeout));
       }, () => setStudyReviewAdActive(true)).then(requested => {
         if (requested && current()) setRequestedPath(pathname);
       }).catch(() => {
@@ -128,13 +142,13 @@ export function useNativeBanner(access: MobileEntitlement | null, productId: str
     };
     const observer = new MutationObserver(update);
     observer.observe(document.documentElement, {
-      childList: true, subtree: true, attributes: true, attributeFilter: ["content", "data-native-banner-exclude", "data-native-banner-page"],
+      childList: true, subtree: true, attributes: true, attributeFilter: ["content", "data-native-banner-exclude", "data-native-banner-page", "open"],
     });
     update();
     return () => {
       observer.disconnect();
       window.clearTimeout(retryAfterReview);
-      if (abort) { abort.abort(); hideNativeBanner(); }
+      if (abort) { abort.abort(); hideNativeBanner(canRetain()); }
     };
   }, [eligible, entitled, source, userId, productId, pathname, foreground]);
   return eligible && entitled === false && source === "free" && requestedPath === pathname;

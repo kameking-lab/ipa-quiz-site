@@ -23,7 +23,7 @@ export function AppStorePromoClient({ className, hideOnHome = false }: { classNa
   const pathname = usePathname();
   // トップで本文側（HomeAppPromo）にバッジが出るのは iPhone/iPad だけなので、その時だけフッターでは重ねて出さない。
   // PC のトップではフッターのバッジを残す。
-  if (!browser || (hideOnHome && pathname === "/" && isAppleMobile())) return null;
+  if (!browser || pathname === "/billing/start" || (hideOnHome && pathname === "/" && isAppleMobile())) return null;
 
   return (
     <div className={cn("native-app-hidden", className)}>

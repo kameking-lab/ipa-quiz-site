@@ -32,3 +32,24 @@ export function trialStats(accounts: readonly Account[]): TrialStats {
   }
   return s;
 }
+
+export function checkoutBillingStats(accounts: readonly Account[]) {
+  const blank = () => ({ checkout: 0, charged: 0, noCharge: 0, unknown: 0 });
+  const totals = { exam: blank(), monthly: blank() };
+  for (const account of accounts) {
+    const paid = Object.values(account.invoices).filter(invoice => invoice.paid && invoice.payments.length);
+    const initialPaid = new Set(paid.filter(invoice => invoice.initial).map(invoice => invoice.subscriptionId));
+    for (const signup of Object.values(account.signups)) {
+      if (!signup.sessionId && !signup.subscriptionId) continue;
+      const plan = signup.examEndAt ? totals.exam : totals.monthly;
+      plan.checkout++;
+      const contract = signup.subscriptionId ? account.contracts[signup.subscriptionId] : undefined;
+      const latestSignupTime = Date.parse(signup.createdAt) / 1000 + 23 * 3600;
+      if (signup.checkoutPayment === "paid" || signup.subscriptionId && initialPaid.has(signup.subscriptionId)
+        || contract?.trialRevoked && paid.some(invoice => invoice.subscriptionId === contract.id && invoice.periodStart <= latestSignupTime)) plan.charged++;
+      else if (signup.checkoutPayment === "no_payment_required" && !contract?.trialRevoked) plan.noCharge++;
+      else plan.unknown++;
+    }
+  }
+  return totals;
+}

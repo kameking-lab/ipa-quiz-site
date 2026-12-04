@@ -1,7 +1,7 @@
 import "server-only";
 import { createHmac } from "node:crypto";
 import { jstDay } from "./domain";
-import { FUNNEL_EVENTS, type FunnelEvent } from "./funnel-events";
+import { FUNNEL_EVENTS, LIMIT_COHORTS, LIMIT_COHORT_EVENTS, isLimitCohortEvent, type FunnelEvent, type LimitCohort } from "./funnel-events";
 import { attributionQualification, normalizeAttribution, type FunnelAttribution } from "./attribution";
 import { retentionCache } from "@/lib/kv/retention";
 
@@ -43,7 +43,7 @@ async function pipeline(store: { url: string; token: string }, commands: string[
  * so an un-awaited write can be lost. Counting never breaks the user's action,
  * so failures resolve to false.
  */
-export async function recordFunnel(event: FunnelEvent, visitor: string, now = Date.now(), attribution?: FunnelAttribution | null): Promise<boolean> {
+export async function recordFunnel(event: FunnelEvent, visitor: string, now = Date.now(), attribution?: FunnelAttribution | null, cohort?: LimitCohort): Promise<boolean> {
   if (!FUNNEL_EVENTS.includes(event) || !visitor) return false;
   const store = kv();
   if (!store) return false;
@@ -62,6 +62,7 @@ export async function recordFunnel(event: FunnelEvent, visitor: string, now = Da
     };
     const member = funnelVisitor(visitor, day);
     add(key, member);
+    if (cohort && isLimitCohortEvent(event)) add(`${key}:limit:${cohort}`, member);
     const touch = normalizeAttribution(attribution);
     if (touch) {
       const group = `${touch.utm_source}:${touch.utm_content}`;
@@ -168,4 +169,22 @@ export async function readFunnel(days: number, now = Date.now()): Promise<{ avai
     }
     return { available: true, days: result };
   } catch { return { available: false, days: result }; }
+}
+
+/** Additional reads are bounded to eight set cardinalities per day. */
+export async function readLimitCohorts(days: number, now = Date.now()) {
+  const store = kv();
+  const unavailable = { available: false, rows: [] };
+  if (!store) return unavailable;
+  const entries = funnelDays(days, now).flatMap(day => LIMIT_COHORTS.flatMap(cohort => LIMIT_COHORT_EVENTS.map(event => ({
+    day, cohort, event, key: `${funnelKey(day, event)}:limit:${cohort}`,
+  }))));
+  try {
+    const response = await pipeline(store, entries.map(({ key }) => ["SCARD", key]), 3000);
+    if (!response.ok) return unavailable;
+    const counts: { result?: unknown }[] = await response.json();
+    if (!Array.isArray(counts) || counts.length !== entries.length || counts.some(count => !Number.isSafeInteger(count?.result) || Number(count.result) < 0)) return unavailable;
+    const rows = entries.map(({ day, cohort, event }, index) => ({ day, cohort, event, count: Number(counts[index].result) }));
+    return { available: true, rows };
+  } catch { return unavailable; }
 }

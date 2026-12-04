@@ -19,7 +19,7 @@ it("records a confirmed checkout once, with UTM and test realm, without sending 
   vi.stubGlobal("fetch", fetcher);
   vi.stubGlobal("location", { ...window.location, replace: vi.fn() });
   render(<AutoCheckout terms="test" returnTo={null} fallback="/billing" today="2026-11-19" testMode />);
-  fireEvent.click(screen.getByRole("radio", { name: "自動で終わらせない" }));
+  fireEvent.click(screen.getByRole("radio", { name: "毎月更新" }));
   fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
   await waitFor(() => expect(capture.mock.calls.some(call => call[0] === "checkout_started")).toBe(true));
   const events = capture.mock.calls.filter(call => call[0] === "checkout_started");
@@ -31,7 +31,7 @@ it("records a confirmed checkout once, with UTM and test realm, without sending 
 it("does not count a failed checkout", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error: "sign_in_required" }, { status: 401 })));
   render(<AutoCheckout terms="test" returnTo={null} fallback="/billing" today="2026-11-19" />);
-  fireEvent.click(screen.getByRole("radio", { name: "自動で終わらせない" }));
+  fireEvent.click(screen.getByRole("radio", { name: "毎月更新" }));
   fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
   await screen.findByRole("alert");
   expect(capture.mock.calls.some(call => call[0] === "checkout_started")).toBe(false);

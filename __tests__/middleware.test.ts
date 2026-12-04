@@ -121,6 +121,14 @@ describe("admin middleware — /admin/exam-usage is Basic-Auth protected", () =>
   });
 });
 
+it.each(["/admin/billing-signups", "/admin/billing-signups/change"])("protects the exam signup switch at %s", path => {
+  process.env.ADMIN_BASIC_USER = REAL_USER;
+  process.env.ADMIN_BASIC_PASS = REAL_PASS;
+  const url = `https://www.kakomon-ai.jp${path}`;
+  expect(middleware(new NextRequest(url)).status).toBe(401);
+  expect(middleware(new NextRequest(url, { headers: { authorization: basic(REAL_USER, REAL_PASS) } })).status).toBe(200);
+});
+
 /**
  * 410 Gone — 後継ページの無い削除済みルートはクローラに「もう辿らなくてよい」と
  * 明示するため 410 を返す。301（後継あり）は next.config.ts の redirects() 側。

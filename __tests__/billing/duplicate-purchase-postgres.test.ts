@@ -104,6 +104,59 @@ it("finds a member's elapsed exam cutoff independently of their checkout selecti
   await sql.query("UPDATE billing_subscription_account SET payload=$1::jsonb WHERE user_id=$2", [JSON.stringify(a), a.userId]);
   expect(await store.examEndsToReconcile(config.mode, date)).toEqual([]);
 });
+it("also scans an active exam signup with a legacy description and a terminal old refund review", async () => {
+  const f = await monthlyFixture();
+  await f.send();
+  const a = f.account();
+  const [signup] = Object.values(a.signups);
+  const [sub] = Object.values(a.contracts);
+  const date = Math.floor(now.getTime() / 1000);
+  Object.assign(signup, { examFullMonth: true, examEndAt: date + 86400, examEndApplied: true });
+  Object.assign(sub, { memberEnding: { kind: "renew" }, examFullMonthEnd: date + 172800 });
+  const save = () => sql.query(`INSERT INTO billing_subscription_account(user_id,mode,source_instance,payload) VALUES ($1,$2,$3,$4::jsonb)
+    ON CONFLICT (user_id,mode) DO UPDATE SET payload=EXCLUDED.payload`, [a.userId, a.mode, a.sourceInstance, JSON.stringify(a)]);
+  const expected = [{ user_id: a.userId, signup_id: signup.id }];
+  await save();
+  expect(await store.examEndsToReconcile(config.mode, date)).toEqual(expected);
+  signup.examDescriptionChecked = true;
+  await save();
+  expect(await store.examEndsToReconcile(config.mode, date)).toEqual([]);
+  sub.status = "canceled";
+  signup.examFinalChecked = true;
+  signup.examChargeReviews = { in_old: "notified" };
+  await save();
+  expect(await store.examEndsToReconcile(config.mode, date)).toEqual(expected);
+  signup.examChargeReviews.in_old = "resolved";
+  await save();
+  expect(await store.examEndsToReconcile(config.mode, date)).toEqual([]);
+});
+it("selects due trial reconciliation for an ordinary monthly order", async () => {
+  const f = await monthlyFixture();
+  await f.send();
+  const a = f.account();
+  const [signup] = Object.values(a.signups);
+  const [sub] = Object.values(a.contracts);
+  const date = Math.floor(now.getTime() / 1000);
+  const save = () => sql.query(`INSERT INTO billing_subscription_account(user_id,mode,source_instance,payload) VALUES ($1,$2,$3,$4::jsonb)
+    ON CONFLICT (user_id,mode) DO UPDATE SET payload=EXCLUDED.payload`, [a.userId, a.mode, a.sourceInstance, JSON.stringify(a)]);
+  const expected = [{ user_id: a.userId, signup_id: signup.id }];
+  signup.trialCardCheck = { status: "pending", reason: "trial_card_fingerprint", notified: true, retryUntil: date + 86400 };
+  await save();
+  expect(await store.examEndsToReconcile(config.mode, date)).toEqual(expected);
+  signup.examEndCheckAt = date + 60;
+  await save();
+  expect(await store.examEndsToReconcile(config.mode, date)).toEqual([]);
+  signup.trialCardCheck = { status: "duplicate", reason: "trial_card_duplicate" };
+  await save();
+  expect(await store.examEndsToReconcile(config.mode, date + 60)).toEqual(expected);
+  signup.trialCardCheck.notified = true;
+  a.trialEndJobs = { [sub.id]: "evt_retry" };
+  await save();
+  expect(await store.examEndsToReconcile(config.mode, date + 60)).toEqual(expected);
+  delete a.trialEndJobs[sub.id];
+  await save();
+  expect(await store.examEndsToReconcile(config.mode, date + 60)).toEqual([]);
+});
 it.each(["web", "app-store"] as const)("recovers an elapsed contract on the verified alternate login before %s purchase", async channel => {
   const f = await monthlyFixture();
   await f.send();

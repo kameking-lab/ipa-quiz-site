@@ -101,6 +101,19 @@ export function isStudyReminderId(id: number) {
   return Number.isInteger(id) && id >= FIRST_STUDY_REMINDER_ID && id < FIRST_STUDY_REMINDER_ID + NOTIFICATION_LIMIT - 1;
 }
 
+export function nextFreePracticeReminder(now: Date) {
+  const next = new Date(now);
+  next.setDate(next.getDate() + 1);
+  const hour = now.getHours();
+  if (hour >= 22 || hour < 8) next.setHours(8, 0, 0, 0);
+  else next.setSeconds(0, 0);
+  return next;
+}
+
+export function sameReminderDay(left: Date, right: Date) {
+  return localDay(left) === localDay(right);
+}
+
 export function studyReminderTap(actionId: string, notification: { id: number; extra?: unknown }) {
   const extra = notification.extra;
   if (actionId !== "tap" || !isStudyReminderId(notification.id) || !extra || typeof extra !== "object" ||

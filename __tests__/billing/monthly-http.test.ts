@@ -13,7 +13,9 @@ import { POST as portal } from "@/app/api/billing/portal/route";
 import { POST as checkout } from "@/app/api/billing/checkout/route";
 import { GET as status } from "@/app/api/billing/status/route";
 import { PATCH as ending } from "@/app/api/billing/ending/route";
+import { POST as signupSwitch } from "@/app/admin/billing-signups/change/route";
 import { monthlyTerms } from "@/lib/billing/subscription/service";
+import { examSignupState } from "@/lib/billing/subscription/exam-signups";
 const secret = "whsec_public_fixture_only";
 function request(event: unknown, valid = true) {
   const body = JSON.stringify(event), time = Math.floor(Date.now() / 1000);
@@ -52,6 +54,47 @@ describe("signed monthly HTTP handler -> adapter -> service -> transactional mem
     const f = await monthlyStripeFixture(); wiring.runtime = f; await webhook(request(f.event()));
     const before = JSON.stringify([...f.store.accounts]); await status(new Request("http://localhost:3338/api/billing/status"));
     expect(JSON.stringify([...f.store.accounts])).toBe(before);
+  });
+  it("stops new exam Checkout from the admin form while a prepaid booking can finish", async () => {
+    const f = await monthlyStripeFixture({ examFullMonth: true, examEndAt: Date.parse("2026-02-03T15:00:00Z") / 1000 });
+    wiring.runtime = f;
+    vi.stubEnv("KV_REST_API_URL", "https://kv.example.invalid");
+    vi.stubEnv("KV_REST_API_TOKEN", "fake-kv-fixture");
+    let stored: string | null = null;
+    vi.stubGlobal("fetch", vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+      expect(url).toBe("https://kv.example.invalid");
+      expect(init?.cache).toBe("no-store");
+      const [command, key, value, ...options] = JSON.parse(init?.body as string);
+      expect(command).toBe("SET");
+      expect(key).toBe("billing:exam-signups:stripe-test:monthly-fixture");
+      if (options.length) {
+        expect(options).toEqual(["NX", "GET"]);
+        const previous = stored;
+        stored ??= value;
+        return Response.json({ result: previous });
+      }
+      stored = value;
+      return Response.json({ result: "OK" });
+    }));
+    const change = (state: string, origin = "http://localhost:3338") => new Request("http://localhost:3338/admin/billing-signups/change", {
+      method: "POST", headers: { origin }, body: new URLSearchParams({ state }),
+    });
+    expect(await examSignupState(f.config)).toBe("open");
+    expect((await signupSwitch(change("paused", "https://example.invalid"))).status).toBe(403);
+    expect((await signupSwitch(change("paused"))).status).toBe(303);
+    expect(await examSignupState(f.config)).toBe("paused");
+    const response = await checkout(new Request("http://localhost:3338/api/billing/checkout", {
+      method: "POST", headers: { origin: "http://localhost:3338" },
+      body: JSON.stringify({ terms: monthlyTerms(f.config), examDate: "2026-02-03" }),
+    }));
+    expect(response.status).toBe(409);
+    expect(await response.json()).toEqual({ error: "exam_signup_paused" });
+    expect((await webhook(request(f.event()))).status).toBe(200);
+    expect(await f.service.status("alice")).toMatchObject({
+      entitled: true, management: { examEndsAt: "2026-02-28T00:00:00.000Z" },
+    });
+    expect((await signupSwitch(change("open"))).status).toBe(303);
+    expect(await examSignupState(f.config)).toBe("open");
   });
   it("only the signed-in member can change renewal, including while sales are closed", async () => {
     const f = await monthlyStripeFixture(); wiring.runtime = f;

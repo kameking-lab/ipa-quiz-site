@@ -1,4 +1,48 @@
 workflows:
+  kakomon-ios104-simulator:
+    name: Kakomon AI - iOS 1.0.4 Simulator QA
+    instance_type: mac_mini_m2
+    max_build_duration: 50
+    environment:
+      node: "22"
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install dependencies without production configuration
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR"
+          npx --yes pnpm@10.33.0 install --frozen-lockfile --ignore-scripts
+          cd mobile
+          npm ci --no-audit --no-fund
+      - name: Build the Debug-only simulator fixture
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR/mobile"
+          export PYTHONPATH=scripts
+          node node_modules/vite/bin/vite.js build --config tests/ios104/vite.config.mts
+          python3 tests/ios104/simulate.py --make-audio
+          # The test fixture opens from its own path after the native bridge loads.
+          mkdir -p dist
+          printf '%s\n' '<!doctype html><meta charset=utf-8><title>iOS 1.0.4 Simulator QA</title>' > dist/index.html
+          # Google sample IDs; no production ad units or credentials.
+          export MOBILE_ADS_ENABLED=true MOBILE_ADS_NATIVE_CONSENT_READY=true
+          export MOBILE_GAD_APPLICATION_ID=ca-app-pub-3940256099942544~1458002511
+          export MOBILE_ADMOB_BANNER_ID=ca-app-pub-3940256099942544/2934735716
+          export MOBILE_ADMOB_INTERSTITIAL_ID=ca-app-pub-3940256099942544/4411468910
+          npm run ios:prepare
+          ruby tests/ios104/configure.rb
+      - name: Verify remote commands and run the simulator journey in three sizes
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR/mobile"
+          mkdir -p build/ios104-simulator
+          xcrun swiftc ios-assets/StudyPlaybackRules.swift tests/ios104/PlaybackRuleChecks.swift -o build/ios104-rules
+          build/ios104-rules | tee build/ios104-simulator/remote-command-tests.log
+          PYTHONPATH=scripts python3 tests/ios104/simulate.py
+    artifacts:
+      - mobile/build/ios104-simulator/**/*
+
   kakomon-ios-testflight:
     name: Kakomon AI - TestFlight
     instance_type: mac_mini_m2

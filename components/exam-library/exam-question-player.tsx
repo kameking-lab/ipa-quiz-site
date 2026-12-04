@@ -606,14 +606,14 @@ export function ExamQuestionPlayer({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [current, moveNext, selectChoice, submitAnswer, submitted, view]);
 
-  if (!nativePermission.allowed) return <NativeAccessState permission={nativePermission}/>;
+  if (!nativePermission.allowed) return <NativeAccessState permission={nativePermission} exam={paceSession?.exam ?? hubSlug}/>;
   const blockedNavigation = !paceSession && <nav aria-label="問題と結果" className="flex flex-wrap gap-4">
     <button type="button" disabled={index <= 0} onClick={() => goTo(index - 1)}>前の問題</button>
     <button type="button" disabled={index >= roundIds.length - 1} onClick={() => goTo(index + 1)}>次の問題</button>
     <button type="button" onClick={showSummary}>結果を見る</button>
   </nav>;
   if (contentPending && contentError === "daily_limit") return <>
-    <PracticeDailyLimit resumeHref={location.pathname + location.search} freeDaily={freeDaily}
+    <PracticeDailyLimit resumeHref={location.pathname + location.search} exam={paceSession?.exam ?? hubSlug} freeDaily={freeDaily}
       onUnlocked={() => setContentAttempt(n => n + 1)} />
     {!paceSession && <div className="study-column pb-6">{blockedNavigation}</div>}
   </>;

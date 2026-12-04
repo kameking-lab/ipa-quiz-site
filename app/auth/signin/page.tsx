@@ -56,6 +56,8 @@ export default async function SignInPage({
   const errorMessage = sp.error ? friendlyAuthError(sp.error) : null;
   // On the way to Checkout: the provider buttons only, then straight on to payment.
   const forPurchase = callbackUrl === "/billing" || callbackUrl.startsWith("/billing?") || callbackUrl === "/billing/start" || callbackUrl.startsWith("/billing/start?");
+  const target = new URL(callbackUrl, "https://www.kakomon-ai.jp");
+  const fromLimit = target.pathname === "/billing/start" && target.searchParams.get("from") === "limit";
   const nativeLogin=callbackUrl.startsWith("/api/mobile/auth/complete?");
 
   const providerIds = new Set(
@@ -65,16 +67,16 @@ export default async function SignInPage({
 
   return (
     <NativeSignInBoundary returnTo={callbackUrl} switchAccount={switchAccount}>
-    <main className="relative flex flex-1 items-center justify-center px-4 py-8 sm:py-12">
+    <main className={`relative flex flex-1 justify-center px-4 ${fromLimit ? "p3-page p3-limit items-start py-6 sm:py-10" : "items-center py-8 sm:py-12"}`}>
 
       <div className="relative w-full max-w-md">
         {/* Hero */}
-        <div className="mb-8 text-center">
+        <div className={fromLimit ? "mb-5 text-center" : "mb-8 text-center"}>
           {forPurchase && <><PurchaseSignInBeacon /><span data-purchase-focus hidden /></>}
           <h1 className="text-balance text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            {switchAccount ? "もう一度ログイン" : forPurchase ? "ログインして決済へ" : reauthenticate ? "もう一度ログイン" : "過去問AIにログイン"}
+            {switchAccount ? "もう一度ログイン" : fromLimit ? "ログインして続ける" : forPurchase ? "ログインして決済へ" : reauthenticate ? "もう一度ログイン" : "過去問AIにログイン"}
           </h1>
-
+          {fromLimit && <p className="mt-2 text-sm text-muted-foreground">ログインだけでは請求されません。</p>}
         </div>
 
         {/* Card */}
@@ -93,6 +95,7 @@ export default async function SignInPage({
           {providerIds.size > 0 || appReviewConfig() ? (
             <>
               <SignInButtons
+                forPurchase={forPurchase}
                 reauthenticate={reauthenticate}
                 clearSession={clearSession}
                 callbackUrl={callbackUrl}

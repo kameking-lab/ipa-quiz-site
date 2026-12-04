@@ -3,8 +3,8 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import { BillingError } from "../domain";
 import { refundState } from "../finance";
-import { examDateBeforeEnd, examDateLabel, nextJstDate } from "../exam-end";
-import { stripeMinimumYenCharge, terminal, type EndingChange, type Invoice, type MemberEnding, type MonthlyConfig, type MonthlyProvider, type Observation, type Payment, type Signup, type Target, type WebhookObservationHint } from "./domain";
+import { examCheckoutWindowEnd, examDateBeforeEnd, examDateLabel, fullMonthExamFixedDates, fullMonthExamPaymentTerms, fullMonthExamQuoteLabels, monthlyBoundaryAtOrAfter, nextJstDate, trialFirstChargeAt } from "../exam-end";
+import { holdsPayment, invoiceCardOutstanding, stripeMinimumYenCharge, terminal, type DisputeState, type EndingChange, type FullMonthEndCheck, type Invoice, type MemberEnding, type MonthlyConfig, type MonthlyProvider, type Observation, type Payment, type Signup, type Target, type WebhookObservationHint } from "./domain";
 
 const id = z.string().regex(/^[a-z]+_[A-Za-z0-9_]+$/);
 const money = z.number().int().nonnegative();
@@ -17,11 +17,13 @@ const sessionTotals = { automatic_tax: automaticTaxOff, currency: z.literal("jpy
   total_details: z.object({ amount_tax: z.literal(0), amount_discount: z.literal(0), amount_shipping: z.literal(0) }) };
 const ref = z.union([id, z.object({ id })]).transform(v => typeof v === "string" ? v : v.id);
 const metadata = z.object({ signup_id: z.string().uuid(), source_instance: z.string(), terms_hash: z.string().length(64), exam_end_at: z.string().regex(/^\d{1,12}$/).optional(),
+  exam_billing: z.literal("full_month").optional(),
   member_ending: z.string().regex(/^(?:renew|cancel:\d{1,12}|exam:\d{1,12}:\d{1,12})$/).optional() });
 const priceSchema = z.object({ id, livemode: z.boolean(), currency: z.literal("jpy"), unit_amount: money,
   recurring: z.object({ interval: z.literal("month"), interval_count: z.literal(1), usage_type: z.literal("licensed") }),
   billing_scheme: z.literal("per_unit"), tax_behavior: z.enum(["inclusive", "unspecified"]) });
 const subscriptionSchema = z.object({ id, livemode: z.boolean(), customer: ref, metadata, default_payment_method: ref.nullable().optional(),
+  description: z.string().nullable().optional(),
   automatic_tax: automaticTaxOff, default_tax_rates: nullableNoTaxEntries.optional(),
   status: z.enum(["incomplete", "incomplete_expired", "trialing", "active", "past_due", "unpaid", "canceled", "paused"]),
   cancel_at_period_end: z.boolean(), cancel_at: seconds.nullable().optional(), ended_at: seconds.nullable().optional(), latest_invoice: ref.nullable(), trial_end: seconds.nullable().optional(),
@@ -30,21 +32,34 @@ const subscriptionSchema = z.object({ id, livemode: z.boolean(), customer: ref, 
   items: z.object({ has_more: z.literal(false), data: z.array(z.object({ id, quantity: z.literal(1), price: priceSchema, tax_rates: nullableNoTaxEntries,
     current_period_start: seconds, current_period_end: seconds })).length(1) }) });
 const sessionSchema = z.object({ id, livemode: z.boolean(), mode: z.literal("subscription"), customer: ref, ...sessionTotals,
+  expires_at: seconds.optional(),
+  payment_status: z.enum(["paid", "unpaid", "no_payment_required"]).optional(),
   metadata, client_reference_id: z.string().uuid(), status: z.enum(["open", "complete", "expired"]), subscription: ref.nullable() });
 const invoiceSchema = z.object({ id, livemode: z.boolean(), customer: ref, currency: z.literal("jpy"), total: money,
   automatic_tax: automaticTaxOff, default_tax_rates: noTaxEntries, total_taxes: nullableNoTaxEntries,
   amount_paid: money, amount_due: money, amount_remaining: money, starting_balance: z.number().int(),
+  auto_advance: z.boolean().optional(),
   ending_balance: z.number().int().nullable().optional(),
   collection_method: z.literal("charge_automatically"), billing_reason: z.enum(["subscription_create", "subscription_cycle"]),
   status: z.enum(["draft", "open", "paid", "uncollectible", "void"]),
   discounts: z.array(z.unknown()).max(0), pre_payment_credit_notes_amount: z.literal(0), post_payment_credit_notes_amount: z.literal(0),
   status_transitions: z.object({ finalized_at: seconds.nullable() }).optional(),
   parent: z.object({ type: z.literal("subscription_details"), subscription_details: z.object({ subscription: ref }) }) });
+const invoiceReason = z.object({ billing_reason: z.string().nullable() });
+const zeroChangeInvoice = invoiceSchema.extend({ billing_reason: z.literal("subscription_update"),
+  status: z.literal("paid"), total: z.literal(0), amount_paid: z.literal(0), amount_due: z.literal(0),
+  amount_remaining: z.literal(0) }).refine(i => i.ending_balance == null || i.ending_balance === i.starting_balance);
+const monthlyDescription = "過去問AI 月額プラン";
 const lineSchema = z.object({ id, amount: money, currency: z.literal("jpy"), quantity: z.literal(1), taxes: nullableNoTaxEntries,
   period: z.object({ start: seconds, end: seconds }),
   pricing: z.object({ type: z.literal("price_details"), price_details: z.object({ price: ref }) }),
   parent: z.object({ type: z.literal("subscription_item_details"), subscription_item_details: z.object({ subscription: ref, proration: z.boolean() }) }) });
 const paymentSchema = z.object({ id, livemode: z.boolean(), customer: ref, status: z.literal("succeeded"), amount: money, amount_received: money, currency: z.literal("jpy") });
+const disputeStatus = z.enum(["warning_needs_response", "warning_under_review", "warning_closed", "needs_response", "under_review", "won", "lost", "prevented"]);
+function disputeState(status: z.infer<typeof disputeStatus>): DisputeState {
+  if (status === "lost" || status === "prevented") return status;
+  return status === "won" || status === "warning_closed" ? "won" : "open";
+}
 const allocationSchema = z.object({ id, livemode: z.boolean(), invoice: ref, amount_paid: money, currency: z.literal("jpy"), status: z.literal("paid"),
   payment: z.object({ type: z.literal("payment_intent"), payment_intent: ref }) });
 const customerBalanceSchema = z.object({ id, livemode: z.boolean(), balance: z.number().int(), currency: z.literal("jpy").nullable() });
@@ -54,10 +69,16 @@ const balanceTransactionSchema = z.object({ id, livemode: z.boolean(), customer:
 
 const webhookEventSchema = z.object({ id, type: z.string(), livemode: z.boolean(),
   data: z.object({ object: z.object({ id }).passthrough() }) });
-function webhookEntryKind(type: string) {
+const examRenewalCreated = z.object({ billing_reason: z.literal("subscription_cycle"),
+  parent: z.object({ subscription_details: z.object({ metadata: z.object({
+    exam_billing: z.literal("full_month"), source_instance: z.string(),
+  }) }) }) });
+function webhookEntryKind(type: string, object: unknown, sourceInstance: string) {
   if (["checkout.session.completed", "checkout.session.expired", "checkout.session.async_payment_succeeded", "checkout.session.async_payment_failed"].includes(type)) return "session";
   if (["customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted", "customer.subscription.paused", "customer.subscription.resumed"].includes(type)) return "subscription";
   if (["invoice.paid", "invoice.payment_failed", "invoice.payment_action_required", "invoice.finalization_failed", "invoice.voided", "invoice.marked_uncollectible"].includes(type)) return "invoice";
+  if (type === "invoice.created" && examRenewalCreated.safeParse(object).data?.parent.subscription_details.metadata.source_instance === sourceInstance)
+    return "invoice";
 }
 type WebhookEntry =
   | { kind: "session"; value: z.infer<typeof sessionSchema> }
@@ -95,7 +116,7 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     const customer = z.object({ id, livemode: z.boolean() }).parse(await this.api("customers", { "metadata[source_instance]": this.c.sourceInstance }, `${this.c.sourceInstance}:customer:${attemptId}`));
     this.mode(customer); if (!customer.id.startsWith("cus_")) throw new BillingError("invalid_customer", 503); return customer.id;
   }
-  async checkout(customerId: string, signup: Signup, email?: string) {
+  async checkout(customerId: string, signup: Signup, email?: string, beforeCreate?: () => Promise<void>) {
     await this.checkPortalConfiguration(this.c.portalConfigurationId);
     // Checkout shows the customer's address, so the buyer never types it again.
     // A failed prefill never blocks the purchase; Checkout then asks for the address.
@@ -107,50 +128,62 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     if (existing.some(raw => { const s = z.object({ status: z.string() }).parse(raw); return !["canceled", "incomplete_expired"].includes(s.status); })) throw new BillingError("subscription_exists");
     if (existing.length) {
       // A draft final invoice can still add a debit even if today's balance is zero.
-      const previous = z.object({ latest_invoice: ref.nullable().optional(),
+      const previous = z.object({ id, latest_invoice: ref.nullable().optional(),
         metadata: z.object({ source_instance: z.string().optional(), exam_end_at: z.string().optional() }).optional() });
       for (const raw of existing) {
         const prior = previous.parse(raw);
         if (prior.metadata?.source_instance !== this.c.sourceInstance || !prior.metadata.exam_end_at || !prior.latest_invoice) continue;
-        const invoice = await this.invoice(prior.latest_invoice);
-        if (invoice.customer !== customerId) throw new BillingError("invoice_owner_mismatch", 503);
-        if (["draft", "open", "uncollectible"].includes(invoice.status) && invoice.total > 0 && invoice.total < stripeMinimumYenCharge)
-          throw new BillingError("exam_writeoff_pending", 503);
+        await this.checkPreviousExamInvoice(prior.latest_invoice, customerId, prior.id);
       }
       // Stripe applies debits to the next invoice. Customer credits can reduce
       // the payment without changing the configured monthly price.
-      if (await this.customerBalance(customerId) > 0) throw new BillingError("customer_balance_due", 503);
+    }
+    if (existing.length || signup.examFullMonth) {
+      const balance = await this.customerBalance(customerId);
+      if (balance > 0 || signup.examFullMonth && balance !== 0) throw new BillingError("customer_balance_due", 503);
     }
     // First contract only: any earlier subscription at Stripe (even canceled) means no trial.
-    const trialDays = signup.trialDays && signup.trialDays === this.c.trialDays && !existing.length ? signup.trialDays : 0;
+    const trialDays = !signup.examFullMonth && signup.trialDays && signup.trialDays === this.c.trialDays && !existing.length ? signup.trialDays : 0;
     const suffix = [...createHash("sha256").update(signup.id).digest().subarray(0, 8)].map(v => String.fromCharCode(97 + v % 26)).join("");
     const body: Record<string, string> = { mode: "subscription", integration_identifier: `kakomon-monthly-${suffix}`, customer: customerId, client_reference_id: signup.id,
       "line_items[0][price]": signup.priceId, "line_items[0][quantity]": "1", "adaptive_pricing[enabled]": "false", "automatic_tax[enabled]": "false",
       success_url: `${this.c.origin}/billing/success?order=${signup.id}`, cancel_url: `${this.c.origin}/billing/cancel?order=${signup.id}`,
-      locale: "ja", "branding_settings[display_name]": "過去問AI",
+      locale: "ja", "branding_settings[display_name]": "過去問AI", "allowed_payment_method_types[0]": "card",
       // One line of required terms next to Stripe's pay button (price, renewal, cancellation, refund, terms link).
       "custom_text[submit][message]": trialDays
-        ? `初回${trialDays}日間無料。無料期間が終わる日に月額${signup.amount}円（税込）を請求し、以後毎月自動更新。無料期間中に契約管理から解約すれば請求はありません。以前に無料期間を使ったカードでは無料期間はなく、すぐに請求します。${this.c.seller.refund} [利用条件](${this.c.origin}/billing/terms)`
-        : `月額${signup.amount}円（税込）・毎月自動更新・いつでも解約可（期間末まで利用可）。${this.c.seller.refund} [利用条件](${this.c.origin}/billing/terms)` };
+        ? `初回${trialDays}日間無料（アカウント・カード各1回）。無料期間が終わる日（申込から${trialDays}日後）に${signup.amount}円（税込）を請求し、以後毎月自動更新。無料期間中に契約管理から解約すれば請求はありません。以前に無料期間を使ったカードでは申込時に${signup.amount}円（税込）を請求します。${this.c.seller.refund} [利用条件](${this.c.origin}/billing/terms)`
+        : `申込時に${signup.amount}円（税込）を請求し、以後1か月ごとに${signup.amount}円（税込）で自動更新。契約管理で次回更新を停止できます（期間末まで利用可）。${this.c.seller.refund} [利用条件](${this.c.origin}/billing/terms)` };
     if (trialDays) body["subscription_data[trial_period_days]"] = String(trialDays);
     const examEnd = signup.examEndAt === undefined ? undefined : String(signup.examEndAt);
-    if (signup.examEndAt !== undefined) {
+    if (signup.examFullMonth && signup.examEndAt !== undefined) {
+      const created = Math.floor(Date.parse(signup.createdAt) / 1000);
+      const { expires, charges, ending } = fullMonthExamQuoteLabels(created, signup.examEndAt, signup.amount);
+      const renewal = fullMonthExamFixedDates(created, signup.examEndAt, signup.amount)?.renewal;
+      body.expires_at = String(expires);
+      body["subscription_data[description]"] = monthlyDescription;
+      body["custom_text[submit][message]"] = `受験日 ${examDateBeforeEnd(signup.examEndAt)}。${fullMonthExamPaymentTerms(signup.amount)}${renewal ? `更新の請求日は${renewal}です。` : ""}終了予定日 ${ending}。支払総額 ${charges}（税込）。決済時刻で終了日・回数が確定します。日割り・日割返金はありません。[契約管理](${this.c.origin}/billing) · [利用条件・特商法表示](${this.c.origin}/billing/terms)`;
+    } else if (signup.examEndAt !== undefined) {
       const date = examDateBeforeEnd(signup.examEndAt);
       const deadline = `${examDateLabel(date)}まで利用可（${examDateLabel(nextJstDate(date))} 0時に自動終了・日本時間）。`;
       const created = Math.floor(Date.parse(signup.createdAt) / 1000);
-      const firstCharge = signup.examEndAt <= created + trialDays * 86400 ? "無料期間内に終了する場合は請求なし。" : "無料期間の終了日に初回請求。";
+      const expires = examCheckoutWindowEnd(created, signup.examEndAt);
+      const firstCharge = signup.examEndAt <= trialFirstChargeAt(created, trialDays) ? "無料期間内に終了する場合は請求なし。" : "無料期間の終了日に初回請求。";
       body["custom_text[submit][message]"] = `${deadline}${trialDays
         ? `初回${trialDays}日間無料。${firstCharge}以前に無料期間を使ったカードではすぐに${signup.amount}円（税込）を請求します。`
-        : `初回は${signup.amount}円（税込）を今すぐ請求します。`} 終了まで月額${signup.amount}円（税込）。${this.c.seller.refund} [利用条件](${this.c.origin}/billing/terms)`;
-      body.expires_at = String(Math.min(signup.examEndAt, created + 23 * 3600));
+        : `初回は${signup.amount}円（税込）を今すぐ請求します。`} 終了まで月額${signup.amount}円（税込）。終了前の最終更新分は日割りで、50円未満なら請求しません。${this.c.seller.refund} [利用条件](${this.c.origin}/billing/terms)`;
+      body.expires_at = String(expires);
     }
     for (const prefix of ["metadata", "subscription_data[metadata]"]) {
       body[`${prefix}[signup_id]`] = signup.id; body[`${prefix}[source_instance]`] = this.c.sourceInstance; body[`${prefix}[terms_hash]`] = signup.terms;
       if (examEnd) body[`${prefix}[exam_end_at]`] = examEnd;
+      if (signup.examFullMonth) body[`${prefix}[exam_billing]`] = "full_month";
     }
+    await beforeCreate?.();
     const result = sessionSchema.extend({ url: z.string().url() }).parse(await this.api("checkout/sessions", body, `${this.c.sourceInstance}:signup:${signup.id}`)); this.mode(result);
     if (result.customer !== customerId || result.client_reference_id !== signup.id || result.metadata.signup_id !== signup.id
       || result.metadata.source_instance !== this.c.sourceInstance || result.metadata.terms_hash !== signup.terms || result.metadata.exam_end_at !== examEnd
+      || result.metadata.exam_billing !== (signup.examFullMonth ? "full_month" : undefined)
+      || signup.examFullMonth && result.expires_at !== Number(body.expires_at)
       || ![signup.amount, ...(trialDays ? [0] : [])].includes(result.amount_total) || result.amount_subtotal !== result.amount_total) throw new BillingError("checkout_total_or_owner_mismatch", 503);
     if (!result.id.startsWith(this.c.mode === "stripe-live" ? "cs_live_" : "cs_test_") || new URL(result.url).origin !== "https://checkout.stripe.com") throw new BillingError("invalid_checkout_url", 503);
     return { id: result.id, url: result.url };
@@ -160,6 +193,7 @@ export class StripeMonthlyProvider implements MonthlyProvider {
       id, livemode: z.boolean(), mode: z.literal("subscription"), customer: z.literal(customerId),
       client_reference_id: z.literal(signup.id), metadata: z.object({
         signup_id: z.literal(signup.id), source_instance: z.literal(this.c.sourceInstance), terms_hash: z.literal(signup.terms),
+        exam_billing: z.literal("full_month").optional(),
       }),
       status: z.enum(["open", "complete", "expired"]), subscription: ref.nullable().optional(),
     });
@@ -170,7 +204,8 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     if (!sessions.length) return null;
     if (sessions.length !== 1) throw new BillingError("checkout_conflict", 503);
     const session = schema.parse(sessions[0]); this.mode(session);
-    if (signup.sessionId && session.id !== signup.sessionId) throw new BillingError("checkout_owner_mismatch", 503);
+    if (signup.sessionId && session.id !== signup.sessionId || session.metadata.exam_billing !== (signup.examFullMonth ? "full_month" : undefined))
+      throw new BillingError("checkout_owner_mismatch", 503);
     return { id: session.id, status: session.status, ...(session.subscription ? { subscriptionId: session.subscription } : {}) };
   }
   async expireCheckout(sessionId: string) {
@@ -222,9 +257,22 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     }
     return sub;
   }
-  private async invoice(invoiceId: string) {
-    const invoice = invoiceSchema.parse(await this.api(`invoices/${encodeURIComponent(invoiceId)}`)); this.mode(invoice);
+  private async invoice(invoiceId: string): Promise<z.infer<typeof invoiceSchema>>;
+  private async invoice(invoiceId: string, skipUnrelated: boolean): Promise<z.infer<typeof invoiceSchema> | undefined>;
+  private async invoice(invoiceId: string, skipUnrelated = false) {
+    const raw = await this.api(`invoices/${encodeURIComponent(invoiceId)}`);
+    if (skipUnrelated && !["subscription_create", "subscription_cycle"].includes(invoiceReason.parse(raw).billing_reason ?? "")) return;
+    const invoice = invoiceSchema.parse(raw); this.mode(invoice);
     if (invoice.id !== invoiceId) throw new BillingError("invoice_mismatch", 503); return invoice;
+  }
+  private async checkPreviousExamInvoice(invoiceId: string, customerId: string, subscriptionId: string) {
+    const raw = await this.api(`invoices/${encodeURIComponent(invoiceId)}`);
+    const invoice = zeroChangeInvoice.safeParse(raw).data ?? invoiceSchema.parse(raw);
+    this.mode(invoice);
+    if (invoice.id !== invoiceId || invoice.customer !== customerId || invoice.parent.subscription_details.subscription !== subscriptionId)
+      throw new BillingError("invoice_owner_mismatch", 503);
+    if (["draft", "open", "uncollectible"].includes(invoice.status) && invoice.total > 0 && invoice.total < stripeMinimumYenCharge)
+      throw new BillingError("exam_writeoff_pending", 503);
   }
   private async session(sessionId: string) {
     const s = sessionSchema.parse(await this.api(`checkout/sessions/${encodeURIComponent(sessionId)}`)); this.mode(s);
@@ -250,7 +298,7 @@ export class StripeMonthlyProvider implements MonthlyProvider {
   webhookObservationHint(raw: unknown): WebhookObservationHint | undefined {
     const e = webhookEventSchema.parse(raw);
     this.mode(e);
-    const kind = webhookEntryKind(e.type), object = e.data.object;
+    const object = e.data.object, kind = webhookEntryKind(e.type, object, this.c.sourceInstance);
     if (!kind) return undefined;
     const customerId = id.safeParse(object.customer);
     if (!customerId.success || !customerId.data.startsWith("cus_")) return undefined;
@@ -265,7 +313,7 @@ export class StripeMonthlyProvider implements MonthlyProvider {
   async resolve(raw: unknown): Promise<Target | null> {
     const e = webhookEventSchema.parse(raw); this.mode(e);
     const object = e.data.object;
-    const kindOfEntry = webhookEntryKind(e.type);
+    const kindOfEntry = webhookEntryKind(e.type, object, this.c.sourceInstance);
     if (kindOfEntry) return (await this.readWebhookEntry(kindOfEntry, object.id)).target;
     if (!["charge.refunded", "refund.created", "refund.updated", "refund.failed", "charge.dispute.created", "charge.dispute.updated", "charge.dispute.closed"].includes(e.type)) return null;
     let paymentId = typeof object.payment_intent === "string" ? object.payment_intent : null;
@@ -300,7 +348,7 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     }
     const kind = e.type.startsWith("refund.") ? "refund" : e.type.startsWith("charge.dispute.") ? "dispute" : null;
     const signed = kind === "refund" ? z.object({ amount: money, currency: z.literal("jpy"), status: z.enum(["pending", "requires_action", "succeeded", "failed", "canceled"]) }).safeParse(object)
-      : z.object({ status: z.enum(["won", "lost", "warning_closed", "warning_needs_response", "warning_under_review", "needs_response", "under_review"]) }).safeParse(object);
+      : z.object({ status: disputeStatus }).safeParse(object);
     return { customerId, subscriptionIds: [...subscriptions], invoiceIds: [...invoices], ...(kind ? { risk: { kind, id: object.id, paymentId,
       ...(signed.success ? { signed: { state: signed.data.status, ...("amount" in signed.data ? { amount: signed.data.amount } : {}) } } : {}) } } : {}) };
   }
@@ -330,16 +378,17 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     const disputes = await this.list("disputes", { payment_intent: pi.id });
     if (risk?.kind === "dispute" && risk.paymentId === pi.id) disputes.push(await this.api(`disputes/${encodeURIComponent(risk.id)}`));
     for (const raw of disputes) {
-      const d = z.object({ id, livemode: z.boolean(), payment_intent: ref, status: z.enum(["warning_needs_response", "warning_under_review", "warning_closed", "needs_response", "under_review", "won", "lost"]) }).parse(raw); this.mode(d);
+      const d = z.object({ id, livemode: z.boolean(), payment_intent: ref, status: disputeStatus }).parse(raw); this.mode(d);
       if (d.payment_intent !== pi.id) throw new BillingError("dispute_mismatch", 503);
-      let state: "won" | "lost" | "open" = d.status === "won" || d.status === "warning_closed" ? "won" : d.status === "lost" ? "lost" : "open";
+      let state = disputeState(d.status);
       if (risk?.kind === "dispute" && risk.id === d.id && risk.signed) {
-        const signedState = risk.signed.state;
-        const correction = signedState === "won" || signedState === "warning_closed" ? "won" : signedState === "lost" ? "lost" : "open";
-        if (state !== "open" && correction !== "open" && state !== correction) throw new BillingError("dispute_conflict", 503);
-        if (correction !== "open") state = correction;
+        const correction = disputeState(disputeStatus.parse(risk.signed.state));
+        if (state !== "open" && correction !== "open" && holdsPayment(state) !== holdsPayment(correction))
+          throw new BillingError("dispute_conflict", 503);
+        if (correction === "prevented" || state === "open") state = correction;
       }
-      if (!payment.disputes[d.id] || payment.disputes[d.id] === "open") payment.disputes[d.id] = state;
+      if (!payment.disputes[d.id] || payment.disputes[d.id] === "open" || state === "prevented" && payment.disputes[d.id] === "won")
+        payment.disputes[d.id] = state;
     }
     return payment;
   }
@@ -360,7 +409,8 @@ export class StripeMonthlyProvider implements MonthlyProvider {
       const s = entry?.kind === "session" && entry.value.id === target.sessionId ? entry.value : await this.session(target.sessionId);
       if (s.customer !== target.customerId) throw new BillingError("customer_mismatch", 503);
       if (s.subscription) subscriptionIds.add(s.subscription);
-      result.session = { id: s.id, signupId: s.metadata.signup_id, customerId: s.customer, terms: s.metadata.terms_hash, state: s.status, subscriptionId: s.subscription };
+      result.session = { id: s.id, signupId: s.metadata.signup_id, customerId: s.customer, terms: s.metadata.terms_hash, state: s.status, subscriptionId: s.subscription,
+        ...(s.payment_status ? { paymentStatus: s.payment_status } : {}) };
     }
     for (const subId of subscriptionIds) {
       const s = entry?.kind === "subscription" && entry.value.id === subId ? entry.value : await this.subscription(subId);
@@ -368,26 +418,34 @@ export class StripeMonthlyProvider implements MonthlyProvider {
       if (s.customer !== target.customerId || item.current_period_start >= item.current_period_end) throw new BillingError("subscription_mismatch", 503);
       const ending = memberEnding(s);
       const examEnd = ending ? undefined : confirmedExamEnd(s);
+      const examFullMonthEnd = s.metadata.exam_billing ? fullMonthBoundary(s) : undefined;
       // An already-issued, shortened invoice stays valid after its original exam date is edited.
       const invoiceExamEnd = examEnd ?? (ending && Number(s.metadata.exam_end_at));
-      if (invoiceExamEnd) examEnds.set(s.id, invoiceExamEnd);
+      if (invoiceExamEnd && !examFullMonthEnd) examEnds.set(s.id, invoiceExamEnd);
       if (s.cancel_at != null && s.cancel_at !== item.current_period_end && !examEnd && ending?.kind !== "exam" && !terminal(s.status))
         throw new BillingError("unsupported_subscription_cancellation", 503);
+      const retry = target.trialCardRetry?.subscriptionId === s.id ? target.trialCardRetry : undefined;
+      const trialMethod = retry?.paymentMethodId ?? (s.status === "trialing" ? s.default_payment_method : null);
       result.contracts.push({ id: s.id, customerId: s.customer, signupId: s.metadata.signup_id, priceId: item.price.id, amount: item.price.unit_amount,
         status: s.status, periodStart: item.current_period_start, periodEnd: item.current_period_end,
         cancelAtPeriodEnd: s.cancel_at_period_end || ending?.kind !== "exam" && s.cancel_at === item.current_period_end,
         ...(examEnd ? { examCancelAt: examEnd } : {}),
+        ...(examFullMonthEnd ? { examFullMonthEnd } : {}),
+        ...(examFullMonthEnd && ending?.kind === "exam" && s.cancel_at === ending.renewalEnd
+          ? { fullMonthEndScheduled: true as const } : {}),
         ...(ending ? { memberEnding: ending } : {}),
         sourceInstance: s.metadata.source_instance, terms: s.metadata.terms_hash,
-        ...(s.status === "trialing" ? { trialCard: await this.cardHash(s.default_payment_method ?? null) } : {}),
+        ...(s.status === "trialing" || retry ? { trialCard: await this.cardHash(trialMethod),
+          ...(trialMethod ? { trialPaymentMethodId: trialMethod } : {}) } : {}),
         ...(s.default_tax_rates === undefined ? { subscriptionTaxState: "unknown" as const } : {}) });
-      if (s.latest_invoice) invoiceIds.add(s.latest_invoice);
+      if (s.latest_invoice && !target.skipLatestInvoice) invoiceIds.add(s.latest_invoice);
     }
     const observedPayments = new Map<string, Payment>();
     let ledger: ReturnType<StripeMonthlyProvider["balanceLedger"]> | undefined;
     const balanceLedger = () => ledger ??= this.balanceLedger(target.customerId);
     for (const invoiceId of invoiceIds) {
-      const i = entry?.kind === "invoice" && entry.value.id === invoiceId ? entry.value : await this.invoice(invoiceId);
+      const i = entry?.kind === "invoice" && entry.value.id === invoiceId ? entry.value : await this.invoice(invoiceId, !target.invoiceIds.includes(invoiceId));
+      if (!i) continue;
       const subId = i.parent.subscription_details.subscription;
       if (i.customer !== target.customerId || !subscriptionIds.has(subId)) throw new BillingError("invoice_owner_mismatch", 503);
       // The zero-yen invoice that opens a trial is not a payment and grants nothing; trial access comes from the contract.
@@ -397,10 +455,18 @@ export class StripeMonthlyProvider implements MonthlyProvider {
         || i.total < 1) throw new BillingError("unsupported_invoice", 503);
       const line = lines[0];
       const invoice: Invoice = { id: i.id, customerId: i.customer, subscriptionId: subId, priceId: line.pricing.price_details.price,
-        periodStart: line.period.start, periodEnd: line.period.end, amount: i.total, paid: i.status === "paid", payments: [] };
+        periodStart: line.period.start, periodEnd: line.period.end, amount: i.total, paid: i.status === "paid", payments: [],
+        ...(i.billing_reason === "subscription_create" ? { initial: true } : {}) };
       if (i.billing_reason === "subscription_cycle" && line.period.end === examEnds.get(subId)) invoice.examFinalCycle = true;
       if (line.parent.subscription_item_details.proration && !invoice.examFinalCycle)
         throw new BillingError("unsupported_invoice", 503);
+      const fullMonth = result.contracts.find(sub => sub.id === subId && sub.examFullMonthEnd);
+      const cutoff = fullMonth?.memberEnding?.kind === "exam" ? fullMonth.memberEnding.renewalEnd
+        : fullMonth?.memberEnding ? Infinity : fullMonth?.examFullMonthEnd ?? Infinity;
+      if (!invoice.paid && !i.amount_paid && invoice.periodStart >= cutoff) {
+        result.invoices.push(invoice);
+        continue;
+      }
       const due = Math.max(0, i.total + i.starting_balance);
       if (invoice.examFinalCycle && i.total < stripeMinimumYenCharge && i.starting_balance <= 0 && !i.amount_paid) {
         if (invoice.paid) {
@@ -446,10 +512,13 @@ export class StripeMonthlyProvider implements MonthlyProvider {
         continue;
       }
       if (i.amount_due !== due) throw new BillingError("unsupported_invoice", 503);
-      if (invoice.paid) {
-        if (i.amount_paid !== due || i.amount_remaining !== 0
+      const partialOvercharge = !invoice.paid && i.amount_paid > 0 && (invoice.periodStart >= cutoff || target.examReviewInvoiceIds?.includes(i.id));
+      if (invoice.paid || partialOvercharge) {
+        if (invoice.paid && i.amount_paid !== due || partialOvercharge && i.amount_paid >= due
+          || i.amount_remaining !== due - i.amount_paid
           || i.starting_balance !== 0 && i.ending_balance !== Math.min(0, i.starting_balance + i.total))
           throw new BillingError("unsupported_invoice_payment", 503);
+        if (partialOvercharge) invoice.examCollected = i.amount_paid;
         if (due < i.total) invoice.customerCredit = i.total - due;
         const allocations = (await this.list("invoice_payments", { invoice: i.id, status: "paid" })).map(v => allocationSchema.parse(v));
         for (const a of allocations) {
@@ -463,9 +532,27 @@ export class StripeMonthlyProvider implements MonthlyProvider {
           if (a.amount_paid > payment.amount) throw new BillingError("invoice_allocation_overflow", 503);
           invoice.payments.push({ id: a.id, paymentId: piId, amount: a.amount_paid });
         }
-        if (invoice.payments.reduce((n, p) => n + p.amount, 0) !== due) throw new BillingError("unverified_invoice_payment", 503);
+        if (invoice.payments.reduce((n, p) => n + p.amount, 0) !== i.amount_paid) throw new BillingError("unverified_invoice_payment", 503);
       }
       result.invoices.push(invoice);
+    }
+    const payments = Object.fromEntries(observedPayments);
+    for (const invoice of result.invoices) {
+      if (!invoice.customerCredit) continue;
+      const examReview = target.examReviewInvoiceIds?.includes(invoice.id);
+      if (!examReview && (!invoice.paid || invoiceCardOutstanding(invoice, payments) !== 0)) continue;
+      // Only accept a reversal Stripe links to this invoice or a manual
+      // adjustment that the operator explicitly attributed to this invoice.
+      const entries = await (examReview ? balanceLedger() : balanceLedger().catch(() => null));
+      if (!entries) continue;
+      const firstApplication = entries.findLastIndex(entry => entry.invoice === invoice.id && entry.type === "applied_to_invoice" && entry.amount > 0);
+      const laterEntries = firstApplication < 0 ? entries : entries.slice(0, firstApplication);
+      invoice.examBalanceRestored = Math.max(0, -laterEntries.filter(entry =>
+        firstApplication >= 0 && entry.invoice === invoice.id && (
+          entry.type === "unapplied_from_invoice" && entry.amount < 0 || entry.type === "applied_to_invoice" && entry.amount > 0
+        ) || entry.type === "adjustment" && entry.metadata?.exam_overcharge_invoice === invoice.id
+          && entry.metadata.source_instance === this.c.sourceInstance
+      ).reduce((sum, entry) => sum + entry.amount, 0));
     }
     // The paid-allocation endpoint can be newer than the invoice body. Preserve
     // an authenticated refund even when that body still says open/unpaid.
@@ -544,14 +631,21 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     if (!matches(adjustment)) throw new BillingError("exam_writeoff_conflict", 503);
   }
   /** Irreversible per-card key for the one-trial-per-card rule; the raw fingerprint is never stored. */
-  private async cardHash(paymentMethodId: string | null) {
+  private async cardHash(paymentMethodId: string | null | undefined) {
     if (!paymentMethodId) return null;
-    const pm = z.object({ id, livemode: z.boolean(), card: z.object({ fingerprint: z.string().min(1) }).nullable().optional() })
-      .parse(await this.api(`payment_methods/${encodeURIComponent(paymentMethodId)}`)); this.mode(pm);
+    const raw = await this.api(`payment_methods/${encodeURIComponent(paymentMethodId)}`).catch(() => null);
+    if (raw === null) return null;
+    const pm = z.object({ id, livemode: z.boolean(), card: z.object({ fingerprint: z.string().nullish() }).nullish() })
+      .parse(raw); this.mode(pm);
     if (pm.id !== paymentMethodId) throw new BillingError("payment_method_mismatch", 503);
-    return pm.card ? createHash("sha256").update(`kakomon-trial-card:v1:${pm.card.fingerprint}`).digest("hex") : null;
+    const fingerprint = pm.card?.fingerprint;
+    return fingerprint ? createHash("sha256").update(`kakomon-trial-card:v1:${fingerprint}`).digest("hex") : null;
   }
-  async endTrial(subscriptionId: string, eventId: string) {
+  async endTrial(subscriptionId: string, eventId: string, now: number) {
+    const current = await this.subscription(subscriptionId);
+    if (current.status !== "trialing" || current.cancel_at_period_end || current.cancel_at !== null
+      || current.metadata.member_ending && current.metadata.member_ending !== "renew"
+      || !current.trial_end || current.trial_end <= now || current.trial_end !== current.items.data[0].current_period_end) return;
     const s = z.object({ id, livemode: z.boolean(), status: z.string() }).parse(await this.api(`subscriptions/${encodeURIComponent(subscriptionId)}`,
       { trial_end: "now", proration_behavior: "none" }, `${this.c.sourceInstance}:trial-end:${eventId}:${subscriptionId}`)); this.mode(s);
     if (s.id !== subscriptionId) throw new BillingError("subscription_mismatch", 503);
@@ -601,12 +695,131 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     return "scheduled";
   }
 
+  async repairExamDescription(subscriptionId: string, customerId: string, signup: Signup) {
+    const current = await this.ownedSubscription(subscriptionId, customerId, signup);
+    if (!terminal(current.status) && this.obsoleteExamDescription(current, signup)) {
+      const updated = subscriptionSchema.parse(await this.api(`subscriptions/${encodeURIComponent(subscriptionId)}`, { description: monthlyDescription }));
+      this.mode(updated);
+      if (updated.id !== subscriptionId || updated.description !== monthlyDescription)
+        throw new BillingError("subscription_description_unconfirmed", 503);
+    }
+  }
+
+  async checkFullMonthEnd(subscriptionId: string, customerId: string, signup: Signup, now: number): Promise<FullMonthEndCheck> {
+    const current = await this.ownedSubscription(subscriptionId, customerId, signup);
+    const [kind, date] = current.metadata.member_ending?.split(":") ?? [];
+    if (kind === "renew" || kind === "cancel") return { kind: "superseded" };
+    const examEnd = date === undefined ? signup.examEndAt : Number(date);
+    if (!signup.examFullMonth || examEnd === undefined || !current.billing_cycle_anchor)
+      throw new BillingError("subscription_ending_unconfirmed", 503);
+    const cutoff = monthlyBoundaryAtOrAfter(current.billing_cycle_anchor, examEnd);
+    const periodEnd = current.items.data[0].current_period_end;
+    const earlierCancellation = (current.cancel_at_period_end || current.cancel_at === periodEnd) && periodEnd < cutoff;
+    if (!terminal(current.status) && now < cutoff) {
+      if (earlierCancellation) return { kind: "superseded" };
+      if (current.status === "incomplete") return { kind: "pending" };
+      const marker = `exam:${examEnd}:${cutoff}`;
+      if (current.cancel_at !== cutoff || current.metadata.member_ending !== marker) {
+        await this.api(`subscriptions/${encodeURIComponent(subscriptionId)}`, {
+          cancel_at: String(cutoff), "metadata[member_ending]": marker,
+          proration_behavior: "none", "billing_cycle_anchor[type]": "unchanged",
+        });
+        const updated = await this.ownedSubscription(subscriptionId, customerId, signup);
+        if (updated.cancel_at !== cutoff || updated.metadata.member_ending !== marker
+          || updated.billing_cycle_anchor !== current.billing_cycle_anchor || updated.items.data[0].current_period_end !== periodEnd)
+          throw new BillingError("subscription_ending_unconfirmed", 503);
+      }
+      return { kind: "scheduled" };
+    }
+    if (!terminal(current.status)) await this.endWithoutInvoice(subscriptionId, customerId, signup);
+    const invoiceIds: string[] = [], reviewInvoiceIds: string[] = [];
+    let invoiceCheckFailed = false;
+    if (now >= cutoff) {
+      const invoices = await this.list("invoices", { subscription: subscriptionId, "created[gte]": String(cutoff) });
+      for (const candidate of invoices) {
+        try {
+          if (invoiceReason.parse(candidate).billing_reason !== "subscription_cycle") continue;
+          const invoice = invoiceSchema.parse(candidate);
+          this.mode(invoice);
+          if (invoice.customer !== customerId || invoice.parent.subscription_details.subscription !== subscriptionId)
+            throw new BillingError("invoice_owner_mismatch", 503);
+          const lines = (await this.list(`invoices/${encodeURIComponent(invoice.id)}/lines`, {})).map(line => lineSchema.parse(line));
+          if (!lines.length) throw new BillingError("exam_overcharge_invoice_unconfirmed", 503);
+          if (lines.every(line => line.period.start < cutoff)) continue;
+          const [line] = lines;
+          if (lines.length !== 1 || line.parent.subscription_item_details.subscription !== subscriptionId
+            || line.pricing.price_details.price !== signup.priceId || invoice.total !== signup.amount || line.amount !== invoice.total
+            || line.parent.subscription_item_details.proration || line.period.end <= line.period.start)
+            throw new BillingError("exam_overcharge_invoice_unconfirmed", 503);
+          const outcome = await this.stopExamOvercharge(invoice);
+          invoiceIds.push(invoice.id);
+          if (outcome === "review") reviewInvoiceIds.push(invoice.id);
+        } catch {
+          invoiceCheckFailed = true;
+        }
+      }
+    }
+    return { kind: "ended", cutoff, invoiceIds, reviewInvoiceIds, ...(invoiceCheckFailed ? { invoiceCheckFailed: true as const } : {}) };
+  }
+
+  private obsoleteExamDescription(current: StripeSubscription, signup: Signup) {
+    if (!signup.examFullMonth || signup.examEndAt === undefined || !current.description) return false;
+    const date = examDateBeforeEnd(signup.examEndAt);
+    const prefix = `受験日 ${date}。申込時と以後1か月ごとに${signup.amount}円（税込）。`;
+    const original = current.description.startsWith(prefix) && current.description.includes("終了日時・契約管理 ");
+    if (!original && current.description !== `受験日 ${date}。試験日で自動終了`) return false;
+    const ending = memberEnding(current);
+    const cutoff = ending?.kind === "exam" ? ending.renewalEnd : fullMonthBoundary(current);
+    const earlier = (current.cancel_at_period_end || current.cancel_at === current.items.data[0].current_period_end)
+      && current.items.data[0].current_period_end < cutoff;
+    return earlier || !!ending && (ending.kind !== "exam" || ending.at !== signup.examEndAt);
+  }
+
+  private async stopExamOvercharge(invoice: z.infer<typeof invoiceSchema>) {
+    const path = `invoices/${encodeURIComponent(invoice.id)}`;
+    const key = `${this.c.sourceInstance}:exam-overcharge:${invoice.id}`;
+    const read = async () => {
+      const current = await this.invoice(invoice.id);
+      if (current.customer !== invoice.customer || current.parent.subscription_details.subscription !== invoice.parent.subscription_details.subscription
+        || current.total !== invoice.total || current.billing_reason !== "subscription_cycle")
+        throw new BillingError("invoice_owner_mismatch", 503);
+      return current;
+    };
+    let current = await read();
+    try {
+      if (current.status === "draft" || current.status === "open") {
+        if (current.auto_advance !== false) {
+          await this.api(path, { auto_advance: "false" }, `${key}:pause`);
+          current = await read();
+        }
+        if ((current.status === "draft" || current.status === "open") && current.auto_advance !== false)
+          throw new BillingError("exam_overcharge_invoice_unconfirmed", 503);
+        if (current.status === "draft") {
+          // A credit can still make an invoice paid when finalized. Re-read before voiding.
+          await this.api(`${path}/finalize`, { auto_advance: "false" }, `${key}:finalize`);
+          current = await read();
+        }
+      }
+      if (!current.amount_paid && (current.status === "open" || current.status === "uncollectible")) {
+        await this.api(`${path}/void`, {}, `${key}:void`);
+        current = await read();
+      }
+    } catch (error) {
+      current = await read();
+      if (current.status !== "paid" && current.status !== "void") throw error;
+    }
+    if (current.status === "paid" || current.amount_paid > 0) return "review";
+    if (current.status !== "void") throw new BillingError("exam_overcharge_invoice_unconfirmed", 503);
+    return "void";
+  }
+
   private async ownedSubscription(subscriptionId: string, customerId: string, signup: Signup) {
     const current = await this.subscription(subscriptionId);
     const { price } = current.items.data[0];
     const originalExamEnd = signup.examEndAt === undefined ? undefined : String(signup.examEndAt);
     if (current.customer !== customerId || current.metadata.signup_id !== signup.id
       || current.metadata.terms_hash !== signup.terms || current.metadata.exam_end_at !== originalExamEnd
+      || current.metadata.exam_billing !== (signup.examFullMonth ? "full_month" : undefined)
       || price.id !== signup.priceId || price.unit_amount !== signup.amount)
       throw new BillingError("subscription_owner_mismatch", 503);
     return current;
@@ -629,20 +842,24 @@ export class StripeMonthlyProvider implements MonthlyProvider {
       throw new BillingError("subscription_ending_conflict", 409);
     const pendingExamEnd = !ending && !signup.examEndApplied ? signup.examEndAt : undefined;
     const oldExamEnd = ending?.kind === "exam" ? ending.at : legacyExamEnd ?? pendingExamEnd;
-    if (oldExamEnd !== undefined && oldExamEnd <= now) throw new BillingError("subscription_ending_conflict", 409);
+    const oldCutoff = signup.examFullMonth && oldExamEnd !== undefined
+      ? ending?.kind === "exam" ? ending.renewalEnd : fullMonthBoundary(current) : oldExamEnd;
+    if (oldCutoff !== undefined && oldCutoff <= now) throw new BillingError("subscription_ending_conflict", 409);
     if (change.kind === "exam" && change.at <= now) throw new BillingError("invalid_exam_date", 400);
     if (change.kind === "exam" && change.at === oldExamEnd || change.kind === "renew" && oldExamEnd === undefined && signup.examEndAt === undefined) return;
 
     // Arm Stripe at a full renewal boundary. The exam-end job stops access on
     // the requested day, with this boundary as a backstop against another charge.
-    const stopAt = change.kind === "exam" ? examRenewalBoundary(current, change.at, legacyExamEnd) :
+    const stopAt = change.kind === "exam" ? signup.examFullMonth && current.billing_cycle_anchor
+      ? monthlyBoundaryAtOrAfter(current.billing_cycle_anchor, change.at) : examRenewalBoundary(current, change.at, legacyExamEnd) :
       change.kind === "cancel" ? periodEnd : null;
     const marker = change.kind === "exam" ? `exam:${change.at}:${stopAt}` :
       change.kind === "cancel" ? `cancel:${stopAt}` : "renew";
     if (current.metadata.member_ending === marker && (current.cancel_at ?? null) === stopAt) return;
-    const requestedEnd = change.kind === "exam" ? change.at : stopAt ?? Infinity;
-    if (oldExamEnd !== undefined && requestedEnd > oldExamEnd) await beforeExtension?.();
+    const requestedEnd = change.kind === "exam" && !signup.examFullMonth ? change.at : stopAt ?? Infinity;
+    if (oldCutoff !== undefined && requestedEnd > oldCutoff) await beforeExtension?.();
     const body: Record<string, string> = { "metadata[member_ending]": marker, proration_behavior: "none", "billing_cycle_anchor[type]": "unchanged" };
+    if (signup.examFullMonth) body.description = monthlyDescription;
     if ((current.cancel_at ?? null) !== stopAt) body.cancel_at = stopAt === null ? "" : String(stopAt);
     const updated = subscriptionSchema.parse(await this.api(`subscriptions/${encodeURIComponent(subscriptionId)}`, body));
     this.mode(updated);
@@ -653,7 +870,7 @@ export class StripeMonthlyProvider implements MonthlyProvider {
   async endMemberExam(subscriptionId: string, customerId: string, signup: Signup, now: number) {
     const current = await this.ownedSubscription(subscriptionId, customerId, signup);
     const ending = memberEnding(current);
-    if (!terminal(current.status) && ending?.kind === "exam" && ending.at <= now && !current.cancel_at_period_end)
+    if (!terminal(current.status) && ending?.kind === "exam" && (signup.examFullMonth ? ending.renewalEnd : ending.at) <= now && !current.cancel_at_period_end)
       await this.endWithoutInvoice(subscriptionId, customerId, signup);
   }
 
@@ -672,11 +889,19 @@ export class StripeMonthlyProvider implements MonthlyProvider {
 
 type StripeSubscription = z.infer<typeof subscriptionSchema>;
 
+function fullMonthBoundary(subscription: StripeSubscription) {
+  const anchor = subscription.billing_cycle_anchor;
+  const examEnd = Number(subscription.metadata.exam_end_at);
+  if (!anchor || !examEnd || subscription.status === "trialing") throw new BillingError("subscription_ending_unconfirmed", 503);
+  return monthlyBoundaryAtOrAfter(anchor, examEnd);
+}
+
 function memberEnding(subscription: StripeSubscription): MemberEnding | undefined {
   if (!subscription.metadata.member_ending) return;
   const [kind, rawDate, rawRenewal] = subscription.metadata.member_ending.split(":");
   const at = Number(rawDate), renewalEnd = Number(rawRenewal);
-  if (kind === "exam" && (subscription.cancel_at === renewalEnd || terminal(subscription.status))) return { kind, at, renewalEnd };
+  if (kind === "exam" && (subscription.cancel_at === renewalEnd || terminal(subscription.status)
+    || subscription.metadata.exam_billing === "full_month" && !subscription.cancel_at_period_end)) return { kind, at, renewalEnd };
   if (kind === "cancel" && (subscription.cancel_at === at || terminal(subscription.status))) return { kind, at };
   // A Stripe Portal change can withdraw or override a stored reservation.
   return { kind: "renew" };
@@ -690,16 +915,7 @@ function examRenewalBoundary(subscription: StripeSubscription, endAt: number, le
   if (!anchor) throw new BillingError("subscription_ending_unconfirmed", 503);
   if (endAt <= periodEnd && periodEnd !== legacyExamEnd && subscription.status !== "trialing") return periodEnd;
 
-  const from = new Date(anchor * 1000);
-  const target = new Date(Math.max(endAt, periodEnd) * 1000);
-  const boundary = (nextMonth: number) => {
-    const date = new Date(from);
-    const month = target.getUTCMonth() + nextMonth;
-    const lastDay = new Date(Date.UTC(target.getUTCFullYear(), month + 1, 0)).getUTCDate();
-    date.setUTCFullYear(target.getUTCFullYear(), month, Math.min(from.getUTCDate(), lastDay));
-    return date.getTime() / 1000;
-  };
-  return boundary(0) >= target.getTime() / 1000 ? boundary(0) : boundary(1);
+  return monthlyBoundaryAtOrAfter(anchor, Math.max(endAt, periodEnd));
 }
 
 function confirmedExamEnd(subscription: z.infer<typeof subscriptionSchema>): number | undefined {

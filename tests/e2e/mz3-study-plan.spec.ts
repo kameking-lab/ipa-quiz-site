@@ -182,8 +182,8 @@ test("the 10th answer is normal and only the next blocked question presents equa
   await page.getByRole("radio", { name: /正しい選択肢/ }).click();
   await expect(page.getByText("今日の無料10問はここまで")).toHaveCount(0);
   await page.getByRole("button", { name: "次の問題へ" }).click();
-  const apply = page.getByRole("link", { name: "月額プランに申し込む" });
-  const stop = page.getByRole("link", { name: "今日はここまで" });
+  const apply = page.getByRole("link", { name: "月額プランで続きを解く" });
+  const stop = page.getByRole("link", { name: "明日また無料で10問" });
   await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
   await expect(apply).toHaveAttribute("href", /returnTo=/);
   expect(grants).toEqual([catalog[0].id]);

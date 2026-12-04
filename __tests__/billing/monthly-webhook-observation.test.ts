@@ -89,6 +89,7 @@ async function measure(kind: Case, injectDelay: boolean) {
       return f.store.transaction(id, mode, source, fn, readOnly);
     },
     trialCardOwner: f.store.trialCardOwner.bind(f.store),
+    claimTrialCard: f.store.claimTrialCard.bind(f.store),
     purchaseTransaction: f.store.purchaseTransaction.bind(f.store),
   };
   wiring.telemetry.mockClear().mockImplementation(async () => { metrics.kv++; if (injectDelay) await delay(5); });

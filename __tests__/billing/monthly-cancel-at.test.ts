@@ -105,7 +105,7 @@ describe("exam cancellation reconciliation", () => {
   expect(account(f).contracts.sub_monthly.status).toBe("canceled");
  });
 
- it("records and notifies an invoice that arrives after cancellation only once", async () => {
+ it("keeps notifying about a late invoice until the card refund is confirmed", async () => {
   const review = vi.fn().mockResolvedValueOnce(false).mockResolvedValue(true);
   const f = await monthlyStripeFixture({ examEndAt: end, reviewExamCharge: review });
   await f.service.receive(f.event(), "paid", f.provider);
@@ -121,8 +121,8 @@ describe("exam cancellation reconciliation", () => {
   expect(account(f).signups[f.result.orderId].examChargeReviews).toEqual({ in_late: "pending" });
   expect(await f.service.receive(event, "late", f.provider)).toBe("duplicate");
   expect(await f.service.receive(event, "late", f.provider)).toBe("duplicate");
-  expect(review.mock.calls).toEqual([[f.result.orderId, "in_late"], [f.result.orderId, "in_late"]]);
-  expect(account(f).signups[f.result.orderId].examChargeReviews).toEqual({ in_late: "notified" });
+  expect(review.mock.calls).toEqual(Array.from({ length: 3 }, () => [f.result.orderId, "in_late", { card: 980, balance: 0 }]));
+  expect(account(f).signups[f.result.orderId].examChargeReviews).toEqual({ in_late: "pending" });
   expect((await f.service.status("alice")).entitled).toBe(false);
  });
 
@@ -135,7 +135,7 @@ describe("exam cancellation reconciliation", () => {
   f.line.period = { start: end, end: end + 28 * 86400 };
   await f.service.receive(f.event(), "late", f.provider);
   expect(review).toHaveBeenCalledOnce();
-  expect(review).toHaveBeenCalledWith(f.result.orderId, f.invoice.id);
+  expect(review).toHaveBeenCalledWith(f.result.orderId, f.invoice.id, { card: 980, balance: 0 });
  });
 
  it("clears a verified 32-yen final balance once and prepares a new Checkout at 980 yen", async () => {

@@ -150,7 +150,7 @@ export default async function QuizPage({
           : `${EXAM_CONFIGS[exam].nameFull} ${MODE_LABELS[mode]}過去問演習`}
       </h1>
       {!isExplicitPool && !examGroup?.length && sessions.length > 1 && (
-        <details className="mx-auto w-full max-w-2xl px-4 pt-3 text-sm">
+        <details className="mx-auto w-full max-w-2xl px-4 pt-3 text-sm [body:has([data-quiz-limit])_&]:hidden">
           <summary className="min-h-11 cursor-pointer py-3">試験科目を選ぶ</summary>
           <PracticeSessionTabs sessions={[...sessions]} selected={session} />
         </details>

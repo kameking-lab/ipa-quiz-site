@@ -39,7 +39,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           prisma.user.updateMany({ where: { id, email }, data: { emailVerified: new Date() } }));
       }
       if (args.user?.id) Object.assign(token, await reviewSessionClaims(args.user.id));
-      if (!await reviewSessionValid(token)) return null;
+      if (!await reviewSessionValid({ id: token.id, reviewVersion: token.reviewVersion })) return null;
       // Deletion revokes every JWT, including devices retaining an old cookie.
       if (process.env.DATABASE_URL && typeof token.id === "string" &&
           (token.id.startsWith("deleted-billing-") || !await prisma.user.findUnique({where:{id:token.id},select:{id:true}}))) return null;

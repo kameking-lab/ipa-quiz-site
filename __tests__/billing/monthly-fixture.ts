@@ -4,9 +4,15 @@ import { MonthlyService, monthlyTerms } from "@/lib/billing/subscription/service
 
 export class MonthlyMemoryStore implements MonthlyStore {
   accounts = new Map<string, Account>(); fail = false; private queue = Promise.resolve();
+  private trialClaims = new Map<string, string>();
   async owner(customerId: string, mode: Realm) { return [...this.accounts.values()].find(a => a.mode === mode && a.customer?.id === customerId)?.userId ?? null; }
   async trialCardOwner(cardHash: string, mode: Realm, exceptUserId: string) {
     return [...this.accounts.values()].find(a => a.mode === mode && a.userId !== exceptUserId && a.trialCards?.[cardHash])?.userId ?? null;
+  }
+  async claimTrialCard(cardHash: string, mode: Realm, subscriptionId: string) {
+    const key = `${mode}:${cardHash}`;
+    if (!this.trialClaims.has(key)) this.trialClaims.set(key, subscriptionId);
+    return this.trialClaims.get(key) === subscriptionId;
   }
   purchaseTransaction<T>(userId: string, mode: Realm, source: string, fn: (account: Account, members: Account[]) => T | Promise<T>) {
     return this.transaction<T>(userId, mode, source, async account => fn(account, [account]));
@@ -23,7 +29,7 @@ export class MonthlyMemoryStore implements MonthlyStore {
   }
 }
 export const monthlyFixtureConfig: MonthlyConfig = { mode: "stripe-test", sourceInstance: "monthly-fixture", origin: "http://localhost:3338", enabled: true,
-  priceId: "price_monthly", priceYen: 980, freeDaily: 10, trialDays: 0, portalConfigurationId: "bpc_fixture", termsVersion: "monthly-draft-v1",
+  priceId: "price_monthly", priceYen: 980, freeDaily: 10, trialDays: 0, examFullMonth: false, portalConfigurationId: "bpc_fixture", termsVersion: "monthly-draft-v1",
   seller: { name: "架空", address: "架空", phone: "000", support: "test@example.invalid", refund: "架空テスト条件" } };
 export async function monthlyFixture() {
   const config = structuredClone(monthlyFixtureConfig), store = new MonthlyMemoryStore();
