@@ -11,6 +11,8 @@ platform :ios do
     require "json"
     require "fileutils"
     config = AscConfig.read(ENV)
+    ios104_update = config[:version] == "1.0.4"
+    UI.user_error!("Use the dedicated iOS 1.0.4 review workflow after listing upload") if ios104_update && config[:submit]
     sh("python3", File.join(asc_root, "scripts/asc_validate.py"), "--screenshots")
     # Official Codemagic credential resolution/JWT generation, including refresh.
     # No fastlane API-key action, key-content arguments, temp key or lane context.
@@ -35,14 +37,14 @@ platform :ios do
         # A new ASC app starts with an empty "1.0" draft. Reuse it (renaming the version
         # string) only while it is still a plain draft; never touch reviewed or live versions.
         state = existing.app_version_state || existing.app_store_state
-        UI.user_error!("Another editable version exists") unless state == "PREPARE_FOR_SUBMISSION"
+        UI.user_error!("Another editable version exists") unless state == "PREPARE_FOR_SUBMISSION" && !ios104_update
         existing.update(attributes: { versionString: config[:version] })
         version = app.get_app_store_versions(filter: { platform: "IOS", versionString: config[:version] })
           .find { |v| v.version_string == config[:version] }
         UI.user_error!("Draft version rename did not take effect") unless version && version.id == existing.id
       else
         version = Spaceship::ConnectAPI.post_app_store_version(app_id: app.id, attributes: {
-          platform: "IOS", versionString: config[:version], releaseType: "MANUAL"
+          platform: "IOS", versionString: config[:version], releaseType: ios104_update ? "AFTER_APPROVAL" : "MANUAL"
         }).first
       end
     end
@@ -53,7 +55,7 @@ platform :ios do
     # The owner may provision review access directly in ASC once. Keep credentials
     # out of Codemagic variables, deliver summaries and build artifacts.
     review_detail = nil
-    if config[:review_ready] && config[:review_source] == "existing"
+    if !ios104_update && config[:review_ready] && config[:review_source] == "existing"
       review_detail = version.fetch_app_store_review_detail
       fields = %i[contact_first_name contact_last_name contact_phone contact_email demo_account_name demo_account_password]
       valid = review_detail && review_detail.demo_account_required == true &&
@@ -82,13 +84,21 @@ platform :ios do
         skip_metadata: false, skip_screenshots: false, overwrite_screenshots: true,
         # ASC5 submits the exact app + IAP draft below. fastlane's submitter
         # rejects drafts containing IAP items it did not create itself.
-        submit_for_review: false, automatic_release: false,
+        submit_for_review: false, automatic_release: ios104_update,
         force: true, reject_if_possible: false,
         precheck_include_in_app_purchases: false
       }
       options[:copyright] = ENV["ASC_COPYRIGHT"] if config[:copyright]
       notes = File.read(File.join(asc_root, "asc/review-notes.ja.txt"), encoding: "UTF-8")
-      if review_detail
+      if ios104_update
+        info = app.fetch_edit_app_info
+        rating = info&.fetch_age_rating_declaration
+        UI.user_error!("Editable age rating declaration required") unless rating
+        rating.update(attributes: { advertising: true }) unless rating.advertising
+        UI.user_error!("ASC did not confirm advertising") unless info.fetch_age_rating_declaration.advertising
+        version.update(attributes: { releaseType: "AFTER_APPROVAL" })
+        version.fetch_app_store_review_detail.update(attributes: { notes: notes })
+      elsif review_detail
         # A notes-only API PATCH preserves the owner's contact and credentials.
         review_detail.update(attributes: { notes: notes })
       elsif config[:review_ready]
@@ -121,9 +131,9 @@ platform :ios do
     File.write(File.join(asc_root, "build/asc/result.json"), JSON.pretty_generate({
       app_id: app.id, version: config[:version], build: config[:build],
       metadata_uploaded: !config[:submit], screenshots_uploaded: !config[:submit],
-      review_information_uploaded: !config[:submit] && config[:review_ready], submitted_for_review: submitted,
+      review_information_uploaded: ios104_update || (!config[:submit] && config[:review_ready]), submitted_for_review: submitted,
       observed_review_state: observed_state,
-      release: "manual", follow_up: "asc-api-followup.md"
+      release: ios104_update ? "automatic" : "manual", follow_up: "asc-api-followup.md"
     }))
   end
 end
