@@ -3,9 +3,8 @@ set -euo pipefail
 mkdir -p "$SHOTS_OUT"
 ditto -x -k unsigned/store-simulator.zip "$RUNNER_TEMP/simulator-app"
 udid=$(xcrun simctl create "Store $MODEL" "com.apple.CoreSimulator.SimDeviceType.$MODEL" com.apple.CoreSimulator.SimRuntime.iOS-26-2)
-server_pid='' driver_pid=''
+server_pid=''
 cleanup() {
-  if [[ -n "$driver_pid" ]]; then kill "$driver_pid" 2>/dev/null || true; fi
   if [[ -n "$server_pid" ]]; then kill "$server_pid" 2>/dev/null || true; fi
   xcrun simctl shutdown "$udid" || true
   xcrun simctl delete "$udid" || true
@@ -51,10 +50,6 @@ xcrun simctl spawn "$udid" defaults write NSGlobalDomain AppleLanguages -array j
 xcrun simctl spawn "$udid" defaults write NSGlobalDomain AppleLocale ja_JP
 xcrun simctl status_bar "$udid" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
 xcrun simctl install "$udid" "$RUNNER_TEMP/simulator-app/App.app"
-appium --address 127.0.0.1 --port 4723 > "$RUNNER_TEMP/store-driver.log" 2>&1 &
-driver_pid=$!
-for i in {1..45}; do
-  if curl -fsS http://127.0.0.1:4723/status >/dev/null 2>&1; then break; fi
-  sleep 1
-done
-python3 -u mobile/tests/store-shots/capture.py "$udid" "$SLUG"
+xcrun simctl launch "$udid" jp.kakomon-ai.app -AppleLanguages '(ja)' -AppleLocale ja_JP
+sleep 8
+node "$RUNNER_TEMP/store-ui/capture.mjs" "$udid" "$SLUG"

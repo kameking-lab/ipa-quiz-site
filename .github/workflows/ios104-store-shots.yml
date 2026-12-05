@@ -168,8 +168,8 @@ jobs:
           path: unsigned
       - name: Install UI automation
         run: |
-          npm install --global appium@4.0.2
-          appium driver install xcuitest@13.8.6
+          npm install --prefix "$RUNNER_TEMP/store-ui" --no-audit --no-fund appium-ios-simulator@11.3.1 appium-remote-debugger@19.1.39
+          cp mobile/tests/store-shots/capture.mjs "$RUNNER_TEMP/store-ui/capture.mjs"
       - name: Open the app and photograph the five scenes
         env:
           SHOTS_OUT: ${{ runner.temp }}/store-shots
