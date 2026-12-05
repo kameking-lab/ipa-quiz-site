@@ -83,10 +83,14 @@ async function free() {
 
 async function answer() {
   await go('/q/ip/2026-cbt/am/q2');
-  await act('[role=radio]',{index:1,click:true});
+  await act('[role=radio]',{index:3,click:true});
   await act("[aria-label='採点結果'][data-outcome=incorrect]",{align:'start'});
   await waitFor(()=>evaluate("Boolean(document.querySelector('#explanation'))"),'explanation');
-  await evaluate('window.scrollBy(0,-130)');
+  await evaluate("window.scrollBy(0,document.querySelector('[data-state=wrong][aria-checked=true]').getBoundingClientRect().top-100)");
+  await waitFor(()=>evaluate(`['[data-state=wrong][aria-checked=true]', '[aria-label="採点結果"]', '#explanation h2'].every(s=>{
+    const r=document.querySelector(s)?.getBoundingClientRect();
+    return r && r.top>=0 && r.bottom<innerHeight*0.84;
+  })`),'Selected answer, result and explanation visible together');
   await capture('03-explanation');
 }
 
