@@ -4,6 +4,8 @@ on:
     branches: [qa/ios104-shots]
 permissions:
   contents: read
+  actions: read
+  deployments: read
 jobs:
   app:
     runs-on: macos-26
@@ -80,3 +82,110 @@ jobs:
           name: store-simulator
           path: mobile/build/store-simulator.zip
           retention-days: 7
+  capture:
+    name: Capture ${{ matrix.model }}
+    needs: app
+    runs-on: macos-26
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - model: iPhone-17
+            slug: iphone-medium
+          - model: iPhone-17-Pro-Max
+            slug: iphone-large
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: mobile/tests/store-shots
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check site pages and audio before starting the app
+        id: source
+        run: python3 mobile/tests/store-shots/source.py
+      - name: Find the published revision and its CI build
+        if: steps.source.outputs.blocked == 'yes'
+        id: site
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const repo = context.repo;
+            const {data: deployments} = await github.rest.repos.listDeployments({...repo,environment:'Production',per_page:12});
+            for (const deployment of deployments) {
+              const {data: statuses} = await github.rest.repos.listDeploymentStatuses({...repo,deployment_id:deployment.id,per_page:1});
+              if (statuses[0]?.state !== 'success') continue;
+              const sha = deployment.sha;
+              const {data} = await github.rest.actions.listWorkflowRuns({...repo,workflow_id:'e2e.yml',head_sha:sha,event:'push'});
+              for (const run of data.workflow_runs) {
+                const {data: files} = await github.rest.actions.listWorkflowRunArtifacts({...repo,run_id:run.id});
+                const build=files.artifacts.find(a=>a.name.startsWith('browser-build-'+sha+'-') && !a.expired);
+                if (!build) continue;
+                core.setOutput('sha',sha); core.setOutput('run',run.id); core.setOutput('artifact',build.name);
+                core.info('Serving published revision '+sha+' from build '+build.name);
+                return;
+              }
+              core.setFailed('Published revision '+sha+' has no matching site build yet'); return;
+            }
+            core.setFailed('No successful production deployment');
+      - if: steps.source.outputs.blocked == 'yes'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.site.outputs.sha }}
+          path: site
+          persist-credentials: false
+          sparse-checkout: |
+            app
+            lib
+            data
+            prisma
+            public/brand
+            public/images
+            public/mascot
+            public/questions/ipa/ip
+            mobile/shared
+            mobile/server
+            scripts
+      - if: steps.source.outputs.blocked == 'yes'
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.site.outputs.run }}
+          name: ${{ steps.site.outputs.artifact }}
+          path: site-build
+      - name: Prepare the published site for loopback-only access
+        if: steps.source.outputs.blocked == 'yes'
+        working-directory: site
+        run: |
+          test "$(head -1 ../site-build/inputs.txt)" = "$(git rev-parse HEAD)"
+          (cd ../site-build && shasum -a 256 -c build.sha256)
+          tar -xzf ../site-build/build.tar.gz
+          npx --yes pnpm@10.33.0 install --frozen-lockfile --prefer-offline
+      - uses: actions/download-artifact@v4
+        with:
+          name: store-simulator
+          path: unsigned
+      - name: Install UI automation
+        run: |
+          npm install --global appium@4.0.2
+          appium driver install xcuitest@13.8.6
+      - name: Open the app and photograph the five scenes
+        env:
+          SHOTS_OUT: ${{ runner.temp }}/store-shots
+          MODEL: ${{ matrix.model }}
+          SLUG: ${{ matrix.slug }}
+          LOCAL_SITE: ${{ steps.source.outputs.blocked }}
+          SITE_SHA: ${{ steps.site.outputs.sha }}
+          CAPTURE_AUDIO: ${{ steps.source.outputs.audio }}
+        run: bash mobile/tests/store-shots/shoot.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screens-${{ matrix.slug }}
+          path: ${{ runner.temp }}/store-shots
+          if-no-files-found: warn
+          retention-days: 14
