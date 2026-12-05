@@ -17,7 +17,7 @@ VERSION = "1.0.4"
 BUILD_WINDOW = tuple(datetime.fromisoformat(value) for value in (
     "2026-12-05T04:30:34+00:00", "2026-12-05T04:46:56+00:00",
 ))
-TAG = re.compile(r"asc-kakomon-(?:ios104-(build|submit|status)-)?v" + re.escape(VERSION)
+TAG = re.compile(r"asc-kakomon-(?:ios104-(build|listing-check|submit|status)-)?v" + re.escape(VERSION)
                  + r"-b([1-9][0-9]*)-r[A-Za-z0-9][A-Za-z0-9-]{0,39}")
 DISCOVERY_TAG = re.compile(r"asc-kakomon-ios104-discover-v" + re.escape(VERSION) + r"-r[A-Za-z0-9][A-Za-z0-9-]{0,39}")
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"}
@@ -45,7 +45,7 @@ def request(env):
     require(tag, "Invalid iOS 1.0.4 release tag")
     mode, number = tag.groups()
     require(int(number) > 22, "The replacement must be newer than build 22")
-    return mode or "listing", number
+    return "listing" if mode in (None, "listing-check") else mode, number
 
 
 def upload_during_testflight(build):
@@ -82,7 +82,14 @@ def read_build(client, number):
         return discover_uploaded_build(client)
     query = {"filter[app]": "6830358918", "filter[preReleaseVersion.version]": VERSION,
              "filter[preReleaseVersion.platform]": "IOS", "filter[version]": number, "limit": 50}
-    return unique(client.all("/v1/builds", query), "matching iOS build")
+    builds = client.all("/v1/builds", query)
+    if len(builds) == 1 and upload_during_testflight(builds[0]):
+        return builds[0]
+    # The upload record is authoritative when Apple's processed-build timestamp differs.
+    build = discover_uploaded_build(client)
+    if build["attributes"]["version"] != number or (builds and not any(row["id"] == build["id"] for row in builds)):
+        raise DraftStateError(65, "Selected build does not match the approved TestFlight upload")
+    return build
 
 
 def version_state(version):
@@ -108,7 +115,8 @@ def review_items(client, draft_id):
 
 def verify_copyright(client, version):
     require(version_state(version) in (EDITABLE | {"READY_FOR_REVIEW"}), "Version must be editable or staged")
-    require(bool(version["attributes"].get("copyright")), "The version needs its ASC copyright")
+    if not version["attributes"].get("copyright"):
+        raise DraftStateError(66, "The version needs its ASC copyright")
 
 
 def review_detail(client, version, fields):
@@ -119,28 +127,31 @@ def review_detail(client, version, fields):
 
 def verify_contact(client, version):
     detail = review_detail(client, version, (*REVIEW_CONTACT, "demoAccountRequired"))
-    require(all(detail.get(field) for field in REVIEW_CONTACT) and detail.get("demoAccountRequired") is True
-            and detail["demoAccountName"] == "App Review",
-            "Existing ASC review contact and demo account fields required")
+    if not (all(detail.get(field) for field in REVIEW_CONTACT) and detail.get("demoAccountRequired") is True
+            and detail["demoAccountName"] == "App Review"):
+        raise DraftStateError(67, "Existing ASC review contact and demo account fields required")
 
 
 def verify_notes(client, version):
     detail = review_detail(client, version, ("notes",))
     notes = (ROOT / "asc/review-notes.ja.txt").read_text(encoding="utf-8").strip()
     require(not any(word in notes for word in ("未確認", "未検証", "確認予定")), "Review notes contain internal status language")
-    require((detail.get("notes") or "").replace("\r\n", "\n").strip() == notes, "ASC review notes mismatch")
+    if (detail.get("notes") or "").replace("\r\n", "\n").strip() != notes:
+        raise DraftStateError(68, "ASC review notes mismatch")
 
 
 def editable_app_info_path(client):
-    info = unique([row for row in client.all(f"{APP}/appInfos") if version_state(row) in EDITABLE | {"READY_FOR_REVIEW"}],
-                  "editable app information record")
-    return f"/v1/appInfos/{info['id']}"
+    infos = [row for row in client.all(f"{APP}/appInfos") if version_state(row) in EDITABLE | {"READY_FOR_REVIEW"}]
+    if len(infos) != 1:
+        raise DraftStateError(69, "Expected one editable app information record")
+    return f"/v1/appInfos/{infos[0]['id']}"
 
 
 def verify_advertising(client, _version):
     path = editable_app_info_path(client)
     rating = client.one(f"{path}/ageRatingDeclaration")["attributes"]
-    require(rating.get("advertising") is True, "ASC advertising declaration required")
+    if rating.get("advertising") is not True:
+        raise DraftStateError(72, "ASC advertising declaration required")
 
 
 def verify_localized_metadata(client, path, fields, error_code):
@@ -263,8 +274,6 @@ def run(client, mode, number, phase=None):
               "processingState": attrs["processingState"], "expired": attrs["expired"]}
     if mode in {"build", "discover"}:
         report(result)
-    if mode != "discover":
-        require(upload_during_testflight(build), "Build was not uploaded during the approved TestFlight run")
     if attrs["processingState"] != "VALID" or attrs["expired"] is not False:
         raise DraftStateError(29, "Build is not ready for distribution")
     if mode == "discover":
@@ -280,8 +289,10 @@ def run(client, mode, number, phase=None):
     version_path = f"/v1/appStoreVersions/{version['id']}"
     selected = client.one(f"{version_path}/build")
     release = version["attributes"].get("releaseType")
-    require(selected and selected["id"] == build["id"], "ASC selected build differs from tag")
-    require(release == "AFTER_APPROVAL", "ASC release method differs from automatic release")
+    if not selected or selected["id"] != build["id"]:
+        raise DraftStateError(73, "ASC selected build differs from tag")
+    if release != "AFTER_APPROVAL":
+        raise DraftStateError(74, "ASC release method differs from automatic release")
     result["releaseType"] = release
     if mode == "listing":
         verify_copyright(client, version)
