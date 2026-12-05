@@ -1,4 +1,3 @@
-import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { SITE_BASE_URL } from "./config";
 
 // Change the version when the artwork or renderer changes.
@@ -28,6 +27,6 @@ export function qualificationOgImage(title: string, count: number, type: "exam" 
   return {
     url: socialImageUrl({ type, title, count: String(count), ...(kind === "公式例題" ? { kind } : {}) }),
     ...OG_IMAGE_SIZE,
-    alt: questionFormatCopy(title) + " " + pastQuestionsOgLabel(count, kind),
+    alt: title + " " + pastQuestionsOgLabel(count, kind),
   };
 }
