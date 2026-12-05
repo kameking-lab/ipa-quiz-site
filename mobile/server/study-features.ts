@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import bundledCatalog from "@/data/mobile/listening-audio.json";
 import { listeningEpisode, studyFlags, studyFlagsOff, studyFlagsOn } from "../shared/listening";
 
 export const iosStudyFlagsKey = "mobile:ios104:flags";
@@ -34,7 +35,7 @@ const catalog = z.array(listeningEpisode).max(300).refine(rows =>
   new Set(rows.map(row => row.id)).size === rows.length &&
   rows.every(row => new URL(row.sample).pathname === `/ios-audio/${row.id}.sample.m4a`));
 
+// The bundled list is the default; a KV value (even an empty list) replaces it without a deploy.
 export async function mobileListeningCatalog() {
-  const value = await readSetting(listeningCatalogKey);
-  return value === null ? [] : catalog.parse(value);
+  return catalog.parse(await readSetting(listeningCatalogKey) ?? bundledCatalog);
 }

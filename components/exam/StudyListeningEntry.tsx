@@ -164,13 +164,16 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
           onChange={event => { setSelected(event.target.value); setSeconds(0); setMessage(""); }}>
           {episodes.map(row => <option key={row.id} value={row.id}>{row.edition}　{Math.ceil(row.duration / 60)}分</option>)}
         </select> : <p className="mt-1 text-muted-foreground">{episode.edition}</p>}
+      {(message || status) && <p role="status" className="mt-3 text-muted-foreground">{message || status}</p>}
       {atSampleEnd ? <div className="mt-6 space-y-3">
         <p role="status">無料の10問を聞き終えました</p>
         <Link href="/billing" data-keep-click-in-app data-monthly-plan onClick={() => {
           close();
           posthogCapture("study_listening_upgrade_clicked", { exam, episode: episode.id });
         }}
-          className="flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 py-3 text-center font-semibold text-primary-foreground">続きを聞く　月額{PLAN_OFFER.priceYen}円</Link>
+          className="flex min-h-11 flex-wrap items-center justify-center gap-x-3 rounded-xl bg-primary px-4 py-3 text-center font-semibold text-primary-foreground">
+          <span>続きを聞く</span><span className="whitespace-nowrap">月額{PLAN_OFFER.priceYen}円</span>
+        </Link>
         <button className="min-h-11 underline underline-offset-4" disabled={pending} onClick={() => void start(true)}>最初から聞く</button>
       </div> : <div className="mt-4 space-y-3">
         <div className="flex flex-wrap justify-between gap-2">
@@ -181,7 +184,8 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
           <input type="range" aria-label="再生位置" aria-valuetext={`${clock(displayedPosition)} / ${clock(duration)}`}
             min={0} max={duration} step={0.1} value={displayedPosition} className="min-h-[44px] w-full accent-primary"
             onChange={event => control({ command: "seek", seconds: event.currentTarget.valueAsNumber })} /> :
-          <progress aria-label="再生位置" value={displayedPosition} max={duration} className="h-2 w-full accent-primary" />}
+          <progress aria-label="再生位置" value={displayedPosition} max={duration}
+            className="h-2 w-full appearance-none overflow-hidden rounded-full bg-muted [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-muted [&::-webkit-progress-value]:bg-primary" />}
         <button type="button" aria-label={playing ? "一時停止" : "再生"} disabled={pending}
           className="mx-auto grid size-14 max-h-[72px] max-w-[72px] place-items-center rounded-full bg-primary text-primary-foreground disabled:opacity-60"
           onClick={() => playing ? control({ command: "pause" }) : active && !active.failed && !active.ended ? control({ command: "play" }) : void start()}>
@@ -200,7 +204,6 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
           </select>
         </label>
       </div>}
-      {(message || status) && <p role="status" className="mt-3 text-muted-foreground">{message || status}</p>}
     </dialog>}
   </>;
 }
