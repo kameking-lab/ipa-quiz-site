@@ -27,11 +27,18 @@ async function waitFor(check, description, ms=55000) {
   throw Error(description+(error ? ' ('+error.message+')' : ''));
 }
 
+// The inspector client accepts structured results across iOS runtime versions.
+async function evaluate(expression, options) {
+  const result=await web.execute(`JSON.stringify({sceneValue:(${expression}) ?? null})`,undefined,options);
+  const record=typeof result==='string' ? JSON.parse(result) : result;
+  return record.sceneValue;
+}
+
 async function go(path) {
   console.log('Open',path);
   const url=new URL(path,origin);
   await web.navToUrl(url.href);
-  await waitFor(()=>web.execute(`location.origin===${JSON.stringify(origin)} && location.pathname===${JSON.stringify(url.pathname)} && document.readyState!=='loading'`),path);
+  await waitFor(()=>evaluate(`location.origin===${JSON.stringify(origin)} && location.pathname===${JSON.stringify(url.pathname)} && document.readyState!=='loading'`),path);
   await delay(1800);
 }
 
@@ -41,9 +48,9 @@ function target(selector,text,index) {
 
 async function act(selector,{text='',index=0,click=false,align='center'}={}) {
   const expr=target(selector,text,index);
-  await waitFor(()=>web.execute('Boolean('+expr+')'),selector+' '+text);
-  await web.execute(`(${expr}).scrollIntoView({block:${JSON.stringify(align)},behavior:'instant'})`);
-  if (click) await web.execute(`(${expr}).click()`,undefined,{emulateUserGesture:true});
+  await waitFor(()=>evaluate('Boolean('+expr+')'),selector+' '+text);
+  await evaluate(`(${expr}).scrollIntoView({block:${JSON.stringify(align)},behavior:'instant'})`);
+  if (click) await evaluate(`(${expr}).click()`,{emulateUserGesture:true});
   await delay(900);
 }
 
@@ -53,7 +60,7 @@ function snap(scene) {
 
 async function capture(scene) {
   await delay(1700);
-  const state=await web.execute("({path:location.pathname, native:window.Capacitor?.getPlatform(), title:document.title})");
+  const state=await evaluate("({path:location.pathname, native:window.Capacitor?.getPlatform(), title:document.title})");
   console.log(scene, state);
   if (state.native!=='ios' || /checkpoint/i.test(state.title)) throw Error('Expected ordinary iOS app screen');
   snap(scene);
@@ -63,13 +70,14 @@ async function search() {
   await go('/search');
   await act("input[aria-label='資格名・略称で検索']");
   await act('#home-directory-title');
-  await web.execute("window.scrollTo({top:0,behavior:'instant'})");
+  await evaluate("window.scrollTo({top:0,behavior:'instant'})");
   await capture('04-qualifications');
 }
 
 async function free() {
   await go('/ap');
   await act('a',{text:'まず10問'});
+  await evaluate("window.scrollTo({top:0,behavior:'instant'})");
   await capture('02-free');
 }
 
@@ -77,8 +85,8 @@ async function answer() {
   await go('/q/ip/2026-cbt/am/q2');
   await act('[role=radio]',{index:1,click:true});
   await act("[aria-label='採点結果'][data-outcome=incorrect]",{align:'start'});
-  await waitFor(()=>web.execute("Boolean(document.querySelector('#explanation'))"),'explanation');
-  await web.execute('window.scrollBy(0,-75)');
+  await waitFor(()=>evaluate("Boolean(document.querySelector('#explanation'))"),'explanation');
+  await evaluate('window.scrollBy(0,-130)');
   await capture('03-explanation');
 }
 
@@ -99,7 +107,7 @@ async function listening() {
   await act("dialog button[aria-label=再生]",{click:true});
   await act("dialog button[aria-label=一時停止]");
   await act('dialog button',{text:'次の問題',click:true});
-  await waitFor(()=>web.execute("document.querySelector('dialog h3')?.textContent.includes('問')"),'playing chapter');
+  await waitFor(()=>evaluate("document.querySelector('dialog h3')?.textContent.includes('問')"),'playing chapter');
   await capture('01-listening');
 }
 
@@ -118,7 +126,7 @@ try {
       failures.push(task.name);
       console.error(task.name,error.message);
       snap('diagnostic-'+task.name);
-      console.log(await web.execute('document.body.innerText.slice(0,2000)').catch(()=>null));
+      console.log(await evaluate('document.body.innerText.slice(0,2000)').catch(()=>null));
     }
   }
 } catch (error) {
