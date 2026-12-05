@@ -19,6 +19,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  typecheck:
+    name: Typecheck
+    if: startsWith(github.ref, 'refs/heads/qa/ios104-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ci
+      - run: pnpm typecheck
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+
   journey:
     name: iPhone ${{ matrix.size }}
     if: startsWith(github.ref, 'refs/heads/qa/ios104-')
