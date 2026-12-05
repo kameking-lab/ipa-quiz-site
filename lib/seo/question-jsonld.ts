@@ -10,7 +10,7 @@ import { recordedContentDate } from "@/lib/questions/last-updated";
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
 import { configuredPracticeSessionLabel, parsePracticeSession, practiceSessionLabel } from "@/lib/questions/practice-session";
 import type { ChoiceKey, ExamCode, Question } from "@/lib/questions/types";
-import { formatQuestionAnswerForDisplay, questionDisplayNumber } from "@/lib/questions/display";
+import { formatQuestionAnswerForDisplay, questionNumberForLearner } from "@/lib/questions/display";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import { ORG_ID, SITE_ID, STUDENT_AUDIENCE } from "@/lib/seo/structured-data";
 import { isIpaTop } from "@/lib/seo/ipa-top";
@@ -159,7 +159,7 @@ export function questionBreadcrumbItems(q: Question, requestedUrl = `${SITE_BASE
     { name: "ホーム", href: "/" },
     { name: questionSourceExam(q), href: `/${q.exam}` },
     { name: questionSourceEdition(q), href: `/${q.exam}/${q.year}-${q.season}` },
-    { name: questionDisplayNumber(q), href: requestedUrl },
+    { name: questionNumberForLearner(q), href: requestedUrl },
   ];
 }
 

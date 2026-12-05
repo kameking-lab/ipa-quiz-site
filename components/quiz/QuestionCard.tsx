@@ -6,7 +6,7 @@ import { hasUnrenderableContent } from "@/lib/questions/content-quality";
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { Badge } from "@/components/ui/badge";
 import type { Question } from "@/lib/questions/types";
-import { questionDisplayNumber } from "@/lib/questions/display";
+import { questionNumberForLearner } from "@/lib/questions/display";
 import { questionSourceLinks } from "@/lib/questions/source-link";
 import { QuestionBody } from "./QuestionBody";
 import { QuestionSourcePresentation } from "./QuestionSourcePresentation";
@@ -31,8 +31,8 @@ export function QuestionCard({
             {questionSourceExam(question)} {questionSourceEdition(question)}
           </Badge>
           {illustrated
-            ? <strong className="basis-full font-display text-3xl leading-tight tabular-nums">{questionDisplayNumber(question)}</strong>
-            : <Badge variant="default">{questionDisplayNumber(question)}</Badge>}
+            ? <strong className="basis-full font-display text-3xl leading-tight tabular-nums">{questionNumberForLearner(question)}</strong>
+            : <Badge variant="default">{questionNumberForLearner(question)}</Badge>}
           {question.explanationCoverage === "official-summary" && <Badge variant="outline">公式正答と一般解説</Badge>}
           <Badge variant="default">{practiceCategoryLabel(question.category, question.exam)}</Badge>
           {question.topicTags.slice(0, 3).map((t) => (

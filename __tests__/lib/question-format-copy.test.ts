@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { questionDisplayNumber } from "@/lib/questions/display";
+import { questionNumberForLearner } from "@/lib/questions/display";
 import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
 import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { practiceCategoryLabel, practiceSessionLabel } from "@/lib/questions/practice-session";
@@ -28,9 +28,9 @@ describe("試験方式の表示", () => {
       sourcePdfUrl: "", choices: { ア: "1", イ: "2", ウ: "3", エ: "4" },
       answer: "イ", type: "multiple-choice" as const,
     };
-    expect(questionDisplayNumber(question)).toBe("4択 問1");
-    expect(questionDisplayNumber({ ...question, officialQuestionLabel: "A群 問1" })).toBe("○×問題 問1");
-    expect(questionDisplayNumber({ ...question, officialQuestionLabel: "2 (B群)（2級）" })).toBe("問2 (B群)（2級）");
+    expect(questionNumberForLearner(question)).toBe("4択 問1");
+    expect(questionNumberForLearner({ ...question, officialQuestionLabel: "A群 問1" })).toBe("○×問題 問1");
+    expect(questionNumberForLearner({ ...question, officialQuestionLabel: "2 (B群)（2級）" })).toBe("問2 (B群)（2級）");
     expect(displayQuestionExplanation(question, "多肢択一法では理由を考える。")).toBe("4択では理由を考える。");
     expect(question.officialQuestionLabel).toBe("B群 1");
     expect(question.answer).toBe("イ");

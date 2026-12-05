@@ -1,5 +1,5 @@
 import { questionFormatCopy } from "@/lib/questions/format-copy";
-import { questionDisplayNumber } from "@/lib/questions/display";
+import { questionNumberForLearner } from "@/lib/questions/display";
 import "server-only";
 
 import { questionSourceEdition } from "@/lib/questions/source-label";
@@ -113,7 +113,7 @@ function scoreQuestion(q: Question, tokens: string[]): number {
     // Accept the visible format labels as keyword aliases while retaining the original facet keys.
     const alias = t.replace(/^◯/u, "○");
     if (!/^(?:○×(?:問題)?|択一問題|[45]択)$/u.test(alias)) return 0;
-    const formats = [questionFormatCopy(haystackTags), questionDisplayNumber(q)];
+    const formats = [questionFormatCopy(haystackTags), questionNumberForLearner(q)];
     if (!formats.some(label => label.includes(alias))) return 0;
     score += 3;
   }

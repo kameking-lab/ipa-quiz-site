@@ -3,7 +3,7 @@ import { questionSourceEdition, questionSourceExam } from "@/lib/questions/sourc
 import { getQualificationByExamCode } from "@/lib/qualifications/catalog";
 import type { Question } from "@/lib/questions/types";
 import { sessionLabel } from "@/lib/seo/question-jsonld";
-import { questionDisplayNumber } from "@/lib/questions/display";
+import { questionNumberForLearner } from "@/lib/questions/display";
 import { isImageOnlyQuestion } from "@/lib/questions/content-quality";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { getExamNameHistory } from "@/lib/exam-naming/history";
@@ -22,7 +22,7 @@ function searchSourceExam(q: Question) {
 
 /** Source identity for the page heading and search description. */
 export function questionHeading(q: Question): string {
-  return `${questionHeadingContext(q)} ${questionDisplayNumber(q)}`;
+  return `${questionHeadingContext(q)} ${questionNumberForLearner(q)}`;
 }
 
 export function questionHeadingContext(q: Question): string {
@@ -36,7 +36,7 @@ export function questionHeadingContext(q: Question): string {
 
 function questionSessionContext(q: Question): string {
   const session = sourcePracticeSessionLabel(q) ?? sessionLabel(q.session, q.exam);
-  const number = questionDisplayNumber(q);
+  const number = questionNumberForLearner(q);
   if (number === session || number.startsWith(session + " ")) return "";
   if (/^(午前|午後) 問/u.test(number) && session === "試験問題（午前・午後）") return "";
   if (/^(普通|ビジネス)計算/u.test(number)) return session.replace(/\s+(?:普通|ビジネス)計算$/u, "");
@@ -56,7 +56,7 @@ function questionSearchIdentity(q: Question): string {
     : q.exam === "riku-tech1" && q.topicTags.length > 1 ? q.topicTags.at(-1)
     : undefined;
   const qualifier = q.session === "am1" && exam === "高度試験共通" ? q.exam.toUpperCase() : undefined;
-  const printedNumber = questionDisplayNumber(q);
+  const printedNumber = questionNumberForLearner(q);
   const numberedItem = /第(\d+)問\s*(.*)$/.exec(printedNumber);
   const qualifiedItem = /^(.+?)\s+(大問\d+)$/.exec(printedNumber);
   // Put the printed number before any language or paper qualifier.
@@ -73,7 +73,7 @@ export function questionSocialTitle(q: Question): string {
   const name = q.exam === "takken" ? "宅建" : searchSourceExam(q);
   const session = q.session === "gakka" ? "" : questionSessionContext(q);
   const edition = questionSourceEdition(q).replace(/(?<=月)試験$/u, "");
-  return [name, edition, session, questionDisplayNumber(q)].filter(Boolean).join(" ");
+  return [name, edition, session, questionNumberForLearner(q)].filter(Boolean).join(" ");
 }
 
 export function questionTitle(q: Question): string {

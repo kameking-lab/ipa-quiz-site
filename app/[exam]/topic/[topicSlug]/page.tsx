@@ -221,7 +221,7 @@ export default async function ExamTopicPage({
                   className="group flex items-start gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-muted/30"
                 >
                   <span className="flex h-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft px-2.5 text-xs font-bold text-primary-soft-foreground">
-                    {questionNumberLabel(q)}
+                    {questionFormatCopy(questionNumberLabel(q), { question: q, skillTestQuestionNumber: true })}
                   </span>
                   <span className="flex-1 space-y-1.5 min-w-0">
                     <span className="flex flex-wrap items-center gap-1.5 text-xs">

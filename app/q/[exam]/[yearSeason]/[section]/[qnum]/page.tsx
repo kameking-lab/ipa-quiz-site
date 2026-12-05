@@ -29,7 +29,7 @@ import {
   getSessionNeighbors,
 } from "@/lib/questions/related";
 import type { ChoiceKey, ExamCode, Question } from "@/lib/questions/types";
-import { choiceDisplayLabel, questionDisplayNumber } from "@/lib/questions/display";
+import { choiceDisplayLabel, questionNumberForLearner } from "@/lib/questions/display";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import {
   findQuestionByRoute,
@@ -173,7 +173,7 @@ export default async function QuestionPage({
   if (!isPracticeReadyQuestion(q) && !(isReferenceOnlyQuestionId(q.id) && !q.needsReview && !hasUnrenderableContent(q))) notFound();
 
   const answerKeys = Array.isArray(q.answer) ? q.answer : [q.answer];
-  const questionNumber = questionDisplayNumber(q);
+  const questionNumber = questionNumberForLearner(q);
   const questionContext = questionHeadingContext(q);
   const showRealExplanation = !isPlaceholderExplanation(q);
 
@@ -449,7 +449,7 @@ export default async function QuestionPage({
                 {questions.map((r) => (
                   <li key={r.id}>
                     <Link href={questionPagePath(r)} prefetch={false} className="underline underline-offset-4">
-                      {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} {questionDisplayNumber(r)} {searchExcerpt(questionFormatCopy(questionSearchText(r)), 80)}
+                      {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} {questionNumberForLearner(r)} {searchExcerpt(questionFormatCopy(questionSearchText(r)), 80)}
                     </Link>
                   </li>
                 ))}

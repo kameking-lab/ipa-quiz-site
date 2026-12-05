@@ -2,7 +2,6 @@
 
 /* eslint-disable @next/next/no-img-element -- Original paper crops retain their intrinsic aspect ratio and exact bytes. */
 
-import { questionFormatCopy } from "@/lib/questions/format-copy";
 import * as React from "react";
 import type { NativeBData, NativeBGrade } from "@/lib/questions/types";
 import type { NativeBSelections } from "@/lib/questions/native-b";
@@ -51,7 +50,7 @@ export function NativeBFeedback({ data, result }: { data: NativeBData; result?: 
           <h3 className="font-semibold">{slot.label}: 正答 {candidate.id}: {candidate.label}</h3>
           {outcome && <p>あなたの回答: {outcome.status === "unanswered" ? "未回答" : outcome.selectedCandidateId} / {outcome.status === "correct" ? "正解" : outcome.status === "invalid" ? "無効な候補" : outcome.status === "unanswered" ? "未回答" : "不正解"}</p>}
           {slot.prompt && <QuestionBody text={slot.prompt} />}
-          <QuestionBody text={questionFormatCopy(slot.explanation ?? "")} />
+          <QuestionBody text={slot.explanation} />
           {slot.candidateExplanations && <dl>{data.candidates.map((entry) => slot.candidateExplanations?.[entry.id] && <div key={entry.id} className="mt-2"><dt className="font-semibold">{entry.id}: {entry.label}</dt><dd><QuestionBody text={slot.candidateExplanations[entry.id]} /></dd></div>)}</dl>}
         </li>;
       })}
@@ -59,7 +58,7 @@ export function NativeBFeedback({ data, result }: { data: NativeBData; result?: 
     <dl aria-label="共通候補の説明" className="space-y-3">{data.candidates.map((candidate) => <div key={candidate.id}>
       <dt className="font-semibold">{candidate.id}: {candidate.label}</dt>
       {candidate.imageUrl && <img src={candidate.imageUrl} alt={`候補 ${candidate.id} の原図`} className="max-w-full" />}
-      {candidate.explanation && <dd><QuestionBody text={questionFormatCopy(candidate.explanation)} /></dd>}
+      {candidate.explanation && <dd><QuestionBody text={candidate.explanation} /></dd>}
     </div>)}</dl>
   </section>;
 }
