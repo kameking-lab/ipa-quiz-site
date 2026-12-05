@@ -1,6 +1,7 @@
 """Verify and submit the listed iOS 1.0.4 update through App Store Connect."""
 
 from datetime import datetime
+import hashlib
 import json
 import logging
 import os
@@ -22,6 +23,11 @@ DISCOVERY_TAG = re.compile(r"asc-kakomon-ios104-discover-v" + re.escape(VERSION)
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"}
 SUBMITTED = {"WAITING_FOR_REVIEW", "IN_REVIEW", "COMPLETING", "COMPLETE"}
 REVIEW_CONTACT = ("contactFirstName", "contactLastName", "contactPhone", "contactEmail", "demoAccountName")
+VERSION_METADATA = {
+    "description": "description", "keywords": "keywords", "promotionalText": "promotional_text",
+    "supportUrl": "support_url", "whatsNew": "release_notes",
+}
+APP_METADATA = {"name": "name", "subtitle": "subtitle", "privacyPolicyUrl": "privacy_url"}
 
 
 class DraftStateError(SetupError):
@@ -125,12 +131,52 @@ def verify_notes(client, version):
     require((detail.get("notes") or "").replace("\r\n", "\n").strip() == notes, "ASC review notes mismatch")
 
 
-def verify_advertising(client, version):
-    app_infos = client.all(f"{APP}/appInfos")
-    info = unique([row for row in app_infos if row["attributes"]["appStoreState"] in EDITABLE | {"READY_FOR_REVIEW"}],
+def editable_app_info_path(client):
+    info = unique([row for row in client.all(f"{APP}/appInfos") if version_state(row) in EDITABLE | {"READY_FOR_REVIEW"}],
                   "editable app information record")
-    rating = client.one(f"/v1/appInfos/{info['id']}/ageRatingDeclaration")["attributes"]
+    return f"/v1/appInfos/{info['id']}"
+
+
+def verify_advertising(client, _version):
+    path = editable_app_info_path(client)
+    rating = client.one(f"{path}/ageRatingDeclaration")["attributes"]
     require(rating.get("advertising") is True, "ASC advertising declaration required")
+
+
+def verify_localized_metadata(client, path, fields, error_code):
+    ja = unique([row for row in client.all(path) if row["attributes"]["locale"] == "ja"], "Japanese localization")
+    metadata = ROOT / "fastlane/metadata/ja"
+    for key, filename in fields.items():
+        expected = (metadata / f"{filename}.txt").read_text(encoding="utf-8").strip()
+        actual = (ja["attributes"].get(key) or "").replace("\r\n", "\n").strip()
+        if actual != expected:
+            raise DraftStateError(error_code, f"ASC Japanese metadata mismatch: {key}")
+    return ja["id"]
+
+
+def verify_screenshots(client, localization_id):
+    config = json.loads((ROOT / "asc/capture.json").read_text(encoding="utf-8"))
+    directory = ROOT / "fastlane/screenshots/ja"
+    expected = []
+    for device in config["devices"]:
+        files = [directory / f"{screen}-{device['slug']}.jpg" for screen in config["screens"]]
+        expected.append(tuple(hashlib.md5(path.read_bytes(), usedforsecurity=False).hexdigest() for path in files))
+
+    path = f"/v1/appStoreVersionLocalizations/{localization_id}/appScreenshotSets"
+    for attempt in range(12):
+        complete_sets = []
+        for group in client.all(path):
+            shots = client.all(f"/v1/appScreenshotSets/{group['id']}/appScreenshots", {
+                "fields[appScreenshots]": "assetDeliveryState,sourceFileChecksum",
+            })
+            attributes = [shot["attributes"] for shot in shots]
+            if all(shot.get("assetDeliveryState", {}).get("state") == "COMPLETE" for shot in attributes):
+                complete_sets.append(tuple((shot.get("sourceFileChecksum") or "").lower() for shot in attributes))
+        if all(group in complete_sets for group in expected):
+            return sum(map(len, expected))
+        if attempt < 11:
+            time.sleep(5)
+    raise DraftStateError(64, "ASC did not confirm both ordered Japanese screenshot sets")
 
 
 def stage_update(client, version):
@@ -242,7 +288,14 @@ def run(client, mode, number, phase=None):
         verify_contact(client, version)
         verify_notes(client, version)
         verify_advertising(client, version)
-        result.update(advertising=True, reviewNotesMatch=True)
+        ja = verify_localized_metadata(client, f"{version_path}/appStoreVersionLocalizations", VERSION_METADATA, 61)
+        info_path = editable_app_info_path(client)
+        verify_localized_metadata(client, f"{info_path}/appInfoLocalizations", APP_METADATA, 62)
+        category = (ROOT / "fastlane/metadata/primary_category.txt").read_text(encoding="utf-8").strip()
+        if client.one(f"{info_path}/primaryCategory")["id"] != category:
+            raise DraftStateError(63, "ASC primary category mismatch")
+        result.update(advertising=True, reviewNotesMatch=True, japaneseMetadataMatch=True,
+                      japaneseScreenshots=verify_screenshots(client, ja))
         report(result)
         return
     if phase in PREFLIGHT:
