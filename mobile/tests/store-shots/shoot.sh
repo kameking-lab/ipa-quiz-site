@@ -27,7 +27,12 @@ if [[ "$LOCAL_SITE" == yes ]]; then
   echo '127.0.0.1 www.kakomon-ai.jp' | sudo tee -a /etc/hosts >/dev/null
   export STORE_TLS_DIR="$tls" NODE_ENV=production
   cp mobile/tests/store-shots/local-site.cjs site/store-local.cjs
-  (cd site && exec node store-local.cjs) > "$RUNNER_TEMP/site.log" 2>&1 &
+  # Only the loopback listener needs the privileged port. Drop the elevated
+  # identity before loading Next. Sales and payment credentials stay disabled.
+  (cd site && exec sudo -n env STORE_TLS_DIR="$tls" NODE_ENV=production \
+    BILLING_PRODUCT=subscription BILLING_WEBHOOK_MODE=stripe-live BILLING_SOURCE_INSTANCE=store-local \
+    BILLING_ORIGIN=https://www.kakomon-ai.jp AUTH_URL=https://www.kakomon-ai.jp \
+    "$(command -v node)" store-local.cjs) > "$RUNNER_TEMP/site.log" 2>&1 &
   server_pid=$!
   for i in {1..60}; do
     if curl -fsS --cacert "$tls/ca.crt" https://www.kakomon-ai.jp/api/mobile/listening?exam=fp2 -o "$RUNNER_TEMP/episodes.json" 2>/dev/null; then break; fi
@@ -35,6 +40,9 @@ if [[ "$LOCAL_SITE" == yes ]]; then
     sleep 2
   done
   test -s "$RUNNER_TEMP/episodes.json"
+  if [[ "$CAPTURE_AUDIO" == yes ]]; then
+    python3 -c 'import json,sys; assert json.load(open(sys.argv[1]))["episodes"], "Published audio missing from the local site"' "$RUNNER_TEMP/episodes.json"
+  fi
 fi
 printf 'app=%s\nsite=%s\nloopback=%s\naudio=%s\ndevice=%s\n' "$GITHUB_SHA" "$SITE_SHA" "$LOCAL_SITE" "$CAPTURE_AUDIO" "$MODEL" > "$SHOTS_OUT/source.txt"
 xcrun simctl ui "$udid" appearance light

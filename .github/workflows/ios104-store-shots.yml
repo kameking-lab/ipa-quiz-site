@@ -29,24 +29,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check production access from the macOS runner
-        run: |
-          python3 - <<'PY'
-          import json, time, urllib.request, urllib.error
-          for path in ['/search', '/api/mobile/listening?exam=fp2']:
-              try:
-                  with urllib.request.urlopen(urllib.request.Request('https://www.kakomon-ai.jp'+path, headers={'User-Agent':'Mozilla/5.0'}), timeout=30) as response:
-                      body=response.read()
-                      status=response.status
-              except urllib.error.HTTPError as error:
-                  status, body=error.code, error.read()
-              protected=status in (403,429) or b'Vercel Security Checkpoint' in body
-              print(path, 'HTTP',status,'Vercel/protected:',protected,flush=True)
-              if path.startswith('/api') and status==200 and not protected:
-                  print('episodes:',len(json.loads(body)['episodes']))
-              time.sleep(1)
-          PY
+      - name: Match inputs to the verified 1.0.4 simulator build
+        id: inputs
+        run: echo "fingerprint=$(python3 mobile/tests/store-shots/build-inputs.py)" >> "$GITHUB_OUTPUT"
+      - name: Reuse the verified unsigned app while its artifact is available
+        if: steps.inputs.outputs.fingerprint == 'f771d622a5c4286fc5d60555979ea76cff347d911e50fcdbad25d179c0cfbd2a'
+        id: restore
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47466019083
+          name: store-simulator
+          path: mobile/build
       - name: Build the ordinary unsigned simulator app with test ad IDs
+        if: steps.restore.outcome != 'success'
         working-directory: mobile
         run: |
           export DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer
