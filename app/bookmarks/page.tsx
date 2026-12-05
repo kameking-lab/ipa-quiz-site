@@ -1,5 +1,6 @@
 "use client";
 
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { WeakMark } from "@/components/quiz/WeakMark";
 import * as React from "react";
 import Link from "@/components/navigation/IntentLink";
@@ -133,7 +134,7 @@ function BookmarkCard({ entry, onRemove }: BookmarkCardProps) {
           <span>問{entry.qNumber}</span>
           {entry.category && (
             <span className="rounded-full bg-zinc-100 px-2 py-0.5 dark:bg-zinc-800">
-              {entry.category}
+              {questionFormatCopy(entry.category)}
             </span>
           )}
           <span className="ml-auto text-xs text-zinc-500 dark:text-zinc-400">{date}</span>

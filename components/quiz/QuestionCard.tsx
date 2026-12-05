@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
 import { QuestionFigures } from "./QuestionFigures";
@@ -36,7 +37,7 @@ export function QuestionCard({
           <Badge variant="default">{practiceCategoryLabel(question.category, question.exam)}</Badge>
           {question.topicTags.slice(0, 3).map((t) => (
             <Badge key={t} variant="outline">
-              #{t}
+              #{questionFormatCopy(t, { question })}
             </Badge>
           ))}
           {question.isCalculation && <Badge variant="warn">計算</Badge>}

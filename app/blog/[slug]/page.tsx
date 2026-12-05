@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { socialImageUrl } from "@/lib/seo/og-image";
 import { publicBlogDates, isBlogAdEligible } from "@/lib/blog/editorial";
 import type { Metadata } from "next";
@@ -44,24 +45,26 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) {
     return { title: "記事が見つかりません" };
   }
+  const title = questionFormatCopy(post.title);
+  const description = questionFormatCopy(post.description);
   const url = `/blog/${slug}`;
   const ogParams = new URLSearchParams({
     type: "blog",
-    title: post.title,
+    title,
     subtitle: post.exam ? `${examLabel(post.exam)} ブログ` : "ブログ",
-    body: post.description,
+    body: description,
   });
   const ogImageUrl = socialImageUrl(ogParams);
   return {
-    title: post.title,
-    description: post.description,
+    title,
+    description,
     alternates: {
       canonical: url,
       types: { "application/rss+xml": "/feed.xml" },
     },
     openGraph: {
-      title: post.title,
-      description: post.description,
+      title,
+      description,
       type: "article",
       url,
       siteName: SITE_NAME,
@@ -69,12 +72,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       publishedTime: publicBlogDates(post).published,
       modifiedTime: publicBlogDates(post).modified,
       tags: post.tags,
-      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: post.title }],
+      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.description,
+      title,
+      description,
       images: [ogImageUrl],
     },
   };
@@ -95,7 +98,7 @@ function extractHowToSteps(body: string): Array<{ name: string; text: string }> 
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, 300);
-    if (text) steps.push({ name, text });
+    if (text) steps.push({ name: questionFormatCopy(name), text: questionFormatCopy(text) });
   }
   return steps;
 }
@@ -104,6 +107,8 @@ export default async function BlogArticlePage({ params }: PageProps) {
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
   if (!post) notFound();
+  const title = questionFormatCopy(post.title);
+  const description = questionFormatCopy(post.description);
 
   const url = `${SITE_BASE_URL}/blog/${slug}`;
   const isIpaArticle = !post.exam || ALL_EXAM_CODES.some(exam => exam === post.exam);
@@ -112,9 +117,9 @@ export default async function BlogArticlePage({ params }: PageProps) {
   const relatedQuestions = getRelatedQuestionsForPost(post.exam, post.tags, 3, post.relatedQuestionIds);
   const articleOgParams = new URLSearchParams({
     type: "blog",
-    title: post.title,
+    title,
     subtitle: post.exam ? `${examLabel(post.exam)} ブログ` : "ブログ",
-    body: post.description,
+    body: description,
   });
   const articleImage = socialImageUrl(articleOgParams);
 
@@ -126,8 +131,8 @@ export default async function BlogArticlePage({ params }: PageProps) {
     {
       "@type": "Article",
       "@id": `${url}#article`,
-      headline: post.title,
-      description: post.description,
+      headline: title,
+      description,
       url,
       image: {
         "@type": "ImageObject",
@@ -160,8 +165,8 @@ export default async function BlogArticlePage({ params }: PageProps) {
     {
       "@type": "LearningResource",
       "@id": `${url}#learning-resource`,
-      name: post.title,
-      description: post.description,
+      name: title,
+      description,
       inLanguage: "ja",
       learningResourceType: "Article",
       educationalLevel: "Professional",
@@ -192,7 +197,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
         {
           "@type": "ListItem",
           position: 3,
-          name: post.title,
+          name: title,
           item: url,
         },
       ],
@@ -203,8 +208,8 @@ export default async function BlogArticlePage({ params }: PageProps) {
     graphNodes.push({
       "@type": "HowTo",
       "@id": `${url}#howto`,
-      name: post.title,
-      description: post.description,
+      name: title,
+      description,
       inLanguage: "ja",
       step: howToSteps.map((s, i) => ({
         "@type": "HowToStep",
@@ -244,7 +249,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
       <p className="mt-2 text-sm text-muted-foreground">ウェブ・アプリ共通の演習枠を確認してから、問題と解説を表示します。</p>
       <Link href={`${practice.continueHref}&question=${encodeURIComponent(practice.question.id)}`} className="mt-3 inline-flex min-h-12 items-center rounded-xl bg-primary px-4 font-semibold text-primary-foreground">利用枠を確認して1問解く</Link>
     </section>
-  ) : <BlogPractice key={practice.question.id} {...practice} slug={slug} explanation={<Markdown>{practice.question.explanation}</Markdown>} />);
+  ) : <BlogPractice key={practice.question.id} {...practice} slug={slug} explanation={<Markdown>{questionFormatCopy(practice.question.explanation ?? "")}</Markdown>} />);
 
   return (
     <main data-native-banner-page className="mx-auto w-full max-w-2xl px-4 py-6 sm:py-10">
@@ -272,7 +277,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
             aria-current="page"
             className="line-clamp-1 text-zinc-700 dark:text-zinc-300"
           >
-            {post.title}
+            {title}
           </li>
         </ol>
       </nav>
@@ -297,11 +302,11 @@ export default async function BlogArticlePage({ params }: PageProps) {
           ))}
         </div>
         <h1 className="text-2xl font-bold leading-snug tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
-          {post.title}
+          {title}
         </h1>
         {practice && <nav aria-label="記事と演習" className="mt-3 flex flex-wrap gap-x-4 text-sm"><a href="#article-practice" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 font-semibold text-primary-foreground">{post.practicePlacement === "after-body" ? "本文のあとに1問解く" : "まず1問解く"}</a><a href="#article-body" className="inline-flex min-h-11 items-center underline">本文から読む</a></nav>}
         <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-          {post.description}
+          {description}
         </p>
         {(dates.published || dates.modified) && (
           <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
@@ -410,7 +415,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
                       {examLabel(rq.exam)}
                     </span>
                     <span>
-                      {formatYearSeason(rq.year, rq.season, rq.exam)} 問{rq.qNumber}・{rq.category}
+                      {formatYearSeason(rq.year, rq.season, rq.exam)} 問{rq.qNumber}・{questionFormatCopy(rq.category)}
                     </span>
                   </div>
                   <p className="line-clamp-2 text-sm leading-relaxed text-zinc-800 group-hover:text-sky-700 dark:text-zinc-100 dark:group-hover:text-sky-300">

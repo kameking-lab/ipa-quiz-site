@@ -1,3 +1,5 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
+import { questionDisplayNumber } from "@/lib/questions/display";
 import "server-only";
 
 import { questionSourceEdition } from "@/lib/questions/source-label";
@@ -42,6 +44,7 @@ export interface SearchHit {
   session: Session;
   qNumber: number;
   officialQuestionLabel?: string;
+  displayQuestionLabel?: string;
   sourceEdition?: string;
   part?: QuestionPart;
   category: string;
@@ -103,8 +106,16 @@ function scoreQuestion(q: Question, tokens: string[]): number {
   for (const t of tokens) {
     const bodyHits = haystackBody.split(t).length - 1;
     const tagHits = haystackTags.split(t).length - 1;
-    if (bodyHits === 0 && tagHits === 0) return 0;
-    score += bodyHits + tagHits * 3;
+    if (bodyHits || tagHits) {
+      score += bodyHits + tagHits * 3;
+      continue;
+    }
+    // Accept the visible format labels as keyword aliases while retaining the original facet keys.
+    const alias = t.replace(/^◯/u, "○");
+    if (!/^(?:○×(?:問題)?|択一問題|[45]択)$/u.test(alias)) return 0;
+    const formats = [questionFormatCopy(haystackTags), questionDisplayNumber(q)];
+    if (!formats.some(label => label.includes(alias))) return 0;
+    score += 3;
   }
   return score;
 }
@@ -198,12 +209,16 @@ export async function searchQuestions(query: SearchQuery): Promise<SearchRespons
     season: q.season,
     session: q.session,
     qNumber: q.qNumber,
-    ...(q.officialQuestionLabel ? { officialQuestionLabel: q.officialQuestionLabel, sourceEdition: questionSourceEdition(q) } : {}),
+    ...(q.officialQuestionLabel ? {
+      officialQuestionLabel: q.officialQuestionLabel,
+      displayQuestionLabel: questionFormatCopy(q.officialQuestionLabel, { question: q, skillTestQuestionNumber: true }),
+      sourceEdition: questionSourceEdition(q),
+    } : {}),
     ...(q.part ? { part: q.part } : {}),
     category: q.category,
     topicTags: q.topicTags,
     difficulty: q.difficulty,
-    snippet: makeSnippet(q.question, tokens),
+    snippet: makeSnippet(questionFormatCopy(q.question), tokens),
     score,
   }));
 

@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import type { ExamCode } from "@/lib/questions/types";
 
 export interface EditorialDates {
@@ -49,8 +50,8 @@ export interface BlogPostSummary {
 export function toSummary(p: BlogPost): BlogPostSummary {
   return {
     slug: p.slug,
-    title: p.title,
-    description: p.description,
+    title: questionFormatCopy(p.title),
+    description: questionFormatCopy(p.description),
     exam: p.exam,
     tags: p.tags,
     publishedAt: p.publishedAt,

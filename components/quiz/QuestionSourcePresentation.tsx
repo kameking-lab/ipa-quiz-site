@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import type { ChoiceKey, Question } from "@/lib/questions/types";
 import { choiceDisplayLabel } from "@/lib/questions/display";
 import { QuestionBody } from "./QuestionBody";
@@ -85,8 +86,8 @@ export function QuestionSourcePresentation({
         <section aria-label="補足解説" className="space-y-3">
           {sections.map((section, index) => (
             <div key={`${index}-${section.label}`} className="rounded-lg border border-border p-3">
-              <h3 className="font-semibold">{section.label}</h3>
-              <QuestionBody text={section.text} />
+              <h3 className="font-semibold">{questionFormatCopy(section.label)}</h3>
+              <QuestionBody text={questionFormatCopy(section.text)} />
             </div>
           ))}
         </section>

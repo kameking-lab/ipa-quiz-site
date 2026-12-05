@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { findQualificationHub, qualificationHubPath } from "@/lib/exam-qualification-hubs";
 import { EXAM_CATALOG, EXAM_LIBRARY_PATH } from "@/lib/exam-library-catalog";
 import { EXAM_LABELS } from "@/lib/utils";
@@ -27,7 +28,7 @@ export function cardQualification(exam: string) {
   const paper = EXAM_CATALOG.find(({ group, subject }) => `${group}-${subject}` === exam);
   if (!paper) return null;
   const query = new URLSearchParams({ group: paper.group, subject: paper.subject });
-  return { name: paper.subject, path: `${EXAM_LIBRARY_PATH}?${query}` };
+  return { name: questionFormatCopy(paper.subject), path: `${EXAM_LIBRARY_PATH}?${query}` };
 }
 
 export function parseStudyCard(query: URLSearchParams): StudyCard | null {

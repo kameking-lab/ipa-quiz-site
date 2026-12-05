@@ -1,4 +1,5 @@
 "use client";
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -40,6 +41,7 @@ interface SearchHit {
   session: Session;
   qNumber: number;
   officialQuestionLabel?: string;
+  displayQuestionLabel?: string;
   sourceEdition?: string;
   part?: QuestionPart;
   category: string;
@@ -325,7 +327,7 @@ function FacetPanel({ facets, query, onChange }: FacetPanelProps) {
   const fields = [
     {key: "year", label: "年度", options: Object.entries(facets?.year ?? {}).sort((a,b) => Number(b[0])-Number(a[0])).map(([v,n]) => [v, v+"年", n])},
     {key: "season", label: "実施回", options: SEASON_OPTIONS.filter(v => (facets?.season[v] ?? 0) > 0 || query.season === v).map(v => [v, seasonLabel(v), facets?.season[v] ?? 0])},
-    {key: "category", label: "分野", options: Object.entries(facets?.category ?? {}).sort((a,b) => b[1]-a[1]).map(([v,n]) => [v,v,n])},
+    {key: "category", label: "分野", options: Object.entries(facets?.category ?? {}).sort((a,b) => b[1]-a[1]).map(([v,n]) => [v,questionFormatCopy(v),n])},
     {key: "difficulty", label: "難度", options: DIFFICULTY_OPTIONS.filter(v => (facets?.difficulty[String(v)] ?? 0) > 0 || query.difficulty === String(v)).map(v => [String(v), "★".repeat(v), facets?.difficulty[String(v)] ?? 0])},
   ] as const;
   return (
@@ -447,7 +449,7 @@ function ResultItem({ hit, tokens }: { hit: SearchHit; tokens: string[] }) {
               {examLabel(hit.exam)}
             </Badge>
             <span className="text-[11px] font-medium text-muted-foreground">
-              {hit.sourceEdition ?? formatYearSeason(hit.year, hit.season, hit.exam)} {hit.officialQuestionLabel ?? `問${hit.qNumber}`}
+              {hit.sourceEdition ?? formatYearSeason(hit.year, hit.season, hit.exam)} {hit.displayQuestionLabel ?? questionFormatCopy(hit.officialQuestionLabel ?? `問${hit.qNumber}`, { skillTestQuestionNumber: true })}
             </span>
             <span className="text-[10px] text-muted-foreground">★{hit.difficulty}</span>
           </div>
@@ -463,7 +465,7 @@ function ResultItem({ hit, tokens }: { hit: SearchHit; tokens: string[] }) {
                 key={t}
                 className="rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
               >
-                #{t}
+                #{questionFormatCopy(t)}
               </span>
             ))}
           </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { useState } from "react";
 import type { Question } from "@/lib/questions/types";
 import { Button } from "@/components/ui/button";
@@ -59,7 +60,7 @@ export function DescriptiveAnswerCard({
         {showOfficialExplanation && (
           <div className="mt-5 border-t border-border pt-4">
             <h3 className="font-semibold">独自解説</h3>
-            <Markdown>{question.explanation}</Markdown>
+            <Markdown>{questionFormatCopy(question.explanation ?? "")}</Markdown>
           </div>
         )}
         {question.scoringCriteria && (

@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
 import { getQualificationByExamCode } from "@/lib/qualifications/catalog";
 import type { Question } from "@/lib/questions/types";
@@ -63,7 +64,9 @@ function questionSearchIdentity(q: Question): string {
     : qualifiedItem ? `${qualifiedItem[2]} ${qualifiedItem[1]}`
     : printedNumber;
   const session = numberedItem ? sourcePracticeSessionLabel(q) ?? sessionLabel(q.session, q.exam) : questionSessionContext(q);
-  return [exam, edition, field, session, qualifier, number].filter(Boolean).join(" ");
+  const formatTag = q.topicTags.find(tag => tag === "真偽法" || tag === "多肢択一法");
+  const format = formatTag && !/○×問題|択一問題|[45]択/u.test(`${session} ${number}`) ? questionFormatCopy(formatTag) : "";
+  return [exam, edition, field && questionFormatCopy(field), session, qualifier, format, number].filter(Boolean).join(" ");
 }
 
 export function questionSocialTitle(q: Question): string {
@@ -74,7 +77,7 @@ export function questionSocialTitle(q: Question): string {
 }
 
 export function questionTitle(q: Question): string {
-  const stem = searchExcerpt(questionSearchText(q), STEM_MAX);
+  const stem = searchExcerpt(questionFormatCopy(questionSearchText(q)), STEM_MAX);
   const figure = isImageOnlyQuestion(q) ? "（図表問題）" : "";
   return stem + figure + TITLE_SEPARATOR + questionSearchIdentity(q);
 }
@@ -89,11 +92,11 @@ function explanationConclusion(q: Question): string {
 }
 
 export function questionSnippet(q: Question, includePublicConclusion = false): string {
-  const category = q.session === "am1" ? "・" + q.category : "";
+  const category = q.session === "am1" ? "・" + questionFormatCopy(q.category) : "";
   const source = "【" + questionSearchIdentity(q) + category + "】";
   const conclusion = includePublicConclusion && isPracticeReadyQuestion(q) ? explanationConclusion(q) : "";
   const image = isImageOnlyQuestion(q);
-  const stem = questionSearchText(q);
+  const stem = questionFormatCopy(questionSearchText(q));
   const text = image ? stem.replace(/[。．]$/u, "") + (q.imageUrls?.some(url => url.trim()) ? "。原本画像で確認。" : "。原典で確認。")
     : questionContinuation(stem, searchExcerpt(stem, STEM_MAX));
   const budget = DESCRIPTION_MAX - source.length;

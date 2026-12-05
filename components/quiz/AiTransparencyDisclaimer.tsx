@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { ExternalLink } from "lucide-react";
 import { questionReferenceLabel } from "@/lib/questions/reference-label";
 import { questionSourceLinks } from "@/lib/questions/source-link";
@@ -16,7 +17,7 @@ export function AiTransparencyDisclaimer({ question }: { question: Question }) {
         {source.label}
         <ExternalLink className="h-3 w-3" aria-hidden="true" />
       </a>}
-      {question.sourceAttribution && <p>{question.sourceAttribution}</p>}
+      {question.sourceAttribution && <p>{questionFormatCopy(question.sourceAttribution)}</p>}
       {(answer || references.length > 0) && (
         <details className="mt-2">
           <summary className="min-h-11 cursor-pointer py-3">出典の詳細</summary>

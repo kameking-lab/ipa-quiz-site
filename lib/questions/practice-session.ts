@@ -1,4 +1,5 @@
 import { EXAM_CONFIGS } from "@/lib/exam-config";
+import { questionFormatCopy } from "./format-copy";
 
 
 import type { ExamCode, Question, Session } from "./types";
@@ -143,9 +144,9 @@ export function practiceCategoryLabel(category: string, exam?: ExamCode): string
   }
   if (exam === "dekyo-digital2" && category === "ping") return "pingコマンド";
   if (exam === "gijutsushi1-kikai") {
-    return EXAM_CONFIGS[exam].sessions.find(item => item.categories.includes(category))?.label ?? category;
+    return questionFormatCopy(EXAM_CONFIGS[exam].sessions.find(item => item.categories.includes(category))?.label ?? category);
   }
-  return category;
+  return questionFormatCopy(category);
 }
 
 
@@ -241,6 +242,12 @@ export function configuredPracticeSessionLabel(session: Session, exam?: ExamCode
 }
 
 export function practiceSessionLabel(session: Session, exam?: ExamCode): string {
+  return questionFormatCopy(rawPracticeSessionLabel(session, exam));
+}
+
+function rawPracticeSessionLabel(session: Session, exam?: ExamCode): string {
+  const configured = exam && EXAM_CONFIGS[exam]?.sessions.find(item => item.session === session)?.label;
+  if (configured && questionFormatCopy(configured) !== configured) return configured;
   if (exam === "fp1") {
     const label = configuredPracticeSessionLabel(session, exam);
     if (label) return label;

@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { qualificationOgImage } from "@/lib/seo/og-image";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
@@ -186,7 +187,7 @@ export default async function ExamTopicPage({
           </h1>
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
             <Badge variant="outline">{pool.length} 問</Badge>
-            {context.mentions && <span>解説で扱う主な用語：{context.mentions}</span>}
+            {context.mentions && <span>解説で扱う主な用語：{questionFormatCopy(context.mentions)}</span>}
             <span>関連分野：{context.related.map(({ href, label }, i) => (
               <span key={label}>{i > 0 && "、"}{href
                 ? <Link href={href} prefetch={false} className="underline">{label}</Link> : label}</span>

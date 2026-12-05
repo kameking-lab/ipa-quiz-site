@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { socialImageUrl } from "@/lib/seo/og-image";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
@@ -51,10 +52,13 @@ export const metadata: Metadata = {
 export const revalidate = 0;
 
 export default function FaqPage() {
-  const faqs = aiAccessClaimsEnabled() ? FAQS.map(faq =>
-    faq.question === "AI 解説の利用回数に制限はありますか？"
-      ? { ...faq, answer: `${AI_ACCESS_DESCRIPTION} ${AI_COUNTING_DESCRIPTION}` }
-      : faq) : FAQS;
+  const showAiAccess = aiAccessClaimsEnabled();
+  const faqs = FAQS.map(faq => ({
+    ...faq,
+    question: questionFormatCopy(faq.question),
+    answer: questionFormatCopy(showAiAccess && faq.question === "AI 解説の利用回数に制限はありますか？"
+      ? `${AI_ACCESS_DESCRIPTION} ${AI_COUNTING_DESCRIPTION}` : faq.answer),
+  }));
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
