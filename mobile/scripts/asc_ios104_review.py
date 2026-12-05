@@ -12,12 +12,13 @@ from asc_setup import Client, HttpFailure, ROOT, SetupError, identity, ref, requ
 
 
 APP = "/v1/apps/6830358918"
-VERSION = "1.0.3"
+VERSION = "1.0.4"
 BUILD_WINDOW = tuple(datetime.fromisoformat(value) for value in (
     "2026-12-05T04:30:34+00:00", "2026-12-05T04:46:56+00:00",
 ))
-TAG = re.compile(r"asc-kakomon-(?:ios104-(build|submit|status)-)?v1\.0\.4-b([1-9][0-9]*)-r[A-Za-z0-9][A-Za-z0-9-]{0,39}")
-DISCOVERY_TAG = re.compile(r"asc-kakomon-ios104-discover-v1\.0\.4-r[A-Za-z0-9][A-Za-z0-9-]{0,39}")
+TAG = re.compile(r"asc-kakomon-(?:ios104-(build|submit|status)-)?v" + re.escape(VERSION)
+                 + r"-b([1-9][0-9]*)-r[A-Za-z0-9][A-Za-z0-9-]{0,39}")
+DISCOVERY_TAG = re.compile(r"asc-kakomon-ios104-discover-v" + re.escape(VERSION) + r"-r[A-Za-z0-9][A-Za-z0-9-]{0,39}")
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"}
 SUBMITTED = {"WAITING_FOR_REVIEW", "IN_REVIEW", "COMPLETING", "COMPLETE"}
 REVIEW_CONTACT = ("contactFirstName", "contactLastName", "contactPhone", "contactEmail", "demoAccountName")
