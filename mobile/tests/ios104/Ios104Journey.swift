@@ -210,7 +210,16 @@ final class Ios104Journey: XCTestCase {
                        "StoreKit Testing must use the local fixture")
         save("08-storekit-sheet")
         cancel.tap()
+        let dismissalDeadline = Date().addingTimeInterval(15)
+        while Date() < dismissalDeadline && (localCancel.exists || systemCancel.exists) {
+            try await Task.sleep(nanoseconds: 500_000_000)
+        }
+        XCTAssertFalse(localCancel.exists || systemCancel.exists, "The StoreKit confirmation remained open")
         tap("資格に戻る")
+        if !qualification.waitForExistence(timeout: 5) && app.buttons["資格に戻る"].exists {
+            tap("資格に戻る")
+        }
+        XCTAssertTrue(qualification.waitForExistence(timeout: 10), "The qualification screen did not return after StoreKit")
         openListening()
         try tapPlayerButton("再生")
         XCTAssertTrue(text("問2").waitForExistence(timeout: 15))
