@@ -46,18 +46,33 @@ def upload_during_testflight(build):
     return BUILD_WINDOW[0] <= uploaded <= BUILD_WINDOW[1]
 
 
+def discover_uploaded_build(client):
+    result = client.request("GET", f"{APP}/buildUploads", query={
+        "filter[cfBundleShortVersionString]": VERSION, "filter[platform]": "IOS",
+        "include": "build", "limit": 50,
+    })
+    uploads = result["data"]
+    matches = [
+        row for row in uploads if any(
+            value and BUILD_WINDOW[0] <= datetime.fromisoformat(value) <= BUILD_WINDOW[1]
+            for value in (row["attributes"].get("createdDate"), row["attributes"].get("uploadedDate"))
+        )
+    ]
+    if len(matches) != 1:
+        raise DraftStateError(30 if uploads else 31, "No unique build upload from the approved TestFlight run")
+    upload = matches[0]
+    build_id = attached_version(upload, "build")
+    if not build_id:
+        raise DraftStateError(32, "The matched upload has no processed build")
+    build = client.one(f"/v1/builds/{build_id}")
+    require(build["attributes"]["version"] == upload["attributes"]["cfBundleVersion"],
+            "Build version differs from the matched upload")
+    return build
+
+
 def read_build(client, number):
     if number is None:
-        versions = client.all("/v1/preReleaseVersions", {
-            "filter[app]": "6830358918", "filter[platform]": "IOS", "filter[version]": VERSION,
-        })
-        if len(versions) != 1:
-            raise DraftStateError(25, "Expected one iOS 1.0.4 TestFlight version")
-        rows = client.all(f"/v1/preReleaseVersions/{versions[0]['id']}/builds")
-        matches = [row for row in rows if upload_during_testflight(row)]
-        if len(matches) != 1:
-            raise DraftStateError(26 if rows else 27, "No unique build in the approved TestFlight time window")
-        return matches[0]
+        return discover_uploaded_build(client)
     query = {"filter[app]": "6830358918", "filter[preReleaseVersion.version]": VERSION,
              "filter[preReleaseVersion.platform]": "IOS", "filter[version]": number, "limit": 50}
     return unique(client.all("/v1/builds", query), "matching iOS build")
@@ -201,7 +216,8 @@ def run(client, mode, number, phase=None):
               "processingState": attrs["processingState"], "expired": attrs["expired"]}
     if mode in {"build", "discover"}:
         report(result)
-    require(upload_during_testflight(build), "Build was not uploaded during the approved TestFlight run")
+    if mode != "discover":
+        require(upload_during_testflight(build), "Build was not uploaded during the approved TestFlight run")
     if attrs["processingState"] != "VALID" or attrs["expired"] is not False:
         raise DraftStateError(29, "Build is not ready for distribution")
     if mode == "discover":
