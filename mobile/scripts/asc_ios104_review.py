@@ -30,10 +30,10 @@ class DraftStateError(SetupError):
 
 
 def request(env):
-    require(env.get("CM_TRIGGER_SOURCE") == "webhook", "Dedicated release tag webhook required")
     name = env.get("CM_TAG", "")
     if DISCOVERY_TAG.fullmatch(name):
         return "discover", None
+    require(env.get("CM_TRIGGER_SOURCE") == "webhook", "Dedicated release tag webhook required")
     tag = TAG.fullmatch(name)
     require(tag, "Invalid iOS 1.0.4 release tag")
     mode, number = tag.groups()
@@ -47,14 +47,20 @@ def upload_during_testflight(build):
 
 
 def read_build(client, number):
-    query = {"filter[app]": "6830358918", "filter[preReleaseVersion.version]": VERSION,
-             "filter[preReleaseVersion.platform]": "IOS", "limit": 50}
-    if number is not None:
-        query["filter[version]"] = number
-    rows = client.all("/v1/builds", query)
     if number is None:
-        rows = [row for row in rows if upload_during_testflight(row)]
-    return unique(rows, "matching iOS build")
+        versions = client.all("/v1/preReleaseVersions", {
+            "filter[app]": "6830358918", "filter[platform]": "IOS", "filter[version]": VERSION,
+        })
+        if len(versions) != 1:
+            raise DraftStateError(25, "Expected one iOS 1.0.4 TestFlight version")
+        rows = client.all(f"/v1/preReleaseVersions/{versions[0]['id']}/builds")
+        matches = [row for row in rows if upload_during_testflight(row)]
+        if len(matches) != 1:
+            raise DraftStateError(26 if rows else 27, "No unique build in the approved TestFlight time window")
+        return matches[0]
+    query = {"filter[app]": "6830358918", "filter[preReleaseVersion.version]": VERSION,
+             "filter[preReleaseVersion.platform]": "IOS", "filter[version]": number, "limit": 50}
+    return unique(client.all("/v1/builds", query), "matching iOS build")
 
 
 def version_state(version):
@@ -180,7 +186,12 @@ def report(result):
 def run(client, mode, number, phase=None):
     if phase != "submit" and phase is not None and mode != "submit":
         return
-    identity(client)
+    try:
+        identity(client)
+    except SetupError as error:
+        if mode == "discover" and not isinstance(error, HttpFailure):
+            raise DraftStateError(28, "ASC app identity does not match") from None
+        raise
     build = read_build(client, number)
     attrs = build["attributes"]
     if mode == "discover":
@@ -191,7 +202,8 @@ def run(client, mode, number, phase=None):
     if mode in {"build", "discover"}:
         report(result)
     require(upload_during_testflight(build), "Build was not uploaded during the approved TestFlight run")
-    require(attrs["processingState"] == "VALID" and attrs["expired"] is False, "Build is not ready for distribution")
+    if attrs["processingState"] != "VALID" or attrs["expired"] is not False:
+        raise DraftStateError(29, "Build is not ready for distribution")
     if mode == "discover":
         # Codemagic's GitHub check exposes the step status without Codemagic login.
         # Reserve 123–250 for verified build numbers in this diagnostic alone.
