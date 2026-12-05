@@ -20,15 +20,24 @@ describe("new qualification study articles", () => {
       expect(params).toContainEqual({ slug: guide.slug });
       expect(sitemap).toContain(`/blog/${guide.slug}</loc>`);
       const metadata = await generateMetadata({ params: Promise.resolve({ slug: guide.slug }) });
-      expect(metadata.description).toBe(guide.description);
+      const isMechanicalMaintenance = guide.slug === "kikai-hozen2-kakomon-gakka";
+      const expectedDescription = isMechanicalMaintenance
+        ? guide.description.replace("真偽法25問と四肢択一25問", "○×問題25問と4択25問")
+        : guide.description;
+      expect(metadata.description).toBe(expectedDescription);
       expect(metadata.alternates?.canonical).toBe(`/blog/${guide.slug}`);
       const html = renderToStaticMarkup(await BlogArticlePage({ params: Promise.resolve({ slug: guide.slug }) }));
       const document = new DOMParser().parseFromString(html, "text/html");
       const graphs = [...document.querySelectorAll('script[type="application/ld+json"]')]
         .flatMap(script => JSON.parse(script.textContent || "{}")["@graph"] ?? []);
-      expect(graphs).toContainEqual(expect.objectContaining({ "@type": "Article", headline: guide.title, description: guide.description }));
+      expect(graphs).toContainEqual(expect.objectContaining({ "@type": "Article", headline: guide.title, description: expectedDescription }));
       expect(graphs).toContainEqual(expect.objectContaining({ "@type": "BreadcrumbList" }));
       expect(document.querySelectorAll("h1")).toHaveLength(1);
+      if (isMechanicalMaintenance) {
+        const body = document.querySelector("#article-body")?.textContent;
+        expect(body).toContain("○×問題と4択で読み方を変える");
+        expect(body).not.toMatch(/真偽法|四肢択一/u);
+      }
       expect(document.querySelector(`#article-body a[href="/${guide.exam}"]`)).not.toBeNull();
       for (const source of guide.sourceUrls ?? []) {
         expect(document.querySelector(`#article-body a[href="${source}"]`), `${guide.slug}: ${source}`).not.toBeNull();
