@@ -1,9 +1,8 @@
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 
-// configure-ios.rb records that builds 12 and 13 reached TestFlight. Require a
-// fresh ASC result instead of treating an empty/stale response as a new app.
-export const LAST_KNOWN_UPLOADED_BUILD = 13;
+// iOS 1.0.3 build 22 was submitted to App Review. Require an ASC result at least that recent.
+export const LAST_KNOWN_UPLOADED_BUILD = 22;
 
 export function nextBuildNumber(latest) {
   const value = latest?.trim();

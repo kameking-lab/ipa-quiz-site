@@ -71,6 +71,7 @@ workflows:
         bundle_identifier: jp.kakomon-ai.app
       vars:
         APP_STORE_APPLE_ID: "6830358918"
+        MOBILE_ADMOB_INTERSTITIAL_ID: "ca-app-pub-8751260838396451/4575151668"
       node: "22"
       xcode: latest
       cocoapods: default
@@ -103,7 +104,7 @@ workflows:
           set -euo pipefail
           LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID")
           # API errors, empty/stale results and invalid numbers must stop here.
-          # The helper requires at least the historically recorded build 13.
+          # The helper requires at least the submitted iOS 1.0.3 build 22.
           BUILD_NUMBER=$(node "$CM_BUILD_DIR/mobile/scripts/next-build-number.mjs" "$LATEST_BUILD_NUMBER")
           echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$CM_ENV"
       # Optional MOBILE_ADS_* settings in kakomon_ios are consumed by ios:prepare.
