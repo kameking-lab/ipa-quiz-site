@@ -66,6 +66,16 @@ class AscValidationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '100 UTF-8 bytes'):
             validate(root=self.root)
 
+    def test_optional_release_notes(self):
+        notes = self.root / 'fastlane/metadata/ja/release_notes.txt'
+        for text in ('聞き流しを追加しました。', '語' * 4000):
+            notes.write_text(text, encoding='utf-8')
+            validate(root=self.root)
+        for text in (' ', '語' * 4001):
+            notes.write_text(text, encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'release_notes'):
+                validate(root=self.root)
+
     def test_truncated_jpeg_rejected(self):
         p = next(self.directory.iterdir())
         p.write_bytes(p.read_bytes()[:-2])
