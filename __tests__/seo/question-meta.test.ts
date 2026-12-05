@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { Question } from "@/lib/questions/types";
-import { questionSnippet, questionTitle } from "@/lib/seo/question-meta";
+import { questionSnippet, questionSocialTitle, questionTitle } from "@/lib/seo/question-meta";
 
 const baseQuestion: Question = {
   id: "ap-2024s-am-q1",
@@ -39,6 +39,17 @@ describe("questionSnippet", () => {
 });
 
 describe("questionTitle", () => {
+  it("検索・共有用の題名には技能検定の方式と元の問題番号を出す", () => {
+    const question: Question = {
+      ...baseQuestion, exam: "tobi1", year: 2025, season: "early", session: "gakka",
+      officialQuestionLabel: "A群 1", topicTags: ["真偽法"], choices: { ア: "○", イ: "×" }, answer: "ア",
+    };
+    expect(questionTitle(question)).toContain("○×問題 問1");
+    expect(questionSnippet(question)).toContain("○×問題 問1");
+    expect(questionSocialTitle(question)).toContain("○×問題 問1");
+    expect(questionTitle(question)).not.toMatch(/A群|真偽法/);
+  });
+
   it.each([
     ["医療保険はどれか。", "医療保険はどれか。"],
     ["図2：次の回路に流れる電流はいくらか。", "回路に流れる電流はいくらか。"],

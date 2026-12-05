@@ -1,5 +1,6 @@
 "use client";
 
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { SiteAnchor } from "@/components/navigation/SiteLink";
 import * as React from "react";
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
@@ -13,7 +14,7 @@ import { cn } from "@/lib/utils";
 export interface QuestionListItem {
   id: string;
   qNumber: number;
-  officialQuestionLabel?: string;
+  questionLabel?: string;
   category: string;
   isCalculation: boolean;
   isPlaceholder: boolean;
@@ -98,14 +99,15 @@ export function QuestionListWithFilter({ groups, exam, showSectionNavigation = f
           <div className="grid gap-2 sm:grid-cols-2">
             {visibleSectionGroups.map((group) => (
               <a key={group.id} href={`#${group.id}`} className="rounded-xl border border-border px-3 py-2.5 text-sm font-medium text-foreground hover:border-primary/40 hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                {group.label ?? displayQuestionGroupLabel(group.session, exam)}
+                {questionFormatCopy(group.label ?? displayQuestionGroupLabel(group.session, exam))}
               </a>
             ))}
           </div>
         </nav>
       )}
 
-      {groups.map(({ session, label = displayQuestionGroupLabel(session, exam), id, items }) => {
+      {groups.map(({ session, label: rawLabel, id, items }) => {
+        const label = questionFormatCopy(rawLabel ?? displayQuestionGroupLabel(session, exam));
         if (items.length === 0) return null;
         return (
           <section key={id ?? session} id={id} aria-label={label} className="p3-listed mb-4 scroll-mt-16">
@@ -120,7 +122,7 @@ export function QuestionListWithFilter({ groups, exam, showSectionNavigation = f
                   <li key={q.id}>
                     <SiteAnchor
                       href={q.href}
-                      aria-label={`${q.officialQuestionLabel ?? `問${q.qNumber}`}を解く`}
+                      aria-label={`${q.questionLabel ?? `問${q.qNumber}`}を解く`}
                       className={cn(
                         "study-focus group flex min-h-12 items-center gap-2 border-s-2 px-2.5 py-1.5",
                         status
@@ -132,7 +134,7 @@ export function QuestionListWithFilter({ groups, exam, showSectionNavigation = f
                     >
                       <span
                         className={cn(
-                          "flex min-h-8 w-11 shrink-0 items-center justify-center rounded-lg text-sm font-semibold tabular-nums",
+                          "flex min-h-8 min-w-11 max-w-28 shrink-0 items-center justify-center rounded-lg px-1 text-center text-sm font-semibold tabular-nums",
                           status
                             ? status.correct
                               ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"
@@ -140,7 +142,7 @@ export function QuestionListWithFilter({ groups, exam, showSectionNavigation = f
                             : "bg-primary-soft text-primary-soft-foreground",
                         )}
                       >
-                        {q.officialQuestionLabel ?? `問${q.qNumber}`}
+                        {q.questionLabel ?? `問${q.qNumber}`}
                       </span>
                       <span className="flex min-w-0 flex-1 flex-col-reverse gap-0.5">
                         <span className="flex flex-wrap items-center gap-1.5 text-xs">

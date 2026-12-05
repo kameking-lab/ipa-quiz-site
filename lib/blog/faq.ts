@@ -1,3 +1,5 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -34,7 +36,7 @@ export function extractFaq(body: string): FaqItem[] {
   if (current && current.answer) items.push(current);
 
   return items.map((item) => ({
-    question: item.question,
-    answer: item.answer.slice(0, 500),
+    question: questionFormatCopy(item.question),
+    answer: questionFormatCopy(item.answer).slice(0, 500),
   }));
 }

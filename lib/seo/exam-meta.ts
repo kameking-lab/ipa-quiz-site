@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { editionOrder } from "./entry-edition";
 import {DENKEN1_NATIVE_FIELD_COUNT, DENKEN1_NATIVE_QUESTIONS, DENKEN1_NATIVE_YEARS_LABEL, DENKEN1_PUBLISHED_ORIGINAL_COUNT} from "@/lib/denken1/native";
 import { DENKO2_SKILL_PROBLEMS } from "@/lib/denko2/skills";
@@ -552,7 +553,7 @@ export function examTopDescription(exam: ExamCode, questionCount: number): strin
     if (isIpaTop(exam)) return ipaTopDescription(exam, examFullName(exam), getQuestionsByExamStrict(exam));
     if (exam === "kokka-ippan-dai" || exam === "kokka-sogo-in" || exam === "toukei1" || exam === "literas" || exam === "cfp" || exam === "boueki-c" || exam === "service2" || exam === "apef3" || exam === "ishi" || exam === "shika-ishi" || exam === "rinsho-kensagishi" || exam === "shinryo-hoshasengishi" || exam === "gijutsushi1-kensetsu")
         return examMetaDescription(exam, questionCount);
-    const base = EXAM_DESCRIPTIONS[exam] ?? "";
+    const base = questionFormatCopy(EXAM_DESCRIPTIONS[exam] ?? "");
     return `${base}${examLabel(exam)}の過去問${questionCount}問を年度別・分野別に収録。AIコパイロット付きで効率的に学習。`;
 }
 
@@ -1623,7 +1624,7 @@ export function examMetaDescription(exam: ExamCode, questionCount: number, mode?
     const countFmt = questionCount.toLocaleString("ja-JP");
     // 一部収録の資格は「全○期分」と読める汎用文言を使わない。
     if (exam === "kokka-ippan-dai" || exam === "kokka-sogo-in" || exam === "toukei1" || exam === "literas" || exam === "cfp" || exam === "boueki-c" || exam === "service2" || exam === "apef3" || exam === "ishi" || exam === "chosashi" || exam === "shika-ishi" || exam === "sharoushi" || exam === "rinsho-kensagishi" || exam === "shinryo-hoshasengishi" || exam === "gijutsushi1-kensetsu")
-        return EXAM_META_DESC_DIVERSE[exam](countFmt, yearCount, categoryCount);
+        return questionFormatCopy(EXAM_META_DESC_DIVERSE[exam](countFmt, yearCount, categoryCount));
     if (mode === "year") {
 
         return `${name}の年度別過去問${countFmt}問・${yearCount}期分・${categoryCount}分野を収録。実施回を選んで、問題・出典・学習用解説を確認できます。`;
@@ -1634,7 +1635,7 @@ export function examMetaDescription(exam: ExamCode, questionCount: number, mode?
         return `${name}の分野別過去問${countFmt}問・${categoryCount}分野・${yearCount}期分を収録。分野を選んで、問題・出典・学習用解説を確認できます。`;
 
     }
-    return EXAM_META_DESC_DIVERSE[exam](countFmt, yearCount, categoryCount);
+    return questionFormatCopy(EXAM_META_DESC_DIVERSE[exam](countFmt, yearCount, categoryCount));
 }
 
 export function countByExam(exam: ExamCode): number {

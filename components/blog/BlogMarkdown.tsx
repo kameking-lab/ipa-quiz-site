@@ -1,7 +1,8 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { cn } from "@/lib/utils";
-import type { Element, RootContent } from "hast";
+import type { Element, Root, RootContent } from "hast";
 import { SiteAnchor } from "@/components/navigation/SiteLink";
 
 // Match only the existing site-authored article notice; quotations retain their style.
@@ -17,6 +18,17 @@ function nodeText(node: RootContent): string {
 }
 function isArticleNotice(node?: Element): boolean {
   return !!node && articleNotices.has(node.children.map(nodeText).join("").trim());
+}
+
+function formatArticleText() {
+  return (tree: Root) => {
+    const visit = (node: Root | RootContent) => {
+      if (node.type === "element" && (node.tagName === "code" || node.tagName === "pre")) return;
+      if (node.type === "text") node.value = questionFormatCopy(node.value);
+      if ("children" in node) node.children.forEach(visit);
+    };
+    visit(tree);
+  };
 }
 
 export function BlogMarkdown({
@@ -35,6 +47,7 @@ export function BlogMarkdown({
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
+        rehypePlugins={[formatArticleText]}
         components={{
           // The page owns the title. Body sections keep their native hierarchy.
           h1: ({ ...p }) => (

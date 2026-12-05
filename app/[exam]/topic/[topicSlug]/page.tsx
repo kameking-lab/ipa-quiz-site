@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { qualificationOgImage } from "@/lib/seo/og-image";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
@@ -186,7 +187,7 @@ export default async function ExamTopicPage({
           </h1>
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
             <Badge variant="outline">{pool.length} 問</Badge>
-            {context.mentions && <span>解説で扱う主な用語：{context.mentions}</span>}
+            {context.mentions && <span>解説で扱う主な用語：{questionFormatCopy(context.mentions)}</span>}
             <span>関連分野：{context.related.map(({ href, label }, i) => (
               <span key={label}>{i > 0 && "、"}{href
                 ? <Link href={href} prefetch={false} className="underline">{label}</Link> : label}</span>
@@ -220,7 +221,7 @@ export default async function ExamTopicPage({
                   className="group flex items-start gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-muted/30"
                 >
                   <span className="flex h-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft px-2.5 text-xs font-bold text-primary-soft-foreground">
-                    {questionNumberLabel(q)}
+                    {questionFormatCopy(questionNumberLabel(q), { question: q, skillTestQuestionNumber: true })}
                   </span>
                   <span className="flex-1 space-y-1.5 min-w-0">
                     <span className="flex flex-wrap items-center gap-1.5 text-xs">

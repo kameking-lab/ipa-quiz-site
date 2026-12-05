@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { socialImageUrl } from "@/lib/seo/og-image";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
@@ -50,11 +51,12 @@ export async function generateMetadata({
   if (!topic) {
     return { title: "トピックが見つかりません", robots: { index: false } };
   }
-  const title = `${topic.tag} の過去問・学習用解説`;
-  const description = `「${topic.tag}」を扱う収録済みの公開過去問と学習用解説。${topic.count}問の資格・年度・公式出典を各問題で確認できます。`;
+  const label = questionFormatCopy(topic.tag);
+  const title = `${label} の過去問・学習用解説`;
+  const description = `「${label}」を扱う収録済みの公開過去問と学習用解説。${topic.count}問の資格・年度・公式出典を各問題で確認できます。`;
   const ogParams = new URLSearchParams({
     type: "topic",
-    title: `#${topic.tag}`,
+    title: `#${label}`,
     subtitle: "トピック別過去問",
     body: description,
     count: String(topic.count),
@@ -97,6 +99,7 @@ export default async function TopicHubPage({
     return a.qNumber - b.qNumber;
   });
 
+  const label = questionFormatCopy(topic.tag);
   const context = topicContext(pool, topic.tag, `/topics/${encodeURIComponent(topic.slug)}`);
   const examBreakdown = new Map<ExamCode, number>();
   for (const q of pool) {
@@ -110,7 +113,7 @@ export default async function TopicHubPage({
     "@graph": [
       {
         "@type": "CollectionPage",
-        name: `${topic.tag} の過去問`,
+        name: `${label} の過去問`,
         url: absUrl,
         inLanguage: "ja",
       },
@@ -119,7 +122,7 @@ export default async function TopicHubPage({
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "ホーム", item: SITE_BASE_URL },
           { "@type": "ListItem", position: 2, name: "トピック", item: `${SITE_BASE_URL}/topics` },
-          { "@type": "ListItem", position: 3, name: topic.tag, item: absUrl },
+          { "@type": "ListItem", position: 3, name: label, item: absUrl },
         ],
       },
     ],
@@ -144,7 +147,7 @@ export default async function TopicHubPage({
           </li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" className="text-foreground">
-            {topic.tag}
+            {label}
           </li>
         </ol>
       </nav>
@@ -155,11 +158,11 @@ export default async function TopicHubPage({
           トピック
         </Badge>
         <h1 className="text-balance text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          #{topic.tag}
+          #{label}
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          収録済みの公開過去問から「{topic.tag}」を扱う問題を掲載しています。
-          {context.mentions && `解説で扱う主な用語は${context.mentions}です。`}
+          収録済みの公開過去問から「{label}」を扱う問題を掲載しています。
+          {context.mentions && `解説で扱う主な用語は${questionFormatCopy(context.mentions)}です。`}
         </p>
         <div className="mt-3 flex flex-wrap gap-2 text-xs">
           <Badge variant="outline">{pool.length} 問</Badge>
@@ -190,7 +193,7 @@ export default async function TopicHubPage({
         <ul className="flex flex-wrap gap-1.5">
           {context.related.map((t) => (
             <li key={t.label} className="inline-flex items-center rounded-full border border-border bg-card px-2.5 py-1 text-[11px]">
-              {t.href ? <Link prefetch={false} href={t.href} className="hover:underline">{t.label}</Link> : t.label}
+              {t.href ? <Link prefetch={false} href={t.href} className="hover:underline">{questionFormatCopy(t.label)}</Link> : questionFormatCopy(t.label)}
             </li>
           ))}
         </ul>
@@ -213,7 +216,7 @@ export default async function TopicHubPage({
                   <span className="flex flex-wrap items-center gap-1.5 text-xs">
                     <Badge variant="outline">{examLabel(q.exam)}</Badge>
                     <Badge variant="outline">{questionSourceEdition(q)}</Badge>
-                    <Badge variant="outline">{q.category}</Badge>
+                    <Badge variant="outline">{questionFormatCopy(q.category)}</Badge>
                     {isPlaceholder && <Badge variant="warn">解説準備中</Badge>}
                   </span>
                   <span className="line-clamp-2 block text-sm leading-relaxed text-foreground">

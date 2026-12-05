@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { socialImageUrl } from "@/lib/seo/og-image";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
@@ -130,7 +131,7 @@ export default function TopicsIndexPage() {
                 className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
               >
                 <span className="font-medium text-foreground group-hover:text-primary">
-                  #{t.tag}
+                  #{questionFormatCopy(t.tag)}
                 </span>
                 <span className="text-xs text-muted-foreground">{t.count} 問</span>
               </Link>
@@ -152,7 +153,7 @@ export default function TopicsIndexPage() {
                     href={`/topics/${encodeURIComponent(t.slug)}`}
                     className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-[11px] text-muted-foreground transition hover:border-primary/40 hover:text-primary"
                   >
-                    #{t.tag}
+                    #{questionFormatCopy(t.tag)}
                     <span className="text-[10px] opacity-60">{t.count}</span>
                   </Link>
                 </li>

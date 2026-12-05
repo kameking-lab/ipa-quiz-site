@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ALL_QUESTIONS } from "@/data/questions";
 import { isIpaSourceHost, questionSourceLinks } from "@/lib/questions/source-link";
+import { questionDisplayNumber } from "@/lib/questions/display";
 import { isIpaTop } from "@/lib/seo/ipa-top";
 import { questionSourceEdition } from "@/lib/questions/source-label";
 import { QUESTION_SEASONS } from "@/lib/questions/types";
@@ -52,7 +53,6 @@ describe("public page labels", () => {
   it.each([
     ["/q/unko-kanrisha-ryokaku/2024-cbt/gakka/q1", "問1", "問問1"],
     ["/q/tohan-hokkaido-tohoku/2026-annual/gakka/q58", "午前 問58", "問午前"],
-    ["/q/kenchiku-daiku1/2024-late/gakka/q14", "A群 14", "問A群"],
     ["/q/zensho-calc/2022-second/gakka-I/q9", "普通計算 A構成比 4", "普通計算 A A"],
     ["/q/zensho-calc/2025-annual/gakka/q16", "除算（6）", "問除算"],
     ["/q/kanken-3/2024-late/gakka/q4", "（一）4", "問（一）"],
@@ -61,6 +61,14 @@ describe("public page labels", () => {
     expect(questionHeading(question)).toContain(printed);
     expect(questionBreadcrumbItems(question)[3].name).toBe(printed);
     expect(questionTitle(question)).not.toContain(broken);
+  });
+
+  it("keeps the printed skills-test label and displays the format on the public page", () => {
+    const question = byPath.get("/q/kenchiku-daiku1/2024-late/gakka/q14")!;
+    expect(questionDisplayNumber(question)).toBe("A群 14");
+    expect(questionHeading(question)).toContain("○×問題 問14");
+    expect(questionBreadcrumbItems(question)[3].name).toBe("○×問題 問14");
+    expect(questionTitle(question)).toContain("○×問題 問14");
   });
 
   it.each([

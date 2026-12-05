@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { readFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { ImageResponse } from "next/og";
@@ -100,7 +101,7 @@ function cardCopy(params: URLSearchParams) {
   const type = params.get("type");
   const count = safeCount(params.get("count"));
   const streak = safeCount(params.get("streak"));
-  const title = safeTitle(params.get("title"));
+  const title = safeTitle(questionFormatCopy(params.get("title") ?? ""));
   const days = streak.toLocaleString("ja-JP") + "日";
   const solved = count.toLocaleString("ja-JP") + "問";
   switch (type) {
@@ -116,7 +117,7 @@ function cardCopy(params: URLSearchParams) {
     case "session":
       return { title: title || "セッション完了", detail: solved + "・正答率" + Math.min(100, safeCount(params.get("accuracy"))) + "%" };
     case "badge":
-      return { title: safeTitle(params.get("badge")) || title || "バッジ獲得", detail: streak ? days + "連続" : "" };
+      return { title: safeTitle(questionFormatCopy(params.get("badge") ?? "")) || title || "バッジ獲得", detail: streak ? days + "連続" : "" };
     default:
       return { title, detail: "" };
   }

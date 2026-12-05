@@ -1,5 +1,6 @@
 "use client";
 
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { useRef, useState, type ReactNode } from "react";
 import Link from "@/components/navigation/IntentLink";
 import type { ChoiceKey, Question } from "@/lib/questions/types";
@@ -43,7 +44,7 @@ export function BlogPractice({ question, reason, continueHref, slug, explanation
   return (
     <section id="article-practice" aria-label="記事から1問チャレンジ" data-nosnippet className="mb-8 scroll-mt-24 rounded-2xl border border-sky-200 bg-sky-50/40 p-3 sm:p-5 dark:border-sky-900 dark:bg-sky-950/20">
       <h2 className="text-lg font-bold">記事から1問チャレンジ</h2>
-      <p className="mt-2 mb-4 text-sm text-muted-foreground">{reason} 無料・登録不要です。</p>
+      <p className="mt-2 mb-4 text-sm text-muted-foreground">{questionFormatCopy(reason)} 無料・登録不要です。</p>
       <p className="mb-2 text-xs font-semibold">{practiceSessionLabel(question.session, question.exam)}の{Object.keys(question.choices ?? {}).length}択問題</p>
       <QuestionCard question={question} />
       <div role="radiogroup" aria-label="チャレンジの選択肢" className="mt-3 space-y-2">

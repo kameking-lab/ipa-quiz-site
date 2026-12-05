@@ -52,6 +52,16 @@ describe("searchQuestions — limit / offset クランプ", () => {
 });
 
 describe("searchQuestions — トークンマッチング", () => {
+  it("○×でも検索でき、従来のタグで同じ問題に絞り込める", async () => {
+    const result = await searchQuestions({ exam: "tobi1", q: "○×", topicTag: "真偽法" });
+    expect(result.total).toBeGreaterThan(0);
+    const hit = result.hits.find(item => item.officialQuestionLabel?.startsWith("A群"));
+    expect(hit?.displayQuestionLabel).toMatch(/^○×問題 問/);
+    expect(hit?.topicTags).toContain("真偽法");
+    expect(result.facets.category[hit!.category]).toBeGreaterThan(0);
+    expect((await searchQuestions({ exam: "tobi1", q: "真偽法", topicTag: "真偽法" })).total).toBe(result.total);
+  });
+
   it("q 未指定（空トークン）は base/facet を通る全問が score=1 でヒットする", async () => {
     const res = await searchQuestions({ exam: "ap", limit: 60 });
     expect(res.total).toBeGreaterThan(0);

@@ -26,7 +26,7 @@ import { isAcceptedAnswer, CHOICE_SHORTCUTS, getChoiceKeys } from "@/lib/questio
 import Link from "@/components/navigation/IntentLink";
 import { useRouter } from "next/navigation";
 import type { ChoiceKey, Question } from "@/lib/questions/types";
-import { choiceDisplayLabel, formatQuestionAnswerForDisplay, questionDisplayNumber } from "@/lib/questions/display";
+import { choiceDisplayLabel, formatQuestionAnswerForDisplay, questionNumberForLearner } from "@/lib/questions/display";
 import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
 import { isOrderingAnswerCorrect } from "@/lib/questions/ordering";
 import { OrderingAnswerInput } from "../OrderingAnswerInput";
@@ -349,7 +349,7 @@ export function StreamQuizPlayer({ questions, backHref = "/ipa" }: { questions: 
             {questionSourceExam(question)} {questionSourceEdition(question)}
           </span>
           <span className="rounded-full bg-card px-2 py-0.5 ring-1 ring-border">
-            {questionDisplayNumber(question)}
+            {questionNumberForLearner(question)}
           </span>
           <span className="rounded-full bg-primary-soft px-2 py-1 text-primary-soft-foreground">
             {practiceCategoryLabel(question.category, question.exam)}
@@ -528,7 +528,7 @@ function ReviewOverlay({
             {questionSourceExam(question)} {questionSourceEdition(question)}
           </span>
           <span className="rounded-full bg-card px-2 py-0.5 ring-1 ring-border">
-            {questionDisplayNumber(question)}
+            {questionNumberForLearner(question)}
           </span>
           <span className="rounded-full bg-primary-soft px-2 py-1 text-primary-soft-foreground">
             {practiceCategoryLabel(question.category, question.exam)}

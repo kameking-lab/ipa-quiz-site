@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { questionSearchGraph } from "@/lib/seo/search-breadcrumbs";
 import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
 import { isSelfReviewedDescriptiveQuestion } from "@/lib/questions/descriptive";
@@ -28,7 +29,7 @@ import {
   getSessionNeighbors,
 } from "@/lib/questions/related";
 import type { ChoiceKey, ExamCode, Question } from "@/lib/questions/types";
-import { choiceDisplayLabel, questionDisplayNumber } from "@/lib/questions/display";
+import { choiceDisplayLabel, questionNumberForLearner } from "@/lib/questions/display";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import {
   findQuestionByRoute,
@@ -172,7 +173,7 @@ export default async function QuestionPage({
   if (!isPracticeReadyQuestion(q) && !(isReferenceOnlyQuestionId(q.id) && !q.needsReview && !hasUnrenderableContent(q))) notFound();
 
   const answerKeys = Array.isArray(q.answer) ? q.answer : [q.answer];
-  const questionNumber = questionDisplayNumber(q);
+  const questionNumber = questionNumberForLearner(q);
   const questionContext = questionHeadingContext(q);
   const showRealExplanation = !isPlaceholderExplanation(q);
 
@@ -430,7 +431,7 @@ export default async function QuestionPage({
           <ul className="space-y-2">
             {topicPageExists && <li><Link href={'/' + q.exam + '/topic/' + encodeURIComponent(q.category)} prefetch={false} className="underline">{categoryLabel}</Link></li>}
             {q.topicTags.slice(0, 3).map((tag) => (
-              <li key={tag}><Link href={'/topics/' + encodeURIComponent(topicTagToSlug(tag))} prefetch={false} className="underline">#{tag}</Link></li>
+              <li key={tag}><Link href={'/topics/' + encodeURIComponent(topicTagToSlug(tag))} prefetch={false} className="underline">#{questionFormatCopy(tag, { question: q })}</Link></li>
             ))}
           </ul>
           <CategoryStudyTip category={q.category} exam={q.exam} topicTags={q.topicTags} hasTopicPage={topicPageExists} />
@@ -448,7 +449,7 @@ export default async function QuestionPage({
                 {questions.map((r) => (
                   <li key={r.id}>
                     <Link href={questionPagePath(r)} prefetch={false} className="underline underline-offset-4">
-                      {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} {questionDisplayNumber(r)} {searchExcerpt(questionSearchText(r), 80)}
+                      {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} {questionNumberForLearner(r)} {searchExcerpt(questionFormatCopy(questionSearchText(r)), 80)}
                     </Link>
                   </li>
                 ))}
@@ -482,7 +483,7 @@ export default async function QuestionPage({
       {/* Print-only attribution */}
       <div className="print-only hidden mt-10 border-t border-gray-300 pt-4 text-[10pt] text-gray-600">
         <p>過去問AI（https://www.kakomon-ai.jp{questionPagePath(q)}）より印刷</p>
-        <p className="mt-1">{q.sourceAttribution ?? "出典: IPA 情報処理技術者試験"}</p>
+        <p className="mt-1">{questionFormatCopy(q.sourceAttribution ?? "出典: IPA 情報処理技術者試験")}</p>
       </div>
 
     </main>

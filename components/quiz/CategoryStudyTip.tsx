@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import Link from "@/components/navigation/IntentLink";
 import { GraduationCap, ArrowRight } from "lucide-react";
 
@@ -41,7 +42,7 @@ export function CategoryStudyTip({
         </span>
         <div className="leading-tight">
           <h2 className="text-base font-bold tracking-tight text-foreground sm:text-lg">
-            分野「{category}」の学習ポイント
+            分野「{questionFormatCopy(category)}」の学習ポイント
           </h2>
         </div>
       </div>
@@ -67,7 +68,7 @@ export function CategoryStudyTip({
             <dd className="mt-2 flex flex-wrap gap-1.5">
               {keywords.map((k) => (
                 <Badge key={k} variant="outline" className="text-[10px]">
-                  {k}
+                  {questionFormatCopy(k)}
                 </Badge>
               ))}
             </dd>

@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import type { ExamCode } from "@/lib/questions/types";
 import { entryExamName, entrySubjects, entryTitle } from "./exam-entry-copy";
 import { questionSourceEdition } from "@/lib/questions/source-label";
@@ -42,7 +43,7 @@ export function formatExamSearchMetadata(name: string, count: number, years: rea
   exam?: ExamCode;
 } = {}) {
   const { coverage = "", useCoverage = false, exam } = options;
-  const subject = exam ? entrySubjects[exam] : "";
+  const subject = exam ? questionFormatCopy(entrySubjects[exam] ?? "") : "";
   const yearCount = new Set(years).size;
   const size = (yearCount ? yearCount + "年分" : "") + count.toLocaleString("ja-JP") + "問";
   const first = Math.min(...years);
@@ -57,7 +58,10 @@ export function formatExamSearchMetadata(name: string, count: number, years: rea
   }
   const lead = name + "の過去問を" + size + "収録。答えと解説つきで、1日" + PLAN_OFFER.freeDaily + "問まで無料です。";
   const partial = /(?:部分|一部)収録|原問|公表版/.test(coverage);
-  const scope = partial || useCoverage ? coverage.split("。")[0].replace("無料・回数制限なしで", "") + "。" : "";
+  const readableCoverage = questionFormatCopy(coverage);
+  const formats = [...new Set(readableCoverage.match(/○×問題|択一問題|[45]択/gu))];
+  const scope = partial || useCoverage ? readableCoverage.split("。")[0].replace("無料・回数制限なしで", "") + "。"
+    : formats.length ? formats.join("・") + "を掲載。" : "";
   const browse = "年度別・分野別の一覧から過去問を選び、間違えた問題や苦手な分野の問題を繰り返し解いて復習できます。";
   const detail = (lead.length + scope.length > 110
     ? `${name}の過去問${size}を収録。解説つき。1日${PLAN_OFFER.freeDaily}問まで無料です。`

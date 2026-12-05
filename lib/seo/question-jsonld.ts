@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { searchBreadcrumbs } from "./search-breadcrumbs";
 import { isImageOnlyQuestion, isOriginalChoicePlaceholder } from "@/lib/questions/content-quality";
 import { isTokyoRegistrationSource } from "@/lib/questions/source-link";
@@ -9,7 +10,7 @@ import { recordedContentDate } from "@/lib/questions/last-updated";
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
 import { configuredPracticeSessionLabel, parsePracticeSession, practiceSessionLabel } from "@/lib/questions/practice-session";
 import type { ChoiceKey, ExamCode, Question } from "@/lib/questions/types";
-import { formatQuestionAnswerForDisplay, questionDisplayNumber } from "@/lib/questions/display";
+import { formatQuestionAnswerForDisplay, questionNumberForLearner } from "@/lib/questions/display";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import { ORG_ID, SITE_ID, STUDENT_AUDIENCE } from "@/lib/seo/structured-data";
 import { isIpaTop } from "@/lib/seo/ipa-top";
@@ -29,7 +30,7 @@ export function sessionLabel(session: string, exam?: ExamCode): string {
   const parsed = parsePracticeSession(session);
   if (parsed && (exam === "kounin" || exam === "suken" || exam === "toukei1" || exam === "kenchikushi2" || exam?.startsWith("eiken"))) return practiceSessionLabel(parsed, exam);
   const configured = parsed && configuredPracticeSessionLabel(parsed, exam);
-  if (configured) return configured;
+  if (configured) return questionFormatCopy(configured);
   if (parsed && exam === "gijutsushi1-kikai") return practiceSessionLabel(parsed, exam);
   if (parsed && (exam === "kisho" || exam === "kenchiku-setsubishi" || exam === "chizai1" || exam === "chizai2" || exam === "kanteishi" || exam === "kaikeishi")) return practiceSessionLabel(parsed, exam);
   if (parsed && (exam === "kanteishi" || exam === "kaikeishi" || exam?.startsWith("khk-reito-"))) return practiceSessionLabel(parsed, exam);
@@ -147,7 +148,7 @@ export function sessionLabel(session: string, exam?: ExamCode): string {
     "keiei-joho": "経営情報システム",
     "chusho-seisaku": "中小企業経営・中小企業政策",
   };
-  return map[session] ?? (parsed ? practiceSessionLabel(parsed, exam) : session.toUpperCase());
+  return questionFormatCopy(map[session] ?? (parsed ? practiceSessionLabel(parsed, exam) : session.toUpperCase()));
 }
 
 export interface QuestionBreadcrumbItem { name: string; href: string }
@@ -158,7 +159,7 @@ export function questionBreadcrumbItems(q: Question, requestedUrl = `${SITE_BASE
     { name: "ホーム", href: "/" },
     { name: questionSourceExam(q), href: `/${q.exam}` },
     { name: questionSourceEdition(q), href: `/${q.exam}/${q.year}-${q.season}` },
-    { name: questionDisplayNumber(q), href: requestedUrl },
+    { name: questionNumberForLearner(q), href: requestedUrl },
   ];
 }
 
@@ -411,6 +412,7 @@ export function buildQuestionJsonLd({
     ...(isSelfReviewedDescriptiveQuestion(q) ? { suggestedAnswer: { ...acceptedAnswers[0], text: q.modelAnswer ?? String(q.answer) } } : { acceptedAnswer }),
   } : undefined;
 
+  const category = questionFormatCopy(q.category);
   const learningResource = {
     "@type": "LearningResource" as const,
     "@id": `${pageUrlAbs}#learning-resource`,
@@ -422,18 +424,18 @@ export function buildQuestionJsonLd({
     educationalLevel: "Professional",
     educationalUse: "Self-study",
     audience: STUDENT_AUDIENCE,
-    teaches: q.category,
+    teaches: category,
     educationalAlignment: [
       {
         "@type": "AlignmentObject",
         alignmentType: "educationalSubject",
-        targetName: q.category,
+        targetName: category,
       },
     ],
     keywords: [
       questionSourceExam(q),
-      q.category,
-      ...q.topicTags,
+      category,
+      ...q.topicTags.map(tag => questionFormatCopy(tag)),
     ].join(", "),
     isAccessibleForFree: true,
     isPartOf: {

@@ -1,5 +1,6 @@
 "use client";
 
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import * as React from "react";
 import Link from "@/components/navigation/IntentLink";
 import { ChevronRight } from "lucide-react";
@@ -211,7 +212,7 @@ function ExamCard({
             {exam.name}
           </p>
           {exam.sub && (
-            <p className="text-xs text-zinc-600 dark:text-zinc-400">{exam.sub}</p>
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">{questionFormatCopy(exam.sub)}</p>
           )}
         </div>
         <div className="flex flex-wrap items-center gap-1.5">

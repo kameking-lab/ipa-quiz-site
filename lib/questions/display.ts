@@ -2,6 +2,7 @@ import { formatNativeBAnswer } from "./native-b";
 import type { ChoiceKey, ExamCode, Question } from "./types";
 import { formatNumericAnswer } from "./numeric";
 import { CHOICE_KEYS, getChoiceKeys } from "./answers";
+import { questionFormatCopy } from "./format-copy";
 import { officialChoiceStyles } from "./official-choice-labels";
 
 type ChoiceContext = Pick<Question, "exam" | "sourcePdfUrl"> & Partial<Pick<Question, "choices" | "type" | "qNumber">>;
@@ -27,6 +28,11 @@ export function questionDisplayNumber(q: Parameters<typeof questionNumberLabel>[
     .replace(/^問(?=問)/u, "")
     .replace(/^((?:普通|ビジネス)計算) ([A-Z]) \2/u, "$1 $2");
   return /^\d/u.test(printed) ? `問${printed}` : printed;
+}
+
+export function questionNumberForLearner(q: Parameters<typeof questionDisplayNumber>[0] &
+  Partial<Pick<Question, "type" | "choices" | "requiredSelections">>): string {
+  return questionFormatCopy(questionDisplayNumber(q), { question: q, skillTestQuestionNumber: true });
 }
 
 /** 公式問題が選択肢を算用数字 1〜5 で示す試験。表示も原本の番号に合わせる。 */

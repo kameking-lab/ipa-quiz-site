@@ -1,8 +1,9 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
 import { getQualificationByExamCode } from "@/lib/qualifications/catalog";
 import type { Question } from "@/lib/questions/types";
 import { sessionLabel } from "@/lib/seo/question-jsonld";
-import { questionDisplayNumber } from "@/lib/questions/display";
+import { questionNumberForLearner } from "@/lib/questions/display";
 import { isImageOnlyQuestion } from "@/lib/questions/content-quality";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { getExamNameHistory } from "@/lib/exam-naming/history";
@@ -21,7 +22,7 @@ function searchSourceExam(q: Question) {
 
 /** Source identity for the page heading and search description. */
 export function questionHeading(q: Question): string {
-  return `${questionHeadingContext(q)} ${questionDisplayNumber(q)}`;
+  return `${questionHeadingContext(q)} ${questionNumberForLearner(q)}`;
 }
 
 export function questionHeadingContext(q: Question): string {
@@ -35,7 +36,7 @@ export function questionHeadingContext(q: Question): string {
 
 function questionSessionContext(q: Question): string {
   const session = sourcePracticeSessionLabel(q) ?? sessionLabel(q.session, q.exam);
-  const number = questionDisplayNumber(q);
+  const number = questionNumberForLearner(q);
   if (number === session || number.startsWith(session + " ")) return "";
   if (/^(午前|午後) 問/u.test(number) && session === "試験問題（午前・午後）") return "";
   if (/^(普通|ビジネス)計算/u.test(number)) return session.replace(/\s+(?:普通|ビジネス)計算$/u, "");
@@ -55,7 +56,7 @@ function questionSearchIdentity(q: Question): string {
     : q.exam === "riku-tech1" && q.topicTags.length > 1 ? q.topicTags.at(-1)
     : undefined;
   const qualifier = q.session === "am1" && exam === "高度試験共通" ? q.exam.toUpperCase() : undefined;
-  const printedNumber = questionDisplayNumber(q);
+  const printedNumber = questionNumberForLearner(q);
   const numberedItem = /第(\d+)問\s*(.*)$/.exec(printedNumber);
   const qualifiedItem = /^(.+?)\s+(大問\d+)$/.exec(printedNumber);
   // Put the printed number before any language or paper qualifier.
@@ -63,18 +64,20 @@ function questionSearchIdentity(q: Question): string {
     : qualifiedItem ? `${qualifiedItem[2]} ${qualifiedItem[1]}`
     : printedNumber;
   const session = numberedItem ? sourcePracticeSessionLabel(q) ?? sessionLabel(q.session, q.exam) : questionSessionContext(q);
-  return [exam, edition, field, session, qualifier, number].filter(Boolean).join(" ");
+  const formatTag = q.topicTags.find(tag => tag === "真偽法" || tag === "多肢択一法");
+  const format = formatTag && !/○×問題|択一問題|[45]択/u.test(`${session} ${number}`) ? questionFormatCopy(formatTag) : "";
+  return [exam, edition, field && questionFormatCopy(field), session, qualifier, format, number].filter(Boolean).join(" ");
 }
 
 export function questionSocialTitle(q: Question): string {
   const name = q.exam === "takken" ? "宅建" : searchSourceExam(q);
   const session = q.session === "gakka" ? "" : questionSessionContext(q);
   const edition = questionSourceEdition(q).replace(/(?<=月)試験$/u, "");
-  return [name, edition, session, questionDisplayNumber(q)].filter(Boolean).join(" ");
+  return [name, edition, session, questionNumberForLearner(q)].filter(Boolean).join(" ");
 }
 
 export function questionTitle(q: Question): string {
-  const stem = searchExcerpt(questionSearchText(q), STEM_MAX);
+  const stem = searchExcerpt(questionFormatCopy(questionSearchText(q)), STEM_MAX);
   const figure = isImageOnlyQuestion(q) ? "（図表問題）" : "";
   return stem + figure + TITLE_SEPARATOR + questionSearchIdentity(q);
 }
@@ -89,11 +92,11 @@ function explanationConclusion(q: Question): string {
 }
 
 export function questionSnippet(q: Question, includePublicConclusion = false): string {
-  const category = q.session === "am1" ? "・" + q.category : "";
+  const category = q.session === "am1" ? "・" + questionFormatCopy(q.category) : "";
   const source = "【" + questionSearchIdentity(q) + category + "】";
   const conclusion = includePublicConclusion && isPracticeReadyQuestion(q) ? explanationConclusion(q) : "";
   const image = isImageOnlyQuestion(q);
-  const stem = questionSearchText(q);
+  const stem = questionFormatCopy(questionSearchText(q));
   const text = image ? stem.replace(/[。．]$/u, "") + (q.imageUrls?.some(url => url.trim()) ? "。原本画像で確認。" : "。原典で確認。")
     : questionContinuation(stem, searchExcerpt(stem, STEM_MAX));
   const budget = DESCRIPTION_MAX - source.length;

@@ -1,3 +1,4 @@
+import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { qualificationOgImage } from "@/lib/seo/og-image";
 import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLink";
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
@@ -131,7 +132,10 @@ export async function generateMetadata({
   const kind = exam === "literas" ? "公式例題" : "過去問";
   const size = parsed.season === "published" || editionEntries[exam as ExamCode]?.[yearSeason] || exam === "eisei1" || exam === "eisei2" ? pool.length.toLocaleString("ja-JP") + "問" : "";
   const title = `${histLabel} ${label} ${kind}${size}・解説`;
-  const description = `${histLabel}の${kind}から、${editionDescriptionLabel(label)}の${pool.length.toLocaleString("ja-JP")}問を収録。問題番号から演習や解説を選べます。`;
+  const formats = [...new Set(pool.map(q => q.session))].map(session => practiceSessionLabel(session, exam as ExamCode))
+    .filter(session => /○×問題|択一問題|[45]択/u.test(session));
+  const formatNote = formats.length ? `${formats.join("・")}を掲載。` : "";
+  const description = `${histLabel}の${kind}から、${editionDescriptionLabel(label)}の${pool.length.toLocaleString("ja-JP")}問を収録。${formatNote}問題番号から演習や解説を選べます。`;
   const image = qualificationOgImage(histLabel + " " + label, pool.length, "exam", kind);
   return {
     title,
@@ -202,7 +206,8 @@ export default async function ExamYearSeasonPage({
       items: items.map((q) => ({
         id: q.id,
         qNumber: q.qNumber,
-        officialQuestionLabel: q.officialQuestionLabel,
+        questionLabel: q.officialQuestionLabel
+          ? questionFormatCopy(q.officialQuestionLabel, { question: q, skillTestQuestionNumber: true }) : undefined,
         category: q.category,
         isCalculation: !!q.isCalculation,
         isPlaceholder: isPlaceholderExplanation(q),
@@ -459,7 +464,7 @@ export default async function ExamYearSeasonPage({
               {scoringNotes.map(q => (
                 <li key={q.id}>
                   <Link href={questionPagePath(q)} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
-                    {q.subject} 問{q.qNumber}の解説
+                    {q.subject && questionFormatCopy(q.subject)} 問{q.qNumber}の解説
                   </Link>
                 </li>
               ))}
@@ -472,12 +477,12 @@ export default async function ExamYearSeasonPage({
           <summary className="min-h-11 cursor-pointer py-3 font-semibold">問題別の解説</summary>
           {sessionGroups.map(({ id, session, label: sessionLabel, items }) => (
             <section key={id ?? session} className="pb-4">
-              <h2 className="mb-2 font-medium">{sessionLabel ?? displayQuestionGroupLabel(session, code)}</h2>
+              <h2 className="mb-2 font-medium">{questionFormatCopy(sessionLabel ?? displayQuestionGroupLabel(session, code))}</h2>
               <ul className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
                 {items.map((item) => item.explanationHref && (
                   <li key={item.id}>
                     <Link href={item.explanationHref} prefetch={false} className="inline-flex min-h-11 items-center underline">
-                      {item.officialQuestionLabel ?? ('問' + item.qNumber)}の解説を見る
+                      {item.questionLabel ?? ('問' + item.qNumber)}の解説を見る
                     </Link>
                   </li>
                 ))}
