@@ -24,6 +24,12 @@ Appleの現行仕様と `mobile/asc/capture.json` に合わせ、1320×2868（6.
    ```
 
 2. 表の接頭辞に `-iphone-large.png` または `-iphone-medium.png` を付け、両サイズを原寸で保存する。既存のQA通し試験には専用のテスト問題・音声が入るため、[試験結果](../sim) は撮影箇所の参照に使う。
-3. 作業フォルダの `tools/iosshots/compose.py` をリポジトリ直下から `render --captures <原本フォルダ> --output research/app104/store` で実行する。実画面PNG10枚を背景と端末枠に収め、`contact.png` を更新する。
+3. 作業フォルダの `tools/iosshots2/compose.py` をリポジトリ直下から `--captures <原本フォルダ> --output <合成フォルダ>` で実行する。端末の幅を元の比率のままそろえ、10枚を合成する。同時に生成される `contact.png` は5場面の一覧、`comparison-157.png` は見本2案と資格アプリ5本の比較。`--captures` を省いたときは「撮影待ち」と明記した見本を生成する。
 4. 原寸の10枚と検索結果相当の1枚目を目視する。9:41・満充電、見出しと画面内の文字、画面の版、個人情報や読み込み途中の混入を確認する。`tools/iosshots/review.example.json` をもとに10枚分の原本と完成画像のSHA-256を記録する。`prepare --captures <原本フォルダ> --rendered research/app104/store --review <目視記録JSON> --base-metadata <今回の配布候補のfastlane/metadata> --output <未作成の作業用フォルダ>` でJPEG10枚・掲載文・マニフェストを生成する。既存の表示名・プロモーション文は指定した配布候補のものを引き継ぐ。
 5. 作業用フォルダの `fastlane/screenshots` と `fastlane/metadata` を既存のASC素材に反映する際は、`mobile/scripts/asc_validate.py --screenshots` と `mobile/scripts/asc_repository_check.mjs` を通す。JPEGファイル名は `capture.json` の順番を維持し、`manifest.json` の `scene` に実際の場面名を記録する。 [リポジトリ画像の運用](../../../mobile/asc/repository-screenshots.md)
+
+## 1.0.4の撮影ジョブ
+
+`qa/ios104-shots` で [Store Screenshots](../../../.github/workflows/ios104-store-shots.yml) を実行する。iPhone 17とiPhone 17 Pro Maxをそれぞれ新規作成し、公開サイトに通常のアプリで接続する。接続元がHTTP 429・確認画面になった場合は、公開コミットのビルドとソースを照合し、そのジョブ内で同じサイトを起動する。原本は `screens-iphone-medium` と `screens-iphone-large` に端末別に保存する。`source.txt` に撮影元を記録する。診断用の画像は掲載対象外。
+
+1枚目は元絵 `public/brand/og-chihuahua-20261205.png` の顔と前足を使用した。幅157pxでピンク地の上に「画面を消して／過去問を聞き流し」と顔がまとまって見えたためA案を採用した。
