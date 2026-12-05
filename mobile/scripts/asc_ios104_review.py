@@ -17,12 +17,13 @@ VERSION = "1.0.4"
 BUILD_WINDOW = tuple(datetime.fromisoformat(value) for value in (
     "2026-12-05T04:30:34+00:00", "2026-12-05T04:46:56+00:00",
 ))
-TAG = re.compile(r"asc-kakomon-(?:ios104-(build|listing-check|submit|status)-)?v" + re.escape(VERSION)
+TAG = re.compile(r"asc-kakomon-(?:ios104-(build|listing-check|listing-repair|submit|status)-)?v" + re.escape(VERSION)
                  + r"-b([1-9][0-9]*)-r[A-Za-z0-9][A-Za-z0-9-]{0,39}")
 DISCOVERY_TAG = re.compile(r"asc-kakomon-ios104-discover-v" + re.escape(VERSION) + r"-r[A-Za-z0-9][A-Za-z0-9-]{0,39}")
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"}
 SUBMITTED = {"WAITING_FOR_REVIEW", "IN_REVIEW", "COMPLETING", "COMPLETE"}
-REVIEW_CONTACT = ("contactFirstName", "contactLastName", "contactPhone", "contactEmail", "demoAccountName")
+REVIEW_CONTACT = ("contactFirstName", "contactLastName", "contactPhone", "contactEmail")
+REVIEW_FIELDS = (*REVIEW_CONTACT, "demoAccountName", "demoAccountRequired")
 VERSION_METADATA = {
     "description": "description", "keywords": "keywords", "promotionalText": "promotional_text",
     "supportUrl": "support_url", "whatsNew": "release_notes",
@@ -119,21 +120,43 @@ def verify_copyright(client, version):
         raise DraftStateError(66, "The version needs its ASC copyright")
 
 
-def review_detail(client, version, fields):
+def review_detail_resource(client, version, fields):
     return client.one(f"/v1/appStoreVersions/{version['id']}/appStoreReviewDetail", {
         "fields[appStoreReviewDetails]": ",".join(fields),
-    })["attributes"]
+    })
 
 
 def verify_contact(client, version):
-    detail = review_detail(client, version, (*REVIEW_CONTACT, "demoAccountRequired"))
-    if not (all(detail.get(field) for field in REVIEW_CONTACT) and detail.get("demoAccountRequired") is True
-            and detail["demoAccountName"] == "App Review"):
-        raise DraftStateError(67, "Existing ASC review contact and demo account fields required")
+    detail = review_detail_resource(client, version, REVIEW_FIELDS)["attributes"]
+    if not all(detail.get(field) for field in REVIEW_CONTACT):
+        raise DraftStateError(67, "The ASC review contact is incomplete")
+    if detail.get("demoAccountRequired") is not True or not detail.get("demoAccountName"):
+        raise DraftStateError(75, "The ASC review demo account metadata is incomplete")
+
+
+def restore_review_metadata(client, version):
+    require(version_state(version) in EDITABLE, "Expected an editable iOS 1.0.4 version")
+    current = review_detail_resource(client, version, REVIEW_FIELDS)
+    attributes = current["attributes"]
+    missing = [field for field in REVIEW_FIELDS if not attributes.get(field)]
+    if not missing:
+        return
+    previous = unique(client.all(f"{APP}/appStoreVersions", {
+        "filter[platform]": "IOS", "filter[versionString]": "1.0.3",
+    }), "previous iOS App Store version")
+    source = review_detail_resource(client, previous, REVIEW_FIELDS)["attributes"]
+    contact = {field: source[field] for field in REVIEW_CONTACT if field in missing and source.get(field)}
+    if contact:
+        client.patch("appStoreReviewDetails", current["id"], contact)
+    if any(field in missing for field in ("demoAccountName", "demoAccountRequired")):
+        if source.get("demoAccountRequired") is not True or not source.get("demoAccountName"):
+            raise DraftStateError(76, "The previous version cannot supply demo account metadata")
+        updates = {field: source[field] for field in ("demoAccountName", "demoAccountRequired") if field in missing}
+        client.patch("appStoreReviewDetails", current["id"], updates)
 
 
 def verify_notes(client, version):
-    detail = review_detail(client, version, ("notes",))
+    detail = review_detail_resource(client, version, ("notes",))["attributes"]
     notes = (ROOT / "asc/review-notes.ja.txt").read_text(encoding="utf-8").strip()
     require(not any(word in notes for word in ("未確認", "未検証", "確認予定")), "Review notes contain internal status language")
     if (detail.get("notes") or "").replace("\r\n", "\n").strip() != notes:
@@ -141,7 +164,9 @@ def verify_notes(client, version):
 
 
 def editable_app_info_path(client):
-    infos = [row for row in client.all(f"{APP}/appInfos") if version_state(row) in EDITABLE | {"READY_FOR_REVIEW"}]
+    editable = EDITABLE | {"READY_FOR_REVIEW", "WAITING_FOR_REVIEW"}
+    infos = [row for row in client.all(f"{APP}/appInfos")
+             if (row["attributes"].get("state") or version_state(row)) in editable]
     if len(infos) != 1:
         raise DraftStateError(69, "Expected one editable app information record")
     return f"/v1/appInfos/{infos[0]['id']}"
@@ -294,9 +319,8 @@ def run(client, mode, number, phase=None):
     if release != "AFTER_APPROVAL":
         raise DraftStateError(74, "ASC release method differs from automatic release")
     result["releaseType"] = release
-    if mode == "listing":
+    if mode in ("listing", "listing-repair"):
         verify_copyright(client, version)
-        verify_contact(client, version)
         verify_notes(client, version)
         verify_advertising(client, version)
         ja = verify_localized_metadata(client, f"{version_path}/appStoreVersionLocalizations", VERSION_METADATA, 61)
@@ -308,6 +332,9 @@ def run(client, mode, number, phase=None):
         result.update(advertising=True, reviewNotesMatch=True, japaneseMetadataMatch=True,
                       japaneseScreenshots=verify_screenshots(client, ja))
         report(result)
+        if mode == "listing-repair":
+            restore_review_metadata(client, version)
+        verify_contact(client, version)
         return
     if phase in PREFLIGHT:
         if version_state(version) not in SUBMITTED:
