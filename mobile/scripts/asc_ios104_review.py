@@ -17,6 +17,7 @@ BUILD_WINDOW = tuple(datetime.fromisoformat(value) for value in (
     "2026-12-05T04:30:34+00:00", "2026-12-05T04:46:56+00:00",
 ))
 TAG = re.compile(r"asc-kakomon-(?:ios104-(build|submit|status)-)?v1\.0\.4-b([1-9][0-9]*)-r[A-Za-z0-9][A-Za-z0-9-]{0,39}")
+DISCOVERY_TAG = re.compile(r"asc-kakomon-ios104-discover-v1\.0\.4-r[A-Za-z0-9][A-Za-z0-9-]{0,39}")
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"}
 SUBMITTED = {"WAITING_FOR_REVIEW", "IN_REVIEW", "COMPLETING", "COMPLETE"}
 REVIEW_CONTACT = ("contactFirstName", "contactLastName", "contactPhone", "contactEmail", "demoAccountName")
@@ -29,22 +30,31 @@ class DraftStateError(SetupError):
 
 
 def request(env):
-    tag = TAG.fullmatch(env.get("CM_TAG", ""))
-    require(tag and env.get("CM_TRIGGER_SOURCE") == "webhook", "Dedicated release tag webhook required")
+    require(env.get("CM_TRIGGER_SOURCE") == "webhook", "Dedicated release tag webhook required")
+    name = env.get("CM_TAG", "")
+    if DISCOVERY_TAG.fullmatch(name):
+        return "discover", None
+    tag = TAG.fullmatch(name)
+    require(tag, "Invalid iOS 1.0.4 release tag")
     mode, number = tag.groups()
     require(int(number) > 22, "The replacement must be newer than build 22")
     return mode or "listing", number
 
 
+def upload_during_testflight(build):
+    uploaded = datetime.fromisoformat(build["attributes"]["uploadedDate"])
+    return BUILD_WINDOW[0] <= uploaded <= BUILD_WINDOW[1]
+
+
 def read_build(client, number):
-    rows = client.request("GET", "/v1/builds", query={
-        "filter[app]": "6830358918", "filter[version]": number, "include": "preReleaseVersion", "limit": 50,
-    })
-    series = {row["id"] for row in rows.get("included", [])
-              if row["type"] == "preReleaseVersions" and row["attributes"]["version"] == VERSION
-              and row["attributes"]["platform"] == "IOS"}
-    return unique([row for row in rows["data"]
-                   if row["relationships"]["preReleaseVersion"]["data"]["id"] in series], "matching iOS build")
+    query = {"filter[app]": "6830358918", "filter[preReleaseVersion.version]": VERSION,
+             "filter[preReleaseVersion.platform]": "IOS", "limit": 50}
+    if number is not None:
+        query["filter[version]"] = number
+    rows = client.all("/v1/builds", query)
+    if number is None:
+        rows = [row for row in rows if upload_during_testflight(row)]
+    return unique(rows, "matching iOS build")
 
 
 def version_state(version):
@@ -173,13 +183,19 @@ def run(client, mode, number, phase=None):
     identity(client)
     build = read_build(client, number)
     attrs = build["attributes"]
+    if mode == "discover":
+        number = attrs["version"]
+        require(re.fullmatch(r"[1-9][0-9]*", number) and int(number) > 22, "Unexpected ASC build number")
     result = {"version": VERSION, "build": number, "uploadedDate": attrs["uploadedDate"],
               "processingState": attrs["processingState"], "expired": attrs["expired"]}
-    if mode == "build":
+    if mode in {"build", "discover"}:
         report(result)
-    require(BUILD_WINDOW[0] <= datetime.fromisoformat(attrs["uploadedDate"]) <= BUILD_WINDOW[1],
-            "Build was not uploaded during the approved TestFlight run")
+    require(upload_during_testflight(build), "Build was not uploaded during the approved TestFlight run")
     require(attrs["processingState"] == "VALID" and attrs["expired"] is False, "Build is not ready for distribution")
+    if mode == "discover":
+        # Codemagic's GitHub check exposes the step status without Codemagic login.
+        # Reserve 123–250 for verified build numbers in this diagnostic alone.
+        return 100 + int(number) if int(number) <= 150 else 71
     if mode == "build":
         return
 
@@ -226,7 +242,7 @@ if __name__ == "__main__":
     try:
         phase = sys.argv[1] if len(sys.argv) == 2 else None
         require(phase in (None, "submit", *PREFLIGHT), "Unknown iOS review step")
-        run(Client(), *request(os.environ), phase=phase)
+        sys.exit(run(Client(), *request(os.environ), phase=phase))
     except HttpFailure as error:
         print(str(error), file=sys.stderr)
         sys.exit({400: 40, 401: 41, 403: 43, 404: 44, 409: 49, 422: 52, 429: 59}.get(error.status, 70))
