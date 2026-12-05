@@ -35,7 +35,7 @@ jobs:
 
   journey:
     name: iPhone ${{ matrix.size }}
-    if: startsWith(github.ref, 'refs/heads/qa/ios104-')
+    if: startsWith(github.ref, 'refs/heads/qa/ios104-') && github.ref != 'refs/heads/qa/ios104-shots'
     # Xcode 27.2 built the test bundle, but its simulator service exited on launch.
     runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 40

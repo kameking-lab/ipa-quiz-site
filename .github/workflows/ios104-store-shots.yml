@@ -1,0 +1,82 @@
+name: iOS 1.0.4 Store Screenshots
+on:
+  push:
+    branches: [qa/ios104-shots]
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            app
+            components
+            data
+            hooks
+            lib
+            mobile
+            public/images/pet-v1
+            public/images/home
+            public/mascot
+            types
+            test-stubs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check production access from the macOS runner
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request, urllib.error
+          for path in ['/search', '/api/mobile/listening?exam=fp2']:
+              try:
+                  with urllib.request.urlopen(urllib.request.Request('https://www.kakomon-ai.jp'+path, headers={'User-Agent':'Mozilla/5.0'}), timeout=30) as response:
+                      body=response.read()
+                      status=response.status
+              except urllib.error.HTTPError as error:
+                  status, body=error.code, error.read()
+              protected=status in (403,429) or b'Vercel Security Checkpoint' in body
+              print(path, 'HTTP',status,'Vercel/protected:',protected,flush=True)
+              if path.startswith('/api') and status==200 and not protected:
+                  print('episodes:',len(json.loads(body)['episodes']))
+              time.sleep(1)
+          PY
+      - name: Build the ordinary unsigned simulator app with test ad IDs
+        working-directory: mobile
+        run: |
+          export DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer
+          xcodebuild -version
+          npx --yes pnpm@10.33.0 --dir .. install --frozen-lockfile --ignore-scripts
+          npm ci --no-audit --no-fund
+          node node_modules/vite/bin/vite.js build
+          npm run ios:prepare
+          node --input-type=module <<'JS'
+          import { readFileSync,writeFileSync } from 'node:fs'
+          import { configureAdsPods } from './scripts/configure-ads-pods.mjs'
+          const file='ios/App/Podfile'
+          writeFileSync(file,configureAdsPods(readFileSync(file,'utf8'),true))
+          JS
+          ruby -rxcodeproj <<'RUBY'
+          file='ios/App/App/Info.plist'
+          plist=Xcodeproj::Plist.read_from_path(file)
+          plist.merge!({'KakomonAdsEnabled'=>true,'GADDelayAppMeasurementInit'=>true,
+            'GADApplicationIdentifier'=>'ca-app-pub-3940256099942544~1458002511',
+            'KakomonAdMobBannerID'=>'ca-app-pub-3940256099942544/2934735716',
+            'KakomonAdMobInterstitialID'=>'ca-app-pub-3940256099942544/4411468910',
+            'NSUserTrackingUsageDescription'=>'広告の表示と効果測定に利用します。'})
+          Xcodeproj::Plist.write_to_path(plist,file)
+          RUBY
+          pod install --project-directory=ios/App
+          xcodebuild -quiet -workspace ios/App/App.xcworkspace -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/store CODE_SIGNING_ALLOWED=NO build
+          app=build/store/Build/Products/Debug-iphonesimulator/App.app
+          test "$(plutil -extract CFBundleShortVersionString raw -o - "$app/Info.plist")" = '1.0.4'
+          ditto -c -k --keepParent "$app" build/store-simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-simulator
+          path: mobile/build/store-simulator.zip
+          retention-days: 7
