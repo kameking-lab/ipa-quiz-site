@@ -50,6 +50,8 @@ xcrun simctl spawn "$udid" defaults write NSGlobalDomain AppleLanguages -array j
 xcrun simctl spawn "$udid" defaults write NSGlobalDomain AppleLocale ja_JP
 xcrun simctl status_bar "$udid" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
 xcrun simctl install "$udid" "$RUNNER_TEMP/simulator-app/App.app"
-xcrun simctl launch "$udid" jp.kakomon-ai.app -AppleLanguages '(ja)' -AppleLocale ja_JP
+launch=$(xcrun simctl launch "$udid" jp.kakomon-ai.app -AppleLanguages '(ja)' -AppleLocale ja_JP)
+export STORE_APP_PID="${launch##*: }"
+[[ "$STORE_APP_PID" =~ ^[0-9]+$ ]]
 sleep 8
 node "$RUNNER_TEMP/store-ui/capture.mjs" "$udid" "$SLUG"

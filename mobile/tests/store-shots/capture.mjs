@@ -11,7 +11,7 @@ const bundleId = 'jp.kakomon-ai.app';
 const device = await getSimulator(udid);
 const socketPath = await device.getWebInspectorSocket();
 if (!socketPath) throw Error('Missing simulator Web Inspector socket');
-const web = createRemoteDebugger({ bundleId, socketPath, platformVersion:'26.2', isSafari:false,
+const web = createRemoteDebugger({ bundleId, additionalBundleIds:['process-App'], socketPath, platformVersion:'26.2', isSafari:false,
   includeSafari:false, pageLoadMs:25000, pageLoadStrategy:'eager' }, false);
 
 async function waitFor(check, description, ms=55000) {
@@ -108,7 +108,7 @@ try {
   await web.connect();
   const page=await waitFor(async()=>{
     const pages=await web.selectApp(null,2,true);
-    return pages.find(p=>p.url?.startsWith(origin+'/') && (p.bundleId===bundleId || p.bundleId==='com.apple.WebKit.WebContent'));
+    return pages.find(p=>p.url?.startsWith(origin+'/') && p.id.split('.')[0]===process.env.STORE_APP_PID);
   },'Production page in the normal Capacitor app',100000);
   const [pid,id]=page.id.split('.');
   await web.selectPage(pid,Number(id),true);
