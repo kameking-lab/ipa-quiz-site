@@ -141,7 +141,8 @@ final class Ios104Journey: XCTestCase {
             try await Task.sleep(nanoseconds: 500_000_000)
         }
         _ = try XCTUnwrap(closeAd.exists ? closeAd : nil, "Google interstitial close control disappeared")
-        save("05-google-test-ad")
+        let layoutAd = text("レイアウト確認用の広告").exists
+        save(layoutAd ? "05b-layout-test-ad" : "05-google-test-ad")
         for _ in 0..<3 where !reportAd.exists {
             if closeAd.isEnabled && closeAd.isHittable { closeAd.tap() }
             else if closeAd.exists {

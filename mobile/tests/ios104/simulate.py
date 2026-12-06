@@ -92,13 +92,15 @@ def capture_stages(test_log, output, started_at):
         return False
     (output / "stage-frames.tsv").write_text("".join(f"{stage}\t{offset:.3f}\n" for stage, offset in stages.items()))
     status = run_logged(output / "screenshots.log", ["build/ios104-capture-frames", str(output), str(started_at)], timeout=90)
-    required = {"05-google-test-ad", "06-ad-dismissed", "17-online-resumed"}
+    required = {"06-ad-dismissed", "17-online-resumed"}
+    ad_frames = {"05-google-test-ad"}
     if os.environ.get("IOS105_UPDATE_QA") == "1":
+        ad_frames.add("05b-layout-test-ad")
         required.update({"18-update-available", "19-update-dismissed", "20-update-relaunched",
                          "21-update-same", "22-update-failure", "08-storekit-sheet", "09-playing"})
         if output.name == "standard":
             required.add("23-lookup-cors")
-    return status == 0 and required <= stages.keys()
+    return status == 0 and required <= stages.keys() and bool(ad_frames & stages.keys())
 
 
 def run_journey(size, model, runtime):
