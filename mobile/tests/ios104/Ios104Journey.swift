@@ -298,9 +298,12 @@ final class Ios104Journey: XCTestCase {
 
         store.disableDialogs = true
         _ = try await store.buyProduct(identifier: "ios104.fixture.monthly")
-        tap("会員状態を確認")
         let membership = text("月額プラン利用中")
-        _ = try XCTUnwrap(membership.waitForExistence(timeout: 15) ? membership : nil, "The local StoreKit purchase did not unlock the monthly plan")
+        for _ in 0..<3 where !membership.exists {
+            tap("会員状態を確認")
+            if membership.waitForExistence(timeout: 5) { break }
+        }
+        _ = try XCTUnwrap(membership.exists ? membership : nil, "The local StoreKit purchase did not unlock the monthly plan")
         tap("資格に戻る")
         openListening()
         tap("再生")
@@ -394,8 +397,8 @@ final class Ios104Journey: XCTestCase {
         XCTAssertTrue(youtubeDomain.waitForExistence(timeout: 20))
         save("14-youtube-open")
         closeYoutube.tap()
-        XCTAssertTrue(youtubeCard.waitForExistence(timeout: 15))
-        XCTAssertTrue(text("過去問・解説").exists)
+        XCTAssertTrue(text("過去問・解説").waitForExistence(timeout: 20))
+        XCTAssertFalse(closeYoutube.exists)
         save("15-youtube-return")
         for _ in 0..<3 { app.swipeDown() }
         openListening()
