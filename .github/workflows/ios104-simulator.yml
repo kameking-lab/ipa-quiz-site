@@ -10,6 +10,7 @@ on:
         default: macos-26
   push:
     branches: ['qa/ios104-*']
+    tags: ['asc-kakomon-ios105-sim-v1.0.5-*']
 
 permissions:
   contents: read
@@ -21,7 +22,7 @@ concurrency:
 jobs:
   journey:
     name: iPhone ${{ matrix.size }}
-    if: startsWith(github.ref, 'refs/heads/qa/ios104-')
+    if: startsWith(github.ref, 'refs/heads/qa/ios104-') || startsWith(github.ref, 'refs/tags/asc-kakomon-ios105-sim-v1.0.5-')
     # Xcode 27.2 built the test bundle, but its simulator service exited on launch.
     runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 40
@@ -97,10 +98,18 @@ jobs:
           xcrun swiftc ios-assets/StudyPlaybackRules.swift tests/ios104/PlaybackRuleChecks.swift -o build/ios104-rules
           build/ios104-rules | tee build/ios104-simulator/remote-command-tests.log
 
+      - name: Check App Store version comparison and dismissal rules
+        if: startsWith(github.ref, 'refs/tags/asc-kakomon-ios105-sim-v1.0.5-')
+        working-directory: mobile
+        run: |
+          xcrun swiftc ios-assets/AppUpdateCheck.swift tests/ios104/AppUpdateChecks.swift -o build/ios105-rules
+          build/ios105-rules | tee build/ios104-simulator/update-tests.log
+
       - name: Run the iPhone journey
         working-directory: mobile
         env:
           PYTHONPATH: scripts
+          IOS105_UPDATE_QA: ${{ startsWith(github.ref, 'refs/tags/asc-kakomon-ios105-sim-v1.0.5-') && '1' || '0' }}
         run: python3 -u tests/ios104/simulate.py --size '${{ matrix.size }}'
 
       - name: Record simulator service diagnostics
