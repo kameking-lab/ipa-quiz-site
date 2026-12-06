@@ -412,11 +412,22 @@ final class Ios104Journey: XCTestCase {
         for _ in 0..<3 { app.swipeDown() }
         save("15-youtube-return")
         openListening()
-        tap("再生")
-        XCTAssertTrue(app.buttons["一時停止"].waitForExistence(timeout: 10))
-        tap("一時停止")
+        let position = app.sliders["再生位置"]
+        let restartSample = app.buttons["最初から聞く"]
+        if !position.exists {
+            // A completed member recording can return to the end of the free sample.
+            if !restartSample.exists {
+                tap("再生")
+                let canSeekOrRestart = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                    position.exists || restartSample.exists
+                }, object: nil)
+                _ = try XCTUnwrap(XCTWaiter.wait(for: [canSeekOrRestart], timeout: 12) == .completed ? true : nil,
+                                  "Playback did not provide seek or restart after returning")
+            }
+            if restartSample.exists { tap(restartSample) }
+        }
         movePosition(0.05)
-        tap("再生")
+        if app.buttons["再生"].exists { tap("再生") }
         XCTAssertTrue(app.buttons["一時停止"].waitForExistence(timeout: 10))
         tap("閉じる", scrollDown: false)
         tap("接続を切る")
