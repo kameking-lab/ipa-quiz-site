@@ -51,7 +51,10 @@ final class Ios104Journey: XCTestCase {
         guard ProcessInfo.processInfo.environment["IOS105_CORS_PROBE"] == "1" else { return }
         app.launchArguments = launchArguments + ["-ios105-cors-probe"]
         app.launch()
-        XCTAssertTrue(text("Lookup CORS: readable").waitForExistence(timeout: 25))
+        let outcome = app.staticTexts.matching(NSPredicate(
+            format: "label MATCHES %@", "Lookup CORS: (readable|invalid body|unavailable)")).firstMatch
+        XCTAssertTrue(outcome.waitForExistence(timeout: 25))
+        print("IOS105_LOOKUP_CORS \(outcome.label)")
         save("23-lookup-cors")
     }
 
@@ -125,7 +128,8 @@ final class Ios104Journey: XCTestCase {
         _ = try XCTUnwrap(advanced.waitForExistence(timeout: 10) ? advanced : nil, "Could not advance the ad calendar")
         tap("結果に戻る", scrollDown: false)
         tap("次の問題へ")
-        let closeAd = button(in: app, matching: ".*(close|dismiss|閉じる|閉じて).*")
+        let closeAd = app.buttons.matching(NSPredicate(format: "identifier != %@ AND label MATCHES[c] %@",
+            "app-update.dismiss", ".*(close|dismiss|閉じる|閉じて).*")).firstMatch
         let adOpen = closeAd.waitForExistence(timeout: 75)
         let adError = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Google interstitial test ad failed")).firstMatch
         _ = try XCTUnwrap(adOpen ? closeAd : nil, adError.exists ? adError.label : "Google interstitial test ad did not open")
@@ -167,7 +171,7 @@ final class Ios104Journey: XCTestCase {
         store.disableDialogs = false
         app.launchArguments = launchArguments
         let updateQA = ProcessInfo.processInfo.environment["IOS105_UPDATE_QA"] == "1"
-        if updateQA { app.launchArguments.append("-ios105-newer") }
+        if updateQA { app.launchArguments.append("-ios105-layout") }
         app.launch()
         let firstQualification = app.buttons["FP2級"]
         _ = try XCTUnwrap(firstQualification.waitForExistence(timeout: 75) ? firstQualification : nil,

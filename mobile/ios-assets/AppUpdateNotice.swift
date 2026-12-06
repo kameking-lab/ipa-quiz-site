@@ -27,7 +27,9 @@ final class AppUpdateNotice: UIView {
         update.accessibilityIdentifier = "app-update.open"
         update.addTarget(self, action: #selector(openStore), for: .touchUpInside)
         let close = UIButton(type: .system)
-        close.setImage(UIImage(systemName: "xmark"), for: .normal)
+        let closeIcon = UIImage.SymbolConfiguration(pointSize: 13, weight: .semibold)
+        close.setImage(UIImage(systemName: "xmark", withConfiguration: closeIcon), for: .normal)
+        close.tintColor = .secondaryLabel
         close.accessibilityLabel = "更新のお知らせを閉じる"
         close.accessibilityIdentifier = "app-update.dismiss"
         close.addTarget(self, action: #selector(dismiss), for: .touchUpInside)
