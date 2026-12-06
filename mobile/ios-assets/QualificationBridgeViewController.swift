@@ -11,27 +11,20 @@ class QualificationBridgeViewController: CAPBridgeViewController {
     #if ASC_CAPTURE && DEBUG && targetEnvironment(simulator)
     private var ascCapture: ASCCapture?
     #endif
+    private var updateNotice: AppUpdateNotice?
     #if canImport(GoogleMobileAds) && canImport(UserMessagingPlatform)
     private let adPanel = UIView()
     private var adPanelHeight: NSLayoutConstraint?
     private var adPanelReserved = false
 
-    private func installAdPanel() {
-        guard NativeBannerAds.configured, let webView = webView else { return }
-        let container = UIView()
-        view = container
+    private func installAdPanel(in container: UIView, for webView: WKWebView) {
         adPanel.backgroundColor = .secondarySystemBackground
         adPanel.isHidden = true
-        for child in [webView as UIView, adPanel] {
-            child.translatesAutoresizingMaskIntoConstraints = false
-            container.addSubview(child)
-        }
+        adPanel.translatesAutoresizingMaskIntoConstraints = false
+        container.addSubview(adPanel)
         let height = adPanel.heightAnchor.constraint(equalToConstant: 0)
         adPanelHeight = height
         NSLayoutConstraint.activate([
-            webView.leadingAnchor.constraint(equalTo: container.leadingAnchor),
-            webView.trailingAnchor.constraint(equalTo: container.trailingAnchor),
-            webView.topAnchor.constraint(equalTo: container.topAnchor),
             webView.bottomAnchor.constraint(equalTo: adPanel.topAnchor),
             adPanel.leadingAnchor.constraint(equalTo: container.leadingAnchor),
             adPanel.trailingAnchor.constraint(equalTo: container.trailingAnchor),
@@ -100,14 +93,63 @@ class QualificationBridgeViewController: CAPBridgeViewController {
     // LaunchScreen -> bundled splash -> web home never flashes white/black.
     override func viewDidLoad() {
         super.viewDidLoad()
-        #if canImport(GoogleMobileAds) && canImport(UserMessagingPlatform)
-        installAdPanel()
-        #endif
+        installContentLayout()
         let background = UIColor(named: "LaunchBackground")
             ?? UIColor(red: 0.969, green: 0.953, blue: 0.914, alpha: 1)
         view.backgroundColor = background
         webView?.backgroundColor = background
         webView?.scrollView.backgroundColor = background
+    }
+
+    private func installContentLayout() {
+        guard let webView else { return }
+        let container = UIView()
+        view = container
+        webView.translatesAutoresizingMaskIntoConstraints = false
+        container.addSubview(webView)
+        NSLayoutConstraint.activate([
+            webView.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            webView.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+        ])
+        let top = webView.topAnchor.constraint(equalTo: container.topAnchor)
+        top.isActive = true
+        #if canImport(GoogleMobileAds) && canImport(UserMessagingPlatform)
+        if NativeBannerAds.configured {
+            installAdPanel(in: container, for: webView)
+        } else {
+            webView.bottomAnchor.constraint(equalTo: container.bottomAnchor).isActive = true
+        }
+        #else
+        webView.bottomAnchor.constraint(equalTo: container.bottomAnchor).isActive = true
+        #endif
+        guard let installed = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
+              !ASCCaptureGate.isActive else { return }
+        let notice: AppUpdateNotice
+        #if IOS104_SIM && DEBUG && targetEnvironment(simulator)
+        if Ios104Simulation.isActive {
+            guard let fixture = Ios104Simulation.updateFixture(installed: installed) else { return }
+            notice = fixture
+        } else {
+            notice = AppUpdateNotice(installed: installed)
+        }
+        #else
+        notice = AppUpdateNotice(installed: installed)
+        #endif
+        updateNotice = notice
+        notice.translatesAutoresizingMaskIntoConstraints = false
+        container.addSubview(notice)
+        NSLayoutConstraint.activate([
+            notice.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            notice.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+            notice.topAnchor.constraint(equalTo: container.safeAreaLayoutGuide.topAnchor),
+            notice.heightAnchor.constraint(equalToConstant: 44),
+        ])
+        let belowNotice = webView.topAnchor.constraint(equalTo: notice.bottomAnchor)
+        notice.onVisibilityChange = { [weak self] visible in
+            top.isActive = !visible
+            belowNotice.isActive = visible
+            self?.publishWebInsets()
+        }
     }
 
     override func capacitorDidLoad() {
@@ -137,18 +179,26 @@ class QualificationBridgeViewController: CAPBridgeViewController {
 
     #if IOS104_SIM && DEBUG && targetEnvironment(simulator)
     private var openedFixture = false
+    #endif
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        updateNotice?.refresh()
+        #if IOS104_SIM && DEBUG && targetEnvironment(simulator)
         let maxText = traitCollection.preferredContentSizeCategory == .accessibilityExtraExtraExtraLarge ||
             ProcessInfo.processInfo.arguments.contains("-ios104-max-text")
-        let resize = maxText ? "?textScale=max" : ""
+        var url = URLComponents(string: "capacitor://localhost/ios104/index.html")!
+        var options = maxText ? [URLQueryItem(name: "textScale", value: "max")] : []
+        if ProcessInfo.processInfo.arguments.contains("-ios105-cors-probe") {
+            options.append(URLQueryItem(name: "lookupProbe", value: "1"))
+        }
+        if !options.isEmpty { url.queryItems = options }
         guard Ios104Simulation.isActive, !openedFixture,
-              let url = URL(string: "capacitor://localhost/ios104/index.html" + resize) else { return }
+              let fixtureURL = url.url else { return }
         openedFixture = true
-        webView?.load(URLRequest(url: url))
+        webView?.load(URLRequest(url: fixtureURL))
+        #endif
     }
-    #endif
 
     // The WebView is edge-to-edge (contentInset "never"). Publish the real
     // status bar / Dynamic Island and home-indicator insets to CSS as
@@ -159,10 +209,15 @@ class QualificationBridgeViewController: CAPBridgeViewController {
         #if canImport(GoogleMobileAds) && canImport(UserMessagingPlatform)
         sizeAdPanel()
         #endif
+        publishWebInsets()
+    }
+
+    private func publishWebInsets() {
         guard let webView = webView else { return }
         let insets = view.safeAreaInsets
+        let top = updateNotice?.isHidden == false ? 0 : Int(insets.top.rounded())
         let source = "(function(){function f(){var r=document.documentElement;if(!r){return false;}"
-            + "r.style.setProperty('--native-safe-top','\(Int(insets.top.rounded()))px');"
+            + "r.style.setProperty('--native-safe-top','\(top)px');"
             + "r.style.setProperty('--native-safe-bottom','\(Int(insets.bottom.rounded()))px');return true;}"
             + "if(!f()){document.addEventListener('readystatechange',f);}})();"
         // Runs for every later document (local shell and www.kakomon-ai.jp)...

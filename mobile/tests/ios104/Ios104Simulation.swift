@@ -19,6 +19,19 @@ final class Ios104Simulation: CAPPlugin, CAPBridgedPlugin, FullScreenContentDele
         CAPPluginMethod(name: "network", returnType: CAPPluginReturnPromise)
     ]
     static var isActive: Bool { ProcessInfo.processInfo.arguments.contains("-ios104-simulator") }
+    @MainActor static func updateFixture(installed: String) -> AppUpdateNotice? {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let scenario = ["newer", "same", "failure"].first(where: { arguments.contains("-ios105-\($0)") }),
+              let defaults = UserDefaults(suiteName: "ios105.fixture.\(scenario)") else { return nil }
+        return AppUpdateNotice(installed: installed, defaults: defaults) {
+            if scenario == "failure" { throw URLError(.notConnectedToInternet) }
+            let version = scenario == "same" ? installed : "1.0.10"
+            let payload = """
+                {"resultCount":1,"results":[{"bundleId":"jp.kakomon-ai.app","trackId":6830358918,"version":"\(version)"}]}
+                """
+            return (200, Data(payload.utf8))
+        }
+    }
     static func isFixture(_ url: URL?) -> Bool {
         isActive && url?.scheme == "capacitor" && url?.host == "localhost" && url?.path == "/ios104/index.html"
     }

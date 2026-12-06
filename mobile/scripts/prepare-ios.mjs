@@ -33,6 +33,9 @@ await copyFile(new URL("../ios-assets/QualificationBridgeViewController.swift", 
 await copyFile(new URL("../ios-assets/KakomonSpeech.swift", import.meta.url), new URL("../ios/App/App/KakomonSpeech.swift", import.meta.url));
 await copyFile(new URL("../ios-assets/StudyListening.swift", import.meta.url), new URL("../ios/App/App/StudyListening.swift", import.meta.url));
 await copyFile(new URL("../ios-assets/StudyPlaybackRules.swift", import.meta.url), new URL("../ios/App/App/StudyPlaybackRules.swift", import.meta.url));
+for (const source of ["AppUpdateCheck.swift", "AppUpdateNotice.swift"]) {
+  await copyFile(new URL(`../ios-assets/${source}`, import.meta.url), new URL(`../ios/App/App/${source}`, import.meta.url));
+}
 await copyFile(new URL("../ios-assets/TrackingTransparencyPlugin.swift", import.meta.url), new URL("../ios/App/App/TrackingTransparencyPlugin.swift", import.meta.url));
 await copyFile(new URL("../ios-assets/NativeBannerAds.swift", import.meta.url), new URL("../ios/App/App/NativeBannerAds.swift", import.meta.url));
 await cp(new URL("../ios-assets/AppIcon.appiconset/", import.meta.url),

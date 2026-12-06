@@ -92,7 +92,13 @@ def capture_stages(test_log, output, started_at):
         return False
     (output / "stage-frames.tsv").write_text("".join(f"{stage}\t{offset:.3f}\n" for stage, offset in stages.items()))
     status = run_logged(output / "screenshots.log", ["build/ios104-capture-frames", str(output), str(started_at)], timeout=90)
-    return status == 0 and {"05-google-test-ad", "06-ad-dismissed", "17-online-resumed"} <= stages.keys()
+    required = {"05-google-test-ad", "06-ad-dismissed", "17-online-resumed"}
+    if os.environ.get("IOS105_UPDATE_QA") == "1":
+        required.update({"18-update-available", "19-update-dismissed", "20-update-relaunched",
+                         "21-update-same", "22-update-failure", "08-storekit-sheet", "09-playing"})
+        if output.name == "standard":
+            required.add("23-lookup-cors")
+    return status == 0 and required <= stages.keys()
 
 
 def run_journey(size, model, runtime):
@@ -125,9 +131,14 @@ def run_journey(size, model, runtime):
                 stdout=log, stderr=subprocess.STDOUT,
             )
         test_log = output / "test.log"
+        test_env = {**os.environ, "TEST_RUNNER_IOS104_MAX_TEXT": "1"}
+        if os.environ.get("IOS105_UPDATE_QA") == "1":
+            test_env["TEST_RUNNER_IOS105_UPDATE_QA"] = "1"
+            if size == "standard":
+                test_env["TEST_RUNNER_IOS105_CORS_PROBE"] = "1"
         try:
             status = run_logged(test_log, [*command, "-resultBundlePath", str(result), "test-without-building"],
-                                timeout=1080, env={**os.environ, "TEST_RUNNER_IOS104_MAX_TEXT": "1"})
+                                timeout=1080, env=test_env)
         except subprocess.TimeoutExpired:
             print("The iPhone journey timed out", flush=True)
             status = 1

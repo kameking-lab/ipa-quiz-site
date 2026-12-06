@@ -7,6 +7,54 @@ final class Ios104Journey: XCTestCase {
     private let app = XCUIApplication(bundleIdentifier: "jp.kakomon-ai.app")
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
 
+    private var launchArguments: [String] {
+        var arguments = ["-ios104-simulator", "-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
+        if ProcessInfo.processInfo.environment["IOS104_MAX_TEXT"] == "1" { arguments.append("-ios104-max-text") }
+        return arguments
+    }
+
+    func testUpdateNotice() {
+        guard ProcessInfo.processInfo.environment["IOS105_UPDATE_QA"] == "1" else { return }
+        continueAfterFailure = false
+        let notice = app.buttons["app-update.open"]
+        let dismiss = app.buttons["app-update.dismiss"]
+        let home = app.buttons["FP2級"]
+        app.launchArguments = launchArguments + ["-ios105-newer"]
+        app.launch()
+        XCTAssertTrue(home.waitForExistence(timeout: 30))
+        XCTAssertTrue(notice.waitForExistence(timeout: 10))
+        XCTAssertEqual(notice.label, "新しい版があります　更新する")
+        XCTAssertTrue(dismiss.isHittable)
+        let web = app.webViews.firstMatch
+        XCTAssertGreaterThanOrEqual(web.frame.minY, notice.frame.maxY - 1)
+        save("18-update-available")
+        dismiss.tap()
+        XCTAssertFalse(notice.exists)
+        save("19-update-dismissed")
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(home.waitForExistence(timeout: 30))
+        XCTAssertFalse(notice.waitForExistence(timeout: 3))
+        save("20-update-relaunched")
+        for scenario in ["same", "failure"] {
+            app.terminate()
+            app.launchArguments = launchArguments + ["-ios105-\(scenario)"]
+            app.launch()
+            XCTAssertTrue(home.waitForExistence(timeout: 30))
+            XCTAssertFalse(notice.waitForExistence(timeout: 3))
+            save(scenario == "same" ? "21-update-same" : "22-update-failure")
+        }
+    }
+
+    func testWebViewLookupCORS() {
+        guard ProcessInfo.processInfo.environment["IOS105_CORS_PROBE"] == "1" else { return }
+        app.launchArguments = launchArguments + ["-ios105-cors-probe"]
+        app.launch()
+        XCTAssertTrue(text("Lookup CORS: readable").waitForExistence(timeout: 25))
+        save("23-lookup-cors")
+    }
+
     private func save(_ stage: String) {
         // Keep the stage visible while the host simulator records it.
         print("IOS104_SCREENSHOT \(stage) \(Date().timeIntervalSince1970)")
@@ -117,12 +165,14 @@ final class Ios104Journey: XCTestCase {
         store.clearTransactions()
         store.storefront = "JPN"
         store.disableDialogs = false
-        app.launchArguments = ["-ios104-simulator", "-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
-        if ProcessInfo.processInfo.environment["IOS104_MAX_TEXT"] == "1" { app.launchArguments.append("-ios104-max-text") }
+        app.launchArguments = launchArguments
+        let updateQA = ProcessInfo.processInfo.environment["IOS105_UPDATE_QA"] == "1"
+        if updateQA { app.launchArguments.append("-ios105-newer") }
         app.launch()
         let firstQualification = app.buttons["FP2級"]
         _ = try XCTUnwrap(firstQualification.waitForExistence(timeout: 75) ? firstQualification : nil,
                           "The initial qualification picker did not open")
+        if updateQA { XCTAssertTrue(app.buttons["app-update.open"].waitForExistence(timeout: 10)) }
         save("01-first-launch")
         tap("FP2級")
         let qualification = text("過去問・解説")
@@ -178,6 +228,11 @@ final class Ios104Journey: XCTestCase {
         openListening()
         tap("再生")
         XCTAssertTrue(text("問2").waitForExistence(timeout: 15))
+        if updateQA {
+            let notice = app.buttons["app-update.open"]
+            XCTAssertTrue(notice.exists)
+            XCTAssertGreaterThanOrEqual(app.webViews.firstMatch.frame.minY, notice.frame.maxY - 1)
+        }
         save("09-playing")
         tap("一時停止")
         XCTAssertTrue(app.buttons["再生"].waitForExistence(timeout: 10))

@@ -7,7 +7,7 @@ workflows:
       node: "22"
       xcode: latest
       cocoapods: default
-    scripts:
+    scripts: &ios_simulator_scripts
       - name: Install dependencies without production configuration
         script: |
           set -euo pipefail
@@ -39,7 +39,32 @@ workflows:
           mkdir -p build/ios104-simulator
           xcrun swiftc ios-assets/StudyPlaybackRules.swift tests/ios104/PlaybackRuleChecks.swift -o build/ios104-rules
           build/ios104-rules | tee build/ios104-simulator/remote-command-tests.log
+          if [[ "${IOS105_UPDATE_QA:-}" == 1 ]]; then
+            xcrun swiftc ios-assets/AppUpdateCheck.swift tests/ios104/AppUpdateChecks.swift -o build/ios105-rules
+            build/ios105-rules | tee build/ios104-simulator/update-tests.log
+          fi
           PYTHONPATH=scripts python3 tests/ios104/simulate.py
+    artifacts:
+      - mobile/build/ios104-simulator/**/*
+
+  kakomon-ios105-simulator:
+    name: Kakomon AI - iOS 1.0.5 Simulator QA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: "asc-kakomon-ios105-sim-v1.0.5-*"
+          include: true
+      cancel_previous_builds: false
+    environment:
+      node: "22"
+      xcode: "26.2"
+      cocoapods: default
+      vars:
+        IOS105_UPDATE_QA: "1"
+    scripts: *ios_simulator_scripts
     artifacts:
       - mobile/build/ios104-simulator/**/*
 
@@ -104,7 +129,7 @@ workflows:
           set -euo pipefail
           LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID")
           # API errors, empty/stale results and invalid numbers must stop here.
-          # The helper requires at least the submitted iOS 1.0.3 build 22.
+          # The helper requires at least the submitted iOS 1.0.4 build 24.
           BUILD_NUMBER=$(node "$CM_BUILD_DIR/mobile/scripts/next-build-number.mjs" "$LATEST_BUILD_NUMBER")
           echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$CM_ENV"
       # Optional MOBILE_ADS_* settings in kakomon_ios are consumed by ios:prepare.
@@ -167,6 +192,8 @@ workflows:
         - pattern: "asc-kakomon-*"
           include: true
         - pattern: "asc-kakomon-ios104-*"
+          include: false
+        - pattern: "asc-kakomon-ios105-*"
           include: false
       cancel_previous_builds: false
     integrations:

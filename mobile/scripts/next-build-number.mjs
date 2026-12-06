@@ -1,8 +1,8 @@
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 
-// iOS 1.0.3 build 22 was submitted to App Review. Require an ASC result at least that recent.
-export const LAST_KNOWN_UPLOADED_BUILD = 22;
+// iOS 1.0.4 build 24 was submitted to App Review. Require an ASC result at least that recent.
+export const LAST_KNOWN_UPLOADED_BUILD = 24;
 
 export function nextBuildNumber(latest) {
   const value = latest?.trim();
