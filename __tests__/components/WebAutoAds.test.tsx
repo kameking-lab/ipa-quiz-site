@@ -1,3 +1,4 @@
+/// <reference types="vitest/jsdom" />
 import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ContentEndAd } from "@/components/ads/ContentEndAd";
@@ -19,7 +20,7 @@ describe("WebAutoAds", () => {
   beforeEach(() => {
     hooks.pathname = "/";
     hooks.native = false;
-    history.replaceState(null, "", "/");
+    jsdom.reconfigure({ url: "https://www.kakomon-ai.jp/" });
     readyState = "complete";
     vi.spyOn(document, "readyState", "get").mockImplementation(() => readyState);
     request.mockReset();
@@ -42,9 +43,10 @@ describe("WebAutoAds", () => {
   });
 
   it.each([
-    ["guest", { error: "sign_in_required" }, 401],
-    ["signed-in free member", { entitled: false }, 200],
-  ])("loads once at idle for a confirmed %s even beside a blog slot", async (_kind, body, status) => {
+    ["guest", "www.kakomon-ai.jp", { error: "sign_in_required" }, 401],
+    ["signed-in free member", "kakomon-ai.jp", { entitled: false }, 200],
+  ])("loads once at idle for a confirmed %s on %s even beside a blog slot", async (_kind, hostname, body, status) => {
+    jsdom.reconfigure({ url: `https://${hostname}/` });
     request.mockImplementation(async () => Response.json(body, { status }));
     render(<><WebAutoAds /><ContentEndAd /></>);
     await waitFor(() => expect(idle.size).toBe(1));
@@ -55,6 +57,17 @@ describe("WebAutoAds", () => {
     flushIdle();
     expect(document.querySelectorAll(`script[src="${WEB_ADS_SCRIPT_URL}"]`)).toHaveLength(1);
   });
+
+  it.each(["localhost:3000", "127.0.0.1:3000", "ipa-quiz-site-preview.vercel.app", "example.com", "www.kakomon-ai.jp.example.com"])(
+    "skips the membership check and ad script on %s", async host => {
+      jsdom.reconfigure({ url: `http://${host}/` });
+      request.mockResolvedValue(Response.json({ entitled: false }));
+      await act(async () => { render(<WebAutoAds />); });
+      flushIdle();
+      expect(request).not.toHaveBeenCalled();
+      expect(script()).toBeNull();
+    },
+  );
 
   it.each([
     [{ entitled: true }, 200],

@@ -4,7 +4,7 @@ import Script from "next/script";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { nativeClient } from "@/mobile/shared/contracts";
 import { getNativeAdsServerState, getNativeAdsState, startNativeAds, subscribeNativeAds } from "@/lib/ads/native-consent";
-import { WEB_ADSENSE_CLIENT } from "@/lib/ads/web-ads";
+import { isProductionAdBrowser, WEB_ADSENSE_CLIENT } from "@/lib/ads/web-ads";
 import { onBrowserIdle } from "@/lib/performance/browser-idle";
 
 declare global {
@@ -18,7 +18,7 @@ export function ContentEndAd() {
   // separate publisher after the native consent and registration checks.
   const native = useSyncExternalStore(subscribeNativeAds, getNativeAdsState, getNativeAdsServerState);
   useEffect(() => { void startNativeAds(); }, []);
-  return native.ready && nativeClient() && native.client !== WEB_ADSENSE_CLIENT
+  return native.ready && isProductionAdBrowser() && nativeClient() && native.client !== WEB_ADSENSE_CLIENT
     ? <NativeContentEndAd client={native.client} slot={native.slot} /> : null;
 }
 

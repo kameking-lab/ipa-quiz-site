@@ -1,3 +1,4 @@
+/// <reference types="vitest/jsdom" />
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const native = vi.hoisted(() => ({ prepare: vi.fn(), request: vi.fn(), enable: vi.fn(), disable: vi.fn() }));
@@ -10,6 +11,7 @@ let consent = { ...mode };
 const flush = async () => { for (let i = 0; i < 8; i++) await Promise.resolve(); };
 
 beforeEach(() => {
+  jsdom.reconfigure({ url: "https://www.kakomon-ai.jp/" });
   vi.resetModules(); vi.useFakeTimers(); vi.resetAllMocks();
   delete window.googlefc; delete window.__tcfapi; delete window.__gpp;
   document.querySelectorAll('script[src*="fundingchoicesmessages"]').forEach(node => node.remove());
@@ -40,6 +42,13 @@ async function allow() {
 }
 
 describe("native web ad consent", () => {
+  it("does not initialize ad consent or load the CMP on a preview host", async () => {
+    jsdom.reconfigure({ url: "https://ipa-quiz-site-preview.vercel.app/" });
+    await load();
+    expect(native.prepare).not.toHaveBeenCalled();
+    expect(document.querySelector('script[src*="fundingchoicesmessages"]')).toBeNull();
+  });
+
   it.each(["denied", "restricted", "notDetermined"])("loads no CMP or SDK registration with ATT %s", async status => {
     native.request.mockResolvedValue(status);
     await load();

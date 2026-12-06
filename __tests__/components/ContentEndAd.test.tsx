@@ -1,3 +1,4 @@
+/// <reference types="vitest/jsdom" />
 import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -33,6 +34,7 @@ describe("ContentEndAd", () => {
   };
 
   beforeEach(() => {
+    jsdom.reconfigure({ url: "https://www.kakomon-ai.jp/" });
     (window as unknown as { nativeTest?: boolean }).nativeTest = true;
     store.state = { available: true, ready: true, client: "ca-pub-1234567890123456", slot: "1234567890" };
     window.adsbygoogle = [];
@@ -86,6 +88,16 @@ describe("ContentEndAd", () => {
     const { container } = render(<ContentEndAd />);
     expect(container.querySelector("ins")).toBeNull();
   });
+
+  it.each(["localhost:3000", "127.0.0.1:3000", "ipa-quiz-site-preview.vercel.app", "example.com"])(
+    "leaves no placement or ad script on %s after native consent", host => {
+      jsdom.reconfigure({ url: `http://${host}/` });
+      const { container } = render(<ContentEndAd />);
+      flushIdle();
+      expect(container).toBeEmptyDOMElement();
+      expect(window.adsbygoogle).toHaveLength(0);
+    },
+  );
 
   it("keeps the Web Auto Ads publisher out of the WebView even after consent", () => {
     store.state = { ...store.state, client: WEB_ADSENSE_CLIENT };
