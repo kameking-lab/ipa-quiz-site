@@ -399,10 +399,10 @@ final class Ios104Journey: XCTestCase {
         XCTAssertTrue(youtubeDomain.waitForExistence(timeout: 20))
         save("14-youtube-open")
         closeYoutube.tap()
-        XCTAssertTrue(text("過去問・解説").waitForExistence(timeout: 20))
         XCTAssertFalse(closeYoutube.exists)
-        save("15-youtube-return")
         for _ in 0..<3 { app.swipeDown() }
+        XCTAssertTrue(text("過去問・解説").waitForExistence(timeout: 20))
+        save("15-youtube-return")
         openListening()
         tap("再生")
         XCTAssertTrue(app.buttons["一時停止"].waitForExistence(timeout: 10))
