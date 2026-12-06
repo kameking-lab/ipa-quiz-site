@@ -46,7 +46,7 @@ test("year deep links, previous/next and exact search pools still work from the 
   await page.getByRole("button", { name: "次の問題" }).click();
   await expect(page).toHaveURL(/question=ap-2023h-am-q2$/);
   await expect(page.getByRole("radiogroup")).toBeVisible();
-  expect(indexes.filter(path => path.endsWith("/ap.gz"))).toHaveLength(1);
+  expect(indexes.filter(path => path.endsWith("/ap.year-2023.gz"))).toHaveLength(1);
 
   await page.goto("/quiz?mode=year&source=search&ids=ap-2023h-am-q2,missing,ap-2023h-am-q1");
   await expect(page).toHaveURL(/question=ap-2023h-am-q2$/);

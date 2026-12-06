@@ -4,18 +4,23 @@ import { answerInputIssue } from "@/lib/questions/answer-input";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { getAllQuestionsLazy, getQuestionsForExam } from "@/lib/questions/get-questions";
 import { findQuestionById } from "@/lib/questions/pool-server";
-import { projectQuizPool, quizPoolRevision } from "@/lib/questions/quiz-pool-build";
-import { PACKED_POOL_SUFFIX, SEARCH_POOL } from "@/lib/questions/quiz-pool-index";
+import { narrowQuizPool, projectQuizPool, quizPoolRevision } from "@/lib/questions/quiz-pool-build";
+import { PACKED_POOL_SUFFIX, QUIZ_POOL_YEARS, SEARCH_POOL, type QuizPoolVariant } from "@/lib/questions/quiz-pool-index";
 import type { ExamCode, Question } from "@/lib/questions/types";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
+function variants(exam: string): QuizPoolVariant[] {
+  const years = QUIZ_POOL_YEARS[exam];
+  return years ? ["", ".trial", ".calculation", ...years.map(year => `.year-${year}` as const)] : [""];
+}
+
 export function generateStaticParams() {
   const revision = quizPoolRevision();
-  return [...ALL_QUIZ_EXAM_CODES, SEARCH_POOL].flatMap(pool => [
-    { revision, pool }, { revision, pool: pool + PACKED_POOL_SUFFIX },
-  ]);
+  return [...ALL_QUIZ_EXAM_CODES, SEARCH_POOL].flatMap(exam => variants(exam).flatMap(variant => [
+    { revision, pool: exam + variant }, { revision, pool: exam + variant + PACKED_POOL_SUFFIX },
+  ]));
 }
 
 async function searchIds() {
@@ -36,11 +41,14 @@ async function searchIds() {
 export async function GET(_request: Request, { params }: { params: Promise<{ revision: string; pool: string }> }) {
   const { revision, pool: filename } = await params;
   const compressed = filename.endsWith(PACKED_POOL_SUFFIX);
-  const pool = compressed ? filename.slice(0, -PACKED_POOL_SUFFIX.length) : filename;
-  if (revision !== quizPoolRevision() || (pool !== SEARCH_POOL && !ALL_QUIZ_EXAM_CODES.includes(pool as ExamCode))) {
+  const key = compressed ? filename.slice(0, -PACKED_POOL_SUFFIX.length) : filename;
+  const pool = key.split(".", 1)[0];
+  const variant = key.slice(pool.length) as QuizPoolVariant;
+  if (revision !== quizPoolRevision() || (pool !== SEARCH_POOL && !ALL_QUIZ_EXAM_CODES.includes(pool as ExamCode)) ||
+    !variants(pool).includes(variant)) {
     return new Response(null, { status: 404 });
   }
-  const index = pool === SEARCH_POOL ? await searchIds() : projectQuizPool(await getQuestionsForExam(pool as ExamCode));
+  const index = pool === SEARCH_POOL ? await searchIds() : narrowQuizPool(projectQuizPool(await getQuestionsForExam(pool as ExamCode)), variant);
   const headers = {
     "Cache-Control": revision === "local" ? "public, max-age=0, must-revalidate" : "public, max-age=31536000, immutable",
     "X-Robots-Tag": "noindex",

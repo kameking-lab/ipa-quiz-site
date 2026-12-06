@@ -1,4 +1,4 @@
-import { ALL_QUIZ_EXAM_CODES, EXAM_CONFIGS } from "@/lib/exam-config";
+import { ALL_EXAM_CODES, ALL_QUIZ_EXAM_CODES, EXAM_CONFIGS } from "@/lib/exam-config";
 import { allowsAnnualQuiz, requiresAnnualQuiz } from "./annual-quiz";
 import { canonicalExamCode } from "./exam-aliases";
 import { parseExplicitPoolIds } from "./explicit-pool";
@@ -9,6 +9,29 @@ import type { ExamCode, QuizFilter, QuizMode, Season, Session } from "./types";
 export const QUIZ_POOL_PATH = "/assets/quiz/pools";
 export const SEARCH_POOL = "search-ids";
 export const PACKED_POOL_SUFFIX = ".gz";
+export type QuizPoolVariant = "" | ".trial" | ".calculation" | `.year-${number}`;
+export const QUIZ_POOL_YEARS: Readonly<Record<string, number[]>> = Object.fromEntries(ALL_EXAM_CODES.map(exam => {
+  const { yearRange, legacyYearRange, cbtYearRange } = EXAM_CONFIGS[exam];
+  const years = [yearRange, legacyYearRange, cbtYearRange].flatMap(range => range
+    ? Array.from({ length: range.end - range.start + 1 }, (_, index) => range.start + index) : []);
+  return [exam, [...new Set(years)]];
+}));
+
+// Also serialized into the document bootstrap. Keep dependencies explicit.
+export function quizPoolVariant(query: URLSearchParams, exam: string, yearsByExam: Readonly<Record<string, number[]>>): QuizPoolVariant {
+  const years = yearsByExam[exam];
+  const mode = query.get("mode");
+  const source = query.get("source");
+  if (!years || query.get("examGroup") || mode === "weakness" || source === "search" || source === "weakness") return "";
+  if (query.get("calc") === "1") return ".calculation";
+  const year = query.get("year");
+  if (year && years.includes(Number(year))) return `.year-${Number(year)}`;
+  const limit = Number(query.get("limit"));
+  if (mode === "random" && limit >= 1 && limit <= 3 &&
+      !year && !query.get("season") && !query.get("category") && !query.get("categoryGroup") &&
+      !query.get("topic") && query.get("order") !== "1") return ".trial";
+  return "";
+}
 
 // Keep the wire format compact. This is an allowlist of public selection fields.
 export type QuizPoolRow = readonly [

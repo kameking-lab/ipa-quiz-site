@@ -111,7 +111,7 @@ export function QuizClient({
   const sessionSignature = JSON.stringify([mode, wrongOnly, poolIds, followQuestionUrl ? undefined : initialQuestionId, mockResultId, fixedBatch]);
 
   // Derive session pool once on mount (needs localStorage for history modes).
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
 
     const url = new URL(window.location.href);
     const signature = sessionSignature;
@@ -189,7 +189,7 @@ export function QuizClient({
   }, [sessionIds, fixedBatch]);
 
   // Prefetch the next question only while the practice gate is off.
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     if (!sessionIds || sessionIds.length === 0) return;
     const currentId = sessionIds[index];
     if (!currentId) return;

@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { PracticeLoading } from "@/components/quiz/PracticeTransition";
 import { PracticeSessionTabs } from "@/components/quiz/PracticeSessionTabs";
 import Link from "@/components/navigation/IntentLink";
-import { PACKED_POOL_SUFFIX, parseQuizPoolQuery, QUIZ_POOL_PATH, quizPoolSources, selectQuizPool, type QuizPoolIndex } from "@/lib/questions/quiz-pool-index";
+import { PACKED_POOL_SUFFIX, parseQuizPoolQuery, QUIZ_POOL_PATH, QUIZ_POOL_YEARS, quizPoolSources, quizPoolVariant, selectQuizPool, type QuizPoolIndex } from "@/lib/questions/quiz-pool-index";
 import { QuizClient } from "./QuizClient";
 
 type Index = QuizPoolIndex | string[];
@@ -40,10 +40,10 @@ function readIndex(revision: string, pool: string) {
   return request.promise;
 }
 
-function readReadyIndexes(revision: string, pools: string[]) {
+function readReadyIndexes(revision: string, pools: string[], variant: string) {
   const ready = new Map<string, Index>();
   for (const pool of pools) {
-    const value = window.__quizPoolRequests?.get(poolUrl(revision, pool))?.value;
+    const value = window.__quizPoolRequests?.get(poolUrl(revision, pool + variant))?.value;
     if (!value) return null;
     ready.set(pool, value);
   }
@@ -82,9 +82,10 @@ function QuizSelection({ selection, question, revision, billingGateEnabled }: {
   const router = useRouter();
   const query = useMemo(() => parseQuizPoolQuery(new URLSearchParams(selection)), [selection]);
   const pools = useMemo(() => quizPoolSources(query), [query]);
+  const variant = useMemo(() => quizPoolVariant(new URLSearchParams(selection), query.exam, QUIZ_POOL_YEARS), [selection, query.exam]);
   const [result, setResult] = useState(() => {
     if (query.redirectHref || typeof window === "undefined") return null;
-    const ready = readReadyIndexes(revision, pools);
+    const ready = readReadyIndexes(revision, pools, variant);
     return ready ? selectQuizPool(query, ready) : null;
   });
   const [retry, setRetry] = useState(0);
@@ -97,13 +98,13 @@ function QuizSelection({ selection, question, revision, billingGateEnabled }: {
     }
     if (result) return;
     let active = true;
-    void Promise.all(pools.map(async pool => [pool, await readIndex(revision, pool)] as const)).then(entries => {
+    void Promise.all(pools.map(async pool => [pool, await readIndex(revision, pool + variant)] as const)).then(entries => {
       if (active) setResult(selectQuizPool(query, new Map(entries)));
     }).catch((error: unknown) => {
       if (active) setFailed(error instanceof Error && error.message === "404" ? "reload" : "retry");
     });
     return () => { active = false; };
-  }, [pools, query, result, revision, retry, router]);
+  }, [pools, query, result, revision, retry, router, variant]);
 
   return (
     <>

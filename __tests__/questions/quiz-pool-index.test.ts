@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { projectQuizPool } from "@/lib/questions/quiz-pool-build";
-import { parseQuizPoolQuery, quizPoolSources, SEARCH_POOL, selectQuizPool, type QuizPoolIndex } from "@/lib/questions/quiz-pool-index";
+import { narrowQuizPool, projectQuizPool } from "@/lib/questions/quiz-pool-build";
+import { parseQuizPoolQuery, QUIZ_POOL_YEARS, quizPoolSources, quizPoolVariant, SEARCH_POOL, selectQuizPool, type QuizPoolIndex } from "@/lib/questions/quiz-pool-index";
 import { getPoolIds } from "@/lib/questions/pool-server";
 import { getQuestionsForExam } from "@/lib/questions/get-questions";
 import type { Question } from "@/lib/questions/types";
@@ -32,10 +32,12 @@ describe("static quiz index", () => {
     "mode=weakness",
     "mode=random&examGroup=ip,ap,ip&categoryGroup=ネットワーク,セキュリティ",
   ])("matches the server pool for %s", async (search) => {
-    const query = parseQuizPoolQuery(new URLSearchParams(search));
+    const params = new URLSearchParams(search);
+    const query = parseQuizPoolQuery(params);
+    const variant = quizPoolVariant(params, query.exam, QUIZ_POOL_YEARS);
     const indexes = new Map([
-      ["ap", projectQuizPool(await getQuestionsForExam("ap"))],
-      ["ip", projectQuizPool(await getQuestionsForExam("ip"))],
+      ["ap", narrowQuizPool(projectQuizPool(await getQuestionsForExam("ap")), variant)],
+      ["ip", narrowQuizPool(projectQuizPool(await getQuestionsForExam("ip")), variant)],
     ]);
     const expected = await getPoolIds(query.filter);
     expect(expected.length).toBeGreaterThan(0);
