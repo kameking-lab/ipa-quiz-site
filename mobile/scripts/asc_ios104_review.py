@@ -351,12 +351,12 @@ def run(client, mode, number, phase=None, release=IOS104):
     }), "iOS App Store version")
     version_path = f"/v1/appStoreVersions/{version['id']}"
     selected = client.one(f"{version_path}/build")
-    release = version["attributes"].get("releaseType")
+    release_type = version["attributes"].get("releaseType")
     if not selected or selected["id"] != build["id"]:
         raise DraftStateError(73, "ASC selected build differs from tag")
-    if release != "AFTER_APPROVAL":
+    if release_type != "AFTER_APPROVAL":
         raise DraftStateError(74, "ASC release method differs from automatic release")
-    result["releaseType"] = release
+    result["releaseType"] = release_type
     if mode in ("listing", "listing-repair", "listing-upload"):
         verify_copyright(client, version)
         verify_notes(client, version)

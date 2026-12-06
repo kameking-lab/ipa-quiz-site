@@ -1,9 +1,9 @@
 """Test the release-specific tag and build selection without contacting ASC."""
 
 import unittest
-from unittest.mock import Mock
+from unittest.mock import DEFAULT, Mock, patch
 
-from asc_ios104_review import DraftStateError, IOS104, IOS105, read_build, release_request
+from asc_ios104_review import DraftStateError, IOS104, IOS105, read_build, release_request, run
 from asc_setup import SetupError
 
 
@@ -53,3 +53,23 @@ class IosUpdateReleaseTest(unittest.TestCase):
         self.assertEqual(client.all.call_args.args[1]["filter[preReleaseVersion.version]"], "1.0.5")
         self.assertEqual(client.all.call_args.args[1]["filter[version]"], "25")
         client.request.assert_not_called()
+
+    def test_listing_upload_uses_the_previous_release_for_review_metadata(self):
+        client = Mock()
+        build = {
+            "id": "build-id",
+            "attributes": {"uploadedDate": "2026-12-06T07:00:00Z", "processingState": "VALID", "expired": False},
+        }
+        version = {"id": "version-id", "attributes": {"releaseType": "AFTER_APPROVAL"}}
+        client.all.return_value = [version]
+        client.one.side_effect = [{"id": build["id"]}, {"id": "EDUCATION"}]
+        with patch.multiple(
+            "asc_ios104_review", identity=DEFAULT, read_build=DEFAULT,
+            verify_copyright=DEFAULT, verify_notes=DEFAULT, verify_advertising=DEFAULT,
+            verify_localized_metadata=DEFAULT, editable_app_info_path=DEFAULT,
+            verify_screenshots=DEFAULT, report=DEFAULT, restore_review_metadata=DEFAULT, verify_contact=DEFAULT,
+        ) as calls:
+            calls["read_build"].return_value = build
+            run(client, "listing-upload", "25", release=IOS105)
+            calls["restore_review_metadata"].assert_called_once_with(client, version, IOS105)
+            self.assertEqual(calls["report"].call_args.args[0]["releaseType"], "AFTER_APPROVAL")
