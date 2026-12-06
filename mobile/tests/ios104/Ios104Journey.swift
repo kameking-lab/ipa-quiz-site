@@ -114,12 +114,14 @@ final class Ios104Journey: XCTestCase {
     }
 
     private func elapsed() throws -> Int {
-        let clock = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", #"\d+:\d{2} / \d+:\d{2}"#)).firstMatch
-        XCTAssertTrue(clock.waitForExistence(timeout: 10))
-        let time = try XCTUnwrap(clock.label.split(separator: " ").first)
-        let parts = time.split(separator: ":").compactMap { Int($0) }
-        XCTAssertEqual(parts.count, 2)
-        return parts[0] * 60 + parts[1]
+        let slider = app.sliders["再生位置"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 10))
+        let value = try XCTUnwrap(slider.value as? String)
+        let elapsed = try XCTUnwrap(value.split(separator: "/").first)
+        let parts = elapsed.trimmingCharacters(in: .whitespaces).split(separator: ":").compactMap { Int($0) }
+        let minutes = try XCTUnwrap(parts.first)
+        let seconds = try XCTUnwrap(parts.dropFirst().first)
+        return minutes * 60 + seconds
     }
 
     private func verifyNextDayAdvertisement(freeLimit: XCUIElement, reportAd: XCUIElement) async throws {
