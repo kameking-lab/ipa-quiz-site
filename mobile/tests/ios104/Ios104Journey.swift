@@ -107,7 +107,7 @@ final class Ios104Journey: XCTestCase {
         let entry = button(in: app, matching: "^聞き流し.*")
         XCTAssertTrue(entry.waitForExistence(timeout: 15))
         tap(entry)
-        XCTAssertTrue(text("聞き流し").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["閉じる"].waitForExistence(timeout: 15), "The listening panel did not open")
     }
 
     private func movePosition(_ fraction: CGFloat) {
@@ -210,6 +210,7 @@ final class Ios104Journey: XCTestCase {
         save("01-first-launch")
         tap("FP2級")
         let qualification = text("過去問・解説")
+        if !qualification.waitForExistence(timeout: 5) && firstQualification.isHittable { tap("FP2級") }
         _ = try XCTUnwrap(qualification.waitForExistence(timeout: 15) ? qualification : nil,
                           "The qualification screen did not open")
         save("02-qualification")
@@ -403,6 +404,10 @@ final class Ios104Journey: XCTestCase {
         for _ in 0..<3 { app.swipeDown() }
         save("15-youtube-return")
         openListening()
+        tap("再生")
+        XCTAssertTrue(app.buttons["一時停止"].waitForExistence(timeout: 10))
+        tap("一時停止")
+        movePosition(0.05)
         tap("再生")
         XCTAssertTrue(app.buttons["一時停止"].waitForExistence(timeout: 10))
         tap("閉じる", scrollDown: false)

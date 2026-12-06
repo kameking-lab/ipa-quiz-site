@@ -140,7 +140,7 @@ def run_journey(size, model, runtime):
                 test_env["TEST_RUNNER_IOS105_CORS_PROBE"] = "1"
         try:
             status = run_logged(test_log, [*command, "-resultBundlePath", str(result), "test-without-building"],
-                                timeout=1080, env=test_env)
+                                timeout=1440 if os.environ.get("IOS105_UPDATE_QA") == "1" else 1080, env=test_env)
         except subprocess.TimeoutExpired:
             print("The iPhone journey timed out", flush=True)
             status = 1
