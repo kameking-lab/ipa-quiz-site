@@ -43,7 +43,11 @@ workflows:
             xcrun swiftc ios-assets/AppUpdateCheck.swift tests/ios104/AppUpdateChecks.swift -o build/ios105-rules
             build/ios105-rules | tee build/ios104-simulator/update-tests.log
           fi
-          PYTHONPATH=scripts python3 tests/ios104/simulate.py
+          if [[ "${CM_TAG:-}" == asc-kakomon-ios105-sim-notices-v1.0.5-* ]]; then
+            PYTHONPATH=scripts python3 tests/ios104/simulate.py --update-notice-only
+          else
+            PYTHONPATH=scripts python3 tests/ios104/simulate.py
+          fi
     artifacts:
       - mobile/build/ios104-simulator/**/*
 
@@ -56,6 +60,8 @@ workflows:
         - tag
       tag_patterns:
         - pattern: "asc-kakomon-ios105-sim-v1.0.5-*"
+          include: true
+        - pattern: "asc-kakomon-ios105-sim-notices-v1.0.5-*"
           include: true
       cancel_previous_builds: false
     environment:

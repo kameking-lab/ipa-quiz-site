@@ -81,7 +81,7 @@ def stop_recording(video):
             video.wait(5)
 
 
-def capture_stages(test_log, output, started_at):
+def capture_stages(test_log, output, started_at, notice_only):
     marker = re.compile(r"\bIOS104_SCREENSHOT ([0-9]{2}[a-z]?-[a-z0-9-]+) ([0-9]+\.[0-9]+)\b")
     stages = {}
     with test_log.open(encoding="utf-8", errors="replace") as activity:
@@ -92,7 +92,7 @@ def capture_stages(test_log, output, started_at):
         return False
     (output / "stage-frames.tsv").write_text("".join(f"{stage}\t{offset:.3f}\n" for stage, offset in stages.items()))
     status = run_logged(output / "screenshots.log", ["build/ios104-capture-frames", str(output), str(started_at)], timeout=90)
-    required = {"06-ad-dismissed", "17-online-resumed"}
+    required = set() if notice_only else {"06-ad-dismissed", "17-online-resumed"}
     ad_frames = {"05-google-test-ad"}
     if os.environ.get("IOS105_UPDATE_QA") == "1":
         ad_frames.add("05b-layout-test-ad")
@@ -100,10 +100,10 @@ def capture_stages(test_log, output, started_at):
                          "21-update-same", "22-update-failure", "08-storekit-sheet", "09-playing"})
         if output.name == "standard":
             required.add("23-lookup-cors")
-    return status == 0 and required <= stages.keys() and bool(ad_frames & stages.keys())
+    return status == 0 and required <= stages.keys() and (notice_only or bool(ad_frames & stages.keys()))
 
 
-def run_journey(size, model, runtime):
+def run_journey(size, model, runtime, notice_only):
     output = Path("build/ios104-simulator") / size
     output.mkdir(parents=True, exist_ok=False)
     print(f"{size}: {model}, {runtime}", flush=True)
@@ -138,8 +138,14 @@ def run_journey(size, model, runtime):
             test_env["TEST_RUNNER_IOS105_UPDATE_QA"] = "1"
             if size == "standard":
                 test_env["TEST_RUNNER_IOS105_CORS_PROBE"] = "1"
+        selected_tests = []
+        if notice_only:
+            selected_tests.append("-only-testing:Ios104Journey/Ios104Journey/testUpdateNotice")
+            if size == "standard":
+                selected_tests.append("-only-testing:Ios104Journey/Ios104Journey/testWebViewLookupCORS")
         try:
-            status = run_logged(test_log, [*command, "-resultBundlePath", str(result), "test-without-building"],
+            status = run_logged(test_log, [*command, *selected_tests,
+                                "-resultBundlePath", str(result), "test-without-building"],
                                 timeout=1440 if os.environ.get("IOS105_UPDATE_QA") == "1" else 1080, env=test_env)
         except subprocess.TimeoutExpired:
             print("The iPhone journey timed out", flush=True)
@@ -157,7 +163,7 @@ def run_journey(size, model, runtime):
                     print(failure["failureText"], flush=True)
             subprocess.call(["xcrun", "xcresulttool", "export", "attachments", "--path", str(result),
                              "--output-path", str(output / "images")])
-        if not capture_stages(test_log, output, started_at) and status == 0:
+        if not capture_stages(test_log, output, started_at, notice_only) and status == 0:
             print("Missing or failed stage screenshots", flush=True)
             status = 1
         return status
@@ -173,7 +179,10 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--make-audio", action="store_true")
     mode.add_argument("--size", choices=SIZES)
+    mode.add_argument("--update-notice-only", action="store_true")
     args = parser.parse_args()
+    if args.update_notice_only and os.environ.get("IOS105_UPDATE_QA") != "1":
+        parser.error("--update-notice-only requires IOS105_UPDATE_QA=1")
     if args.make_audio:
         make_audio()
     else:
@@ -182,7 +191,7 @@ if __name__ == "__main__":
         failures = {}
         for simulator in devices((args.size,) if args.size else SIZES):
             try:
-                if code := run_journey(*simulator):
+                if code := run_journey(*simulator, notice_only=args.update_notice_only):
                     failures[simulator[0]] = code
             except (OSError, subprocess.SubprocessError) as error:
                 failures[simulator[0]] = str(error)

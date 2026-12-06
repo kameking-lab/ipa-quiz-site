@@ -38,17 +38,20 @@ class RepositoryWorkflowTest(unittest.TestCase):
         from fnmatch import fnmatchcase
 
         workflows = yaml.safe_load((ROOT.parent / "codemagic.yaml").read_text(encoding="utf-8"))["workflows"]
-        tag = "asc-kakomon-ios105-sim-v1.0.5-r20261206-01"
-        triggered = []
-        for name, workflow in workflows.items():
-            trigger = workflow.get("triggering", {})
-            if "tag" not in trigger.get("events", []):
-                continue
-            match = [rule["include"] for rule in trigger["tag_patterns"] if fnmatchcase(tag, rule["pattern"])]
-            if match and match[-1]:
-                triggered.append(name)
-        self.assertEqual(triggered, ["kakomon-ios105-simulator"])
-        simulator = workflows[triggered[0]]
+        for tag in ("asc-kakomon-ios105-sim-v1.0.5-r20261206-01",
+                    "asc-kakomon-ios105-sim-notices-v1.0.5-r20261206-01"):
+            with self.subTest(tag=tag):
+                triggered = []
+                for name, workflow in workflows.items():
+                    trigger = workflow.get("triggering", {})
+                    if "tag" not in trigger.get("events", []):
+                        continue
+                    matches = [rule["include"] for rule in trigger["tag_patterns"]
+                               if fnmatchcase(tag, rule["pattern"])]
+                    if matches and matches[-1]:
+                        triggered.append(name)
+                self.assertEqual(triggered, ["kakomon-ios105-simulator"])
+        simulator = workflows["kakomon-ios105-simulator"]
         self.assertEqual(simulator["environment"]["vars"]["IOS105_UPDATE_QA"], "1")
         self.assertNotIn("publishing", simulator)
         self.assertNotIn("integrations", simulator)
