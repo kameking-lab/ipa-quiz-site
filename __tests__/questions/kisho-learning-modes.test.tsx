@@ -17,11 +17,11 @@ vi.mock("next/navigation", () => ({
   redirect: vi.fn(),
 }));
 
-import QuizPage from "@/app/quiz/page";
+import { projectQuizPool } from "@/lib/questions/quiz-pool-build";
+import { parseQuizPoolQuery, selectQuizPool } from "@/lib/questions/quiz-pool-index";
 import StreamQuizPage from "@/app/quiz/stream/page";
 import YearModePage from "@/app/modes/year/page";
 import TopicModePage from "@/app/modes/topic/page";
-import { QuizClient } from "@/app/quiz/QuizClient";
 import { StreamQuizLoader } from "@/components/quiz/stream/StreamQuizLoader";
 
 interface Props {
@@ -40,10 +40,9 @@ function quizLinks(tree: ReactNode) {
   return elements(tree).flatMap(node => node.props.href?.startsWith("/quiz?")
     ? [new URL(node.props.href, "https://local.invalid")] : []);
 }
-function playerProps(tree: ReactNode) {
-  const node = elements(tree).find(node => node.type === QuizClient);
-  expect(node).toBeDefined();
-  return node!.props;
+function selectQuiz(params: URLSearchParams, corpus: Question[]) {
+  const query = parseQuizPoolQuery(params);
+  return selectQuizPool(query, new Map([["kisho", projectQuizPool(corpus)]]));
 }
 function assertIds(ids: string[] | undefined, expected: Question[]) {
   expect(ids).toEqual(expected.map(q => q.id));
@@ -61,17 +60,18 @@ beforeEach(() => {
 describe("weather learning routes retain exam and official subject", () => {
   it.each(["ippan", "senmon"])("keeps %s in normal and stream player pools", async session => {
     const params = { exam: "kisho", session, mode: "random" };
-    const normal = await QuizPage({ searchParams: Promise.resolve(params) });
     const current = await getQuestionsForExam("kisho");
+    const normal = selectQuiz(new URLSearchParams(params), current);
     const eligible = current.filter(q => q.session === session && isPracticeReadyQuestion(q));
-    assertIds(playerProps(normal).poolIds, eligible);
+    assertIds(normal.poolIds, eligible);
     const stream = await StreamQuizPage({ searchParams: Promise.resolve(params) });
     const pool = elements(stream).find(node => node.type === StreamQuizLoader)!.props.pool!;
     expect(pool).toHaveLength(Math.min(60, eligible.filter(q => (q.requiredSelections ?? 1) === 1).length));
     expect(pool.every(q => q.exam === "kisho" && q.session === session)).toBe(true);
   });
   it("retains all 60 initial academic originals through year and topic links", async () => {
-    const current = new Set((await getQuestionsForExam("kisho")).map(q => q.id));
+    const corpus = await getQuestionsForExam("kisho");
+    const current = new Set(corpus.map(q => q.id));
     for (const Page of [YearModePage, TopicModePage]) {
       const trees = Page === TopicModePage
         ? await Promise.all(["ippan", "senmon"].map(session => Page({ searchParams: Promise.resolve({ exam: "kisho", session }) })))
@@ -81,8 +81,8 @@ describe("weather learning routes retain exam and official subject", () => {
       const ids: string[] = [];
       for (const link of links) {
         expect(link.searchParams.get("exam")).toBe("kisho");
-        const quiz = await QuizPage({ searchParams: Promise.resolve(Object.fromEntries(link.searchParams)) });
-        ids.push(...playerProps(quiz).poolIds!);
+        const quiz = selectQuiz(link.searchParams, corpus);
+        ids.push(...quiz.poolIds);
       }
       const found = new Set(ids);
       expect(questions.every(q => found.has(q.id))).toBe(true);

@@ -15,7 +15,8 @@ vi.mock("next/navigation", () => ({
   redirect: vi.fn(),
 }));
 
-import QuizPage from "@/app/quiz/page";
+import { projectQuizPool } from "@/lib/questions/quiz-pool-build";
+import { parseQuizPoolQuery, selectQuizPool } from "@/lib/questions/quiz-pool-index";
 import StreamQuizPage from "@/app/quiz/stream/page";
 import YearModePage, { generateMetadata as yearMetadata } from "@/app/modes/year/page";
 import TopicModePage, { generateMetadata as topicMetadata } from "@/app/modes/topic/page";
@@ -45,6 +46,11 @@ function playerProps(tree: ReactNode) {
   expect(node).toBeDefined();
   return node!.props;
 }
+function selectQuiz(params: URLSearchParams) {
+  const query = parseQuizPoolQuery(params);
+  return { ...query, ...selectQuizPool(query, new Map([["chizai2", projectQuizPool(questions)]])) };
+}
+
 function assertIds(ids: string[] | undefined, expected: Question[]) {
   expect(ids).toEqual(expected.map(q => q.id));
   expect(ids!.length).toBeGreaterThan(0);
@@ -60,8 +66,8 @@ beforeEach(() => {
 
 describe("知財2級の学習モード間で資格と問題集合を保持", () => {
   it("科目省略時は学科を選び、無料試用へ分野条件も引き継ぐ", async () => {
-    const normal = await QuizPage({ searchParams: Promise.resolve({ exam: "chizai2", mode: "random" }) });
-    assertIds(playerProps(normal).poolIds, questions.filter(q => q.session === "gakka"));
+    const normal = selectQuiz(new URLSearchParams({ exam: "chizai2", mode: "random" }));
+    assertIds(normal.poolIds, questions.filter(q => q.session === "gakka"));
     const stream = await StreamQuizPage({ searchParams: Promise.resolve({ exam: "chizai2" }) });
     const pool = elements(stream).find(node => node.type === StreamQuizLoader)!.props.pool!;
     expect(pool).toHaveLength(60);
@@ -75,9 +81,9 @@ describe("知財2級の学習モード間で資格と問題集合を保持", () 
   it.each(["gakka", "practical"] as const)("通常とストリームの無料試用で%sを保持", async session => {
     const params = { mode: "random", exam: "chizai2", session, returnTo: "/chizai2" };
     access.query = new URLSearchParams(params).toString();
-    const normal = await QuizPage({ searchParams: Promise.resolve(params) });
-    assertIds(playerProps(normal).poolIds, questions.filter(q => q.session === session));
-    expect(playerProps(normal).exam).toBe("chizai2");
+    const normal = selectQuiz(new URLSearchParams(params));
+    assertIds(normal.poolIds, questions.filter(q => q.session === session));
+    expect(normal.exam).toBe("chizai2");
     const streamParams = { exam: params.exam, session, returnTo: params.returnTo };
     const expected = filterQuestions(questions, { mode: "random", exam: "chizai2", session })
       .filter(q => (q.requiredSelections ?? 1) === 1).slice(0, 60);
@@ -96,8 +102,8 @@ describe("知財2級の学習モード間で資格と問題集合を保持", () 
     const denied = await StreamQuizPage({ searchParams: Promise.resolve(streamParams) });
     const trial = quizLinks(denied)[0];
     expect(Object.fromEntries(trial.searchParams)).toEqual(params);
-    const resumed = await QuizPage({ searchParams: Promise.resolve(Object.fromEntries(trial.searchParams)) });
-    assertIds(playerProps(resumed).poolIds, questions.filter(q => q.session === session));
+    const resumed = selectQuiz(trial.searchParams);
+    assertIds(resumed.poolIds, questions.filter(q => q.session === session));
   });
 
   it("年度別への戻り先で知財2級の4期160問と学科・実技を表示", async () => {
@@ -114,7 +120,7 @@ describe("知財2級の学習モード間で資格と問題集合を保持", () 
     const ids: string[] = [];
     for (const link of links) {
       expect(link.searchParams.get("exam")).toBe("chizai2");
-      const player = playerProps(await QuizPage({ searchParams: Promise.resolve(Object.fromEntries(link.searchParams)) }));
+      const player = selectQuiz(link.searchParams);
       expect(player.exam).toBe("chizai2");
       expect(player.backHref).toBe("/modes/year?exam=chizai2");
       expect(player.poolIds).toHaveLength(40);
@@ -135,7 +141,7 @@ describe("知財2級の学習モード間で資格と問題集合を保持", () 
     for (const link of links) {
       expect(link.searchParams.get("exam")).toBe("chizai2");
       expect(link.searchParams.get("session")).toBe(session);
-      const player = playerProps(await QuizPage({ searchParams: Promise.resolve(Object.fromEntries(link.searchParams)) }));
+      const player = selectQuiz(link.searchParams);
       expect(player.exam).toBe("chizai2");
       expect(player.backHref).toBe(`/modes/topic?exam=chizai2&session=${session}`);
       ids.push(...player.poolIds!);

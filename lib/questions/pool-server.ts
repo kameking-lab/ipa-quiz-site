@@ -3,7 +3,8 @@ import "server-only";
 import type { ExamCode, Question, QuizFilter } from "./types";
 import { canonicalExamCode } from "./exam-aliases";
 import { getAllQuestionsLazy, getQuestionsForExam } from "@/lib/questions/get-questions";
-import { compareInOrderQuestions, isPlanScorableQuestion, isPracticeReadyQuestion } from "./filter";
+import { isPlanScorableQuestion, isPracticeReadyQuestion } from "./filter";
+import { compareInOrderQuestions, quizPoolMatches } from "./pool-filters";
 import { parseExplicitPoolIds, selectExplicitPoolIds } from "./explicit-pool";
 import { answerInputIssue } from "./answer-input";
 
@@ -26,19 +27,7 @@ async function loadServerPool(filter: QuizFilter): Promise<Question[]> {
     pool = await getAllQuestionsLazy();
   }
 
-  if (filter.year) pool = pool.filter((q) => q.year === filter.year);
-  if (filter.season) pool = pool.filter((q) => q.season === filter.season);
-  if (filter.session) pool = pool.filter((q) => q.session === filter.session);
-  if (filter.topicTag) {
-    pool = pool.filter((q) => q.topicTags.includes(filter.topicTag!));
-  }
-  if (filter.categoryGroup && filter.categoryGroup.length > 0) {
-    const set = new Set(filter.categoryGroup);
-    pool = pool.filter((q) => set.has(q.category));
-  } else if (filter.category) {
-    pool = pool.filter((q) => q.category === filter.category);
-  }
-  if (filter.calculationOnly) pool = pool.filter((q) => q.isCalculation === true);
+  pool = pool.filter(quizPoolMatches(filter));
 
   pool = pool.filter(filter.mode === "review" ? isPlanScorableQuestion : isPracticeReadyQuestion);
   // A question page may stay indexable, but practice only serves questions

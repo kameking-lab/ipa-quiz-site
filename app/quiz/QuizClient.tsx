@@ -41,6 +41,7 @@ export function QuizClient({
   wrongOnly = false,
   mockResultId,
   initialQuestionId,
+  followQuestionUrl = false,
   billingGateEnabled = false,
   fixedBatch = false,
   showPlanInstall = false,
@@ -54,6 +55,7 @@ export function QuizClient({
   wrongOnly?: boolean;
   mockResultId?: string;
   initialQuestionId?: string;
+  followQuestionUrl?: boolean;
   billingGateEnabled?: boolean;
   fixedBatch?: boolean;
   showPlanInstall?: boolean;
@@ -105,15 +107,18 @@ export function QuizClient({
   const cache = React.useRef<Map<string, Question>>(new Map());
   const grants = React.useRef(new Map<string, PracticeAccess | null>());
   const initializedPool = React.useRef<string | null>(null);
-  const sessionSignature = JSON.stringify([mode, wrongOnly, poolIds, initialQuestionId, mockResultId, fixedBatch]);
+  const writtenQuestionId = React.useRef<string | undefined>(undefined);
+  const sessionSignature = JSON.stringify([mode, wrongOnly, poolIds, followQuestionUrl ? undefined : initialQuestionId, mockResultId, fixedBatch]);
 
   // Derive session pool once on mount (needs localStorage for history modes).
   React.useEffect(() => {
 
     const url = new URL(window.location.href);
     const signature = sessionSignature;
-    if (initializedPool.current === signature) return;
+    if (initializedPool.current === signature &&
+        (!followQuestionUrl || writtenQuestionId.current === initialQuestionId)) return;
     initializedPool.current = signature;
+    writtenQuestionId.current = initialQuestionId;
     const currentId = initialQuestionId ?? url.searchParams.get("question");
     if (currentId && !poolIds.includes(currentId)) {
       setInvalidQuestionId(true);
@@ -172,7 +177,7 @@ export function QuizClient({
     grants.current.clear();
     latestAccess.current = null;
     startSession(mode);
-  }, [poolIds, mode, categoryById, wrongOnly, initialQuestionId, mockResultId, fixedBatch, sessionSignature]);
+  }, [poolIds, mode, categoryById, wrongOnly, initialQuestionId, mockResultId, fixedBatch, followQuestionUrl, sessionSignature]);
 
   React.useEffect(() => {
     if (fixedBatch || !sessionIds?.length) return;
@@ -190,6 +195,7 @@ export function QuizClient({
     if (!currentId) return;
     const url = new URL(window.location.href);
     url.searchParams.set("question", currentId);
+    writtenQuestionId.current = currentId;
     window.history.replaceState(null, "", url);
 
     const controller = new AbortController();
