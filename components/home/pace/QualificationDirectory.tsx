@@ -1,5 +1,6 @@
 import { SiteAnchor } from "@/components/navigation/SiteLink";
 import type { HomeDirectoryDomain, HomeDirectoryItem } from "@/lib/home/home-directory";
+import { prioritizeQualifications } from "@/lib/home/qualification-priority";
 import { qualificationGroupMember } from "@/lib/qualifications/groups";
 import { BriefcaseBusiness, CarFront, ChevronDown, ChevronRight, Construction, HeartPulse, House, Laptop, MapPin, Scale, ShieldCheck, Zap } from "lucide-react";
 import styles from "./QualificationDirectory.module.css";
@@ -23,6 +24,8 @@ export function QualificationDirectory({ domains, challengeHref, tiles = false, 
   }) : [];
   return <div className={tiles ? "p3-search-tiles" : "divide-y divide-hairline border-y border-hairline"}>{domains.map(domain => {
     const Icon = domainIcon[domain.id];
+    const items = [...domain.featured, ...domain.compact];
+    const ordered = compactMarkup ? prioritizeQualifications(items, item => item.key) : items;
     return <details key={domain.id} id={`domain-${domain.id}`} data-domain={domain.id} className="group/domain">
       <summary className="study-row study-focus cursor-pointer list-none font-medium [&::-webkit-details-marker]:hidden">
         {tiles && <Icon aria-hidden="true" className="size-4 shrink-0" />}
@@ -32,7 +35,7 @@ export function QualificationDirectory({ domains, challengeHref, tiles = false, 
         </span>
       </summary>
       <ul className="divide-y divide-hairline border-l border-hairline pl-3">
-        {[...domain.featured, ...domain.compact].map(item => (
+        {ordered.map(item => (
           <li key={item.key}>
             <SiteAnchor className="study-row study-focus hover:text-primary" href={challengeHref?.(item) ?? item.href}>
               <span className="min-w-0 wrap-anywhere">{item.name}</span>

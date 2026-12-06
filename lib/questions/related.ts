@@ -40,13 +40,17 @@ export function getSameExamRelatedQuestions(
   current: Question,
   examPool: Question[],
   limit: number,
+  excludeIds?: ReadonlySet<string>,
+  canLink = isLinkableTarget,
 ): Question[] {
   return examPool
     .filter(
       (x) =>
+        x.exam === current.exam &&
         x.id !== current.id &&
         x.category === current.category &&
-        isLinkableTarget(x),
+        !excludeIds?.has(x.id) &&
+        canLink(x),
     )
     .slice(0, limit);
 }
@@ -78,7 +82,7 @@ export function getSessionNeighbors(
 }
 
 /**
- * 同一試験区分・同一分野で他年度の問題（年度ごと 1 問・新しい年度優先）。
+ * 同一試験区分・同一分野で他年度の問題（年度ごと 1 問・論点一致を優先）。
  * 年度をまたぐ内部リンクの動線を作る。リンク可能な対象のみ。
  * `excludeIds` に渡した問題（例: 同じページの「関連する問題」レールで既に
  * 表示済みの問題）は飛ばし、その年度は次の問題で補充する。これにより同一
@@ -90,16 +94,22 @@ export function getSameExamOtherYears(
   examPool: Question[],
   limit: number,
   excludeIds?: ReadonlySet<string>,
+  canLink = isLinkableTarget,
 ): Question[] {
-  const byYear = new Map<number, Question>();
-  for (const x of examPool) {
-    if (x.id === current.id || x.category !== current.category) continue;
-    if (!isLinkableTarget(x)) continue;
-    if (excludeIds?.has(x.id)) continue;
-    if (x.year === current.year || byYear.has(x.year)) continue;
-    byYear.set(x.year, x);
+  const tags = new Set(current.topicTags.filter(isSubjectTopicTag));
+  const byYear = new Map<number, { question: Question; shared: number }>();
+  for (const question of examPool) {
+    if (question.exam !== current.exam || question.category !== current.category || question.year === current.year || excludeIds?.has(question.id)) continue;
+    const previous = byYear.get(question.year);
+    const shared = question.topicTags.reduce((count, tag) => count + Number(tags.has(tag)), 0);
+    if ((!previous || shared > previous.shared) && canLink(question)) {
+      byYear.set(question.year, { question, shared });
+    }
   }
-  return [...byYear.values()].sort((a, b) => b.year - a.year).slice(0, limit);
+  return [...byYear.values()]
+    .sort((a, b) => b.shared - a.shared || b.question.year - a.question.year)
+    .slice(0, limit)
+    .map(({ question }) => question);
 }
 
 export type CrossExamMode = "topic" | "category";
