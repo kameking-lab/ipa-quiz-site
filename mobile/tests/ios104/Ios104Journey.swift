@@ -98,9 +98,29 @@ final class Ios104Journey: XCTestCase {
     private func movePosition(_ fraction: CGFloat) {
         let slider = app.sliders["再生位置"]
         XCTAssertTrue(slider.waitForExistence(timeout: 10))
-        for _ in 0..<3 where !slider.isHittable { app.swipeDown() }
+        // Keep the track clear of the clipped top edge after leaving the speed picker.
+        for _ in 0..<3 where !slider.isHittable || slider.frame.midY < app.frame.height * 0.22 {
+            app.swipeDown()
+        }
         XCTAssertTrue(slider.isHittable)
         slider.coordinate(withNormalizedOffset: CGVector(dx: fraction, dy: 0.5)).tap()
+    }
+
+    private func reachChapter(_ label: String, using operation: () -> Void) throws {
+        let chapter = text(label)
+        for _ in 0..<2 {
+            operation()
+            if chapter.waitForExistence(timeout: 5) { return }
+        }
+        _ = try XCTUnwrap(chapter.exists ? chapter : nil, "The playback control did not reach \(label)")
+    }
+
+    private func tapPlaybackControl(_ label: String) {
+        let control = app.buttons[label]
+        if control.exists && control.frame.maxY > app.frame.maxY - 70 {
+            app.swipeUp()
+        }
+        tap(control)
     }
 
     private func lockState(_ token: Int32, isLocked: Bool) async throws {
@@ -243,14 +263,10 @@ final class Ios104Journey: XCTestCase {
         save("09-playing")
         tap("一時停止")
         XCTAssertTrue(app.buttons["再生"].waitForExistence(timeout: 10))
-        movePosition(0.76)
-        let moved = text("問8")
-        _ = try XCTUnwrap(moved.waitForExistence(timeout: 10) ? moved : nil, "The playback slider did not reach question 8")
+        try reachChapter("問8") { movePosition(0.76) }
         save("09a-position-changed")
-        tap("15秒戻る")
-        XCTAssertTrue(text("問2").waitForExistence(timeout: 10))
-        tap("次の問題")
-        XCTAssertTrue(text("問3").waitForExistence(timeout: 10))
+        try reachChapter("問2") { tapPlaybackControl("15秒戻る") }
+        try reachChapter("問3") { tapPlaybackControl("次の問題") }
         let speed = app.otherElements.matching(NSPredicate(format: "label == %@ AND value ENDSWITH %@", "再生速度", "倍")).firstMatch
         _ = try XCTUnwrap(speed.waitForExistence(timeout: 10) ? speed : nil, "The playback speed selector did not open")
         tap(speed)
@@ -267,8 +283,7 @@ final class Ios104Journey: XCTestCase {
         let fasterSpeed = app.otherElements.matching(NSPredicate(format: "label == %@ AND value == %@", "再生速度", "1.5倍")).firstMatch
         _ = try XCTUnwrap(fasterSpeed.waitForExistence(timeout: 8) ? fasterSpeed : nil, "The playback speed did not change to 1.5×")
         save("09b-speed")
-        movePosition(0.94)
-        XCTAssertTrue(text("問10").waitForExistence(timeout: 8))
+        try reachChapter("問10") { movePosition(0.94) }
         tap("再生")
         let sampleEnd = text("無料の10問を聞き終えました")
         _ = try XCTUnwrap(sampleEnd.waitForExistence(timeout: 12) ? sampleEnd : nil, "The free audio did not stop after ten questions")
@@ -287,8 +302,7 @@ final class Ios104Journey: XCTestCase {
         let fullChapter = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", "問1[1-6]")).firstMatch
         _ = try XCTUnwrap(fullChapter.waitForExistence(timeout: 15) ? fullChapter : nil, "Member audio did not continue past the free limit")
         tap("一時停止")
-        movePosition(0.94)
-        XCTAssertTrue(text("問16").waitForExistence(timeout: 10))
+        try reachChapter("問16") { movePosition(0.94) }
         save("09d-member-full")
         tap("再生")
         XCTAssertTrue(text("再生が終わりました").waitForExistence(timeout: 12))
