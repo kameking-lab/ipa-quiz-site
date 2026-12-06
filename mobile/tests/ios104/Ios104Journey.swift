@@ -261,7 +261,7 @@ final class Ios104Journey: XCTestCase {
         tap("資格に戻る")
         openListening()
         tap("再生")
-        XCTAssertTrue(text("問2").waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["一時停止"].waitForExistence(timeout: 15), "Sample playback did not start")
         if updateQA {
             let notice = app.buttons["app-update.open"]
             XCTAssertTrue(notice.exists)
