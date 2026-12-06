@@ -1,6 +1,7 @@
-"""Verify and submit the listed iOS 1.0.4 update through App Store Connect."""
+"""Verify and submit the listed iOS app update through App Store Connect."""
 
-from datetime import datetime
+from dataclasses import dataclass
+from datetime import datetime, timezone
 import hashlib
 import json
 import logging
@@ -20,6 +21,9 @@ BUILD_WINDOW = tuple(datetime.fromisoformat(value) for value in (
 TAG = re.compile(r"asc-kakomon-(?:ios104-(build|listing-check|listing-repair|submit|status)-)?v" + re.escape(VERSION)
                  + r"-b([1-9][0-9]*)-r[A-Za-z0-9][A-Za-z0-9-]{0,39}")
 DISCOVERY_TAG = re.compile(r"asc-kakomon-ios104-discover-v" + re.escape(VERSION) + r"-r[A-Za-z0-9][A-Za-z0-9-]{0,39}")
+UPDATE_TAG = re.compile(r"asc-kakomon-(?:ios105-(build|listing-check|listing-repair|submit|status)-)?"
+                        r"v1\.0\.5-b([1-9][0-9]*)-r[A-Za-z0-9][A-Za-z0-9-]{0,39}")
+UPDATE_DISCOVERY = re.compile(r"asc-kakomon-ios105-discover-v1\.0\.5-r[0-9]{8}-t([0-9]{10})-t([0-9]{10})")
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"}
 SUBMITTED = {"WAITING_FOR_REVIEW", "IN_REVIEW", "COMPLETING", "COMPLETE"}
 REVIEW_CONTACT = ("contactFirstName", "contactLastName", "contactPhone", "contactEmail")
@@ -29,6 +33,18 @@ VERSION_METADATA = {
     "supportUrl": "support_url", "whatsNew": "release_notes",
 }
 APP_METADATA = {"name": "name", "subtitle": "subtitle", "privacyPolicyUrl": "privacy_url"}
+
+
+@dataclass(frozen=True)
+class Release:
+    version: str
+    previous: str
+    previous_build: int
+    upload_window: tuple[datetime, datetime] | None
+
+
+IOS104 = Release(VERSION, "1.0.3", 22, BUILD_WINDOW)
+IOS105 = Release("1.0.5", "1.0.4", 24, None)
 
 
 class DraftStateError(SetupError):
@@ -49,20 +65,40 @@ def request(env):
     return "listing" if mode in (None, "listing-check") else mode, number
 
 
-def upload_during_testflight(build):
+def release_request(env):
+    name = env.get("CM_TAG", "")
+    if not (name.startswith("asc-kakomon-ios105-") or name.startswith("asc-kakomon-v1.0.5-")):
+        return (*request(env), IOS104)
+    require(env.get("CM_TRIGGER_SOURCE") == "webhook", "Dedicated release tag webhook required")
+    if discovery := UPDATE_DISCOVERY.fullmatch(name):
+        start, end = map(int, discovery.groups())
+        require(0 < end - start <= 7_200, "Expected the signed TestFlight run's start and end times")
+        window = tuple(datetime.fromtimestamp(value, timezone.utc) for value in (start, end))
+        return "discover", None, Release(IOS105.version, IOS105.previous, IOS105.previous_build, window)
+    tag = UPDATE_TAG.fullmatch(name)
+    require(tag, "Invalid iOS 1.0.5 release tag")
+    mode, number = tag.groups()
+    require(int(number) > IOS105.previous_build, "The replacement must be newer than build 24")
+    if mode is None:
+        mode = "listing-upload"
+    return "listing" if mode == "listing-check" else mode, number, IOS105
+
+
+def upload_during_testflight(build, release=IOS104):
     uploaded = datetime.fromisoformat(build["attributes"]["uploadedDate"])
-    return BUILD_WINDOW[0] <= uploaded <= BUILD_WINDOW[1]
+    return release.upload_window[0] <= uploaded <= release.upload_window[1]
 
 
-def discover_uploaded_build(client):
+def discover_uploaded_build(client, release=IOS104):
+    start, end = release.upload_window
     result = client.request("GET", f"{APP}/buildUploads", query={
-        "filter[cfBundleShortVersionString]": VERSION, "filter[platform]": "IOS",
+        "filter[cfBundleShortVersionString]": release.version, "filter[platform]": "IOS",
         "include": "build", "limit": 50,
     })
     uploads = result["data"]
     matches = [
         row for row in uploads if any(
-            value and BUILD_WINDOW[0] <= datetime.fromisoformat(value) <= BUILD_WINDOW[1]
+            value and start <= datetime.fromisoformat(value) <= end
             for value in (row["attributes"].get("createdDate"), row["attributes"].get("uploadedDate"))
         )
     ]
@@ -78,16 +114,18 @@ def discover_uploaded_build(client):
     return build
 
 
-def read_build(client, number):
+def read_build(client, number, release=IOS104):
     if number is None:
-        return discover_uploaded_build(client)
-    query = {"filter[app]": "6830358918", "filter[preReleaseVersion.version]": VERSION,
+        return discover_uploaded_build(client, release)
+    query = {"filter[app]": "6830358918", "filter[preReleaseVersion.version]": release.version,
              "filter[preReleaseVersion.platform]": "IOS", "filter[version]": number, "limit": 50}
     builds = client.all("/v1/builds", query)
-    if len(builds) == 1 and upload_during_testflight(builds[0]):
+    if release.upload_window is None:
+        return unique(builds, f"iOS {release.version} build {number}")
+    if len(builds) == 1 and upload_during_testflight(builds[0], release):
         return builds[0]
     # The upload record is authoritative when Apple's processed-build timestamp differs.
-    build = discover_uploaded_build(client)
+    build = discover_uploaded_build(client, release)
     if build["attributes"]["version"] != number or (builds and not any(row["id"] == build["id"] for row in builds)):
         raise DraftStateError(65, "Selected build does not match the approved TestFlight upload")
     return build
@@ -134,15 +172,15 @@ def verify_contact(client, version):
         raise DraftStateError(75, "The ASC review demo account metadata is incomplete")
 
 
-def restore_review_metadata(client, version):
-    require(version_state(version) in EDITABLE, "Expected an editable iOS 1.0.4 version")
+def restore_review_metadata(client, version, release=IOS104):
+    require(version_state(version) in EDITABLE, "Expected an editable iOS version")
     current = review_detail_resource(client, version, REVIEW_FIELDS)
     attributes = current["attributes"]
     missing = [field for field in REVIEW_FIELDS if not attributes.get(field)]
     if not missing:
         return
     previous = unique(client.all(f"{APP}/appStoreVersions", {
-        "filter[platform]": "IOS", "filter[versionString]": "1.0.3",
+        "filter[platform]": "IOS", "filter[versionString]": release.previous,
     }), "previous iOS App Store version")
     source = review_detail_resource(client, previous, REVIEW_FIELDS)["attributes"]
     contact = {field: source[field] for field in REVIEW_CONTACT if field in missing and source.get(field)}
@@ -281,7 +319,7 @@ def report(result):
     print(f"ASC STATUS BEGIN\n{data}\nASC STATUS END", flush=True)
 
 
-def run(client, mode, number, phase=None):
+def run(client, mode, number, phase=None, release=IOS104):
     if phase != "submit" and phase is not None and mode != "submit":
         return
     try:
@@ -290,12 +328,12 @@ def run(client, mode, number, phase=None):
         if mode == "discover" and not isinstance(error, HttpFailure):
             raise DraftStateError(28, "ASC app identity does not match") from None
         raise
-    build = read_build(client, number)
+    build = read_build(client, number, release)
     attrs = build["attributes"]
     if mode == "discover":
         number = attrs["version"]
-        require(re.fullmatch(r"[1-9][0-9]*", number) and int(number) > 22, "Unexpected ASC build number")
-    result = {"version": VERSION, "build": number, "uploadedDate": attrs["uploadedDate"],
+        require(re.fullmatch(r"[1-9][0-9]*", number) and int(number) > release.previous_build, "Unexpected ASC build number")
+    result = {"version": release.version, "build": number, "uploadedDate": attrs["uploadedDate"],
               "processingState": attrs["processingState"], "expired": attrs["expired"]}
     if mode in {"build", "discover"}:
         report(result)
@@ -309,7 +347,7 @@ def run(client, mode, number, phase=None):
         return
 
     version = unique(client.all(f"{APP}/appStoreVersions", {
-        "filter[platform]": "IOS", "filter[versionString]": VERSION,
+        "filter[platform]": "IOS", "filter[versionString]": release.version,
     }), "iOS App Store version")
     version_path = f"/v1/appStoreVersions/{version['id']}"
     selected = client.one(f"{version_path}/build")
@@ -319,7 +357,7 @@ def run(client, mode, number, phase=None):
     if release != "AFTER_APPROVAL":
         raise DraftStateError(74, "ASC release method differs from automatic release")
     result["releaseType"] = release
-    if mode in ("listing", "listing-repair"):
+    if mode in ("listing", "listing-repair", "listing-upload"):
         verify_copyright(client, version)
         verify_notes(client, version)
         verify_advertising(client, version)
@@ -332,8 +370,8 @@ def run(client, mode, number, phase=None):
         result.update(advertising=True, reviewNotesMatch=True, japaneseMetadataMatch=True,
                       japaneseScreenshots=verify_screenshots(client, ja))
         report(result)
-        if mode == "listing-repair":
-            restore_review_metadata(client, version)
+        if mode in ("listing-repair", "listing-upload"):
+            restore_review_metadata(client, version, release)
         verify_contact(client, version)
         return
     if phase in PREFLIGHT:
@@ -362,7 +400,8 @@ if __name__ == "__main__":
     try:
         phase = sys.argv[1] if len(sys.argv) == 2 else None
         require(phase in (None, "submit", *PREFLIGHT), "Unknown iOS review step")
-        sys.exit(run(Client(), *request(os.environ), phase=phase))
+        mode, number, release = release_request(os.environ)
+        sys.exit(run(Client(), mode, number, phase=phase, release=release))
     except HttpFailure as error:
         print(str(error), file=sys.stderr)
         sys.exit({400: 40, 401: 41, 403: 43, 404: 44, 409: 49, 422: 52, 429: 59}.get(error.status, 70))

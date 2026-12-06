@@ -264,10 +264,10 @@ workflows:
           # No publishing block: only the guarded fastlane lane can submit.
           FASTLANE_SKIP_UPDATE_CHECK=1 FASTLANE_HIDE_CHANGELOG=1 \
             bundle exec fastlane ios asc_metadata
-      - name: Read back the selected iOS 1.0.4 build, advertising, release and review notes
+      - name: Read back the selected iOS build, advertising, release and review notes
         script: |
           set -euo pipefail
-          if [[ "${ASC_SETUP_MODE:-false}" == true || "${ASC_APP_VERSION:-}" != 1.0.4 ]]; then exit 0; fi
+          if [[ "${ASC_SETUP_MODE:-false}" == true || ! "${ASC_APP_VERSION:-}" =~ ^1\.0\.[45]$ ]]; then exit 0; fi
           cd "$CM_BUILD_DIR/mobile"
           "$ASC_SETUP_PYTHON" scripts/asc_ios104_review.py
       - name: Prepare ASC resources through API without review submission
@@ -304,7 +304,7 @@ workflows:
       cancel_previous_builds: false
     integrations:
       app_store_connect: App Store Key
-    scripts:
+    scripts: &ios_review_scripts
       - name: Prepare existing App Store Connect integration
         script: |
           set -euo pipefail
@@ -314,7 +314,7 @@ workflows:
       - name: Verify the listing and stage the app without other review items
         script: |
           set -euo pipefail
-          if [[ "${CM_TAG:-}" != asc-kakomon-ios104-submit-* ]]; then exit 0; fi
+          if [[ ! "${CM_TAG:-}" =~ ^asc-kakomon-ios10[45]-submit- ]]; then exit 0; fi
           cd "$CM_BUILD_DIR/mobile"
           for phase in copyright contact notes advertising stage; do
             echo "ASC review step: $phase"
@@ -325,5 +325,24 @@ workflows:
           set -euo pipefail
           cd "$CM_BUILD_DIR/mobile"
           .cache/asc-auth-venv/bin/python scripts/asc_ios104_review.py submit
+    artifacts:
+      - mobile/build/asc/iossubmit.json
+
+  kakomon-ios-105-review:
+    name: Kakomon AI 1.0.5 - App Review
+    instance_type: mac_mini_m2
+    max_build_duration: 10
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: "asc-kakomon-ios105-*"
+          include: true
+        - pattern: "asc-kakomon-ios105-sim-*"
+          include: false
+      cancel_previous_builds: false
+    integrations:
+      app_store_connect: App Store Key
+    scripts: *ios_review_scripts
     artifacts:
       - mobile/build/asc/iossubmit.json

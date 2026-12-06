@@ -34,6 +34,25 @@ class RepositoryWorkflowTest(unittest.TestCase):
         self.assertLess(smoke, sign)
         self.assertIn("mobile/build/asc/smoke/*.jpg", workflow["artifacts"])
 
+    def test_ios105_simulator_tag_cannot_trigger_signing_or_asc(self):
+        from fnmatch import fnmatchcase
+
+        workflows = yaml.safe_load((ROOT.parent / "codemagic.yaml").read_text(encoding="utf-8"))["workflows"]
+        tag = "asc-kakomon-ios105-sim-v1.0.5-r20261206-01"
+        triggered = []
+        for name, workflow in workflows.items():
+            trigger = workflow.get("triggering", {})
+            if "tag" not in trigger.get("events", []):
+                continue
+            match = [rule["include"] for rule in trigger["tag_patterns"] if fnmatchcase(tag, rule["pattern"])]
+            if match and match[-1]:
+                triggered.append(name)
+        self.assertEqual(triggered, ["kakomon-ios105-simulator"])
+        simulator = workflows[triggered[0]]
+        self.assertEqual(simulator["environment"]["vars"]["IOS105_UPDATE_QA"], "1")
+        self.assertNotIn("publishing", simulator)
+        self.assertNotIn("integrations", simulator)
+
     def test_metadata_upload_requires_committed_images_and_never_captures(self):
         workflow = yaml.safe_load((ROOT.parent / "codemagic.yaml").read_text(encoding="utf-8"))["workflows"]["kakomon-asc-metadata"]
         self.assertEqual(workflow["triggering"]["events"], ["tag"])
