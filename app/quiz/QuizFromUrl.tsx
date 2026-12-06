@@ -1,7 +1,6 @@
 "use client";
 
 import { Suspense, useEffect, useLayoutEffect, useMemo, useState } from "react";
-import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
 import { PracticeLoading } from "@/components/quiz/PracticeTransition";
 import { PracticeSessionTabs } from "@/components/quiz/PracticeSessionTabs";
@@ -9,9 +8,26 @@ import Link from "@/components/navigation/IntentLink";
 import { PACKED_POOL_SUFFIX, parseQuizPoolQuery, QUIZ_POOL_PATH, QUIZ_POOL_YEARS, quizPoolSources, quizPoolVariant, selectQuizPool, type QuizPoolIndex } from "@/lib/questions/quiz-pool-index";
 import { QuizSession } from "./QuizSession";
 
-const QuizPlayer = dynamic(() => import("@/components/quiz/QuizPlayer").then(module => module.QuizPlayer), {
-  loading: () => <PracticeLoading showSkeleton={false} />,
-});
+type QuizRenderer = typeof import("@/components/quiz/QuizPlayer").QuizPlayer;
+let loadedRenderer: QuizRenderer | undefined;
+let rendererRequest: Promise<QuizRenderer> | undefined;
+
+function loadQuizRenderer() {
+  rendererRequest ??= import("@/components/quiz/QuizPlayer").then(module => {
+    loadedRenderer = module.QuizPlayer;
+    return loadedRenderer;
+  }).catch(error => {
+    rendererRequest = undefined;
+    throw error;
+  });
+  return rendererRequest;
+}
+
+if (typeof window !== "undefined") void loadQuizRenderer().catch(() => {});
+
+function PendingQuizRenderer() {
+  return <PracticeLoading showSkeleton={false} />;
+}
 
 type Index = QuizPoolIndex | string[];
 type IndexRequest = { promise: Promise<Index>; value?: Index };
@@ -63,10 +79,19 @@ function ObserveQuizUrl({ onChange }: { onChange: (search: string) => void }) {
 
 export function QuizFromUrl({ revision, billingGateEnabled }: { revision: string; billingGateEnabled: boolean }) {
   const [search, setSearch] = useState<string | null>(null);
-  useLayoutEffect(() => {
-    // Fetch the renderer alongside the index and the first permitted question.
-    void import("@/components/quiz/QuizPlayer").catch(() => {});
-    setSearch(window.location.search.slice(1));
+  const [renderer, setRenderer] = useState<QuizRenderer | null>(() => loadedRenderer ?? null);
+  const [rendererError, setRendererError] = useState(false);
+  useLayoutEffect(() => setSearch(window.location.search.slice(1)), []);
+  useEffect(() => {
+    let active = true;
+    // Keep the session alive while the renderer loads and commit it immediately
+    // when the module is ready, without a second Suspense loading boundary.
+    void loadQuizRenderer().then(Player => {
+      if (active) setRenderer(() => Player);
+    }).catch(() => {
+      if (active) setRendererError(true);
+    });
+    return () => { active = false; };
   }, []);
   const query = new URLSearchParams(search ?? "");
   const question = query.get("question") ?? undefined;
@@ -80,13 +105,15 @@ export function QuizFromUrl({ revision, billingGateEnabled }: { revision: string
         <h1 className="sr-only">過去問演習</h1>
         <PracticeLoading showSkeleton={false} />
       </> : <QuizSelection key={selection} selection={selection} question={question}
+        Player={renderer ?? PendingQuizRenderer} rendererError={rendererError}
         revision={revision} billingGateEnabled={billingGateEnabled} />}
     </>
   );
 }
 
-function QuizSelection({ selection, question, revision, billingGateEnabled }: {
+function QuizSelection({ selection, question, revision, billingGateEnabled, Player, rendererError }: {
   selection: string; question?: string; revision: string; billingGateEnabled: boolean;
+  Player: QuizRenderer; rendererError: boolean;
 }) {
   const router = useRouter();
   const query = useMemo(() => parseQuizPoolQuery(new URLSearchParams(selection)), [selection]);
@@ -118,13 +145,13 @@ function QuizSelection({ selection, question, revision, billingGateEnabled }: {
   return (
     <>
       <h1 className="sr-only">{query.heading}</h1>
-      {failed ? (
+      {failed || rendererError ? (
         <div role="alert" className="mx-auto max-w-xl space-y-4 px-4 py-10 text-center">
           <p>問題を読み込めませんでした。</p>
           <div className="flex flex-wrap justify-center gap-3">
             <button type="button" className="min-h-11 rounded-xl bg-primary px-5 text-primary-foreground"
               onClick={() => {
-                if (failed === "reload") window.location.reload();
+                if (failed === "reload" || rendererError) window.location.reload();
                 else { setFailed(null); setRetry(count => count + 1); }
               }}>再読み込み</button>
             <Link href={query.backHref} className="inline-flex min-h-11 items-center rounded-xl border px-5">問題一覧へ戻る</Link>
@@ -139,7 +166,7 @@ function QuizSelection({ selection, question, revision, billingGateEnabled }: {
             </details>
           )}
           <QuizSession
-            Player={QuizPlayer}
+            Player={Player}
             billingGateEnabled={billingGateEnabled}
             poolIds={result.poolIds}
             initialQuestionId={question}
