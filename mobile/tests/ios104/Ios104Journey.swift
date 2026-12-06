@@ -75,7 +75,7 @@ final class Ios104Journey: XCTestCase {
 
     private func tap(_ element: XCUIElement, scrollDown: Bool = true, file: StaticString = #filePath, line: UInt = #line) {
         let viewport = app.frame.insetBy(dx: 0, dy: 50)
-        for _ in 0..<5 {
+        for _ in 0..<8 {
             let frame = element.frame
             let midpoint = CGPoint(x: frame.midX, y: frame.midY)
             if !frame.isEmpty && viewport.contains(midpoint) && element.isHittable {
@@ -83,13 +83,15 @@ final class Ios104Journey: XCTestCase {
                 return
             }
             // WebKit can report an off-screen element as hittable inside a scrolled dialog.
-            if !frame.isEmpty && frame.midY < viewport.minY {
-                app.swipeDown()
-            } else if (!frame.isEmpty && frame.midY > viewport.maxY) || scrollDown {
-                app.swipeUp()
-            } else {
-                app.swipeDown()
-            }
+            let beforeViewport = !frame.isEmpty && frame.midY < viewport.minY
+            let pastViewport = !frame.isEmpty && frame.midY > viewport.maxY
+            let towardBottom = !beforeViewport && (pastViewport || scrollDown)
+            let upper = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+            let lower = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65))
+            let start = towardBottom ? lower : upper
+            let end = towardBottom ? upper : lower
+            // A short drag avoids oscillating past the target on the SE.
+            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.12)
         }
         XCTFail("Unreachable: \(element)", file: file, line: line)
     }
