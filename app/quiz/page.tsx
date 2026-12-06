@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { PracticeLoading } from "@/components/quiz/PracticeTransition";
 import { practiceGateEnabled } from "@/lib/billing/practice-access";
 import { quizPoolRevision } from "@/lib/questions/quiz-pool-build";
 import { quizPoolBootstrapScript } from "./pool-bootstrap";
@@ -32,9 +30,7 @@ export default function QuizPage() {
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: quizPoolBootstrapScript(revision) }} />
-      <Suspense fallback={<PracticeLoading />}>
-        <QuizFromUrl revision={revision} billingGateEnabled={practiceGateEnabled()} />
-      </Suspense>
+      <QuizFromUrl revision={revision} billingGateEnabled={practiceGateEnabled()} />
     </>
   );
 }

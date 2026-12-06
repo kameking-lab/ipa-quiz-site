@@ -1,44 +1,79 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { PracticeLoading } from "@/components/quiz/PracticeTransition";
 import { PracticeSessionTabs } from "@/components/quiz/PracticeSessionTabs";
 import Link from "@/components/navigation/IntentLink";
-import { parseQuizPoolQuery, QUIZ_POOL_PATH, quizPoolSources, selectQuizPool, type QuizPoolIndex } from "@/lib/questions/quiz-pool-index";
+import { PACKED_POOL_SUFFIX, parseQuizPoolQuery, QUIZ_POOL_PATH, quizPoolSources, selectQuizPool, type QuizPoolIndex } from "@/lib/questions/quiz-pool-index";
 import { QuizClient } from "./QuizClient";
 
 type Index = QuizPoolIndex | string[];
+type IndexRequest = { promise: Promise<Index>; value?: Index };
 declare global {
   interface Window {
-    __quizPoolRequests?: Map<string, Promise<Index>>;
+    __quizPoolRequests?: Map<string, IndexRequest>;
   }
 }
 
+const poolUrl = (revision: string, pool: string) => `${QUIZ_POOL_PATH}/${revision}/${pool}`;
+
 function readIndex(revision: string, pool: string) {
-  const url = `${QUIZ_POOL_PATH}/${revision}/${pool}`;
+  const url = poolUrl(revision, pool);
   const requests = window.__quizPoolRequests ??= new Map();
-  let response = requests.get(url);
-  if (!response) {
-    response = fetch(url, { credentials: "omit" }).then(result => {
-      if (!result.ok) throw new Error("Quiz index unavailable");
-      return result.json() as Promise<Index>;
-    });
-    requests.set(url, response);
-    response.catch(() => { if (requests.get(url) === response) requests.delete(url); });
+  const existing = requests.get(url);
+  if (existing) return existing.promise;
+  const compressed = typeof DecompressionStream === "function";
+  const request: IndexRequest = {
+    promise: fetch(url + (compressed ? PACKED_POOL_SUFFIX : ""), { credentials: "omit" }).then(result => {
+      if (!result.ok) throw new Error(String(result.status));
+      const payload = compressed && result.body
+        ? new Response(result.body.pipeThrough(new DecompressionStream("gzip"))) : result;
+      return payload.json() as Promise<Index>;
+    }).then(value => {
+      request.value = value;
+      return value;
+    }),
+  };
+  requests.set(url, request);
+  request.promise.catch(() => { if (requests.get(url) === request) requests.delete(url); });
+  return request.promise;
+}
+
+function readReadyIndexes(revision: string, pools: string[]) {
+  const ready = new Map<string, Index>();
+  for (const pool of pools) {
+    const value = window.__quizPoolRequests?.get(poolUrl(revision, pool))?.value;
+    if (!value) return null;
+    ready.set(pool, value);
   }
-  return response;
+  return ready;
+}
+
+function ObserveQuizUrl({ onChange }: { onChange: (search: string) => void }) {
+  const search = useSearchParams();
+  useLayoutEffect(() => onChange(search.toString()), [search, onChange]);
+  return null;
 }
 
 export function QuizFromUrl({ revision, billingGateEnabled }: { revision: string; billingGateEnabled: boolean }) {
-  const search = useSearchParams();
-  const query = new URLSearchParams(search.toString());
+  const [search, setSearch] = useState<string | null>(null);
+  useLayoutEffect(() => setSearch(window.location.search.slice(1)), []);
+  const query = new URLSearchParams(search ?? "");
   const question = query.get("question") ?? undefined;
   query.delete("question");
   // Question-to-question movement updates the address bar without rebuilding the pool.
   const selection = query.toString();
-  return <QuizSelection key={selection} selection={selection} question={question}
-    revision={revision} billingGateEnabled={billingGateEnabled} />;
+  return (
+    <>
+      <Suspense fallback={null}><ObserveQuizUrl onChange={setSearch} /></Suspense>
+      {search === null ? <>
+        <h1 className="sr-only">過去問演習</h1>
+        <PracticeLoading showSkeleton={false} />
+      </> : <QuizSelection key={selection} selection={selection} question={question}
+        revision={revision} billingGateEnabled={billingGateEnabled} />}
+    </>
+  );
 }
 
 function QuizSelection({ selection, question, revision, billingGateEnabled }: {
@@ -46,24 +81,29 @@ function QuizSelection({ selection, question, revision, billingGateEnabled }: {
 }) {
   const router = useRouter();
   const query = useMemo(() => parseQuizPoolQuery(new URLSearchParams(selection)), [selection]);
-  const [result, setResult] = useState<ReturnType<typeof selectQuizPool> | null>(null);
+  const pools = useMemo(() => quizPoolSources(query), [query]);
+  const [result, setResult] = useState(() => {
+    if (query.redirectHref || typeof window === "undefined") return null;
+    const ready = readReadyIndexes(revision, pools);
+    return ready ? selectQuizPool(query, ready) : null;
+  });
   const [retry, setRetry] = useState(0);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<"retry" | "reload" | null>(null);
 
   useEffect(() => {
     if (query.redirectHref) {
       router.replace(query.redirectHref);
       return;
     }
+    if (result) return;
     let active = true;
-    const pools = quizPoolSources(query);
     void Promise.all(pools.map(async pool => [pool, await readIndex(revision, pool)] as const)).then(entries => {
       if (active) setResult(selectQuizPool(query, new Map(entries)));
-    }).catch(() => {
-      if (active) setFailed(true);
+    }).catch((error: unknown) => {
+      if (active) setFailed(error instanceof Error && error.message === "404" ? "reload" : "retry");
     });
     return () => { active = false; };
-  }, [query, revision, retry, router]);
+  }, [pools, query, result, revision, retry, router]);
 
   return (
     <>
@@ -73,7 +113,10 @@ function QuizSelection({ selection, question, revision, billingGateEnabled }: {
           <p>問題を読み込めませんでした。</p>
           <div className="flex flex-wrap justify-center gap-3">
             <button type="button" className="min-h-11 rounded-xl bg-primary px-5 text-primary-foreground"
-              onClick={() => { setFailed(false); setRetry(count => count + 1); }}>再読み込み</button>
+              onClick={() => {
+                if (failed === "reload") window.location.reload();
+                else { setFailed(null); setRetry(count => count + 1); }
+              }}>再読み込み</button>
             <Link href={query.backHref} className="inline-flex min-h-11 items-center rounded-xl border px-5">問題一覧へ戻る</Link>
           </div>
         </div>
@@ -99,7 +142,7 @@ function QuizSelection({ selection, question, revision, billingGateEnabled }: {
             mockResultId={query.mockResultId}
           />
         </>
-      ) : <PracticeLoading />}
+      ) : <PracticeLoading showSkeleton={false} />}
     </>
   );
 }

@@ -55,6 +55,15 @@ try {
           const sample = await page.evaluate(() => ({
             ...window.quizTiming,
             ttfbMs: Math.round(performance.getEntriesByType("navigation")[0].responseStart),
+            resources: performance.getEntriesByType("resource").filter(item => {
+              const path = new URL(item.name).pathname;
+              return path.startsWith("/assets/quiz/pools/") || path === "/api/questions/next" || path === "/api/billing/question";
+            }).map(item => ({
+              path: new URL(item.name).pathname,
+              startMs: Math.round(item.startTime),
+              endMs: Math.round(item.responseEnd),
+              encodedBytes: item.encodedBodySize,
+            })),
           }));
           if (i > 0) samples.push(sample);
         } finally {

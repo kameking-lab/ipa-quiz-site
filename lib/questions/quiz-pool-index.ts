@@ -8,6 +8,7 @@ import type { ExamCode, QuizFilter, QuizMode, Season, Session } from "./types";
 
 export const QUIZ_POOL_PATH = "/assets/quiz/pools";
 export const SEARCH_POOL = "search-ids";
+export const PACKED_POOL_SUFFIX = ".gz";
 
 // Keep the wire format compact. This is an allowlist of public selection fields.
 export type QuizPoolRow = readonly [

@@ -17,9 +17,12 @@ test("search and topic navigation stay noindex,follow with and without filters",
 });
 
 test("interactive quiz shells have an H1 and stream mode stays out of the index", async ({ request, page }) => {
-  const quiz = await request.get("/quiz?mode=random&exam=st&session=am2&limit=1");
+  const quizPath = "/quiz?mode=random&exam=st&session=am2&limit=1";
+  const quiz = await request.get(quizPath);
   expect(quiz.ok()).toBe(true);
-  expect(await quiz.text()).toMatch(/<h1[^>]*>\s*ITストラテジスト試験 ランダム過去問演習\s*<\/h1>/);
+  expect(await quiz.text()).toMatch(/<h1[^>]*>\s*過去問演習\s*<\/h1>/);
+  await page.goto(quizPath);
+  await expect(page.locator("h1")).toHaveText("ITストラテジスト試験 ランダム過去問演習");
 
   const stream = await page.goto("/quiz/stream?exam=st&session=am2");
   expect(stream?.ok()).toBe(true);

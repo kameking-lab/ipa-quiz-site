@@ -1,5 +1,5 @@
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
-import { QUIZ_POOL_PATH, SEARCH_POOL } from "@/lib/questions/quiz-pool-index";
+import { PACKED_POOL_SUFFIX, QUIZ_POOL_PATH, SEARCH_POOL } from "@/lib/questions/quiz-pool-index";
 
 /** Start harmless index downloads before hydration on a document navigation. */
 export function quizPoolBootstrapScript(revision: string) {
@@ -14,15 +14,23 @@ export function quizPoolBootstrapScript(revision: string) {
       : group.length ? (query.get("mode") === "weakness" ? [...group, exam] : group) : [exam];
     if ((source === "search" || source === "weakness") && (!query.get("ids") || query.getAll("ids").length !== 1)) return;
     const requests = window.__quizPoolRequests ||= new Map();
+    const compressed = typeof DecompressionStream === "function";
     for (const pool of new Set(pools)) {
       const url = ${JSON.stringify(`${QUIZ_POOL_PATH}/${revision}/`)} + pool;
       if (requests.has(url)) continue;
-      const response = fetch(url, { credentials: "omit" }).then(result => {
-        if (!result.ok) throw new Error("Quiz index unavailable");
-        return result.json();
-      });
-      requests.set(url, response);
-      response.catch(() => { if (requests.get(url) === response) requests.delete(url); });
+      const request = {
+        promise: fetch(url + (compressed ? ${JSON.stringify(PACKED_POOL_SUFFIX)} : ""), { credentials: "omit" }).then(result => {
+          if (!result.ok) throw new Error(String(result.status));
+          return compressed
+            ? new Response(result.body.pipeThrough(new DecompressionStream("gzip"))).json()
+            : result.json();
+        }).then(value => {
+          request.value = value;
+          return value;
+        }),
+      };
+      requests.set(url, request);
+      request.promise.catch(() => { if (requests.get(url) === request) requests.delete(url); });
     }
   })();`;
 }

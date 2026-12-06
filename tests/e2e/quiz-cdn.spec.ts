@@ -1,3 +1,4 @@
+import { gunzipSync } from "node:zlib";
 import { readFileSync } from "node:fs";
 import { test, expect } from "./helpers/fixtures";
 
@@ -10,15 +11,21 @@ test("the build prerenders the quiz document and the indexes used by browsers", 
   const apIndex = Object.keys(manifest.routes).find(path => indexPath(path) && path.endsWith("/ap"));
   expect(apIndex).toBeDefined();
   expect(manifest.routes[apIndex!].initialRevalidateSeconds).toBe(false);
-  const [annualPage, filteredPage, index] = await Promise.all([
+  expect(manifest.routes[apIndex! + ".gz"].initialRevalidateSeconds).toBe(false);
+  const [annualPage, filteredPage, index, packed] = await Promise.all([
     request.get(annual),
     request.get("/quiz?mode=topic&exam=ip&calc=1"),
     request.get(apIndex!),
+    request.get(apIndex! + ".gz"),
   ]);
-  expect(annualPage.ok() && filteredPage.ok() && index.ok()).toBe(true);
+  expect(annualPage.ok() && filteredPage.ok() && index.ok() && packed.ok()).toBe(true);
   expect(await annualPage.text()).toBe(await filteredPage.text());
   expect(index.headers()["set-cookie"]).toBeUndefined();
   const data = await index.json();
+  expect(packed.headers()["content-type"]).toContain("application/gzip");
+  const compressed = await packed.body();
+  expect(compressed.length).toBeLessThan((await index.body()).length / 4);
+  expect(JSON.parse(gunzipSync(compressed).toString("utf8"))).toEqual(data);
   expect(Object.keys(data).sort()).toEqual(["otherCategories", "rows", "sittings"]);
   expect(data.rows.some((row: unknown[]) => row[0] === "ap-2023h-am-q1")).toBe(true);
   expect(data.rows.every((row: unknown[]) => row.length === 9 && Array.isArray(row[6]))).toBe(true);
@@ -39,11 +46,11 @@ test("year deep links, previous/next and exact search pools still work from the 
   await page.getByRole("button", { name: "次の問題" }).click();
   await expect(page).toHaveURL(/question=ap-2023h-am-q2$/);
   await expect(page.getByRole("radiogroup")).toBeVisible();
-  expect(indexes.filter(path => path.endsWith("/ap"))).toHaveLength(1);
+  expect(indexes.filter(path => path.endsWith("/ap.gz"))).toHaveLength(1);
 
   await page.goto("/quiz?mode=year&source=search&ids=ap-2023h-am-q2,missing,ap-2023h-am-q1");
   await expect(page).toHaveURL(/question=ap-2023h-am-q2$/);
   await expect(page.getByRole("radiogroup")).toBeVisible();
   await expect(page.getByRole("button", { name: "前の問題" })).toBeDisabled();
-  expect(indexes.some(path => path.endsWith("/search-ids"))).toBe(true);
+  expect(indexes.some(path => path.endsWith("/search-ids.gz"))).toBe(true);
 });
