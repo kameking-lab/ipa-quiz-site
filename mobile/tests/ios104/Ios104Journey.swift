@@ -399,7 +399,8 @@ final class Ios104Journey: XCTestCase {
         XCTAssertTrue(youtubeDomain.waitForExistence(timeout: 20))
         save("14-youtube-open")
         closeYoutube.tap()
-        XCTAssertFalse(closeYoutube.exists)
+        let browserClosed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: closeYoutube)
+        XCTAssertEqual(XCTWaiter.wait(for: [browserClosed], timeout: 20), .completed)
         for _ in 0..<3 { app.swipeDown() }
         XCTAssertTrue(text("過去問・解説").waitForExistence(timeout: 20))
         save("15-youtube-return")
