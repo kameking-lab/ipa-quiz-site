@@ -56,10 +56,7 @@ export function getSameExamRelatedQuestions(
 }
 
 /**
- * 同一回（年度・季・セッション）内での前後の問題。needsReview は除外する
- * （その問題ページは notFound()=404 なので、シーケンスに残すと死リンクになる）。
- * プレースホルダ解説の問題は実ページ(200・noindex)として閲覧可能なので残す。
- * filter.ts が全プールから needsReview を除外しているのと同じ規約。
+ * 同一回（年度・季・セッション）の前後にある、演習できる問題。
  */
 export function getSessionNeighbors(
   current: Question,

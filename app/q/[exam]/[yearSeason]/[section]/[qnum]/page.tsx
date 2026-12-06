@@ -185,11 +185,16 @@ export default async function QuestionPage({
   const categoryLabel = practiceCategoryLabel(q.category, q.exam);
   const categoryHref = `/${q.exam}/topic/${encodeURIComponent(q.category)}`;
   const topicLinks = new Map<string, string>();
-  // Practice-ready questions contribute their tags to the public topic index.
-  for (const tag of practiceReady ? q.topicTags.slice(0, 3) : []) {
+  // Reference-only questions do not contribute their tags to the topic index.
+  const findTopic = !practiceReady && q.topicTags.length > 0
+    ? (await import("@/lib/seo/topics")).findTopicBySlug
+    : undefined;
+  for (const tag of q.topicTags.slice(0, 3)) {
     const slug = topicTagToSlug(tag);
     if (!slug) continue;
-    const href = mergedTopic("topics", slug) ?? `/topics/${encodeURIComponent(slug)}`;
+    const destination = mergedTopic("topics", slug);
+    if (!destination && !practiceReady && !findTopic?.(slug)) continue;
+    const href = destination ?? `/topics/${encodeURIComponent(slug)}`;
     if ((topicPageExists && href === categoryHref) || topicLinks.has(href)) continue;
     topicLinks.set(href, tag);
   }
