@@ -399,8 +399,16 @@ final class Ios104Journey: XCTestCase {
         )).firstMatch
         XCTAssertTrue(youtubeDomain.waitForExistence(timeout: 20))
         save("14-youtube-open")
-        closeYoutube.tap()
-        // Opening the qualification's listening controls verifies the restored study screen.
+        for _ in 0..<3 where closeYoutube.exists {
+            // Safari presents a remote view. Tap its visible close control by screen position.
+            let frame = closeYoutube.frame
+            let origin = app.frame.origin
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(
+                dx: frame.midX - origin.x, dy: frame.midY - origin.y)).tap()
+            let closed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: closeYoutube)
+            if XCTWaiter.wait(for: [closed], timeout: 4) == .completed { break }
+        }
+        _ = try XCTUnwrap(closeYoutube.exists ? nil : true, "The in-app browser remained open")
         for _ in 0..<3 { app.swipeDown() }
         save("15-youtube-return")
         openListening()
