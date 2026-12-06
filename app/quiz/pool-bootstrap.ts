@@ -20,7 +20,7 @@ export function quizPoolBootstrapScript(revision: string) {
       const url = ${JSON.stringify(`${QUIZ_POOL_PATH}/${revision}/`)} + pool + variant;
       if (requests.has(url)) continue;
       const request = {
-        promise: fetch(url + (compressed ? ${JSON.stringify(PACKED_POOL_SUFFIX)} : ""), { credentials: "omit" }).then(result => {
+        promise: fetch(url + (compressed ? ${JSON.stringify(PACKED_POOL_SUFFIX)} : ""), { credentials: "omit", priority: "low" }).then(result => {
           if (!result.ok) throw new Error(String(result.status));
           return compressed
             ? new Response(result.body.pipeThrough(new DecompressionStream("gzip"))).json()

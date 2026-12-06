@@ -1,12 +1,17 @@
 "use client";
 
 import { Suspense, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
 import { PracticeLoading } from "@/components/quiz/PracticeTransition";
 import { PracticeSessionTabs } from "@/components/quiz/PracticeSessionTabs";
 import Link from "@/components/navigation/IntentLink";
 import { PACKED_POOL_SUFFIX, parseQuizPoolQuery, QUIZ_POOL_PATH, QUIZ_POOL_YEARS, quizPoolSources, quizPoolVariant, selectQuizPool, type QuizPoolIndex } from "@/lib/questions/quiz-pool-index";
-import { QuizClient } from "./QuizClient";
+import { QuizSession } from "./QuizSession";
+
+const QuizPlayer = dynamic(() => import("@/components/quiz/QuizPlayer").then(module => module.QuizPlayer), {
+  loading: () => <PracticeLoading showSkeleton={false} />,
+});
 
 type Index = QuizPoolIndex | string[];
 type IndexRequest = { promise: Promise<Index>; value?: Index };
@@ -58,7 +63,11 @@ function ObserveQuizUrl({ onChange }: { onChange: (search: string) => void }) {
 
 export function QuizFromUrl({ revision, billingGateEnabled }: { revision: string; billingGateEnabled: boolean }) {
   const [search, setSearch] = useState<string | null>(null);
-  useLayoutEffect(() => setSearch(window.location.search.slice(1)), []);
+  useLayoutEffect(() => {
+    // Fetch the renderer alongside the index and the first permitted question.
+    void import("@/components/quiz/QuizPlayer").catch(() => {});
+    setSearch(window.location.search.slice(1));
+  }, []);
   const query = new URLSearchParams(search ?? "");
   const question = query.get("question") ?? undefined;
   query.delete("question");
@@ -129,7 +138,8 @@ function QuizSelection({ selection, question, revision, billingGateEnabled }: {
               <PracticeSessionTabs sessions={result.sessions} selected={query.filter.session} />
             </details>
           )}
-          <QuizClient
+          <QuizSession
+            Player={QuizPlayer}
             billingGateEnabled={billingGateEnabled}
             poolIds={result.poolIds}
             initialQuestionId={question}
