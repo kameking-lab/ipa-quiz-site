@@ -74,11 +74,24 @@ final class Ios104Journey: XCTestCase {
     }
 
     private func tap(_ element: XCUIElement, scrollDown: Bool = true, file: StaticString = #filePath, line: UInt = #line) {
-        for _ in 0..<4 where !element.isHittable {
-            if scrollDown { app.swipeUp() } else { app.swipeDown() }
+        let viewport = app.frame.insetBy(dx: 0, dy: 50)
+        for _ in 0..<5 {
+            let frame = element.frame
+            let midpoint = CGPoint(x: frame.midX, y: frame.midY)
+            if !frame.isEmpty && viewport.contains(midpoint) && element.isHittable {
+                element.tap()
+                return
+            }
+            // WebKit can report an off-screen element as hittable inside a scrolled dialog.
+            if !frame.isEmpty && frame.midY < viewport.minY {
+                app.swipeDown()
+            } else if (!frame.isEmpty && frame.midY > viewport.maxY) || scrollDown {
+                app.swipeUp()
+            } else {
+                app.swipeDown()
+            }
         }
-        XCTAssertTrue(element.isHittable, "Unreachable: \(element)", file: file, line: line)
-        element.tap()
+        XCTFail("Unreachable: \(element)", file: file, line: line)
     }
 
     private func tap(_ label: String, scrollDown: Bool = true, file: StaticString = #filePath, line: UInt = #line) {
@@ -113,14 +126,6 @@ final class Ios104Journey: XCTestCase {
             if chapter.waitForExistence(timeout: 5) { return }
         }
         _ = try XCTUnwrap(chapter.exists ? chapter : nil, "The playback control did not reach \(label)")
-    }
-
-    private func tapPlaybackControl(_ label: String) {
-        let control = app.buttons[label]
-        if control.exists && control.frame.maxY > app.frame.maxY - 70 {
-            app.swipeUp()
-        }
-        tap(control)
     }
 
     private func lockState(_ token: Int32, isLocked: Bool) async throws {
@@ -265,8 +270,8 @@ final class Ios104Journey: XCTestCase {
         XCTAssertTrue(app.buttons["再生"].waitForExistence(timeout: 10))
         try reachChapter("問8") { movePosition(0.76) }
         save("09a-position-changed")
-        try reachChapter("問2") { tapPlaybackControl("15秒戻る") }
-        try reachChapter("問3") { tapPlaybackControl("次の問題") }
+        try reachChapter("問2") { tap("15秒戻る") }
+        try reachChapter("問3") { tap("次の問題") }
         let speed = app.otherElements.matching(NSPredicate(format: "label == %@ AND value ENDSWITH %@", "再生速度", "倍")).firstMatch
         _ = try XCTUnwrap(speed.waitForExistence(timeout: 10) ? speed : nil, "The playback speed selector did not open")
         tap(speed)
