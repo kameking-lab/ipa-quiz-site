@@ -19,8 +19,15 @@ test.beforeEach(async ({ baseURL, context }) => {
     const upstream = new URL(upstreamOrigin);
     upstream.pathname = requested.pathname;
     upstream.search = requested.search;
-    const response = await route.fetch({ url: upstream.href, maxRedirects: 0 });
-    await route.fulfill({ response });
+    try {
+      const response = await route.fetch({ url: upstream.href, maxRedirects: 0 });
+      await route.fulfill({ response });
+    } catch (error) {
+      // Route handlers can still be forwarding prefetches when Playwright closes the page.
+      if (!(error instanceof Error) || !/Target page, context or browser has been closed|Fetch response has been disposed/.test(error.message)) {
+        throw error;
+      }
+    }
   });
   await context.addInitScript(origin => {
     if (window === window.top && location.origin === origin) {
