@@ -19,6 +19,8 @@ SIZES = {
     "standard": ("iPhone-17", "iPhone-16", "iPhone-15"),
     "large": ("iPhone-18-Pro-Max", "iPhone-17-Pro-Max", "iPhone-16-Pro-Max", "iPhone-15-Pro-Max"),
 }
+NOTICE_FRAMES = {"18-update-available", "19-update-dismissed", "20-update-relaunched",
+                 "21-update-same", "22-update-failure"}
 
 
 def xcrun(*args):
@@ -81,7 +83,7 @@ def stop_recording(video):
             video.wait(5)
 
 
-def capture_stages(test_log, output, started_at, notice_only):
+def capture_stages(test_log, output, started_at):
     marker = re.compile(r"\bIOS104_SCREENSHOT ([0-9]{2}[a-z]?-[a-z0-9-]+) ([0-9]+\.[0-9]+)\b")
     stages = {}
     with test_log.open(encoding="utf-8", errors="replace") as activity:
@@ -92,15 +94,36 @@ def capture_stages(test_log, output, started_at, notice_only):
         return False
     (output / "stage-frames.tsv").write_text("".join(f"{stage}\t{offset:.3f}\n" for stage, offset in stages.items()))
     status = run_logged(output / "screenshots.log", ["build/ios104-capture-frames", str(output), str(started_at)], timeout=90)
-    required = set() if notice_only else {"06-ad-dismissed", "17-online-resumed"}
+    required = {"06-ad-dismissed", "17-online-resumed"}
     ad_frames = {"05-google-test-ad"}
     if os.environ.get("IOS105_UPDATE_QA") == "1":
         ad_frames.add("05b-layout-test-ad")
-        required.update({"18-update-available", "19-update-dismissed", "20-update-relaunched",
-                         "21-update-same", "22-update-failure", "08-storekit-sheet", "09-playing"})
+        required.update(NOTICE_FRAMES | {"08-storekit-sheet", "09-playing"})
         if output.name == "standard":
             required.add("23-lookup-cors")
-    return status == 0 and required <= stages.keys() and (notice_only or bool(ad_frames & stages.keys()))
+    return status == 0 and required <= stages.keys() and bool(ad_frames & stages.keys())
+
+
+def capture_notice_attachments(output):
+    images = output / "images"
+    manifest = images / "manifest.json"
+    if not manifest.is_file():
+        return False
+    required = NOTICE_FRAMES | ({"23-lookup-cors"} if output.name == "standard" else set())
+    screenshots = output / "screenshots"
+    screenshots.mkdir()
+    captured = set()
+    for test in json.loads(manifest.read_text(encoding="utf-8")):
+        for attachment in test["attachments"]:
+            name = re.split(r"[_.]", attachment["suggestedHumanReadableName"], maxsplit=1)[0]
+            if name in required:
+                data = (images / attachment["exportedFileName"]).read_bytes()
+                if data.startswith(b"\x89PNG\r\n\x1a\n"):
+                    (screenshots / f"{name}.png").write_bytes(data)
+                    captured.add(name)
+    if missing := required - captured:
+        print(f"{output.name}: missing XCTest screenshots {sorted(missing)}", flush=True)
+    return captured == required
 
 
 def run_journey(size, model, runtime, notice_only):
@@ -125,13 +148,13 @@ def run_journey(size, model, runtime, notice_only):
         subprocess.run(["xcrun", "simctl", "bootstatus", udid, "-b"], check=True, timeout=300)
         xcrun("simctl", "ui", udid, "content_size", "accessibility-extra-extra-extra-large")
         xcrun("simctl", "ui", udid, "appearance", "dark")
-        recording_log = output / "recording.log"
         started_at = time.time()
-        with recording_log.open("wb") as log:
-            video = subprocess.Popen(
-                ["xcrun", "simctl", "io", udid, "recordVideo", "--codec=h264", str(output / "journey.mp4")],
-                stdout=log, stderr=subprocess.STDOUT,
-            )
+        if not notice_only:
+            with (output / "recording.log").open("wb") as log:
+                video = subprocess.Popen(
+                    ["xcrun", "simctl", "io", udid, "recordVideo", "--codec=h264", str(output / "journey.mp4")],
+                    stdout=log, stderr=subprocess.STDOUT,
+                )
         test_log = output / "test.log"
         test_env = {**os.environ, "TEST_RUNNER_IOS104_MAX_TEXT": "1"}
         if os.environ.get("IOS105_UPDATE_QA") == "1":
@@ -140,6 +163,7 @@ def run_journey(size, model, runtime, notice_only):
                 test_env["TEST_RUNNER_IOS105_CORS_PROBE"] = "1"
         selected_tests = []
         if notice_only:
+            test_env["TEST_RUNNER_IOS105_NOTICE_ONLY"] = "1"
             selected_tests.append("-only-testing:Ios104Journey/Ios104Journey/testUpdateNotice")
             if size == "standard":
                 selected_tests.append("-only-testing:Ios104Journey/Ios104Journey/testWebViewLookupCORS")
@@ -151,7 +175,8 @@ def run_journey(size, model, runtime, notice_only):
             print("The iPhone journey timed out", flush=True)
             status = 1
         finally:
-            stop_recording(video)
+            if video is not None:
+                stop_recording(video)
         if result.is_dir():
             summary_path = output / "summary.json"
             with summary_path.open("w") as summary:
@@ -163,9 +188,10 @@ def run_journey(size, model, runtime, notice_only):
                     print(failure["failureText"], flush=True)
             subprocess.call(["xcrun", "xcresulttool", "export", "attachments", "--path", str(result),
                              "--output-path", str(output / "images")])
-        if not capture_stages(test_log, output, started_at, notice_only) and status == 0:
+        captured = capture_notice_attachments(output) if notice_only else capture_stages(test_log, output, started_at)
+        if not captured and status == 0:
             print("Missing or failed stage screenshots", flush=True)
-            status = 1
+            status = 42 if notice_only else 1
         return status
     finally:
         if video is not None:
@@ -186,8 +212,9 @@ if __name__ == "__main__":
     if args.make_audio:
         make_audio()
     else:
-        subprocess.run(["xcrun", "swiftc", "-parse-as-library", "tests/ios104/CaptureFrames.swift", "-o",
-                        "build/ios104-capture-frames"], check=True, timeout=120)
+        if not args.update_notice_only:
+            subprocess.run(["xcrun", "swiftc", "-parse-as-library", "tests/ios104/CaptureFrames.swift", "-o",
+                            "build/ios104-capture-frames"], check=True, timeout=120)
         failures = {}
         for simulator in devices((args.size,) if args.size else SIZES):
             try:
@@ -197,4 +224,7 @@ if __name__ == "__main__":
                 failures[simulator[0]] = str(error)
         if failures:
             print(json.dumps(failures))
+            if args.update_notice_only:
+                # Surface screenshot-export versus XCTest failure in the GitHub check summary.
+                raise SystemExit(42 if all(code == 42 for code in failures.values()) else 41)
             raise SystemExit(1)

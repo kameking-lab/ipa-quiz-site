@@ -59,6 +59,14 @@ final class Ios104Journey: XCTestCase {
     }
 
     private func save(_ stage: String) {
+        if ProcessInfo.processInfo.environment["IOS105_NOTICE_ONLY"] == "1" {
+            let image = XCTAttachment(data: XCUIScreen.main.screenshot().pngRepresentation,
+                                      uniformTypeIdentifier: "public.png")
+            image.name = stage
+            image.lifetime = .keepAlways
+            add(image)
+            return
+        }
         // Keep the stage visible while the host simulator records it.
         print("IOS104_SCREENSHOT \(stage) \(Date().timeIntervalSince1970)")
         fflush(stdout)
