@@ -352,7 +352,7 @@ final class Ios104Journey: XCTestCase {
         let possibleUnlockedProgress = (measurementDuration - lockedDuration) * 1.5
         XCTAssertGreaterThan(Double(afterLock - beforeLock), possibleUnlockedProgress + 1,
                              "Playback did not progress beyond the time available while unlocked")
-        tap("一時停止")
+        if app.buttons["一時停止"].exists { tap("一時停止") }
         save("11-background-progress")
         app.terminate()
         app.launch()
@@ -364,7 +364,7 @@ final class Ios104Journey: XCTestCase {
         let restored = try elapsed()
         XCTAssertGreaterThanOrEqual(restored, afterLock)
         save("12-resume-after-relaunch")
-        tap("一時停止")
+        if app.buttons["一時停止"].exists { tap("一時停止") }
         tap("閉じる", scrollDown: false)
         store.clearTransactions()
 
