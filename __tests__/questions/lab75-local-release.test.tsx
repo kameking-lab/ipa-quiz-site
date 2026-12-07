@@ -20,7 +20,7 @@ import { getExamQuestionCount } from "@/lib/constants/exam-question-counts";
 import { countByExam, examMetaDescription } from "@/lib/seo/exam-meta";
 import { findQuestionByRoute, questionPagePath } from "@/lib/seo/question-url";
 import { getIndexableQuestions, getSitemapQuestions } from "@/lib/seo/sitemap-pagination";
-import { renderQuestionsSitemapChunkXml } from "@/lib/seo/sitemap-xml";
+import { prioritySitemaps, renderQuestionsSitemapChunkXml } from "@/lib/seo/sitemap-xml";
 import QuestionPage, { dynamicParams, generateMetadata, generateStaticParams } from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
 import { generateMetadata as generateExamMetadata } from "@/app/[exam]/page";
 
@@ -105,7 +105,10 @@ describe("clinical laboratory first75 local release payload", () => {
     expect(dynamicParams).toBe(true);
     // Detail pages are not prerendered at build; every accepted URL resolves on demand.
     expect(await generateStaticParams()).toEqual([]);
-    const xml = questionSitemapChunks().map(({ id }) => renderQuestionsSitemapChunkXml(id)).join("");
+    const xml = [
+      ...prioritySitemaps().values(),
+      ...questionSitemapChunks().map(({ id }) => renderQuestionsSitemapChunkXml(id)),
+    ].join("");
     for (const q of selected) {
       const metadata = await generateMetadata({ params: Promise.resolve(route(q)) });
       expect(metadata.robots, q.id).toEqual({ index: true, follow: true });

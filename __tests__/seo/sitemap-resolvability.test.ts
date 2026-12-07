@@ -22,6 +22,7 @@ import {
 import type { EssayExamCode } from "@/lib/essay/load";
 import { SITE_BASE_URL } from "@/lib/seo/config";
 import {
+  prioritySitemaps,
   renderExamsSitemapXml,
   renderFpPracticalSitemapXml,
   renderBlogSitemapXml,
@@ -42,6 +43,9 @@ function locs(xml: string): string[] {
     m[1].replace(SITE_BASE_URL, ""),
   );
 }
+
+const priorityPaths = [...prioritySitemaps().values()].flatMap(locs);
+const priorityNonQuestionPaths = priorityPaths.filter(path => !path.startsWith("/q/"));
 
 const blogSlugs = new Set(getAllBlogSummaries().map((p) => p.slug));
 
@@ -121,8 +125,12 @@ describe("sitemap data-driven URLs all resolve (no 404s emitted)", () => {
     const titles = new Map<string, string>();
     const descriptions = new Map<string, string>();
     const paths = new Set<string>();
-    for (const { id } of questionSitemapChunks()) {
-      for (const p of locs(renderQuestionsSitemapChunkXml(id))) {
+    const batches = [
+      priorityPaths.filter(path => path.startsWith("/q/")),
+      ...questionSitemapChunks().map(({ id }) => locs(renderQuestionsSitemapChunkXml(id))),
+    ];
+    for (const batch of batches) {
+      for (const p of batch) {
         if (!isResolvable(p) || ipaArchiveDestination(p) || paths.has(p)) {
           bad.push(p);
           continue;
@@ -150,14 +158,14 @@ describe("sitemap data-driven URLs all resolve (no 404s emitted)", () => {
   });
 
   it("every exam hub / year-season / category URL resolves", () => {
-    const bad = locs(renderExamsSitemapXml()).filter((p) => !isResolvable(p));
+    const bad = [...locs(renderExamsSitemapXml()), ...priorityNonQuestionPaths].filter((p) => !isResolvable(p));
     expect(bad).toEqual([]);
   });
 
   it("gives every published annual and topic collection unique metadata and a self canonical", async () => {
     const titles = new Set<string>();
     const descriptions = new Set<string>();
-    const paths = [...locs(renderExamsSitemapXml()), ...locs(renderTopicsSitemapXml())];
+    const paths = [...locs(renderExamsSitemapXml()), ...locs(renderTopicsSitemapXml()), ...priorityNonQuestionPaths];
     for (const path of paths) {
       const [, segment, slug, detail] = path.split("/");
       let metadata: Metadata;
@@ -201,7 +209,7 @@ describe("sitemap data-driven URLs all resolve (no 404s emitted)", () => {
   });
 
   it("main sitemap lists every flagship essay deep page, all resolvable", () => {
-    const essayPaths = locs(renderMainSitemapXml()).filter((p) =>
+    const essayPaths = [...locs(renderMainSitemapXml()), ...priorityNonQuestionPaths].filter((p) =>
       /^\/essay\/[a-z]{2}\//.test(p),
     );
     // non-vacuous: one entry per real essay question (currently 12 across 5 exams)
@@ -220,6 +228,7 @@ describe("sitemap data-driven URLs all resolve (no 404s emitted)", () => {
  */
 describe("sitemap never lists a retired (301/410) URL", () => {
   const allSitemapPaths: string[] = [
+    ...priorityNonQuestionPaths,
     ...locs(renderMainSitemapXml()),
     ...locs(renderExamsSitemapXml()),
     ...locs(renderFpPracticalSitemapXml()),

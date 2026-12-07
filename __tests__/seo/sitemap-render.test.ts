@@ -1,10 +1,13 @@
 /// <reference types="vite/client" />
-import { questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
-import { describe, expect, it } from "vitest";
+import { priorityQuestionSitemapEntries, questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
+import { describe, expect, it, vi } from "vitest";
+import { GET as getPrioritySitemap, generateStaticParams as priorityParams } from "@/app/sitemap/priority/[id]/route";
 
 import { qualificationGroupPath } from "@/lib/qualifications/groups";
 import { getPublishedQualificationGroups } from "@/lib/qualifications/published-groups";
 import { SITE_BASE_URL } from "@/lib/seo/config";
+import { isPrioritySitemapEntry } from "@/lib/seo/sitemap-priority";
+import { questionPagePath } from "@/lib/seo/question-url";
 import { FP2_PRACTICAL_EDITIONS, getPracticalEdition as getFp2PracticalEdition } from "@/lib/fp2/practical";
 import { FP3_PRACTICAL_EDITIONS, getPracticalEdition as getFp3PracticalEdition } from "@/lib/fp3/practical";
 import {
@@ -12,6 +15,7 @@ import {
   SITEMAP_CHUNK_SIZE,
 } from "@/lib/seo/sitemap-pagination";
 import {
+  prioritySitemaps,
   renderBlogSitemapXml,
   renderBooksSitemapXml,
   renderExamsSitemapXml,
@@ -28,6 +32,8 @@ function locs(xml: string): string[] {
   );
 }
 
+const priorityPaths = [...prioritySitemaps().values()].flatMap(locs);
+
 const ALL_RENDERERS: ReadonlyArray<[string, () => string]> = [
   ["index", renderSitemapIndexXml],
   ["main", renderMainSitemapXml],
@@ -36,6 +42,7 @@ const ALL_RENDERERS: ReadonlyArray<[string, () => string]> = [
   ["topics", renderTopicsSitemapXml],
   ["blog", renderBlogSitemapXml],
   ["books", renderBooksSitemapXml],
+  ...Array.from(prioritySitemaps(), ([id, xml]): [string, () => string] => [`priority/${id}`, () => xml]),
   ["questions[0]", () => renderQuestionsSitemapChunkXml(questionSitemapChunks()[0].id)],
 ];
 
@@ -118,6 +125,23 @@ describe("renderSitemapIndexXml", () => {
     );
   });
 
+  it("lists every priority sitemap first and serves each listed chunk", async () => {
+    const ids = await priorityParams();
+    const paths = ids.map(({ id }) => `/sitemap/priority/${id}`);
+    expect(paths.length).toBeGreaterThan(1);
+    expect(indexLocs.slice(0, paths.length)).toEqual(paths);
+    expect(indexLocs[paths.length]).toBe("/sitemap/main.xml");
+    expect(new Set(indexLocs).size).toBe(indexLocs.length);
+    for (const params of ids) {
+      const response = await getPrioritySitemap(new Request(`${SITE_BASE_URL}/sitemap/priority/${params.id}`), { params: Promise.resolve(params) });
+      expect(response.headers.get("Content-Type")).toBe("application/xml; charset=utf-8");
+      expect(await response.text()).toBe(prioritySitemaps().get(params.id));
+    }
+    await expect(getPrioritySitemap(new Request(`${SITE_BASE_URL}/sitemap/priority/9999.xml`), {
+      params: Promise.resolve({ id: "9999.xml" }),
+    })).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+  });
+
   it("excludes noindex category sitemaps (essays / success-stories)", () => {
     // /essays and /success-stories are noindex (致命傷③); listing their
     // sitemaps would contradict the crawler signal.
@@ -151,7 +175,7 @@ describe("sitemap index ↔ 配信ルートの存在対応", () => {
   ): { dynamic: true; prefix: string } | { dynamic: false; loc: string } | null {
     const m = key.match(/\/sitemap\/(.+)\/route\.ts$/);
     if (!m) return null;
-    const sub = m[1]; // "main.xml" | "books.xml" | "questions/[id]"
+    const sub = m[1];
     if (sub.includes("[")) return { dynamic: true, prefix: sub.split("/[")[0] };
     return { dynamic: false, loc: `/sitemap/${sub}` };
   }
@@ -167,6 +191,10 @@ describe("sitemap index ↔ 配信ルートの存在対応", () => {
     return /^\/sitemap\/questions\/[a-z0-9-]+-\d+\.xml$/.test(loc);
   }
 
+  function isPriorityChunk(loc: string): boolean {
+    return /^\/sitemap\/priority\/\d+\.xml$/.test(loc);
+  }
+
   it("配信ルートを十分数検出している（空振り防止）", () => {
     // main / exams / topics / blog / books + questions/[id] = 6 想定。
     expect(childRoutes.length).toBeGreaterThanOrEqual(5);
@@ -179,7 +207,7 @@ describe("sitemap index ↔ 配信ルートの存在対応", () => {
 
   it("index の各 static エントリに配信ルートが存在する（dead エントリなし）", () => {
     const dead = indexLocs
-      .filter((loc) => !isQuestionChunk(loc))
+      .filter((loc) => !isQuestionChunk(loc) && !isPriorityChunk(loc))
       .filter((loc) => !staticRouteLocs.includes(loc));
     expect(dead).toEqual([]);
   });
@@ -192,6 +220,11 @@ describe("sitemap index ↔ 配信ルートの存在対応", () => {
     // index がチャンクを載せるなら、それを配信する動的ルートが必ず要る。
     expect(hasChunks).toBe(true);
     expect(hasQuestionsDynamic).toBe(true);
+  });
+
+  it("priority チャンクは動的ルート（priority/[id]）が配信している", () => {
+    expect(indexLocs.some(isPriorityChunk)).toBe(true);
+    expect(childRoutes.some(r => r.dynamic && r.prefix === "priority")).toBe(true);
   });
 });
 
@@ -261,16 +294,17 @@ describe("renderBooksSitemapXml", () => {
 
 describe("renderQuestionsSitemapChunkXml pagination", () => {
   it("partitions all indexable questions across chunks without loss or overlap", () => {
-    const seen: string[] = [];
+    const seen = priorityPaths.filter(path => path.startsWith("/q/"));
     for (const { id, exam } of questionSitemapChunks()) {
       const chunkLocs = locs(renderQuestionsSitemapChunkXml(id));
       expect(chunkLocs.length).toBeLessThanOrEqual(SITEMAP_CHUNK_SIZE);
       expect(chunkLocs.every(path => path.startsWith(`/q/${exam}/`))).toBe(true);
       seen.push(...chunkLocs);
     }
-    expect(seen.length).toBe(getSitemapQuestions().length);
     // No URL appears in two chunks.
-    expect(new Set(seen).size).toBe(seen.length);
+    const uniquePaths = new Set(seen);
+    expect(uniquePaths.size).toBe(seen.length);
+    expect(uniquePaths).toEqual(new Set(getSitemapQuestions().map(questionPagePath)));
   });
 
   it("returns a well-formed but empty urlset for an out-of-range chunk", () => {
@@ -278,5 +312,65 @@ describe("renderQuestionsSitemapChunkXml pagination", () => {
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
     expect(xml).toContain("<urlset");
     expect((xml.match(/<url>/g) ?? []).length).toBe(0);
+  });
+});
+
+describe("priority sitemap cohort", () => {
+  it("includes search, national and IPA hubs and only their configured years", () => {
+    expect(isPrioritySitemapEntry("kikai-hozen")).toBe(true);
+    expect(isPrioritySitemapEntry("josanshi", 2025)).toBe(true);
+    expect(isPrioritySitemapEntry("es", 2026)).toBe(true);
+    expect(isPrioritySitemapEntry("sc", 2024)).toBe(false);
+    expect(isPrioritySitemapEntry("sc", 2027)).toBe(false);
+    expect(isPrioritySitemapEntry("takken", 2025)).toBe(false);
+
+    const examPaths = locs(renderExamsSitemapXml());
+    for (const path of ["/kikai-hozen", "/josanshi", "/es", "/kangoshi/2025-annual"]) {
+      expect(priorityPaths).toContain(path);
+      expect(examPaths).not.toContain(path);
+    }
+    expect(examPaths).toContain("/kangoshi/2024-annual");
+    expect(examPaths).toContain("/takken");
+    expect(priorityPaths).not.toContain("/kangoshi/2024-annual");
+    expect(priorityPaths).not.toContain("/takken");
+
+    const expectedQuestions = getSitemapQuestions()
+      .filter(q => isPrioritySitemapEntry(q.exam, q.year)).map(questionPagePath);
+    expect(new Set(priorityPaths.filter(path => path.startsWith("/q/")))).toEqual(new Set(expectedQuestions));
+  });
+
+  it("keeps recorded question lastmod, omits unsourced dates, and emits no ranking tags", () => {
+    const dated = priorityQuestionSitemapEntries().find(entry => entry.date);
+    const xml = [...prioritySitemaps().values()].join("");
+    expect(dated).toBeDefined();
+    expect(xml).toContain(`<loc>${SITE_BASE_URL}${dated?.path}</loc><lastmod>${dated?.date}</lastmod></url>`);
+    expect(xml).toContain(`<loc>${SITE_BASE_URL}/kangoshi</loc></url>`);
+    expect(xml).not.toMatch(/<changefreq>|<priority>/);
+  });
+
+  it("keeps index and child files within protocol limits", () => {
+    const files = [
+      ...ALL_RENDERERS.map(([, render]) => render()),
+      ...questionSitemapChunks().map(({ id }) => renderQuestionsSitemapChunkXml(id)),
+    ];
+    for (const xml of files) {
+      expect(locs(xml).length).toBeLessThanOrEqual(50_000);
+      expect(Buffer.byteLength(xml)).toBeLessThanOrEqual(50_000_000);
+    }
+    for (const xml of prioritySitemaps().values()) {
+      expect(locs(xml).length).toBeLessThanOrEqual(SITEMAP_CHUNK_SIZE);
+      expect(locs(xml).length).toBeGreaterThan(0);
+    }
+  });
+
+  it("omits priority question URLs when the existing strict content gate is enabled", () => {
+    vi.stubEnv("WEB_STRICT_CONTENT_GATE", "true");
+    try {
+      const paths = [...prioritySitemaps().values()].flatMap(locs);
+      expect(paths).toContain("/kangoshi");
+      expect(paths.some(path => path.startsWith("/q/"))).toBe(false);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });

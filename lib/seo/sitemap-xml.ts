@@ -15,7 +15,9 @@ import {
   groupByCategory,
   groupByYearSeason,
 } from "./exam-meta";
-import { questionSitemapChunks } from "./question-sitemap-chunks";
+import { priorityQuestionSitemapEntries, questionSitemapChunks } from "./question-sitemap-chunks";
+import { SITEMAP_CHUNK_SIZE } from "./sitemap-pagination";
+import { isPrioritySitemapEntry } from "./sitemap-priority";
 import { getAllTopics } from "./topics";
 import { KEYWORD_PAGES } from "@/data/keywords";
 import { FEATURE_LANDING_PAGES } from "@/data/features";
@@ -47,6 +49,7 @@ interface UrlEntry {
   lastModified?: string;
   changeFrequency?: string;
   priority?: number;
+  inPrioritySitemap?: boolean;
 }
 
 const RECOMMENDED_BOOKS_EXAMS = [
@@ -161,7 +164,10 @@ const REDIRECTED_EXAM_SEGMENTS = new Set<string>([
   ...QUALIFICATION_GROUPS.filter((group) => !Object.hasOwn(group.members, group.slug)).map((group) => group.slug),
 ]);
 
+let examHubRoutes: UrlEntry[] | undefined;
+
 function getExamHubRoutes(): UrlEntry[] {
+  if (examHubRoutes) return examHubRoutes;
   const entries: UrlEntry[] = [];
   for (const exam of getAvailableExams()) {
     if (REDIRECTED_EXAM_SEGMENTS.has(exam)) continue;
@@ -170,6 +176,7 @@ function getExamHubRoutes(): UrlEntry[] {
     if (questions.length === 0) continue;
     entries.push({
       url: `${SITE_BASE_URL}/${exam}`,
+      inPrioritySitemap: isPrioritySitemapEntry(exam),
 
       changeFrequency: "weekly",
       priority: 0.9,
@@ -177,6 +184,7 @@ function getExamHubRoutes(): UrlEntry[] {
     for (const g of groupByYearSeason(questions)) {
       entries.push({
         url: `${SITE_BASE_URL}/${exam}/${g.key}`,
+        inPrioritySitemap: isPrioritySitemapEntry(exam, g.year),
 
         changeFrequency: "yearly",
         priority: 0.6,
@@ -192,7 +200,8 @@ function getExamHubRoutes(): UrlEntry[] {
       });
     }
   }
-  return entries;
+  examHubRoutes = entries;
+  return examHubRoutes;
 }
 
 function getFpPracticalRoutes(): UrlEntry[] {
@@ -252,6 +261,7 @@ function getTopicHubRoutes(): UrlEntry[] {
 function getEssayRoutes(): UrlEntry[] {
   return getAllEssayQuestions().map((q) => ({
     url: `${SITE_BASE_URL}/essay/${q.exam}/${q.id}`,
+    inPrioritySitemap: isPrioritySitemapEntry(q.exam, q.year),
     changeFrequency: "yearly",
     priority: 0.6,
   }));
@@ -271,12 +281,48 @@ function renderUrl(entry: UrlEntry): string {
   return `  <url>${parts.join("")}</url>`;
 }
 
+const URL_SET_START = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+const URL_SET_END = "</urlset>\n";
+const URL_SET_OVERHEAD = Buffer.byteLength(URL_SET_START + URL_SET_END);
+const SITEMAP_MAX_BYTES = 50_000_000;
+
 function renderUrlSet(entries: UrlEntry[]): string {
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${entries.map(renderUrl).join("\n")}
-</urlset>
-`;
+  return URL_SET_START + entries.map(entry => `${renderUrl(entry)}\n`).join("") + URL_SET_END;
+}
+
+const prioritySitemapsByQuestionAvailability = new Map<boolean, ReadonlyMap<string, string>>();
+
+export function prioritySitemaps() {
+  const questions = priorityQuestionSitemapEntries();
+  const includeQuestions = questions.length > 0;
+  const cached = prioritySitemapsByQuestionAvailability.get(includeQuestions);
+  if (cached) return cached;
+
+  const entries = [
+    ...getExamHubRoutes().filter(entry => entry.inPrioritySitemap),
+    ...getEssayRoutes().filter(entry => entry.inPrioritySitemap),
+    ...questions.map(({ path, date }) => ({ url: `${SITE_BASE_URL}${path}`, lastModified: date })),
+  ];
+  const sitemaps = new Map<string, string>();
+  let rows: string[] = [];
+  let bytes = URL_SET_OVERHEAD;
+  const flush = () => {
+    sitemaps.set(`${sitemaps.size + 1}.xml`, URL_SET_START + rows.join("") + URL_SET_END);
+    rows = [];
+    bytes = URL_SET_OVERHEAD;
+  };
+
+  for (const { url, lastModified } of entries) {
+    const row = `${renderUrl({ url, lastModified })}\n`;
+    const rowBytes = Buffer.byteLength(row);
+    if (rowBytes + URL_SET_OVERHEAD > SITEMAP_MAX_BYTES) throw new Error("Sitemap URL entry exceeds the XML size limit");
+    if (rows.length === SITEMAP_CHUNK_SIZE || bytes + rowBytes > SITEMAP_MAX_BYTES) flush();
+    rows.push(row);
+    bytes += rowBytes;
+  }
+  if (rows.length) flush();
+  prioritySitemapsByQuestionAvailability.set(includeQuestions, sitemaps);
+  return sitemaps;
 }
 
 /**
@@ -285,6 +331,7 @@ ${entries.map(renderUrl).join("\n")}
  */
 export function renderSitemapIndexXml(): string {
   const entries: string[] = [
+    ...Array.from(prioritySitemaps().keys(), id => `${SITE_BASE_URL}/sitemap/priority/${id}`),
     `${SITE_BASE_URL}/sitemap/main.xml`,
     `${SITE_BASE_URL}/sitemap/exams.xml`,
     `${SITE_BASE_URL}/sitemap/fp-practical.xml`,
@@ -314,18 +361,17 @@ export function renderMainSitemapXml(): string {
     ...getPublishedQualificationGroups().map(({ group }) => ({
       url: `${SITE_BASE_URL}${qualificationGroupPath(group.slug)}`, changeFrequency: "monthly", priority: 0.8,
     })),
-    ...getEssayRoutes(),
+    ...getEssayRoutes().filter(entry => !entry.inPrioritySitemap),
   ]);
 }
 
 export function renderExamsSitemapXml(): string {
-  // Exam routes already carry per-entry lastModified from getExamHubRoutes().
   const nativeSubjects = [...new Set(NATIVE_QUESTIONS.map(q => nativeSubjectPath(q.year, q.subject)))];
   const denken1Subjects = [...new Set(DENKEN1_NATIVE_QUESTIONS.map(q => denken1NativeSubjectPath(q.year, q.subject)))];
   const denken3Subjects = [...new Set(DENKEN3_NATIVE_QUESTIONS.map(q => denken3NativeSubjectPath(q.sitting, q.subject)))];
   const nativeRoutes = [...chushoSitemapPaths(), ...nativeSubjects, ...nativeQuestionPaths(), ...secondarySitemapPaths(), ...denken1Subjects, ...denken1NativeQuestionPaths(), ...denken3Subjects, ...denken3NativeQuestionPaths()]
     .map(path => ({ url: `${SITE_BASE_URL}${path}`, changeFrequency: "yearly" as const, priority: 0.6 }));
-  return renderUrlSet([...getExamHubRoutes(), ...sentakuSitemapPaths().map(path => ({ url: `${SITE_BASE_URL}${path}`, changeFrequency: "yearly", priority: 0.6 })), ...nativeRoutes]);
+  return renderUrlSet([...getExamHubRoutes().filter(entry => !entry.inPrioritySitemap), ...sentakuSitemapPaths().map(path => ({ url: `${SITE_BASE_URL}${path}`, changeFrequency: "yearly", priority: 0.6 })), ...nativeRoutes]);
 }
 
 export function renderFpPracticalSitemapXml(): string {
