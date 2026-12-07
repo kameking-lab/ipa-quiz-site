@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { parseStudyCard, cardImagePath, cardQualification } from "@/lib/sharing/card";
 import { studyCardDetails, studyCardMetadata } from "@/lib/sharing/card-metadata";
 import { questionShareTitle, shareLink } from "@/lib/sharing/links";
-import { achievementKind, canOfferAchievement, completedDailyGoal, dailyReviewProgress, qualifiesForReview, rangeProgress } from "@/lib/sharing/milestones";
+import { achievementKind, canOfferAchievement, completedDailyGoal, dailyReviewProgress, hasFreshCorrectRun, qualifiesForReview, rangeProgress } from "@/lib/sharing/milestones";
 import { countGoalDay, hasCardToday, reserveStudyCard } from "@/lib/sharing/milestone-storage";
 import { LS_KEYS } from "@/lib/storage/keys";
 
@@ -63,6 +63,17 @@ describe("milestone scheduling", () => {
     expect(qualifiesForReview({ ...input, ageDays: 0 })).toBeNull();
     expect(qualifiesForReview({ ...input, at: now + 10 })).toBeNull();
     expect(qualifiesForReview({ ...input, daily: dailyReviewProgress([...answers, answer("extra", false, 11)], day) })).toBeNull();
+  });
+
+  it("requires three distinct recent correct answers ending at the triggering answer", () => {
+    const run = [answer("a", true), answer("b", true, 1), answer("b", true, 2), answer("c", true, 3)];
+    expect(hasFreshCorrectRun(run, now + 3)).toBe(true);
+    expect(hasFreshCorrectRun(run, now + 2)).toBe(false);
+    expect(hasFreshCorrectRun(run, now + 4)).toBe(false);
+    expect(hasFreshCorrectRun([...run, answer("wrong", false, 4)], now + 4)).toBe(false);
+    expect(hasFreshCorrectRun([...run, answer("wrong", false, 2)], now + 3)).toBe(false);
+    expect(hasFreshCorrectRun([answer("a", true, -1), ...run.slice(1)], now + 3)).toBe(false);
+    expect(hasFreshCorrectRun([...run.slice(0, 3), answer("c", true, 600_100)], now + 600_100)).toBe(false);
   });
 
   it("evaluates paid, streak, pass and goal milestones on a successful completion", () => {

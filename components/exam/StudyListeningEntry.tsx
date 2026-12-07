@@ -5,7 +5,7 @@ import { z } from "zod";
 import { Headphones, Pause, Play, RotateCcw, SkipForward, X } from "lucide-react";
 import Link from "@/components/navigation/IntentLink";
 import { listeningEpisode, type ListeningEpisode } from "@/mobile/shared/listening";
-import { listeningQuestionLabel, studyListening, supportsStudyListening, type ListeningState, type PlaybackCommand } from "@/mobile/src/study-listening";
+import { listeningQuestionLabel, studyListening, supportsStudyListening, type ListeningSleepTimer, type ListeningState, type PlaybackCommand } from "@/mobile/src/study-listening";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { posthogCapture } from "@/lib/posthog";
 
@@ -203,6 +203,17 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
             {speeds.map(speed => <option key={speed} value={speed}>{speed}倍</option>)}
           </select>
         </label>
+        {active?.sleepTimer !== undefined && <label className="flex flex-wrap items-center gap-2">スリープタイマー
+          <select className="min-h-11 rounded-xl border border-border bg-background px-3 py-2 text-foreground"
+            style={{ fontSize: "max(1rem, 16px)" }} value={active.sleepTimer} disabled={active.ended || active.failed}
+            onChange={event => control({ command: "sleep", timer: event.currentTarget.value as ListeningSleepTimer })}>
+            <option value="off">オフ</option>
+            <option value="15">15分</option>
+            <option value="30">30分</option>
+            <option value="60">60分</option>
+            <option value="chapter">この問題の終わりまで</option>
+          </select>
+        </label>}
       </div>}
     </dialog>}
   </>;

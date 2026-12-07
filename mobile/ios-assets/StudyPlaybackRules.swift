@@ -26,3 +26,17 @@ func practiceAdDailySlot(now: Date, installed: Date?, displayed: [Date], lastRev
     if let review = lastReview, calendar.isDate(review, inSameDayAs: now) { return false }
     return !displayed.contains { calendar.isDate($0, inSameDayAs: now) }
 }
+
+enum ListeningSleepTimer: String {
+    case off, chapter
+    case fifteen = "15", thirty = "30", sixty = "60"
+
+    var interval: TimeInterval? {
+        guard let minutes = Double(rawValue) else { return nil }
+        return minutes * 60
+    }
+
+    static func chapterEnd(elapsed: Double, chapters: [Double], duration: Double) -> Double {
+        chapters.first { $0 > elapsed } ?? duration
+    }
+}

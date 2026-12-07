@@ -14,6 +14,15 @@ enum PlaybackRuleChecks {
         precondition(action(.next, 26.9) == .seek(27) && action(.next, 27) == .seek(62))
         precondition(action(.next, 65) == nil)
 
+        precondition(ListeningSleepTimer.fifteen.interval == 900)
+        precondition(ListeningSleepTimer.thirty.interval == 1800)
+        precondition(ListeningSleepTimer.sixty.interval == 3600)
+        precondition(ListeningSleepTimer.off.interval == nil && ListeningSleepTimer.chapter.interval == nil)
+        precondition(ListeningSleepTimer(rawValue: "90") == nil)
+        precondition(ListeningSleepTimer.chapterEnd(elapsed: 6, chapters: chapters, duration: 90) == 27)
+        precondition(ListeningSleepTimer.chapterEnd(elapsed: 27, chapters: chapters, duration: 90) == 62)
+        precondition(ListeningSleepTimer.chapterEnd(elapsed: 65, chapters: chapters, duration: 90) == 90)
+
         let parse = ISO8601DateFormatter()
         let installed = parse.date(from: "2026-12-05T10:00:00+09:00")!
         let end = parse.date(from: "2026-12-05T23:59:59+09:00")!

@@ -41,7 +41,7 @@ export function AnswerStudyShare({ moment, id, path, title }: { moment?: StudyMo
   const questionShare = <StudyShareButton key={id} kind="question" path={path} title={title} />;
   const answer = moment?.id === id && !deferToResults ? moment : undefined;
   return <>
-    {answer && <StudyReviewAfterResult dailyAnswerAt={answer.at} />}
+    {answer?.correct && <StudyReviewAfterResult dailyAnswerAt={answer.at} />}
     {answer?.correct
       ? <StudyAchievement key={answer.at} moment={answer} scope={scope} fallback={questionShare} immediateFallback />
       : questionShare}

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { trackEvent } from "@/lib/analytics/events";
 import { studyAgeDays, studyReviewMilestones } from "@/lib/sharing/milestone-storage";
-import { dailyReviewProgress, qualifiesForReview } from "@/lib/sharing/milestones";
+import { dailyReviewProgress, hasFreshCorrectRun, qualifiesForReview } from "@/lib/sharing/milestones";
 import { jstDateString } from "@/lib/streak/core";
 import { readStreak } from "@/lib/streak/storage";
 import { readSettings } from "@/lib/storage/settings";
@@ -28,19 +28,24 @@ export function StudyReviewAfterResult({ answered, correct, dailyAnswerAt }: {
       void import("@/mobile/src/study-review").then(async review => {
         if (blocked() || review.isStudyReviewQuiet()) return;
         const today = jstDateString();
-        const daily = dailyReviewProgress(paceAttempts(), today);
+        const attempts = paceAttempts();
+        const daily = dailyReviewProgress(attempts, today);
         const at = dailyAnswerAt ?? daily.lastAt;
-        if (at === undefined || Date.now() - at > MAX_RESULT_AGE_MS) return;
+        const age = at === undefined ? Infinity : Date.now() - at;
+        const ageDays = studyAgeDays(today);
+        if (at === undefined || at !== daily.lastAt || age < 0 || age > MAX_RESULT_AGE_MS ||
+            ageDays < 1 || !hasFreshCorrectRun(attempts, at)) return;
         const reason = qualifiesForReview({
-          ageDays: studyAgeDays(today),
+          ageDays,
           daily,
           at,
           score: answered !== undefined && correct !== undefined ? { answered, correct } : undefined,
           paid: review.isStudyReviewPaid(),
           streak: readStreak().currentStreak,
           ...studyReviewMilestones(today),
-        });
-        if (reason && await review.requestStudyReview()) trackEvent({ name: "review_prompt", reason });
+        }) ?? "correct_streak";
+        if (blocked()) return;
+        if (await review.requestStudyReview()) trackEvent({ name: "review_prompt", reason });
       }).catch(() => {});
     }, REVIEW_DELAY_MS);
     return () => { active = false; window.clearTimeout(timer); };

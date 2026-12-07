@@ -1,6 +1,8 @@
 import { Capacitor, registerPlugin, type Plugin } from "@capacitor/core";
 import { IOS_STUDY_FEATURES_PATH, studyFlags, studyFlagsOff } from "../shared/listening";
 
+export type ListeningSleepTimer = "off" | "15" | "30" | "60" | "chapter";
+
 export type ListeningState = {
   id?: string;
   seconds: number;
@@ -12,12 +14,14 @@ export type ListeningState = {
   online: boolean;
   full: boolean;
   seekable?: boolean;
+  sleepTimer?: ListeningSleepTimer;
 };
 
 export type PlaybackCommand =
   | { command: "play" | "pause" | "back" | "next" }
   | { command: "speed"; speed: number }
-  | { command: "seek"; seconds: number };
+  | { command: "seek"; seconds: number }
+  | { command: "sleep"; timer: ListeningSleepTimer };
 
 interface StudyListeningBridge extends Plugin {
   position(input: { id: string }): Promise<{ seconds: number }>;

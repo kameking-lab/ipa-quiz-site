@@ -11,7 +11,7 @@ export function achievementKind({ passed, lap, streak, goal }: {
   return goal ? "goal" : null;
 }
 
-export type StudyReviewReason = "daily_ten" | "paid_completion" | "streak" | "passed_exam" | "daily_goal";
+export type StudyReviewReason = "correct_streak" | "daily_ten" | "paid_completion" | "streak" | "passed_exam" | "daily_goal";
 
 export function qualifiesForReview({
   ageDays, daily, score, at, paid, streak, passed, goalCount,
@@ -46,6 +46,22 @@ export function dailyReviewProgress(answers: readonly AnswerAttempt[], today: st
     tenthAt: firstTen[9]?.at,
     lastAt: attempts.at(-1)?.at,
   };
+}
+
+/** A recent run must end at the answer that triggered this check. */
+export function hasFreshCorrectRun(answers: readonly AnswerAttempt[], at: number) {
+  const day = jstDateString(new Date(at));
+  const start = Date.parse(day + "T00:00:00+09:00");
+  const ordered = answers.filter(answer => answer.at >= start && answer.at >= at - 10 * 60_000 && answer.at <= at)
+    .sort((a, b) => b.at - a.at || Number(a.correct) - Number(b.correct));
+  if (ordered[0]?.at !== at) return false;
+  const ids = new Set<string>();
+  for (const answer of ordered) {
+    if (!answer.correct) return false;
+    ids.add(answer.id);
+    if (ids.size === 3) return true;
+  }
+  return false;
 }
 
 export function completedDailyGoal(answers: readonly AnswerAttempt[], goal: number, today: string): boolean {

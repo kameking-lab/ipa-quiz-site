@@ -42,6 +42,11 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
     private var online = true
     private var ownsSession = false
     private var lastSave = -1
+    private var sleepMode = ListeningSleepTimer.off
+    private var sleepCountdown: Timer?
+    private var sleepBoundary: Any?
+    private var sleepEnd: Double?
+    private var seekGeneration = 0
     private var healthTimer: Timer?
     private var healthCheck: URLSessionDataTask?
     private static let site = "www.kakomon-ai.jp"
@@ -77,6 +82,8 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
         network.cancel()
         healthTimer?.invalidate()
         healthCheck?.cancel()
+        sleepCountdown?.invalidate()
+        if let observer = sleepBoundary { player.removeTimeObserver(observer) }
         if let observer = timeObserver { player.removeTimeObserver(observer) }
         for (command, target) in remoteTargets { command.removeTarget(target) }
         NotificationCenter.default.removeObserver(self)
@@ -101,7 +108,7 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
         var data: [String: Any] = [
             "seconds": elapsed, "playing": player.timeControlStatus == .playing,
             "waiting": wantsPlayback && player.timeControlStatus != .playing && !interrupted,
-            "ended": ended, "failed": failed, "online": online, "full": full, "speed": speed, "seekable": true,
+            "ended": ended, "failed": failed, "online": online, "full": full, "speed": speed, "seekable": true, "sleepTimer": sleepMode.rawValue,
         ]
         if let episodeId = episodeId { data["id"] = episodeId }
         return data
@@ -148,6 +155,7 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
                   zip(chapters, chapters.dropFirst()).allSatisfy({ $0.0 < $0.1 }) else {
                 call.reject("unavailable"); return
             }
+            self.clearSleepTimer()
             self.flush()
             self.pause()
             self.episodeId = id
@@ -202,6 +210,12 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
                 }
                 self.seek(seconds) { call.resolve($0) }
                 return
+            case "sleep":
+                guard let raw = call.getString("timer"), let timer = ListeningSleepTimer(rawValue: raw),
+                      !self.ended, !self.failed, self.player.currentItem != nil else {
+                    call.reject("invalid_sleep_timer"); return
+                }
+                self.setSleepTimer(timer)
             case "speed":
                 guard let value = call.getDouble("speed"), [0.8, 1, 1.2, 1.5].contains(value) else { call.reject("invalid_speed"); return }
                 self.speed = value
@@ -238,13 +252,65 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
     private func seek(_ seconds: Double, completion: (([String: Any]) -> Void)? = nil) {
         guard !ended, !failed else { return }
         let time = CMTime(seconds: min(max(0, duration - 0.1), max(0, seconds)), preferredTimescale: 600)
+        seekGeneration += 1
+        let generation = seekGeneration
+        removeSleepBoundary()
         player.seek(to: time, toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] finished in
             DispatchQueue.main.async {
                 guard let self = self else { return }
-                if finished { self.flush(); self.publish() }
+                if self.seekGeneration == generation {
+                    if self.sleepMode == .chapter { self.armSleepBoundary() }
+                    if finished { self.flush(); self.publish() }
+                }
                 completion?(self.payload())
             }
         }
+    }
+
+    private func setSleepTimer(_ mode: ListeningSleepTimer) {
+        clearSleepTimer()
+        sleepMode = mode
+        if let interval = mode.interval {
+            let timer = Timer(timeInterval: interval, repeats: false) { [weak self] timer in
+                guard let self = self, self.sleepCountdown === timer else { return }
+                self.finishSleepTimer()
+            }
+            sleepCountdown = timer
+            RunLoop.main.add(timer, forMode: .common)
+        } else if mode == .chapter {
+            armSleepBoundary()
+        }
+    }
+
+    private func armSleepBoundary() {
+        removeSleepBoundary()
+        let end = ListeningSleepTimer.chapterEnd(elapsed: elapsed, chapters: chapters, duration: duration)
+        sleepEnd = end
+        // Natural completion handles the last question (including the free sample).
+        guard end < duration else { return }
+        let time = CMTime(seconds: end, preferredTimescale: 600)
+        sleepBoundary = player.addBoundaryTimeObserver(forTimes: [NSValue(time: time)], queue: .main) { [weak self] in
+            guard let self = self, self.sleepEnd == end, self.elapsed >= end - 0.01 else { return }
+            self.finishSleepTimer()
+        }
+    }
+
+    private func removeSleepBoundary() {
+        if let observer = sleepBoundary { player.removeTimeObserver(observer) }
+        sleepBoundary = nil
+        sleepEnd = nil
+    }
+
+    private func clearSleepTimer() {
+        sleepCountdown?.invalidate()
+        sleepCountdown = nil
+        removeSleepBoundary()
+        sleepMode = .off
+    }
+
+    private func finishSleepTimer() {
+        clearSleepTimer()
+        pause()
     }
 
     private func execute(_ command: ListeningRemoteCommand) {
@@ -290,6 +356,8 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
     }
 
     private func stopPlayback() {
+        seekGeneration += 1
+        clearSleepTimer()
         pause()
         player.replaceCurrentItem(with: nil)
         itemStatus = nil
@@ -301,6 +369,7 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
     }
 
     private func failPlayback() {
+        clearSleepTimer()
         failed = true
         pause()
     }
@@ -367,6 +436,7 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
         DispatchQueue.main.async {
             guard let item = notification.object as? AVPlayerItem, item === self.player.currentItem else { return }
             self.ended = true
+            self.clearSleepTimer()
             self.pause()
         }
     }
@@ -394,6 +464,10 @@ public final class StudyListening: CAPPlugin, CAPBridgedPlugin {
 
     private func tick() {
         guard episodeId != nil else { return }
+        if let end = sleepEnd, end < duration, elapsed >= end {
+            finishSleepTimer()
+            return
+        }
         let bucket = Int(elapsed) / 3
         if player.timeControlStatus == .playing, lastSave != bucket { lastSave = bucket; flush() }
         publish()
