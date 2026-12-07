@@ -10,7 +10,7 @@ import { ContentPage } from "@/mobile/server/ContentPage";
 import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
 import { QuestionFigures } from "@/components/quiz/QuestionFigures";
-import { hasUnrenderableContent, isImageOnlyQuestion } from "@/lib/questions/content-quality";
+import { hasUnrenderableContent } from "@/lib/questions/content-quality";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/SiteLink";
 import { notFound, redirect } from "next/navigation";
@@ -170,7 +170,8 @@ export default async function QuestionPage({
   }
   // Keep detail pages, paper listings and the interactive player on the same
   // quality boundary. A listed question must also be readable and playable.
-  if (!isPracticeReadyQuestion(q) && !(isReferenceOnlyQuestionId(q.id) && !q.needsReview && !hasUnrenderableContent(q))) notFound();
+  const practiceReady = isPracticeReadyQuestion(q);
+  if (!practiceReady && !(isReferenceOnlyQuestionId(q.id) && !q.needsReview && !hasUnrenderableContent(q))) notFound();
 
   const answerKeys = Array.isArray(q.answer) ? q.answer : [q.answer];
   const questionNumber = questionNumberForLearner(q);
@@ -180,41 +181,38 @@ export default async function QuestionPage({
   // 分野見出しリンクは /[exam]/topic/[category] へ張るが、そのページは
   // サイトマップに載る分野だけにリンクする。統合済みの分野は文字で表示する。
   const topicPageExists = !mergedTopic(q.exam, q.category) &&
-    examPool.some(candidate => candidate.category === q.category && isPracticeReadyQuestion(candidate));
+    (practiceReady || examPool.some(candidate => candidate.category === q.category && isPracticeReadyQuestion(candidate)));
   const categoryLabel = practiceCategoryLabel(q.category, q.exam);
+  const categoryHref = `/${q.exam}/topic/${encodeURIComponent(q.category)}`;
+  const topicLinks = new Map<string, string>();
+  // Reference-only questions do not contribute their tags to the topic index.
+  const findTopic = !practiceReady && q.topicTags.length > 0
+    ? (await import("@/lib/seo/topics")).findTopicBySlug
+    : undefined;
+  for (const tag of q.topicTags.slice(0, 3)) {
+    const slug = topicTagToSlug(tag);
+    if (!slug) continue;
+    const destination = mergedTopic("topics", slug);
+    if (!destination && !practiceReady && !findTopic?.(slug)) continue;
+    const href = destination ?? `/topics/${encodeURIComponent(slug)}`;
+    if ((topicPageExists && href === categoryHref) || topicLinks.has(href)) continue;
+    topicLinks.set(href, tag);
+  }
 
-  // Sequential prev/next nav skips needsReview questions: their pages
-  // notFound() (404), so keeping them in the sequence would ship dead links
-  // (~18 corpus-wide). Placeholder questions stay navigable (real 200 page).
-  // See getSessionNeighbors in related.ts.
+  // Keep sequential navigation in the selected exam's paper, including the
+  // exam-specific views of shared papers.
   const { prev, next } = getSessionNeighbors(q, examPool);
 
-  // Related-question link trails are computed here in the Server Component and
-  // rendered as plain <Link>s below, so they ship inside the prerendered HTML
-  // (SSG for recent years, ISR otherwise) and crawlers see the internal links.
-  // Do NOT move these lists into a "use client" island — that would hide the
-  // links behind hydration and forfeit the internal-link equity (C-4: ~29%
-  // index rate on /q/* pages).
-  // Same-category rails link to linkable targets only — never to needsReview
-  // (which notFound()s → 404) or placeholder (noindex) questions. Without this
-  // filter the「関連する問題」rail shipped 106 dead 404 links corpus-wide. The
-  // sibling cross-exam rail below already enforces the same isLinkableTarget
-  // contract; getSameExam* keep all three rails consistent (see related.ts).
-  const related = getSameExamRelatedQuestions(q, examPool, 5);
-
-  // Same exam + same category but from OTHER years — one representative per
-  // year, newest first. Builds a year-spanning internal-link trail so each
-  // /q/* page seeds links into older years' equivalents (phase 7 task ②-2).
-  // Exclude questions already shown in the「関連する問題」rail above: the same
-  // question landing in both rails ships a duplicate link on 346 pages corpus-
-  // wide (639 links). Excluding refills the year with a distinct question, so
-  // the page seeds more unique internal links.
-  const otherYearsSameCategory = getSameExamOtherYears(
-    q,
-    examPool,
-    5,
-    new Set(related.map((r) => r.id)),
-  );
+  // Give the best matches to the other-year list before filling the general
+  // related list. Both lists render links in the initial HTML.
+  const excluded = new Set<string>();
+  if (prev) excluded.add(prev.id);
+  if (next) excluded.add(next.id);
+  const canLink = (candidate: Question) => isPracticeReadyQuestion(candidate) &&
+    questionPageCanonicalPath(candidate) === questionPagePath(candidate);
+  const otherYearsSameCategory = getSameExamOtherYears(q, examPool, 5, excluded, canLink);
+  for (const question of otherYearsSameCategory) excluded.add(question.id);
+  const related = getSameExamRelatedQuestions(q, examPool, 5, excluded, canLink);
 
   // Cross-exam discovery trail. With topicTags populated this ranks by shared
   // tags; while tags are unset corpus-wide it falls back to the IPA common-skill
@@ -429,9 +427,9 @@ export default async function QuestionPage({
         <summary className="study-focus min-h-11 cursor-pointer py-3 font-semibold">関連資料</summary>
         <div className="space-y-5 pb-4 text-sm">
           <ul className="space-y-2">
-            {topicPageExists && <li><Link href={'/' + q.exam + '/topic/' + encodeURIComponent(q.category)} prefetch={false} className="underline">{categoryLabel}</Link></li>}
-            {q.topicTags.slice(0, 3).map((tag) => (
-              <li key={tag}><Link href={'/topics/' + encodeURIComponent(topicTagToSlug(tag))} prefetch={false} className="underline">#{questionFormatCopy(tag, { question: q })}</Link></li>
+            {topicPageExists && <li><Link href={categoryHref} prefetch={false} className="underline">{categoryLabel}</Link></li>}
+            {[...topicLinks].map(([href, tag]) => (
+              <li key={href}><Link href={href} prefetch={false} className="underline">#{questionFormatCopy(tag, { question: q })}</Link></li>
             ))}
           </ul>
           <CategoryStudyTip category={q.category} exam={q.exam} topicTags={q.topicTags} hasTopicPage={topicPageExists} />

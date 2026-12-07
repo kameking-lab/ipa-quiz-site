@@ -1,9 +1,8 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { Children, isValidElement } from "react";
-import { describe, expect, it, vi } from "vitest";
-vi.mock("@/app/quiz/QuizClient", () => ({ QuizClient: () => null }));
-import QuizPage from "@/app/quiz/page";
+import { describe, expect, it } from "vitest";
+import { projectQuizPool } from "@/lib/questions/quiz-pool-build";
+import { parseQuizPoolQuery, selectQuizPool } from "@/lib/questions/quiz-pool-index";
 import { ALL_QUESTIONS } from "@/data/questions";
 import { SHAROUSHI_QUESTIONS, SHAROUSHI_SOURCE_QUESTIONS } from "@/data/questions/sharoushi";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
@@ -63,16 +62,15 @@ describe("immutable late six national-pension originals", () => {
     }
   });
 
-  it("exposes the complete ten original numbers in each national-pension year and exact SSR quiz pools", async () => {
+  it("exposes the complete ten original numbers in each national-pension year and exact static quiz pools", () => {
     const all = SHAROUSHI_QUESTIONS.filter(question => question.session === "kokunen");
     expect(all).toHaveLength(30);
     for (const year of [2024, 2025, 2026]) {
       const questions = all.filter(question => question.year === year);
       expect(questions.map(question => question.qNumber).toSorted((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-      const page = await QuizPage({ searchParams: Promise.resolve({ exam: "sharoushi", mode: "year", year: `${year}`, season: "annual", session: "kokunen" }) });
-      const client = Children.toArray(page.props.children).find(node => isValidElement<{ poolIds?: string[] }>(node) && node.props.poolIds);
-      if (!isValidElement<{ poolIds: string[] }>(client)) throw Error("missing national-pension quiz client");
-      expect(client.props.poolIds.toSorted()).toEqual(questions.map(question => question.id).toSorted());
+      const query = parseQuizPoolQuery(new URLSearchParams({ exam: "sharoushi", mode: "year", year: String(year), season: "annual", session: "kokunen" }));
+      const quiz = selectQuizPool(query, new Map([["sharoushi", projectQuizPool(SHAROUSHI_QUESTIONS)]]));
+      expect(quiz.poolIds.toSorted()).toEqual(questions.map(question => question.id).toSorted());
     }
   });
 

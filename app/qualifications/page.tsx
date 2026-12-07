@@ -3,6 +3,7 @@ import styles from "./finder.module.css";
 import { CHUSHO_SECONDARY_ORIGINAL_COUNT } from "@/lib/chusho-secondary/data";
 import { HomeQualificationFinder } from "@/components/home/landing/HomeQualificationFinder";
 import { getHomeDirectory } from "@/lib/home/home-directory";
+import { isPriorityQualification, prioritizeQualifications } from "@/lib/home/qualification-priority";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/SiteLink";
 import { ExternalLink } from "lucide-react";
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
 };
 
 const published = QUALIFICATION_CATALOG.filter((item) => item.status === "live");
+const coverageRows = groupQualifications(prioritizeQualifications(published, item => item.examCode ?? item.slug), item => item.examCode ?? item.slug);
 const questionCounts: Record<string, number> = Object.fromEntries(
   published.map((item) => [item.slug, item.slug === "chusho-secondary" ? CHUSHO_SECONDARY_ORIGINAL_COUNT : item.examCode ? getQuestionsByExamStrict(item.examCode).length : 0]),
 );
@@ -49,7 +51,7 @@ export default function QualificationsPage() {
       <details id="qualification-coverage" className="group mt-6 rounded-2xl border border-border bg-card p-4">
         <summary className="scroll-mt-20 min-h-11 cursor-pointer py-3 text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">資格ごとの収録範囲・公式資料を見る</summary>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
-        {groupQualifications(published, item => item.examCode ?? item.slug).map(row => {
+        {coverageRows.map(row => {
           if ("group" in row) {
             const { group } = row;
             const count = groups.get(group.slug);
@@ -61,7 +63,9 @@ export default function QualificationsPage() {
           return (
           <article key={item.slug} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
             <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 className="text-lg font-bold">{item.shortName}</h2>
+              <h2 className="text-lg font-bold">{item.examCode && questionCounts[item.slug] > 0 && isPriorityQualification(item.examCode)
+                ? <Link href={`/${item.examCode}`} prefetch={false} className="hover:underline">{item.shortName}</Link>
+                : item.shortName}</h2>
               <Badge variant="outline">{item.slug === "kisho" ? "学科60問・実技18問" : item.slug === "fp2" ? `学科 ${questionCounts.fp2}問・実技 ${fp2PracticalCount}問` : item.slug === "fp3" ? `学科 ${questionCounts.fp3}問・実技 ${fp3PracticalCount}問` : item.slug === "denken2" ? `収録 ${questionCounts.denken2 / 5 + NATIVE_QUESTIONS.length}原問` : item.slug === "denken1" ? `収録 ${DENKEN1_PUBLISHED_ORIGINAL_COUNT}原問` : `収録 ${questionCounts[item.slug]}問`}</Badge>
             </div>
             <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{item.fullName}。{questionFormatCopy(item.reuseSummary)}</p>

@@ -5,6 +5,10 @@ import { ALL_QUESTIONS } from "@/data/questions";
 import * as access from "@/lib/billing/practice-access";
 import { BILLING_SAMPLE_ID } from "@/lib/billing/sample";
 import { questionPagePath } from "@/lib/seo/question-url";
+import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
+import { mergedTopic } from "@/lib/seo/topic-destinations";
+import { topicTagToSlug } from "@/lib/seo/topic-names";
 import type { Question } from "@/lib/questions/types";
 
 function props(q: Question) {
@@ -31,6 +35,23 @@ it("ships the stored transcript alongside the scan", async () => {
   const transcript = q.originalContent!.body!.trim().split(/\s+/u).find(word => word.length >= 3)!;
   expect(document.querySelector('[aria-label="原問の資料"]')?.textContent).toContain(transcript);
   expect(document.querySelector('[aria-label="問題文"] img')?.getAttribute("src")).toBe(q.imageUrls![0]);
+});
+
+it("links to the final topic and omits topic URLs with no published page", async () => {
+  const tag = "第32回";
+  const retained = ALL_QUESTIONS.find(q => q.topicTags.slice(0, 3).includes(tag) && isPracticeReadyQuestion(q))!;
+  const slug = topicTagToSlug(tag);
+  const destination = mergedTopic("topics", slug);
+  expect(destination).toBeTruthy();
+  const retainedHtml = renderToStaticMarkup(await QuestionPage(props(retained)));
+  expect(retainedHtml).toContain(`href="${destination}"`);
+  expect(retainedHtml).not.toContain(`href="/topics/${encodeURIComponent(slug)}"`);
+
+  const missingTag = "リスニング・場面に応じた応答";
+  const reference = ALL_QUESTIONS.find(q => q.topicTags.slice(0, 3).includes(missingTag) && isReferenceOnlyQuestionId(q.id))!;
+  const referenceHtml = renderToStaticMarkup(await QuestionPage(props(reference)));
+  expect(referenceHtml).not.toContain(`href="/topics/${encodeURIComponent(topicTagToSlug(missingTag))}"`);
+  expect((await generateMetadata(props(reference))).robots).toMatchObject({ index: false });
 });
 
 it("restricts excerpts and structured answers to publicly available answers", async () => {

@@ -5,6 +5,7 @@ import robots from "@/app/robots";
 import { SITE_BASE_URL } from "@/lib/seo/config";
 import { getAvailableExams } from "@/lib/seo/exam-meta";
 import {
+  prioritySitemaps,
   renderBlogSitemapXml,
   renderBooksSitemapXml,
   renderExamsSitemapXml,
@@ -156,6 +157,7 @@ describe("robots Disallow は sitemap 掲載 URL と矛盾しない", () => {
   // 代表的な sitemap loc（Disallow は path 接頭辞マッチなので全列挙不要だが、
   // 主要カテゴリ＋question チャンク0 で全 path 接頭辞を網羅する）。
   const sampleLocs = [
+    ...[...prioritySitemaps().values()].flatMap(locs),
     ...locs(renderMainSitemapXml()),
     ...locs(renderExamsSitemapXml()),
     ...locs(renderTopicsSitemapXml()),

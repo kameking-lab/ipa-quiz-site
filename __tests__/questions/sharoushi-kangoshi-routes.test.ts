@@ -1,7 +1,8 @@
-import { Children, isValidElement } from "react";
+import { isValidElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 vi.mock("@/app/quiz/QuizClient", () => ({ QuizClient: () => null }));
-import QuizPage from "@/app/quiz/page";
+import { projectQuizPool } from "@/lib/questions/quiz-pool-build";
+import { parseQuizPoolQuery, selectQuizPool } from "@/lib/questions/quiz-pool-index";
 import QuestionPage, { generateMetadata } from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
 import { SHAROUSHI_QUESTIONS } from "@/data/questions/sharoushi";
 import { KANGOSHI_QUESTIONS } from "@/data/questions/kangoshi";
@@ -35,18 +36,12 @@ describe("merged labor consultant and nurse routes", () => {
     expect(isValidElement(await QuestionPage({ params }))).toBe(true);
   });
 
-  it.each(poolCases)("$label keeps the selected quiz pool", async ({ exam, session }) => {
-    const quiz = await QuizPage({
-      searchParams: Promise.resolve({ exam, mode: "random", ...(session ? { session } : {}) }),
-    });
-    const client = Children.toArray(quiz.props.children).find(
-      (node) => isValidElement<{ poolIds?: string[]; exam?: string }>(node) && node.props.poolIds,
-    );
-    expect(isValidElement<{ poolIds: string[]; exam: string }>(client)).toBe(true);
-    if (!isValidElement<{ poolIds: string[]; exam: string }>(client)) throw Error("missing quiz client");
-    expect(client.props.exam).toBe(exam);
+  it.each(poolCases)("$label keeps the selected quiz pool", ({ exam, session }) => {
+    const query = parseQuizPoolQuery(new URLSearchParams({ exam, mode: "random", ...(session ? { session } : {}) }));
+    const quiz = selectQuizPool(query, new Map([[exam, projectQuizPool(getQuestionsByExamStrict(exam))]]));
+    expect(query.exam).toBe(exam);
     const selectedSession = session ?? (exam === "kangoshi" ? "am" : "gakka");
-    expect(client.props.poolIds.toSorted()).toEqual(
+    expect(quiz.poolIds.toSorted()).toEqual(
       getQuestionsByExamStrict(exam).filter((q) => q.session === selectedSession).map((q) => q.id).toSorted(),
     );
   });

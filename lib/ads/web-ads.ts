@@ -6,6 +6,12 @@ export const WEB_ADS_ERROR_PAGE_ID = "web-ads-excluded-page";
 export const WEB_ADS_MEMBERSHIP_CHANNEL = "kakomon:ads-membership-changed";
 export const WEB_ADS_RELOADING = "data-web-ads-reloading";
 
+export function isProductionAdBrowser(): boolean {
+  if (typeof window === "undefined") return false;
+  const { hostname } = window.location;
+  return hostname === "www.kakomon-ai.jp" || hostname === "kakomon-ai.jp";
+}
+
 const excludedSegments = new Set([
   "quiz", "account", "auth", "login", "logout", "signin", "signout", "signup",
   "me", "settings", "billing", "checkout", "admin", "api", "api-docs",

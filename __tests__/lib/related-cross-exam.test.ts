@@ -170,6 +170,21 @@ describe("getSameExamOtherYears", () => {
       getSameExamOtherYears(current, pool, 5, new Set(["ap-2024-a"])).map((r) => r.id),
     ).toEqual(["ap-2024-b", "ap-2023"]);
   });
+
+  it("prefers shared subject tags within and across years, considering only canonical targets", () => {
+    const tagged = { ...current, topicTags: ["木構造", "第32回"] };
+    const candidate = (id: string, year: number, topicTags: string[], exam = tagged.exam) =>
+      q({ id, exam, year, category: tagged.category, topicTags });
+    const pool = [
+      candidate("new", 2024, ["第32回"]),
+      candidate("other-exam", 2024, ["木構造"], "fe"),
+      candidate("old-unrelated", 2022, ["第32回"]),
+      candidate("old-alias", 2022, ["木構造"]),
+      candidate("old", 2022, ["木構造"]),
+    ];
+    expect(getSameExamOtherYears(tagged, pool, 5, undefined, item => item.id !== "old-alias").map(item => item.id))
+      .toEqual(["old", "new"]);
+  });
 });
 
 describe("getSessionNeighbors", () => {
