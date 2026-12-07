@@ -82,6 +82,8 @@ const longCacheImmutable = {
 
 const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_PWA_BUILD_ID: pwaBuildId },
+  // Apple's CommonJS verifier (jsrsasign, jsonwebtoken, node-fetch v2) is loaded by Node at runtime instead of bundled.
+  serverExternalPackages: ["@apple/app-store-server-library"],
   webpack(config, { webpack }) {
     for (const [source, target] of Object.entries(questionAliases)) {
       config.resolve.alias[`${source}$`] = resolve(process.cwd(), target);
