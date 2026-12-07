@@ -45,9 +45,9 @@ const fixture = (t) => {
   success(run(cwd, "configure-ios.rb"));
   return cwd;
 };
-const editSetting = (cwd, name, value, configuration = "Release") => ruby(cwd, `
+const editSetting = (cwd, name, value, configuration = "Release", target = "App") => ruby(cwd, `
   project = Xcodeproj::Project.open('ios/App/App.xcodeproj')
-  config = project.targets.find { |t| t.name == 'App' }.build_configurations.find { |c| c.name == ${JSON.stringify(configuration)} }
+  config = project.targets.find { |t| t.name == ${JSON.stringify(target)} }.build_configurations.find { |c| c.name == ${JSON.stringify(configuration)} }
   config.build_settings[${JSON.stringify(name)}] = ${JSON.stringify(value)}
   project.save
 `);
@@ -58,7 +58,7 @@ const rejects = (cwd, message, ...args) => {
 };
 
 test("generated native sources match the checked plugin contracts and are compiled by App", () => {
-  const sources = ["QualificationBridgeViewController.swift", "TrackingTransparencyPlugin.swift", "NativeBannerAds.swift", "KakomonSpeech.swift", "StudyListening.swift", "StudyPlaybackRules.swift"];
+  const sources = ["AppUpdateCheck.swift", "AppUpdateNotice.swift", "StudyWidgetData.swift", "StudyWidgetPlugin.swift", "QualificationBridgeViewController.swift", "TrackingTransparencyPlugin.swift", "NativeBannerAds.swift", "KakomonSpeech.swift", "StudyListening.swift", "StudyPlaybackRules.swift"];
   for (const source of sources) {
     assert.equal(readFileSync(join(mobile, "ios/App/App", source), "utf8"),
       readFileSync(join(mobile, "ios-assets", source), "utf8"), `${source}: rerun ios:prepare`);
@@ -71,6 +71,21 @@ test("generated native sources match the checked plugin contracts and are compil
   for (const source of sources) assert.equal(compiled.filter(path => path === source).length, 1, source);
   const storyboard = readFileSync(join(mobile, "ios/App/App/Base.lproj/Main.storyboard"), "utf8");
   assert.match(storyboard, /customClass="QualificationBridgeViewController" customModule="App"/);
+});
+
+test("the WidgetKit target compiles the shared snapshot, and regenerating keeps a single embedded extension", t => {
+  const cwd = fixture(t);
+  success(run(cwd, "configure-ios.rb"));
+  success(run(cwd, "verify-ios.rb"));
+  const widgetSources = JSON.parse(ruby(cwd, `
+    project = Xcodeproj::Project.open('ios/App/App.xcodeproj')
+    targets = project.targets.select { |target| target.name == 'KakomonStudyWidget' }
+    abort 'duplicate WidgetKit targets' unless targets.length == 1
+    puts JSON.generate(targets.first.source_build_phase.files_references.map(&:path).sort)
+  `));
+  assert.deepEqual(widgetSources, ["KakomonStudyWidget.swift", "StudyWidgetData.swift"]);
+  const widget = "KakomonStudyWidget.swift";
+  assert.equal(readFileSync(join(mobile, "ios/App/App", widget), "utf8"), readFileSync(join(mobile, "ios-assets", widget), "utf8"));
 });
 
 test("generated project shows the Chihuahua launch screen from ios-assets, not Capacitor's template", () => {
@@ -333,26 +348,37 @@ test("export verification requires matching App Store profiles and applied signi
   writeOptions("jp.kakomon-ai.app", "development");
   rejects(cwd, /App Store export method required/, options);
   writeOptions("jp.kakomon-ai.app");
+  rejects(cwd, /profile missing for WidgetKit Bundle ID/, options);
+  ruby(cwd, `
+    opts = Xcodeproj::Plist.read_from_path('export.plist')
+    opts['provisioningProfiles']['jp.kakomon-ai.app.study-widget'] = 'widget-fixture'
+    Xcodeproj::Plist.write_to_path(opts, 'export.plist')
+  `);
   rejects(cwd, /Signing team missing/, options);
-  for (const configuration of ["Debug", "Release"]) {
-    editSetting(cwd, "DEVELOPMENT_TEAM", "TESTTEAM01", configuration);
-    editSetting(cwd, "CODE_SIGN_STYLE", "Manual", configuration);
-    editSetting(cwd, "PROVISIONING_PROFILE_SPECIFIER", "fixture-profile", configuration);
+  for (const target of ["App", "KakomonStudyWidget"]) {
+    for (const configuration of ["Debug", "Release"]) {
+      editSetting(cwd, "DEVELOPMENT_TEAM", "TESTTEAM01", configuration, target);
+      editSetting(cwd, "CODE_SIGN_STYLE", "Manual", configuration, target);
+      editSetting(cwd, "PROVISIONING_PROFILE_SPECIFIER", "fixture-profile", configuration, target);
+    }
   }
   success(run(cwd, "verify-ios.rb", options));
-  editSetting(cwd, "PROVISIONING_PROFILE_SPECIFIER", "");
-  rejects(cwd, /Provisioning profile missing/, options);
+  editSetting(cwd, "PROVISIONING_PROFILE_SPECIFIER", "", "Release", "KakomonStudyWidget");
+  rejects(cwd, /Provisioning profile missing in KakomonStudyWidget/, options);
 });
 
 test("export verification also accepts Codemagic's Xcode-managed profile settings", (t) => {
   const cwd = fixture(t);
   ruby(cwd, `
     project = Xcodeproj::Project.open('ios/App/App.xcodeproj')
-    target = project.targets.find { |t| t.name == 'App' }
-    project.root_object.attributes['TargetAttributes'][target.uuid]['ProvisioningStyle'] = 'Automatic'
-    target.build_configurations.each { |c| c.build_settings['DEVELOPMENT_TEAM'] = 'TESTTEAM01'; c.build_settings.delete('CODE_SIGN_STYLE'); c.build_settings.delete('PROVISIONING_PROFILE_SPECIFIER') }
+    project.targets.each do |target|
+      project.root_object.attributes['TargetAttributes'][target.uuid]['ProvisioningStyle'] = 'Automatic'
+      target.build_configurations.each { |c| c.build_settings['DEVELOPMENT_TEAM'] = 'TESTTEAM01'; c.build_settings.delete('CODE_SIGN_STYLE'); c.build_settings.delete('PROVISIONING_PROFILE_SPECIFIER') }
+    end
     project.save
-    Xcodeproj::Plist.write_to_path({'method' => 'app-store', 'provisioningProfiles' => {'jp.kakomon-ai.app' => 'fixture-profile'}}, 'export.plist')
+    Xcodeproj::Plist.write_to_path({'method' => 'app-store', 'provisioningProfiles' => {
+      'jp.kakomon-ai.app' => 'fixture-profile', 'jp.kakomon-ai.app.study-widget' => 'widget-fixture'
+    }}, 'export.plist')
   `);
   success(run(cwd, "verify-ios.rb", join(cwd, "export.plist")));
 });

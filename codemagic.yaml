@@ -103,7 +103,7 @@ workflows:
           set -euo pipefail
           LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID")
           # API errors, empty/stale results and invalid numbers must stop here.
-          # The helper requires at least the historically recorded build 13.
+          # Reject ASC results older than the latest upload confirmed by the helper.
           BUILD_NUMBER=$(node "$CM_BUILD_DIR/mobile/scripts/next-build-number.mjs" "$LATEST_BUILD_NUMBER")
           echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$CM_ENV"
       # Optional MOBILE_ADS_* settings in kakomon_ios are consumed by ios:prepare.

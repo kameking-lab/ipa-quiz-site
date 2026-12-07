@@ -2,6 +2,7 @@
 require 'xcodeproj'
 require 'json'
 require_relative 'ios-ads-config'
+require_relative 'ios-widget-project'
 
 bundle_id = 'jp.kakomon-ai.app'
 project = Xcodeproj::Project.open('ios/App/App.xcodeproj')
@@ -17,6 +18,7 @@ target.build_configurations.each do |configuration|
     raise "Build number mismatch in #{configuration.name}" unless settings['CURRENT_PROJECT_VERSION'].to_s == ENV['BUILD_NUMBER']
   end
 end
+widget = IosWidgetProject.verify(project, target, version)
 plist = Xcodeproj::Plist.read_from_path('ios/App/App/Info.plist')
 raise 'Info.plist Bundle ID mismatch' unless plist['CFBundleIdentifier'] == '$(PRODUCT_BUNDLE_IDENTIFIER)'
 raise 'Info.plist marketing version must use Xcode setting' unless plist['CFBundleShortVersionString'] == '$(MARKETING_VERSION)'
@@ -77,14 +79,18 @@ if ARGV.first
   raise 'App Store export method required' unless ['app-store', 'app-store-connect'].include?(options['method'])
   profiles = options.fetch('provisioningProfiles', {})
   raise 'App Store provisioning profile missing for registered Bundle ID' if profiles[bundle_id].to_s.empty?
-  raise 'Unexpected Bundle ID in export profiles' unless profiles.keys == [bundle_id]
-  target.build_configurations.each do |configuration|
-    settings = configuration.build_settings
-    raise "Signing team missing in #{configuration.name}" if settings['DEVELOPMENT_TEAM'].to_s.empty?
-    attributes = project.root_object.attributes.fetch('TargetAttributes', {}).fetch(target.uuid, {})
-    automatic = attributes['ProvisioningStyle'] == 'Automatic' && settings['CODE_SIGN_STYLE'] != 'Manual'
-    unless automatic || !settings['PROVISIONING_PROFILE_SPECIFIER'].to_s.empty?
-      raise "Provisioning profile missing in #{configuration.name}"
+  raise 'App Store provisioning profile missing for WidgetKit Bundle ID' if profiles[IosWidgetProject::BUNDLE_ID].to_s.empty?
+  raise 'Unexpected Bundle ID in export profiles' unless profiles.keys.sort == [bundle_id, IosWidgetProject::BUNDLE_ID].sort
+  [target, widget].each do |signed_target|
+    attributes = project.root_object.attributes.fetch('TargetAttributes', {}).fetch(signed_target.uuid, {})
+    signed_target.build_configurations.each do |configuration|
+      settings = configuration.build_settings
+      label = "#{signed_target.name} #{configuration.name}"
+      raise "Signing team missing in #{label}" if settings['DEVELOPMENT_TEAM'].to_s.empty?
+      automatic = attributes['ProvisioningStyle'] == 'Automatic' && settings['CODE_SIGN_STYLE'] != 'Manual'
+      unless automatic || !settings['PROVISIONING_PROFILE_SPECIFIER'].to_s.empty?
+        raise "Provisioning profile missing in #{label}"
+      end
     end
   end
 end

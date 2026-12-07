@@ -13,6 +13,8 @@ import {
   studyReminderPlan, studyReminderTap, type StudyReminderSetting, nextFreePracticeReminder, sameReminderDay,
 } from "../shared/study-reminder-plan";
 import { loadStudyFlags, supportsStudyListening } from "./study-listening";
+import { EXAM_DATE_REMINDER_KIND, isExamDateReminderId, type examDateNotifications } from "../shared/exam-date-reminders";
+import { DAILY_REVIEW_NOTIFICATION_ID } from "./platform";
 
 const KEY = "kakomon:study-reminders:v1";
 const FREE_REMINDER_ID = 11999;
@@ -43,11 +45,12 @@ async function readSettings(): Promise<StudyReminderSetting[]> {
   catch { return []; }
 }
 
-async function applySettings(next: readonly StudyReminderSetting[], now: Date) {
+async function applySettings(next: readonly StudyReminderSetting[], now: Date, reserved = 0) {
   const { notifications: pending } = await LocalNotifications.getPending();
   const enabled = next.some(setting => setting.plan);
   const granted = enabled && (await LocalNotifications.checkPermissions()).display === "granted";
-  const otherPending = pending.filter(({ id }) => !isStudyReminderId(id)).length;
+  const dailySlot = pending.some(({ id }) => id === DAILY_REVIEW_NOTIFICATION_ID) ? 0 : 1;
+  const otherPending = pending.filter(({ id }) => !isStudyReminderId(id)).length + reserved + dailySlot;
   const wanted = granted ? studyReminderNotifications(next, now, otherPending) : [];
   const free = pending.find(item => item.id === FREE_REMINDER_ID);
   const freeAt = reminderDate(free?.extra);
@@ -68,6 +71,35 @@ async function applySettings(next: readonly StudyReminderSetting[], now: Date) {
       current.schedule?.repeats !== false || studyReminderTap("tap", current)?.planId !== item.extra.planId;
   });
   if (schedule.length) await LocalNotifications.schedule({ notifications: schedule });
+}
+
+export function syncExamDateNotifications(wanted: ReturnType<typeof examDateNotifications>) {
+  return serialize(async () => {
+    if (!supportsStudyReminders()) return;
+    const { notifications: pending } = await LocalNotifications.getPending();
+    const exam = pending.filter(item => isExamDateReminderId(item.id));
+    const unmanaged = pending.filter(item => !isExamDateReminderId(item.id) && !isStudyReminderId(item.id)).length;
+    const dailySlot = pending.some(({ id }) => id === DAILY_REVIEW_NOTIFICATION_ID) ? 0 : 1;
+    const allowed = wanted.slice(0, Math.max(0, 64 - unmanaged - dailySlot));
+    const ids = new Set(allowed.map(item => item.id));
+    const cancel = exam.filter(item => !ids.has(item.id)).map(({ id }) => ({ id }));
+    if (cancel.length) await LocalNotifications.cancel({ notifications: cancel });
+    if (!allowed.length) return;
+    const byId = new Map(exam.map(item => [item.id, item]));
+    const schedule = allowed.filter(item => {
+      const current = byId.get(item.id);
+      if (!current) return true;
+      const at = current.schedule?.at;
+      return !at || new Date(at).getTime() !== item.schedule.at.getTime() ||
+        current.title !== item.title || current.body !== item.body || current.extra?.kind !== EXAM_DATE_REMINDER_KIND;
+    });
+    if (!schedule.length) return;
+    const newSlots = allowed.filter(item => !byId.has(item.id)).length;
+    if (newSlots && pending.length - cancel.length + newSlots + dailySlot > 64) {
+      await applySettings(await readSettings(), new Date(), newSlots);
+    }
+    await LocalNotifications.schedule({ notifications: schedule });
+  });
 }
 
 function reminderDate(extra: unknown) {
@@ -193,6 +225,10 @@ export async function observeStudyReminderTap(open: (path: string) => void) {
   let stopped = false;
   const listener = await LocalNotifications.addListener("localNotificationActionPerformed", ({ actionId, notification }) => {
     if (actionId === "tap" && notification.id === FREE_REMINDER_ID && !stopped) { open("/quiz/today"); return; }
+    if (actionId === "tap" && !stopped && isExamDateReminderId(notification.id) && notification.extra?.kind === EXAM_DATE_REMINDER_KIND) {
+      open("/settings#app-settings");
+      return;
+    }
     const tap = studyReminderTap(actionId, notification);
     if (!tap) return;
     void operations.then(readSettings).then(settings => {

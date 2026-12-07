@@ -37,6 +37,7 @@ enum ListeningSleepTimer: String {
     }
 
     static func chapterEnd(elapsed: Double, chapters: [Double], duration: Double) -> Double {
-        chapters.first { $0 > elapsed } ?? duration
+        // The introduction is part of the first question in the player UI.
+        chapters.dropFirst().first { $0 > elapsed } ?? duration
     }
 }

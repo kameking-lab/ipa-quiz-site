@@ -13,6 +13,8 @@ export function NativeAppHost() {
     void import("@/mobile/src/NativeTools").then(m=>setTools(()=>m.NativeTools)).catch(error=>console.error("[native] tools failed to load",error));
     let stopped = false;
     let stopReminders: (() => void) | undefined;
+    let stopWidget: (() => void) | undefined;
+    let stopExamReminders: (() => void) | undefined;
     const stopListening = () => {
       void import("@/mobile/src/study-listening").then(({ supportsStudyListening, studyListening }) => {
         if (supportsStudyListening()) return studyListening.stop();
@@ -23,10 +25,22 @@ export function NativeAppHost() {
     window.addEventListener("mobile:account-deleted", stopListening);
     const report = (error: unknown) => console.error("[native] study reminders failed", error);
     void import("@/mobile/src/study-reminders").then(({ startWebStudyReminders }) => {
-      if (!stopped) stopReminders = startWebStudyReminders(path => router.push(path), report);
+      if (!stopped) stopReminders = startWebStudyReminders(path => {
+        if (path === "/settings#app-settings") window.location.assign(path);
+        else router.push(path);
+      }, report);
     }).catch(report);
+    void import("@/mobile/src/exam-date-reminders").then(({ startExamDateReminders }) => {
+      if (!stopped) stopExamReminders = startExamDateReminders(report);
+    }).catch(report);
+    const reportWidget = (error: unknown) => console.error("[native] study widget failed", error);
+    void import("@/mobile/src/study-widget").then(({ startStudyWidget }) => {
+      if (!stopped) stopWidget = startStudyWidget(reportWidget, path => router.push(path));
+    }).catch(reportWidget);
     return () => {
       stopped = true;
+      stopWidget?.();
+      stopExamReminders?.();
       stopReminders?.();
       window.removeEventListener("mobile:auth-transition", stopListening);
       window.removeEventListener("mobile:signing-out", stopListening);

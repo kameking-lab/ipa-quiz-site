@@ -24,6 +24,7 @@ import { observeReminderTap, setReminder } from "./platform";
 import { persistStudy, restoreStudy } from "./portable-storage";
 import { cachedImage } from "./images";
 import { NativePageQualificationActions } from "./QualificationActions";
+import { ExamDateReminderControl } from "./ExamDateReminderControl";
 import { handleNativeExternalLink } from "./external-link";
 import { ManageSubscriptionButton } from "@/app/billing/ManageSubscriptionButton";
 import { blocksNativeWebPurchase } from "../shared/native-billing-policy";
@@ -86,6 +87,12 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
   // `notice` so a later success removes it instead of leaving a stale banner.
   const [statusError,setStatusError]=useState("");
   const pathname = usePathname();
+  useEffect(() => {
+    const reveal = () => { if (location.hash === "#app-settings") setOpen(true); };
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, [pathname]);
   const showRemoveAds = useNativeBanner(access, config?.productId ?? "",
     !membershipOnly && !open && !busy && !statusError && !purchasePending && !signingIn, pathname);
   useNativeInterstitial(access, config?.productId ?? "",
@@ -490,6 +497,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
         </>}
       </section>
       <button className={`${secondary} w-full`} onClick={()=>void run(async()=>{await persistStudyAfterPets(user.current);location.assign(localUrl);})}>保存した問題をオフラインで解く</button>
+      <ExamDateReminderControl />
       <section aria-labelledby="native-reminder" className={card}>
         <h2 id="native-reminder" className="font-bold">毎日の学習通知</h2>
         <label className="flex items-center gap-3">時刻 <input className="min-h-11 rounded-xl border border-border bg-background px-3" type="time" value={time} onChange={e=>setTime(e.target.value)} /></label>

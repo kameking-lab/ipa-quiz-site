@@ -39,7 +39,7 @@ export async function observeConnection(listener: (connected: boolean) => void):
 }
 export async function isOnline(): Promise<boolean> { return (await Network.getStatus()).connected; }
 
-const NOTIFICATION_ID = 11003;
+export const DAILY_REVIEW_NOTIFICATION_ID = 11003;
 export async function setReminder(time: string | null): Promise<void> {
   if (!Capacitor.isNativePlatform()) throw new Error("リマインダーはiPhoneアプリで設定できます。");
   if (time !== null && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) throw new Error("時刻が不正です。");
@@ -49,14 +49,14 @@ export async function setReminder(time: string | null): Promise<void> {
     if (permission.display !== "granted") throw new Error("通知が許可されていません。iPhoneの設定で変更できます。");
   }
   if (time === null) {
-    await LocalNotifications.cancel({ notifications: [{ id: NOTIFICATION_ID }] });
+    await LocalNotifications.cancel({ notifications: [{ id: DAILY_REVIEW_NOTIFICATION_ID }] });
     return;
   }
   // UNUserNotificationCenter replaces a request with the same identifier.
   // Scheduling errors therefore do not first erase the previous reminder.
   const [hour, minute] = time.split(":").map(Number);
   await LocalNotifications.schedule({ notifications: [{
-    id: NOTIFICATION_ID, title: "過去問AIでひと問復習", body: "今日の一歩を。間違えた問題から振り返りましょう。",
+    id: DAILY_REVIEW_NOTIFICATION_ID, title: "過去問AIでひと問復習", body: "今日の一歩を。間違えた問題から振り返りましょう。",
     schedule: { on: { hour, minute }, repeats: true, allowWhileIdle: false },
     extra: { destination: "review" },
   }] });
@@ -64,7 +64,7 @@ export async function setReminder(time: string | null): Promise<void> {
 export async function observeReminderTap(listener: () => void): Promise<() => void> {
   if (!Capacitor.isNativePlatform()) return () => {};
   const handle = await LocalNotifications.addListener("localNotificationActionPerformed", event => {
-    if (event.notification.id === NOTIFICATION_ID) listener();
+    if (event.notification.id === DAILY_REVIEW_NOTIFICATION_ID) listener();
   });
   return () => { void handle.remove(); };
 }

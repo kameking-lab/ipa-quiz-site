@@ -1,6 +1,6 @@
 "use client";
 
-import { nativeRequestHeaders } from "@/mobile/shared/contracts";
+import { nativeClient, nativeRequestHeaders } from "@/mobile/shared/contracts";
 import { useEffect, useState, type ReactNode } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
@@ -158,6 +158,8 @@ export function PlanCreateSheet({ open, onOpenChange, items, initialExam, initia
     if (!savePacePlan(plan)) { setError("保存できませんでした。端末の保存設定を確認してください。"); return; }
     onCreated(plan);
     onOpenChange(false);
+    if (!editing && nativeClient()) void import("@/mobile/src/exam-date-reminders")
+      .then(({ selectFirstPlanQualification }) => selectFirstPlanQualification(plan.exam)).catch(() => {});
   }
   const fields = (
       <div className="mt-4 space-y-3">

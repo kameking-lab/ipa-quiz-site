@@ -5,6 +5,8 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { pageQualifications } from "../shared/qualification-context";
 import { qualificationTargets, qualificationUrl, todayJst, type CalendarDraft, type QualificationTarget } from "../shared/qualification-schedules";
 import { addQualificationEvent, fetchQualificationSchedules, openQualificationUrl } from "./qualification-platform";
+import { readExamDateReminders, selectExamDateQualification, supportsExamDateReminders } from "./exam-date-reminders";
+import { NOTIFICATION_SETTINGS_MESSAGE } from "./study-reminders";
 
 const services = { fetch: fetchQualificationSchedules, add: addQualificationEvent, open: openQualificationUrl, source: async (url: string) => { await Browser.open({ url }); } };
 const actionClass = "min-h-11 rounded-lg border px-3 py-2 text-left disabled:opacity-50";
@@ -27,6 +29,11 @@ export function QualificationActions({ target, service = services }: { target: Q
       const fresh = await service.fetch(target);
       if (current === generation.current) { setEvents(fresh); setLoaded(true); }
     })}>{busy ? "確認中…" : "試験日・申込締切を取得・再確認"}</button>
+    {target.calendarScope === "specific" && supportsExamDateReminders() && <button type="button" className={actionClass} disabled={busy} onClick={() => void run(async () => {
+      await selectExamDateQualification(target.id);
+      const setting = await readExamDateReminders();
+      setNotice(setting.blocked ? NOTIFICATION_SETTINGS_MESSAGE : "この資格の日程通知をオンにしました。");
+    })}>この資格の日程を通知する</button>}
     {target.calendarScope !== "specific" && <p>級・区分を特定できる確定日程がないため、追加できません。資格ページで確認してください。</p>}
     {loaded && events.length === 0 && <p>追加できる確定日程はありません。未発表・目安・過去・確認期限切れの日程は追加できません。</p>}
     {events.map(event => <div key={event.id} className="space-y-1 border-t py-2">

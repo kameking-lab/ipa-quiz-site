@@ -94,8 +94,10 @@ jobs:
       - name: Check playback and calendar rules
         working-directory: mobile
         run: |
-          xcrun swiftc ios-assets/StudyPlaybackRules.swift tests/ios104/PlaybackRuleChecks.swift -o build/ios104-rules
+          xcrun swiftc ios-assets/StudyPlaybackRules.swift ios-assets/StudyWidgetData.swift tests/ios104/PlaybackRuleChecks.swift -o build/ios104-rules
           build/ios104-rules | tee build/ios104-simulator/remote-command-tests.log
+          xcrun swiftc ios-assets/AppUpdateCheck.swift tests/ios104/AppUpdateChecks.swift -o build/ios105-update-rules
+          build/ios105-update-rules | tee build/ios104-simulator/app-update-tests.log
 
       - name: Run the iPhone journey
         working-directory: mobile

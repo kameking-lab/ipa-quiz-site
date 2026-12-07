@@ -1,9 +1,10 @@
 import type { ActionPerformed, LocalNotificationSchema, ScheduleOptions } from "@capacitor/local-notifications";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createPacePlan, type PacePlan } from "@/lib/study-plan/pace";
+import { examDateNotifications } from "../shared/exam-date-reminders";
 import {
   changeStudyReminder, clearStudyReminders, observeStudyReminderTap, readStudyReminder, refreshStudyReminders,
-  scheduleFreePracticeReminder, startWebStudyReminders, supportsStudyReminders,
+  scheduleFreePracticeReminder, startWebStudyReminders, supportsStudyReminders, syncExamDateNotifications,
 } from "../src/study-reminders";
 
 const mocks = vi.hoisted(() => ({
@@ -58,6 +59,21 @@ beforeEach(() => {
 });
 
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+it("reserves available notification slots and cancels only exam notices when turned off", async () => {
+  for (let id = 100; id < 162; id++) pending.set(id, { ...legacy, id });
+  const notices = examDateNotifications([{
+    kind: "deadline", title: "申込締切", id: "exam-deadline", qualificationId: "care-worker",
+    startDay: "2026-12-01", validUntil: "2026-12-01",
+  }], now);
+  await syncExamDateNotifications(notices);
+  expect(pending.size).toBe(64);
+  expect(pending.has(notices[0].id)).toBe(true);
+  expect(pending.has(notices[1].id)).toBe(false);
+  await syncExamDateNotifications([]);
+  expect(pending.size).toBe(63);
+  expect(pending.get(legacy.id)).toEqual(legacy);
+});
 
 it("reserves tomorrow only once on the supported app and skips a disabled reminder", async () => {
   mocks.device.isPluginAvailable.mockReturnValue(true);

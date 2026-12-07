@@ -15,6 +15,9 @@ import { hydrateImages } from "./images";
 import { persistStudy, restoreStudy, studyOwner } from "./portable-storage";
 import { isOnline, observeConnection, observeReminderTap, setReminder } from "./platform";
 import { observeStudyReminderTap, refreshStudyReminders } from "./study-reminders";
+import { observeStudyWidgetLink, startStudyWidget } from "./study-widget";
+import { startExamDateReminders } from "./exam-date-reminders";
+import { ExamDateReminderControl } from "./ExamDateReminderControl";
 import { observeLogin } from "./login";
 import { refreshDeviceRights } from "./refresh-rights";
 import { applyDeviceTheme } from "./theme";
@@ -71,6 +74,7 @@ function App({ offlineFallback = false }: { offlineFallback?: boolean }) {
     void downloads.list().then(v=>{ if(!disposed) setSaved(v); }).catch(log("saved index"));
     void downloads.rights().then(async r=>{
       const id=await studyOwner(r?.access.userId??null);await restoreStudy(id);markReady(id);
+      if (!disposed) keep(startStudyWidget(log("study widget")));
     }).catch(error=>{
       // The app must stay usable: study online, but do not overwrite history we could not read.
       log("study restore")(error);persistAllowed.current=false;markReady(null);
@@ -192,6 +196,7 @@ function App({ offlineFallback = false }: { offlineFallback?: boolean }) {
       <ul className="native-list">{results.map(e=><li key={e.code}><button className="native-exam" onClick={()=>setSelected(e)}><span className="min-w-0 flex-1 break-words">{e.name}</span><span className="shrink-0 text-xs text-muted-foreground">{saved[e.code]?"保存済み · ":""}{e.count.toLocaleString()}問</span></button></li>)}</ul>
       {!results.length&&<p className="text-sm text-muted-foreground">該当する資格がありません。</p>}
     </section>
+    <ExamDateReminderControl offline />
     <section aria-labelledby="reminder-title" className="native-card space-y-3">
       <h2 id="reminder-title" className="font-bold">毎日の学習通知</h2>
       <label className="flex items-center gap-3 text-sm"><span className="shrink-0">時刻</span><input className="min-h-11 min-w-0 flex-1 rounded-xl border border-border bg-background px-3" type="time" value={time} onChange={e=>setTime(e.target.value)}/></label>
@@ -255,10 +260,12 @@ async function start() {
   // A notification can launch the bundled document before the online UI exists.
   let booting = true;
   let destination = "/";
-  void observeStudyReminderTap(path => {
+  const open = (path: string) => {
     if (booting) destination = path;
     else location.replace(ORIGIN + path);
-  }).catch(log("study reminder tap"));
+  };
+  void observeStudyReminderTap(open).catch(log("study reminder tap"));
+  await step("study widget link", async () => { await observeStudyWidgetLink(open, true); });
   // Install native ad-host blocking before any UI/deep-link can leave the shell.
   // Never rejects: on failure ads simply stay disabled.
   await step("privacy preparation",prepareTrackingPrivacy);
@@ -277,6 +284,7 @@ async function start() {
   }
   booting = false;
   void refreshStudyReminders().catch(log("study reminders"));
+  startExamDateReminders(log("exam date reminders"));
   const root = createRoot(document.getElementById("root")!);
   root.render(<StartupBoundary><App offlineFallback={recentHandoffFailed()}/></StartupBoundary>);
 }

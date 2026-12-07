@@ -4,6 +4,10 @@ export interface QualificationTarget { id: string; name: string; calendarScope: 
 export function qualificationTargets(code: string): QualificationTarget[] {
   return (links as Record<string, QualificationTarget[]>)[code] ?? [];
 }
+export function qualificationTargetById(id: string) {
+  return Object.values(links).flat().find(target => target.id === id && target.calendarScope === "specific");
+}
+
 export function qualificationUrl(id: string): string {
   if (!/^[a-z0-9][a-z0-9-]{0,99}$/.test(id)) throw new Error("資格IDが不正です。");
   return `${QUALIFICATION_ORIGIN}/shikaku/${id}`;
@@ -22,6 +26,7 @@ function safeSource(value: unknown): value is string {
   try { const u = new URL(value); return u.protocol === "https:" && !!u.hostname && !u.username && !u.password && !u.port; } catch { return false; }
 }
 export interface CalendarDraft {
+  kind: "exam" | "deadline";
   id: string; qualificationId: string; title: string; startDay: string; endDay: string;
   sourceUrl: string; verifiedAt: string; validUntil: string; notes: string;
 }
@@ -49,12 +54,12 @@ export function confirmedSchedules(value: unknown, target: QualificationTarget, 
     if (validDay(s.examStartAt) && validDay(s.examEndAt) && s.examStartAt > s.examEndAt) continue;
     const examEnd = s.examEndAt ?? s.examStartAt;
     if (validDay(examEnd) && validDay(s.resultAnnouncementAt) && examEnd > s.resultAnnouncementAt) continue;
-    const add = (kind: string, label: string, day: unknown, end: unknown, source = s.officialUrl, verified = s.sourceVerifiedAt, suffix = "") => {
+    const add = (kind: CalendarDraft["kind"], label: string, day: unknown, end: unknown, source = s.officialUrl, verified = s.sourceVerifiedAt, suffix = "") => {
       if (!validDay(day) || day < today || !safeSource(source) || !validDay(verified) || verified > today) return;
       if (end != null && (!validDay(end) || end < day)) return;
       const last = validDay(end) ? end : day;
       const title = `${target.name} ${String(s.sessionLabel ?? "")} ${label}${suffix}`.trim();
-      events.push({ id: `${s.id}:${kind}:${suffix}`, qualificationId: target.id, title, startDay: day, endDay: nextDay(last),
+      events.push({ kind, id: `${s.id}:${kind}:${suffix}`, qualificationId: target.id, title, startDay: day, endDay: nextDay(last),
         sourceUrl: source, verifiedAt: verified, validUntil: s.sourceValidUntil as string,
         notes: `出典：${source}\n情報提供：${qualificationUrl(target.id)}\n出典確認日：${verified}\n日程確認期限：${s.sourceValidUntil}\n${kind === "exam" ? "試験日" : "申込締切"}。終日の予定です。締切時刻・申込方法・会場は出典で確認してください。` });
     };

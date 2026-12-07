@@ -5,12 +5,15 @@ import { Membership } from "./purchases";
 import { setReminder } from "./platform";
 import { clearFreePracticeReminder, clearStudyReminders } from "./study-reminders";
 import { studyListening, supportsStudyListening } from "./study-listening";
+import { clearStudyWidget } from "./study-widget";
+import { clearExamDateReminders } from "./exam-date-reminders";
 import { Filesystem,Directory } from "@capacitor/filesystem";
 export async function deleteDeviceData(){
   await downloads.invalidate();
   // Explicit device-data deletion clears all saved accounts on this device.
   for(const code of Object.keys(await downloads.list()))await downloads.remove(code);
   await deleteStudy();
+  const nativeStudyCleanup = await Promise.allSettled([clearStudyWidget(), clearExamDateReminders()]);
   const {keys}=await Preferences.keys();
   for(const key of keys)if(key.startsWith("kakomon:")&&key!=="kakomon:deletion-epoch:v1")await Preferences.remove({key});
   // Also remove interrupted/orphaned files that never entered the committed index.
@@ -23,4 +26,6 @@ export async function deleteDeviceData(){
   await clearStudyReminders();
   await clearFreePracticeReminder();
   if(supportsStudyListening())await studyListening.clearSaved();
+  const failure = nativeStudyCleanup.find(result => result.status === "rejected");
+  if (failure?.status === "rejected") throw failure.reason;
 }

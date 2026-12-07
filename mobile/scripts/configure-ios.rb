@@ -2,6 +2,7 @@
 require 'xcodeproj'
 require 'json'
 require_relative 'ios-ads-config'
+require_relative 'ios-widget-project'
 bundle_id = 'jp.kakomon-ai.app'
 project = Xcodeproj::Project.open('ios/App/App.xcodeproj')
 target = project.targets.find { |item| item.name == 'App' }
@@ -29,6 +30,10 @@ listening_source = group.files.find { |file| file.path == 'StudyListening.swift'
 target.source_build_phase.add_file_reference(listening_source, true)
 rules_source = group.files.find { |file| file.path == 'StudyPlaybackRules.swift' } || group.new_file('StudyPlaybackRules.swift')
 target.source_build_phase.add_file_reference(rules_source, true)
+%w[AppUpdateCheck.swift AppUpdateNotice.swift].each do |name|
+  source = group.files.find { |file| file.path == name } || group.new_file(name)
+  target.source_build_phase.add_file_reference(source, true)
+end
 tracking_source = group.files.find { |file| file.path == 'TrackingTransparencyPlugin.swift' } || group.new_file('TrackingTransparencyPlugin.swift')
 target.source_build_phase.add_file_reference(tracking_source, true)
 banner_source = group.files.find { |file| file.path == 'NativeBannerAds.swift' } || group.new_file('NativeBannerAds.swift')
@@ -60,6 +65,7 @@ project.root_object.attributes['TargetAttributes'] ||= {}
 project.root_object.attributes['TargetAttributes'][target.uuid] ||= {}
 project.root_object.attributes['TargetAttributes'][target.uuid]['SystemCapabilities'] ||= {}
 project.root_object.attributes['TargetAttributes'][target.uuid]['SystemCapabilities']['com.apple.InAppPurchase'] = { 'enabled' => 1 }
+IosWidgetProject.configure(project, target, group, version, build_number)
 project.save
 plist_path = 'ios/App/App/Info.plist'
 plist = Xcodeproj::Plist.read_from_path(plist_path)
