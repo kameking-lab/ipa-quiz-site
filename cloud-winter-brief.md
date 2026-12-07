@@ -1,13 +1,22 @@
-# 1〜4月の国家試験：足りない年度を足す（2026-12-04）
+# 1〜4月の国家試験の年度補充（2026-12-08）
 
-あなたは薄い監督役。自分で内容を書かず、Codex（API キー、使った分だけクレジットが減る）に作業させ、自分の出力は最小にする。
-共通の決まりは `git show origin/ops/cloud-qual-brief:$(git ls-tree --name-only -r origin/ops/cloud-qual-brief | grep cloud-qual-brief.md)` を読み、次の点だけ読み替える。
-- 作る人：`codex exec -m gpt-6.2-sol -c model_reasoning_effort=medium`。見る人：`codex exec -m gpt-6.2-astra -c model_reasoning_effort=medium -s read-only`（1回分につき1回。直した後は、直した問題だけをもう1回）。
-- 「直近2回」ではなく、TASK に書いた回だけを足す。既にある資格への追加で、資格は新しく作らない。既存の年度ファイルの形・科目分け・出典の書き方に合わせる。
-- 公式PDFは origin のブランチ ops/source-pdfs-20261204 の `<slug>/<回>/` にある（manifest.json つき）。外へ取りに行かない。足りないものは報告に書いて次へ進む。
-- むだ使いをしない：1回の Codex で1回分だけ作る。PDF 全部を何度も読ませず、科目ごとに読む。会話を20万トークンより長くしない（長くなったら新しい実行で続きから）。同じ失敗を2回したら止めて報告する。
-- 解説は、正解の理由と、知識になる誤りの選択肢の理由。定型文・水増しは不可。法令・制度は「出題時点」と、今変わっている点が確かなら一言。
-- 図・表・事例文の共有が要る問題は、既存の仕組み（共有の事例文、hasImage）に合わせる。公式に採点除外・複数正答の問題は、既存の扱いに合わせる。
-- 検査：公式PDFの正答表から機械で抜いた正答と全問照合（0件不一致）、問題数の照合、pnpm validate:questions --exam=<slug>、型チェック、関係するテスト。build・デプロイ・PR・main への push はしない。
-- 1回分が終わるごとにコミットして claude/ ブランチへ push。コミット文の最後に「Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>」。
-- 最後に、足した回・問題数・除外と理由・ブランチ名を日本語で短く返信する。秘密値は出さない。
+クラウド環境 `codex-worker` の `ipa-quiz-site` で実行する。TASK に指定された既存資格の1回分を1セッションで扱う。監督役は対象・差分・検査を管理し、作成と独立レビューは別の Codex 実行に任せる。
+
+## 対象回と原典
+
+1. `git log --oneline -5`、`git status --short --branch`、最新の `origin/main` を確認する。資格の `data/questions/<slug>/index.ts`、`data/qualification-staging`、`data/exam-library`、同じ回の進行中のブランチを比較する。表示年度と実施年・回次を対応させ、既存の設問を再作成しない。一部収録なら不足範囲だけを扱う。
+2. `ops/source-pdfs-20261204` に対象回の `manifest.json` があれば、試験・回次・科目と SHA-256 を確認して使う。不足資料は TASK の公式PDFと公式一覧から取得する。公式サイトへのアクセス間隔は1秒以上とし、問題・正答・別冊・公式訂正と採点上の扱いをそろえる。公式正答がHTML表ならその表を使う。資料不足やアクセス制限で整合性を確認できない範囲は、該当URLと番号を記録する。
+
+## データ追加
+
+- 作成は `codex exec -m gpt-6.2-sol -c model_reasoning_effort=medium -s workspace-write -C "$PWD" - < /tmp/task.txt`。原典と合格条件を依頼文に入れる。PDFは科目ごとに確認し、20万トークンを超えそうなら引き継ぎを残して区切る。同じ失敗が2回続いたら原因と対象を報告する。
+- 近接回の登録・データ形式を踏襲する。`year`、`season`、`session`、`qNumber`、必要な `part` で重複を確認する。問題文・肢・公式 `answer` は原典どおりとし、`sourcePdfUrl` と `sourceAnswerUrl`、取得済みなら既存の固定出典フィールドを付ける。公式の複数正答、全員正解、採点除外、共有事例、必要な図・別冊は資格の既存方式に合わせる。図には `hasImage` と既存形式の代替テキストを付ける。
+- 全肢の正誤と理由を独自の文章で書く。法令・制度は出題時点を示し、現行の扱いは公式根拠が確認できたものを補う。疑義や誤植は公式の本文・正答を維持し、解説に短く注記する。課金、AI設定、他資格に変更を広げない。
+
+## 検査と引き渡し
+
+1. 公式正答表から別に抽出・転記した正答と、全問を公式番号・枝番で突合して不一致0件を確認する。公式問題数と既存・追加・採点除外・資料不足の内訳を一致させる。本文・肢・図と解説も原典で確認する。
+2. Node 22とリポジトリ指定のpnpmで `pnpm install --frozen-lockfile --prefer-offline`。公開データは `pnpm validate:questions --exam=<slug>` で対象件数が正であること、スキーマ・公開品質ゲートのエラー0件を確認する。非公開データは登録済みの `pnpm validate:questions --staging=<id>` または専用検査で、対象ファイルを実際に検査したことを確認する。対応する検査がなければ記録する。新規差分に既存の品質例外を流用しない。
+3. `pnpm exec tsx --tsconfig scripts/tsconfig.question-corpus.json scripts/audit-explanation-vs-answer.ts` で公式正答を否定する解説を監査する。全体監査に加え、1で対象差分を照合する。対象のローダー・年度一覧・画像の関連テストは `pnpm exec vitest run <対象> --maxWorkers=1`。型検査はクラウドで `NODE_OPTIONS=--max-old-space-size=6144 pnpm typecheck` を通す。Windowsの共有機では型検査を実行しない。
+4. 監督役は別プロセスで `codex exec -m gpt-6.2-astra -c model_reasoning_effort=medium -s read-only -C "$PWD" - < /tmp/review-task.txt` を実行する。公式資料と差分を独立に照合し、問番号付きでPASS/FAILを記録する。修正後は修正問と影響を受ける共通素材を再レビューする。
+5. 監督役が `reports/cloud-<slug>-<回>.md` に回次・追加問数・出典・除外・検査結果を記録し、コミットして当該セッションの `claude/*` へ push する。コミット末尾は `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`。PR、mainへのpush、ビルド、デプロイ、Vercel操作は行わない。返信に回次・追加数・除外と理由・検査結果・コミットとブランチ名を記す。秘密値は出力しない。
