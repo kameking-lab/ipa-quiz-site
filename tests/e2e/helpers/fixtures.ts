@@ -4,10 +4,8 @@ import { test as base, type BrowserContext } from "@playwright/test";
 export * from "@playwright/test";
 
 /**
- * Free web visitors get the real AdSense script. On CI that brings in ad
- * iframes, overlays and vignettes: a vignette can send a just-clicked page back
- * (history.back) and a same-origin ad iframe re-runs the test's init scripts,
- * wiping localStorage that the test has just saved. Neither is what a spec checks.
+ * Keep test contexts off the live ad network even when a spec exercises an
+ * ad-eligible origin. Specs can serve a fake script from a more specific route.
  */
 export const AD_NETWORK = /^https:\/\/([a-z0-9-]+\.)*(googlesyndication\.com|doubleclick\.net|adtrafficquality\.google|fundingchoicesmessages\.google\.com)\//;
 

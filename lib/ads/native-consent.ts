@@ -1,5 +1,6 @@
 import { nativeClient } from "@/mobile/shared/contracts";
 import { disableTrackingAds, enableTrackingAds, prepareTrackingPrivacy, requestTrackingPermission } from "@/mobile/src/tracking";
+import { isProductionAdBrowser } from "@/lib/ads/web-ads";
 
 interface ConsentMode {
   adStoragePurposeConsentStatus?: number;
@@ -59,7 +60,7 @@ let changeCurrent: (() => Promise<void>) | undefined;
 export const nativeAdsNavigation = { reload: () => window.location.reload() };
 
 export function startNativeAds(): Promise<void> {
-  if (!nativeClient()) return Promise.resolve();
+  if (!isProductionAdBrowser() || !nativeClient()) return Promise.resolve();
   return startup ??= initialize().catch(() => { update({ ...state, ready: false }); });
 }
 

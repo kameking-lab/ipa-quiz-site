@@ -3,10 +3,37 @@ import { WEB_ADS_SCRIPT_FAILED, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_URL } from "..
 
 test.use({ serviceWorkers: "block" });
 
+const productionOrigin = "https://www.kakomon-ai.jp";
+const productionPage = (path: string) => `${productionOrigin}${path}`;
 const tag = (page: Page) => page.locator(`#${WEB_ADS_SCRIPT_ID}`);
 const fakeAd = (page: Page) => page.locator("[data-test-auto-ad]");
 
-test.beforeEach(async ({ context }) => {
+test.beforeEach(async ({ baseURL, context }) => {
+  if (!baseURL) throw new Error("The ad tests require a loopback web server");
+  const upstreamOrigin = new URL(baseURL);
+  test.skip(!["localhost", "127.0.0.1"].includes(upstreamOrigin.hostname), "Ad tests require a loopback web server");
+
+  // Exercise the real browser hostname check while serving only the local build.
+  await context.route(url => url.origin === productionOrigin, async route => {
+    const requested = new URL(route.request().url());
+    const upstream = new URL(upstreamOrigin);
+    upstream.pathname = requested.pathname;
+    upstream.search = requested.search;
+    try {
+      const response = await route.fetch({ url: upstream.href, maxRedirects: 0 });
+      await route.fulfill({ response });
+    } catch (error) {
+      // Route handlers can still be forwarding prefetches when Playwright closes the page.
+      if (!(error instanceof Error) || !/Target page, context or browser has been closed|Fetch response has been disposed/.test(error.message)) {
+        throw error;
+      }
+    }
+  });
+  await context.addInitScript(origin => {
+    if (window === window.top && location.origin === origin) {
+      localStorage.setItem("ipa-quiz:onboarded:v1", "1");
+    }
+  }, productionOrigin);
   await context.route(WEB_ADS_SCRIPT_URL, route => route.fulfill({
     contentType: "text/javascript",
     body: `const ad = document.createElement("div");
@@ -19,6 +46,20 @@ test.beforeEach(async ({ context }) => {
   }));
 });
 
+test("keeps ad requests and placements out of the loopback site", async ({ page }) => {
+  const adRequests: string[] = [];
+  page.on("request", request => {
+    if (request.url() === WEB_ADS_SCRIPT_URL) adRequests.push(request.url());
+  });
+  await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled: false } }));
+  await page.goto("/about");
+  await expect(page.getByRole("link", { name: "月額プランの条件" })).toBeVisible();
+  await page.evaluate(() => new Promise<void>(resolve => requestIdleCallback(() => resolve())));
+  await expect(tag(page)).toHaveCount(0);
+  await expect(page.locator("ins.adsbygoogle")).toHaveCount(0);
+  expect(adRequests).toEqual([]);
+});
+
 test("loads once after the free result, including after client navigation", async ({ page }) => {
   let scriptRequests = 0;
   page.on("request", request => { if (request.url() === WEB_ADS_SCRIPT_URL) scriptRequests += 1; });
@@ -29,7 +70,7 @@ test("loads once after the free result, including after client navigation", asyn
     await route.fulfill({ json: { error: "sign_in_required" }, status: 401 });
   });
   const check = page.waitForRequest("**/api/billing/status");
-  await page.goto("/");
+  await page.goto(productionPage("/"));
   await check;
   await expect(tag(page)).toHaveCount(0);
   allow();
@@ -46,7 +87,7 @@ test("loads once after the free result, including after client navigation", asyn
 test("keeps the script out of a paid member's first page", async ({ page }) => {
   await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled: true } }));
   const checked = page.waitForResponse("**/api/billing/status");
-  await page.goto("/about");
+  await page.goto(productionPage("/about"));
   await checked;
   await page.evaluate(() => new Promise<void>(resolve => requestIdleCallback(() => resolve())));
   await expect(tag(page)).toHaveCount(0);
@@ -65,7 +106,7 @@ test("allows the seasonal home hero to paint before ads", async ({ page }) => {
   await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled: false } }));
   const imageRequested = page.waitForRequest(background);
   const membershipChecked = page.waitForResponse("**/api/billing/status");
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.goto(productionPage("/"), { waitUntil: "domcontentloaded" });
   try {
     await Promise.all([imageRequested, membershipChecked]);
     await page.evaluate(() => new Promise<void>(resolve => requestIdleCallback(() => resolve())));
@@ -81,7 +122,7 @@ test("allows the seasonal home hero to paint before ads", async ({ page }) => {
 test("keeps the script out of the app WebView", async ({ page }) => {
   await page.addInitScript(() => { if (window !== window.top) return; Object.assign(window, { Capacitor: { isNativePlatform: () => true } }); });
   await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled: false } }));
-  await page.goto("/about");
+  await page.goto(productionPage("/about"));
   await expect(page.locator("html")).toHaveClass(/\bnative-app\b/);
   await expect(tag(page)).toHaveCount(0);
 });
@@ -89,7 +130,7 @@ test("keeps the script out of the app WebView", async ({ page }) => {
 for (const path of ["/quiz?mode=random&exam=ap&limit=3", "/auth/signin", "/billing/terms", "/settings", "/q/ad-test-missing/2009-spring/am/q1"]) {
   test(`keeps the script out of ${path}`, async ({ page }) => {
     await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled: false } }));
-    await page.goto(path);
+    await page.goto(productionPage(path));
     await expect(page).toHaveURL(url => url.pathname === path.split("?")[0]);
     await page.evaluate(() => new Promise<void>(resolve => requestIdleCallback(() => resolve())));
     await expect(tag(page)).toHaveCount(0);
@@ -98,7 +139,7 @@ for (const path of ["/quiz?mode=random&exam=ap&limit=3", "/auth/signin", "/billi
 
 test("clears a running script on a client-side transition to billing", async ({ page }) => {
   await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled: false } }));
-  await page.goto("/about");
+  await page.goto(productionPage("/about"));
   await expect(fakeAd(page)).toBeVisible();
   const documentRequest = page.waitForRequest(request => request.isNavigationRequest() &&
     new URL(request.url()).pathname === "/billing/terms");
@@ -112,7 +153,7 @@ test("clears a running script on a client-side transition to billing", async ({ 
 test("keeps client navigation after a blocked script", async ({ page }) => {
   await page.route(WEB_ADS_SCRIPT_URL, route => route.abort());
   await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled: false } }));
-  await page.goto("/about");
+  await page.goto(productionPage("/about"));
   await expect(tag(page)).toHaveAttribute(WEB_ADS_SCRIPT_FAILED, "");
   await page.getByRole("link", { name: "月額プランの条件" }).click();
   await expect(page).toHaveURL(/\/billing\/terms$/);
@@ -123,7 +164,7 @@ test("keeps client navigation after a blocked script", async ({ page }) => {
 test("clears ads when purchase confirmation in another tab changes eligibility", async ({ context, page }) => {
   let entitled = false;
   await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled } }));
-  await page.goto("/about");
+  await page.goto(productionPage("/about"));
   await expect(fakeAd(page)).toBeVisible();
   const reload = page.waitForRequest(request => request.isNavigationRequest() &&
     new URL(request.url()).pathname === "/about");
@@ -135,9 +176,13 @@ test("clears ads when purchase confirmation in another tab changes eligibility",
       entitled = true;
       return route.fulfill({ json: { entitled, purchase: { id: order, status: "paid" } } });
     });
-  await purchase.goto(`/billing/success?order=${order}`);
-  await expect(purchase.getByRole("heading", { name: "購入が完了しました" })).toBeVisible();
-  await expect(tag(purchase)).toHaveCount(0);
+  try {
+    await purchase.goto(productionPage(`/billing/success?order=${order}`));
+    await expect(purchase.getByRole("heading", { name: "購入が完了しました" })).toBeVisible();
+    await expect(tag(purchase)).toHaveCount(0);
+  } finally {
+    await purchase.close();
+  }
 
   await reload;
   await page.waitForLoadState("load");

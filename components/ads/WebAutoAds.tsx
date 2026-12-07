@@ -6,7 +6,7 @@ import { nativeClient } from "@/mobile/shared/contracts";
 import { onBrowserIdle } from "@/lib/performance/browser-idle";
 import { SYNC_SESSION_CHANGED } from "@/lib/sync/session-observation";
 import {
-  discardWebAds, hasFreeWebAccess, isWebAdPath, mayHaveWebAds, WEB_ADS_ERROR_PAGE_ID,
+  discardWebAds, hasFreeWebAccess, isProductionAdBrowser, isWebAdPath, mayHaveWebAds, WEB_ADS_ERROR_PAGE_ID,
   WEB_ADS_MEMBERSHIP_CHANNEL, WEB_ADS_RELOADING, WEB_ADS_SCRIPT_FAILED, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_URL,
 } from "@/lib/ads/web-ads";
 
@@ -52,6 +52,7 @@ export function WebAutoAds() {
   const excluded = !pathname || !isWebAdPath(pathname);
 
   useEffect(() => {
+    if (!isProductionAdBrowser()) return;
     const root = document.documentElement;
     if (nativeClient() || root.classList.contains("native-app")) return;
     if (excluded) {
