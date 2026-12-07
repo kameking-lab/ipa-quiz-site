@@ -9,6 +9,9 @@ import { canonicalExamCode } from "./exam-aliases";
 import type { HistoryStore } from "@/lib/storage/history";
 import { weakQuestionStatus } from "@/lib/study-plan/pace";
 import { usesNumberedChoices } from "./display";
+import { compareInOrderQuestions } from "./pool-filters";
+
+export { compareInOrderQuestions } from "./pool-filters";
 
 
 
@@ -24,13 +27,6 @@ export function isPlaceholderExplanation(q: Question): boolean {
  */
 export function isPracticeReadyQuestion(q: Question): boolean {
   return !q.officialScoring && q.publicAllowed !== false && !isReferenceOnlyQuestionId(q.id) && !nativeBQuestionIssue(q) && !numericQuestionIssue(q) && !orderingQuestionIssue(q) && !hasUnrenderableContent(q) && !q.needsReview && !isPlaceholderExplanation(q);
-}
-
-export function compareInOrderQuestions(a: Question, b: Question, filter: Pick<QuizFilter, "exam" | "year" | "session">): number {
-  const bookletOrder = filter.exam === "ishi" && filter.year !== undefined && !filter.session
-    ? a.session.localeCompare(b.session)
-    : 0;
-  return bookletOrder || a.qNumber - b.qNumber;
 }
 
 export function isPlanScorableQuestion(q: Question): boolean {

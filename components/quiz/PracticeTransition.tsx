@@ -19,14 +19,20 @@ import dynamic from "next/dynamic";
 import { FreePracticeReminder } from "./FreePracticeReminder";
 const FeedbackUnlock = dynamic(() => import("./FeedbackUnlock").then(m => m.FeedbackUnlock), { ssr: false });
 
-export function PracticeLoading({ index = 0, total = 0 }: { index?: number; total?: number }) {
+export function PracticeLoading({ index = 0, total = 0, showSkeleton = true }: {
+  index?: number; total?: number; showSkeleton?: boolean;
+}) {
   // Quick loads (the usual case) show nothing; slower ones show the outline of
   // the question (skeleton) instead of a message, so nothing jumps on arrival.
   const [visible, setVisible] = useState(false);
-  useEffect(() => { const timer = setTimeout(() => setVisible(true), 150); return () => clearTimeout(timer); }, []);
+  useEffect(() => {
+    if (!showSkeleton) return;
+    const timer = setTimeout(() => setVisible(true), 150);
+    return () => clearTimeout(timer);
+  }, [showSkeleton]);
   return <div className="min-h-[100dvh]" role="status" aria-live="polite" aria-busy="true">
     <span className="sr-only">{total > 0 ? `${Math.min(index + 1, total)}問目 / ${total}問を読み込んでいます` : "問題を読み込んでいます"}</span>
-    {visible && <QuestionSkeleton />}
+    {showSkeleton && visible && <QuestionSkeleton />}
   </div>;
 }
 

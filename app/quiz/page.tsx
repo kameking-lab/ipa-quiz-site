@@ -1,15 +1,8 @@
-import { defaultPracticeSession, parsePracticeSession, quizBackHref, PRACTICE_SESSIONS } from "@/lib/questions/practice-session";
-import { allowsAnnualQuiz, requiresAnnualQuiz } from "@/lib/questions/annual-quiz";
-import { PracticeSessionTabs } from "@/components/quiz/PracticeSessionTabs";
-import { ALL_QUIZ_EXAM_CODES, EXAM_CONFIGS } from "@/lib/exam-config";
 import type { Metadata } from "next";
-import type { ExamCode, QuizFilter, QuizMode, Season } from "@/lib/questions/types";
-import { getExplicitPoolIds, getPoolIds } from "@/lib/questions/pool-server";
-import { answerInputIssue } from "@/lib/questions/answer-input";
-import { getQuestionsForExam } from "@/lib/questions/get-questions";
-import { QuizClient } from "./QuizClient";
-import { redirect } from "next/navigation";
 import { practiceGateEnabled } from "@/lib/billing/practice-access";
+import { quizPoolRevision } from "@/lib/questions/quiz-pool-build";
+import { quizPoolBootstrapScript } from "./pool-bootstrap";
+import { QuizFromUrl } from "./QuizFromUrl";
 
 // /quiz is the interactive quiz player (app shell), not an SEO landing.
 // next.config.ts 308-redirects bare /quiz to "/" (no `mode` query), so the
@@ -32,141 +25,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-interface SearchParams {
-  mode?: string;
-  scope?: string;
-  reviewKind?: string;
-  exam?: string;
-  examGroup?: string;
-  year?: string;
-  season?: string;
-  session?: string;
-  topic?: string;
-  category?: string;
-  categoryGroup?: string;
-  calc?: string;
-  order?: string;
-  question?: string;
-  /**
-   * Optional pool cap. The home "3問だけ試す" CTA and the onboarding tour send
-   * `limit=3` for the '3問体験' flow; without this server-side slice the
-   * QuizPlayer's progress counter said '1問目 / 80問中' instead of '1問目 / 3問中'.
-   */
-  limit?: string;
-  returnTo?: string;
-  source?: string;
-  mock?: string;
-  ids?: string | string[];
-  /** Serialized /search filters, retained for diagnostics and shareability. */
-  search?: string;
-}
-
-const VALID_MODES: QuizMode[] = ["random", "year", "topic", "review", "unanswered", "weakness"];
-const MODE_LABELS: Record<QuizMode, string> = {
-  random: "ランダム",
-  year: "年度別",
-  topic: "分野別",
-  review: "復習",
-  unanswered: "未回答",
-  weakness: "苦手",
-};
-
-export default async function QuizPage({
-  searchParams,
-}: {
-  searchParams: Promise<SearchParams>;
-}) {
-  const sp = await searchParams;
-  const isWeaknessPool = sp.source === "weakness";
-  const mode = (isWeaknessPool ? "year" : VALID_MODES.includes(sp.mode as QuizMode) ? sp.mode : "random") as QuizMode;
-
-
-  const examGroup = sp.examGroup
-    ? (sp.examGroup
-        .split(",")
-        .map((s) => s.trim())
-        .filter((s): s is ExamCode => ALL_QUIZ_EXAM_CODES.includes(s as ExamCode)))
-    : undefined;
-  const categoryGroup = sp.categoryGroup
-    ? sp.categoryGroup
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean)
-    : undefined;
-
-  const exam: ExamCode = ALL_QUIZ_EXAM_CODES.includes(sp.exam as ExamCode) ? sp.exam as ExamCode : "ap";
-  // A weakness session uses explicit IDs from the existing published question
-  // pool. The restrictions below still apply to ordinary annual sessions.
-  if (!isWeaknessPool && requiresAnnualQuiz(exam) &&
-      (mode !== "year" || !allowsAnnualQuiz(exam, sp.year ?? "", sp.season ?? "", sp.session ?? ""))) {
-    redirect(`/${exam}`);
-  }
-  const isSearchPool = sp.source === "search";
-  const isExplicitPool = isSearchPool || isWeaknessPool;
-  const isIshiEdition = exam === "ishi" && mode === "year" && sp.scope === "edition" && !!sp.year && sp.season === "annual";
-  const session = isExplicitPool || (mode === "review" && sp.scope === "exam")
-    ? undefined
-    : parsePracticeSession(sp.session) ?? (isIshiEdition || examGroup?.length || sp.category || sp.categoryGroup || sp.topic ? undefined : defaultPracticeSession(exam, sp.year ? Number(sp.year) : undefined));
-  const examQuestions = isExplicitPool ? [] : await getQuestionsForExam(exam);
-  const sessionOptions = exam === "ishi" ? EXAM_CONFIGS.ishi.sessions.map(({ session }) => session) : PRACTICE_SESSIONS;
-  const sessions = sessionOptions.filter((s) => examQuestions.some((q) => q.session === s && (!sp.year || q.year === Number(sp.year)) && (!sp.season || q.season === sp.season) && !answerInputIssue(q)));
-  const filter: QuizFilter = {
-    mode,
-    exam: examGroup?.length ? undefined : exam,
-    examGroup,
-    year: sp.year ? Number(sp.year) : undefined,
-    season: sp.season as Season | undefined,
-    session,
-    topicTag: sp.topic,
-    category: sp.category,
-    categoryGroup,
-    calculationOnly: sp.calc === "1",
-    inOrder: sp.order === "1",
-  };
-
-  // Search-origin sessions carry an exact, bounded set. Invalid or stale IDs
-  // are discarded and an invalid payload fails closed to the empty state.
-  const fullPoolIds = isExplicitPool
-    ? await getExplicitPoolIds(sp.ids ?? "", isWeaknessPool ? exam : undefined)
-    : await getPoolIds(filter);
-  // Honor the optional limit query (the home 3問体験 CTA sends limit=3).
-  // Cap at 200 so a malformed value cannot make the page hang.
-  const limit = sp.limit ? Math.max(1, Math.min(200, Number(sp.limit) || 0)) : 0;
-  const poolIds = limit > 0 ? fullPoolIds.slice(0, limit) : fullPoolIds;
-  const backHref = isWeaknessPool ? `/me?${new URLSearchParams({ exam })}` : quizBackHref({ exam, mode, returnTo: sp.returnTo });
-
-  let categoryById: Record<string, string> | undefined;
-  if (mode === "weakness") {
-    const examQuestions = await getQuestionsForExam(exam);
-    categoryById = {};
-    for (const q of examQuestions) categoryById[q.id] = q.category;
-  }
-
+export default function QuizPage() {
+  const revision = quizPoolRevision();
   return (
     <>
-      <h1 className="sr-only">
-        {isWeaknessPool ? "弱点レポートの復習" : isSearchPool
-          ? "検索結果から選んだ過去問演習"
-          : `${EXAM_CONFIGS[exam].nameFull} ${MODE_LABELS[mode]}過去問演習`}
-      </h1>
-      {!isExplicitPool && !examGroup?.length && sessions.length > 1 && (
-        <details className="mx-auto w-full max-w-2xl px-4 pt-3 text-sm [body:has([data-quiz-limit])_&]:hidden">
-          <summary className="min-h-11 cursor-pointer py-3">試験科目を選ぶ</summary>
-          <PracticeSessionTabs sessions={[...sessions]} selected={session} />
-        </details>
-      )}
-      <QuizClient
-        billingGateEnabled={practiceGateEnabled()}
-        poolIds={poolIds}
-        initialQuestionId={sp.question}
-        mode={mode}
-        backHref={backHref}
-        backLabel={isWeaknessPool ? "わたしの記録に戻る" : isSearchPool ? "検索結果に戻る" : undefined}
-        exam={isSearchPool ? "search" : exam}
-        categoryById={categoryById}
-        wrongOnly={mode === "review" && sp.reviewKind === "wrong"}
-        mockResultId={mode === "review" ? sp.mock : undefined}
-      />
+      <script dangerouslySetInnerHTML={{ __html: quizPoolBootstrapScript(revision) }} />
+      <QuizFromUrl revision={revision} billingGateEnabled={practiceGateEnabled()} />
     </>
   );
 }
