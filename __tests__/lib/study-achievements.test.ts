@@ -60,7 +60,8 @@ describe("milestone scheduling", () => {
     expect(daily).toMatchObject({ answered: 10, correct: 6, tenthAt: now + 9 });
     const input = { daily, ageDays: 1, at: now + 9, paid: false, streak: 0, passed: false, goalCount: 0 };
     expect(qualifiesForReview(input)).toBe("daily_ten");
-    expect(qualifiesForReview({ ...input, ageDays: 0 })).toBeNull();
+    expect(qualifiesForReview({ ...input, ageDays: 0 })).toBe("daily_ten");
+    expect(qualifiesForReview({ ...input, ageDays: 0, score: { answered: 10, correct: 6 }, streak: 4 })).toBe("daily_ten");
     expect(qualifiesForReview({ ...input, at: now + 10 })).toBeNull();
     expect(qualifiesForReview({ ...input, daily: dailyReviewProgress([...answers, answer("extra", false, 11)], day) })).toBeNull();
   });
@@ -70,6 +71,7 @@ describe("milestone scheduling", () => {
     const input = { daily, ageDays: 2, paid: false, streak: 0, passed: false, goalCount: 0 };
     const score = { answered: 2, correct: 2 };
     expect(qualifiesForReview({ ...input, streak: 4 })).toBeNull();
+    expect(qualifiesForReview({ ...input, score, ageDays: 0, streak: 4 })).toBeNull();
     expect(qualifiesForReview({ ...input, score, ageDays: 1, paid: true })).toBeNull();
     expect(qualifiesForReview({ ...input, score, paid: true })).toBe("paid_completion");
     for (const streak of [3, 4, 7, 14]) expect(qualifiesForReview({ ...input, score, streak })).toBe("streak");
