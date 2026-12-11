@@ -66,7 +66,10 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/", "/q/", "/api/", "/admin/", "/auth/", ...TRANSIENT_URLS],
       },
       {
-        userAgent: ["Amazonbot", "Bytespider", "CCBot"],
+        userAgent: [
+          "meta-externalagent", "Meta-ExternalFetcher", "meta-webindexer",
+          "Amazonbot", "Amzn-SearchBot", "Bytespider", "CCBot",
+        ],
         disallow: "/",
       },
     ],

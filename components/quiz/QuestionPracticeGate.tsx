@@ -19,21 +19,31 @@ const PAGE_PAYWALL_JSON_LD = JSON.stringify({ "@context": "https://schema.org", 
  * outcome (free gate off, paid, bonus, not a quota question, network error)
  * leaves the page as it is.
  */
-export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall = false, children }: { id: string; exam?: string; enabled: boolean; paper?: string; declarePaywall?: boolean; children: ReactNode }) {
+export function QuestionPracticeGate({ id, exam, enabled, startsAt, paper, declarePaywall = false, children }: { id: string; exam?: string; enabled: boolean; startsAt?: number; paper?: string; declarePaywall?: boolean; children: ReactNode }) {
   const [limited, setLimited] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [resumeHref, setResumeHref] = useState("/");
   useEffect(() => {
-    if (!enabled || CRAWLER_UA.test(navigator.userAgent)) return;
+    if ((!enabled && startsAt === undefined) || CRAWLER_UA.test(navigator.userAgent)) return;
     setResumeHref(window.location.pathname + window.location.search);
     const controller = new AbortController();
-    fetchPracticeQuestion(id, false, controller.signal, paper)
-      .then(() => setLimited(false))
-      .catch((error: unknown) => {
-        if (!controller.signal.aborted) setLimited(error instanceof PracticeRequestError && error.code === "daily_limit");
-      });
-    return () => controller.abort();
-  }, [id, enabled, paper, attempt]);
+    let timer: ReturnType<typeof setTimeout>;
+    function checkQuota() {
+      const delay = enabled || startsAt === undefined ? 0 : startsAt - Date.now();
+      if (delay > 0) {
+        // Long deadlines exceed the browser timer's signed 32-bit range.
+        timer = setTimeout(checkQuota, Math.min(delay, 2_147_483_647));
+        return;
+      }
+      fetchPracticeQuestion(id, false, controller.signal, paper)
+        .then(() => setLimited(false))
+        .catch((error: unknown) => {
+          if (!controller.signal.aborted) setLimited(error instanceof PracticeRequestError && error.code === "daily_limit");
+        });
+    }
+    checkQuota();
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [id, enabled, startsAt, paper, attempt]);
   return <>
     {declarePaywall && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: PAGE_PAYWALL_JSON_LD }} />}
     <div className={PAYWALLED_CLASS} hidden={limited}>{children}</div>

@@ -1,5 +1,8 @@
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import QuestionPage from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
+import * as gateComponent from "@/components/quiz/QuestionPracticeGate";
 import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
 import { PurchaseStatus } from "@/app/billing/PurchaseStatus";
 import { planStartHref, safeQuizReturn, saveQuizReturn } from "@/lib/billing/quiz-return";
@@ -34,6 +37,35 @@ describe("individual question pages count toward the shared daily free 10", () =
     const conversions = beacon.mock.calls.filter(([url]) => url === "/api/funnel/conversion");
     expect(conversions).toHaveLength(1);
     expect(await read(conversions[0][1])).toBe(JSON.stringify({ event: "offer_viewed" }));
+  });
+  it.each(["already open", "opened from cache"])("checks pre-cutoff page props at activation (%s)", async scenario => {
+    vi.useFakeTimers();
+    try {
+      const cutoff = Date.parse("2026-12-12T15:00:00.000Z");
+      vi.setSystemTime(cutoff - 1);
+      const config = {
+        BILLING_MODE: "mock", BILLING_LEGAL_REVIEWED: "true",
+        BILLING_NOTICE_AT: "2026-12-01T00:00:00.000Z", BILLING_TRANSITION_STARTS_AT: new Date(cutoff).toISOString(),
+      };
+      for (const [key, value] of Object.entries(config)) vi.stubEnv(key, value);
+      const gate = vi.spyOn(gateComponent, "QuestionPracticeGate");
+      const page = await QuestionPage({ params: Promise.resolve({ exam: "ip", yearSeason: "2025-cbt", section: "am", qnum: "q1" }) });
+      renderToStaticMarkup(page);
+      const cachedProps = gate.mock.calls[0][0];
+      expect(cachedProps).toMatchObject({ enabled: false, startsAt: cutoff });
+      gate.mockRestore();
+      const fetcher = vi.fn<typeof fetch>(async url => url === "/api/billing/question"
+        ? Response.json({ error: "daily_limit", access }, { status: 429 })
+        : Response.json({}));
+      vi.stubGlobal("fetch", fetcher);
+      if (scenario === "opened from cache") vi.setSystemTime(cutoff);
+      render(<QuestionPracticeGate {...cachedProps}><p>問題文</p></QuestionPracticeGate>);
+      if (scenario === "already open") expect(fetcher).not.toHaveBeenCalled();
+      await act(() => vi.advanceTimersByTimeAsync(1));
+      const posts = fetcher.mock.calls.filter(([url]) => url === "/api/billing/question");
+      expect(posts).toEqual([["/api/billing/question", expect.objectContaining({ method: "POST" })]]);
+      expect(screen.getByText("問題文").closest(".paywalled-question")).toHaveAttribute("hidden");
+    } finally { vi.useRealTimers(); vi.unstubAllEnvs(); }
   });
   it("leaves the page open while within the quota, for members, and on errors", async () => {
     for (const response of [

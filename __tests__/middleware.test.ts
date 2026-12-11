@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
+import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { middleware, config, GONE_PATHS } from "@/middleware";
 
 /**
@@ -16,6 +17,24 @@ import { middleware, config, GONE_PATHS } from "@/middleware";
 
 const REAL_USER = "admin";
 const REAL_PASS = "s3cret-パス"; // includes non-ASCII to exercise UTF-8 decode
+
+describe("middleware routing", () => {
+  it.each([
+    "/api/home/weather", "/api/search/questions", "/api/billing/status",
+    "/_next/image", "/questions/ip/figure.png", "/blog/review", "/modes/year",
+  ])("skips ordinary API, asset and page requests to %s", url => {
+    expect(unstable_doesMiddlewareMatch({ config, url })).toBe(false);
+  });
+
+  it.each([
+    "/admin", "/api/admin", "/api/admin/usage", "/e-learning/exams",
+    "/q/ap", "/Q/ap/2023-spring", "/q/ap/2023-spring/am/q1",
+    "/kaigo/第37回", "/ap/R5/春期", "/ap/%25E4%25BB%25A4%25E5%2592%258C5",
+    "/topics/example", "/TOPICS/example/", "/fe/topic/example", "/ap/2023-spring/",
+  ])("keeps admin protection, redirects and archive handling for %s", url => {
+    expect(unstable_doesMiddlewareMatch({ config, url })).toBe(true);
+  });
+});
 
 function req(headers: Record<string, string> = {}): NextRequest {
   return new NextRequest("https://www.kakomon-ai.jp/admin", { headers });

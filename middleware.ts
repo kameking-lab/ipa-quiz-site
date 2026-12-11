@@ -209,8 +209,15 @@ export const config = {
     "/api/admin",
     "/api/admin/:path*",
     "/e-learning/exams",
-    "/:exam/:edition",
-    "/:exam/:year/:season",
+    // legacyExamPath accepts years, eras and numbered sittings (Japanese and
+    // full-width forms can arrive percent-encoded). Keep ordinary API and
+    // asset paths out of the routing function.
+    "/:exam/:edition((?:[0-9%]|[rRhH][0-9%元]|第|令和|平成)[^/]*)",
+    "/:exam/:year((?:[0-9%]|[rRhH][0-9%元]|第|令和|平成)[^/]*)/:season",
+    "/:topics([tT][oO][pP][iI][cC][sS])/:slug",
+    "/:exam/:topic([tT][oO][pP][iI][cC])/:slug",
+    "/:root([qQ])/:exam",
+    "/:root([qQ])/:exam/:edition",
     "/:root([qQ])/:exam/:edition/:section",
     "/:ap([aA][pP])/:root([qQ])/:edition/:question",
     "/:ap([aA][pP])/:edition/:section/:question",
