@@ -1,9 +1,94 @@
-import { test, expect } from "./helpers/fixtures";
+import { test, expect, type Page } from "./helpers/fixtures";
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   // Static learning only: these flows never need an external AI provider call.
   await page.route("**/api/copilot**", route => route.abort());
+});
+
+async function measuredCls(page: Page) {
+  return page.evaluate(async () => {
+    if (!PerformanceObserver.supportedEntryTypes.includes("layout-shift")) throw new Error("Chromium layout-shift observer required");
+    const entries: PerformanceEntry[] = [];
+    const observer = new PerformanceObserver(list => entries.push(...list.getEntries()));
+    observer.observe({ type: "layout-shift", buffered: true });
+    await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    entries.push(...observer.takeRecords());
+    observer.disconnect();
+    let first = -Infinity, last = -Infinity, score = 0, maximum = 0;
+    for (const entry of entries) {
+      const shift = entry as PerformanceEntry & { hadRecentInput: boolean; value: number };
+      if (shift.hadRecentInput) continue;
+      if (shift.startTime - last >= 1000 || shift.startTime - first >= 5000) {
+        score = 0;
+        first = shift.startTime;
+      }
+      last = shift.startTime;
+      score += shift.value;
+      maximum = Math.max(maximum, score);
+    }
+    return maximum;
+  });
+}
+
+test("a short question and all five choices fit above the mobile navigation", async ({ page }, testInfo) => {
+  await page.goto("/q/kangoshi/2025-annual/am/q76");
+  const choices = page.getByRole("radiogroup").getByRole("radio");
+  await expect(choices).toHaveCount(5);
+  await expect(page.getByRole("radiogroup")).toHaveAttribute("data-shortcuts-ready", "true");
+  const cls = await measuredCls(page);
+  const last = await choices.last().boundingBox();
+  const navigation = await page.getByRole("navigation", { name: "問題ナビ" }).boundingBox();
+  expect(last).not.toBeNull();
+  expect(navigation).not.toBeNull();
+  await testInfo.attach("question-first-screen.json", {
+    contentType: "application/json",
+    body: JSON.stringify({ url: page.url(), viewport: page.viewportSize(), cls, lastChoice: last, navigation }),
+  });
+  expect(cls).toBeLessThanOrEqual(0.1);
+  expect(last!.y + last!.height).toBeLessThanOrEqual(navigation!.y);
+});
+
+test("the appraisal question exposes its first choice with the attribution collapsed", async ({ page }) => {
+  await page.goto("/q/kanteishi/2024-annual/riron/q6");
+  const source = page.locator('[data-source-presentation="before"] details').filter({ has: page.locator("summary", { hasText: /^出典/ }) });
+  const detailsLink = source.getByRole("link", { name: "利用条件", includeHidden: true });
+  await expect(source.locator("summary")).toBeInViewport();
+  await expect(detailsLink).toBeHidden();
+  const first = await page.getByRole("radio").first().boundingBox();
+  const navigation = await page.getByRole("navigation", { name: "問題ナビ" }).boundingBox();
+  expect(first!.y + first!.height).toBeLessThanOrEqual(navigation!.y);
+  await source.locator("summary").click();
+  await expect(detailsLink).toBeVisible();
+});
+
+test("a delayed daily limit preserves the next link on a scrolled long question", async ({ page }, testInfo) => {
+  test.skip(process.env.E2E_QUESTION_QUOTA !== "1", "Requires a server with the mock practice gate enabled");
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/api/billing/question", async route => {
+    await pending;
+    await route.fulfill({ status: 429, json: { error: "daily_limit" } });
+  });
+  const checking = page.waitForRequest("**/api/billing/question");
+  await page.goto("/q/kanteishi/2024-annual/riron/q2");
+  const next = page.getByRole("navigation", { name: "解説のあとに学ぶ" });
+  const position = () => next.evaluate(el => ({ y: el.getBoundingClientRect().y, scrollY: window.scrollY }));
+  try {
+    await checking;
+    await page.evaluate(() => document.fonts.ready);
+    await next.evaluate(el => el.scrollIntoView({ block: "center" }));
+    const before = await position();
+    expect(before.scrollY).toBeGreaterThan(844);
+    release();
+    await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
+    const cls = await measuredCls(page);
+    const after = await position();
+    await testInfo.attach("late-limit.json", { contentType: "application/json", body: JSON.stringify({ before, after, cls }) });
+    expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(1);
+    expect(Math.abs(after.scrollY - before.scrollY)).toBeLessThanOrEqual(1);
+  } finally { release(); }
 });
 
 test("FP3 question has a readable explanation and links to the next original", async ({ page }) => {

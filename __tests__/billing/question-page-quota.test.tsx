@@ -24,8 +24,11 @@ describe("individual question pages count toward the shared daily free 10", () =
   it("replaces the question with the limit screen past the quota and counts free_limit_reached", async () => {
     const fetcher = vi.fn(async () => Response.json({ error: "daily_limit", access }, { status: 429 }));
     vi.stubGlobal("fetch", fetcher);
-    render(<QuestionPracticeGate id="ap-2023h-am-q1" enabled><p>問題文テキスト</p></QuestionPracticeGate>);
+    const { container } = render(<QuestionPracticeGate id="ap-2023h-am-q1" enabled reserveHeight><p>問題文テキスト</p></QuestionPracticeGate>);
+    const frame = container.firstElementChild as HTMLElement;
+    vi.spyOn(frame, "getBoundingClientRect").mockReturnValue(new DOMRect(0, -1800, 390, 3400));
     expect(await screen.findByRole("heading", { name: "今日の無料10問はここまで" })).toBeTruthy();
+    expect(frame.style.minHeight).toBe("3400px");
     expect(screen.getByText("問題文テキスト").closest(".paywalled-question")).toHaveAttribute("hidden");
     expect(screen.getByRole("link", { name: /月額プランで続きを解く/ })).toHaveAttribute("href", "/billing/start?returnTo=" + encodeURIComponent("/q/ap/2023-spring/am/1") + "&from=limit");
     expect(fetcher).toHaveBeenCalledWith("/api/billing/question", expect.objectContaining({ method: "POST", body: JSON.stringify({ id: "ap-2023h-am-q1", shuffle: false }) }));

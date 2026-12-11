@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { fetchPracticeQuestion, PracticeRequestError } from "@/lib/billing/guest-client";
 import { PAYWALLED_CLASS, PAYWALLED_SELECTOR } from "@/lib/billing/paywall";
 import { PracticeDailyLimit } from "./PracticeTransition";
@@ -19,8 +19,10 @@ const PAGE_PAYWALL_JSON_LD = JSON.stringify({ "@context": "https://schema.org", 
  * outcome (free gate off, paid, bonus, not a quota question, network error)
  * leaves the page as it is.
  */
-export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall = false, children }: { id: string; exam?: string; enabled: boolean; paper?: string; declarePaywall?: boolean; children: ReactNode }) {
-  const [limited, setLimited] = useState(false);
+export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall = false, reserveHeight = false, children }: { id: string; exam?: string; enabled: boolean; paper?: string; declarePaywall?: boolean; reserveHeight?: boolean; children: ReactNode }) {
+  const frame = useRef<HTMLDivElement>(null);
+  const [limitedHeight, setLimitedHeight] = useState<number | null>(null);
+  const limited = limitedHeight !== null;
   const [attempt, setAttempt] = useState(0);
   const [resumeHref, setResumeHref] = useState("/");
   useEffect(() => {
@@ -28,15 +30,24 @@ export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall 
     setResumeHref(window.location.pathname + window.location.search);
     const controller = new AbortController();
     fetchPracticeQuestion(id, false, controller.signal, paper)
-      .then(() => setLimited(false))
+      .then(() => { if (!controller.signal.aborted) setLimitedHeight(null); })
       .catch((error: unknown) => {
-        if (!controller.signal.aborted) setLimited(error instanceof PracticeRequestError && error.code === "daily_limit");
+        if (controller.signal.aborted) return;
+        if (error instanceof PracticeRequestError && error.code === "daily_limit") {
+          setLimitedHeight(frame.current?.getBoundingClientRect().height ?? 0);
+        } else {
+          setLimitedHeight(null);
+        }
       });
     return () => controller.abort();
   }, [id, enabled, paper, attempt]);
-  return <>
+  const content = <>
     {declarePaywall && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: PAGE_PAYWALL_JSON_LD }} />}
     <div className={PAYWALLED_CLASS} hidden={limited}>{children}</div>
-    {limited && <div role="region" aria-label="本日の無料演習の終了"><PracticeDailyLimit exam={exam} resumeHref={resumeHref} onUnlocked={() => setAttempt(n => n + 1)} /></div>}
+    {limited && <div className={reserveHeight ? "sticky top-0" : undefined} role="region" aria-label="本日の無料演習の終了"><PracticeDailyLimit exam={exam} resumeHref={resumeHref} onUnlocked={() => setAttempt(n => n + 1)} /></div>}
   </>;
+  if (!reserveHeight || !enabled) return content;
+  return <div ref={frame} className="flow-root min-h-svh print:min-h-0" style={limited ? { minHeight: limitedHeight } : undefined}>
+    {content}
+  </div>;
 }

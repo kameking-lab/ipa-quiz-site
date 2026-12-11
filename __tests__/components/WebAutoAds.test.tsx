@@ -1,9 +1,10 @@
 /// <reference types="vitest/jsdom" />
 import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { QuestionAfterChoicesAd } from "@/components/ads/QuestionAfterChoicesAd";
 import { ContentEndAd } from "@/components/ads/ContentEndAd";
 import { WebAutoAds } from "@/components/ads/WebAutoAds";
-import { WEB_ADS_ERROR_PAGE_ID, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_URL, webAdsNavigation } from "@/lib/ads/web-ads";
+import { WEB_ADS_ERROR_PAGE_ID, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_URL, questionAfterChoicesSlot, webAdsNavigation } from "@/lib/ads/web-ads";
 import { SYNC_SESSION_CHANGED } from "@/lib/sync/session-observation";
 
 const hooks = vi.hoisted(() => ({ pathname: "/", native: false }));
@@ -34,12 +35,14 @@ describe("WebAutoAds", () => {
 
   afterEach(() => {
     cleanup();
+    delete window.adsbygoogle;
     script()?.remove();
     document.documentElement.removeAttribute("data-web-ads-paused");
     document.documentElement.removeAttribute("data-web-ads-reloading");
     delete document.documentElement.dataset.homeEventLayout;
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
   });
 
   it.each([
@@ -81,6 +84,38 @@ describe("WebAutoAds", () => {
     expect(request).toHaveBeenCalledTimes(1);
     flushIdle();
     expect(script()).toBeNull();
+  });
+
+  it.each([
+    ["", "true"], ["invalid", "true"], ["1234567890", ""],
+  ])("keeps the manual unit off without a valid ID and confirmed exclusion (%s, %s)", (slot, excluded) => {
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_QUESTION_AFTER_CHOICES_SLOT", slot);
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_Q_AUTO_ADS_EXCLUDED", excluded);
+    expect(questionAfterChoicesSlot()).toBeUndefined();
+  });
+
+  it.each([false, true])("requests the after-choices unit only on a confirmed free question visit (entitled=%s)", async entitled => {
+    hooks.pathname = "/q/fp2/2024-may/gakka/q53";
+    history.replaceState(null, "", hooks.pathname);
+    const slot = "1234567890";
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_Q_AUTO_ADS_EXCLUDED", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_QUESTION_AFTER_CHOICES_SLOT", slot);
+    request.mockImplementation(async () => Response.json({ entitled }));
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 358, 100));
+    vi.stubGlobal("IntersectionObserver", undefined);
+    const { container } = render(<><WebAutoAds /><QuestionAfterChoicesAd slot={slot} /></>);
+    const host = container.querySelector("[data-ad-placement]")!;
+    expect(host.querySelector("ins")).toBeNull();
+    await act(async () => {});
+    flushIdle();
+    if (entitled) {
+      expect(host.querySelector("ins")).toBeNull();
+      expect(window.adsbygoogle).toBeUndefined();
+    } else {
+      await waitFor(() => expect(host.querySelector("ins")).toHaveAttribute("data-ad-slot", slot));
+      await act(async () => { window.dispatchEvent(new Event("focus")); });
+      expect(window.adsbygoogle).toHaveLength(1);
+    }
   });
 
   it("waits while the initial check is unresolved", () => {
