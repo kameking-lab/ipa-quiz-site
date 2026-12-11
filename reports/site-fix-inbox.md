@@ -23,13 +23,13 @@
 - 広島県・広島市教員採用試験 2026年度 令和9年度 第1次選考（2026年実施） 高等学校 公民科：この回・科目がサイトに無い（問1、3、2問）。公式: https://www.pref.hiroshima.lg.jp/uploaded/attachment/676673.pdf → 対応済み（fix/site-gaps-20261211、未本番）
 - 気象予報士 2026年度 第66回（2026年実施） 実技1：この回・科目がサイトに無い（問1-1、1-2、1-3、2-1、2-2、2-3、3-1、3-2、4-1、4-2、4-3、4-4、5-1、5-2、5-3、15問）。公式: https://www.jmbsc.or.jp/jp/examination/z/cwfe_66_z_correction1.zip https://www.jmbsc.or.jp/jp/examination/examination-7.html （既存の実技演習に5大問・55入力欄を収録） → 対応済み（fix/site-gaps-20261211、未本番）
 - 気象予報士 2026年度 第66回（2026年実施） 実技2：この回・科目がサイトに無い（問1-1、1-2、1-3、2-1、2-2、2-3、2-4、2-5、3-1、3-2、3-3、3-4、3-5、3-6、3-7、15問）。公式: https://www.jmbsc.or.jp/jp/examination/z/cwfe_66_z_correction1.zip https://www.jmbsc.or.jp/jp/examination/examination-7.html （既存の実技演習に3大問・62入力欄を収録） → 対応済み（fix/site-gaps-20261211、未本番）
-- 法務省専門職員（人間科学） 2026年度 2026年度 専門試験（記述式）：この回・科目がサイトに無い（問心理学／記述式q2〜q4（非掲載のq1を除く）、4問）。公式: https://www.jinji.go.jp/content/000018498.pdf → 保留（受付の4問は原本照合済み。公式解答例がなく、学習用参考例の掲載方針が未決）
+- 法務省専門職員（人間科学） 2026年度 2026年度 専門試験（記述式）：この回・科目がサイトに無い（問心理学／記述式q2〜q4（非掲載のq1を除く）、4問）。公式: https://www.jinji.go.jp/content/000018498.pdf （矯正心理専門職の必須1問と法務教官・保護観察官のNo.2～4を収録。解答例は過去問AIが独自に作成した学習用参考例。） → 対応済み（cx/inbox1-20261211、未本番）
 - 海上保安学校学生 2026年度 2026年度 作文試験（特別）：この回・科目がサイトに無い（問1、1問）。公式: https://www.jinji.go.jp/content/000018470.pdf → 対応済み（fix/site-gaps-20261211、未本番）
 - 測量士 2026年度 令和8年度 午後（選択・記入）：この回・科目がサイトに無い（問1〜5（動画側は53小問）、5問）。公式: https://www.gsi.go.jp/common/000278972.pdf https://www.gsi.go.jp/common/000278973.pdf （既存の午後5大問に収録） → 対応済み（fix/site-gaps-20261211、未本番）
 - 神戸市教員採用試験 2026年度 2027年度採用 一般選考 第1次（2026年実施） 養護教諭：この回・科目がサイトに無い（問2、3、2問）。公式: https://www.city.kobe.lg.jp/documents/85876/18_yougo.pdf → 対応済み（fix/site-gaps-20261211、未本番）
 - 第一級総合無線通信士 2026年度 2026年9月試験 英語（英会話）：この回・科目がサイトに無い（問1〜7、7問）。公式: https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/sogo-tu-1-eigo_kaiwa.pdf → 対応済み（fix/site-gaps-20261211、未本番）
 - 第二級海上無線通信士 2026年度 2026年9月試験 英語（英会話）：この回・科目がサイトに無い（問1〜7、7問）。公式: https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kaijyo-tu-2-eigo_kaiwa.pdf → 対応済み（fix/site-gaps-20261211、未本番）
-- 裁判所事務官（大卒程度） 2026年度 令和8年度 第2次・小論文：この回・科目がサイトに無い（問1、1問）。公式: https://www.courts.go.jp/saiyo/vc-files/saiyo/08-C-15shouron.pdf → 保留（公式冊子に「禁転載」と明記。小論文をサイトに掲載できる個別許諾が未確認）
+- 裁判所事務官（大卒程度） 2026年度 令和8年度 第2次・小論文：この回・科目がサイトに無い（問1、1問）。公式: https://www.courts.go.jp/saiyo/vc-files/saiyo/08-C-15shouron.pdf （第2次・小論文1問を収録。裁判所の出典と、過去問AIの独自参考例であることを明記。） → 対応済み（cx/inbox1-20261211、未本番）
 - 財務専門官 2026年度 2026年度 専門試験（記述式）：この回・科目がサイトに無い（問1〜5、5問）。公式: https://www.jinji.go.jp/content/000018500.pdf → 対応済み（fix/site-gaps-20261211、未本番）
 - 国家一般職（大卒程度） 2025年度 2025年度 専門（多肢選択式）物理：問が欠けている（問1〜5、7、10〜12、19、22、23、26、27、14問）。公式: https://www.jinji.go.jp/content/000016353.pdf → 対応済み（fix/site-gaps-20261211、未本番）
 - 国家一般職（大卒程度） 2025年度 2025年度 建築区分 専門試験（多肢選択式）：問が欠けている（問1〜20、20問）。公式: https://www.jinji.go.jp/content/000016351.pdf → 対応済み（fix/site-gaps-20261211、未本番）
@@ -42,7 +42,7 @@
 - 毒物劇物取扱者（関西広域連合） 2025年度 令和7年度 一般：問が欠けている（問35、40、2問）。公式: https://www.kouiki-kansai.jp/material/files/group/12/01_R7dokugekishiken_ippan.pdf → 対応済み（fix/site-gaps-20261211、未本番）
 - 毒物劇物取扱者（関西広域連合） 2025年度 令和7年度 特定品目：問が欠けている（問35、48、2問）。公式: https://www.kouiki-kansai.jp/material/files/group/12/03_R7dokugekishiken_tokutei.pdf → 対応済み（fix/site-gaps-20261211、未本番）
 - 第一級総合無線通信士 2026年度 2026年9月試験 英語（筆記）：問が欠けている（問1-1〜1-5、3-1〜3-5、4-1〜4-5、15問）。公式: https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/sogo-tu-1-eigo_hikki.pdf → 対応済み（fix/site-gaps-20261211、未本番）
-- 美容師 2026年度 第54回（2026年実施） 筆記：問が欠けている（問50、55、2問）。公式: https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf → 保留（問50は矢印4と正答の赤丸が重なり、無印原図が未確認。問55は公開保留台帳で審査解除を見送り）
+- 美容師 2026年度 第54回（2026年実施） 筆記：問が欠けている（問50、55、2問）。公式: https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf （公式冊子で問50は（4）（PDF 24ページ）、問55は（1）（同27ページ）と確認。両問とも解答印を見せずに解ける図を収録。） → 対応済み（cx/inbox1-20261211、未本番）
 - プロジェクトマネージャ 2024年度秋期 午前Ⅰ 問1：正答欄が イ、公式は エ。公式: https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf#page=1 → 対応済み（fix/site-gaps-20261211、未本番）
 - プロジェクトマネージャ 2024年度秋期 午前Ⅱ 問17：正答欄が イ、公式は エ。公式: https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf#page=1 → 対応済み（fix/site-gaps-20261211、未本番）
 - 発破技士（/e-learning/exams/lckohyo-LC20262111）：公表問題の20問はあるが、発破技士の資格ページ（資格一覧からの入口）が無い。 → 対応済み（fix/site-gaps-20261211、未本番）
