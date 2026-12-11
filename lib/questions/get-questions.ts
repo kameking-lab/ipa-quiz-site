@@ -11,7 +11,6 @@ import { isExamPublished } from "@/lib/qualifications/catalog";
 // Bundler-friendly lazy loaders — each exam chunk is only loaded on demand.
 // To add a new exam: (1) create data/questions/{exam}/index.ts, (2) uncomment the loader.
 const EXAM_LOADERS: Partial<Record<ExamCode, () => Promise<Question[]>>> = {
-  "toeic-lr-sample": async () => isExamPublished("toeic-lr-sample") ? (await import("@/data/questions/toeic-lr-sample")).TOEIC_LR_SAMPLE_QUESTIONS : [],
   happa: async () => isExamPublished("happa") ? (await import("@/data/questions/happa")).HAPPA_QUESTIONS : [],
   "chori-nara": async () => [],
   "kaijo-hoan-gakko": async () => [],

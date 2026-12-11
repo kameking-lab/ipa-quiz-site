@@ -67,7 +67,6 @@ import { appendReplenishedQuestions, publishedQuestions } from "./published";
 import { ZENKOU_PC_QUESTIONS } from "./zenkou-pc";
 import { CONCRETE_ASSOU1_QUESTIONS } from "./concrete-assou1";
 import { HAPPA_QUESTIONS } from "./happa";
-import { TOEIC_LR_SAMPLE_QUESTIONS } from "./toeic-lr-sample";
 
 import { ZENSHO_ECO80_QUESTIONS } from "./zensho-eco-80";
 
@@ -1273,7 +1272,6 @@ export const QUESTIONS_BY_EXAM: Partial<Record<ExamCode, Question[]>> = {
   ...(isExamPublished("kogai-13") ? { "kogai-13": KOGAI_13_QUESTIONS } : {}),
   ...(isExamPublished("concrete-assou1") ? { "concrete-assou1": CONCRETE_ASSOU1_QUESTIONS } : {}),
   ...(isExamPublished("happa") ? { happa: HAPPA_QUESTIONS } : {}),
-  ...(isExamPublished("toeic-lr-sample") ? { "toeic-lr-sample": TOEIC_LR_SAMPLE_QUESTIONS } : {}),
   ...(isExamPublished("zensho-eco-80") ? { "zensho-eco-80": ZENSHO_ECO80_QUESTIONS } : {}),
   ...(isExamPublished("kogai-08") ? { "kogai-08": KOGAI08_QUESTIONS } : {}),
   ...(isExamPublished("kogai-04") ? { "kogai-04": KOGAI04_QUESTIONS } : {}),

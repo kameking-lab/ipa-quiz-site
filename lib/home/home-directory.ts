@@ -240,7 +240,6 @@ interface OtherCardDef {
 }
 
 const OTHER_CARDS: readonly OtherCardDef[] = [
-  { code: "toeic-lr-sample", name: "TOEIC® L&R 公式サンプル", sub: "リーディング30問・全肢の日本語解説", domain: "welfare" },
   { code: "happa", name: "発破技士", sub: "2026年10月公表・6問を部分収録", domain: "safety" },
   {"code": "kogai-18", "name": "公害防止管理者・水質関係技術特論", "sub": "2026年度・全20問／全肢解説", "domain": "safety"},
   {"code": "kogai-13", "name": "公害防止管理者・ばいじん・一般粉じん特論", "sub": "2026年度・全10問／全肢解説", "domain": "safety"},
