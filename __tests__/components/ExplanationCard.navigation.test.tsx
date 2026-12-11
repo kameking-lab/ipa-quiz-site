@@ -61,11 +61,11 @@ describe("ExplanationCard learning continuity", () => {
       ...question, explanation: question.explanation + "この対応は試験で問われます。\n\nさらに詳しい説明です。",
       explanationSections: [{ label: "用語", text: "補足の説明です。" }],
     }} />);
-    const result = screen.getByRole("region", { name: "不正解の解説", exact: true });
+    const result = screen.getByRole("region", { name: "不正解の解説" });
     const choices = within(result).getByRole("region", { name: "選択肢ごとの解説" });
     expect(Array.from(choices.querySelectorAll("dt"), term => term.textContent)).toEqual(["ア", "イ", "ウ", "エ"]);
     expect(choices.querySelector('[data-selected-choice="true"]')).toHaveTextContent("あなたが選んだ誤答の理由");
-    expect(within(choices).getByRole("heading", { name: "あなたが選んだ「ウ」が違う理由", exact: true })).toBeVisible();
+    expect(within(choices).getByRole("heading", { name: "あなたが選んだ「ウ」が違う理由" })).toBeVisible();
     const reason = screen.getByText("正解: イ — イは問題が問う概念に対応し、公式正答とも一致します。");
     expect(reason.compareDocumentPosition(choices)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     const body = screen.getByText("プロモーションに対応するのはコミュニケーションです。この対応は試験で問われます。");
