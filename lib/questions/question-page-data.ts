@@ -1,7 +1,9 @@
 import "server-only";
 
 import { ALL_QUESTIONS, QUESTIONS_BY_EXAM } from "@/data/questions";
-import { collectionQuestionPath } from "@/lib/seo/collection-questions";
+import { matchingDenken3OriginalPath } from "@/lib/denken3/native";
+import { getQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
+import { questionPagePath } from "@/lib/seo/question-url";
 import { getCrossExamRelatedQuestions } from "./related";
 import type { ExamCode, Question } from "./types";
 
@@ -11,7 +13,8 @@ export function questionPageExamPool(exam: ExamCode): Question[] {
 }
 
 export function questionPageCanonicalPath(question: Question): string {
-  return collectionQuestionPath(question);
+  return matchingDenken3OriginalPath(question) ??
+    questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, question));
 }
 
 export function questionPageCrossExam(question: Question, limit: number) {

@@ -3,6 +3,7 @@ import Link from "@/components/navigation/IntentLink";
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { questionPageExamPool } from "@/lib/questions/question-page-data";
+import { kishoPracticalSearchMetadata } from "@/lib/seo/kisho-practical";
 import { questionPagePath } from "@/lib/seo/question-url";
 import { notFound } from 'next/navigation';
 import { KishoStudyReader } from '@/components/kisho/KishoStudyReader';
@@ -14,7 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (strictContentGateEnabled()) return {};
   const { id } = await params;
   const item = KISHO_STUDY_QUESTIONS.find(q => q.raw.id === id);
-  if (item?.raw.type !== "multiple-choice") return {};
+  if (!item) return {};
+  if (item.raw.type !== "multiple-choice") return kishoPracticalSearchMetadata(item) ?? {};
   const published = questionPageExamPool("kisho").find(q => q.id === id && isPracticeReadyQuestion(q));
   return published ? { alternates: { canonical: questionPagePath(published) } } : {};
 }

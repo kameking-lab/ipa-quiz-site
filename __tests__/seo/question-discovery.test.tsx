@@ -24,7 +24,7 @@ it("links to every published question via the HTML sitemap and its year archive"
   for (const q of getIndexableQuestions()) {
     const archive = `/${q.exam}/${q.year}-${q.season}`;
     const questions = years.get(archive) ?? [];
-    questions.push(matchingDenken3OriginalPath(q) ?? questionPagePath(q));
+    questions.push(matchingDenken3OriginalPath(q, { requireSameId: true }) ?? questionPagePath(q));
     years.set(archive, questions);
   }
   expect(years.size).toBeGreaterThan(100);

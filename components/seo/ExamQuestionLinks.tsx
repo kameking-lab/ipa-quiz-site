@@ -44,9 +44,10 @@ function sampleByCategory(items: Question[], limit: number) {
 interface Props {
   exam: ExamCode;
   questions?: Question[];
+  editionListAnchor?: string;
 }
 
-export function ExamQuestionLinks({ exam, questions }: Props) {
+export function ExamQuestionLinks({ exam, questions, editionListAnchor }: Props) {
   if (strictContentGateEnabled()) return null;
   const pool = questions ?? getQuestionsByExamStrict(exam);
   if (!pool.length) return null;
@@ -63,10 +64,11 @@ export function ExamQuestionLinks({ exam, questions }: Props) {
         {visible.map(({ key, label, items }) => {
           const fields = sampleByCategory(items, perEdition);
           const multipleSessions = new Set(items.map(q => q.session)).size > 1;
+          const editionHref = `/${exam}/${key}`;
           return (
             <div key={key}>
               <h3 className="text-sm font-semibold">
-                <Link prefetch={false} href={`/${exam}/${key}`} className="underline underline-offset-4">
+                <Link prefetch={false} href={editionListAnchor ? `${editionHref}#${editionListAnchor}` : editionHref} className="underline underline-offset-4">
                   {label}の問題一覧
                 </Link>
               </h3>
@@ -76,7 +78,7 @@ export function ExamQuestionLinks({ exam, questions }: Props) {
                   const destination = mergedTopic(exam, category) ?? `/${exam}/topic/${encodeURIComponent(category)}`;
                   return (
                     <li key={category} className="flex flex-wrap items-baseline gap-x-3">
-                      {destination === `/${exam}` || destination === `/${exam}/${key}` ? <span>{field}</span> : (
+                      {destination === `/${exam}` || destination === editionHref ? <span>{field}</span> : (
                         <Link prefetch={false} href={destination} className="underline">{field}</Link>
                       )}
                       {group.map(q => (

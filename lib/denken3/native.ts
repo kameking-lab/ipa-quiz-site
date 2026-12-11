@@ -171,11 +171,11 @@ const singleSlotBySource = new Map(DENKEN3_NATIVE_QUESTIONS.filter(q => q.slots.
 ]));
 
 /** A split answer unit has its own explanation and is not the whole original. */
-export function matchingDenken3OriginalPath(q: Question): string | undefined {
+export function matchingDenken3OriginalPath(q: Question, { requireSameId = false } = {}): string | undefined {
   if (q.exam !== "denken3" || q.part) return;
   const key = identity(q.year, sittingMap[q.season] ?? q.season, subjectMap[q.session] ?? q.session, q.qNumber);
   const original = singleSlotBySource.get(key);
-  if (original?.sourcePdfUrl === q.sourcePdfUrl) {
+  if (original && original.sourcePdfUrl === q.sourcePdfUrl && (!requireSameId || original.id === q.id)) {
     return denken3NativeQuestionPath(original.sitting, original.subject, original.number);
   }
 }

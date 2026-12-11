@@ -47,6 +47,16 @@ it("links a shared-paper reader to distinct canonical questions in related mater
   expect(paths.every(path => published.has(path))).toBe(true);
 });
 
+it("keeps Denken3 previous and next links on the exercise routes", async () => {
+  const params = Promise.resolve({ exam: "denken3", yearSeason: "2025-second", section: "kikai", qnum: "q2" });
+  const doc = new DOMParser().parseFromString(renderToStaticMarkup(await QuestionPage({ params })), "text/html");
+  const practice = "/q/denken3/2025-second/kikai";
+  expect(doc.querySelector('nav[aria-label="問題ナビ"] a')?.getAttribute("href")).toBe(`${practice}/q1`);
+  expect(doc.querySelector('nav[aria-label="解説のあとに学ぶ"] a')?.getAttribute("href")).toBe(`${practice}/q3`);
+  expect(doc.querySelector('link[rel="next"]')?.getAttribute("href")).toMatch(new RegExp(`${practice}/q3$`));
+  expect((await generateMetadata({ params })).alternates?.canonical).toBe("/denken3/2025-lower/machine/q2");
+});
+
 it("ships the stored transcript alongside the scan", async () => {
   const q = ALL_QUESTIONS.find(q => q.id === "kogai-18-2026-annual-gakka-q17")!;
   const document = new DOMParser().parseFromString(renderToStaticMarkup(await QuestionPage(props(q))), "text/html");

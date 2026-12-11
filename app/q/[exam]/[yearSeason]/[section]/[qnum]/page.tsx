@@ -151,10 +151,6 @@ function findFallbackQuestion(p: QuestionRouteParams, examPool: Question[]): Que
   );
 }
 
-function neighborPath(q: Question): string {
-  return q.exam === "denken3" ? questionPageCanonicalPath(q) : questionPagePath(q);
-}
-
 export default async function QuestionPage({
   params,
 }: {
@@ -247,7 +243,7 @@ export default async function QuestionPage({
   const requestedPageUrlAbs = `${SITE_BASE_URL}${questionPagePath(q)}`;
 
   const breadcrumbItems = questionBreadcrumbItems(q, requestedPageUrlAbs);
-  const nextHref = next ? neighborPath(next) : breadcrumbItems[2].href;
+  const nextHref = next ? questionPagePath(next) : breadcrumbItems[2].href;
   const nextLabel = next ? "次の問題へ" : "年度の問題一覧へ戻る";
   const gateEnabled = questionPracticeGate();
   const jsonLd = questionSearchGraph(breadcrumbItems, canonicalPageUrlAbs, gateEnabled === true && !hasPublicAnswer(q, gateEnabled));
@@ -298,10 +294,10 @@ export default async function QuestionPage({
   return (
     <>
       {prev && (
-        <link rel="prev" href={`${SITE_BASE_URL}${neighborPath(prev)}`} />
+        <link rel="prev" href={`${SITE_BASE_URL}${questionPagePath(prev)}`} />
       )}
       {next && (
-        <link rel="next" href={`${SITE_BASE_URL}${neighborPath(next)}`} />
+        <link rel="next" href={`${SITE_BASE_URL}${questionPagePath(next)}`} />
       )}
     <main data-study-presence-exam={q.exam} className={`${styles.questionPage} p3-page p3-question study-column`}>
       <JsonLd data={jsonLd} />
@@ -482,7 +478,7 @@ export default async function QuestionPage({
 
       <nav aria-label="問題ナビ" className={`${styles.navigation} fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-card print:hidden`}>
         <div className="mx-auto flex w-full max-w-[44rem] items-center gap-2 px-4 py-2">
-          {prev && <Link href={neighborPath(prev)} prefetch={false} className="study-focus flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1 rounded-xl border border-input px-2.5 text-sm hover:bg-muted">
+          {prev && <Link href={questionPagePath(prev)} prefetch={false} className="study-focus flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1 rounded-xl border border-input px-2.5 text-sm hover:bg-muted">
             <ArrowLeft aria-hidden="true" className="size-4 shrink-0" /> 前の問題へ
           </Link>}
           <Link href={nextHref} prefetch={false} className={`${styles.next} study-focus flex min-w-0 flex-1 items-center justify-between gap-2 px-3 py-2 text-sm font-semibold`}>
