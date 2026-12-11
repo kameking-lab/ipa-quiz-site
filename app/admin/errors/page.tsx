@@ -10,8 +10,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// 30 秒キャッシュで頻繁な API コールを抑制
-export const revalidate = 30;
+export const dynamic = "force-dynamic";
 
 interface SentryEvent {
   id: string;
@@ -42,7 +41,7 @@ async function fetchRecentIssues(): Promise<FetchResult> {
     const url = `https://sentry.io/api/0/projects/${org}/${project}/issues/?statsPeriod=24h&limit=20&query=is:unresolved`;
     const res = await fetch(url, {
       headers: { Authorization: `Bearer ${token}` },
-      next: { revalidate: 30 },
+      cache: "no-store",
     });
     if (!res.ok) {
       return {

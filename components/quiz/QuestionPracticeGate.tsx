@@ -25,8 +25,20 @@ const PAGE_PAYWALL_JSON_LD = JSON.stringify({ "@context": "https://schema.org", 
  * outcome (free gate off, paid, bonus, not a quota question, network error)
  * leaves the page as it is.
  */
-export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall = false, reserveHeight = false, children }: { id: string; exam?: string; enabled: boolean; paper?: string; declarePaywall?: boolean; reserveHeight?: boolean; children: ReactNode }) {
+export function QuestionPracticeGate({
+  id, exam, enabled, startsAt, paper, declarePaywall = false, reserveHeight = false, children,
+}: {
+  id: string;
+  exam?: string;
+  enabled: boolean;
+  startsAt?: number;
+  paper?: string;
+  declarePaywall?: boolean;
+  reserveHeight?: boolean;
+  children: ReactNode;
+}) {
   const [quota, setQuota] = useState<{ id: string; access: PracticeAccess } | null>(null);
+  const managesQuota = enabled || startsAt !== undefined;
   const frame = useRef<HTMLDivElement>(null);
   const [limitedHeight, setLimitedHeight] = useState<number | null>(null);
   const limited = limitedHeight !== null;
@@ -34,37 +46,48 @@ export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall 
   const [resumeHref, setResumeHref] = useState("/");
   useEffect(() => {
     if (!nativeClient() && CRAWLER_UA.test(navigator.userAgent)) return;
-    if (!enabled) {
+    if (!managesQuota) {
       finishExplanationContinuation(id);
       return;
     }
     setResumeHref(window.location.pathname + window.location.search);
     const controller = new AbortController();
-    fetchPracticeQuestion(id, false, controller.signal, paper)
-      .then(({ access }) => {
-        if (controller.signal.aborted) return;
-        setQuota({ id, access });
-        setLimitedHeight(null);
-      })
-      .catch((error: unknown) => {
-        if (controller.signal.aborted) return;
-        setQuota(null);
-        const denied = error instanceof PracticeRequestError && error.code === "daily_limit";
-        finishExplanationContinuation(id, !denied);
-        setLimitedHeight(denied ? (frame.current?.getBoundingClientRect().height ?? 0) : null);
-      });
+    let timer: ReturnType<typeof setTimeout>;
+    function checkQuota() {
+      // Online native sessions already require a grant before the web cutoff.
+      const delay = !enabled && startsAt !== undefined && !nativeClient() ? startsAt - Date.now() : 0;
+      if (delay > 0) {
+        finishExplanationContinuation(id);
+        timer = setTimeout(checkQuota, Math.min(delay, 2_147_483_647));
+        return;
+      }
+      fetchPracticeQuestion(id, false, controller.signal, paper)
+        .then(({ access }) => {
+          if (controller.signal.aborted) return;
+          setQuota({ id, access });
+          setLimitedHeight(null);
+        })
+        .catch((error: unknown) => {
+          if (controller.signal.aborted) return;
+          setQuota(null);
+          const denied = error instanceof PracticeRequestError && error.code === "daily_limit";
+          finishExplanationContinuation(id, !denied);
+          setLimitedHeight(denied ? (frame.current?.getBoundingClientRect().height ?? 0) : null);
+        });
+    }
+    checkQuota();
     function refresh() { setAttempt(n => n + 1); }
     window.addEventListener("mobile:entitlement-changed", refresh);
-    return () => { controller.abort(); window.removeEventListener("mobile:entitlement-changed", refresh); };
-  }, [id, enabled, paper, attempt]);
+    return () => { clearTimeout(timer); controller.abort(); window.removeEventListener("mobile:entitlement-changed", refresh); };
+  }, [id, enabled, startsAt, managesQuota, paper, attempt]);
   useEffect(() => {
-    if (enabled && quota?.id === id && !limited) finishExplanationContinuation(id);
-  }, [enabled, id, quota, limited]);
+    if (managesQuota && quota?.id === id && !limited) finishExplanationContinuation(id);
+  }, [managesQuota, id, quota, limited]);
   const content = <>
     {declarePaywall && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: PAGE_PAYWALL_JSON_LD }} />}
     <div className={PAYWALLED_CLASS} hidden={limited}>
-      <PracticeGateQuestion.Provider value={enabled ? id : null}>
-        <ExplanationAccess.Provider value={enabled && quota?.id === id ? quota.access : null}>
+      <PracticeGateQuestion.Provider value={managesQuota ? id : null}>
+        <ExplanationAccess.Provider value={managesQuota && quota?.id === id ? quota.access : null}>
           {children}
         </ExplanationAccess.Provider>
       </PracticeGateQuestion.Provider>
@@ -73,7 +96,7 @@ export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall 
       <PracticeDailyLimit exam={exam} resumeHref={resumeHref} reserveViewport={!reserveHeight} onUnlocked={() => setAttempt(n => n + 1)} />
     </div>}
   </>;
-  if (!reserveHeight || !enabled) return content;
+  if (!reserveHeight || !managesQuota) return content;
   return <div ref={frame} className="flow-root min-h-svh print:min-h-0" style={limited ? { minHeight: limitedHeight } : undefined}>
     {content}
   </div>;

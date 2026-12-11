@@ -8,7 +8,7 @@ import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
 import { isSelfReviewedDescriptiveQuestion } from "@/lib/questions/descriptive";
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { BILLING_SAMPLE_ID } from "@/lib/billing/sample";
-import { practiceGateEnabled } from "@/lib/billing/practice-access";
+import { practiceGateEnabled, scheduledPracticeGateStart } from "@/lib/billing/practice-access";
 import { FixedQuestionNextLink } from "@/components/quiz/ExplanationContinuation";
 import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
 import { ContentPage } from "@/mobile/server/ContentPage";
@@ -81,7 +81,9 @@ import { questionShareImage } from "@/lib/sharing/links";
 // 17-23 min Vercel build (plus the output/upload of every generated file).
 // Rendering on demand moves that work to the first visit (a few hundred ms).
 export const dynamicParams = true;
-export const revalidate = 604800; // 7 days; question content changes with deployments.
+// The corpus ships with the deployment, but a scheduled practice gate can
+// change which answers are public during its lifetime.
+export const revalidate = 604800;
 
 export async function generateStaticParams(): Promise<QuestionRouteParams[]> {
   return [];
@@ -386,7 +388,14 @@ export default async function QuestionPage({
       {/* Question, answer and explanation: past the shared daily free 10 a person
           sees the limit screen here instead (crawlers keep the full text; the
           part is declared paywalled in JSON-LD — flexible sampling). */}
-      <QuestionPracticeGate key={q.id} id={q.id} exam={q.exam} enabled={gateEnabled ?? false} reserveHeight>
+      <QuestionPracticeGate
+        key={q.id}
+        id={q.id}
+        exam={q.exam}
+        enabled={gateEnabled ?? false}
+        startsAt={gateEnabled === false ? scheduledPracticeGateStart() : undefined}
+        reserveHeight
+      >
       <section
         aria-label="問題文"
         data-auto-ad-keep-clear="question-body"

@@ -1,5 +1,8 @@
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import QuestionPage from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
+import * as gateComponent from "@/components/quiz/QuestionPracticeGate";
 import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
 import { ExplanationContinuation } from "@/components/quiz/ExplanationContinuation";
 import { QuestionPageAnswerCard } from "@/components/quiz/QuestionAnswerCard";
@@ -29,9 +32,11 @@ const events = () => funnelCalls().map(call => ({ text: () => read(call[1]) }));
 
 describe("individual question pages count toward the shared daily free 10", () => {
   it.each([
-    [503, "billing_unavailable", true],
-    [429, "daily_limit", false],
-  ] as const)("records continuation only when the question stays visible after HTTP %s", async (status, error, reached) => {
+    [503, "billing_unavailable", true, true],
+    [429, "daily_limit", false, true],
+    [503, "billing_unavailable", true, false],
+    [429, "daily_limit", false, false],
+  ] as const)("records continuation only when visible (HTTP %s, %s, reached=%s, enabled at generation=%s)", async (status, error, reached, enabled) => {
     const capture = vi.spyOn(posthog, "posthogCapture");
     const click = {
       action: "next_question", variant: "explanation_footer", exam: "ap", questionId: "ap-2023h-am-q1",
@@ -41,7 +46,7 @@ describe("individual question pages count toward the shared daily free 10", () =
     window.history.replaceState({}, "", click.destination);
     const fetcher = vi.fn(async () => Response.json({ error, access }, { status }));
     vi.stubGlobal("fetch", fetcher);
-    render(<QuestionPracticeGate id={click.nextQuestionId} enabled><p>次の問題文</p></QuestionPracticeGate>);
+    render(<QuestionPracticeGate id={click.nextQuestionId} enabled={enabled} startsAt={enabled ? undefined : Date.now() - 1}><p>次の問題文</p></QuestionPracticeGate>);
 
     await waitFor(() => expect(fetcher).toHaveBeenCalledOnce());
     await act(async () => {});
@@ -72,13 +77,17 @@ describe("individual question pages count toward the shared daily free 10", () =
     expect(conversions).toHaveLength(1);
     expect(await read(conversions[0][1])).toBe(JSON.stringify({ event: "offer_viewed" }));
   });
-  it("records one native view for a scored question inside its page gate", async () => {
+  it.each([
+    { enabled: true },
+    { enabled: false, startsAt: Date.parse("2099-01-01T00:00:00Z") },
+  ])("records one native view for a scored question inside its page gate ($enabled)", async props => {
+    vi.mocked(captureActivity).mockClear();
     vi.stubGlobal("Capacitor", { isNativePlatform: () => true });
     const fetcher = vi.fn(async (url: string) => url === "/api/billing/question"
       ? Response.json({ error: "daily_limit", access }, { status: 429 }) : Response.json({ sessions: [] }));
     vi.stubGlobal("fetch", fetcher);
     const question = ALL_QUESTIONS.find(q => q.id === "fp2-202405-gakka-q53")!;
-    render(<QuestionPracticeGate id={question.id} exam={question.exam} enabled>
+    render(<QuestionPracticeGate id={question.id} exam={question.exam} {...props}>
       <QuestionPageAnswerCard question={question} explanation={null} explanationSupplement={null} source={null} destinations={{ nextHref: "/fp2/2024-may" }} />
     </QuestionPracticeGate>);
     await screen.findByRole("heading", { name: "今日の無料10問はここまで" });
@@ -107,6 +116,41 @@ describe("individual question pages count toward the shared daily free 10", () =
     finishSchedule(Response.json({ sessions: [] }));
     expect(await screen.findByRole("heading", { name: "7日間無料で続きを解く" })).toBeVisible();
     expect(frame.style.minHeight).toBe("720px");
+  });
+
+  it.each(["already open", "opened from cache"])("checks pre-cutoff page props at activation (%s)", async scenario => {
+    vi.useFakeTimers();
+    try {
+      const cutoff = Date.parse("2026-12-12T15:00:00.000Z");
+      vi.setSystemTime(cutoff - 1);
+      const config = {
+        BILLING_MODE: "mock", BILLING_LEGAL_REVIEWED: "true",
+        BILLING_NOTICE_AT: "2026-12-01T00:00:00.000Z", BILLING_TRANSITION_STARTS_AT: new Date(cutoff).toISOString(),
+      };
+      for (const [key, value] of Object.entries(config)) vi.stubEnv(key, value);
+      const gate = vi.spyOn(gateComponent, "QuestionPracticeGate");
+      const page = await QuestionPage({ params: Promise.resolve({ exam: "ip", yearSeason: "2025-cbt", section: "am", qnum: "q1" }) });
+      renderToStaticMarkup(page);
+      const cachedProps = gate.mock.calls[0][0];
+      expect(cachedProps).toMatchObject({ enabled: false, startsAt: cutoff });
+      gate.mockRestore();
+      const fetcher = vi.fn<typeof fetch>(async url => url === "/api/billing/question"
+        ? Response.json({ error: "daily_limit", access }, { status: 429 })
+        : Response.json({}));
+      vi.stubGlobal("fetch", fetcher);
+      if (scenario === "opened from cache") vi.setSystemTime(cutoff);
+      const { container } = render(<QuestionPracticeGate {...cachedProps}>
+        <NativeQuestionGate id={cachedProps.id} webQuota><p>問題文</p></NativeQuestionGate>
+      </QuestionPracticeGate>);
+      const frame = container.firstElementChild as HTMLElement;
+      vi.spyOn(frame, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 390, 720));
+      if (scenario === "already open") expect(fetcher).not.toHaveBeenCalled();
+      await act(() => vi.advanceTimersByTimeAsync(1));
+      const posts = fetcher.mock.calls.filter(([url]) => url === "/api/billing/question");
+      expect(frame.style.minHeight).toBe("720px");
+      expect(posts).toEqual([["/api/billing/question", expect.objectContaining({ method: "POST" })]]);
+      expect(screen.getByText("問題文").closest(".paywalled-question")).toHaveAttribute("hidden");
+    } finally { vi.useRealTimers(); vi.unstubAllEnvs(); }
   });
   it("leaves the page open while within the quota, for members, and on errors", async () => {
     const cases = [
