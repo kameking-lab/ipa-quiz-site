@@ -4592,6 +4592,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "senmon-shakai", urlSlug: "senmon-shakai", expectedQuestions: 42, label: "専門教科（中学校・社会）", categories: ["地理", "歴史", "公民"] },
         { session: "senmon-sugaku", urlSlug: "senmon-sugaku", expectedQuestions: 32, label: "専門教科（中学校・数学）", categories: ["算数・数学", "教育課程"] },
         { session: "ippan", urlSlug: "ippan", expectedQuestions: 30, label: "一般教養（高校）", categories: ["教育法規", "教育施策", "国語", "社会", "算数・数学", "理科", "英語"] },
+        { session: "senmon-katei", urlSlug: "senmon-katei", expectedQuestions: 41, label: "専門教科（中学校・家庭）", categories: ["教育課程", "住生活", "消費生活・環境", "家族・家庭生活", "食生活", "衣生活"] },
         { session: "senmon-tokushi", urlSlug: "senmon-tokushi", expectedQuestions: 42, label: "専門教科（特別支援学校）", categories: ["教育法規", "教育課程", "特別支援教育"] },
     ], seasons: ["annual"], yearRange: { start: 2024, end: 2026 },
 },
