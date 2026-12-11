@@ -4592,6 +4592,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "senmon-shakai", urlSlug: "senmon-shakai", expectedQuestions: 42, label: "専門教科（中学校・社会）", categories: ["地理", "歴史", "公民"] },
         { session: "senmon-sugaku", urlSlug: "senmon-sugaku", expectedQuestions: 32, label: "専門教科（中学校・数学）", categories: ["算数・数学", "教育課程"] },
         { session: "ippan", urlSlug: "ippan", expectedQuestions: 30, label: "一般教養（高校）", categories: ["教育法規", "教育施策", "国語", "社会", "算数・数学", "理科", "英語"] },
+        { session: "senmon-hotai", urlSlug: "senmon-hotai", expectedQuestions: 69, label: "専門教科（中学校・保健体育）", categories: ["体育分野", "保健分野", "学習指導要領"] },
         { session: "senmon-gijutsu", urlSlug: "senmon-gijutsu", expectedQuestions: 28, label: "専門教科（中学校・技術）", categories: ["材料と加工の技術", "生物育成の技術", "エネルギー変換の技術", "情報の技術", "学習指導要領"] },
         { session: "senmon-kokugo", urlSlug: "senmon-kokugo", expectedQuestions: 11, label: "専門教科（中学校・国語）", categories: ["文法", "教育課程"] },
         { session: "senmon-ongaku", urlSlug: "senmon-ongaku", expectedQuestions: 35, label: "専門教科（中学校・音楽）", categories: ["鑑賞", "器楽", "教育課程"] },
