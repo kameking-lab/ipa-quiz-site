@@ -2702,6 +2702,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     code: "maritime2", nameFull: "第二級海上無線通信士試験", urlSlug: "maritime2", level: "specialist",
 
     sessions: [
+      {"session": "eigo-kaiwa", "urlSlug": "eigo-kaiwa", "expectedQuestions": 7, "label": "英語（英会話）", "categories": ["英語"]},
+
 
         { session: "kiso", urlSlug: "kiso", expectedQuestions: 25, label: "無線工学の基礎", categories: ["無線工学の基礎"] },
 
@@ -2743,6 +2745,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     code: "general1", nameFull: "第一級総合無線通信士試験", urlSlug: "general1", level: "specialist",
 
     sessions: [
+      {"session": "eikaiwa", "urlSlug": "eikaiwa", "expectedQuestions": 7, "label": "英語（英会話）", "categories": ["英語"]},
+
 
         { session: "kiso", urlSlug: "kiso", expectedQuestions: 25, label: "無線工学の基礎", categories: ["無線工学の基礎"] },
 
@@ -2755,7 +2759,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "tiri", urlSlug: "tiri", expectedQuestions: 35, label: "地理", categories: ["地理"] },
 
 
-      { session: "eigo", urlSlug: "eigo", expectedQuestions: 19, label: "英語", categories: ["英語"] },
+      { session: "eigo", urlSlug: "eigo", expectedQuestions: 24, label: "英語（筆記）", categories: ["英語"] },
     ],
 
     seasons: ["march", "september"], yearRange: { start: 2022, end: 2026 },
