@@ -14,6 +14,7 @@ import { displayQuestionExplanation } from "@/lib/questions/explanation-display"
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
 import { QuestionFigures } from "@/components/quiz/QuestionFigures";
 import { hasUnrenderableContent } from "@/lib/questions/content-quality";
+import { getChoiceKeys } from "@/lib/questions/answers";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/SiteLink";
 import { notFound, redirect } from "next/navigation";
@@ -177,7 +178,6 @@ export default async function QuestionPage({
   if (!practiceReady && !(isReferenceOnlyQuestionId(q.id) && !q.needsReview && !hasUnrenderableContent(q))) notFound();
 
   const answerKeys = Array.isArray(q.answer) ? q.answer : [q.answer];
-  const adSlot = questionAfterChoicesSlot();
   const imageSizes = await questionPageImageSizes(q);
   const questionNumber = questionNumberForLearner(q);
   const questionContext = questionHeadingContext(q);
@@ -244,6 +244,7 @@ export default async function QuestionPage({
   const gateEnabled = questionPracticeGate();
   const jsonLd = questionSearchGraph(breadcrumbItems, canonicalPageUrlAbs, gateEnabled === true && !hasPublicAnswer(q, gateEnabled));
   const hasAnswerCard = (q.type === "native-b" || q.type === "numeric" || q.choices) && !hasUnrenderableContent(q);
+  const hasChoices = (q.type === "multiple-choice" || q.type === "ordering") && getChoiceKeys(q.choices).length > 0;
 
   const explanation = (
     <section id="explanation" aria-label="解説" className="p3-listed mt-4 scroll-mt-20 p-3.5">
@@ -423,7 +424,9 @@ export default async function QuestionPage({
       )}
 
       {!hasAnswerCard && <>{explanation}{source}</>}
-      {adSlot && <QuestionAfterChoicesAd key={q.id} slot={adSlot} />}
+      {hasAnswerCard && hasChoices && (
+        <QuestionAfterChoicesAd key={q.id} slot={questionAfterChoicesSlot()} />
+      )}
       </QuestionPracticeGate>
 
       <nav aria-label="解説のあとに学ぶ" className="mt-4 print:hidden">

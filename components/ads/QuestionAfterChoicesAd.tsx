@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { isProductionAdBrowser, mayHaveWebAds, QUESTION_AD_PLACEMENT, WEB_ADSENSE_CLIENT, WEB_ADS_QUESTION_READY, WEB_ADS_RELOADING } from "@/lib/ads/web-ads";
+import { isProductionAdBrowser, QUESTION_AD_PLACEMENT, WEB_ADSENSE_CLIENT, WEB_ADS_READY, WEB_ADS_RELOADING, WEB_ADS_ERROR_PAGE_ID } from "@/lib/ads/web-ads";
 import { nativeClient } from "@/mobile/shared/contracts";
 import { posthogCapture } from "@/lib/posthog";
 
@@ -15,10 +15,9 @@ export function QuestionAfterChoicesAd({ slot }: { slot: string }) {
     const pathname = window.location.pathname;
     let near = typeof IntersectionObserver === "undefined";
     function request() {
-      if (!host || host.firstChild || !mayHaveWebAds() ||
-          root.getAttribute(WEB_ADS_QUESTION_READY) !== pathname || window.location.pathname !== pathname ||
-          root.hasAttribute(WEB_ADS_RELOADING) || host.getBoundingClientRect().width === 0) return;
-      if (!near) return;
+      if (!near || !host || host.firstChild || !root.hasAttribute(WEB_ADS_READY) ||
+          window.location.pathname !== pathname || root.hasAttribute(WEB_ADS_RELOADING) ||
+          document.getElementById(WEB_ADS_ERROR_PAGE_ID) || host.getBoundingClientRect().width === 0) return;
 
       // Only mount the AdSense element for a confirmed free web visit. A blocked
       // or unfilled request keeps the same height for the rest of this visit.
@@ -35,7 +34,7 @@ export function QuestionAfterChoicesAd({ slot }: { slot: string }) {
     }
 
     const eligibility = new MutationObserver(request);
-    eligibility.observe(root, { attributes: true, attributeFilter: [WEB_ADS_QUESTION_READY] });
+    eligibility.observe(root, { attributes: true, attributeFilter: [WEB_ADS_READY] });
     const proximity = typeof IntersectionObserver === "undefined" ? undefined : new IntersectionObserver(([entry]) => {
       near = entry.isIntersecting;
       request();

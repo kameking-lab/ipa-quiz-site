@@ -38,6 +38,26 @@ describe("individual question pages count toward the shared daily free 10", () =
     expect(conversions).toHaveLength(1);
     expect(await read(conversions[0][1])).toBe(JSON.stringify({ event: "offer_viewed" }));
   });
+  it("uses the question frame for a short question while the limit offer is still loading", async () => {
+    let finishSchedule!: (response: Response) => void;
+    const schedule = new Promise<Response>(resolve => { finishSchedule = resolve; });
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      if (url.startsWith("/api/exam-schedule/")) return schedule;
+      if (url === "/api/billing/question") return Response.json({ error: "daily_limit", access }, { status: 429 });
+      return Response.json({ open: false });
+    }));
+    const { container } = render(<QuestionPracticeGate id="q" exam="kangoshi" enabled reserveHeight><p>短い問題</p></QuestionPracticeGate>);
+    const frame = container.firstElementChild as HTMLElement;
+    vi.spyOn(frame, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 390, 720));
+
+    const loading = await screen.findByRole("status", { busy: true });
+    expect(loading).not.toHaveClass("min-h-[100dvh]");
+    expect(frame).toHaveClass("min-h-svh");
+    expect(frame.style.minHeight).toBe("720px");
+    finishSchedule(Response.json({ sessions: [] }));
+    expect(await screen.findByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
+    expect(frame.style.minHeight).toBe("720px");
+  });
   it("leaves the page open while within the quota, for members, and on errors", async () => {
     for (const response of [
       Response.json({ question: { id: "q" }, access: { ...access, remaining: 3 } }),

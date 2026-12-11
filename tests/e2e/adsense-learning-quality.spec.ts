@@ -63,33 +63,59 @@ test("the appraisal question exposes its first choice with the attribution colla
   await expect(detailsLink).toBeVisible();
 });
 
-test("a delayed daily limit preserves the next link on a scrolled long question", async ({ page }, testInfo) => {
-  test.skip(process.env.E2E_QUESTION_QUOTA !== "1", "Requires a server with the mock practice gate enabled");
-  let release!: () => void;
-  const pending = new Promise<void>(resolve => { release = resolve; });
-  await page.route("**/api/billing/question", async route => {
-    await pending;
-    await route.fulfill({ status: 429, json: { error: "daily_limit" } });
+for (const [length, path] of [
+  ["long", "/q/kanteishi/2024-annual/riron/q2"],
+  ["short", "/q/fp3/2026-published/gakka/q11"],
+]) {
+  test(`a delayed daily limit preserves the next link on a ${length} question`, async ({ page }, testInfo) => {
+    test.skip(process.env.E2E_QUESTION_QUOTA !== "1", "Requires a server with the mock practice gate enabled");
+    const short = length === "short";
+    if (short) await page.setViewportSize({ width: 390, height: 1000 });
+    let releaseQuota!: () => void;
+    let releaseSchedule!: () => void;
+    const pendingQuota = new Promise<void>(resolve => { releaseQuota = resolve; });
+    const pendingSchedule = new Promise<void>(resolve => { releaseSchedule = resolve; });
+    await page.route("**/api/billing/question", async route => {
+      await pendingQuota;
+      await route.fulfill({ status: 429, json: { error: "daily_limit" } });
+    });
+    await page.route("**/api/exam-schedule/*", async route => {
+      await pendingSchedule;
+      await route.fulfill({ json: { sessions: [] } });
+    });
+    await page.route("**/api/billing/exam-signups", route => route.fulfill({ json: { open: false } }));
+    const checking = page.waitForRequest("**/api/billing/question");
+    await page.goto(path);
+    const next = page.getByRole("navigation", { name: "解説のあとに学ぶ" });
+    const position = () => next.evaluate(el => ({ y: el.getBoundingClientRect().y, scrollY: window.scrollY }));
+    try {
+      await checking;
+      await page.evaluate(() => document.fonts.ready);
+      if (short) {
+        // Headless Chromium has no mobile toolbar. Recreate a gap between svh and dvh.
+        await page.addStyleTag({ content: ".min-h-svh { min-height: calc(100dvh - 150px); }" });
+        const height = await page.locator(".min-h-svh:has(.paywalled-question)").evaluate(el => el.getBoundingClientRect().height);
+        expect(height).toBeLessThan(page.viewportSize()!.height);
+      }
+      await next.evaluate(el => el.scrollIntoView({ block: "center" }));
+      const before = await position();
+      if (!short) expect(before.scrollY).toBeGreaterThan(844);
+      releaseQuota();
+      const limit = page.getByRole("region", { name: "本日の無料演習の終了" });
+      await expect(limit.getByTestId("question-skeleton")).toBeVisible();
+      const loading = await position();
+      releaseSchedule();
+      await expect(limit.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
+      const cls = await measuredCls(page);
+      const after = await position();
+      await testInfo.attach("late-limit.json", { contentType: "application/json", body: JSON.stringify({ before, loading, after, cls }) });
+      for (const measurement of [loading, after]) {
+        expect(Math.abs(measurement.y - before.y)).toBeLessThanOrEqual(1);
+        expect(Math.abs(measurement.scrollY - before.scrollY)).toBeLessThanOrEqual(1);
+      }
+    } finally { releaseQuota(); releaseSchedule(); }
   });
-  const checking = page.waitForRequest("**/api/billing/question");
-  await page.goto("/q/kanteishi/2024-annual/riron/q2");
-  const next = page.getByRole("navigation", { name: "解説のあとに学ぶ" });
-  const position = () => next.evaluate(el => ({ y: el.getBoundingClientRect().y, scrollY: window.scrollY }));
-  try {
-    await checking;
-    await page.evaluate(() => document.fonts.ready);
-    await next.evaluate(el => el.scrollIntoView({ block: "center" }));
-    const before = await position();
-    expect(before.scrollY).toBeGreaterThan(844);
-    release();
-    await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
-    const cls = await measuredCls(page);
-    const after = await position();
-    await testInfo.attach("late-limit.json", { contentType: "application/json", body: JSON.stringify({ before, after, cls }) });
-    expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(1);
-    expect(Math.abs(after.scrollY - before.scrollY)).toBeLessThanOrEqual(1);
-  } finally { release(); }
-});
+}
 
 test("FP3 question has a readable explanation and links to the next original", async ({ page }) => {
   await page.goto("/q/fp3/2026-published/gakka/q11");
@@ -142,6 +168,7 @@ test("worked guide contains its problem, comparison, and check and the old URL i
 
 test("dental and land-surveyor pages distinguish originals and independent explanations", async ({ page }) => {
   await page.goto("/q/chosashi/2025-autumn/am/q11");
+  await expect(page.locator('[data-ad-placement="question_after_choices_v1"]')).toHaveCount(0);
   const source = page.getByRole("group", { name: "出典", exact: true });
   await source.getByText("出典の詳細", { exact: true }).click();
   await expect(source.getByRole("link", { name: "公式答案用紙", exact: true }).first()).toBeVisible();

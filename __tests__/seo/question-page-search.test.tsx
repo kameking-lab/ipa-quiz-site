@@ -29,9 +29,8 @@ it("renders the heading, printed text, choices and commentary before hydration",
   expect(document.querySelector("#explanation")?.textContent).toContain(q.explanation.split("。")[0]);
 });
 
-it("places the configured ad after the choices and commentary, before the next-question link", async () => {
-  vi.stubEnv("NEXT_PUBLIC_ADSENSE_Q_AUTO_ADS_EXCLUDED", "true");
-  vi.stubEnv("NEXT_PUBLIC_ADSENSE_QUESTION_AFTER_CHOICES_SLOT", "1234567890");
+it("reserves the ad after the choices and commentary by default, before the next-question link", async () => {
+  vi.stubEnv("NEXT_PUBLIC_ADSENSE_QUESTION_AFTER_CHOICES_SLOT", undefined);
   const q = ALL_QUESTIONS.find(q => q.id === "fp2-202405-gakka-q53")!;
   const html = renderToStaticMarkup(await QuestionPage(props(q)));
   const document = new DOMParser().parseFromString(html, "text/html");
@@ -40,11 +39,21 @@ it("places the configured ad after the choices and commentary, before the next-q
   const explanation = document.querySelector("#explanation")!;
   const next = document.querySelector('[aria-label="解説のあとに学ぶ"]')!;
   expect(ad.querySelector("ins")).toBeNull(); // No inventory until membership is checked.
+  expect(ad.classList.contains("h-[100px]")).toBe(true);
   expect(document.querySelector('[aria-label="問題文"] img')?.getAttribute("width")).toBe("1009");
   expect(document.querySelector('[aria-label="問題文"] img')?.getAttribute("height")).toBe("325");
   expect(choices.compareDocumentPosition(ad)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   expect(explanation.compareDocumentPosition(ad)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   expect(ad.compareDocumentPosition(next)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+});
+
+it("omits the after-choices ad on a descriptive question", async () => {
+  const html = renderToStaticMarkup(await QuestionPage({ params: Promise.resolve({
+    exam: "chosashi", yearSeason: "2025-autumn", section: "am", qnum: "q11",
+  }) }));
+  const document = new DOMParser().parseFromString(html, "text/html");
+  expect(document.querySelector('[aria-label="問題文"]')).not.toBeNull();
+  expect(document.querySelector('[data-ad-placement="question_after_choices_v1"]')).toBeNull();
 });
 
 it("ships the stored transcript alongside the scan", async () => {

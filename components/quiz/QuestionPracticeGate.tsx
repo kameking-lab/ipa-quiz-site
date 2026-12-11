@@ -44,7 +44,9 @@ export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall 
   const content = <>
     {declarePaywall && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: PAGE_PAYWALL_JSON_LD }} />}
     <div className={PAYWALLED_CLASS} hidden={limited}>{children}</div>
-    {limited && <div className={reserveHeight ? "sticky top-0" : undefined} role="region" aria-label="本日の無料演習の終了"><PracticeDailyLimit exam={exam} resumeHref={resumeHref} onUnlocked={() => setAttempt(n => n + 1)} /></div>}
+    {limited && <div className={reserveHeight ? "sticky top-0" : undefined} role="region" aria-label="本日の無料演習の終了">
+      <PracticeDailyLimit exam={exam} resumeHref={resumeHref} reserveViewport={!reserveHeight} onUnlocked={() => setAttempt(n => n + 1)} />
+    </div>}
   </>;
   if (!reserveHeight || !enabled) return content;
   return <div ref={frame} className="flow-root min-h-svh print:min-h-0" style={limited ? { minHeight: limitedHeight } : undefined}>
