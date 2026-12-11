@@ -285,6 +285,7 @@ describe("sessionLabel", () => {
             "senmon-eiyou": true,
             "senmon-yougo": true,
             "senmon-rika": true,
+            "senmon-youchien": true,
             "tekisei": true,
             "shokumotsu-2": true,
             "shokumotsu-pre1": true,
