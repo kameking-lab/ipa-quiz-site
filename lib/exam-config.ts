@@ -3826,7 +3826,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 },
   "yobi-tanto": {
 
-    code: "yobi-tanto", nameFull: "司法試験予備試験（短答式・法律基本科目）", urlSlug: "yobi-tanto", level: "specialist",
+    code: "yobi-tanto", nameFull: "司法試験予備試験（短答式）", urlSlug: "yobi-tanto", level: "specialist",
 
     sessions: [
 
@@ -3843,7 +3843,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "criminal-law", urlSlug: "criminal-law", expectedQuestions: 13, label: "刑法", categories: ["刑法"] },
 
         { session: "criminal-procedure", urlSlug: "criminal-procedure", expectedQuestions: 13, label: "刑事訴訟法", categories: ["刑事訴訟法"] },
-  { session: "ippan", urlSlug: "ippan", expectedQuestions: 43, label: "一般教養科目", categories: ["一般教養科目"] },
+  { session: "ippan", urlSlug: "ippan", expectedQuestions: 44, label: "一般教養科目", categories: ["一般教養科目"] },
 
     ], seasons: ["annual"], yearRange: { start: 2022, end: 2026 },
 
