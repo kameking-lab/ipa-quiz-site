@@ -135,7 +135,9 @@ export const integrationOracle = {
         }
       ],
       "originalCount": 120,
-      "normalizedRuntimeSha256": "8da12389d95870d404baf89aa4b775d9e1bd94061abb0c1f89942ac9e40ee1a9"
+      "normalizedRuntimeSha256": "8da12389d95870d404baf89aa4b775d9e1bd94061abb0c1f89942ac9e40ee1a9",
+      // May 2026 A-19 was reviewed against HZ805.
+      "reviewedRuntimeSha256": "9a521fa617396a71011af9e99a385627d6af84bbfdb5fd7bc57b2fc192f5ebdc"
     },
     "maritime-special1": {
       "sourceCommit": "34196216168dc36cf2fe287b4559bd51edabc450",
@@ -168,7 +170,9 @@ export const integrationOracle = {
         }
       ],
       "originalCount": 110,
-      "normalizedRuntimeSha256": "7d1b91735ce6441b16dbb34cb00eaaaf1379ce42b5cad68e9110615386f16aaa"
+      "normalizedRuntimeSha256": "7d1b91735ce6441b16dbb34cb00eaaaf1379ce42b5cad68e9110615386f16aaa",
+      // May 2026 A-17 was reviewed against IZ805.
+      "reviewedRuntimeSha256": "4b35c21caac0b6abd4ce3db2b553b6e8c357635b5ed4d18244e78722d01c0941"
     },
     "maritime-radar": {
       "sourceCommit": "8bda096d7855185ee66bb9df9b53c772cedc758c",

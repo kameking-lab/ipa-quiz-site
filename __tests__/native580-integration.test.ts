@@ -27,21 +27,21 @@ import { getQualificationByExamCode } from '@/lib/qualifications/catalog';
 import { GET as nextGET } from '@/app/api/questions/next/route';
 import { GET as searchGET } from '@/app/api/search/questions/route';
 import { POST as duePOST } from '@/app/api/review/due/route';
-const holds=new Set(['radio21-amateur1-2026-05-kogaku-q19','radio21-riku-tech2-2026-01-kogaku-b-q25','radio21-amateur2-2026-05-kogaku-q17']);
+const heldB5 = 'radio21-riku-tech2-2026-01-kogaku-b-q25';
 const am = AMATEUR1_QUESTIONS.filter(q => q.year === 2026 && (q.season === 'may' || q.season === 'august'));
 const all=[...avi,...am,...sea,...riku,...am2,...radar];
 const cases = [
   { exam: 'riku-tech2', qs: riku, stored: 190, ready: 189, restored: 190, periodCounts: [94, 95] },
-  { exam: 'amateur2', qs: am2, stored: 110, ready: 109, restored: 264, periodCounts: [54, 55] },
+  { exam: 'amateur2', qs: am2, stored: 110, ready: 110, restored: 264, periodCounts: [55, 55] },
   { exam: 'maritime-radar', qs: radar, stored: 48, ready: 48, restored: 0, periodCounts: [24, 24] },
 ] as const;
-describe('581-ready combined candidate integration',()=>{
- it('retains 596 originals/593 ready, three exact HOLDs and 1012 raw versus 1005 ready grading cells',()=>{expect(all).toHaveLength(596);expect(new Set(all.map(q=>q.id)).size).toBe(596);const ready=all.filter(isPracticeReadyQuestion);expect(ready).toHaveLength(593);expect(new Set(all.filter(q=>!isPracticeReadyQuestion(q)).map(q=>q.id))).toEqual(holds);expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));expect(all.reduce((n,q)=>n+(q.nativeB?.slots.length??1),0)).toBe(1012);expect(ready.reduce((n,q)=>n+(q.nativeB?.slots.length??1),0)).toBe(1005);});
+describe('595-ready combined candidate integration',()=>{
+ it('retains 596 originals/595 ready, one exact HOLD and 1012 raw versus 1007 ready grading cells',()=>{expect(all).toHaveLength(596);expect(new Set(all.map(q=>q.id)).size).toBe(596);const ready=all.filter(isPracticeReadyQuestion);expect(ready).toHaveLength(595);expect(all.filter(q=>!isPracticeReadyQuestion(q)).map(q=>q.id)).toEqual([heldB5]);expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));expect(all.reduce((n,q)=>n+(q.nativeB?.slots.length??1),0)).toBe(1012);expect(ready.reduce((n,q)=>n+(q.nativeB?.slots.length??1),0)).toBe(1007);});
  for(const {exam,qs,stored,ready,restored,periodCounts} of cases){
   const reviewedIds = new Set(qs.map(q => q.id));
   it(`${exam}: preserves exact normalized final data and every source asset`,async()=>{
    const publicPool = await getQuestionsForExam(exam);
-   expect(runtimeFingerprint(restoreNichimuSourceUrls(qs.map(q => checkedPreviousExplanation(q))))).toBe(integrationOracle.producers[exam].normalizedRuntimeSha256);
+   expect(runtimeFingerprint(restoreNichimuSourceUrls(qs.map(q => checkedPreviousExplanation(q))))).toBe(exam === 'amateur2' ? integrationOracle.producers.amateur2.reviewedRuntimeSha256 : integrationOracle.producers[exam].normalizedRuntimeSha256);
    expect(qs).toHaveLength(stored);
    expect(publicPool).toHaveLength(stored + restored);
    expect(publicPool.filter(q => reviewedIds.has(q.id))).toEqual(qs);
@@ -80,16 +80,14 @@ describe('581-ready combined candidate integration',()=>{
     expect(findQuestionByRoute([...qs], { exam: ex!, yearSeason: ys!, section: section!, qnum: qnum! })?.id).toBe(q.id);
    }
   });
-  it(`${exam}: public unauthenticated next API and due review preserve original IDs and protect HOLD`,async()=>{for(const q of qs){const res=await nextGET(new Request(`http://localhost/api/questions/next?id=${q.id}&shuffle=1`));if(holds.has(q.id)){expect(res.status).toBe(409);const body=await res.json();expect(body.error).toBe('content_under_review');expect(body.question).toBeUndefined();expect(body.choices).toBeUndefined();expect(body.nativeB).toBeUndefined();expect(res.headers.get('Cache-Control')).toBe('no-store');}else{expect(res.status).toBe(200);expect(await res.json()).toEqual(q);}}const res=await duePOST(new Request('http://localhost/api/review/due',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({exam,historyIds:qs.map(q=>q.id),reviewStore:{},today:'2026-10-15'})}));expect(res.status).toBe(200);const data=await res.json();expect(new Set(data.questions.map((q:{id:string})=>q.id))).toEqual(new Set(qs.filter(isPracticeReadyQuestion).map(q=>q.id)));});
+  it(`${exam}: public unauthenticated next API and due review preserve original IDs and protect HOLD`,async()=>{for(const q of qs){const res=await nextGET(new Request(`http://localhost/api/questions/next?id=${q.id}&shuffle=1`));if(q.id===heldB5){expect(res.status).toBe(409);const body=await res.json();expect(body.error).toBe('content_under_review');expect(body.question).toBeUndefined();expect(body.choices).toBeUndefined();expect(body.nativeB).toBeUndefined();expect(res.headers.get('Cache-Control')).toBe('no-store');}else{expect(res.status).toBe(200);expect(await res.json()).toEqual(q);}}const res=await duePOST(new Request('http://localhost/api/review/due',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({exam,historyIds:qs.map(q=>q.id),reviewStore:{},today:'2026-10-15'})}));expect(res.status).toBe(200);const data=await res.json();expect(new Set(data.questions.map((q:{id:string})=>q.id))).toEqual(new Set(qs.filter(isPracticeReadyQuestion).map(q=>q.id)));});
  }
- it('excludes each of the three HOLDs from central load, ID lookup, sitemap, server pools and explicit history pools', async () => {
-  for (const id of holds) {
-   expect(getAllQuestions().some(q => q.id === id)).toBe(false);
-   expect(getQuestionById(id)).toBeUndefined();
-   expect(getIndexableQuestions().some(q => q.id === id)).toBe(false);
-   expect(getSitemapQuestions().some(q => q.id === id)).toBe(false);
-   expect(await getExplicitPoolIds([id, avi[0]!.id].join(','))).toEqual([avi[0]!.id]);
-  }
+ it('excludes the held B-5 from central load, ID lookup, sitemap, server pools and explicit history pools', async () => {
+  expect(getAllQuestions().some(q => q.id === heldB5)).toBe(false);
+  expect(getQuestionById(heldB5)).toBeUndefined();
+  expect(getIndexableQuestions().some(q => q.id === heldB5)).toBe(false);
+  expect(getSitemapQuestions().some(q => q.id === heldB5)).toBe(false);
+  expect(await getExplicitPoolIds([heldB5, avi[0]!.id].join(','))).toEqual([avi[0]!.id]);
   for (const { exam, ready, restored } of cases) {
    const pool = getQuestionsByExamStrict(exam);
    const sitemap = getSitemapQuestions().filter(q => q.exam === exam);
