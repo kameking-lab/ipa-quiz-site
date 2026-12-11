@@ -4,10 +4,24 @@ import { entryExamName, entrySubjects, entryTitle } from "./exam-entry-copy";
 import { questionSourceEdition } from "@/lib/questions/source-label";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { examMetaDescription, getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
+import { EXAM_TOP_GUIDES } from "./exam-top-guide";
 
 export function examSearchMetadata(exam: ExamCode, count: number, coverageDescription = examMetaDescription(exam, count)) {
   const questions = getQuestionsByExamStrict(exam);
   const years = questions.map(q => q.year);
+  const guide = EXAM_TOP_GUIDES[exam];
+  if (guide) {
+    if (questions.length === 0) {
+      return { title: `${entryExamName(exam)}｜試験概要・出題分野`, description: guide.overview };
+    }
+    const questionCount = count.toLocaleString("ja-JP");
+    const yearCount = new Set(years).size;
+    return {
+      title: `${guide.searchTitle}｜${yearCount}年分${questionCount}問 無料・解説`,
+      description: `${guide.coverage}を${yearCount}年分・${questionCount}問収録。年度別・分野別に正答と解説を確認でき、演習は1日${PLAN_OFFER.freeDaily}問まで無料。${guide.snippet}`,
+    };
+  }
+
   const facts = exam === "kanri" ? "各年度の法令基準日も確認できます。"
     : exam === "zoen2" ? "前期・後期の第一次検定を各回40問収録しています。"
     : exam === "denko1" && years.length > 0
