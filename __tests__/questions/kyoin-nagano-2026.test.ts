@@ -20,6 +20,7 @@ describe("長野県教員採用選考 2026年実施", () => {
     "senmon-hotai": 69,
     "senmon-eigo": 13,
     "senmon-eiyou": 55,
+    "senmon-yougo": 68,
   })) {
     it(`${session}の通し番号と公式小問番号の重複を防ぐ`, () => {
       const rows = questions.filter((q) => q.session === session);

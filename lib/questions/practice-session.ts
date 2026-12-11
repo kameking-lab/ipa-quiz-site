@@ -65,6 +65,7 @@ export const PRACTICE_SESSIONS: readonly Session[] = ["cfp-risk", "reading", "wr
   "senmon-hotai",
   "senmon-eigo",
   "senmon-eiyou",
+  "senmon-yougo",
   "tekisei",
   "zensho-bido-jitsugi-3",
   "zensho-bido-sokudo-2",
