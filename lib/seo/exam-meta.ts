@@ -559,6 +559,7 @@ export function examTopDescription(exam: ExamCode, questionCount: number): strin
 }
 
 const EXAM_FULL_NAMES: Record<ExamCode, string> = {
+  happa: "発破技士免許試験",
   "kaijo-hoan-gakko": "海上保安学校学生採用試験",
   keimukan: "刑務官採用試験",
   "kokka-sogo-kyoyo": "国家公務員採用総合職試験（大卒程度試験・教養区分）",
@@ -1083,6 +1084,7 @@ export function examFullName(exam: ExamCode): string {
 }
 
 const EXAM_META_DESC_DIVERSE: Record<ExamCode, (c: string, y: number, k: number) => string> = {
+  happa: (c) => `発破技士免許試験の2026年10月公表版から${c}問を部分収録。公式正答と全肢の独自解説で学べます。`,
   "kaijo-hoan-gakko": (c) => `海上保安学校学生採用試験の基礎能力試験と学科試験から${c}問を収録。公式正答と全肢の解説で演習できます。`,
   keimukan: (c) => `刑務官採用試験の基礎能力試験から${c}問を収録。公式正答と全肢の解説で演習できます。`,
   "kokka-sogo-kyoyo": (c) => `国家総合職（大卒程度・教養区分）の基礎能力試験Ⅰ部・Ⅱ部から${c}問を収録。公式正答と全肢の解説で演習できます。`,
