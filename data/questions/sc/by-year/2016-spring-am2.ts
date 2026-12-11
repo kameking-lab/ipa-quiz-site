@@ -506,7 +506,8 @@ export const SC_QUESTIONS_2016_SPRING_AM2: Question[] = [
     "explanation": "SQLインジェクションの手法を用いた問題です。入力パラメタに「'; OR 1 = 1;--」を指定すると、SQL文のWHERE句が「ユーザ名='' OR 1 = 1」となり、条件式「1 = 1」は常に真となるため、テーブルの全行が取得されます。また、「;--」はそれ以降のSQL文をコメントアウトし、構文エラーを防ぐ役割を果たします。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2016h-2_1/2016h-2h_sc_am2_qs.pdf",
-    "license": "IPA-public"
+    "license": "IPA-public",
+    "needsReview": true
   },
   {
     "id": "sc-2016h-am2-q22",

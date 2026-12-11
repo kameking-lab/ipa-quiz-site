@@ -4,6 +4,7 @@ import existingOverlay from "@/data/questions/sc/choice-explanations-2024-2025.j
 import { SC_QUESTIONS } from "@/data/questions/sc";
 import { BY_YEAR_QUESTIONS } from "@/data/questions/sc/by-year";
 import { applyIpaCorrections } from "@/data/questions/corrections";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 
 const original = new Map(applyIpaCorrections("sc", BY_YEAR_QUESTIONS).map(q => [q.id, q]));
 const published = new Map(SC_QUESTIONS.map(q => [q.id, q]));
@@ -93,16 +94,21 @@ describe("SC cx-k2 choice explanations", () => {
     expect(question.explanation).not.toContain("SYNを2回送信");
   });
 
-  it("covers 2014–2018 except two inconsistent transcriptions", () => {
+  it("withholds the incomplete SQL transcription from practice", () => {
+    const withheld = published.get("sc-2016h-am2-q21")!;
+    expect(withheld.needsReview).toBe(true);
+    expect(isPracticeReadyQuestion(withheld)).toBe(false);
+  });
+
+  it("covers 2014–2018 except the incomplete SQL transcription", () => {
     const targets = [...original.values()].filter(q =>
       q.year >= 2014 && q.year <= 2018 && q.session === "am2"
       && q.type === "multiple-choice" && Object.keys(q.choices ?? {}).length === 4
       && !q.choiceExplanations && !(q.id in existingOverlay),
     );
     expect(targets).toHaveLength(247);
-    expect(targets.filter(q => q.id in overlay)).toHaveLength(245);
+    expect(targets.filter(q => q.id in overlay)).toHaveLength(246);
     expect(targets.filter(q => !(q.id in overlay)).map(q => q.id).sort()).toEqual([
-      "sc-2014a-am2-q21", // Transcribed cycle is option ア, but the answer is イ.
       "sc-2016h-am2-q21", // SQL and input parameter quotations are incomplete.
     ]);
   });
