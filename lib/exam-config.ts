@@ -4505,6 +4505,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "senmon", urlSlug: "senmon", expectedQuestions: 20, label: "第1次選考 教科専門（小学校）", categories: ["国語", "社会", "算数・数学", "理科", "技術", "保健体育", "家庭科", "英語", "教育課程"] },
         { session: "senmon-chu-sugaku", urlSlug: "senmon-chu-sugaku", expectedQuestions: 30, label: "第1次選考 教科専門（中高共通・中学校数学）", categories: ["中学校・数学"] },
         { session: "senmon-chu-rika", urlSlug: "senmon-chu-rika", expectedQuestions: 20, label: "第1次選考 教科専門（中学校・理科）", categories: ["中学校・理科"] },
+        { session: "senmon-ko-joho", urlSlug: "senmon-ko-joho", expectedQuestions: 20, label: "第1次選考 教科専門（高等学校・情報）", categories: ["高等学校・情報"] },
         { session: "senmon-tokushi", urlSlug: "senmon-tokushi", expectedQuestions: 5, label: "第1次選考 教科専門（特別支援学校・独自問題）", categories: ["特別支援学校"] },
         { session: "senmon-ko-sugaku", urlSlug: "senmon-ko-sugaku", expectedQuestions: 3, label: "第1次選考 教科専門（高等学校数学・独自問題）", categories: ["高等学校・数学"] },
     ], seasons: ["annual"], yearRange: { start: 2025, end: 2025 },
