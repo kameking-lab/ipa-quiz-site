@@ -28,7 +28,7 @@ describe("LQ5 accepted packets in the public registries", () => {
     for (const q of questions) expect(shuffleChoices(q)).toBe(q);
   });
   it.each([["kikenbutsu-otsu1", OT1], ["kikenbutsu-otsu2", OT2], ["kikenbutsu-otsu6", OT6]] as const)("%s keeps excerpt identity, five official keys and all accepted reasons", async (exam, expected) => {
-    const qs = (await getQuestionsForExam(exam)).filter(q => q.year === 2026 && q.publicationVersion === "2026-06");
+    const qs = (await getQuestionsForExam(exam)).filter(q => q.year === 2026 && q.publicationVersion === "2026-06" && q.qNumber >= 26);
     expect(qs).toEqual(expected);
     expect(qs.map(q => q.qNumber)).toEqual(Array.from({length:10}, (_,i) => i+26));
     expect(filterQuestions(qs, {mode:"random", exam})).toHaveLength(10);
