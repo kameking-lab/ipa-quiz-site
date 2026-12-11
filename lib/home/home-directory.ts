@@ -240,7 +240,6 @@ interface OtherCardDef {
 }
 
 const OTHER_CARDS: readonly OtherCardDef[] = [
-  { code: "happa", name: "発破技士", sub: "2026年10月公表・6問を部分収録", domain: "safety" },
   {"code": "kogai-18", "name": "公害防止管理者・水質関係技術特論", "sub": "2026年度・全20問／全肢解説", "domain": "safety"},
   {"code": "kogai-13", "name": "公害防止管理者・ばいじん・一般粉じん特論", "sub": "2026年度・全10問／全肢解説", "domain": "safety"},
   {"code": "concrete-assou1", "name": "コンクリート圧送施工技能士 1級", "sub": "コンクリート圧送工事作業 学科", "domain": "construction"},

@@ -3,7 +3,6 @@
 export type OfficialChoiceStyle = "number" | "number-close" | "parenthesized-number" | "circled-number" | "lowercase-letter" | "kana" | "fp3-academic";
 
 export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoiceStyle>>> = {
-  "https://www.exam.or.jp/wp-content/uploads/2026/10/LC20262111.pdf": "parenthesized-number",
   // biru-kan
   "https://www.jahmec.or.jp/kokka/shiken_pdf/2022/2022shiken_am.pdf": "parenthesized-number",
   "https://www.jahmec.or.jp/kokka/shiken_pdf/2022/2022shiken_pm.pdf": "parenthesized-number",

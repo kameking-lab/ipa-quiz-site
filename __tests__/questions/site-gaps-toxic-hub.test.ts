@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { expect, it } from "vitest";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { checkQuestionQuality } from "@/scripts/lib/question-quality";
-import { QUALIFICATION_HUBS } from "@/lib/exam-qualification-hubs";
+import { QUALIFICATION_HUBS, qualificationHubForEntry } from "@/lib/exam-qualification-hubs";
 import type { Question } from "@/lib/questions/types";
 import sources from "@/reports/site-gaps-20261211/toxic-replenishment-sources.json";
 
@@ -18,4 +18,7 @@ it("restores eight complete questions and links the existing blasting-technician
   const hub = QUALIFICATION_HUBS.find(hub => hub.slug === "happa-gishi");
   expect(hub?.scope).toEqual({ kind: "subjects", names: ["発破技士"] });
   expect(hub?.group).toBe("lckohyo");
+  expect(qualificationHubForEntry({ group: "lckohyo", subject: "発破技士" })?.slug).toBe("happa-gishi");
+  const paper = JSON.parse(readFileSync(join(process.cwd(), "data/exam-library/papers/lckohyo-LC20262111.json"), "utf8"));
+  expect(paper).toHaveLength(20);
 });

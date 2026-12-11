@@ -3,7 +3,6 @@ import type { ExamCode } from "@/lib/questions/types";
 // Public exam codes only. A coverage test checks this small client-safe allowlist
 // against EXAM_CONFIGS, without bundling question/source/catalog data in analytics.
 export const JOURNEY_EXAM_CODES = [
-  "happa",
   "unko-kanrisha-ryokaku", "shobo-setsubishi-kou1", "kikenbutsu-kou", "kikenbutsu-hei", "shobo-setsubishi-kou4",
   "shobo-setsubishi-otsu6", "unko-kanrisha-kamotsu", "kikenbutsu-otsu4", "benrishi", "sokuryoshi",
   "dokugeki-chiba", "jokaso-setsubishi", "chiiki-ryoko", "junkango-kansai", "kukaku-seiri",

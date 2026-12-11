@@ -5,15 +5,11 @@ import { DB_QUESTIONS_2024_AUTUMN_AM1 } from "@/data/questions/db/by-year/2024-a
 import { ES_QUESTIONS_2024_AUTUMN_AM1 } from "@/data/questions/es/by-year/2024-autumn-am1";
 import { AU_QUESTIONS_2024_AUTUMN_AM1 } from "@/data/questions/au/by-year/2024-autumn-am1";
 import { SC_QUESTIONS_2024_AUTUMN_AM1 } from "@/data/questions/sc/by-year/2024-autumn-am1";
-import { HAPPA_QUESTIONS } from "@/data/questions/happa";
-import { isPracticeReadyQuestion, shuffleChoices } from "@/lib/questions/filter";
-import { officialChoiceStyle } from "@/lib/questions/display";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { detectAnswerDispute, detectStatedAnswerMismatch } from "@/lib/questions/explanation-consistency";
 import { checkQuestionQuality } from "@/scripts/lib/question-quality";
 
-// Only the corrected questions and new six-question paper are inspected here.
-// Official keys: 2024r06a_koudo_am1_ans.pdf Q1, 2024r06a_pm_am2_ans.pdf Q17,
-// and the answer circles in LC20262111.pdf (physical pages 5, 7, 8, 9, 10, 11).
+// Official keys: 2024r06a_koudo_am1_ans.pdf Q1 and 2024r06a_pm_am2_ans.pdf Q17.
 describe("2026-12-11 site gaps", () => {
   const shared = [PM_QUESTIONS_2024_AUTUMN_AM1, DB_QUESTIONS_2024_AUTUMN_AM1,
     ES_QUESTIONS_2024_AUTUMN_AM1, AU_QUESTIONS_2024_AUTUMN_AM1, SC_QUESTIONS_2024_AUTUMN_AM1]
@@ -37,22 +33,9 @@ describe("2026-12-11 site gaps", () => {
     expect(q.choiceExplanations?.イ).toContain("同じ意味ではありません");
   });
 
-  it("retains official question numbers, answer numbers and choice order in the partial paper", () => {
-    expect(HAPPA_QUESTIONS.map(q => [q.qNumber, q.officialAnswerNumber])).toEqual([
-      [8, "1"], [12, "4"], [14, "5"], [16, "3"], [18, "5"], [19, "2"],
-    ]);
-    for (const q of HAPPA_QUESTIONS) {
-      expect(q.answer).toBe("アイウエオ"[Number(q.officialAnswerNumber) - 1]);
-      expect(officialChoiceStyle(q)).toBe("parenthesized-number");
-      expect(shuffleChoices(q)).toBe(q);
-      expect(q.questionNotice).toContain("全20問中6問");
-      expect(q.questionNotice).toContain("部分収録");
-    }
-  });
-
-  it("passes the existing publication and explanation quality rules for the 12 changed records", () => {
+  it("passes the existing publication and explanation quality rules for the six corrected records", () => {
     const corrected = [...shared, PM_QUESTIONS_2024_AUTUMN_AM2.find(q => q.qNumber === 17)!];
-    for (const q of [...corrected, ...HAPPA_QUESTIONS]) {
+    for (const q of corrected) {
       expect(isPracticeReadyQuestion(q), q.id).toBe(true);
       expect(checkQuestionQuality(q, () => false), q.id).toEqual([]);
       expect(detectAnswerDispute(q), q.id).toBeNull();
