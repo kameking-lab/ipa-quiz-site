@@ -4,6 +4,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Check, X } from "lucide-react";
 import type { ChoiceKey, Question } from "@/lib/questions/types";
+import { CachedImage } from "@/mobile/shared/CachedImage";
 import { QuestionBody } from "./QuestionBody";
 import { QuestionFigure } from "./QuestionFigure";
 
@@ -14,7 +15,7 @@ interface Props {
   imageUrl?: string;
   imageDimensions?: { width: number; height: number };
   imageExam?: Question["exam"];
-  /** 選択肢が図そのものの場合の代替テキスト。未指定時は回路図として扱う。 */
+  /** 選択肢が図そのものの場合の代替テキスト。 */
   imageAlt?: string;
   revealed: boolean;
   selected: boolean;
@@ -76,6 +77,7 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
         ? "（あなたが選んだ不正解）"
         : "";
   const ariaLabel = `${baseLabel} ${stateLabel}`.trim();
+  const figureAlt = imageAlt ?? `選択肢${displayLabel ?? choiceKey}の図`;
 
   const answer = (
     <button
@@ -133,6 +135,10 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
             {state === "selected" ? "選択中" : state === "wrong" ? "選択した答え（不正解）" : selected ? "正解（選択した答え）" : "正解"}
           </span>
         )}
+        {imageUrl && (
+          <CachedImage src={imageUrl} alt={figureAlt} {...imageDimensions} loading="lazy"
+            className="mt-3 h-auto w-full max-w-full rounded border border-border bg-white md:w-auto" />
+        )}
       </div>
       {state === "revealed-correct" && (
         <Check
@@ -146,11 +152,10 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
     </button>
   );
   if (!imageUrl) return answer;
-  return <div className="min-w-0 rounded-xl border border-border bg-card">
-    {answer}
-    <div className="m-2 rounded-lg border border-border bg-white p-2 text-slate-900">
-      <QuestionFigure src={imageUrl} alt={imageAlt ?? `選択肢${displayLabel ?? choiceKey}の図`}
-        exam={imageExam} placement="choice_figure" {...imageDimensions} />
+  return (
+    <div className="min-w-0">
+      {answer}
+      <QuestionFigure src={imageUrl} alt={figureAlt} exam={imageExam} placement="choice_figure" {...imageDimensions} />
     </div>
-  </div>;
+  );
 });

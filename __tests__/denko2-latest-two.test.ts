@@ -85,8 +85,10 @@ describe("第二種電気工事士の最新2回", () => {
     ));
     const doc = new DOMParser().parseFromString(html, "text/html");
     expect(doc.querySelectorAll("figure img")).toHaveLength(3);
-    expect(doc.querySelectorAll('button[aria-haspopup="dialog"] img')).toHaveLength(7);
-    expect(doc.querySelectorAll('button[role="radio"] img')).toHaveLength(0);
+    expect(doc.querySelectorAll('figure button[aria-haspopup="dialog"] img')).toHaveLength(3);
+    expect(doc.querySelectorAll('button[aria-haspopup="dialog"]')).toHaveLength(7);
+    const choiceImages = doc.querySelectorAll('button[role="radio"] img');
+    expect(Array.from(choiceImages, image => image.getAttribute("src"))).toEqual(keys.map(key => q.choiceImageUrls![key]));
     expect(doc.body.textContent).not.toContain("正解");
     expect(doc.body.textContent).toContain("刻印は「○」が3個、「小」が1個");
   });
