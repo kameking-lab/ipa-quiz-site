@@ -16,6 +16,8 @@ import { fetchPublishedExamDates, readCheckoutExamPlan } from "@/lib/billing/exa
 import { createHistoryStore } from "@/lib/storage/history";
 import { readLastQuestion } from "@/lib/storage/last-question";
 import { recordExam } from "@/lib/me/records";
+import { trackPaywall } from "@/lib/analytics/paywall-client";
+import { LIMIT_DEFAULT_PLAN, PRACTICE_PAYWALL_VERSION, type LimitSource } from "@/lib/billing/paywall";
 
 const MESSAGES: Record<string, string> = {
   ...PURCHASE_MESSAGES,
@@ -30,6 +32,7 @@ const MESSAGES: Record<string, string> = {
 
 const price = PLAN_OFFER.priceYen.toLocaleString("ja-JP");
 const monthlyAmount = <span className="whitespace-nowrap">{price}円</span>;
+const usedCardTerms = `無料体験に使用済みのカードでは申込時に${price}円（税込）を請求します。`;
 
 function examPaymentTerms(date: string | null, quote: Date | null, fullMonth: boolean, trialDays: number) {
   const requestedEnd = date && quote ? examEndTimestamp(date, quote, fullMonth) : null;
@@ -37,7 +40,7 @@ function examPaymentTerms(date: string | null, quote: Date | null, fullMonth: bo
   if (!fullMonth) {
     const payment = trialDays > 0
       ? `初回${trialDays}日間無料。${requestedEnd && anchor !== null && requestedEnd <= trialFirstChargeAt(anchor, trialDays)
-        ? "無料期間内に終了する場合は請求なし。" : `無料期間が終わる日に${price}円。`}`
+        ? "無料期間内に終了する場合は請求なし。" : `無料期間が終わる日に${price}円。`}${usedCardTerms}`
       : `今日${price}円。`;
     return `${payment}${date ? `${examDateLabel(nextJstDate(date))} 0時に自動終了（日本時間）。` : "受験日の翌日に自動終了。"}終了前の最終更新分は日割りです。`;
   }
@@ -52,11 +55,13 @@ function examPaymentTerms(date: string | null, quote: Date | null, fullMonth: bo
 }
 
 export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate = today, exam, officialDates, quotedAt,
-  examFullMonth = true, examSignupsOpen = true, trialDays = PLAN_OFFER.trialDays, testMode = false, fromLimit = false }: {
+  examFullMonth = true, examSignupsOpen = true, trialDays = PLAN_OFFER.trialDays, testMode = false, limitSource }: {
   terms: string; returnTo: string | null; fallback: string; today: string; firstExamDate?: string; exam?: string;
-  officialDates?: PublishedExamDates; quotedAt?: string; examFullMonth?: boolean; examSignupsOpen?: boolean; trialDays?: number; testMode?: boolean; fromLimit?: boolean;
+  officialDates?: PublishedExamDates; quotedAt?: string; examFullMonth?: boolean; examSignupsOpen?: boolean; trialDays?: number; testMode?: boolean; limitSource?: LimitSource;
 }) {
+  const fromCurrentOffer = limitSource === PRACTICE_PAYWALL_VERSION;
   const started = useRef(false);
+  const viewed = useRef(false);
   const [pending, setPending] = useState(false);
   const [dates, setDates] = useState<{ exam?: string | null; planDate?: string | null; sessions: PublishedExamDates } | null>(null);
   const [chosenRenewal, setChosenRenewal] = useState<RenewalChoice | null>(null);
@@ -66,7 +71,14 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
   const [quote, setQuote] = useState(quotedAt ? new Date(quotedAt) : null);
   const [paused, setPaused] = useState(!examSignupsOpen);
   const [error, setError] = useState<{ message: string; signIn?: boolean } | null>(null);
-  const self = planStartHref(returnTo ?? "", fromLimit);
+  const self = planStartHref(returnTo ?? "", limitSource);
+
+  useEffect(() => {
+    if (!limitSource || viewed.current) return;
+    viewed.current = true;
+    posthogCapture("checkout_plan_viewed", { default_plan: LIMIT_DEFAULT_PLAN, platform: "web", test_mode: testMode,
+      ...(fromCurrentOffer ? { paywall_version: PRACTICE_PAYWALL_VERSION } : {}) });
+  }, [fromCurrentOffer, limitSource, testMode]);
 
   useEffect(() => {
     if (paused) return;
@@ -89,16 +101,19 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
   const sessions = dates?.sessions.filter(choice => choice.date >= earliestDate) ?? [];
   const planDate = dates?.planDate && dates.planDate >= earliestDate ? dates.planDate : null;
   const defaultSession = defaultPublishedExamDate(sessions);
-  const renewal = paused ? "monthly" : chosenRenewal ?? (planDate || defaultSession ? "exam" : null);
+  const defaultRenewal = limitSource ? "monthly" : planDate || defaultSession ? "exam" : null;
+  const renewal = paused ? "monthly" : chosenRenewal ?? defaultRenewal;
   const dateOption = chosenDateOption ?? (planDate ? "plan" : defaultSession?.key ?? "manual");
   const selectedDate = (dateOption === "plan" ? planDate : dateOption === "manual" ? manualDate
     : sessions.find(session => session.key === dateOption)?.date) || null;
   const valid = selectedDate !== null && selectedDate >= earliestDate && selectedDate < "9999-12-31" && dayNumber(selectedDate) !== null;
   const ready = !!dates || paused;
-  const canSubmit = ready && (renewal === "monthly" || renewal === "exam" && valid);
+  const showForm = ready || !!limitSource;
+  const canSubmit = showForm && (renewal === "monthly" || renewal === "exam" && ready && valid);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (started.current || !canSubmit) return;
+    if (fromCurrentOffer && !testMode) trackPaywall("checkout_click");
     const examDate = renewal === "exam" ? selectedDate : null;
     started.current = true;
     setPending(true);
@@ -144,8 +159,13 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
         navigating = true;
         return;
       }
-      if (!testMode) await trackDailyFunnel("checkout_started");
-      posthogCapture("checkout_started", { plan: "monthly", test_mode: testMode, source: "plan_button" });
+      if (!testMode) {
+        if (fromCurrentOffer) trackPaywall("checkout");
+        await trackDailyFunnel("checkout_started");
+      }
+      posthogCapture("checkout_started", { plan: "monthly", test_mode: testMode, source: "plan_button",
+        ...(limitSource ? { default_plan: LIMIT_DEFAULT_PLAN, selected_renewal: renewal } : {}),
+        ...(fromCurrentOffer ? { platform: "web", paywall_version: PRACTICE_PAYWALL_VERSION } : {}) });
       observeJourney({ stage: "checkout" });
       flushJourney();
       try {
@@ -163,16 +183,16 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
     }
   }
   const trialTerms = trialDays > 0
-    ? <>初回{trialDays}日間無料（アカウント・カード<span className="whitespace-nowrap">各1回</span>）。<span className="whitespace-nowrap">無料が終わる日に{monthlyAmount}</span>、以後毎月{monthlyAmount}を自動更新。期間内の解約は請求なし。</>
-    : <>今日{monthlyAmount}、以後毎月{monthlyAmount}を自動更新。</>;
+    ? <>対象の方は初回{trialDays}日間無料（アカウント・カード<span className="whitespace-nowrap">各1回</span>）。<span className="whitespace-nowrap">無料が終わる日に{monthlyAmount}</span>、以後毎月{monthlyAmount}を自動更新。期間内の解約は請求なし。{usedCardTerms}</>
+    : <>申込時に{monthlyAmount}（税込）、以後毎月自動更新。いつでも解約可。</>;
   const offeredDate = renewal === "exam" ? valid ? selectedDate : null : planDate ?? defaultSession?.date ?? null;
   return <form onSubmit={submit} className="p3-page p3-limit mx-auto w-full max-w-md space-y-4 sm:py-4">
     <div className="space-y-1"><h1 className="text-2xl font-bold">使う期間を選ぶ</h1><MonthlyPrice compact /></div>
-    {!ready && <div role="status" className="min-h-56 rounded-xl border border-border bg-card"><span className="sr-only">使う期間を読み込んでいます</span></div>}
-    {ready && <>
+    {!showForm && <div role="status" className="min-h-56 rounded-xl border border-border bg-card"><span className="sr-only">使う期間を読み込んでいます</span></div>}
+    {showForm && <>
       <ExamEndFields today={earliestDate} exam={dates?.exam} planDate={planDate} sessions={sessions} allowExam={!paused}
         renewal={renewal} onRenewal={setChosenRenewal} dateOption={dateOption} onDateOption={setChosenDateOption}
-        manualDate={manualDate} onManualDate={setManualDate} disabled={pending}
+        manualDate={manualDate} onManualDate={setManualDate} disabled={pending} examLoading={!ready}
         examTerms={examPaymentTerms(offeredDate, quote, examFullMonth, trialDays)} monthlyTerms={trialTerms} />
       {error && <p role="alert" className="text-sm font-semibold text-destructive">{error.message}</p>}
       {error?.signIn

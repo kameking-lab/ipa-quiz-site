@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics/events";
 import { nativeClient } from "@/mobile/shared/contracts";
 import { sendFunnelEvent } from "@/lib/billing/funnel-client";
+import { trackPaywall } from "@/lib/analytics/paywall-client";
+import { PRACTICE_PAYWALL_VERSION } from "@/lib/billing/paywall";
 
 interface Props {
   callbackUrl?: string;
@@ -15,9 +17,10 @@ interface Props {
   reauthenticate?: boolean;
   clearSession?: boolean;
   forPurchase?: boolean;
+  fromCurrentOffer?: boolean;
 }
 
-export function SignInButtons({ callbackUrl, hasGoogle, hasGitHub, hasApple = false, reauthenticate = false, clearSession = false, forPurchase = false }: Props) {
+export function SignInButtons({ callbackUrl, hasGoogle, hasGitHub, hasApple = false, reauthenticate = false, clearSession = false, forPurchase = false, fromCurrentOffer = false }: Props) {
   const redirectTo = callbackUrl || "/";
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState(false);
@@ -27,8 +30,10 @@ export function SignInButtons({ callbackUrl, hasGoogle, hasGitHub, hasApple = fa
       if (!hasApple && provider !== "apple") return;
       return import("@/mobile/src/login").then(m=>m.beginLogin(window.location.origin,redirectTo,reauthenticate));
     }
-    if (forPurchase) sendFunnelEvent("purchase_signin_started");
-    trackEvent({ name: "signin_started", provider, source: redirectTo });
+    if (forPurchase) sendFunnelEvent("purchase_signin_started", undefined, fromCurrentOffer ? PRACTICE_PAYWALL_VERSION : undefined);
+    if (fromCurrentOffer) trackPaywall("signin");
+    trackEvent({ name: "signin_started", provider, source: fromCurrentOffer ? "daily_limit" : redirectTo,
+      ...(fromCurrentOffer ? { paywall_version: PRACTICE_PAYWALL_VERSION } : {}) });
     // Google and GitHub document account selection; Apple uses its standard
     // authorization flow and does not document prompt/max_age parameters.
     // Only the completed server-side sign-in renews authenticatedAt.

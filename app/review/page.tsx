@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getHomeDirectory } from "@/lib/home/home-directory";
 import { planCatalogKeys } from "@/lib/study-plan/catalog-keys";
+import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { ReviewClient } from "./ReviewClient";
 import { DueReview } from "./DueReview";
 
@@ -15,7 +16,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
   const selected = typeof exam === "string" ? exam : undefined;
   if (mode !== "weak") return <main className="p3-page study-column mx-auto w-full max-w-2xl space-y-4 px-4 py-8">
     <h1 className="text-2xl font-bold tracking-tight">今日の復習</h1>
-    <DueReview key={selected ?? ""} initialExam={selected ?? ""} returnTo={typeof returnTo === "string" ? returnTo : undefined} />
+    <DueReview key={selected ?? ""} initialExam={selected ?? ""} returnTo={typeof returnTo === "string" ? returnTo : undefined} allowFeedback={!strictContentGateEnabled()} />
   </main>;
   const keys = new Set(planCatalogKeys());
   const items = getHomeDirectory().flatMap(domain => [...domain.featured, ...domain.compact])

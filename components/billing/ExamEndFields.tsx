@@ -12,11 +12,11 @@ const card = "rounded-xl border border-border bg-card has-checked:border-primary
 const radio = "mt-1 size-4 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 export function ExamEndFields({ today, exam, planDate, sessions, renewal, onRenewal, dateOption, onDateOption,
-  manualDate, onManualDate, examTerms, monthlyTerms, disabled, allowExam = true }: {
+  manualDate, onManualDate, examTerms, monthlyTerms, disabled, allowExam = true, examLoading = false }: {
   today: string; exam?: string | null; planDate?: string | null; sessions: PublishedExamDates;
   renewal: RenewalChoice | null; onRenewal: (value: RenewalChoice) => void;
   dateOption: string; onDateOption: (value: string) => void; manualDate: string; onManualDate: (value: string) => void;
-  examTerms: ReactNode; monthlyTerms: ReactNode; disabled: boolean; allowExam?: boolean;
+  examTerms: ReactNode; monthlyTerms: ReactNode; disabled: boolean; allowExam?: boolean; examLoading?: boolean;
 }) {
   const selected = sessions.find(session => session.key === dateOption);
   return <fieldset className="space-y-2.5" disabled={disabled}>
@@ -24,7 +24,7 @@ export function ExamEndFields({ today, exam, planDate, sessions, renewal, onRene
     {allowExam && <div className={card}>
       <label className="flex min-h-11 cursor-pointer gap-2.5 px-3.5 py-3 font-semibold">
         <input type="radio" name="renewal" value="exam" checked={renewal === "exam"} onChange={() => onRenewal("exam")}
-          aria-describedby="exam-billing-summary" className={radio} />
+          disabled={examLoading} aria-describedby="exam-billing-summary" className={radio} />
         試験日まで
       </label>
       {renewal === "exam" && <div className="space-y-2 px-3.5 pb-2 pl-10 text-sm">
@@ -41,7 +41,9 @@ export function ExamEndFields({ today, exam, planDate, sessions, renewal, onRene
         </label>}
         {selected && <a href={selected.sourceUrl} className="inline-flex min-h-8 items-center text-muted-foreground underline" target="_blank" rel="noreferrer">公式日程</a>}
       </div>}
-      <p id="exam-billing-summary" className="px-3.5 pb-3 text-sm leading-6 text-muted-foreground">{examTerms}</p>
+      <p id="exam-billing-summary" className="min-h-[3.75rem] px-3.5 pb-3 text-sm leading-6 text-muted-foreground">
+        {examLoading ? <span role="status">試験日程を読み込んでいます…</span> : examTerms}
+      </p>
     </div>}
     <div className={card}>
       <label className="flex min-h-11 cursor-pointer gap-2.5 px-3.5 py-3 font-semibold">

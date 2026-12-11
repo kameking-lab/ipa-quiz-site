@@ -116,7 +116,7 @@ describe("question navigation with the real player", () => {
     });
     render(<QuizClient billingGateEnabled poolIds={ids} mode="year" backHref="/ap" />);
     await shown(1); answer(); next();
-    await screen.findByRole("region", { name: "今日の無料10問はここまで" });
+    await screen.findByRole("region", { name: "7日間無料で続きを解く" });
     previous();
     await screen.findByRole("region", { name: "正解の解説" });
     expect(grant).toHaveBeenCalledTimes(2);

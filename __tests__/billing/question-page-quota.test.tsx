@@ -1,6 +1,9 @@
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
+import { QuestionPageAnswerCard } from "@/components/quiz/QuestionAnswerCard";
+import { captureActivity } from "@/lib/analytics/activity-client";
+vi.mock("@/lib/analytics/activity-client", () => ({ captureActivity: vi.fn() }));
 import { PurchaseStatus } from "@/app/billing/PurchaseStatus";
 import { planStartHref, safeQuizReturn, saveQuizReturn } from "@/lib/billing/quiz-return";
 import { resetFunnelEventsForTest } from "@/lib/billing/funnel-client";
@@ -22,18 +25,33 @@ const events = () => funnelCalls().map(call => ({ text: () => read(call[1]) }));
 
 describe("individual question pages count toward the shared daily free 10", () => {
   it("replaces the question with the limit screen past the quota and counts free_limit_reached", async () => {
-    const fetcher = vi.fn(async () => Response.json({ error: "daily_limit", access }, { status: 429 }));
+    const fetcher = vi.fn(async (url: string) => url === "/api/auth/session" ? Response.json(null)
+      : Response.json({ error: "daily_limit", access }, { status: 429 }));
     vi.stubGlobal("fetch", fetcher);
     render(<QuestionPracticeGate id="ap-2023h-am-q1" enabled><p>問題文テキスト</p></QuestionPracticeGate>);
-    expect(await screen.findByRole("heading", { name: "今日の無料10問はここまで" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: "7日間無料で続きを解く" })).toBeTruthy();
     expect(screen.getByText("問題文テキスト").closest(".paywalled-question")).toHaveAttribute("hidden");
-    expect(screen.getByRole("link", { name: /月額プランで続きを解く/ })).toHaveAttribute("href", "/billing/start?returnTo=" + encodeURIComponent("/q/ap/2023-spring/am/1") + "&from=limit");
+    expect(screen.getByRole("link", { name: /無料体験の申込へ/ })).toHaveAttribute("href", "/billing/start?returnTo=" + encodeURIComponent("/q/ap/2023-spring/am/1") + "&from=limit&paywall_version=trial_first_v1");
     expect(fetcher).toHaveBeenCalledWith("/api/billing/question", expect.objectContaining({ method: "POST", body: JSON.stringify({ id: "ap-2023h-am-q1", shuffle: false }) }));
     await waitFor(() => expect(funnelCalls()).toHaveLength(1));
     expect(await events()[0].text()).toBe(JSON.stringify({ event: "free_limit_reached", cohort: "web_unknown" }));
     const conversions = beacon.mock.calls.filter(([url]) => url === "/api/funnel/conversion");
     expect(conversions).toHaveLength(1);
     expect(await read(conversions[0][1])).toBe(JSON.stringify({ event: "offer_viewed" }));
+  });
+  it("records one native view for a scored question inside its page gate", async () => {
+    vi.stubGlobal("Capacitor", { isNativePlatform: () => true });
+    const fetcher = vi.fn(async (url: string) => url === "/api/billing/question"
+      ? Response.json({ error: "daily_limit", access }, { status: 429 }) : Response.json({ sessions: [] }));
+    vi.stubGlobal("fetch", fetcher);
+    const question = ALL_QUESTIONS.find(q => q.id === "fp2-202405-gakka-q53")!;
+    render(<QuestionPracticeGate id={question.id} exam={question.exam} enabled>
+      <QuestionPageAnswerCard question={question} explanation={null} source={null} />
+    </QuestionPracticeGate>);
+    await screen.findByRole("heading", { name: "今日の無料10問はここまで" });
+    expect(screen.getAllByText("今日の無料10問はここまで")).toHaveLength(1);
+    expect(fetcher.mock.calls.filter(([url]) => url === "/api/billing/question")).toHaveLength(1);
+    expect(vi.mocked(captureActivity).mock.calls.filter(([event]) => event === "native_paywall_view_trial_first_v1")).toHaveLength(1);
   });
   it("leaves the page open while within the quota, for members, and on errors", async () => {
     for (const response of [
@@ -48,7 +66,7 @@ describe("individual question pages count toward the shared daily free 10", () =
       await waitFor(() => expect(fetcher).toHaveBeenCalled());
       await act(async () => {});
       expect(screen.getByText("本文").closest(".paywalled-question")).not.toHaveAttribute("hidden");
-      expect(screen.queryByRole("heading", { name: "今日の無料10問はここまで" })).toBeNull();
+      expect(screen.queryByRole("heading", { name: "7日間無料で続きを解く" })).toBeNull();
       view.unmount();
     }
   });
