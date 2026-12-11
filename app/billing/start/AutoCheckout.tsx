@@ -183,7 +183,7 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
     }
   }
   const trialTerms = trialDays > 0
-    ? <>対象の方は初回{trialDays}日間無料（アカウント・カード各1回）。無料期間の終了日に{monthlyAmount}（税込）、以後毎月自動更新。無料期間中の解約は請求なし。{usedCardTerms}</>
+    ? <>対象の方は初回{trialDays}日間無料（アカウント・カード<span className="whitespace-nowrap">各1回</span>）。<span className="whitespace-nowrap">無料が終わる日に{monthlyAmount}</span>、以後毎月{monthlyAmount}を自動更新。期間内の解約は請求なし。{usedCardTerms}</>
     : <>申込時に{monthlyAmount}（税込）、以後毎月自動更新。いつでも解約可。</>;
   const offeredDate = renewal === "exam" ? valid ? selectedDate : null : planDate ?? defaultSession?.date ?? null;
   return <form onSubmit={submit} className="p3-page p3-limit mx-auto w-full max-w-md space-y-4 sm:py-4">
