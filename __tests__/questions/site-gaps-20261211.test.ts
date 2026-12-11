@@ -5,6 +5,9 @@ import { DB_QUESTIONS_2024_AUTUMN_AM1 } from "@/data/questions/db/by-year/2024-a
 import { ES_QUESTIONS_2024_AUTUMN_AM1 } from "@/data/questions/es/by-year/2024-autumn-am1";
 import { AU_QUESTIONS_2024_AUTUMN_AM1 } from "@/data/questions/au/by-year/2024-autumn-am1";
 import { SC_QUESTIONS_2024_AUTUMN_AM1 } from "@/data/questions/sc/by-year/2024-autumn-am1";
+import { KANKEN_5_QUESTIONS } from "@/data/questions/kanken-5";
+import kankenSources from "@/data/questions/kanken-5/2026-round1-sources.json";
+import { TOPIK1_QUESTIONS } from "@/data/questions/topik1";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { detectAnswerDispute, detectStatedAnswerMismatch } from "@/lib/questions/explanation-consistency";
 import { checkQuestionQuality } from "@/scripts/lib/question-quality";
@@ -41,5 +44,16 @@ describe("2026-12-11 site gaps", () => {
       expect(detectAnswerDispute(q), q.id).toBeNull();
       expect(detectStatedAnswerMismatch(q), q.id).toBeNull();
     }
+  });
+
+  it("漢検5級の（一）14は正答と解答例が送りがなを除いた標準解答に一致する", () => {
+    const question = KANKEN_5_QUESTIONS.find(q => q.id === "kanken-5-2026-round1-gakka-q14");
+    expect(question).toMatchObject({ officialQuestionLabel: "（一）14", answer: "せおよ", modelAnswer: "せおよ" });
+    expect(kankenSources.officialAnswers.find(q => q.label === "（一）14")?.answer).toBe("せおよ");
+  });
+
+  it("TOPIK I第102回問51は第4肢の表記を訂正し、公式正答番号1を維持する", () => {
+    const question = TOPIK1_QUESTIONS.find(q => q.id === "topik1-2025-annual-gakka-51");
+    expect(question).toMatchObject({ choices: { ア: "그리고", エ: "왜냐하면" }, answer: "ア", officialAnswerNumber: 1 });
   });
 });
