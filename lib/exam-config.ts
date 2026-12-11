@@ -4587,9 +4587,9 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     sessions: [
         { session: "kyotsu", urlSlug: "kyotsu", expectedQuestions: 15, label: "教職教養（小・中・義務・特支）", categories: ["教育法規", "教育課程", "生徒指導", "教育史", "教育施策", "特別支援教育", "教育心理"] },
         { session: "kyotsu-koko", urlSlug: "kyotsu-koko", expectedQuestions: 10, label: "教職教養（高校）", categories: ["教育法規", "教育課程", "学校安全", "生徒指導", "教育施策"] },
-        { session: "senmon", urlSlug: "senmon", expectedQuestions: 26, label: "専門教科（小学校）", categories: ["社会", "算数・数学", "理科", "音楽", "図画工作", "家庭科", "英語", "教育課程"] },
-        { session: "senmon-shakai", urlSlug: "senmon-shakai", expectedQuestions: 19, label: "専門教科（中学校・社会）", categories: ["地理", "歴史", "公民"] },
-        { session: "senmon-sugaku", urlSlug: "senmon-sugaku", expectedQuestions: 14, label: "専門教科（中学校・数学）", categories: ["算数・数学", "教育課程"] },
+        { session: "senmon", urlSlug: "senmon", expectedQuestions: 54, label: "専門教科（小学校）", categories: ["国語", "社会", "算数・数学", "理科", "音楽", "図画工作", "体育", "家庭科", "英語", "教育課程"] },
+        { session: "senmon-shakai", urlSlug: "senmon-shakai", expectedQuestions: 42, label: "専門教科（中学校・社会）", categories: ["地理", "歴史", "公民"] },
+        { session: "senmon-sugaku", urlSlug: "senmon-sugaku", expectedQuestions: 32, label: "専門教科（中学校・数学）", categories: ["算数・数学", "教育課程"] },
         { session: "ippan", urlSlug: "ippan", expectedQuestions: 30, label: "一般教養（高校）", categories: ["教育法規", "教育施策", "国語", "社会", "算数・数学", "理科", "英語"] },
     ], seasons: ["annual"], yearRange: { start: 2024, end: 2026 },
 },
