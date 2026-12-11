@@ -2,7 +2,7 @@
 
 import Link from "@/components/navigation/IntentLink";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { SiteMenu } from "./SiteMenu";
 import { SiteLogo } from "./SiteLogo";
 import { StreakBadge } from "@/lib/streak/StreakBadge";
 
@@ -19,10 +19,7 @@ export function SiteHeader() {
         <nav aria-label="グローバルナビゲーション" className="flex items-center">
           <Link href="/search" className={`hidden md:inline-flex ${navLink}`}>さがす</Link>
           <StreakBadge className="hidden sm:inline-flex" />
-          <Link href="/me" className={navLink} aria-current={pathname === "/me" ? "page" : undefined}>
-            <Menu aria-hidden="true" className="size-4" />
-            メニュー
-          </Link>
+          <SiteMenu key={pathname} className={navLink} />
         </nav>
       </div>
     </header>

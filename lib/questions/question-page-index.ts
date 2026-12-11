@@ -17,6 +17,7 @@ export function questionImageUrls(q: Question): string[] {
   const candidates = q.nativeB?.candidates ?? [];
   const urls = [
     ...(q.imageUrls ?? []),
+    ...(q.answerImageUrls ?? []),
     ...Object.values(q.choiceImageUrls ?? {}),
     ...(q.nativeB?.bankImageUrls ?? []),
     ...candidates.flatMap(candidate => candidate.imageUrl ? [candidate.imageUrl] : []),

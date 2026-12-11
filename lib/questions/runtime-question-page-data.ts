@@ -34,6 +34,8 @@ export function questionPageExamPool(exam: ExamCode): Question[] {
 }
 
 export function questionPageImageSizes(question: Question) {
+  if (question.figureDimensions) return question.figureDimensions;
+  // Older corpora keep the dimensions in the page index.
   const sizes = getPageIndex()?.imageSizes;
   const selected: QuestionImageSizes = {};
   for (const url of questionImageUrls(question)) {

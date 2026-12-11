@@ -3,16 +3,20 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Check, X } from "lucide-react";
-import type { ChoiceKey, QuestionImageSizes } from "@/lib/questions/types";
+import type { ChoiceKey, Question, QuestionImageSizes } from "@/lib/questions/types";
+import { CachedImage } from "@/mobile/shared/CachedImage";
 import { QuestionBody } from "./QuestionBody";
+import { QuestionFigure } from "./QuestionFigure";
 
 interface Props {
   choiceKey: ChoiceKey | `${number}`;
   displayLabel?: string;
   text: string;
   imageUrl?: string;
-  imageSize?: QuestionImageSizes[string];
-  /** 選択肢が図そのものの場合の代替テキスト。未指定時は回路図として扱う。 */
+  imageInAnswer?: boolean;
+  imageDimensions?: QuestionImageSizes[string];
+  imageExam?: Question["exam"];
+  /** 選択肢が図そのものの場合の代替テキスト。 */
   imageAlt?: string;
   revealed: boolean;
   selected: boolean;
@@ -38,7 +42,9 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
     displayLabel,
     text,
     imageUrl,
-    imageSize,
+    imageInAnswer = false,
+    imageDimensions,
+    imageExam,
     imageAlt,
     revealed,
     selected,
@@ -73,8 +79,9 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
         ? "（あなたが選んだ不正解）"
         : "";
   const ariaLabel = `${baseLabel} ${stateLabel}`.trim();
+  const figureAlt = imageAlt ?? `選択肢${displayLabel ?? choiceKey}の図`;
 
-  return (
+  const answer = (
     <button
       ref={ref}
       type="button"
@@ -130,10 +137,9 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
             {state === "selected" ? "選択中" : state === "wrong" ? "選択した答え（不正解）" : selected ? "正解（選択した答え）" : "正解"}
           </span>
         )}
-        {imageUrl && (
-          // Exact circuit diagrams are cropped from the published paper.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img {...imageSize} src={imageUrl} alt={imageAlt ?? `${text}の回路図`} className="mt-3 h-auto max-h-44 max-w-full rounded border border-border bg-white p-2" loading="lazy" />
+        {imageUrl && imageInAnswer && (
+          <CachedImage src={imageUrl} alt={figureAlt} {...imageDimensions} loading="lazy"
+            className="mt-3 h-auto w-full max-w-full rounded border border-border bg-white md:w-auto" />
         )}
       </div>
       {state === "revealed-correct" && (
@@ -146,5 +152,13 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
         <X aria-hidden="true" className={cn("size-5 shrink-0", paper ? "text-danger-soft-foreground" : "text-red-700 dark:text-red-300")} />
       )}
     </button>
+  );
+  if (!imageUrl) return answer;
+  return (
+    <div className="min-w-0">
+      {answer}
+      <QuestionFigure src={imageUrl} alt={figureAlt} exam={imageExam} placement="choice_figure"
+        showThumbnail={!imageInAnswer} {...imageDimensions} />
+    </div>
   );
 });

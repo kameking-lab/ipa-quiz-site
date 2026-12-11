@@ -46,14 +46,15 @@ function staticRoutePathnames(): Set<string> {
 }
 
 /**
- * SiteHeader.tsx の純静的内部リンクを抽出（テンプレート/クエリ/アンカー除外）。
+ * ヘッダーと共通メニューの純静的内部リンクを抽出（テンプレート/クエリ/アンカー除外）。
  * 2 形式を対象にする:
  *   1. JSX 属性形式  href="/foo"
  *   2. オブジェクトリテラル形式  { href: "/foo", label: ... }（QUIZ_MODES 等）
  * クエリ(`?`)・アンカー(`#`)付きは末尾の `"` 直前に許可文字以外が来るため自然に除外される。
  */
 function staticHeaderHrefs(): string[] {
-  const src = readFileSync(join(process.cwd(), "components/SiteHeader.tsx"), "utf8");
+  const src = ["components/SiteHeader.tsx", "components/SiteMenu.tsx", "lib/billing/price-page-link.ts"]
+    .map(file => readFileSync(join(process.cwd(), file), "utf8")).join("\n");
   const hrefs = new Set<string>();
   const re = /href[=:]\s*"(\/[a-z0-9/_-]*)"/gi;
   let m: RegExpExecArray | null;
@@ -66,7 +67,7 @@ function staticHeaderHrefs(): string[] {
 describe("SiteHeader static internal links resolve to real routes", () => {
   it("extracts the header's hardcoded internal links (sanity)", () => {
     const hrefs = staticHeaderHrefs();
-    expect(hrefs.sort()).toEqual(["/", "/me", "/search"]);
+    expect(hrefs.sort()).toEqual(["/", "/billing", "/me", "/search"]);
   });
 
   it("every static header href maps to an existing app route (no 404 in global nav)", () => {

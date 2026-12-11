@@ -173,7 +173,7 @@ try {
         await img.screenshot({ path: path.join(out, dimensions.screenshot) });
         if (q.imageUrls?.includes(url)) {
           const popupPromise = page.waitForEvent('popup');
-          await img.locator('..').getByRole('link', { name: '図表を拡大して表示' }).click();
+          await img.locator('xpath=ancestor::figure[1]').getByRole('link', { name: /原寸画像を開く/ }).click();
           const popup = await popupPromise; await popup.waitForLoadState();
           assert.equal(new URL(popup.url()).pathname, url); await popup.close();
           dimensions.enlargeLink = true;

@@ -12,8 +12,9 @@ export function questionPageExamPool(exam: ExamCode): Question[] {
   return Object.hasOwn(QUESTIONS_BY_EXAM, exam) ? QUESTIONS_BY_EXAM[exam] ?? [] : [];
 }
 
-export function questionPageImageSizes(question: Question) {
-  return readPublicImageSizes(questionImageUrls(question));
+export async function questionPageImageSizes(question: Question) {
+  const missing = questionImageUrls(question).filter(url => !question.figureDimensions?.[url]);
+  return { ...question.figureDimensions, ...await readPublicImageSizes(missing) };
 }
 
 export function questionPageCanonicalPath(question: Question): string {

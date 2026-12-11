@@ -428,7 +428,7 @@ export default async function QuestionPage({
 
       {selfReviewed && (
         <div className="mt-5">
-          <DescriptiveAnswerCard question={q} showExplanation={false} />
+          <DescriptiveAnswerCard question={{ ...q, figureDimensions: imageSizes }} showExplanation={false} />
         </div>
       )}
 

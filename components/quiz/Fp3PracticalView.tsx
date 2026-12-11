@@ -1,8 +1,8 @@
 import {NativeQuestionGate} from "@/mobile/shared/NativeQuestionGate";
-import Image from "next/image";
 import Link from "@/components/navigation/IntentLink";
 import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import type { PracticalQuestion, getPracticalEdition } from "@/lib/fp3/practical";
+import { QuestionFigure } from "./QuestionFigure";
 function Fp3PracticalViewBody({edition,data,q,source}:{edition:string;data:Omit<NonNullable<ReturnType<typeof getPracticalEdition>>,"questions">;q:PracticalQuestion;source:{question:string;answer:string}}) {
   const sourcePdfPage = `${source.question}#page=${q.sourcePage}`;
   return (
@@ -13,12 +13,11 @@ function Fp3PracticalViewBody({edition,data,q,source}:{edition:string;data:Omit<
         <h2 className="mb-4 text-lg font-semibold">問題</h2>
         <p className="whitespace-pre-wrap text-base leading-[1.9] text-foreground">{q.stem}</p>
         {q.panels.length > 0 && <div aria-label="原典の図表" className="mt-4 space-y-3">
-          <p className="text-xs text-muted-foreground">表や系図は公式問題のレイアウトで確認できます。横長の表は左右に動かし、タップで原寸表示できます。</p>
-          {q.panels.map((panel) => <div key={panel.url} className="overflow-x-auto rounded border border-border">
-            <a href={panel.url} target="_blank" rel="noopener noreferrer" aria-label={`問${q.number}の図表を原寸で開く`}>
-              <Image src={panel.url} alt={`${data.label} 実技 問${q.number} 原典の資料（PDF ${panel.pdfPage}ページ）。タップで拡大`} width={panel.width} height={panel.height} unoptimized className={`h-auto ${panel.width >= 800 ? "min-w-[680px]" : "w-full"}`} />
-            </a>
-          </div>)}
+          {q.panels.map(panel => {
+            const alt = `${data.label} 実技 問${q.number} 原典の資料（PDF ${panel.pdfPage}ページ）`;
+            return <QuestionFigure key={panel.url} src={panel.url} alt={alt} exam="fp3" placement="fp_practical"
+                width={panel.width} height={panel.height} />;
+          })}
         </div>}
         <ol className="mt-5 space-y-3">
           {q.choices.map((choice, index) => <li key={`${index}-${choice}`} className="rounded-xl border border-border bg-background px-4 py-3"><span className="mr-2 font-semibold text-primary">{index + 1}.</span>{choice}</li>)}

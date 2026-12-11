@@ -311,6 +311,8 @@ export interface Question {
   selfAssessment?: { label: string; criterion: string; points: number }[];
   hasImage: boolean;
   imageUrls?: string[];
+  /** Intrinsic image sizes keyed by original URL, including choice and answer images. */
+  figureDimensions?: QuestionImageSizes;
   imageAltTexts?: string[];
   sharedFigureSourceId?: string;
   audio?: {src: string; url: string; label: string};

@@ -26,6 +26,11 @@ export type AnalyticsEvent =
   | { name: "email_signup"; source: "pricing" | "upsell-dialog" | "other"; plan?: string }
   | { name: "streak_milestone"; days: 3 | 7 | 14 | 30 | 100 }
   | { name: "exam_select"; exam: string }
+  | { name: "question_figure_zoom_click"; exam: string; placement: "question_figure" | "exam_library" | "fp_practical" | "choice_figure" }
+  | { name: "site_menu_open"; placement: "header" }
+  | { name: "site_menu_link_click"; placement: "header"; destination: "search" | "study_record" }
+  | { name: "billing_link_click"; placement: "header_menu" }
+  | { name: "post_exam_qualification_click"; exam: string; nextExam: string; placement: "exam_top" | "home_plan" }
   | {
       name: "book_click";
       exam: string;

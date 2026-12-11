@@ -51,7 +51,7 @@ import { ExamTopBrowse } from "@/components/exam/ExamTopBrowse";
 import { ExamStudyGuide } from "@/components/exam/ExamStudyGuide";
 import { ExamTopGuide } from "@/components/exam/ExamTopGuide";
 import { ExamPastQuestionGuide } from "@/components/exam/ExamPastQuestionGuide";
-import { ExamCbtFaq, ExamCbtSummary } from "@/components/exam/ExamCbtGuide";
+import { ExamCbtFaq } from "@/components/exam/ExamCbtGuide";
 import { isExamEntryCode } from "@/lib/seo/exam-entry";
 import { examSearchMetadata } from "@/lib/seo/exam-search-metadata";
 import { EXAM_TOP_GUIDES } from "@/lib/seo/exam-top-guide";
@@ -178,7 +178,6 @@ export default async function ExamTopPage({
   const hygiene = code === "eisei1" || code === "eisei2";
   const latestPool = latest ? questions.filter(q => q.year === latest.year && q.season === latest.season) : [];
   const latestLinks = latestPool.length ? editionPracticeLinks(latestPool, `/${code}`) : [];
-  const hasCbtGuide = isExamEntryCode(code) && code !== "st";
   const regionalScheduleUrl = hygiene ? HYGIENE_SCHEDULE_URL
     : code === "kikenbutsu-otsu4" ? regionalExamScheduleUrls.hazard
     : code.startsWith("shobo-setsubishi-") ? regionalExamScheduleUrls.fireEquipment : null;
@@ -313,11 +312,7 @@ export default async function ExamTopPage({
           {showPractice && <StudyListeningEntry key={code} exam={code} />}
           <ExamListeningLink exam={code} />
           {latest && hygiene && <ul className="mt-3" aria-label="最新の公表問題"><ExamYearLink item={latest} exam={code} /></ul>}
-          {hasCbtGuide ? (
-            <ExamCbtSummary exam={code}>
-              {!regionalScheduleUrl && <NextExamSchedule exam={code} />}
-            </ExamCbtSummary>
-          ) : !regionalScheduleUrl && <NextExamSchedule exam={code} />}
+          {!regionalScheduleUrl && <NextExamSchedule exam={code} withCbtGuide />}
           {code === "denko2" && (
             <Button asChild variant="outline" className="mt-3 min-h-11 h-auto whitespace-normal py-2.5">
               <Link href={DENKO2_2026_SKILL.href}>{DENKO2_2026_SKILL.title} <ChevronRight className="h-4 w-4" /></Link>

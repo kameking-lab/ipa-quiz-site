@@ -14,5 +14,5 @@ export function CachedImage({src,alt="",onError,onLoad,...props}:ImgHTMLAttribut
   // eslint-disable-next-line @next/next/no-img-element
   return <><img {...props} src={cached&&cached.source===src?cached.url:src} alt={alt}
     onError={event=>{setFailedSource(src??null);onError?.(event);}}
-    onLoad={event=>{setFailedSource(null);onLoad?.(event);}}/>{src&&failedSource===src&&<p role="note">図表を表示できません。オンラインで一度表示すると端末に保存されます。</p>}</>;
+    onLoad={event=>{setFailedSource(null);onLoad?.(event);}}/>{src&&failedSource===src&&<span role="note" className="block">図表を表示できません。オンラインで一度表示すると端末に保存されます。</span>}</>;
 }

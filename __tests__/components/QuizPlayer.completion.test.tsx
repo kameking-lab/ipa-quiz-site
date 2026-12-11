@@ -12,6 +12,22 @@ beforeEach(() => {
   Object.defineProperty(HTMLElement.prototype, "scrollTo", { configurable: true, value: vi.fn() });
 });
 describe("QuizPlayer completion", () => {
+  it("hides the score while loading and shows the unanswered or scored state once ready", () => {
+    const props = { question, index: 0, total: 3, mode: "random", onNext: vi.fn() };
+    const player = render(<QuizPlayer {...props} question={null} />);
+    expect(screen.queryByText(/^過去問 \d/)).not.toBeInTheDocument();
+    expect(screen.queryByText("未回答")).not.toBeInTheDocument();
+
+    player.rerender(<QuizPlayer {...props} answerPending />);
+    expect(screen.queryByText("未回答")).not.toBeInTheDocument();
+    player.rerender(<QuizPlayer {...props} />);
+    expect(screen.getByText("未回答")).toBeVisible();
+    expect(screen.queryByText("過去問 0/0")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("radio", { name: /^選択肢 ア:/ }));
+    expect(screen.getByText("過去問 0/1")).toBeVisible();
+  });
+
   it("finishes three questions on a results screen without navigating home", () => {
     const onNext = vi.fn();
     const player = render(<QuizPlayer question={question} index={0} total={3} mode="random" onNext={onNext} />);

@@ -127,6 +127,8 @@ describe("prebuilt question corpus", () => {
     expect(pages.questionPageExamPool("denken3")).toEqual([current]);
     expect(pages.questionPageExamPool("__proto__" as ExamCode)).toEqual([]);
     expect(pages.questionPageImageSizes(current)).toEqual({ "/figure.webp": { width: 640, height: 800 } });
+    const enriched = { ...current, figureDimensions: { "/figure.webp": { width: 800, height: 400 } } };
+    expect(pages.questionPageImageSizes(enriched)).toEqual(enriched.figureDimensions);
     expect(pages.questionPageCanonicalPath(current)).toBe("/q/canonical");
     expect(pages.questionPageCrossExam(current, 2)).toEqual({ questions: [second, first], mode: "topic" });
   });

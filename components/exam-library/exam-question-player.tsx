@@ -810,7 +810,7 @@ export function ExamQuestionPlayer({
             </h2>
 
             <div className="mt-3">
-              <ExamQuestionFigure question={current} prompt={parsedChoices?.prompt} />
+              <ExamQuestionFigure question={current} exam={hubSlug ?? examId} prompt={parsedChoices?.prompt} />
             </div>
 
             {referenceOnly ? (
