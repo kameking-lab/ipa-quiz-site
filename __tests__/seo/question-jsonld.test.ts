@@ -232,6 +232,7 @@ describe("sessionLabel", () => {
             "jitsugi": true,
             "senmon-a-kijutsu": true,
             "senmon-b-kijutsu": true,
+            "shoronbun": true,
             "gyosei-ronbun": true,
             "sakubun": true,
             "sakubun-special": true,

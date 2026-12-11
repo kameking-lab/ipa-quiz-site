@@ -5,8 +5,11 @@ const origin="http://127.0.0.1:3275";
 const output=resolve("reports/lq5-20261104/local-sources/browser");
 mkdirSync(output,{recursive:true});
 const beauty=[...JSON.parse(readFileSync("data/questions/biyoshi/2026-first.json","utf8")),...JSON.parse(readFileSync("data/questions/biyoshi/2026-second.json","utf8"))];
+const releasedBeauty=JSON.parse(readFileSync("data/questions/biyoshi/additional-papers.json","utf8"));
+const officialKeys=new Map([["biyoshi-2026-second-gakka-q50","エ"],["biyoshi-2026-second-gakka-q55","ア"]]);
+const released=[...officialKeys.keys()].map(id=>releasedBeauty.find(q=>q.id===id));
 const hazard=[1,2,6].flatMap(i=>JSON.parse(readFileSync(`data/questions/kikenbutsu-otsu${i}/published-202606.json`,"utf8")));
-const qs=[beauty.find(q=>q.qNumber===44),beauty.find(q=>q.season==="second"&&q.qNumber===47),...hazard.filter(q=>q.qNumber===26||q.qNumber===30)];
+const qs=[beauty.find(q=>q.qNumber===44),beauty.find(q=>q.season==="second"&&q.qNumber===47),...released,...hazard.filter(q=>q.qNumber===26||q.qNumber===30)];
 const browser=await chromium.launch({headless:true,...(process.argv[2]?{executablePath:resolve(process.argv[2])}:{})});
 const result={status:"FAIL",runtime:process.argv[3]??"unspecified",browserVersion:browser.version(),serviceWorkers:"blocked (online acceptance)",externalRequests:"blocked",story:"accepted registry -> ordinary question page -> answer -> all choice reasons -> browser history retained after reload; holds remain unavailable",flows:[],holds:[],images:[],search:[],errors:[]};
 try{
@@ -27,12 +30,18 @@ try{
       const img=page.locator(`img[src="${image}"]`).first();
       await img.scrollIntoViewIfNeeded();
       await expect.poll(()=>img.evaluate(el=>el.complete&&el.naturalWidth>0)).toBe(true);
+      if(officialKeys.has(q.id)) {
+        const dimensions=q.imageDimensions[image];
+        await expect(img).toHaveAttribute("width",String(dimensions.width));
+        await expect(img).toHaveAttribute("height",String(dimensions.height));
+      }
       result.images.push({id:q.id,url:image,decoded:true});
     }
     if(q.exam==="kikenbutsu-otsu2"&&q.qNumber===30){
       expect(await page.locator("table").count()).toBe(1);
       expect(await page.locator("table tr").count()).toBe(6);
     }
+    if(officialKeys.has(q.id)) expect(q.answer).toBe(officialKeys.get(q.id));
     await radios.nth(Object.keys(q.choices).indexOf(q.answer)).click();
     await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem("ipa-quiz:history:v1")??"{}").entries?.length??0)).toBe(1);
     const history=await page.evaluate(()=>JSON.parse(localStorage.getItem("ipa-quiz:history:v1")).entries);
@@ -45,15 +54,17 @@ try{
     expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("ipa-quiz:history:v1")).entries)).toEqual(history);
     const api=await page.request.get(`${origin}/api/questions/next?id=${encodeURIComponent(q.id)}`);
     expect(api.status()).toBe(200);
-    expect((await api.json()).id).toBe(q.id);
+    const payload=await api.json();
+    expect(payload.id).toBe(q.id);
+    if(officialKeys.has(q.id)) expect(payload.answer).toBe(officialKeys.get(q.id));
     result.flows.push({id:q.id,httpStatus:200,scoring:true,allChoiceReasons:true,historyAfterReload:true,apiStatus:200});
     console.log("PASS",q.id);
     await context.close();
   }
   const context=await browser.newContext({serviceWorkers:"block"});const page=await context.newPage();
   await context.route(url=>url.origin!==origin,r=>r.abort());
-  for(const [exam,total] of [["biyoshi",106],["tsushin2",129],["kikenbutsu-otsu1",10],["kikenbutsu-otsu2",10],["kikenbutsu-otsu6",10]]){
-    const response=await page.request.get(`${origin}/api/search/questions?exam=${exam}`);
+  for(const [exam,total] of [["biyoshi",108],["tsushin2",194],["kikenbutsu-otsu1",36],["kikenbutsu-otsu2",35],["kikenbutsu-otsu6",35]]){
+    const response=await page.request.get(`${origin}/api/search/questions?exam=${exam}${exam==="biyoshi"?"&year=2026":""}`);
     expect(response.status()).toBe(200);
     expect((await response.json()).total).toBe(total);
     result.search.push({exam,status:200,total});

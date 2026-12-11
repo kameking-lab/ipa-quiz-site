@@ -2,6 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 import { StreamQuizPlayer } from "@/components/quiz/stream/StreamQuizPlayer";
+import { AuthorizedContent } from "@/mobile/shared/AuthorizedContent";
+import courts from "@/data/questions/saibansho-ippan-dai/additional-papers.json";
+import * as analytics from "@/lib/posthog";
 import { QuizPlayer } from "@/components/quiz/QuizPlayer";
 import { createHistoryStore } from "@/lib/storage/history";
 import khkData from "@/data/questions/khk-reito-1/latest-two.json";
@@ -108,4 +111,58 @@ it("ストリームの記述だけを完了しても択一の0/1成績へ変換�
   } finally { cleanup(); vi.useRealTimers(); }
 });
 
+});
+
+it("閲覧許可後に裁判所の出典と公式PDFを表示し、参考例を開いても正誤を記録しない", async () => {
+  const [essay] = courts;
+  const capture = vi.spyOn(analytics, "posthogCapture");
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ question: essay })));
+  render(<AuthorizedContent items={[{ id: essay.id, title: "第2次・小論文" }]} />);
+
+  const source = await screen.findByRole("group", { name: "出典" });
+  expect(source).toHaveTextContent("裁判所");
+  expect(screen.getByRole("link", { name: "公式問題PDF" })).toHaveAttribute("href", essay.sourcePdfUrl);
+  const summary = screen.getByText("学習用参考例を確認する");
+  const details = summary.closest("details")!;
+  expect(details.open).toBe(false);
+  fireEvent.click(summary);
+  expect(details.open).toBe(true);
+  expect(details).toHaveTextContent(essay.modelAnswer.split("\n\n")[1]);
+  await vi.waitFor(() => expect(capture).toHaveBeenCalledWith("written_example_opened", { exam: essay.exam, questionId: essay.id }));
+  fireEvent.click(screen.getByRole("button", { name: "結果を見る" }));
+  expect(screen.getByRole("heading", { name: "記述の確認を終えました" })).toBeVisible();
+  expect(createHistoryStore().getAllEntries()).toHaveLength(0);
+});
+
+it("前の問題へ戻ると参考例を開いた状態に戻し、利用者が開いた操作だけを計測する", async () => {
+  const essay = courts[0] as Question;
+  const capture = vi.spyOn(analytics, "posthogCapture");
+  const onNext = vi.fn();
+  const onPrevious = vi.fn();
+  const show = (q: Question, index: number) => (
+    <QuizPlayer question={q} index={index} total={2} mode="random" onNext={onNext} onPrevious={onPrevious} />
+  );
+  const { rerender } = render(show(essay, 0));
+  const summaryLabel = "学習用参考例を確認する";
+  fireEvent.click(screen.getByText(summaryLabel));
+  const event = ["written_example_opened", { exam: essay.exam, questionId: essay.id }];
+  expect(capture.mock.calls.filter(([name]) => name === event[0])).toEqual([event]);
+  const next = await screen.findByRole("button", { name: "次の問題へ" });
+  fireEvent.click(next);
+  expect(onNext).toHaveBeenCalledOnce();
+
+  rerender(show(question, 1));
+  fireEvent.click(screen.getByRole("button", { name: "前の問題" }));
+  expect(onPrevious).toHaveBeenCalledOnce();
+  rerender(show(essay, 0));
+  const summary = screen.getByText(summaryLabel);
+  const details = summary.closest("details")!;
+  expect(details.open).toBe(true);
+  fireEvent(details, new Event("toggle"));
+  expect(capture.mock.calls.filter(([name]) => name === event[0])).toEqual([event]);
+  fireEvent.click(summary);
+  expect(details.open).toBe(false);
+  expect(capture.mock.calls.filter(([name]) => name === event[0])).toEqual([event]);
+  fireEvent.click(summary);
+  expect(capture.mock.calls.filter(([name]) => name === event[0])).toEqual([event, event]);
 });
