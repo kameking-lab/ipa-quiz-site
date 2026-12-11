@@ -4,7 +4,7 @@ import { deriveSessionPool } from "@/lib/questions/session-pool";
 import * as React from "react";
 import { ExplanationAccess } from "@/components/quiz/ExplanationContinuation";
 import { finishExplanationContinuation } from "@/lib/analytics/explanation-continuation";
-import { questionTopicIndex, type TopicContinuation } from "@/lib/questions/question-topic-practice";
+import { questionPracticeIndex, type TopicContinuation } from "@/lib/questions/question-topic-practice";
 import type { QuizPlayer } from "@/components/quiz/QuizPlayer";
 import type { Question, QuizMode } from "@/lib/questions/types";
 import { startSession } from "@/lib/motivation/session";
@@ -362,7 +362,7 @@ export function QuizSession({
           onFinish={fixedBatch ? clearBatchQuestion : undefined}
           showPlanInstall={showPlanInstall}
           sessionNextQuestionId={sessionIds[index + 1]}
-          topicContinuation={current ? (topic?.id === current.id ? topic.destination : questionTopicIndex(current)) : undefined}
+          topicContinuation={current ? (topic?.id === current.id ? topic.destination : questionPracticeIndex(current)) : undefined}
         />
       </ExplanationAccess.Provider>
     </div>

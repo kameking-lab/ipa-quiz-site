@@ -1,6 +1,8 @@
 import { AP_QUESTIONS_2025_SPRING } from "@/data/questions/ap/by-year/2025-spring";
+import { IP_QUESTIONS_2022_CBT_AM } from "@/data/questions/ip/by-year/2022-cbt-am";
 import { describe, expect, it } from "vitest";
 import { displayQuestionExplanation, questionExplanationParts, splitExplanationReason } from "@/lib/questions/explanation-display";
+import { parseQuestionBlocks } from "@/lib/questions/question-blocks";
 import type { Question } from "@/lib/questions/types";
 
 const question = {
@@ -52,22 +54,47 @@ describe("explanation reason", () => {
     "keeps structured or multiline prose intact %s",
     body => expect(splitExplanationReason(body)).toEqual({ body }),
   );
+
+  it("preserves both columns when a table starts with a full sentence", () => {
+    const table = "概要です。 | 詳細\n--- | ---\n要約 | 確認事項";
+    const { reason, body } = splitExplanationReason(table);
+    expect(reason).toBeUndefined();
+    expect(body).toBe(table);
+    expect(parseQuestionBlocks(body)).toEqual([
+      { kind: "table", header: ["概要です。", "詳細"], rows: [["要約", "確認事項"]] },
+    ]);
+    expect(splitExplanationReason(`根拠を示します。\n\n${table}`)).toEqual({ reason: "根拠を示します。", body: table });
+  });
 });
 
-
 it.each([
-  [31, "宛先192.168.1.1は、表の0.0.0.0/0、192.168.0.0/16、192.168.1.0/24、192.168.1.0/26の全てに一致します。", "最長一致"],
-  [52, "CPI=0.9は、実コストに対する出来高の割合が1未満で、コスト効率が計画を下回ることを示します。", "SPI=1.1"],
-] as const)("keeps dots inside IP addresses and decimals in AP spring 2025 Q%s", (number, reason, next) => {
-  const question = AP_QUESTIONS_2025_SPRING.find(q => q.qNumber === number)!;
-  const parts = questionExplanationParts(question);
-  expect(parts.reason).toBe(reason);
-  expect(parts.body).toContain(next);
+  [31, "192.168.1.1は192.168.1.0/26の範囲（末尾0〜63）に入り、表で一致する経路の中で/26が最長なので、10.1.0.4を選びます。"],
+  [52, "CPIが1未満でコスト効率が悪く、SPIは1を超えて出来高が計画を上回ります。"],
+] as const)("uses the keyed explanation and preserves general commentary in AP spring 2025 Q%s", (number, reason) => {
+  const original = AP_QUESTIONS_2025_SPRING.find(q => q.qNumber === number)!;
+  expect(questionExplanationParts(original)).toEqual({ reason, body: original.explanation });
+});
+
+it("uses IPv6 as the reason and keeps the IPv4 opening in the body for IP 2022 Q73", () => {
+  const original = IP_QUESTIONS_2022_CBT_AM.find(q => q.qNumber === 73)!;
+  expect(questionExplanationParts(original)).toEqual({
+    reason: "IPv6のIPアドレスは128ビットです。",
+    body: original.explanation,
+  });
+  expect(questionExplanationParts({ ...original, choiceExplanations: undefined })).toEqual({ body: original.explanation });
+});
+
+it("moves an opening explicitly about the keyed choice when choice-specific text is absent", () => {
+  const original = IP_QUESTIONS_2022_CBT_AM.find(q => q.qNumber === 73)!;
+  const explanation = "選択肢ウはIPv6です。IPv4は32ビットです。";
+  expect(questionExplanationParts({ ...original, explanation, choiceExplanations: undefined })).toEqual({
+    reason: "選択肢ウはIPv6です。", body: "IPv4は32ビットです。",
+  });
 });
 
 it("uses the correct choice's reason without altering a structured explanation", () => {
   const original = AP_QUESTIONS_2025_SPRING.find(q => q.qNumber === 31)!;
-  const explanation = "| 項目 | 値 |\n| --- | --- |";
+  const explanation = "概要です。 | 詳細\n--- | ---\n宛先 | ネクストホップ";
   const result = questionExplanationParts({ ...original, explanation });
   expect(result.reason).toContain("192.168.1.0/26");
   expect(result.reason).toContain("10.1.0.4");

@@ -1,6 +1,7 @@
 import { CHOICE_KEYS } from "./answers";
 import { choiceDisplayLabel, officialChoiceStyle } from "./display";
 import { questionFormatCopy } from "./format-copy";
+import { parseQuestionBlocks } from "./question-blocks";
 import type { ChoiceKey, ExamCode, Question } from "./types";
 
 const kana = "[アイウエオカキクケコサシスセソタ]";
@@ -83,6 +84,7 @@ const plainOpeningSentence = /^[\p{L}\p{N}](?:[\p{L}\p{N} 、・,，()（）「�
 function openingReason(explanation: string): string | undefined {
   const sentence = plainOpeningSentence.exec(explanation)?.[0];
   if (!sentence || /^(?:正[解答]は|(?:正しい|適切|誤り|不適切)(?:です)?。)/u.test(sentence)) return;
+  if (parseQuestionBlocks(explanation)[0]?.kind !== "p") return;
   // A full stop inside parentheses or a quotation is not a safe split point.
   if (/[「」()（）]/u.test(sentence.replace(/「[^「」]*」|\([^()]*\)|（[^（）]*）/gu, ""))) return;
   return sentence;
@@ -102,11 +104,23 @@ export function splitExplanationReason(explanation: string): { reason?: string; 
 export function questionExplanationParts(question: Question): { reason?: string; body: string } {
   const body = displayQuestionExplanation(question, question.explanation, true);
   const parts = splitExplanationReason(body);
-  if (parts.reason) return parts;
+  if (question.type !== "multiple-choice") return parts;
+  if (typeof question.answer !== "string" || !question.choices || !Object.hasOwn(question.choices, question.answer)) {
+    return { body };
+  }
 
-  const correctChoice = typeof question.answer === "string" && question.choiceExplanations?.[question.answer as ChoiceKey];
-  const choiceText = displayQuestionExplanation(question, correctChoice || undefined)
-    .replace(/^(?:正しい|適切)(?:です)?。\s*/u, "");
-  // Copy a usable sentence when moving it would break the original paragraph.
-  return { body, reason: openingReason(choiceText) ?? openingReason(body) };
+  const answer = question.answer as ChoiceKey;
+  const choiceText = displayQuestionExplanation(question, question.choiceExplanations?.[answer], true)
+    .replace(/^(?:正しい|適切|誤り|不適切)(?:です)?。\s*/u, "");
+  const reason = openingReason(choiceText);
+  if (reason) return parts.reason === reason ? parts : { body, reason };
+
+  // A general introduction can describe a distractor. Only move it when it
+  // explicitly identifies the keyed choice as its subject.
+  const subject = parts.reason?.match(/^(?:選択肢[ 　]*)?(?:「([^」]+)」|([（(][^）)]+[）)])|([アイウエオカキクケコサシセソタ0-9０-９①-⑳]+))(?:は|が|の)/u);
+  if (subject) {
+    const label = comparableLabel(subject[1] ?? subject[2] ?? subject[3]);
+    if (label === answer || label === comparableLabel(choiceDisplayLabel(question, answer))) return parts;
+  }
+  return { body };
 }

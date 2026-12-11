@@ -22,15 +22,20 @@ export function QuestionChoiceExplanations({
         {keys.map(key => {
           const correct = isAcceptedAnswer(question.answer, key);
           const selected = !correct && !question.acceptedAnswerCombinations && incorrectSelections?.includes(key);
+          const label = choiceDisplayLabel(question, key);
           return (
             <div key={key} data-selected-choice={selected || undefined} data-correct-choice={correct || undefined}
               className={cn("grid grid-cols-[minmax(1.75rem,auto)_minmax(0,1fr)] gap-2 rounded-lg px-2 py-1",
                 correct && showChoiceText && "bg-success-soft",
                 selected && "bg-red-100 ring-1 ring-red-300 dark:bg-red-950/50 dark:ring-red-800")}>
-              <dt className="font-bold">{choiceDisplayLabel(question, key)}</dt>
+              <dt className="font-bold">{label}</dt>
               <dd className="space-y-1 [overflow-wrap:anywhere]">
                 {showChoiceText && <div className="font-medium"><QuestionBody text={question.choices?.[key] ?? ""} /></div>}
-                {selected && <p className="font-semibold">あなたが選んだ誤答の理由</p>}
+                {selected && (
+                  <h4 className="font-semibold" aria-label={`あなたが選んだ「${label}」が違う理由`}>
+                    あなたが選んだ誤答の理由
+                  </h4>
+                )}
                 <QuestionBody text={displayQuestionExplanation(question, question.choiceExplanations?.[key])} linkReferences />
               </dd>
             </div>

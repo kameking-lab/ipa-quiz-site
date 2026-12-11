@@ -45,7 +45,7 @@ export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall 
         if (controller.signal.aborted) return;
         setQuota(null);
         const denied = error instanceof PracticeRequestError && error.code === "daily_limit";
-        if (denied) finishExplanationContinuation(id, false);
+        finishExplanationContinuation(id, !denied);
         setLimited(denied);
       });
     return () => controller.abort();

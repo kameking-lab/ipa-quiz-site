@@ -9,28 +9,29 @@ import type { Question } from "./types";
 export interface TopicContinuation {
   href: string;
   questionId?: string;
+  annualIndex?: true;
 }
 
 type TopicCandidate = Pick<Question, "id" | "year" | "season" | "session" | "category">;
 
-export function questionTopicIndex(question: Question): TopicContinuation {
-  return { href: `/modes/topic?${new URLSearchParams({ exam: canonicalExamCode(question.exam), session: question.session })}` };
+export function questionPracticeIndex(question: Question): TopicContinuation {
+  const exam = canonicalExamCode(question.exam);
+  if (requiresAnnualQuiz(exam)) return { href: `/modes/year?${new URLSearchParams({ exam })}`, annualIndex: true };
+  return { href: `/modes/topic?${new URLSearchParams({ exam, session: question.session })}` };
 }
 
 function chooseTopicContinuation(question: Question, candidates: Iterable<TopicCandidate>): TopicContinuation {
   const exam = canonicalExamCode(question.exam);
   const annual = requiresAnnualQuiz(exam);
-  let target: TopicCandidate | undefined;
-  for (const candidate of candidates) {
-    if (candidate.id === question.id || candidate.category !== question.category ||
-        (annual && !allowsAnnualQuiz(exam, String(candidate.year), candidate.season, candidate.session))) continue;
-    if (candidate.session === question.session) {
-      target = candidate;
-      break;
-    }
-    target ??= candidate;
-  }
-  if (!target) return questionTopicIndex(question);
+  // Preserve the pool's order within each session, including across sittings.
+  const ordered = Array.from(candidates).filter(candidate => candidate.category === question.category &&
+    (!annual || allowsAnnualQuiz(exam, String(candidate.year), candidate.season, candidate.session)))
+    .sort((a, b) => a.session.localeCompare(b.session));
+  const current = ordered.findIndex(candidate => candidate.id === question.id);
+  const target = current === -1
+    ? ordered.find(candidate => candidate.session === question.session) ?? ordered[0]
+    : ordered[current + 1] ?? ordered[0];
+  if (!target || target.id === question.id) return questionPracticeIndex(question);
 
   const query = new URLSearchParams({
     mode: annual ? "year" : "topic",
@@ -51,7 +52,7 @@ function chooseTopicContinuation(question: Question, candidates: Iterable<TopicC
 export function questionTopicContinuation(question: Question, examPool: readonly Question[]): TopicContinuation {
   function* eligibleQuestions() {
     for (const candidate of examPool) {
-      if (candidate.id !== question.id && candidate.category === question.category &&
+      if (candidate.category === question.category &&
           !answerInputIssue(candidate) && isPracticeReadyQuestion(candidate)) yield candidate;
     }
   }

@@ -46,13 +46,14 @@ describe("ExplanationCard learning continuity", () => {
     ["st", "イ", "イ"],
   ] as const)("shows the printed answer once with the substantive explanation for %s", (exam, answer, label) => {
     const explanation = `結論: 正解は${answer}です。プロモーションに対応するのはコミュニケーションです。`;
-    render(<ExplanationCard {...props} selected="" question={{ ...question, exam, answer, explanation }} />);
-    expect(screen.getByText(`正解: ${label} — プロモーションに対応するのはコミュニケーションです。`)).toBeInTheDocument();
+    render(<ExplanationCard {...props} selected="" question={{ ...question, exam, answer, explanation, choiceExplanations: undefined }} />);
+    expect(screen.getByText(`正解: ${label}`, { exact: true })).toBeInTheDocument();
+    expect(screen.getByText("プロモーションに対応するのはコミュニケーションです。")).toBeVisible();
     expect(screen.queryByText(/結論: 正解は/)).not.toBeInTheDocument();
   });
   it("shows a substantive explanation even when it starts with the correct answer", () => {
     render(<ExplanationCard {...props} />);
-    expect(screen.getByText(/正解: イ — プロモーションに対応するのはコミュニケーションです。/)).toBeInTheDocument();
+    expect(screen.getByText("プロモーションに対応するのはコミュニケーションです。")).toBeVisible();
     expect(screen.queryByText(/解説は準備中/)).not.toBeInTheDocument();
   });
   it("shows the reason, all four choices in order, and the remaining explanation", () => {
@@ -60,12 +61,14 @@ describe("ExplanationCard learning continuity", () => {
       ...question, explanation: question.explanation + "この対応は試験で問われます。\n\nさらに詳しい説明です。",
       explanationSections: [{ label: "用語", text: "補足の説明です。" }],
     }} />);
-    const choices = screen.getByRole("region", { name: "選択肢ごとの解説" });
+    const result = screen.getByRole("region", { name: "不正解の解説", exact: true });
+    const choices = within(result).getByRole("region", { name: "選択肢ごとの解説" });
     expect(Array.from(choices.querySelectorAll("dt"), term => term.textContent)).toEqual(["ア", "イ", "ウ", "エ"]);
     expect(choices.querySelector('[data-selected-choice="true"]')).toHaveTextContent("あなたが選んだ誤答の理由");
-    const reason = screen.getByText(/正解: イ — プロモーションに対応するのはコミュニケーションです。/);
+    expect(within(choices).getByRole("heading", { name: "あなたが選んだ「ウ」が違う理由", exact: true })).toBeVisible();
+    const reason = screen.getByText("正解: イ — イは問題が問う概念に対応し、公式正答とも一致します。");
     expect(reason.compareDocumentPosition(choices)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-    const body = screen.getByText("この対応は試験で問われます。");
+    const body = screen.getByText("プロモーションに対応するのはコミュニケーションです。この対応は試験で問われます。");
     expect(choices.compareDocumentPosition(body))
       .toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(screen.getByText("さらに詳しい説明です。")).toBeVisible();
