@@ -453,8 +453,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
       "ウ": "プロセスやツールに価値があることを認めながらも、実用的なプラクティスに、より価値をおく。",
       "エ": "包括的なドキュメントに価値があることを認めながらも、動くソフトウェアに、より価値をおく。"
     },
-    "answer": "イ",
-    "explanation": "「アジャイルソフトウェア開発宣言」では、特定の価値観の対比を述べており、「契約交渉よりも顧客との協調」を重視しています。顧客との協調の目的は、顧客のビジネス価値（競争力や満足度）を最大化することであるため、契約交渉に価値を認めつつも、顧客の競争力と満足度向上に重きを置くという記述は、宣言の精神に合致しています。",
+    "answer": "エ",
+    "explanation": "アジャイルソフトウェア開発宣言では、包括的なドキュメントにも価値を認めた上で、動くソフトウェアにより価値を置きます。この組合せを述べたエが適切です。他の対比は、プロセスやツールに対する個人と対話、契約交渉に対する顧客との協調、計画に従うことに対する変化への対応です。イの競争力と満足度の向上は、宣言が挙げる対比そのものではありません。",
     "choiceExplanations": {
       "ア": "計画に従うことと対になる価値は、状況が変わったときに対応することです。自己組織化は宣言に付随する原則の一つに現れます。",
       "イ": "契約交渉と対になるのは、顧客と協力しながら開発を進めることです。競争力や満足度の向上は、その協力と同じ意味ではありません。",
@@ -463,8 +463,9 @@ export const PM_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
     },
     "explanationCoverage": "full",
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am2_qs.pdf",
-    "license": "IPA-public"
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_qs.pdf",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf"
   },
   {
     "id": "pm-2024a-am2-q18",

@@ -1,7 +1,7 @@
 import type { Question } from "@/lib/questions/types";
 import { QUESTIONS as OTSU4_QUESTIONS } from "../kikenbutsu-otsu4";
 
-type Exam = "kikenbutsu-otsu3" | "kikenbutsu-otsu5";
+type Exam = "kikenbutsu-otsu1" | "kikenbutsu-otsu2" | "kikenbutsu-otsu3" | "kikenbutsu-otsu5" | "kikenbutsu-otsu6";
 
 /** 問1〜25は乙種公表版の共通問題。第4類版と同一のため解説を共有する。 */
 export function commonQuestions(exam: Exam): Question[] {

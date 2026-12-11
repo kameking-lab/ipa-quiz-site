@@ -229,6 +229,16 @@ describe("sessionLabel", () => {
     });
     it("maps every Session union member to a real label", () => {
         const SESSION_PRESENCE: Record<Session, true> = {
+            "jitsugi": true,
+            "senmon-a-kijutsu": true,
+            "senmon-b-kijutsu": true,
+            "gyosei-ronbun": true,
+            "sakubun": true,
+            "sakubun-special": true,
+            "kijutsu": true,
+            "senmon-koko-komin": true,
+            "senmon-yogo": true,
+
             "zensho-bido-jitsugi-1": true,
             "zensho-bido-jitsugi-2": true,
             "zensho-bido-jitsugi-3": true,
