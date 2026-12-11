@@ -202,6 +202,7 @@ const nextConfig: NextConfig = {
         destination: "/q/ishi/2025-annual/mondai-e/:question",
         permanent: true,
       },
+      { source: "/sitemap/questions/0.xml", destination: "/sitemap.xml", statusCode: 301 },
       // /quiz with no mode query → home (broken entry point)
       {
         source: "/quiz",

@@ -1,11 +1,13 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import QuestionPage, { generateMetadata } from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
 import { ALL_QUESTIONS } from "@/data/questions";
 import * as access from "@/lib/billing/practice-access";
+import * as analytics from "@/lib/posthog";
 import { BILLING_SAMPLE_ID } from "@/lib/billing/sample";
 import { questionPagePath } from "@/lib/seo/question-url";
+import { getSitemapQuestions } from "@/lib/seo/sitemap-pagination";
 import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
@@ -30,6 +32,23 @@ it("renders the heading, printed text, choices and commentary before hydration",
     expect(document.querySelector('[aria-label="選択肢と解答"]')?.textContent).toContain(choice);
   }
   expect(document.querySelector("#explanation")?.textContent).toContain(q.explanation.split("。")[0]);
+  const resources = [...document.querySelectorAll("details")].find(
+    details => details.querySelector("summary")?.textContent === "関連資料",
+  );
+  expect(resources?.open).toBe(true);
+  expect(resources?.querySelector('a[href^="/q/"]')).not.toBeNull();
+});
+
+it("links a shared-paper reader to distinct canonical questions in related materials", async () => {
+  const params = Promise.resolve({ exam: "nw", yearSeason: "2009-autumn", section: "am1", qnum: "q2" });
+  const self = (await generateMetadata({ params })).alternates?.canonical;
+  const doc = new DOMParser().parseFromString(renderToStaticMarkup(await QuestionPage({ params })), "text/html");
+  const paths = [...doc.querySelectorAll('details[open] section li a[href^="/q/"]')].map(a => a.getAttribute("href")!);
+  const published = new Set(getSitemapQuestions().map(questionPagePath));
+  expect(paths.length).toBeGreaterThan(0);
+  expect(new Set(paths).size).toBe(paths.length);
+  expect(paths).not.toContain(self);
+  expect(paths.every(path => published.has(path))).toBe(true);
 });
 
 it("puts both continuation links immediately after the full explanation in the public question page", async () => {
@@ -47,6 +66,24 @@ it("puts both continuation links immediately after the full explanation in the p
   expect(Object.fromEntries(target.searchParams)).toMatchObject({
     mode: "topic", exam: "ap", category: "基礎理論", session: "am", exclude: q.id,
   });
+});
+
+it("uses the original reader's URL and question ID for both next links", async () => {
+  const capture = vi.spyOn(analytics, "posthogCapture").mockImplementation(() => {});
+  const q = ALL_QUESTIONS.find(q => q.id === "denken3-2025-lower-machinery-q01")!;
+  render(await QuestionPage(props(q)));
+  const destination = "/denken3/2025-lower/machine/q2";
+  for (const [name, variant] of [["解説のあとに学ぶ", "explanation_footer"], ["問題ナビ", "fixed_navigation"]]) {
+    const nav = screen.getByRole("navigation", { name });
+    const link = within(nav).getByRole("link", { name: "次の問題へ" });
+    expect(link).toHaveAttribute("href", destination);
+    link.addEventListener("click", event => event.preventDefault(), { once: true });
+    capture.mockClear();
+    fireEvent.click(link);
+    expect(capture).toHaveBeenCalledExactlyOnceWith("explanation_continuation_clicked", expect.objectContaining({
+      variant, destination, nextQuestionId: "denken3-2025-lower-machine-q02",
+    }));
+  }
 });
 
 it("moves the opening reason into the answer result before the ordered choice explanations", async () => {

@@ -131,6 +131,23 @@ describe("prebuilt question corpus", () => {
     expect(pages.questionPageCrossExam(current, 2)).toEqual({ questions: [second, first], mode: "topic" });
   });
 
+  it("resolves an electrical original from the production exam pool", async () => {
+    const f = fixture();
+    const quiz = JSON.parse(readFileSync(resolve("data/questions/denken3/launch.json"), "utf8")) as Question[];
+    const question = quiz.find(q => q.id === "denken3-2025-lower-machinery-q01")!;
+    f.manifest.staticExams.denken3 = f.entry([question]);
+    f.save();
+    const corpus = openQuestionCorpus(f.root);
+    vi.doMock("@/lib/questions/corpus-files", () => ({ getQuestionCorpus: () => corpus }));
+    vi.doMock("@/lib/questions/question-page-index", async importOriginal => {
+      const original = await importOriginal<typeof import("@/lib/questions/question-page-index")>();
+      return { ...original, readQuestionPageIndex: () => original.readQuestionPageIndex(f.root) };
+    });
+    const pages = await import("@/lib/questions/runtime-question-page-data");
+    const [loaded] = pages.questionPageExamPool("denken3");
+    expect(pages.questionPageCanonicalPath(loaded)).toBe("/denken3/2025-lower/machine/q1");
+  });
+
   it("keeps canonical and related links when the question-page index is missing", async () => {
     const f = fixture();
     const question = { ...f.question, topicTags: ["electrical circuits"] };

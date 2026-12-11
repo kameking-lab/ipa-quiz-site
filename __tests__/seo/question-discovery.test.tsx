@@ -4,6 +4,7 @@ import { expect, it } from "vitest";
 import HtmlSitemapPage from "@/app/sitemap/page";
 import YearPage from "@/app/[exam]/[yearSeason]/page";
 import { getIndexableQuestions } from "@/lib/seo/sitemap-pagination";
+import { matchingDenken3OriginalPath } from "@/lib/denken3/native";
 import { questionPagePath } from "@/lib/seo/question-url";
 import { orderQuestionChunks } from "@/lib/seo/question-sitemap-chunks";
 
@@ -23,7 +24,7 @@ it("links to every published question via the HTML sitemap and its year archive"
   for (const q of getIndexableQuestions()) {
     const archive = `/${q.exam}/${q.year}-${q.season}`;
     const questions = years.get(archive) ?? [];
-    questions.push(questionPagePath(q));
+    questions.push(matchingDenken3OriginalPath(q) ?? questionPagePath(q));
     years.set(archive, questions);
   }
   expect(years.size).toBeGreaterThan(100);

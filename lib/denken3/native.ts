@@ -1,3 +1,4 @@
+import type { Question } from "@/lib/questions/types";
 import { z } from "zod";
 import native_2021_annual_machine from "@/data/questions/denken3/native-2021-annual-machine.json";
 import native_2021_annual_power from "@/data/questions/denken3/native-2021-annual-power.json";
@@ -164,3 +165,21 @@ export function getDenken3NativePart(sitting: string, subject: string) {
 }
 export const getDenken3NativeQuestions = (sitting: string, subject: string) => DENKEN3_NATIVE_QUESTIONS.filter(q => q.sitting === sitting && q.subject === subject);
 export const getDenken3NativeQuestion = (sitting: string, subject: string, number: number) => DENKEN3_NATIVE_QUESTIONS.find(q => q.sitting === sitting && q.subject === subject && q.number === number);
+
+const singleSlotBySource = new Map(DENKEN3_NATIVE_QUESTIONS.filter(q => q.slots.length === 1).map(q => [
+  identity(q.year, q.sitting.split("-")[1], q.subject, q.number), q,
+]));
+
+/** A split answer unit has its own explanation and is not the whole original. */
+export function matchingDenken3OriginalDestination(q: Question) {
+  if (q.exam !== "denken3" || q.part) return;
+  const key = identity(q.year, sittingMap[q.season] ?? q.season, subjectMap[q.session] ?? q.session, q.qNumber);
+  const original = singleSlotBySource.get(key);
+  if (original && original.sourcePdfUrl === q.sourcePdfUrl) {
+    return { id: original.id, href: denken3NativeQuestionPath(original.sitting, original.subject, original.number) };
+  }
+}
+
+export function matchingDenken3OriginalPath(q: Question): string | undefined {
+  return matchingDenken3OriginalDestination(q)?.href;
+}
