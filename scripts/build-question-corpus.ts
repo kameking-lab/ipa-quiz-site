@@ -1,4 +1,5 @@
 import { buildIpaArchiveIndex } from "./build-ipa-archive-index";
+import { prepareQuestionContentDates } from "./build-question-content-dates";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -20,6 +21,7 @@ async function main() {
   if (dirname(dir) !== join(root, "generated") || (existsSync(dir) && lstatSync(dir).isSymbolicLink())) {
     throw new Error("Unexpected question corpus output directory");
   }
+  const writeContentDates = prepareQuestionContentDates(ALL_QUESTIONS);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const manifest: QuestionCorpusManifest = { version: 1, staticExams: {}, lazyExams: {} };
@@ -80,6 +82,7 @@ async function main() {
   // One destination per line keeps the checked-in development snapshot reviewable.
   const rows = Object.entries(groups).map(([path, names]) => `  ${JSON.stringify(path)}: ${JSON.stringify(names)}`);
   writeFileSync(join(root, "lib/seo/topic-redirects.generated.json"), `{\n${rows.join(",\n")}\n}\n`);
+  writeContentDates();
   console.log(`[question-corpus] Verified ${ALL_QUESTIONS.length} questions, ${restored.staticCodes().length} static / ${restored.lazyCodes().length} lazy exams, ${written.size} files, ${(bytes / 1024 / 1024).toFixed(1)} MiB.`);
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

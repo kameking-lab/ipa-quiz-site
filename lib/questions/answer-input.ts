@@ -11,7 +11,7 @@ import type { Question } from "./types";
 export function answerInputIssue(q: Question): string | null {
   if (q.type === "ordering" || q.type === "numeric" || q.type === "native-b") return null;
   if (q.type === "descriptive") return isSelfReviewedDescriptiveQuestion(q) ? null : "descriptive-not-self-reviewable";
-  if (q.type === "essay") return "essay-not-practicable";
+  if (q.type === "essay") return isSelfReviewedDescriptiveQuestion(q) ? null : "essay-not-practicable";
   const rawKeys = Object.keys(q.choices ?? {});
   if (rawKeys.some((key) => !(CHOICE_KEYS as string[]).includes(key))) return "unknown-choice-key";
   const keys = getChoiceKeys(q.choices);

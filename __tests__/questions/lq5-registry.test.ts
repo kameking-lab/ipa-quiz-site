@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { BIYOSHI_QUESTIONS } from "@/data/questions/biyoshi";
-import { QUESTIONS as OT1 } from "@/data/questions/kikenbutsu-otsu1";
-import { QUESTIONS as OT2 } from "@/data/questions/kikenbutsu-otsu2";
-import { QUESTIONS as OT6 } from "@/data/questions/kikenbutsu-otsu6";
+import otsu1Excerpt from "@/data/questions/kikenbutsu-otsu1/published-202606.json";
+import otsu2Excerpt from "@/data/questions/kikenbutsu-otsu2/published-202606.json";
+import otsu6Excerpt from "@/data/questions/kikenbutsu-otsu6/published-202606.json";
 import { getQuestionsForExam, getRegisteredExamCodes } from "@/lib/questions/get-questions";
 import { filterQuestions, shuffleChoices } from "@/lib/questions/filter";
 import { isAcceptedAnswer } from "@/lib/questions/answers";
@@ -14,21 +14,38 @@ import holds from "@/reports/lq5-20261104/holds.json";
 import type { ExamCode } from "@/lib/questions/types";
 
 describe("LQ5 accepted packets in the public registries", () => {
-  it("serves exactly 53+53 beauty originals while all four recorded holds stay absent", async () => {
+  it("serves the 106 reviewed beauty originals and the two newly verified round 54 figures", async () => {
     const published = await getQuestionsForExam("biyoshi");
     const questions = published.filter(q => q.year === 2026);
-    expect(questions).toEqual(BIYOSHI_QUESTIONS);
-    expect(questions).toHaveLength(106);
-    expect(filterQuestions(questions, { mode: "random", exam: "biyoshi" })).toHaveLength(106);
-    for (const season of ["first", "second"]) expect(questions.filter(q => q.season === season)).toHaveLength(53);
-    for (const hold of holds.filter(h => h.id.startsWith("biyoshi"))) expect(published.some(q => q.id === hold.id)).toBe(false);
+    const additions = questions.filter(q => q.season === "second" && [50, 55].includes(q.qNumber));
+    expect(questions.filter(q => !additions.includes(q))).toEqual(BIYOSHI_QUESTIONS);
+    expect(filterQuestions(questions, { mode: "random", exam: "biyoshi" })).toHaveLength(108);
+    expect(questions.filter(q => q.season === "first")).toHaveLength(53);
+    expect(questions.filter(q => q.season === "second")).toHaveLength(55);
+    expect(additions.map(q => [q.qNumber, q.answer, q.officialAnswerNumber])).toEqual([[50, "エ", "4"], [55, "ア", "1"]]);
+    for (const q of additions) {
+      expect(q.imageUrls).toHaveLength(1);
+      const url = q.imageUrls![0];
+      const png = readFileSync(resolve("public", "." + url));
+      expect(q.imageDimensions?.[url]).toEqual({ width: png.readUInt32BE(16), height: png.readUInt32BE(20) });
+      expect(q.sourceAnswerUrl).toBe(q.sourcePdfUrl);
+    }
+    const beautyHolds = holds.filter(h => h.id.startsWith("biyoshi-"));
+    expect(beautyHolds.map(h => h.id)).toEqual(["biyoshi-2026-first-gakka-q6", "biyoshi-2026-first-gakka-q48"]);
+    for (const hold of beautyHolds) {
+      expect(published.some(q => q.id === hold.id)).toBe(false);
+    }
     expect(questionSourceEdition(questions[0])).toContain("第53回");
     expect(questionSourceEdition(questions.find(q => q.season === "second")!)).toContain("第54回");
     // Authored explanations use official numeric labels, including question 1's (2).
     for (const q of questions) expect(shuffleChoices(q)).toBe(q);
   });
-  it.each([["kikenbutsu-otsu1", OT1], ["kikenbutsu-otsu2", OT2], ["kikenbutsu-otsu6", OT6]] as const)("%s keeps excerpt identity, five official keys and all accepted reasons", async (exam, expected) => {
-    const qs = (await getQuestionsForExam(exam)).filter(q => q.year === 2026 && q.publicationVersion === "2026-06");
+  it.each([
+    ["kikenbutsu-otsu1", otsu1Excerpt],
+    ["kikenbutsu-otsu2", otsu2Excerpt],
+    ["kikenbutsu-otsu6", otsu6Excerpt],
+  ] as const)("%s keeps excerpt identity, five official keys and all accepted reasons", async (exam, expected) => {
+    const qs = (await getQuestionsForExam(exam)).filter(q => q.year === 2026 && q.publicationVersion === "2026-06" && q.qNumber >= 26);
     expect(qs).toEqual(expected);
     expect(qs.map(q => q.qNumber)).toEqual(Array.from({length:10}, (_,i) => i+26));
     expect(filterQuestions(qs, {mode:"random", exam})).toHaveLength(10);

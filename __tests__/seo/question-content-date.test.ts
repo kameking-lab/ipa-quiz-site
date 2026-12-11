@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import type { Question } from "@/lib/questions/types";
 import { paperHash, questionContentDates, questionPapers } from "@/lib/seo/question-content-date";
+import { refreshPaperDates } from "@/scripts/build-question-content-dates";
 
 it("ties individual dates to the complete paper content, independent of import order", () => {
   const q = { exam: "ip", year: 2025, season: "cbt", session: "am", qNumber: 1, id: "ip1", question: "A" } as Question;
@@ -12,4 +13,20 @@ it("ties individual dates to the complete paper content, independent of import o
   expect(dates.get(second.id)?.added).toBe("2026-04-30");
   expect(questionContentDates([{ ...q, question: "B" }, second], manifest).get(q.id)?.modified).toBeUndefined();
   expect(questionContentDates([q, { ...second, lastUpdated: "2026-09-01" }], manifest).get(second.id)?.modified).toBe("2026-09-01");
+});
+
+it("keeps known dates by question ID when a question changes and a new one is inserted", () => {
+  const first = { id: "es1", qNumber: 1, question: "A" } as Question;
+  const third = { ...first, id: "es3", qNumber: 3 };
+  const prior = [first, third];
+  const added = { ...first, id: "es2", qNumber: 2 };
+  const changed = { ...first, question: "B", lastUpdated: "2026-12-11" };
+  const paper = [changed, added, third];
+  const stored = { hash: paperHash(prior), dates: ["2026-09-13", "2026-04-19"], added: "2026-04-19" };
+  const history = { modified: new Map([["es2", "2026-12-11"]]), added: new Map([["es2", "2026-12-11"]]) };
+  expect(refreshPaperDates(paper, prior, stored, history)).toEqual({
+    hash: paperHash(paper),
+    dates: ["2026-12-11", "2026-12-11", "2026-04-19"],
+    added: ["2026-04-19", "2026-12-11", "2026-04-19"],
+  });
 });

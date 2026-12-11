@@ -15,7 +15,7 @@ function comparableLabel(label: string) {
 }
 
 /** Relabel explicit choice references. Bare kana can identify statements or blanks in the question. */
-type ExplanationQuestion = Pick<Question, "exam" | "sourcePdfUrl" | "choices" | "answer" | "type"> & Partial<Pick<Question, "qNumber" | "requiredSelections">>;
+type ExplanationQuestion = Pick<Question, "exam" | "sourcePdfUrl" | "choices" | "answer" | "type"> & Partial<Pick<Question, "qNumber" | "requiredSelections" | "officialChoiceLabels">>;
 
 export function displayQuestionExplanation(question: ExamCode | ExplanationQuestion, text: string | undefined, omitAnswerLead = false): string {
   const exam = typeof question === "string" ? question : question.exam;
@@ -23,7 +23,9 @@ export function displayQuestionExplanation(question: ExamCode | ExplanationQuest
     ? (text ?? "").replaceAll("個々の根拠はstatementAssessmentsを参照。", "各記述の解説を参照。")
     : text ?? "";
   const original = questionFormatCopy(copy, { question: typeof question === "string" ? undefined : question });
-  if (typeof question === "string" || question.type !== "multiple-choice" || !question.choices || !original) return original;
+  // These manuscripts already use the printed labels in their authored prose.
+  // Reinterpreting ア as an internal key would turn a printed ア into ○ in mixed-label papers.
+  if (typeof question === "string" || question.officialChoiceLabels || question.type !== "multiple-choice" || !question.choices || !original) return original;
   const display = (key: ChoiceKey) => choiceDisplayLabel(question, key);
   let prose = original.replace(explicitChoice, (match, prefix: string, quoted?: ChoiceKey, wrapped?: ChoiceKey, bare?: ChoiceKey) => {
     const key = (quoted ?? wrapped ?? bare)!;

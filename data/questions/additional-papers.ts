@@ -3,6 +3,10 @@ import { join } from "node:path";
 import type { ExamCode, Question } from "@/lib/questions/types";
 
 const examsWithAdditionalPapers = new Set<ExamCode>([
+  "civil2",
+  "homusho-senmonshokuin",
+  "saibansho-ippan-dai",
+  "kokka-ippan-kou",
   "aigan-kangoshi",
   "amateur1",
   "aviation-comm",

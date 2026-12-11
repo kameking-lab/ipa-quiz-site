@@ -1,29 +1,15 @@
-// Reuse dates only for identical resolved records (including corrections). Bootstrap
-// changed records from the commits that last changed their source object or patch.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import ts from "typescript";
-import { getQuestionCorpus } from "@/lib/questions/corpus-files";
+import { openQuestionCorpus, QUESTION_CORPUS_DIR } from "@/lib/questions/corpus-files";
 import { getRecordedLastUpdatedISO } from "@/lib/questions/last-updated";
-import { paperHash, questionPapers, type ContentDates } from "@/lib/seo/question-content-date";
+import type { Question } from "@/lib/questions/types";
+import { contentDay, paperHash, questionPapers, type ContentDates, type PaperDates } from "@/lib/seo/question-content-date";
 import snapshot from "@/lib/seo/question-content-dates.json";
 
 const output = "lib/seo/question-content-dates.json";
 const previous = snapshot as ContentDates;
-const corpus = getQuestionCorpus();
-const papers = questionPapers(corpus.staticCodes().flatMap(exam => corpus.staticExam(exam)));
-const manifest: ContentDates = {};
-const pending = new Set<string>();
-for (const [key, paper] of papers) {
-  const hash = paperHash(paper);
-  if (previous[key]?.hash === hash) manifest[key] = previous[key];
-  else {
-    for (const q of paper) pending.add(q.id);
-    manifest[key] = { hash, dates: [] };
-  }
-}
-const sourceDates = new Map<string, string>();
-const addedDates = new Map<string, string>();
 function git(...args: string[]) {
   return execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
 }
@@ -39,7 +25,10 @@ function sourceRecord(node: ts.ObjectLiteralExpression, ast: ts.SourceFile) {
   return ts.isPropertyAssignment(parent) && ts.isStringLiteralLike(parent.name) ? { id: parent.name.text, idLine: undefined } : undefined;
 }
 
-function readSourceDates() {
+function readSourceDates(pending: Set<string>) {
+  const modified = new Map<string, string>();
+  const added = new Map<string, string>();
+  if (!pending.size || !existsSync(".git")) return { modified, added };
   // A shallow boundary looks like a commit adding the entire tree. Never use it as a date.
   const shallow = git("rev-parse", "--is-shallow-repository").trim() === "true";
   const boundaries = shallow ? new Set(readFileSync(git("rev-parse", "--git-path", "shallow").trim(), "utf8").trim().split("\n")) : new Set<string>();
@@ -54,11 +43,13 @@ function readSourceDates() {
       revisions.set(line, dates);
     }
   }
-  const dirty = new Set(git("diff", "--name-only", "HEAD", "--", "data/questions").trim().split("\n"));
-  for (const file of git("ls-files", "data/questions").trim().split("\n")) {
+  const dirty = new Set(git("diff", "--no-renames", "--name-only", "HEAD", "--", "data/questions").trim().split("\n"));
+  for (const file of git("ls-tree", "-r", "--name-only", "HEAD", "--", "data/questions").trim().split("\n")) {
     const days = revisions.get(file);
-    if (!days?.some(Boolean) || dirty.has(file)) continue;
-    const source = readFileSync(file, "utf8");
+    if (!days?.some(Boolean)) continue;
+    // Blame reports positions in HEAD. A local edit elsewhere in the file
+    // must not hide the committed lines for unaffected questions.
+    const source = dirty.has(file) || !existsSync(file) ? git("show", `HEAD:${file}`) : readFileSync(file, "utf8");
     if (!Array.from(source.matchAll(/["']([\p{L}\p{N}_-]+)["']/gu), match => match[1]).some(id => pending.has(id))) continue;
     const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, file.endsWith(".json") ? ts.ScriptKind.JSON : ts.ScriptKind.TS);
     const ranges: { id: string; idLine?: number; start: number; end: number }[] = [];
@@ -95,28 +86,68 @@ function readSourceDates() {
     }
     for (const { id, idLine, start, end } of ranges) {
       const date = oneDate ? days[0] : lineDates.slice(start, end + 1).reduce((a, b) => a > b ? a : b, "");
-      const added = idLine && (oneDate ? days[0] : lineDates[idLine]);
-      if (added && (!addedDates.has(id) || added < addedDates.get(id)!)) addedDates.set(id, added);
-      if (date > (sourceDates.get(id) ?? "")) sourceDates.set(id, date);
+      const first = idLine && (oneDate ? days[0] : lineDates[idLine]);
+      if (first && (!added.has(id) || first < added.get(id)!)) added.set(id, first);
+      if (date > (modified.get(id) ?? "")) modified.set(id, date);
     }
   }
+  return { modified, added };
 }
-if (pending.size && existsSync(".git")) readSourceDates();
 function packDays(days: (string | null)[]) {
   const first = days[0];
   return first && days.every(date => date === first) ? first : days;
 }
-for (const [key, paper] of papers) {
-  if (previous[key] === manifest[key]) continue;
-  const days = paper.map(q => {
+export function refreshPaperDates(
+  paper: Question[],
+  prior: Question[] | undefined,
+  stored: PaperDates | undefined,
+  history: ReturnType<typeof readSourceDates>,
+): PaperDates {
+  const verified = prior && stored?.hash === paperHash(prior) ? stored : undefined;
+  const byId = new Map(verified ? prior!.map((q, index) => [q.id, { q, index }] as const) : []);
+  const rows = paper.map(q => {
+    const old = byId.get(q.id);
+    const oldModified = old && contentDay(verified?.dates, old.index);
+    const oldAdded = old && contentDay(verified?.added, old.index);
+    const added = oldAdded ?? history.added.get(q.id) ?? null;
+    if (old && JSON.stringify(old.q) === JSON.stringify(q)) return { modified: oldModified ?? null, added };
     const recorded = getRecordedLastUpdatedISO(q)?.slice(0, 10);
-    return [sourceDates.get(q.id), recorded].filter(Boolean).sort().at(-1) ?? null;
+    const modified = [oldModified, history.modified.get(q.id), recorded].filter(Boolean).sort().at(-1) ?? null;
+    return { modified, added };
   });
-  manifest[key].dates = packDays(days);
-  const added = paper.map(q => addedDates.get(q.id) ?? null);
-  if (added.some(Boolean)) manifest[key].added = packDays(added);
+  const added = rows.map(row => row.added);
+  return {
+    hash: paperHash(paper),
+    dates: packDays(rows.map(row => row.modified)),
+    ...(added.some(Boolean) && { added: packDays(added) }),
+  };
 }
-// One entry per paper keeps review diffs local when a question is corrected.
-const lines = Object.keys(manifest).sort().map(key => `  ${JSON.stringify(key)}: ${JSON.stringify(manifest[key])}`);
-writeFileSync(output, "{\n" + lines.join(",\n") + "\n}\n");
-console.log(`Verified ${papers.size} papers; refreshed source dates for ${pending.size} records.`);
+
+export function prepareQuestionContentDates(questions: Question[]) {
+  const papers = questionPapers(questions);
+  const manifest: ContentDates = {};
+  const changed = [...papers].filter(([key, paper]) => {
+    const stored = previous[key];
+    if (stored?.hash !== paperHash(paper)) return true;
+    manifest[key] = stored;
+    return false;
+  });
+  // Use the corpus on disk before it is replaced. For a clean checkout, a
+  // corpus generated at the snapshot's revision can be supplied explicitly.
+  const root = process.env.QUESTION_CONTENT_DATES_BASELINE ?? process.cwd();
+  const baseline = changed.length && existsSync(join(root, QUESTION_CORPUS_DIR, "manifest.json"))
+    ? openQuestionCorpus(root) : undefined;
+  const prior = new Map([...new Set(changed.map(([, paper]) => paper[0].exam))].flatMap(exam =>
+    [...questionPapers(baseline?.staticExamFile(exam) ?? [])]));
+  const pending = new Set(changed.flatMap(([, paper]) => paper.map(q => q.id)));
+  const history = readSourceDates(pending);
+  for (const [key, paper] of changed) {
+    manifest[key] = refreshPaperDates(paper, prior.get(key), previous[key], history);
+  }
+  return () => {
+    // One entry per paper keeps review diffs local when a question is corrected.
+    const lines = Object.keys(manifest).sort().map(key => `  ${JSON.stringify(key)}: ${JSON.stringify(manifest[key])}`);
+    writeFileSync(output, "{\n" + lines.join(",\n") + "\n}\n");
+    console.log(`Verified ${papers.size} papers; refreshed source dates for ${pending.size} records.`);
+  };
+}
