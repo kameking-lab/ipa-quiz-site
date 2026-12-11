@@ -26,7 +26,7 @@ const answerKeys = {
   "senmon-chuko-hotai": "4 1 2",
   "senmon-chu-gijutsu": "4 1 2",
   "senmon-chuko-katei": "4 1 2",
-  "senmon-chuko-eigo": "4 1 2",
+  "senmon-chuko-eigo": "4 1 2 3 3 5 2 1 3 4 1 4 - - - - - 2 4 4 2 2 4 2",
 };
 for (const [session, key] of Object.entries(answerKeys)) {
   it(`神戸市の${session}で公式解答と選択肢の対応を確認する`, () => {
@@ -36,6 +36,11 @@ for (const [session, key] of Object.entries(answerKeys)) {
     expect(new Set(rows.map((q) => q.officialQuestionLabel)).size).toBe(rows.length);
     rows.forEach((q, i) => {
       expect(q.qNumber).toBe(i + 1);
+      if (answers[i] === "-") {
+        expect(q.type).toBe("descriptive");
+        expect(q.answer).toBeTruthy();
+        return;
+      }
       expect(String(q.officialAnswerNumber).replaceAll("・", "")).toBe(answers[i]);
       const expected = Array.from(answers[i], (n) => "アイウエオカキクケコ"[(Number(n) || 10) - 1]);
       expect([q.answer].flat()).toEqual(expected);
