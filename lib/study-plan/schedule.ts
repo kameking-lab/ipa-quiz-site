@@ -63,12 +63,16 @@ function sessionYear(session: ExamScheduleSession): number | null {
   return year && /^20\d{2}$/.test(year) ? Number(year) : null;
 }
 
-function sessionRound(session: ExamScheduleSession): string {
-  const label = session.label.normalize("NFKC");
+export function examRoundLabel(value: string): string {
+  const label = value.normalize("NFKC");
   const number = label.match(/第\s*(\d+)\s*回/)?.[1];
   const term = label.match(/前期|後期|上期|下期|春期|秋期|春季|秋季/)?.[0];
   return [term?.replace(/春季|上期/g, "前期").replace(/秋季|下期/g, "後期").replace("春期", "前期").replace("秋期", "後期"), number]
     .filter(Boolean).join("/");
+}
+
+function sessionRound(session: ExamScheduleSession): string {
+  return examRoundLabel(session.label);
 }
 
 export function isRedundantScheduleEstimate(session: ExamScheduleSession, sessions: readonly ExamScheduleSession[]) {

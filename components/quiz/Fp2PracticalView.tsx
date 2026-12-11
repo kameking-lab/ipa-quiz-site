@@ -1,9 +1,9 @@
 import {NativeQuestionGate} from "@/mobile/shared/NativeQuestionGate";
-import Image from "next/image";
 import Link from "@/components/navigation/IntentLink";
 import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import type { PracticalQuestion, getPracticalEdition } from "@/lib/fp2/practical";
 import { splitPracticalChoices } from "@/lib/fp2/practical-choices";
+import { QuestionFigure } from "./QuestionFigure";
 function readableIntro(text: string): string {
   const firstBreak = text.indexOf("\n\n");
   if (firstBreak < 0) return text;
@@ -26,7 +26,11 @@ function Fp2PracticalViewBody({edition,data,q,source}:{edition:string;data:Omit<
           <p className="mt-3 text-xs text-muted-foreground">同じ大問の前ページにある家族・資産などの条件です。原典PDF {q.sharedContext.sourcePages.join("・")}ページ。</p>
           <p className="mt-3 whitespace-pre-wrap text-sm leading-7">{q.sharedContext.text}</p>
           {q.sharedContext.panels.length > 0 ? <div className="mt-4 space-y-3">
-            {q.sharedContext.panels.map((panel) => <Image key={panel.url} src={panel.url} alt={`${data.label} 実技 問${q.number} の共通設例の図表（原典PDF ${panel.pdfPage}ページ）`} width={panel.width} height={panel.height} unoptimized className="h-auto w-full rounded border border-border" />)}
+            {q.sharedContext.panels.map(panel => {
+              const alt = `${data.label} 実技 問${q.number} の共通設例の図表（原典PDF ${panel.pdfPage}ページ）`;
+              return <QuestionFigure key={panel.url} src={panel.url} alt={alt} exam="fp2" placement="fp_practical"
+                width={panel.width} height={panel.height} />;
+            })}
           </div> : null}
         </details> : null}
         {choiceLayout ? <div aria-label="選択肢" className="mt-5 grid gap-3">
@@ -40,7 +44,11 @@ function Fp2PracticalViewBody({edition,data,q,source}:{edition:string;data:Omit<
           <summary className="cursor-pointer font-semibold">図表・資料の画像を見る</summary>
           <p className="my-3 text-xs text-muted-foreground">図表と資料の配置を原典の該当部分から表示しています。問題文は上のテキストで読めます。</p>
           <div className="space-y-3">
-            {q.panels.map((panel) => <Image key={panel.url} src={panel.url} alt={`${data.label} 実技 問${q.number} の図表（原典PDF ${panel.pdfPage}ページ）`} width={panel.width} height={panel.height} unoptimized className="h-auto w-full rounded border border-border" />)}
+            {q.panels.map(panel => {
+              const alt = `${data.label} 実技 問${q.number} の図表（原典PDF ${panel.pdfPage}ページ）`;
+              return <QuestionFigure key={panel.url} src={panel.url} alt={alt} exam="fp2" placement="fp_practical"
+                width={panel.width} height={panel.height} />;
+            })}
           </div>
         </details>
       </section> : null}

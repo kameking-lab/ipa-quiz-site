@@ -2,9 +2,8 @@ import { test, expect } from "./helpers/fixtures";
 
 test("the shared menu opens the monthly plan before reaching the free limit", async ({ page }) => {
   await page.goto("/");
-  const header = page.getByRole("navigation", { name: "グローバルナビゲーション" });
-  await header.getByRole("link", { name: "メニュー", exact: true }).click();
-  const menu = page.getByRole("navigation", { name: "わたしのメニュー" });
+  await page.getByRole("button", { name: "メニュー", exact: true }).filter({ visible: true }).first().click();
+  const menu = page.getByRole("dialog", { name: "メニュー" });
   const plan = menu.getByRole("link", { name: "料金・月額プラン", exact: true });
   await expect(plan).toHaveCount(1);
   await plan.click();

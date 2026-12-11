@@ -36,7 +36,9 @@ describe("scoped review preserves mixed qualification history", () => {
     for (const [index, key] of (Object.keys(figure.choices!) as ChoiceKey[]).entries()) {
       const button = screen.getAllByRole("radio")[index];
       expect(button).toHaveTextContent(figure.choices![key]!);
-      expect(button.querySelector("img")).toHaveAttribute("src", figure.choiceImageUrls![key]!);
+      const zoom = screen.getAllByRole("button", { name: /^選択肢.*の図.*拡大$/ })[index];
+      expect(button).not.toContainElement(zoom);
+      expect(zoom.querySelector("img")).toHaveAttribute("src", figure.choiceImageUrls![key]!);
     }
     fireEvent.click(screen.getAllByRole("radio")[0]);
     expect(createHistoryStore().getAllEntries()).toHaveLength(2);

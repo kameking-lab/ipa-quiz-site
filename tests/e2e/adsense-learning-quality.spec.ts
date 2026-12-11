@@ -77,7 +77,7 @@ for (const source of [
   test(`${source.exam} enters the same records menu from a question`, async ({ page }) => {
     await page.goto(source.path);
     const header = page.getByRole("navigation", { name: "グローバルナビゲーション" });
-    await expect(header.getByRole("link", { name: "メニュー", exact: true })).toHaveAttribute("href", "/me");
+    await expect(header.getByRole("button", { name: "メニュー", exact: true })).toHaveAttribute("aria-haspopup", "dialog");
   });
 }
 

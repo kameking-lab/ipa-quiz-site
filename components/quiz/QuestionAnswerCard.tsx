@@ -222,7 +222,7 @@ function ScoredQuestionAnswerCard({
     const handler = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLElement) {
         const tag = e.target.tagName;
-        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target.isContentEditable) return;
+        if (e.target.closest("dialog[open]") || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target.isContentEditable) return;
       }
       // Don't hijack browser/OS shortcuts: Ctrl/Cmd+1–4 switches tabs, etc.
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -279,7 +279,10 @@ function ScoredQuestionAnswerCard({
             displayLabel={choiceDisplayLabel(question ?? exam, key)}
             text={choices![key]!}
             imageUrl={choiceImageUrls?.[key]}
+            imageInAnswer
             imageAlt={choiceImageAlt(question ?? exam, key)}
+            imageExam={exam}
+            imageDimensions={question?.figureDimensions?.[choiceImageUrls?.[key] ?? ""]}
             revealed={revealed}
             selected={multiSelect ? picked.includes(key) : selected === key}
             correct={isAcceptedAnswer(answerKey, key)}

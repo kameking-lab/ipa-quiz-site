@@ -13,6 +13,7 @@ import { QUESTION_PAGE_INDEX_FILE, type QuestionPageIndex } from "@/lib/question
 import { getQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
 import { questionPagePath } from "@/lib/seo/question-url";
 import type { ExamCode, Question } from "@/lib/questions/types";
+import { createQuestionFigureIndex } from "./question-figure-dimensions";
 
 async function main() {
   const root = resolve(process.cwd());
@@ -23,6 +24,7 @@ async function main() {
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const manifest: QuestionCorpusManifest = { version: 1, staticExams: {}, lazyExams: {} };
+  const addFigureDimensions = createQuestionFigureIndex(root);
   const written = new Set<string>();
   let bytes = 0;
   function store(questions: Question[], filename?: string) {
@@ -42,8 +44,11 @@ async function main() {
     return { file, count: questions.length };
   }
   const pageIndex: QuestionPageIndex = { canonicalPaths: new Map(), candidates: [] };
+  const staticQuestions: Question[] = [];
   for (const [exam, questions] of Object.entries(QUESTIONS_BY_EXAM)) {
-    manifest.staticExams[exam as ExamCode] = store(questions);
+    const withDimensions = await Promise.all(questions.map(addFigureDimensions));
+    manifest.staticExams[exam as ExamCode] = store(withDimensions);
+    staticQuestions.push(...withDimensions);
     for (const [offset, question] of questions.entries()) {
       const { id, exam: questionExam, session, type, year, category, topicTags } = question;
       if (questionExam !== exam) throw new Error(`Question ${id} is in the wrong static exam pool: ${exam}`);
@@ -57,10 +62,10 @@ async function main() {
   const pageIndexBytes = gzipSync(serialize(pageIndex), { level: 6 });
   writeFileSync(join(root, QUESTION_PAGE_INDEX_FILE), pageIndexBytes);
   bytes += pageIndexBytes.length;
-  manifest.staticCorpus = store(ALL_QUESTIONS, STATIC_CORPUS_FILE);
+  manifest.staticCorpus = store(staticQuestions, STATIC_CORPUS_FILE);
   const lazy = new Map<ExamCode, Question[]>();
   for (const exam of getRegisteredExamCodes()) {
-    const questions = await getQuestionsForExam(exam);
+    const questions = await Promise.all((await getQuestionsForExam(exam)).map(addFigureDimensions));
     lazy.set(exam, questions);
     manifest.lazyExams[exam] = store(questions);
   }
@@ -73,9 +78,10 @@ async function main() {
   function same(actual: Question[], expected: Question[], label: string) {
     if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error(`Question corpus mismatch: ${label}`);
   }
-  same(restored.staticCodes().flatMap(restored.staticExam), ALL_QUESTIONS, "static order and content");
+  same(restored.staticCodes().flatMap(restored.staticExam), staticQuestions, "static order and content");
   for (const [exam, questions] of lazy) same(restored.lazyExam(exam), questions, exam);
-  same(restored.lazyCodes().flatMap(restored.lazyExam), await getAllQuestionsLazy(), "lazy order and content");
+  same(restored.lazyCodes().flatMap(restored.lazyExam),
+    await Promise.all((await getAllQuestionsLazy()).map(addFigureDimensions)), "lazy order and content");
   const groups = buildTopicRedirects(ALL_QUESTIONS.filter(isPracticeReadyQuestion));
   // One destination per line keeps the checked-in development snapshot reviewable.
   const rows = Object.entries(groups).map(([path, names]) => `  ${JSON.stringify(path)}: ${JSON.stringify(names)}`);

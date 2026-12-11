@@ -80,7 +80,13 @@ async function main(): Promise<void> {
       }
     }
     for (const q of questions) {
-      if (JSON.stringify(source.getQuestion(q.id)) !== JSON.stringify(q)) throw new Error(`question mismatch ${q.id}`);
+      const restoredQuestion = source.getQuestion(q.id);
+      const comparableQuestion = { ...restoredQuestion };
+      // figureDimensions はコーパス生成時に画像から補完される。
+      delete comparableQuestion.figureDimensions;
+      if (!restoredQuestion || JSON.stringify(comparableQuestion) !== JSON.stringify(q)) {
+        throw new Error(`question mismatch ${q.id}`);
+      }
     }
   } catch (err) {
     rmSync(join(root, COPILOT_PREBUILT_DIR), { recursive: true, force: true });
