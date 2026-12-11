@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import QuestionPage, { generateMetadata } from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
+import YearModePage from "@/app/modes/year/page";
 import { ALL_QUESTIONS } from "@/data/questions";
 import * as access from "@/lib/billing/practice-access";
 import * as analytics from "@/lib/posthog";
@@ -14,6 +15,7 @@ import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { topicTagToSlug } from "@/lib/seo/topic-names";
 import { parseQuizPoolQuery, selectQuizPool } from "@/lib/questions/quiz-pool-index";
 import { projectQuizPool } from "@/lib/questions/quiz-pool-build";
+import { indexedTopicContinuation } from "@/lib/questions/question-topic-practice";
 import type { Question } from "@/lib/questions/types";
 
 function props(q: Question) {
@@ -86,13 +88,14 @@ it("uses the original reader's URL and question ID for both next links", async (
   }
 });
 
-it("moves the opening reason into the answer result before the ordered choice explanations", async () => {
+it("shows the keyed reason in the answer result before the ordered choice explanations", async () => {
   const q = ALL_QUESTIONS.find(q => q.id === "ap-2025h-am-q1")!;
   render(await QuestionPage(props(q)));
   fireEvent.click(screen.getByRole("radio", { name: /^選択肢 ア/ }));
   const result = screen.getByRole("group", { name: "採点結果" });
   const choices = screen.getByRole("region", { name: "選択肢ごとの解説" });
-  expect(result).toHaveTextContent("正解: エ — PとQが真なら、¬Pと¬Qは偽です。");
+  expect(result).toHaveTextContent("正解: エ — P→¬QとQ→¬Pはどちらも真→偽なので、前件の論理和は偽です。");
+  expect(screen.getByRole("region", { name: "解説" })).toHaveTextContent("PとQが真なら、¬Pと¬Qは偽です。");
   expect(result.compareDocumentPosition(choices)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   expect(Array.from(choices.querySelectorAll("dt"), term => term.textContent)).toEqual(["ア", "イ", "ウ", "エ"]);
   expect(choices.querySelector('[data-selected-choice="true"]')).toHaveTextContent("あなたが選んだ誤答の理由");
@@ -164,26 +167,46 @@ it("restricts excerpts and structured answers to publicly available answers", as
   expect(JSON.stringify(strict)).not.toContain(sample.explanation.slice(0, 15));
 });
 
-it.each([
-  ["ap-2009a-am-q1", true],
-  ["ap-2013a-am-q75", false],
-] as const)("continues %s at a different question or offers the topic list", async (id, canContinue) => {
-  const q = ALL_QUESTIONS.find(item => item.id === id)!;
-  const document = new DOMParser().parseFromString(renderToStaticMarkup(await QuestionPage(props(q))), "text/html");
-  const navigation = document.querySelector('nav[aria-label="解説のあとに学ぶ"]')!;
-  const topic = [...navigation.querySelectorAll("a")].find(link => link.textContent === (canContinue ? "この分野を続けて解く" : "分野の一覧を見る"))!;
-  const target = new URL(topic.href);
-  if (!canContinue) {
-    expect(target.pathname).toBe("/modes/topic");
-    expect(target.searchParams.get("exam")).toBe("ap");
-    return;
+it("continues AP autumn 2009 Q1, Q2 and Q3 in order across the public page and quiz", async () => {
+  const pool = ALL_QUESTIONS.filter(item => item.exam === "ap");
+  const first = pool.find(item => item.id === "ap-2009a-am-q1")!;
+  render(await QuestionPage(props(first)));
+  const firstHref = screen.getByRole("link", { name: "この分野を続けて解く" }).getAttribute("href")!;
+  const indexed = projectQuizPool(pool);
+  function follow(href: string, from: Question, expectedId: string) {
+    const params = new URL(href, window.location.origin).searchParams;
+    expect(params.get("question")).toBe(expectedId);
+    const { poolIds } = selectQuizPool(parseQuizPoolQuery(params), new Map([["ap", indexed]]));
+    expect(poolIds).toContain(expectedId);
+    expect(poolIds).not.toContain(from.id);
+    return pool.find(item => item.id === expectedId)!;
   }
-  const initial = target.searchParams.get("question");
-  expect(initial).toBeTruthy();
-  expect(initial).not.toBe(id);
-  const query = parseQuizPoolQuery(target.searchParams);
-  const indexed = projectQuizPool(ALL_QUESTIONS.filter(item => item.exam === q.exam));
-  const { poolIds } = selectQuizPool(query, new Map([[q.exam, indexed]]));
-  expect(poolIds).toContain(initial);
-  expect(poolIds).not.toContain(id);
+
+  const second = follow(firstHref, first, "ap-2009a-am-q2");
+  follow(indexedTopicContinuation(second, indexed.rows).href, second, "ap-2009a-am-q3");
+});
+
+it("offers the topic list when no other same-topic question is available", async () => {
+  const question = ALL_QUESTIONS.find(item => item.id === "ap-2013a-am-q75")!;
+  render(await QuestionPage(props(question)));
+  expect(screen.getByRole("link", { name: "分野の一覧を見る" })).toHaveAttribute("href", "/modes/topic?exam=ap&session=am");
+});
+
+it("links Denken 3 2017 power Q1 to an annual list whose sittings are playable", async () => {
+  const question = ALL_QUESTIONS.find(item => item.id === "denken3-2017-primary-denryoku-q1")!;
+  const view = render(await QuestionPage(props(question)));
+  const href = screen.getByRole("link", { name: "年度別演習の一覧を見る" }).getAttribute("href");
+  expect(href).toBe("/modes/year?exam=denken3");
+  view.unmount();
+
+  render(await YearModePage({ searchParams: Promise.resolve({ exam: "denken3" }) }));
+  const sittings = screen.getAllByRole("link").filter(link => link.getAttribute("href")?.startsWith("/quiz?"));
+  expect(sittings.length).toBeGreaterThan(0);
+  const indexed = projectQuizPool(ALL_QUESTIONS.filter(item => item.exam === "denken3"));
+  for (const link of sittings) {
+    const params = new URL((link as HTMLAnchorElement).href).searchParams;
+    const query = parseQuizPoolQuery(params);
+    expect(query.redirectHref).toBeUndefined();
+    expect(selectQuizPool(query, new Map([["denken3", indexed]])).poolIds.length).toBeGreaterThan(0);
+  }
 });

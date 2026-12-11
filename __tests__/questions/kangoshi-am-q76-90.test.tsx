@@ -111,7 +111,10 @@ describe("saved nursing AM Q76–90 local registration", () => {
     expect(screen.queryByRole("region", { name: "正解の解説" })).toBeNull();
     fireEvent.change(input, { target: { value: "４２" } });
     fireEvent.keyDown(input, { key: "Enter" });
-    expect(screen.getByRole("region", { name: "正解の解説" })).toHaveTextContent(numeric.explanation);
+    const result = screen.getByRole("region", { name: "正解の解説" });
+    const [opening, ...rest] = numeric.explanation.split(/(?<=。)/u);
+    expect(result).toHaveTextContent(opening);
+    expect(result).toHaveTextContent(rest.join(""));
     expect(createHistoryStore().getAllEntries()).toMatchObject([{ id: numeric.id, selected: "42", correct: true }]);
     expect(readLastQuestion()).toMatchObject({ exam: "kangoshi", year: 2025, session: "am", qNumber: 90 });
     expect(onNext).not.toHaveBeenCalled();

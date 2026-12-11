@@ -77,10 +77,11 @@ export function ExplanationContinuation({
           <Link href={topic.href} prefetch={false}
             className={cn(buttonVariants({ variant: "outline", size: "xl" }), buttonClass)}
             onClick={event => trackExplanationContinuation({
-              ...measurement, action: topic.questionId ? "continue_topic" : "topic_index", destination: topic.href, nextQuestionId: topic.questionId,
+              ...measurement, action: topic.questionId ? "continue_topic" : topic.annualIndex ? "paper_index" : "topic_index",
+              destination: topic.href, nextQuestionId: topic.questionId,
             }, isSameTab(event))}
             onNavigate={onNavigate}>
-            {topic.questionId ? "この分野を続けて解く" : "分野の一覧を見る"}
+            {topic.questionId ? "この分野を続けて解く" : topic.annualIndex ? "年度別演習の一覧を見る" : "分野の一覧を見る"}
           </Link>
         )}
       </div>

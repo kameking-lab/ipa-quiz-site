@@ -11,6 +11,8 @@ import { planStartHref, safeQuizReturn, saveQuizReturn } from "@/lib/billing/qui
 import { resetFunnelEventsForTest } from "@/lib/billing/funnel-client";
 import { buildQuestionJsonLd, withQuotaPaywall } from "@/lib/seo/question-jsonld";
 import { ALL_QUESTIONS } from "@/data/questions";
+import { trackExplanationContinuation } from "@/lib/analytics/explanation-continuation";
+import * as posthog from "@/lib/posthog";
 
 const access = { kind: "guest", freeDaily: 10, remaining: 0, resetAt: "2026-11-07T15:00:00.000Z", retryAfter: null };
 const beacon = vi.fn<(url: string, data: Blob) => boolean>(() => true);
@@ -26,6 +28,29 @@ const funnelCalls = () => beacon.mock.calls.filter(([url]) => url === "/api/funn
 const events = () => funnelCalls().map(call => ({ text: () => read(call[1]) }));
 
 describe("individual question pages count toward the shared daily free 10", () => {
+  it.each([
+    [503, "billing_unavailable", true],
+    [429, "daily_limit", false],
+  ] as const)("records continuation only when the question stays visible after HTTP %s", async (status, error, reached) => {
+    const capture = vi.spyOn(posthog, "posthogCapture");
+    const click = {
+      action: "next_question", variant: "explanation_footer", exam: "ap", questionId: "ap-2023h-am-q1",
+      answered: true, destination: "/q/ap/2023-spring/am/q2", nextQuestionId: "ap-2023h-am-q2",
+    } as const;
+    trackExplanationContinuation(click);
+    window.history.replaceState({}, "", click.destination);
+    const fetcher = vi.fn(async () => Response.json({ error, access }, { status }));
+    vi.stubGlobal("fetch", fetcher);
+    render(<QuestionPracticeGate id={click.nextQuestionId} enabled><p>次の問題文</p></QuestionPracticeGate>);
+
+    await waitFor(() => expect(fetcher).toHaveBeenCalledOnce());
+    await act(async () => {});
+    const arrivals = capture.mock.calls.filter(([name]) => name === "explanation_continuation_reached");
+    expect(arrivals).toEqual(reached ? [["explanation_continuation_reached", click]] : []);
+    if (reached) expect(screen.getByText("次の問題文")).toBeVisible();
+    else expect(screen.getByText("次の問題文")).not.toBeVisible();
+  });
+
   it("replaces the question with the limit screen past the quota and counts free_limit_reached", async () => {
     const fetcher = vi.fn(async (url: string) => url === "/api/auth/session" ? Response.json(null)
       : Response.json({ error: "daily_limit", access }, { status: 429 }));
