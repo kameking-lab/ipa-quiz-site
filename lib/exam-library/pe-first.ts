@@ -50,11 +50,15 @@ function restoreInformationQuestionGrading(question: ExamQuestion): ExamQuestion
 }
 
 function clarifyAppliedScienceQuestion(question: ExamQuestion): ExamQuestion {
-  if (question.number !== 12 || !question.choiceExplanation) return question;
+  if (question.number !== 12 || !question.presentation || !question.choiceExplanation) return question;
   const note = "冊子の「芳香族炭化水素」は酸素を含むフェノールには当てはまらず、ここでは芳香族化合物を指します。";
   const summary = question.choiceExplanation.summary + " " + note;
   return {
     ...question,
+    presentation: {
+      ...question.presentation,
+      prompt: question.presentation.prompt + "\n\n（注）冊子の「芳香族炭化水素」は「芳香族化合物」と読み替えてください。",
+    },
     explanation: summary,
     choiceExplanation: { ...question.choiceExplanation, summary },
   };
