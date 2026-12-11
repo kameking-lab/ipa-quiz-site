@@ -9,7 +9,8 @@ import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { buildTopicRedirects } from "@/lib/seo/build-topic-redirects";
 import { getAllQuestionsLazy, getQuestionsForExam, getRegisteredExamCodes } from "@/lib/questions/get-questions";
 import { openQuestionCorpus, QUESTION_CORPUS_DIR, STATIC_CORPUS_FILE, type QuestionCorpusManifest } from "@/lib/questions/corpus-files";
-import { QUESTION_PAGE_INDEX_FILE, type QuestionPageIndex } from "@/lib/questions/question-page-index";
+import { readPublicImageSizes } from "@/lib/questions/read-public-image-sizes";
+import { questionImageUrls, QUESTION_PAGE_INDEX_FILE, type QuestionPageIndex } from "@/lib/questions/question-page-index";
 import { getQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
 import { questionPagePath } from "@/lib/seo/question-url";
 import type { ExamCode, Question } from "@/lib/questions/types";
@@ -41,7 +42,10 @@ async function main() {
     }
     return { file, count: questions.length };
   }
-  const pageIndex: QuestionPageIndex = { canonicalPaths: new Map(), candidates: [] };
+  const imageUrls = [...new Set(ALL_QUESTIONS.flatMap(questionImageUrls))];
+  const pageIndex: QuestionPageIndex = {
+    canonicalPaths: new Map(), candidates: [], imageSizes: await readPublicImageSizes(imageUrls),
+  };
   for (const [exam, questions] of Object.entries(QUESTIONS_BY_EXAM)) {
     manifest.staticExams[exam as ExamCode] = store(questions);
     for (const [offset, question] of questions.entries()) {

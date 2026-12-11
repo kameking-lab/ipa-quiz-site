@@ -29,3 +29,39 @@
 .questionPage:has([data-question-answered]) .next:hover {
   background: var(--primary-hover);
 }
+
+.questionPage :global(.p3-question-hero .p3-mascot) {
+  width: 97px;
+  height: 97px;
+  justify-self: end;
+}
+
+@media (width < 640px) {
+  .questionPage :global(.p3-question-hero) {
+    grid-template-columns: minmax(0, 1fr) 56px;
+    min-height: 72px;
+    padding: 8px 10px;
+  }
+
+  .questionPage :global(.p3-question-hero .p3-mascot) {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* External figures and older corpus indexes can lack intrinsic dimensions. */
+.questionPage [aria-label="問題文"] figure > img:not([width]),
+.questionPage [data-auto-ad-keep-clear="question-choices"] form img:not([width]) {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+}
+
+.questionPage :global(.p3-choice) img {
+  object-fit: contain;
+}
+
+.questionPage :global(.p3-choice) img:not([width]) {
+  width: 100%;
+  height: 176px;
+}

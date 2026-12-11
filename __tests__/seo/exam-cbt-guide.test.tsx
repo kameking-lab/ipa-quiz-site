@@ -20,6 +20,9 @@ describe.each(["sc", "ap", "nw", "sa"] as const)("%s CBT source and FAQ", exam =
 
   it("uses the exam's subject names in the opening answer", () => {
     const html = renderToStaticMarkup(<ExamCbtSummary exam={exam} />);
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    expect(doc.querySelector("details")?.open).toBe(false);
+    expect(doc.querySelector("summary")?.textContent).toContain("CBT移行");
     expect(html).toContain(CBT_SOURCE);
     expect(html).toContain("知識・技能の範囲");
     expect(html).toContain(exam === "ap" ? "午前は科目A、午後は科目B" : "午前I・午前IIは科目A-1・科目A-2");

@@ -19,8 +19,8 @@ import dynamic from "next/dynamic";
 import { FreePracticeReminder } from "./FreePracticeReminder";
 const FeedbackUnlock = dynamic(() => import("./FeedbackUnlock").then(m => m.FeedbackUnlock), { ssr: false });
 
-export function PracticeLoading({ index = 0, total = 0, showSkeleton = true }: {
-  index?: number; total?: number; showSkeleton?: boolean;
+export function PracticeLoading({ index = 0, total = 0, showSkeleton = true, reserveViewport = true }: {
+  index?: number; total?: number; showSkeleton?: boolean; reserveViewport?: boolean;
 }) {
   // Quick loads (the usual case) show nothing; slower ones show the outline of
   // the question (skeleton) instead of a message, so nothing jumps on arrival.
@@ -30,15 +30,15 @@ export function PracticeLoading({ index = 0, total = 0, showSkeleton = true }: {
     const timer = setTimeout(() => setVisible(true), 150);
     return () => clearTimeout(timer);
   }, [showSkeleton]);
-  return <div className="min-h-[100dvh]" role="status" aria-live="polite" aria-busy="true">
+  return <div className={reserveViewport ? "min-h-[100dvh]" : undefined} role="status" aria-live="polite" aria-busy="true">
     <span className="sr-only">{total > 0 ? `${Math.min(index + 1, total)}問目 / ${total}問を読み込んでいます` : "問題を読み込んでいます"}</span>
     {showSkeleton && visible && <QuestionSkeleton />}
   </div>;
 }
 
 /** Mounted only after the client receives a daily-limit response. */
-export function PracticeDailyLimit({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, onUnlocked }: {
-  resumeHref: string; exam?: string | null; freeDaily?: number; onUnlocked?: () => void;
+export function PracticeDailyLimit({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, onUnlocked, reserveViewport = true }: {
+  resumeHref: string; exam?: string | null; freeDaily?: number; onUnlocked?: () => void; reserveViewport?: boolean;
 }) {
   const free = Number.isFinite(freeDaily) && freeDaily > 0 ? freeDaily : PLAN_OFFER.freeDaily;
   const [snapshot] = useState(() => {
@@ -103,7 +103,7 @@ export function PracticeDailyLimit({ resumeHref, exam, freeDaily = PLAN_OFFER.fr
     posthogCapture("practice_limit_viewed", { freeDaily: free, platform: native ? "ios" : "web", exam_date_known: !!date });
   }, [cohort, date, free, native, signupReady]);
 
-  if (!cohort || !signupReady) return <PracticeLoading />;
+  if (!cohort || !signupReady) return <PracticeLoading reserveViewport={reserveViewport} />;
 
   const start = () => {
     if (!native) sendConversion("plan_clicked");

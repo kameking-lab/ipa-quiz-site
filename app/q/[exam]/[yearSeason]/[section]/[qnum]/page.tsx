@@ -1,3 +1,6 @@
+import { questionAfterChoicesSlot } from "@/lib/ads/web-ads";
+import { QuestionAfterChoicesAd } from "@/components/ads/QuestionAfterChoicesAd";
+import { ViewTracker } from "@/components/analytics/ViewTracker";
 import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { questionSearchGraph } from "@/lib/seo/search-breadcrumbs";
 import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
@@ -11,6 +14,7 @@ import { displayQuestionExplanation } from "@/lib/questions/explanation-display"
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
 import { QuestionFigures } from "@/components/quiz/QuestionFigures";
 import { hasUnrenderableContent } from "@/lib/questions/content-quality";
+import { getChoiceKeys } from "@/lib/questions/answers";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/SiteLink";
 import { notFound, redirect } from "next/navigation";
@@ -20,7 +24,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-import { questionPageCanonicalPath, questionPageCrossExam, questionPageExamPool } from "@/lib/questions/question-page-data";
+import { questionPageCanonicalPath, questionPageCrossExam, questionPageExamPool, questionPageImageSizes } from "@/lib/questions/question-page-data";
 import { getRelatedBlogPosts } from "@/lib/blog/related-content";
 import { isPlaceholderExplanation, isPracticeReadyQuestion } from "@/lib/questions/filter";
 import {
@@ -174,6 +178,7 @@ export default async function QuestionPage({
   if (!practiceReady && !(isReferenceOnlyQuestionId(q.id) && !q.needsReview && !hasUnrenderableContent(q))) notFound();
 
   const answerKeys = Array.isArray(q.answer) ? q.answer : [q.answer];
+  const imageSizes = await questionPageImageSizes(q);
   const questionNumber = questionNumberForLearner(q);
   const questionContext = questionHeadingContext(q);
   const showRealExplanation = !isPlaceholderExplanation(q);
@@ -239,6 +244,7 @@ export default async function QuestionPage({
   const gateEnabled = questionPracticeGate();
   const jsonLd = questionSearchGraph(breadcrumbItems, canonicalPageUrlAbs, gateEnabled === true && !hasPublicAnswer(q, gateEnabled));
   const hasAnswerCard = (q.type === "native-b" || q.type === "numeric" || q.choices) && !hasUnrenderableContent(q);
+  const hasChoices = (q.type === "multiple-choice" || q.type === "ordering") && getChoiceKeys(q.choices).length > 0;
 
   const explanation = (
     <section id="explanation" aria-label="解説" className="p3-listed mt-4 scroll-mt-20 p-3.5">
@@ -292,20 +298,21 @@ export default async function QuestionPage({
       )}
     <main data-study-presence-exam={q.exam} className={`${styles.questionPage} p3-page p3-question study-column`}>
       <JsonLd data={jsonLd} />
+      <ViewTracker key={q.id} event="question_page_viewed" props={{ exam: q.exam, questionId: q.id, layout_variant: "compact_question_v1" }} />
       <RememberOfflineQuestion link={offlineQuestionLink(q)} />
 
       {/* Breadcrumb — no viewport prefetch: rarely clicked, and each prefetch
           downloads another page's RSC payload on every question view. */}
       <nav
         aria-label="パンくずリスト"
-        className="mb-1 text-xs text-muted-foreground"
+        className="mb-1 overflow-x-auto text-xs text-muted-foreground"
       >
-        <ol className="flex flex-wrap items-center gap-1.5">
+        <ol className="flex w-max items-center gap-1.5 whitespace-nowrap">
           <li>
             <Link
               href={breadcrumbItems[0].href}
               prefetch={false}
-              className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4 transition hover:text-foreground"
+              className="inline-flex min-h-8 items-center px-1 underline underline-offset-4 transition hover:text-foreground sm:min-h-11"
             >
               {breadcrumbItems[0].name}
             </Link>
@@ -317,7 +324,7 @@ export default async function QuestionPage({
             <Link
               href={breadcrumbItems[1].href}
               prefetch={false}
-              className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4 transition hover:text-foreground"
+              className="inline-flex min-h-8 items-center px-1 underline underline-offset-4 transition hover:text-foreground sm:min-h-11"
             >
               {breadcrumbItems[1].name}
             </Link>
@@ -329,7 +336,7 @@ export default async function QuestionPage({
             <Link
               href={breadcrumbItems[2].href}
               prefetch={false}
-              className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4 transition hover:text-foreground"
+              className="inline-flex min-h-8 items-center px-1 underline underline-offset-4 transition hover:text-foreground sm:min-h-11"
             >
               {breadcrumbItems[2].name}
             </Link>
@@ -344,13 +351,13 @@ export default async function QuestionPage({
       </nav>
 
       {/* Header */}
-      <header className="p3-landscape p3-hero p3-question-hero mb-3" data-auto-ad-keep-clear="question-hero">
+      <header className="p3-landscape p3-hero p3-question-hero mb-2" data-auto-ad-keep-clear="question-hero">
         <div className="min-w-0 self-center">
         <h1 className="font-semibold leading-tight text-foreground">
           <span className="block text-[13px] text-muted-foreground">{questionContext}</span>{" "}
-          <span className="mt-1 block font-display text-[32px] font-semibold tabular-nums">{questionNumber}</span>
+          <span className="block text-xl font-semibold tabular-nums sm:text-[32px]">{questionNumber}</span>
         </h1>
-        <p className="mt-1 text-[13px] text-muted-foreground">{categoryLabel}</p>
+        <p className="text-xs text-muted-foreground">{categoryLabel}</p>
         {(q.explanationCoverage === "official-summary" || q.isCalculation) && (
           <div className="mt-2 flex flex-wrap gap-2 text-xs">
             {q.explanationCoverage === "official-summary" && <Badge variant="outline">公式正答と一般解説</Badge>}
@@ -365,14 +372,14 @@ export default async function QuestionPage({
       {hasUnrenderableContent(q) && (
         <aside
           aria-label="図表に関する注釈"
-          className="mb-3 flex items-start gap-2.5 rounded-xl border border-amber-300/70 bg-amber-50 p-3.5 text-[13px] leading-relaxed text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-100"
+          className="mb-3 flex items-start gap-2 rounded-xl border border-amber-300/70 bg-amber-50 p-2.5 text-[13px] leading-relaxed text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-100"
         >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-          <div className="space-y-1">
+          <div className="flex flex-wrap items-baseline gap-x-2">
             <p>
               この問題の図表は原典でご覧ください。このページでは採点しません。
             </p>
-            <a href="#question-source" className="inline-flex min-h-11 items-center font-semibold underline">原典で図表を見る</a>
+            <a href="#question-source" className="inline-flex min-h-8 items-center font-semibold underline">原典で図表を見る</a>
           </div>
         </aside>
       )}
@@ -380,7 +387,7 @@ export default async function QuestionPage({
       {/* Question, answer and explanation: past the shared daily free 10 a person
           sees the limit screen here instead (crawlers keep the full text; the
           part is declared paywalled in JSON-LD — flexible sampling). */}
-      <QuestionPracticeGate id={q.id} exam={q.exam} enabled={gateEnabled ?? false}>
+      <QuestionPracticeGate key={q.id} id={q.id} exam={q.exam} enabled={gateEnabled ?? false} reserveHeight>
       <section
         aria-label="問題文"
         data-auto-ad-keep-clear="question-body"
@@ -391,12 +398,12 @@ export default async function QuestionPage({
             法令基準日: {q.lawReferenceDate}（この日の制度で解答）
           </p>
         )}
-        <QuestionSourcePresentation question={q} phase="before" />
+        <QuestionSourcePresentation question={q} phase="before" compactSource />
         <QuestionBody text={q.question} />
         {q.questionAudioUrl ? (
           <audio key={q.id} src={q.questionAudioUrl} controls preload="none" aria-label="聞き取り音声" className="my-3 w-full" />
         ) : null}
-        <QuestionFigures question={q} />
+        <QuestionFigures question={q} imageSizes={imageSizes} />
       </section>
 
       {/* Choices + solve-in-place. The choice text ships in the prerendered
@@ -404,9 +411,9 @@ export default async function QuestionPage({
           adds the grading interaction so a search visitor can answer right here
           instead of hopping to /quiz (致命傷⑤). */}
       {hasAnswerCard && (
-        <section aria-label={q.type === "native-b" ? "五つの空欄と解答" : q.type === "numeric" ? "数値記入と解答" : "選択肢と解答"} className="mt-4" data-auto-ad-keep-clear="question-choices">
+        <section aria-label={q.type === "native-b" ? "五つの空欄と解答" : q.type === "numeric" ? "数値記入と解答" : "選択肢と解答"} className="mt-2 sm:mt-4" data-auto-ad-keep-clear="question-choices">
           <h2 className="mb-1.5 text-sm font-bold">{q.type === "native-b" ? "五つの空欄" : q.type === "numeric" ? "数値記入" : "選択肢"}</h2>
-          <QuestionPageAnswerCard key={q.id} question={q} explanation={explanation} source={source} />
+          <QuestionPageAnswerCard key={q.id} question={q} imageSizes={imageSizes} explanation={explanation} source={source} />
         </section>
       )}
 
@@ -417,6 +424,9 @@ export default async function QuestionPage({
       )}
 
       {!hasAnswerCard && <>{explanation}{source}</>}
+      {hasAnswerCard && hasChoices && (
+        <QuestionAfterChoicesAd key={q.id} slot={questionAfterChoicesSlot()} />
+      )}
       </QuestionPracticeGate>
 
       <nav aria-label="解説のあとに学ぶ" className="mt-4 print:hidden">
