@@ -7,7 +7,7 @@ import { describe, it, expect, vi } from "vitest";
  * question-index を import するため、vitest alias 解禁で初めて実行可能になった。
  *
  * Cache-Control: random ソートは並びが毎回変わるため no-store、それ以外は
- * public,max-age=60,s-maxage=300 でエッジキャッシュ可——崩れると検索が
+ * ブラウザーは1分、CDNは1時間キャッシュ可。崩れると検索が
  * 古い/壊れたページに固定 or 無駄に毎回再計算される。
  */
 vi.mock("server-only", () => ({}));
@@ -99,14 +99,14 @@ describe("GET /api/search/questions — Cache-Control ポリシー", () => {
   it("非 random ソートはエッジキャッシュ可ヘッダ", async () => {
     const res = await GET(get("?exam=ap&sort=relevance"));
     expect(res.headers.get("Cache-Control")).toBe(
-      "public, max-age=60, s-maxage=300",
+      "public, max-age=60, s-maxage=3600, stale-while-revalidate=300",
     );
   });
 
   it("既定（ソート未指定）もエッジキャッシュ可", async () => {
     const res = await GET(get("?exam=ap"));
     expect(res.headers.get("Cache-Control")).toBe(
-      "public, max-age=60, s-maxage=300",
+      "public, max-age=60, s-maxage=3600, stale-while-revalidate=300",
     );
   });
 
