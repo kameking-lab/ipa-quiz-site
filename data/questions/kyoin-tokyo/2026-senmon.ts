@@ -2,6 +2,76 @@ import type { Question } from "@/lib/questions/types";
 
 export const KYOIN_TOKYO_2026_SENMON: Question[] = [
   {
+    "id": "kyoin-tokyo-2026-annual-senmon-02",
+    "exam": "kyoin-tokyo",
+    "year": 2026,
+    "season": "annual",
+    "session": "senmon",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "国語",
+    "topicTags": [
+      "国語"
+    ],
+    "difficulty": 3,
+    "question": "「当意即妙」の意味として最も適切なものは、次の1～4のうちのどれか。",
+    "choices": {
+      "ア": "ひたすら一つのことに心を集中すること。",
+      "イ": "落ち着いて物事に動じないさま。",
+      "ウ": "黙っていても互いに気持ちが通じ合うこと。",
+      "エ": "その場にふさわしいようにすばやく機転をきかすこと。"
+    },
+    "answer": "エ",
+    "officialAnswerNumber": 4,
+    "explanation": "「当意即妙」は、その場の状況に応じて、すぐに機転を利かせることをいう。相手の問いにとっさに気の利いた答えを返すのがその例である。",
+    "choiceExplanations": {
+      "ア": "一つのことに心を集中するのは「一意専心」である。",
+      "イ": "落ち着いて何事にも動じないさまは「泰然自若」である。",
+      "ウ": "言葉を使わずに互いの気持ちが通じ合うことは「以心伝心」である。",
+      "エ": "「当意即妙」は、その場の状況に応じて、すぐに機転を利かせることをいう。相手の問いにとっさに気の利いた答えを返すのがその例である。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r8/%E5%95%8F%E9%A1%8C/%E5%B0%8F%E5%AD%A6%E6%A0%A1%E5%85%A8%E7%A7%91.pdf",
+    "sourceAnswerUrl": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r8/%E6%AD%A3%E7%AD%94%E8%A1%A8/%E5%B0%8F%E5%AD%A6%E6%A0%A1%E5%85%A8%E7%A7%91.pdf",
+    "sourceAttribution": "出典：東京都教育委員会 令和8年度東京都公立学校教員採用候補者選考（令和9年度採用） 専門教養 小学校全科 解答番号2。解説は過去問AIの独自作成。",
+    "license": "PREF-published"
+  },
+  {
+    "id": "kyoin-tokyo-2026-annual-senmon-03",
+    "exam": "kyoin-tokyo",
+    "year": 2026,
+    "season": "annual",
+    "session": "senmon",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "国語",
+    "topicTags": [
+      "国語"
+    ],
+    "difficulty": 3,
+    "question": "漢字の成り立ちの分類に関する記述として適切なものは、次の1～4のうちのどれか。",
+    "choices": {
+      "ア": "象形文字とは、物の形をかたどったものである。例に「河」がある。",
+      "イ": "指事文字とは、具体的な形をとらないものを点や線で図形化し、一見して意味がわかるようにことがらを示したものである。例に「日」がある。",
+      "ウ": "会意文字とは、二つ以上の文字を組合せて一つの文字を作り、その意味を合成して新しい意味を表したものである。例に「信」がある。",
+      "エ": "形声文字とは、音を表す部分と意味を表す部分とを組合せたものである。例に「下」がある。"
+    },
+    "answer": "ウ",
+    "officialAnswerNumber": 3,
+    "explanation": "会意文字は、複数の文字の意味を組み合わせて新しい意味を表す。「信」は「人」と「言」を組み合わせ、まことの意味を表す。",
+    "choiceExplanations": {
+      "ア": "「河」は、水に関わる意味を表す「氵」と、音を表す「可」を組み合わせた形声文字である。",
+      "イ": "「日」は太陽の形をかたどった象形文字である。",
+      "ウ": "会意文字は、複数の文字の意味を組み合わせて新しい意味を表す。「信」は「人」と「言」を組み合わせ、まことの意味を表す。",
+      "エ": "「下」は基準となる線の下に印を付けて位置を示した指事文字である。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r8/%E5%95%8F%E9%A1%8C/%E5%B0%8F%E5%AD%A6%E6%A0%A1%E5%85%A8%E7%A7%91.pdf",
+    "sourceAnswerUrl": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r8/%E6%AD%A3%E7%AD%94%E8%A1%A8/%E5%B0%8F%E5%AD%A6%E6%A0%A1%E5%85%A8%E7%A7%91.pdf",
+    "sourceAttribution": "出典：東京都教育委員会 令和8年度東京都公立学校教員採用候補者選考（令和9年度採用） 専門教養 小学校全科 解答番号3。解説は過去問AIの独自作成。",
+    "license": "PREF-published"
+  },
+  {
     "id": "kyoin-tokyo-2026-annual-senmon-04",
     "exam": "kyoin-tokyo",
     "year": 2026,
