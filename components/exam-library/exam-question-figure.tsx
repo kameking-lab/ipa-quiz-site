@@ -1,13 +1,14 @@
 import type { ExamQuestion } from "@/lib/exam-library-model";
-import { CachedImage } from "@/mobile/shared/CachedImage";
+import { QuestionFigure } from "@/components/quiz/QuestionFigure";
 
 interface ExamQuestionFigureProps {
   question: ExamQuestion;
+  exam: string;
   prompt?: string;
 }
 
 /** Body text stays selectable and readable; only actual diagrams/tables use images. */
-export function ExamQuestionFigure({ question, prompt }: ExamQuestionFigureProps) {
+export function ExamQuestionFigure({ question, exam, prompt }: ExamQuestionFigureProps) {
   const figures = question.presentation?.figures ?? [];
   return (
     <div className="min-w-0 space-y-4">
@@ -15,12 +16,10 @@ export function ExamQuestionFigure({ question, prompt }: ExamQuestionFigureProps
         {(question.presentation?.prompt ?? prompt ?? question.text).replace(/^問\s*[0-9０-９]+[\s　]*/, "")}
       </p>
       {figures.map((figure) => (
-        <figure key={figure.src} className="overflow-hidden rounded-xl border border-slate-300 bg-white">
-          <CachedImage src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" className="mx-auto block h-auto max-w-full" />
-          <figcaption className="flex items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-3 text-sm text-slate-800">
-            <span>{figure.alt}</span>
-            <a href={figure.src} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-bold text-sky-900 underline underline-offset-4">図表を拡大<span className="sr-only">（新しいタブ）</span></a>
-          </figcaption>
+        <figure key={figure.src} className="rounded-xl border border-slate-300 bg-white text-slate-900">
+          <QuestionFigure src={figure.src} alt={figure.alt} exam={exam} placement="exam_library"
+            width={figure.width} height={figure.height} />
+          <figcaption className="rounded-b-xl border-t border-slate-200 bg-slate-50 px-3 py-2 text-sm">{figure.alt}</figcaption>
         </figure>
       ))}
     </div>

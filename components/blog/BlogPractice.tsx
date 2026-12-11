@@ -49,7 +49,7 @@ export function BlogPractice({ question, reason, continueHref, slug, explanation
       <QuestionCard question={question} />
       <div role="radiogroup" aria-label="チャレンジの選択肢" className="mt-3 space-y-2">
         {Object.entries(question.choices ?? {}).map(([key, text]) => (
-          <ChoiceButton key={key} choiceKey={key as ChoiceKey} text={text} imageUrl={question.choiceImageUrls?.[key as ChoiceKey]} shortcutIndex={null} revealed={selected !== null} selected={selected === key} correct={isAcceptedAnswer(question.answer, key)} disabled={selected !== null} onClick={() => answer(key as ChoiceKey)} />
+          <ChoiceButton key={key} choiceKey={key as ChoiceKey} text={text} imageUrl={question.choiceImageUrls?.[key as ChoiceKey]} imageExam={question.exam} imageDimensions={question.figureDimensions?.[question.choiceImageUrls?.[key as ChoiceKey] ?? ""]} shortcutIndex={null} revealed={selected !== null} selected={selected === key} correct={isAcceptedAnswer(question.answer, key)} disabled={selected !== null} onClick={() => answer(key as ChoiceKey)} />
         ))}
       </div>
       {selected !== null && (

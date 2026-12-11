@@ -512,6 +512,7 @@ function ScoredQuizPlayer({
     ? isCompleteSelectionCorrect(question.answer, picked, requiredSelections, question.acceptedAnswerCombinations)
     : isAcceptedAnswer(question.answer, selected);
   const selectionLabel = native ? nativeBResult?.slotResults.map((slot) => `${slot.label}: ${slot.selectedCandidateId ?? "未回答"}`).join(" / ") : ordering ? (orderedSelected?.filter(Boolean).join("→")) : numeric ? numericSelected : multiSelect ? (picked.length > 0 ? formatSelection(picked) : undefined) : selected;
+  const accuracy = stats.answered > 0 ? Math.round((stats.correct / stats.answered) * 100) : null;
 
   return (
     <div className="p3-page p3-quiz flex min-h-[calc(100dvh-3.5rem)] flex-col bg-background" data-revealed={revealed || undefined}>
@@ -536,23 +537,19 @@ function ScoredQuizPlayer({
               <Timer aria-hidden="true" className="h-4 w-4" />
               <span aria-hidden="true" className="tabular-nums">{formatElapsed(elapsed)}</span>
             </span>
-            <span
-              aria-label={`過去問の正答 ${stats.correct} / 回答済み ${stats.answered}${
-                stats.answered > 0
-                  ? `（正答率 ${Math.round((stats.correct / stats.answered) * 100)}%）`
-                  : ""
-              }`}
-              className="tabular-nums"
-            >
-              <span aria-hidden="true">
-                過去問 {stats.correct}/{stats.answered}
-                {stats.answered > 0 && (
+            {!answerPending && (accuracy !== null ? (
+              <span
+                aria-label={`過去問の正答 ${stats.correct} / 回答済み ${stats.answered}（正答率 ${accuracy}%）`}
+                className="tabular-nums"
+              >
+                <span aria-hidden="true">
+                  過去問 {stats.correct}/{stats.answered}
                   <span className="ml-1 text-xs text-zinc-500 dark:text-zinc-400">
-                    ({Math.round((stats.correct / stats.answered) * 100)}%)
+                    ({accuracy}%)
                   </span>
-                )}
+                </span>
               </span>
-            </span>
+            ) : <span>未回答</span>)}
           </div>
         </div>
         <div
@@ -623,6 +620,8 @@ function ScoredQuizPlayer({
                     text={question.choices![key]!}
                     imageUrl={question.choiceImageUrls?.[key]}
                     imageAlt={choiceImageAlt(question, key)}
+                    imageExam={question.exam}
+                    imageDimensions={question.figureDimensions?.[question.choiceImageUrls?.[key] ?? ""]}
                     revealed={revealed}
                     selected={multiSelect ? picked.includes(key) : selected === key}
                     correct={isAcceptedAnswer(question.answer, key)}
@@ -763,7 +762,8 @@ export function QuizCompleteScreen({
 }) {
   const resultHeadingRef = React.useRef<HTMLHeadingElement>(null);
   React.useEffect(() => { resultHeadingRef.current?.focus({ preventScroll: true }); resultHeadingRef.current?.scrollIntoView?.({ block: "center", behavior: "instant" }); }, []);
-  const accuracy = stats.answered > 0 ? Math.round((stats.correct / stats.answered) * 100) : 0;
+  const hasScore = stats.answered > 0;
+  const accuracy = hasScore ? Math.round((stats.correct / stats.answered) * 100) : 0;
 
   React.useEffect(() => {
     posthogCapture("quiz_completed", {
@@ -783,23 +783,25 @@ export function QuizCompleteScreen({
       <div className="w-full max-w-md rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-8">
         <div className="mb-6 text-center">
           <ChihuahuaMascot pose="celebrate" size={100} className="mx-auto mb-2" />
-          <h1 ref={resultHeadingRef} tabIndex={-1} className="text-2xl font-bold text-zinc-900 outline-none dark:text-zinc-50">{showBatchScore ? <>{stats.answered}問中{stats.correct}問正解</> : "クイズ完了！"}</h1>
-          {!showBatchScore && <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          <h1 ref={resultHeadingRef} tabIndex={-1} className="text-2xl font-bold text-zinc-900 outline-none dark:text-zinc-50">{showBatchScore && hasScore ? <>{stats.answered}問中{stats.correct}問正解</> : "クイズ完了！"}</h1>
+          {!hasScore ? <p className="mt-1 text-sm text-muted-foreground">回答した問題はありません</p> : !showBatchScore && <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             {accuracy >= 80 ? "素晴らしい！" : accuracy >= 60 ? "いい調子です！" : "次は満点を狙おう！"}
           </p>}
         </div>
 
-        <div className="mb-6 grid grid-cols-3 gap-2 text-center sm:gap-3">
-          <div className="flex flex-col items-center rounded-2xl bg-sky-50 p-3 dark:bg-sky-950/30">
-            <ProgressRing value={accuracy} size={56} strokeWidth={5} className="text-sky-600 dark:text-sky-400">
-              <span className="text-base font-bold tabular-nums">{accuracy}%</span>
-            </ProgressRing>
-            <div className="text-xs text-zinc-500 dark:text-zinc-400">正答率</div>
-          </div>
-          <div className="rounded-2xl bg-zinc-100 p-3 dark:bg-zinc-800">
-            <div className="text-xl font-bold tabular-nums text-zinc-800 sm:text-2xl dark:text-zinc-100">{stats.correct}/{stats.answered}</div>
-            <div className="text-xs text-zinc-500 dark:text-zinc-400">正解数</div>
-          </div>
+        <div className={`mb-6 grid gap-2 text-center sm:gap-3 ${hasScore ? "grid-cols-3" : "grid-cols-1"}`}>
+          {hasScore && <>
+            <div className="flex flex-col items-center rounded-2xl bg-sky-50 p-3 dark:bg-sky-950/30">
+              <ProgressRing value={accuracy} size={56} strokeWidth={5} className="text-sky-600 dark:text-sky-400">
+                <span className="text-base font-bold tabular-nums">{accuracy}%</span>
+              </ProgressRing>
+              <div className="text-xs text-zinc-500 dark:text-zinc-400">正答率</div>
+            </div>
+            <div className="rounded-2xl bg-zinc-100 p-3 dark:bg-zinc-800">
+              <div className="text-xl font-bold tabular-nums text-zinc-800 sm:text-2xl dark:text-zinc-100">{stats.correct}/{stats.answered}</div>
+              <div className="text-xs text-zinc-500 dark:text-zinc-400">正解数</div>
+            </div>
+          </>}
           <div className="rounded-2xl bg-zinc-100 p-3 dark:bg-zinc-800">
             <div className="text-xl font-bold tabular-nums text-zinc-800 sm:text-2xl dark:text-zinc-100">{`${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, "0")}`}</div>
             <div className="text-xs text-zinc-500 dark:text-zinc-400">経過時間</div>

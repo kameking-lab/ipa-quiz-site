@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "@/components/navigation/IntentLink";
+import { trackEvent } from "@/lib/analytics/events";
 import { ArrowRight } from "lucide-react";
 import type { HomeDirectoryItem } from "@/lib/home/home-directory";
 import type { PacePlan } from "@/lib/study-plan/pace";
@@ -62,7 +63,8 @@ export function PostExamQualifications({ plan, items, today, onRetry }: {
     </button>}
     {plan.result === "passed" && <h2 className="mb-2 text-xl font-bold">合格おめでとう！</h2>}
     {candidates.length ? <section aria-label="次に取る資格">
-      <h2 className="font-bold">次に取る資格</h2>
+      <h2 className="font-bold">{plan.result === "absent" || plan.examDateSource === "estimated" || plan.examDateSource === "tentative"
+        ? "次に取る資格" : "試験おつかれさまでした。次はこの資格"}</h2>
       <ul className="mt-1 divide-y divide-hairline">
         {candidates.map(key => {
           const item = items.find(row => row.key === key);
@@ -75,7 +77,8 @@ export function PostExamQualifications({ plan, items, today, onRetry }: {
               {session.datePrecision === "month" ? session.examDate.slice(0, 7) : session.examDate}
             </time>}</p>
             <div className="flex flex-wrap gap-x-4">
-              {Boolean(item?.questionCount) && <Link href={item!.href} className="study-link">過去問AIで解く</Link>}
+              {item && item.questionCount > 0 && <Link href={item.href} className="study-link"
+                onClick={() => trackEvent({ name: "post_exam_qualification_click", exam, nextExam: key, placement: "home_plan" })}>過去問AIで解く</Link>}
               <a href={tsuginoQualificationHref(qualificationId, "next")} className="study-link">試験日・申込を見る</a>
             </div>
           </li>;

@@ -1,7 +1,6 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { AccountNavigationProvider } from "@/components/account/AccountNavigation";
-import { SiteHeader } from "@/components/SiteHeader";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import SettingsPage from "@/app/settings/page";
 
@@ -24,23 +23,15 @@ it.each(["/auth/signout", "/auth/signin", "/auth/verify-request", "/account/dele
   expect(screen.queryByRole("navigation", { name: "モバイル底タブ" })).not.toBeInTheDocument();
 });
 
-it.each(["/search", "/e-learning/exams", "/quiz", "/q/ip/2024-cbt/am/q12"])("links the header menu to the personal page from %s", pathname => {
-  state.pathname = pathname;
-  render(<SiteHeader />);
-  expect(screen.getByRole("link", { name: "メニュー" })).toHaveAttribute("href", "/me");
-  expect(screen.queryByRole("button", { name: "メニューを開く" })).toBeNull();
-});
-
-it.each(["/", "/search", "/e-learning/exams"])("opens the personal page from the three bottom tabs on %s", pathname => {
+it.each(["/", "/search", "/e-learning/exams"])("opens the shared menu from the bottom tab on %s", pathname => {
   state.pathname = pathname;
   render(<AccountNavigationProvider><MobileBottomNav /></AccountNavigationProvider>);
-  expect(screen.getByRole("link", { name: "メニュー" })).toHaveAttribute("href", "/me");
-  expect(screen.getByRole("navigation", { name: "モバイル底タブ" }).querySelectorAll("a")).toHaveLength(3);
-});
-it("opens the personal page from the home menu", () => {
-  state.pathname = "/";
-  render(<AccountNavigationProvider><SiteHeader /></AccountNavigationProvider>);
-  expect(screen.getByRole("link", { name: "メニュー" })).toHaveAttribute("href", "/me");
+  const navigation = within(screen.getByRole("navigation", { name: "モバイル底タブ" }));
+  expect(navigation.getAllByRole("link")).toHaveLength(2);
+  fireEvent.click(navigation.getByRole("button", { name: "メニュー" }));
+  const menu = within(screen.getByRole("dialog", { name: "メニュー" }));
+  expect(menu.getByRole("link", { name: "学習記録" })).toHaveAttribute("href", "/me");
+  expect(menu.getByRole("link", { name: "料金・月額プラン" })).toHaveAttribute("href", "/billing");
 });
 
 it.each([true, false])("has one settings row (signed in: %s)", signedIn => {

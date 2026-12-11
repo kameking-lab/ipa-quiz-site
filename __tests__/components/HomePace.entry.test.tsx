@@ -141,7 +141,10 @@ describe("home plan entry", () => {
 
   it.each([["合格", "passed"], ["不合格", "failed"], ["受けなかった", "absent"]] as const)("saves %s and offers the next step", async (label, result) => {
     savePacePlan(plan());
-    render(<HomePace domains={domains} planExamKeys={["ip", "fe"]} />);
+    const itDomain = { ...domains[0], featured: [...domains[0].featured,
+      { key: "sg", name: "情報セキュリティマネジメント", href: "/sg", questionCount: 1, periodLabel: "1回分" },
+    ] };
+    render(<HomePace domains={[itDomain]} planExamKeys={["ip", "sg", "fe"]} />);
     for (const name of ["合格", "不合格", "受けなかった"]) expect(screen.getByRole("button", { name })).toBeVisible();
     expect(screen.getByRole("searchbox")).toBeVisible();
     expect(await screen.findByRole("button", { name: "チワワの進み具合" })).toBeVisible();
@@ -150,7 +153,8 @@ describe("home plan entry", () => {
     expect(screen.getByRole("searchbox")).toBeVisible();
     expect(await screen.findByRole("button", { name: "チワワの進み具合" })).toBeVisible();
     if (result === "passed") {
-      expect(screen.getByRole("link", { name: "過去問AIで解く" })).toHaveAttribute("href", "/fe");
+      expect(screen.getByRole("heading", { name: "試験おつかれさまでした。次はこの資格" })).toBeVisible();
+      expect(screen.getAllByRole("link", { name: "過去問AIで解く" }).map(link => link.getAttribute("href"))).toEqual(["/sg", "/fe"]);
     } else {
       fireEvent.click(screen.getByRole("button", { name: /計画を作り直す/ }));
       expect(await screen.findByLabelText("受験日")).toBeVisible();

@@ -9,7 +9,8 @@ test("safety answers survive navigation, result links and wrong-answer retry", a
   const second = paper[1]!;
   await page.getByRole("radio", { name: new RegExp(`^選択肢 ${first.correctChoice}:`) }).click();
   await expect(page.getByRole("heading", { name: "正解", exact: true })).toBeVisible();
-  await page.getByRole("navigation", { name: "グローバルナビゲーション", exact: true }).getByRole("link", { name: "メニュー", exact: true }).click();
+  await page.getByRole("navigation", { name: "グローバルナビゲーション", exact: true }).getByRole("button", { name: "メニュー", exact: true }).click();
+  await page.getByRole("dialog", { name: "メニュー" }).getByRole("link", { name: "学習記録" }).click();
   await page.getByRole("link", { name: "安全衛生の進捗・復習", exact: true }).filter({ visible: true }).click();
   await expect(page.getByRole("link", { name: "結果・間違いを復習 →", exact: true })).toHaveCount(0);
   await page.getByRole("link", { name: "続きから解く →", exact: true }).click();
@@ -17,7 +18,8 @@ test("safety answers survive navigation, result links and wrong-answer retry", a
   await page.getByRole("button", { name: "次の問題へ", exact: true }).click();
   await page.getByRole("radio", { name: new RegExp(`^選択肢 ${second.correctChoice === 1 ? 2 : 1}:`) }).click();
   await expect(page.getByRole("heading", { name: "不正解", exact: true })).toBeVisible();
-  await page.getByRole("navigation", { name: "グローバルナビゲーション", exact: true }).getByRole("link", { name: "メニュー", exact: true }).click();
+  await page.getByRole("navigation", { name: "グローバルナビゲーション", exact: true }).getByRole("button", { name: "メニュー", exact: true }).click();
+  await page.getByRole("dialog", { name: "メニュー" }).getByRole("link", { name: "学習記録" }).click();
   await page.getByRole("link", { name: "安全衛生の進捗・復習", exact: true }).filter({ visible: true }).click();
   await expect(page.getByText("回答 2問 · 正解 1問", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "続きから解く →", exact: true })).toHaveCount(0);
@@ -44,7 +46,7 @@ test("safety search opens the exact matched question and keeps safety navigation
   await expect(page.getByRole("heading", { name: new RegExp(`^問${number}\\s*（`) })).toBeVisible();
   await expect(page.getByRole("radio").first()).toBeVisible();
   const nav = page.getByRole("navigation", { name: "グローバルナビゲーション", exact: true });
-  await expect(nav.getByRole("link", { name: "メニュー", exact: true })).toHaveAttribute("href", "/me");
+  await expect(nav.getByRole("button", { name: "メニュー", exact: true })).toHaveAttribute("aria-haspopup", "dialog");
   await expect(nav.getByRole("link", { name: "模試", exact: true })).toHaveCount(0);
 });
 
@@ -71,10 +73,10 @@ test("IPA three-question practice ends on results instead of the home chooser", 
 });
 
 
-test("mobile safety header uses the shared menu", async ({ page }) => {
+test("mobile safety navigation uses the shared menu", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/e-learning/exams");
-  const header = page.getByRole("navigation", { name: "グローバルナビゲーション" });
+  const header = page.getByRole("navigation", { name: "モバイル底タブ" });
   await expect(header.getByRole("link", { name: "進捗・復習" })).toHaveCount(0);
-  await expect(header.getByRole("link", { name: "メニュー", exact: true })).toHaveAttribute("href", "/me");
+  await expect(header.getByRole("button", { name: "メニュー", exact: true })).toHaveAttribute("aria-haspopup", "dialog");
 });

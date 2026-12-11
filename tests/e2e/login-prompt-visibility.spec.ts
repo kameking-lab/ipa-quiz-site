@@ -22,9 +22,10 @@ async function noLoginPrompts(page: Page) {
 
 async function openMobileMenu(page: Page) {
   const tab = page.getByRole("navigation", { name: "モバイル底タブ" })
-    .getByRole("link", { name: "メニュー", exact: true });
+    .getByRole("button", { name: "メニュー", exact: true });
   await expect(tab).toBeVisible();
   await tab.click();
+  await page.getByRole("dialog", { name: "メニュー" }).getByRole("link", { name: "学習記録" }).click();
   await expect(page).toHaveURL("/me");
   const menu = page.getByRole("navigation", { name: "わたしのメニュー" });
   await expect(menu).toBeVisible();
