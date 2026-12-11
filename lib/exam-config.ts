@@ -4504,6 +4504,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "kyotsu", urlSlug: "kyotsu", expectedQuestions: 10, label: "第1次選考 教職教養", categories: ["教育法規", "教育心理", "特別支援教育", "生徒指導"] },
         { session: "senmon", urlSlug: "senmon", expectedQuestions: 20, label: "第1次選考 教科専門（小学校）", categories: ["国語", "社会", "算数・数学", "理科", "技術", "保健体育", "家庭科", "英語", "教育課程"] },
         { session: "senmon-chu-sugaku", urlSlug: "senmon-chu-sugaku", expectedQuestions: 30, label: "第1次選考 教科専門（中高共通・中学校数学）", categories: ["中学校・数学"] },
+        { session: "senmon-chu-rika", urlSlug: "senmon-chu-rika", expectedQuestions: 20, label: "第1次選考 教科専門（中学校・理科）", categories: ["中学校・理科"] },
         { session: "senmon-ko-sugaku", urlSlug: "senmon-ko-sugaku", expectedQuestions: 3, label: "第1次選考 教科専門（高等学校数学・独自問題）", categories: ["高等学校・数学"] },
     ], seasons: ["annual"], yearRange: { start: 2025, end: 2025 },
 },
@@ -4564,7 +4565,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     sessions: [
       { session: "kyotsu", urlSlug: "kyotsu", expectedQuestions: 22, label: "第1次選考 教職教養", categories: ["教育法規", "教育課程", "教育心理", "学習評価", "特別支援教育", "学校保健", "生徒指導"] },
       { session: "senmon", urlSlug: "senmon", expectedQuestions: 59, label: "教科専門（小学校・小学部）", categories: ["小学校専門・国語", "小学校専門・社会", "小学校専門・算数", "小学校専門・理科", "小学校専門・生活", "小学校専門・音楽", "小学校専門・図画工作", "小学校専門・家庭", "小学校専門・体育", "小学校専門・外国語"] },
-      { session: "senmon-chu-sugaku", urlSlug: "senmon-chu-sugaku", expectedQuestions: 26, label: "教科専門（中学校・数学）", categories: ["中学校・数学"] },
+      { session: "senmon-chu-sugaku", urlSlug: "senmon-chu-sugaku", expectedQuestions: 26, label: "教科専門（中高共通・中学校数学）", categories: ["中学校・数学"] },
+      { session: "senmon-ko-sugaku", urlSlug: "senmon-ko-sugaku", expectedQuestions: 10, label: "教科専門（高等学校数学・独自問題）", categories: ["高等学校・数学"] },
       { session: "senmon-ko-joho", urlSlug: "senmon-ko-joho", expectedQuestions: 16, label: "教科専門（高等学校・情報）", categories: ["高等学校・情報"] },
       { session: "kyoshoku-sho", urlSlug: "kyoshoku-sho", expectedQuestions: 19, label: "教職教養（小学校・養護・栄養）", categories: ["教育法規", "教育課程", "教育心理", "教育原理", "特別支援教育", "学校保健", "生徒指導"] },
       { session: "kyoshoku-chuko", urlSlug: "kyoshoku-chuko", expectedQuestions: 19, label: "教職教養（中学校・高等学校）", categories: ["教育法規", "教育課程", "教育心理", "教育原理", "特別支援教育", "学校保健", "生徒指導"] },

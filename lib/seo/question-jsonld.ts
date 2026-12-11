@@ -46,6 +46,7 @@ export function sessionLabel(session: string, exam?: ExamCode): string {
     "senmon-b": "専門試験（労働基準監督Ｂ）",
     "senmon-chu-shakai": "教科専門（中学校・社会）",
     "senmon-chu-sugaku": "教科専門（中学校・数学）",
+    "senmon-chu-rika": "教科専門（中学校・理科）",
     "senmon-ko-sugaku": "教科専門（高等学校・数学）",
     "senmon-ko-joho": "教科専門（高等学校・情報）",
     "senmon-ko-eigo": "教科専門（高等学校・英語）",
