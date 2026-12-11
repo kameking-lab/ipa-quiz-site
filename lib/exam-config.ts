@@ -2693,7 +2693,6 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     code: "maritime2", nameFull: "第二級海上無線通信士試験", urlSlug: "maritime2", level: "specialist",
 
     sessions: [
-      {"session": "eigo-kaiwa", "urlSlug": "eigo-kaiwa", "expectedQuestions": 7, "label": "英語（英会話）", "categories": ["英語"]},
 
 
         { session: "kiso", urlSlug: "kiso", expectedQuestions: 25, label: "無線工学の基礎", categories: ["無線工学の基礎"] },
@@ -2705,6 +2704,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "houki", urlSlug: "houki", expectedQuestions: 20, label: "法規", categories: ["法規"] },
 
       { session: "eigo-hikki", urlSlug: "eigo-hikki", expectedQuestions: 24, label: "英語（筆記）", categories: ["英語"] },
+      {"session": "eigo-kaiwa", "urlSlug": "eigo-kaiwa", "expectedQuestions": 7, "label": "英語（英会話）", "categories": ["英語"]},
     ],
 
     seasons: ["march", "september"], yearRange: { start: 2022, end: 2026 },
