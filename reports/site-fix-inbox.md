@@ -46,3 +46,5 @@
 - プロジェクトマネージャ 2024年度秋期 午前Ⅰ 問1：正答欄が イ、公式は エ。公式: https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf#page=1
 - プロジェクトマネージャ 2024年度秋期 午前Ⅱ 問17：正答欄が イ、公式は エ。公式: https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf#page=1
 - 発破技士（/e-learning/exams/lckohyo-LC20262111）：公表問題の20問はあるが、発破技士の資格ページ（資格一覧からの入口）が無い。
+- 漢検5級 2026年度第1回 問14：「背泳」の読みが「せお」になっている。正しくは「せおよ」と思われる。
+- TOPIK I 第102回 問51 選択肢4：「왜나하면」と書かれている。「왜냐하면」の誤字の疑い。
