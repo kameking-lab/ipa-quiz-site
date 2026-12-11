@@ -19,7 +19,7 @@ export function SiteHeader() {
         <nav aria-label="グローバルナビゲーション" className="flex items-center">
           <Link href="/search" className={`hidden md:inline-flex ${navLink}`}>さがす</Link>
           <StreakBadge className="hidden sm:inline-flex" />
-          <SiteMenu key={pathname} placement="header" className={navLink} />
+          <SiteMenu key={pathname} className={navLink} />
         </nav>
       </div>
     </header>

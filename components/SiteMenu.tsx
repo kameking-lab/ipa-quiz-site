@@ -8,29 +8,29 @@ import { Menu } from "lucide-react";
 
 const menuLink = "inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary";
 
-export function SiteMenu({ placement, className }: { placement: "header" | "bottom_nav"; className: string }) {
+export function SiteMenu({ className }: { className: string }) {
   return (
     <Sheet onOpenChange={open => {
-      if (open) trackEvent({ name: "site_menu_open", placement });
+      if (open) trackEvent({ name: "site_menu_open", placement: "header" });
     }}>
       <SheetTrigger className={className}>
-        <Menu aria-hidden="true" className={placement === "header" ? "size-4" : "size-[22px]"} />
+        <Menu aria-hidden="true" className="size-4" />
         メニュー
       </SheetTrigger>
-      <SheetContent side={placement === "header" ? "right" : "bottom"} aria-describedby={undefined}>
+      <SheetContent aria-describedby={undefined}>
         <SheetTitle>メニュー</SheetTitle>
         <nav aria-label="サイトメニュー" className="mt-4 grid pb-[env(safe-area-inset-bottom)]">
           <SheetClose asChild>
             <Link href="/search" className={menuLink}
-              onClick={() => trackEvent({ name: "site_menu_link_click", placement, destination: "search" })}>さがす</Link>
+              onClick={() => trackEvent({ name: "site_menu_link_click", placement: "header", destination: "search" })}>さがす</Link>
           </SheetClose>
           <SheetClose asChild>
             <Link href="/me" className={menuLink}
-              onClick={() => trackEvent({ name: "site_menu_link_click", placement, destination: "study_record" })}>学習記録</Link>
+              onClick={() => trackEvent({ name: "site_menu_link_click", placement: "header", destination: "study_record" })}>学習記録</Link>
           </SheetClose>
           <SheetClose asChild>
             <Link href={PRICE_PAGE_LINK.href} prefetch={false} className={menuLink}
-              onClick={() => trackEvent({ name: "billing_link_click", placement: placement === "header" ? "header_menu" : "bottom_menu" })}>
+              onClick={() => trackEvent({ name: "billing_link_click", placement: "header_menu" })}>
               {PRICE_PAGE_LINK.label}
             </Link>
           </SheetClose>

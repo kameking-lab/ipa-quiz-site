@@ -36,9 +36,8 @@ describe("qualification mock eligibility from the question schema", () => {
     render(<MobileBottomNav />);
     const navigation = within(screen.getByRole("navigation", { name: "モバイル底タブ" }));
     expect(navigation.getAllByRole("link").map(link => [link.textContent, link.getAttribute("href")])).toEqual([
-      ["ホーム", "/"], ["さがす", "/search"],
+      ["ホーム", "/"], ["さがす", "/search"], ["メニュー", "/me"],
     ]);
-    expect(navigation.getByRole("button", { name: "メニュー" })).toBeInTheDocument();
     expect(navigation.queryByRole("link", { name: "模試" })).not.toBeInTheDocument();
   });
   it("SG describes subject A practice without claiming a full exam", () => {

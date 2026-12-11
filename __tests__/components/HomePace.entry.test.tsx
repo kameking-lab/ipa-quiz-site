@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { HomePace } from "@/components/home/pace/HomePace";
 import type { HomeDirectoryDomain } from "@/lib/home/home-directory";
@@ -148,16 +148,31 @@ describe("home plan entry", () => {
     for (const name of ["合格", "不合格", "受けなかった"]) expect(screen.getByRole("button", { name })).toBeVisible();
     expect(screen.getByRole("searchbox")).toBeVisible();
     expect(await screen.findByRole("button", { name: "チワワの進み具合" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "過去問AIで解く", exact: true })).toHaveAttribute("href", "/sg");
     fireEvent.click(screen.getByRole("button", { name: label }));
     expect(listPacePlans()[0].result).toBe(result);
     expect(screen.getByRole("searchbox")).toBeVisible();
     expect(await screen.findByRole("button", { name: "チワワの進み具合" })).toBeVisible();
+    const practice = screen.getByRole("link", { name: "過去問AIで解く", exact: true });
+    expect(practice).toHaveAttribute("href", "/sg");
+    const recommendation = within(screen.getByRole("region", { name: "次に取る資格" }));
+    expect(recommendation.getByText("情報セキュリティマネジメント")).toBeVisible();
+    expect(recommendation.getByRole("link", { name: "試験日・申込を見る" })).toHaveAttribute("href", expect.stringContaining("/shikaku/sg?"));
     if (result === "passed") {
       expect(screen.getByRole("heading", { name: "試験おつかれさまでした。次はこの資格" })).toBeVisible();
-      expect(screen.getAllByRole("link", { name: "過去問AIで解く" }).map(link => link.getAttribute("href"))).toEqual(["/sg", "/fe"]);
+      expect(practice).toHaveClass("study-primary");
     } else {
       fireEvent.click(screen.getByRole("button", { name: /計画を作り直す/ }));
       expect(await screen.findByLabelText("受験日")).toBeVisible();
     }
+  });
+
+  it("offers the next practice link when the first qualification has no past questions", () => {
+    savePacePlan({ ...plan(), result: "passed" });
+    const itDomain = { ...domains[0], featured: [...domains[0].featured,
+      { key: "sg", name: "情報セキュリティマネジメント", href: "/sg", questionCount: 0, periodLabel: "" },
+    ] };
+    render(<HomePace domains={[itDomain]} planExamKeys={["ip", "fe"]} />);
+    expect(screen.getByRole("link", { name: "過去問AIで解く", exact: true })).toHaveAttribute("href", "/fe");
   });
 });

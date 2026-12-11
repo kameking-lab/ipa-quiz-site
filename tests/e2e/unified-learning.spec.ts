@@ -73,10 +73,10 @@ test("IPA three-question practice ends on results instead of the home chooser", 
 });
 
 
-test("mobile safety navigation uses the shared menu", async ({ page }) => {
+test("mobile safety navigation links to the personal menu", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/e-learning/exams");
-  const header = page.getByRole("navigation", { name: "モバイル底タブ" });
-  await expect(header.getByRole("link", { name: "進捗・復習" })).toHaveCount(0);
-  await expect(header.getByRole("button", { name: "メニュー", exact: true })).toHaveAttribute("aria-haspopup", "dialog");
+  const nav = page.getByRole("navigation", { name: "モバイル底タブ" });
+  await expect(nav.getByRole("link", { name: "進捗・復習" })).toHaveCount(0);
+  await expect(nav.getByRole("link", { name: "メニュー", exact: true })).toHaveAttribute("href", "/me");
 });
