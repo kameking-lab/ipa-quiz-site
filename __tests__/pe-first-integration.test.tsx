@@ -91,6 +91,21 @@ describe("LQ3 existing manuscript adoption", () => {
     expect(screen.getByRole("heading", {name:"正解"})).toBeInTheDocument();
   });
 
+  // 令和7年度 技術士第一次試験 Ⅲ専門科目 正答表（問1〜35の順）
+  // https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf
+  it.each([
+    ["pe-first-environment-2025", "31514335523141325332454235442532122"], // p.21
+    ["pe-first-information-2025", "32545114313521443522343131214431344"], // p.18
+    ["pe-first-marine-2025", "34245141315123143545223455315534154"], // p.4
+  ])("grades all 35 questions in %s against the official key", (examId, key) => {
+    const questions = loadExamPaper(examId)!;
+    expect(questions).toHaveLength(35);
+    questions.forEach((question, index) => {
+      expect(question.number).toBe(index + 1);
+      expect(gradeExamAnswer(question, Number(key[index])), question.id).toBe("correct");
+    });
+  });
+
   it("grades information Q25 from the official key and keeps its source figures", () => {
     const bio = loadPeFirstPaper("pe-first-biotechnology-2025")![0];
     expect(bio.presentation?.prompt).toContain("DNA");
