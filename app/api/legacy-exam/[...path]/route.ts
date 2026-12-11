@@ -25,7 +25,7 @@ export function GET(request: NextRequest, { params }: { params: Promise<{ path: 
         questionNumberSegment(q.qNumber, q.part) === parsed.qnum);
     });
     const destinations = new Set(matches.map(q => parsed.qnum
-      ? collectionQuestionPath(q)
+      ? collectionQuestionPath(q, { requireSameId: false })
       : "/" + exam + "/" + q.year + "-" + q.season));
     if (!destinations.size) return new NextResponse(null, { status: 410 });
     if (destinations.size !== 1) return new NextResponse(null, { status: 404 });

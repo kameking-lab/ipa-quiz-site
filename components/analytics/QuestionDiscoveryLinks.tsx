@@ -4,7 +4,7 @@ import type { MouseEvent, ReactNode } from "react";
 import { posthogCapture } from "@/lib/posthog";
 
 interface Props {
-  variant: "qualification_top" | "exam_topic" | "topic_tag" | "related_resources_open";
+  variant: "qualification_top" | "exam_year" | "exam_topic" | "topic_tag" | "related_resources_open" | "kisho_study";
   children: ReactNode;
   className?: string;
 }

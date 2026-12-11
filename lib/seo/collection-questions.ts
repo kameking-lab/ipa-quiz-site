@@ -7,8 +7,9 @@ import { getQuestionCanonicalRepresentative } from "./question-canonical";
 import { questionPagePath } from "./question-url";
 
 /** Collection pages already have the static registry loaded. */
-export function collectionQuestionPath(question: Question): string {
-  return matchingDenken3OriginalPath(question) ?? questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, question));
+export function collectionQuestionPath(question: Question, { requireSameId = true } = {}): string {
+  return matchingDenken3OriginalPath(question, { requireSameId }) ??
+    questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, question));
 }
 
 export function questionEditions(questions: Question[]) {

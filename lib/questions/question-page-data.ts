@@ -17,7 +17,7 @@ export function questionPageImageSizes(question: Question) {
 }
 
 export function questionPageCanonicalPath(question: Question): string {
-  return collectionQuestionPath(question);
+  return collectionQuestionPath(question, { requireSameId: false });
 }
 
 export function questionPageCrossExam(question: Question, limit: number) {

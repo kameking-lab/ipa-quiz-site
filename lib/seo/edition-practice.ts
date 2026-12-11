@@ -11,6 +11,8 @@ export interface EditionPracticeLink {
   count?: number;
 }
 
+export const EDITION_QUESTION_LIST_ID = "question-list";
+
 function quizLink(items: readonly Question[], label: string, returnTo: string, filters?: Record<string, string>): EditionPracticeLink[] {
   const playable = items.filter(q => !answerInputIssue(q));
   const q = playable[0];

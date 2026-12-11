@@ -70,11 +70,11 @@ it("puts both continuation links immediately after the full explanation in the p
   });
 });
 
-it("uses the original reader's URL and question ID for both next links", async () => {
+it("tracks the exercise URL and question ID once on each next link", async () => {
   const capture = vi.spyOn(analytics, "posthogCapture").mockImplementation(() => {});
   const q = ALL_QUESTIONS.find(q => q.id === "denken3-2025-lower-machinery-q01")!;
   render(await QuestionPage(props(q)));
-  const destination = "/denken3/2025-lower/machine/q2";
+  const destination = "/q/denken3/2025-second/kikai/q2";
   for (const [name, variant] of [["解説のあとに学ぶ", "explanation_footer"], ["問題ナビ", "fixed_navigation"]]) {
     const nav = screen.getByRole("navigation", { name });
     const link = within(nav).getByRole("link", { name: "次の問題へ" });
@@ -83,7 +83,7 @@ it("uses the original reader's URL and question ID for both next links", async (
     capture.mockClear();
     fireEvent.click(link);
     expect(capture).toHaveBeenCalledExactlyOnceWith("explanation_continuation_clicked", expect.objectContaining({
-      variant, destination, nextQuestionId: "denken3-2025-lower-machine-q02",
+      variant, destination, nextQuestionId: "denken3-2025-lower-machinery-q02",
     }));
   }
 });
@@ -128,6 +128,16 @@ it("omits the after-choices ad on a descriptive question", async () => {
   const document = new DOMParser().parseFromString(html, "text/html");
   expect(document.querySelector('[aria-label="問題文"]')).not.toBeNull();
   expect(document.querySelector('[data-ad-placement="question_after_choices_v1"]')).toBeNull();
+});
+
+it("keeps Denken3 previous and next links on the exercise routes", async () => {
+  const params = Promise.resolve({ exam: "denken3", yearSeason: "2025-second", section: "kikai", qnum: "q2" });
+  const doc = new DOMParser().parseFromString(renderToStaticMarkup(await QuestionPage({ params })), "text/html");
+  const practice = "/q/denken3/2025-second/kikai";
+  expect(doc.querySelector('nav[aria-label="問題ナビ"] a')?.getAttribute("href")).toBe(`${practice}/q1`);
+  expect(doc.querySelector('nav[aria-label="解説のあとに学ぶ"] a')?.getAttribute("href")).toBe(`${practice}/q3`);
+  expect(doc.querySelector('link[rel="next"]')?.getAttribute("href")).toMatch(new RegExp(`${practice}/q3$`));
+  expect((await generateMetadata({ params })).alternates?.canonical).toBe("/denken3/2025-lower/machine/q2");
 });
 
 it("ships the stored transcript alongside the scan", async () => {

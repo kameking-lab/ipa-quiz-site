@@ -7,7 +7,7 @@ import { RegionalExamScheduleLink } from "@/components/exam/RegionalExamSchedule
 import { HYGIENE_SCHEDULE_URL } from "@/lib/exam-qualification-hubs";
 import { EditionPracticeLinks } from "@/components/exam/EditionPracticeLinks";
 import { DENKO2_2026_SKILL } from "@/lib/denko2/skill-entry";
-import { editionPracticeLinks } from "@/lib/seo/edition-practice";
+import { EDITION_QUESTION_LIST_ID, editionPracticeLinks } from "@/lib/seo/edition-practice";
 import { juniorNursingEntries, regionalExamScheduleUrls } from "@/lib/qualifications/groups";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLink";
@@ -373,7 +373,7 @@ export default async function ExamTopPage({
           <ExamBrowseTabs exam={code} years={hygiene ? years.slice(1) : years} categories={topicPages} />
         </section>)}
 
-        <ExamQuestionLinks exam={code} questions={questions} />
+        <ExamQuestionLinks exam={code} questions={questions} editionListAnchor={EDITION_QUESTION_LIST_ID} />
 
         <VideoExplanations videos={listLatestExamVideos(code)} />
 

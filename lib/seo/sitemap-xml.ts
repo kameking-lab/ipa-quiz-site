@@ -34,6 +34,7 @@ import { getQualificationHubEntries } from "@/lib/exam-qualification-hub-data";
 import { getPublishedQualificationGroups } from "@/lib/qualifications/published-groups";
 import { QUALIFICATION_GROUPS, qualificationGroupPath } from "@/lib/qualifications/groups";
 import { EXAM_CODE_ALIASES } from "@/lib/questions/exam-aliases";
+import { kishoPracticalSitemapPaths } from "./kisho-practical";
 
 // Hub blog article slugs from PR #241 — receive elevated priority 0.8
 const HUB_BLOG_SLUGS = new Set([
@@ -369,8 +370,17 @@ export function renderExamsSitemapXml(): string {
   const nativeSubjects = [...new Set(NATIVE_QUESTIONS.map(q => nativeSubjectPath(q.year, q.subject)))];
   const denken1Subjects = [...new Set(DENKEN1_NATIVE_QUESTIONS.map(q => denken1NativeSubjectPath(q.year, q.subject)))];
   const denken3Subjects = [...new Set(DENKEN3_NATIVE_QUESTIONS.map(q => denken3NativeSubjectPath(q.sitting, q.subject)))];
-  const nativeRoutes = [...chushoSitemapPaths(), ...nativeSubjects, ...nativeQuestionPaths(), ...secondarySitemapPaths(), ...denken1Subjects, ...denken1NativeQuestionPaths(), ...denken3Subjects, ...denken3NativeQuestionPaths()]
-    .map(path => ({ url: `${SITE_BASE_URL}${path}`, changeFrequency: "yearly" as const, priority: 0.6 }));
+  const nativeRoutes = [
+    ...chushoSitemapPaths(),
+    ...nativeSubjects,
+    ...nativeQuestionPaths(),
+    ...secondarySitemapPaths(),
+    ...denken1Subjects,
+    ...denken1NativeQuestionPaths(),
+    ...denken3Subjects,
+    ...denken3NativeQuestionPaths(),
+    ...kishoPracticalSitemapPaths(),
+  ].map(path => ({ url: `${SITE_BASE_URL}${path}`, changeFrequency: "yearly" as const, priority: 0.6 }));
   return renderUrlSet([...getExamHubRoutes().filter(entry => !entry.inPrioritySitemap), ...sentakuSitemapPaths().map(path => ({ url: `${SITE_BASE_URL}${path}`, changeFrequency: "yearly", priority: 0.6 })), ...nativeRoutes]);
 }
 
