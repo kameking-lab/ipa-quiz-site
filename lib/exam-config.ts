@@ -805,7 +805,10 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
   "kogai-large-water": {"code": "kogai-large-water", "nameFull": "公害防止管理者・大規模水質特論", "urlSlug": "kogai-large-water", "level": "specialist", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 10, "label": "大規模水質特論", "categories": ["環境モデル", "用排水管理", "産業排水処理"]}], "seasons": ["annual"], "yearRange": {"start": 2022, "end": 2026}},
   "dekyo-chief-system": {"code": "dekyo-chief-system", "nameFull": "電気通信主任技術者・電気通信システム", "urlSlug": "dekyo-chief-system", "level": "specialist", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 20, "label": "電気通信システム", "categories": ["電気・電子回路", "伝送方式", "交換・IPネットワーク", "無線・光通信・電源"]}], "seasons": ["first", "second"], "yearRange": {"start": 2022, "end": 2026}},
   eiken5: {"code": "eiken5", "nameFull": "実用英語技能検定5級（リーディング）", "urlSlug": "eiken5", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 25, "label": "リーディング", "categories": ["短文の語句空所補充", "会話文の文空所補充", "語句整序"]}], "seasons": ["round3", "round1", "round2"], "yearRange": {"start": 2025, "end": 2026}},
-  "rodo-kijun-kantokukan": {"code": "rodo-kijun-kantokukan", "nameFull": "労働基準監督官採用試験（基礎能力）", "urlSlug": "rodo-kijun-kantokukan", "level": "advanced", "sessions": [{"session": "kiso", "urlSlug": "kiso", "expectedQuestions": 30, "label": "基礎能力試験", "categories": ["文章理解", "判断推理", "空間把握", "数的推理", "資料解釈", "時事・社会", "情報"]},
+  "rodo-kijun-kantokukan": {"code": "rodo-kijun-kantokukan", "nameFull": "労働基準監督官採用試験（基礎能力）", "urlSlug": "rodo-kijun-kantokukan", "level": "advanced", "sessions": [
+      {"session": "senmon-a-kijutsu", "urlSlug": "senmon-a-kijutsu", "expectedQuestions": 2, "label": "専門A（記述式）", "categories": ["専門A（記述式）"]},
+      {"session": "senmon-b-kijutsu", "urlSlug": "senmon-b-kijutsu", "expectedQuestions": 6, "label": "専門B（記述式）", "categories": ["専門B（記述式）"]},
+{"session": "kiso", "urlSlug": "kiso", "expectedQuestions": 30, "label": "基礎能力試験", "categories": ["文章理解", "判断推理", "空間把握", "数的推理", "資料解釈", "時事・社会", "情報"]},
   { session: "senmon-b", urlSlug: "senmon-b", expectedQuestions: 46, label: "専門試験（労働基準監督Ｂ）", categories: ["労働統計・労使関係", "労働安全衛生", "数学", "物理", "情報", "化学"] },
   { session: "special-a", urlSlug: "special-a", expectedQuestions: 48, label: "労働基準監督A 専門試験（多肢選択式）", categories: ["労働法", "労働安全衛生", "労災保険", "労働経済", "憲法", "行政法", "民法", "刑法", "経済学", "経済事情", "社会保障", "社会学"] },
       { session: "special-b", urlSlug: "special-b", expectedQuestions: 46, label: "労働基準監督B 専門試験（多肢選択式）", categories: ["労働安全衛生", "基礎数学", "物理", "化学"] },
@@ -822,7 +825,9 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
   "zensho-eco-81": {"code":"zensho-eco-81","nameFull":"商業経済検定試験 ビジネス・マネジメント","urlSlug":"zensho-eco-81","level":"basic","sessions":[{"session":"gakka","urlSlug":"gakka","expectedQuestions":50,"label":"学科","categories":["企業と経営","経営環境","経営組織","経営戦略","企業間連携","人材マネジメント","生産マネジメント","財務マネジメント","経営資源","コーポレートガバナンス","リスクマネジメント","企業と社会","起業"]}],"seasons":["annual"],"yearRange":{"start":2022,"end":2025}},
   "kogai-07": {"code":"kogai-07","nameFull":"公害防止管理者等国家試験・水質概論","urlSlug":"kogai-07","level":"basic","sessions":[{"session":"gakka","urlSlug":"gakka","expectedQuestions":10,"label":"学科","categories":["環境基準","水質汚濁防止法","総量規制","公害防止組織","水環境","有害物質","水処理"]}],"seasons":["annual"],"yearRange":{"start":2022,"end":2026}},
   "webdesign-3": {"code":"webdesign-3","nameFull":"ウェブデザイン技能検定3級（学科）","urlSlug":"webdesign-3","level":"basic","sessions":[{"session":"gakka","urlSlug":"gakka","expectedQuestions":25,"label":"学科","categories":["HTML","法務","ネットワーク","作業環境","セキュリティ","設計","アクセシビリティ","JavaScript","CSS","運用"]}],"seasons":["february","round1","round2"],"yearRange":{"start":2025,"end":2026}},
-  "kokka-ippan-dai": {"code": "kokka-ippan-dai", "nameFull": "国家公務員採用一般職試験（大卒程度試験）", "urlSlug": "kokka-ippan-dai", "level": "specialist", "sessions": [{"session": "kiso", "urlSlug": "kiso", "expectedQuestions": 30, "label": "基礎能力試験", "categories": ["判断推理", "数的推理", "資料解釈"]},
+  "kokka-ippan-dai": {"code": "kokka-ippan-dai", "nameFull": "国家公務員採用一般職試験（大卒程度試験）", "urlSlug": "kokka-ippan-dai", "level": "specialist", "sessions": [
+      {"session": "gyosei-ronbun", "urlSlug": "gyosei-ronbun", "expectedQuestions": 1, "label": "一般論文試験", "categories": ["一般論文試験"]},
+{"session": "kiso", "urlSlug": "kiso", "expectedQuestions": 30, "label": "基礎能力試験", "categories": ["判断推理", "数的推理", "資料解釈"]},
   { session: "kadai-taiou", urlSlug: "kadai-taiou", expectedQuestions: 120, label: "課題対応能力試験（教養区分）", categories: ["演算記号", "文字の置き換え", "表による分類", "表の計算", "表の照合"] },
       { session: "senmon-butsuri", urlSlug: "senmon-butsuri", expectedQuestions: 50, label: "専門試験（物理区分）", categories: ["数学", "力学", "流体力学", "波動", "熱力学", "電磁気学", "統計力学", "量子力学", "相対論", "原子核物理", "気象学", "海洋学", "地球物理"] },
       { session: "senmon-digital", urlSlug: "senmon-digital", expectedQuestions: 44, label: "専門試験（デジタル・電気・電子区分）", categories: ["数学", "物理", "情報工学", "電気回路", "電子工学"] },
@@ -1739,7 +1744,9 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
     level: "basic",
 
-    sessions: [{
+    sessions: [
+      {"session": "jitsugi", "urlSlug": "jitsugi", "expectedQuestions": 7, "label": "第二次検定（土木・公表7問）", "categories": ["第二次検定（土木）"]},
+{
 
             session: "gakka",
 
@@ -4499,6 +4506,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
   "kokka-ippan-kou": {
     code: "kokka-ippan-kou", nameFull: "国家公務員採用一般職試験（高卒者試験）", urlSlug: "kokka-ippan-kou", level: "basic",
     sessions: [
+      {"session": "sakubun", "urlSlug": "sakubun", "expectedQuestions": 1, "label": "作文試験", "categories": ["作文試験"]},
+
         { session: "kiso", urlSlug: "kiso", expectedQuestions: 40, label: "基礎能力試験", categories: ["文章理解", "判断推理", "数的推理", "資料解釈", "数学", "物理", "化学", "生物", "地学", "世界史", "日本史", "地理", "国語", "英語", "政治", "経済", "倫理", "情報"] },
         { session: "tekisei", urlSlug: "tekisei", expectedQuestions: 120, label: "適性試験（事務区分）", categories: ["演算記号", "分類表", "正本と副本の照合", "表の計算", "記号・英字の変換", "二つの表の照合", "集計表の計算", "文字の置き換え", "表の照合"] },
 
@@ -4749,6 +4758,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
   "kaijo-hoan-gakko": {
     code: "kaijo-hoan-gakko", nameFull: "海上保安学校学生採用試験", urlSlug: "kaijo-hoan-gakko", level: "specialist",
     sessions: [
+      {"session": "sakubun-special", "urlSlug": "sakubun-special", "expectedQuestions": 1, "label": "作文（特別）", "categories": ["作文（特別）"]},
+
         { session: "kiso-special", urlSlug: "kiso-special", expectedQuestions: 40, label: "基礎能力試験（特別）", categories: ["文章理解", "判断推理", "数的推理", "資料解釈", "数学", "物理", "化学", "生物", "地学", "世界史", "日本史", "地理", "国語", "英語", "政治", "経済", "倫理", "情報"] },
         { session: "kiso", urlSlug: "kiso", expectedQuestions: 40, label: "基礎能力試験（通常）", categories: ["文章理解", "判断推理", "数的推理", "資料解釈", "数学", "物理", "化学", "生物", "地学", "世界史", "日本史", "地理", "国語", "英語", "政治", "経済", "倫理", "社会", "情報"] },
         { session: "gakka-sugaku", urlSlug: "gakka-sugaku", expectedQuestions: 13, label: "管制課程 学科試験（数学）", categories: ["数学"] },
@@ -4772,6 +4783,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
   "zaimu-senmonkan": {
     code: "zaimu-senmonkan", nameFull: "財務専門官採用試験", urlSlug: "zaimu-senmonkan", level: "advanced",
     sessions: [
+      {"session": "kijutsu", "urlSlug": "kijutsu", "expectedQuestions": 5, "label": "専門試験（記述式）", "categories": ["専門試験（記述式）"]},
+
         { session: "senmon", urlSlug: "senmon", expectedQuestions: 76, label: "専門試験（多肢選択式）", categories: ["憲法", "行政法", "経済学", "社会学"] },
     ], seasons: ["annual"], yearRange: { start: 2024, end: 2026 },
 },

@@ -16,6 +16,6 @@ it("restores eight complete questions and links the existing blasting-technician
     ...(!isPracticeReadyQuestion(q) ? [`${q.id}: not practice ready`] : []),
   ])).toEqual([]);
   const hub = QUALIFICATION_HUBS.find(hub => hub.slug === "happa-gishi");
-  expect(hub?.scope).toEqual({ kind: "subjects", names: ["????"] });
+  expect(hub?.scope).toEqual({ kind: "subjects", names: ["発破技士"] });
   expect(hub?.group).toBe("lckohyo");
 });
