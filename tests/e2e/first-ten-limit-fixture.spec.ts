@@ -5,6 +5,7 @@ test.setTimeout(90_000);
 
 test("quota UI fixture: ten uninterrupted answers, then the plan offer and free exit", async ({ page }, testInfo) => {
   await page.route("https://**", route => route.abort());
+  await page.route("**/api/auth/session", route => route.fulfill({ json: null }));
   // Local billing is deliberately dormant. Enable only the serialized client
   // prop in this response and stub grants below; no account, DB, quota policy,
   // deployment setting or product source is changed by this UI fixture.
@@ -36,10 +37,10 @@ test("quota UI fixture: ten uninterrupted answers, then the plan offer and free 
     await expect(page.getByRole("region", { name: /^(正解|不正解)の解説$/ })).toBeInViewport();
     await page.getByRole("button", { name: /^(次の問題へ|結果を見る)/ }).first().tap();
   }
-  await expect(page.getByRole("heading", { name: "初めての毎月更新なら7日間無料" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "7日間無料で続きを解く" })).toBeVisible();
   expect(granted.size).toBe(10);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("ipa-quiz:history:v1")!).entries.length)).toBe(10);
-  const plan = page.getByRole("link", { name: "月額プランで続きを解く", exact: true });
+  const plan = page.getByRole("link", { name: "無料体験の申込へ", exact: true });
   await expect(plan).toHaveAttribute("href", /returnTo=/);
   await expect(page.getByText(/何問でも.*広告なし。/)).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);

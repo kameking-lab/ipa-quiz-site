@@ -17,7 +17,7 @@ import { fetchPracticeBatch, fetchPracticeQuestion, PracticeRequestError } from 
 type DueEntry = Pick<Question, "id" | "exam"> | Question;
 type DueQueue = { questions: DueEntry[]; seenCount: number; nextReviewDate: string | null };
 
-function DueQuestion({ entry, resumeHref, ...player }: { entry: DueEntry; resumeHref: string } & Omit<ComponentProps<typeof QuizPlayer>, "question">) {
+function DueQuestion({ entry, resumeHref, allowFeedback, ...player }: { entry: DueEntry; resumeHref: string; allowFeedback?: boolean } & Omit<ComponentProps<typeof QuizPlayer>, "question">) {
   const [loaded, setLoaded] = useState<{ id: string; value: Question | "daily_limit" | "unavailable" }>();
   const [retry, setRetry] = useState(0);
   useEffect(() => {
@@ -35,7 +35,7 @@ function DueQuestion({ entry, resumeHref, ...player }: { entry: DueEntry; resume
     <div data-pull-refresh-disabled hidden={typeof value === "string"}>
       <QuizPlayer {...player} question={typeof value === "object" ? value : null} managesPracticeGrant={!("question" in entry)} />
     </div>
-    {value === "daily_limit" && <><PracticeDailyLimit exam={entry.exam} resumeHref={resumeHref}
+    {value === "daily_limit" && <><PracticeDailyLimit exam={entry.exam} resumeHref={resumeHref} allowFeedback={allowFeedback}
       onUnlocked={() => setRetry(n => n + 1)} />
       {player.index + 1 < player.total && <button className="study-link" onClick={player.onNext}>次の復習問題へ</button>}</>}
     {value === "unavailable" && <><p role="alert">復習問題を読み込めませんでした</p>
@@ -43,7 +43,7 @@ function DueQuestion({ entry, resumeHref, ...player }: { entry: DueEntry; resume
   </>;
 }
 
-export function DueReview({ initialExam, returnTo }: { initialExam: string; returnTo?: string }) {
+export function DueReview({ initialExam, returnTo, allowFeedback }: { initialExam: string; returnTo?: string; allowFeedback?: boolean }) {
   const [exam, setExam] = useState(initialExam);
   const [choices, setChoices] = useState<string[]>([]);
   const [revision, setRevision] = useState(0);
@@ -97,9 +97,9 @@ export function DueReview({ initialExam, returnTo }: { initialExam: string; retu
       }} />}
     {!knownExam ? <p role="alert">指定された資格を確認できません。復習する資格を選んでください。</p>
       : queue === undefined ? <div role="status"><span className="sr-only">復習問題を読み込み中…</span><QuestionSkeleton /></div>
-      : queue === "daily_limit" ? <PracticeDailyLimit exam={exam} resumeHref={resumeHref} onUnlocked={() => setRevision(n => n + 1)} />
+      : queue === "daily_limit" ? <PracticeDailyLimit exam={exam} resumeHref={resumeHref} allowFeedback={allowFeedback} onUnlocked={() => setRevision(n => n + 1)} />
       : queue === null ? <><p role="alert">復習問題を読み込めませんでした</p><button className="study-link" onClick={() => setRevision(n => n + 1)}>再読み込み</button></>
-      : queue.questions.length ? <DueQuestion resumeHref={resumeHref} key={exam} quiet mode="review" exam={exam || queue.questions[index].exam}
+      : queue.questions.length ? <DueQuestion resumeHref={resumeHref} allowFeedback={allowFeedback} key={exam} quiet mode="review" exam={exam || queue.questions[index].exam}
           entry={queue.questions[index]} index={index} total={queue.questions.length}
           backHref={backHref} backLabel={exam ? examLabel(exam) + "に戻る" : "試験選択に戻る"}
           onNext={() => setIndex(index + 1)} onReviewed={(id, correct) => {

@@ -40,6 +40,7 @@ export type PostHogEventName =
   | "practice_upgrade_clicked"
   | "study_listening_started"
   | "study_listening_upgrade_clicked"
+  | "checkout_plan_viewed"
   | "checkout_started"
   | "checkout_completed"
   | "question_page_viewed"

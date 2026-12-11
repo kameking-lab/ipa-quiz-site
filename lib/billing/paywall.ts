@@ -5,6 +5,7 @@ export const PAYWALLED_SELECTOR = `.${PAYWALLED_CLASS}`;
 
 /** Shared across the limit screen, sign-in and checkout analytics. */
 export const PRACTICE_PAYWALL_VERSION = "trial_first_v1";
+export const LIMIT_DEFAULT_PLAN = "monthly_trial";
 
 export type LimitSource = "limit" | typeof PRACTICE_PAYWALL_VERSION;
 

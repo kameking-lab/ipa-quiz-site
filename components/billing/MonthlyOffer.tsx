@@ -1,7 +1,7 @@
 import Link from "@/components/navigation/IntentLink";
 import { SiteAnchor } from "@/components/navigation/SiteLink";
 import type { ReactNode } from "react";
-import { PRACTICE_PAYWALL_VERSION } from "@/lib/billing/paywall";
+import type { LimitSource } from "@/lib/billing/paywall";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { examEndTimestamp, fullMonthExamFixedDates } from "@/lib/billing/exam-end";
 import { planStartHref } from "@/lib/billing/quiz-return";
@@ -25,10 +25,10 @@ export function DailyLimitActions({ children, free }: { children: ReactNode; fre
   </div>;
 }
 
-export function MonthlyPlanLink({ returnTo, onClick, label, describedBy = "monthly-price-amount monthly-terms", keepClickInApp, fromLimit }: {
-  returnTo: string; onClick?: () => void; label?: string; describedBy?: string; keepClickInApp?: boolean; fromLimit?: boolean;
+export function MonthlyPlanLink({ returnTo, onClick, label, describedBy = "monthly-price-amount monthly-terms", keepClickInApp, limitSource }: {
+  returnTo: string; onClick?: () => void; label?: string; describedBy?: string; keepClickInApp?: boolean; limitSource?: LimitSource;
 }) {
-  return <SiteAnchor data-monthly-plan data-paywall-action={fromLimit ? "upgrade" : undefined} data-keep-click-in-app={keepClickInApp ? "" : undefined} href={planStartHref(returnTo, fromLimit ? PRACTICE_PAYWALL_VERSION : undefined)} onClick={onClick} aria-label={label ?? "月額プランに申し込む"} aria-describedby={describedBy}
+  return <SiteAnchor data-monthly-plan data-paywall-action={limitSource ? "upgrade" : undefined} data-keep-click-in-app={keepClickInApp ? "" : undefined} href={planStartHref(returnTo, limitSource)} onClick={onClick} aria-label={label ?? "月額プランに申し込む"} aria-describedby={describedBy}
     className={monthlyActionClass + " bg-primary text-primary-foreground hover:bg-primary/90"}>
     {label ?? "申し込む"}
   </SiteAnchor>;
@@ -45,26 +45,27 @@ export function MonthlyConditions({ showTrial = true, contract = false }: { show
   </div>;
 }
 
-export function MonthlyTrialSummary({ trialUnavailable = false }: { trialUnavailable?: boolean }) {
-  if (trialUnavailable) return <p>申込日から月額{monthlyAmount}（税込）で自動更新。いつでも解約可。</p>;
+export function MonthlyTrialSummary({ trial = "available" }: { trial?: "available" | "unavailable" | "unknown" }) {
+  if (trial === "unavailable") return <p>申込時に{monthlyAmount}（税込）。以後毎月自動更新。いつでも解約可。</p>;
+  if (trial === "unknown") return <p>月額{monthlyAmount}（税込）で毎月自動更新。いつでも解約可。</p>;
   return <p>
     毎月更新は<strong>初回{PLAN_OFFER.trialDays}日間無料</strong>。その後は<strong>月額{monthlyAmount}（税込）</strong>で自動更新。いつでも解約可。
   </p>;
 }
 
 export function MonthlyTrialDetails() {
-  return <p className="text-[13px]">無料体験はアカウント・カード各1回。解約は契約管理から。無料期間内に解約すれば請求はありません。</p>;
+  return <p className="text-[13px]">無料体験はアカウント・カード各1回。対象外の場合は申込時に請求されます。解約は契約管理から。無料期間内に解約すれば請求はありません。</p>;
 }
 
-export function DailyLimitConditions({ native, examFullMonth, examDate, quotedAt, trialUnavailable = false }: {
-  native: boolean; examFullMonth: boolean; examDate?: string | null; quotedAt: Date; trialUnavailable?: boolean;
+export function DailyLimitConditions({ native, examFullMonth, examDate, quotedAt, showTrial }: {
+  native: boolean; examFullMonth: boolean; examDate?: string | null; quotedAt: Date; showTrial: boolean;
 }) {
   const cutoff = !native && examFullMonth && examDate ? examEndTimestamp(examDate, quotedAt, true) : null;
   const fixed = cutoff === null ? null : fullMonthExamFixedDates(quotedAt.getTime() / 1000, cutoff, PLAN_OFFER.priceYen);
   return <div className="space-y-1 text-sm leading-5 text-muted-foreground">
     <div id="monthly-terms" className="space-y-1.5">
       {native ? <p className="text-[13px]">毎月自動更新。解約はApp Storeのサブスクリプションから。</p> : <>
-        {trialUnavailable ? <p>解約は契約管理から。</p> : <MonthlyTrialDetails />}
+        {showTrial ? <MonthlyTrialDetails /> : <p>解約は契約管理から。</p>}
         {examFullMonth && <p><strong className="font-semibold">試験日で自動終了</strong>　{fixed
           ? <>今日{monthlyAmount}{fixed.renewal && <>、{fixed.renewal}に{monthlyAmount}</>}<span className="whitespace-nowrap">（合計{fixed.total}）</span>。<span className="whitespace-nowrap">{fixed.end}</span>に自動終了。無料期間なし。</>
           : <>今日{monthlyAmount}、以後1か月ごとに{monthlyAmount}。受験日のあと、次の更新日に<span className="whitespace-nowrap">請求なしで終了。</span>無料期間なし。</>}</p>}

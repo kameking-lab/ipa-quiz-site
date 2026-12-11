@@ -46,7 +46,7 @@ it.each(["explanation_footer", "keyboard", "daily_limit"] as const)(
       nextQuestionId: second.id, destination: `/quiz?mode=year&exam=ap&question=${second.id}`, exam: "ap" };
     expect(posthogCapture).toHaveBeenCalledWith("explanation_continuation_clicked", click);
     if (interaction === "daily_limit") {
-      expect(await screen.findByRole("heading", { name: "初めての毎月更新なら7日間無料" })).toBeVisible();
+      expect(await screen.findByText("今日の無料10問はここまで")).toBeVisible();
       expect(posthogCapture).not.toHaveBeenCalledWith("explanation_continuation_reached", expect.anything());
     } else {
       await waitFor(() => expect(posthogCapture).toHaveBeenCalledWith("explanation_continuation_reached", click));

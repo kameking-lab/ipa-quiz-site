@@ -76,6 +76,7 @@ for (const width of [390, 1440]) {
   test(`anonymous native practice reaches question ten and the upgrade exit with attributed events (${width})`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const events = await isolateNetwork(page);
+    await page.route("**/api/auth/session", route => route.fulfill({ json: null }));
     await page.goto(`/fp3/2024-published?${utm}`);
     const welcome = page.getByRole("region", { name: "今すぐ解く" });
     await expect(welcome).toBeVisible();
@@ -95,11 +96,11 @@ for (const width of [390, 1440]) {
       await expect(page.getByRole("region", { name: /^(正解|不正解)の解説$/ })).toBeVisible();
       await page.getByRole("button", { name: "次の問題へ", exact: true }).click();
     }
-    await expect(page.getByRole("heading", { name: "初めての毎月更新なら7日間無料" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "7日間無料で続きを解く" })).toBeVisible();
     await expect(page.getByRole("radiogroup")).toHaveCount(0);
     expect(new URL(page.url()).searchParams.get("year")).toBe("2024");
     await page.screenshot({ path: screenshotPath(`native-limit-${width}.png`) });
-    await page.getByRole("link", { name: "月額プランで続きを解く" }).click();
+    await page.getByRole("link", { name: "無料体験の申込へ" }).click();
     await expect(page).toHaveURL(/\/billing/);
     await expect.poll(() => events.filter(event => event.event === "practice_upgrade_clicked").length).toBe(1);
     for (const name of ["referral_landed", "quiz_started", "practice_free_limit_reached", "practice_upgrade_clicked"]) {

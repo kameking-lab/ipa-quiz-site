@@ -27,18 +27,20 @@ const events = () => funnelCalls().map(call => ({ text: () => read(call[1]) }));
 
 describe("individual question pages count toward the shared daily free 10", () => {
   it("replaces the question with the limit screen past the quota and counts free_limit_reached", async () => {
-    const fetcher = vi.fn(async () => Response.json({ error: "daily_limit", access }, { status: 429 }));
+    const fetcher = vi.fn(async (url: string) => url === "/api/auth/session" ? Response.json(null)
+      : Response.json({ error: "daily_limit", access }, { status: 429 }));
     vi.stubGlobal("fetch", fetcher);
     const { container } = render(<QuestionPracticeGate id="ap-2023h-am-q1" enabled reserveHeight>
       <NativeQuestionGate id="ap-2023h-am-q1" webQuota><p>問題文テキスト</p></NativeQuestionGate>
     </QuestionPracticeGate>);
     const frame = container.firstElementChild as HTMLElement;
     vi.spyOn(frame, "getBoundingClientRect").mockReturnValue(new DOMRect(0, -1800, 390, 3400));
-    expect(await screen.findByRole("heading", { name: "初めての毎月更新なら7日間無料" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: "7日間無料で続きを解く" })).toBeVisible();
     expect(frame.style.minHeight).toBe("3400px");
     expect(screen.getByText("問題文テキスト").closest(".paywalled-question")).toHaveAttribute("hidden");
-    expect(screen.getByRole("link", { name: /月額プランで続きを解く/ })).toHaveAttribute("href", "/billing/start?returnTo=" + encodeURIComponent("/q/ap/2023-spring/am/1") + "&from=limit&paywall_version=trial_first_v1");
+    expect(screen.getByRole("link", { name: /無料体験の申込へ/ })).toHaveAttribute("href", "/billing/start?returnTo=" + encodeURIComponent("/q/ap/2023-spring/am/1") + "&from=limit&paywall_version=trial_first_v1");
     expect(fetcher).toHaveBeenCalledWith("/api/billing/question", expect.objectContaining({ method: "POST", body: JSON.stringify({ id: "ap-2023h-am-q1", shuffle: false }) }));
+    expect(fetcher.mock.calls.filter(([url]) => url === "/api/billing/question")).toHaveLength(1);
     await waitFor(() => expect(funnelCalls()).toHaveLength(1));
     expect(await events()[0].text()).toBe(JSON.stringify({ event: "free_limit_reached", cohort: "web_unknown" }));
     const conversions = beacon.mock.calls.filter(([url]) => url === "/api/funnel/conversion");
@@ -76,7 +78,7 @@ describe("individual question pages count toward the shared daily free 10", () =
       await waitFor(() => expect(fetcher).toHaveBeenCalled());
       await act(async () => {});
       expect(screen.getByText("本文").closest(".paywalled-question")).not.toHaveAttribute("hidden");
-      expect(screen.queryByRole("heading", { name: "初めての毎月更新なら7日間無料" })).toBeNull();
+      expect(screen.queryByRole("region", { name: "本日の無料演習の終了" })).toBeNull();
       if (remaining !== null) expect(screen.getByText(`今日あと${remaining}問無料`)).toBeVisible();
       else expect(screen.queryByText(/今日あと/)).toBeNull();
       expect(fetcher).toHaveBeenCalledTimes(1);
