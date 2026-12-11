@@ -2,6 +2,9 @@
 import { deriveSessionPool } from "@/lib/questions/session-pool";
 
 import * as React from "react";
+import { ExplanationAccess } from "@/components/quiz/ExplanationContinuation";
+import { finishExplanationContinuation } from "@/lib/analytics/explanation-continuation";
+import { questionTopicIndex, type TopicContinuation } from "@/lib/questions/question-topic-practice";
 import type { QuizPlayer } from "@/components/quiz/QuizPlayer";
 import type { Question, QuizMode } from "@/lib/questions/types";
 import { startSession } from "@/lib/motivation/session";
@@ -46,6 +49,7 @@ export function QuizSession({
   billingGateEnabled = false,
   fixedBatch = false,
   showPlanInstall = false,
+  resolveTopic,
 }: {
   Player: React.ComponentType<React.ComponentProps<typeof QuizPlayer>>;
   poolIds: string[];
@@ -61,10 +65,20 @@ export function QuizSession({
   billingGateEnabled?: boolean;
   fixedBatch?: boolean;
   showPlanInstall?: boolean;
+  resolveTopic?: (question: Question) => Promise<TopicContinuation>;
 }) {
   const [sessionIds, setSessionIds] = React.useState<string[] | null>(null);
   const [index, setIndex] = React.useState(0);
   const [current, setCurrent] = React.useState<Question | null>(null);
+  const [topic, setTopic] = React.useState<{ id: string; destination: TopicContinuation } | null>(null);
+  React.useEffect(() => {
+    if (!current || !resolveTopic) return;
+    let active = true;
+    void resolveTopic(current).then(destination => {
+      if (active) setTopic({ id: current.id, destination });
+    }).catch(() => { /* The topic index remains available. */ });
+    return () => { active = false; };
+  }, [current, resolveTopic]);
   const [loadError, setLoadError] = React.useState(false);
   const [accessError, setAccessError] = React.useState<string | null>(null);
   const accountStatus = useAccountStatus(!!accessError);
@@ -232,6 +246,9 @@ export function QuizSession({
           setLoadError(true);
           latestAccess.current = error instanceof PracticeRequestError ? error.access : null;
           setAccess(latestAccess.current);
+          if (error instanceof PracticeRequestError && error.code === "daily_limit") {
+            finishExplanationContinuation(id, false);
+          }
           setAccessError(error instanceof Error ? error.message : null);
         }
       }
@@ -326,24 +343,28 @@ export function QuizSession({
     {loadError && <>{renderLoadError()}{index > 0 && <button type="button" onClick={handlePrevious} className="mx-auto mb-4 flex min-h-12 items-center rounded-xl border border-border px-5">前の問題</button>}</>}
     <div hidden={loadError} ref={loadError ? undefined : transitionHost} tabIndex={-1} aria-label={`${index + 1}問目 / ${sessionIds.length}問`} className="min-h-[100dvh] scroll-mt-24 outline-none">
       {access?.feedbackBonus && <p role="status" className="mx-auto max-w-4xl px-4 py-3 text-sm">意見による追加10問を利用中です。追加枠は残り{access.feedbackBonus.remaining}問です。</p>}
-      <Player
-      key={sessionSignature}
-      quiet
-      managesPracticeGrant
-      practiceBreaks
-      answerPending={requiresGrant && !access}
-      question={current}
-      index={index}
-      total={sessionIds.length}
-      mode={mode}
-      backHref={backHref}
-      backLabel={backLabel}
-      exam={exam}
-      onNext={handleNext}
-      onPrevious={handlePrevious}
-      onFinish={fixedBatch ? clearBatchQuestion : undefined}
-      showPlanInstall={showPlanInstall}
-      />
+      <ExplanationAccess.Provider value={access}>
+        <Player
+          key={sessionSignature}
+          quiet
+          managesPracticeGrant
+          practiceBreaks
+          answerPending={requiresGrant && !access}
+          question={current}
+          index={index}
+          total={sessionIds.length}
+          mode={mode}
+          backHref={backHref}
+          backLabel={backLabel}
+          exam={exam}
+          onNext={handleNext}
+          onPrevious={handlePrevious}
+          onFinish={fixedBatch ? clearBatchQuestion : undefined}
+          showPlanInstall={showPlanInstall}
+          sessionNextQuestionId={sessionIds[index + 1]}
+          topicContinuation={current ? (topic?.id === current.id ? topic.destination : questionTopicIndex(current)) : undefined}
+        />
+      </ExplanationAccess.Provider>
     </div>
     </>
   );

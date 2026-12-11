@@ -6,7 +6,7 @@ import type { ChoiceKey, ExamCode, Question } from "./types";
 const kana = "[アイウエオカキクケコサシスセソタ]";
 const explicitChoice = new RegExp(`(選択肢[ 　]*)(?:「(${kana})」|[（(](${kana})[）)]|(${kana})(?![ァ-ヿー]))`, "gu");
 const numericChoice = /(選択肢[ 　]*)(?:「([1-9１-９])」|[（(]([1-9１-９])[）)]|([1-9１-９])(?![0-9０-９.]|番目))/gu;
-const exactAnswerLead = /^(?:結論[：:]\s*)?(?:正解|正答)(?:は|[：:]\s*)(?:「([^」]+)」|([（(][0-9０-９a-zA-ZＡ-Ｚａ-ｚァ-ヿ]+[）)])|([0-9０-９①-⑳a-zA-ZＡ-Ｚａ-ｚァ-ヿ]+))(?:です)?(?:。|\.(?!\d))\s*/u;
+const exactAnswerLead = /^(?:結論[：:][ 　]*)?(?:正解|正答)(?:は|[：:])[ 　]*(?:「([^」\r\n]+)」|([（(][0-9０-９a-zA-ZＡ-Ｚａ-ｚァ-ヿ]+[）)])|([0-9０-９①-⑳a-zA-ZＡ-Ｚａ-ｚァ-ヿ]+))(?:です)?(?:。|[.．](?=\s|$))(?:[ \t]*\r?\n)*/u;
 const pairedAnswer = new RegExp(`((?:正解|正答)は)(${kana}[（(](?:原図の)?[1-9１-９][）)](?:[と・、]${kana}[（(][1-9１-９][）)])*)(?=です|[。]|$)`, "gu");
 const pairedLabel = new RegExp(`(${kana})[（(](原図の)?([1-9１-９])[）)]`, "gu");
 
@@ -61,11 +61,12 @@ export function displayQuestionExplanation(question: ExamCode | ExplanationQuest
   while (true) {
     const match = exactAnswerLead.exec(remaining);
     if (!match || !isAnswer(match[1] ?? match[2] ?? match[3])) break;
-    remaining = remaining.slice(match[0].length);
+    const rest = remaining.slice(match[0].length);
+    remaining = match[0].endsWith("\n") ? rest : rest.replace(/^[ \t]*/u, "");
     repeated++;
   }
   if (firstLead && repeated) {
-    if (omitAnswerLead && remaining) return remaining;
+    if (omitAnswerLead) return remaining.trim() ? remaining : "";
     const printed = firstLead[1] ?? firstLead[2] ?? firstLead[3];
     if (repeated === 1 && printed === label) return prose;
     const leading = firstLead[0].replace(printed, label);
@@ -75,4 +76,37 @@ export function displayQuestionExplanation(question: ExamCode | ExplanationQuest
     (match, open: string, key: string, close: string) => key === answer && label !== answer
       ? match.replace(open + key + close, open + label + close)
       : match);
+}
+
+const plainOpeningSentence = /^[\p{L}\p{N}](?:[\p{L}\p{N} 、・,，()（）「」ー%％+＋／/＝=×÷¬∧∨⊕∪∩√≈≒→≤≥≦≧－−~〜～-]|(?<=[a-zA-Z0-9０-９])[.．](?=[a-zA-Z0-9０-９])){0,119}。(?=\s|[\p{L}\p{N}]|$)/u;
+
+function openingReason(explanation: string): string | undefined {
+  const sentence = plainOpeningSentence.exec(explanation)?.[0];
+  if (!sentence || /^(?:正[解答]は|(?:正しい|適切|誤り|不適切)(?:です)?。)/u.test(sentence)) return;
+  // A full stop inside parentheses or a quotation is not a safe split point.
+  if (/[「」()（）]/u.test(sentence.replace(/「[^「」]*」|\([^()]*\)|（[^（）]*）/gu, ""))) return;
+  return sentence;
+}
+
+/** Move a plain-text opening sentence without breaking a Markdown paragraph. */
+export function splitExplanationReason(explanation: string): { reason?: string; body: string } {
+  const reason = openingReason(explanation);
+  if (!reason) return { body: explanation };
+  const rest = explanation.slice(reason.length);
+  if (/^[ \t]*\S/u.test(rest) || /^(?:[ \t]*\r?\n){2}/u.test(rest) || !rest.trim()) {
+    return { reason, body: rest.replace(/^(?:[ \t]*\r?\n)+|^[ \t]+/u, "") };
+  }
+  return { body: explanation };
+}
+
+export function questionExplanationParts(question: Question): { reason?: string; body: string } {
+  const body = displayQuestionExplanation(question, question.explanation, true);
+  const parts = splitExplanationReason(body);
+  if (parts.reason) return parts;
+
+  const correctChoice = typeof question.answer === "string" && question.choiceExplanations?.[question.answer as ChoiceKey];
+  const choiceText = displayQuestionExplanation(question, correctChoice || undefined)
+    .replace(/^(?:正しい|適切)(?:です)?。\s*/u, "");
+  // Copy a usable sentence when moving it would break the original paragraph.
+  return { body, reason: openingReason(choiceText) ?? openingReason(body) };
 }

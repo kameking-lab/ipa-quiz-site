@@ -54,7 +54,9 @@ test.describe("/q inline answer", () => {
     const radios = page.getByRole("radio");
     const navigation = page.getByRole("navigation", { name: "問題ナビ" });
     const next = navigation.getByRole("link", { name: "次の問題へ" });
-    const inlineNext = page.getByRole("navigation", { name: "解説のあとに学ぶ" }).getByRole("link");
+    const continuation = page.getByRole("navigation", { name: "解説のあとに学ぶ" });
+    const inlineNext = continuation.getByRole("link", { name: "次の問題へ" });
+    const continueTopic = continuation.getByRole("link", { name: "この分野を続けて解く" });
     await expect(next).toBeInViewport({ ratio: 1 });
     await expect(next).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(inlineNext).toHaveAttribute("href", (await next.getAttribute("href"))!);
@@ -62,12 +64,13 @@ test.describe("/q inline answer", () => {
     await radios.first().click();
 
     const result = page.getByRole("group", { name: "採点結果" });
-    await expect(result.getByText(/^(正解！|不正解 — 正解は .+)$/)).toBeVisible();
+    await expect(result.getByText(/^(正解！|不正解)$/)).toBeVisible();
     await expect(radios.first()).toBeChecked();
     await expect(next).toHaveCSS("background-color", await page.evaluate(() =>
       document.documentElement.classList.contains("dark") ? "rgb(155, 209, 173)" : "rgb(46, 107, 79)"
     ));
-    await expect(inlineNext).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(inlineNext).toHaveCSS("min-height", "54px");
+    await expect(continueTopic).toHaveCSS("min-height", "54px");
     await next.click({ trial: true });
     expect(page.url()).toBe(urlBefore);
 

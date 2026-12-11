@@ -40,11 +40,16 @@ describe("App Store badge placement", () => {
     expect(parent.getText(source).indexOf("</HomePace>")).toBeLessThan(parent.getText(source).indexOf("<HomeAppPromo"));
   });
 
-  it("places the question badge at the end of the explanation, after the source", () => {
+  it("places the question badge after the continuation and source", () => {
     const { source, parent } = promoPlacement("app/q/[exam]/[yearSeason]/[section]/[qnum]/page.tsx");
-    expect(ts.isJsxElement(parent) && parent.openingElement.getText(source)).toContain('id="explanation"');
+    expect(ts.isJsxFragment(parent)).toBe(true);
+    const initializer = parent.parent;
+    const declaration = ts.isParenthesizedExpression(initializer) ? initializer.parent : initializer;
+    expect(ts.isVariableDeclaration(declaration) && declaration.name.getText(source)).toBe("explanationSupplement");
     const content = parent.getText(source);
     expect(content.indexOf('phase="after"')).toBeLessThan(content.indexOf("<AppStorePromo"));
+    const card = readFileSync("components/quiz/QuestionAnswerCard.tsx", "utf8");
+    expect(card).toMatch(/<ExplanationContinuation[^>]*\/>\s*\{supplement\}/);
   });
 
   it("keeps the settings badge visible next to the retained home-screen instructions", () => {

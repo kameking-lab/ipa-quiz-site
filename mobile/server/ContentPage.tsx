@@ -2,7 +2,10 @@ import "server-only";
 import { notFound } from "next/navigation";
 import { materialGroups } from "../shared/material-source";
 import { getQuestionsForExam } from "@/lib/questions/get-questions";
-import { findQuestionByRoute } from "@/lib/seo/question-url";
+import { findQuestionByRoute, questionPagePath } from "@/lib/seo/question-url";
+import { getSessionNeighbors } from "@/lib/questions/related";
+import { questionBreadcrumbItems } from "@/lib/seo/question-jsonld";
+import { questionTopicContinuation } from "@/lib/questions/question-topic-practice";
 import type { ExamCode } from "@/lib/questions/types";
 import { loadExamPaper } from "@/lib/exam-library-papers";
 import { findExamEntry } from "@/lib/exam-library-catalog";
@@ -10,13 +13,22 @@ import { examSourcePdfUrl, isScorableQuestion } from "@/lib/exam-library-model";
 import { AuthorizedContent } from "../shared/AuthorizedContent";
 import { QuestionVideoExplanation } from "@/components/youtube/VideoExplanations";
 
-/** Only IDs, titles and public video metadata cross RSC. */
+/** Only IDs, titles, public navigation and video metadata cross RSC. */
 export async function ContentPage({path,initialId,initialView}:{path:string;initialId?:string;initialView?:"question"|"summary"}) {
   if(path.startsWith("/q/")) {
     const [, ,exam,yearSeason,section,qnum]=path.split("/");
-    const q=findQuestionByRoute(await getQuestionsForExam(exam as ExamCode),{exam,yearSeason,section,qnum});
+    const pool = await getQuestionsForExam(exam as ExamCode);
+    const q = findQuestionByRoute(pool, {exam,yearSeason,section,qnum});
     if(!q)notFound();
-    return <AuthorizedContent items={[{id:q.id,title:`${exam.toUpperCase()} 問${q.qNumber}`}]} explanationVideo={<QuestionVideoExplanation question={{id:q.id,qNumber:q.qNumber}} />} />;
+    const { next } = getSessionNeighbors(q, pool);
+    const explanationDestinations = {
+      nextHref: next ? questionPagePath(next) : questionBreadcrumbItems(q, path)[2].href,
+      nextQuestionId: next?.id,
+      topic: questionTopicContinuation(q, pool),
+    };
+    return <AuthorizedContent key={q.id} explanationDestinations={explanationDestinations}
+      items={[{id:q.id,title:`${exam.toUpperCase()} 問${q.qNumber}`}]}
+      explanationVideo={<QuestionVideoExplanation question={{id:q.id,qNumber:q.qNumber}} />} />;
   }
   if(/^\/e-learning\/exams\/[^/]+$/.test(path)) {
     const paper=path.split("/").pop()!,qs=loadExamPaper(paper);

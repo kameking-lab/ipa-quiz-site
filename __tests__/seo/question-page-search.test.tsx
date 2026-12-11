@@ -1,4 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import QuestionPage, { generateMetadata } from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
 import { ALL_QUESTIONS } from "@/data/questions";
@@ -9,6 +10,8 @@ import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { topicTagToSlug } from "@/lib/seo/topic-names";
+import { parseQuizPoolQuery, selectQuizPool } from "@/lib/questions/quiz-pool-index";
+import { projectQuizPool } from "@/lib/questions/quiz-pool-build";
 import type { Question } from "@/lib/questions/types";
 
 function props(q: Question) {
@@ -27,6 +30,35 @@ it("renders the heading, printed text, choices and commentary before hydration",
     expect(document.querySelector('[aria-label="選択肢と解答"]')?.textContent).toContain(choice);
   }
   expect(document.querySelector("#explanation")?.textContent).toContain(q.explanation.split("。")[0]);
+});
+
+it("puts both continuation links immediately after the full explanation in the public question page", async () => {
+  const q = ALL_QUESTIONS.find(q => q.id === "ap-2024h-am-q1")!;
+  const document = new DOMParser().parseFromString(renderToStaticMarkup(await QuestionPage(props(q))), "text/html");
+  const explanation = document.querySelector("#explanation");
+  expect(explanation?.querySelector("details")).toBeNull();
+  expect(explanation?.textContent).toContain("事後確率");
+  const nav = explanation?.nextElementSibling;
+  expect(nav?.getAttribute("aria-label")).toBe("解説のあとに学ぶ");
+  expect(nav?.querySelector('a[href="/q/ap/2024-spring/am/q2"]')?.textContent).toBe("次の問題へ");
+  const topic = nav?.querySelector<HTMLAnchorElement>('a[href^="/quiz?"]');
+  expect(topic?.textContent).toBe("この分野を続けて解く");
+  const target = new URL(topic!.href);
+  expect(Object.fromEntries(target.searchParams)).toMatchObject({
+    mode: "topic", exam: "ap", category: "基礎理論", session: "am", exclude: q.id,
+  });
+});
+
+it("moves the opening reason into the answer result before the ordered choice explanations", async () => {
+  const q = ALL_QUESTIONS.find(q => q.id === "ap-2025h-am-q1")!;
+  render(await QuestionPage(props(q)));
+  fireEvent.click(screen.getByRole("radio", { name: /^選択肢 ア/ }));
+  const result = screen.getByRole("group", { name: "採点結果" });
+  const choices = screen.getByRole("region", { name: "選択肢ごとの解説" });
+  expect(result).toHaveTextContent("正解: エ — PとQが真なら、¬Pと¬Qは偽です。");
+  expect(result.compareDocumentPosition(choices)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(Array.from(choices.querySelectorAll("dt"), term => term.textContent)).toEqual(["ア", "イ", "ウ", "エ"]);
+  expect(choices.querySelector('[data-selected-choice="true"]')).toHaveTextContent("あなたが選んだ誤答の理由");
 });
 
 it("ships the stored transcript alongside the scan", async () => {
@@ -73,4 +105,28 @@ it("restricts excerpts and structured answers to publicly available answers", as
   const strict = await generateMetadata(props(sample));
   expect(strict.robots).toMatchObject({ index: false });
   expect(JSON.stringify(strict)).not.toContain(sample.explanation.slice(0, 15));
+});
+
+it.each([
+  ["ap-2009a-am-q1", true],
+  ["ap-2013a-am-q75", false],
+] as const)("continues %s at a different question or offers the topic list", async (id, canContinue) => {
+  const q = ALL_QUESTIONS.find(item => item.id === id)!;
+  const document = new DOMParser().parseFromString(renderToStaticMarkup(await QuestionPage(props(q))), "text/html");
+  const navigation = document.querySelector('nav[aria-label="解説のあとに学ぶ"]')!;
+  const topic = [...navigation.querySelectorAll("a")].find(link => link.textContent === (canContinue ? "この分野を続けて解く" : "分野の一覧を見る"))!;
+  const target = new URL(topic.href);
+  if (!canContinue) {
+    expect(target.pathname).toBe("/modes/topic");
+    expect(target.searchParams.get("exam")).toBe("ap");
+    return;
+  }
+  const initial = target.searchParams.get("question");
+  expect(initial).toBeTruthy();
+  expect(initial).not.toBe(id);
+  const query = parseQuizPoolQuery(target.searchParams);
+  const indexed = projectQuizPool(ALL_QUESTIONS.filter(item => item.exam === q.exam));
+  const { poolIds } = selectQuizPool(query, new Map([[q.exam, indexed]]));
+  expect(poolIds).toContain(initial);
+  expect(poolIds).not.toContain(id);
 });

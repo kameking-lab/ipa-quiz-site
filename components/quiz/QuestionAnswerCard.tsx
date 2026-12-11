@@ -17,6 +17,7 @@ import type { PetLearningSubmission } from "@/lib/pet/client/learning-submission
 import type { NativeBGrade } from "@/lib/questions/types";
 import { gradeNativeB, serializeNativeBSelections, type NativeBSelections } from "@/lib/questions/native-b";
 import { NativeBAnswerInput, NativeBFeedback } from "./NativeBAnswer";
+import { QuestionChoiceExplanations } from "./QuestionChoiceExplanations";
 import { QuestionAiFollowup } from "./QuestionAiFollowup";
 import { isAcceptedAnswer, formatAcceptedAnswers, CHOICE_SHORTCUTS, getChoiceKeys, isCompleteSelectionCorrect, formatSelection, selectionInstruction } from "@/lib/questions/answers";
 import { Button } from "@/components/ui/button";
@@ -31,6 +32,7 @@ import { createHistoryStore } from "@/lib/storage/history";
 import { writeLastQuestion } from "@/lib/storage/last-question";
 import { recordStudyOnDate } from "@/lib/motivation/heatmap";
 import { readSettings } from "@/lib/storage/settings";
+import { ExplanationContinuation, type ExplanationDestinations } from "./ExplanationContinuation";
 import { posthogCapture } from "@/lib/posthog";
 import { observeJourney } from "@/lib/billing/journey-client";
 import type { ChoiceKey, ExamCode, Question, QuestionPart, Season, Session } from "@/lib/questions/types";
@@ -50,6 +52,9 @@ interface Props {
   session: Session;
   qNumber: number;
   part?: QuestionPart;
+  reason?: string;
+  destinations?: ExplanationDestinations;
+  explanationSupplement?: React.ReactNode;
   explanation?: React.ReactNode;
   source?: React.ReactNode;
   /** 1問で選ぶ肢の数。2以上なら answerKey の全肢をそろえて選ぶと正解。 */
@@ -57,10 +62,13 @@ interface Props {
 }
 
 // Send one question through Flight, including for multi-select and image questions.
-export function QuestionPageAnswerCard({ question, explanation, source }: {
+export function QuestionPageAnswerCard({ question, explanation, explanationSupplement, source, reason, destinations }: {
   question: Question;
   explanation: React.ReactNode;
+  explanationSupplement: React.ReactNode;
   source: React.ReactNode;
+  reason?: string;
+  destinations: ExplanationDestinations;
 }) {
   const keys = Array.isArray(question.answer) ? question.answer : [question.answer];
   const answerText = question.type !== "ordering" && question.choices
@@ -70,7 +78,30 @@ export function QuestionPageAnswerCard({ question, explanation, source }: {
     choiceImageUrls={question.choiceImageUrls} answerKey={question.answer} answerText={answerText}
     exam={question.exam} year={question.year} season={question.season} session={question.session}
     qNumber={question.qNumber} part={question.part} requiredSelections={question.requiredSelections}
-    explanation={explanation} source={source} />;
+    explanation={explanation} explanationSupplement={explanationSupplement}
+    source={source} reason={reason} destinations={destinations} />;
+}
+
+export function QuestionPageExplanation({ children, reason, supplement, destinations, questionId, exam, answered }: {
+  children: React.ReactNode;
+  reason?: string;
+  supplement?: React.ReactNode;
+  destinations: ExplanationDestinations;
+  questionId: string;
+  exam: ExamCode;
+  answered?: boolean;
+}) {
+  return (
+    <>
+      <section id="explanation" aria-label="解説" className="p3-listed mt-4 scroll-mt-20 space-y-3 p-3.5">
+        <h2 className="text-xl font-bold">解説</h2>
+        {reason && <p className="selectable-content text-base leading-[1.85]">{reason}</p>}
+        {children}
+      </section>
+      <ExplanationContinuation destinations={destinations} questionId={questionId} exam={exam} answered={answered} />
+      {supplement}
+    </>
+  );
 }
 
 /**
@@ -98,7 +129,14 @@ export function QuestionAnswerCard(props: Props) {
         <div key={key} className="rounded-lg border border-border p-3"><dt className="font-semibold">{choiceDisplayLabel(props.question ?? props.exam, key as ChoiceKey)}</dt><dd><QuestionBody text={text} /></dd></div>
       ))}</dl>
       <p className="mt-3 font-semibold">公式正答（参照）: {props.question?.officialAnswerNumber ?? (props.question ? formatQuestionAnswerForDisplay(props.question, props.answerKey) : formatAcceptedAnswers(props.answerKey))}</p>
-    </section>{props.explanation}{props.source}</>;
+    </section>
+    {props.destinations ? (
+      <QuestionPageExplanation destinations={props.destinations} questionId={props.questionId} exam={props.exam} supplement={props.explanationSupplement}>
+        {props.question && <QuestionChoiceExplanations question={props.question} showChoiceText />}
+        {props.explanation}
+      </QuestionPageExplanation>
+    ) : props.explanation}
+    {props.source}</>;
   }
   return <NativeQuestionGate id={props.questionId}><ScoredQuestionAnswerCard key={props.questionId} {...props} /></NativeQuestionGate>;
 }
@@ -117,6 +155,9 @@ function ScoredQuestionAnswerCard({
   qNumber,
   part,
   explanation,
+  explanationSupplement,
+  reason,
+  destinations,
   source,
   requiredSelections = 1,
 }: Props) {
@@ -293,7 +334,7 @@ function ScoredQuestionAnswerCard({
         ))}
       </div>}
 
-      {native && revealed && <NativeBFeedback data={question!.nativeB!} result={nativeBResult} />}
+      {native && revealed && !destinations && <NativeBFeedback data={question!.nativeB!} result={nativeBResult} />}
 
       {/* Screen-reader announcement of the outcome. */}
       <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
@@ -320,9 +361,8 @@ function ScoredQuestionAnswerCard({
           }
         >
           <div className="text-base leading-[1.7] font-bold">
-            {!answered ? (
-              <span>正解は {answerLabel}</span>
-            ) : (
+            {destinations && <p className="font-semibold">正解: {answerLabel}{reason && ` — ${reason}`}</p>}
+            {answered ? (
               <div className="flex flex-wrap items-baseline gap-x-3">
                 <span className="inline-flex items-center gap-1.5 text-xl">
                   {isCorrect ? (
@@ -330,22 +370,31 @@ function ScoredQuestionAnswerCard({
                   ) : (
                     <X aria-hidden="true" className="size-5 shrink-0" />
                   )}
-                  {isCorrect ? "正解！" : `不正解 — 正解は ${answerLabel}`}
+                  {isCorrect ? "正解！" : destinations ? "不正解" : `不正解 — 正解は ${answerLabel}`}
                 </span>
-                {isCorrect && usesNumberedChoices(question ?? exam) && <span>正答は {answerLabel}</span>}
+                {!destinations && isCorrect && usesNumberedChoices(question ?? exam) && <span>正答は {answerLabel}</span>}
               </div>
-            )}
+            ) : !destinations && <span>正解は {answerLabel}</span>}
             {answerText && (answerText.includes("\n") ? (
               <div className="mt-2 min-w-0 font-normal text-foreground"><QuestionBody text={answerText} /></div>
             ) : (
               <p className="mt-1 font-normal text-foreground">{answerText}</p>
             ))}
           </div>
-          {question ? <div className="mt-3"><LearningPetCorner qualificationId={question.exam} questionId={question.id} compact /></div> : null}
         </div>
       )}
-      {revealed && <RikuTech2CylinderGuide questionId={questionId} revealed={revealed} />}
-      {explanation}
+      {destinations ? (
+        <QuestionPageExplanation destinations={destinations} questionId={questionId} exam={exam} answered={answered}
+          reason={revealed ? undefined : reason} supplement={explanationSupplement}>
+          {native && revealed && <NativeBFeedback data={question!.nativeB!} result={nativeBResult} />}
+          {question && <QuestionChoiceExplanations question={question} showChoiceText
+            incorrectSelections={answered && !isCorrect ? (multiSelect ? picked : selected ? [selected] : []) : undefined} />}
+          {explanation}
+          {revealed && <RikuTech2CylinderGuide questionId={questionId} revealed />}
+        </QuestionPageExplanation>
+      ) : explanation}
+      {revealed && question && <LearningPetCorner qualificationId={question.exam} questionId={question.id} compact />}
+      {!destinations && revealed && <RikuTech2CylinderGuide questionId={questionId} revealed />}
       {answered && revealed && question && <AnswerStudyShare moment={moment} id={question.id} path={questionPagePath(question)} title={questionShareTitle(question.question)} />}
       {source}
       {question && !native && (

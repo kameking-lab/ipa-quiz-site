@@ -1,21 +1,24 @@
 "use client";
 
-import { isAcceptedAnswer } from "@/lib/questions/answers";
-import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
+import { questionExplanationParts } from "@/lib/questions/explanation-display";
 
+import type { TopicContinuation } from "@/lib/questions/question-topic-practice";
 import type { NativeBGrade } from "@/lib/questions/types";
 import { NativeBFeedback } from "./NativeBAnswer";
 import { ArrowRight, AlertCircle, CheckCircle2 } from "lucide-react";
-import type { ChoiceKey, Question } from "@/lib/questions/types";
-import { choiceDisplayLabel, formatQuestionAnswerForDisplay } from "@/lib/questions/display";
+import type { Question } from "@/lib/questions/types";
+import { formatQuestionAnswerForDisplay } from "@/lib/questions/display";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { AiTransparencyDisclaimer } from "./AiTransparencyDisclaimer";
 import { QuestionAiFollowup } from "./QuestionAiFollowup";
-import { QuestionBody, QuestionInlineText } from "./QuestionBody";
-import { QuestionSourcePresentation } from "./QuestionSourcePresentation";
+import { QuestionBody } from "./QuestionBody";
+import { QuestionChoiceExplanations } from "./QuestionChoiceExplanations";
+import { QuestionSourcePresentation, QuestionSupplementaryExplanation } from "./QuestionSourcePresentation";
 import { RikuTech2CylinderGuide } from "./RikuTech2CylinderGuide";
+import { ExplanationContinuation, type ExplanationDestinations } from "./ExplanationContinuation";
 import { LearningPetCorner } from "@/components/pet/LearningPetCorner";
+import type { Ref } from "react";
 
 function isPlaceholderExplanation(explanation: string): boolean {
   return /^正解は[アイウエ]です[。.]?$/.test(explanation.trim()) || explanation.trim() === "";
@@ -28,6 +31,10 @@ interface Props {
   isCorrect: boolean;
   onNext: () => void;
   nextLabel?: string;
+  continuation?: { destinations: ExplanationDestinations; onNavigate: () => void };
+  topic?: TopicContinuation;
+  onTopicNavigate?: () => void;
+  explanationEndRef?: Ref<HTMLSpanElement>;
 }
 
 export function ExplanationCard({
@@ -37,22 +44,32 @@ export function ExplanationCard({
   isCorrect,
   onNext,
   nextLabel = "次の問題へ",
+  continuation,
+  topic,
+  onTopicNavigate,
+  explanationEndRef,
 }: Props) {
-  if (question.type === "native-b" && question.nativeB) return <div className="space-y-4" role="region" aria-label="五枠の解説">
-    <NativeBFeedback data={question.nativeB} result={nativeBResult} />
-    <LearningPetCorner qualificationId={question.exam} questionId={question.id} compact />
-    <QuestionBody text={displayQuestionExplanation(question, question.explanation)} linkReferences />
-    <QuestionSourcePresentation question={question} phase="after" />
-    <AiTransparencyDisclaimer question={question} />
-    <Button onClick={onNext} className="min-h-11">{nextLabel}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Button>
-  </div>;
-  const selectedChoiceExplanation = selected && question.type !== "ordering"
-    ? displayQuestionExplanation(question, question.choiceExplanations?.[selected as ChoiceKey])
-    : undefined;
+  const { reason, body } = questionExplanationParts(question);
   const answerLabel = formatQuestionAnswerForDisplay(question, question.answer);
-  const remainingChoiceExplanations = Object.entries(question.choiceExplanations ?? {}).filter(([key]) =>
-    !(!isCorrect && selectedChoiceExplanation && key === selected),
-  );
+  const end = explanationEndRef && <span ref={explanationEndRef} aria-hidden="true" className="block h-px" />;
+  const next = continuation
+    ? <ExplanationContinuation {...continuation} questionId={question.id} exam={question.exam} answered />
+    : topic ? <ExplanationContinuation topic={topic} questionId={question.id} exam={question.exam} answered
+        onNext={onNext} nextLabel={nextLabel} onNavigate={onTopicNavigate} />
+    : <Button size="xl" onClick={onNext} className="w-full whitespace-normal px-5 py-2.5 sm:w-auto">
+        {nextLabel}<ArrowRight aria-hidden="true" className="h-4 w-4" />
+      </Button>;
+  if (question.type === "native-b" && question.nativeB) return <div className="space-y-4" role="region" aria-label="五枠の解説">
+    <p className="font-semibold">正解: {answerLabel}{reason && ` — ${reason}`}</p>
+    <NativeBFeedback data={question.nativeB} result={nativeBResult} />
+    <QuestionBody text={body} linkReferences />
+    <QuestionSupplementaryExplanation question={question} />
+    {end}
+    {next}
+    <LearningPetCorner qualificationId={question.exam} questionId={question.id} compact />
+    <QuestionSourcePresentation question={question} phase="after" includeExplanation={false} />
+    <AiTransparencyDisclaimer question={question} />
+  </div>;
 
   return (
     <div
@@ -64,7 +81,8 @@ export function ExplanationCard({
       )}
     >
       <div className="p3-question-result p3-landscape mb-4 rounded-2xl p-3" data-outcome={isCorrect ? "correct" : "incorrect"}>
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
+        <p className="break-words font-semibold">正解: {answerLabel}{reason && ` — ${reason}`}</p>
+        <div className="mt-1 flex min-w-0 flex-wrap items-center gap-2">
           {isCorrect ? (
             <CheckCircle2
               aria-hidden="true"
@@ -86,72 +104,32 @@ export function ExplanationCard({
           >
             {isCorrect ? "正解!" : "不正解"}
           </span>
-          <span className="basis-full break-words text-sm text-zinc-700 dark:text-zinc-300">
-            正解: {answerLabel}
-            {selected ? ` / あなた: ${formatQuestionAnswerForDisplay(question, selected)}` : ""}
-          </span>
+          {selected && <span className="break-words text-sm text-muted-foreground">
+            あなた: {formatQuestionAnswerForDisplay(question, selected)}
+          </span>}
         </div>
-        <LearningPetCorner qualificationId={question.exam} questionId={question.id} compact />
       </div>
 
-      {isPlaceholderExplanation(question.explanation) ? (
+      <QuestionChoiceExplanations question={question} incorrectSelections={isCorrect ? undefined : selected?.split("・")} />
+
+      {isPlaceholderExplanation(question.explanation) && !reason ? (
         <div className="selectable-content mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
           解説は準備中です。AI コパイロットに詳しい解説を依頼してください。
         </div>
-      ) : (
+      ) : body && (
         <div className="selectable-content mb-4 min-w-0 text-sm leading-7 text-zinc-800 [overflow-wrap:anywhere] dark:text-zinc-100">
-          <QuestionBody text={displayQuestionExplanation(question, question.explanation, true)} linkReferences />
+          <QuestionBody text={body} linkReferences />
         </div>
       )}
 
+      <QuestionSupplementaryExplanation question={question} />
       <RikuTech2CylinderGuide questionId={question.id} revealed />
-      <QuestionSourcePresentation question={question} phase="after" />
-
-      {!isCorrect && selected && selectedChoiceExplanation && (
-        <section
-          aria-label="あなたが選んだ誤答の理由"
-          className="mb-4 rounded-xl border border-red-300 bg-red-50 p-3 text-sm leading-relaxed text-red-950 dark:border-red-800 dark:bg-red-950/40 dark:text-red-100"
-        >
-          <h3 className="mb-1 font-semibold">あなたが選んだ「{choiceDisplayLabel(question, selected as ChoiceKey)}」が違う理由</h3>
-          <p><QuestionInlineText text={selectedChoiceExplanation} linkReferences /></p>
-        </section>
-      )}
-
-      {remainingChoiceExplanations.length > 0 && (
-        <section aria-label="選択肢ごとの解説" className="mb-4 rounded-xl border border-border bg-card p-3">
-          <h3 className="mb-2 text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-            {!isCorrect && selectedChoiceExplanation ? "ほかの選択肢" : "選択肢ごとの解説"}
-          </h3>
-          <dl className="space-y-2 text-sm leading-relaxed">
-            {remainingChoiceExplanations.map(([key, explanation]) => (
-              <div
-                key={key}
-                data-selected-choice={key === selected ? "true" : undefined}
-                data-correct-choice={isAcceptedAnswer(question.answer, key) || undefined}
-                className={cn(
-                  "grid grid-cols-[1.75rem_1fr] gap-2 rounded-lg px-2 py-1",
-                  key === selected && !isCorrect
-                    ? "bg-red-100 ring-1 ring-red-300 dark:bg-red-950/50 dark:ring-red-800"
-                    : undefined,
-                )}
-              >
-                <dt className="font-bold text-zinc-900 dark:text-zinc-100">{choiceDisplayLabel(question, key as ChoiceKey)}</dt>
-                <dd className="text-zinc-700 dark:text-zinc-300">
-                  <QuestionInlineText text={displayQuestionExplanation(question, explanation)} linkReferences />
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
+      {end}
+      <div className={continuation || topic ? undefined : "mt-4"}>{next}</div>
+      <LearningPetCorner qualificationId={question.exam} questionId={question.id} compact />
+      <QuestionSourcePresentation question={question} phase="after" includeExplanation={false} />
       <QuestionAiFollowup key={question.id} question={question} selectedChoice={selected} isCorrect={isCorrect} />
       <AiTransparencyDisclaimer question={question} />
-      <div className="mt-4">
-        <Button size="xl" onClick={onNext} className="min-w-11 whitespace-normal px-5 py-2.5">
-          {nextLabel}<ArrowRight aria-hidden="true" className="h-4 w-4" />
-        </Button>
-      </div>
     </div>
   );
 }
