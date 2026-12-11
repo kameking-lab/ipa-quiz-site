@@ -205,6 +205,7 @@ const BUSINESS_CALC_CATEGORIES = [
 ];
 
 export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
+  "toeic-lr-sample": { code: "toeic-lr-sample", nameFull: "TOEIC® Listening & Reading Test 公式サンプル", urlSlug: "toeic-lr-sample", level: "basic", sessions: [{ session: "reading", urlSlug: "reading", expectedQuestions: 30, label: "リーディング公式サンプル", categories: ["公式サンプル・リーディング"] }], seasons: ["published"], yearRange: { start: 2026, end: 2026 } },
   happa: {
     code: "happa", nameFull: "発破技士免許試験", urlSlug: "happa", level: "specialist",
     sessions: [{
@@ -1083,7 +1084,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
   "shohin-soshoku1": {"code": "shohin-soshoku1", "nameFull": "技能検定 1級商品装飾展示（商品装飾展示作業）学科試験", "urlSlug": "shohin-soshoku1", "level": "advanced", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 50, "label": "学科（A群 真偽法・B群 多肢択一法）", "categories": ["VMD", "ショーウインドウ", "ディスプレイ", "デザイン原理", "パディング", "ピンワーク", "ファッション", "マーケティング", "什器", "動線計画", "包装", "図面・製図", "売場計画", "季節行事", "安全衛生", "布素材", "広告", "店舗業態", "店舗設備", "建築法規", "服飾品", "流通", "消防法規", "照明", "知的財産", "空間表現", "紙", "色彩", "著作権", "衣料品陳列", "衣服", "製造物責任", "観葉植物", "販売促進", "陳列用具", "陳列計画", "食器"]}], "seasons": ["early"], "yearRange": { start: 2025, end: 2025 }},
   "kogaku-glass1": {"code": "kogaku-glass1", "nameFull": "技能検定 1級光学機器製造（光学ガラス研磨作業）学科試験", "urlSlug": "kogaku-glass1", "level": "advanced", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 50, "label": "学科（A群 真偽法・B群 多肢択一法）", "categories": ["保全", "光学", "光学ガラス", "光学材料", "品質管理", "安全衛生", "心取り", "接着", "機械加工", "機械要素", "測定", "潤滑", "環境", "研削", "研磨", "薄膜", "製図", "電気"]}], "seasons": ["early"], "yearRange": { start: 2025, end: 2025 }},
   "sangyo-sharyo1": {"code": "sangyo-sharyo1", "nameFull": "技能検定 1級産業車両整備（産業車両整備作業）学科試験", "urlSlug": "sangyo-sharyo1", "level": "advanced", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 50, "label": "学科（A群 真偽法・B群 多肢択一法）", "categories": ["エンジン", "充電装置", "制動装置", "力学", "動力伝達", "安全法規", "安全装置", "接合", "材料", "材料力学", "機械要素", "油圧", "測定", "潤滑", "点検整備", "熱処理", "環境法規", "蓄電池", "製図", "車両構造", "電動機", "電気"]}], "seasons": ["early"], "yearRange": { start: 2025, end: 2025 }},
-  "yogashi1": {"code": "yogashi1", "nameFull": "技能検定 1級菓子製造（洋菓子製造作業）学科試験", "urlSlug": "yogashi1", "level": "advanced", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 50, "label": "学科（A群 真偽法・B群 多肢択一法）", "categories": ["クリーム", "シュー生地", "チョコレート", "デザイン", "パイ生地", "仕上げ", "包装", "品質管理", "安全衛生", "成形", "栄養", "焼成", "生地", "発酵", "糖類", "膨張剤", "色彩", "製菓材料", "製菓機械", "製菓知識", "食品保存", "食品添加物", "食品衛生", "食品衛生法規", "食品表示", "飴細工", "鶏卵"]}], "seasons": ["late"], "yearRange": { start: 2025, end: 2025 }},
+  "yogashi1": {"code": "yogashi1", "nameFull": "技能検定 1級菓子製造（洋菓子製造作業）学科試験", "urlSlug": "yogashi1", "level": "advanced", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 50, "label": "学科（A群 真偽法・B群 多肢択一法）", "categories": ["クリーム", "シュー生地", "チョコレート", "デザイン", "パイ生地", "仕上げ", "包装", "品質管理", "安全衛生", "成形", "栄養", "焼成", "生地", "発酵", "糖類", "膨張剤", "色彩", "製菓材料", "製菓機械", "製菓知識", "食品保存", "食品添加物", "食品衛生", "食品衛生法規", "食品表示", "飴細工", "鶏卵"]}], "seasons": ["late"], "yearRange": { start: 2024, end: 2025 }},
   "block-kenchiku3": {"code": "block-kenchiku3", "nameFull": "技能検定 3級ブロック建築（コンクリートブロック工事作業）学科試験", "urlSlug": "block-kenchiku3", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 30, "label": "学科（真偽法）", "categories": ["コンクリート", "タイル", "ブロック材料", "仮設", "安全衛生", "工具", "施工", "施工計画", "材料保管", "構造", "法規", "測量", "環境", "製図", "鉄筋", "養生"]}], "seasons": ["early"], "yearRange": { start: 2025, end: 2025 }},
   "block-kenchiku1": {"code": "block-kenchiku1", "nameFull": "技能検定 1級ブロック建築（コンクリートブロック工事作業）学科試験", "urlSlug": "block-kenchiku1", "level": "advanced", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 50, "label": "学科（A群 真偽法・B群 多肢択一法）", "categories": ["かぶり厚さ", "れんが", "コンクリート", "コンクリート施工", "セメント", "タイル", "ブロック材料", "型枠", "基礎", "塀", "墨出し", "安全衛生", "屋根", "工程管理", "帳壁", "施工", "施工図", "木造", "構造", "法規", "測量", "目地", "石工事", "製図", "設計図書", "調合", "配筋", "鉄筋", "鉄筋加工", "電気"]}], "seasons": ["early"], "yearRange": { start: 2025, end: 2025 }},
   "shuzo1": {"code": "shuzo1", "nameFull": "技能検定 1級酒造（清酒製造作業）学科試験", "urlSlug": "shuzo1", "level": "advanced", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 50, "label": "学科（A群 真偽法・B群 多肢択一法）", "categories": ["もろみ管理", "ろ過", "仕込み", "仕込配合", "分析", "原料", "原料処理", "原料米", "品質管理", "安全衛生", "排水処理", "火落菌", "熟成", "特定名称酒", "用水", "精米", "表示", "製成", "製麹", "製麹設備", "設備", "設備計算", "調合", "調合計算", "貯蔵成分", "貯蔵管理", "酒母", "酒税法", "酒造年度", "酵母", "酵母分析", "酵素", "酵素四段", "電気", "電気計算", "麹"]}], "seasons": ["early"], "yearRange": { start: 2025, end: 2025 }},
@@ -3241,7 +3242,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
 },
   "reform-mgr": { code: "reform-mgr", nameFull: "マンションリフォームマネジャー学科試験", urlSlug: "reform-mgr", level: "specialist", sessions: [{ session: "gakka", urlSlug: "gakka", expectedQuestions: 50, label: "学科（未公開）", categories: ["??"] }], seasons: ["annual"], yearRange: { start: 2022, end: 2026 } },
-  "shohi-sodan": { code: "shohi-sodan", nameFull: "消費生活相談員資格試験（マークシート部分）", urlSlug: "shohi-sodan", level: "specialist", sessions: [{ session: "gakka", urlSlug: "gakka", expectedQuestions: 160, label: "マークシート式試験", categories: ["消費生活相談"] }], seasons: ["annual"], yearRange: { start: 2022, end: 2025 } },
+  "shohi-sodan": { code: "shohi-sodan", nameFull: "消費生活相談員資格試験（マークシート部分）", urlSlug: "shohi-sodan", level: "specialist", sessions: [{ session: "gakka", urlSlug: "gakka", expectedQuestions: 160, label: "マークシート式試験", categories: ["消費生活相談"] }], seasons: ["annual"], yearRange: { start: 2022, end: 2026 } },
   jobpass3: {
     code: "jobpass3", nameFull: "ビジネス能力検定 ジョブパス 3級", urlSlug: "jobpass3", level: "basic",
     sessions: [{ session: "gakka", urlSlug: "gakka", expectedQuestions: 35, label: "3級（ペーパー方式）", categories: ["ビジネス常識", "時事・社会", "組織・業務基本", "コミュニケーション手法"] }],
@@ -4569,6 +4570,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
   "kyoin-hiroshima": {
     code: "kyoin-hiroshima", nameFull: "広島県・広島市公立学校教員採用候補者選考試験", urlSlug: "kyoin-hiroshima", level: "advanced",
     sessions: [
+      { session: "senmon-koko-komin", urlSlug: "senmon-koko-komin", expectedQuestions: 2, label: "高等学校 公民科（公開2問）", categories: ["高等学校公民科"] },
       { session: "kyotsu", urlSlug: "kyotsu", expectedQuestions: 22, label: "第1次選考 教職教養", categories: ["教育法規", "教育課程", "教育心理", "学習評価", "特別支援教育", "学校保健", "生徒指導"] },
       { session: "senmon", urlSlug: "senmon", expectedQuestions: 59, label: "教科専門（小学校・小学部）", categories: ["小学校専門・国語", "小学校専門・社会", "小学校専門・算数", "小学校専門・理科", "小学校専門・生活", "小学校専門・音楽", "小学校専門・図画工作", "小学校専門・家庭", "小学校専門・体育", "小学校専門・外国語"] },
       { session: "kyoshoku-sho", urlSlug: "kyoshoku-sho", expectedQuestions: 19, label: "教職教養（小学校・養護・栄養）", categories: ["教育法規", "教育課程", "教育心理", "教育原理", "特別支援教育", "学校保健", "生徒指導"] },
@@ -4579,6 +4581,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
   "kyoin-kobe": {
     code: "kyoin-kobe", nameFull: "神戸市立学校園教員採用選考試験", urlSlug: "kyoin-kobe", level: "advanced",
     sessions: [
+      { session: "senmon-yogo", urlSlug: "senmon-yogo", expectedQuestions: 2, label: "養護教諭（公開2問）", categories: ["養護教諭"] },
         { session: "kyotsu", urlSlug: "kyotsu", expectedQuestions: 50, label: "教職・一般教養", categories: ["教育法規", "教育施策", "生徒指導", "教育史", "教育心理", "特別支援教育", "国語", "算数・数学", "社会", "美術", "音楽", "保健体育", "理科", "英語", "技術", "家庭科", "資料解釈", "判断推理", "数的推理"] },
         { session: "senmon", urlSlug: "senmon", expectedQuestions: 76, label: "専門（小学校）", categories: ["教育課程", "国語", "算数・数学", "社会", "理科", "音楽", "美術", "保健体育", "家庭科", "英語"] },
         { session: "senmon-shogakko-eigo", urlSlug: "senmon-shogakko-eigo", expectedQuestions: 73, label: "専門（小学校・英語コースの独自問題）", categories: ["英語"] },

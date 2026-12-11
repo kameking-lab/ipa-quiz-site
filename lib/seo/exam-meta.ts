@@ -18,6 +18,7 @@ import { publicExamLabel as examLabel } from "@/lib/exam-naming/history";
 import { isIpaTop, ipaTopDescription } from "@/lib/seo/ipa-top";
 
 export const EXAM_DESCRIPTIONS: Partial<Record<ExamCode, string>> = {
+  "toeic-lr-sample": "TOEIC® L&R公式サンプルのリーディング30問を、原文・公式正答・全肢の日本語解説で学べます。本試験の全問ではありません。",
   happa: "発破技士免許試験の2026年10月公表版から6問を部分収録。公式問題・正答と各問の独自解説で学べます。原本の問番号を保持しています。",
   eikenp2: "英検準2級の2026年度第2回・第1回と2025年度第3回、計183問を収録。各回の読解29問・記述2問・リスニング30問を公式問題・正答・音源と独自解説で学べます。",
   "zensho-eco-77": "商業経済検定ビジネス基礎の令和7・6年度（第40・39回）を各50問、計100問収録。公式問題・模範解答と独自解説で学べます。",
@@ -559,6 +560,7 @@ export function examTopDescription(exam: ExamCode, questionCount: number): strin
 }
 
 const EXAM_FULL_NAMES: Record<ExamCode, string> = {
+  "toeic-lr-sample": "TOEIC® Listening & Reading Test 公式サンプル",
   happa: "発破技士免許試験",
   "kaijo-hoan-gakko": "海上保安学校学生採用試験",
   keimukan: "刑務官採用試験",
@@ -1084,6 +1086,7 @@ export function examFullName(exam: ExamCode): string {
 }
 
 const EXAM_META_DESC_DIVERSE: Record<ExamCode, (c: string, y: number, k: number) => string> = {
+  "toeic-lr-sample": (c) => `TOEIC® L&R公式サンプルのリーディング${c}問を収録。原文・公式正答・全肢の日本語解説で学べます。本試験の全問ではありません。`,
   happa: (c) => `発破技士免許試験の2026年10月公表版から${c}問を部分収録。公式正答と全肢の独自解説で学べます。`,
   "kaijo-hoan-gakko": (c) => `海上保安学校学生採用試験の基礎能力試験と学科試験から${c}問を収録。公式正答と全肢の解説で演習できます。`,
   keimukan: (c) => `刑務官採用試験の基礎能力試験から${c}問を収録。公式正答と全肢の解説で演習できます。`,
