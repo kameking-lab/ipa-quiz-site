@@ -1,6 +1,7 @@
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
+import { ExplanationContinuation } from "@/components/quiz/ExplanationContinuation";
 import { PurchaseStatus } from "@/app/billing/PurchaseStatus";
 import { planStartHref, safeQuizReturn, saveQuizReturn } from "@/lib/billing/quiz-return";
 import { resetFunnelEventsForTest } from "@/lib/billing/funnel-client";
@@ -36,19 +37,26 @@ describe("individual question pages count toward the shared daily free 10", () =
     expect(await read(conversions[0][1])).toBe(JSON.stringify({ event: "offer_viewed" }));
   });
   it("leaves the page open while within the quota, for members, and on errors", async () => {
-    for (const response of [
-      Response.json({ question: { id: "q" }, access: { ...access, remaining: 3 } }),
-      Response.json({ question: { id: "q" }, access: { ...access, kind: "pass", remaining: null } }),
-      Response.json({ error: "billing_unavailable", access }, { status: 503 }),
-      Response.json({ error: "not_found", access }, { status: 404 }),
-    ]) {
+    const cases = [
+      [Response.json({ question: { id: "q" }, access: { ...access, remaining: 3 } }), 3],
+      [Response.json({ question: { id: "q" }, access: { ...access, kind: "pass", remaining: null } }), null],
+      [Response.json({ error: "billing_unavailable", access }, { status: 503 }), null],
+      [Response.json({ error: "not_found", access }, { status: 404 }), null],
+    ] as const;
+    for (const [response, remaining] of cases) {
       const fetcher = vi.fn(async () => response);
       vi.stubGlobal("fetch", fetcher);
-      const view = render(<QuestionPracticeGate id="q" enabled><p>本文</p></QuestionPracticeGate>);
+      const view = render(<QuestionPracticeGate id="q" enabled>
+        <p>本文</p>
+        <ExplanationContinuation destinations={{ nextHref: "/ap/2023-spring" }} questionId="q" exam="ap" answered />
+      </QuestionPracticeGate>);
       await waitFor(() => expect(fetcher).toHaveBeenCalled());
       await act(async () => {});
       expect(screen.getByText("本文").closest(".paywalled-question")).not.toHaveAttribute("hidden");
       expect(screen.queryByRole("heading", { name: "今日の無料10問はここまで" })).toBeNull();
+      if (remaining !== null) expect(screen.getByText(`今日あと${remaining}問無料`)).toBeVisible();
+      else expect(screen.queryByText(/今日あと/)).toBeNull();
+      expect(fetcher).toHaveBeenCalledTimes(1);
       view.unmount();
     }
   });

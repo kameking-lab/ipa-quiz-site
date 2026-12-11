@@ -31,6 +31,7 @@ import { isNumericAnswerCorrect } from "@/lib/questions/numeric";
 import { ChoiceButton } from "./ChoiceButton";
 import { AfternoonEssayHint } from "./AfternoonEssayHint";
 import { useQuizChoiceRoving } from "@/lib/a11y/use-quiz-choice-roving";
+import { ExplanationContinuation, type ExplanationDestinations } from "./ExplanationContinuation";
 import { ExplanationCard } from "./ExplanationCard";
 import { AnswerStudyShare, PlanCompletionShare, useAnswerStudyMoment } from "@/components/StudyAchievements";
 import { StudyReviewAfterResult } from "@/components/StudyReviewAfterResult";
@@ -47,6 +48,8 @@ import { comboLevel } from "@/lib/motivation/combo";
 import { recordSessionAnswer, sessionScore } from "@/lib/motivation/session";
 import { recordStudyOnDate } from "@/lib/motivation/heatmap";
 import { useQuestionActivity } from "@/lib/study-plan/use-question-activity";
+import { finishExplanationContinuation, trackExplanationContinuation, type ContinuationVariant } from "@/lib/analytics/explanation-continuation";
+import type { TopicContinuation } from "@/lib/questions/question-topic-practice";
 import { posthogCapture } from "@/lib/posthog";
 import { observeJourney } from "@/lib/billing/journey-client";
 import { readSettings } from "@/lib/storage/settings";
@@ -89,6 +92,9 @@ interface Props {
   managesPracticeGrant?: boolean;
   answerPending?: boolean;
   practiceBreaks?: boolean;
+  explanationDestinations?: ExplanationDestinations;
+  sessionNextQuestionId?: string;
+  topicContinuation?: TopicContinuation;
 }
 
 
@@ -116,6 +122,9 @@ function ScoredQuizPlayer({
   quiet = false,
   answerPending = false,
   practiceBreaks = false,
+  explanationDestinations,
+  sessionNextQuestionId,
+  topicContinuation,
 }: Props) {
   const pet = usePetLearning();
   const router = useRouter();
@@ -179,6 +188,10 @@ function ScoredQuizPlayer({
     return () => cancelAnimationFrame(frame);
   }, [revealed, question?.id]);
 
+  React.useEffect(() => {
+    if (questionId && !answerPending) finishExplanationContinuation(questionId);
+  }, [questionId, answerPending]);
+
   // 最初の問題がロードされた瞬間に quiz_started を一度だけ送信
   React.useEffect(() => {
     if (quizStartedFiredRef.current || !question || isReferenceOnlyQuestionId(question.id)) return;
@@ -221,9 +234,27 @@ function ScoredQuizPlayer({
     onPrevious();
   }, [answerPending, index, onPrevious, leaveQuestion]);
 
-  const goNext = React.useCallback(() => {
+  const goNext = React.useCallback((variant: ContinuationVariant) => {
     if (answerPending || breakScore !== null) return;
+    if (questionId) {
+      const nextQuestionId = explanationDestinations?.nextQuestionId ?? sessionNextQuestionId;
+      let destination = explanationDestinations?.nextHref;
+      if (!destination && nextQuestionId) {
+        const url = new URL(location.href);
+        url.searchParams.set("question", nextQuestionId);
+        destination = url.pathname + url.search;
+      }
+      if (destination) trackExplanationContinuation({
+        action: nextQuestionId ? "next_question" : "paper_index",
+        variant, exam: question?.exam ?? exam, questionId, destination, nextQuestionId,
+        answered: finalizedAttempts.current.has(questionId),
+      });
+    }
     leaveQuestion();
+    if (explanationDestinations) {
+      router.push(explanationDestinations.nextHref);
+      return;
+    }
     if (index + 1 >= total) {
       onFinish?.();
       setCompleted(true);
@@ -239,7 +270,7 @@ function ScoredQuizPlayer({
       }
     }
     onNext();
-  }, [answerPending, breakScore, index, total, onNext, onFinish, leaveQuestion, practiceBreaks, revealed, stats.answered, breakAds]);
+  }, [answerPending, breakScore, index, total, onNext, onFinish, leaveQuestion, practiceBreaks, revealed, stats.answered, breakAds, explanationDestinations, router, sessionNextQuestionId, questionId, question?.exam, exam]);
 
   const commitAnswer = React.useCallback(
     (selection: string, correct: boolean, petAnswer: Extract<PetLearningSubmission, { source: "question" }>["answer"], nativeBResult?: NativeBGrade) => {
@@ -356,7 +387,7 @@ function ScoredQuizPlayer({
         if ((e.target === document.body || e.target === document || e.target === window) &&
           (e.key === "Enter" || e.key === " " || e.key === "ArrowRight")) {
           e.preventDefault();
-          goNext();
+          goNext("keyboard");
           return;
         }
       }
@@ -392,7 +423,7 @@ function ScoredQuizPlayer({
     if (dx < 0 && index + 1 < total && (onPrevious || revealed)) {
       suppressClickUntil.current = Date.now() + 400;
       e.preventDefault();
-      goNext();
+      goNext("swipe");
     } else if (dx > 0 && index > 0 && onPrevious) {
       suppressClickUntil.current = Date.now() + 400;
       e.preventDefault();
@@ -405,7 +436,7 @@ function ScoredQuizPlayer({
   const renderNavigation = (showNext: boolean) => onPrevious && (
     <nav aria-label="問題の移動" className="sticky bottom-0 z-20 mx-auto flex w-full max-w-2xl gap-3 border-t border-border bg-card p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
       <Button variant="outline" className="min-h-12 flex-1" disabled={index === 0 || answerPending} onClick={goPrevious}>前の問題</Button>
-      {showNext && <Button variant="primary" className="min-h-12 flex-1" disabled={answerPending} onClick={goNext}>{isLastQuestion ? nextLabel : "次の問題"}</Button>}
+      {showNext && <Button variant="primary" className="min-h-12 flex-1" disabled={answerPending} onClick={() => goNext("quiz_navigation")}>{isLastQuestion ? nextLabel : "次の問題"}</Button>}
     </nav>
   );
 
@@ -475,10 +506,21 @@ function ScoredQuizPlayer({
           key={question.id}
           question={question}
           defaultOpen={revealed}
+          showExplanation={!explanationDestinations}
           onReveal={open => updateAnswer({ revealed: open })}
-          onNext={!onPrevious || revealed ? goNext : undefined}
+          onNext={!explanationDestinations && !topicContinuation && (!onPrevious || revealed) ? () => goNext("explanation_footer") : undefined}
           nextLabel={nextLabel}
         />}
+        {!answerPending && explanationDestinations && <>
+          <section aria-label="解説" className="rounded-2xl border border-border bg-card p-5">
+            <Markdown>{displayQuestionExplanation(question, question.explanation)}</Markdown>
+          </section>
+          <ExplanationContinuation destinations={explanationDestinations} questionId={question.id} exam={question.exam} onNavigate={leaveQuestion} />
+        </>}
+        {!answerPending && revealed && !explanationDestinations && topicContinuation && (
+          <ExplanationContinuation topic={topicContinuation} questionId={question.id} exam={question.exam}
+            onNext={() => goNext("explanation_footer")} nextLabel={nextLabel} onNavigate={leaveQuestion} />
+        )}
         {renderNavigation(!revealed)}
       </main>
     );
@@ -495,7 +537,9 @@ function ScoredQuizPlayer({
         </div>
         <section aria-label="解説" className="space-y-4 rounded-2xl border border-border bg-card p-5">
           <Markdown>{displayQuestionExplanation(question, question.explanation)}</Markdown>
-          <Button onClick={goNext} className="min-h-11">{nextLabel}</Button>
+          {explanationDestinations
+            ? <ExplanationContinuation destinations={explanationDestinations} questionId={question.id} exam={question.exam} onNavigate={leaveQuestion} />
+            : <Button onClick={() => goNext("explanation_footer")} className="min-h-11">{nextLabel}</Button>}
         </section>
         {renderNavigation(false)}
       </main>
@@ -653,11 +697,14 @@ function ScoredQuizPlayer({
                   nativeBResult={nativeBResult}
                   selected={selectionLabel}
                   isCorrect={isCorrect}
-                  onNext={goNext}
+                  onNext={() => goNext("explanation_footer")}
                   nextLabel={nextLabel}
+                  continuation={explanationDestinations ? { destinations: explanationDestinations, onNavigate: leaveQuestion } : undefined}
+                  topic={topicContinuation}
+                  onTopicNavigate={leaveQuestion}
+                  explanationEndRef={explanationEndRef}
                 />
                 {revealed && <AnswerStudyShare moment={moment} id={question.id} path={questionPagePath(question)} title={questionShareTitle(question.question)} />}
-                <span ref={explanationEndRef} aria-hidden="true" className="block h-px" />
               </div>
             )}
 

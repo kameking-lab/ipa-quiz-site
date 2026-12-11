@@ -61,7 +61,7 @@ test("year list starts the chosen question without revealing its answer", async 
   await expect(preparedResult).toBeHidden();
   await expect(preparedResult).toHaveAttribute("aria-hidden", "true");
   await expect(preparedResult).toHaveAttribute("inert", "");
-  await expect(page.getByRole("heading", { name: "各選択肢の解説", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "選択肢ごとの解説", exact: true })).toHaveCount(0);
 });
 
 test("challenge direct access requires a qualification", async ({ page }) => {

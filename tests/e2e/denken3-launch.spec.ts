@@ -41,6 +41,6 @@ test("official-summary paper discloses its explanation scope", async ({ page }) 
   await expect(page.getByText("公式正答と一般解説").first()).toBeVisible();
   await expect(page.getByRole("radio")).toHaveCount(5);
   await page.getByRole("radio", { name: /選択肢 \(3\)/ }).click();
-  await expect(page.getByText(/正答は \(3\)/)).toBeVisible();
+  await expect(page.getByRole("group", { name: "採点結果" }).getByText(/^正解: \(3\)(?:$| —)/)).toBeVisible();
   await expect(page.getByRole("heading", { name: "各選択肢の解説" })).toHaveCount(0);
 });

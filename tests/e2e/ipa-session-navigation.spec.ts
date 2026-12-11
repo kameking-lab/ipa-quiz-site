@@ -98,12 +98,13 @@ for (const [year, session, number] of [
     await page.getByRole("radio", { name: new RegExp(`^選択肢 ${wrong}:`) }).click();
     const explanation = page.getByRole("region", { name: "不正解の解説", exact: true });
     await expect(explanation).toBeVisible();
-    const selected = explanation.getByRole("region", { name: "あなたが選んだ誤答の理由" });
-    await expect(selected).toContainText(question.choiceExplanations![wrong as keyof typeof question.choiceExplanations]!);
     const allChoices = explanation.getByRole("region", { name: "選択肢ごとの解説" });
-    const remaining = Object.entries(question.choiceExplanations!).filter(([key]) => key !== wrong);
-    await expect(allChoices.locator("dd")).toHaveCount(remaining.length);
-    for (const [, reason] of remaining) await expect(allChoices).toContainText(reason!);
+    const selected = allChoices.locator('[data-selected-choice="true"]');
+    await expect(selected).toContainText("あなたが選んだ誤答の理由");
+    await expect(selected).toContainText(question.choiceExplanations![wrong as keyof typeof question.choiceExplanations]!);
+    const reasons = Object.values(question.choiceExplanations!);
+    await expect(allChoices.locator("dd")).toHaveCount(reasons.length);
+    for (const reason of reasons) await expect(allChoices).toContainText(reason!);
     await expect(explanation.locator('a[href$="_qs.pdf"]')).toHaveAttribute("href", question.sourcePdfUrl);
     await page.goBack();
     await expect(page).toHaveURL(paperPath);

@@ -39,7 +39,7 @@ test.describe("介護福祉士 第34回〜第38回", () => {
     await expect(choices.first()).toHaveAccessibleName(/^選択肢 1:/);
     await choices.nth(4).click();
     await expect(page.getByText("正解！").first()).toBeVisible();
-    await expect(page.getByText(/正答は 5/).first()).toBeVisible();
+    await expect(page.getByRole("group", { name: "採点結果" }).getByText(/^正解: 5(?:$| —)/).first()).toBeVisible();
     await expect(page.getByText(/社会福祉振興・試験センターとは関係ありません/).filter({ visible: true }).first()).toBeVisible();
   });
 

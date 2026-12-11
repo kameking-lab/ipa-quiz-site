@@ -13,20 +13,36 @@ function safeHttpsUrl(value: string | undefined): string | undefined {
   }
 }
 
+export function QuestionSupplementaryExplanation({ question }: { question: Question }) {
+  if (!question.explanationSections?.length) return null;
+  return (
+    <section aria-label="補足解説" className="space-y-3 text-sm leading-relaxed">
+      {question.explanationSections.map((section, index) => (
+        <div key={`${index}-${section.label}`} className="rounded-lg border border-border p-3">
+          <h3 className="font-semibold">{questionFormatCopy(section.label)}</h3>
+          <QuestionBody text={questionFormatCopy(section.text)} />
+        </div>
+      ))}
+    </section>
+  );
+}
+
 /** Printed source and independently written commentary remain separate. */
 export function QuestionSourcePresentation({
   question,
   phase,
+  includeExplanation = true,
 }: {
   question: Question;
   phase: "before" | "after";
+  includeExplanation?: boolean;
 }) {
   const original = question.originalContent;
   const originalChoices = Object.entries(original?.choices ?? {});
   const source = question.sourcePresentation;
   const notice = question.questionNotice;
-  const sections = question.explanationSections ?? [];
-  if (!original && !source && !notice && sections.length === 0) return null;
+  const showExplanation = phase === "after" && includeExplanation && !!question.explanationSections?.length;
+  if (!original && !source && !notice && !showExplanation) return null;
 
   return (
     <div className="space-y-3 text-sm leading-relaxed" data-source-presentation={phase}>
@@ -82,16 +98,7 @@ export function QuestionSourcePresentation({
           )}
         </section>
       )}
-      {phase === "after" && sections.length > 0 && (
-        <section aria-label="補足解説" className="space-y-3">
-          {sections.map((section, index) => (
-            <div key={`${index}-${section.label}`} className="rounded-lg border border-border p-3">
-              <h3 className="font-semibold">{questionFormatCopy(section.label)}</h3>
-              <QuestionBody text={questionFormatCopy(section.text)} />
-            </div>
-          ))}
-        </section>
-      )}
+      {showExplanation && <QuestionSupplementaryExplanation question={question} />}
       {source && (
         <aside aria-label="原問の出典と加工表示" className="rounded-lg border border-border bg-muted/40 p-3 text-xs">
           <p>出典: {source.documentTitle}</p>
