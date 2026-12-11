@@ -23,7 +23,7 @@ import {
 
 const PAPERS_DIR = join(process.cwd(), "data", "exam-library", "papers");
 
-const paperCache = new Map<string, readonly ExamQuestion[] | null>();
+const paperCache = new Map<string, readonly ExamQuestion[]>();
 
 function paperFile(id: string): string | null {
   if (!EXAM_ID_PATTERN.test(id) || !findExamEntry(id)) return null;
@@ -36,7 +36,8 @@ export function loadExamPaper(id: string): readonly ExamQuestion[] | null {
   if (peFirst) return peFirst;
   const survey = loadSurveyAssistantPaper(id);
   if (survey) return survey;
-  if (paperCache.has(id)) return paperCache.get(id) ?? null;
+  const cached = paperCache.get(id);
+  if (cached) return cached;
   const file = paperFile(id);
   let questions: readonly ExamQuestion[] | null = null;
   if (file) {
@@ -65,8 +66,8 @@ export function loadExamPaper(id: string): readonly ExamQuestion[] | null {
       questions = null;
     }
   }
-  // カタログ外IDはキャッシュしない（任意文字列でMapを肥大化させない）
-  if (file) paperCache.set(id, questions);
+  // 読み込み失敗は次のリクエストで再試行する。
+  if (questions) paperCache.set(id, questions);
   return questions;
 }
 

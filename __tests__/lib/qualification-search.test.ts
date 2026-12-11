@@ -39,6 +39,7 @@ const cases: readonly (readonly [string, ...string[]])[] = [
   ["ぎょうせい", "gyosei"],
   ["えいせい", "dai-1-shu-eisei-kanrisha", "dai-2-shu-eisei-kanrisha"],
   ["衛生管理者第二種", "dai-2-shu-eisei-kanrisha"],
+  ["はっぱぎし", "happa-gishi"],
   ["おつよん", "kikenbutsu-otsu4", "shobo-setsubishi-otsu4"],
   ["乙４", "kikenbutsu-otsu4", "shobo-setsubishi-otsu4"],
   ["消防設備士・甲四", "shobo-setsubishi-kou4"],

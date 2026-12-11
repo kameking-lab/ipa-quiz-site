@@ -1,3 +1,4 @@
+import { ExamQuestionLinks } from "@/components/seo/ExamQuestionLinks";
 import { NextExamSchedule } from "@/components/exam/NextExamSchedule";
 import { ExamListeningLink } from "@/components/youtube/ExamListeningLink";
 import { formatExamSearchMetadata } from "@/lib/seo/exam-search-metadata";
@@ -75,6 +76,7 @@ export default function Denken3Page() {
           </Link>;
         })}</div>
       </section>
+      <ExamQuestionLinks exam="denken3" />
       <ExamYearArchiveLinks exam="denken3" featured={{
         href: "/denken3?year=2026&season=first#denken3-subjects",
         label: `${denken3NativeSittingLabel(latestSitting)}の問題一覧`,

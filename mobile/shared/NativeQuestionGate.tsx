@@ -1,11 +1,12 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { nativeClient } from "./contracts";
 import { fetchPracticeQuestion } from "@/lib/billing/guest-client";
 import Link from "@/components/navigation/IntentLink";
 import { PracticeDailyLimit } from "@/components/quiz/PracticeTransition";
-import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
+import { PracticeGateQuestion, QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
 import { recordExam } from "@/lib/me/records";
+import { finishExplanationContinuation } from "@/lib/analytics/explanation-continuation";
 interface Permission { id: string; allowed: boolean; error: string }
 export function useNativeQuestionGrant(id?: string, paper?: string, cacheOnlineGrants = false) {
   const grantedIds = useRef(new Set<string>());
@@ -40,7 +41,7 @@ export function useNativeQuestionGrant(id?: string, paper?: string, cacheOnlineG
   // questions, missing rights) replaces it; offline/unknown never blocks.
   const error=permission.id===id?permission.error:"";
   const blocked=!!error && (error==="daily_limit" || (typeof location!=="undefined" && location.protocol==="capacitor:"));
-  return { allowed:!nativeClient() || !id || !blocked, error, retry:()=>setAttempt(n=>n+1) };
+  return { allowed:!nativeClient() || !id || !blocked, confirmed:permission.id===id && permission.allowed, error, retry:()=>setAttempt(n=>n+1) };
 }
 export function NativeAccessState({ permission, exam }: { permission: ReturnType<typeof useNativeQuestionGrant>; exam?: string | null }) {
   // Legacy players keep keyboard handlers while their content is gated.
@@ -53,7 +54,15 @@ export function NativeAccessState({ permission, exam }: { permission: ReturnType
 }
 /** webQuota: a standalone study page (essay, reader) that also counts toward the web's shared daily free 10. */
 export function NativeQuestionGate({id,paper,webQuota=false,children}:{id?:string;paper?:string;webQuota?:boolean;children:ReactNode}) {
-  const permission=useNativeQuestionGrant(id,paper);
+  const pageQuestion = useContext(PracticeGateQuestion);
+  const covered = pageQuestion === id && (typeof location === "undefined" || location.protocol !== "capacitor:");
+  const permission=useNativeQuestionGrant(covered ? undefined : id,paper);
+  useEffect(() => {
+    if (covered || !webQuota || !id || !nativeClient()) return;
+    if (permission.confirmed) finishExplanationContinuation(id);
+    else if (permission.error === "daily_limit") finishExplanationContinuation(id, false);
+  }, [covered, webQuota, id, permission.confirmed, permission.error]);
+  if (covered) return children;
   const exam=id ? recordExam(id) : null;
   // Web: same quota as /q pages (full text for crawlers, declared paywalled). Players inside an already-counted page leave webQuota off.
   if(!nativeClient()) return webQuota && id ? <QuestionPracticeGate id={id} exam={exam ?? undefined} paper={paper} enabled declarePaywall>{children}</QuestionPracticeGate> : children;

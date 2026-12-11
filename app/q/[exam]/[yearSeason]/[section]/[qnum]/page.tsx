@@ -1,16 +1,23 @@
+import { questionAfterChoicesSlot } from "@/lib/ads/web-ads";
+import { QuestionAfterChoicesAd } from "@/components/ads/QuestionAfterChoicesAd";
+import { ViewTracker } from "@/components/analytics/ViewTracker";
+import { QuestionDiscoveryLinks } from "@/components/analytics/QuestionDiscoveryLinks";
 import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { questionSearchGraph } from "@/lib/seo/search-breadcrumbs";
 import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
 import { isSelfReviewedDescriptiveQuestion } from "@/lib/questions/descriptive";
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { BILLING_SAMPLE_ID } from "@/lib/billing/sample";
-import { practiceGateEnabled } from "@/lib/billing/practice-access";
+import { practiceGateEnabled, scheduledPracticeGateStart } from "@/lib/billing/practice-access";
+import { FixedQuestionNextLink } from "@/components/quiz/ExplanationContinuation";
 import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
 import { ContentPage } from "@/mobile/server/ContentPage";
-import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
+import { displayQuestionExplanation, questionExplanationParts } from "@/lib/questions/explanation-display";
+import { questionTopicContinuation } from "@/lib/questions/question-topic-practice";
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
 import { QuestionFigures } from "@/components/quiz/QuestionFigures";
 import { hasUnrenderableContent } from "@/lib/questions/content-quality";
+import { getChoiceKeys } from "@/lib/questions/answers";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/SiteLink";
 import { notFound, redirect } from "next/navigation";
@@ -20,7 +27,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-import { questionPageCanonicalPath, questionPageCrossExam, questionPageExamPool } from "@/lib/questions/question-page-data";
+import { questionPageCanonicalPath, questionPageCrossExam, questionPageExamPool, questionPageImageSizes } from "@/lib/questions/question-page-data";
 import { getRelatedBlogPosts } from "@/lib/blog/related-content";
 import { isPlaceholderExplanation, isPracticeReadyQuestion } from "@/lib/questions/filter";
 import {
@@ -28,8 +35,8 @@ import {
   getSameExamRelatedQuestions,
   getSessionNeighbors,
 } from "@/lib/questions/related";
-import type { ChoiceKey, ExamCode, Question } from "@/lib/questions/types";
-import { choiceDisplayLabel, questionNumberForLearner } from "@/lib/questions/display";
+import type { ExamCode, Question } from "@/lib/questions/types";
+import { questionNumberForLearner } from "@/lib/questions/display";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import {
   findQuestionByRoute,
@@ -43,7 +50,7 @@ import { questionHeadingContext, questionSnippet, questionTitle, questionSocialT
 import { questionSearchText, searchExcerpt } from "@/lib/seo/question-search-text";
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { hasCuratedLearningRelations } from "@/lib/term-relations/curated-origins";
-import { QuestionPageAnswerCard } from "@/components/quiz/QuestionAnswerCard";
+import { QuestionPageAnswerCard, QuestionPageExplanation } from "@/components/quiz/QuestionAnswerCard";
 import { RememberOfflineQuestion } from "@/components/offline/RememberOfflineQuestion";
 import { offlineQuestionLink } from "@/lib/pwa/offline-questions";
 import { DescriptiveAnswerCard } from "@/components/quiz/DescriptiveAnswerCard";
@@ -51,9 +58,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { QuestionVideoExplanation } from "@/components/youtube/VideoExplanations";
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { Badge } from "@/components/ui/badge";
-import { ExplanationLayers } from "@/components/quiz/ExplanationLayers";
-import { QuestionBody, QuestionInlineText } from "@/components/quiz/QuestionBody";
-import { QuestionSourcePresentation } from "@/components/quiz/QuestionSourcePresentation";
+import { QuestionBody } from "@/components/quiz/QuestionBody";
+import { QuestionChoiceExplanations } from "@/components/quiz/QuestionChoiceExplanations";
+import { QuestionSourcePresentation, QuestionSupplementaryExplanation } from "@/components/quiz/QuestionSourcePresentation";
 import { AppStorePromo } from "@/components/app-store/AppStorePromo";
 import { AiTransparencyDisclaimer } from "@/components/quiz/AiTransparencyDisclaimer";
 import { AfternoonEssayHint } from "@/components/quiz/AfternoonEssayHint";
@@ -74,7 +81,9 @@ import { questionShareImage } from "@/lib/sharing/links";
 // 17-23 min Vercel build (plus the output/upload of every generated file).
 // Rendering on demand moves that work to the first visit (a few hundred ms).
 export const dynamicParams = true;
-export const revalidate = 604800; // 7 days; question content changes with deployments.
+// The corpus ships with the deployment, but a scheduled practice gate can
+// change which answers are public during its lifetime.
+export const revalidate = 604800;
 
 export async function generateStaticParams(): Promise<QuestionRouteParams[]> {
   return [];
@@ -173,7 +182,7 @@ export default async function QuestionPage({
   const practiceReady = isPracticeReadyQuestion(q);
   if (!practiceReady && !(isReferenceOnlyQuestionId(q.id) && !q.needsReview && !hasUnrenderableContent(q))) notFound();
 
-  const answerKeys = Array.isArray(q.answer) ? q.answer : [q.answer];
+  const imageSizes = await questionPageImageSizes(q);
   const questionNumber = questionNumberForLearner(q);
   const questionContext = questionHeadingContext(q);
   const showRealExplanation = !isPlaceholderExplanation(q);
@@ -219,7 +228,15 @@ export default async function QuestionPage({
   // category groups (AP/FE/IP/SG shared curriculum) so the rail still seeds
   // cross-exam internal links from /q instead of staying empty. Indexable
   // targets only — never links to needsReview (404) or placeholder pages.
-  const { questions: crossExamByTopic, mode: crossExamMode } = questionPageCrossExam(q, 5);
+  const canonicalPath = questionPageCanonicalPath(q);
+  const relatedPaths = new Set([canonicalPath, ...related.map(questionPagePath), ...otherYearsSameCategory.map(questionPagePath)]);
+  const { questions: crossExamCandidates, mode: crossExamMode } = questionPageCrossExam(q, 5);
+  const crossExamByTopic = crossExamCandidates.filter(candidate => {
+    const path = questionPageCanonicalPath(candidate);
+    if (relatedPaths.has(path)) return false;
+    relatedPaths.add(path);
+    return true;
+  });
 
   const relatedBlogPosts = getRelatedBlogPosts(q.exam, 4, [q.category, ...q.topicTags]);
   const learningOrigin = { kind: "question", id: q.id } as const;
@@ -230,7 +247,7 @@ export default async function QuestionPage({
   // Structured-data identities follow rel=canonical. The visible page, links,
   // breadcrumbs and quiz return target continue to use q, preserving the exam
   // context in which the visitor opened this shared morning-I question.
-  const canonicalPageUrlAbs = `${SITE_BASE_URL}${questionPageCanonicalPath(q)}`;
+  const canonicalPageUrlAbs = `${SITE_BASE_URL}${canonicalPath}`;
   const requestedPageUrlAbs = `${SITE_BASE_URL}${questionPagePath(q)}`;
 
   const breadcrumbItems = questionBreadcrumbItems(q, requestedPageUrlAbs);
@@ -239,45 +256,35 @@ export default async function QuestionPage({
   const gateEnabled = questionPracticeGate();
   const jsonLd = questionSearchGraph(breadcrumbItems, canonicalPageUrlAbs, gateEnabled === true && !hasPublicAnswer(q, gateEnabled));
   const hasAnswerCard = (q.type === "native-b" || q.type === "numeric" || q.choices) && !hasUnrenderableContent(q);
+  const hasChoices = (q.type === "multiple-choice" || q.type === "ordering") && getChoiceKeys(q.choices).length > 0;
+
+  const destinations = { nextHref, nextQuestionId: next?.id, topic: questionTopicContinuation(q, examPool) };
+  const showAnswerResult = hasAnswerCard && !isReferenceOnlyQuestionId(q.id);
+  const { reason, body } = showAnswerResult
+    ? questionExplanationParts(q)
+    : { reason: undefined, body: displayQuestionExplanation(q, q.explanation) };
 
   const explanation = (
-    <section id="explanation" aria-label="解説" className="p3-listed mt-4 scroll-mt-20 p-3.5">
-      <h2 className="mb-3 text-xl font-bold">解説</h2>
+    <>
       {showRealExplanation ? (
-        <>
-          <ExplanationLayers explanation={displayQuestionExplanation(q, q.explanation, Boolean(hasAnswerCard))} />
-          {q.choiceExplanations && q.choices && (
-            <div className="mt-6">
-              <h3 className="mb-2 font-bold text-foreground">各選択肢の解説</h3>
-              <dl className="divide-y divide-hairline text-sm leading-[1.75]">
-                {Object.entries(q.choices).map(([key, choice]) => (
-                  <div key={key} className={`grid grid-cols-[26px_minmax(0,1fr)] gap-2 rounded-lg py-2.5 px-2 ${answerKeys.includes(key as ChoiceKey) ? "bg-success-soft" : ""}`}>
-                    <dt className="font-bold text-primary">{choiceDisplayLabel(q, key as ChoiceKey)}</dt>
-                    <dd>
-                      <div className="font-medium text-foreground"><QuestionBody text={choice} /></div>
-                      <p className="mt-1 text-muted-foreground">
-                        <QuestionInlineText text={displayQuestionExplanation(q, q.choiceExplanations?.[key as ChoiceKey])} linkReferences />
-                      </p>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          )}
-        </>
+        body && <div className="selectable-content mt-3 text-base leading-[1.85]">
+          <QuestionBody text={body} linkReferences />
+        </div>
       ) : (
         <div className="flex items-start gap-2.5 rounded-lg bg-warning-soft p-4 text-sm text-warning-soft-foreground">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-          <span>
-            解説は準備中です。AI コパイロットに詳しい解説を依頼してください。
-          </span>
+          <span>解説は準備中です。AI コパイロットに詳しい解説を依頼してください。</span>
         </div>
       )}
-
+      <QuestionSupplementaryExplanation question={q} />
+    </>
+  );
+  const explanationSupplement = (
+    <>
       <QuestionVideoExplanation question={{ id: q.id, qNumber: q.qNumber }} />
-      <QuestionSourcePresentation question={q} phase="after" />
+      <QuestionSourcePresentation question={q} phase="after" includeExplanation={false} />
       <AppStorePromo className="print:hidden mt-4" />
-    </section>
+    </>
   );
   const selfReviewed = isSelfReviewedDescriptiveQuestion(q);
   const source = !selfReviewed && <AiTransparencyDisclaimer question={q} />;
@@ -292,20 +299,21 @@ export default async function QuestionPage({
       )}
     <main data-study-presence-exam={q.exam} className={`${styles.questionPage} p3-page p3-question study-column`}>
       <JsonLd data={jsonLd} />
+      <ViewTracker key={`view-${q.id}`} event="question_page_viewed" props={{ exam: q.exam, questionId: q.id, layout_variant: "compact_question_v1" }} />
       <RememberOfflineQuestion link={offlineQuestionLink(q)} />
 
       {/* Breadcrumb — no viewport prefetch: rarely clicked, and each prefetch
           downloads another page's RSC payload on every question view. */}
       <nav
         aria-label="パンくずリスト"
-        className="mb-1 text-xs text-muted-foreground"
+        className="mb-1 overflow-x-auto text-xs text-muted-foreground"
       >
-        <ol className="flex flex-wrap items-center gap-1.5">
+        <ol className="flex w-max items-center gap-1.5 whitespace-nowrap">
           <li>
             <Link
               href={breadcrumbItems[0].href}
               prefetch={false}
-              className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4 transition hover:text-foreground"
+              className="inline-flex min-h-8 items-center px-1 underline underline-offset-4 transition hover:text-foreground sm:min-h-11"
             >
               {breadcrumbItems[0].name}
             </Link>
@@ -317,7 +325,7 @@ export default async function QuestionPage({
             <Link
               href={breadcrumbItems[1].href}
               prefetch={false}
-              className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4 transition hover:text-foreground"
+              className="inline-flex min-h-8 items-center px-1 underline underline-offset-4 transition hover:text-foreground sm:min-h-11"
             >
               {breadcrumbItems[1].name}
             </Link>
@@ -329,7 +337,7 @@ export default async function QuestionPage({
             <Link
               href={breadcrumbItems[2].href}
               prefetch={false}
-              className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4 transition hover:text-foreground"
+              className="inline-flex min-h-8 items-center px-1 underline underline-offset-4 transition hover:text-foreground sm:min-h-11"
             >
               {breadcrumbItems[2].name}
             </Link>
@@ -344,13 +352,13 @@ export default async function QuestionPage({
       </nav>
 
       {/* Header */}
-      <header className="p3-landscape p3-hero p3-question-hero mb-3" data-auto-ad-keep-clear="question-hero">
+      <header className="p3-landscape p3-hero p3-question-hero mb-2" data-auto-ad-keep-clear="question-hero">
         <div className="min-w-0 self-center">
         <h1 className="font-semibold leading-tight text-foreground">
           <span className="block text-[13px] text-muted-foreground">{questionContext}</span>{" "}
-          <span className="mt-1 block font-display text-[32px] font-semibold tabular-nums">{questionNumber}</span>
+          <span className="block text-xl font-semibold tabular-nums sm:text-[32px]">{questionNumber}</span>
         </h1>
-        <p className="mt-1 text-[13px] text-muted-foreground">{categoryLabel}</p>
+        <p className="text-xs text-muted-foreground">{categoryLabel}</p>
         {(q.explanationCoverage === "official-summary" || q.isCalculation) && (
           <div className="mt-2 flex flex-wrap gap-2 text-xs">
             {q.explanationCoverage === "official-summary" && <Badge variant="outline">公式正答と一般解説</Badge>}
@@ -365,14 +373,14 @@ export default async function QuestionPage({
       {hasUnrenderableContent(q) && (
         <aside
           aria-label="図表に関する注釈"
-          className="mb-3 flex items-start gap-2.5 rounded-xl border border-amber-300/70 bg-amber-50 p-3.5 text-[13px] leading-relaxed text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-100"
+          className="mb-3 flex items-start gap-2 rounded-xl border border-amber-300/70 bg-amber-50 p-2.5 text-[13px] leading-relaxed text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-100"
         >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-          <div className="space-y-1">
+          <div className="flex flex-wrap items-baseline gap-x-2">
             <p>
               この問題の図表は原典でご覧ください。このページでは採点しません。
             </p>
-            <a href="#question-source" className="inline-flex min-h-11 items-center font-semibold underline">原典で図表を見る</a>
+            <a href="#question-source" className="inline-flex min-h-8 items-center font-semibold underline">原典で図表を見る</a>
           </div>
         </aside>
       )}
@@ -380,7 +388,14 @@ export default async function QuestionPage({
       {/* Question, answer and explanation: past the shared daily free 10 a person
           sees the limit screen here instead (crawlers keep the full text; the
           part is declared paywalled in JSON-LD — flexible sampling). */}
-      <QuestionPracticeGate id={q.id} exam={q.exam} enabled={gateEnabled ?? false}>
+      <QuestionPracticeGate
+        key={q.id}
+        id={q.id}
+        exam={q.exam}
+        enabled={gateEnabled ?? false}
+        startsAt={gateEnabled === false ? scheduledPracticeGateStart() : undefined}
+        reserveHeight
+      >
       <section
         aria-label="問題文"
         data-auto-ad-keep-clear="question-body"
@@ -391,12 +406,12 @@ export default async function QuestionPage({
             法令基準日: {q.lawReferenceDate}（この日の制度で解答）
           </p>
         )}
-        <QuestionSourcePresentation question={q} phase="before" />
+        <QuestionSourcePresentation question={q} phase="before" compactSource />
         <QuestionBody text={q.question} />
         {q.questionAudioUrl ? (
           <audio key={q.id} src={q.questionAudioUrl} controls preload="none" aria-label="聞き取り音声" className="my-3 w-full" />
         ) : null}
-        <QuestionFigures question={q} />
+        <QuestionFigures question={q} imageSizes={imageSizes} />
       </section>
 
       {/* Choices + solve-in-place. The choice text ships in the prerendered
@@ -404,28 +419,34 @@ export default async function QuestionPage({
           adds the grading interaction so a search visitor can answer right here
           instead of hopping to /quiz (致命傷⑤). */}
       {hasAnswerCard && (
-        <section aria-label={q.type === "native-b" ? "五つの空欄と解答" : q.type === "numeric" ? "数値記入と解答" : "選択肢と解答"} className="mt-4" data-auto-ad-keep-clear="question-choices">
+        <section aria-label={q.type === "native-b" ? "五つの空欄と解答" : q.type === "numeric" ? "数値記入と解答" : "選択肢と解答"} className="mt-2 sm:mt-4" data-auto-ad-keep-clear="question-choices">
           <h2 className="mb-1.5 text-sm font-bold">{q.type === "native-b" ? "五つの空欄" : q.type === "numeric" ? "数値記入" : "選択肢"}</h2>
-          <QuestionPageAnswerCard key={q.id} question={q} explanation={explanation} source={source} />
+          <QuestionPageAnswerCard key={q.id} question={q} imageSizes={imageSizes} explanation={explanation} explanationSupplement={explanationSupplement}
+            source={source} reason={reason} destinations={destinations} />
         </section>
       )}
 
       {selfReviewed && (
         <div className="mt-5">
-          <DescriptiveAnswerCard question={q} showExplanation={false} />
+          <DescriptiveAnswerCard question={{ ...q, figureDimensions: imageSizes }} showExplanation={false} />
         </div>
       )}
 
-      {!hasAnswerCard && <>{explanation}{source}</>}
+      {!hasAnswerCard && <>
+        <QuestionPageExplanation destinations={destinations} questionId={q.id} exam={q.exam} supplement={explanationSupplement}>
+          <QuestionChoiceExplanations question={q} showChoiceText />
+          {explanation}
+        </QuestionPageExplanation>
+        {source}
+      </>}
+      {hasAnswerCard && hasChoices && (
+        <QuestionAfterChoicesAd key={q.id} slot={questionAfterChoicesSlot()} />
+      )}
       </QuestionPracticeGate>
 
-      <nav aria-label="解説のあとに学ぶ" className="mt-4 print:hidden">
-        <Link href={nextHref} prefetch={false} className="study-link">{nextLabel}</Link>
-      </nav>
-
-      <details className="my-6 border-y border-hairline print:hidden">
+      <details open className="my-6 border-y border-hairline print:hidden">
         <summary className="study-focus min-h-11 cursor-pointer py-3 font-semibold">関連資料</summary>
-        <div className="space-y-5 pb-4 text-sm">
+        <QuestionDiscoveryLinks variant="related_resources_open" className="space-y-5 pb-4 text-sm">
           <ul className="space-y-2">
             {topicPageExists && <li><Link href={categoryHref} prefetch={false} className="underline">{categoryLabel}</Link></li>}
             {[...topicLinks].map(([href, tag]) => (
@@ -446,7 +467,7 @@ export default async function QuestionPage({
               <ul className="space-y-2">
                 {questions.map((r) => (
                   <li key={r.id}>
-                    <Link href={questionPagePath(r)} prefetch={false} className="underline underline-offset-4">
+                    <Link href={questionPageCanonicalPath(r)} prefetch={false} className="underline underline-offset-4">
                       {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} {questionNumberForLearner(r)} {searchExcerpt(questionFormatCopy(questionSearchText(r)), 80)}
                     </Link>
                   </li>
@@ -464,7 +485,7 @@ export default async function QuestionPage({
               </ul>
             </section>
           )}
-        </div>
+        </QuestionDiscoveryLinks>
       </details>
 
       <nav aria-label="問題ナビ" className={`${styles.navigation} fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-card print:hidden`}>
@@ -472,9 +493,9 @@ export default async function QuestionPage({
           {prev && <Link href={questionPagePath(prev)} prefetch={false} className="study-focus flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1 rounded-xl border border-input px-2.5 text-sm hover:bg-muted">
             <ArrowLeft aria-hidden="true" className="size-4 shrink-0" /> 前の問題へ
           </Link>}
-          <Link href={nextHref} prefetch={false} className={`${styles.next} study-focus flex min-w-0 flex-1 items-center justify-between gap-2 px-3 py-2 text-sm font-semibold`}>
+          <FixedQuestionNextLink nextHref={nextHref} nextQuestionId={destinations.nextQuestionId} questionId={q.id} exam={q.exam} className={`${styles.next} study-focus flex min-w-0 flex-1 items-center justify-between gap-2 px-3 py-2 text-sm font-semibold`}>
             {nextLabel}<ArrowRight aria-hidden="true" className="size-5 shrink-0" />
-          </Link>
+          </FixedQuestionNextLink>
         </div>
       </nav>
 

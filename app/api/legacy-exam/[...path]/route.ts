@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ALL_QUESTIONS } from "@/data/questions";
+import { collectionQuestionPath } from "@/lib/seo/collection-questions";
 import { canonicalExamCode } from "@/lib/questions/exam-aliases";
 import type { ExamCode } from "@/lib/questions/types";
 import { getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
 import { legacyExamPath } from "@/lib/seo/legacy-exam-path";
-import { getQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
-import { questionNumberSegment, questionPagePath } from "@/lib/seo/question-url";
+import { questionNumberSegment } from "@/lib/seo/question-url";
 import { questionSourceEdition } from "@/lib/questions/source-label";
 
 export function GET(request: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
@@ -26,7 +25,7 @@ export function GET(request: NextRequest, { params }: { params: Promise<{ path: 
         questionNumberSegment(q.qNumber, q.part) === parsed.qnum);
     });
     const destinations = new Set(matches.map(q => parsed.qnum
-      ? questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, q))
+      ? collectionQuestionPath(q, { requireSameId: false })
       : "/" + exam + "/" + q.year + "-" + q.season));
     if (!destinations.size) return new NextResponse(null, { status: 410 });
     if (destinations.size !== 1) return new NextResponse(null, { status: 404 });

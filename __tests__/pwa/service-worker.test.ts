@@ -78,6 +78,41 @@ describe("build-versioned service worker", () => {
     expect(await (await w.request("/not-visited"))?.text()).toBe("new HTML"); // /offline
   });
 
+  it("purges private pages from current and legacy stores, including RSC, before a failed migration", async () => {
+    const w = worker();
+    const paths = ["/admin", "/admin/errors", "/admin/errors?_rsc=test", "/account", "/auth/signin", "/billing/success?order=1"];
+    for (const version of ["legacy", "build-2"]) {
+      const pages = await w.caches.open(`ipa-quiz-pages-${version}`);
+      for (const path of paths) await pages.put(path, new Response("private"));
+    }
+    const old = await w.caches.open("ipa-quiz-pages-legacy");
+    await old.put("/about", new Response("public"));
+    const open = w.caches.open;
+    vi.spyOn(w.caches, "open").mockImplementation(async name => {
+      const cache = await open(name);
+      if (name === "ipa-quiz-pages-build-2") cache.put = async () => { throw new Error("quota"); };
+      return cache;
+    });
+    await w.lifecycle("activate");
+    expect(await old.match("/about")).toBeDefined();
+    for (const path of paths) {
+      for (const version of ["legacy", "build-2"]) {
+        expect(await (await open(`ipa-quiz-pages-${version}`)).match(path)).toBeUndefined();
+      }
+      expect(await w.request(path)).toBeUndefined();
+    }
+    w.fetch.mockRejectedValue(new Error("offline"));
+    for (const path of paths) expect(await w.request(path)).toBeUndefined();
+  });
+
+  it("does not save a private response at a public URL", async () => {
+    const w = worker();
+    w.fetch.mockResolvedValue(new Response("private", { headers: { "Cache-Control": "private, no-store" } }));
+    expect(await (await w.request("/example"))?.text()).toBe("private");
+    w.fetch.mockRejectedValue(new Error("offline"));
+    expect((await w.request("/example"))?.type).toBe("error");
+  });
+
   it("does not trim previously visited pages or chunks during a version change", async () => {
     const w = worker();
     for (const [group, count, path] of [["pages", 51, "/ip/"], ["content", 101, "/q/ip/"], ["static", 201, "/_next/static/"]] as const) {
@@ -129,11 +164,14 @@ describe("build-versioned service worker", () => {
     const room = "/_next/static/immutable/media/study-room-white.af2e9bb1.webp";
     const logo = "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fchihuahua-icon-192.70c088d0.png&w=48&q=75";
     const mutable = "/_next/image?url=%2Fbrand%2Fchihuahua-icon-192.png&w=48&q=75";
-    for (const path of [room, logo, mutable]) await w.request(path, "cors");
-    w.fetch.mockResolvedValue(new Response("updated"));
+    const home = "/images/home/event-scenes/halloween.webp";
+    for (const path of [room, logo, mutable, home]) await w.request(path, "cors");
+    w.fetch.mockImplementation(async () => new Response("updated"));
     for (const path of [room, logo]) expect(await (await w.request(path, "cors"))?.text()).toBe("new HTML");
     expect(await (await w.request(mutable, "cors"))?.text()).toBe("updated");
-    expect(w.fetch).toHaveBeenCalledTimes(4);
+    expect(await (await w.request(home, "cors"))?.text()).toBe("updated");
+    expect(w.fetch).toHaveBeenLastCalledWith(expect.objectContaining({ url: origin + home }), { cache: "no-cache" });
+    expect(w.fetch).toHaveBeenCalledTimes(6);
   });
 
   it("keeps HTTP errors online, never substitutes an offline HTML shell for RSC and bypasses API/SW", async () => {

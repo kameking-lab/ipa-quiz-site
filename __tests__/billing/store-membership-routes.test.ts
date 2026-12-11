@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET } from "@/app/api/billing/status/route";
 import { POST as openQuestion } from "@/app/api/billing/question/route";
-import { hasFreeWebAccess } from "@/lib/ads/web-ads";
+import { webAdAccess } from "@/lib/ads/web-ads";
 import { consumeAiUsage, prepareAiUsage } from "@/lib/ai/usage-server";
 import { MonthlyService } from "@/lib/billing/subscription/service";
 import { appUserIdentity } from "@/mobile/server/revenuecat";
@@ -41,7 +41,7 @@ vi.mock("@/lib/billing/duplicate-purchase-runtime", () => ({ auditDuplicatePurch
 
 const now = Date.parse("2026-11-24T12:00:00+09:00");
 const statusRequest = new Request(`${monthlyFixtureConfig.origin}/api/billing/status`);
-const adsAllowed = () => hasFreeWebAccess(new AbortController().signal);
+const adAccess = () => webAdAccess(new AbortController().signal);
 const aiUsage = () => prepareAiUsage(statusRequest, "copilot");
 const store = new MonthlyMemoryStore();
 
@@ -90,7 +90,7 @@ describe.each([false, true])("App Store study membership (AI quota rollout: %s)"
     const status = await GET(statusRequest);
     expect(status.status).toBe(503);
     expect(await status.json()).toEqual({ error: "membership_check_pending" });
-    expect(await adsAllowed()).toBe(false);
+    expect(await adAccess()).toBe("unknown");
     const usage = await aiUsage();
     expect(usage.access.kind).toBe(rollout ? "membership_check_pending" : "legacy");
     const quota = { read: vi.fn(), claimGuest: vi.fn(), reserve: vi.fn(), settle: vi.fn() };
@@ -107,7 +107,7 @@ describe.each([false, true])("App Store study membership (AI quota rollout: %s)"
 
     mocks.storeLookup.mockImplementation(() => storeReceipt());
     expect(await (await GET(statusRequest)).json()).toMatchObject({ entitled: true, appStore: true });
-    expect(await adsAllowed()).toBe(false);
+    expect(await adAccess()).toBe("paid");
     expect((await aiUsage()).access.kind).toBe(rollout ? "paid" : "legacy");
     for (let i = 1; i <= 11; i++) {
       const response = await practice(i);
@@ -120,7 +120,7 @@ describe.each([false, true])("App Store study membership (AI quota rollout: %s)"
   it("rechecks a recently verified but just expired period and recognizes the renewal", async () => {
     Object.assign(mocks.account, { expiresAt: new Date(now - 1000), productionExpiresAt: new Date(now - 1000), checkedAt: new Date(now - 5000) });
     mocks.storeLookup.mockImplementation(() => storeReceipt());
-    expect(await adsAllowed()).toBe(false);
+    expect(await adAccess()).toBe("paid");
     expect(mocks.storeLookup).toHaveBeenCalledTimes(1);
     expect(await (await GET(statusRequest)).json()).toMatchObject({ entitled: true, appStore: true });
     expect((await aiUsage()).access.kind).toBe(rollout ? "paid" : "legacy");
@@ -132,12 +132,12 @@ describe.each([false, true])("App Store study membership (AI quota rollout: %s)"
     Object.assign(mocks.account, { expiresAt: new Date(expiry), productionExpiresAt: new Date(expiry), checkedAt: new Date(now - 65_000) });
     mocks.storeLookup.mockImplementation(() => new Response(null, { status: 503 }));
     expect(await (await GET(statusRequest)).json()).toMatchObject({ entitled: true, expiresAt: new Date(expiry).toISOString() });
-    expect(await adsAllowed()).toBe(false);
+    expect(await adAccess()).toBe("paid");
     expect(await (await practice(11)).json()).toMatchObject({ access: { kind: "pass" } });
     expect((await aiUsage()).access.kind).toBe(rollout ? "paid" : "legacy");
     vi.mocked(Date.now).mockReturnValue(expiry);
     expect((await GET(statusRequest)).status).toBe(503);
-    expect(await adsAllowed()).toBe(false);
+    expect(await adAccess()).toBe("unknown");
     expect((await practice(11)).status).toBe(503);
     expect((await aiUsage()).access.kind).toBe(rollout ? "membership_check_pending" : "legacy");
   });
@@ -153,7 +153,7 @@ describe.each([false, true])("App Store study membership (AI quota rollout: %s)"
     expect.soft(status.status).toBe(200);
     expect.soft(await status.json()).toMatchObject({ entitled: true, expiresAt: snapshot.expiresAt?.toISOString() });
     expect.soft(mocks.account).toEqual(snapshot);
-    expect.soft(await adsAllowed()).toBe(false);
+    expect.soft(await adAccess()).toBe("paid");
     const usage = await aiUsage();
     expect.soft(usage.access.kind).toBe(rollout ? "paid" : "legacy");
     const quota = { read: vi.fn(), claimGuest: vi.fn(), reserve: vi.fn(), settle: vi.fn() };
@@ -175,7 +175,7 @@ describe.each([false, true])("App Store study membership (AI quota rollout: %s)"
       const pending = await GET(statusRequest);
       expect.soft(pending.status).toBe(503);
       expect.soft(await pending.json()).toEqual({ error: "membership_check_pending" });
-      expect.soft(await adsAllowed()).toBe(false);
+      expect.soft(await adAccess()).toBe("unknown");
       const pendingUsage = await aiUsage();
       expect.soft(pendingUsage.access.kind).toBe(rollout ? "membership_check_pending" : "legacy");
       expect.soft((await consumeAiUsage(pendingUsage, "fixture-provider", {}, quota))?.status).toBe(rollout ? 503 : undefined);
@@ -192,7 +192,7 @@ describe.each([false, true])("App Store study membership (AI quota rollout: %s)"
     Object.assign(mocks.account, { expiresAt: new Date(now - 1000), productionExpiresAt: new Date(now - 1000), checkedAt: new Date(now - 5000) });
     mocks.storeLookup.mockImplementation(() => method === "expired" ? storeReceipt(now - 1000) : storeReceipt(now + 10_000, true));
     expect(await (await GET(statusRequest)).json()).toMatchObject({ entitled: false, appStore: false });
-    expect(await adsAllowed()).toBe(true);
+    expect(await adAccess()).toBe("free");
     expect((await aiUsage()).access.kind).toBe(rollout ? "free" : "legacy");
     for (let i = 1; i <= 10; i++) {
       expect(await (await practice(i)).json()).toMatchObject({ access: { kind: "trial", remaining: 10 - i } });
@@ -203,7 +203,7 @@ describe.each([false, true])("App Store study membership (AI quota rollout: %s)"
   it("keeps anonymous ad and guest-cookie behavior", async () => {
     mocks.userId = null;
     expect((await GET(statusRequest)).status).toBe(401);
-    expect(await adsAllowed()).toBe(true);
+    expect(await adAccess()).toBe("free");
     expect((await aiUsage()).access.kind).toBe(rollout ? "guest_cookie_required" : "legacy");
     const guest = await practice(1);
     expect(guest.status).toBe(428);
@@ -218,7 +218,7 @@ describe.each([false, true])("App Store study membership (AI quota rollout: %s)"
     mocks.userId = "alice";
     mocks.service = fixture.service;
     expect(await (await GET(statusRequest)).json()).toMatchObject({ entitled: true, appStore: false });
-    expect(await adsAllowed()).toBe(false);
+    expect(await adAccess()).toBe("paid");
     expect(await (await practice(11)).json()).toMatchObject({ access: { kind: "pass", remaining: null } });
     expect((await aiUsage()).access.kind).toBe(rollout ? "paid" : "legacy");
     expect(mocks.storeLookup).not.toHaveBeenCalled();

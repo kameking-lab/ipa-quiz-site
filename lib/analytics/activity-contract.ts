@@ -1,11 +1,14 @@
 import { JOURNEY_EXAM_CODES } from "@/lib/billing/journey-exam-codes";
 import { journeyPage, journeyQualification } from "@/lib/billing/journey-contract";
+import { nativePaywallEvent, PAYWALL_ACTIONS } from "@/lib/billing/paywall";
 
 export const ACTIVITY_EVENTS = [
   "page_view", "quiz_started", "question_answered", "quiz_completed", "exam_library_answered", "exam_library_ai_query",
+  "explanation_next_clicked", "explanation_topic_clicked", "explanation_next_reached", "explanation_topic_reached",
   "ai_query_sent", "ai_quota_viewed", "ai_quota_plan_clicked", "ai_quota_dismissed",
   "practice_limit_viewed", "practice_free_limit_reached", "practice_upgrade_clicked", "essay_viewed",
-  "blog_viewed", "blog_article_scrolled", "feedback_submitted", "contact_form_submitted", "book_click",
+  nativePaywallEvent("view"), nativePaywallEvent("checkout"), nativePaywallEvent("checkout_click"), nativePaywallEvent("signin"), ...PAYWALL_ACTIONS.map(nativePaywallEvent),
+  "blog_viewed", "blog_article_scrolled", "feedback_submitted", "contact_form_submitted", "book_click", "exam_study_guide_link_clicked",
 ] as const;
 export type ActivityEventName = typeof ACTIVITY_EVENTS[number];
 export const ACTIVITY_PAGES = ["home", "quiz", "question", "exam_library", "qualification", "pricing", "signin", "billing", "billing_success", "billing_cancel", "blog", "essay", "other"] as const;

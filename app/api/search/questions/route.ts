@@ -71,7 +71,7 @@ export async function GET(req: Request) {
   const cacheHeader =
     data.sort === "random"
       ? "no-store"
-      : "public, max-age=60, s-maxage=300";
+      : "public, max-age=60, s-maxage=3600, stale-while-revalidate=300";
 
   return NextResponse.json(result, {
     headers: { "Cache-Control": cacheHeader },

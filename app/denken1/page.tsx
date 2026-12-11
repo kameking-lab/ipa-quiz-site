@@ -1,3 +1,4 @@
+import { ExamQuestionLinks } from "@/components/seo/ExamQuestionLinks";
 import { NextExamSchedule } from "@/components/exam/NextExamSchedule";
 import { ExamListeningLink } from "@/components/youtube/ExamListeningLink";
 import { formatExamSearchMetadata } from "@/lib/seo/exam-search-metadata";
@@ -78,6 +79,7 @@ export default function Denken1Page() {
           })}
         </div>
       </section>
+      <ExamQuestionLinks exam="denken1" />
       <ExamYearArchiveLinks exam="denken1" />
       <p className="mt-7 text-sm leading-relaxed text-muted-foreground">
         問題・正答の出典：一般財団法人 電気技術者試験センター「第一種電気主任技術者試験」。

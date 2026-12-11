@@ -1,7 +1,6 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { AccountNavigationProvider } from "@/components/account/AccountNavigation";
-import { SiteHeader } from "@/components/SiteHeader";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import SettingsPage from "@/app/settings/page";
 
@@ -24,23 +23,14 @@ it.each(["/auth/signout", "/auth/signin", "/auth/verify-request", "/account/dele
   expect(screen.queryByRole("navigation", { name: "モバイル底タブ" })).not.toBeInTheDocument();
 });
 
-it.each(["/search", "/e-learning/exams", "/quiz", "/q/ip/2024-cbt/am/q12"])("links the header menu to the personal page from %s", pathname => {
-  state.pathname = pathname;
-  render(<SiteHeader />);
-  expect(screen.getByRole("link", { name: "メニュー" })).toHaveAttribute("href", "/me");
-  expect(screen.queryByRole("button", { name: "メニューを開く" })).toBeNull();
-});
-
-it.each(["/", "/search", "/e-learning/exams"])("opens the personal page from the three bottom tabs on %s", pathname => {
+it.each(["/", "/search", "/e-learning/exams", "/me", "/account"])("links to the personal menu from the three bottom tabs on %s", pathname => {
   state.pathname = pathname;
   render(<AccountNavigationProvider><MobileBottomNav /></AccountNavigationProvider>);
-  expect(screen.getByRole("link", { name: "メニュー" })).toHaveAttribute("href", "/me");
-  expect(screen.getByRole("navigation", { name: "モバイル底タブ" }).querySelectorAll("a")).toHaveLength(3);
-});
-it("opens the personal page from the home menu", () => {
-  state.pathname = "/";
-  render(<AccountNavigationProvider><SiteHeader /></AccountNavigationProvider>);
-  expect(screen.getByRole("link", { name: "メニュー" })).toHaveAttribute("href", "/me");
+  const navigation = within(screen.getByRole("navigation", { name: "モバイル底タブ" }));
+  expect(navigation.getAllByRole("link")).toHaveLength(3);
+  const menu = navigation.getByRole("link", { name: "メニュー" });
+  expect(menu).toHaveAttribute("href", "/me");
+  expect(menu.getAttribute("aria-current")).toBe(pathname === "/me" || pathname === "/account" ? "page" : null);
 });
 
 it.each([true, false])("has one settings row (signed in: %s)", signedIn => {

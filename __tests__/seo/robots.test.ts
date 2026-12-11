@@ -112,7 +112,7 @@ describe("AI crawler policy (2026-11-17)", () => {
     for (const path of ["/api/copilot", "/admin/", "/auth/signin"]) expect(canCrawl(bot, path), path).toBe(false);
   });
 
-  it.each(["Googlebot", "Googlebot-Image", "Twitterbot", "Mediapartners-Google"])("%s keeps clean pages and share images reachable", bot => {
+  it.each(["Googlebot", "Googlebot-Image", "Bingbot", "facebookexternalhit", "Twitterbot", "Mediapartners-Google"])("%s keeps clean pages and share images reachable", bot => {
     for (const path of ["/q/ip/2025-cbt/am/q1", "/api/og/result?title=ip", "/ads.txt", "/blog/review", "/quiz/today"]) {
       expect(canCrawl(bot, path), path).toBe(true);
     }
@@ -121,7 +121,7 @@ describe("AI crawler policy (2026-11-17)", () => {
     }
   });
 
-  it.each(["Amazonbot", "Bytespider", "CCBot"])("blocks %s throughout the site", bot => {
+  it.each(["Amazonbot", "Amzn-SearchBot", "meta-externalagent", "Meta-ExternalFetcher", "meta-webindexer", "Bytespider", "CCBot"])("blocks %s throughout the site", bot => {
     for (const path of ["/", "/sc", "/blog/example", "/q/ap/2009-autumn/am/q1"]) expect(canCrawl(bot, path), path).toBe(false);
   });
 });

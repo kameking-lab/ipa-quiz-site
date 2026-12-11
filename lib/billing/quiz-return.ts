@@ -1,3 +1,5 @@
+import type { LimitSource } from "./paywall";
+
 // UI navigation only. Never authorizes practice or changes billing/history data.
 const KEY = "ipa-quiz:billing-return:v1";
 const TTL = 48 * 60 * 60 * 1000;
@@ -47,14 +49,20 @@ export function studyCheckoutHeading(href: string | null) {
   return target.pathname === "/me" && target.searchParams.has("exam") ? "月額プランで今週の復習を始める" : null;
 }
 
-export function billingHref(href: string): string {
-  const safe = safeQuizReturn(href);
-  return safe ? `/billing?returnTo=${encodeURIComponent(safe)}` : "/billing";
+export function billingHref(href: string, source?: LimitSource): string {
+  return offerHref("/billing", href, source);
 }
 
 /** The plan button leads to checkout setup and carries the original study location. */
-export function planStartHref(href: string, fromLimit = false): string {
+export function planStartHref(href: string, source?: LimitSource | boolean): string {
+  return offerHref("/billing/start", href, source);
+}
+
+function offerHref(path: string, href: string, source?: LimitSource | boolean): string {
   const safe = safeQuizReturn(href);
-  if (safe) return `/billing/start?returnTo=${encodeURIComponent(safe)}${fromLimit ? "&from=limit" : ""}`;
-  return fromLimit ? "/billing/start?from=limit" : "/billing/start";
+  const params = new URLSearchParams();
+  if (safe) params.set("returnTo", safe);
+  if (source) params.set("from", "limit");
+  if (typeof source === "string" && source !== "limit") params.set("paywall_version", source);
+  return params.size ? `${path}?${params}` : path;
 }

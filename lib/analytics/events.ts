@@ -11,6 +11,7 @@
 
 import { inject, track } from "@vercel/analytics";
 import { nativeClient } from "@/mobile/shared/contracts";
+import type { PaywallStep } from "@/lib/billing/paywall";
 import type { StudyReviewReason } from "@/lib/sharing/milestones";
 
 export type AnalyticsEvent =
@@ -25,6 +26,11 @@ export type AnalyticsEvent =
   | { name: "email_signup"; source: "pricing" | "upsell-dialog" | "other"; plan?: string }
   | { name: "streak_milestone"; days: 3 | 7 | 14 | 30 | 100 }
   | { name: "exam_select"; exam: string }
+  | { name: "question_figure_zoom_click"; exam: string; placement: "question_figure" | "exam_library" | "fp_practical" | "choice_figure" }
+  | { name: "site_menu_open"; placement: "header" }
+  | { name: "site_menu_link_click"; placement: "header"; destination: "search" | "study_record" }
+  | { name: "billing_link_click"; placement: "header_menu" }
+  | { name: "post_exam_qualification_click"; exam: string; nextExam: string; placement: "exam_top" | "home_plan" }
   | {
       name: "book_click";
       exam: string;
@@ -33,7 +39,8 @@ export type AnalyticsEvent =
       placement: "recommended_books_page" | "quiz_inline_hint";
     }
   // ----- CVR funnel -----
-  | { name: "signin_started"; provider: "google" | "github" | "apple" | "email"; source?: string }
+  | { name: "practice_paywall"; step: PaywallStep; paywall_version: string }
+  | { name: "signin_started"; provider: "google" | "github" | "apple" | "email"; source?: string; paywall_version?: string }
   | { name: "signin_completed"; provider: string; firstTime?: boolean }
   | {
       name: "checkout_started";

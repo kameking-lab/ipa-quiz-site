@@ -26,14 +26,16 @@ describe("YouTube videos on public pages", () => {
   it("shows the matching video with the explanation and creates a timed iframe on click", async () => {
     const { container } = render(await pages.question());
     const explanation = screen.getByRole("region", { name: "解説" });
-    expect(within(explanation).getByRole("heading", { name: "この問題の動画解説（問2 から再生）" })).toBeInTheDocument();
-    expect(within(explanation).getByRole("link", { name: "YouTubeで見る" })).toHaveAttribute(
+    const heading = screen.getByRole("heading", { name: "この問題の動画解説（問2 から再生）" });
+    expect(explanation.compareDocumentPosition(heading)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(screen.getByRole("link", { name: "YouTubeで見る" })).toHaveAttribute(
       "href", "https://www.youtube.com/watch?v=TestVideo01&t=73s",
     );
     expect(jsonLdTypes(container)).toEqual(expect.arrayContaining(["BreadcrumbList", "VideoObject"]));
     expect(container.querySelector("iframe")).toBeNull();
-    expect(explanation.querySelector("img[src^='https://i.ytimg.com/']")).toHaveAttribute("loading", "lazy");
-    fireEvent.click(within(explanation).getByRole("button", { name: `${firstVideo.title}を再生` }));
+    const play = screen.getByRole("button", { name: `${firstVideo.title}を再生` });
+    expect(play.querySelector("img[src^='https://i.ytimg.com/']")).toHaveAttribute("loading", "lazy");
+    fireEvent.click(play);
     expect(screen.getByTitle(firstVideo.title)).toHaveAttribute(
       "src", "https://www.youtube-nocookie.com/embed/TestVideo01?autoplay=1&playsinline=1&start=73",
     );

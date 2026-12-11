@@ -1,23 +1,31 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import { fireEvent, render, screen } from "@testing-library/react";
 import ExamTopPage, { generateMetadata } from "@/app/[exam]/page";
 import { metadata as denken1 } from "@/app/denken1/page";
 import { metadata as denken2 } from "@/app/denken2/page";
 import { metadata as denken3 } from "@/app/denken3/page";
 import { metadata as ipa } from "@/app/ipa/page";
 import BlogArticlePage from "@/app/blog/[slug]/page";
+import MockExamPage from "@/app/mock-exam/page";
 import { ALL_QUESTIONS } from "@/data/questions";
 import { getAllBlogPosts } from "@/data/blog";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ExamStudyGuideLink } from "@/components/exam/ExamStudyGuideLink";
+import { flushActivity } from "@/lib/analytics/activity-client";
+import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { getExamQuestionCount } from "@/lib/constants/exam-question-counts";
+import * as analytics from "@/lib/posthog";
 import { examSearchMetadata } from "@/lib/seo/exam-search-metadata";
+import * as examMeta from "@/lib/seo/exam-meta";
 import { getAvailableExams, getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
 import { getSitemapQuestions } from "@/lib/seo/sitemap-pagination";
 import { questionPagePath } from "@/lib/seo/question-url";
 import { getQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
 import { questionSnippet, questionTitle } from "@/lib/seo/question-meta";
 
-const entries = ["kankoji2", "nw", "sa", "ap", "kikai-hozen", "kai-toku2", "tsushin2", "sc", "st"] as const;
+const entries = ["fp3", "kankoji2", "nw", "sa", "ap", "kikai-hozen", "kai-toku2", "tsushin2", "sc", "st"] as const;
+const studyGuideExams = ["ap", "sc", "nw", "fp3", "kankoji2"] as const;
 
 describe("search entry metadata", () => {
   it("keeps the rendered titles and snippets distinct across all qualification entries", async () => {
@@ -56,6 +64,146 @@ describe("search entry metadata", () => {
     expect(metadata.openGraph?.description).toBe(metadata.description);
     expect(metadata.twitter?.description).toBe(metadata.description);
     expect(metadata.alternates?.canonical).toBe(`/${exam}`);
+  });
+
+  it.each([
+    ["ap", "応用情報技術者", "科目A", "#years"],
+    ["sc", "情報処理安全確保支援士", "旧情報セキュリティスペシャリスト", "/quiz?mode=random&exam=sc&session=am2"],
+    ["nw", "ネットワークスペシャリスト", "午後I・II", "/mock-exam?exam=nw&count=10"],
+    ["fp3", "FP3級", "学科ときんざい実技の過去問", "/fp3/practical"],
+    ["kankoji2", "2級管工事施工管理技士", "第一次検定", "#years"],
+  ] as const)("shows a data-backed title and study guide on /%s", async (exam, name, coverage, href) => {
+    const metadata = await generateMetadata({ params: Promise.resolve({ exam }) });
+    const questions = getQuestionsByExamStrict(exam);
+    const years = new Set(questions.map(question => question.year));
+    const title = metadata.openGraph?.title;
+    expect(title).toContain(name);
+    expect(title).toContain("過去問");
+    expect(title).toContain(`${years.size}年分`);
+    expect(title).toContain("無料");
+    expect(metadata.description).toContain(`${years.size}年分`);
+    expect(metadata.description).toContain(`${questions.length.toLocaleString("ja-JP")}問収録`);
+    expect(metadata.description).toContain(coverage);
+    expect(metadata.description).toContain(`1日${PLAN_OFFER.freeDaily}問まで無料`);
+
+    const html = renderToStaticMarkup(await ExamTopPage({ params: Promise.resolve({ exam }) }));
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const guide = doc.querySelector('[aria-labelledby="exam-guide-heading"]');
+    const cbtSummaries = [...doc.querySelectorAll("summary")].filter(summary => summary.textContent === "試験日程とCBT移行について");
+    expect(cbtSummaries).toHaveLength(["ap", "sc", "nw"].includes(exam) ? 1 : 0);
+    expect(guide?.querySelector("h2")?.textContent).toBe("試験概要と過去問の学び方");
+    expect(guide?.querySelector(`a[href="${href}"]`)).toBeTruthy();
+    if (href === "#years") expect(doc.getElementById("years")).toBeTruthy();
+    expect(guide?.querySelector('ul[aria-label="試験ガイドの出典"] a[href^="https://"]')).toBeTruthy();
+
+    const visibleFaq = Array.from(guide?.querySelectorAll("dl > div") ?? []);
+    expect(visibleFaq).toHaveLength(2);
+    const json = guide?.querySelector('script[type="application/ld+json"]')?.textContent;
+    expect(JSON.parse(json ?? "null")).toMatchObject({
+      "@type": "FAQPage",
+      mainEntity: visibleFaq.map(item => ({
+        "@type": "Question",
+        name: item.querySelector("dt")?.textContent,
+        acceptedAnswer: { "@type": "Answer", text: item.querySelector("dd")?.textContent },
+      })),
+    });
+  });
+
+  it.each(studyGuideExams)("keeps the /%s exam information available when no questions are public", async exam => {
+    const getQuestions = vi.spyOn(examMeta, "getQuestionsByExamStrict").mockReturnValue([]);
+    try {
+      const props = { params: Promise.resolve({ exam }) };
+      const metadata = await generateMetadata(props);
+      expect(metadata.openGraph?.title).toContain("試験概要・出題分野");
+      expect(JSON.stringify([metadata.openGraph?.title, metadata.description, metadata.openGraph?.images]))
+        .not.toMatch(/0年分|(^|\D)0問|収録|無料|解説つき/);
+      const doc = new DOMParser().parseFromString(renderToStaticMarkup(await ExamTopPage(props)), "text/html");
+      const guide = doc.querySelector('[aria-labelledby="exam-guide-heading"]');
+      expect(guide?.querySelector("h2")?.textContent).toBe("試験概要");
+      expect(guide?.querySelector('a[href^="https://"]')).toBeTruthy();
+      expect(guide?.textContent).not.toMatch(/過去問AIでの進め方|まで無料|個別に練習できます/);
+      expect(doc.querySelector('#years, a[href="#years"], header a[href^="/quiz?"], a[href^="/mock-exam?"]')).toBeNull();
+      expect(doc.querySelector('header [data-auto-ad-keep-clear="exam-hero"]')?.textContent).toContain("公開している演習問題はありません");
+    } finally {
+      getQuestions.mockRestore();
+    }
+  });
+
+  it.each(["false", "true"])("renders accurate AP and FP3 free practice FAQ text with strict mode %s", async strict => {
+    vi.stubEnv("WEB_STRICT_CONTENT_GATE", strict);
+    try {
+      for (const exam of ["ap", "fp3"]) {
+        const html = renderToStaticMarkup(await ExamTopPage({ params: Promise.resolve({ exam }) }));
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const guide = doc.querySelector('[aria-labelledby="exam-guide-heading"]');
+        const answers = JSON.parse(guide?.querySelector('script[type="application/ld+json"]')?.textContent ?? "null");
+        const freePractice = `演習は1日${PLAN_OFFER.freeDaily}問まで無料です。`;
+        expect(Array.from(guide?.querySelectorAll("dd") ?? [], item => item.textContent)).toContain(freePractice);
+        expect(answers.mainEntity).toContainEqual(expect.objectContaining({ acceptedAnswer: { "@type": "Answer", text: freePractice } }));
+        expect(doc.querySelector("header")?.textContent).not.toContain("登録なし");
+        expect(guide?.textContent).not.toContain("登録なし");
+        expect(JSON.stringify(answers)).not.toContain("登録なし");
+      }
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("opens the NW short practice with 10 questions and 16 minutes preselected", async () => {
+    const html = renderToStaticMarkup(await ExamTopPage({ params: Promise.resolve({ exam: "nw" }) }));
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const guide = doc.querySelector('[aria-labelledby="exam-guide-heading"]');
+    expect(guide?.textContent).toContain("本番形式は全25問・40分");
+    const link = guide?.querySelector<HTMLAnchorElement>('a[href^="/mock-exam?"]');
+    expect(link?.textContent).toContain("10問・16分");
+    const url = new URL(link!.getAttribute("href")!, window.location.origin);
+    const view = render(await MockExamPage({ searchParams: Promise.resolve(Object.fromEntries(url.searchParams)) }));
+    expect(view.getByText("10問")).toBeInTheDocument();
+    expect(view.getByText("16分")).toBeInTheDocument();
+    expect(view.getByText(/短時間演習です/)).toBeInTheDocument();
+    expect(view.queryByText("25問")).not.toBeInTheDocument();
+    expect(view.queryByText("40分")).not.toBeInTheDocument();
+  });
+
+  it("links directly to the official second-stage problem PDF from the plumbing exam FAQ", async () => {
+    const html = renderToStaticMarkup(await ExamTopPage({ params: Promise.resolve({ exam: "kankoji2" }) }));
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const links = Array.from(doc.querySelectorAll('[aria-labelledby="exam-guide-heading"] dd a'));
+    expect(links.find(link => link.textContent?.includes("第二次検定の問題（PDF）"))?.getAttribute("href"))
+      .toBe("https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_mondaib.pdf");
+  });
+
+  it("omits the new guide on untargeted exam tops", async () => {
+    const html = renderToStaticMarkup(await ExamTopPage({ params: Promise.resolve({ exam: "fe" }) }));
+    expect(html).not.toContain('id="exam-guide-heading"');
+  });
+
+  it("sends study guide navigation to first-party activity with no PostHog SDK", () => {
+    const capture = vi.spyOn(analytics, "posthogCapture");
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 204 }));
+    const previousUrl = window.location.href;
+    vi.stubGlobal("fetch", fetcher);
+    window.history.replaceState({}, "", "/ap");
+    try {
+      expect(analytics.getPostHogClient()).toBeNull();
+      render(<ExamStudyGuideLink exam="ap" href="#years" destination="study">年度別の過去問</ExamStudyGuideLink>);
+      fireEvent.click(screen.getByRole("link", { name: "年度別の過去問" }));
+      expect(capture).toHaveBeenCalledWith("exam_study_guide_link_clicked", {
+        exam: "ap",
+        href: "#years",
+        destination: "study",
+      });
+      flushActivity();
+      const requests = fetcher.mock.calls.filter(([url]) => url === "/api/activity");
+      expect(requests).toHaveLength(1);
+      expect(JSON.parse(String(requests[0][1]?.body))).toEqual({
+        events: [{ event: "exam_study_guide_link_clicked", qualification: "ap", page: "other" }],
+      });
+    } finally {
+      capture.mockRestore();
+      window.history.replaceState({}, "", previousUrl);
+      vi.unstubAllGlobals();
+    }
   });
 
   it.each(["shika-ishi", "chosashi", "sharoushi"] as const)("preserves the existing partial coverage detail for %s", exam => {

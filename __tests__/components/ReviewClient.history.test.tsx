@@ -42,6 +42,20 @@ describe("weak list uses the common assessed history", () => {
     expect(fetchDue).toHaveBeenCalledWith("/api/review/due", expect.objectContaining({ body: expect.stringContaining('"exam":"chori-nara"') }));
   });
 
+  it.each(["/api/review/due", "/api/billing/question"])("offers an application without a feedback bonus when %s denies strict access", async denied => {
+    vi.mocked(fetch).mockImplementation(async (url, init) => {
+      if (String(url) === "/api/review/due" && !JSON.parse(String(init?.body)).exam)
+        return Response.json({ questions: [q, { ...q, id: "ap-second", exam: "ap" }], seenCount: 2 });
+      if (String(url) === denied) return Response.json({ error: "daily_limit" }, { status: 429 });
+      return Response.json({ questions: [{ id: q.id, exam: q.exam }], sessions: [], seenCount: 1, eligible: true });
+    });
+    render(<DueReview initialExam="" allowFeedback={false} />);
+    fireEvent.change(await screen.findByRole("combobox", { name: "復習する資格" }), { target: { value: "ip" } });
+    const plan = await screen.findByRole("link", { name: "無料体験の申込へ" });
+    expect(new URL(plan.getAttribute("href")!, location.origin).searchParams.get("returnTo")).toBe("/review?exam=ip");
+    expect(fetch).not.toHaveBeenCalledWith("/api/feedback-unlock", expect.anything());
+  });
+
   it("keeps the due-review grant path, records on grading, and reschedules only on advance", async () => {
     const history = createHistoryStore();
     history.record(old);

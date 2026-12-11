@@ -1,9 +1,11 @@
+import { QuestionDiscoveryLinks } from "@/components/analytics/QuestionDiscoveryLinks";
+import { collectionQuestionPath, questionEditions } from "@/lib/seo/collection-questions";
 import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { qualificationOgImage } from "@/lib/seo/og-image";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
-import { questionNumberLabel } from "@/lib/questions/display";
-import { practiceCategoryLabel } from "@/lib/questions/practice-session";
+import { questionNumberForLearner } from "@/lib/questions/display";
+import { practiceCategoryLabel, questionPracticeSessionLabel } from "@/lib/questions/practice-session";
 import { EditionPracticeLinks } from "@/components/exam/EditionPracticeLinks";
 import { editionPracticeLinks, topicPracticeSessions } from "@/lib/seo/edition-practice";
 import { entryEditionLabel } from "@/lib/seo/entry-edition";
@@ -14,17 +16,14 @@ import { ChevronRight } from "lucide-react";
 
 import type { ExamCode } from "@/lib/questions/types";
 import { publicExamLabel as examLabel } from "@/lib/exam-naming/history";
-import { questionSourceEdition } from "@/lib/questions/source-label";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import {
   getAvailableExams,
   getQuestionsByExamStrict,
 } from "@/lib/seo/exam-meta";
-import { questionPagePath } from "@/lib/seo/question-url";
 import { decodeRouteSegment } from "@/lib/seo/route-segment";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { topicContext } from "@/lib/seo/topic-context";
-import { isPlaceholderExplanation } from "@/lib/questions/filter";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -102,6 +101,8 @@ export default async function ExamTopicPage({
     .filter((q) => q.category === category)
     .sort((a, b) => (b.year !== a.year ? b.year - a.year : a.qNumber - b.qNumber));
   if (pool.length === 0) notFound();
+  const editions = questionEditions(pool);
+  const perEdition = pool.length <= 200 ? pool.length : Math.floor(200 / editions.length);
   const categoryLabel = practiceCategoryLabel(category, code);
   const examName = examLabel(code);
   const topic = topicHeading(examName, categoryLabel);
@@ -210,38 +211,50 @@ export default async function ExamTopicPage({
           href={`/${code}/${relatedEdition[0].year}-${relatedEdition[0].season}`}
           links={editionPracticeLinks(relatedEdition, topicPath)} />}
 
-        <ul className="space-y-2">
-          {pool.map((q) => {
-            const isPlaceholder = isPlaceholderExplanation(q);
-            return (
-              <li key={q.id}>
-                <Link
-                  href={questionPagePath(q)}
-                  prefetch={false}
-                  className="group flex items-start gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-muted/30"
-                >
-                  <span className="flex h-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft px-2.5 text-xs font-bold text-primary-soft-foreground">
-                    {questionFormatCopy(questionNumberLabel(q), { question: q, skillTestQuestionNumber: true })}
-                  </span>
-                  <span className="flex-1 space-y-1.5 min-w-0">
-                    <span className="flex flex-wrap items-center gap-1.5 text-xs">
-                      <Badge variant="outline">
-                        {questionSourceEdition(q)}
-                      </Badge>
-                      {q.isCalculation && <Badge variant="warn">計算</Badge>}
-                      {isPlaceholder && <Badge variant="warn">解説準備中</Badge>}
-                    </span>
-                    <span className="line-clamp-2 block text-sm leading-relaxed text-foreground">
-                      {q.question.slice(0, 140)}
-                      {q.question.length > 140 ? "…" : ""}
-                    </span>
-                  </span>
-                  <ChevronRight className="mt-2 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <QuestionDiscoveryLinks variant="exam_topic" className="space-y-6">
+          {editions.map(({ key, label, items }) => (
+            <section key={key} aria-labelledby={`topic-edition-${key}`}>
+              <h2 id={`topic-edition-${key}`} className="mb-2 text-sm font-semibold">{label}</h2>
+              <ul className="space-y-2">
+                {items.slice(0, perEdition).map(q => (
+                  <li key={q.id}>
+                    <Link
+                      href={collectionQuestionPath(q)}
+                      prefetch={false}
+                      className="group flex items-start gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-muted/30"
+                    >
+                      <span className="flex h-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft px-2.5 text-xs font-bold text-primary-soft-foreground">
+                        {questionNumberForLearner(q)}
+                      </span>
+                      <span className="flex-1 space-y-1.5 min-w-0">
+                        <span className="flex flex-wrap items-center gap-1.5 text-xs">
+                          <Badge variant="outline">{questionPracticeSessionLabel(q)}</Badge>
+                          {q.isCalculation && <Badge variant="warn">計算</Badge>}
+                        </span>
+                        <span className="line-clamp-2 block text-sm leading-relaxed text-foreground">
+                          {q.question.slice(0, 140)}
+                          {q.question.length > 140 ? "…" : ""}
+                        </span>
+                      </span>
+                      <ChevronRight className="mt-2 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {items.length > perEdition && (
+                <ul aria-label={`${label}のその他の問題`} className="mt-2 flex flex-wrap gap-x-4 text-sm">
+                  {items.slice(perEdition).map(q => (
+                    <li key={q.id}>
+                      <Link href={collectionQuestionPath(q)} prefetch={false} className="inline-flex min-h-11 items-center underline">
+                        {questionPracticeSessionLabel(q)} {questionNumberForLearner(q)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+        </QuestionDiscoveryLinks>
       </div>
     </main>
   );

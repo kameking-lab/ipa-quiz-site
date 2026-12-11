@@ -4,7 +4,7 @@ import type { Question } from "@/lib/questions/types";
 import snapshot from "./question-content-dates.json";
 
 type Days = string | (string | null)[];
-type PaperDates = { hash: string; dates: Days; added?: Days };
+export type PaperDates = { hash: string; dates: Days; added?: Days };
 export type ContentDates = Record<string, PaperDates>;
 
 export function questionPapers(questions: Question[]) {
@@ -19,8 +19,20 @@ export function questionPapers(questions: Question[]) {
   return papers;
 }
 
+// The delivery corpus adds image dimensions after source dates have been recorded.
+export function questionContentForDates(question: Question) {
+  if (!question.figureDimensions) return question;
+  const content = { ...question };
+  delete content.figureDimensions;
+  return content;
+}
+
 export function paperHash(paper: Question[]) {
-  return createHash("sha256").update(JSON.stringify(paper)).digest("base64url");
+  return createHash("sha256").update(JSON.stringify(paper.map(questionContentForDates))).digest("base64url");
+}
+
+export function contentDay(days: Days | undefined, index: number) {
+  return (typeof days === "string" ? days : days?.[index]) ?? undefined;
 }
 
 export function questionContentDates(questions: Question[], manifest: ContentDates = snapshot as ContentDates) {
@@ -29,10 +41,9 @@ export function questionContentDates(questions: Question[], manifest: ContentDat
     const stored = manifest[key];
     const verified = stored && stored.hash === paperHash(paper) ? stored : undefined;
     paper.forEach((q, i) => {
-      const day = (days?: Days) => typeof days === "string" ? days : days?.[i] ?? undefined;
       dates.set(q.id, {
-        modified: day(verified?.dates) ?? getRecordedLastUpdatedISO(q)?.slice(0, 10),
-        added: day(verified?.added),
+        modified: contentDay(verified?.dates, i) ?? getRecordedLastUpdatedISO(q)?.slice(0, 10),
+        added: contentDay(verified?.added, i),
       });
     });
   }

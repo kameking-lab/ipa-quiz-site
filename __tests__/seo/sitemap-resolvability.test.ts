@@ -33,6 +33,7 @@ import {
 } from "@/lib/seo/sitemap-xml";
 import { getPracticalEdition as getFp2PracticalEdition } from "@/lib/fp2/practical";
 import { getPracticalEdition as getFp3PracticalEdition } from "@/lib/fp3/practical";
+import { KISHO_STUDY_QUESTIONS } from "@/lib/kisho-study";
 import type { ExamCode } from "@/lib/questions/types";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { GONE_PATHS } from "@/middleware";
@@ -57,6 +58,9 @@ const blogSlugs = new Set(getAllBlogSummaries().map((p) => p.slug));
  * a URL that the route would 404.
  */
 function isResolvable(path: string): boolean {
+  const kishoStudy = /^\/kisho\/study\/([^/]+)$/.exec(path);
+  if (kishoStudy) return KISHO_STUDY_QUESTIONS.some(({ raw }) => raw.id === kishoStudy[1]);
+
   const practical = /^\/(fp2|fp3)\/practical(?:\/(\d{6}))?(?:\/(\d+))?$/.exec(path);
   if (practical) {
     const [, exam, edition, number] = practical;

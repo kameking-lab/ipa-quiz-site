@@ -1,3 +1,4 @@
+import { TrackedDisclosure } from "@/components/analytics/TrackedDisclosure";
 import { questionFormatCopy } from "@/lib/questions/format-copy";
 import type { ChoiceKey, Question } from "@/lib/questions/types";
 import { choiceDisplayLabel } from "@/lib/questions/display";
@@ -13,20 +14,49 @@ function safeHttpsUrl(value: string | undefined): string | undefined {
   }
 }
 
+export function QuestionSupplementaryExplanation({ question }: { question: Question }) {
+  if (!question.explanationSections?.length) return null;
+  return (
+    <section aria-label="補足解説" className="space-y-3 text-sm leading-relaxed">
+      {question.explanationSections.map((section, index) => (
+        <div key={`${index}-${section.label}`} className="rounded-lg border border-border p-3">
+          <h3 className="font-semibold">{questionFormatCopy(section.label)}</h3>
+          <QuestionBody text={questionFormatCopy(section.text)} />
+        </div>
+      ))}
+    </section>
+  );
+}
+
 /** Printed source and independently written commentary remain separate. */
 export function QuestionSourcePresentation({
   question,
   phase,
+  includeExplanation = true,
+  compactSource = false,
 }: {
   question: Question;
   phase: "before" | "after";
+  includeExplanation?: boolean;
+  compactSource?: boolean;
 }) {
   const original = question.originalContent;
   const originalChoices = Object.entries(original?.choices ?? {});
   const source = question.sourcePresentation;
   const notice = question.questionNotice;
-  const sections = question.explanationSections ?? [];
-  if (!original && !source && !notice && sections.length === 0) return null;
+  const showExplanation = phase === "after" && includeExplanation && !!question.explanationSections?.length;
+  if (!original && !source && !notice && !showExplanation) return null;
+
+  const attribution = source && (<>
+    <p>原作成者: {source.originalAuthor}</p>
+    <p>加工者: {source.processor}</p>
+    <p>加工内容: {source.processedParts.join("、")}</p>
+    <p>解説は当サイトが独自に作成したもので、原作成者・政府機関が作成したものではありません。</p>
+    <div className="flex flex-wrap gap-3">
+      {safeHttpsUrl(source.termsUrl) && <a href={safeHttpsUrl(source.termsUrl)} target="_blank" rel="noopener noreferrer" className="underline">利用条件</a>}
+      {safeHttpsUrl(source.licenseUrl) && <a href={safeHttpsUrl(source.licenseUrl)} target="_blank" rel="noopener noreferrer" className="underline">公共データ利用規約（PDL）</a>}
+    </div>
+  </>);
 
   return (
     <div className="space-y-3 text-sm leading-relaxed" data-source-presentation={phase}>
@@ -82,27 +112,17 @@ export function QuestionSourcePresentation({
           )}
         </section>
       )}
-      {phase === "after" && sections.length > 0 && (
-        <section aria-label="補足解説" className="space-y-3">
-          {sections.map((section, index) => (
-            <div key={`${index}-${section.label}`} className="rounded-lg border border-border p-3">
-              <h3 className="font-semibold">{questionFormatCopy(section.label)}</h3>
-              <QuestionBody text={questionFormatCopy(section.text)} />
-            </div>
-          ))}
-        </section>
-      )}
+      {showExplanation && <QuestionSupplementaryExplanation question={question} />}
       {source && (
-        <aside aria-label="原問の出典と加工表示" className="rounded-lg border border-border bg-muted/40 p-3 text-xs">
-          <p>出典: {source.documentTitle}</p>
-          <p>原作成者: {source.originalAuthor}</p>
-          <p>加工者: {source.processor}</p>
-          <p>加工内容: {source.processedParts.join("、")}</p>
-          <p>解説は当サイトが独自に作成したもので、原作成者・政府機関が作成したものではありません。</p>
-          <div className="flex flex-wrap gap-3">
-            {safeHttpsUrl(source.termsUrl) && <a href={safeHttpsUrl(source.termsUrl)} target="_blank" rel="noopener noreferrer" className="underline">利用条件</a>}
-            {safeHttpsUrl(source.licenseUrl) && <a href={safeHttpsUrl(source.licenseUrl)} target="_blank" rel="noopener noreferrer" className="underline">公共データ利用規約（PDL）</a>}
-          </div>
+        <aside aria-label="原問の出典と加工表示" className={compactSource ? "text-xs text-muted-foreground" : "rounded-lg border border-border bg-muted/40 p-3 text-xs"}>
+          {compactSource ? (
+            <TrackedDisclosure properties={{
+              exam: question.exam, questionId: question.id, category: "question_source", layout_variant: "compact_question_v1",
+            }}>
+              <summary className="study-focus cursor-pointer py-1 font-semibold">出典: {source.documentTitle}（詳細）</summary>
+              {attribution}
+            </TrackedDisclosure>
+          ) : <><p>出典: {source.documentTitle}</p>{attribution}</>}
         </aside>
       )}
     </div>
