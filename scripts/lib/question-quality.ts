@@ -79,6 +79,21 @@ function isTemplateOnly(text: string) {
   return sentences.length > 0 && sentences.every(sentence => TEMPLATE_SENTENCES.some(pattern => pattern.test(sentence)));
 }
 
+const CHOICE_EXPLANATION_TEMPLATES = [
+  ...TEMPLATE_SENTENCES,
+  /^(?:この選択肢|選択肢)?[アイウエオカキクケコ]?(?:は|が)?(?:正解|正答|不正解|正しい(?:記述)?|正しく(?:ない|ありません)|誤り|誤っています|間違い|(?:最も)?適切|不適切|該当しない|該当する)(?:です|である|ではない|ではありません)?$/u,
+  /^解説(?:は|を)?(?:準備中|作成中|後日追加)(?:です|します)?$/u,
+  /^(?:(?:詳細は|詳しくは)[、,]?)?(?:全体の)?解説を(?:参照(?:(?:して)?(?:ください|下さい))?|ご覧(?:ください|下さい))$/u,
+];
+
+export function isChoiceExplanationBoilerplate(text: string): boolean {
+  const sentences = normalize(text).split(/[。!?\n]+|\.(?!\d)/u)
+    .map(sentence => sentence.replace(/\s+/g, "")).filter(Boolean);
+  return sentences.length > 0 && sentences.every(sentence =>
+    CHOICE_EXPLANATION_TEMPLATES.some(pattern => pattern.test(sentence)),
+  );
+}
+
 export function publicImageExists(publicDirectory: string): (url: string) => boolean {
   const cache = new Map<string, boolean>();
   const root = resolve(publicDirectory);

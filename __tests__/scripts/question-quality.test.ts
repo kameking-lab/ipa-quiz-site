@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { Question } from "@/lib/questions/types";
-import { applyQualityExceptions, checkAnswerNotations, checkQuestionQuality, isPlaceholder, publicImageExists } from "../../scripts/lib/question-quality";
+import { applyQualityExceptions, checkAnswerNotations, checkQuestionQuality, isChoiceExplanationBoilerplate, isPlaceholder, publicImageExists } from "../../scripts/lib/question-quality";
 import { indexArchiveEvidence, type ArchivePaperEvidence } from "../../scripts/lib/question-archive-evidence";
 import { checkQuestionSources, questionSourceRegistrations } from "../../scripts/lib/question-quality-sources";
 
@@ -16,8 +16,27 @@ const question: Question = {
   hasImage: false, sourcePdfUrl: "https://www.ipa.go.jp/example.pdf", license: "IPA-public",
 };
 
-const rules = (overrides: Partial<Question> = {}, imageExists = (_url: string) => false) =>
+const rules = (overrides: Partial<Question> = {}, imageExists: (url: string) => boolean = () => false) =>
   checkQuestionQuality({ ...question, ...overrides }, imageExists).map(issue => issue.rule);
+
+describe("FE・IPの肢別解説の定型文判定", () => {
+  it.each([
+    "この選択肢は正解です。適切です。",
+    "設問の条件に合う公式正答です！ 詳しくは全体の解説を参照してください。",
+    "この選択肢は誤りです．\n解説は準備中です。",
+  ])("全ての文が定型文なら検出する（%j）", (text) => {
+    expect(isChoiceExplanationBoilerplate(text)).toBe(true);
+  });
+
+  it.each([
+    "詳しくは全体の解説を参照してください。確率は2÷5＝0.4です。",
+    "詳しくは全体の解説を参照し、確率は2÷5で求めます。",
+    "この選択肢は正解です。2÷5＝0.4です。全体の解説をご覧ください。",
+    "",
+  ])("根拠がある文や空欄は定型文に数えない（%j）", (text) => {
+    expect(isChoiceExplanationBoilerplate(text)).toBe(false);
+  });
+});
 
 describe("公開問題の品質ゲート", () => {
   it.each(["", " \u3000", "選択肢1", "選択肢９", "原本の選択肢", "原本の選択肢 (4)", "（原本参照）", "画像参照", "ア. 画像参照"])(
