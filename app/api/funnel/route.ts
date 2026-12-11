@@ -1,6 +1,7 @@
 import { isClientFunnelEvent, recordFunnel } from "@/lib/billing/funnel";
 import { getClientIp } from "@/lib/rate-limit/server";
 import { requestAttribution } from "@/lib/billing/attribution";
+import { PRACTICE_PAYWALL_VERSION } from "@/lib/billing/paywall";
 import { isLimitCohort, isLimitCohortEvent } from "@/lib/billing/funnel-events";
 
 export const runtime = "nodejs";
@@ -32,7 +33,7 @@ function crossSite(request: Request) {
 }
 
 /**
- * Anonymous funnel beacon. Body: a client step and optional fixed cohort. No personal
+ * Anonymous funnel beacon. Body: a client step and optional fixed cohort or offer version. No personal
  * data is accepted or stored; the visitor is a daily keyed hash of the
  * practice cookie (or network address + browser) so a visitor counts once a day.
  */
@@ -45,18 +46,18 @@ export async function POST(request: Request) {
   if (limited(ip, now)) return new Response(null, { status: 429, headers: { "Retry-After": "60" } });
   let event: unknown;
   let cohort: unknown;
+  let version: unknown;
   try {
     const text = await request.text();
     if (text.length > 200) return new Response(null, { status: 413 });
-    ({ event, cohort } = JSON.parse(text) as { event?: unknown; cohort?: unknown });
+    ({ event, cohort, paywall_version: version } = JSON.parse(text));
   } catch { return new Response(null, { status: 400 }); }
   if (!isClientFunnelEvent(event)) return new Response(null, { status: 400 });
   if (cohort !== undefined && (!isLimitCohort(cohort) || !isLimitCohortEvent(event))) return new Response(null, { status: 400 });
+  if (version !== undefined && (event !== "purchase_signin_started" || version !== PRACTICE_PAYWALL_VERSION)) return new Response(null, { status: 400 });
   const guest = request.headers.get("cookie")?.split(";").map(x => x.trim()).find(x => x.startsWith("practice_guest="))?.slice(15).split(".")[0];
   const visitor = guest && /^[0-9a-f-]{36}$/.test(guest) ? `guest:${guest}` : `net:${ip}:${ua}`;
   const attribution = requestAttribution(request);
-  const recorded = cohort
-    ? await recordFunnel(event, visitor, now, attribution, cohort)
-    : attribution ? await recordFunnel(event, visitor, now, attribution) : await recordFunnel(event, visitor, now);
+  const recorded = await recordFunnel(event, visitor, now, attribution, cohort, version);
   return recorded ? done : new Response(null, { status: 503, headers: { "Cache-Control": "no-store" } });
 }

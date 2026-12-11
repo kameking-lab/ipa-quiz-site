@@ -1,3 +1,6 @@
+import { billingHref } from "@/lib/billing/quiz-return";
+import { PRACTICE_PAYWALL_VERSION, readLimitSource } from "@/lib/billing/paywall";
+import { MonthlyTrialDetails, MonthlyTrialSummary } from "@/components/billing/MonthlyOffer";
 import {NativeSignInBoundary} from "@/mobile/src/NativeSignInBoundary";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
@@ -57,7 +60,9 @@ export default async function SignInPage({
   // On the way to Checkout: the provider buttons only, then straight on to payment.
   const forPurchase = callbackUrl === "/billing" || callbackUrl.startsWith("/billing?") || callbackUrl === "/billing/start" || callbackUrl.startsWith("/billing/start?");
   const target = new URL(callbackUrl, "https://www.kakomon-ai.jp");
-  const fromLimit = target.pathname === "/billing/start" && target.searchParams.get("from") === "limit";
+  const limitSource = forPurchase ? readLimitSource(target.searchParams.get("from"), target.searchParams.get("paywall_version")) : undefined;
+  const fromLimit = !!limitSource;
+  const fromCurrentOffer = limitSource === PRACTICE_PAYWALL_VERSION;
   const nativeLogin=callbackUrl.startsWith("/api/mobile/auth/complete?");
 
   const providerIds = new Set(
@@ -76,7 +81,12 @@ export default async function SignInPage({
           <h1 className="text-balance text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             {switchAccount ? "もう一度ログイン" : fromLimit ? "ログインして続ける" : forPurchase ? "ログインして決済へ" : reauthenticate ? "もう一度ログイン" : "過去問AIにログイン"}
           </h1>
-          {fromLimit && <p className="mt-2 text-sm text-muted-foreground">ログインだけでは請求されません。</p>}
+          {fromLimit && <div className="mt-2 space-y-1 text-sm text-muted-foreground">
+            <MonthlyTrialSummary />
+            <MonthlyTrialDetails />
+            <p>ログインだけでは請求されません。</p>
+            <Link href="/billing/terms" className="inline-block py-1 underline underline-offset-4">条件・特商法表示</Link>
+          </div>}
         </div>
 
         {/* Card */}
@@ -96,6 +106,7 @@ export default async function SignInPage({
             <>
               <SignInButtons
                 forPurchase={forPurchase}
+                fromCurrentOffer={fromCurrentOffer}
                 reauthenticate={reauthenticate}
                 clearSession={clearSession}
                 callbackUrl={callbackUrl}
@@ -112,7 +123,7 @@ export default async function SignInPage({
                     または
                     <span className="h-px flex-1 bg-border" />
                   </div>
-                  <EmailSignInForm callbackUrl={callbackUrl} clearSession={clearSession} />
+                  <EmailSignInForm callbackUrl={callbackUrl} clearSession={clearSession} fromCurrentOffer={fromCurrentOffer} />
                 </>
               )}
               {/* Review access is for App Review inside the iOS app only; ordinary web visitors never see it. */}
@@ -126,7 +137,7 @@ export default async function SignInPage({
                 </strong>
               </p>
               <Link
-                href={forPurchase ? "/billing" : callbackUrl.startsWith("/quiz") || callbackUrl.startsWith("/q/") ? callbackUrl : "/search"}
+                href={forPurchase ? billingHref(target.searchParams.get("returnTo") ?? "", limitSource) : callbackUrl.startsWith("/quiz") || callbackUrl.startsWith("/q/") ? callbackUrl : "/search"}
                 className="mt-4 inline-flex min-h-11 items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline"
               >
                 {forPurchase ? "月額プランに戻る" : "学習に戻る"}

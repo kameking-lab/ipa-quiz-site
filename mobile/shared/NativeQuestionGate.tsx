@@ -1,10 +1,10 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { nativeClient } from "./contracts";
 import { fetchPracticeQuestion } from "@/lib/billing/guest-client";
 import Link from "@/components/navigation/IntentLink";
 import { PracticeDailyLimit } from "@/components/quiz/PracticeTransition";
-import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
+import { PracticeGateQuestion, QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
 import { recordExam } from "@/lib/me/records";
 interface Permission { id: string; allowed: boolean; error: string }
 export function useNativeQuestionGrant(id?: string, paper?: string, cacheOnlineGrants = false) {
@@ -53,7 +53,10 @@ export function NativeAccessState({ permission, exam }: { permission: ReturnType
 }
 /** webQuota: a standalone study page (essay, reader) that also counts toward the web's shared daily free 10. */
 export function NativeQuestionGate({id,paper,webQuota=false,children}:{id?:string;paper?:string;webQuota?:boolean;children:ReactNode}) {
-  const permission=useNativeQuestionGrant(id,paper);
+  const pageQuestion = useContext(PracticeGateQuestion);
+  const covered = pageQuestion === id && (typeof location === "undefined" || location.protocol !== "capacitor:");
+  const permission=useNativeQuestionGrant(covered ? undefined : id,paper);
+  if (covered) return children;
   const exam=id ? recordExam(id) : null;
   // Web: same quota as /q pages (full text for crawlers, declared paywalled). Players inside an already-counted page leave webQuota off.
   if(!nativeClient()) return webQuota && id ? <QuestionPracticeGate id={id} exam={exam ?? undefined} paper={paper} enabled declarePaywall>{children}</QuestionPracticeGate> : children;

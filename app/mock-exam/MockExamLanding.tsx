@@ -21,7 +21,10 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { examLabel, EXAM_LABELS } from "@/lib/utils";
 import { useRovingRadioGroup } from "@/lib/a11y/use-roving-radio";
 import { Loader2, Timer, ChevronDown } from "lucide-react";
+import { PracticeDailyLimit } from "@/components/quiz/PracticeTransition";
 import { MockExamRunner } from "./MockExamRunner";
+import { jstDateString } from "@/lib/streak/core";
+import { useJapanDate } from "@/hooks/useJapanDate";
 import { fetchPracticeBatch } from "@/lib/billing/guest-client";
 
 const AVAILABLE_EXAMS = Object.keys(MOCK_EXAM_CONFIGS) as MockExamCode[];
@@ -40,7 +43,7 @@ export function MockExamLanding({ examFromQuery, returnTo, countFromQuery }: { e
     );
   }
   const initialExam = examFromQuery ?? "ap";
-  return <SupportedMockExamLanding key={initialExam} initialExam={initialExam} returnTo={returnTo} countFromQuery={countFromQuery} />;
+  return <SupportedMockExamLanding key={JSON.stringify([initialExam, countFromQuery])} initialExam={initialExam} returnTo={returnTo} countFromQuery={countFromQuery} />;
 }
 
 function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery }: { initialExam: MockExamCode; returnTo?: string; countFromQuery?: string }) {
@@ -54,6 +57,10 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery }: { i
   const [running, setRunning] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const [denial, setDenial] = React.useState<{ exam: MockExamCode; day: string } | null>(null);
+  const today = useJapanDate();
+  const limited = denial?.exam === exam && denial.day === today;
+  const pending = React.useRef<AbortController | null>(null);
   const [history, setHistory] = React.useState<
     ReturnType<typeof getMockExamHistoryByExam>
   >([]);
@@ -76,32 +83,53 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery }: { i
   const questionCount = countOptions.includes(Number(countChoice)) ? Number(countChoice) : config.questions;
   const examMinutes = Math.ceil(config.minutes * questionCount / config.questions);
 
+  const resumeParams = new URLSearchParams({ exam, count: String(questionCount) });
+  if (returnTo && exam === initialExam) resumeParams.set("returnTo", returnTo);
+  const resumeHref = `/mock-exam?${resumeParams}`;
+
+  // Restore the feedback form without drawing a new batch or spending today's quota.
+  React.useEffect(() => {
+    if (location.hash === "#feedback-unlock") {
+      const day = new URLSearchParams(location.search).get("limitedOn");
+      if (day === jstDateString()) setDenial({ exam: initialExam, day });
+    }
+    return () => pending.current?.abort();
+  }, [initialExam]);
+
   const startMock = async () => {
+    pending.current?.abort();
+    const request = new AbortController();
+    pending.current = request;
     setLoading(true);
     setError(null);
+    setDenial(null);
     setResumeState(null);
     try {
-      const res = await fetchPracticeBatch(`/api/mock-exam/${exam}?mode=balanced&count=${questionCount}`);
+      const res = await fetchPracticeBatch(`/api/mock-exam/${exam}?mode=balanced&count=${questionCount}`, { signal: request.signal });
       if (!res.ok) {
         const body = (await res.json().catch(() => null)) as
           | { error?: string; message?: string }
           | null;
-        setError(body?.error === "daily_limit" ? "今日の無料演習の上限に達しました。" : body?.message ?? "問題の取得に失敗しました。");
+        if (request.signal.aborted) return;
+        if (body?.error === "daily_limit") setDenial({ exam, day: jstDateString() });
+        else setError(body?.message ?? "問題の取得に失敗しました。");
         return;
       }
       const data = (await res.json()) as MockExamFetchResponse;
+      if (request.signal.aborted) return;
       if (!data.questions || data.questions.length === 0) {
         setError("問題が不足しています。");
         return;
       }
       // Starting fresh: drop any previous saved session for any exam.
+      if (location.hash === "#feedback-unlock") window.history.replaceState(window.history.state, "", location.pathname + location.search);
       clearActiveSession();
       setQuestions(data.questions);
       setRunning(true);
     } catch {
-      setError("通信エラーが発生しました。再度お試しください。");
+      if (!request.signal.aborted) setError("通信エラーが発生しました。再度お試しください。");
     } finally {
-      setLoading(false);
+      if (!request.signal.aborted) setLoading(false);
     }
   };
 
@@ -206,7 +234,14 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery }: { i
         exams={AVAILABLE_EXAMS}
         current={exam}
         defaultExam="ap"
-        onSelect={(next) => { setExam(next); setCountChoice("full"); }}
+        onSelect={(next) => {
+          if (next === exam) return;
+          pending.current?.abort();
+          setLoading(false);
+          setExam(next);
+          setCountChoice("full");
+          setDenial(null);
+        }}
       />
 
       <Card className="mb-4 min-h-[200px]">
@@ -223,7 +258,11 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery }: { i
 
           {questionCount < config.questions ? <p className="mt-2 text-xs text-muted-foreground">短時間演習です。制限時間は本番形式の問題数に比例して設定します。</p> : null}
 
-          {!savedSession && <div className="mt-5">
+          {limited && <PracticeDailyLimit exam={exam} resumeHref={resumeHref}
+            feedbackResumeHref={`${resumeHref}&limitedOn=${denial.day}`} onUnlocked={startMock}>
+            <button type="button" className="min-h-11 text-sm underline" onClick={startMock} data-paywall-action="access_recheck">模試の利用状態を再確認</button>
+          </PracticeDailyLimit>}
+          {!savedSession && !limited && <div className="mt-5">
             <Button
               onClick={startMock}
               variant="primary"

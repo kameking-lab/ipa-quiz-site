@@ -141,7 +141,7 @@ test("server denial never renders the eleventh question",async({page,context})=>
   });
   await page.goto(ORIGIN+"/tests/e2e/harness.html");await page.waitForFunction(()=>!!window.mobileTest);await page.evaluate(()=>window.mobileTest.showContent());
   for(let i=1;i<=10;i++){await page.getByLabel("問題を選択").selectOption(`mock-${i}`);await expect(page.getByRole("radiogroup")).toBeVisible();}
-  await page.getByLabel("問題を選択").selectOption("mock-11");await expect(page.getByRole("alert")).toContainText("無料10問");await expect(page.getByRole("radiogroup")).toHaveCount(0);expect(used.size).toBe(10);
+  await page.getByLabel("問題を選択").selectOption("mock-11");await expect(page.getByText("今日の無料10問はここまで",{exact:true})).toBeVisible();await expect(page.getByRole("radiogroup")).toHaveCount(0);expect(used.size).toBe(10);
 });
 test("unviewed diagram survives save, restart and airplane mode",async({page,context})=>{
   await routeLocal(context);
@@ -301,7 +301,7 @@ for(const initiallyPaid of [false,true])for(const save of [false,true])for(const
   await current.getByRole("button",{name:"結果を見る",exact:true}).click();
   await current.getByRole("button",{name:"間違えた6問を解き直す",exact:true}).click();
   if(used===10) {
-    await expect(current.getByRole("alert")).toContainText("無料10問");
+    await expect(current.getByText("今日の無料10問はここまで",{exact:true})).toBeVisible();
     await current.getByRole("button",{name:"結果を見る",exact:true}).click();
     await expect(current.getByText("11／12問",{exact:true})).toBeVisible();
   } else await expect(current.getByText("許可本文1",{exact:true})).toBeVisible();

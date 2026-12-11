@@ -35,9 +35,9 @@ it("puts the plan first and the feedback bonus second, accepts multiple choices,
   render(<PracticeDailyLimit resumeHref="/quiz?mode=year&question=q1" onUnlocked={resume} />);
   const button = await screen.findByRole("button", { name: "意見を送ってあと10問" });
   const purchase = screen.getByRole("link", { name: /月額プランで続きを解く/ });
-  expect(purchase).toHaveAttribute("href", "/billing/start?returnTo=" + encodeURIComponent("/quiz?mode=year&question=q1") + "&from=limit");
+  expect(purchase).toHaveAttribute("href", "/billing/start?returnTo=" + encodeURIComponent("/quiz?mode=year&question=q1") + "&from=limit&paywall_version=trial_first_v1");
   expect(purchase.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  expect(screen.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "初めての毎月更新なら7日間無料" })).toBeTruthy();
   expect(screen.getByText("何問でも解けて、広告なし。")).toBeVisible();
   expect(purchase.classList.contains("bg-primary")).toBe(true);
   expect(screen.getByRole("link", { name: "条件・特商法表示" })).toHaveAttribute("target", "_blank");

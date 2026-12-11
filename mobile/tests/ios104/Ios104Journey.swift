@@ -284,7 +284,7 @@ final class Ios104Journey: XCTestCase {
 
         tap("今すぐ解く")
         XCTAssertTrue(freeLimit.waitForExistence(timeout: 15))
-        tap("明日また無料で10問")
+        tap("明日の無料演習を通知する")
         let allow = button(in: springboard, matching: "^(許可|Allow)$")
         if allow.waitForExistence(timeout: 5) { allow.tap() }
         else {

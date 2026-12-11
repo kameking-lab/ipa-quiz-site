@@ -16,6 +16,8 @@ import { fetchPublishedExamDates, readCheckoutExamPlan } from "@/lib/billing/exa
 import { createHistoryStore } from "@/lib/storage/history";
 import { readLastQuestion } from "@/lib/storage/last-question";
 import { recordExam } from "@/lib/me/records";
+import { trackPaywall } from "@/lib/analytics/paywall-client";
+import { PRACTICE_PAYWALL_VERSION, type LimitSource } from "@/lib/billing/paywall";
 
 const MESSAGES: Record<string, string> = {
   ...PURCHASE_MESSAGES,
@@ -52,10 +54,11 @@ function examPaymentTerms(date: string | null, quote: Date | null, fullMonth: bo
 }
 
 export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate = today, exam, officialDates, quotedAt,
-  examFullMonth = true, examSignupsOpen = true, trialDays = PLAN_OFFER.trialDays, testMode = false, fromLimit = false }: {
+  examFullMonth = true, examSignupsOpen = true, trialDays = PLAN_OFFER.trialDays, testMode = false, limitSource }: {
   terms: string; returnTo: string | null; fallback: string; today: string; firstExamDate?: string; exam?: string;
-  officialDates?: PublishedExamDates; quotedAt?: string; examFullMonth?: boolean; examSignupsOpen?: boolean; trialDays?: number; testMode?: boolean; fromLimit?: boolean;
+  officialDates?: PublishedExamDates; quotedAt?: string; examFullMonth?: boolean; examSignupsOpen?: boolean; trialDays?: number; testMode?: boolean; limitSource?: LimitSource;
 }) {
+  const fromCurrentOffer = limitSource === PRACTICE_PAYWALL_VERSION;
   const started = useRef(false);
   const [pending, setPending] = useState(false);
   const [dates, setDates] = useState<{ exam?: string | null; planDate?: string | null; sessions: PublishedExamDates } | null>(null);
@@ -66,7 +69,7 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
   const [quote, setQuote] = useState(quotedAt ? new Date(quotedAt) : null);
   const [paused, setPaused] = useState(!examSignupsOpen);
   const [error, setError] = useState<{ message: string; signIn?: boolean } | null>(null);
-  const self = planStartHref(returnTo ?? "", fromLimit);
+  const self = planStartHref(returnTo ?? "", limitSource);
 
   useEffect(() => {
     if (paused) return;
@@ -99,6 +102,7 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (started.current || !canSubmit) return;
+    if (fromCurrentOffer && !testMode) trackPaywall("checkout_click");
     const examDate = renewal === "exam" ? selectedDate : null;
     started.current = true;
     setPending(true);
@@ -144,8 +148,12 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
         navigating = true;
         return;
       }
-      if (!testMode) await trackDailyFunnel("checkout_started");
-      posthogCapture("checkout_started", { plan: "monthly", test_mode: testMode, source: "plan_button" });
+      if (!testMode) {
+        if (fromCurrentOffer) trackPaywall("checkout");
+        await trackDailyFunnel("checkout_started");
+      }
+      posthogCapture("checkout_started", { plan: "monthly", test_mode: testMode, source: "plan_button",
+        ...(fromCurrentOffer ? { platform: "web", paywall_version: PRACTICE_PAYWALL_VERSION } : {}) });
       observeJourney({ stage: "checkout" });
       flushJourney();
       try {

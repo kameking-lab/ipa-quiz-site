@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { optionalBillingIdentity } from "@/lib/billing/runtime";
 import { monthlyConfig, monthlySelected } from "@/lib/billing/subscription/config";
 import { monthlyTerms } from "@/lib/billing/subscription/service";
+import { readLimitSource } from "@/lib/billing/paywall";
 import { billingHref, planStartHref, safeQuizReturn } from "@/lib/billing/quiz-return";
 import { AutoCheckout } from "./AutoCheckout";
 import { jstDateString } from "@/lib/streak/core";
@@ -17,12 +18,12 @@ export const metadata: Metadata = { title: "使う期間を選ぶ", robots: { in
 /**
  * Collect the exam end preference after sign-in and before opening Checkout.
  */
-export default async function StartCheckoutPage({ searchParams }: { searchParams: Promise<{ returnTo?: string; from?: string }> }) {
+export default async function StartCheckoutPage({ searchParams }: { searchParams: Promise<{ returnTo?: string; from?: string; paywall_version?: string }> }) {
   const params = await searchParams;
   const back = safeQuizReturn(params.returnTo);
-  const fromLimit = params.from === "limit";
-  const self = planStartHref(back ?? "", fromLimit);
-  const fallback = back ? billingHref(back) : "/billing";
+  const limitSource = readLimitSource(params.from, params.paywall_version);
+  const self = planStartHref(back ?? "", limitSource);
+  const fallback = billingHref(back ?? "", limitSource);
   let config: ReturnType<typeof monthlyConfig> | null = null;
   try { if (monthlySelected()) config = monthlyConfig(); } catch { /* Not on sale: /billing explains. */ }
   if (!config?.enabled) redirect(fallback);
@@ -55,5 +56,5 @@ export default async function StartCheckoutPage({ searchParams }: { searchParams
   const officialDates = examSignupsOpen && exam ? publishedExamSessions((await getExamSchedule(exam)).sessions, firstExamDate, exam) : undefined;
   return <AutoCheckout terms={monthlyTerms(config)} returnTo={back} fallback={fallback} today={jstDateString(now)}
     firstExamDate={firstExamDate} trialDays={trialDays} exam={exam} officialDates={officialDates} quotedAt={now.toISOString()}
-    examFullMonth={config.examFullMonth} examSignupsOpen={examSignupsOpen} testMode={config.mode === "stripe-test"} fromLimit={fromLimit} />;
+    examFullMonth={config.examFullMonth} examSignupsOpen={examSignupsOpen} testMode={config.mode === "stripe-test"} limitSource={limitSource} />;
 }

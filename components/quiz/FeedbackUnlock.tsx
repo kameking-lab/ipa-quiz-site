@@ -12,7 +12,7 @@ import { FloatingField } from "@/components/ui/FloatingField";
 const DRAFT_KEY = "feedback-unlock-draft:v1";
 const returnPath = () => window.location.pathname + window.location.search;
 
-export function FeedbackUnlock({ onUnlocked }: { onUnlocked: () => void }) {
+export function FeedbackUnlock({ onUnlocked, resumeHref }: { onUnlocked: () => void; resumeHref?: string }) {
   const fieldId = useId();
   const [status, setStatus] = useState<UnlockStatus | null>(null);
   const accountStatus = useAccountStatus(!!status?.requiresLogin);
@@ -89,7 +89,7 @@ export function FeedbackUnlock({ onUnlocked }: { onUnlocked: () => void }) {
   function saveDraft(e: React.MouseEvent<HTMLAnchorElement>) {
     if (!open) return;
     try {
-      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ path: returnPath(), savedAt: Date.now(), choices, qualifications, comment }));
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ path: resumeHref ?? returnPath(), savedAt: Date.now(), choices, qualifications, comment }));
     } catch {
       e.preventDefault();
       setError("入力の一時保存ができません。この画面を残してもう一度お試しください。");
@@ -106,10 +106,10 @@ export function FeedbackUnlock({ onUnlocked }: { onUnlocked: () => void }) {
     } catch { /* Keep the draft visible on connection failure. */ }
   }
   return <div className="space-y-3 text-left">
-    {status?.requiresLogin && accountStatus === "unauthenticated" && <Link href={`/auth/signin?callbackUrl=${encodeURIComponent(window.location.pathname + window.location.search + "#feedback-unlock")}`} onClick={saveDraft} className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">意見を送ってあと10問</Link>}
-    {status?.requiresLogin && open && <button type="button" onClick={checkLogin} className="min-h-11 px-3 text-sm underline">{accountStatus === "unauthenticated" ? "別タブでログインした後に再確認" : "利用状態を再確認"}</button>}
-    {status?.eligible && <button type="button" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-controls="feedback-unlock-form">意見を送ってあと10問</button>}
-    {status?.submitted && status.remaining > 0 && <button type="button" onClick={onUnlocked} className="min-h-11 w-full rounded-xl border border-border px-4 py-3 text-sm font-semibold">追加の{status.remaining}問で続ける</button>}
+    {status?.requiresLogin && accountStatus === "unauthenticated" && <Link href={`/auth/signin?callbackUrl=${encodeURIComponent((resumeHref ?? returnPath()) + "#feedback-unlock")}`} data-paywall-action="feedback_signin" onClick={saveDraft} className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">意見を送ってあと10問</Link>}
+    {status?.requiresLogin && open && <button type="button" data-paywall-action="feedback_recheck" onClick={checkLogin} className="min-h-11 px-3 text-sm underline">{accountStatus === "unauthenticated" ? "別タブでログインした後に再確認" : "利用状態を再確認"}</button>}
+    {status?.eligible && <button type="button" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground" data-paywall-action="feedback_toggle" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-controls="feedback-unlock-form">意見を送ってあと10問</button>}
+    {status?.submitted && status.remaining > 0 && <button type="button" data-paywall-action="feedback_resume" onClick={onUnlocked} className="min-h-11 w-full rounded-xl border border-border px-4 py-3 text-sm font-semibold">追加の{status.remaining}問で続ける</button>}
     {error && <p key={error + captchaAttempt} role="alert" className="k-shake text-sm text-red-600 dark:text-red-400">{error}</p>}
     {open && <form id="feedback-unlock-form" onSubmit={submit} className="space-y-4 rounded-xl border border-border bg-background p-4">
       <fieldset disabled={busy} className="space-y-2"><legend className="mb-3 font-semibold">どんな改善を希望しますか？（複数選択可）</legend>
@@ -119,7 +119,7 @@ export function FeedbackUnlock({ onUnlocked }: { onUnlocked: () => void }) {
       <div><FloatingField id={`${fieldId}-comment`} label="自由記述"><textarea id={`${fieldId}-comment`} aria-describedby={`${fieldId}-comment-hint`} value={comment} onChange={e => setComment(e.target.value)} maxLength={1000} required={!choices.length} disabled={busy} rows={4} placeholder=" " className="w-full rounded-lg border bg-background p-2" /></FloatingField><p id={`${fieldId}-comment-hint`} className="mt-1 text-xs text-muted-foreground">（任意・選択が0個なら必須／1000文字まで）</p><p className="mt-1 text-right text-xs tabular-nums text-muted-foreground">{comment.length}/1000文字</p></div>
       <p className="text-xs text-muted-foreground">氏名・住所・メールアドレスなどの個人情報は入力しないでください。意見は運営の管理画面・noteダッシュボードで改善のために利用します。追加10問はログイン済みの1アカウントにつき1回限り。通常の無料枠を使い切った後に消費し、未使用分は翌日以降も残ります。AIへの質問回数は増えません。</p>
       {siteKey && <TurnstileWidget key={captchaAttempt} siteKey={siteKey} onToken={setToken} onError={() => { setToken(""); setError("確認を読み込めませんでした。時間をおいて再度お試しください。"); }} />}
-      <button type="submit" disabled={busy || !!status?.requiresLogin || !!siteKey && !token} className="k-press inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-border px-4 py-3 font-semibold disabled:opacity-50">{busy && <Loader2 aria-hidden="true" className="size-4 motion-safe:animate-spin" />}{busy ? "送信中…" : "意見を送信して10問追加"}</button>
+      <button type="submit" data-paywall-action="feedback_submit" disabled={busy || !!status?.requiresLogin || !!siteKey && !token} className="k-press inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-border px-4 py-3 font-semibold disabled:opacity-50">{busy && <Loader2 aria-hidden="true" className="size-4 motion-safe:animate-spin" />}{busy ? "送信中…" : "意見を送信して10問追加"}</button>
       <p role="status" aria-live="polite" className="sr-only">{busy ? "意見を送信しています" : ""}</p>
     </form>}
   </div>;

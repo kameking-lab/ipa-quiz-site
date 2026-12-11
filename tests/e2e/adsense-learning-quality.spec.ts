@@ -83,7 +83,7 @@ test("a delayed daily limit preserves the content below a scrolled long question
     const before = await position();
     expect(before.scrollY).toBeGreaterThan(844);
     release();
-    await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "初めての毎月更新なら7日間無料" })).toBeVisible();
     await expect(next).toBeInViewport();
     const cls = await measuredCls(page);
     const after = await position();
