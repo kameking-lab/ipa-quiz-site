@@ -33,6 +33,19 @@ describe("教員採用試験の教科専門", () => {
       .toMatchObject({ answer: ["ア", "ウ"], requiredSelections: 2 });
   });
 
+  it("岐阜の中学校理科は図が非公開の解答欄を飛ばし、公式番号を保持する", () => {
+    const science = gifu.filter(q => q.session === "senmon-chu-rika");
+    expect(science.map(q => q.qNumber)).toEqual([11, 12, 13, 14, 15, 16, 18, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30]);
+    expect(science.map(q => "アイウエオカキク".indexOf(String(q.answer)) + 1).join("")).toBe("52352463523113162");
+  });
+
+  it("広島の栄養の全大問を収録し、献立例は採点基準の別紙を参照する", () => {
+    const nutrition = hiroshima.filter(q => q.session === "senmon-eiyo");
+    expect(nutrition).toHaveLength(20);
+    expect(nutrition.find(q => "officialQuestionLabel" in q && q.officialQuestionLabel === "大問4 1"))
+      .toMatchObject({ sourceAnswerUrl: expect.stringMatching(/676716\.pdf#page=4$/) });
+  });
+
   it("同年度に複数科目がある場合も設問のURLが重複しない", () => {
     for (const data of [gifu, gunma, hiroshima]) {
       const paths = (data as unknown as Question[]).map(questionPagePath);
