@@ -4597,7 +4597,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "senmon-eiyou", urlSlug: "senmon-eiyou", expectedQuestions: 55, label: "専門教科（栄養教諭）", categories: ["食育", "学校給食"] },
         { session: "senmon-eigo", urlSlug: "senmon-eigo", expectedQuestions: 13, label: "専門教科（中学校・英語）", categories: ["英作文", "外国語科教育"] },
         { session: "senmon-hotai", urlSlug: "senmon-hotai", expectedQuestions: 69, label: "専門教科（中学校・保健体育）", categories: ["体育分野", "保健分野", "学習指導要領"] },
-        { session: "senmon-gijutsu", urlSlug: "senmon-gijutsu", expectedQuestions: 28, label: "専門教科（中学校・技術）", categories: ["材料と加工の技術", "生物育成の技術", "エネルギー変換の技術", "情報の技術", "学習指導要領"] },
+        { session: "senmon-chu-gijutsu", urlSlug: "senmon-chu-gijutsu", expectedQuestions: 28, label: "専門教科（中学校・技術）", categories: ["材料と加工の技術", "生物育成の技術", "エネルギー変換の技術", "情報の技術", "学習指導要領"] },
         { session: "senmon-kokugo", urlSlug: "senmon-kokugo", expectedQuestions: 11, label: "専門教科（中学校・国語）", categories: ["文法", "教育課程"] },
         { session: "senmon-ongaku", urlSlug: "senmon-ongaku", expectedQuestions: 35, label: "専門教科（中学校・音楽）", categories: ["鑑賞", "器楽", "教育課程"] },
         { session: "senmon-bijutsu", urlSlug: "senmon-bijutsu", expectedQuestions: 34, label: "専門教科（中学校・美術）", categories: ["教育課程", "表現", "鑑賞", "デザイン・工芸"] },

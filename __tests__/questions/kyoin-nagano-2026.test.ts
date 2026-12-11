@@ -16,7 +16,7 @@ describe("長野県教員採用選考 2026年実施", () => {
     "senmon-bijutsu": 34,
     "senmon-ongaku": 35,
     "senmon-kokugo": 11,
-    "senmon-gijutsu": 28,
+    "senmon-chu-gijutsu": 28,
     "senmon-hotai": 69,
     "senmon-eigo": 13,
     "senmon-eiyou": 55,
