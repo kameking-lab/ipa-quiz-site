@@ -281,6 +281,7 @@ test("iOS WebView safe areas keep the create sheet and date field usable", async
 for (const native of [false, true]) {
   test(`today's eleventh question preserves the existing ${native ? "App Store" : "web"} monthly offer`, async ({ page }) => {
     await setup(page, { ...makePlan(), examDate: "2026-11-20" });
+    await page.route("**/api/auth/session", route => route.fulfill({ json: null }));
     await page.addInitScript(({ historyKey, native }) => {
       if (window !== window.top) return;
       localStorage.setItem(historyKey, JSON.stringify({ entries: Array.from({ length: 10 }, (_, i) => ({
@@ -309,10 +310,10 @@ for (const native of [false, true]) {
         answer: "ア", explanation: "動作確認用の解説", sourcePdfUrl: "https://www.ipa.go.jp/shiken/", license: "IPA-public" } } });
     });
     await page.goto("/quiz/today?plan=edge-plan");
-    const limitHeading = page.getByRole("heading", { name: native ? "今日の無料10問はここまで" : "初めての毎月更新なら7日間無料" });
+    const limitHeading = page.getByRole("heading", { name: native ? "今日の無料10問はここまで" : "7日間無料で続きを解く" });
     await expect(limitHeading).toBeVisible();
     if (native) await expect(page.getByText(/7日間無料/)).toHaveCount(0);
-    await expect(page.getByRole("link", { name: "月額プランで続きを解く", exact: true })).toHaveAttribute("href", /returnTo=/);
+    await expect(page.getByRole("link", { name: native ? "月額プランで続きを解く" : "無料体験の申込へ", exact: true })).toHaveAttribute("href", /returnTo=/);
     await expect(page.getByRole("radio")).toHaveCount(0);
     expect(grants).toBeGreaterThan(0);
     await expect(page.getByText(/何問でも.*広告なし。/)).toBeVisible();

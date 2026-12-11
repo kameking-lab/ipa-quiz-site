@@ -21,13 +21,13 @@ it("records a confirmed checkout once, with UTM and test realm, without sending 
   vi.stubGlobal("fetch", fetcher);
   vi.stubGlobal("location", { ...window.location, replace: vi.fn() });
   render(<AutoCheckout terms="test" returnTo={null} fallback="/billing" today="2026-11-19" testMode limitSource="trial_first_v1" />);
-  expect(screen.getByRole("radio", { name: "毎月更新" })).not.toBeChecked();
-  fireEvent.click(screen.getByRole("radio", { name: "毎月更新" }));
+  expect(screen.getByRole("radio", { name: "毎月更新" })).toBeChecked();
   fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
   await waitFor(() => expect(capture.mock.calls.some(call => call[0] === "checkout_started")).toBe(true));
   const events = capture.mock.calls.filter(call => call[0] === "checkout_started");
   expect(events).toHaveLength(1);
-  expect(events[0][1]).toMatchObject({ plan: "monthly", test_mode: true, paywall_version: "trial_first_v1", utm_content: "fp3.hero" });
+  expect(events[0][1]).toMatchObject({ plan: "monthly", test_mode: true, paywall_version: "trial_first_v1", utm_content: "fp3.hero",
+    default_plan: "monthly_trial", selected_renewal: "monthly" });
   expect(JSON.stringify(events)).not.toContain("private-order");
   expect(fetcher).toHaveBeenCalledTimes(1);
 });
@@ -43,15 +43,16 @@ it.each([false, true])("counts a live paywall checkout only when a new session i
   })));
 });
 
-it("keeps a pre-rollout link out of the new paywall funnel", async () => {
+it("records the default for a pre-rollout link without assigning an offer version", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => Response.json({ url: "https://checkout.stripe.com/c/pay/fixture" })));
   vi.stubGlobal("location", { ...window.location, replace: vi.fn() });
   render(<AutoCheckout terms="terms" today="2026-12-11" returnTo={null} fallback="/billing" limitSource="limit" />);
-  fireEvent.click(screen.getByRole("radio", { name: "毎月更新" }));
   fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
   await waitFor(() => expect(location.replace).toHaveBeenCalledOnce());
   expect(track).not.toHaveBeenCalled();
-  expect(capture.mock.calls.find(([name]) => name === "checkout_started")?.[1]).not.toHaveProperty("paywall_version");
+  const checkout = capture.mock.calls.find(([name]) => name === "checkout_started")?.[1];
+  expect(checkout).toMatchObject({ default_plan: "monthly_trial", selected_renewal: "monthly" });
+  expect(checkout).not.toHaveProperty("paywall_version");
 });
 
 it("does not count a failed checkout", async () => {
@@ -81,8 +82,23 @@ it("counts paid and entitled confirmation once across remounts, retaining attrib
   expect(JSON.stringify(events)).not.toContain("private-order");
 });
 
-it("preserves the exam-end default for a known exam date on the current offer", async () => {
-  render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2026-12-11" limitSource="trial_first_v1"
+it("records the monthly default even when the learner switches to the exam date", async () => {
+  const fetcher = vi.fn(async () => Response.json({ url: "https://checkout.stripe.com/c/pay/fixture" }));
+  vi.stubGlobal("fetch", fetcher);
+  vi.stubGlobal("location", { ...window.location, replace: vi.fn() });
+  render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2026-12-11" limitSource="trial_first_v1" testMode
     officialDates={[{ key: "winter", date: "2027-01-31", label: "試験", sourceUrl: "https://example.com/" }]} />);
-  expect(await screen.findByRole("radio", { name: "試験日まで" })).toBeChecked();
+  const exam = screen.getByRole("radio", { name: "試験日まで" });
+  expect(exam).not.toBeChecked();
+  expect(screen.getByRole("radio", { name: "毎月更新" })).toBeChecked();
+  fireEvent.click(exam);
+  expect(screen.getByRole("combobox", { name: "試験の回" })).toHaveValue("winter");
+  fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+  await waitFor(() => expect(location.replace).toHaveBeenCalledOnce());
+  expect(fetcher).toHaveBeenCalledWith("/api/billing/checkout", expect.objectContaining({
+    body: JSON.stringify({ terms: "terms", examDate: "2027-01-31" }),
+  }));
+  expect(capture).toHaveBeenCalledWith("checkout_started", expect.objectContaining({
+    default_plan: "monthly_trial", selected_renewal: "exam",
+  }));
 });

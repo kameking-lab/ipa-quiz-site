@@ -53,7 +53,9 @@ export default async function StartCheckoutPage({ searchParams }: { searchParams
   const now = new Date();
   const firstExamDate = firstCheckoutExamDate(now, config.examFullMonth);
   const examSignupsOpen = await examSignupState(config) === "open";
-  const officialDates = examSignupsOpen && exam ? publishedExamSessions((await getExamSchedule(exam)).sessions, firstExamDate, exam) : undefined;
+  const officialDates = !limitSource && examSignupsOpen && exam
+    ? publishedExamSessions((await getExamSchedule(exam)).sessions, firstExamDate, exam)
+    : undefined;
   return <AutoCheckout terms={monthlyTerms(config)} returnTo={back} fallback={fallback} today={jstDateString(now)}
     firstExamDate={firstExamDate} trialDays={trialDays} exam={exam} officialDates={officialDates} quotedAt={now.toISOString()}
     examFullMonth={config.examFullMonth} examSignupsOpen={examSignupsOpen} testMode={config.mode === "stripe-test"} limitSource={limitSource} />;

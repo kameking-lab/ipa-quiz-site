@@ -118,7 +118,7 @@ it("carries the paywall version across native login and counts entry to StoreKit
   const membership = { ...deviceMembership, offer, buy } as unknown as typeof deviceMembership;
   const signIn = vi.fn(async () => {});
   const before = render(<><NativeTools membership={membership} signIn={signIn} />
-    <MonthlyPlanLink returnTo="/q/ip/2024-cbt/am/q12" fromLimit keepClickInApp /></>);
+    <MonthlyPlanLink returnTo="/q/ip/2024-cbt/am/q12" limitSource="trial_first_v1" keepClickInApp /></>);
   fireEvent.click(screen.getByRole("link", { name: "月額プランに申し込む" }));
   fireEvent.click(await screen.findByRole("button", { name: "¥980 / 月で登録" }));
   await waitFor(() => expect(signIn).toHaveBeenCalledOnce());

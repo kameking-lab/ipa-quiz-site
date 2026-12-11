@@ -22,7 +22,7 @@ it("waits for both the official date and signup availability before showing the 
   }] })));
   expect(screen.queryByRole("heading")).toBeNull();
   await act(async () => finishSignups(Response.json({ open: true })));
-  expect(screen.getByText("1月31日の試験後に自動終了できます。")).toBeVisible();
+  expect(screen.getByText("申込画面で、1月31日の試験後に自動終了するプランも選べます。")).toBeVisible();
   expect(screen.getByText("何問でも解けて、広告なし。")).toBeVisible();
 });
 it("puts the plan first and the feedback bonus second, accepts multiple choices, and resumes only after storage success", async () => {
@@ -34,15 +34,15 @@ it("puts the plan first and the feedback bonus second, accepts multiple choices,
   vi.stubGlobal("fetch", fetcher);
   render(<PracticeDailyLimit resumeHref="/quiz?mode=year&question=q1" onUnlocked={resume} />);
   const button = await screen.findByRole("button", { name: "意見を送ってあと10問" });
-  const purchase = screen.getByRole("link", { name: /月額プランで続きを解く/ });
+  const purchase = screen.getByRole("link", { name: /無料体験の申込へ/ });
   expect(purchase).toHaveAttribute("href", "/billing/start?returnTo=" + encodeURIComponent("/quiz?mode=year&question=q1") + "&from=limit&paywall_version=trial_first_v1");
   expect(purchase.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  expect(screen.getByRole("heading", { name: "初めての毎月更新なら7日間無料" })).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "7日間無料で続きを解く" })).toBeTruthy();
   expect(screen.getByText("何問でも解けて、広告なし。")).toBeVisible();
   expect(purchase.classList.contains("bg-primary")).toBe(true);
   expect(screen.getByRole("link", { name: "条件・特商法表示" })).toHaveAttribute("target", "_blank");
   // Offer, disclosure and policies share the original return-to-question flow.
-  expect(screen.getAllByRole("link").map(link => link.textContent)).toEqual(["月額プランで続きを解く", "明日また無料で10問", "条件・特商法表示", "利用規約", "プライバシーポリシー"]);
+  expect(screen.getAllByRole("link").map(link => link.textContent)).toEqual(["無料体験の申込へ", "明日また無料で10問", "条件・特商法表示", "利用規約", "プライバシーポリシー"]);
   expect(screen.getByRole("link", { name: "明日また無料で10問" })).toHaveAttribute("href", "/");
   fireEvent.click(button);
   fireEvent.click(screen.getByLabelText("解説をもっと詳しく"));
@@ -168,6 +168,6 @@ it("offers only the plan once the feedback bonus is used", async () => {
   await waitFor(() => expect(fetcher).toHaveBeenCalled());
   await act(async () => {});
   expect(screen.queryByText(/受け取り済み/)).toBeNull();
-  expect(screen.getByRole("link", { name: /月額プランで続きを解く/ }).getAttribute("href")).toMatch(/^\/billing/);
+  expect(screen.getByRole("link", { name: /無料体験の申込へ/ }).getAttribute("href")).toMatch(/^\/billing/);
   expect(screen.queryByRole("button", { name: "意見を送ってあと10問" })).toBeNull();
 });
