@@ -3,7 +3,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Check, X } from "lucide-react";
-import type { ChoiceKey } from "@/lib/questions/types";
+import type { ChoiceKey, QuestionImageSizes } from "@/lib/questions/types";
 import { QuestionBody } from "./QuestionBody";
 
 interface Props {
@@ -11,6 +11,7 @@ interface Props {
   displayLabel?: string;
   text: string;
   imageUrl?: string;
+  imageSize?: QuestionImageSizes[string];
   /** 選択肢が図そのものの場合の代替テキスト。未指定時は回路図として扱う。 */
   imageAlt?: string;
   revealed: boolean;
@@ -37,6 +38,7 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
     displayLabel,
     text,
     imageUrl,
+    imageSize,
     imageAlt,
     revealed,
     selected,
@@ -131,7 +133,7 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
         {imageUrl && (
           // Exact circuit diagrams are cropped from the published paper.
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={imageUrl} alt={imageAlt ?? `${text}の回路図`} className="mt-3 h-auto max-h-44 max-w-full rounded border border-border bg-white p-2" loading="lazy" />
+          <img {...imageSize} src={imageUrl} alt={imageAlt ?? `${text}の回路図`} className="mt-3 h-auto max-h-44 max-w-full rounded border border-border bg-white p-2" loading="lazy" />
         )}
       </div>
       {state === "revealed-correct" && (

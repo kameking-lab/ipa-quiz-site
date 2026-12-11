@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "./helpers/fixtures";
-import { WEB_ADS_SCRIPT_FAILED, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_URL } from "../../lib/ads/web-ads";
+import { questionAfterChoicesSlot, WEB_ADS_SCRIPT_FAILED, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_URL } from "../../lib/ads/web-ads";
 
 test.use({ serviceWorkers: "block" });
 
@@ -83,6 +83,50 @@ test("loads once after the free result, including after client navigation", asyn
   await expect(fakeAd(page)).toHaveCount(1);
   expect(scriptRequests).toBe(1);
 });
+
+for (const entitled of [false, true]) {
+  test(`delayed membership keeps the next link stable and requests ${entitled ? 0 : 1} question units`, async ({ page }) => {
+    const slotId = questionAfterChoicesSlot();
+    test.skip(!slotId, "Requires a local build and runner with the question ad placement configured");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.route(WEB_ADS_SCRIPT_URL, route => route.fulfill({ contentType: "text/javascript", body: "" }));
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    await page.route("**/api/billing/status", async route => {
+      await pending;
+      await route.fulfill({ json: { entitled } });
+    });
+    const checked = page.waitForResponse("**/api/billing/status");
+    await page.goto(productionPage("/q/kangoshi/2025-annual/am/q76"));
+    const host = page.locator('[data-ad-placement="question_after_choices_v1"]');
+    const next = page.getByRole("navigation", { name: "解説のあとに学ぶ" });
+    const related = page.locator("main summary").filter({ hasText: /^関連資料$/ });
+    const position = async () => ({
+      nextY: await next.evaluate(el => el.getBoundingClientRect().y),
+      ...await related.evaluate(el => ({ y: el.getBoundingClientRect().y, scrollY: window.scrollY })),
+    });
+    try {
+      await page.evaluate(() => document.fonts.ready);
+      await host.scrollIntoViewIfNeeded();
+      expect((await host.boundingBox())?.height).toBe(100);
+      const before = await position();
+      await expect(page.locator("ins.adsbygoogle")).toHaveCount(0);
+      release();
+      await checked;
+      if (entitled) {
+        await page.evaluate(() => new Promise<void>(resolve => requestIdleCallback(() => resolve())));
+        await expect(tag(page)).toHaveCount(0);
+      } else {
+        await expect(host.locator("ins")).toHaveAttribute("data-ad-slot", slotId!);
+      }
+      await expect(page.locator("ins.adsbygoogle")).toHaveCount(entitled ? 0 : 1);
+      const after = await position();
+      expect(Math.abs(after.nextY - before.nextY)).toBeLessThanOrEqual(1);
+      expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(1);
+      expect(Math.abs(after.scrollY - before.scrollY)).toBeLessThanOrEqual(1);
+    } finally { release(); }
+  });
+}
 
 test("keeps the script out of a paid member's first page", async ({ page }) => {
   await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled: true } }));

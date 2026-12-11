@@ -35,7 +35,7 @@ import { readSettings } from "@/lib/storage/settings";
 import { ExplanationContinuation, type ExplanationDestinations } from "./ExplanationContinuation";
 import { posthogCapture } from "@/lib/posthog";
 import { observeJourney } from "@/lib/billing/journey-client";
-import type { ChoiceKey, ExamCode, Question, QuestionPart, Season, Session } from "@/lib/questions/types";
+import type { ChoiceKey, ExamCode, Question, QuestionImageSizes, QuestionPart, Season, Session } from "@/lib/questions/types";
 import { choiceDisplayLabel, choiceImageAlt, formatQuestionAnswerForDisplay, usesNumberedChoices } from "@/lib/questions/display";
 
 interface Props {
@@ -57,18 +57,20 @@ interface Props {
   explanationSupplement?: React.ReactNode;
   explanation?: React.ReactNode;
   source?: React.ReactNode;
+  imageSizes?: QuestionImageSizes;
   /** 1問で選ぶ肢の数。2以上なら answerKey の全肢をそろえて選ぶと正解。 */
   requiredSelections?: number;
 }
 
 // Send one question through Flight, including for multi-select and image questions.
-export function QuestionPageAnswerCard({ question, explanation, explanationSupplement, source, reason, destinations }: {
+export function QuestionPageAnswerCard({ question, explanation, explanationSupplement, source, reason, destinations, imageSizes }: {
   question: Question;
   explanation: React.ReactNode;
   explanationSupplement: React.ReactNode;
   source: React.ReactNode;
   reason?: string;
   destinations: ExplanationDestinations;
+  imageSizes?: QuestionImageSizes;
 }) {
   const keys = Array.isArray(question.answer) ? question.answer : [question.answer];
   const answerText = question.type !== "ordering" && question.choices
@@ -79,7 +81,7 @@ export function QuestionPageAnswerCard({ question, explanation, explanationSuppl
     exam={question.exam} year={question.year} season={question.season} session={question.session}
     qNumber={question.qNumber} part={question.part} requiredSelections={question.requiredSelections}
     explanation={explanation} explanationSupplement={explanationSupplement}
-    source={source} reason={reason} destinations={destinations} />;
+    source={source} imageSizes={imageSizes} reason={reason} destinations={destinations} />;
 }
 
 export function QuestionPageExplanation({ children, reason, supplement, destinations, questionId, exam, answered }: {
@@ -159,6 +161,7 @@ function ScoredQuestionAnswerCard({
   reason,
   destinations,
   source,
+  imageSizes,
   requiredSelections = 1,
 }: Props) {
   const pet = usePetLearning();
@@ -289,7 +292,6 @@ function ScoredQuestionAnswerCard({
 
   return (
     <div data-study-presence-exam={exam} data-question-answered={answered || undefined} data-question-revealed={revealed || undefined} className="space-y-3">
-      {(!question || (question.type !== "descriptive" && question.type !== "essay")) && <WeakMark id={questionId} />}
       {question?.acceptedAnswerCombinations && !revealed && (
         <Button className="min-h-12" disabled={picked.length < 1 || picked.length > requiredSelections}
           onClick={() => recordOutcome(formatSelection(picked), isCompleteSelectionCorrect(answerKey, picked, requiredSelections, question.acceptedAnswerCombinations), { kind: "multiple-choice", selected: [...picked] })}>
@@ -302,7 +304,7 @@ function ScoredQuestionAnswerCard({
         </p>
       )}
       {native ? (
-        <NativeBAnswerInput key={questionId} data={question!.nativeB!} displayedImageUrls={question!.imageUrls} disabled={revealed} onAnswer={onNativeBAnswer} />
+        <NativeBAnswerInput key={questionId} data={question!.nativeB!} displayedImageUrls={question!.imageUrls} imageSizes={imageSizes} disabled={revealed} onAnswer={onNativeBAnswer} />
       ) : ordering ? (
         <OrderingAnswerInput key={questionId} question={question!} disabled={revealed} onAnswer={onOrderingAnswer} />
       ) : numeric ? (
@@ -320,6 +322,7 @@ function ScoredQuestionAnswerCard({
             displayLabel={choiceDisplayLabel(question ?? exam, key)}
             text={choices![key]!}
             imageUrl={choiceImageUrls?.[key]}
+            imageSize={imageSizes?.[choiceImageUrls?.[key] ?? ""]}
             imageAlt={choiceImageAlt(question ?? exam, key)}
             revealed={revealed}
             selected={multiSelect ? picked.includes(key) : selected === key}
@@ -334,6 +337,10 @@ function ScoredQuestionAnswerCard({
         ))}
       </div>}
 
+      {(!question || (question.type !== "descriptive" && question.type !== "essay")) && <WeakMark id={questionId}
+        onChange={starred => posthogCapture("question_weak_mark_changed", {
+          exam, questionId, placement: "question_after_choices_v1", action: starred ? "added" : "removed",
+        })} />}
       {native && revealed && !destinations && <NativeBFeedback data={question!.nativeB!} result={nativeBResult} />}
 
       {/* Screen-reader announcement of the outcome. */}

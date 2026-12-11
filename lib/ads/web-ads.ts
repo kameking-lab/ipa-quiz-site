@@ -4,7 +4,16 @@ export const WEB_ADS_SCRIPT_FAILED = "data-web-ads-failed";
 export const WEB_ADS_SCRIPT_URL = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${WEB_ADSENSE_CLIENT}`;
 export const WEB_ADS_ERROR_PAGE_ID = "web-ads-excluded-page";
 export const WEB_ADS_MEMBERSHIP_CHANNEL = "kakomon:ads-membership-changed";
+export const WEB_ADS_QUESTION_READY = "data-web-ads-question-ready";
 export const WEB_ADS_RELOADING = "data-web-ads-reloading";
+
+// Set these public build inputs together after the AdSense page exclusion is active.
+export function questionAfterChoicesSlot(): string | undefined {
+  const slot = process.env.NEXT_PUBLIC_ADSENSE_QUESTION_AFTER_CHOICES_SLOT;
+  return process.env.NEXT_PUBLIC_ADSENSE_Q_AUTO_ADS_EXCLUDED === "true" && slot && /^\d{10}$/.test(slot)
+    ? slot : undefined;
+}
+export const QUESTION_AD_PLACEMENT = "question_after_choices_v1";
 
 export function isProductionAdBrowser(): boolean {
   if (typeof window === "undefined") return false;

@@ -61,6 +61,26 @@ it("moves the opening reason into the answer result before the ordered choice ex
   expect(choices.querySelector('[data-selected-choice="true"]')).toHaveTextContent("あなたが選んだ誤答の理由");
 });
 
+it("places the configured ad after the choices, full commentary and continuation links", async () => {
+  vi.stubEnv("NEXT_PUBLIC_ADSENSE_Q_AUTO_ADS_EXCLUDED", "true");
+  vi.stubEnv("NEXT_PUBLIC_ADSENSE_QUESTION_AFTER_CHOICES_SLOT", "1234567890");
+  const q = ALL_QUESTIONS.find(q => q.id === "fp2-202405-gakka-q53")!;
+  const html = renderToStaticMarkup(await QuestionPage(props(q)));
+  const document = new DOMParser().parseFromString(html, "text/html");
+  const choices = document.querySelector('[role="radiogroup"]')!;
+  const ad = document.querySelector('[data-ad-placement="question_after_choices_v1"]')!;
+  const explanation = document.querySelector("#explanation")!;
+  const next = document.querySelector('[aria-label="解説のあとに学ぶ"]')!;
+  expect(ad.querySelector("ins")).toBeNull(); // No inventory until membership is checked.
+  expect(document.querySelector('[aria-label="問題文"] img')?.getAttribute("width")).toBe("1009");
+  expect(document.querySelector('[aria-label="問題文"] img')?.getAttribute("height")).toBe("325");
+  expect(choices.compareDocumentPosition(ad)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(explanation.compareDocumentPosition(ad)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(explanation.nextElementSibling).toBe(next);
+  expect(document.querySelectorAll('[data-ad-placement="question_after_choices_v1"]')).toHaveLength(1);
+  expect(next.compareDocumentPosition(ad)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+});
+
 it("ships the stored transcript alongside the scan", async () => {
   const q = ALL_QUESTIONS.find(q => q.id === "kogai-18-2026-annual-gakka-q17")!;
   const document = new DOMParser().parseFromString(renderToStaticMarkup(await QuestionPage(props(q))), "text/html");

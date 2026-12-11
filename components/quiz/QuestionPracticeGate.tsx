@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { finishExplanationContinuation } from "@/lib/analytics/explanation-continuation";
 import { fetchPracticeQuestion, PracticeRequestError } from "@/lib/billing/guest-client";
 import { PAYWALLED_CLASS, PAYWALLED_SELECTOR } from "@/lib/billing/paywall";
@@ -22,9 +22,11 @@ const PAGE_PAYWALL_JSON_LD = JSON.stringify({ "@context": "https://schema.org", 
  * outcome (free gate off, paid, bonus, not a quota question, network error)
  * leaves the page as it is.
  */
-export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall = false, children }: { id: string; exam?: string; enabled: boolean; paper?: string; declarePaywall?: boolean; children: ReactNode }) {
+export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall = false, reserveHeight = false, children }: { id: string; exam?: string; enabled: boolean; paper?: string; declarePaywall?: boolean; reserveHeight?: boolean; children: ReactNode }) {
   const [quota, setQuota] = useState<{ id: string; access: PracticeAccess } | null>(null);
-  const [limited, setLimited] = useState(false);
+  const frame = useRef<HTMLDivElement>(null);
+  const [limitedHeight, setLimitedHeight] = useState<number | null>(null);
+  const limited = limitedHeight !== null;
   const [attempt, setAttempt] = useState(0);
   const [resumeHref, setResumeHref] = useState("/");
   useEffect(() => {
@@ -39,27 +41,31 @@ export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall 
       .then(({ access }) => {
         if (controller.signal.aborted) return;
         setQuota({ id, access });
-        setLimited(false);
+        setLimitedHeight(null);
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         setQuota(null);
         const denied = error instanceof PracticeRequestError && error.code === "daily_limit";
         if (denied) finishExplanationContinuation(id, false);
-        setLimited(denied);
+        setLimitedHeight(denied ? (frame.current?.getBoundingClientRect().height ?? 0) : null);
       });
     return () => controller.abort();
   }, [id, enabled, paper, attempt]);
   useEffect(() => {
     if (enabled && quota?.id === id && !limited) finishExplanationContinuation(id);
   }, [enabled, id, quota, limited]);
-  return <>
+  const content = <>
     {declarePaywall && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: PAGE_PAYWALL_JSON_LD }} />}
     <div className={PAYWALLED_CLASS} hidden={limited}>
       <ExplanationAccess.Provider value={enabled && quota?.id === id ? quota.access : null}>
         {children}
       </ExplanationAccess.Provider>
     </div>
-    {limited && <div role="region" aria-label="本日の無料演習の終了"><PracticeDailyLimit exam={exam} resumeHref={resumeHref} onUnlocked={() => setAttempt(n => n + 1)} /></div>}
+    {limited && <div className={reserveHeight ? "sticky top-0" : undefined} role="region" aria-label="本日の無料演習の終了"><PracticeDailyLimit exam={exam} resumeHref={resumeHref} onUnlocked={() => setAttempt(n => n + 1)} /></div>}
   </>;
+  if (!reserveHeight || !enabled) return content;
+  return <div ref={frame} className="flow-root min-h-svh print:min-h-0" style={limited ? { minHeight: limitedHeight } : undefined}>
+    {content}
+  </div>;
 }

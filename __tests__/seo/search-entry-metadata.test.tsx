@@ -89,6 +89,8 @@ describe("search entry metadata", () => {
     const html = renderToStaticMarkup(await ExamTopPage({ params: Promise.resolve({ exam }) }));
     const doc = new DOMParser().parseFromString(html, "text/html");
     const guide = doc.querySelector('[aria-labelledby="exam-guide-heading"]');
+    const cbtSummaries = [...doc.querySelectorAll("summary")].filter(summary => summary.textContent === "試験日程とCBT移行について");
+    expect(cbtSummaries).toHaveLength(["ap", "sc", "nw"].includes(exam) ? 1 : 0);
     expect(guide?.querySelector("h2")?.textContent).toBe("試験概要と過去問の学び方");
     expect(guide?.querySelector(`a[href="${href}"]`)).toBeTruthy();
     if (href === "#years") expect(doc.getElementById("years")).toBeTruthy();

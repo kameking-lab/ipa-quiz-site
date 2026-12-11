@@ -1,6 +1,7 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, fireEvent, cleanup, within } from "@testing-library/react";
 
+import * as analytics from "@/lib/posthog";
 import { QuestionAnswerCard } from "@/components/quiz/QuestionAnswerCard";
 import { createHistoryStore } from "@/lib/storage/history";
 import { readLastQuestion } from "@/lib/storage/last-question";
@@ -31,6 +32,19 @@ beforeEach(() => {
 });
 
 describe("QuestionAnswerCard — solve in place", () => {
+  it("tracks adding and removing the weak mark below the choices", () => {
+    const capture = vi.spyOn(analytics, "posthogCapture").mockImplementation(() => {});
+    try {
+      render(<QuestionAnswerCard {...baseProps} />);
+      for (const [label, action] of [["付ける", "added"], ["外す", "removed"]]) {
+        fireEvent.click(screen.getByRole("button", { name: `苦手の印を${label}` }));
+        expect(capture).toHaveBeenLastCalledWith("question_weak_mark_changed", {
+          exam: "ip", questionId: baseProps.questionId, placement: "question_after_choices_v1", action,
+        });
+      }
+    } finally { capture.mockRestore(); }
+  });
+
   it("shows the official circle answer for a mixed-format mechanical-maintenance paper", () => {
     const q = KIKAI_HOZEN_DENKI1_QUESTIONS.find(q => q.officialAnswerNumber === "○" && Object.keys(q.choices ?? {}).length === 2)!;
     render(<QuestionAnswerCard {...baseProps} question={q} questionId={q.id} choices={q.choices!} answerKey={q.answer as ChoiceKey} exam={q.exam} year={q.year} season={q.season} session={q.session} qNumber={q.qNumber} />);

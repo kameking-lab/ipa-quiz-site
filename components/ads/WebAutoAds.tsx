@@ -6,8 +6,8 @@ import { nativeClient } from "@/mobile/shared/contracts";
 import { onBrowserIdle } from "@/lib/performance/browser-idle";
 import { SYNC_SESSION_CHANGED } from "@/lib/sync/session-observation";
 import {
-  discardWebAds, hasFreeWebAccess, isProductionAdBrowser, isWebAdPath, mayHaveWebAds, WEB_ADS_ERROR_PAGE_ID,
-  WEB_ADS_MEMBERSHIP_CHANNEL, WEB_ADS_RELOADING, WEB_ADS_SCRIPT_FAILED, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_URL,
+  discardWebAds, hasFreeWebAccess, questionAfterChoicesSlot, isProductionAdBrowser, isWebAdPath, mayHaveWebAds, WEB_ADS_ERROR_PAGE_ID,
+  WEB_ADS_MEMBERSHIP_CHANNEL, WEB_ADS_QUESTION_READY, WEB_ADS_RELOADING, WEB_ADS_SCRIPT_FAILED, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_URL,
 } from "@/lib/ads/web-ads";
 
 function afterHomeEventArt(load: () => void): () => void {
@@ -49,6 +49,7 @@ function afterHomeEventArt(load: () => void): () => void {
 
 export function WebAutoAds() {
   const pathname = usePathname();
+  const questionPath = questionAfterChoicesSlot() && pathname?.startsWith("/q/") ? pathname : undefined;
   const excluded = !pathname || !isWebAdPath(pathname);
 
   useEffect(() => {
@@ -71,6 +72,7 @@ export function WebAutoAds() {
       request?.abort();
       const controller = new AbortController();
       request = controller;
+      root.removeAttribute(WEB_ADS_QUESTION_READY);
       if (mayHaveWebAds()) root.setAttribute("data-web-ads-paused", "");
 
       void hasFreeWebAccess(controller.signal).catch(() => false).then(free => {
@@ -81,7 +83,15 @@ export function WebAutoAds() {
           return;
         }
         root.removeAttribute("data-web-ads-paused");
-        if (document.getElementById(WEB_ADS_SCRIPT_ID)) return;
+        const markQuestionReady = () => {
+          if (questionPath === window.location.pathname && mayHaveWebAds()) {
+            root.setAttribute(WEB_ADS_QUESTION_READY, questionPath);
+          }
+        };
+        if (document.getElementById(WEB_ADS_SCRIPT_ID)) {
+          markQuestionReady();
+          return;
+        }
         cancelLoad = afterHomeEventArt(() => {
           if (!eligible() || document.getElementById(WEB_ADS_SCRIPT_ID)) return;
           const script = document.createElement("script");
@@ -92,6 +102,7 @@ export function WebAutoAds() {
           script.setAttribute("fetchpriority", "low");
           script.addEventListener("error", () => script.setAttribute(WEB_ADS_SCRIPT_FAILED, ""), { once: true });
           document.head.appendChild(script);
+          markQuestionReady();
         });
       });
     }
@@ -132,6 +143,7 @@ export function WebAutoAds() {
     else recheck();
 
     return () => {
+      root.removeAttribute(WEB_ADS_QUESTION_READY);
       request?.abort();
       cancelLoad?.();
       observer.disconnect();
@@ -141,7 +153,7 @@ export function WebAutoAds() {
       window.removeEventListener(SYNC_SESSION_CHANGED, checkMembership);
       document.removeEventListener("visibilitychange", visible);
     };
-  }, [excluded]);
+  }, [excluded, questionPath]);
 
   return null;
 }

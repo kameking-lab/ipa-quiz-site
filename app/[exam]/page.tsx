@@ -177,6 +177,7 @@ export default async function ExamTopPage({
   const hygiene = code === "eisei1" || code === "eisei2";
   const latestPool = latest ? questions.filter(q => q.year === latest.year && q.season === latest.season) : [];
   const latestLinks = latestPool.length ? editionPracticeLinks(latestPool, `/${code}`) : [];
+  const hasCbtGuide = isExamEntryCode(code) && code !== "st";
   const regionalScheduleUrl = hygiene ? HYGIENE_SCHEDULE_URL
     : code === "kikenbutsu-otsu4" ? regionalExamScheduleUrls.hazard
     : code.startsWith("shobo-setsubishi-") ? regionalExamScheduleUrls.fireEquipment : null;
@@ -311,7 +312,11 @@ export default async function ExamTopPage({
           {showPractice && <StudyListeningEntry key={code} exam={code} />}
           <ExamListeningLink exam={code} />
           {latest && hygiene && <ul className="mt-3" aria-label="最新の公表問題"><ExamYearLink item={latest} exam={code} /></ul>}
-          {!regionalScheduleUrl && <NextExamSchedule exam={code} />}
+          {hasCbtGuide ? (
+            <ExamCbtSummary exam={code}>
+              {!regionalScheduleUrl && <NextExamSchedule exam={code} />}
+            </ExamCbtSummary>
+          ) : !regionalScheduleUrl && <NextExamSchedule exam={code} />}
           {code === "denko2" && (
             <Button asChild variant="outline" className="mt-3 min-h-11 h-auto whitespace-normal py-2.5">
               <Link href={DENKO2_2026_SKILL.href}>{DENKO2_2026_SKILL.title} <ChevronRight className="h-4 w-4" /></Link>
@@ -324,7 +329,6 @@ export default async function ExamTopPage({
               <Link key={exam} href={`/${exam}`} prefetch={false} className="inline-flex min-h-11 items-center underline">{region}の過去問</Link>
             )}
           </nav>}
-          {isExamEntryCode(code) && <ExamCbtSummary exam={code} />}
           {showPractice && <div className="mt-3 flex flex-wrap gap-2 text-xs">
             <Badge variant="outline">{years.length} 期分</Badge>
             <Badge variant="outline">{categories.length} 分野</Badge>
