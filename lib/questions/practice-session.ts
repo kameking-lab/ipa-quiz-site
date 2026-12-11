@@ -306,6 +306,16 @@ function rawPracticeSessionLabel(session: Session, exam?: ExamCode): string {
   if (exam === "kaikeishi" && session === "kigyo") return "企業法";
   if (exam === "kaikeishi" && session === "zaimu") return "財務会計論";
   return ({
+    "jitsugi": "第二次検定",
+    "senmon-a-kijutsu": "専門A（記述式）",
+    "senmon-b-kijutsu": "専門B（記述式）",
+    "gyosei-ronbun": "一般論文試験",
+    "sakubun": "作文試験",
+    "sakubun-special": "作文（特別）",
+    "kijutsu": "専門試験（記述式）",
+    "senmon-koko-komin": "高等学校公民",
+    "senmon-yogo": "養護教諭",
+
     "zensho-bido-jitsugi-1": "1級 ビジネス文書部門 実技",
     "zensho-bido-jitsugi-2": "2級 ビジネス文書部門 実技",
     "zensho-bido-jitsugi-3": "3級 ビジネス文書部門 実技",
