@@ -5,6 +5,7 @@ import { ALL_QUESTIONS } from "@/data/questions";
 import * as access from "@/lib/billing/practice-access";
 import { BILLING_SAMPLE_ID } from "@/lib/billing/sample";
 import { questionPagePath } from "@/lib/seo/question-url";
+import { getSitemapQuestions } from "@/lib/seo/sitemap-pagination";
 import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
@@ -27,6 +28,23 @@ it("renders the heading, printed text, choices and commentary before hydration",
     expect(document.querySelector('[aria-label="選択肢と解答"]')?.textContent).toContain(choice);
   }
   expect(document.querySelector("#explanation")?.textContent).toContain(q.explanation.split("。")[0]);
+  const resources = [...document.querySelectorAll("details")].find(
+    details => details.querySelector("summary")?.textContent === "関連資料",
+  );
+  expect(resources?.open).toBe(true);
+  expect(resources?.querySelector('a[href^="/q/"]')).not.toBeNull();
+});
+
+it("links a shared-paper reader to distinct canonical questions in related materials", async () => {
+  const params = Promise.resolve({ exam: "nw", yearSeason: "2009-autumn", section: "am1", qnum: "q2" });
+  const self = (await generateMetadata({ params })).alternates?.canonical;
+  const doc = new DOMParser().parseFromString(renderToStaticMarkup(await QuestionPage({ params })), "text/html");
+  const paths = [...doc.querySelectorAll('details[open] section li a[href^="/q/"]')].map(a => a.getAttribute("href")!);
+  const published = new Set(getSitemapQuestions().map(questionPagePath));
+  expect(paths.length).toBeGreaterThan(0);
+  expect(new Set(paths).size).toBe(paths.length);
+  expect(paths).not.toContain(self);
+  expect(paths.every(path => published.has(path))).toBe(true);
 });
 
 it("ships the stored transcript alongside the scan", async () => {

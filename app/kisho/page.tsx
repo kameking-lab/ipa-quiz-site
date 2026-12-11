@@ -1,3 +1,4 @@
+import { ExamQuestionLinks } from "@/components/seo/ExamQuestionLinks";
 import Link from "@/components/navigation/IntentLink";
 import { ExamListeningLink } from "@/components/youtube/ExamListeningLink";
 import { KISHO_STUDY_QUESTIONS } from '@/lib/kisho-study';
@@ -30,6 +31,7 @@ export default function KishoPage() {
         <div className="flex flex-wrap gap-3">{KISHO_STUDY_QUESTIONS.filter(q => q.source.round === round && q.raw.session === session).map(q => <Link className="inline-flex min-h-11 items-center underline" key={q.raw.id} href={`/kisho/study/${q.raw.id}`}>問{q.raw.qNumber}</Link>)}</div>
       </div>)}
     </section>)}
+    <ExamQuestionLinks exam="kisho" />
     <p>出典：一般財団法人 気象業務支援センター 気象予報士試験問題・解答例。原典の画像化・表記整理を行っています。解説は学習用で、実施団体の公式解説ではありません。</p>
   </main>;
 }

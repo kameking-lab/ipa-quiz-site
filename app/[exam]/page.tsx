@@ -1,3 +1,4 @@
+import { ExamQuestionLinks } from "@/components/seo/ExamQuestionLinks";
 import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { qualificationOgImage } from "@/lib/seo/og-image";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
@@ -360,6 +361,8 @@ export default async function ExamTopPage({
         {isExamEntryCode(code) ? <ExamTopBrowse exam={code} years={years} categories={topicPages} /> : <section aria-label="問題を探す" className="mb-8">
           <ExamBrowseTabs exam={code} years={hygiene ? years.slice(1) : years} categories={topicPages} />
         </section>}
+
+        <ExamQuestionLinks exam={code} questions={questions} />
 
         <VideoExplanations videos={listLatestExamVideos(code)} />
 

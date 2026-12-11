@@ -9,9 +9,14 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { isPlaceholderExplanation } from "@/lib/questions/filter";
-import type { ExamCode } from "@/lib/questions/types";
+import { questionNumberForLearner } from "@/lib/questions/display";
+import type { ExamCode, Question } from "@/lib/questions/types";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
-import { questionPagePath } from "@/lib/seo/question-url";
+import { collectionQuestionPath } from "@/lib/seo/collection-questions";
+import { QuestionDiscoveryLinks } from "@/components/analytics/QuestionDiscoveryLinks";
+import { mergedTopic } from "@/lib/seo/topic-destinations";
+import { entryEditionLabel } from "@/lib/seo/entry-edition";
+import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { decodeRouteSegment } from "@/lib/seo/route-segment";
 import {
   findTopicBySlug,
@@ -99,12 +104,27 @@ export default async function TopicHubPage({
     return a.qNumber - b.qNumber;
   });
 
-  const label = questionFormatCopy(topic.tag);
-  const context = topicContext(pool, topic.tag, `/topics/${encodeURIComponent(topic.slug)}`);
+  // A shared paper can carry the tag in several exams but has one detail URL.
+  const questionsByPath = new Map<string, Question>();
   const examBreakdown = new Map<ExamCode, number>();
   for (const q of pool) {
+    const path = collectionQuestionPath(q);
+    if (!questionsByPath.has(path)) questionsByPath.set(path, q);
     examBreakdown.set(q.exam, (examBreakdown.get(q.exam) ?? 0) + 1);
   }
+  const entries = [...questionsByPath];
+  const visible = entries.slice(0, 200);
+  const moreLists = new Map<string, string>();
+  for (const [, q] of entries.slice(visible.length)) {
+    const hasTopicPage = !mergedTopic(q.exam, q.category);
+    const href = hasTopicPage ? `/${q.exam}/topic/${encodeURIComponent(q.category)}` : `/${q.exam}/${q.year}-${q.season}`;
+    if (!moreLists.has(href)) {
+      const label = hasTopicPage ? practiceCategoryLabel(q.category, q.exam) : entryEditionLabel([q]);
+      moreLists.set(href, `${examLabel(q.exam)}・${label}`);
+    }
+  }
+  const label = questionFormatCopy(topic.tag);
+  const context = topicContext(pool, topic.tag, `/topics/${encodeURIComponent(topic.slug)}`);
   const examEntries = [...examBreakdown.entries()].sort((a, b) => b[1] - a[1]);
 
   const absUrl = `${SITE_BASE_URL}/topics/${encodeURIComponent(topic.slug)}`;
@@ -165,7 +185,7 @@ export default async function TopicHubPage({
           {context.mentions && `解説で扱う主な用語は${questionFormatCopy(context.mentions)}です。`}
         </p>
         <div className="mt-3 flex flex-wrap gap-2 text-xs">
-          <Badge variant="outline">{pool.length} 問</Badge>
+          <Badge variant="outline">{questionsByPath.size < pool.length && "延べ"}{pool.length} 問</Badge>
           {examEntries.map(([exam, n]) => (
             <Badge key={exam} variant="outline">
               <Link href={`/${exam}`} className="hover:underline">
@@ -199,43 +219,49 @@ export default async function TopicHubPage({
         </ul>
       </section>}
 
-      <ul className="space-y-2">
-        {pool.slice(0, 200).map((q) => {
-          const isPlaceholder = isPlaceholderExplanation(q);
-          return (
-            <li key={q.id}>
-              <Link
-                href={questionPagePath(q)}
-                prefetch={false}
-                className="group flex items-start gap-3 rounded-2xl border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
-              >
-                <span className="flex h-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft px-2.5 text-xs font-bold text-primary-soft-foreground">
-                  {q.qNumber}
-                </span>
-                <span className="flex-1 space-y-1.5 min-w-0">
-                  <span className="flex flex-wrap items-center gap-1.5 text-xs">
-                    <Badge variant="outline">{examLabel(q.exam)}</Badge>
-                    <Badge variant="outline">{questionSourceEdition(q)}</Badge>
-                    <Badge variant="outline">{questionFormatCopy(q.category)}</Badge>
-                    {isPlaceholder && <Badge variant="warn">解説準備中</Badge>}
+      <QuestionDiscoveryLinks variant="topic_tag">
+        <ul className="space-y-2">
+          {visible.map(([path, q]) => {
+            const isPlaceholder = isPlaceholderExplanation(q);
+            return (
+              <li key={q.id}>
+                <Link
+                  href={path}
+                  prefetch={false}
+                  className="group flex items-start gap-3 rounded-2xl border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                >
+                  <span className="flex h-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft px-2.5 text-xs font-bold text-primary-soft-foreground">
+                    {questionNumberForLearner(q)}
                   </span>
-                  <span className="line-clamp-2 block text-sm leading-relaxed text-foreground">
-                    {q.question.slice(0, 140)}
-                    {q.question.length > 140 ? "…" : ""}
+                  <span className="flex-1 space-y-1.5 min-w-0">
+                    <span className="flex flex-wrap items-center gap-1.5 text-xs">
+                      <Badge variant="outline">{examLabel(q.exam)}</Badge>
+                      <Badge variant="outline">{questionSourceEdition(q)}</Badge>
+                      <Badge variant="outline">{questionFormatCopy(q.category)}</Badge>
+                      {isPlaceholder && <Badge variant="warn">解説準備中</Badge>}
+                    </span>
+                    <span className="line-clamp-2 block text-sm leading-relaxed text-foreground">
+                      {q.question.slice(0, 140)}
+                      {q.question.length > 140 ? "…" : ""}
+                    </span>
                   </span>
-                </span>
-                <ChevronRight className="mt-2 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-
-      {pool.length > 200 && (
-        <p className="mt-6 text-center text-xs text-muted-foreground">
-          上位 200 件を表示中（全 {pool.length} 件）
-        </p>
-      )}
+                  <ChevronRight className="mt-2 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        {moreLists.size > 0 && (
+          <nav aria-label="続きの問題一覧" className="mt-6">
+            <h2 className="text-sm font-semibold">残り{questionsByPath.size - visible.length}問を含む一覧</h2>
+            <ul className="flex flex-wrap gap-x-4 text-sm">
+              {[...moreLists].map(([href, name]) => (
+                <li key={href}><Link href={href} prefetch={false} className="inline-flex min-h-11 items-center underline">{name}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </QuestionDiscoveryLinks>
     </main>
   );
 }

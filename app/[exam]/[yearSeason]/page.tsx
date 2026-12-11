@@ -26,6 +26,7 @@ import {
   getQuestionsByExamStrict,
   groupByYearSeason,
 } from "@/lib/seo/exam-meta";
+import { matchingDenken3OriginalPath } from "@/lib/denken3/native";
 import { parseQuestionYearSeason, questionPagePath } from "@/lib/seo/question-url";
 import { isPlaceholderExplanation, isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -95,6 +96,10 @@ function editionExamName(pool: readonly Question[], commonOnly: boolean): string
   }
   const historical = examLabelAt(exam, year, season);
   return historical === examLabel(exam) ? entryExamName(exam) : historical;
+}
+
+function paperQuestionPath(q: Question): string {
+  return matchingDenken3OriginalPath(q) ?? questionPagePath(q);
 }
 
 function usesYearQuiz(question: Question): boolean {
@@ -217,8 +222,8 @@ export default async function ExamYearSeasonPage({
             : q.question,
         href: usesYearQuiz(q)
           ? `/quiz?${new URLSearchParams({ mode: "year", exam: q.exam, year: String(q.year), season: q.season, session: q.session, question: q.id, order: "1", returnTo: `/${exam}/${yearSeason}` }).toString()}`
-          : questionPagePath(q),
-        explanationHref: isPracticeReadyQuestion(q) ? questionPagePath(q) : undefined,
+          : paperQuestionPath(q),
+        explanationHref: isPracticeReadyQuestion(q) ? paperQuestionPath(q) : undefined,
       })),
     }),
   );

@@ -1,3 +1,4 @@
+import { QuestionDiscoveryLinks } from "@/components/analytics/QuestionDiscoveryLinks";
 import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { questionSearchGraph } from "@/lib/seo/search-breadcrumbs";
 import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
@@ -150,6 +151,10 @@ function findFallbackQuestion(p: QuestionRouteParams, examPool: Question[]): Que
   );
 }
 
+function neighborPath(q: Question): string {
+  return q.exam === "denken3" ? questionPageCanonicalPath(q) : questionPagePath(q);
+}
+
 export default async function QuestionPage({
   params,
 }: {
@@ -219,7 +224,15 @@ export default async function QuestionPage({
   // category groups (AP/FE/IP/SG shared curriculum) so the rail still seeds
   // cross-exam internal links from /q instead of staying empty. Indexable
   // targets only — never links to needsReview (404) or placeholder pages.
-  const { questions: crossExamByTopic, mode: crossExamMode } = questionPageCrossExam(q, 5);
+  const canonicalPath = questionPageCanonicalPath(q);
+  const relatedPaths = new Set([canonicalPath, ...related.map(questionPagePath), ...otherYearsSameCategory.map(questionPagePath)]);
+  const { questions: crossExamCandidates, mode: crossExamMode } = questionPageCrossExam(q, 5);
+  const crossExamByTopic = crossExamCandidates.filter(candidate => {
+    const path = questionPageCanonicalPath(candidate);
+    if (relatedPaths.has(path)) return false;
+    relatedPaths.add(path);
+    return true;
+  });
 
   const relatedBlogPosts = getRelatedBlogPosts(q.exam, 4, [q.category, ...q.topicTags]);
   const learningOrigin = { kind: "question", id: q.id } as const;
@@ -230,11 +243,11 @@ export default async function QuestionPage({
   // Structured-data identities follow rel=canonical. The visible page, links,
   // breadcrumbs and quiz return target continue to use q, preserving the exam
   // context in which the visitor opened this shared morning-I question.
-  const canonicalPageUrlAbs = `${SITE_BASE_URL}${questionPageCanonicalPath(q)}`;
+  const canonicalPageUrlAbs = `${SITE_BASE_URL}${canonicalPath}`;
   const requestedPageUrlAbs = `${SITE_BASE_URL}${questionPagePath(q)}`;
 
   const breadcrumbItems = questionBreadcrumbItems(q, requestedPageUrlAbs);
-  const nextHref = next ? questionPagePath(next) : breadcrumbItems[2].href;
+  const nextHref = next ? neighborPath(next) : breadcrumbItems[2].href;
   const nextLabel = next ? "次の問題へ" : "年度の問題一覧へ戻る";
   const gateEnabled = questionPracticeGate();
   const jsonLd = questionSearchGraph(breadcrumbItems, canonicalPageUrlAbs, gateEnabled === true && !hasPublicAnswer(q, gateEnabled));
@@ -285,10 +298,10 @@ export default async function QuestionPage({
   return (
     <>
       {prev && (
-        <link rel="prev" href={`${SITE_BASE_URL}${questionPagePath(prev)}`} />
+        <link rel="prev" href={`${SITE_BASE_URL}${neighborPath(prev)}`} />
       )}
       {next && (
-        <link rel="next" href={`${SITE_BASE_URL}${questionPagePath(next)}`} />
+        <link rel="next" href={`${SITE_BASE_URL}${neighborPath(next)}`} />
       )}
     <main data-study-presence-exam={q.exam} className={`${styles.questionPage} p3-page p3-question study-column`}>
       <JsonLd data={jsonLd} />
@@ -423,9 +436,9 @@ export default async function QuestionPage({
         <Link href={nextHref} prefetch={false} className="study-link">{nextLabel}</Link>
       </nav>
 
-      <details className="my-6 border-y border-hairline print:hidden">
+      <details open className="my-6 border-y border-hairline print:hidden">
         <summary className="study-focus min-h-11 cursor-pointer py-3 font-semibold">関連資料</summary>
-        <div className="space-y-5 pb-4 text-sm">
+        <QuestionDiscoveryLinks variant="related_resources_open" className="space-y-5 pb-4 text-sm">
           <ul className="space-y-2">
             {topicPageExists && <li><Link href={categoryHref} prefetch={false} className="underline">{categoryLabel}</Link></li>}
             {[...topicLinks].map(([href, tag]) => (
@@ -446,7 +459,7 @@ export default async function QuestionPage({
               <ul className="space-y-2">
                 {questions.map((r) => (
                   <li key={r.id}>
-                    <Link href={questionPagePath(r)} prefetch={false} className="underline underline-offset-4">
+                    <Link href={questionPageCanonicalPath(r)} prefetch={false} className="underline underline-offset-4">
                       {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} {questionNumberForLearner(r)} {searchExcerpt(questionFormatCopy(questionSearchText(r)), 80)}
                     </Link>
                   </li>
@@ -464,12 +477,12 @@ export default async function QuestionPage({
               </ul>
             </section>
           )}
-        </div>
+        </QuestionDiscoveryLinks>
       </details>
 
       <nav aria-label="問題ナビ" className={`${styles.navigation} fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-card print:hidden`}>
         <div className="mx-auto flex w-full max-w-[44rem] items-center gap-2 px-4 py-2">
-          {prev && <Link href={questionPagePath(prev)} prefetch={false} className="study-focus flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1 rounded-xl border border-input px-2.5 text-sm hover:bg-muted">
+          {prev && <Link href={neighborPath(prev)} prefetch={false} className="study-focus flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1 rounded-xl border border-input px-2.5 text-sm hover:bg-muted">
             <ArrowLeft aria-hidden="true" className="size-4 shrink-0" /> 前の問題へ
           </Link>}
           <Link href={nextHref} prefetch={false} className={`${styles.next} study-focus flex min-w-0 flex-1 items-center justify-between gap-2 px-3 py-2 text-sm font-semibold`}>
