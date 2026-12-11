@@ -62,7 +62,10 @@ describe("LQ3 existing manuscript adoption", () => {
         count += reasons!.length;
         expect(question.originalPdf).toMatch(/^https:\/\/www\.engineer\.or\.jp\//);
         expect(question.answerPdf).toMatch(/#page=\d+$/);
-        expect(question.presentation?.prompt).toBe(question.text);
+        const editorialNote = question.id === "gijutsushi1-oyo-2025-annual-senmon-q12"
+          ? "\n\n（注）冊子の「芳香族炭化水素」は「芳香族化合物」と読み替えてください。"
+          : "";
+        expect(question.presentation?.prompt).toBe(question.text + editorialNote);
         if (!question.referenceOnly) {
           expect(question.presentation?.choices).toHaveLength(5);
           expect(gradeExamAnswer(question, question.correctChoice)).toBe("correct");
