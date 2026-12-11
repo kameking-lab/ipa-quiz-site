@@ -13,6 +13,7 @@ interface Props {
   displayLabel?: string;
   text: string;
   imageUrl?: string;
+  imageInAnswer?: boolean;
   imageDimensions?: { width: number; height: number };
   imageExam?: Question["exam"];
   /** 選択肢が図そのものの場合の代替テキスト。 */
@@ -41,6 +42,7 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
     displayLabel,
     text,
     imageUrl,
+    imageInAnswer = false,
     imageDimensions,
     imageExam,
     imageAlt,
@@ -135,7 +137,7 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
             {state === "selected" ? "選択中" : state === "wrong" ? "選択した答え（不正解）" : selected ? "正解（選択した答え）" : "正解"}
           </span>
         )}
-        {imageUrl && (
+        {imageUrl && imageInAnswer && (
           <CachedImage src={imageUrl} alt={figureAlt} {...imageDimensions} loading="lazy"
             className="mt-3 h-auto w-full max-w-full rounded border border-border bg-white md:w-auto" />
         )}
@@ -155,7 +157,8 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
   return (
     <div className="min-w-0">
       {answer}
-      <QuestionFigure src={imageUrl} alt={figureAlt} exam={imageExam} placement="choice_figure" {...imageDimensions} />
+      <QuestionFigure src={imageUrl} alt={figureAlt} exam={imageExam} placement="choice_figure"
+        showThumbnail={!imageInAnswer} {...imageDimensions} />
     </div>
   );
 });

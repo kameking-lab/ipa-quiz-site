@@ -279,6 +279,7 @@ function ScoredQuestionAnswerCard({
             displayLabel={choiceDisplayLabel(question ?? exam, key)}
             text={choices![key]!}
             imageUrl={choiceImageUrls?.[key]}
+            imageInAnswer
             imageAlt={choiceImageAlt(question ?? exam, key)}
             imageExam={exam}
             imageDimensions={question?.figureDimensions?.[choiceImageUrls?.[key] ?? ""]}

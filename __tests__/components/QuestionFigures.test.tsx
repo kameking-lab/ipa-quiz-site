@@ -32,27 +32,29 @@ it("renders a question diagram with the source dimensions before the lazy image 
   }
 });
 
-it("opens the Denko2 choice diagram without selecting the answer", () => {
+it.each(["answer", "zoom"] as const)("opens a Denko2 choice diagram shown in the %s button without selecting the answer", (placement) => {
   const question = DENKO2_2026_PILOT.find(item => item.qNumber === 10)!;
   const answer = vi.fn();
   const src = question.choiceImageUrls!.ア;
+  const imageInAnswer = placement === "answer";
   const { container } = render(<ChoiceButton choiceKey="ア" text={question.choices!.ア!} imageUrl={src}
-    imageDimensions={{ width: 320, height: 160 }}
+    imageInAnswer={imageInAnswer} imageDimensions={{ width: 320, height: 160 }}
     imageExam="denko2" revealed={false} correct={false} selected={false} disabled={false} onClick={answer} />);
   const dialog = container.querySelector("dialog")!;
   Object.defineProperty(dialog, "showModal", { value: () => { dialog.open = true; } });
   Object.defineProperty(dialog, "close", { value: () => { dialog.open = false; } });
   const choice = screen.getByRole("radio");
-  const thumbnail = within(choice).getByRole("img");
+  const zoom = screen.getByRole("button", { name: "選択肢アの図を拡大" });
+  const thumbnail = within(imageInAnswer ? choice : zoom).getByRole("img");
+  expect(within(imageInAnswer ? zoom : choice).queryByRole("img")).not.toBeInTheDocument();
   expect(thumbnail).toHaveAttribute("src", src);
   expect(thumbnail).toHaveAttribute("width", "320");
   expect(thumbnail).toHaveAttribute("height", "160");
-  const zoom = screen.getByRole("button", { name: "選択肢アの図を拡大" });
   const original = screen.getByRole("link", { name: /原寸画像を開く/ });
   expect(original).toHaveAttribute("href", src);
   expect(choice).not.toContainElement(zoom);
   expect(choice).not.toContainElement(original);
-  fireEvent.click(zoom);
+  fireEvent.click(imageInAnswer ? zoom : thumbnail);
   expect(dialog).toHaveAttribute("open");
   const enlarged = within(dialog).getByRole("img");
   expect(enlarged).toHaveAttribute("src", src);
@@ -61,7 +63,7 @@ it("opens the Denko2 choice diagram without selecting the answer", () => {
   expect(choice).toHaveAttribute("aria-checked", "false");
   expect(answer).not.toHaveBeenCalled();
   fireEvent.click(within(dialog).getByRole("button", { name: "拡大図を閉じる" }));
-  fireEvent.click(thumbnail);
+  fireEvent.click(imageInAnswer ? thumbnail : choice);
   expect(dialog).not.toHaveAttribute("open");
   expect(answer).toHaveBeenCalledOnce();
 });

@@ -28,7 +28,7 @@ it.each(["/", "/search", "/e-learning/exams", "/me", "/account"])("links to the 
   render(<AccountNavigationProvider><MobileBottomNav /></AccountNavigationProvider>);
   const navigation = within(screen.getByRole("navigation", { name: "モバイル底タブ" }));
   expect(navigation.getAllByRole("link")).toHaveLength(3);
-  const menu = navigation.getByRole("link", { name: "メニュー", exact: true });
+  const menu = navigation.getByRole("link", { name: "メニュー" });
   expect(menu).toHaveAttribute("href", "/me");
   expect(menu.getAttribute("aria-current")).toBe(pathname === "/me" || pathname === "/account" ? "page" : null);
 });
