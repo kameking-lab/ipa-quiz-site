@@ -1,5 +1,6 @@
 import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { qualificationOgImage } from "@/lib/seo/og-image";
+import { QuestionDiscoveryLinks } from "@/components/analytics/QuestionDiscoveryLinks";
 import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLink";
 import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import { practiceSessionCoverageLabel, practiceSessionLabel } from "@/lib/questions/practice-session";
@@ -15,7 +16,7 @@ import { examLabelAt, publicExamLabel as examLabel } from "@/lib/exam-naming/his
 import { editionExamDates, sessionAnswerSource } from "@/lib/seo/edition-facts";
 import { entryEditionLabel, editionDescriptionLabel, entryEditionCoverage, entryMissingNumbers, orderedEntrySessions } from "@/lib/seo/entry-edition";
 import { editionEntries } from "@/lib/seo/edition-entry-data";
-import { editionPracticeLinks, editionSessionAnchor } from "@/lib/seo/edition-practice";
+import { EDITION_QUESTION_LIST_ID, editionPracticeLinks, editionSessionAnchor } from "@/lib/seo/edition-practice";
 import { EditionPracticeLinks } from "@/components/exam/EditionPracticeLinks";
 import { DENKO2_2026_SKILL } from "@/lib/denko2/skill-entry";
 import { isIpaTop } from "@/lib/seo/ipa-top";
@@ -26,6 +27,7 @@ import {
   getQuestionsByExamStrict,
   groupByYearSeason,
 } from "@/lib/seo/exam-meta";
+import { matchingDenken3OriginalPath } from "@/lib/denken3/native";
 import { parseQuestionYearSeason, questionPagePath } from "@/lib/seo/question-url";
 import { isPlaceholderExplanation, isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -95,6 +97,10 @@ function editionExamName(pool: readonly Question[], commonOnly: boolean): string
   }
   const historical = examLabelAt(exam, year, season);
   return historical === examLabel(exam) ? entryExamName(exam) : historical;
+}
+
+function paperQuestionPath(q: Question): string {
+  return matchingDenken3OriginalPath(q, { requireSameId: true }) ?? questionPagePath(q);
 }
 
 function usesYearQuiz(question: Question): boolean {
@@ -217,8 +223,8 @@ export default async function ExamYearSeasonPage({
             : q.question,
         href: usesYearQuiz(q)
           ? `/quiz?${new URLSearchParams({ mode: "year", exam: q.exam, year: String(q.year), season: q.season, session: q.session, question: q.id, order: "1", returnTo: `/${exam}/${yearSeason}` }).toString()}`
-          : questionPagePath(q),
-        explanationHref: isPracticeReadyQuestion(q) ? questionPagePath(q) : undefined,
+          : paperQuestionPath(q),
+        explanationHref: isPracticeReadyQuestion(q) ? paperQuestionPath(q) : undefined,
       })),
     }),
   );
@@ -472,23 +478,27 @@ export default async function ExamYearSeasonPage({
           </aside>
         )}
         <VideoExplanations videos={videos} />
-        <QuestionListWithFilter groups={sessionGroups} exam={code} showSectionNavigation={!!civil2Sections || subjectSections || code === "civil1" || code === "zoen1" || code === "tsushin1"} />
+        <div id={EDITION_QUESTION_LIST_ID} className="scroll-mt-20">
+          <QuestionListWithFilter groups={sessionGroups} exam={code} showSectionNavigation={!!civil2Sections || subjectSections || code === "civil1" || code === "zoen1" || code === "tsushin1"} />
+        </div>
         <details className="rounded-xl border border-border px-4 text-sm">
           <summary className="min-h-11 cursor-pointer py-3 font-semibold">問題別の解説</summary>
-          {sessionGroups.map(({ id, session, label: sessionLabel, items }) => (
-            <section key={id ?? session} className="pb-4">
-              <h2 className="mb-2 font-medium">{questionFormatCopy(sessionLabel ?? displayQuestionGroupLabel(session, code))}</h2>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
-                {items.map((item) => item.explanationHref && (
-                  <li key={item.id}>
-                    <Link href={item.explanationHref} prefetch={false} className="inline-flex min-h-11 items-center underline">
-                      {item.questionLabel ?? ('問' + item.qNumber)}の解説を見る
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+          <QuestionDiscoveryLinks variant="exam_year">
+            {sessionGroups.map(({ id, session, label: sessionLabel, items }) => (
+              <section key={id ?? session} className="pb-4">
+                <h2 className="mb-2 font-medium">{questionFormatCopy(sessionLabel ?? displayQuestionGroupLabel(session, code))}</h2>
+                <ul className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
+                  {items.map((item) => item.explanationHref && (
+                    <li key={item.id}>
+                      <Link href={item.explanationHref} prefetch={false} className="inline-flex min-h-11 items-center underline">
+                        {item.questionLabel ?? ('問' + item.qNumber)}の解説を見る
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </QuestionDiscoveryLinks>
         </details>
       </div>
     </main>

@@ -39,7 +39,8 @@ it("問題詳細のHTMLに解説、原典、次問、関連資料を順に含め
   expect(source.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(next.getAttribute("href")).toBe("/q/ap/2025-autumn/am/q13");
   const related = [...html.querySelectorAll("details")].find((element) => element.querySelector("summary")?.textContent === "関連資料")!;
-  expect(related.open).toBe(false);
+  expect(next.compareDocumentPosition(related) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(related.open).toBe(true);
   expect(related.querySelector('a[href^="/q/"]')).not.toBeNull();
   expect(related.querySelector('a[href^="/blog/"]')).not.toBeNull();
 });

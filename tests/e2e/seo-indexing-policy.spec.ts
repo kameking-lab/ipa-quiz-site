@@ -1,4 +1,5 @@
 import { expect, test } from "./helpers/fixtures";
+import { KISHO_STUDY_QUESTIONS } from "../../lib/kisho-study";
 
 function robotsContent(html: string): string {
   return html.match(/<meta[^>]*name=["']robots["'][^>]*content=["']([^"']+)["']/i)?.[1]?.toLowerCase() ?? "";
@@ -35,6 +36,78 @@ test("noindex stream player is omitted from the XML sitemap", async ({ request }
   const sitemap = await request.get("/sitemap/main.xml");
   expect(sitemap.ok()).toBe(true);
   expect(await sitemap.text()).not.toContain("/quiz/stream");
+});
+
+test("all 18 indexed Kisho practical URLs serve their own question and search metadata", async ({ request, page }) => {
+  const practical = new Map(KISHO_STUDY_QUESTIONS
+    .filter(({ raw, source }) => raw.type === "descriptive" && (source.round === 65 || source.round === 66))
+    .map(({ raw }) => [`/kisho/study/${raw.id}`, raw]));
+  const sitemap = await request.get("/sitemap/exams.xml", { maxRedirects: 0 });
+  expect(sitemap.status()).toBe(200);
+  const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map(([, url]) => new URL(url))
+    .filter(url => url.pathname.startsWith("/kisho/study/"));
+  expect(urls).toHaveLength(18);
+  expect(urls.map(url => url.pathname).sort()).toEqual([...practical.keys()].sort());
+
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
+  const noIndex = /\b(?:noindex|none)\b/i;
+  for (const url of urls) {
+    const response = await request.get(url.pathname, { maxRedirects: 0 });
+    expect(response.status(), url.pathname).toBe(200);
+    expect(response.headers()["x-robots-tag"] ?? "", url.pathname).not.toMatch(noIndex);
+    const metadata = await page.evaluate(html => {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const question = doc.querySelector("section[data-question-id]");
+      return {
+        id: question?.getAttribute("data-question-id"),
+        body: question?.querySelector(":scope > p")?.textContent,
+        canonical: [...doc.querySelectorAll('link[rel="canonical"]')].map(link => link.getAttribute("href")),
+        title: doc.querySelector("title")?.textContent ?? "",
+        description: doc.querySelector('meta[name="description"]')?.getAttribute("content") ?? "",
+        robots: [...doc.querySelectorAll("meta[name][content]")]
+          .filter(meta => /^(?:robots|googlebot(?:-news)?|bingbot)$/i.test(meta.getAttribute("name") ?? ""))
+          .map(meta => meta.getAttribute("content")).join(", "),
+      };
+    }, await response.text());
+    const question = practical.get(url.pathname)!;
+    expect(metadata.id, url.pathname).toBe(question.id);
+    expect(metadata.body, url.pathname).toBe(question.question.replace(/\r\n?/g, "\n"));
+    expect(metadata.canonical, url.pathname).toEqual([url.href]);
+    expect(metadata.title, url.pathname).toContain(`問${question.qNumber}`);
+    expect(metadata.description, url.pathname).toContain(`問${question.qNumber}`);
+    expect(metadata.robots, url.pathname).not.toMatch(noIndex);
+    titles.add(metadata.title);
+    descriptions.add(metadata.description);
+  }
+  expect(titles.size).toBe(18);
+  expect(descriptions.size).toBe(18);
+});
+
+test("Kisho practical reader changes question URLs and restores drafts on return", async ({ page }) => {
+  const q5 = "/kisho/study/kisho-65-pm1-q05";
+  const q6 = "/kisho/study/kisho-65-pm1-q06";
+  await page.goto(q5);
+  const question = page.getByRole("region", { name: "選択中の原問" });
+  await expect(question).toHaveAttribute("data-question-id", "kisho-65-pm1-q05");
+  await question.getByRole("textbox").first().fill("試答：992 hPa");
+  await question.getByRole("checkbox").first().check();
+  await question.getByRole("link", { name: "次の問" }).click();
+  await expect(page).toHaveURL(new RegExp(`${q6}$`));
+  await expect(page).toHaveTitle(/第65回 実技1 問6/);
+  await expect(question).toHaveAttribute("data-question-id", "kisho-65-pm1-q06");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`${q6}$`));
+  await page.reload();
+  await expect(question).toHaveAttribute("data-question-id", "kisho-65-pm1-q06");
+  await question.getByRole("link", { name: "前の問" }).click();
+  await expect(page).toHaveURL(new RegExp(`${q5}$`));
+  await expect(question.getByRole("textbox").first()).toHaveValue("試答：992 hPa");
+  await expect(question.getByRole("checkbox").first()).toBeChecked();
+
+  await page.getByRole("link", { name: "第65回 実技1 問6", exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`${q6}$`));
+  await expect(question).toHaveAttribute("data-question-id", "kisho-65-pm1-q06");
 });
 
 test("IPA index fallback is not described as a PDF", async ({ request }) => {

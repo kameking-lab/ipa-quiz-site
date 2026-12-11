@@ -42,6 +42,7 @@ export type PostHogEventName =
   | "study_listening_upgrade_clicked"
   | "checkout_started"
   | "checkout_completed"
+  | "question_discovery_link_clicked"
   | "question_answered"
   | "ai_query_sent"
   | "feedback_submitted"

@@ -1,3 +1,4 @@
+import { ExamQuestionLinks } from "@/components/seo/ExamQuestionLinks";
 import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { qualificationOgImage } from "@/lib/seo/og-image";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
@@ -6,7 +7,7 @@ import { RegionalExamScheduleLink } from "@/components/exam/RegionalExamSchedule
 import { HYGIENE_SCHEDULE_URL } from "@/lib/exam-qualification-hubs";
 import { EditionPracticeLinks } from "@/components/exam/EditionPracticeLinks";
 import { DENKO2_2026_SKILL } from "@/lib/denko2/skill-entry";
-import { editionPracticeLinks } from "@/lib/seo/edition-practice";
+import { EDITION_QUESTION_LIST_ID, editionPracticeLinks } from "@/lib/seo/edition-practice";
 import { juniorNursingEntries, regionalExamScheduleUrls } from "@/lib/qualifications/groups";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLink";
@@ -360,6 +361,8 @@ export default async function ExamTopPage({
         {isExamEntryCode(code) ? <ExamTopBrowse exam={code} years={years} categories={topicPages} /> : <section aria-label="問題を探す" className="mb-8">
           <ExamBrowseTabs exam={code} years={hygiene ? years.slice(1) : years} categories={topicPages} />
         </section>}
+
+        <ExamQuestionLinks exam={code} questions={questions} editionListAnchor={EDITION_QUESTION_LIST_ID} />
 
         <VideoExplanations videos={listLatestExamVideos(code)} />
 

@@ -1,3 +1,4 @@
+import { matchingDenken3OriginalPath } from "@/lib/denken3/native";
 import { ALL_QUESTIONS } from "@/data/questions";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { isQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
@@ -17,6 +18,6 @@ export function getIndexableQuestions() {
  */
 export function getSitemapQuestions() {
   return getIndexableQuestions().filter((q) =>
-    isQuestionCanonicalRepresentative(ALL_QUESTIONS, q),
+    isQuestionCanonicalRepresentative(ALL_QUESTIONS, q) && !matchingDenken3OriginalPath(q),
   );
 }

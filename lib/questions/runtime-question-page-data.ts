@@ -1,5 +1,6 @@
 import "server-only";
 
+import { matchingDenken3OriginalPath } from "@/lib/denken3/native";
 import { getQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
 import { questionPagePath } from "@/lib/seo/question-url";
 import { getQuestionCorpus } from "./corpus-files";
@@ -33,6 +34,8 @@ export function questionPageExamPool(exam: ExamCode): Question[] {
 }
 
 export function questionPageCanonicalPath(question: Question): string {
+  const original = matchingDenken3OriginalPath(question);
+  if (original) return original;
   const index = getPageIndex();
   if (!index) {
     return questionPagePath(getQuestionCanonicalRepresentative(getFallbackQuestions(), question));
