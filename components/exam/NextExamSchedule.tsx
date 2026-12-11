@@ -3,13 +3,13 @@
 import { Suspense, useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { PlanCreateSheet } from "@/components/home/pace/PlanCreateSheet";
-import { japanDate } from "@/lib/home/featured-exams";
+import { useJapanDate } from "@/hooks/useJapanDate";
 import { examTopSchedule, planCreatedHref, tsuginoQualificationHref } from "@/lib/study-plan/next-qualification";
 import { listPacePlans } from "@/lib/study-plan/pace-storage";
 import type { ExamDateSource } from "@/lib/study-plan/pace";
 import { qualificationIdsForExam, type ExamSchedule } from "@/lib/study-plan/schedule";
 import { examLabel } from "@/lib/utils";
-import { officialExamSchedules, type OfficialExamSchedule } from "@/lib/study-plan/official-exam-schedules";
+import { officialExamSchedules, singleOfficialExamDay, type OfficialExamSchedule } from "@/lib/study-plan/official-exam-schedules";
 import { dateCountdown, registrationTiming } from "@/lib/study-plan/countdown";
 import { ScheduleDates } from "./ScheduleDates";
 
@@ -23,20 +23,6 @@ function subscribeToPlans(refresh: () => void) {
 
 const serverPlanStatus = () => null;
 const emptySearch = new URLSearchParams();
-const currentJapanDate = () => japanDate(new Date());
-// Shared HTML and RSC payloads contain no countdown or date-dependent status.
-const serverJapanDate = () => null;
-
-function subscribeToJapanDate(refresh: () => void) {
-  const timer = window.setInterval(refresh, 60_000);
-  window.addEventListener("focus", refresh);
-  window.addEventListener("pageshow", refresh);
-  return () => {
-    window.clearInterval(timer);
-    window.removeEventListener("focus", refresh);
-    window.removeEventListener("pageshow", refresh);
-  };
-}
 
 export function NextExamSchedule({ exam }: { exam: string }) {
   return <Suspense><ExamScheduleRow key={exam} exam={exam} /></Suspense>;
@@ -47,7 +33,7 @@ function ExamScheduleRow({ exam }: { exam: string }) {
   const hasPlan = useSyncExternalStore(subscribeToPlans,
     () => listPacePlans().some(plan => plan.exam === exam), serverPlanStatus);
   const [schedule, setSchedule] = useState<ExamSchedule>();
-  const today = useSyncExternalStore(subscribeToJapanDate, currentJapanDate, serverJapanDate);
+  const today = useJapanDate();
   const configured = officialExamSchedules[exam];
   const official = !today || configured?.exams.some(window => (window.end ?? window.start) >= today) ? configured : undefined;
   useEffect(() => {
@@ -116,8 +102,7 @@ function ExamDaysRemaining({ days }: { days: number }) {
 function OfficialScheduleRow({ exam, schedule, today, allowPlan }: { exam: string; schedule: OfficialExamSchedule; today: string | null; allowPlan: boolean }) {
   const windows = [...(schedule.application ? [{ label: "申込期間", ...schedule.application }] : []),
     ...(schedule.reservation ? [{ label: "CBT会場予約", ...schedule.reservation }] : [])];
-  const [first] = schedule.exams;
-  const examDay = !schedule.regional && schedule.exams.length === 1 && (!first.end || first.end === first.start) ? first.start : null;
+  const examDay = singleOfficialExamDay(schedule);
   const countdown = today && dateCountdown(examDay, today);
   return <section className="my-4 space-y-1 border-t border-border pt-3 text-sm text-muted-foreground" aria-label="試験日程">
     <div className="flex flex-wrap items-center justify-between gap-x-3">

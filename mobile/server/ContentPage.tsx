@@ -1,4 +1,5 @@
 import "server-only";
+import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { notFound } from "next/navigation";
 import { materialGroups } from "../shared/material-source";
 import { getQuestionsForExam } from "@/lib/questions/get-questions";
@@ -12,11 +13,12 @@ import { QuestionVideoExplanation } from "@/components/youtube/VideoExplanations
 
 /** Only IDs, titles and public video metadata cross RSC. */
 export async function ContentPage({path,initialId,initialView}:{path:string;initialId?:string;initialView?:"question"|"summary"}) {
+  const allowFeedback = !strictContentGateEnabled();
   if(path.startsWith("/q/")) {
     const [, ,exam,yearSeason,section,qnum]=path.split("/");
     const q=findQuestionByRoute(await getQuestionsForExam(exam as ExamCode),{exam,yearSeason,section,qnum});
     if(!q)notFound();
-    return <AuthorizedContent items={[{id:q.id,title:`${exam.toUpperCase()} 問${q.qNumber}`}]} explanationVideo={<QuestionVideoExplanation question={{id:q.id,qNumber:q.qNumber}} />} />;
+    return <AuthorizedContent allowFeedback={allowFeedback} items={[{id:q.id,title:`${exam.toUpperCase()} 問${q.qNumber}`}]} explanationVideo={<QuestionVideoExplanation question={{id:q.id,qNumber:q.qNumber}} />} />;
   }
   if(/^\/e-learning\/exams\/[^/]+$/.test(path)) {
     const paper=path.split("/").pop()!,qs=loadExamPaper(paper);
@@ -24,9 +26,11 @@ export async function ContentPage({path,initialId,initialView}:{path:string;init
     const entry=findExamEntry(paper);
     const validInitialId=qs.some(q=>q.id===initialId)?initialId:undefined;
     const paperIndex=qs.map(q=>({id:q.id,number:q.number,choiceCount:q.choiceCount,answerAuthority:q.answerAuthority,referenceOnly:q.referenceOnly,scorable:isScorableQuestion(q)}));
-    return <AuthorizedContent initialId={validInitialId} initialView={initialView} paper={paper} paperIndex={paperIndex} paperTitle={entry?`${entry.subject} ${entry.label}`:paper} pdfUrl={entry?examSourcePdfUrl(entry):""} indexUrl={entry?.indexUrl} items={qs.map(q=>({id:q.id,title:`問${q.number}`}))}/>;
+    return <AuthorizedContent allowFeedback={allowFeedback} initialId={validInitialId} initialView={initialView} paper={paper} paperIndex={paperIndex} paperTitle={entry?`${entry.subject} ${entry.label}`:paper} pdfUrl={entry?examSourcePdfUrl(entry):""} indexUrl={entry?.indexUrl} items={qs.map(q=>({id:q.id,title:`問${q.number}`}))}/>;
   }
-  const materials=materialGroups().flatMap(g=>g.items).filter(m=>m.href===path || m.href.startsWith(path+"/"));
+  const materials = materialGroups().flatMap(group => group.items
+    .filter(item => item.href === path || item.href.startsWith(path + "/"))
+    .map(item => ({ id: item.id, title: item.title, exam: group.qualification })));
   if(!materials.length)notFound();
-  return <AuthorizedContent material items={materials.map(m=>({id:m.id,title:m.title}))}/>;
+  return <AuthorizedContent allowFeedback={allowFeedback} material items={materials}/>;
 }

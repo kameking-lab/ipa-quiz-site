@@ -1,4 +1,7 @@
 "use client";
+import { PRACTICE_PAYWALL_VERSION, readLimitSource } from "@/lib/billing/paywall";
+import { trackPaywall } from "@/lib/analytics/paywall-client";
+import { flushActivity } from "@/lib/analytics/activity-client";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { App } from "@capacitor/app";
 import { Browser } from "@capacitor/browser";
@@ -104,9 +107,11 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
   const signingOut = useRef(false);
   const running=useRef(false);
   const storeKitRunning=useRef(false);
+  const fromPracticeLimit = useRef(false);
   const purchaseReturn = useRef<string | null>(null);
   const [purchaseHeading, setPurchaseHeading] = useState<string | null>(null);
-  const setPurchaseReturn = useCallback((target: string | null) => {
+  const setPurchaseReturn = useCallback((target: string | null, fromLimit = false) => {
+    fromPracticeLimit.current = fromLimit;
     purchaseReturn.current = target;
     setPurchaseHeading(studyCheckoutHeading(target));
   }, []);
@@ -236,7 +241,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
       if (url.origin === SITE_ORIGIN && ["/billing", "/billing/start"].includes(url.pathname.replace(/\/$/, ""))) {
         pausePracticeAds();
         if (a.hasAttribute("data-monthly-plan")) sendConversion("plan_clicked");
-        setPurchaseReturn(safeQuizReturn(url.searchParams.get("returnTo")));
+        setPurchaseReturn(safeQuizReturn(url.searchParams.get("returnTo")), readLimitSource(url.searchParams.get("from"), url.searchParams.get("paywall_version")) === PRACTICE_PAYWALL_VERSION);
         e.preventDefault();
         // The AI offer saves its question draft in the React click handler.
         if (!a.hasAttribute("data-keep-click-in-app")) e.stopPropagation();
@@ -270,9 +275,9 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
       const raw=(await Preferences.get({key:INTENT_KEY})).value;
       if (raw) {
         await Preferences.remove({key:INTENT_KEY});
-        const intent=JSON.parse(raw) as {action?:Intent;createdAt?:number;returnTo?:string;owner?:string|null};
+        const intent=JSON.parse(raw) as {action?:Intent;createdAt?:number;returnTo?:string;owner?:string|null;paywallVersion?:string};
         if ((!intent.owner || intent.owner === r.entitlement.userId) && (intent.action==="buy"||intent.action==="restore") && Date.now()-(intent.createdAt??0)<15*60000 && !cancelled) {
-          setPurchaseReturn(safeQuizReturn(intent.returnTo) ?? purchaseReturn.current);
+          setPurchaseReturn(safeQuizReturn(intent.returnTo) ?? purchaseReturn.current, intent.paywallVersion === PRACTICE_PAYWALL_VERSION);
           setResume({ action: intent.action, owner: r.entitlement.userId });
         }
       }
@@ -295,9 +300,12 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
   }, [offerVisible]);
   const loginFor = async (action: Intent, owner: string | null)=>{
     if (action === "buy") sendConversion("signin_viewed");
-    await Preferences.set({key:INTENT_KEY,value:JSON.stringify({action,owner,createdAt:Date.now(),returnTo:purchaseReturn.current})});
+    await Preferences.set({key:INTENT_KEY,value:JSON.stringify({action,owner,createdAt:Date.now(),returnTo:purchaseReturn.current,paywallVersion:fromPracticeLimit.current ? PRACTICE_PAYWALL_VERSION : undefined})});
     setSigningIn("opening");
-    if (action === "buy") sendFunnelEvent("purchase_signin_started");
+    if (action === "buy") {
+      sendFunnelEvent("purchase_signin_started");
+      if (fromPracticeLimit.current) trackPaywall("signin", true);
+    }
     try { await signIn(returnHere()); } finally { scheduleSignInReset(); }
     setNotice(action==="buy"?"ログインが終わると、そのまま購入画面に進みます。":"ログインが終わると、そのまま購入を復元します。");
   };
@@ -314,6 +322,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     if(!selected)throw new StoreError("商品情報を取得できないため購入を開始できません。表示中の理由をご確認ください。","no_offer");
     const userId = r.entitlement.userId;
     const target = safeQuizReturn(purchaseReturn.current);
+    const fromLimit = fromPracticeLimit.current;
     let pending: PendingPurchase | undefined;
     const writePending = async (next: PendingPurchase) => {
       const marker = { ...next, revision: (pending?.revision ?? 0) + 1 };
@@ -337,6 +346,10 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
         }
         if (!await writePending({ ...preparing, reservation: reservation ?? undefined, state: "recheck", expiresAt: fallbackPurchaseExpiry() })) throw stale();
         readyForStoreKit = true;
+        if (fromLimit) {
+          trackPaywall("checkout", true);
+          flushActivity();
+        }
       });
       rememberStudyReviewPurchase();
       const savedReturn = pending && await writePending({ ...pending, state: "completed" });
@@ -432,7 +445,11 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     </div>}
     {!membershipOnly && <div className="mx-auto flex max-w-2xl items-center gap-2">
       {/* Home is the site's own logo link; only app-specific actions live here. */}
-      <button className={`${pill} ml-auto`} aria-expanded={open} aria-controls="native-settings" onClick={()=>{pausePracticeAds();setOpen(!open);}}>会員・設定</button>
+      <button className={`${pill} ml-auto`} aria-expanded={open} aria-controls="native-settings" onClick={() => {
+        pausePracticeAds();
+        if (!open) fromPracticeLimit.current = false;
+        setOpen(!open);
+      }}>会員・設定</button>
       <button className={pill} aria-label="このページを共有" onClick={()=>void run(async()=>{ await Share.share({ title:"過去問AI", url:location.href }); })}>共有</button>
     </div>}
     {!membershipOnly && <Suspense fallback={null}><NativePageQualificationActions collapsed /></Suspense>}
@@ -456,7 +473,10 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
             <button type="button" className="min-h-11 underline underline-offset-4 disabled:opacity-50" disabled={busy || !!signingIn} onClick={retryApproval}>承認状況を確認</button>
           </div>}
           {offer && !access.entitled && <button className={primary} disabled={busy||!!purchasePending||!!signingIn}
-            aria-describedby="native-purchase-terms" onClick={()=>{sendConversion("plan_clicked");purchase();}}>
+            aria-describedby="native-purchase-terms" onClick={() => {
+              if (fromPracticeLimit.current) trackPaywall("checkout_click", true);
+              sendConversion("plan_clicked"); purchase();
+            }}>
             {offer.product.priceString} / 月で登録
           </button>}
           {!access.entitled && !offer && (offerLoading ? <p className="text-sm">App Storeの価格を読み込んでいます…</p> : offerError && <div role="alert" className="space-y-2 rounded-xl border border-destructive/40 p-3 text-sm"><p className="break-words">{offerError}</p><button className={secondary} disabled={busy} onClick={()=>void run(async()=>{ await loadOffer(await refresh(true)); })}>商品情報を再読み込み</button></div>)}

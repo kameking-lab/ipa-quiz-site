@@ -90,6 +90,7 @@ interface ExamQuestionPlayerProps {
   indexUrl: string;
   questions: readonly ExamQuestion[];
   questionIndex?: readonly PaperQuestionIndex[];
+  allowFeedback?: boolean;
   resolveQuestion?: (id: string, signal: AbortSignal) => Promise<ExamQuestion>;
   resolveResults?: (answers: {id:string;choice:number|null;proof?:string}[], signal:AbortSignal) => Promise<{id:string;choice:number|null;result:"correct"|"incorrect"|"unscored"}[]>;
   paceSession?: { exam: string; onComplete: (answered: number, correct: number) => void };
@@ -168,6 +169,7 @@ export function ExamQuestionPlayer({
   questionIndex,
   resolveQuestion,
   resolveResults,
+  allowFeedback,
   paceSession,
 }: ExamQuestionPlayerProps) {
   // The paper's complete ID set owns progress; granted bodies are a separate cache.
@@ -613,7 +615,7 @@ export function ExamQuestionPlayer({
     <button type="button" onClick={showSummary}>結果を見る</button>
   </nav>;
   if (contentPending && contentError === "daily_limit") return <>
-    <PracticeDailyLimit resumeHref={location.pathname + location.search} exam={paceSession?.exam ?? hubSlug} freeDaily={freeDaily}
+    <PracticeDailyLimit allowFeedback={allowFeedback} resumeHref={location.pathname + location.search} exam={paceSession?.exam ?? hubSlug} freeDaily={freeDaily}
       onUnlocked={() => setContentAttempt(n => n + 1)} />
     {!paceSession && <div className="study-column pb-6">{blockedNavigation}</div>}
   </>;

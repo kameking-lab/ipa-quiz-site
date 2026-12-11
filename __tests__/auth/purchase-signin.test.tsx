@@ -22,9 +22,14 @@ it("shows provider authentication for an existing session only when explicit rea
 });
 
 it("on the way to Checkout shows only the title, the provider buttons (Apple and Google) and one-line notes", async () => {
-  const html = renderToStaticMarkup(await SignInPage({ searchParams: Promise.resolve({ callbackUrl: "/billing/start?returnTo=%2Fq%2Fap%2F2023-spring%2Fam%2Fq12&from=limit" }) }));
+  const html = renderToStaticMarkup(await SignInPage({ searchParams: Promise.resolve({ callbackUrl: "/billing/start?returnTo=%2Fq%2Fap%2F2023-spring%2Fam%2Fq12&from=limit&paywall_version=trial_first_v1" }) }));
   expect(text(html)).toContain("ログインして続ける");
-  expect(text(html)).toContain("ログインだけでは請求されません。");
+  const copy = text(html);
+  expect(copy).toContain("ログインだけでは請求されません。");
+  const terms = "毎月更新は初回7日間無料。その後は月額980円（税込）で自動更新。いつでも解約可。無料体験はアカウント・カード各1回。解約は契約管理から。無料期間内に解約すれば請求はありません。";
+  expect(copy).toContain(terms);
+  expect(copy.indexOf(terms)).toBeLessThan(copy.indexOf("Appleでサインイン"));
+  expect(html).toContain('href="/billing/terms"');
   expect(text(html)).toContain("Appleでサインイン");
   expect(text(html)).toContain("Google でログイン");
   expect(html).toContain("data-purchase-focus");

@@ -35,6 +35,6 @@ export function FreePracticeReminder() {
   }
   return <div>
     {message ? <p role="status">{message}</p> :
-      <button type="button" disabled={pending} onClick={() => void schedule()} className="min-h-11 font-medium text-primary underline underline-offset-4">明日また無料で10問</button>}
+      <button type="button" data-paywall-action="reminder" disabled={pending} onClick={() => void schedule()} className="min-h-11 text-xs font-medium text-primary underline underline-offset-4">明日の無料演習を通知する</button>}
   </div>;
 }

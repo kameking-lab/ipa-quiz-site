@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { Preferences } from "@capacitor/preferences";
+import { captureActivity } from "@/lib/analytics/activity-client";
 import { MonthlyPlanLink } from "@/components/billing/MonthlyOffer";
 import type { AppStorePurchaseHold } from "@/lib/billing/subscription/domain";
 
@@ -15,6 +16,7 @@ const nativePurchase = vi.hoisted(() => ({
   preferences: new Map<string, string>(),
 }));
 
+vi.mock("@/lib/analytics/activity-client", () => ({ captureActivity: vi.fn(), flushActivity: vi.fn() }));
 vi.mock("@capacitor/core", () => ({ Capacitor: { isNativePlatform: () => true, getPlatform: () => "ios", isPluginAvailable: () => false }, registerPlugin: () => ({}) }));
 vi.mock("@capacitor/app", () => ({ App: { addListener: () => Promise.resolve({ remove: () => Promise.resolve() }) } }));
 vi.mock("@capacitor/browser", () => ({ Browser: { open: vi.fn(() => Promise.resolve()) } }));
@@ -103,6 +105,29 @@ it("keeps the selected exam for weekly review when a native buyer needs to sign 
   fireEvent.click(await screen.findByRole("button", { name: "¥980 / 月で登録" }));
   await waitFor(() => expect(signIn).toHaveBeenCalledWith(`${target}#app-settings`));
   expect(JSON.parse(nativePurchase.preferences.get("kakomon:purchase-intent:v1")!)).toMatchObject({ action: "buy", returnTo: target });
+});
+
+it("carries the paywall version across native login and counts entry to StoreKit once", async () => {
+  let userId: string | null = null;
+  vi.stubGlobal("fetch", vi.fn(async input => String(input).includes("/api/mobile/catalog") ? Response.json({ exams: [] })
+    : Response.json({ configuration: { sdkKey: "configured" }, entitlement: { userId, entitled: false } })));
+  const offer = async () => ({ product: { priceString: "¥980" } });
+  const buy = vi.fn(async (_config, _access, _offer, beforePurchase: () => Promise<void>) => {
+    await beforePurchase(); throw "test-cancelled";
+  });
+  const membership = { ...deviceMembership, offer, buy } as unknown as typeof deviceMembership;
+  const signIn = vi.fn(async () => {});
+  const before = render(<><NativeTools membership={membership} signIn={signIn} />
+    <MonthlyPlanLink returnTo="/q/ip/2024-cbt/am/q12" fromLimit keepClickInApp /></>);
+  fireEvent.click(screen.getByRole("link", { name: "月額プランに申し込む" }));
+  fireEvent.click(await screen.findByRole("button", { name: "¥980 / 月で登録" }));
+  await waitFor(() => expect(signIn).toHaveBeenCalledOnce());
+  expect(captureActivity).toHaveBeenCalledWith("native_paywall_signin_trial_first_v1", { exam: undefined });
+  expect(buy).not.toHaveBeenCalled();
+  before.unmount(); userId = "native-user";
+  render(<NativeTools membershipOnly membership={membership} signIn={signIn} />);
+  await screen.findByText("購入をキャンセルしました。");
+  expect(vi.mocked(captureActivity).mock.calls.filter(([event]) => event === "native_paywall_checkout_trial_first_v1")).toHaveLength(1);
 });
 
 it.each(["native-user", "different-user"])("binds a pending restore to the account when %s finishes app login", async renewedUser => {

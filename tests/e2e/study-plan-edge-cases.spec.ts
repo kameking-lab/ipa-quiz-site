@@ -309,7 +309,9 @@ for (const native of [false, true]) {
         answer: "ア", explanation: "動作確認用の解説", sourcePdfUrl: "https://www.ipa.go.jp/shiken/", license: "IPA-public" } } });
     });
     await page.goto("/quiz/today?plan=edge-plan");
-    await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
+    const limitHeading = page.getByRole("heading", { name: native ? "今日の無料10問はここまで" : "初めての毎月更新なら7日間無料" });
+    await expect(limitHeading).toBeVisible();
+    if (native) await expect(page.getByText(/7日間無料/)).toHaveCount(0);
     await expect(page.getByRole("link", { name: "月額プランで続きを解く", exact: true })).toHaveAttribute("href", /returnTo=/);
     await expect(page.getByRole("radio")).toHaveCount(0);
     expect(grants).toBeGreaterThan(0);
@@ -318,6 +320,6 @@ for (const native of [false, true]) {
     restored = true;
     await page.evaluate(() => window.dispatchEvent(new Event("mobile:entitlement-changed")));
     await expect(page.getByRole("radio").first()).toBeVisible();
-    await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toHaveCount(0);
+    await expect(limitHeading).toHaveCount(0);
   });
 }

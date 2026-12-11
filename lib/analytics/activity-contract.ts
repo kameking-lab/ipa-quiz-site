@@ -1,10 +1,12 @@
 import { JOURNEY_EXAM_CODES } from "@/lib/billing/journey-exam-codes";
 import { journeyPage, journeyQualification } from "@/lib/billing/journey-contract";
+import { nativePaywallEvent, PAYWALL_ACTIONS } from "@/lib/billing/paywall";
 
 export const ACTIVITY_EVENTS = [
   "page_view", "quiz_started", "question_answered", "quiz_completed", "exam_library_answered", "exam_library_ai_query",
   "ai_query_sent", "ai_quota_viewed", "ai_quota_plan_clicked", "ai_quota_dismissed",
   "practice_limit_viewed", "practice_free_limit_reached", "practice_upgrade_clicked", "essay_viewed",
+  nativePaywallEvent("view"), nativePaywallEvent("checkout"), nativePaywallEvent("checkout_click"), nativePaywallEvent("signin"), ...PAYWALL_ACTIONS.map(nativePaywallEvent),
   "blog_viewed", "blog_article_scrolled", "feedback_submitted", "contact_form_submitted", "book_click",
 ] as const;
 export type ActivityEventName = typeof ACTIVITY_EVENTS[number];

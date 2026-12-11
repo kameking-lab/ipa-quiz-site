@@ -1,8 +1,11 @@
 "use client";
-import { useEffect, useState, type ReactNode } from "react";
+import { createContext, useEffect, useState, type ReactNode } from "react";
 import { fetchPracticeQuestion, PracticeRequestError } from "@/lib/billing/guest-client";
 import { PAYWALLED_CLASS, PAYWALLED_SELECTOR } from "@/lib/billing/paywall";
+import { nativeClient } from "@/mobile/shared/contracts";
 import { PracticeDailyLimit } from "./PracticeTransition";
+
+export const PracticeGateQuestion = createContext<string | null>(null);
 
 /** Search and preview crawlers read the full page (declared as paywalled content in JSON-LD). */
 export const CRAWLER_UA = /bot|crawler|spider|slurp|crawl|bingpreview|mediapartners|google-inspectiontool|googleother|lighthouse|facebookexternalhit|embedly|preview/i;
@@ -24,7 +27,7 @@ export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall 
   const [attempt, setAttempt] = useState(0);
   const [resumeHref, setResumeHref] = useState("/");
   useEffect(() => {
-    if (!enabled || CRAWLER_UA.test(navigator.userAgent)) return;
+    if (!enabled || (!nativeClient() && CRAWLER_UA.test(navigator.userAgent))) return;
     setResumeHref(window.location.pathname + window.location.search);
     const controller = new AbortController();
     fetchPracticeQuestion(id, false, controller.signal, paper)
@@ -32,11 +35,13 @@ export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall 
       .catch((error: unknown) => {
         if (!controller.signal.aborted) setLimited(error instanceof PracticeRequestError && error.code === "daily_limit");
       });
-    return () => controller.abort();
+    function refresh() { setAttempt(n => n + 1); }
+    window.addEventListener("mobile:entitlement-changed", refresh);
+    return () => { controller.abort(); window.removeEventListener("mobile:entitlement-changed", refresh); };
   }, [id, enabled, paper, attempt]);
   return <>
     {declarePaywall && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: PAGE_PAYWALL_JSON_LD }} />}
-    <div className={PAYWALLED_CLASS} hidden={limited}>{children}</div>
+    <div className={PAYWALLED_CLASS} hidden={limited}><PracticeGateQuestion.Provider value={enabled ? id : null}>{children}</PracticeGateQuestion.Provider></div>
     {limited && <div role="region" aria-label="本日の無料演習の終了"><PracticeDailyLimit exam={exam} resumeHref={resumeHref} onUnlocked={() => setAttempt(n => n + 1)} /></div>}
   </>;
 }
