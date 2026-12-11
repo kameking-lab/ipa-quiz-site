@@ -205,6 +205,15 @@ const BUSINESS_CALC_CATEGORIES = [
 ];
 
 export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
+  happa: {
+    code: "happa", nameFull: "発破技士免許試験", urlSlug: "happa", level: "specialist",
+    sessions: [{
+      session: "gakka", urlSlug: "gakka", expectedQuestions: 20,
+      label: "試験問題（6問を部分収録）",
+      categories: ["発破の方法", "火薬類の知識", "火薬類の取扱い"],
+    }],
+    seasons: ["october"], yearRange: { start: 2026, end: 2026 },
+  },
   "concrete-assou2": {"code": "concrete-assou2", "nameFull": "技能検定 2級コンクリート圧送施工（コンクリート圧送工事作業）学科試験", "urlSlug": "concrete-assou2", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 50, "label": "学科（A群 真偽法・B群 多肢択一法）", "categories": ["コンクリート材料・試験", "ポンプの構造・整備", "安全衛生", "建築構造", "打込み施工", "製図", "配合計算", "配管計画・圧送性", "鉄筋・型枠", "関係法令"]}], "seasons": ["late"], "yearRange": {"start": 2024, "end": 2025}},
   "kawarabuki1": {"code": "kawarabuki1", "nameFull": "技能検定 1級かわらぶき（かわらぶき作業）学科試験", "urlSlug": "kawarabuki1", "level": "advanced", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 50, "label": "学科（A群 真偽法・B群 多肢択一法）", "categories": ["下地・下葺き", "勾配・計算", "安全衛生", "屋根材料", "屋根構造", "工具・定規", "建築構造・法規", "施工・納まり", "施工管理", "製図・縮尺"]}], "seasons": ["late"], "yearRange": {"start": 2024, "end": 2025}},
   "zensho-marketing": {"code": "zensho-marketing", "nameFull": "商業経済検定試験・マーケティング", "urlSlug": "zensho-marketing", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 50, "label": "マーケティング", "categories": ["マーケティングの基礎", "市場の細分化と標的市場", "市場と消費", "マーケティング戦略", "市場調査", "消費者行動", "製品政策", "購買行動", "製品戦略", "販売計画", "仕入計画", "価格政策", "チャネル政策", "プロモーション政策", "チャネルの系列化", "広告", "デジタル広告", "販売員と接客"]}], "seasons": ["annual"], "yearRange": {"start": 2021, "end": 2025}},

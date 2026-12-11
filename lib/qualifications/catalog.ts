@@ -62,6 +62,15 @@ export interface QualificationCatalogEntry {
  * 「公式に問題と正答がある」だけでは live にせず、転載条件まで確認する。
  */
 export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
+  {
+    slug: "happa", examCode: "happa", shortName: "発破技士", fullName: "発破技士免許試験",
+    domain: "safety", administrator: "公益財団法人安全衛生技術試験協会",
+    officialQuestionsUrl: "https://www.exam.or.jp/lckohyo/", officialReuseTermsUrl: "https://www.exam.or.jp/lckohyo/",
+    status: "live",
+    reuseSummary: "2026年10月公表版の全20問中6問を、公式問題・正答と独自解説付きで部分収録。原本の問番号を保持しています。",
+    attributionTemplate: "出典：公益財団法人安全衛生技術試験協会 令和8年10月公表 発破技士免許試験。解説は過去問AIの独自作成。",
+    remainingWork: ["未収録：問1～7・9～11・13・15・17・20（全20問中14問）"],
+  },
   {"slug": "eikenp2", "examCode": "eikenp2", "shortName": "英検準2級", "fullName": "実用英語技能検定 準2級", "domain": "personal-services", "administrator": "公益財団法人日本英語検定協会", "officialQuestionsUrl": "https://www.eiken.or.jp/eiken/exam/grade_p2/", "officialReuseTermsUrl": "https://www.eiken.or.jp/eiken/exam/grade_p2/", "status": "live", "reuseSummary": "英検準2級の2026年度第2回・第1回と2025年度第3回、計183問を収録。各回の読解29問・記述2問・リスニング30問を公式問題・正答・音源と独自解説で学べます。", "attributionTemplate": "出典：公益財団法人日本英語検定協会。解説は過去問AIの独自作成。", "remainingWork": []},
   {"slug": "zensho-calc-1", "examCode": "zensho-calc-1", "shortName": "全商ビジネス計算実務検定 1級", "fullName": "全商ビジネス計算実務検定 1級", "domain": "accounting", "administrator": "全国商業高等学校協会", "officialQuestionsUrl": "https://zensho.or.jp/examination/pastexams/calculating/", "officialReuseTermsUrl": "https://zensho.or.jp/examination/pastexams/calculating/", "status": "live", "reuseSummary": "第153回の1級普通計算部門から乗算・除算・見取算30問と公式解答を収録。", "remainingWork": []},
   {"slug": "suken-11", "examCode": "suken-11", "shortName": "算数検定 11級", "fullName": "実用数学技能検定 算数検定11級", "domain": "personal-services", "administrator": "日本数学検定協会", "officialQuestionsUrl": "https://www.su-gaku.net/suken/support/past_questions/", "officialReuseTermsUrl": "https://www.su-gaku.net/suken/support/past_questions/", "status": "live", "reuseSummary": "2020年公表の計算技能・算数技能20問と公式解答を収録。", "remainingWork": []},
