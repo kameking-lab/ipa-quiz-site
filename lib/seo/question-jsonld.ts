@@ -45,6 +45,7 @@ export function sessionLabel(session: string, exam?: ExamCode): string {
     "psychology": "専門試験（矯正心理専門職の必須問題）",
     "senmon-b": "専門試験（労働基準監督Ｂ）",
     "senmon-chu-shakai": "教科専門（中学校・社会）",
+    "senmon-chu-sugaku": "教科専門（中学校・数学）",
     "senmon-ko-eigo": "教科専門（高等学校・英語）",
     "senmon-ko-ongaku": "教科専門（高等学校・音楽）",
     "senmon-ko-seikei": "教科専門（高等学校・政治・経済）",

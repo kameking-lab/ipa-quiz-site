@@ -268,6 +268,7 @@ describe("sessionLabel", () => {
             "psychology": true,
             "senmon-b": true,
             "senmon-chu-shakai": true,
+            "senmon-chu-sugaku": true,
             "senmon-ko-eigo": true,
             "senmon-ko-ongaku": true,
             "senmon-ko-seikei": true,
