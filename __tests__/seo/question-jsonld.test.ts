@@ -279,6 +279,7 @@ describe("sessionLabel", () => {
             "senmon-bijutsu": true,
             "senmon-ongaku": true,
             "senmon-kokugo": true,
+            "senmon-gijutsu": true,
             "tekisei": true,
             "shokumotsu-2": true,
             "shokumotsu-pre1": true,
