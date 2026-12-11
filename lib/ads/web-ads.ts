@@ -1,17 +1,20 @@
 export const WEB_ADSENSE_CLIENT = "ca-pub-8751260838396451";
 export const WEB_ADS_SCRIPT_ID = "web-adsense";
 export const WEB_ADS_SCRIPT_FAILED = "data-web-ads-failed";
+export const WEB_ADS_SCRIPT_LOADED = "data-web-ads-loaded";
 export const WEB_ADS_SCRIPT_URL = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${WEB_ADSENSE_CLIENT}`;
 export const WEB_ADS_ERROR_PAGE_ID = "web-ads-excluded-page";
 export const WEB_ADS_MEMBERSHIP_CHANNEL = "kakomon:ads-membership-changed";
-export const WEB_ADS_QUESTION_READY = "data-web-ads-question-ready";
+export const WEB_ADS_READY = "data-web-ads-ready";
+export const WEB_ADS_PAUSED = "data-web-ads-paused";
 export const WEB_ADS_RELOADING = "data-web-ads-reloading";
 
-// Set these public build inputs together after the AdSense page exclusion is active.
-export function questionAfterChoicesSlot(): string | undefined {
-  const slot = process.env.NEXT_PUBLIC_ADSENSE_QUESTION_AFTER_CHOICES_SLOT;
-  return process.env.NEXT_PUBLIC_ADSENSE_Q_AUTO_ADS_EXCLUDED === "true" && slot && /^\d{10}$/.test(slot)
-    ? slot : undefined;
+// Reuse the kakomon-ai-content-end-responsive display unit.
+const DEFAULT_QUESTION_AFTER_CHOICES_SLOT = "3773902048";
+
+export function questionAfterChoicesSlot(): string {
+  const slot = process.env.NEXT_PUBLIC_ADSENSE_QUESTION_AFTER_CHOICES_SLOT?.trim();
+  return slot && /^\d{10}$/.test(slot) ? slot : DEFAULT_QUESTION_AFTER_CHOICES_SLOT;
 }
 export const QUESTION_AD_PLACEMENT = "question_after_choices_v1";
 
@@ -36,14 +39,16 @@ export function isWebAdPath(pathname: string): boolean {
   }
 }
 
-export async function hasFreeWebAccess(signal: AbortSignal): Promise<boolean> {
+export async function webAdAccess(signal: AbortSignal): Promise<"free" | "paid" | "unknown"> {
   const response = await fetch("/api/billing/status", {
     cache: "no-store", credentials: "same-origin", signal,
   });
-  if (!response.ok && response.status !== 401) return false;
+  if (!response.ok && response.status !== 401) return "unknown";
   const value: { entitled?: unknown; error?: unknown } | null = await response.json();
   // Only the billing API's explicit guest and free-member responses allow ads.
-  return response.status === 401 ? value?.error === "sign_in_required" : value?.entitled === false;
+  if (response.status === 401) return value?.error === "sign_in_required" ? "free" : "unknown";
+  if (value?.entitled === false) return "free";
+  return value?.entitled === true ? "paid" : "unknown";
 }
 
 export const webAdsNavigation = { reload: () => window.location.reload() };

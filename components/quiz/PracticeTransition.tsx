@@ -29,8 +29,8 @@ import { FreePracticeReminder } from "./FreePracticeReminder";
 const PaywallQr = dynamic(() => import("@/components/billing/PaywallQr").then(m => m.PaywallQr), { ssr: false });
 const FeedbackUnlock = dynamic(() => import("./FeedbackUnlock").then(m => m.FeedbackUnlock), { ssr: false });
 
-export function PracticeLoading({ index = 0, total = 0, showSkeleton = true }: {
-  index?: number; total?: number; showSkeleton?: boolean;
+export function PracticeLoading({ index = 0, total = 0, showSkeleton = true, reserveViewport = true }: {
+  index?: number; total?: number; showSkeleton?: boolean; reserveViewport?: boolean;
 }) {
   // Quick loads (the usual case) show nothing; slower ones show the outline of
   // the question (skeleton) instead of a message, so nothing jumps on arrival.
@@ -40,7 +40,7 @@ export function PracticeLoading({ index = 0, total = 0, showSkeleton = true }: {
     const timer = setTimeout(() => setVisible(true), 150);
     return () => clearTimeout(timer);
   }, [showSkeleton]);
-  return <div className="min-h-[100dvh]" role="status" aria-live="polite" aria-busy="true">
+  return <div className={reserveViewport ? "min-h-[100dvh]" : undefined} role="status" aria-live="polite" aria-busy="true">
     <span className="sr-only">{total > 0 ? `${Math.min(index + 1, total)}問目 / ${total}問を読み込んでいます` : "問題を読み込んでいます"}</span>
     {showSkeleton && visible && <QuestionSkeleton />}
   </div>;
@@ -52,6 +52,7 @@ interface DailyLimitProps {
   exam?: string | null;
   freeDaily?: number;
   onUnlocked?: () => void;
+  reserveViewport?: boolean;
   allowFeedback?: boolean;
   feedbackResumeHref?: string;
   children?: ReactNode;
@@ -61,7 +62,7 @@ export function PracticeDailyLimit(props: DailyLimitProps) {
   return <DailyLimitOffer key={props.exam} {...props} />;
 }
 
-function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, onUnlocked, allowFeedback = true, feedbackResumeHref, children }: DailyLimitProps) {
+function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, onUnlocked, reserveViewport = true, allowFeedback = true, feedbackResumeHref, children }: DailyLimitProps) {
   const free = Number.isFinite(freeDaily) && freeDaily > 0 ? freeDaily : PLAN_OFFER.freeDaily;
   const [snapshot] = useState(() => {
     const now = new Date();
@@ -153,7 +154,7 @@ function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, o
     });
   }, [cohort, checkoutDate, exam, free, native, signupReady]);
 
-  if (!cohort || !signupReady) return <PracticeLoading />;
+  if (!cohort || !signupReady) return <PracticeLoading reserveViewport={reserveViewport} />;
 
   function trackAction(event: MouseEvent<HTMLElement>) {
     const label = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-paywall-action]")?.dataset.paywallAction : null;

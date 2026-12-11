@@ -50,7 +50,7 @@ export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall 
         if (controller.signal.aborted) return;
         setQuota(null);
         const denied = error instanceof PracticeRequestError && error.code === "daily_limit";
-        if (denied) finishExplanationContinuation(id, false);
+        finishExplanationContinuation(id, !denied);
         setLimitedHeight(denied ? (frame.current?.getBoundingClientRect().height ?? 0) : null);
       });
     function refresh() { setAttempt(n => n + 1); }
@@ -69,7 +69,9 @@ export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall 
         </ExplanationAccess.Provider>
       </PracticeGateQuestion.Provider>
     </div>
-    {limited && <div className={reserveHeight ? "sticky top-0" : undefined} role="region" aria-label="本日の無料演習の終了"><PracticeDailyLimit exam={exam} resumeHref={resumeHref} onUnlocked={() => setAttempt(n => n + 1)} /></div>}
+    {limited && <div className={reserveHeight ? "sticky top-0" : undefined} role="region" aria-label="本日の無料演習の終了">
+      <PracticeDailyLimit exam={exam} resumeHref={resumeHref} reserveViewport={!reserveHeight} onUnlocked={() => setAttempt(n => n + 1)} />
+    </div>}
   </>;
   if (!reserveHeight || !enabled) return content;
   return <div ref={frame} className="flow-root min-h-svh print:min-h-0" style={limited ? { minHeight: limitedHeight } : undefined}>

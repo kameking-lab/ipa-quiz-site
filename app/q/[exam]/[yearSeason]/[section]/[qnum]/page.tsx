@@ -18,6 +18,7 @@ import { questionTopicContinuation } from "@/lib/questions/question-topic-practi
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
 import { QuestionFigures } from "@/components/quiz/QuestionFigures";
 import { hasUnrenderableContent } from "@/lib/questions/content-quality";
+import { getChoiceKeys } from "@/lib/questions/answers";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/SiteLink";
 import { notFound, redirect } from "next/navigation";
@@ -184,7 +185,6 @@ export default async function QuestionPage({
   const practiceReady = isPracticeReadyQuestion(q);
   if (!practiceReady && !(isReferenceOnlyQuestionId(q.id) && !q.needsReview && !hasUnrenderableContent(q))) notFound();
 
-  const adSlot = questionAfterChoicesSlot();
   const imageSizes = await questionPageImageSizes(q);
   const questionNumber = questionNumberForLearner(q);
   const questionContext = questionHeadingContext(q);
@@ -261,6 +261,7 @@ export default async function QuestionPage({
   const gateEnabled = questionPracticeGate();
   const jsonLd = questionSearchGraph(breadcrumbItems, canonicalPageUrlAbs, gateEnabled === true && !hasPublicAnswer(q, gateEnabled));
   const hasAnswerCard = (q.type === "native-b" || q.type === "numeric" || q.choices) && !hasUnrenderableContent(q);
+  const hasChoices = (q.type === "multiple-choice" || q.type === "ordering") && getChoiceKeys(q.choices).length > 0;
 
   const destinations = { nextHref, nextQuestionId: following?.id, topic: questionTopicContinuation(q, examPool) };
   const showAnswerResult = hasAnswerCard && !isReferenceOnlyQuestionId(q.id);
@@ -436,7 +437,9 @@ export default async function QuestionPage({
         </QuestionPageExplanation>
         {source}
       </>}
-      {adSlot && <QuestionAfterChoicesAd key={q.id} slot={adSlot} />}
+      {hasAnswerCard && hasChoices && (
+        <QuestionAfterChoicesAd key={q.id} slot={questionAfterChoicesSlot()} />
+      )}
       </QuestionPracticeGate>
 
       <details open className="my-6 border-y border-hairline print:hidden">
