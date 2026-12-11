@@ -17,6 +17,8 @@ import { parseQuizPoolQuery, selectQuizPool } from "@/lib/questions/quiz-pool-in
 import { projectQuizPool } from "@/lib/questions/quiz-pool-build";
 import { indexedTopicContinuation } from "@/lib/questions/question-topic-practice";
 import type { Question } from "@/lib/questions/types";
+import ministryEssays from "@/data/questions/homusho-senmonshokuin/additional-papers.json";
+import courtEssays from "@/data/questions/saibansho-ippan-dai/additional-papers.json";
 
 function props(q: Question) {
   const [, , exam, yearSeason, section, qnum] = questionPagePath(q).split("/");
@@ -146,6 +148,24 @@ it("ships the stored transcript alongside the scan", async () => {
   const transcript = q.originalContent!.body!.trim().split(/\s+/u).find(word => word.length >= 3)!;
   expect(document.querySelector('[aria-label="原問の資料"]')?.textContent).toContain(transcript);
   expect(document.querySelector('[aria-label="問題文"] img')?.getAttribute("src")).toBe(q.imageUrls![0]);
+});
+
+it.each([...ministryEssays, ...courtEssays] as Question[])("shows the model answer for $id only inside the disclosure", async q => {
+  const markup = renderToStaticMarkup(await QuestionPage(props(q)));
+  const { container, getByText, unmount } = render(<div dangerouslySetInnerHTML={{ __html: markup }} />);
+  try {
+    const summary = getByText("学習用参考例を確認する");
+    const details = summary.closest("details");
+    const example = q.modelAnswer!.split("\n\n")[1];
+    const paragraph = getByText(example);
+    expect(details).toContainElement(paragraph);
+    expect(container.querySelector("#explanation")).toHaveTextContent(q.explanation.split("。")[0]);
+    expect(paragraph).not.toBeVisible();
+    fireEvent.click(summary);
+    expect(paragraph).toBeVisible();
+  } finally {
+    unmount();
+  }
 });
 
 it("links to the final topic and omits topic URLs with no published page", async () => {

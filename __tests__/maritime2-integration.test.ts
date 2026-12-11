@@ -24,9 +24,9 @@ const allReady = [...ready, ...restored];
 const allIds = new Set(allReady.map(q => q.id));
 
 describe("maritime2 registered original-only candidate", () => {
-  it("connects the 190 original and 99 additional questions to eager, lazy and strict pools", async () => {
+  it("connects the 190 original and 106 additional questions to eager, lazy and strict pools", async () => {
     expect(ready).toHaveLength(190);
-    expect(restored).toHaveLength(99);
+    expect(restored).toHaveLength(106);
     expect(restored.filter(q => q.year === 2026 && q.season === "september" && q.session === "eigo-hikki")).toHaveLength(24);
     expect(QUESTIONS_BY_EXAM[exam]).toEqual(allReady);
     expect(ALL_QUESTIONS.filter(q => q.exam === exam)).toEqual(allReady);
@@ -36,7 +36,7 @@ describe("maritime2 registered original-only candidate", () => {
     expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));expect(ALL_EXAM_CODES).not.toContain(exam);
     expect(getQuestionsByExamStrict("kai-toku2")).toHaveLength(72);
     expect(defaultPracticeSession(exam)).toBe("kiso");
-    expect(EXAM_CONFIGS[exam].sessions.map(s=>[s.session,s.expectedQuestions])).toEqual([["kiso",25],["kogaku-a",25],["kogaku-b",25],["houki",20],["eigo-hikki",24]]);
+    expect(EXAM_CONFIGS[exam].sessions.map(s=>[s.session,s.expectedQuestions])).toEqual([["kiso",25],["kogaku-a",25],["kogaku-b",25],["houki",20],["eigo-hikki",24],["eigo-kaiwa",7]]);
     expect(stored.every(isPracticeReadyQuestion)).toBe(true);
   });
   it("keeps190 canonical original routes unique including40 printed B numbers", () => {
@@ -90,7 +90,7 @@ describe("maritime2 registered original-only candidate", () => {
     expect(catalog.shortName).toBe("第二級海上無線通信士");
     for(const text of ["無料","回数制限なく","190原問","英語筆記24解答"])expect(catalog.reuseSummary).toContain(text);
     const home=getHomeDirectory().flatMap(d=>[...d.featured,...d.compact]).find(q=>q.key===exam)!;
-    expect(home.href).toBe("/maritime2");expect(home.questionCount).toBe(289);expect(home.periodLabel).toBe("3期分");
+    expect(home.href).toBe("/maritime2");expect(home.questionCount).toBe(296);expect(home.periodLabel).toBe("3期分");
   });
   it("registers the canonical on actual year/topic/stream and search entrypoints", () => {
     for(const file of ["app/modes/year/page.tsx","app/modes/topic/page.tsx","app/quiz/stream/page.tsx","app/api/search/questions/route.ts","components/search/SearchClient.tsx"]){

@@ -32,6 +32,14 @@ describe("answer lead in explanations", () => {
     expect(displayQuestionExplanation({ ...question, answer: ["ア", "イ"] }, "正解はイです。", true)).toBe("正解はイです。");
   });
 
+  it("compares printed labels when removing a redundant lead from imported commentary", () => {
+    const imported = { ...question, answer: "ア", officialChoiceLabels: { ア: "○", イ: "ア" } };
+    const body = "選択肢アは条件に一致しません。";
+    expect(displayQuestionExplanation(imported, "正解は○です。" + body, true)).toBe(body);
+    expect(displayQuestionExplanation(imported, "正解はアです。" + body, true)).toBe("正解はアです。" + body);
+    expect(questionExplanationParts({ ...imported, explanation: body } as Question)).toEqual({ body });
+  });
+
   it("preserves indentation and formatting after the redundant lead", () => {
     const body = "    a = 1\n    b = 2";
     expect(displayQuestionExplanation(question, `正解はイです。\n\n${body}`, true)).toBe(body);

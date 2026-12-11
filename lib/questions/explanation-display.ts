@@ -7,7 +7,7 @@ import type { ChoiceKey, ExamCode, Question } from "./types";
 const kana = "[アイウエオカキクケコサシスセソタ]";
 const explicitChoice = new RegExp(`(選択肢[ 　]*)(?:「(${kana})」|[（(](${kana})[）)]|(${kana})(?![ァ-ヿー]))`, "gu");
 const numericChoice = /(選択肢[ 　]*)(?:「([1-9１-９])」|[（(]([1-9１-９])[）)]|([1-9１-９])(?![0-9０-９.]|番目))/gu;
-const exactAnswerLead = /^(?:結論[：:][ 　]*)?(?:正解|正答)(?:は|[：:])[ 　]*(?:「([^」\r\n]+)」|([（(][0-9０-９a-zA-ZＡ-Ｚａ-ｚァ-ヿ]+[）)])|([0-9０-９①-⑳a-zA-ZＡ-Ｚａ-ｚァ-ヿ]+))(?:です)?(?:。|[.．](?=\s|$))(?:[ \t]*\r?\n)*/u;
+const exactAnswerLead = /^(?:結論[：:][ 　]*)?(?:正解|正答)(?:は|[：:])[ 　]*(?:「([^」\r\n]+)」|([（(][0-9０-９a-zA-ZＡ-Ｚａ-ｚァ-ヿ]+[）)])|([0-9０-９①-⑳a-zA-ZＡ-Ｚａ-ｚァ-ヿ○×]+))(?:です)?(?:。|[.．](?=\s|$))(?:[ \t]*\r?\n)*/u;
 const pairedAnswer = new RegExp(`((?:正解|正答)は)(${kana}[（(](?:原図の)?[1-9１-９][）)](?:[と・、]${kana}[（(][1-9１-９][）)])*)(?=です|[。]|$)`, "gu");
 const pairedLabel = new RegExp(`(${kana})[（(](原図の)?([1-9１-９])[）)]`, "gu");
 
@@ -16,7 +16,7 @@ function comparableLabel(label: string) {
 }
 
 /** Relabel explicit choice references. Bare kana can identify statements or blanks in the question. */
-type ExplanationQuestion = Pick<Question, "exam" | "sourcePdfUrl" | "choices" | "answer" | "type"> & Partial<Pick<Question, "qNumber" | "requiredSelections">>;
+type ExplanationQuestion = Pick<Question, "exam" | "sourcePdfUrl" | "choices" | "answer" | "type"> & Partial<Pick<Question, "qNumber" | "requiredSelections" | "officialChoiceLabels">>;
 
 export function displayQuestionExplanation(question: ExamCode | ExplanationQuestion, text: string | undefined, omitAnswerLead = false): string {
   const exam = typeof question === "string" ? question : question.exam;
@@ -25,35 +25,13 @@ export function displayQuestionExplanation(question: ExamCode | ExplanationQuest
     : text ?? "";
   const original = questionFormatCopy(copy, { question: typeof question === "string" ? undefined : question });
   if (typeof question === "string" || question.type !== "multiple-choice" || !question.choices || !original) return original;
-  const display = (key: ChoiceKey) => choiceDisplayLabel(question, key);
-  let prose = original.replace(explicitChoice, (match, prefix: string, quoted?: ChoiceKey, wrapped?: ChoiceKey, bare?: ChoiceKey) => {
-    const key = (quoted ?? wrapped ?? bare)!;
-    const label = display(key);
-    if (!Object.hasOwn(question.choices!, key) || label === key) return match;
-    return prefix + (quoted ? `「${label}」` : label);
-  });
-  const style = officialChoiceStyle(question);
-  if (style === "kana" || style === "circled-number" || style === "parenthesized-number") {
-    prose = prose.replace(numericChoice, (match, prefix: string, quoted?: string, wrapped?: string, bare?: string) => {
-      const key = CHOICE_KEYS[Number((quoted ?? wrapped ?? bare)!.normalize("NFKC")) - 1];
-      if (!key || !Object.hasOwn(question.choices!, key)) return match;
-      const label = display(key);
-      return prefix + (quoted ? `「${label}」` : label);
-    });
-  }
-  const accepted = Array.isArray(question.answer) ? question.answer : [question.answer];
-  prose = prose.replace(pairedAnswer, (_match, prefix: string, pairs: string) => prefix + pairs.replace(
-    pairedLabel,
-    (match, key: ChoiceKey, figure: string | undefined, number: string) => {
-      const label = display(key);
-      if (!accepted.includes(key) || comparableLabel(label) !== comparableLabel(number)) return match;
-      return (figure ?? "") + label;
-    },
-  ));
+  // Imported manuscripts already refer to the printed labels, including mixed kana and symbols.
+  if (question.officialChoiceLabels && !omitAnswerLead) return original;
+  const prose = question.officialChoiceLabels ? original : relabelChoiceReferences(question, original);
   if (typeof question.answer !== "string" || !Object.hasOwn(question.choices, question.answer)) return prose;
   const answer = question.answer as ChoiceKey;
-  const label = display(answer);
-  const isAnswer = (value: string) => value === answer || comparableLabel(value) === comparableLabel(label);
+  const label = choiceDisplayLabel(question, answer);
+  const isAnswer = (value: string) => (!question.officialChoiceLabels && value === answer) || comparableLabel(value) === comparableLabel(label);
   // A leading answer with its own sentence can be redundant beside the result.
   // Keep substantive phrases, quoted references and any differing claim intact.
   const firstLead = exactAnswerLead.exec(prose);
@@ -73,10 +51,39 @@ export function displayQuestionExplanation(question: ExamCode | ExplanationQuest
     const leading = firstLead[0].replace(printed, label);
     return leading + remaining;
   }
+  if (question.officialChoiceLabels) return prose;
   return prose.replace(/^(?:結論[：:]\s*)?(?:正解|正答)(?:は|[：:]\s*)(「?)([アイウエオカキクケコサシスセソタ])(」?)(?=です|で[、あり]|[。．、，\s（(])/u,
     (match, open: string, key: string, close: string) => key === answer && label !== answer
       ? match.replace(open + key + close, open + label + close)
       : match);
+}
+
+function relabelChoiceReferences(question: ExplanationQuestion, text: string) {
+  const display = (key: ChoiceKey) => choiceDisplayLabel(question, key);
+  let prose = text.replace(explicitChoice, (match, prefix: string, quoted?: ChoiceKey, wrapped?: ChoiceKey, bare?: ChoiceKey) => {
+    const key = (quoted ?? wrapped ?? bare)!;
+    const label = display(key);
+    if (!Object.hasOwn(question.choices!, key) || label === key) return match;
+    return prefix + (quoted ? `「${label}」` : label);
+  });
+  const style = officialChoiceStyle(question);
+  if (style === "kana" || style === "circled-number" || style === "parenthesized-number") {
+    prose = prose.replace(numericChoice, (match, prefix: string, quoted?: string, wrapped?: string, bare?: string) => {
+      const key = CHOICE_KEYS[Number((quoted ?? wrapped ?? bare)!.normalize("NFKC")) - 1];
+      if (!key || !Object.hasOwn(question.choices!, key)) return match;
+      const label = display(key);
+      return prefix + (quoted ? `「${label}」` : label);
+    });
+  }
+  const accepted = Array.isArray(question.answer) ? question.answer : [question.answer];
+  return prose.replace(pairedAnswer, (_match, prefix: string, pairs: string) => prefix + pairs.replace(
+    pairedLabel,
+    (match, key: ChoiceKey, figure: string | undefined, number: string) => {
+      const label = display(key);
+      if (!accepted.includes(key) || comparableLabel(label) !== comparableLabel(number)) return match;
+      return (figure ?? "") + label;
+    },
+  ));
 }
 
 const plainOpeningSentence = /^[\p{L}\p{N}](?:[\p{L}\p{N} 、・,，()（）「」ー%％+＋／/＝=×÷¬∧∨⊕∪∩√≈≒→≤≥≦≧－−~〜～-]|(?<=[a-zA-Z0-9０-９])[.．](?=[a-zA-Z0-9０-９])){0,119}。(?=\s|[\p{L}\p{N}]|$)/u;
@@ -120,7 +127,7 @@ export function questionExplanationParts(question: Question): { reason?: string;
   const subject = parts.reason?.match(/^(?:選択肢[ 　]*)?(?:「([^」]+)」|([（(][^）)]+[）)])|([アイウエオカキクケコサシセソタ0-9０-９①-⑳]+))(?:は|が|の)/u);
   if (subject) {
     const label = comparableLabel(subject[1] ?? subject[2] ?? subject[3]);
-    if (label === answer || label === comparableLabel(choiceDisplayLabel(question, answer))) return parts;
+    if ((!question.officialChoiceLabels && label === answer) || label === comparableLabel(choiceDisplayLabel(question, answer))) return parts;
   }
   return { body };
 }

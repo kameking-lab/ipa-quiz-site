@@ -69,6 +69,13 @@ export const QUALIFICATION_HUBS: readonly QualificationHub[] = [
     scope: { kind: "subjects", names: ["クレーン・デリック運転士（限定なし）"] },
   },
   {
+    slug: "happa-gishi",
+    name: "発破技士",
+    group: "lckohyo",
+    description: "発破技士の公表過去問を公表回別に確認できます。公式問題冊子と正答、既存の学習用解説を掲載しています。",
+    scope: { kind: "subjects", names: ["発破技士"] },
+  },
+  {
     slug: "sagyo-kankyo-sokuteishi",
     name: "作業環境測定士",
     group: "emkohyo",

@@ -47,6 +47,7 @@ export type PostHogEventName =
   | "question_weak_mark_changed"
   | "question_ad_requested"
   | "question_discovery_link_clicked"
+  | "written_example_opened"
   | "question_answered"
   | "explanation_continuation_clicked"
   | "explanation_continuation_reached"
