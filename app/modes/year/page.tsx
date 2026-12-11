@@ -10,6 +10,9 @@ import type { ExamCode, Season, Session } from "@/lib/questions/types";
 import { questionPracticeSessionLabel } from "@/lib/questions/practice-session";
 import { countByExam, examMetaDescription } from "@/lib/seo/exam-meta";
 import { questionSourceEdition } from "@/lib/questions/source-label";
+import { allowsAnnualQuiz, requiresAnnualQuiz } from "@/lib/questions/annual-quiz";
+import { answerInputIssue } from "@/lib/questions/answer-input";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 
 const DEFAULT_EXAM: ExamCode = "ap";
 
@@ -55,10 +58,13 @@ export default async function YearModePage({
   const params = await searchParams;
   const exam: ExamCode = isExamCode(params.exam) ? params.exam : DEFAULT_EXAM;
   const label = examLabel(exam);
+  const annualOnly = requiresAnnualQuiz(exam);
 
   const groups = new Map<string, YearGroup>();
   for (const q of ALL_QUESTIONS) {
     if (q.exam !== exam) continue;
+    if (annualOnly && (!allowsAnnualQuiz(exam, String(q.year), q.season, q.session) ||
+        answerInputIssue(q) || !isPracticeReadyQuestion(q))) continue;
     if (q.session === "pm" || q.session === "pm1" || q.session === "pm2") continue;
     const key = `${q.year}-${q.season}-${q.session}`;
     const existing = groups.get(key);

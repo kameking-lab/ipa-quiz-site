@@ -3,6 +3,7 @@ import { journeyPage, journeyQualification } from "@/lib/billing/journey-contrac
 
 export const ACTIVITY_EVENTS = [
   "page_view", "quiz_started", "question_answered", "quiz_completed", "exam_library_answered", "exam_library_ai_query",
+  "explanation_next_clicked", "explanation_topic_clicked", "explanation_next_reached", "explanation_topic_reached",
   "ai_query_sent", "ai_quota_viewed", "ai_quota_plan_clicked", "ai_quota_dismissed",
   "practice_limit_viewed", "practice_free_limit_reached", "practice_upgrade_clicked", "essay_viewed",
   "blog_viewed", "blog_article_scrolled", "feedback_submitted", "contact_form_submitted", "book_click",

@@ -97,6 +97,7 @@ export function parseQuizPoolQuery(query: URLSearchParams) {
     heading: isWeaknessPool ? "弱点レポートの復習" : isSearchPool ? "検索結果から選んだ過去問演習"
       : `${EXAM_CONFIGS[exam].nameFull} ${MODE_LABELS[mode]}過去問演習`,
     wrongOnly: mode === "review" && get("reviewKind") === "wrong",
+    excludeQuestionId: !isExplicitPool && category && (mode === "topic" || mode === "year") ? get("exclude") : undefined,
     mockResultId: mode === "review" ? get("mock") : undefined,
   };
 }
@@ -131,7 +132,8 @@ export function selectQuizPool(query: QuizPoolQuery, indexes: ReadonlyMap<string
     const group = [...new Set(filter.examGroup?.map(canonicalExamCode))];
     const rows = group.length ? group.flatMap(code => getIndex(code)?.rows ?? []) : examIndex?.rows ?? [];
     const matches = quizPoolMatches(filter);
-    const pool = rows.filter(([, year, season, session, , category, topicTags, calculation, reviewable]) =>
+    const pool = rows.filter(([id, year, season, session, , category, topicTags, calculation, reviewable]) =>
+      id !== query.excludeQuestionId &&
       (filter.mode !== "review" || reviewable === 1) &&
       matches({ year, season, session, category, topicTags, isCalculation: calculation === 1 }));
     if (filter.inOrder) {

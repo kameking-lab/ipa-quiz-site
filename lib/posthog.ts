@@ -43,6 +43,8 @@ export type PostHogEventName =
   | "checkout_started"
   | "checkout_completed"
   | "question_answered"
+  | "explanation_continuation_clicked"
+  | "explanation_continuation_reached"
   | "ai_query_sent"
   | "feedback_submitted"
   | "quiz_started"

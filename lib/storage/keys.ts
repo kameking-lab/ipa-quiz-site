@@ -76,6 +76,7 @@ export const LS_KEYS = {
   copilotResponseLength: "ipa-quiz:copilot-response-length:v1",
   reviewSchedule: "ipa-quiz:review:v1",
   reviewSeen: "ipa-quiz:review-seen:v1",
+  explanationContinuation: "ipa-quiz:explanation-continuation:v1",
   activeQuizPool: "ipa-quiz:active-pool:v1:",
   quizSession: "ipa-quiz:session:current:v1",
   weaknessWeek: "ipa-quiz:weakness-week:v1:",

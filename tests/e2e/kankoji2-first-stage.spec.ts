@@ -40,7 +40,8 @@ test.describe("2級管工事施工管理 第一次検定", () => {
     const choices = page.getByRole("group", { name: /2つ選ぶ/ });
     await choices.getByRole("checkbox", { name: /選択肢 ア/ }).click();
     await choices.getByRole("checkbox", { name: /選択肢 イ/ }).click();
-    await expect(page.getByText(/不正解 — 正解は ア・エ/)).toBeVisible();
+    await expect(page.getByRole("group", { name: "採点結果" }).getByText("不正解", { exact: true })).toBeVisible();
+    await expect(page.getByRole("group", { name: "採点結果" }).getByText(/^正解: ア・エ(?:$| —)/)).toBeVisible();
   });
 
   test("公式図付きの問題は原図を表示し、1肢選択で採点できる", async ({ page }) => {
@@ -49,6 +50,7 @@ test.describe("2級管工事施工管理 第一次検定", () => {
     await expect(figure).toBeVisible();
     expect(await figure.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(100);
     await page.getByRole("radio", { name: /選択肢 ア/ }).click();
-    await expect(page.getByText(/不正解 — 正解は イ/)).toBeVisible();
+    await expect(page.getByRole("group", { name: "採点結果" }).getByText("不正解", { exact: true })).toBeVisible();
+    await expect(page.getByRole("group", { name: "採点結果" }).getByText(/^正解: イ(?:$| —)/)).toBeVisible();
   });
 });

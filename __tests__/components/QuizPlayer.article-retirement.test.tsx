@@ -40,7 +40,8 @@ describe("QuizPlayer after article retirement", () => {
   it.each(["au", "ap"] as const)("keeps %s answer → explanation → history without external article links", (exam) => {
     const { container } = render(<QuizPlayer question={{ ...auQuestion, exam }} index={0} total={10} mode="random" onNext={() => {}} />);
     fireEvent.keyDown(window, { key: "2" });
-    expect(screen.getByText("選択肢イは、監査の独立性を確保するための方法です。")).toBeInTheDocument();
+    const explanation = screen.getByRole("region", { name: "正解の解説" });
+    expect(explanation).toHaveTextContent(auQuestion.explanation);
     const entries = createHistoryStore().getAllEntries();
     expect(entries).toHaveLength(1);
     expect(entries[0]?.correct).toBe(true);
