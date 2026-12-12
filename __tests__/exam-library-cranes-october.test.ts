@@ -16,6 +16,21 @@ const specs = [
   ["cargo-winch", "LC20262110", 40],
 ] as const;
 const normalize = (text: string) => text.normalize("NFKC").replace(/\s|[○〇◯□]/gu, "");
+const mobileColumnHeading = "Ａ　Ｂ　Ｃ";
+const mobileCombinations = new Map<number, readonly string[]>([
+  [7, [
+    "普通Ｓより　ラングＳより　普通Ｚより", "ラングＳより　普通Ｚより　ラングＺより", "ラングＳより　普通Ｓより　普通Ｚより",
+    "普通Ｚより　ラングＺより　普通Ｓより", "普通Ｚより　ラングＳより　普通Ｓより",
+  ]],
+  [9, ["最高速度　遅く　速く", "最高速度　速く　遅く", "平均速度　速く　速く", "平均速度　速く　遅く", "最低速度　遅く　速く"]],
+  [22, [
+    "廃止　20日以内に　都道府県労働局長", "廃止　遅滞なく　都道府県労働局長", "廃止　遅滞なく　労働基準監督署長",
+    "休止　10日以内に　労働基準監督署長", "休止　遅滞なく　都道府県労働局長",
+  ]],
+  [34, [
+    "重力　元に戻そう　モーメント", "重力　倒そう　遠心力", "遠心力　倒そう　モーメント", "復元力　元に戻そう　引張応力", "復元力　元に戻そう　向心力",
+  ]],
+]);
 const reviewedLayouts = new Set(["LC20262109-7", "LC20262109-9", "LC20262109-13", "LC20262109-22", "LC20262109-31", "LC20262109-32", "LC20262109-34", "LC20262109-36", "LC20262109-38", "LC20262109-40", "LC20262107-3", "LC20262107-4", "LC20262107-22", "LC20262107-31", "LC20262107-33", "LC20262107-34", "LC20262107-35", "LC20262107-36", "LC20262107-39", "LC20262107-40", "LC20262110-3", "LC20262110-7", "LC20262110-13", "LC20262110-20", "LC20262110-23", "LC20262110-31", "LC20262110-32", "LC20262110-36", "LC20262110-38", "LC20262110-40"]);
 
 describe("reviewed October 2026 mobile crane, crane derrick and cargo winch manuscripts", () => {
@@ -47,9 +62,27 @@ describe("reviewed October 2026 mobile crane, crane derrick and cargo winch manu
         expect(q.answerAuthority).toBe("official");
         expect(q.sourceQuestionNumber).toBe(index + 1);
         expect(q.presentation?.sourceHash).toBe(createHash("sha256").update(q.text).digest("hex"));
-        expect(q.presentation!.prompt).toBe(draft.question);
+        const prompt = q.presentation!.prompt;
+        const combinations = code === "LC20262109" ? mobileCombinations.get(q.number) : undefined;
+        if (code === "LC20262109" && [9, 22, 34].includes(q.number)) {
+          expect(prompt).toContain("□内");
+          expect(prompt.match(/［[ＡＢＣ]］/gu)).toEqual(["［Ａ］", "［Ｂ］", "［Ｃ］"]);
+          expect(normalize(prompt.replace(/［([ＡＢＣ])］/gu, "$1")))
+            .toBe(normalize(draft.question.replace("［　］", "").replace("｣", "」")));
+        } else if (code === "LC20262109" && q.number === 13) {
+          expect(prompt).toBe(draft.question.replace(/\nＡ\nＢ$/u, ""));
+        } else if (combinations) {
+          expect(prompt).toBe(draft.question.replace(/Ａ\nＢ\nＣ$/u, mobileColumnHeading));
+        } else {
+          expect(prompt).toBe(draft.question);
+        }
         expect(q.presentation!.choices.map((choice) => choice.text))
-          .toEqual(Array.from("アイウエオ", (key) => draft.choices[key]));
+          .toEqual(combinations ?? Array.from("アイウエオ", (key) => draft.choices[key]));
+        if (combinations) {
+          expect(prompt.split("\n").at(-1)).toBe(mobileColumnHeading);
+          expect(q.text.split("\n").slice(-6)).toEqual([mobileColumnHeading, ...combinations.map((choice, i) => `（${i + 1}）${choice}`)]);
+          expect(q.explanation).toContain(`「${combinations[q.correctChoice! - 1]}」`);
+        }
         expect(q.explanation!.length).toBeGreaterThanOrEqual(120);
         expect(q.explanation).not.toMatch(/解説は独自作成|法令・制度は出題時点|法令の説明は出題時点|準備中/);
         for (const image of [...q.images, ...q.presentation!.figures.map((figure) => figure.src)]) {
