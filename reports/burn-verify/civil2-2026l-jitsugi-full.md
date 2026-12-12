@@ -1,0 +1,1 @@
+照合不可（令和8年度2級土木施工管理技術検定・第二次検定の問題PDFは公開、公式解答は受検の手引により非公表。`origin/main` の令和8年度後期66問は第一次検定で、第二次検定9原問に対応する既存データはない）。 [第二次検定（土木）の問題PDF](https://www.jctc.jp/wjctcp/wp-content/uploads/2026/10/20261026d_mondaib1.pdf)・[受検の手引「試験問題等の公表について」](https://www.jctc.jp/kentei/themes/tebiki_2d02_08_old.pdf#page=17)

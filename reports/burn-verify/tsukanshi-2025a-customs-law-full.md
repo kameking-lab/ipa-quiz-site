@@ -1,0 +1,52 @@
+第59回通関士試験「関税法等」30原問・50解答単位を照合。問題文、空欄、選択肢、正答は公式と一致。法令基準日の表示と解説末尾の注記を修正し、出典に試験公告を追加。 [税関の問題PDF](https://www.customs.go.jp/tsukanshi/59_shiken/20251005tukanshi02.pdf)・[公式正答表](https://www.customs.go.jp/tsukanshi/59_shiken/59shiken_seikai.pdf)・[試験公告](https://www.customs.go.jp/tsukanshi/59_shiken/koukoku20250701.pdf)
+
+- `tsukanshi-2025-annual-customs-law-q1-1` ／ 法令基準日と解説末尾の注記 2025-10-05 → 2025-07-01。共通解説の加算期間の起算日を、各号の日・期限当日 → 翌日に訂正。 [税関の問題PDF](https://www.customs.go.jp/tsukanshi/59_shiken/20251005tukanshi02.pdf#page=2)
+- `tsukanshi-2025-annual-customs-law-q1-2` ／ 法令基準日と解説末尾の注記 2025-10-05 → 2025-07-01。共通解説の加算期間の起算日を、各号の日・期限当日 → 翌日に訂正。 [税関の問題PDF](https://www.customs.go.jp/tsukanshi/59_shiken/20251005tukanshi02.pdf#page=2)
+- `tsukanshi-2025-annual-customs-law-q1-3` ／ 法令基準日と解説末尾の注記 2025-10-05 → 2025-07-01。共通解説と空欄ハの解説で、加算期間の起算日を納付日（期限前納付なら法定納期限）当日 → 翌日に訂正。 [税関の問題PDF](https://www.customs.go.jp/tsukanshi/59_shiken/20251005tukanshi02.pdf#page=2)
+- `tsukanshi-2025-annual-customs-law-q1-4` ／ 法令基準日と解説末尾の注記 2025-10-05 → 2025-07-01。共通解説と空欄ニの解説で、設問⑵の加算期間の起算日を、請求と更正に基づく2つの日付のうち早い方の日 → その翌日に訂正。 [税関の問題PDF](https://www.customs.go.jp/tsukanshi/59_shiken/20251005tukanshi02.pdf#page=2)
+- `tsukanshi-2025-annual-customs-law-q1-5` ／ 法令基準日と解説末尾の注記 2025-10-05 → 2025-07-01。共通解説と空欄ホの解説で、設問⑵は早い方の日 → その翌日、設問⑶は更正の翌日から1月経過する日 → その翌日に起算日を訂正。 [税関の問題PDF](https://www.customs.go.jp/tsukanshi/59_shiken/20251005tukanshi02.pdf#page=2)
+- `tsukanshi-2025-annual-customs-law-q2-1` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q2-2` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q2-3` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q2-4` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q2-5` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q3-1` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q3-2` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q3-3` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q3-4` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q3-5` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q4-1` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q4-2` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q4-3` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q4-4` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q4-5` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q5-1` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q5-2` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q5-3` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q5-4` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q5-5` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q6` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q7` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q8` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q9` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q10` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q11` ／ 法令基準日と解説末尾の注記 2025-10-05 → 2025-07-01。記述2の解説を、優良な電子帳簿の保存要件のみ → 対象貨物の輸入申告日までに税関長へ届出書を提出する要件も明記。 [税関の帳簿書類Q&A・問25](https://www.customs.go.jp/tsukan/chobohozonQA.pdf#page=22)
+- `tsukanshi-2025-annual-customs-law-q12` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q13` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q14` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q15` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q16` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q17` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q18` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q19` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q20` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q21` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q22` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q23` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q24` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q25` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q26` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q27` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q28` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q29` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。
+- `tsukanshi-2025-annual-customs-law-q30` ／ 法令基準日 2025-10-05 → 2025-07-01。解説末尾を試験公告の基準日に合わせた。

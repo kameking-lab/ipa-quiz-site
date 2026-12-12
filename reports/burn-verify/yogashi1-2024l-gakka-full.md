@@ -1,0 +1,1 @@
+照合不可（`origin/main` に令和6年度後期の1級洋菓子製造作業・学科データがない。既存50問は令和7年度後期）。実施団体の令和6年度後期ページに1級の学科問題と正解表の掲載を確認。PDF本体は取得できなかった。 [JAVADAの令和6年度後期・洋菓子製造作業](https://www.kentei.javada.or.jp/list02.html?v1=%E4%BB%A4%E5%92%8C6%E5%B9%B4%E5%BA%A6&v2=%E5%BE%8C%E6%9C%9F&v3=B38&v4=%E8%8F%93%E5%AD%90%E8%A3%BD%E9%80%A0%EF%BC%88%E6%B4%8B%E8%8F%93%E5%AD%90%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89)

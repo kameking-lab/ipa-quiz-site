@@ -14,7 +14,6 @@ Usage: python scripts/build-tsukanshi-staging.py [--check] [--session=<session>]
 from __future__ import annotations
 
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -26,6 +25,9 @@ SESSIONS = {"通関業法": "tsukan-law", "関税法等": "customs-law", "通関
 PDF = {"通関業法": "01", "関税法等": "02", "通関実務": "03"}
 LAST_UPDATED = "2026-11-06"
 LAW_NOTE = "解説は第59回通関士試験（2025年10月5日実施）の出題時点の法令・通達に基づき過去問AIが独自に作成したもので、税関の解説ではありません。"
+LAW_REFERENCE_DATE = "2025-07-01"
+LAW_REFERENCE_URL = "https://www.customs.go.jp/tsukanshi/59_shiken/koukoku20250701.pdf"
+LAW_REFERENCE_NOTE = "第59回通関士試験は、試験公告により2025年7月1日現在で施行されている法令・通達を出題範囲としています。解説は過去問AIの独自作成です。"
 
 errors: list[str] = []
 
@@ -74,6 +76,13 @@ def build(only: str | None, check: bool) -> int:
         refs = ed.get("references") or []
         if not refs:
             fail(where, "references missing")
+        law_note = LAW_NOTE
+        law_reference_date = "2025-10-05"
+        official_reference_urls = ["https://www.customs.go.jp/tsukanshi/59_shiken.htm"]
+        if session in ("tsukan-law", "customs-law"):
+            law_note = LAW_REFERENCE_NOTE
+            law_reference_date = LAW_REFERENCE_DATE
+            official_reference_urls.append(LAW_REFERENCE_URL)
         base = {
             "exam": "tsukanshi", "session": session, "year": 2025, "season": "annual", "qNumber": n,
             "subject": subj, "category": subj, "topicTags": [subj] + [t for t in ed.get("topicTags", []) if t != subj],
@@ -82,8 +91,8 @@ def build(only: str | None, check: bool) -> int:
             "sourceAnswerUrl": "https://www.customs.go.jp/tsukanshi/59_shiken/59shiken_seikai.pdf",
             "sourceAttribution": f"出典：税関 第59回通関士試験（2025年）{subj} 第{n}問・同正答及び配点。問題文の空白・表組み・解答表示を過去問AIが加工。解説は過去問AIの独自作成で税関とは関係ありません。",
             "license": "CUSTOMS-attributed", "publicAllowed": False, "explanationCoverage": "full",
-            "lastUpdated": LAST_UPDATED, "lawReferenceDate": "2025-10-05",
-            "officialReferenceUrls": ["https://www.customs.go.jp/tsukanshi/59_shiken.htm"], "references": refs,
+            "lastUpdated": LAST_UPDATED, "lawReferenceDate": law_reference_date,
+            "officialReferenceUrls": official_reference_urls, "references": refs,
         }
         stem = x["stem"]
         if kind == "bank":
@@ -112,7 +121,7 @@ def build(only: str | None, check: bool) -> int:
                     "choices": {KEYS[int(k) - 1]: v for k, v in x["choices"].items()},
                     "answer": KEYS[int(correct) - 1], "officialAnswerNumber": correct,
                     "choiceExplanations": cex,
-                    "explanation": f"{overview}\n\n空欄（{b}）：「{word_of[correct]}」（公式番号{correct}）。{bex[b].strip()}\n\n{LAW_NOTE}",
+                    "explanation": f"{overview}\n\n空欄（{b}）：「{word_of[correct]}」（公式番号{correct}）。{bex[b].strip()}\n\n{law_note}",
                 })
                 records.append(rec)
             continue
@@ -160,7 +169,7 @@ def build(only: str | None, check: bool) -> int:
                         "officialAnswerNumber": ans[0],
                         "questionNotice": "原文の指示に従い、該当するものがない場合の解答番号0も選択できます。"})
         rec["choiceExplanations"] = cex
-        rec["explanation"] = f"{overview}\n\n{stmt_lines}\n\n{LAW_NOTE}"
+        rec["explanation"] = f"{overview}\n\n{stmt_lines}\n\n{law_note}"
         records.append(rec)
     if only:
         return len(records)
