@@ -1,7 +1,7 @@
 import type { Question } from "@/lib/questions/types";
 import { KISHO_PRIVATE_QUESTIONS } from "@/lib/kisho-private";
 import { KishoCandidateSchema } from "./schema";
-import academicExplanations from "./academic-explanations.json";
+import { applyKishoAcademicExplanation } from "./academic-explanations";
 import publicAssets from "./public-assets.json";
 
 /** Candidate namespace until the release owner wires the public exam registry. */
@@ -9,9 +9,6 @@ export type KishoQuestion = Omit<Question, "exam" | "license"> & {
   exam: "kisho";
   license: "JMBSC-permission-required";
 };
-
-// Keep the private source packet intact when expanding academic explanations.
-const explanationUpdates: Readonly<Record<string, Partial<Pick<KishoQuestion, "explanation" | "choiceExplanations">>>> = academicExplanations;
 
 /** Accepted originals and explanations, including the accepted Q04 overlay.
  * Image and practical-field bindings live in KISHO_SOURCE_MANIFEST; raw local
@@ -23,8 +20,7 @@ import { KISHO_CURRENT_SOURCE_URLS } from "@/lib/kisho-source-urls";
 // Current official download locators. Historical manuscript acceptance is kept
 // separate from latest-edition equality; see the source checks in the receipt.
 export const KISHO_CANDIDATES: readonly KishoQuestion[] = KISHO_PRIVATE_QUESTIONS.map(({ raw, source }) => KishoCandidateSchema.parse({
-  ...raw,
-  ...explanationUpdates[raw.id],
+  ...applyKishoAcademicExplanation(raw),
   sourcePdfUrl: KISHO_CURRENT_SOURCE_URLS[source.round],
   sourceAnswerUrl: KISHO_CURRENT_SOURCE_URLS[source.round],
 }));
