@@ -3806,9 +3806,9 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.jinji.go.jp/saiyo/siken/mondairei/mondairei_22.html",
     officialReuseTermsUrl: "https://www.jinji.go.jp/shinsei/notice.html",
     status: "live",
-    reuseSummary: "2024年度の基礎能力試験（専門職共通）30問を、公式正答と全肢解説付きで収録。",
-    attributionTemplate: "出典：人事院「基礎能力試験（食品衛生監視員などの共通問題）」。解説は過去問AIの独自作成。",
-    remainingWork: [],
+    reuseSummary: "基礎能力試験（専門職共通）の2024年度全30問と2025・2026年度の各問11〜30の計70問を、公式正答・全肢解説付きで収録。",
+    attributionTemplate: "出典：人事院「基礎能力試験（食品衛生監視員などの共通問題）」。解説は過去問AIの独自作成。図版は過去問AIが原本から切り出して掲載。",
+    remainingWork: ["2025・2026年度の問1〜10は本文の第三者権利を確認"],
   },
   {
     slug: "tohan-chugoku-shikoku",
