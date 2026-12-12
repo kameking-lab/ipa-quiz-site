@@ -47,6 +47,8 @@ export function sessionLabel(session: string, exam?: ExamCode): string {
     "senmon-chu-shakai": "教科専門（中学校・社会）",
     "senmon-chu-sugaku": "教科専門（中学校・数学）",
     "senmon-chu-rika": "教科専門（中学校・理科）",
+    "senmon-ko-hoken": "教科専門（高等学校・保健体育）",
+    "senmon-chu-hoken": "教科専門（中学校・保健体育）",
     "senmon-ko-chiri": "教科専門（高等学校・地理）",
     "senmon-ko-rekishi": "教科専門（高等学校・日本史・世界史）",
     "senmon-chu-eigo": "教科専門（中学校・英語）",
