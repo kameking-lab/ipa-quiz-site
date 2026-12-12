@@ -270,6 +270,7 @@ describe("sessionLabel", () => {
             "senmon-chu-shakai": true,
             "senmon-chu-sugaku": true,
             "senmon-chu-rika": true,
+            "senmon-chu-eigo": true,
             "senmon-ko-kogyo-design": true,
             "senmon-ko-kogyo-kagaku": true,
             "senmon-ko-kogyo-kenchiku": true,

@@ -4505,6 +4505,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "senmon", urlSlug: "senmon", expectedQuestions: 20, label: "第1次選考 教科専門（小学校）", categories: ["国語", "社会", "算数・数学", "理科", "技術", "保健体育", "家庭科", "英語", "教育課程"] },
         { session: "senmon-chu-sugaku", urlSlug: "senmon-chu-sugaku", expectedQuestions: 30, label: "第1次選考 教科専門（中高共通・中学校数学）", categories: ["中学校・数学"] },
         { session: "senmon-chu-rika", urlSlug: "senmon-chu-rika", expectedQuestions: 20, label: "第1次選考 教科専門（中高共通・中学校理科）", categories: ["中学校・理科"] },
+        { session: "senmon-chu-eigo", urlSlug: "senmon-chu-eigo", expectedQuestions: 20, label: "第1次選考 教科専門（中学校・英語）", categories: ["中学校・英語"] },
+        { session: "senmon-ko-shodo", urlSlug: "senmon-ko-shodo", expectedQuestions: 20, label: "第1次選考 教科専門（高等学校・書道）", categories: ["高等学校・書道"] },
         { session: "senmon-ko-kogyo-design", urlSlug: "senmon-ko-kogyo-design", expectedQuestions: 10, label: "第1次選考 教科専門（高等学校・工業（デザイン系））", categories: ["高等学校・工業（デザイン系）"] },
         { session: "senmon-ko-kogyo-kagaku", urlSlug: "senmon-ko-kogyo-kagaku", expectedQuestions: 10, label: "第1次選考 教科専門（高等学校・工業（化学系））", categories: ["高等学校・工業（化学系）"] },
         { session: "senmon-ko-kogyo-kenchiku", urlSlug: "senmon-ko-kogyo-kenchiku", expectedQuestions: 10, label: "第1次選考 教科専門（高等学校・工業（建築・土木系））", categories: ["高等学校・工業（建築・土木系）"] },
