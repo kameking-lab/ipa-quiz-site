@@ -72,6 +72,7 @@ export function sessionLabel(session: string, exam?: ExamCode): string {
     "senmon-chuko-hotai": "専門教科（中高・保健体育）",
     "senmon-chuko-katei": "専門教科（中高・家庭）",
     "senmon-chuko-eigo": "専門教科（中高・英語）",
+    "senmon-koko-kogyo": "専門教科（高校・工業）",
     "tekisei": "適性試験Ⅰ",
     "constitution": "憲法",
     "civil-law": "民法",
