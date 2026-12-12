@@ -49,6 +49,21 @@ describe("IPA question archive", () => {
     }
   });
 
+  it.each([7, 10])("keeps PM 2018 autumn morning I Q%i playable with an SC canonical", number => {
+    const pmPath = `/q/pm/2018-autumn/am1/q${number}`;
+    const scPath = `/q/sc/2018-autumn/am1/q${number}`;
+    const pm = byPath.get(pmPath)!;
+    const sc = byPath.get(scPath)!;
+
+    expect(isPracticeReadyQuestion(pm)).toBe(true);
+    expect(pm.question).toBe(sc.question);
+    expect(pm.choices).toEqual(sc.choices);
+    expect(pm.imageUrls).toEqual(sc.imageUrls);
+    expect(ipaArchiveDestination(pmPath)).toBeUndefined();
+    expect(questionPagePath(getQuestionCanonicalRepresentative(pool, pm))).toBe(scPath);
+    expect(ipaArchiveDestination(pmPath + "/")).toBe(scPath);
+  });
+
   it("publishes each recovered question with its local original figure", () => {
     for (const [id, crop] of Object.entries<{ file: string; page: number; context?: string[] }>(figures)) {
       const q = byId.get(id)!;

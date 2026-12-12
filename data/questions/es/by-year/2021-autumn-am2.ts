@@ -260,13 +260,7 @@ export const ES_QUESTIONS_2021_AUTUMN_AM2: Question[] = [
     "hasImage": false,
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_qs.pdf",
     "license": "IPA-public",
-    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_ans.pdf",
-    "choiceExplanations": {
-      "ア": "表が大きくなるほど探索時間が急に増える形です。衝突のないハッシュ表では、表の大きさに応じて比較を増やす必要がありません。",
-      "イ": "探索時間が件数に比例して増える形です。先頭から比較を続ける線形探索の形であり、格納位置に直接アクセスするハッシュ探索とは異なります。",
-      "ウ": "探索時間の増え方は緩やかでも、表が大きくなるにつれて増えています。ハッシュ値が衝突しない条件では件数による増加はありません。",
-      "エ": "キーから格納位置を求めて直接参照するので、表の件数によらず一定時間 O(1) で探索できます。"
-    }
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_ans.pdf"
   },
   {
     "needsReview": false,
@@ -293,13 +287,7 @@ export const ES_QUESTIONS_2021_AUTUMN_AM2: Question[] = [
     "hasImage": false,
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_qs.pdf",
     "license": "IPA-public",
-    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_ans.pdf",
-    "choiceExplanations": {
-      "ア": "抵抗を直列、コンデンサを出力と接地の間に置くと低域通過回路になります。パルスの細かな変動が平滑化され、デューティ比に応じた平均電圧を取り出せます。",
-      "イ": "直列コンデンサは一定の電圧を通さず、入力の変化を通す高域通過回路になるため、平均電圧を取り出せません。",
-      "ウ": "抵抗だけで分圧するとパルスの振幅が小さくなるだけで、オンとオフの変動は残ります。平均電圧を得るための平滑化はできません。",
-      "エ": "直列コンデンサが直流成分を遮るため、デューティ比に対応する平均電圧を取り出せません。"
-    }
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_ans.pdf"
   },
   {
     "id": "es-2021a-am2-q12",
@@ -351,13 +339,7 @@ export const ES_QUESTIONS_2021_AUTUMN_AM2: Question[] = [
     "hasImage": false,
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_qs.pdf",
     "license": "IPA-public",
-    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_ans.pdf",
-    "choiceExplanations": {
-      "ア": "共通点をプルダウンしているうえ、ダイオードは入力から共通点に電流を流す向きではありません。両入力がHighでも共通点をHighにできません。",
-      "イ": "一方の入力がHighになると、その入力側のダイオードを通して共通点がHighになります。上側2入力の論理和になり、論理積の条件を満たしません。",
-      "ウ": "片方でもLowなら、共通点がLow出力電圧とダイオードの順方向電圧の和付近に下がります。両方Highのときはプルアップで共通点が高くなります。後段TTLゲートがこれらをそれぞれLow、Highと判定できる電圧に収めれば、第3入力と合わせて3入力ANDになります。",
-      "エ": "入力がLowになっても、ダイオードの向きによりプルアップされた共通点をLowに引き下げられません。"
-    }
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_ans.pdf"
   },
   {
     "id": "es-2021a-am2-q14",

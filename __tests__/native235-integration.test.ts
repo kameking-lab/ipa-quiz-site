@@ -47,7 +47,7 @@ describe('248-ready separated candidate integration',()=>{
    expect(qs.every(q=>q.exam===exam&&q.year===2026)).toBe(true);
    for(const q of qs){expect(shuffleChoices(q)).toBe(q);expect(usesNumberedChoices(exam)).toBe(true);expect(choiceDisplayLabel(exam,'ア')).toBe('1');for(const url of [...(q.imageUrls??[]),...(q.nativeB?.bankImageUrls??[])])expect(existsSync(path.join(process.cwd(),'public',url.slice(1)))).toBe(true);}
   });
-  it(`${exam}: shows only practice-ready totals and free past-paper scope`,()=>{
+  it(`${exam}: shows only practice-ready totals and published past-paper scope`,()=>{
    const pool = getQuestionsByExamStrict(exam);
    const reviewedIds = new Set(qs.map(q => q.id));
    const reviewed = pool.filter(q => reviewedIds.has(q.id));
@@ -58,8 +58,14 @@ describe('248-ready separated candidate integration',()=>{
    expect(home.periodLabel).toBe(`${groupByYearSeason(pool).length}期分`);
    const catalog=getQualificationByExamCode(exam)!;
    expect(catalog.status).toBe('live');
-   expect(catalog.reuseSummary).toContain('無料');
-   expect(catalog.reuseSummary).toContain('回数制限なく');
+   if (exam === 'amateur1') {
+    expect(catalog.reuseSummary).toContain('2026年5月・8月・11月の工学・法規の公表過去問を収録');
+    expect(catalog.reuseSummary).toContain('B問題は原問単位で5枠を個別採点');
+    expect(catalog.reuseSummary).not.toMatch(/無料|無制限|回数制限/);
+   } else {
+    expect(catalog.reuseSummary).toContain('無料');
+    expect(catalog.reuseSummary).toContain('回数制限なく');
+   }
   });
   it(`${exam}: retains source numbering and all ready search results`,async()=>{
    const readyQs=getQuestionsByExamStrict(exam);

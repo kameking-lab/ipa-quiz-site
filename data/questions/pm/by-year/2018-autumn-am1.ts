@@ -196,7 +196,7 @@ export const PM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "category": "基礎理論",
     "topicTags": [],
     "difficulty": 3,
-    "question": "1桁の2進数 A、B を加算し、X に桁上がり、Y に和の1桁目が得られる論理回路はどれか。",
+    "question": "1桁の2進数A,Bを加算し、Xに桁上がり、Yに桁上げなしの和(和の1桁目)が得られる論理回路はどれか。",
     "choices": {
       "ア": "X＝A AND B、Y＝A XOR B",
       "イ": "X＝A OR B、Y＝A XOR B",
@@ -292,7 +292,7 @@ export const PM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "category": "データベース",
     "topicTags": [],
     "difficulty": 3,
-    "question": "データベースシステムで、二つのプログラムが同じデータにアクセスする。先行と後続のアクセスモードに応じて、後続プログラムとの並行実行が可能な組合せはどれか。○は並行実行が可能、×は先行プログラムの実行が終わるまで後続プログラムが待つことを表す。",
+    "question": "データベースシステムにおいて、二つのプログラムが同一データへのアクセス要求を行うとき、後続プログラムのアクセス要求に対する並行実行の可否の組合せのうち、適切なものはどれか。ここで、表中の○は二つのプログラムが並行して実行されることを表し、×は先行プログラムの実行終了まで後続プログラムは待たされることを表す。",
     "choices": {
       "ア": "先行共用・後続共用：○／先行排他・後続共用：○／先行共用・後続排他：○／先行排他・後続排他：×",
       "イ": "先行共用・後続共用：○／先行排他・後続共用：×／先行共用・後続排他：○／先行排他・後続排他：×",
@@ -307,7 +307,10 @@ export const PM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
       "ウ": "先行が排他のときに後続の共用アクセスを認めています。先行の排他ロックが解除されるまで後続は待ちます。",
       "エ": "同じデータを両方が共用モードで参照する場合だけ並行実行できます。いずれかが排他モードなら、もう一方のアクセスと両立しません。"
     },
-    "hasImage": false,
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-archive/2018h30a_koudo_am1-q10.webp"
+    ],
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_koudo_am1_qs.pdf",
     "license": "IPA-public",
     "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_koudo_am1_ans.pdf",

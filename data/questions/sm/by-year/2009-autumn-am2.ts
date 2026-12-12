@@ -254,13 +254,7 @@ export const SM_QUESTIONS_2009_AUTUMN_AM2: Question[] = [
     "hasImage": false,
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_sm_am2_qs.pdf",
     "license": "IPA-public",
-    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_sm_am2_ans.pdf",
-    "choiceExplanations": {
-      "ア": "使用量の増加に伴い総額が下がる形です。逓減課金では、追加分の単価が下がっても総額は増えます。",
-      "イ": "上限に達すると総額が一定になり、そこから先の追加単価は0です。使用量の区分ごとに追加単価を下げながら課金する形とは異なります。",
-      "ウ": "総額は増え続け、折れ線の傾きが区間ごとに小さくなります。傾きは使用量を1単位増やす際の追加料金に当たり、逓減課金を表します。",
-      "エ": "区間が進むほど傾きが大きくなり、使用量を1単位増やす際の追加料金が高くなる逓増課金の形です。"
-    }
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_sm_am2_ans.pdf"
   },
   {
     "id": "sm-2009a-am2-q11",

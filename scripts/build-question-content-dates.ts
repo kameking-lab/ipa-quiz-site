@@ -57,7 +57,7 @@ function readSourceDates() {
   const dirty = new Set(git("diff", "--name-only", "HEAD", "--", "data/questions").trim().split("\n"));
   for (const file of git("ls-files", "data/questions").trim().split("\n")) {
     const days = revisions.get(file);
-    if (!days?.some(Boolean) || dirty.has(file)) continue;
+    if (!days?.some(Boolean) || !existsSync(file)) continue;
     const source = readFileSync(file, "utf8");
     if (!Array.from(source.matchAll(/["']([\p{L}\p{N}_-]+)["']/gu), match => match[1]).some(id => pending.has(id))) continue;
     const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, file.endsWith(".json") ? ts.ScriptKind.JSON : ts.ScriptKind.TS);
@@ -74,14 +74,17 @@ function readSourceDates() {
     }
     visit(ast);
     if (!ranges.length) continue;
-    const oneDate = new Set(days).size === 1;
+    const modified = dirty.has(file);
+    const oneDate = !modified && new Set(days).size === 1;
     const lineDates: string[] = [];
     if (!oneDate) {
-      const blame = git("blame", "-w", "--incremental", "--date=short", "HEAD", "--", file);
+      const revision = modified ? [] : ["HEAD"];
+      const blame = git("blame", "-w", "--incremental", "--date=short", ...revision, "--", file);
       const commits = new Map<string, string>();
       for (const group of blame.split(/(?=^[\da-f]{40} \d+ \d+ \d+$)/m)) {
         const header = /^([\da-f]{40}) \d+ (\d+) (\d+)/.exec(group);
-        if (!header || boundaries.has(header[1])) continue;
+        // Uncommitted lines have an all-zero revision and a synthetic timestamp.
+        if (!header || /^0+$/.test(header[1]) || boundaries.has(header[1])) continue;
         const time = /^committer-time (\d+)/m.exec(group);
         if (time) {
           const zone = /^committer-tz ([+-])(\d{2})(\d{2})/m.exec(group);

@@ -479,13 +479,7 @@ export const SC_QUESTIONS_2009_AUTUMN_AM1: Question[] = [
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_qs.pdf",
     "license": "IPA-public",
     "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_koudo_am1_ans.pdf",
-    "explanationCoverage": "full",
-    "choiceExplanations": {
-      "ア": "途中で規模当たりの追加工数が一度減る形です。ここでは、規模が大きいほど調整・結合の負担が増し、傾きが大きくなる傾向を選びます。",
-      "イ": "中間で工数の伸びが大きくなるものの、大規模になると再び鈍るS字形です。設問で問う一般的な増加傾向とは異なります。",
-      "ウ": "規模を増やすほど曲線の傾きが緩くなります。この場合は、規模を同じだけ増やした際の追加工数が小さくなることを意味します。",
-      "エ": "大規模になるほど、機能同士の統合、テスト、チーム間調整の負担が増えます。規模の増加に対して追加工数も増え、曲線の傾きが大きくなる形です。"
-    }
+    "explanationCoverage": "full"
   },
   {
     "id": "sc-2009a-am1-q20",

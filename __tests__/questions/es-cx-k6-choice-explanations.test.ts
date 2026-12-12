@@ -14,12 +14,19 @@ describe("ES cx-k6 choice explanations", () => {
     for (const original of baseline) {
       expect(byId.get(original.id)?.answer, original.id).toEqual(original.answer);
     }
+
+    // IPA 2021 autumn morning II official answer sheet, questions 10, 11 and 13.
+    expect([10, 11, 13].map(number => byId.get(`es-2021a-am2-q${number}`)?.answer))
+      .toEqual(["エ", "ア", "ウ"]);
   });
 
   it("covers all four displayed choices and labels only the official answer correct", () => {
-    const ids = new Set(Object.keys(overlay));
-    expect(ids.size).toBe(187);
-    for (const question of ES_QUESTIONS.filter(q => ids.has(q.id))) {
+    const ids = Object.keys(overlay);
+    expect(ids).toHaveLength(187);
+    const byId = new Map(ES_QUESTIONS.map(question => [question.id, question]));
+    for (const id of ids) {
+      const question = byId.get(id);
+      if (!question) throw new Error(`Missing question for overlay: ${id}`);
       expect(question.session, question.id).toBe("am2");
       expect(Object.keys(question.choices ?? {}), question.id).toHaveLength(4);
       expect(Object.keys(question.choiceExplanations ?? {}).sort(), question.id)
