@@ -56,11 +56,14 @@ export function CloudSyncAutoSync() {
         if (dismiss) clearTimeout(dismiss);
         setToast(null);
         setPhase("syncing");
-        const result = await syncAll({ expectedUserId: account.id });
+        const result = await syncAll({ expectedUserId: account.id, oncePerSession: true });
         if (cancelled) return;
+        if (!result) {
+          setPhase("idle");
+          return;
+        }
         setPhase("done");
         if (result.overall === "ok") {
-          try { sessionStorage.setItem(successKey, "1"); } catch { /* optional guard */ }
           const history = result.byType.history;
           setToast(history.state === "ok" && history.limitReached
             ? { tone: "info", message: HISTORY_LIMIT_MESSAGE }

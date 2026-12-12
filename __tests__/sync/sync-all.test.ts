@@ -12,6 +12,7 @@ vi.mock("@/lib/sync/study-plan-sync", () => ({ syncStudyPlans: vi.fn() }));
 vi.mock("@/lib/sync/client", () => ({ postSync: vi.fn() }));
 const USER = "user-a";
 const metaKey = LS_KEYS.syncMetaUserPrefix + USER;
+const sessionKey = LS_KEYS.syncSessionSuccessPrefix + USER;
 function status(state: SyncStatus["state"]): SyncStatus {
   if (state === "ok") return { state, merged: 0, total: 0 };
   if (state === "error") return { state, message: "boom" };
@@ -27,6 +28,7 @@ function drive(...states: [SyncStatus["state"], SyncStatus["state"], SyncStatus[
 beforeEach(() => {
   vi.clearAllMocks();
   localStorage.clear();
+  sessionStorage.clear();
   localStorage.setItem(LS_KEYS.syncLocalOwner, JSON.stringify({ userId: USER, token: "owner-token" }));
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ user: { id: USER } }) }));
   vi.spyOn(Date, "now").mockReturnValue(1_700_000_000_000);
@@ -56,6 +58,7 @@ describe("user-scoped completion metadata", () => {
     const result = await syncAll();
     expect(result.overall).toBe(expected);
     expect(readSyncMeta(USER).lastSyncedAt).toBe(expected === "ok" ? 1_700_000_000_000 : 0);
+    expect(sessionStorage.getItem(sessionKey)).toBe(expected === "ok" ? "1" : null);
     expect(syncBookmarks).toHaveBeenCalledWith({ userId: USER, ownerToken: "owner-token" });
   });
   it("defers all uploads for unknown or other ownership", async () => {
@@ -69,15 +72,45 @@ describe("user-scoped completion metadata", () => {
   });
   it("shares an active sync for the same owner and allows a new sync after it finishes", async () => {
     drive("ok", "ok", "ok", "ok");
-    const automatic = syncAll({ expectedUserId: USER });
+    const automatic = syncAll({ expectedUserId: USER, oncePerSession: true });
     const manual = syncAll({ expectedUserId: USER, confirmUnowned: true });
     const results = await Promise.all([automatic, manual]);
-    expect(results.map(({ overall }) => overall)).toEqual(["ok", "ok"]);
+    expect(results.map(result => result?.overall)).toEqual(["ok", "ok"]);
     expect(postSync).toHaveBeenCalledTimes(1);
     expect(syncBookmarks).toHaveBeenCalledTimes(1);
 
-    expect((await syncAll()).overall).toBe("ok");
+    expect((await syncAll({ expectedUserId: USER })).overall).toBe("ok");
     expect(postSync).toHaveBeenCalledTimes(2);
+  });
+  it("skips a delayed automatic sync after manual pagination finishes in the same session", async () => {
+    drive("ok", "ok", "ok", "ok");
+    const initialAnswer = { id: "local", at: 2000, correct: false, selected: "ア" };
+    localStorage.setItem(LS_KEYS.history, JSON.stringify({ entries: [initialAnswer], starredIds: ["keep"] }));
+    localStorage.removeItem(LS_KEYS.syncLocalOwner);
+    const firstPage = Array.from({ length: 256 }, (_, at) => ({ id: `q${at}`, at, correct: true }));
+    const lastAnswer = { id: "q256", at: 256, correct: true };
+    const cursor = { at: 255, rowId: "study-row" };
+    const firstPageGate = Promise.withResolvers<void>();
+    vi.mocked(postSync).mockImplementationOnce(async () => {
+      await firstPageGate.promise;
+      return { status: { state: "ok", merged: 0, total: firstPage.length, limitReached: true }, entries: firstPage, nextCursor: cursor };
+    }).mockResolvedValueOnce({ status: { state: "ok", merged: 0, total: 1 }, entries: [lastAnswer] });
+
+    const manual = syncAll({ expectedUserId: USER, confirmUnowned: true });
+    await vi.waitFor(() => expect(postSync).toHaveBeenCalled());
+    const session = Promise.withResolvers<Response>();
+    vi.mocked(fetch).mockReturnValueOnce(session.promise);
+    const automatic = syncAll({ expectedUserId: USER, oncePerSession: true });
+    firstPageGate.resolve();
+    expect(await manual).toMatchObject({ overall: "ok", byType: { history: { total: 257, limitReached: true } } });
+    session.resolve(new Response(JSON.stringify({ user: { id: USER } })));
+
+    const result = await automatic;
+    expect(postSync).toHaveBeenCalledTimes(2);
+    expect(result).toBeNull();
+    expect(JSON.parse(localStorage.getItem(LS_KEYS.history)!)).toEqual({
+      entries: [...firstPage, lastAnswer, initialAnswer], starredIds: ["keep"],
+    });
   });
   it("does not stamp completion when session changes while wrappers finish", async () => {
     drive("ok", "ok", "ok", "ok");
