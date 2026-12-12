@@ -1,4 +1,4 @@
-// 令和7年度 ITパスポート試験 公開問題。本文・図表は公式原本画像、解説は独自作成。
+// 令和7年度 ITパスポート試験 公開問題。本文・選択肢は公式原本に準拠、図表は原本から切り出し、解説は独自作成。
 import type { Question } from "@/lib/questions/types";
 
 export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
@@ -15,7 +15,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "偽装請負"
     ],
     "difficulty": 3,
-    "question": "A社がB社に作業の一部を請負契約で委託している。作業形態a～cのうち，いわゆる偽装請負とみなされる状態だけを全て挙げたものはどれか。",
+    "question": "A社がB社に作業の一部を請負契約で委託している。作業形態a～cのうち，いわゆる偽装請負とみなされる状態だけを全て挙げたものはどれか。\n\na　B社の従業員が、A社内において、A社の責任者の指揮命令の下で、請負契約で取り決めた作業を行っている。\nb　B社の従業員が、A社内において、B社の責任者の指揮命令の下で、請負契約で取り決めた作業を行っている。\nc　B社の従業員が、B社内において、A社の責任者の指揮命令の下で、請負契約で取り決めた作業を行っている。",
     "choices": {
       "ア": "a",
       "イ": "a，b",
@@ -24,13 +24,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "請負では、作業者への指示を請負側のB社が行います。aとcでは発注側のA社がB社の作業者に直接指示しており、作業場所にかかわらず偽装請負に当たるためウです。アはcが抜けています。イとエに含まれるbでは、B社が自社の作業者に指示しています。\n\n請負かどうかは契約の表題だけでなく、誰が作業者の作業方法や配置などを指示しているかという実態で判断します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=2)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q001.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問1：偽装請負。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -66,13 +60,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "ウのISO/IEC 27017は、クラウドサービスの提供者と利用者に向けた情報セキュリティ管理策の指針です。例えば、クラウドでの双方の責任分担を扱います。アのISO 14001は環境、イのJIS Q 15001は個人情報保護、エのISO 9001は品質のマネジメントシステムを規定します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=2)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q002.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問2：クラウドサービスの情報セキュリティ規格。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -99,7 +87,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "官民データを所有する組織"
     ],
     "difficulty": 3,
-    "question": "政府は，官民データ活用推進基本法に定められた“官民データ活用推進基本計画”を策定し，官民データの公開や活用の促進に取り組んでいる。次の組織体のうち，官民データを所有しているものだけを全て挙げたものはどれか。",
+    "question": "政府は，官民データ活用推進基本法に定められた“官民データ活用推進基本計画”を策定し，官民データの公開や活用の促進に取り組んでいる。次の組織体のうち，官民データを所有しているものだけを全て挙げたものはどれか。\n\na　県庁\nb　大学\nc　電力事業者\nd　独立行政法人",
     "choices": {
       "ア": "a，b，c",
       "イ": "a，b，c，d",
@@ -108,13 +96,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "官民データ活用推進基本法の対象には、国や地方公共団体だけでなく、独立行政法人や事業者などが管理・利用・提供するデータも含まれます。県庁a、大学b、電力事業者c、独立行政法人dをすべて含むイが適切です。アはd、ウはc、エはbが抜けています。\n\n法第2条第1項は、電磁的記録に記録された情報を、国・地方公共団体・独立行政法人・その他の事業者が管理、利用または提供する場合を対象にしています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=3)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q003.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問3：官民データを所有する組織。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -150,13 +132,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "エのVRIO分析は、価値、希少性、模倣困難性、組織の四つの観点で、自社の経営資源が競争優位につながるかを評価します。アの4Pは製品・価格・流通・販促の施策、イのPPMは複数事業への資源配分、ウのSWOTは内部と外部の環境を整理する分析です。\n\n経営資源とは、仕事に使う技術や人などです。その資源に価値があるか、珍しいか、まねされにくいかを見ます。最後に、その強みを生かす組織があるかを確かめます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=3)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q004.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問4：経営資源の分析。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -192,13 +168,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "仕入単価は期末が最も高いので、期末在庫の数量に期末単価を掛けると、平均単価で評価するより期末棚卸高は上がります。売上原価＝期首棚卸高＋当期仕入高－期末棚卸高なので、売上原価は下がり、ウです。アは売上原価の増減が逆、イは単価差を反映せず、エは棚卸高と売上原価の増減がともに逆です。\n\n例えば在庫が100個で期末単価が平均単価より10円高ければ、期末棚卸高は1,000円増え、売上原価は同額減ります。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=3)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q005.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問5：棚卸高と売上原価。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -235,13 +205,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "広告宣伝メールは送信前に同意を得るのが原則です。受信拒否が届いた後だけ止めればよいと考えて送ったイは、この原則に反します。アの広告受信を拒否していない公表済みの業務用アドレスと、エの既存取引先には、事前同意の例外があります。ウは事務連絡と請求だけで広告宣伝が目的ではありません。\n\n特定電子メール法第3条では、広告宣伝メールは事前同意を得るオプトインが原則で、既存取引や特定の公表アドレスなどに例外があります。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=4)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q006.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問6：特定電子メール法。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -277,13 +241,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "イのPoCは、実際の開発の前に小規模な試行を行い、技術や発想が実現できるかを確かめる概念実証です。アのCRMは顧客との関係管理、ウのRASは信頼性・可用性・保守性の観点、エのSLAはサービス品質についての合意です。\n\n概念実証という意味です。例えば教室の空き状況をセンサーで調べたいとき、まず一部屋だけで人の出入りを把握できるか試します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=4)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q007.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問7：開発前の概念実証。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -310,7 +268,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "機械学習データの品質"
     ],
     "difficulty": 3,
-    "question": "AIの機械学習で利用するデータの取扱いに関する記述のうち，バイアスの低減やデータの品質を確保するために考えられる対策として，適切なものだけを全て挙げたものはどれか。",
+    "question": "AIの機械学習で利用するデータの取扱いに関する記述のうち，バイアスの低減やデータの品質を確保するために考えられる対策として，適切なものだけを全て挙げたものはどれか。\n\na　学習の目的に適したデータであることを確認する。\nb　データの入手元・作成来歴を確認する。\nc　データへのアノテーションの付与は学習目的に合わせて実施する。\nd　人間の目でも同定が困難と考えられる画像認識用のデータは除外する。",
     "choices": {
       "ア": "a，b",
       "イ": "a，b，c，d",
@@ -319,13 +277,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "aで目的への適合性、bで入手元と来歴、cで付けるラベルの妥当性を確認します。dも、人間が同定しにくい画像に誤ったラベルが付くのを避ける策なので、四つを含むイです。アはcとd、ウはbとc、エはaが抜けています。\n\nデータの偏りは、対象の選び方だけでなく、入手元やラベルの誤りにも生じます。学習前にそれぞれを点検します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=5)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q008.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問8：機械学習データの品質。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -361,13 +313,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "ウは複数のチームが短期間に試作品を開発し、成果を発表して競うハッカソンです。アは異なる立場で討論するディベート、イは合宿によるセキュリティの人材育成、エはゲームの要素を取り入れて参加を促すゲーミフィケーションです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=5)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q009.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問9：ハッカソン。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -403,13 +349,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "エのハルシネーションは、生成AIが事実に反する内容をもっともらしく出力する現象です。アは同じ意見が集まって増幅されるエコーチェンバー、イはAIなどの発展による技術的特異点、ウは画像や音声などの精巧な偽造を指します。\n\n例えば、引用元として実際には存在しない本を挙げることです。文章が自然でも、事実が確認されたとは限りません。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=6)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q010.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問10：生成AIの誤った出力。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -445,13 +385,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "エのFMSでは、工作機械やロボットなどを統合して制御し、品種や生産量の変化に対応します。アは技術革新を経営に生かす取組、イは各工程での資材の流れの管理、ウは必要な部品を必要な分だけ供給するジャストインタイムの考え方です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=6)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q011.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問11：FMS。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -487,13 +421,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "エのように、輸送や金融といった役務を他社の役務と区別するために使う標章がサービスマークです。アは企業そのものの識別に着目しています。イは製造業者などの商品を、ウは小売業者のプライベートブランドの商品を区別する商標です。\n\n商標法の「役務」は提供されるサービスを指します。例えば宅配サービスの名称やロゴは、同業者のサービスと区別する標識になります。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=6)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q012.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問12：サービスマーク。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -529,13 +457,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "ウのRFIは、調達の検討に必要な製品情報や技術、導入事例などを提供者に求める情報提供依頼書です。アのEDIは取引データの電子交換、イのKPIは目標に対する進捗を測る業績指標です。エのRFPでは、具体的な条件を示して提案を求めます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=7)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q013.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問13：情報提供依頼書。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -571,13 +493,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "イのIPランドスケープは、特許などの知財情報を市場や事業の情報と組み合わせて分析し、経営・事業戦略に生かします。アのCVCは事業会社によるベンチャー投資、ウのMOTは技術を経営に生かす取組全般、エのSWOTは強み・弱みと機会・脅威を整理する分析です。\n\n知財とは、発明や商標などです。売上や市場の情報と特許の情報を合わせ、今の立ち位置や今後の可能性を経営者と共有します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=7)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q014.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問14：知財情報と事業戦略。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -613,13 +529,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "アのカンパニー制では、事業単位を社内の独立した会社のように扱い、権限と採算責任を持たせます。イは営業や開発などの機能別、ウは特定の目標のための時限的な編成、エは職能と事業など二つの軸を組み合わせる編成です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=7)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q015.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問15：独立採算の組織形態。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -646,22 +556,16 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "不正アクセス禁止法"
     ],
     "difficulty": 3,
-    "question": "他人の電子メールの利用者IDとパスワードの取扱いに関する記述のうち，不正アクセス禁止法で規制されている行為だけを全て挙げたものはどれか。",
+    "question": "他人の電子メールの利用者IDとパスワードの取扱いに関する記述のうち，不正アクセス禁止法で規制されている行為だけを全て挙げたものはどれか。\n\na　正当な理由なく本人に無断で第三者に提供する。\nb　他人の電子メールの利用者IDとパスワードを無効にするマルウェアを作成する。\nc　本人に無断で使用して，メールサーバ上の電子メールを閲覧する。",
     "choices": {
       "ア": "a，b，c",
       "イ": "a，c",
-      "ウ": "b",
+      "ウ": "b，c",
       "エ": "c"
     },
     "answer": "イ",
-    "explanation": "aの他人の識別符号の無断提供と、cの識別符号を無断で使うアクセスが規制の対象なのでイです。bのマルウェアの作成は、設問の不正アクセス禁止法で問われる行為とは異なります。アはbまで含み、ウはbだけ、エは規制対象のaを欠きます。\n\n設問の事例では、他人の識別符号を扱う行為と、その符号を使った無断アクセスを区別します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=8)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q016.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問16：不正アクセス禁止法。問題本文・図表・選択肢。"
-    ],
+    "explanation": "aの他人の識別符号の無断提供と、cの識別符号を無断で使うアクセスが規制の対象なのでイです。bのマルウェアの作成は、設問の不正アクセス禁止法で問われる行為とは異なります。アはbまで含み、ウは規制対象外のbを含み、エは規制対象のaが抜けています。\n\n設問の事例では、他人の識別符号を扱う行為と、その符号を使った無断アクセスを区別します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=8)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -670,7 +574,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     "choiceExplanations": {
       "ア": "aとcは該当しますが、bのマルウェア作成は設問が問う法律の規制行為には当たりません。",
       "イ": "aは他人の識別符号の無断提供、cはその符号を使う無断アクセスで、どちらも規制対象です。",
-      "ウ": "bの作成行為はこの法律が問う行為と別で、aとcを落としています。",
+      "ウ": "cの無断アクセスは規制対象です。bのマルウェア作成はこの設問で問う法律の規制行為とは別で、規制対象のaも含まれていません。",
       "エ": "cだけでは、他人の識別符号を無断で提供するaが抜けています。"
     },
     "explanationCoverage": "full"
@@ -697,13 +601,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "アは実際の操作ログなどをたどって業務の流れを再現し、停滞や手戻りから改善点を見つけるプロセスマイニングです。イは業務を抜本的に再設計するBPR、ウは文章を対象にするテキストマイニング、エは暗号資産のマイニングです。\n\nログは、いつどんな操作をしたかの記録です。例えば、どの手順で作業が長く止まったかを調べられます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=8)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q017.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問17：プロセスマイニング。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -739,13 +637,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "アは年齢や障害などの特性にかかわらず利用できるようにするアクセシビリティの考え方です。イは顧客との関係を深めるCRM、ウは使う前後を含む利用者体験、エは情報資産への参照や更新の権限を管理するアクセス制御です。\n\n例えば、画像に説明を付けると、画面を読み上げる仕組みでも内容を理解できます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=9)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q018.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問18：アクセシビリティ。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -781,13 +673,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "アの防災訓練では、ゴーグルの中に作られた仮想の災害現場を体験するのでVRです。イは実際の部屋に家具、ウは現地の風景に過去の建物や説明、エは目の前の図鑑に動画を重ねます。いずれも現実の環境に情報を加えるARの例です。\n\n現実の映像を土台に情報を重ねるのがARで、作られた空間を体験するのがVRです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=9)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q019.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問19：VRの活用事例。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -823,13 +709,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "イの技術動向を調べると、対象業務にどのような技術を適用できるかを比較し、システム化の方向を検討できます。アの費用の具体化は計画段階、ウの発注元の役割は構築体制の検討、エの保有資格は委託先や要員の評価に関わります。\n\n構想立案では、業務課題に適用できる技術や実現の方向を探ります。その後に具体的な構築費用や体制を検討します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=10)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q020.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問20：システム化構想の情報収集。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -865,13 +745,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "基本機能は無料で提供し、追加機能に料金を設定するイのフリーミアムは、無料利用者の一部が有料に移行することで収益を得ます。アは無料のソフトウェア、ウは費用などを負担せず便益にあずかること、エは組織に雇用されず独立して働く形態です。\n\n例えば基本の保存容量は無料で使え、もっと保存したい人だけが料金を払うサービスです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=10)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q021.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問21：基本機能の無償提供と追加機能の有償提供。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -907,13 +781,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "入力済みの見込みと実績を月ごとに集計し、グラフにするなら、集計・可視化機能を持つウのオフィスツールで対応できます。アのAIには学習、イのIoTには機器からのデータ収集、エのデータサイエンスには大規模な分析という、この用途では不要な作業が含まれます。\n\n例えば表計算ソフトで担当者・月別に見込みと実績を集計し、同じグラフで比較できます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=10)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q022.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問22：営業成績の集計とグラフ化。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -940,7 +808,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "コーポレートガバナンス"
     ],
     "difficulty": 3,
-    "question": "コーポレートガバナンスの強化に有効な施策だけを全て挙げたものはどれか。",
+    "question": "コーポレートガバナンスの強化に有効な施策だけを全て挙げたものはどれか。\n\na　株式公開買付けによる企業の買収\nb　執行役員制度の導入による経営と執行の分離\nc　独立性の高い社外取締役の選任",
     "choices": {
       "ア": "a，b",
       "イ": "a，b，c",
@@ -949,13 +817,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "bの経営と業務執行の分離は監督と実行の役割を分け、cの社外取締役は社外の立場で経営を監督します。両方を含むウが適切です。アとイに含まれるaの株式公開買付けは株式の取得方法です。エはbが抜けています。\n\nここでいうガバナンスは、経営者だけで判断が閉じないよう監督の仕組みを整えることです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=11)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q023.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問23：コーポレートガバナンス。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -991,13 +853,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "エのRPAは、定型的な事務の画面操作などをソフトウェアで代行します。アは業務を外部に委託するアウトソーシング、イは物理的なロボットを用いる工場の自動化、ウは利用者自身によるシステムの管理・運用です。\n\n例えば毎日、表の決まった欄を別の画面へ転記する作業を任せます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=11)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q024.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問24：RPA。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1033,13 +889,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "取引記録をつないで複数の参加者が共有・検証できるブロックチェーンは、アのデジタル社債の取引履歴の改ざんや不整合を防ぐ用途に適しています。イは応答時間の短縮、ウは予約変更の利便性、エは社内データの保存と検索が目的です。\n\nブロックチェーンでは取引記録のまとまりを前の記録とつなげるため、途中を改変すると後続の記録との不整合を検出しやすくなります。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=12)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q025.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問25：ブロックチェーン。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1076,12 +926,6 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     "answer": "ウ",
     "explanation": "5月31日までに売上を計上し、まだ回収していないのは③の1,300万円と④の1,000万円です。残高は1,300＋1,000＝2,300万円でウです。①②は4月30日に回収済みです。アの1,000万円は③が抜け、イの1,400万円は④に未計上の⑤を足した額です。エは受注だけで売上未計上の⑤の400万円まで含めています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=12)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q026.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問26：売掛金の計算。問題本文・図表・選択肢。"
-    ],
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1094,7 +938,13 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "ウ": "5月末に売上を計上済みで回収していない③の1,300万円と④の1,000万円を足すと2,300万円です。",
       "エ": "2,700万円には受注だけで売上未計上の⑤の400万円が含まれています。"
     },
-    "explanationCoverage": "full"
+    "explanationCoverage": "full",
+    "imageUrls": [
+      "/questions/ip/2025-cbt-am/q026-table.webp"
+    ],
+    "imageAltTexts": [
+      "令和7年度 ITパスポート試験 問26の取引①～⑤の受注・売上計上・現金回収の表。"
+    ]
   },
   {
     "id": "ip-2025cbt-am-q27",
@@ -1118,13 +968,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "イのEAでは、業務と情報システムを組織全体で整理し、現状から目標とする姿への移行を計画します。アのBIは意思決定のためのデータ分析、ウのMOTは技術を生かす経営、エのSOAは機能を独立したサービスとして組み合わせる設計です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=13)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q027.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問27：業務と情報システムの最適化。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1160,13 +1004,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "学習済みモデルが自然言語での指示に応じて文章や画像などを作るエが生成AIです。アはモデルの事前学習を見落としています。イは将来の値を求める予測、ウは定められた手順で業務操作を自動化するRPAを説明しています。\n\n利用時に入力する自然言語の指示をプロンプトと呼びます。文章や画像を作成する場面では、学習済みのモデルがプロンプトに応じた内容を出力します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=13)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q028.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問28：生成AI。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1202,13 +1040,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "イのビジョンは企業の使命を踏まえて、将来のある時点で実現したい姿を示します。アは存在意義や使命そのものを表すミッション、ウは達成度を測るKPI、エは戦略を実現するための重要成功要因であるKSFです。\n\n例えば地域の移動を支える会社が、数年後に誰もが移動しやすい地域を目指すと示すことです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=13)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q029.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問29：ミッション・ビジョン・バリュー。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1235,7 +1067,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "著作権の保護対象"
     ],
     "difficulty": 3,
-    "question": "著作権に関して，次の記述中のa，bに入れる字句の適切な組合せはどれか。",
+    "question": "著作権に関して，次の記述中のa，bに入れる字句の適切な組合せはどれか。\n\n［a］は著作権法による保護の対象になるが，［b］は対象にならない。",
     "choices": {
       "ア": "a：アルゴリズム，b：操作マニュアル",
       "イ": "a：アルゴリズム，b：通信プロトコル",
@@ -1244,13 +1076,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "ソースプログラムは具体的な表現として著作権法の保護対象になります。通信プロトコルは通信の規約なので、組合せはエです。アとイにあるアルゴリズムは解法そのもので、aには入りません。アとウにある操作マニュアルは創作的な文章や図であれば保護対象になるため、bには入りません。\n\n著作権法第10条第3項は、プログラムの著作物の保護が、その作成に用いるプログラム言語、規約、解法には及ばないと定めています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=14)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q030.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問30：著作権の保護対象。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1286,13 +1112,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "イのERPは、経理、人事、生産、販売などのデータを一元化し、企業内の経営資源を横断的に管理します。アのSFAは営業活動の支援、ウのSCMは調達から販売までの供給網の管理、エのCRMは顧客との関係を管理します。\n\n例えば、注文が入ると在庫や会計にも同じ情報が届くようにします。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=14)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q031.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問31：ERPシステム。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1328,13 +1148,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "ウのライフログは、移動、検索、投稿など、個人の日々の行動を時間に沿って記録したものです。アのアクティビティは活動そのもの、イのトランザクションは取引や一まとまりの処理、エのレコードキーピングは記録の保管・管理を指します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=15)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q032.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問32：個人の活動記録。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1370,13 +1184,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "アのレベル3では、決められた条件の下ではシステムが運転を担い、続行が困難で引継ぎを求められた場合は人が運転します。イは限られた条件内で人の対応を前提としない自動運転の説明です。ウは操舵と加減速の両方を支援し、エは運転の一部を支援しますが、どちらも主体は人です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=15)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q033.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問33：レベル3の自動運転。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1412,13 +1220,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "単価は6,000万円÷5,000個＝12,000円です。変動費7,000円を引くと追加販売1個につき利益は5,000円増えます。目標までの差は1,000－400＝600万円なので、必要なのは600万円÷5,000円＝1,200個でイです。アの500個では250万円しか増えません。ウの6,200個は既に売った5,000個を含む累計で、エの7,500個は追加数として必要数を超えます。\n\n固定費が変わらないので、追加の販売では単価から変動費を引いた1個当たりの5,000円が、そのまま利益の増分になります。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=15)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q034.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問34：目標利益に必要な追加販売数。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1455,13 +1257,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "エのポジショニングでは、顧客から見て競合とどこが異なるかを明確にし、市場での位置付けを決めます。アのセグメンテーションは市場を分けること、イのターゲティングは狙う市場を選ぶこと、ウのプロモーションは認知や購買を促す活動です。\n\n例えば、安さを売りにするか、長く使えることを売りにするかなど、他社にはないと感じてもらいたい価値を決めます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=16)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q035.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問35：マーケティング戦略。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1497,13 +1293,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "合意したサービス時間のうち、利用できた時間が占める割合は、アの可用性を測る指標です。イの機能性は必要な機能が備わるか、ウの効率性は性能と資源の使用量、エの使用性は利用者にとっての使いやすさを見ます。\n\n例えば営業時間の中で、障害で使えない時間があると、この割合は下がります。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=17)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q036.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問36：ITサービスを利用できた時間の割合。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1530,7 +1320,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "ITサービスの品質に関する合意と管理活動"
     ],
     "difficulty": 3,
-    "question": "ITサービスマネジメントに関して，次の記述中のa，bに入れる字句の適切な組合せはどれか。",
+    "question": "ITサービスマネジメントに関して，次の記述中のa，bに入れる字句の適切な組合せはどれか。\n\n［a］はサービス提供者と顧客との間で合意されたサービス品質に関する合意書である。［a］の遵守状況を確認し、IT サービスの品質を維持・改善させるための活動が［b］である。",
     "choices": {
       "ア": "a：NDA，b：SCM",
       "イ": "a：NDA，b：SLM",
@@ -1539,13 +1329,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "サービス品質について利用者と提供者が結ぶ合意書aはSLAです。その達成状況を測り、維持・改善する活動bはSLMなのでエです。アとイのNDAは秘密保持の契約であり、アとウのSCMは供給網を管理する活動です。\n\n例えばSLAで稼働率の水準を合意し、SLMで実績を測って未達の原因を確認し、サービスを改善します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=17)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q037.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問37：ITサービスの品質に関する合意と管理活動。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1581,13 +1365,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "エは情報資産に関するリスクへの対策が有効に行われているかを検証する情報セキュリティ監査です。アはITの利活用やガバナンスを対象とするシステム監査、イは物理的な盗難防止策、ウは経営としてIT戦略・方針を策定し実行する活動です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=18)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q038.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問38：情報セキュリティ監査。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1614,7 +1392,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "アジャイルモデル"
     ],
     "difficulty": 3,
-    "question": "ソフトウェア開発モデルであるアジャイルモデルの特徴に関して，次の記述中のa，bに入れる字句の適切な組合せはどれか。",
+    "question": "ソフトウェア開発モデルであるアジャイルモデルの特徴に関して，次の記述中のa，bに入れる字句の適切な組合せはどれか。\n\nアジャイルモデルとは，要件を確定してから開発を実施するウォーターフォールモデルの［a］する形で提唱された，［b］できるようにソフトウェアを開発するための手法の総称である。",
     "choices": {
       "ア": "a：課題を改善，b：開発工程で生じる種々の変更に迅速に対応",
       "イ": "a：課題を改善，b：開発工程を順に実施",
@@ -1623,13 +1401,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "アジャイルは短い周期で作って確認し、途中の変更に迅速に対応することで従来の方式の課題を改善するため、アです。イとエの「開発工程を順に実施」はウォーターフォールの特徴です。ウとエの「特徴を継承」は、短い周期で変更を取り込む狙いと合いません。\n\n短い周期で動くものを作り、利用者からの反応を次の周期の優先順位や設計に反映します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=18)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q039.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問39：アジャイルモデル。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1665,13 +1437,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "変更管理委員会は費用や日程などへの影響を評価し、許容できない場合は却下できるのでイです。アのように審議者が第三者に限られるわけではなく、ウのようにスコープ変更を伴わないものだけを扱うわけでもありません。エは全件の事前承認をプロジェクトマネージャに求めている点が誤りです。\n\n例えば小さな機能の追加でも、多くの費用が必要なら、期待する効果と比べて見送ることができます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=19)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q040.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問40：変更管理委員会。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1698,7 +1464,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "スケジュール作成の技法"
     ],
     "difficulty": 3,
-    "question": "システム開発プロジェクトで使用される技法のうち，スケジュール作成に用いる技法として，適切なものだけを全て挙げたものはどれか。",
+    "question": "システム開発プロジェクトで使用される技法のうち，スケジュール作成に用いる技法として，適切なものだけを全て挙げたものはどれか。\n\na　DFD（Data Flow Diagram）\nb　回帰分析\nc　クリティカルパス法\nd　プレシデンスダイアグラム法",
     "choices": {
       "ア": "a，b",
       "イ": "a，d",
@@ -1707,13 +1473,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "cのクリティカルパス法は全体日程を決める作業の経路を求め、dのプレシデンスダイアグラム法は作業の前後関係を表します。どちらも日程作成に使うのでエです。アとイに含まれるaのDFDはデータの流れを表します。アとウに含まれるbの回帰分析は変数の関係を推定します。\n\n作業の依存関係を図にした上で、最も所要時間の長い経路を求めると、プロジェクト全体の日程を判断できます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=19)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q041.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問41：スケジュール作成の技法。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1749,13 +1509,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "アのフリーアクセスフロアは床を二重にし、その下に配線を通す空間を確保します。イのフリーアドレスは座席を固定しない運用、ウのフリースペースは用途を固定しない空間、エのフリースポットは利用者に無線LAN接続を提供する場所などを指します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=19)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q042.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問42：配線用空間を設けた床。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1791,13 +1545,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "アでは営業員が申請した旅費の根拠を別部門の経理が審査・承認するため、精算のたびに組織間のけん制が働きます。イでは経理が内容を独立に確認せず、ウの旅行会社は予約の手配をするだけです。エは後から抽出して行う監査です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=20)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q043.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問43：組織間のけん制。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1833,13 +1581,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "エのプロトタイピングでは、完成前に試作品を利用者に触ってもらい、要求の不足や認識のずれを見つけます。アは短い周期で動く製品を改善する開発、イは工程を順に進める開発、ウはリスクを評価しながら開発を反復するモデルです。\n\n試作品を用意して使ってもらうと、例えばボタンの位置や、入力に必要な項目の不足を早めに確かめられます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=20)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q044.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問44：早い段階で要求を確認する開発モデル。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1866,7 +1608,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "プロジェクト指標の計算"
     ],
     "difficulty": 3,
-    "question": "計画時の予算が2,000万円で，40日間で100本のプログラムを作成するプロジェクトがある。プロジェクトが20日経過した時点で全体の40%である40本のプログラムが完成し，1,000万円のコストが掛かった。プロジェクトの指標を次の評価式で算出する場合，プロジェクトの指標として適切な組合せはどれか。ここで，各プログラムの作成に必要な日数及びコストは全て同一で，プロジェクト期間中は常に同じ量の作業が実施されるものとする。",
+    "question": "計画時の予算が2,000万円で，40日間で100本のプログラムを作成するプロジェクトがある。プロジェクトが20日経過した時点で全体の40%である40本のプログラムが完成し，1,000万円のコストが掛かった。プロジェクトの指標を次の評価式で算出する場合，プロジェクトの指標として適切な組合せはどれか。ここで，各プログラムの作成に必要な日数及びコストは全て同一で，プロジェクト期間中は常に同じ量の作業が実施されるものとする。\n\n［評価式］\nスケジュール（%）：\n（完成したプログラム本数 ÷ 評価時点での完成見込みプログラム本数）×100\nコスト（%）：\n（完成したプログラムに掛かったコスト ÷ 完成したプログラム分として計画したコスト）×100",
     "choices": {
       "ア": "スケジュール：80%，コスト：125%",
       "イ": "スケジュール：80%，コスト：100%",
@@ -1875,13 +1617,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "20日目の完成見込みは100×20÷40＝50本で、実績40本からスケジュール指標は40÷50×100＝80%です。40本分の計画費用は2,000万円×40÷100＝800万円なので、コスト指標は1,000÷800×100＝125%です。よってアです。イとエの100%は実績が計画より200万円多いことを反映せず、ウとエの90%は50本に対する40本の割合ではありません。\n\nこのコスト指標の分母は「20日目までの予定額」ではなく「実際に完了した40本分の予算額」です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=21)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q045.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問45：プロジェクト指標の計算。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1918,13 +1654,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "イのソフトウェア導入では、完成したものを本番環境に配置して使える状態にします。アの統合は開発した構成要素を組み合わせる作業、ウの妥当性確認は利用目的に合うことを確かめる作業、エの利用者教育は操作などを利用者に教える活動です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=21)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q046.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問46：本番環境へのインストールを行う工程。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1960,13 +1690,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "使用性を考える対象は、利用者が表示を読み、操作して目的を達成するエの利用者とパネルの接点です。アはOSとパネルの接続、イはソフトウェア間の通信など、ウはハードウェアとOSのやり取りを扱い、利用者が直接操作する部分ではありません。\n\n操作の理解しやすさは、ボタンの文言や入金手順、エラー時の案内など、利用者に見える部分で確かめます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=22)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q047.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問47：使用性を考慮するインタフェース。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -1993,7 +1717,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "プロジェクトのスコープ"
     ],
     "difficulty": 3,
-    "question": "顧客から委託されたシステム開発プロジェクトのスコープの対象として，適切なものだけを全て挙げたものはどれか。",
+    "question": "顧客から委託されたシステム開発プロジェクトのスコープの対象として，適切なものだけを全て挙げたものはどれか。\n\na　プロジェクトで作成する成果物\nb　プロジェクトで使用する市販のスケジュール管理ツール\nc　プロジェクトの要求事項を顧客が記載した文書",
     "choices": {
       "ア": "a",
       "イ": "a，b",
@@ -2002,13 +1726,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "プロジェクトのスコープは、作る成果物や、そのために必要な作業の範囲です。aが直接該当するのでアです。イとウに含まれるbの市販ツールは作業に使う道具です。ウとエに含まれるcは顧客が作った文書で、スコープを決める際の入力資料です。\n\nスコープの定義によって、プロジェクトが責任を持つ納品物と作業を明確にします。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=22)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q048.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問48：プロジェクトのスコープ。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2044,13 +1762,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "チャットボットは人が勤務していない時間帯にも自動で応答できるため、ウのように受付時間を広げられます。アのチャット対応力とイの電話対応力は人の技能に関わり、エのFAQの充実には掲載情報の見直しが必要です。\n\n自動対応で基本的な問い合わせを受け付け、オペレーターが必要な案件は勤務時間中の対応に引き継げます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=23)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q049.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問49：チャットボット導入の効果。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2086,13 +1798,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "アは質問を受けたソフトウェアが会話形式で応答するチャットボットです。イは機器がネットワークでデータをやり取りするIoT、ウは物を運ぶなど物理的に動作するロボット、エは定型操作を自動化するRPAです。\n\n例えば窓口の営業時間を入力すると、その質問に対する返事が画面に表示されます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=23)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q050.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問50：チャットボット。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2128,13 +1834,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "エは経理とITの知識があり、監査対象から独立した経営者直轄の組織に所属しているため適切です。アは監査するシステムを運用し、イはそのシステムを開発した委託会社に所属し、ウは業務でそのシステムを利用しています。\n\n監査人には知識・技能と独立性の両方が必要です。対象に詳しいという理由だけで選ぶと、自分の仕事を評価する関係になり得ます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=23)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q051.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問51：システム監査人の独立性。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2170,13 +1870,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "品質管理の手続を客観的に検証するには、再構築プロジェクトに関与していないアが適切です。イは発注側の管理責任者、ウは委託先の開発責任者、エは委託先の品質管理の責任者です。いずれも監査対象のプロジェクトに関わっています。\n\nこの監査で調べるのは、納品に至るまでに所定の品質管理手続が守られたかです。手続の実施に関与していない人が証拠を調べます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=24)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q052.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問52：品質管理のシステム監査。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2212,13 +1906,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "イのように、既存のITの用途や利用範囲を変えて組織の目的を達成できるなら、新規導入や更新が必須とは限りません。アのように全てのミスを防げるわけではなく、ウのように自動化で変更が容易になる保証もありません。エのようにITへの依存だけで内部統制の目的を達成しにくいとは判断できず、依存に応じて統制を設計します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=24)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q053.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問53：内部統制におけるITへの対応。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2255,12 +1943,6 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     "answer": "ア",
     "explanation": "導入前の時間を100とするとAが60、Bが40です。導入後はAが60×(1－0.50)＝30、Bは40のままなので、全体で70です。短縮率は(100－70)÷100×100＝30%でアです。イの40%はAの件数割合80%を使った値、ウの50%はAだけの短縮率、エの60%は導入前にAが占める時間の割合です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=25)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q054.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問54：AIによる対応時間の短縮。問題本文・図表・選択肢。"
-    ],
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2273,7 +1955,13 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "ウ": "50％はAの時間の短縮率です。時間が変わらないBも合わせると全体の短縮率は小さくなります。",
       "エ": "60％は導入前にAが占める時間の割合であり、Aの時間が全てなくなったわけではありません。"
     },
-    "explanationCoverage": "full"
+    "explanationCoverage": "full",
+    "imageUrls": [
+      "/questions/ip/2025-cbt-am/q054-table.webp"
+    ],
+    "imageAltTexts": [
+      "令和7年度 ITパスポート試験 問54のAI導入前後の対応件数・対応時間の表。"
+    ]
   },
   {
     "id": "ip-2025cbt-am-q55",
@@ -2288,7 +1976,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "人的資源の計画"
     ],
     "difficulty": 3,
-    "question": "システム開発プロジェクトの開始に当たり，人的資源に関する計画書を作成することにした。この計画において，要員を適切に配置し，より良いパフォーマンスを得るために考慮すべき事項として，適切なものだけを全て挙げたものはどれか。",
+    "question": "システム開発プロジェクトの開始に当たり，人的資源に関する計画書を作成することにした。この計画において，要員を適切に配置し，より良いパフォーマンスを得るために考慮すべき事項として，適切なものだけを全て挙げたものはどれか。\n\na　プロジェクトに必要なスキルが要員に不足している場合は，トレーニングを計画する。\nb　プロジェクトに必要なスキルよりも，要員の確保を常に優先するように計画する。\nc　要員をフレキシブルに配置するために，要員の役割と責任は，プロジェクトの計画段階では明確にせず，プロジェクトの開始後に定める。",
     "choices": {
       "ア": "a",
       "イ": "a，b，c",
@@ -2297,13 +1985,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "必要な技能を持たない要員には教育・訓練を計画するaが適切なのでアです。bは人数を常に優先して必要な技能を確保できないおそれがあり、cは着手前に決めるべき役割と責任の確定を先送りします。イはbとc、ウはcを含み、エは不適切なcだけです。\n\n役割ごとに必要な技能を洗い出せば、着手前に、要員を交代するか訓練で補うかを判断できます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=26)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q055.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問55：人的資源の計画。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2339,13 +2021,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "アのBLEはBluetooth Low Energyの略で、センサーなどが少ない電力で通信するためのBluetoothの仕様です。イのIrDAは赤外線、ウのNFCはごく近距離の無線通信、エのPLCは電力線を使う通信方式です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=27)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q056.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問56：Bluetoothの省電力仕様。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2381,13 +2057,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "イのHTTPプロキシは、クライアントに代わってWebサーバに接続し、HTTPの要求と応答を中継します。アはIPアドレスの割当て、ウはURLに含まれる名前からIPアドレスを調べる名前解決、エは検索順位を意識したWebコンテンツの調整です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=27)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q057.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問57：HTTPプロキシサーバ。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2423,13 +2093,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "ウのDNSは、ホスト名やドメイン名をIPアドレスなどの情報に対応付けます。アのIPアドレスなどの自動割当てはDHCPです。イはHTTPSによるWeb通信の保護で、エのMACアドレスは設問のDNSが名前に対応付けるIPアドレスとは異なります。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=28)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q058.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問58：DNS。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2465,13 +2129,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "アの内部監査では、JIS Q 27001と組織自身の要求事項への適合性を確認し、ISMSが有効に運用されているかも評価します。イは規格の要求を除外しており、ウは監査計画で前回の結果を利用しない点が誤りです。エの抜き打ち監査だけを原則とするのではなく、計画した間隔で行います。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=28)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q059.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問59：ISMSの内部監査。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2507,13 +2165,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "エのFTPはFile Transfer Protocolの略で、ネットワークを通じてファイルを送受信します。アの時刻同期にはNTP、イの電子メールの転送にはSMTP、ウのIPアドレスなどの自動割当てにはDHCPを使います。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=28)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q060.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問60：FTP。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2549,13 +2201,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "ウのトランザクションは、一連の処理をひとまとまりとして扱い、すべて成功すれば確定し、途中で失敗すれば巻き戻します。アはレプリケーション、イは操作のログ記録、エは検索を高速化するインデックスの利用です。\n\n例えば送金は、片方から引く操作と、相手の残高に足す操作の組です。どちらか一方だけが残らないよう、一まとまりで扱います。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=29)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q061.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問61：トランザクション。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2582,7 +2228,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "仮想記憶方式"
     ],
     "difficulty": 3,
-    "question": "OSの仮想記憶方式に関する次の記述中のa～cに入れる字句の適切な組合せはどれか。",
+    "question": "OSの仮想記憶方式に関する次の記述中のa～cに入れる字句の適切な組合せはどれか。\n\nプログラムの実行時に，コンピュータの［a］装置の［b］な容量に制約されない，［c］なアドレス空間を提供する。",
     "choices": {
       "ア": "a：主記憶，b：物理的，c：論理的",
       "イ": "a：主記憶，b：論理的，c：物理的",
@@ -2591,13 +2237,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "仮想記憶は、搭載された主記憶の物理的な容量に直接制約されない論理的なアドレス空間を、プログラムに提供します。よってアです。イとエは物理的な容量と論理的な空間の関係を逆にしています。ウとエの補助記憶装置は、主記憶に収まりきらない内容を退避させる先などに使います。\n\nプログラムの論理アドレスと実際の主記憶の位置は、ページ表などを使って対応付けます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=29)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q062.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問62：仮想記憶方式。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2633,13 +2273,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "同じ日の時刻なら10時と12時の差は2時間と読めますが、12時が6時の2倍という意味はありません。ウの時刻は間隔尺度です。アの学年は順序尺度、イの血液型は名義尺度、エの睡眠時間は0時間を基準に比を考えられる比例尺度です。\n\n5時と10時の差は5時間です。ただし10時を5時の2倍とは言いません。基準の0時は、時間が存在しないという意味ではないためです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=30)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q063.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問63：データの尺度。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2675,13 +2309,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "イのRSSは、Webページの更新情報を見出し、リンク、要約などの形で配信する書式です。アは表示の体裁を指定するCSS、ウはブックマークを他者と共有するサービス、エはHTTPSなどで通信を保護する説明です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=30)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q064.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問64：RSS。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2717,13 +2345,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "アのインデックスは、列の値をもとに該当する行の位置を探せるようにした索引で、検索の負担を減らします。イの外部キーは他の表との参照関係、ウの主キーは行の一意な識別、エのスキーマは表や列などの構造を定義します。\n\n例えば本の最後の索引で、語句からページを知るように、データベースでも値から保存された行を探しやすくします。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=30)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q065.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問65：データ検索の高速化。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2760,12 +2382,6 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     "answer": "イ",
     "explanation": "失敗は時刻を問わないので、10:00:02の001（営業部）と08:50:42などの003（人事部）が該当します。09:00:00以前の成功には、08:55:48の002（システム部）と08:53:15の003が該当します。重複を除くと三部署のイです。アは人事部、ウはシステム部、エは営業部が抜けています。\n\n「又は」なので、失敗した記録か、時刻条件を満たす成功記録が一つでもあれば、その従業員の部署を含めます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=31)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q066.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問66：関係データベースの検索。問題本文・図表・選択肢。"
-    ],
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2777,7 +2393,13 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "ウ": "002は09:00以前に成功しているので、システム部が必要です。",
       "エ": "001は時刻が条件外でも失敗の条件は満たすので、営業部も該当します。"
     },
-    "explanationCoverage": "full"
+    "explanationCoverage": "full",
+    "imageUrls": [
+      "/questions/ip/2025-cbt-am/q066-table.webp"
+    ],
+    "imageAltTexts": [
+      "令和7年度 ITパスポート試験 問66のログイン記録表と部署表。"
+    ]
   },
   {
     "id": "ip-2025cbt-am-q67",
@@ -2801,13 +2423,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "イのGPUは多数の計算を並行して処理でき、画像を描画するための演算を担います。アのCGIはWebサーバと外部プログラムの連携、ウのGUIは画面上の部品を使う操作方式、エのUPSは停電時の電力供給を担う装置です。\n\n画面に立体を映すには、細かい点の色や位置をたくさん計算します。この種の計算をまとめて進める装置です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=32)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q067.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問67：描画処理用のハードウェア。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2843,13 +2459,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "ウのように、セキュリティ事故が起きたときに影響範囲を調べ、被害の拡大防止を支援するのがCSIRTの活動です。アは日常のシステム保守、イは組織全体の事業継続計画、エは入退室管理に関する独立した監査です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=32)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q068.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問68：CSIRTの活動。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2876,7 +2486,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "生体認証の精度"
     ],
     "difficulty": 3,
-    "question": "バイオメトリクス認証の他人受入率と本人拒否率に関する次の記述中のa，bに入れる字句の適切な組合せはどれか。",
+    "question": "バイオメトリクス認証の他人受入率と本人拒否率に関する次の記述中のa，bに入れる字句の適切な組合せはどれか。\n\nバイオメトリクス認証の認証精度において，他人受入率を低く抑えようとすると［a］が高くなり，本人拒否率を低く抑えようとすると［b］が高くなる。",
     "choices": {
       "ア": "a：安全性，b：可用性",
       "イ": "a：安全性，b：利便性",
@@ -2885,13 +2495,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "他人受入率が低いと他人を本人と誤認することが減り、安全性が高まります。本人拒否率が低いと本人が拒否されにくく、利便性が高まるのでイです。アは誤って拒否されにくいことを可用性とし、ウは二つの効果を逆にしています。エはその両方を取り違えています。\n\n照合の基準を厳しくすると他人を誤って通しにくくなりますが、本人も拒否されやすくなるため、二つの指標を分けて考えます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=32)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q069.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問69：生体認証の精度。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2927,13 +2531,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "エのバッファオーバーフローは、ソフトウェアが用意した領域を超えるデータを適切に扱えない欠陥に関わるため、修正パッチの適用で対処できます。アの総当たりとウのパスワードリスト攻撃は認証を保護する対策、イのソーシャルエンジニアリングは人へのなりすましなどへの対策が必要です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=33)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q070.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問70：パッチが有効な脅威。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -2960,7 +2558,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "携帯電話の周波数帯"
     ],
     "difficulty": 3,
-    "question": "携帯電話で用いられる電波に関する次の記述中のa，bに入れる字句の適切な組合せはどれか。",
+    "question": "携帯電話で用いられる電波に関する次の記述中のa，bに入れる字句の適切な組合せはどれか。\n\n電波には，周波数が［a］ほど回り込みやすくなり障害物の裏にも届きやすいという性質がある。日本国内の携帯電話で使用される周波数のうち，700［b］帯〜900［b］帯の周波数帯域はこの性質をもちつながりやすいことなどから，プラチナバンドと呼ばれている。",
     "choices": {
       "ア": "a：高い，b：GHz",
       "イ": "a：高い，b：MHz",
@@ -2969,13 +2567,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "周波数が低いほど障害物の裏に回り込みやすく、設問のプラチナバンドは700～900MHz帯なのでエです。アとイの「高い」は周波数と回り込みの関係が逆です。アとウのGHzでは700～900MHzを1,000倍した範囲になってしまいます。\n\n700～900 MHzは0.7～0.9 GHzです。低い周波数では波長が長く、建物の陰などにも回り込みやすくなります。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=33)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q071.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問71：携帯電話の周波数帯。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3002,7 +2594,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "デザインの四原則"
     ],
     "difficulty": 3,
-    "question": "見る人に意図が伝わりやすいデザインにするための四つの原則に関する次の記述中のa，bに入れる字句の適切な組合せはどれか。",
+    "question": "見る人に意図が伝わりやすいデザインにするための四つの原則に関する次の記述中のa，bに入れる字句の適切な組合せはどれか。\n\n［四つの原則］\n近接　：互いに関連する要素は近づけてグループにする。\n［a］：要素を意図したルールに基づき配置する。\n反復　：要素ごとにデザインルールを繰り返す。\n［b］：要素ごとの大小や強弱などの違いを明確にする。",
     "choices": {
       "ア": "a：整列，b：価値",
       "イ": "a：整列，b：対比",
@@ -3011,13 +2603,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "一定のルールに沿って要素をそろえるaは整列、大小や強弱の違いを際立たせるbは対比なのでイです。アとウの「価値」は強弱を付ける原則の名称ではなく、ウとエの「操作」は要素を規則的に配置する原則を表していません。\n\n例えば左端をそろえれば項目のまとまりが分かり、見出しだけ太く大きくすれば本文との違いが伝わります。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=34)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q072.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問72：デザインの四原則。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3044,7 +2630,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "Webサービスへの攻撃"
     ],
     "difficulty": 3,
-    "question": "Webサービスを狙った攻撃に関する記述と攻撃の名称の適切な組合せはどれか。",
+    "question": "Webサービスを狙った攻撃に関する記述と攻撃の名称の適切な組合せはどれか。\n\na Web サービスが利用しているソフトウェアに脆弱性の存在が判明したとき，その修正プログラムが提供される前に，この脆弱性を突いて攻撃する。\nb 複数のコンピュータから大量のパケットを一斉に送り付けることによって，Web サービスを正常に提供できなくさせる。\nc 理論的にあり得るパスワードのパターンを順次試すことによって，正しいパスワードを見つけ，攻撃対象の Web サービスに侵入する。",
     "choices": {
       "ア": "a：DDoS攻撃，b：ゼロデイ攻撃，c：ブルートフォース攻撃",
       "イ": "a：DDoS攻撃，b：ブルートフォース攻撃，c：ゼロデイ攻撃",
@@ -3053,13 +2639,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "aの修正前の脆弱性を狙う攻撃はゼロデイ、bの大量通信で提供を妨げる攻撃はDDoS、cの候補を網羅する攻撃はブルートフォースなのでウです。アとイはaをDDoSとしています。イとエはbをパスワードの試行であるブルートフォースと取り違えています。\n\n被害の種類を見分けます。修正が間に合わない脆弱性、サービスの可用性低下、認証の試行はそれぞれ異なる問題です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=35)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q073.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問73：Webサービスへの攻撃。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3095,13 +2675,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "アのデジタルフォレンジックスは、事件や紛争に備え、削除された記録などの電子的な証拠を収集・保全して分析します。イは脆弱性を検証する侵入テスト、ウは公衆回線を使う仮想専用網、エはデジタル署名に関する説明です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=35)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q074.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問74：デジタルフォレンジックス。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3128,7 +2702,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "半導体メモリの記憶媒体"
     ],
     "difficulty": 3,
-    "question": "次の記憶媒体のうち，記憶素子として半導体メモリを用いているものだけを全て挙げたものはどれか。",
+    "question": "次の記憶媒体のうち，記憶素子として半導体メモリを用いているものだけを全て挙げたものはどれか。\n\na　CD-ROM\nb　DVD-RAM\nc　RAM\nd　SSD\ne　USBメモリ",
     "choices": {
       "ア": "a，b，c",
       "イ": "a，b，e",
@@ -3137,13 +2711,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "半導体の記憶素子を使うのはRAM（c）、SSD（d）、USBメモリ（e）なのでウです。アとイに含まれるCD-ROM（a）とDVD-RAM（b）はディスクを光学的に読み取る記憶媒体です。エは半導体メモリを使うSSDが抜けています。\n\n揮発性のRAMと、不揮発性フラッシュを用いるSSDやUSBメモリは、どちらも半導体素子に情報を記憶します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=36)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q075.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問75：半導体メモリの記憶媒体。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3180,12 +2748,6 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     "answer": "ウ",
     "explanation": "税込価格は税抜価格×(1＋税率)です。C4から下へ複写するとき、価格のB4はB5、B6と移動し、税率のB$1は1行目のままである必要があるのでウです。アとイは価格の行を4に固定しており、イとエは複写すると税率の参照先も移動します。\n\n縦に複写するときは、行番号の前にあるドル記号だけが行を固定します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=36)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q076.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問76：表計算の複写と参照。問題本文・図表・選択肢。"
-    ],
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3198,7 +2760,13 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "ウ": "C5ではB5、C6ではB6を参照します。税率はB$1なので1行目に固定されます。",
       "エ": "価格は各行へずれますが、税率もB2、B3へずれてしまいます。"
     },
-    "explanationCoverage": "full"
+    "explanationCoverage": "full",
+    "imageUrls": [
+      "/questions/ip/2025-cbt-am/q076-table.webp"
+    ],
+    "imageAltTexts": [
+      "令和7年度 ITパスポート試験 問76の消費税率と商品ごとの税抜価格を示すワークシート。"
+    ]
   },
   {
     "id": "ip-2025cbt-am-q77",
@@ -3222,13 +2790,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "イのIDSはネットワーク通信などを監視し、侵入の兆候を検知して通知します。アのDMZはインターネットと内部ネットワークの間に置く領域、ウのアンチパスバックは入退室の権限の使い回しを抑える仕組み、エのボットは自動で処理を実行するプログラムです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=37)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q077.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問77：不正アクセスの検知。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3255,7 +2817,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "擬似言語の繰返し処理"
     ],
     "difficulty": 3,
-    "question": "手続calcMod3を呼び出したときの出力はどれか。",
+    "question": "手続calcMod3を呼び出したときの出力はどれか。\n\n【プログラム】\n```\n○calcMod3()\n  整数型: totalValue, i\n  totalValue ← 0\n  for (i を 1 から 7 まで 1 ずつ増やす)\n    if (i ÷ 3 の余り が 0 と等しい)\n      totalValue ← totalValue + i\n    endif\n  endfor\n  totalValue を出力する\n```",
     "choices": {
       "ア": "2",
       "イ": "3",
@@ -3264,13 +2826,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "iを1から7まで増やし、3で割った余りが0のときだけ加えます。加えるのはi＝3とi＝6で、0＋3＋6＝9を最後に出力するためエです。アの2は条件を満たす回数、イの3は途中の合計です。ウの7は最後に調べる値ですが、3で割り切れません。\n\n条件式に合う回数ではなく、条件に合うiそのものを累積する処理です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=37)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q078.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問78：擬似言語の繰返し処理。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3307,13 +2863,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "アのサムネイルは、画像や文書の中身を縮小した見本です。イのアイコンはファイルや機能を示す記号、ウのアバターは利用者の分身となるキャラクター、エのアーカイブは複数のファイルを一つにまとめたものです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=37)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q079.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問79：サムネイル。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3349,13 +2899,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "ウの基盤モデルは、大規模かつ幅広いデータで事前に学習し、指示や追加学習などで複数の用途に適応できます。アはデータへの注釈付け、イは専門家の知識などを用いて特定分野で判断するシステム、エは画像処理などに使われるニューラルネットワークの構造です。\n\n最初に多くの種類の情報で訓練し、広い用途に使える土台を作ります。その後、例えば文章の要約といった仕事に合わせて調整できます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=38)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q080.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問80：幅広い用途に適応できるAIモデル。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3391,13 +2935,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "エのOCRは、画像中の文字を認識し、編集や検索ができる文字データに変換します。アのCCDは光を受けて画像を取り込む撮像素子、イのDVIは映像を接続する規格、ウのGPUは画像処理などのための演算装置です。\n\n紙の画像を見て、印刷や手書きの形がどの文字かを識別します。結果は検索や編集ができる文字データになります。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=38)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q081.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問81：画像からの文字認識。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3433,13 +2971,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "ウのレプリケーションは、別のデータベースに複製し、その後の更新も反映して内容を同期します。アのアーカイブはデータの長期保管、イのバックアップは障害時に復元するための保存、エのロールバックは処理前の状態への巻戻しです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=38)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q082.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問82：データベースの複製と同期。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3466,7 +2998,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "ISMSとPDCA"
     ],
     "difficulty": 3,
-    "question": "ISMSの運用にPDCAモデルを採用している組織において，サーバ監視に関する次の作業を実施する。各作業とPDCAモデルの各フェーズの組合せとして，適切なものはどれか。",
+    "question": "ISMSの運用にPDCAモデルを採用している組織において，サーバ監視に関する次の作業を実施する。各作業とPDCAモデルの各フェーズの組合せとして，適切なものはどれか。\n\n【作業】\n(1) サーバ監視の具体的な目的及び手順を定める。\n(2) サーバ監視の作業内容を第三者が客観的に評価する。\n(3) 定められている手順に従ってサーバを監視する。\n(4) 発見された問題点の是正処置として、サーバの監視方法を変更する。",
     "choices": {
       "ア": "P：(1)，D：(2)，C：(3)，A：(4)",
       "イ": "P：(1)，D：(2)，C：(4)，A：(3)",
@@ -3475,13 +3007,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "目的と手順を定める(1)がPlan、それに従って監視する(3)がDo、結果を客観的に評価する(2)がCheck、問題を是正して監視方法を変える(4)がActなのでウです。アとイは評価を実行段階に置き、イとエは是正を評価段階に置いています。\n\n監視の結果を評価する段階と、評価で分かった問題を是正する段階とを分けます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=39)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q083.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問83：ISMSとPDCA。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3517,13 +3043,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "イのように情報セキュリティ方針には、ISMSを継続的に改善するという約束を含めます。アは必要な外部の利害関係者への伝達を除外しています。ウは適用する組織全体に対する方針を部門だけに限定し、エは経営層が定める方針を現場だけで承認するとしています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=39)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q084.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問84：情報セキュリティ方針。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3559,13 +3079,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "初期の誤り率は100%－30%＝70%です。1回後は70%×0.95＝66.5%で正解率33.5%なので、アの1回では不足します。2回後は66.5%×0.95＝63.175%で正解率36.825%となり、35%を超えるのでイです。ウの3回とエの4回は最少回数を超えます。\n\n低下するのは正解率ではなく誤り率です。前回の誤り率に毎回0.95を掛けてから、100％との差を取ります。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=40)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q085.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問85：学習による誤り率の低下。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3595,20 +3109,14 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     "difficulty": 3,
     "question": "動物が写っている大量の画像から犬や猫などの特徴を自動的に抽出して，動物の種類を識別できるようにするAIの技術はどれか。",
     "choices": {
-      "ア": "ラーニング",
+      "ア": "e-ラーニング",
       "イ": "アクティブラーニング",
       "ウ": "アダプティブラーニング",
       "エ": "ディープラーニング"
     },
     "answer": "エ",
-    "explanation": "エのディープラーニングは、多層のニューラルネットワークを用い、画像の識別に役立つ特徴も学習します。アのラーニングは学習一般を表します。イのアクティブラーニングとウのアダプティブラーニングは、設問の多層モデルによる特徴抽出を指す名称ではありません。\n\nたくさんの画像から、色の境目や形のような特徴を学びます。それらを組み合わせ、犬か猫かを見分けるのに使います。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=40)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q086.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問86：画像の特徴を自動抽出する学習。問題本文・図表・選択肢。"
-    ],
+    "explanation": "エのディープラーニングは、多層のニューラルネットワークを用い、画像の識別に役立つ特徴も学習します。アのe-ラーニングは、電子教材などを使って人が学ぶ方法です。イのアクティブラーニングとウのアダプティブラーニングは、設問の多層モデルによる特徴抽出を指す名称ではありません。\n\nたくさんの画像から、色の境目や形のような特徴を学びます。それらを組み合わせ、犬か猫かを見分けるのに使います。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=40)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3616,7 +3124,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     "lastUpdated": "2026-11-18",
     "choiceExplanations": {
       "ア": "eラーニングは、インターネットなどを使って人が学習する方法です。",
-      "イ": "ここでのアクティブラーニングは、学習者が考えたり話し合ったりする学び方です。",
+      "イ": "AIでいうアクティブラーニングでは、モデルの学習に役立つデータを選んで追加でラベル付けします。画像の特徴を多層のニューラルネットワークで学ぶ技術の名称はディープラーニングです。",
       "ウ": "人の学習の進み具合に合わせて、出す教材や問題を変えます。",
       "エ": "たくさんの画像から、色の境目や形のような特徴を学びます。それらを組み合わせ、犬か猫かを見分けるのに使います。"
     },
@@ -3644,13 +3152,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "ウのように有効期限が残っていても失効させた証明書が、CRLに載ります。例えば対応する秘密鍵の漏えいが判明した場合です。アの有効期限切れは証明書の記載で確認でき、イの有効期間が無期限であることやエの有効期間の延長は失効リストへの掲載条件ではありません。\n\nCRL（Certificate Revocation List）は、認証局が証明書の有効期間途中での失効を通知するための一覧です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=40)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q087.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問87：CRLへの掲載条件。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3686,13 +3188,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "イはICカードで部屋に入れる人を制御するため、場所への接近を制限する物理的対策です。アは通信の監視や遮断、エはアカウントの削除という技術的対策です。ウは守秘契約や教育による人的対策です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=41)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q088.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問88：物理的セキュリティ対策。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3719,7 +3215,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "暗号化したメッセージの復号"
     ],
     "difficulty": 3,
-    "question": "Aさんは，Bさんから次の4種類のメッセージを受け取った。Aさんが，受け取ったメッセージを復号して読むことができるものだけを全て挙げたものはどれか。",
+    "question": "Aさんは，Bさんから次の4種類のメッセージを受け取った。Aさんが，受け取ったメッセージを復号して読むことができるものだけを全て挙げたものはどれか。\n\na　AさんとBさんとの共通鍵で暗号化したメッセージ\nb　Aさんの公開鍵で暗号化したメッセージ\nc　Bさんの公開鍵で暗号化したメッセージ\nd　Bさんの秘密鍵で暗号化したメッセージ",
     "choices": {
       "ア": "a，b，d",
       "イ": "a，c，d",
@@ -3728,13 +3224,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "設問の鍵の対応では、aはAさんも持つ共通鍵、bはAさん自身の秘密鍵、dはBさんの公開鍵で処理できるのでアです。イとエに含まれるcにはBさんの秘密鍵が必要で、Aさんは持っていません。ウは処理できるaを落としています。dのような鍵の向きは署名の検証に対応し、内容を秘密にするものではありません。\n\n設問では、各メッセージに対してAが対応する鍵を持っているかを確かめます。dの処理は、現実の署名方式では内容の秘匿とは別の目的です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=41)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q089.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問89：暗号化したメッセージの復号。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3770,13 +3260,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "エのWPA2は無線通信を暗号化し、WEPより強い保護を提供します。アのAPIはソフトウェア間のインタフェースで、無線LANの識別名はSSIDです。イのSSHは遠隔操作などの通信を保護する仕組みです。ウの接続制限はMACアドレスフィルタリングで、VPNは仮想専用網を構成します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=42)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q090.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問90：無線LANのセキュリティ。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3812,13 +3296,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "エ",
     "explanation": "PCの持出しを厳しく管理して紛失や盗難の可能性を下げるエは、リスク低減です。アとイの四つの対応は状況に応じて選ぶもので、決まった順序はありません。ウの保険は、損失の負担を保険会社に移すリスク移転です。\n\n同じPC紛失のリスクでも、持出しを禁止すれば回避、持出し管理を強化すれば低減、損失を保険で補えば移転です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=42)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q091.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問91：リスク対応の選択。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3854,13 +3332,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "アではネットワークから切り離したバックアップを確保するため、被害を受けたファイルサーバを復元できます。イの多要素認証とエのログイン失敗時のロックは認証の保護、ウのディスク暗号化はデータの機密性を高める対策で、使えなくなったファイルの復元には使えません。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=43)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q092.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問92：ランサムウェアの損害軽減。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3896,13 +3368,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "ウの脅威は、情報資産に損害をもたらす原因となるものです。アの攻撃者が付け込む弱点は脆弱性です。イは被害の確率と規模で捉えるリスク、エは攻撃によって損害が生じる可能性に着目した記述です。\n\n例えば、火災は機器や保存した記録を失う原因になるので、脅威です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=43)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q093.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問93：情報セキュリティの脅威。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3938,13 +3404,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "イ",
     "explanation": "各装置の故障が独立なら、1台が止まる確率は1－0.9＝0.1で、n台並列の稼働率は1－0.1のn乗です。アの2台では1－0.01＝0.99、イの3台では1－0.001＝0.999です。ウの4台とエの5台は目標を上回りますが、必要な最少台数は3台です。\n\n稼働率の和を取るのではなく、全台が同時に停止する確率を計算して1から引きます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=43)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q094.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問94：並列システムの稼働率。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -3981,13 +3441,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "ウは業務に必要なデータ項目とその関連を整理するため、データベースの設計におけるデータ分析です。アは蓄積済みのデータからの情報抽出、イは条件に合う行を選ぶ検索、エは大量のデータから知見を発見する分析です。\n\n例えば、注文と商品をどの番号で結び付けるかを考えます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=44)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q095.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問95：データベース設計のデータ分析。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -4014,7 +3468,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "OSS"
     ],
     "difficulty": 3,
-    "question": "OSS（Open Source Software）に関する次の記述のうち，適切なものだけを全て挙げたものはどれか。",
+    "question": "OSS（Open Source Software）に関する次の記述のうち，適切なものだけを全て挙げたものはどれか。\n\na　個人だけではなく，企業や団体が開発したソフトウェアもある。\nb　著作権が放棄されている。\nc　入手したソフトウェアは，自由に再配布してもよい。",
     "choices": {
       "ア": "a，b",
       "イ": "a，b，c",
@@ -4023,13 +3477,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "企業や団体が開発したOSSもあるaと、ライセンス条件に従い再配布できるcが適切なのでウです。著作権者がライセンスで利用や再配布を許諾しており、著作権を放棄するbは誤りです。ア、イ、エにはいずれもbが含まれます。\n\nライセンスが使用・改変・再配布を認めることと、権利者が著作権を手放すことは別です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=44)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q096.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問96：OSS。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -4056,7 +3504,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "可用性が損なわれた事象"
     ],
     "difficulty": 3,
-    "question": "情報セキュリティにおいて，可用性が損なわれた事象だけを全て挙げたものはどれか。",
+    "question": "情報セキュリティにおいて，可用性が損なわれた事象だけを全て挙げたものはどれか。\n\na　関連取引先との電子決済システムがDoS攻撃を受け，処理ができなくなった。\nb　顧客情報管理システムの顧客情報が誤った内容のまま運用されていた。\nc　社内のサーバに不正侵入されて，社外秘の情報が漏えいした。",
     "choices": {
       "ア": "a",
       "イ": "a，b",
@@ -4065,13 +3513,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "aは決済システムが使えなくなっており、利用できることを指す可用性が損なわれています。aだけのアが適切です。イとウのbは誤ったデータによる完全性の問題、ウとエのcは社外秘の漏えいによる機密性の問題です。\n\n可用性では、権限のある利用者が必要な時に情報やサービスを利用できるかを見ます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=44)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q097.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問97：可用性が損なわれた事象。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -4098,7 +3540,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "整列手順の実行回数"
     ],
     "difficulty": 3,
-    "question": "4個の要素から成るデータの並びを，次の手順を繰り返して昇順に整列するとき，整列が終了するまでに(1)から(3)の一連の手順は，何回実行されるか。ここで，最初はデータの並び全体を整列対象とする。",
+    "question": "4個の要素から成るデータの並びを，次の手順を繰り返して昇順に整列するとき，整列が終了するまでに(1)から(3)の一連の手順は，何回実行されるか。ここで，最初はデータの並び全体を整列対象とする。\n\nデータの並び：［27, 42, 33, 12］\n［手順］\n(1)　整列対象中の要素の最大の値を選び，最後の要素と入れ替える。\n(2)　最後の要素を整列対象から外す。\n(3)　整列対象に要素が1個以上残っていれば，(1)から(3)の一連の手順を実行する。\n残っていなければ，整列完了なので終了する。",
     "choices": {
       "ア": "2",
       "イ": "3",
@@ -4107,13 +3549,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "最大値を対象の末尾に移すと、並びは1回目に[27, 12, 33, 42]、2回目は33が既に末尾なので同じ並び、3回目に[12, 27, 33, 42]となります。1個残っていても実行する条件なので4回目を行い、ウです。アの2回とイの3回では対象が残り、エの5回目に入る時点では対象がありません。\n\n手順の終了条件は未処理の対象がなくなることです。見た目が昇順になった時点とは区別します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=45)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q098.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問98：整列手順の実行回数。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -4141,7 +3577,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "擬似言語の条件分岐"
     ],
     "difficulty": 3,
-    "question": "関数calculateAmountOfPrizeは，業務改善の効果における改善額と短縮期間を，それぞれimprovementとperiodで受け取り，賞金額を戻り値とする。改善額が20万円で短縮期間が3日の業務改善と，改善額が5万円で短縮期間が14日の業務改善があった。この二つの賞金額の合計は何円か。ここで，改善額と短縮期間の値はそれぞれ0以上とする。",
+    "question": "関数calculateAmountOfPrizeは，業務改善の効果における改善額と短縮期間を，それぞれimprovementとperiodで受け取り，賞金額を戻り値とする。改善額が20万円で短縮期間が3日の業務改善と，改善額が5万円で短縮期間が14日の業務改善があった。この二つの賞金額の合計は何円か。ここで，改善額と短縮期間の値はそれぞれ0以上とする。\n\n[プログラム]\n```\n○整数型: calculateAmountOfPrize(整数型: improvement, // 改善額(円)\n                            整数型: period) // 短縮期間(日)\n  整数型: prize // 賞金額(円)\n  if (improvement が 100000 より小さい)\n    if (period が 7 より小さい)\n      prize ← 500\n    else\n      prize ← 1000\n    endif\n  else\n    if (period が 7 より小さい)\n      prize ← 2000\n    else\n      prize ← 5000\n    endif\n  endif\n  return prize\n```",
     "choices": {
       "ア": "1,000",
       "イ": "1,500",
@@ -4150,13 +3586,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ウ",
     "explanation": "20万円は10万円以上で、3日は7日未満なので2,000円です。5万円は10万円未満で、14日は7日以上なので1,000円です。合計は2,000＋1,000＝3,000円でウです。アは後者だけ、イは20万円側を10万円未満と誤って判定し500円にした場合で、エは2件の短縮期間を逆に判定したときの合計です。\n\n各案件で改善額と短縮期間を独立に判定し、当てはまる一つの金額を求めてから合計します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=46)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q099.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問99：擬似言語の条件分岐。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
@@ -4193,13 +3623,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
     },
     "answer": "ア",
     "explanation": "アのSMS認証では、登録した電話番号宛てのコードを受け取れる機器の所持を確認します。イの虹彩は身体的特徴、ウの筆跡や筆圧は行動的特徴を使う生体認証です。エは利用者が覚えている答えを使う知識による認証です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=47)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/ip/2025-cbt-am/q100.webp"
-    ],
-    "imageAltTexts": [
-      "令和7年度 ITパスポート試験 公開問題 問100：所有物による認証。問題本文・図表・選択肢。"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
     "sourceAnswerUrl": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
     "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",

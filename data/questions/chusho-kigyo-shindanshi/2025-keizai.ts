@@ -294,13 +294,13 @@ export const CHUSHO_2025_A_QUESTIONS: Question[] = [
     "answer": [
       "ウ"
     ],
-    "explanation": "正答はウ。aは正。完全雇用所得YFと45度線ASの交点Eの高さがOJである。 bは誤。現実のGDPはAD0とASの交点Fで決まり、その高さはOLであってOKではない。 cは正。YFでの総供給OJと総需要OKの差JKがデフレ・ギャップである。 dは誤。ADの傾きはFH/EHであり、記述のEH/FHはその逆数である。",
+    "explanation": "正答はウ。aは正。完全雇用所得YFと45度線ASの交点Eの高さがOJである。 bは誤。現実のGDPはAD0とASの交点Fで決まり、その高さはOLであってOKではない。 cは正。YFでの総供給OJと総需要OKの差JKがデフレ・ギャップである。 dは誤。GDPがY0からYFへ増えるとき、横方向の増分はFH、総需要AD₀の縦方向の増分はKLである。したがって限界消費性向はAD₀の傾きKL/FH（＝KL/JL）である。EHとFHは45度線上の点F・Eの高さの差と横方向の差なので等しく、EH/FHは1になる。",
     "choiceExplanations": {
       "ア": "正誤の指定が違うのはb。b：現実のGDPはAD0とASの交点Fで決まり、その高さはOLであってOKではない。",
-      "イ": "正誤の指定が違うのはb,c,d。b：現実のGDPはAD0とASの交点Fで決まり、その高さはOLであってOKではない。 c：YFでの総供給OJと総需要OKの差JKがデフレ・ギャップである。 d：ADの傾きはFH/EHであり、記述のEH/FHはその逆数である。",
-      "ウ": "組み合わせは一致する。a：完全雇用所得YFと45度線ASの交点Eの高さがOJである。 b：現実のGDPはAD0とASの交点Fで決まり、その高さはOLであってOKではない。 c：YFでの総供給OJと総需要OKの差JKがデフレ・ギャップである。 d：ADの傾きはFH/EHであり、記述のEH/FHはその逆数である。",
+      "イ": "正誤の指定が違うのはb,c,d。b：現実のGDPはAD0とASの交点Fで決まり、その高さはOLであってOKではない。 c：YFでの総供給OJと総需要OKの差JKがデフレ・ギャップである。 d：GDPがY0からYFへ増えるとき、横方向の増分はFH、総需要AD₀の縦方向の増分はKLである。したがって限界消費性向はAD₀の傾きKL/FH（＝KL/JL）である。EHとFHは45度線上の点F・Eの高さの差と横方向の差なので等しく、EH/FHは1になる。",
+      "ウ": "組み合わせは一致する。a：完全雇用所得YFと45度線ASの交点Eの高さがOJである。 b：現実のGDPはAD0とASの交点Fで決まり、その高さはOLであってOKではない。 c：YFでの総供給OJと総需要OKの差JKがデフレ・ギャップである。 d：GDPがY0からYFへ増えるとき、横方向の増分はFH、総需要AD₀の縦方向の増分はKLである。したがって限界消費性向はAD₀の傾きKL/FH（＝KL/JL）である。EHとFHは45度線上の点F・Eの高さの差と横方向の差なので等しく、EH/FHは1になる。",
       "エ": "正誤の指定が違うのはa,b。a：完全雇用所得YFと45度線ASの交点Eの高さがOJである。 b：現実のGDPはAD0とASの交点Fで決まり、その高さはOLであってOKではない。",
-      "オ": "正誤の指定が違うのはa,b,c,d。a：完全雇用所得YFと45度線ASの交点Eの高さがOJである。 b：現実のGDPはAD0とASの交点Fで決まり、その高さはOLであってOKではない。 c：YFでの総供給OJと総需要OKの差JKがデフレ・ギャップである。 d：ADの傾きはFH/EHであり、記述のEH/FHはその逆数である。"
+      "オ": "正誤の指定が違うのはa,b,c,d。a：完全雇用所得YFと45度線ASの交点Eの高さがOJである。 b：現実のGDPはAD0とASの交点Fで決まり、その高さはOLであってOKではない。 c：YFでの総供給OJと総需要OKの差JKがデフレ・ギャップである。 d：GDPがY0からYFへ増えるとき、横方向の増分はFH、総需要AD₀の縦方向の増分はKLである。したがって限界消費性向はAD₀の傾きKL/FH（＝KL/JL）である。EHとFHは45度線上の点F・Eの高さの差と横方向の差なので等しく、EH/FHは1になる。"
     },
     "explanationCoverage": "full",
     "hasImage": true,
@@ -972,12 +972,18 @@ export const CHUSHO_2025_A_QUESTIONS: Question[] = [
       "オ": "組み合わせは一致する。a：自由貿易価格Pfでの国内供給量はQ1であり、Q4は国内需要量である。 b：閉鎖経済価格PcからPfへの低下により消費者余剰が四角形PcPfIBだけ増える。 c：閉鎖経済との比較はPcを使う必要があり、関税後価格Pdを使ったPdPfFCではない。 d：消費者の増加分から生産者の減少分を引くと、三角形BFIだけ社会的余剰が増える。"
     },
     "explanationCoverage": "full",
-    "hasImage": false,
-    "sourcePdfUrl": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/A1JI2025.pdf",
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/A1JI2025.pdf#page=23",
     "sourceAnswerUrl": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/2025a.pdf",
     "sourceAttribution": "出典：一般社団法人日本中小企業診断士協会連合会「令和7年度 第1次試験 経済学・経済政策」第18問 設問1（問題・正答）。解説は過去問AIの独自作成。",
     "lastUpdated": "2026-10-11",
     "part": "1",
+    "imageUrls": [
+      "/images/questions/chusho-kigyo-shindanshi/2025/keizai/2025-keizai-q18.png"
+    ],
+    "imageAltTexts": [
+      "縦軸を価格、横軸を数量とする関税の図。需要曲線Dと供給曲線S、価格Pc・Pd・Pf、数量Q1～Q4、各交点を示す。"
+    ],
     "license": "JF-CMCA-attributed"
   },
   {
@@ -1014,12 +1020,18 @@ export const CHUSHO_2025_A_QUESTIONS: Question[] = [
       "オ": "正誤の指定が違うのはa,b,d。a：輸入=国内需要−国内供給であり、供給増Q1Q2と需要減Q3Q4の合計だけ輸入が減る。 b：価格上昇PfからPdで消費者余剰は四角形PdPfIEだけ減少する。 d：厚生損失は生産と消費の二つの三角形の合計で、政府収入を含む四角形CFIE全体ではない。"
     },
     "explanationCoverage": "full",
-    "hasImage": false,
-    "sourcePdfUrl": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/A1JI2025.pdf",
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/A1JI2025.pdf#page=23",
     "sourceAnswerUrl": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/2025a.pdf",
     "sourceAttribution": "出典：一般社団法人日本中小企業診断士協会連合会「令和7年度 第1次試験 経済学・経済政策」第18問 設問2（問題・正答）。解説は過去問AIの独自作成。",
     "lastUpdated": "2026-10-11",
     "part": "2",
+    "imageUrls": [
+      "/images/questions/chusho-kigyo-shindanshi/2025/keizai/2025-keizai-q18.png"
+    ],
+    "imageAltTexts": [
+      "縦軸を価格、横軸を数量とする関税の図。需要曲線Dと供給曲線S、価格Pc・Pd・Pf、数量Q1～Q4、各交点を示す。"
+    ],
     "license": "JF-CMCA-attributed"
   },
   {
