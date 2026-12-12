@@ -39,6 +39,10 @@ import { ES_2023_AUTUMN_PM1_QUESTIONS } from "./2023-autumn-pm1";
 
 
 import cxK6ChoiceExplanations from "./choice-explanations-cx-k6.json";
+import am2ChoiceExplanations2019 from "./choice-explanations-2019-am2.json";
+import am2ChoiceExplanations2016 from "./choice-explanations-2016-am2.json";
+import am2ChoiceExplanations2017 from "./choice-explanations-2017-am2.json";
+import am2ChoiceExplanations2018 from "./choice-explanations-2018-am2.json";
 
 
 import official2025Autumn from "./2025-autumn-pm1-official-qb1.json";
@@ -62,7 +66,7 @@ const RAW_ES_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQ
 // Keep independent overlays ordered, after the official question corrections.
 const CHOICE_EXPLANATION_OVERLAYS: unknown[] = [cxK6ChoiceExplanations];
 
-export const ES_QUESTIONS: Question[] = appendReplenishedQuestions([...CHOICE_EXPLANATION_OVERLAYS.reduce<Question[]>(
+const REPLENISHED_ES_QUESTIONS = appendReplenishedQuestions([...CHOICE_EXPLANATION_OVERLAYS.reduce<Question[]>(
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
   applyIpaCorrections("es", RAW_ES_QUESTIONS),
 ), ...official2025Autumn as Question[]], [
@@ -83,3 +87,10 @@ export const ES_QUESTIONS: Question[] = appendReplenishedQuestions([...CHOICE_EX
   official2019SpringAm2,
   official2018SpringAm2,
 ]);
+
+export const ES_QUESTIONS = [
+  am2ChoiceExplanations2019,
+  am2ChoiceExplanations2018,
+  am2ChoiceExplanations2017,
+  am2ChoiceExplanations2016,
+].reduce(applyChoiceExplanationOverlay, REPLENISHED_ES_QUESTIONS);
