@@ -1,3 +1,5 @@
+import { isAcceptedAnswer, isCompleteSelectionCorrect, requiredSelectionCount } from "@/lib/questions/answers";
+import type { Question } from "@/lib/questions/types";
 import { configuredPracticeSessionLabel, parsePracticeSession } from "@/lib/questions/practice-session";
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -37,6 +39,7 @@ describe("長野県教員採用選考 2026年実施", () => {
     "senmon-koko-sugaku": 25,
     "senmon-koko-rika": 84,
     "senmon-koko-komin": 77,
+    "senmon-koko-chireki": 94,
   })) {
     it(`${session}の通し番号と公式小問番号の重複を防ぐ`, () => {
       const rows = questions.filter((q) => q.session === session);
@@ -70,4 +73,16 @@ it("特別支援学校の科目を選択でき、公式の解答欄順に並ぶ"
     "○○××○カイオエ地域情報活用解決人生特色選定保持コミュニケーション" +
     "カクアオキイウアウキケアオ○×○×",
   );
+});
+
+it("高校地理歴史の選択3問9は訂正後の3肢のうち1肢で正解とする", () => {
+  const rows = papers.filter((q) => q.year === 2026 && q.session === "senmon-koko-chireki");
+  const single = rows.find((q) => q.officialQuestionLabel === "選択3問9") as Question;
+  expect(requiredSelectionCount(single)).toBe(1);
+  for (const key of ["ア", "イ", "エ"]) expect(isAcceptedAnswer(single.answer, key)).toBe(true);
+  expect(isAcceptedAnswer(single.answer, "ウ")).toBe(false);
+  const pair = rows.find((q) => q.officialQuestionLabel === "選択4問3") as Question;
+  expect(requiredSelectionCount(pair)).toBe(2);
+  expect(isCompleteSelectionCorrect(pair.answer, ["ア"], pair.requiredSelections)).toBe(false);
+  expect(isCompleteSelectionCorrect(pair.answer, ["イ", "ア"], pair.requiredSelections)).toBe(true);
 });
