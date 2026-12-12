@@ -7,6 +7,9 @@ import paper2026Am1 from "./2026-am1.json";
 import paper2026Am2 from "./2026-am2.json";
 import paper2026Pm from "./2026-pm.json";
 import paper2024Am1 from "./2024-am1.json";
+import explanations from "./explanations.json";
+
+const publishedExplanations: Readonly<Record<string, string>> = explanations;
 
 // Originals include documented source corrections. Only the study export is public.
 // Q18 remains private until its official-answer/legal interpretation conflict is resolved.
@@ -27,5 +30,10 @@ if (special.length !== 1 || special[0].id !== "kenchiku-setsubishi-2026-annual-a
 }
 export const KENCHIKU_SETSUBISHI_QUESTIONS: Question[] = materials;
 
-export const KENCHIKU_SETSUBISHI_STUDY_QUESTIONS = materials.filter((q) => q.assessmentMode !== "reference-only");
+export const KENCHIKU_SETSUBISHI_STUDY_QUESTIONS = materials
+  .filter((q) => q.assessmentMode !== "reference-only")
+  .map((q) => {
+    const explanation = publishedExplanations[q.id];
+    return explanation ? { ...q, explanation } : q;
+  });
 export const KENCHIKU_SETSUBISHI_REFERENCE_QUESTIONS = special;
