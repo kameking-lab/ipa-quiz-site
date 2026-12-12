@@ -1,0 +1,1 @@
+- kuukiatsu-kumitate1-2025-late-gakka-b-022 ／ 問題文「抵抗値として、正しい」→「抵抗値として正しい」。
