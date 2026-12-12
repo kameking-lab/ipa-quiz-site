@@ -16,8 +16,24 @@ describe("PR759 partial adoption against current main", () => {
     const previous = RINSHO_KENSAGISHI_QUESTIONS.filter(q => baseline.has(q.id));
     expect(incoming).toHaveLength(9);
     expect(previous).toHaveLength(106);
-    // The receipt predates the explanation additions. Pin both the receipt and the updated records.
-    expect(receipt.baselineSha256).toBe("0fab6a2c10c15770c7a447c9d0ffb0a577765b4fb00f0133020b6c8435aa7bee");
+    // These eight records gained a final explanation after the original receipt.
+    const originalLengths = new Map([
+      ["rinsho-kensagishi-2025-annual-pm-q10", 76],
+      ["rinsho-kensagishi-2025-annual-am-q30", 77],
+      ["rinsho-kensagishi-2025-annual-pm-q98", 73],
+      ["rinsho-kensagishi-2026-annual-am-q25", 79],
+      ["rinsho-kensagishi-2026-annual-am-q28", 74],
+      ["rinsho-kensagishi-2026-annual-am-q49", 72],
+      ["rinsho-kensagishi-2026-annual-am-q6", 76],
+      ["rinsho-kensagishi-2026-annual-pm-q51", 69],
+    ]);
+    const originals = previous.map(q => {
+      const length = originalLengths.get(q.id);
+      if (length === undefined) return q;
+      expect(q.explanation.length, q.id).toBeGreaterThanOrEqual(80);
+      return { ...q, explanation: q.explanation.slice(0, length) };
+    });
+    expect(createHash("sha256").update(JSON.stringify(originals)).digest("hex")).toBe(receipt.baselineSha256);
     expect(createHash("sha256").update(JSON.stringify(previous)).digest("hex")).toBe(
       "34b6b412d432a048bf0b9cd686ea7ad953946764ef61f93845c3357870348014",
     );
