@@ -23,14 +23,20 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "職責、信用又は品位を害する行為の禁止、必要な知識・技能の維持向上という三つの規定に分けて、空欄の語句を確認します。",
+    "explanation": "出題当時の基準では、建築物の質を高める職責に加え、信用又は品位を害する行為を禁じ、知識及び技能の維持向上を求めています。\n比較（イ）　禁止対象は建築に限らず信用又は品位を害する行為一般です。",
     "explanationCoverage": "official-summary",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka1_2.pdf#page=2",
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "生命等の保護と公共の福祉は建築基準法の目的に現れる語句です。",
+      "イ": "禁止対象は建築に限らず信用又は品位を害する行為一般です。",
+      "ウ": "建築物の質を高める職責に加え、信用又は品位を害する行為を禁じ、知識及び技能の維持向上を求めています。",
+      "エ": "害してはならないのは建築士の信用又は品位で、維持向上の対象は知識及び技能です。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q2",
@@ -54,7 +60,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "組物のうち、舟肘木は舟形の部材によって軒の荷重を受けます。肘木が外へ二段出ていることを舟肘木の説明とした点が適切ではありません。",
+    "explanation": "組物のうち、舟肘木は舟形の部材によって軒の荷重を受けます。肘木が外へ二段出ていることを舟肘木の説明とした点が適切ではありません。外に二段持ち出す組物は二手先で、舟肘木の名は部材の形に由来します。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -67,7 +73,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "外に二段持ち出す組物は二手先で、舟肘木の名は部材の形に由来します。",
+      "イ": "寺院で普及した本瓦葺きに対し、江戸時代には平瓦と丸瓦の機能を一枚にした桟瓦が考案されました。",
+      "ウ": "禅宗様の扇垂木は軒先に向かって放射状に開き、和様の平行垂木とは配列が異なります。",
+      "エ": "桔木は小屋内を支点とするてこの作用で深い軒の出を支えます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q3",
@@ -91,14 +103,20 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "作品の所在地、設計者、構造方式を別々に照合します。フランクリン街の集合住宅について、選択肢4は鉄筋コンクリート造の事例と設計者の対応を誤っています。",
+    "explanation": "作品の所在地、設計者、構造方式を別々に照合します。フランクリン街の集合住宅について、選択肢4は鉄筋コンクリート造の事例と設計者の対応を誤っています。パリのフランクリン街で鉄筋コンクリートの骨組を外観に表したのはオーギュスト・ペレです。",
     "explanationCoverage": "official-summary",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka1_2.pdf#page=3",
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "ピロティ上の住棟に商業や宿泊の機能を取り込み、屋上も生活に利用しました。",
+      "イ": "ミースの全体計画の下で各建築家が合理的な近代住宅を試作しました。",
+      "ウ": "プルーヴェは金属部材を工場で製作して現場で組み立てる住宅を追究しました。",
+      "エ": "パリのフランクリン街で鉄筋コンクリートの骨組を外観に表したのはオーギュスト・ペレです。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q4",
@@ -122,7 +140,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "フィールドの長軸は、太陽光によるまぶしさが競技に与える影響も考慮して計画します。風向きだけを理由に長軸を東西方向にする記述が適切ではありません。",
+    "explanation": "フィールドの長軸は、太陽光によるまぶしさが競技に与える影響も考慮して計画します。風向きだけを理由に長軸を東西方向にする記述が適切ではありません。東西に長いと朝夕に一方のゴール方向が逆光になるので、一般に南北を基本とします。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -135,7 +153,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "打者の視線の先を東北東に向けると午後の西日が正面に入りにくくなります。",
+      "イ": "東西に長いと朝夕に一方のゴール方向が逆光になるので、一般に南北を基本とします。",
+      "ウ": "前列の頭越しに競技面が見える段床とし、観客席を競技者に近づけます。",
+      "エ": "自然採光と通風は照明や空調の負荷を減らし、設備で不足を補えます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q5",
@@ -159,7 +183,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "エレベーターや階段などを集めたコアの位置で、事務室の連続性と避難動線が変わります。片側に寄せる場合に、上下階の共用部の管理や二方向避難を同じように確保できるかを確認します。",
+    "explanation": "エレベーターや階段などを集めたコアの位置で、事務室の連続性と避難動線が変わります。片側に寄せる場合に、上下階の共用部の管理や二方向避難を同じように確保できるかを確認します。偏心コアは片側に動線と剛性が偏りやすく、特に高層向きとはいえません。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -172,7 +196,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "中央に共用部を集約できますが、階段が近接すると避難経路も集中します。",
+      "イ": "両端に階段を離せる一方、中央で区画を分けると他区画を通るおそれがあります。",
+      "ウ": "偏心コアは片側に動線と剛性が偏りやすく、特に高層向きとはいえません。",
+      "エ": "別棟にすると執務室を連続させられますが、地震時に両棟の変位差が生じます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q6",
@@ -196,7 +226,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "床の途中で滑りやすさが大きく変わると、一歩ごとの足の出し方が合わずにつまずくことがあります。歩行経路上で滑り抵抗が急に変わらないように考えます。",
+    "explanation": "床の途中で滑りやすさが大きく変わると、一歩ごとの足の出し方が合わずにつまずくことがあります。歩行経路上で滑り抵抗が急に変わらないように考えます。抵抗の大きな部分に急に踏み込むと足先だけが止まり、前につんのめります。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -209,7 +239,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "水や砂が靴底と床の間に入ると摩擦条件が変わり、同じ床でも測定値が変わります。",
+      "イ": "段端だけでなく足裏が接する踏面全体で滑りを抑えます。",
+      "ウ": "抵抗の大きな部分に急に踏み込むと足先だけが止まり、前につんのめります。",
+      "エ": "溝や突起のある蓋は雨でぬれた金属面でも靴底の滑りを抑えます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q7",
@@ -233,7 +269,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "車体の外形寸法だけを収めても、車両を押して出し入れする空間が不足します。平行駐車で隣接する車両や通路との余裕を考慮します。",
+    "explanation": "車体の外形寸法だけを収めても、車両を押して出し入れする空間が不足します。平行駐車で隣接する車両や通路との余裕を考慮します。幅60cmはハンドル幅程度で、重量のある250ccの車体を支えて乗降する余地がありません。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -246,7 +282,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "幅60cmはハンドル幅程度で、重量のある250ccの車体を支えて乗降する余地がありません。",
+      "イ": "下端70cmのカウンターと足元の空間により車椅子で正面から近づけます。",
+      "ウ": "中心間90cmなら隣の利用者と肩や腕が干渉しにくくなります。",
+      "エ": "幅3.6mなら両側の席と中央の卓を収め、奥行7.2mを長手に使えます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q8",
@@ -270,7 +312,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "形として認識される対象を「図」といい、その背後に広がる部分を「地」といいます。選択肢2はこの二つを逆にしています。",
+    "explanation": "形として認識される対象を「図」といい、その背後に広がる部分を「地」といいます。選択肢2はこの二つを逆にしています。輪郭をもつ形として浮かぶ側が図で、背景に退く側が地です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -283,7 +325,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "黄金比では全体と長辺の比が長辺と短辺の比に等しく、人体の比例にも応用されます。",
+      "イ": "輪郭をもつ形として浮かぶ側が図で、背景に退く側が地です。",
+      "ウ": "遠方ほど線の間隔を狭めると実際より遠くまで続くように感じます。",
+      "エ": "長い水平線の中央や柱の形をわずかに調整すると見かけのゆがみを補正できます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q9",
@@ -307,7 +355,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "車椅子使用者用客室の必要数は、全客室数に応じて基準を当てはめて求めます。本問の250室に対する3室は、公式正答で不足とされています。",
+    "explanation": "出題当時の誘導基準では200室超で客室数の1％に2室を加え、250室では4.5室以上、つまり5室が必要です。\n比較（ウ）　有効幅85cmは車椅子の通過に必要な80cmを確保しています。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -320,7 +368,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "出題当時の誘導基準では200室超で客室数の1％に2室を加え、250室では4.5室以上、つまり5室が必要です。",
+      "イ": "出入口前後の水平な空間は車椅子を停止させて戸を操作するために使えます。",
+      "ウ": "有効幅85cmは車椅子の通過に必要な80cmを確保しています。",
+      "エ": "マットレスと座面を同じ高さにして段差をなくし、頭側には転落を防ぐ立上りを設けます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q10",
@@ -344,7 +398,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "建物の保存を核にしたまちづくりでは、地区名と自治体の組合せを確認します。選択肢1の黒壁スクエアは、小布施町の取組として挙げられる地区ではありません。",
+    "explanation": "建物の保存を核にしたまちづくりでは、地区名と自治体の組合せを確認します。選択肢1の黒壁スクエアは、小布施町の取組として挙げられる地区ではありません。黒漆喰の旧銀行を再生した黒壁スクエアは滋賀県長浜市の中心市街地にあります。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -357,7 +411,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "黒漆喰の旧銀行を再生した黒壁スクエアは滋賀県長浜市の中心市街地にあります。",
+      "イ": "富山市は公共交通の沿線に居住や都市機能を誘導し、LRTをその移動手段としました。",
+      "ウ": "横浜市では港の倉庫などを文化芸術活動の拠点として再利用しています。",
+      "エ": "虎ノ門では道路の上下を立体的に利用して幹線道路の整備と再開発を両立させました。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q11",
@@ -381,7 +441,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "CBDはオフィスや商業などの業務機能が集積する地区です。人口密度と人口規模で区域を設定する選択肢1の説明は、人口集中地区を示しています。",
+    "explanation": "CBDはオフィスや商業などの業務機能が集積する地区です。人口密度と人口規模で区域を設定する選択肢1の説明は、人口集中地区を示しています。人口密度と隣接する区域の人口で定めるのはDIDで、CBDは中心業務地区です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -394,7 +454,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "人口密度と隣接する区域の人口で定めるのはDIDで、CBDは中心業務地区です。",
+      "イ": "駅を中心に住宅や職場を集めると徒歩と公共交通で日常の移動が完結しやすくなります。",
+      "ウ": "GISは位置を共通の手掛かりとして土地利用や人口など異なる地図情報を重ねられます。",
+      "エ": "地区の受益者が共同で費用を負担し、美化や集客など地域の価値を高める活動を行います。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q12",
@@ -418,7 +484,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "コンセントは車椅子の座面から手を伸ばして抜き差しできる位置にします。床に近い20cmでは、利用者が深く身をかがめる必要があります。",
+    "explanation": "コンセントは車椅子の座面から手を伸ばして抜き差しできる位置にします。床に近い20cmでは、利用者が深く身をかがめる必要があります。床上20cmでは座位から差込口が遠く、前傾してバランスを崩しやすくなります。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -431,7 +497,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "高低差1に対して水平距離16をとり、自走時の登坂負担を小さくしています。",
+      "イ": "床上20cmでは座位から差込口が遠く、前傾してバランスを崩しやすくなります。",
+      "ウ": "L字配置では座ったまま体の向きを変えて流しと調理台の間を移れます。",
+      "エ": "浴槽縁を座面に近い高さにし、腰掛けて脚を移せるようにしています。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q13",
@@ -455,7 +527,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "住棟、集会室、中央広場がどの動線でつながるかを確認します。六番池アパートの中央広場を、住戸や集会室を通る居住者専用とした所が誤りです。",
+    "explanation": "住棟、集会室、中央広場がどの動線でつながるかを確認します。六番池アパートの中央広場を、住戸や集会室を通る居住者専用とした所が誤りです。六番池の中央広場には外部からも入れるので、住戸内を経由する専用空間という説明が誤りです。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -468,7 +540,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "竜蛇平団地では土間やテラスが住戸と共用空間の間をつなぎ、交流を促します。",
+      "イ": "真野ふれあい住宅の共用食堂や台所では独立した住戸を保ちながら食事を共にできます。",
+      "ウ": "深沢の建替えでは高齢者の住まいと在宅生活を支えるサービスを組み合わせました。",
+      "エ": "六番池の中央広場には外部からも入れるので、住戸内を経由する専用空間という説明が誤りです。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q14",
@@ -492,7 +570,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "サインを1m程度の近距離で読むときは、見る人の目の高さの差が大きく影響します。立位の人と車椅子利用者の両方の視点から表示面を確認します。",
+    "explanation": "サインを1m程度の近距離で読むときは、見る人の目の高さの差が大きく影響します。立位の人と車椅子利用者の両方の視点から表示面を確認します。近距離で中心が150cmだと座位では上部を見上げる角度が大きく、中心を下げる必要があります。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -505,7 +583,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "現在の場所を示す位置サインと行き先へ導く誘導サインは役割が違います。",
+      "イ": "見分けにくい色同士の区別を避け、明度差や形も使うと情報を識別しやすくなります。",
+      "ウ": "近距離で中心が150cmだと座位では上部を見上げる角度が大きく、中心を下げる必要があります。",
+      "エ": "遠方から水平に近い視線で読める位置にすると首を大きく反らさずに済みます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q15",
@@ -529,7 +613,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "避難者が利用しやすい経路と夜間の安全性を考慮します。管理者の目が届きにくい場所まで離す計画では、利用と安全確保に支障が出ます。",
+    "explanation": "避難者が利用しやすい経路と夜間の安全性を考慮します。管理者の目が届きにくい場所まで離す計画では、利用と安全確保に支障が出ます。人目の届かない場所では夜間の防犯に不利で、高齢者の往復の負担も増します。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -542,7 +626,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "人目の届かない場所では夜間の防犯に不利で、高齢者の往復の負担も増します。",
+      "イ": "断水時もプールの貯留水をくみ上げれば飲用水を使わずに便器を洗浄できます。",
+      "ウ": "動線を分離すると避難者の生活を維持したまま児童が授業に戻れます。",
+      "エ": "浸水などで備蓄品が損傷したり搬出不能になったりしない位置を選びます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q16",
@@ -566,7 +656,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "乳児が安全に過ごせる必要な空間を確保します。ほふく室を遊戯室と兼用する計画では、異なる年齢や活動の条件を一つの室に重ねてしまいます。",
+    "explanation": "出題当時の基準では、床をはう乳児と走り回る幼児では衝突の危険があり、ほふく室を遊戯室と兼用できません。\n比較（エ）　出題当時の少人数の食事提供に関する取扱いでは、25人なら独立した調理室を設けず調理設備で対応できます。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -579,7 +669,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "低層の園舎と同じ敷地に庭を設けると園児が道路を横断せずに移動できます。",
+      "イ": "床をはう乳児と走り回る幼児では衝突の危険があり、ほふく室を遊戯室と兼用できません。",
+      "ウ": "洗い水の飛沫が飲み口にかからないよう飲料水用の設備を分けます。",
+      "エ": "出題当時の少人数の食事提供に関する取扱いでは、25人なら独立した調理室を設けず調理設備で対応できます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q17",
@@ -603,7 +699,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "施設の構成、屋根の意匠、施設名を対応させます。選択肢3はパシフィコ横浜に、劇場・展示棟・会議棟が中央広場を囲む別の事例の特徴を割り当てています。",
+    "explanation": "施設の構成、屋根の意匠、施設名を対応させます。選択肢3はパシフィコ横浜に、劇場・展示棟・会議棟が中央広場を囲む別の事例の特徴を割り当てています。帆の形のホテルや貝殻を思わせる国立大ホールが横浜の特徴で、雁の群れを表した屋根ではありません。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -616,7 +712,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "東京ビッグサイトでは巨大な支持柱の上に逆三角形の会議棟が載る構成が目印です。",
+      "イ": "ビッグパレットふくしまでは楕円形の大屋根が展示空間を覆い、施設の外観を特徴付けます。",
+      "ウ": "帆の形のホテルや貝殻を思わせる国立大ホールが横浜の特徴で、雁の群れを表した屋根ではありません。",
+      "エ": "幕張メッセは連続する展示場の屋根に房総の山並みと海の波を表現しています。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q18",
@@ -640,7 +742,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "設計成果物の著作権の帰属と、第三者に譲渡できる条件は別の論点です。本文が指定する約款では、委託者への承諾手続を省けるとした選択肢3が不適当です。",
+    "explanation": "出題当時の基準では、指定約款では受託者が権利を保有していても第三者への譲渡には委託者の承諾が必要です。\n比較（エ）　設計成果物による第三者の権利侵害は原則として成果物を作成した受託者が処理します。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -653,7 +755,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "設計者に著作権が残ることと、発注者が建物を利用できることは両立します。",
+      "イ": "建物を撮影したり模型で表現したりする利用は指定約款で委託者に認められています。",
+      "ウ": "指定約款では受託者が権利を保有していても第三者への譲渡には委託者の承諾が必要です。",
+      "エ": "設計成果物による第三者の権利侵害は原則として成果物を作成した受託者が処理します。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q19",
@@ -677,7 +785,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "施設を取得し運用する期間全体で、使い方や費用と性能を管理します。工事中に要求性能を保ちながら費用の削減策を提案する活動はVEの説明です。",
+    "explanation": "施設を取得し運用する期間全体で、使い方や費用と性能を管理します。工事中に要求性能を保ちながら費用の削減策を提案する活動はVEの説明です。性能を保って施工費を下げる提案はVEで、施設の保有や運用全体を扱うFMとは対象が違います。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -690,7 +798,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "劣化状態、権利関係、収益性を併せて調べることで取得後のリスクを見積もれます。",
+      "イ": "ブリーフィングは要望を整理する過程で、その結果を設計条件としてまとめた文書がブリーフです。",
+      "ウ": "投資額と期待収益などを比較し、企画を事業として実行できるか判断します。",
+      "エ": "性能を保って施工費を下げる提案はVEで、施設の保有や運用全体を扱うFMとは対象が違います。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-keikaku-q20",
@@ -714,7 +828,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "図の帯筋が柱の周囲を回る経路をたどり、各辺と端部の形状を積算基準に従って数えます。柱断面の外形だけを足し合わせた長さと区別します。",
+    "explanation": "積算上はかぶりを除いた周長に40径分を加え、500×4＋40×10＝2,400mmです。\n比較（ア）　500×4＝2,000mmは直線部分の基準となる周長だけです。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -727,7 +841,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "500×4＝2,000mmは直線部分の基準となる周長だけです。",
+      "イ": "加算が120mmではD10の12径分しかなく、帯筋の末端等の割増しが不足します。",
+      "ウ": "200mmの加算は20径分で、両端を含めた所要の割増しの半分です。",
+      "エ": "積算上はかぶりを除いた周長に40径分を加え、500×4＋40×10＝2,400mmです。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q1",
@@ -751,14 +871,20 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "紙面に映った光が背景と文字の両方を明るく見せるため、輝度の差が小さくなって読みにくくなります。対比が大きくなるとした選択肢3が不適当です。",
+    "explanation": "紙面に映った光が背景と文字の両方を明るく見せるため、輝度の差が小さくなって読みにくくなります。対比が大きくなるとした選択肢3が不適当です。反射光が文字にも背景にも加わると背景の輝度に対する差の割合が小さくなります。",
     "explanationCoverage": "official-summary",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka1_2.pdf#page=11",
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "同温度の黒体を基準にすれば温度による放射量の違いを除いて表面の放射性能を比べられます。",
+      "イ": "作業に伴う代謝の増分を基礎代謝で割るので、値が大きいほど負荷が重くなります。",
+      "ウ": "反射光が文字にも背景にも加わると背景の輝度に対する差の割合が小さくなります。",
+      "エ": "同位相の波は強め合い、逆位相の波は打ち消し合うので場所によって振幅が変わります。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q2",
@@ -782,14 +908,20 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "外壁側の押入れでは、室内の熱が届かないと表面温度が下がります。押入れと室内を襖で強く断熱する方法では、外壁側の表面温度を保てません。",
+    "explanation": "外壁側の押入れでは、室内の熱が届かないと表面温度が下がります。押入れと室内を襖で強く断熱する方法では、外壁側の表面温度を保てません。襖の断熱強化は押入れへの熱供給を妨げるため、外壁の断熱や通気の確保が有効です。",
     "explanationCoverage": "official-summary",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka1_2.pdf#page=11",
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "同じ気圧で水分量が変わらなければ水蒸気分圧が一定で、飽和に達する温度も同じです。",
+      "イ": "カーテンが暖気の流れを遮るためガラス表面はかえって冷えやすくなります。",
+      "ウ": "内側を気密にすると水蒸気を多く含む室内空気が冷たい中間層に入りにくくなります。",
+      "エ": "襖の断熱強化は押入れへの熱供給を妨げるため、外壁の断熱や通気の確保が有効です。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q3",
@@ -813,7 +945,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "開口部の圧力差は風速の二乗に比例し、流量は圧力差の平方根に比例します。開口と風向きが一定であれば、換気量は風速に比例します。",
+    "explanation": "開口部の圧力差は風速の二乗に比例し、流量は圧力差の平方根に比例します。開口と風向きが一定であれば、換気量は風速に比例します。風速が2倍になると風圧差は4倍ですが、開口流量はその平方根の2倍です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -826,7 +958,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "局所で捕集せず室全体に外気を供給し、希釈した汚染物質を排気します。",
+      "イ": "給排気を別々に制御でき、給気量を排気量より多くすれば正圧になります。",
+      "ウ": "風速が2倍になると風圧差は4倍ですが、開口流量はその平方根の2倍です。",
+      "エ": "外が高温のときは室内空気のほうが重く、下から出て上から外気を取り込みます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q4",
@@ -850,7 +988,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "ガラスを直接透過する日射に加え、ガラスが一度吸収して室内側へ放出する熱も、室内に入る取得熱に含まれます。",
+    "explanation": "ガラスを直接透過する日射に加え、ガラスが一度吸収して室内側へ放出する熱も、室内に入る取得熱に含まれます。透過分だけの比は日射透過率で、日射熱取得率には吸収後に室内へ伝わる分も加えます。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -863,7 +1001,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "ガラス内表面が室温に近づくと窓際の冷たい下降気流が弱まります。",
+      "イ": "相当外気温度は外気温に日射吸収や長波放射の熱収支を温度換算して加えます。",
+      "ウ": "透過分だけの比は日射透過率で、日射熱取得率には吸収後に室内へ伝わる分も加えます。",
+      "エ": "気泡が大きいと内部の気体が移動しやすくなり、対流による熱移動が増えます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q5",
@@ -887,7 +1031,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "火災時の煙は、廊下を水平に移動するときと、温度差により上方へ移動するときで速さが異なります。選択肢3は垂直方向と水平の速度の目安を混同しています。",
+    "explanation": "火災時の煙は、廊下を水平に移動するときと、温度差により上方へ移動するときで速さが異なります。選択肢3は垂直方向と水平の速度の目安を混同しています。廊下の水平流は毎秒0.5～1m程度が目安で、毎秒3～5mは竪穴を上昇する煙の目安です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -900,7 +1044,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "開いたままでは煙や炎の通路になるため、火災時には人の操作がなくても閉じる構造にします。",
+      "イ": "床と外壁の立上りなどで上下階を隔て、窓外に噴出した火炎の回り込みを抑えます。",
+      "ウ": "廊下の水平流は毎秒0.5～1m程度が目安で、毎秒3～5mは竪穴を上昇する煙の目安です。",
+      "エ": "引火には火源が必要で、さらに高温になると火源がなくても発火します。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q6",
@@ -924,7 +1074,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "室内の水平面照度を求める場合、昼光率を掛ける基準は屋外の水平面照度です。窓面で測った屋外の鉛直面照度を基準にする選択肢1は適切ではありません。",
+    "explanation": "室内の水平面照度を求める場合、昼光率を掛ける基準は屋外の水平面照度です。窓面で測った屋外の鉛直面照度を基準にする選択肢1は適切ではありません。昼光率の分母は屋外の全天空照度で、垂直な窓面で測る値とは受光面の向きが違います。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -937,7 +1087,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "昼光率の分母は屋外の全天空照度で、垂直な窓面で測る値とは受光面の向きが違います。",
+      "イ": "暗い仕上げは反射率が低く、壁や天井から机に戻る間接光が減ります。",
+      "ウ": "透過損失や枠の遮蔽と反射光を無視すれば窓を通して見える天空の寄与だけが残ります。",
+      "エ": "窓に近づくと点Pから見た窓の見込み角が広がり、投影面積も増します。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q7",
@@ -961,7 +1117,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "直達日射は受ける面に対する入射角で投影します。太陽高度60度では、水平面は法線面のsin60度倍、南向き鉛直面はcos60度倍です。",
+    "explanation": "法線面は水平面の2/√3倍で、その半分が南鉛直面なので水平面の1/√3倍です。\n比較（ウ）　水平面は法線面の約0.866倍であり、逆算で2倍にするのは投影角の取り違えです。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -974,7 +1130,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "法線面は水平面の2/√3倍で、その半分が南鉛直面なので水平面の1/√3倍です。",
+      "イ": "南鉛直面への投影にはcos60°を使うため、水平面の√3倍にはなりません。",
+      "ウ": "水平面は法線面の約0.866倍であり、逆算で2倍にするのは投影角の取り違えです。",
+      "エ": "法線面を過大に見積もり、太陽高度60°で南鉛直面が水平面より小さくなる関係にも反します。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q8",
@@ -998,7 +1160,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "マンセル表色系では、色相がヒュー、明度がバリュー、彩度がクロマです。視感反射率と対応する明度をヒューと呼ぶ選択肢2が不適当です。",
+    "explanation": "マンセル表色系では、色相がヒュー、明度がバリュー、彩度がクロマです。視感反射率と対応する明度をヒューと呼ぶ選択肢2が不適当です。ヒューは赤や青といった色合いを示し、反射率に対応する明るさの尺度はバリューです。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1011,7 +1173,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "照明の変化が視野全体に共通なら視覚が順応し、物体固有の色を比較的安定して知覚します。",
+      "イ": "ヒューは赤や青といった色合いを示し、反射率に対応する明るさの尺度はバリューです。",
+      "ウ": "波長による反射の偏りがないため光源の色味を保ち、反射率が高いほど明るく見えます。",
+      "エ": "赤のように注意を引きやすい色光は警告など目立たせたい信号に適します。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q9",
@@ -1035,7 +1203,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "多数の音が混じる中でも、自分が聞こうとする話し声や関心のある音を選んで聞ける現象です。騒音で聞き取りにくくなる状態とは意味が逆です。",
+    "explanation": "多数の音が混じる中でも、自分が聞こうとする話し声や関心のある音を選んで聞ける現象です。騒音で聞き取りにくくなる状態とは意味が逆です。周囲の音で目的音が隠れるのはマスキングで、会話を選択して聞き取る効果とは逆です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1048,7 +1216,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "強さの比の常用対数を10倍するので、千分の一で10×（−3）＝−30dBです。",
+      "イ": "同じ吸音条件なら室容積が大きいほど音が残り、大きなホールでは豊かな残響を生かせます。",
+      "ウ": "耳は数kHz付近の感度が高く、小さな音圧でも他の帯域と同じ大きさに感じます。",
+      "エ": "周囲の音で目的音が隠れるのはマスキングで、会話を選択して聞き取る効果とは逆です。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q10",
@@ -1072,7 +1246,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "吸音率を扱うときは、室内に反射して戻るエネルギーを差し引きます。壁を通過して室外へ出る音も、室内に戻らない成分として扱います。",
+    "explanation": "吸音率を扱うときは、室内に反射して戻るエネルギーを差し引きます。壁を通過して室外へ出る音も、室内に戻らない成分として扱います。入射分から反射分を引くと壁内での損失に透過分も加わるため、壁内の吸収だけでは不足します。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1085,7 +1259,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "入射分から反射分を引くと壁内での損失に透過分も加わるため、壁内の吸収だけでは不足します。",
+      "イ": "板の共振を利用するため、背後に多孔質材を入れても表面の板が高音の入射を妨げます。",
+      "ウ": "受音室の反射を減らすと同じ透過音でも室内音圧が下がり、音源室との差が増します。",
+      "エ": "硬いダクト壁で反射を繰り返す音を内張りの吸音材で減衰させます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q11",
@@ -1109,7 +1289,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "厨房の熱やにおいが客席へ流れることを防ぐため、排気により厨房側の圧力を客席側より低くします。",
+    "explanation": "厨房の熱やにおいが客席へ流れることを防ぐため、排気により厨房側の圧力を客席側より低くします。正圧では厨房から客席に空気が漏れます。厨房を負圧にして客席から厨房へ流します。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1122,7 +1302,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "正圧では厨房から客席に空気が漏れます。厨房を負圧にして客席から厨房へ流します。",
+      "イ": "燃焼で消費する分だけを給気すると機器の放熱が室内にこもるため、排熱用の換気も見込みます。",
+      "ウ": "涼しい外気で冷房できるときは排気から熱を戻すとかえって外気温が上がるため熱交換器を迂回します。",
+      "エ": "高圧側の汚れた空気を排出し、その圧力で低圧側の新鮮空気を送り込めます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q12",
@@ -1146,14 +1332,20 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "冷却水温が下がると冷凍機の凝縮側の条件がよくなり、圧縮機の負担を減らせます。出口水温を高くするほど有効だと一律に扱う記述は不適当です。",
+    "explanation": "冷却水温が下がると冷凍機の凝縮側の条件がよくなり、圧縮機の負担を減らせます。出口水温を高くするほど有効だと一律に扱う記述は不適当です。冷却塔出口は冷凍機の入口で、水温を上げると凝縮温度も上がり冷凍機の効率が落ちます。",
     "explanationCoverage": "official-summary",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka1_2.pdf#page=16",
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "水を冷媒とする空調用吸収冷凍機は低温で水を蒸発させるため内部を減圧しています。",
+      "イ": "冷却塔出口は冷凍機の入口で、水温を上げると凝縮温度も上がり冷凍機の効率が落ちます。",
+      "ウ": "蒸発冷却では空気が飽和に近づくほど蒸発しにくくなり、外気湿球温度が限界になります。",
+      "エ": "年間の処理熱量を年間消費電力量で割るため、部分負荷での効率も反映します。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q13",
@@ -1177,7 +1369,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "床から供給される冷気と暖気は、浮力により室内での広がり方が異なります。冷暖房で垂直温度差が同じように小さくなるとは限りません。",
+    "explanation": "床から供給される冷気と暖気は、浮力により室内での広がり方が異なります。冷暖房で垂直温度差が同じように小さくなるとは限りません。冷房時は重い冷気が床付近に残り、上部に暖気がたまるため上下の温度差が生じます。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1190,7 +1382,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "水蒸気を吸着して湿度を下げるため、温度を下げる顕熱処理と分けられます。",
+      "イ": "冷房時は重い冷気が床付近に残り、上部に暖気がたまるため上下の温度差が生じます。",
+      "ウ": "小負荷時も蓄熱中に冷凍機を効率の良い負荷率でまとめて運転できます。",
+      "エ": "周囲の面温度を上げると人体からの正味の放射放熱が減って暖かく感じます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q14",
@@ -1214,7 +1412,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "水道水の配管と井戸水の配管を直接つなぐと、圧力の変動により井戸水が上水系統へ逆流するおそれがあります。接続部にバルブを設けるだけでは防げません。",
+    "explanation": "水道水の配管と井戸水の配管を直接つなぐと、圧力の変動により井戸水が上水系統へ逆流するおそれがあります。接続部にバルブを設けるだけでは防げません。弁の誤操作や漏れで井戸水が混入し得るので、上水管と井水管の直結は禁止されます。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1227,7 +1425,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "水槽の上では点検口の開閉や出入り、側面と下では漏水の確認や補修を行えます。",
+      "イ": "消火用水は飲用水とは別に必要な貯水量を確保できる地下ピットに蓄えられます。",
+      "ウ": "ホース先端が汚水につかっても負圧時に空気を入れることで逆サイホンを防ぎます。",
+      "エ": "弁の誤操作や漏れで井戸水が混入し得るので、上水管と井水管の直結は禁止されます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q15",
@@ -1251,14 +1455,20 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "水の加熱膨張による体積変化を膨張タンクへ逃がす管です。止水弁で管を閉じると膨張分を逃がせなくなるため、途中で遮断できない構成にします。",
+    "explanation": "水の加熱膨張による体積変化を膨張タンクへ逃がす管です。止水弁で管を閉じると膨張分を逃がせなくなるため、途中で遮断できない構成にします。膨張管を閉じたまま加熱すると水の膨張で圧力が上昇し、機器が損傷するおそれがあります。",
     "explanationCoverage": "official-summary",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka1_2.pdf#page=17",
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "入口と出口の温度差を25℃としたときの毎分の給湯量が号数に対応します。",
+      "イ": "膨張管を閉じたまま加熱すると水の膨張で圧力が上昇し、機器が損傷するおそれがあります。",
+      "ウ": "封水機能をもつ阻集器の上流にもトラップを置くと空気が閉じ込められて排水を妨げます。",
+      "エ": "ポンプ運転などによる槽内の急な気圧変化を他の排水系統に伝えず外へ逃がします。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q16",
@@ -1282,14 +1492,20 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "始動時はスター結線として巻線に加わる電圧を抑え、回転が上がった後にデルタ結線へ切り替えます。この方法で全電圧始動時より始動電流を小さくできます。",
+    "explanation": "始動時はスター結線として巻線に加わる電圧を抑え、回転が上がった後にデルタ結線へ切り替えます。この方法で全電圧始動時より始動電流を小さくできます。スター始動時の相電圧はデルタ時の1/√3で、電源側の始動電流は全電圧始動の約1/3です。",
     "explanationCoverage": "official-summary",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka1_2.pdf#page=17",
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "同一電力、同一力率なら電圧を倍にすると電流は半分になり、必要な電線断面を小さくできます。",
+      "イ": "スター始動時の相電圧はデルタ時の1/√3で、電源側の始動電流は全電圧始動の約1/3です。",
+      "ウ": "誘導性負荷で生じる遅れ無効電力をコンデンサの進み無効電力で補います。",
+      "エ": "複数回線から受電し、一回線が故障しても健全な回線から供給を続けます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q17",
@@ -1313,7 +1529,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "回収できる排熱と、電気として取り出す割合を分けて比較します。ガスタービンは高温の排熱回収に適した場合がありますが、ガスエンジンより常に発電効率が高いわけではありません。",
+    "explanation": "回収できる排熱と、電気として取り出す割合を分けて比較します。ガスタービンは高温の排熱回収に適した場合がありますが、ガスエンジンより常に発電効率が高いわけではありません。一般的な分散型電源ではガスエンジンのほうが投入熱量を電力に変える割合が高くなります。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1326,7 +1542,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "ガス供給が止まっても備蓄した液体燃料に切り替えて発電を継続できます。",
+      "イ": "燃料の貯蔵量が指定数量以上になると発電機の用途だけでなく危険物としての規制も受けます。",
+      "ウ": "非常電源として必要な起動や継続運転などの条件を満たす燃料電池は消防用設備に給電できます。",
+      "エ": "一般的な分散型電源ではガスエンジンのほうが投入熱量を電力に変える割合が高くなります。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q18",
@@ -1350,7 +1572,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "差動式は温度上昇の速さに反応します。厨房やサウナのように通常の利用でも温度が急に上がる場所では、その運転条件に適した感知器を選びます。",
+    "explanation": "出題当時の基準では、通常の加熱でも急な温度上昇を検出してしまうため、所定温度で作動する定温式などを選びます。\n比較（ア）　出題当時の区分では熱への応答が速い1種で有効散水半径2.6m以上のものが高感度型です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1363,7 +1585,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "出題当時の区分では熱への応答が速い1種で有効散水半径2.6m以上のものが高感度型です。",
+      "イ": "通常の加熱でも急な温度上昇を検出してしまうため、所定温度で作動する定温式などを選びます。",
+      "ウ": "避難時の足元の明るさを床面で評価し、蛍光灯やLEDでは常温時に2lx以上を確保します。",
+      "エ": "防煙壁を越えて煙を集める計画を避け、各区画内で最寄りの排煙口まで30m以内にします。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q19",
@@ -1387,7 +1615,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "単結晶シリコンとアモルファスシリコンでは、同じ面積で受けた光から電力を得る割合が異なります。本問では変換効率の大小を逆にした記述が不適当です。",
+    "explanation": "単結晶シリコンとアモルファスシリコンでは、同じ面積で受けた光から電力を得る割合が異なります。本問では変換効率の大小を逆にした記述が不適当です。一般に単結晶のほうが変換効率が高く、限られた設置面積で大きな出力を得られます。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1400,7 +1628,13 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "流量を絞ればポンプの搬送動力が減り、部分負荷で運転する時間が長いほど効果が出ます。",
+      "イ": "ヒートポンプは圧縮機への入力に加え、外気から取り込んだ熱も給湯に利用します。",
+      "ウ": "一般に単結晶のほうが変換効率が高く、限られた設置面積で大きな出力を得られます。",
+      "エ": "複数のかごを一括して配車すると無駄な走行と待ち時間を減らせます。"
+    }
   },
   {
     "id": "kenchikushi1-2018-annual-kankyo-setsubi-q20",
@@ -1424,7 +1658,7 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "省エネルギー基準の判定では、使用する電力・ガスなどを、その供給に要する一次エネルギーに換算して比較します。",
+    "explanation": "出題当時の基準では、購入した電気などは二次エネルギーで、基準との比較には発電などの損失を含む一次エネルギーを使います。\n比較（イ）　資材製造から建設、使用、改修、解体まで各段階の排出量を積み上げます。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1437,6 +1671,12 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
     "license": "JAEIC-owner-approved-staging",
-    "lawReferenceDate": "2018-01-01"
+    "lawReferenceDate": "2018-01-01",
+    "choiceExplanations": {
+      "ア": "CASBEEは日本、BREEAMは英国、LEEDは米国で開発された建築物の環境評価手法です。",
+      "イ": "資材製造から建設、使用、改修、解体まで各段階の排出量を積み上げます。",
+      "ウ": "購入した電気などは二次エネルギーで、基準との比較には発電などの損失を含む一次エネルギーを使います。",
+      "エ": "地域で熱源を集約すると排熱や河川水の熱も利用でき、個別機器からの排熱を抑えられます。"
+    }
   }
 ];
