@@ -1,0 +1,1 @@
+一致（4問）。与件、設問、配点、字数制限を照合。照合不可（公式正答の公表なし。既存の独自解答例は各問の出題趣旨と照合）。[公式問題](https://www.jf-cmca.jp/attach/test/shikenmondai/2ji2023/B2JI2023.pdf)・[出題趣旨](https://www.jf-cmca.jp/attach/test/r05/2ji_shushi/r05_2ji_shushi_jirei2.pdf)
