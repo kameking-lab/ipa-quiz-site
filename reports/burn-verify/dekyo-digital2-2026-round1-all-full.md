@@ -1,0 +1,6 @@
+- dekyo-digital2-2026-round1-kiso-q1-1 ／ 見出しと「解答群の1〜3」→ 本文・空欄と選択肢（２１、２４、２７）、回路図のみ切り出し
+- dekyo-digital2-2026-round1-kiso-q1-2 ／ 見出しと「解答群の1〜3」→ 本文・空欄と選択肢（１６、２４、４８）、回路図のみ切り出し
+- dekyo-digital2-2026-round1-kiso-q4-4 ／ 見出しと「解答群の1〜3」→ 本文・空欄と選択肢（１０、２０、３０）、重複する設問画像を削除
+- dekyo-digital2-2026-round1-kiso-q2-3 ／ 入力信号電圧 V → V_I
+- dekyo-digital2-2026-round1-riron-q1-2 ／ 選択肢③末尾「キロメートルよ」→「キロメートル」
+- dekyo-digital2-2026-round1-riron-q1-3 ／ 前問の選択肢に混入していた「よ」→「撚」の振り仮名

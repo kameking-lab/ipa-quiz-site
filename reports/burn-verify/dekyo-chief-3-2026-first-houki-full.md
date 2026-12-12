@@ -1,0 +1,1 @@
+- dekyo-chief-3-2026-first-houki-q12 ／ 問3の要約文 → 原文の共通指示（ア〜カ）

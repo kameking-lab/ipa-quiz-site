@@ -1,0 +1,33 @@
+- cg-engineer-basic-2026-early-01a ／ 略した指示と［空欄］→ 共通指示と［ａ］
+- cg-engineer-basic-2026-early-01b ／ 略した指示と［空欄］→ 共通指示と［ａ］
+- cg-engineer-basic-2026-early-01c ／ 略した指示と［空欄］→ 共通指示と［ａ］
+- cg-engineer-basic-2026-early-01d ／ 略した指示と［空欄］→ 共通指示と［ａ］
+- cg-engineer-basic-2026-early-20a ／ 本文を含む画像 → 図のみ
+- cg-engineer-basic-2026-early-20b ／ 本文を含む画像 → 図のみ、和・積・差 → ∪・∩・− の記号を復元
+- cg-engineer-basic-2026-early-20c ／ 本文を含む画像 → 図のみ、曲線の説明の短縮表現 → 原文
+- cg-engineer-basic-2026-early-20d ／ 本文を含む画像 → 図のみ
+- cg-engineer-basic-2026-early-21a ／ 本文を含む画像 → 図のみ、本文末の図中ラベル → 図内だけに表示
+- cg-engineer-basic-2026-early-21b ／ 本文を含む画像 → 図のみ
+- cg-engineer-basic-2026-early-21c ／ 本文を含む画像 → 図のみ
+- cg-engineer-basic-2026-early-21d ／ 本文を含む画像 → 図のみ
+- cg-engineer-basic-2026-early-22a ／ 本文を含む画像 → 図のみ
+- cg-engineer-basic-2026-early-22b ／ 本文を含む画像 → 図のみ、設問［空欄］→ 設問ａ
+- cg-engineer-basic-2026-early-22c ／ 本文を含む画像 → 図のみ
+- cg-engineer-basic-2026-early-22d ／ 本文を含む画像 → 図のみ
+- cg-engineer-basic-2026-early-23a ／ 本文を含む画像 → 図のみ、丸数字のみ → ［①］形式の空欄
+- cg-engineer-basic-2026-early-23b ／ 本文を含む画像 → 図のみ、丸数字のみ → ［①］形式の空欄
+- cg-engineer-basic-2026-early-23c ／ 丸数字のみ → ［①］形式の空欄
+- cg-engineer-basic-2026-early-23d ／ 本文を含む画像 → 図のみ、丸数字のみ → ［①］形式の空欄
+- cg-engineer-basic-2026-early-24a ／ 本文を含む画像 → 図のみ
+- cg-engineer-basic-2026-early-24b ／ 本文を含む画像 → 図のみ
+- cg-engineer-basic-2026-early-24c ／ 本文を含む画像 → 図のみ
+- cg-engineer-basic-2026-early-25a ／ 本文を含む画像 → 図のみ
+- cg-engineer-basic-2026-early-25b ／ 本文を含む画像 → 図と図の選択肢
+- cg-engineer-basic-2026-early-25c ／ 本文を含む画像 → 図のみ
+- cg-engineer-basic-2026-early-25d ／ 本文を含む画像 → 図のみ
+- cg-engineer-basic-2026-early-27a ／ 丸数字のみ → ［①］形式の空欄
+- cg-engineer-basic-2026-early-27d ／ 本文を含む画像 → 図と図の選択肢
+- cg-engineer-basic-2026-early-28a ／ 本文を含む画像 → 図のみ、本文末の図中ラベル → 図内だけに表示
+- cg-engineer-basic-2026-early-28b ／ 本文を含む画像 → 図と図の選択肢、本文末の図中ラベル → 図内だけに表示
+- cg-engineer-basic-2026-early-28c ／ 本文を含む画像 → 図のみ、本文末の図中ラベル → 図内だけに表示
+- cg-engineer-basic-2026-early-28d ／ 本文を含む画像 → 図と図の選択肢、本文末の図中ラベル → 図内だけに表示
