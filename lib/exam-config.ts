@@ -4587,6 +4587,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
       { session: "senmon-ko-shogyo", urlSlug: "senmon-ko-shogyo", expectedQuestions: 21, label: "教科専門（高等学校・商業）", categories: ["高等学校・商業"] },
       { session: "senmon-ko-shodo", urlSlug: "senmon-ko-shodo", expectedQuestions: 24, label: "教科専門（高等学校・書道）", categories: ["高等学校・書道"] },
       { session: "senmon-ko-nogyo", urlSlug: "senmon-ko-nogyo", expectedQuestions: 31, label: "教科専門（高等学校・農業）", categories: ["高等学校・農業"] },
+      { session: "senmon-chu-katei", urlSlug: "senmon-chu-katei", expectedQuestions: 19, label: "教科専門（中高共通・中学校家庭）", categories: ["中学校・家庭"] },
+      { session: "senmon-ko-katei", urlSlug: "senmon-ko-katei", expectedQuestions: 7, label: "教科専門（高等学校家庭・独自問題）", categories: ["高等学校・家庭"] },
       { session: "senmon-chu-bijutsu", urlSlug: "senmon-chu-bijutsu", expectedQuestions: 6, label: "教科専門（中高共通・中学校美術）", categories: ["中学校・美術"] },
       { session: "senmon-ko-bijutsu", urlSlug: "senmon-ko-bijutsu", expectedQuestions: 3, label: "教科専門（高等学校美術・独自問題）", categories: ["高等学校・美術"] },
       { session: "senmon-ko-rika", urlSlug: "senmon-ko-rika", expectedQuestions: 19, label: "教科専門（高等学校理科・独自問題）", categories: ["高等学校・理科"] },

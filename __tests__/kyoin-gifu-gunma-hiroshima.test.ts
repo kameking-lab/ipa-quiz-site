@@ -76,6 +76,17 @@ describe("教員採用試験の教科専門", () => {
     }
   });
 
+  it("広島の家庭は食品群の分類に応じて同じ材料表の解答を区別する", () => {
+    for (const [session, answer] of [
+      ["senmon-chu-katei", "小麦粉（薄力粉）、砂糖。"],
+      ["senmon-ko-katei", "小麦粉（薄力粉）、砂糖、バター。"],
+    ] as const) {
+      const items = hiroshima.filter(q => q.session === session &&
+        "officialQuestionLabel" in q && q.officialQuestionLabel === "大問2 2（5）");
+      expect(items.map(q => q.answer)).toEqual([answer]);
+    }
+  });
+
   it("同年度に複数科目がある場合も設問のURLが重複しない", () => {
     for (const data of [gifu, gunma, hiroshima]) {
       const paths = (data as unknown as Question[]).map(questionPagePath);
