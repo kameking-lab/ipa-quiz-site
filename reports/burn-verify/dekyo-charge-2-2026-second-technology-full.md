@@ -1,0 +1,1 @@
+照合不可（令和８年度第２回・第二級アナログ通信「端末設備の接続のための技術及び理論」の公式問題・正答は公開済み。照合元の `origin/main` に対象回の設問データがないため、全20小問が未照合。） [公式問題 PDF（B－7～10）](https://www.dekyo.or.jp/shiken/assets/files/articles/2595/files25956b061be6ee7cc.pdf#page=8)・[公式正答表](https://www.dekyo.or.jp/shiken/assets/files/articles/2595/files25956b061dae47b96.pdf)

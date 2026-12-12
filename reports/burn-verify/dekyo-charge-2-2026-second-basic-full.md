@@ -1,0 +1,1 @@
+照合不可（令和８年度第２回・第二級アナログ通信「電気通信技術の基礎」の公式問題・正答は公開済み。照合元の `origin/main` に対象回の設問データがないため、全22小問が未照合。） [公式問題 PDF（B－1～6）](https://www.dekyo.or.jp/shiken/assets/files/articles/2595/files25956b061be6ee7cc.pdf#page=2)・[公式正答表](https://www.dekyo.or.jp/shiken/assets/files/articles/2595/files25956b061dae47b96.pdf)
