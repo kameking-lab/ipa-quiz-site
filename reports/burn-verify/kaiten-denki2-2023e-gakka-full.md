@@ -1,0 +1,3 @@
+- kaiten-denki2-2023-early-gakka-a-003 ／ 問題文「寸法にあご(動くあご)」→「寸法に下あご(動くあご)」
+- kaiten-denki2-2023-early-gakka-a-019 ／ 問題文「2回巻きした」「4回巻きした」→「2回巻した」「4回巻した」
+- kaiten-denki2-2023-early-gakka-b-005 ／ 問題文「抵抗Rの値はいくらか」→「抵抗Rの値はどれか」
