@@ -51,7 +51,7 @@ describe("weak list uses the common assessed history", () => {
     });
     render(<DueReview initialExam="" allowFeedback={false} />);
     fireEvent.change(await screen.findByRole("combobox", { name: "復習する資格" }), { target: { value: "ip" } });
-    const plan = await screen.findByRole("link", { name: "無料体験の申込へ" });
+    const plan = await screen.findByRole("link", { name: "7日間無料で始める" });
     expect(new URL(plan.getAttribute("href")!, location.origin).searchParams.get("returnTo")).toBe("/review?exam=ip");
     expect(fetch).not.toHaveBeenCalledWith("/api/feedback-unlock", expect.anything());
   });

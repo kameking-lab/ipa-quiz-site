@@ -14,6 +14,8 @@ import { aiAccessClaimsEnabled } from "@/lib/ai/quota-copy";
 import { AI_QUOTA_COPY } from "@/lib/constants/ai-quota";
 import { BillingError, MEMBERSHIP_CHECK_PENDING, MEMBERSHIP_CHECK_PENDING_MESSAGE } from "@/lib/billing/domain";
 import type { LimitSource } from "@/lib/billing/paywall";
+import { safeQuizReturn } from "@/lib/billing/quiz-return";
+import Link from "@/components/navigation/IntentLink";
 
 /** One button and one line of terms; the full conditions live on /billing/terms. */
 export default async function MonthlyPage({ returnTo, limitSource }: { returnTo?: string; limitSource?: LimitSource } = {}) {
@@ -51,6 +53,7 @@ export function MonthlyPlanView({ canManage, hasContract, showTrial, management,
   canManage: boolean; hasContract: boolean; showTrial: boolean; management: SubscriptionManagement | null;
   returnTo?: string; limitSource?: LimitSource; salesOpen: boolean; today: string; checkingMembership?: boolean;
 }) {
+  const studyHref = safeQuizReturn(returnTo);
   return <>
     <BillingPageBeacon />
     <section aria-labelledby="monthly-price" className="p3-page p3-billing study-column space-y-4 pb-8">
@@ -71,12 +74,15 @@ export function MonthlyPlanView({ canManage, hasContract, showTrial, management,
       {management ? <SubscriptionEnding key={management.orderId} initial={management} today={today} />
         : hasContract ? <p role="status" className="text-sm">契約済みです（支払確認中を含む）。</p>
         : checkingMembership ? <p role="status" className="text-sm">{MEMBERSHIP_CHECK_PENDING_MESSAGE}</p>
-        : salesOpen ? <MonthlyPlanLink limitSource={limitSource} returnTo={returnTo ?? ""} />
+        : salesOpen ? <MonthlyPlanLink limitSource={limitSource} returnTo={returnTo ?? ""} label="Webで申し込む" />
         : <p role="status" className="rounded-lg bg-muted px-4 py-3 text-sm">現在、新規申込を受け付けていません。</p>}
       {canManage && (management ? <ManageSubscriptionButton label="契約・お支払い" /> : <ManageSubscriptionButton />)}
       <div className="p3-listed px-4 py-3">
         <MonthlyConditions showTrial={!hasContract && !checkingMembership && showTrial} contract={hasContract} />
       </div>
+      {studyHref && <Link href={studyHref} className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
+        元の学習ページに戻る
+      </Link>}
     </section>
   </>;
 }

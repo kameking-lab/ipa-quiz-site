@@ -1,6 +1,7 @@
 export const LS_KEYS = {
   funnelFirstTouch: "ipa-quiz:funnel-first-touch:v1",
   referral: "ipa-quiz:referral:v1",
+  billingTrialCheckout: "ipa-quiz:billing-trial-checkout:v1",
   mobileInstalled: "ipa-quiz:mobile-installed:v1",
   mobileInstallNudge: "ipa-quiz:mobile-install-nudge:v1",
   achievementFirstDay: "ipa-quiz:achievement-first-day:v1",

@@ -45,7 +45,7 @@ describe("mock query and return context", () => {
       render(<MockExamLanding examFromQuery="ip" countFromQuery="10" />);
       fireEvent.click(screen.getByRole("button", { name: "模試を開始する" }));
       expect(await screen.findByRole("heading", { name: "7日間無料で続きを解く" })).toBeVisible();
-      const target = new URL(screen.getByRole("link", { name: "無料体験の申込へ" }).getAttribute("href")!, location.origin);
+      const target = new URL(screen.getByRole("link", { name: "7日間無料で始める" }).getAttribute("href")!, location.origin);
       expect(target.searchParams.get("returnTo")).toBe("/mock-exam?exam=ip&count=10");
       const login = await screen.findByRole("link", { name: "意見を送ってあと10問" });
       expect(new URL(login.getAttribute("href")!, location.origin).searchParams.get("callbackUrl")).toBe(`/mock-exam?exam=ip&count=10&limitedOn=${jstDateString()}#feedback-unlock`);
@@ -95,7 +95,7 @@ describe("mock query and return context", () => {
     try {
       render(<MockExamLanding examFromQuery="ip" allowFeedback={false} />);
       fireEvent.click(screen.getByRole("button", { name: "模試を開始する" }));
-      expect(await screen.findByRole("link", { name: "無料体験の申込へ" })).toBeVisible();
+      expect(await screen.findByRole("link", { name: "7日間無料で始める" })).toBeVisible();
       expect(fetcher.mock.calls.some(([url]) => url === "/api/feedback-unlock")).toBe(false);
     } finally { vi.unstubAllGlobals(); }
   });

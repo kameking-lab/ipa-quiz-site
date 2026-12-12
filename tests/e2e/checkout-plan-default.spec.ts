@@ -15,6 +15,7 @@ for (const fromLimit of [true, false]) {
   test(`renders the real plan selection after sign-in (fromLimit=${fromLimit})`, async ({ page, context }) => {
     await page.route(/^https:\/\//, route => route.abort());
     await page.route("**/api/mock-exam/ip?**", route => route.fulfill({ status: 429, json: { error: "daily_limit" } }));
+    await page.route("**/api/billing/exam-signups", route => route.fulfill({ json: { open: true } }));
     await page.route("**/api/exam-schedule/ip", route => route.fulfill({ json: { sessions: [] } }));
     await page.route("**/api/auth/signin/google", async route => {
       // Simulate the provider's successful callback using the destination the sign-in button submitted.
@@ -31,7 +32,7 @@ for (const fromLimit of [true, false]) {
     if (fromLimit) {
       await page.goto("/mock-exam?exam=ip&count=10");
       await page.getByRole("button", { name: "模試を開始する" }).click();
-      await page.locator("[data-monthly-plan]").click();
+      await page.getByRole("link", { name: /試験後に自動終了するプランを見る/ }).click();
     } else {
       await page.goto("/billing/start");
     }
@@ -42,14 +43,14 @@ for (const fromLimit of [true, false]) {
     const monthly = page.getByRole("radio", { name: "毎月更新" });
     const exam = page.getByRole("radio", { name: "試験日まで" });
     await expect(exam).toBeEnabled();
-    await expect(exam).not.toBeChecked();
+    await expect(monthly).not.toBeChecked();
     if (fromLimit) {
-      await expect(monthly).toBeChecked();
-      await expect(page.getByRole("button", { name: "決済へ進む" })).toBeEnabled();
-      await exam.check();
+      expect(new URL(page.url()).searchParams.get("intent")).toBe("exam");
+      await expect(exam).toBeChecked();
       await expect(page.getByLabel("受験日")).toBeVisible();
+      await expect(page.getByRole("button", { name: "受験日を選んでください" })).toBeDisabled();
     } else {
-      await expect(monthly).not.toBeChecked();
+      await expect(exam).not.toBeChecked();
       await expect(page.getByRole("button", { name: "期間を選んでください" })).toBeDisabled();
     }
   });

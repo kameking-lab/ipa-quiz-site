@@ -125,7 +125,7 @@ describe("QuizClient with the real player and local learning stores", () => {
     const reward = sessionStorage.getItem(LS_KEYS.studyReward);
     fireEvent.click(screen.getByRole("button", { name: "次の問題へ" }));
     const limit = await screen.findByRole("region", { name: /7日間無料で続きを解く/ });
-    const plan = screen.getByRole("link", { name: /無料体験の申込へ/ });
+    const plan = screen.getByRole("link", { name: /7日間無料で始める/ });
     const start = new URL(plan.getAttribute("href")!, window.location.origin);
     expect(start.pathname).toBe("/billing/start");
     const resume = start.searchParams.get("returnTo");
@@ -148,7 +148,7 @@ describe("QuizClient with the real player and local learning stores", () => {
     expect(limits).toHaveLength(1);
     expect(limits[0][1]).toMatchObject({ utm_source: "tsugino_shikaku", utm_content: "fe.hero", reason: "last_free_question", free_daily: 10 });
     expect(capture.mock.calls.some(call => call[0] === "quiz_started" && call[1].utm_content === "fe.hero")).toBe(true);
-    const upgrade = screen.getByRole("link", { name: /無料体験の申込へ/ });
+    const upgrade = screen.getByRole("link", { name: /7日間無料で始める/ });
     upgrade.addEventListener("click", event => event.preventDefault());
     fireEvent.click(upgrade);
     expect(capture).toHaveBeenCalledWith("practice_limit_viewed", expect.objectContaining({ default_plan: "monthly_trial" }));
