@@ -284,6 +284,7 @@ describe("sessionLabel", () => {
             "senmon-koko-yougo": true,
             "senmon-koko-katei": true,
             "senmon-koko-nogyo": true,
+            "senmon-koko-sugaku": true,
             "senmon-tokushi": true,
             "senmon-katei": true,
             "senmon-bijutsu": true,

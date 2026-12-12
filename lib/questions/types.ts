@@ -134,6 +134,7 @@ export type Session = "cfp-risk" | "reading" | "writing" | "listening" | "eju-bi
   | "senmon-koko-yougo"
   | "senmon-koko-katei"
   | "senmon-koko-nogyo"
+  | "senmon-koko-sugaku"
   | "senmon-tokushi"
   | "senmon-katei"
   | "senmon-bijutsu"
