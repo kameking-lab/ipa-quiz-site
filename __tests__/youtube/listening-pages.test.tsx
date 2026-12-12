@@ -2,7 +2,9 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { afterEach, expect, it, vi } from "vitest";
 import LibraryExamPage from "@/app/e-learning/exams/[id]/page";
 import QualificationHubPage from "@/app/e-learning/exams/qualifications/[slug]/page";
+import * as contentPolicy from "@/lib/billing/content-policy";
 import { listExamListeningVideos, listLibraryPaperListeningVideos } from "@/lib/youtube/catalog";
+import { ContentPage } from "@/mobile/server/ContentPage";
 import { jsonLdTypes, pages } from "./pages";
 
 vi.mock("@/data/youtube/videos.json", () => ({ default: [] }));
@@ -29,7 +31,10 @@ it("looks up a library video for its qualification and exact paper only", () => 
   expect(listLibraryPaperListeningVideos("emkohyo-EM20261807")).toEqual([]);
 });
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 it.each([
   { subject: "労働衛生一般", year: "2026", visible: false },
@@ -46,10 +51,18 @@ it.each([
 });
 
 it.each([
-  { id: "emkohyo-EM20261808", visible: true },
-  { id: "emkohyo-EM20251808", visible: false },
-])("only shows the library video and JSON-LD on its exact edition $id", async ({ id, visible }) => {
-  const { container } = render(await LibraryExamPage({ params: Promise.resolve({ id }) }));
+  { id: "emkohyo-EM20261808", visible: true, strict: false },
+  { id: "emkohyo-EM20251808", visible: false, strict: false },
+  { id: "emkohyo-EM20261808", visible: true, strict: true },
+  { id: "emkohyo-EM20251808", visible: false, strict: true },
+])("only shows the library video and JSON-LD on its exact edition $id (strict=$strict)", async ({ id, visible, strict }) => {
+  vi.spyOn(contentPolicy, "strictContentGateEnabled").mockReturnValue(strict);
+  const page = await LibraryExamPage({
+    params: Promise.resolve({ id }),
+    searchParams: Promise.resolve({ view: "summary" }),
+  });
+  if (strict) expect(page.type).toBe(ContentPage);
+  const { container } = render(strict ? await ContentPage(page.props) : page);
   expect(screen.queryAllByRole("region", { name: "動画解説" })).toHaveLength(visible ? 1 : 0);
   expect(jsonLdTypes(container).filter((type) => type === "VideoObject")).toHaveLength(visible ? 1 : 0);
 });

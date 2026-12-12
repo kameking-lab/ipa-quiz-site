@@ -89,19 +89,20 @@ export async function generateMetadata({ params, searchParams }: ExamPageProps):
 
 export default async function ExamPage({ params, searchParams }: ExamPageProps) {
   const [{ id }, query] = await Promise.all([params, searchParams]);
-  const videos = listLibraryPaperListeningVideos(id);
   if (strictContentGateEnabled()) {
-    return <>
-      <ContentPage path={examPath(id)} initialId={typeof query?.question === "string" ? query.question : undefined} initialView={query?.view === "summary" ? "summary" : "question"} />
-      {videos.length > 0 && <div className="mx-auto w-full max-w-3xl px-4 py-3 sm:px-6">
-        <VideoExplanations videos={videos} />
-      </div>}
-    </>;
+    return (
+      <ContentPage
+        path={examPath(id)}
+        initialId={typeof query?.question === "string" ? query.question : undefined}
+        initialView={query?.view === "summary" ? "summary" : "question"}
+      />
+    );
   }
 
   const resolved = resolveExam(id);
   if (!resolved) notFound();
   const { entry, questions } = resolved;
+  const videos = listLibraryPaperListeningVideos(id);
   const requestedQuestion = query?.question;
   const initialQuestionId = typeof requestedQuestion === "string" && questions.some((question) => question.id === requestedQuestion) ? requestedQuestion : undefined;
   const group = findExamGroup(entry.group);

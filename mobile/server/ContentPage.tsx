@@ -8,7 +8,8 @@ import { loadExamPaper } from "@/lib/exam-library-papers";
 import { findExamEntry } from "@/lib/exam-library-catalog";
 import { examSourcePdfUrl, isScorableQuestion } from "@/lib/exam-library-model";
 import { AuthorizedContent } from "../shared/AuthorizedContent";
-import { QuestionVideoExplanation } from "@/components/youtube/VideoExplanations";
+import { QuestionVideoExplanation, VideoExplanations } from "@/components/youtube/VideoExplanations";
+import { listLibraryPaperListeningVideos } from "@/lib/youtube/catalog";
 
 /** Only IDs, titles and public video metadata cross RSC. */
 export async function ContentPage({path,initialId,initialView}:{path:string;initialId?:string;initialView?:"question"|"summary"}) {
@@ -24,7 +25,29 @@ export async function ContentPage({path,initialId,initialView}:{path:string;init
     const entry=findExamEntry(paper);
     const validInitialId=qs.some(q=>q.id===initialId)?initialId:undefined;
     const paperIndex=qs.map(q=>({id:q.id,number:q.number,choiceCount:q.choiceCount,answerAuthority:q.answerAuthority,referenceOnly:q.referenceOnly,scorable:isScorableQuestion(q)}));
-    return <AuthorizedContent initialId={validInitialId} initialView={initialView} paper={paper} paperIndex={paperIndex} paperTitle={entry?`${entry.subject} ${entry.label}`:paper} pdfUrl={entry?examSourcePdfUrl(entry):""} indexUrl={entry?.indexUrl} items={qs.map(q=>({id:q.id,title:`問${q.number}`}))}/>;
+    const content = (
+      <AuthorizedContent
+        initialId={validInitialId}
+        initialView={initialView}
+        paper={paper}
+        paperIndex={paperIndex}
+        paperTitle={entry ? `${entry.subject} ${entry.label}` : paper}
+        pdfUrl={entry ? examSourcePdfUrl(entry) : ""}
+        indexUrl={entry?.indexUrl}
+        items={qs.map(q => ({ id: q.id, title: `問${q.number}` }))}
+      />
+    );
+    const videos = listLibraryPaperListeningVideos(paper);
+    if (videos.length === 0) return content;
+
+    return (
+      <>
+        {content}
+        <div className="mx-auto w-full max-w-3xl px-4 py-3 sm:px-6">
+          <VideoExplanations videos={videos} />
+        </div>
+      </>
+    );
   }
   const materials=materialGroups().flatMap(g=>g.items).filter(m=>m.href===path || m.href.startsWith(path+"/"));
   if(!materials.length)notFound();
