@@ -13,7 +13,7 @@ export type AutomotiveExamCode =
   | "jidosha-body" | "jidosha-electrical";
 
 export const AUTOMOTIVE_QUALIFICATIONS = qualifications;
-const imageBindings: Record<string, Array<{ url: string; physicalPage: number }>> = { ...assets, ...priorAssets };
+const imageBindings: Record<string, Array<{ url: string; physicalPage: number; altText?: string }>> = { ...assets, ...priorAssets };
 const revisions: Record<string, Pick<Partial<Question>, "explanation" | "choiceExplanations"> | undefined> = editorialExplanations;
 // Clarifications for the published explanations, preserving the reviewed source packet.
 const explanationNotes: Partial<Record<string, string>> = {
@@ -47,7 +47,7 @@ export const AUTOMOTIVE_QUESTIONS: Question[] = [...reviewed, ...priorSittings].
   publicGo: 1,
   needsReview: false,
   imageUrls: imageBindings[q.id].map((asset) => asset.url),
-  imageAltTexts: imageBindings[q.id].map((asset) => `${q.sourceAttribution} 原問題の図表（PDF ${asset.physicalPage}ページ）`),
+  imageAltTexts: imageBindings[q.id].map((asset) => asset.altText ?? `${q.sourceAttribution} 原問題の図表（PDF ${asset.physicalPage}ページ）`),
 }));
 
 export function getAutomotiveQuestions(exam: AutomotiveExamCode): Question[] {
