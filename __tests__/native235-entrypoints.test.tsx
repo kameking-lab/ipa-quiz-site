@@ -11,7 +11,6 @@ import { MARITIME_SPECIAL1_QUESTIONS as sea } from '@/data/questions/maritime-sp
 import { PLAN_OFFER } from '@/lib/billing/plan-offer';
 import { isPracticeReadyQuestion } from '@/lib/questions/filter';
 import { getQuestionsForExam } from '@/lib/questions/get-questions';
-import { getQuestionsForExam } from '@/lib/questions/get-questions';
 import { questionPagePath } from '@/lib/seo/question-url';
 vi.mock('next/dynamic',()=>({default:()=>()=>null}));
 vi.mock('next/navigation',()=>({useSearchParams:()=>new URLSearchParams(),usePathname:()=>'/quiz/stream',useRouter:()=>({push:vi.fn(),replace:vi.fn()}),notFound:()=>{throw Error('NOT_FOUND');},redirect:()=>{throw Error('REDIRECT');}}));
