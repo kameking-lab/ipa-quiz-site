@@ -4618,6 +4618,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "senmon-bijutsu", urlSlug: "senmon-bijutsu", expectedQuestions: 34, label: "専門教科（中学校・美術）", categories: ["教育課程", "表現", "鑑賞", "デザイン・工芸"] },
         { session: "senmon-katei", urlSlug: "senmon-katei", expectedQuestions: 41, label: "専門教科（中学校・家庭）", categories: ["教育課程", "住生活", "消費生活・環境", "家族・家庭生活", "食生活", "衣生活"] },
         { session: "senmon-tokushi", urlSlug: "senmon-tokushi", expectedQuestions: 42, label: "専門教科（特別支援学校）", categories: ["教育法規", "教育課程", "特別支援教育"] },
+        { session: "senmon-koko-katei", urlSlug: "senmon-koko-katei", expectedQuestions: 96, label: "専門教科（高校・家庭）", categories: ["家族と介護", "子どもの発達", "消費生活", "衣生活", "住生活", "食生活"] },
         { session: "senmon-koko-yougo", urlSlug: "senmon-koko-yougo", expectedQuestions: 93, label: "専門教科（高校・養護）", categories: ["学校保健安全法", "健康観察", "アレルギー対応", "依存症", "思春期の健康", "いじめへの対応", "学校事故対応", "学校保健活動"] },
         { session: "senmon-koko-kokugo", urlSlug: "senmon-koko-kokugo", expectedQuestions: 24, label: "専門教科（高校・国語）", categories: ["現代文", "古文", "漢文"] },
         { session: "senmon-koko-joho", urlSlug: "senmon-koko-joho", expectedQuestions: 36, label: "専門教科（高校・情報）", categories: ["論理回路", "情報通信ネットワーク", "アルゴリズム", "データの分析", "人工知能"] },
