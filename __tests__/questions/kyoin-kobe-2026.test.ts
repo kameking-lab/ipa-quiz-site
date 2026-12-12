@@ -18,7 +18,7 @@ it("神戸市特別支援の全45解答欄を照合し、⓪を最後の選択�
 const answerKeys = {
   "senmon-youchien": "1 4 1 5 3 4 9 5 7 0 1 6 2 3 8 126 1568 124 1 4 4 1 2 2 3 1 4 1 4 3 1 5 4 2 1 2 5 3 34689 4 2 1 3 2 1 3 4 3 4 2 2 1 2 1 2 2 1 1 4 1 1 2 4 1 1 0 3 9 2",
   "senmon-chuko-kokugo": "4 1 2 5 3 4 2 2 1 2 5 4 2 4 5 4 5 2 5 5 4 3 5 3 4 1 3 4 1 2 3 4 1 2 5 3 2 3",
-  "senmon-chuko-shakai": "3 5 4",
+  "senmon-chuko-shakai": "3 5 4 1 2 4 3 6 4 1 5 5 5 2 3 4 5 3 1 3 3 4 2 6 4 2 5 3 2 2 1 2 4 3 5 3 1 3 5 5 1",
   "senmon-chuko-sugaku": "4 1 2",
   "senmon-chuko-rika": "4 1 2",
   "senmon-chuko-ongaku": "4 1 2",
