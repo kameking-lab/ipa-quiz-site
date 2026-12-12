@@ -1,0 +1,1 @@
+一致（50問）。全問の本文・選択肢・正答を確認し、問3・5・15の図は原本からの切り出し記録のハッシュと一致する画像を開き、図全体が収まり、文字が読めることを確認。問28の全肢の「≧」と正答ウは公式どおり。[日本プラントメンテナンス協会の問題PDF](https://www.kikaihozenshi.jp/pdf/2024/2024_1kyu_setubi_mondai.pdf)・[正答表](https://www.kikaihozenshi.jp/pdf/2024/2024_1kyu_setubi_kaitou.pdf)

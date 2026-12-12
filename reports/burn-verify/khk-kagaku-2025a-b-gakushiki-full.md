@@ -1,0 +1,1 @@
+`khk-kagaku-2025-annual-bz-q6` ／ テキスト版の反応式に空欄枠なし（a・b・c・d） → 公式PDFの枠を［a］・［b］・［c］・［d］で表記し、照合台帳のハッシュも更新。乙種化学・学識（BZ）15問を照合し、ほかの14問は一致。問6・13の画像は式・表のみの切り出しで、文字と数値を確認。[高圧ガス保安協会の問題PDF](https://www.khk.or.jp/Portals/0/khk/exam/2025/1110/R7ACBZ-W.pdf)・[正答表](https://www.khk.or.jp/Portals/0/khk/exam/2025/1110/R7fy_kaitou.pdf)

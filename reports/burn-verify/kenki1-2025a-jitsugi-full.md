@@ -1,0 +1,1 @@
+照合不可（令和7年度1級建設機械施工管理技術検定の第二次検定は、実技課題と正答表を公式公開資料で確認できず、origin/main にも対象の実技データがない）。[日本建設機械施工協会の実施案内](https://jcmanet-shiken.jp/2025/07/16/r7_2ji_kentei_jisshi/)・[合格基準と正答の公表範囲](https://jcmanet-shiken.jp/gokaku-happyo/r7_1_2_gokaku_happyo_2ji/)
