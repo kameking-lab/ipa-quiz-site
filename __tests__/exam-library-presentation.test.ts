@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { boilerAnswerPage, parseExamPaper } from "@/lib/exam-library-model";
 import { parseExamPresentation } from "@/lib/exam-library-presentation";
+import { loadExamPaper } from "@/lib/exam-library-papers";
 
 const base = join(process.cwd(), "data", "exam-library");
 const papers = readdirSync(join(base, "papers")).filter((name) => name.endsWith(".json"));
@@ -60,6 +61,25 @@ describe("safety text presentation", () => {
       "空気の密度は1.20 kg/m³とし、計算は有効数字４桁で行い",
     );
     expect(engineering["cskohyo-CS20231911-q3"]!.prompt).not.toContain("1.20kg/m効数字");
+  });
+
+  it("preserves the official option columns and mathematical notation for the April 2026 licensing papers", () => {
+    const timber = loadExamPaper("lckohyo-LC20260413-1")!;
+    expect(timber[34]!.presentation!.choices.map((choice) => choice.text))
+      .toEqual(["10kg 294Ｎ", "10kg 392Ｎ", "20kg 294Ｎ", "20kg 490Ｎ", "30kg 588Ｎ"]);
+    expect(timber[34]!.presentation!.figures.map((figure) => figure.alt)).toEqual(["問35の図表"]);
+    expect(timber[36]!.presentation!.figures.map((figure) => figure.alt)).toEqual(["問37の図表"]);
+    expect(timber[34]!.text).not.toMatch(/(?:30|40|70)cm/u);
+    expect(timber[18]!.explanation).toContain("大きな曲率半径");
+    const pressure = loadExamPaper("lckohyo-LC20260416-1")!;
+    expect(pressure[5]!.presentation!.choices[1]!.text).toBe("砂礫 粗砂 シルト");
+    expect(pressure[7]!.presentation!.prompt).toContain("全体の所要空気量\nｑ１");
+    const gamma = loadExamPaper("lckohyo-LC20260418-1")!;
+    expect(gamma[9]!.text).toContain("\nσ＝√(n／(2T))\n");
+    expect(gamma[9]!.presentation!.figures.map((figure) => figure.alt)).toEqual(["計数率の標準偏差の式 σ＝√(n／(2T))"]);
+    expect(gamma[23]!.presentation!.choices[4]!.text).toContain("H＝(logₑ 2／logₑ 10)h");
+    expect(gamma[27]!.explanation).toContain("大きな曲率半径");
+    expect(gamma[35]!.text).toContain("ＬＤ50/60");
   });
 
   it("keeps same-row consultant figures in left-to-right reading order", () => {

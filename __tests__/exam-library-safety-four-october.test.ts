@@ -17,6 +17,8 @@ const specs = [
   ["gas-welding", "LC20262112", 20],
 ] as const;
 const normalize = (text: string) => text.normalize("NFKC").replace(/\s|[○〇◯□]/gu, "");
+const normalizeDisplayPrompt = (text: string) => normalize(text).replace(/_|\[([A-D])\]/gu, "$1");
+const reviewedPrompts = new Set(["LC20262112-6", "LC20262117-5", "LC20262117-28"]);
 const reviewedLayouts = new Set([
   "LC20262119-1", "LC20262119-7", "LC20262119-11", "LC20262119-31",
   "LC20262111-3", "LC20262117-5", "LC20262117-10", "LC20262112-6",
@@ -51,9 +53,19 @@ describe("reviewed October 2026 diver, blaster, X-ray and gas welding manuscript
         expect(q.answerAuthority).toBe("official");
         expect(q.sourceQuestionNumber).toBe(index + 1);
         expect(q.presentation?.sourceHash).toBe(createHash("sha256").update(q.text).digest("hex"));
-        expect(q.presentation!.prompt).toBe(draft.question);
-        expect(q.presentation!.choices.map((choice) => choice.text))
-          .toEqual(Array.from("アイウエオ", (key) => draft.choices[key]));
+        const prompt = q.presentation!.prompt;
+        if (reviewedPrompts.has(`${code}-${q.number}`)) {
+          expect(normalizeDisplayPrompt(prompt)).toBe(normalizeDisplayPrompt(draft.question));
+        } else {
+          expect(prompt).toBe(draft.question);
+        }
+        const choices = q.presentation!.choices.map((choice) => choice.text);
+        const draftChoices = Array.from("アイウエオ", (key) => draft.choices[key]);
+        if (code === "LC20262117" && q.number === 5) {
+          expect(choices.map((choice) => choice.replaceAll("_", ""))).toEqual(draftChoices);
+        } else {
+          expect(choices).toEqual(draftChoices);
+        }
         expect(q.explanation!.length).toBeGreaterThanOrEqual(120);
         expect(q.explanation).not.toMatch(/解説は独自作成|法令・制度は出題時点|法令の説明は出題時点|準備中/);
         for (const image of [...q.images, ...q.presentation!.figures.map((figure) => figure.src)]) {
@@ -83,7 +95,10 @@ describe("reviewed October 2026 diver, blaster, X-ray and gas welding manuscript
     ]);
     const xray = loadExamPaper("lckohyo-LC20262117")!;
     expect(xray[4]!.presentation!.choices.map((choice) => choice.text))
-      .toEqual(["B＝1＋IS/IP", "B＝1＋IP/IS", "B＝1−IS/IP", "B＝IP/IS−1", "B＝IP/IS"]);
+      .toEqual(["B＝1＋I_S/I_P", "B＝1＋I_P/I_S", "B＝1−I_S/I_P", "B＝I_P/I_S−1", "B＝I_P/I_S"]);
+    expect(xray[27]!.presentation!.prompt).toContain("H_m\nH_EE：");
+    const gas = loadExamPaper("lckohyo-LC20262112")!;
+    expect(gas[5]!.presentation!.prompt.match(/［[Ａ-Ｄ]］/gu)).toEqual(["［Ａ］", "［Ｂ］", "［Ｃ］", "［Ｄ］"]);
     for (const n of [10, 28]) expect(xray[n - 1]!.presentation!.figures).toHaveLength(1);
     const sourceOverlay = read("presentation/lckohyo-LC20262117.json");
     expect(sourceOverlay["lckohyo-LC20262117-q28"].figures[0].bbox[1]).toBeGreaterThan(430);

@@ -133,6 +133,17 @@ def join_lines(lines):
   result+=t
  return result.strip()
 
+def apply_presentation_override(presentation, patch):
+ for field in ('prompt', 'choices'):
+  if field in patch:
+   presentation[field] = patch[field]
+ if 'figureAlts' in patch:
+  figures_by_src = {figure['src']: figure for figure in presentation['figures']}
+  for src, alt in patch['figureAlts'].items():
+   if src not in figures_by_src:
+    raise ValueError(f'Cannot override alt text for a figure that was not generated: {src}')
+   figures_by_src[src]['alt'] = alt
+
 def run(paper):
  qs=json.loads(paper.read_text(encoding='utf-8-sig'));pid=paper.stem;doc=fitz.open(CACHE/f'{pid}.pdf')
  chunks={q['id']:[] for q in qs};qindex=0;current=None
@@ -238,9 +249,9 @@ def run(paper):
   patches=json.loads(patchfile.read_text(encoding='utf-8-sig'))
   for key,patch in patches.items():
    if key in result:
-    for field in ('prompt','choices'):
-     if field in patch:result[key][field]=patch[field]
-    issues=[issue for issue in issues if issue['id']!=key]
+    apply_presentation_override(result[key], patch)
+    if 'prompt' in patch or 'choices' in patch:
+     issues=[issue for issue in issues if issue['id']!=key]
  OUT.mkdir(parents=True,exist_ok=True);(OUT/f'{pid}.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  return {'id':pid,'questions':len(result),'figures':sum(len(x['figures']) for x in result.values()),'starts':qindex,'issues':issues}
 
