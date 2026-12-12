@@ -41,7 +41,8 @@ import { sendConversion } from "@/lib/billing/conversion-client";
 import { reportStudyAnswer } from "@/lib/study-presence-client";
 import { observeJourney } from "@/lib/billing/journey-client";
 import { findExamEntry } from "@/lib/exam-library-catalog";
-import { qualificationHubForEntry } from "@/lib/exam-qualification-hubs";
+import { catalogQualificationKey, qualificationHubForEntry } from "@/lib/exam-qualification-hubs";
+import { billingHref, SIGNUP_QUALIFICATION_PARAM, withSignupQualification } from "@/lib/billing/quiz-return";
 import { paperPlaceholder, type PaperQuestionIndex } from "@/mobile/shared/paper-index";
 import { answerFiguresFor } from "@/lib/learning-assets";
 import { AnswerFigureView } from "./answer-figure";
@@ -282,6 +283,7 @@ export function ExamQuestionPlayer({
   useEffect(() => {
     if (!paceSession || !currentId) return;
     const url = new URL(location.href);
+    url.searchParams.delete(SIGNUP_QUALIFICATION_PARAM);
     url.searchParams.set("question", currentId);
     window.history.replaceState(window.history.state, "", url);
   }, [currentId, paceSession]);
@@ -612,8 +614,12 @@ export function ExamQuestionPlayer({
     <button type="button" disabled={index >= roundIds.length - 1} onClick={() => goTo(index + 1)}>次の問題</button>
     <button type="button" onClick={showSummary}>結果を見る</button>
   </nav>;
+  const checkoutReturn = () => {
+    const entry = findExamEntry(examId);
+    return withSignupQualification(location.pathname + location.search, entry ? catalogQualificationKey(entry) : null);
+  };
   if (contentPending && contentError === "daily_limit") return <>
-    <PracticeDailyLimit resumeHref={location.pathname + location.search} exam={paceSession?.exam ?? hubSlug} freeDaily={freeDaily}
+    <PracticeDailyLimit resumeHref={checkoutReturn()} exam={paceSession?.exam ?? hubSlug} freeDaily={freeDaily}
       onUnlocked={() => setContentAttempt(n => n + 1)} />
     {!paceSession && <div className="study-column pb-6">{blockedNavigation}</div>}
   </>;
@@ -624,7 +630,7 @@ export function ExamQuestionPlayer({
   </section>;
   if (contentPending) return <section className="space-y-4" aria-live="polite">
     {contentError ? <p role="alert">{contentError === "sign_in_required" ? accountStatus === "unauthenticated" ? "無料枠を端末間で共有するためログインが必要です。" : "利用状態を確認できません。もう一度お試しください。" : contentError}</p> : <p role="status">利用枠と回答済みの問題を確認しています…</p>}
-    {contentError && <><button type="button" onClick={()=>setContentAttempt(n=>n+1)}>再確認</button><p><SignedOutOnly><SiteAnchor href={`/auth/signin?callbackUrl=${encodeURIComponent(`/e-learning/exams/${examId}?question=${currentId ?? ""}`)}`}>ログイン・本人確認</SiteAnchor> · </SignedOutOnly><Link href="/billing">有料会員・購入復元</Link></p></>}
+    {contentError && <><button type="button" onClick={()=>setContentAttempt(n=>n+1)}>再確認</button><p><SignedOutOnly><SiteAnchor href={`/auth/signin?callbackUrl=${encodeURIComponent(`/e-learning/exams/${examId}?question=${currentId ?? ""}`)}`}>ログイン・本人確認</SiteAnchor> · </SignedOutOnly><Link href={billingHref(checkoutReturn())}>有料会員・購入復元</Link></p></>}
     {blockedNavigation}
   </section>;
   if (questions.length === 0) return null;

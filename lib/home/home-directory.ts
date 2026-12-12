@@ -19,10 +19,13 @@ import { getQualificationHubEntries } from "@/lib/exam-qualification-hub-data";
 
 import { EXAM_CATALOG, EXAM_LIBRARY_PATH } from "@/lib/exam-library-catalog";
 
+import type { ExamGroupId } from "@/lib/exam-library-model";
 
 import {
 
   QUALIFICATION_HUBS,
+
+  catalogQualificationKey,
 
   qualificationHubForEntry,
 
@@ -626,7 +629,7 @@ function safetyItems(): HomeDirectoryItem[] {
  */
 function safetyOtherItems(): HomeDirectoryItem[] {
 
-  const bySubject = new Map<string, { group: string; questionCount: number; paperIds: string[] }>();
+  const bySubject = new Map<string, { group: ExamGroupId; questionCount: number; paperIds: string[] }>();
 
   for (const entry of EXAM_CATALOG) {
 
@@ -648,7 +651,7 @@ function safetyOtherItems(): HomeDirectoryItem[] {
 
   return [...bySubject.entries()].map(([subject, value]) => ({
 
-    key: `${value.group}-${subject}`,
+    key: catalogQualificationKey({ group: value.group, subject }),
 
     historyPrefixes: value.paperIds.map(id => `${id}-`),
 

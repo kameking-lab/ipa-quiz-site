@@ -25,7 +25,7 @@ interface HogQlResult {
   results?: unknown[][];
 }
 
-async function hogql(env: PosthogEnv, query: string): Promise<HogQlResult | null> {
+async function hogql(env: PosthogEnv, query: string, timeout = 5000): Promise<HogQlResult | null> {
   try {
     const res = await fetch(`${env.host}/api/projects/${env.projectId}/query/`, {
       method: "POST",
@@ -35,13 +35,18 @@ async function hogql(env: PosthogEnv, query: string): Promise<HogQlResult | null
       },
       body: JSON.stringify({ query: { kind: "HogQLQuery", query } }),
       cache: "no-store",
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(timeout),
     });
     if (!res.ok) return null;
     return (await res.json()) as HogQlResult;
   } catch {
     return null;
   }
+}
+
+export async function queryPostHog(query: string, timeout: number) {
+  const env = readEnv();
+  return env ? hogql(env, query, timeout) : null;
 }
 
 export type RangeDays = 1 | 7 | 30;

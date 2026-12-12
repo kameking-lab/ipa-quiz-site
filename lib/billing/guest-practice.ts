@@ -130,31 +130,38 @@ if count == 1 then redis.call('EXPIRE', KEYS[3], 60) end
 if count > 60 then return cjson.encode({status='rate', retry=redis.call('TTL', KEYS[3])}) end
 local used = redis.call('SCARD', KEYS[2])
 local device = KEYS[4]
+local deviceUsed = device and redis.call('SCARD', device) or 0
 if redis.call('SISMEMBER', KEYS[2], id) == 1 then
-  local seen = used
-  if device then seen = math.max(used, redis.call('SCARD', device)) end
-  return cjson.encode({status='ok', used=seen})
+  return cjson.encode({status='ok', used=math.max(used, deviceUsed), cookieUsed=used, deviceUsed=deviceUsed})
 end
-if used >= limit then return cjson.encode({status='limit', used=used, ids=redis.call('SMEMBERS', KEYS[2])}) end
+if used >= limit then
+  return cjson.encode({status='limit', used=used, cookieUsed=used, deviceUsed=deviceUsed, ids=redis.call('SMEMBERS', KEYS[2])})
+end
 -- The network+device bucket is shared by every guest cookie from the same line
 -- and device class. A question already seen from it is not counted again.
-local deviceUsed = 0
 if device then
   local added = redis.call('SADD', device, id)
-  deviceUsed = redis.call('SCARD', device)
   if added == 1 then
-    if deviceUsed > limit then
+    if deviceUsed >= limit then
       redis.call('SREM', device, id)
-      return cjson.encode({status='limit', used=limit, ids=redis.call('SUNION', KEYS[2], device)})
+      return cjson.encode({status='limit', used=limit, cookieUsed=used, deviceUsed=deviceUsed, ids=redis.call('SUNION', KEYS[2], device)})
     end
+    deviceUsed = deviceUsed + 1
     if deviceUsed == 1 then redis.call('EXPIRE', device, ttl) end
   end
 end
 redis.call('SADD', KEYS[2], id)
 redis.call('EXPIRE', KEYS[2], ttl)
-return cjson.encode({status='ok', used=math.max(used+1, deviceUsed)})
+return cjson.encode({status='ok', used=math.max(used+1, deviceUsed), cookieUsed=used+1, deviceUsed=deviceUsed})
 `;
-interface ScriptResult { status: "ok" | "limit" | "rate" | "claimed" | "other" | "none"; used?: number; retry?: number; ids?: string[] }
+interface ScriptResult {
+  status: "ok" | "limit" | "rate" | "claimed" | "other" | "none";
+  used?: number;
+  cookieUsed?: number;
+  deviceUsed?: number;
+  retry?: number;
+  ids?: string[];
+}
 async function run(realm: string, guest: string, day: string, action: "grant" | "claim" | "recover", id: string, owner: string, limit: number, now: number, device?: string): Promise<ScriptResult> {
   const url = process.env.KV_REST_API_URL?.replace(/\/$/, ""), token = process.env.KV_REST_API_TOKEN;
   if (!url || !token) throw new BillingError("billing_unavailable", 503);
@@ -192,7 +199,9 @@ async function run(realm: string, guest: string, day: string, action: "grant" | 
 /** Counts the day's free quota per guest cookie and per network+device bucket; either reaching the limit stops. */
 export async function guestGrant(realm: string, guest: string, id: string, limit: number, now: number, request: Request) {
   const day = jstDay(new Date(now));
-  return run(realm, guest, day, "grant", id, "", limit, now, guestDeviceKey(request, realm, day));
+  const deviceKey = guestDeviceKey(request, realm, day);
+  const result = await run(realm, guest, day, "grant", id, "", limit, now, deviceKey);
+  return { ...result, deviceKey };
 }
 export async function guestClaim(realm: string, guest: string, user: string, limit: number, now: number): Promise<GuestSnapshot[]> {
   const owner = mac(`owner:${realm}`, user);

@@ -7,6 +7,8 @@ import Link from "@/components/navigation/IntentLink";
 import { listeningEpisode, type ListeningEpisode } from "@/mobile/shared/listening";
 import { listeningQuestionLabel, studyListening, supportsStudyListening, type ListeningState, type PlaybackCommand } from "@/mobile/src/study-listening";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
+import { billingHref } from "@/lib/billing/quiz-return";
+import { findQualificationHub, qualificationHubPath } from "@/lib/exam-qualification-hubs";
 import { posthogCapture } from "@/lib/posthog";
 
 const episodesResponse = z.object({ episodes: z.array(listeningEpisode) });
@@ -167,7 +169,7 @@ export function StudyListeningEntry({ exam }: { exam: string }) {
       {(message || status) && <p role="status" className="mt-3 text-muted-foreground">{message || status}</p>}
       {atSampleEnd ? <div className="mt-6 space-y-3">
         <p role="status">無料の10問を聞き終えました</p>
-        <Link href="/billing" data-keep-click-in-app data-monthly-plan onClick={() => {
+        <Link href={billingHref(findQualificationHub(exam) ? qualificationHubPath(exam) : `/${exam}`)} data-keep-click-in-app data-monthly-plan onClick={() => {
           close();
           posthogCapture("study_listening_upgrade_clicked", { exam, episode: episode.id });
         }}

@@ -1,6 +1,7 @@
 // UI navigation only. Never authorizes practice or changes billing/history data.
 const KEY = "ipa-quiz:billing-return:v1";
 const TTL = 48 * 60 * 60 * 1000;
+export const SIGNUP_QUALIFICATION_PARAM = "signupQualification";
 type Store = Pick<Storage, "getItem" | "setItem">;
 
 /**
@@ -50,6 +51,16 @@ export function studyCheckoutHeading(href: string | null) {
 export function billingHref(href: string): string {
   const safe = safeQuizReturn(href);
   return safe ? `/billing?returnTo=${encodeURIComponent(safe)}` : "/billing";
+}
+
+/** Carry a public qualification label through the existing checkout return path. */
+export function withSignupQualification(href: string, qualification: string | null): string {
+  const safe = safeQuizReturn(href);
+  if (!safe || !qualification || qualification === "unknown") return href;
+  const url = new URL(safe, "https://quiz.invalid");
+  if (url.searchParams.get("exam") === qualification) url.searchParams.delete(SIGNUP_QUALIFICATION_PARAM);
+  else url.searchParams.set(SIGNUP_QUALIFICATION_PARAM, qualification);
+  return url.pathname + url.search;
 }
 
 /** The plan button leads to checkout setup and carries the original study location. */
