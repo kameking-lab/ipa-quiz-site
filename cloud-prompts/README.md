@@ -19,3 +19,16 @@
 | 13-expl-chizai1.md | cx/burn-X11-1212 | main |
 | 14-expl-career-consultant.md | cx/burn-X12-1212 | main |
 | 15-expl-khk-kagaku.md | cx/burn-X13-1212 | main |
+| 16-expl-takken.md | cx/burn-X14-1212 | main |
+| 17-expl-sharoushi.md | cx/burn-X15-1212 | main |
+| 18-expl-kangoshi.md | cx/burn-X16-1212 | main |
+| 19-expl-gyosei.md | cx/burn-X17-1212 | main |
+| 20-expl-kaigo.md | cx/burn-X18-1212 | main |
+| 21-expl-kenchikushi2.md | cx/burn-X19-1212 | main |
+| 22-expl-civil2.md | cx/burn-X20-1212 | main |
+| 23-expl-eisei2.md | cx/burn-X21-1212 | main |
+| 24-expl-fp3.md | cx/burn-X22-1212 | main |
+| 25-expl-ip.md | cx/burn-X23-1212 | main |
+| 26-expl-fe.md | cx/burn-X24-1212 | main |
+| 27-expl-ap.md | cx/burn-X25-1212 | main |
+| 28-glossary.md | cx/burn-glossary-1212 | main |
