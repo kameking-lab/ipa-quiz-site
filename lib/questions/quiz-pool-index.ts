@@ -36,12 +36,14 @@ export function quizPoolVariant(query: URLSearchParams, exam: string, yearsByExa
 // Keep the wire format compact. This is an allowlist of public selection fields.
 export type QuizPoolRow = readonly [
   id: string, year: number, season: Season, session: Session, qNumber: number,
-  category: string, topicTags: string[], calculation: 0 | 1, reviewable: 0 | 1, apTopicEligible?: 1,
+  category: string, topicTags: string[], calculation: 0 | 1, reviewable: 0 | 1,
 ];
 export type QuizPoolIndex = {
   rows: QuizPoolRow[];
   sittings: [year: number, season: Season, session: Session][];
   otherCategories: [id: string, category: string][];
+  /** Zero-based positions in rows eligible for cross-exam AP topic practice. */
+  apTopicRowIndexes?: number[];
 };
 
 const MODE_LABELS: Record<QuizMode, string> = {
@@ -130,10 +132,18 @@ export function selectQuizPool(query: QuizPoolQuery, indexes: ReadonlyMap<string
   } else {
     const group = [...new Set(filter.examGroup?.map(canonicalExamCode))];
     const matches = quizPoolMatches(filter);
-    const pool = (group.length ? group : [exam]).flatMap((code) =>
-      (getIndex(code)?.rows ?? []).filter(([, year, season, session, , category, topicTags, calculation, reviewable, apTopicEligible]) =>
+    const pool = (group.length ? group : [exam]).flatMap((code) => {
+      const index = getIndex(code);
+      if (!index) return [];
+      const apTopicRows = group.length && filter.mode === "topic" && index.apTopicRowIndexes
+        ? new Set(index.apTopicRowIndexes) : undefined;
+      return index.rows.filter(([, year, season, session, , category, topicTags, calculation, reviewable], position) =>
         (filter.mode !== "review" || reviewable === 1) &&
-        matches({ exam: code, year, season, session, category, topicTags, isCalculation: calculation === 1, apTopicEligible })));
+        matches({
+          exam: code, year, season, session, category, topicTags, isCalculation: calculation === 1,
+          apTopicEligible: apTopicRows?.has(position) ? 1 : undefined,
+        }));
+    });
     if (filter.inOrder) {
       pool.sort((a, b) => compareInOrderQuestions({ session: a[3], qNumber: a[4] }, { session: b[3], qNumber: b[4] }, filter));
     }

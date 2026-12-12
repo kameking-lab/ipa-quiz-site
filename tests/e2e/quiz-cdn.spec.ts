@@ -26,9 +26,13 @@ test("the build prerenders the quiz document and the indexes used by browsers", 
   const compressed = await packed.body();
   expect(compressed.length).toBeLessThan((await index.body()).length / 4);
   expect(JSON.parse(gunzipSync(compressed).toString("utf8"))).toEqual(data);
-  expect(Object.keys(data).sort()).toEqual(["otherCategories", "rows", "sittings"]);
-  expect(data.rows.some((row: unknown[]) => row[0] === "ap-2023h-am-q1")).toBe(true);
+  expect(Object.keys(data).sort()).toEqual(["apTopicRowIndexes", "otherCategories", "rows", "sittings"]);
+  const firstQuestionIndex = data.rows.findIndex((row: unknown[]) => row[0] === "ap-2023h-am-q1");
+  expect(firstQuestionIndex).toBeGreaterThanOrEqual(0);
   expect(data.rows.every((row: unknown[]) => row.length === 9 && Array.isArray(row[6]))).toBe(true);
+  expect(data.apTopicRowIndexes).toContain(firstQuestionIndex);
+  expect(data.apTopicRowIndexes.every((position: number) =>
+    Number.isInteger(position) && position >= 0 && position < data.rows.length)).toBe(true);
 });
 
 test("year deep links, previous/next and exact search pools still work from the static page", async ({ page }) => {

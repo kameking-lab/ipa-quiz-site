@@ -18,11 +18,28 @@ describe("static quiz index", () => {
   it("serializes only selection fields and excludes non-public questions", () => {
     const index = projectQuizPool([first, { ...first, id: "private-id", publicAllowed: false }]);
     expect(index).toEqual({
-      rows: [[first.id, 2023, "spring", "am", 1, "ネットワーク", ["dns"], 1, 1, 1]],
+      rows: [[first.id, 2023, "spring", "am", 1, "ネットワーク", ["dns"], 1, 1]],
       sittings: [[2023, "spring", "am"]],
       otherCategories: [],
+      apTopicRowIndexes: [0],
     });
     expect(JSON.stringify(index)).not.toMatch(/STEM|CHOICE|EXPLANATION|private-id/);
+  });
+
+  it.each([
+    [".year-2023", ["descriptive", first.id, "fourth"], [1, 2]],
+    [".calculation", ["descriptive", first.id, "fourth"], [1, 2]],
+    [".trial", ["older", "descriptive", first.id], [0, 2]],
+  ] as const)("keeps AP topic row positions aligned in %s", (variant, ids, eligiblePositions) => {
+    const index = projectQuizPool([
+      { ...first, id: "older", year: 2022, isCalculation: false },
+      { ...first, id: "descriptive", type: "descriptive", answer: "回答例", choices: undefined },
+      first,
+      { ...first, id: "fourth" },
+    ]);
+    const narrowed = narrowQuizPool(index, variant);
+    expect(narrowed.rows.map(([id]) => id)).toEqual(ids);
+    expect(narrowed.apTopicRowIndexes).toEqual(eligiblePositions);
   });
 
   it("uses the displayed AP topic count and excludes afternoon and cross-exam category collisions", () => {
@@ -42,9 +59,10 @@ describe("static quiz index", () => {
     const query = parseQuizPoolQuery(new URLSearchParams({
       mode: "topic", examGroup: group.examGroup.join(","), categoryGroup: group.categories.join(","),
     }));
-    const indexes = new Map(group.examGroup.map((exam) => [
-      exam, projectQuizPool(questions.filter((question) => question.exam === exam)),
-    ]));
+    const indexes = new Map(group.examGroup.map((exam) => {
+      const index = projectQuizPool(questions.filter((question) => question.exam === exam));
+      return [exam, JSON.parse(JSON.stringify(index)) as QuizPoolIndex];
+    }));
     expect(indexes.get("ap")?.rows.map(([id]) => id)).toContain("ap-pm");
     expect(indexes.get("ap")?.rows.map(([id]) => id)).toContain("ap-am-descriptive");
 
