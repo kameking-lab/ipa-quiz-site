@@ -146,7 +146,7 @@ export const SM_QUESTIONS_2025_SPRING_AM1: Question[] = [
     "choices": {
       "ア": "αA=αBならば、MTBFA=MTBFBであり,かつ MTTRA=MTTRBである。",
       "イ": "αA=αBならば、MTTRA / MTBFA=MTTRB / MTBFBである。",
-      "ウ": "αA > αBならば、 MTBFA > MTBFBであり,かつ MTTRA < MTTRBである。",
+      "ウ": "αA > αBならば、 MTBFA > MTBFBであり,かつ MTTRA > MTTRBである。",
       "エ": "αA > αBならば, MTTRA / MTBFA > MTTRB / MTBFBである。"
     },
     "answer": "イ",
@@ -786,7 +786,7 @@ export const SM_QUESTIONS_2025_SPRING_AM1: Question[] = [
     "category": "経営戦略",
     "topicTags": [],
     "difficulty": 3,
-    "question": "市場成長率と相対的市場シェアから、市場と企業の関係を分析し、自社製品や事業についての最適な資源配分方針を求めるための手法はどれか。",
+    "question": "市場成長率と相対的市場シェアから、市場と企業との関係を分析し、自社製品や事業についての最適な資源配分方針を求めるための手法はどれか。",
     "choices": {
       "ア": "3C",
       "イ": "BSC",
