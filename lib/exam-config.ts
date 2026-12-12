@@ -4618,6 +4618,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "senmon-bijutsu", urlSlug: "senmon-bijutsu", expectedQuestions: 34, label: "専門教科（中学校・美術）", categories: ["教育課程", "表現", "鑑賞", "デザイン・工芸"] },
         { session: "senmon-katei", urlSlug: "senmon-katei", expectedQuestions: 41, label: "専門教科（中学校・家庭）", categories: ["教育課程", "住生活", "消費生活・環境", "家族・家庭生活", "食生活", "衣生活"] },
         { session: "senmon-tokushi", urlSlug: "senmon-tokushi", expectedQuestions: 42, label: "専門教科（特別支援学校）", categories: ["教育法規", "教育課程", "特別支援教育"] },
+        { session: "senmon-koko-joho", urlSlug: "senmon-koko-joho", expectedQuestions: 36, label: "専門教科（高校・情報）", categories: ["論理回路", "情報通信ネットワーク", "アルゴリズム", "データの分析", "人工知能"] },
+        { session: "senmon-koko-eigo", urlSlug: "senmon-koko-eigo", expectedQuestions: 16, label: "専門教科（高校・英語）", categories: ["授業設計", "英語読解", "英文法", "英作文"] },
         { session: "senmon-koko-shodo", urlSlug: "senmon-koko-shodo", expectedQuestions: 20, label: "専門教科（高校・書道）", categories: ["学習指導要領", "書道史"] },
         { session: "senmon-koko-bijutsu", urlSlug: "senmon-koko-bijutsu", expectedQuestions: 16, label: "専門教科（高校・美術）", categories: ["日本美術史", "表現技法", "デザイン史", "漫画と絵画"] },
         { session: "senmon-koko-ongaku", urlSlug: "senmon-koko-ongaku", expectedQuestions: 42, label: "専門教科（高校・音楽）", categories: ["学習指導要領", "西洋音楽史", "日本と世界の音楽", "歌唱・器楽", "音楽と著作権", "楽典"] },

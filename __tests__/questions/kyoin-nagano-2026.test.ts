@@ -26,6 +26,8 @@ describe("長野県教員採用選考 2026年実施", () => {
     "senmon-koko-ongaku": 42,
     "senmon-koko-bijutsu": 16,
     "senmon-koko-shodo": 20,
+    "senmon-koko-eigo": 16,
+    "senmon-koko-joho": 36,
   })) {
     it(`${session}の通し番号と公式小問番号の重複を防ぐ`, () => {
       const rows = questions.filter((q) => q.session === session);
