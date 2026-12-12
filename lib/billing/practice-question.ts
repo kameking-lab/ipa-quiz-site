@@ -1,4 +1,5 @@
 import "server-only";
+import { after } from "next/server";
 import { z } from "zod";
 import { findQuestionById } from "@/lib/questions/pool-server";
 import { isPracticeReadyQuestion, shuffleChoices } from "@/lib/questions/filter";
@@ -16,6 +17,8 @@ import { feedbackStore, unlockIdentity, readFeedbackBrowser, feedbackBrowserHead
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { paperReviewProof } from "@/mobile/server/paper-review";
 import { conversionChannel, recordConversion } from "@/lib/billing/conversion";
+import { capturesExecutiveMetrics, recordGuestPracticeLimit } from "@/lib/admin/metrics/executive-kv";
+
 export async function practiceQuestion(request: Request, retryIds?: Set<string>) {
   const now = Date.now();
   let access: PracticeAccess = { kind: "unavailable", remaining: null, freeDaily: 10, resetAt: resetAt(now), retryAfter: null };
@@ -87,6 +90,11 @@ export async function practiceQuestion(request: Request, retryIds?: Set<string>)
             access.kind = "guest";
             if (result.status === "claimed") throw new BillingError("sign_in_required", 401);
             if (result.status === "rate") { access.retryAfter = result.retry ?? 60; throw new BillingError("guest_rate_limited", 429); }
+            if (config.freeDaily === 10 && capturesExecutiveMetrics()) {
+              const cookie = (result.cookieUsed ?? 0) >= config.freeDaily ? guest : null;
+              const device = (result.deviceUsed ?? 0) >= config.freeDaily ? result.deviceKey : null;
+              if (cookie || device) after(() => recordGuestPracticeLimit(cookie, device, now));
+            }
             if (result.status === "limit") {
               access.remaining = 0;
               await recordConversion("guest_limited", conversionChannel(request), `guest:${guest}`, now);

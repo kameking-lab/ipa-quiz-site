@@ -16,6 +16,8 @@ import { nativeClient } from "@/mobile/shared/contracts";
 import { clearBatchQuestion } from "@/lib/study-plan/client";
 import { SignedOutOnly, useAccountStatus } from "@/components/account/AccountNavigation";
 import { recordExam } from "@/lib/me/records";
+import { journeyQualification } from "@/lib/billing/journey-contract";
+import { billingHref, SIGNUP_QUALIFICATION_PARAM, withSignupQualification } from "@/lib/billing/quiz-return";
 
 const MAX_POOL = 80;
 import { getMockExamHistory } from "@/lib/mock-exam/storage";
@@ -140,6 +142,7 @@ export function QuizSession({
       return;
     }
     url.searchParams.delete("question");
+    url.searchParams.delete(SIGNUP_QUALIFICATION_PARAM);
     const sessionKey = `${LS_KEYS.activeQuizPool}${url.pathname}${url.search}`;
     let ids = mockResultId
       ? (getMockExamHistory().find((result) => result.id === mockResultId)?.wrongQuestionIds ?? [])
@@ -185,6 +188,7 @@ export function QuizSession({
     if (fixedBatch || !sessionIds?.length) return;
     const url = new URL(window.location.href);
     url.searchParams.delete("question");
+    url.searchParams.delete(SIGNUP_QUALIFICATION_PARAM);
     try {
       window.sessionStorage.setItem(`${LS_KEYS.activeQuizPool}${url.pathname}${url.search}`, JSON.stringify(sessionIds));
     } catch { /* Practice remains usable without session storage. */ }
@@ -196,6 +200,7 @@ export function QuizSession({
     const currentId = sessionIds[index];
     if (!currentId) return;
     const url = new URL(window.location.href);
+    url.searchParams.delete(SIGNUP_QUALIFICATION_PARAM);
     url.searchParams.set("question", currentId);
     writtenQuestionId.current = currentId;
     window.history.replaceState(null, "", url);
@@ -288,9 +293,12 @@ export function QuizSession({
 
   const renderLoadError = () => {
     const loginHref = `/auth/signin?callbackUrl=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+    const id = sessionIds[index];
+    const questionExam = id ? recordExam(id) : null;
+    const resumeHref = withSignupQualification(window.location.pathname + window.location.search, journeyQualification(questionExam ?? exam));
     if (accessError === "daily_limit") {
       return <div data-quiz-limit ref={transitionHost} tabIndex={-1} aria-label="本日の無料演習の終了" className="min-h-[100dvh] scroll-mt-24 outline-none">
-        <PracticeDailyLimit resumeHref={window.location.pathname + window.location.search} exam={exam === "search" ? recordExam(sessionIds[index]) : exam}
+        <PracticeDailyLimit resumeHref={resumeHref} exam={exam === "search" ? questionExam : exam}
           freeDaily={access?.freeDaily} onUnlocked={retryQuestion} />
       </div>;
     }
@@ -312,7 +320,7 @@ export function QuizSession({
       <nav aria-label="無料で続ける・保存と利用条件" className="flex flex-wrap justify-center gap-3">
         <Link href="/review" className="underline">保存済みの履歴・無料復習</Link>
         <SignedOutOnly><Link className="underline" href={loginHref}>この問題から再開するためにログイン</Link></SignedOutOnly>
-        {!checkingMembership && <Link href="/billing" className="underline">無料試用・料金と利用条件</Link>}
+        {!checkingMembership && <Link href={billingHref(resumeHref)} className="underline">無料試用・料金と利用条件</Link>}
       </nav>
       <div className="flex flex-wrap justify-center gap-3">
         {accessError !== "daily_limit" ? <button type="button" onClick={retryQuestion} className="min-h-11 rounded-xl bg-primary px-5 py-2 font-semibold text-primary-foreground">再読み込み</button> : null}

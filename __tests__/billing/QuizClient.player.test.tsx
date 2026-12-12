@@ -153,6 +153,25 @@ describe("QuizClient with the real player and local learning stores", () => {
     expect(capture.mock.calls.some(call => call[0] === "practice_upgrade_clicked" && call[1].utm_content === "fe.hero")).toBe(true);
   });
 
+  it("keeps the current question and its qualification in a mixed search checkout link", async () => {
+    const [question] = FP3_QUESTIONS;
+    window.history.replaceState({}, "", "/quiz?mode=year&question=" + question.id);
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      if (url === "/api/billing/question") return Response.json({
+        error: "daily_limit", access: { ...baseAccess, remaining: 0 },
+      }, { status: 429 });
+      if (url === "/api/billing/exam-signups") return Response.json({ open: true });
+      return Response.json({});
+    }));
+    render(<QuizClient billingGateEnabled poolIds={[question.id]} mode="year" exam="search" backHref="/search" />);
+    const plan = await screen.findByRole("link", { name: "月額プランで続きを解く" });
+    const checkout = new URL(plan.getAttribute("href")!, window.location.origin);
+    const resume = new URL(checkout.searchParams.get("returnTo")!, window.location.origin);
+    expect(resume.searchParams.get("question")).toBe(question.id);
+    expect(resume.searchParams.get("exam")).toBeNull();
+    expect(resume.searchParams.get("signupQualification")).toBe("fp3");
+  });
+
   it.each([
     [428, "guest_cookie_required", baseAccess, /Cookieを保存できませんでした/],
     [429, "guest_rate_limited", { ...baseAccess, retryAfter: 60 }, /60秒ほど待って/],

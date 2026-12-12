@@ -1,5 +1,6 @@
 import { readDailyMetrics } from "@/lib/admin/metrics/daily";
-import { NextResponse } from "next/server";
+import { readScheduledExecutiveMetrics } from "@/lib/admin/metrics/executive";
+import { after, NextResponse } from "next/server";
 
 import { expectedRouteStatuses } from "@/lib/seo/expected-routes";
 import type { ExpectedStatus } from "@/lib/seo/expected-routes";
@@ -75,6 +76,16 @@ export async function GET(req: Request): Promise<NextResponse> {
   }
 
   const baseUrl = getBaseUrl();
+  if (process.env.VERCEL_ENV === "production") {
+    const now = Date.now();
+    after(async () => {
+      try {
+        console.info("[executive-daily-metrics]\n" + await readScheduledExecutiveMetrics(now));
+      } catch {
+        console.warn("[executive-daily-metrics] report unavailable");
+      }
+    });
+  }
   const [results, metrics] = await Promise.all([
     Promise.all(expectedRouteStatuses().map(({ path, expected }) => probe(baseUrl, path, expected))),
     readDailyMetrics(),

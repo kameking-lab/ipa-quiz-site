@@ -7,6 +7,11 @@ const m = vi.hoisted(() => ({
   guest: "browser" as string | null, question: true,
   auth: vi.fn(), identity: vi.fn(), membership: vi.fn(), grant: vi.fn(), claim: vi.fn(),
   guestGrant: vi.fn(), guestClaim: vi.fn(), bonus: vi.fn(), record: vi.fn(),
+  after: vi.fn<(callback: () => Promise<void>) => void>(), captureMetrics: vi.fn(), recordLimit: vi.fn(),
+}));
+vi.mock("next/server", () => ({ after: m.after }));
+vi.mock("@/lib/admin/metrics/executive-kv", () => ({
+  capturesExecutiveMetrics: m.captureMetrics, recordGuestPracticeLimit: m.recordLimit,
 }));
 vi.mock("@/lib/questions/pool-server", () => ({ findQuestionById: async (id: string) => m.question ? { id, answer: "a" } : undefined }));
 vi.mock("@/lib/questions/filter", () => ({ isPracticeReadyQuestion: () => true, shuffleChoices: (q: unknown) => q }));
@@ -98,6 +103,19 @@ describe("response contract", () => {
     await vi.waitFor(() => expect(m.record).toHaveBeenCalledTimes(1));
     expect(finished).toBe(false); record.resolve(true);
     expect((await response).status).toBe(429); expect([...retry]).toEqual(["old"]);
+  });
+  it("records only the shared bucket when a fresh cookie is denied, and both on a tenth cookie grant", async () => {
+    m.captureMetrics.mockReturnValue(true);
+    m.guestGrant.mockResolvedValueOnce({ status: "limit", used: 10, cookieUsed: 0, deviceUsed: 10, deviceKey: "bucket" });
+    expect((await practiceQuestion(request())).status).toBe(429);
+    expect(m.recordLimit).not.toHaveBeenCalled();
+    await m.after.mock.calls[0][0]();
+    expect(m.recordLimit).toHaveBeenLastCalledWith(null, "bucket", Date.now());
+
+    m.guestGrant.mockResolvedValueOnce({ status: "ok", used: 10, cookieUsed: 10, deviceUsed: 10, deviceKey: "bucket" });
+    expect((await practiceQuestion(request())).status).toBe(200);
+    await m.after.mock.calls[1][0]();
+    expect(m.recordLimit).toHaveBeenLastCalledWith("browser", "bucket", Date.now());
   });
 });
 

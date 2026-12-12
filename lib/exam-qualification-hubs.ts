@@ -125,6 +125,11 @@ export function qualificationHubForEntry(
   return QUALIFICATION_HUBS.find((hub) => qualificationHubMatchesEntry(hub, entry));
 }
 
+export function catalogQualificationKey(entry: Pick<ExamCatalogEntry, "group" | "subject">): string {
+  const hub = qualificationHubForEntry(entry);
+  return hub?.practiceExam ?? hub?.slug ?? `${entry.group}-${entry.subject}`;
+}
+
 /**
  * 既存の絞り込みURLから恒久ハブへ移すための解決関数。
  * カタログに存在しない group/subject は決して近い資格へ推測マッチしない。

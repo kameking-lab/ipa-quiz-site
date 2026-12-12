@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { billingFailure, billingWebhookRuntime, json } from "@/lib/billing/runtime";
 import { BillingError } from "@/lib/billing/domain";
 import { eventDigest, verifyStripeEvent } from "@/lib/billing/signature";
@@ -6,6 +7,8 @@ import { billingWebhookConfig } from "@/lib/billing/config";
 import { monthlyConfig, monthlySelected } from "@/lib/billing/subscription/config";
 import { recordFunnel, readOrderAttribution } from "@/lib/billing/funnel";
 import { readConversionChannel, recordConversion } from "@/lib/billing/conversion";
+import { capturesExecutiveMetrics } from "@/lib/admin/metrics/executive-kv";
+import { observeStripeMetric } from "@/lib/admin/metrics/executive-stripe";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
   try {
@@ -17,8 +20,11 @@ export async function POST(request: Request) {
     const secret = mode === "stripe-live" ? process.env.BILLING_STRIPE_LIVE_WEBHOOK_SECRET : process.env.BILLING_STRIPE_TEST_WEBHOOK_SECRET;
     const event = verifyStripeEvent(raw, request.headers.get("stripe-signature"), secret ?? "");
     if (monthly) {
-      const { service, provider } = (await import("@/lib/billing/subscription/runtime")).monthlyRuntime();
+      const { config, service, provider } = (await import("@/lib/billing/subscription/runtime")).monthlyRuntime();
       const result = await service.receive(event as { id: string }, eventDigest(raw), provider);
+      if (mode === "stripe-live" && result !== "ignored" && capturesExecutiveMetrics()) {
+        after(() => observeStripeMetric(config.sourceInstance, event));
+      }
       const session = completedSubscriptionSession(event);
       // Counted once per Checkout session (Stripe retries are de-duplicated), awaited before the 2xx.
       if (session && result !== "ignored") {

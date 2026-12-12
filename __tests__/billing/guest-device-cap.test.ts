@@ -42,12 +42,13 @@ describe("network + device daily cap for guests", () => {
     const third = freshGuest();
     for (let i = 7; i < 10; i++) expect(await guestGrant(REALM, third, `q${i}`, 10, NOW, req(IPHONE))).toMatchObject({ status: "ok" });
     const fourth = freshGuest();
-    expect(await guestGrant(REALM, fourth, "q10", 10, NOW, req(IPHONE))).toMatchObject({ status: "limit" });
+    const deviceKey = guestDeviceKey(req(IPHONE), REALM, "2026-11-09");
+    expect(await guestGrant(REALM, fourth, "q10", 10, NOW, req(IPHONE))).toMatchObject({ status: "limit", cookieUsed: 0, deviceUsed: 10, deviceKey });
     // A question already seen from this line+device is not counted again.
-    expect(await guestGrant(REALM, fourth, "q0", 10, NOW, req(IPHONE))).toMatchObject({ status: "ok", used: 10 });
-    expect(await guestGrant(REALM, fourth, "q11", 10, NOW, req(IPHONE))).toMatchObject({ status: "limit" });
+    expect(await guestGrant(REALM, fourth, "q0", 10, NOW, req(IPHONE))).toMatchObject({ status: "ok", used: 10, cookieUsed: 1, deviceUsed: 10, deviceKey });
+    expect(await guestGrant(REALM, fourth, "q11", 10, NOW, req(IPHONE))).toMatchObject({ status: "limit", cookieUsed: 1, deviceUsed: 10, deviceKey });
     // Patch-level OS/browser differences do not open a new bucket.
-    expect(await guestGrant(REALM, freshGuest(), "q12", 10, NOW, req(IPHONE_PATCH))).toMatchObject({ status: "limit" });
+    expect(await guestGrant(REALM, freshGuest(), "q12", 10, NOW, req(IPHONE_PATCH))).toMatchObject({ status: "limit", cookieUsed: 0, deviceUsed: 10, deviceKey });
   });
 
   it("re-viewing a question with the same cookie is unchanged, even if the bucket is full", async () => {
