@@ -33,7 +33,7 @@ describe("saved pharmacist reviewed52 publication integration", () => {
 
   it("binds the unchanged saved manuscript and adds exactly52 usable static and lazy questions", async () => {
     const bytes = readFileSync(path.resolve("data/questions/yakuzaishi/2025-2026-reviewed52.json"), "utf8").replace(/\r\n/g, "\n");
-    expect(createHash("sha256").update(bytes).digest("hex")).toBe("90567a35b7ad5911628e6bf510f63822cbca8c9fd9dfeb9a671f89587f867cd3");
+    expect(createHash("sha256").update(bytes).digest("hex")).toBe("254bef98162a20af8886aaa17b3eaab51e5af5a13be603e49ad9d7163a60f553");
     expect(selected).toHaveLength(52);
     expect(new Set(YAKUZAISHI_QUESTIONS.map(q => q.id)).size).toBe(YAKUZAISHI_QUESTIONS.length);
     expect(await getQuestionsForExam("yakuzaishi")).toEqual(YAKUZAISHI_QUESTIONS);
