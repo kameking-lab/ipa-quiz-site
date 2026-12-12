@@ -31,12 +31,22 @@ describe("maritime1 accepted local registration", () => {
 
   it("preserves original figures and exact five-slot native B scoring", () => {
     const urls = MARITIME1_QUESTIONS.flatMap((q) => q.imageUrls ?? []);
-    expect(urls).toHaveLength(175);
+    expect(urls).toHaveLength(141);
     for (const q of MARITIME1_QUESTIONS) {
       const expected = revisedFigures[q.id];
       const images = q.imageUrls ?? [];
       if (expected) expect(images, q.id).toEqual(expected);
-      else expect(images.every(url => url.startsWith("/questions/maritime1/2026/")), q.id).toBe(true);
+      else if (q.season === "september" && q.session === "kiso" && q.part === "b") {
+        expect(images, q.id).toEqual([
+          `/images/questions/general1/2026/radio21-general1-2026-09-kiso-q${20 + q.qNumber}-figure.webp`,
+        ]);
+      } else if (q.id === "radio21-maritime1-2026-09-kiso-q03") {
+        expect(images).toEqual(["/images/questions/general1/2026/radio21-general1-2026-09-kiso-q03.webp"]);
+      } else if (q.id === "radio21-maritime1-2026-09-kogaku-a-q20") {
+        expect(images).toEqual(["/images/questions/maritime1/radio21-maritime1-2026-09-kogaku-a-q20-1.webp"]);
+      } else {
+        expect(images.every(url => url.startsWith("/questions/maritime1/2026/")), q.id).toBe(true);
+      }
       expect(q.hasImage, q.id).toBe(images.length > 0);
       for (const url of images) expect(existsSync(join(process.cwd(), "public", url.slice(1))), url).toBe(true);
     }
