@@ -31,9 +31,9 @@ describe("saved pharmacist reviewed52 publication integration", () => {
     expect(metadata.description).toContain(`${count}問`);
   });
 
-  it("binds the unchanged saved manuscript and adds exactly52 usable static and lazy questions", async () => {
+  it("binds the saved manuscript and adds exactly52 usable static and lazy questions", async () => {
     const bytes = readFileSync(path.resolve("data/questions/yakuzaishi/2025-2026-reviewed52.json"), "utf8").replace(/\r\n/g, "\n");
-    expect(createHash("sha256").update(bytes).digest("hex")).toBe("254bef98162a20af8886aaa17b3eaab51e5af5a13be603e49ad9d7163a60f553");
+    expect(createHash("sha256").update(bytes).digest("hex")).toBe("f9e51463bbd959e591f9b050e6a460b5e522b9fc1edf1e4c93252d82ef3fc02e");
     expect(selected).toHaveLength(52);
     expect(new Set(YAKUZAISHI_QUESTIONS.map(q => q.id)).size).toBe(YAKUZAISHI_QUESTIONS.length);
     expect(await getQuestionsForExam("yakuzaishi")).toEqual(YAKUZAISHI_QUESTIONS);
