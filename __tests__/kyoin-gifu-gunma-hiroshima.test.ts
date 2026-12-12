@@ -60,6 +60,8 @@ describe("教員採用試験の教科専門", () => {
       ["senmon-ko-kogyo-design", "3345342535"],
       ["senmon-chu-eigo", "543--------------234"],
       ["senmon-ko-shodo", "-----------252--6---"],
+      ["senmon-chu-shakai", "2--6-------4--5--634"],
+      ["senmon-ko-chiri", "-6------"],
       ["senmon-ko-butsuri", "31645224"],
       ["senmon-ko-kagaku", "-5755261"],
       ["senmon-ko-seibutsu", "1-523--6"],
