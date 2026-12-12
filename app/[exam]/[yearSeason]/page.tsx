@@ -8,7 +8,7 @@ import { allowsAnnualQuiz } from "@/lib/questions/annual-quiz";
 import { answerInputIssue } from "@/lib/questions/answer-input";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 
 import type { ExamCode, Question } from "@/lib/questions/types";
@@ -42,7 +42,8 @@ import {
 } from "./QuestionListWithFilter";
 import { displayQuestionGroupLabel } from "./question-list-label";
 
-export const dynamicParams = false;
+export const dynamic = "force-static";
+export const dynamicParams = true;
 
 interface RouteParams {
   exam: string;
@@ -112,8 +113,10 @@ export async function generateStaticParams(): Promise<RouteParams[]> {
   const out: RouteParams[] = [];
   for (const exam of getAvailableExams()) {
     const groups = groupByYearSeason(getQuestionsByExamStrict(exam));
+    // Keep the latest year's sittings ready. Older archives are cached on first access.
+    const latestYear = groups[0]?.year;
     for (const g of groups) {
-      out.push({ exam, yearSeason: g.key });
+      if (g.year === latestYear) out.push({ exam, yearSeason: g.key });
     }
   }
   return out;
@@ -178,10 +181,7 @@ export default async function ExamYearSeasonPage({
   const pool = all
     .filter((q) => q.year === parsed.year && q.season === parsed.season)
     .sort((a, b) => (a.session === b.session ? a.qNumber - b.qNumber : a.session.localeCompare(b.session)));
-  if (pool.length === 0) {
-    if (code === "ishi" && yearSeason === "2024-annual") permanentRedirect("/ishi/2025-annual");
-    notFound();
-  }
+  if (pool.length === 0) notFound();
 
   const label = entryEditionLabel(pool);
   const commonOnly = isCommonMorning(pool);

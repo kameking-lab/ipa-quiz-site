@@ -5,7 +5,7 @@ import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { getAllQuestionsLazy, getQuestionsForExam } from "@/lib/questions/get-questions";
 import { findQuestionById } from "@/lib/questions/pool-server";
 import { narrowQuizPool, projectQuizPool, quizPoolRevision } from "@/lib/questions/quiz-pool-build";
-import { PACKED_POOL_SUFFIX, QUIZ_POOL_YEARS, SEARCH_POOL, type QuizPoolVariant } from "@/lib/questions/quiz-pool-index";
+import { PACKED_POOL_SUFFIX, QUIZ_POOL_YEARS, SEARCH_POOL, type QuizPoolIndex, type QuizPoolVariant } from "@/lib/questions/quiz-pool-index";
 import type { ExamCode, Question } from "@/lib/questions/types";
 
 export const dynamic = "force-static";
@@ -38,6 +38,20 @@ async function searchIds() {
   return [...unique.values()].filter(q => isPracticeReadyQuestion(q) && !answerInputIssue(q)).map(q => q.id).sort();
 }
 
+// All variants and both encodings use the same base index. Keep one recent
+// projection per worker so a full build does not retain every projected pool.
+let recentPool: { name: string; index: Promise<QuizPoolIndex | string[]> } | undefined;
+function getPoolIndex(name: string) {
+  if (recentPool?.name === name) return recentPool.index;
+  const index = (name === SEARCH_POOL ? searchIds() : getQuestionsForExam(name as ExamCode).then(projectQuizPool))
+    .catch(error => {
+      if (recentPool?.index === index) recentPool = undefined;
+      throw error;
+    });
+  recentPool = { name, index };
+  return index;
+}
+
 export async function GET(_request: Request, { params }: { params: Promise<{ revision: string; pool: string }> }) {
   const { revision, pool: filename } = await params;
   const compressed = filename.endsWith(PACKED_POOL_SUFFIX);
@@ -48,7 +62,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ rev
     !variants(pool).includes(variant)) {
     return new Response(null, { status: 404 });
   }
-  const index = pool === SEARCH_POOL ? await searchIds() : narrowQuizPool(projectQuizPool(await getQuestionsForExam(pool as ExamCode)), variant);
+  const base = await getPoolIndex(pool);
+  const index = Array.isArray(base) ? base : narrowQuizPool(base, variant);
   const headers = {
     "Cache-Control": revision === "local" ? "public, max-age=0, must-revalidate" : "public, max-age=31536000, immutable",
     "X-Robots-Tag": "noindex",

@@ -1,18 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { generateMetadata, generateStaticParams } from "@/app/[exam]/[yearSeason]/page";
-import { getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
+import ExamYearSeasonPage, { generateMetadata } from "@/app/[exam]/[yearSeason]/page";
+import { getAvailableExams, getQuestionsByExamStrict, groupByYearSeason } from "@/lib/seo/exam-meta";
 import { isIpaTop } from "@/lib/seo/ipa-top";
-import type { ExamCode } from "@/lib/questions/types";
 
 describe("common morning-I year pages", () => {
   it("distinguishes each exam context without claiming specialist questions", async () => {
-    const routes = await generateStaticParams();
-    const commonRoutes = routes.filter(({ exam, yearSeason }) => {
-      if (!isIpaTop(exam)) return false;
-      const [year, season] = yearSeason.split("-");
-      const pool = getQuestionsByExamStrict(exam as ExamCode)
-        .filter(q => q.year === Number(year) && q.season === season);
-      return pool.length > 0 && pool.every(q => q.session === "am1");
+    const commonRoutes = getAvailableExams().filter(isIpaTop).flatMap(exam => {
+      const questions = getQuestionsByExamStrict(exam);
+      const specialistYears = new Set(questions.filter(q => q.session !== "am1").map(q => `${q.year}-${q.season}`));
+      return groupByYearSeason(questions)
+        .filter(({ key }) => !specialistYears.has(key))
+        .map(({ key }) => ({ exam, yearSeason: key }));
     });
     expect(commonRoutes.length).toBeGreaterThan(30);
     const titles: string[] = [];
@@ -54,6 +52,14 @@ describe("common morning-I year pages", () => {
     expect(kansai.title).toContain("関西");
     expect(kansai.description).toContain("関西");
   });
+});
+
+it("serves a 404 for a well-formed but unpublished exam year", async () => {
+  const props = { params: Promise.resolve({ exam: "ishi", yearSeason: "2024-annual" }) };
+  await expect(ExamYearSeasonPage(props)).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+  const metadata = await generateMetadata(props);
+  expect(metadata.robots).toEqual({ index: false });
+  expect(metadata.alternates?.canonical).toBeUndefined();
 });
 
 describe("edition labels in search results", () => {

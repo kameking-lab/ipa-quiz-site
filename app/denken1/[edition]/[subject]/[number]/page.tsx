@@ -4,12 +4,13 @@ import { ContentPage } from "@/mobile/server/ContentPage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NativeReader } from "@/components/denken2/NativeReader";
-import { DENKEN1_NATIVE_QUESTIONS, denken1NativeQuestionPath, getDenken1NativePart, getDenken1NativeQuestion } from "@/lib/denken1/native";
+import { denken1NativeQuestionPath, getDenken1NativePart, getDenken1NativeQuestion } from "@/lib/denken1/native";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => DENKEN1_NATIVE_QUESTIONS.map(q => ({
-  edition: `${q.year}-primary`, subject: q.subject, number: `q${q.number}`,
-}));
+export const dynamicParams = true;
+// The subject indexes link to these originals, which are cached on first access.
+export function generateStaticParams() {
+  return [];
+}
 type Props = { params: Promise<{ edition: string; subject: string; number: string }> };
 function resolve(edition: string, subject: string, number: string) {
   const year = Number(edition.slice(0, 4));
@@ -24,13 +25,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ) : { title: "問題が見つかりません", robots: { index: false } };
 }
 export default async function Page({ params }: Props) {
-  if (strictContentGateEnabled()) { const gatedParams=await params; return <ContentPage path={`/denken1/${gatedParams.edition}/${gatedParams.subject}/${gatedParams.number}`}/>; }
-
   const { edition, subject, number } = await params;
   const q = resolve(edition, subject, number);
   if (!q) notFound();
   const part = getDenken1NativePart(q.year, q.subject);
   if (!part) notFound();
+  if (strictContentGateEnabled()) {
+    return <ContentPage path={denken1NativeQuestionPath(q.year, q.subject, q.number)} />;
+  }
   return <NativeReader question={q} readerConfig={{
     examName: "電験一種", examPath: "/denken1",
     sourceAnswerUrl: part.sourceAnswerUrl, sourceIndexUrl: part.sourceIndexUrl,
