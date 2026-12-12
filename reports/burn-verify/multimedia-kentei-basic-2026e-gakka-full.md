@@ -1,0 +1,24 @@
+- multimedia-kentei-basic-2026-early-01a ／ ［空欄］ → ［ａ］
+- multimedia-kentei-basic-2026-early-01b ／ ［空欄］ → ［ａ］
+- multimedia-kentei-basic-2026-early-01c ／ ［空欄］ → ［ａ］
+- multimedia-kentei-basic-2026-early-01d ／ ［空欄］ → ［ａ］
+- multimedia-kentei-basic-2026-early-34a ／ 設問を含む画像 → 図1の背景と図2の灰色の長方形のみ
+- multimedia-kentei-basic-2026-early-34b ／ 設問を含む画像 → 図3　写真の一部と拡大したマス目のみ
+- multimedia-kentei-basic-2026-early-34d ／ 設問を含む画像 → 図4　元の画像と印刷結果のみ
+- multimedia-kentei-basic-2026-early-35a ／ 設問を含む画像 → 図1　音声をディジタル化する三つの処理のみ。冒頭の省略 → 「音声のディジタル化では」を復元
+- multimedia-kentei-basic-2026-early-35b ／ 設問を含む画像 → 図1　音声をディジタル化する三つの処理のみ。処理の説明を加えた文 → 図１〈2〉を参照する原文
+- multimedia-kentei-basic-2026-early-35c ／ 設問を含む画像 → 図2　音の波形とL1、L2のみ。本文末の音圧・時間・L1・L2 → 図内のみ。改行で分断された番号 → 本文中の［①］［②］
+- multimedia-kentei-basic-2026-early-36a ／ 改行で分断された番号 → 本文中の［①］［②］
+- multimedia-kentei-basic-2026-early-36b ／ 設問を含む画像 → 図1　原色の重なりとア～エの配色のみ。本文末のY M C → 図内のみ
+- multimedia-kentei-basic-2026-early-36d ／ 設問を含む画像 → 図2～図5　重ね合わせる画像と合成結果の候補のみ。改行で分断された番号 → 本文中の［①］［②］
+- multimedia-kentei-basic-2026-early-37c ／ 設問を含む画像 → 図2　CPU、キャッシュ、ディスク間のデータの流れのみ。本文末のCPU等の文字列 → 図内のみ
+- multimedia-kentei-basic-2026-early-37d ／ 図と設問画像 → 図1のみ。改行で分断された番号 → 本文中の［①］
+- multimedia-kentei-basic-2026-early-38a ／ 図と設問画像 → 図1のみ。A → ［A］（2か所）
+- multimedia-kentei-basic-2026-early-38b ／ 図と設問画像 → 図1のみ。設問［空欄］ → 設問ａ
+- multimedia-kentei-basic-2026-early-38c ／ 図と設問画像 → 図1のみ。設問［空欄］ → 設問ａ
+- multimedia-kentei-basic-2026-early-38d ／ 改行で分断された番号 → 本文中の［①］［②］
+- multimedia-kentei-basic-2026-early-40b ／ A氏の行動の要約 → 公式の経緯①～③と経緯①を参照する設問
+- multimedia-kentei-basic-2026-early-40c ／ A氏の行動の要約 → 公式の経緯①～③と経緯②を参照する設問
+- multimedia-kentei-basic-2026-early-40d ／ A氏の行動の要約 → 公式の経緯①～③と経緯③を参照する設問
+- multimedia-kentei-basic-2026-early-41a ／ 改行で分断された番号 → 本文中の［①］［②］
+- multimedia-kentei-basic-2026-early-42b ／ 改行で分断された番号 → 本文中の［①］［②］。解答群の画像と8倍・16倍 → テキストの8・16（倍は本文のみ）
