@@ -1,3 +1,4 @@
+import am1ChoiceExplanations from "./choice-explanations-am1.json";
 import { appendReplenishedQuestions } from "../published";
 import officialWrittenQuestions from "./official-2023-spring-pm1.json";
 
@@ -53,7 +54,7 @@ import official2017AutumnPm1 from "./official-2017-autumn-pm1.json";
 
 const RAW_SA_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQuestions as Question[])];
 
-const CHOICE_EXPLANATION_OVERLAYS = [laneChoiceExplanations];
+const CHOICE_EXPLANATION_OVERLAYS = [laneChoiceExplanations, am1ChoiceExplanations];
 
 const QB13_OFFICIAL_QUESTIONS: Question[] = CHOICE_EXPLANATION_OVERLAYS.reduce(
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),

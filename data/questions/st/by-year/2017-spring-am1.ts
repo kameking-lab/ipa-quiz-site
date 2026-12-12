@@ -695,7 +695,7 @@ export const ST_QUESTIONS_2017_SPRING_AM1: Question[] = [
       "エ": "変動費率が変わらないとき、固定費が小さくなると損益分岐点は高くなる。"
     },
     "answer": "ウ",
-    "explanation": "損益分岐点とは、企業の売上高と費用が等しくなり、利益がゼロになる地点のことです。この点では、売上高は固定費と変動費の合計額に等しくなります。",
+    "explanation": "損益分岐点とは、企業の売上高と費用が等しくなり、利益がゼロになる地点のことです。この点では、売上高は固定費と変動費の合計額に等しくなります。売上高から変動費を引いた限界利益が、ちょうど固定費を賄う状態ともいえます。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2017h-1_1/2017h-1h_st_am1_qs.pdf",
     "license": "IPA-public"
@@ -719,7 +719,7 @@ export const ST_QUESTIONS_2017_SPRING_AM1: Question[] = [
       "エ": "特定の分野ごとに Web ページの URL を収集し、独自の解釈を付けたリンク集は、著作権法で保護され得る。"
     },
     "answer": "エ",
-    "explanation": "URLの羅列自体は著作物ではありませんが、独自の分類、選定、解説文などを付加して作成されたリンク集は、その創作性から編集著作物として著作権法で保護され得ます。",
+    "explanation": "URLの羅列自体は著作物ではありませんが、独自の分類、選定、解説文などを付加して作成されたリンク集は、その創作性から編集著作物として著作権法で保護され得ます。判断の決め手はリンクの件数ではなく、素材の選択や配列に作成者の個性が表れているかです。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2017h-1_1/2017h-1h_st_am1_qs.pdf",
     "license": "IPA-public"

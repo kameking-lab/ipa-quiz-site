@@ -623,7 +623,7 @@ export const ST_QUESTIONS_2011_AUTUMN_AM1: Question[] = [
       "エ": "デルファイ法"
     },
     "answer": "エ",
-    "explanation": "デルファイ法は、複数の専門家から匿名で意見を収集し、その結果を共有して意見を繰り返し調整することで、集団としての合意形成や予測の精度を高める手法です。",
+    "explanation": "デルファイ法は、複数の専門家から匿名で意見を収集し、その結果を共有して意見を繰り返し調整することで、集団としての合意形成や予測の精度を高める手法です。他の専門家の回答とその理由を匿名で共有することで、肩書や発言力に左右されずに自分の見積りを再検討できます。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2011h-7_2/2011h-7a_st_am1_qs.pdf",
     "license": "IPA-public"

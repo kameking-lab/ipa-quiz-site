@@ -1,3 +1,4 @@
+import am1ChoiceExplanations from "./choice-explanations-am1.json";
 import { appendReplenishedQuestions } from "../published";
 import officialWrittenQuestions from "./official-2022-autumn-pm2.json";
 
@@ -72,13 +73,13 @@ const RAW_PM_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQ
 
 
 // Keep overlays ordered so future independent batches can be layered here.
-const QB13_OFFICIAL_QUESTIONS: Question[] = [cxK5ChoiceExplanations].reduce(
+const QB13_OFFICIAL_QUESTIONS: Question[] = [cxK5ChoiceExplanations, am1ChoiceExplanations].reduce(
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
   applyIpaCorrections("pm", RAW_PM_QUESTIONS),
 );
 
 // Keep overlays ordered so future independent batches can be layered here.
-export const PM_QUESTIONS: Question[] = appendReplenishedQuestions([...[cxK5ChoiceExplanations].reduce(
+export const PM_QUESTIONS: Question[] = appendReplenishedQuestions([...[cxK5ChoiceExplanations, am1ChoiceExplanations].reduce(
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
   applyIpaCorrections("pm", RAW_PM_QUESTIONS),
 ), ...official2022Autumn as Question[]], [
