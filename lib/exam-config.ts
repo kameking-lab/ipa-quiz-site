@@ -4626,8 +4626,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
   "shokuhin-eisei-kanshiin": {
     code: "shokuhin-eisei-kanshiin", nameFull: "食品衛生監視員採用試験", urlSlug: "shokuhin-eisei-kanshiin", level: "advanced",
     sessions: [
-        { session: "kiso", urlSlug: "kiso", expectedQuestions: 30, label: "基礎能力試験（専門職共通）", categories: ["文章理解", "判断推理", "数的推理", "資料解釈", "時事"] },
-    ], seasons: ["annual"], yearRange: { start: 2024, end: 2024 },
+        { session: "kiso", urlSlug: "kiso", expectedQuestions: 30, label: "基礎能力試験（専門職共通）", categories: ["文章理解", "判断推理", "空間把握", "数的推理", "資料解釈", "時事", "情報"] },
+    ], seasons: ["annual"], yearRange: { start: 2024, end: 2026 },
 },
   "tohan-chugoku-shikoku": {
     code: "tohan-chugoku-shikoku",
