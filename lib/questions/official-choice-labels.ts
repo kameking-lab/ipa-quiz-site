@@ -252,7 +252,14 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_14.pdf": "parenthesized-number",
 
   // kokka-ippan-dai
+  "https://www.jinji.go.jp/content/000007504.pdf": "number",
+  "https://www.jinji.go.jp/content/000007506.pdf": "number",
+  "https://www.jinji.go.jp/content/000007516.pdf": "number",
   "https://www.jinji.go.jp/content/000016344.pdf": "number",
+  "https://www.jinji.go.jp/content/000016347.pdf": "number",
+  "https://www.jinji.go.jp/content/000016349.pdf": "number",
+  "https://www.jinji.go.jp/content/000016351.pdf": "number",
+  "https://www.jinji.go.jp/content/000018471.pdf": "number",
 
   // kokuzei-senmonkan
   "https://www.jinji.go.jp/content/000007526.pdf": "number",

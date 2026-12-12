@@ -3,6 +3,7 @@ import { TAKKEN_2025_QUESTIONS } from "@/data/questions/takken/2025";
 import { TAKKEN_2026_QUESTIONS } from "@/data/questions/takken/2026";
 import { KANRI_EIYOSHI_QUESTIONS } from "@/data/questions/kanri-eiyoshi";
 import eikenQuestions from "@/data/questions/eiken2/2026-session2.json";
+import publicServicePapers from "@/data/questions/kokka-ippan-dai/additional-papers.json";
 import { isAcceptedAnswer } from "@/lib/questions/answers";
 import { choiceDisplayLabel, formatQuestionAnswerForDisplay, questionChoiceLabels } from "@/lib/questions/display";
 import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
@@ -52,6 +53,19 @@ describe("printed choice labels", () => {
     expect(q.sourcePdfUrl).toContain("#page=");
     expect(choiceDisplayLabel(q, "エ")).toBe("4");
     expect(formatQuestionAnswerForDisplay(q, q.answer)).toBe("4");
+  });
+
+  it.each([
+    { number: 6, thirdChoice: "イ、エ", label: "3", explanationKey: "ア", statementExplanation: "イは妥当です" },
+    { number: 7, thirdChoice: "ア、イ", label: "4", explanationKey: "ウ", statementExplanation: "イは妥当ですが、アは" },
+  ] as const)("keeps numeric choices distinct from kana statements in 2024 forestry question $number", ({ number, thirdChoice, label, explanationKey, statementExplanation }) => {
+    const q = (publicServicePapers as Question[]).find(q =>
+      q.year === 2024 && q.session === "senmon-ringaku" && q.qNumber === number,
+    )!;
+    expect(questionChoiceLabels(q)).toEqual({ ア: "1", イ: "2", ウ: "3", エ: "4", オ: "5" });
+    expect(q.choices?.["ウ"]).toBe(thirdChoice);
+    expect(formatQuestionAnswerForDisplay(q, q.answer)).toBe(label);
+    expect(displayQuestionExplanation(q, q.choiceExplanations?.[explanationKey])).toContain(statementExplanation);
   });
 });
 
