@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { render, fireEvent, cleanup, act, screen } from "@testing-library/react";
+import { render, fireEvent, cleanup, act, screen, within } from "@testing-library/react";
 
 // StreamQuizPlayer uses next/navigation's useRouter; stub it for jsdom.
 vi.mock("next/navigation", () => ({
@@ -60,6 +60,33 @@ beforeEach(() => {
   cleanup();
   window.localStorage.clear();
   createHistoryStore().reset();
+});
+
+it("shows a choice image when answering and reviewing a stream question", () => {
+  vi.useFakeTimers();
+  try {
+    const imageUrl = "/images/questions/test/choice2.png";
+    const withImage: Question = {
+      ...questions[0]!,
+      hasImage: true,
+      choiceImageUrls: { イ: imageUrl },
+    };
+    const next = { ...questions[0]!, id: "next-choice-question", question: "次の設問" };
+    render(<StreamQuizPlayer questions={[withImage, next]} />);
+
+    const choice = screen.getByRole("button", { name: /選択肢イ/ });
+    expect(within(choice).getByRole("img")).toHaveAttribute("src", imageUrl);
+    fireEvent.click(choice);
+    fireEvent.click(screen.getByRole("button", { name: "次の問題へ" }));
+    act(() => vi.advanceTimersByTime(300));
+    fireEvent.click(screen.getByRole("button", { name: "直前に解いた問題に戻る" }));
+
+    const review = screen.getByRole("dialog", { name: "直前に解いた問題の復習" });
+    expect(within(review).getByRole("img")).toHaveAttribute("src", imageUrl);
+  } finally {
+    cleanup();
+    vi.useRealTimers();
+  }
 });
 
 it.each([true, false])("grades stream numeric answers and records the actual result (%s)", correct => {

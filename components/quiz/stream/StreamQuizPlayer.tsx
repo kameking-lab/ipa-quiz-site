@@ -26,7 +26,7 @@ import { isAcceptedAnswer, CHOICE_SHORTCUTS, getChoiceKeys } from "@/lib/questio
 import Link from "@/components/navigation/IntentLink";
 import { useRouter } from "next/navigation";
 import type { ChoiceKey, Question } from "@/lib/questions/types";
-import { choiceDisplayLabel, formatQuestionAnswerForDisplay, questionNumberForLearner } from "@/lib/questions/display";
+import { choiceDisplayLabel, choiceImageAlt, formatQuestionAnswerForDisplay, questionNumberForLearner } from "@/lib/questions/display";
 import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
 import { isOrderingAnswerCorrect } from "@/lib/questions/ordering";
 import { OrderingAnswerInput } from "../OrderingAnswerInput";
@@ -47,6 +47,21 @@ interface AnswerLog {
   selected: string | null;
   correct: boolean;
   nativeBResult?: NativeBGrade;
+}
+
+function StreamChoiceContent({ question, choiceKey }: { question: Question; choiceKey: ChoiceKey }) {
+  const text = question.choices?.[choiceKey];
+  const imageUrl = question.choiceImageUrls?.[choiceKey];
+  return (
+    <span className="min-w-0 flex-1 pt-0.5">
+      {text}
+      {imageUrl && (
+        // Preserve the dimensions of the crop from the official question paper.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={imageUrl} alt={choiceImageAlt(question, choiceKey) ?? `選択肢${choiceDisplayLabel(question, choiceKey)}の図`} className="mt-2 h-auto max-w-full rounded border border-border bg-white p-2" loading="lazy" />
+      )}
+    </span>
+  );
 }
 
 export function StreamQuizPlayer({ questions, backHref = "/ipa" }: { questions: Question[]; backHref?: string }) {
@@ -396,7 +411,7 @@ export function StreamQuizPlayer({ questions, backHref = "/ipa" }: { questions: 
                   >
                     {choiceDisplayLabel(question, key)}
                   </span>
-                  <span className="flex-1 pt-0.5">{question.choices![key]}</span>
+                  <StreamChoiceContent question={question} choiceKey={key} />
                   {revealed && isCorrect && (
                     <Check className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300" />
                   )}
@@ -556,7 +571,7 @@ function ReviewOverlay({
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-bold">
                     {choiceDisplayLabel(question, key)}
                   </span>
-                  <span className="flex-1 pt-0.5">{question.choices![key]}</span>
+                  <StreamChoiceContent question={question} choiceKey={key} />
                   {isCorrect && <Check className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300" />}
                   {isSelected && !isCorrect && (
                     <X className="h-4 w-4 shrink-0 text-red-300" />
