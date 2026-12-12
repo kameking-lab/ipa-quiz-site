@@ -1,0 +1,14 @@
+- yakuzaishi-2026-annual-theory-q92 ／ 標準生成エンタルピー（ΔfH°）→ 厚生労働省の正誤表に従い、設問と反応式を標準反応エンタルピー（ΔrH°）に訂正。正答表の「解なし」・採点除外は維持。
+- yakuzaishi-2026-annual-theory-q96 ／ 問96～97の共通文が画像内のみ → ア～エの位置を明示して本文に収録し、換算式と空欄オだけを切り出した。
+- yakuzaishi-2026-annual-theory-q97 ／ 共通文の下線部記号と本文が連続 → 【ア】～【エ】で区別。Na2CO3 → Na₂CO₃。
+- yakuzaishi-2026-annual-theory-q98 ／ MLn－1、K1、βn などの添字が通常文字 → MLₙ₋₁、K₁、βₙ などに復元。
+- yakuzaishi-2026-annual-theory-q107 ／ 反応図の間に設問文が重複 → 2つの反応図と注記のみ。
+- yakuzaishi-2026-annual-theory-q140 ／ 選択肢3の「感染症法」の注記が解説内のみ → 設問に移動。
+- yakuzaishi-2026-annual-theory-q157 ／ 共通症例後の科目名なし → （病態・薬物治療）を復元。
+- yakuzaishi-2026-annual-theory-q158 ／ 共通症例後の科目名なし → （薬理）を復元。
+- yakuzaishi-2026-annual-theory-q160 ／ 共通症例後の科目名なし → （病態・薬物治療）を復元。
+- yakuzaishi-2026-annual-theory-q161 ／ 共通症例後の科目名なし → （薬理）を復元。
+- yakuzaishi-2026-annual-theory-q167 ／ 共通症例後の科目名なし → （病態・薬物治療）を復元。
+- yakuzaishi-2026-annual-theory-q168 ／ 共通症例後の科目名なし → （薬理）を復元。
+- yakuzaishi-2026-annual-theory-q172 ／ 設問文を含む画像 → 薬物・併用薬・相互作用メカニズムの表のみ。
+- yakuzaishi-2026-annual-theory-q186 ／ 設問文を含む画像 → 重大な副作用と代表的薬物の表のみ。
