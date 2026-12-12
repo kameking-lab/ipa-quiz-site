@@ -1,0 +1,1 @@
+- `kenki2-2026-annual-第3種-q20` ／ 計算条件で「平均」と「作業速度：5km/h」が別行 → 公式の一項目「平均作業速度：5km/h」に統合。残り19問は一致。 [問題PDF（PDFの6ページ目）](https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/5_2kyu_1ji_3sju_shikenmondai.pdf#page=6)・[正答表](https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/19_2kyu_1ji_seikai.pdf)

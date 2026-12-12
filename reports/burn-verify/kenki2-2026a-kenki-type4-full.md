@@ -1,0 +1,3 @@
+- 一致（20問）。問4・7は公式PDFのページ別抽出に含まれる図の内容を、登録画像と照合した。両画像は図だけが切り出され、文字と空欄記号が読め、端部の見切れもない。公式PDFのページ画像は取得できなかった。 [問題PDF](https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/6_2kyu_1ji_4sju_shikenmondai.pdf)・[正答表](https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/19_2kyu_1ji_seikai.pdf)・[原図切り出し記録](../cloud-kenki-latest2.md#追加数と照合)
+- `kenki2-2026-annual-第4種-q4` ／ 方式名、エンジンからA〜Dを経て車輪（ロール）に至る順序が一致。 [問題PDFの2ページ目](https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/6_2kyu_1ji_4sju_shikenmondai.pdf#page=2)
+- `kenki2-2026-annual-第4種-q7` ／ エンジンからA〜Cを経て起振装置に至る順序、オイルタンクの接続、BとCを結ぶ2本の配管と矢印が一致。 [問題PDFの3ページ目](https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/6_2kyu_1ji_4sju_shikenmondai.pdf#page=3)

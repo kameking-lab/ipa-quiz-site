@@ -1,0 +1,1 @@
+- 一致（20問）。 [問題PDF](https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/7_2kyu_1ji_5shu_shikenmondai.pdf)・[正答表](https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/19_2kyu_1ji_seikai.pdf)

@@ -1,0 +1,1 @@
+- 一致（32問）。第1〜6種で共用する共通冊子を照合。 [問題PDF](https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/2_2kyu_1ji_shikenmondai.pdf)・[正答表](https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/18_2kyu_1ji_seikai.pdf)
