@@ -129,11 +129,14 @@ describe("build-versioned service worker", () => {
     const room = "/_next/static/immutable/media/study-room-white.af2e9bb1.webp";
     const logo = "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fchihuahua-icon-192.70c088d0.png&w=48&q=75";
     const mutable = "/_next/image?url=%2Fbrand%2Fchihuahua-icon-192.png&w=48&q=75";
-    for (const path of [room, logo, mutable]) await w.request(path, "cors");
-    w.fetch.mockResolvedValue(new Response("updated"));
+    const home = "/images/home/event-scenes/halloween.webp";
+    for (const path of [room, logo, mutable, home]) await w.request(path, "cors");
+    w.fetch.mockImplementation(async () => new Response("updated"));
     for (const path of [room, logo]) expect(await (await w.request(path, "cors"))?.text()).toBe("new HTML");
     expect(await (await w.request(mutable, "cors"))?.text()).toBe("updated");
-    expect(w.fetch).toHaveBeenCalledTimes(4);
+    expect(await (await w.request(home, "cors"))?.text()).toBe("updated");
+    expect(w.fetch).toHaveBeenLastCalledWith(expect.objectContaining({ url: origin + home }), { cache: "no-cache" });
+    expect(w.fetch).toHaveBeenCalledTimes(6);
   });
 
   it("keeps HTTP errors online, never substitutes an offline HTML shell for RSC and bypasses API/SW", async () => {

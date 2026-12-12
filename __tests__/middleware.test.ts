@@ -1,6 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { NextRequest } from "next/server";
+import * as nextStaticInfo from "next/dist/build/analysis/get-page-static-info";
+import type { ProxyMatcher } from "next/dist/build/analysis/get-page-static-info";
+import { constructRequest } from "next/dist/experimental/testing/server/utils";
+import { getMiddlewareRouteMatcher } from "next/dist/shared/lib/router/utils/middleware-route-matcher";
+import { removeTrailingSlash } from "next/dist/shared/lib/router/utils/remove-trailing-slash";
+import { unstable_getResponseFromNextConfig } from "next/experimental/testing/server";
+import { NextRequest, NextResponse } from "next/server";
 import { middleware, config, GONE_PATHS } from "@/middleware";
+import nextConfig from "@/next.config";
 
 /**
  * Admin Basic-Auth middleware — branch coverage that distinguishes the two
@@ -24,6 +31,181 @@ function req(headers: Record<string, string> = {}): NextRequest {
 function basic(user: string, pass: string): string {
   return "Basic " + Buffer.from(`${user}:${pass}`, "utf-8").toString("base64");
 }
+
+const siteOrigin = "https://www.kakomon-ai.jp";
+// Next 16.4.5 exposes this matcher compiler at runtime but omits it from its declarations.
+const { getMiddlewareMatchers } = nextStaticInfo as typeof nextStaticInfo & {
+  getMiddlewareMatchers(matchers: string[], config: typeof nextConfig): ProxyMatcher[];
+};
+const currentMatch = getMiddlewareRouteMatcher(getMiddlewareMatchers(config.matcher, nextConfig));
+// The middleware handler is identical to main. Keep main's matcher here as the baseline.
+const mainMatch = getMiddlewareRouteMatcher(getMiddlewareMatchers([
+  "/admin",
+  "/admin/:path*",
+  "/api/admin",
+  "/api/admin/:path*",
+  "/e-learning/exams",
+  "/:exam/:edition",
+  "/:exam/:year/:season",
+  "/:root([qQ])/:exam/:edition/:section",
+  "/:ap([aA][pP])/:root([qQ])/:edition/:question",
+  "/:ap([aA][pP])/:edition/:section/:question",
+  "/:root([qQ])/:exam/:edition/:section/:question",
+  "/:root([qQ])/:exam/:year/:season/:section/:question",
+  ...GONE_PATHS,
+], nextConfig));
+
+function runMatchedMiddleware(path: string, headers?: Record<string, string>, match = currentMatch) {
+  const url = new URL(path, siteOrigin);
+  const request = constructRequest({ url: url.href, headers: { ...headers } });
+  const query = Object.fromEntries(url.searchParams);
+  const matchesPath = (pathname: string) => {
+    if (match(pathname, request, query)) return true;
+    try {
+      return match(decodeURIComponent(pathname), request, query);
+    } catch {
+      return false;
+    }
+  };
+  // After the router matches the request, Next's server repeats the match
+  // without the trailing slash before passing the original URL to middleware.
+  if (matchesPath(url.pathname) && matchesPath(removeTrailingSlash(url.pathname))) {
+    return middleware(new NextRequest(url, { headers }));
+  }
+}
+
+function routingResult(response = NextResponse.next()) {
+  return {
+    status: response.status,
+    location: response.headers.get("location"),
+    rewrite: response.headers.get("x-middleware-rewrite"),
+    next: response.headers.get("x-middleware-next"),
+    auth: response.headers.get("www-authenticate"),
+  };
+}
+
+function compareWithMain(path: string, headers?: Record<string, string>) {
+  const response = runMatchedMiddleware(path, headers);
+  expect(routingResult(response)).toEqual(routingResult(runMatchedMiddleware(path, headers, mainMatch)));
+  return response;
+}
+
+describe("middleware routing parity with main", () => {
+  it.each(["/q/st/2009-autumn/am2/q23", ...GONE_PATHS])("serves 410 for %s", path => {
+    expect(compareWithMain(path)?.status).toBe(410);
+  });
+
+  it.each([
+    ["/q/au/2022-autumn/am1/q18", "/q/sc/2022-autumn/am1/q18"],
+    ["/q/ap/2009-spring/am/q21", "/q/sc/2009-spring/am1/q7"],
+    ["/ap/q/2025-spring-am/q1", "/q/ap/2025-spring/am/q1"],
+    ["/ap/2025-spring/am/q1", "/q/ap/2025-spring/am/q1"],
+    ["/q/ap/2025-spring/am", "/ap/2025-spring"],
+    ["/q/ip/2014-autumn/am/q", "/ip/2014-autumn"],
+    ["/q/IP", "/ip"],
+    ["/Q/ap/2023-spring", "/ap/2023-spring"],
+    ["/Q/AU/2022/FALL/午前Ⅰ/問018/", "/q/sc/2022-autumn/am1/q18"],
+    ["/ap/R5/春期", "/ap/2023-spring"],
+    ["/ap/Ｒ５春期", "/ap/2023-spring"],
+    [`/ip/topic/${encodeURIComponent(encodeURIComponent("テクノロジ"))}`, `/ip/topic/${encodeURIComponent("テクノロジ")}`],
+    ["/topics/グラスピングテスト?ref=a", "/ahaki-anma?ref=a"],
+    ["/ahaki-anma/topic/あん摩マッサージ指圧師", "/ahaki-anma"],
+    ["/TOPICS/グラスピングテスト/", "/ahaki-anma"],
+  ])("redirects %s to %s with 301", (path, destination) => {
+    const response = compareWithMain(path);
+    expect(response?.status).toBe(301);
+    expect(response?.headers.get("location")).toBe(new URL(destination, siteOrigin).href);
+  });
+
+  it.each([
+    ["?group=no", "/e-learning/exams"],
+    ["?subject=潜水士", "/e-learning/exams"],
+    ["?group=emkohyo&subject=存在しない", "/e-learning/exams"],
+    ["?group=lckohyo&subject=第一種衛生管理者&utm_source=a", `/e-learning/exams/qualifications/dai-1-shu-eisei-kanrisha?utm_source=a&subject=${encodeURIComponent("第一種衛生管理者")}`],
+  ])("redirects the exam library selection %s with 308", (query, destination) => {
+    const response = compareWithMain(`/e-learning/exams${query}`);
+    expect(response?.status).toBe(308);
+    expect(response?.headers.get("location")).toBe(new URL(destination, siteOrigin).href);
+  });
+
+  it.each([
+    "/e-learning/exams", "/e-learning/exams?group=lckohyo&subject=潜水士",
+    "/q/ip/2025-cbt/am/q1", "/q/ip/2025-cbt/am/q99999",
+  ])("passes %s to the page to resolve its own response", path => {
+    expect(compareWithMain(path)?.headers.get("x-middleware-next")).toBe("1");
+  });
+
+  it.each([
+    "/kaigo/第37回", "/kaigo/３７回", "/kaigo/H元", "/kaigo/平成30", "/kaigo/令和5",
+    "/ap/%25E4%25BB%25A4%25E5%2592%258C5", "/kikenbutsu-otsu4/2025/published",
+    "/q/kaigo/2025/published/am/q1",
+  ])("rewrites the legacy path %s to the legacy API", path => {
+    const destination = new URL(`/api/legacy-exam${path}`, siteOrigin);
+    expect(compareWithMain(path)?.headers.get("x-middleware-rewrite")).toBe(destination.href);
+  });
+
+  it.each([
+    ["/topics/example/", "/topics/example"],
+    ["/fe/topic/example/", "/fe/topic/example"],
+    ["/modes/year/", "/modes/year"],
+    ["/blog/review/", "/blog/review"],
+    ["/api/search/questions/", "/api/search/questions"],
+    ["/_next/image/?url=%2Fimages%2Fhome%2Fstudy-room-white.webp&w=640&q=75", "/_next/image?url=%2Fimages%2Fhome%2Fstudy-room-white.webp&w=640&q=75"],
+    ["/_next/static/chunk.js/", "/_next/static/chunk.js"],
+    ["/_next/internal.rsc/", "/_next/internal.rsc"],
+    ["/_next/static.segments/route/tree.segment.rsc/", "/_next/static.segments/route/tree.segment.rsc"],
+    ["/_next/static/chunk.segments/route/tree.segment.rsc/", "/_next/static/chunk.segments/route/tree.segment.rsc"],
+    ["/_next/data/build/modes/year.json/", "/_next/data/build/modes/year.json"],
+    ["/_next/data/build/modes/year/default-exam.json/", "/_next/data/build/modes/year/default-exam.json"],
+    ["/_NEXT/static/chunk.js/", "/_NEXT/static/chunk.js"],
+    ["/_next-prefix/asset/", "/_next-prefix/asset"],
+  ])("normalizes the trailing slash on %s with 308", async (path, destination) => {
+    const url = new URL(path, siteOrigin);
+    // The production router excludes the entire /_next prefix from config redirects.
+    const configResponse = /^\/_next/i.test(url.pathname)
+      ? undefined
+      : await unstable_getResponseFromNextConfig({ url: url.href, nextConfig });
+    const response = configResponse?.headers.has("location") ? configResponse : compareWithMain(path);
+    expect(response?.status).toBe(308);
+    expect(response?.headers.get("location")).toBe(new URL(destination, siteOrigin).href);
+  });
+
+  it.each([
+    "/modes/year", "/blog/review", "/api/home/weather", "/api/search/questions",
+    "/api/billing/status", "/questions/ip/figure.png",
+  ])("lets the downstream handler serve %s without running middleware", path => {
+    expect(compareWithMain(path)).toBeUndefined();
+  });
+
+  it.each([
+    "/_next/image", "/_next/static/chunk.js", "/_next/static.segments/route/tree.segment.rsc",
+  ])("passes the internal request %s through to Next.js", path => {
+    expect(compareWithMain(path)?.headers.get("x-middleware-next")).toBe("1");
+  });
+
+  it.each([
+    "/_next/static/assets/chunk.js/",
+    "/_next/data/build/_next/data/build/modes/year.json/",
+  ])("keeps %s outside the middleware matcher", path => {
+    expect(compareWithMain(path)).toBeUndefined();
+  });
+
+  it.each(["/admin", "/admin/errors", "/api/admin", "/api/admin/usage"])("keeps all admin auth outcomes for %s", path => {
+    delete process.env.ADMIN_BASIC_USER;
+    delete process.env.ADMIN_BASIC_PASS;
+    expect(compareWithMain(path)?.status).toBe(503);
+
+    process.env.ADMIN_BASIC_USER = REAL_USER;
+    process.env.ADMIN_BASIC_PASS = REAL_PASS;
+    for (const headers of [undefined, { authorization: "Bearer abc" }, { authorization: "Basic @@" },
+      { authorization: basic(REAL_USER, "wrong") }]) {
+      const response = compareWithMain(path, headers);
+      expect(response?.status).toBe(401);
+      expect(response?.headers.get("www-authenticate")).toBe('Basic realm="Kakomon AI Admin"');
+    }
+    expect(compareWithMain(path, { authorization: basic(REAL_USER, REAL_PASS) })?.headers.get("x-middleware-next")).toBe("1");
+  });
+});
 
 const ORIG_USER = process.env.ADMIN_BASIC_USER;
 const ORIG_PASS = process.env.ADMIN_BASIC_PASS;

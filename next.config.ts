@@ -325,6 +325,12 @@ const nextConfig: NextConfig = {
         headers: [longCacheImmutable],
       },
       {
+        source: "/images/home/:path+.:ext(png|webp)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=3600" },
+        ],
+      },
+      {
         source: "/manifest.webmanifest",
         headers: [
           { key: "Cache-Control", value: "public, max-age=86400" },
