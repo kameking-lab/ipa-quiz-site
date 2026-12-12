@@ -48,6 +48,7 @@ describe("教員採用試験の教科専門", () => {
 
   it("岐阜の教科専門は公式の解答番号に合わせ、非公開資料が必要な番号を除く", () => {
     for (const [session, expected] of [
+      ["senmon-chu-gijutsu", "5434123213425332-142"],
       ["senmon-chu-ongaku", "35-1522412---3---544"],
       ["senmon-chu-kokugo", "------1----------342"],
       ["senmon-yogo", "34315-1-24---1433-4-"],
@@ -66,6 +67,14 @@ describe("教員採用試験の教科専門", () => {
       ).filter(([, answer]) => answer !== undefined);
       expect(keys).toEqual(official);
     }
+  });
+
+  it("岐阜の高校商業は解答番号21の複数正答を保持する", () => {
+    const commerce = gifu.filter(q => q.session === "senmon-ko-shogyo");
+    expect(commerce.map(q => q.officialAnswerNumber)).toEqual([
+      2, 1, 3, 4, 5, 2, 4, 3, 1, 2, "②⑥", 4, 5, 2, 1, 3, 5, 1, 3, 3,
+    ]);
+    expect(commerce.find(q => q.qNumber === 21)).toMatchObject({ answer: ["イ", "カ"], requiredSelections: 2 });
   });
 
   it("群馬の中高数学・高校福祉・高校情報・特別支援・養護は既存の小問を含めて解答例に対応させる", () => {

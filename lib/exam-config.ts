@@ -4505,6 +4505,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "senmon", urlSlug: "senmon", expectedQuestions: 20, label: "第1次選考 教科専門（小学校）", categories: ["国語", "社会", "算数・数学", "理科", "技術", "保健体育", "家庭科", "英語", "教育課程"] },
         { session: "senmon-chu-sugaku", urlSlug: "senmon-chu-sugaku", expectedQuestions: 30, label: "第1次選考 教科専門（中高共通・中学校数学）", categories: ["中学校・数学"] },
         { session: "senmon-chu-rika", urlSlug: "senmon-chu-rika", expectedQuestions: 20, label: "第1次選考 教科専門（中高共通・中学校理科）", categories: ["中学校・理科"] },
+        { session: "senmon-chu-gijutsu", urlSlug: "senmon-chu-gijutsu", expectedQuestions: 20, label: "第1次選考 教科専門（中学校・技術）", categories: ["中学校・技術"] },
+        { session: "senmon-ko-shogyo", urlSlug: "senmon-ko-shogyo", expectedQuestions: 20, label: "第1次選考 教科専門（高等学校・商業）", categories: ["高等学校・商業"] },
         { session: "senmon-ko-bijutsu", urlSlug: "senmon-ko-bijutsu", expectedQuestions: 3, label: "第1次選考 教科専門（高等学校美術・独自問題）", categories: ["高等学校・美術"] },
         { session: "senmon-chu-bijutsu", urlSlug: "senmon-chu-bijutsu", expectedQuestions: 20, label: "第1次選考 教科専門（中高共通・中学校美術）", categories: ["中学校・美術"] },
         { session: "senmon-yogo", urlSlug: "senmon-yogo", expectedQuestions: 20, label: "第1次選考 教科専門（養護教諭）", categories: ["養護教諭"] },
