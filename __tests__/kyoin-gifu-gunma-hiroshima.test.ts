@@ -46,12 +46,19 @@ describe("教員採用試験の教科専門", () => {
       .toMatchObject({ sourceAnswerUrl: expect.stringMatching(/676716\.pdf#page=4$/) });
   });
 
-  it("岐阜の高校独自問題は共通部分を再掲せず、非公開の図を要する番号を除く", () => {
+  it("岐阜の教科専門は公式の解答番号に合わせ、非公開資料が必要な番号を除く", () => {
     for (const [session, expected] of [
+      ["senmon-chu-ongaku", "35-1522412---3---544"],
+      ["senmon-chu-kokugo", "------1----------342"],
+      ["senmon-yogo", "34315-1-24---1433-4-"],
+      ["senmon-eiyo", "34123352133222-52--5"],
+      ["senmon-chu-bijutsu", "-12-4---536-42-53512"],
       ["senmon-ko-butsuri", "31645224"],
       ["senmon-ko-kagaku", "-5755261"],
       ["senmon-ko-seibutsu", "1-523--6"],
       ["senmon-ko-katei", "624"],
+      ["senmon-ko-ongaku", "4--"],
+      ["senmon-ko-bijutsu", "232"],
     ] as const) {
       const keys = gifu.filter(q => q.session === session).map(q => [q.qNumber, q.answer]);
       const official = Array.from(expected, (digit, index) =>
