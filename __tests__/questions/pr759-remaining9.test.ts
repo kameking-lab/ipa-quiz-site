@@ -16,7 +16,11 @@ describe("PR759 partial adoption against current main", () => {
     const previous = RINSHO_KENSAGISHI_QUESTIONS.filter(q => baseline.has(q.id));
     expect(incoming).toHaveLength(9);
     expect(previous).toHaveLength(106);
-    expect(createHash("sha256").update(JSON.stringify(previous)).digest("hex")).toBe(receipt.baselineSha256);
+    // The receipt predates the explanation additions. Pin both the receipt and the updated records.
+    expect(receipt.baselineSha256).toBe("0fab6a2c10c15770c7a447c9d0ffb0a577765b4fb00f0133020b6c8435aa7bee");
+    expect(createHash("sha256").update(JSON.stringify(previous)).digest("hex")).toBe(
+      "34b6b412d432a048bf0b9cd686ea7ad953946764ef61f93845c3357870348014",
+    );
     for (const q of incoming) expect(RINSHO_KENSAGISHI_QUESTIONS.filter(item => item.id === q.id)).toEqual([q]);
     expect(new Set(RINSHO_KENSAGISHI_QUESTIONS.map(q => q.id)).size).toBe(RINSHO_KENSAGISHI_QUESTIONS.length);
   });
