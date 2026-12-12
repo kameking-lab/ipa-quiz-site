@@ -23,6 +23,8 @@ import { listAvailableExamIds, loadExamPaper } from "@/lib/exam-library-papers";
 import { examLibraryHref } from "@/lib/exam-library-navigation";
 import { SITE_BASE_URL as SITE_URL } from "@/lib/seo/config";
 import { libraryQuestionSharePath, questionShareImage, shareLink } from "@/lib/sharing/links";
+import { VideoExplanations } from "@/components/youtube/VideoExplanations";
+import { listLibraryPaperListeningVideos } from "@/lib/youtube/catalog";
 
 interface ExamPageProps {
   params: Promise<{ id: string }>;
@@ -86,16 +88,20 @@ export async function generateMetadata({ params, searchParams }: ExamPageProps):
 }
 
 export default async function ExamPage({ params, searchParams }: ExamPageProps) {
+  const [{ id }, query] = await Promise.all([params, searchParams]);
+  const videos = listLibraryPaperListeningVideos(id);
   if (strictContentGateEnabled()) {
-    const [gatedParams,query]=await Promise.all([params,searchParams]);
-    return <ContentPage path={`/e-learning/exams/${gatedParams.id}`} initialId={typeof query?.question==="string"?query.question:undefined} initialView={query?.view==="summary"?"summary":"question"}/>;
+    return <>
+      <ContentPage path={examPath(id)} initialId={typeof query?.question === "string" ? query.question : undefined} initialView={query?.view === "summary" ? "summary" : "question"} />
+      {videos.length > 0 && <div className="mx-auto w-full max-w-3xl px-4 py-3 sm:px-6">
+        <VideoExplanations videos={videos} />
+      </div>}
+    </>;
   }
 
-  const { id } = await params;
   const resolved = resolveExam(id);
   if (!resolved) notFound();
   const { entry, questions } = resolved;
-  const query = await searchParams;
   const requestedQuestion = query?.question;
   const initialQuestionId = typeof requestedQuestion === "string" && questions.some((question) => question.id === requestedQuestion) ? requestedQuestion : undefined;
   const group = findExamGroup(entry.group);
@@ -169,6 +175,7 @@ export default async function ExamPage({ params, searchParams }: ExamPageProps) 
         questions={questions}
       />
 
+      {videos.length > 0 && <div className="mt-6"><VideoExplanations videos={videos} /></div>}
       <ExamSourceNotes entry={entry} className="mt-10" />
     </div>
   );

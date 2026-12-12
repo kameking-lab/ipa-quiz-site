@@ -1,4 +1,4 @@
-import type { YoutubeVideo } from "./schema";
+import type { YoutubeListeningVideo, YoutubeVideo } from "./schema";
 
 export function youtubeThumbnailUrl(id: string): string {
   return `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
@@ -19,17 +19,24 @@ function durationIso(seconds: number): string {
   return `PT${hours ? `${hours}H` : ""}${minutes ? `${minutes}M` : ""}${remainder ? `${remainder}S` : ""}`;
 }
 
-export function buildVideoObject(video: YoutubeVideo) {
-  const { youtubeId, title, publishedAt, durationSec, chapters } = video;
+export function buildListeningVideoObject({ youtubeId, title, publishedAt }: YoutubeListeningVideo) {
   return {
     "@type": "VideoObject",
     name: title,
-    description: `${title}。過去問の問${video.from}〜${video.to}を解説します。`,
+    description: title,
     thumbnailUrl: youtubeThumbnailUrl(youtubeId),
     uploadDate: publishedAt,
-    duration: durationIso(durationSec),
     embedUrl: youtubeEmbedUrl(youtubeId),
     contentUrl: youtubeWatchUrl(youtubeId),
+  };
+}
+
+export function buildVideoObject(video: YoutubeVideo) {
+  const { title, youtubeId, durationSec, chapters } = video;
+  return {
+    ...buildListeningVideoObject(video),
+    description: `${title}。過去問の問${video.from}〜${video.to}を解説します。`,
+    duration: durationIso(durationSec),
     ...(chapters?.length && {
       hasPart: chapters.map((chapter, index) => ({
         "@type": "Clip",
