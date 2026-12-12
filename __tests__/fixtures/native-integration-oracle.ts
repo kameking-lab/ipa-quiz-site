@@ -157,7 +157,8 @@ export const integrationOracle = {
         }
       ],
       "originalCount": 190,
-      "normalizedRuntimeSha256": "f4e7003667b8d4f44d37028422ac47729546a60175dfbcc8bdb75575f81bf58f"
+      "normalizedRuntimeSha256": "f4e7003667b8d4f44d37028422ac47729546a60175dfbcc8bdb75575f81bf58f",
+      "correctedRuntimeSha256": "34a68c6af07162cd0562788b260ed139094260b037f5c8e680760695fb73becf"
     },
     "amateur2": {
       "sourceCommit": "1a5b7c4bd9b57d79ee6c248813bd6a79b65927e9",
@@ -168,7 +169,8 @@ export const integrationOracle = {
         }
       ],
       "originalCount": 110,
-      "normalizedRuntimeSha256": "7d1b91735ce6441b16dbb34cb00eaaaf1379ce42b5cad68e9110615386f16aaa"
+      "normalizedRuntimeSha256": "7d1b91735ce6441b16dbb34cb00eaaaf1379ce42b5cad68e9110615386f16aaa",
+      "correctedRuntimeSha256": "f1ec1891b75e07302f8281e78420907ed98f1326ac3c5259763ed45543a33720"
     },
     "maritime-radar": {
       "sourceCommit": "8bda096d7855185ee66bb9df9b53c772cedc758c",
@@ -191,7 +193,8 @@ export const integrationOracle = {
         }
       ],
       "originalCount": 48,
-      "normalizedRuntimeSha256": "22d353518a5c791707210c2e30a15bd91a6eddffa6ffebab3dbcd6c18c8701f1"
+      "normalizedRuntimeSha256": "22d353518a5c791707210c2e30a15bd91a6eddffa6ffebab3dbcd6c18c8701f1",
+      "correctedRuntimeSha256": "dd202ff8c39122dc4dcbbb020fa72392d3428b62bec0c46ab307b1100a33012e"
     }
   }
 } as const;

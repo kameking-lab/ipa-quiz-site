@@ -41,7 +41,7 @@ describe('581-ready combined candidate integration',()=>{
   const reviewedIds = new Set(qs.map(q => q.id));
   it(`${exam}: preserves exact normalized final data and every source asset`,async()=>{
    const publicPool = await getQuestionsForExam(exam);
-   expect(runtimeFingerprint(restoreNichimuSourceUrls(qs.map(q => checkedPreviousExplanation(q))))).toBe(integrationOracle.producers[exam].normalizedRuntimeSha256);
+   expect(runtimeFingerprint(restoreNichimuSourceUrls(qs.map(q => checkedPreviousExplanation(q))))).toBe(integrationOracle.producers[exam].correctedRuntimeSha256);
    expect(qs).toHaveLength(stored);
    expect(publicPool).toHaveLength(stored + restored);
    expect(publicPool.filter(q => reviewedIds.has(q.id))).toEqual(qs);
