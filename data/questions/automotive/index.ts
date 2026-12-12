@@ -14,8 +14,8 @@ export type AutomotiveExamCode =
 
 export const AUTOMOTIVE_QUALIFICATIONS = qualifications;
 const imageBindings: Record<string, Array<{ url: string; physicalPage: number }>> = { ...assets, ...priorAssets };
-const revisions: Record<string, Pick<Partial<Question>, "explanation" | "choiceExplanations"> | undefined> = editorialExplanations;
-// Clarifications for the published explanations, preserving the reviewed source packet.
+const revisions: Record<string, Pick<Partial<Question>, "question" | "choices" | "explanation" | "choiceExplanations"> | undefined> = editorialExplanations;
+// Clarifications for the published questions and explanations, preserving the reviewed source packet.
 const explanationNotes: Partial<Record<string, string>> = {
   "jidosha-2026-first-2-gasoline-q21": "公式正答は③です。②の停止距離は、一般には運転者が危険を認知してから車両が停止するまでの空走距離と制動距離の和を指します。",
   "jidosha-2025-second-2-chassis-q20": "公式正答は①です。③のGPSで通常の三次元位置と受信機の時計のずれを同時に求めるには、4機以上の衛星までの擬似距離を用います。",
@@ -31,6 +31,8 @@ export const AUTOMOTIVE_PRIOR_SITTING_IDS: ReadonlySet<string> = new Set(priorSi
 /** Existing accepted candidates only. The remaining saved originals stay in staging. */
 export const AUTOMOTIVE_QUESTIONS: Question[] = [...reviewed, ...priorSittings].map((q) => ({
   ...q,
+  question: revisions[q.id]?.question ?? q.question,
+  choices: { ...q.choices, ...revisions[q.id]?.choices },
   choiceExplanations: revisions[q.id]?.choiceExplanations ?? q.choiceExplanations,
   explanation: [revisions[q.id]?.explanation ?? q.explanation, explanationNotes[q.id]].filter(Boolean).join(" "),
   exam: `jidosha-${q.subject}` as AutomotiveExamCode,

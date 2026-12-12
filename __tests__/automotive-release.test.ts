@@ -101,13 +101,13 @@ describe("recovered automotive release", () => {
 
   it("matches each official answer and retains all four explanations and required image bytes", () => {
     const tables = official.tables as Record<string, Record<string, { answers: Array<{ qNumber: number; answer: string | string[] }> }>>;
-    const revisions: Record<string, Pick<Partial<Question>, "explanation" | "choiceExplanations"> | undefined> = editorialExplanations;
+    const revisions: Record<string, Pick<Partial<Question>, "question" | "choices" | "explanation" | "choiceExplanations"> | undefined> = editorialExplanations;
     for (const q of reviewed) {
       const table = tables[`jaspa-${q.fiscalYear}-${q.term}`][q.subject];
       expect(table.answers.find((r) => r.qNumber === q.qNumber)?.answer, q.id).toEqual(q.answer);
       const released = AUTOMOTIVE_QUESTIONS.find((r) => r.id === q.id)!;
-      expect(released.question, q.id).toBe(q.question);
-      expect(released.choices, q.id).toEqual(q.choices);
+      expect(released.question, q.id).toBe(revisions[q.id]?.question ?? q.question);
+      expect(released.choices, q.id).toEqual({ ...q.choices, ...revisions[q.id]?.choices });
       expect(released.choiceExplanations, q.id).toEqual(revisions[q.id]?.choiceExplanations ?? q.choiceExplanations);
       expect(questionSourceEdition(released), q.id).toContain(q.term === "first" ? "第1回" : "第2回");
       expect(EXAM_CONFIGS[released.exam].sessions[0].categories, q.id).toContain(q.category);

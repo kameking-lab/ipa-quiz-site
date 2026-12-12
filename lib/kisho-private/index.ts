@@ -51,7 +51,7 @@ export function adaptKishoPrivate(raw: RawCombined, source: SourceManifest): rea
     requireValid((field.path === undefined || field.path === field.field) && !fieldKeys.has(key) && typeof field.officialAnswer === "string"
       && typeof field.explanation === "string", `invalid raw field ${key}`);
     fieldKeys.add(key);
-    answerFields.set(key, correctedField(field));
+    answerFields.set(key, field);
   }
   requireValid(fieldKeys.size === sourceFieldKeys.size && [...fieldKeys].every((key) => sourceFieldKeys.has(key)), "field identities differ");
   const questionIds = new Set<string>();
@@ -79,7 +79,7 @@ export function adaptKishoPrivate(raw: RawCombined, source: SourceManifest): rea
       `source answer differs ${question.id}/${field.field}`);
       for (const page of field.officialAnswerPages) requireValid(assets.has(page.assetId), `missing field source ${page.assetId}`);
       if (field.officialAnswerImageAssetId) requireValid(assets.has(field.officialAnswerImageAssetId), `missing answer diagram ${field.officialAnswerImageAssetId}`);
-      return { raw: rawField, source: field };
+      return { raw: correctedField(rawField), source: field };
     });
     if (question.type === "multiple-choice") {
       requireValid(fields.length === 0 && question.choices && Object.keys(question.choices).length === 5
