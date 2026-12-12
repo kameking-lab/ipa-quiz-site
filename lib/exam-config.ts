@@ -4585,6 +4585,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
       { session: "senmon-ko-sugaku", urlSlug: "senmon-ko-sugaku", expectedQuestions: 10, label: "教科専門（高等学校数学・独自問題）", categories: ["高等学校・数学"] },
       { session: "senmon-ko-joho", urlSlug: "senmon-ko-joho", expectedQuestions: 16, label: "教科専門（高等学校・情報）", categories: ["高等学校・情報"] },
       { session: "senmon-ko-shogyo", urlSlug: "senmon-ko-shogyo", expectedQuestions: 21, label: "教科専門（高等学校・商業）", categories: ["高等学校・商業"] },
+      { session: "senmon-ko-nogyo", urlSlug: "senmon-ko-nogyo", expectedQuestions: 31, label: "教科専門（高等学校・農業）", categories: ["高等学校・農業"] },
       { session: "senmon-ko-rika", urlSlug: "senmon-ko-rika", expectedQuestions: 19, label: "教科専門（高等学校理科・独自問題）", categories: ["高等学校・理科"] },
       { session: "senmon-eiyo", urlSlug: "senmon-eiyo", expectedQuestions: 20, label: "教科専門（栄養）", categories: ["栄養"] },
       { session: "kyoshoku-sho", urlSlug: "kyoshoku-sho", expectedQuestions: 19, label: "教職教養（小学校・養護・栄養）", categories: ["教育法規", "教育課程", "教育心理", "教育原理", "特別支援教育", "学校保健", "生徒指導"] },
