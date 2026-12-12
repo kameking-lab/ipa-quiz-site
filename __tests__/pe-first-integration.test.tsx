@@ -73,12 +73,14 @@ describe("LQ3 existing manuscript adoption", () => {
     expect(count).toBe(2975);
   });
 
-  it("shows an original-image question, grades it, exposes every reason, and restores its saved answer", () => {
+  it("shows a question with its source figures, grades it, exposes every reason, and restores its saved answer", () => {
     const entry = PE_FIRST_CATALOG.find(item => item.id === "pe-first-chemical-2025")!;
     const questions = loadPeFirstPaper(entry.id)!;
-    const q = questions[0];
-    const props = {examId:entry.id, examTitle:entry.subject, pdfUrl:entry.pdfUrl, indexUrl:entry.indexUrl, questions};
+    const q = questions[3];
+    const props = {examId:entry.id, examTitle:entry.subject, pdfUrl:entry.pdfUrl, indexUrl:entry.indexUrl, questions, initialQuestionId:q.id};
     const view = render(<ExamQuestionPlayer {...props} />);
+    expect(screen.getByText(q.text)).toBeInTheDocument();
+    expect(q.presentation!.figures).toHaveLength(2);
     expect(screen.getByAltText(q.presentation!.figures[0].alt)).toHaveAttribute("src", q.images[0]);
     fireEvent.click(screen.getByRole("radio", {name:new RegExp(`^選択肢 ${q.correctChoice}:`)}));
     expect(screen.getByRole("heading", {name:"正解"})).toBeInTheDocument();
