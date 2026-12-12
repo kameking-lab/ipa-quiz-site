@@ -211,6 +211,7 @@ const CONFIGURED_SESSION_LABEL_EXAMS: readonly ExamCode[] = [
   "kyoin-okinawa",
   "kyoin-shimane",
   "kyotsu-joho1",
+  "maff-chikusan",
   "shokuhin-eisei-kanshiin",
   "tohan-chugoku-shikoku",
   "tohan-hokkaido-tohoku",
