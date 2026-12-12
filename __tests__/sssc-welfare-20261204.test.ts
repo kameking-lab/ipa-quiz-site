@@ -6,6 +6,7 @@ import { ALL_QUESTIONS } from "@/data/questions";
 import { SEISHIN_QUESTIONS } from "@/data/questions/seishin";
 import { SHAKAI_QUESTIONS } from "@/data/questions/shakai";
 import { isCompleteSelectionCorrect, requiredSelectionCount } from "@/lib/questions/answers";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import type { ChoiceKey, Question } from "@/lib/questions/types";
 
 type Keys = Record<string, Record<"kyotsu" | "senmon", Record<string, number[]>>>;
@@ -23,13 +24,13 @@ function expectOfficialAnswers(qs: Question[], table: Record<string, number[]>) 
     expect(requiredSelectionCount(q), q.id).toBe(answer.length);
     expect(isCompleteSelectionCorrect(q.answer, answer.map((n) => K[n - 1]!)), q.id).toBe(true);
     expect(Object.keys(q.choiceExplanations ?? {}), q.id).toEqual([...K]);
-    answer.length && Object.values(q.choiceExplanations ?? {}).forEach((text, i) => {
+    Object.values(q.choiceExplanations ?? {}).forEach((text, i) => {
       expect(text.startsWith(answer.includes(i + 1) ? "正しい" : "誤り"), `${q.id}/${i + 1}`).toBe(true);
     });
   }
 }
 
-describe("2026-12-04 追加: 社会福祉士第34・35回、精神保健福祉士第24・25回、第37回の追加3問", () => {
+describe("社会福祉士・精神保健福祉士の過去問追加", () => {
   it("社会福祉士: 第35回は共通82問（問76は公式が全員に得点）＋専門67問、第34回は共通83＋専門67", () => {
     expect(nums(SHAKAI_QUESTIONS, 2022, "kyotsu")).toEqual(range(1, 83).filter((n) => n !== 76));
     expect(nums(SHAKAI_QUESTIONS, 2022, "senmon")).toEqual(range(84, 150));
@@ -61,6 +62,27 @@ describe("2026-12-04 追加: 社会福祉士第34・35回、精神保健福祉�
     expectOfficialAnswers(SEISHIN_QUESTIONS.filter((q) => q.year === 2022 && q.session === "senmon"), keys.seishin25.senmon);
     expectOfficialAnswers(SEISHIN_QUESTIONS.filter((q) => q.year === 2021 && q.session === "senmon"), keys.seishin24.senmon);
     expectOfficialAnswers(SHAKAI_QUESTIONS.filter((q) => q.year === 2024 && q.session === "kyotsu" && [4, 69, 76].includes(q.qNumber)), keys.shakai37.kyotsu);
+  });
+
+  it("精神保健福祉士第26回に共通科目83問を同回の出典で登録する", () => {
+    const round = ALL_QUESTIONS.filter((q) => q.exam === "seishin" && q.year === 2023);
+    const common = round.filter((q) => q.session === "kyotsu");
+    expect(round.filter((q) => q.session === "senmon")).toHaveLength(80);
+    expect(common.map((q) => q.qNumber).sort((a, b) => a - b)).toEqual(range(1, 83));
+    // 第26回公式正答表の2ページ目から転記した共通科目の正答。
+    expectOfficialAnswers(common, keys.seishin26.kyotsu);
+    const original = new Map(SHAKAI_QUESTIONS.filter((q) => q.year === 2023 && q.session === "kyotsu").map((q) => [q.qNumber, q]));
+    const answerUrl = "https://www.sssc.or.jp/seishin/past_exam/pdf/no26/se_kijun_seitou.pdf";
+    for (const q of common) {
+      expect(isPracticeReadyQuestion(q), q.id).toBe(true);
+      expect(q, q.id).toMatchObject({
+        id: `seishin-2023-annual-kyotsu-q${q.qNumber}`,
+        examDate: "2024-02-04",
+        sourceAnswerUrl: answerUrl,
+        sourcePdfUrl: original.get(q.qNumber)?.sourcePdfUrl,
+        choiceExplanations: original.get(q.qNumber)?.choiceExplanations,
+      });
+    }
   });
 
   it("IDは一意で、追加分はすべて全問題プールに載る", () => {

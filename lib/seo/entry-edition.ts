@@ -54,7 +54,6 @@ export function entryEditionCoverage(pool: readonly Question[]): string | undefi
   const q = pool[0];
   const entry = editionEntries[q.exam]?.[`${q.year}-${q.season}`];
   const expected = entry?.total;
-  if (q.exam === "seishin" && q.year === 2023) return "専門科目のみ";
   if (expected && pool.length < expected) return entry?.coverage ?? `一部収録（全${expected}問）`;
   if (q.exam.startsWith("kikenbutsu-") || q.exam.startsWith("shobo-setsubishi-")) return "公式の公開抜粋";
 }
