@@ -1,7 +1,8 @@
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LLMProvider } from "@/lib/ai/provider";
 import { POST } from "@/app/api/copilot/exam-library/route";
 import { POST as postCopilot } from "@/app/api/copilot/route";
+import { POST as legacyEssayGrading } from "@/lib/essay/legacy-grade";
 
 const io = vi.hoisted(() => ({
   access: vi.fn(), limit: vi.fn(), service: vi.fn(), cap: vi.fn(), cost: vi.fn(),
@@ -16,7 +17,10 @@ vi.mock("@/lib/ai/question-quota-kv", () => ({
 vi.mock("@/lib/ai/cost-guard", async importOriginal => ({
   ...await importOriginal<typeof import("@/lib/ai/cost-guard")>(), checkMonthlyCostCap: io.cap, recordAiCost: io.cost,
 }));
-vi.mock("@/lib/ai/provider", () => ({ getProvider: () => ({ name: "gemini", streamChat: io.generate }) }));
+vi.mock("@/lib/ai/provider", async importOriginal => ({
+  ...await importOriginal<typeof import("@/lib/ai/provider")>(),
+  getProvider: () => ({ name: "gemini", streamChat: io.generate }),
+}));
 vi.mock("@/lib/monitoring/sentry", () => ({ captureException: vi.fn() }));
 vi.mock("@/lib/copilot/source", () => ({ getCopilotSource: () => ({
   getQuestion: () => ({
@@ -33,6 +37,8 @@ vi.mock("@/lib/exam-library-papers", () => ({ loadExamPaper: () => [{
   id: "test-q1", number: 1, text: "テスト問題", images: [], choiceCount: 4, sourcePages: [1],
 }] }));
 
+const freeQuestionsRemaining = 2;
+
 function send(endpoint = "exam-library") {
   const library = endpoint === "exam-library";
   const question = library ? { examId: "lckohyo-TEST01", questionId: "test-q1" } : { question: { id: "ap-2023h-am-q1" } };
@@ -44,22 +50,33 @@ function send(endpoint = "exam-library") {
 
 beforeEach(() => {
   vi.resetAllMocks();
+  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Unexpected network request")));
   vi.stubEnv("AI_QUOTA_ROLLOUT", "true");
   vi.stubEnv("GEMINI_API_KEY", "");
   vi.stubEnv("COPILOT_RAG_ENABLED", "false");
+  vi.stubEnv("KV_REST_API_URL", "");
+  vi.stubEnv("KV_REST_API_TOKEN", "");
   const resetAt = Date.now() + 60_000;
   io.access.mockResolvedValue({ kind: "free", subject: "test-subject" });
   io.limit.mockResolvedValue({ ok: true });
   io.service.mockResolvedValue({ ok: true });
   io.cap.mockResolvedValue({ allowed: true, reservation: { id: "budget" } });
-  io.reserve.mockResolvedValue({ status: "reserved", remaining: 2, resetAt, lease: { expiresAt: resetAt } });
-  io.settle.mockResolvedValue({ status: "completed", remaining: 2, resetAt });
+  io.reserve.mockResolvedValue({ status: "reserved", remaining: freeQuestionsRemaining, resetAt, lease: { expiresAt: resetAt } });
+  io.settle.mockImplementation(async (_lease, completed: boolean) => ({
+    status: completed ? "completed" : "released",
+    remaining: completed ? freeQuestionsRemaining - 1 : freeQuestionsRemaining,
+    resetAt,
+  }));
   io.generate.mockImplementation(async function* (input) {
     yield "テストの回答";
     input.onComplete?.({ finishReason: "STOP", truncated: false, promptTokens: 18, totalTokens: 25 });
   });
 });
-afterEach(() => vi.unstubAllEnvs());
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 it("delivers the completed free answer, settles once and records provider usage", async () => {
   const reply = await send();
@@ -91,7 +108,6 @@ it("releases the free slot when the response body is cancelled before delivery",
     buffered.resolve();
     await cancellation;
   });
-  io.settle.mockResolvedValue({ status: "released", remaining: 3, resetAt: Date.now() + 60_000 });
   const reply = await send();
   await buffered.promise;
   await reply.body!.cancel();
@@ -126,21 +142,112 @@ it.each(["copilot", "exam-library"])("%s delivers a free answer even when quota 
   expect(io.cost).toHaveBeenCalledTimes(1);
 });
 
-it.each(["free", "paid"])("stops the %s request at the monthly cost guard", async (kind) => {
-  io.access.mockResolvedValue({ kind, subject: "test-subject" });
-  io.cap.mockResolvedValue({ allowed: false, reason: "cost_capped" });
-  const reply = await send();
-  expect(reply.status).toBe(503);
-  expect(reply.headers.get("X-AI-RateLimit-Scope")).toBe("service-cost");
-  expect(io.limit).toHaveBeenCalledOnce();
-  if (kind === "free") {
-    expect(io.reserve).toHaveBeenCalledBefore(io.cap);
+describe.each(["copilot", "exam-library"])("%s admission", endpoint => {
+  it.each(["free", "paid", "legacy"])("stops a %s request when the monthly cost cap is reached", async kind => {
+    vi.stubEnv("AI_QUOTA_ROLLOUT", kind === "legacy" ? "false" : "true");
+    io.access.mockResolvedValue({ kind, subject: "test-subject" });
+    io.cap.mockResolvedValue({ allowed: false, reason: "cost_capped" });
+    const reply = await send(endpoint);
+    expect(reply.status).toBe(503);
+    expect(await reply.json()).toMatchObject({ error: "cost_capped" });
+    expect(reply.headers.get("X-AI-RateLimit-Scope")).toBe(kind === "legacy" ? null : "service-cost");
+    expect(io.limit).toHaveBeenCalledOnce();
+    expect(io.limit).toHaveBeenCalledBefore(io.cap);
+    if (kind === "free") {
+      expect(io.reserve).toHaveBeenCalledBefore(io.cap);
+      expect(io.settle).toHaveBeenCalledExactlyOnceWith(expect.anything(), false);
+      expect(reply.headers.get("X-AI-Quota-Consumed")).toBe("0");
+      expect(reply.headers.get("X-RateLimit-Remaining")).toBe(String(freeQuestionsRemaining));
+    } else {
+      expect(io.reserve).not.toHaveBeenCalled();
+      expect(io.settle).not.toHaveBeenCalled();
+    }
+    expect(io.service).not.toHaveBeenCalled();
+    expect(io.generate).not.toHaveBeenCalled();
+    expect(io.cost).not.toHaveBeenCalled();
+  });
+
+  it("releases the free slot when the budget reservation cannot reach shared KV", async () => {
+    const { checkMonthlyCostCap } = await vi.importActual<typeof import("@/lib/ai/cost-guard")>("@/lib/ai/cost-guard");
+    io.cap.mockImplementation(checkMonthlyCostCap);
+    const reply = await send(endpoint);
+    expect(reply.status).toBe(503);
+    expect(await reply.json()).toMatchObject({ error: "budget_unavailable" });
+    expect(reply.headers.get("X-AI-RateLimit-Scope")).toBe("service-cost");
     expect(io.settle).toHaveBeenCalledExactlyOnceWith(expect.anything(), false);
-  } else {
+    expect(reply.headers.get("X-AI-Quota-Consumed")).toBe("0");
+    expect(reply.headers.get("X-RateLimit-Remaining")).toBe(String(freeQuestionsRemaining));
+    expect(io.service).not.toHaveBeenCalled();
+    expect(io.generate).not.toHaveBeenCalled();
+    expect(io.cost).not.toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it.each(["unavailable", "subject-burst"])("rejects a paid request on %s from the shared rate limit", async scope => {
+    const now = Date.parse("2026-12-01T00:00:00Z");
+    vi.spyOn(Date, "now").mockReturnValue(now);
+    const { checkAiNormalUse } = await vi.importActual<typeof import("@/lib/ai/normal-use-server")>("@/lib/ai/normal-use-server");
+    io.limit.mockImplementation(checkAiNormalUse);
+    io.access.mockResolvedValue({ kind: "paid", subject: "user:test-subject" });
+    if (scope === "subject-burst") {
+      vi.stubEnv("KV_REST_API_URL", "https://fixture.invalid/kv");
+      vi.stubEnv("KV_REST_API_TOKEN", "fixture");
+      vi.mocked(fetch).mockResolvedValueOnce(Response.json({ result: [0, 1] }));
+    }
+    const reply = await send(endpoint);
+    expect(reply.headers.get("X-AI-RateLimit-Scope")).toBe(scope);
+    if (scope === "unavailable") {
+      expect(reply.status).toBe(503);
+      expect(reply.headers.get("Retry-After")).toBe("60");
+      expect(await reply.json()).toMatchObject({ error: "rate_limit_unavailable" });
+      expect(fetch).not.toHaveBeenCalled();
+    } else {
+      expect(reply.status).toBe(429);
+      expect(await reply.json()).toMatchObject({ error: "rate_limited", scope, reason: "minute", resetAt: now + 60_000 });
+      expect(fetch).toHaveBeenCalledOnce();
+    }
     expect(io.reserve).not.toHaveBeenCalled();
+    expect(io.cap).not.toHaveBeenCalled();
+    expect(io.generate).not.toHaveBeenCalled();
+  });
+});
+
+describe("retained essay grading handler", () => {
+  function grade() {
+    return legacyEssayGrading(new Request("https://example.test/api/essay-grade", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        questionId: "au-2024a-pm2-q1", industry: "it",
+        answers: { ア: "回答".repeat(50), イ: "回答", ウ: "回答" },
+      }),
+    }));
   }
-  expect(io.service).not.toHaveBeenCalled();
-  expect(io.generate).not.toHaveBeenCalled();
+
+  it("releases the budget reservation when the shared free AI quota is exhausted", async () => {
+    const resetAt = Date.now() + 60_000;
+    const reservation = { key: "ai_cost:2026-12", receipt: "fixture-receipt", amount: 1 };
+    io.cap.mockResolvedValue({ allowed: true, reservation });
+    io.reserve.mockResolvedValue({ status: "exhausted", remaining: 0, resetAt });
+    const reply = await grade();
+    expect(reply.status).toBe(429);
+    expect(reply.headers.get("X-RateLimit-Limit")).toBe("3");
+    expect(reply.headers.get("X-RateLimit-Remaining")).toBe("0");
+    expect(await reply.json()).toMatchObject({ error: "ai_daily_quota_exhausted", resetAt });
+    expect(io.cost).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ inputTokens: 0, outputTokens: 0, reservation }));
+    expect(io.settle).not.toHaveBeenCalled();
+    expect(io.generate).not.toHaveBeenCalled();
+  });
+
+  it.each(["cost_capped", "budget_unavailable"])("stops before reserving a free generation on %s", async reason => {
+    io.cap.mockResolvedValue({ allowed: false, reason });
+    const reply = await grade();
+    expect(reply.status).toBe(503);
+    expect(reply.headers.get("X-AI-RateLimit-Scope")).toBe("service-cost");
+    expect(await reply.json()).toMatchObject({ error: reason });
+    expect(io.reserve).not.toHaveBeenCalled();
+    expect(io.cost).not.toHaveBeenCalled();
+    expect(io.generate).not.toHaveBeenCalled();
+  });
 });
 it("delivers paid answers during a free quota outage, with normal-use and cost guards active", async () => {
   io.access.mockResolvedValue({ kind: "paid", subject: "test-subject" });
@@ -179,7 +286,6 @@ it.each(["copilot", "exam-library"])("%s checks the IP but skips the shared serv
 
 it.each(["copilot", "exam-library"])("%s releases a free slot when the shared service cap rejects the generation", async (endpoint) => {
   io.service.mockResolvedValue({ ok: false, scope: "service-global", reason: "hour", resetAt: Date.now() + 60_000 });
-  io.settle.mockResolvedValue({ status: "released", remaining: 3, resetAt: Date.now() + 60_000 });
   const response = await send(endpoint);
   expect(response.status).toBe(429);
   expect(await response.json()).toMatchObject({ error: "rate_limited", scope: "service-global" });

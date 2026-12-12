@@ -25,9 +25,90 @@ import { GET as membershipStatus } from "@/app/api/billing/status/route";
 import { streamAccess } from "@/lib/billing/stream-access";
 const post=(id="q-practice",cookie="")=>POST(new Request("http://localhost:3338/api/billing/question",{method:"POST",headers:{origin:"http://localhost:3338",cookie},body:JSON.stringify({id})}));
 beforeEach(()=>{wiring.user="alice";for(const [k,v] of Object.entries({AUTH_SECRET:"test-only-secret",BILLING_PRODUCT:"subscription",BILLING_MODE:"stripe-test",BILLING_WEBHOOK_MODE:"stripe-test",BILLING_SUBSCRIPTION_ENABLED:"true",BILLING_SOURCE_INSTANCE:"monthly-fixture",BILLING_STRIPE_TEST_PRICE_ID:"price_monthly",BILLING_SUBSCRIPTION_PORTAL_CONFIGURATION_ID:"bpc_fixture",BILLING_ORIGIN:"http://localhost:3338",BILLING_STARTS_AT:"2026-01-02T00:00:00Z",BILLING_NOTICE_AT:"2026-01-01T00:00:00Z",BILLING_LEGAL_REVIEWED:"true",BILLING_SELLER_NAME:"Fixture",BILLING_SELLER_ADDRESS:"Fixture",BILLING_SELLER_PHONE:"000",BILLING_SUPPORT_EMAIL:"fake@example.invalid",BILLING_REFUND_TERMS:"Fixture only"}))vi.stubEnv(k,v);});
-beforeEach(() => { wiring.mobileSession = false; wiring.appAccess.mockReset().mockResolvedValue(null); });
-afterEach(()=>vi.unstubAllEnvs());
+beforeEach(() => {
+  wiring.mobileSession = false;
+  wiring.appAccess.mockReset().mockResolvedValue(null);
+  vi.stubEnv("AI_QUOTA_ROLLOUT", "false");
+  vi.stubEnv("WEB_STRICT_CONTENT_GATE", "false");
+  vi.stubEnv("FEEDBACK_UNLOCK_ENABLED", "false");
+  vi.stubEnv("KV_REST_API_URL", "");
+  vi.stubEnv("KV_REST_API_TOKEN", "");
+  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Unexpected network request")));
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
 describe("practice gate -> normal Auth identity -> real monthly service (offline memory)",()=>{
+ it.each(["guest", "trial"])("resets the %s question ledger exactly at JST midnight", async kind => {
+   vi.useFakeTimers({ toFake: ["Date"] });
+   vi.setSystemTime(new Date("2026-02-01T14:59:59.999Z"));
+   const fixture = await monthlyFixture();
+   wiring.runtime = fixture;
+   let cookie = "";
+   if (kind === "guest") {
+     wiring.user = null;
+     vi.stubEnv("KV_REST_API_URL", "https://fixture.invalid/kv");
+     vi.stubEnv("KV_REST_API_TOKEN", "fixture");
+     vi.stubGlobal("fetch", new LuaKv().fetch);
+     const bootstrap = await post("q-api-0");
+     expect(bootstrap.status).toBe(428);
+     cookie = bootstrap.headers.get("Set-Cookie")!.split(";")[0];
+   }
+   for (let i = 0; i < 10; i++) {
+     const response = await post(`q-api-${i}`, cookie);
+     expect(response.status).toBe(200);
+     expect(await response.json()).toMatchObject({
+       access: { kind, freeDaily: 10, remaining: 9 - i, resetAt: "2026-02-01T15:00:00.000Z" },
+     });
+   }
+   const denied = await post("q-api-10", cookie);
+   expect(denied.status).toBe(429);
+   expect(await denied.json()).toMatchObject({ error: "daily_limit", access: { kind, remaining: 0 } });
+   const reopened = await post("q-api-0", cookie);
+   expect(reopened.status).toBe(200);
+   expect(await reopened.json()).toMatchObject({ access: { remaining: 0 } });
+
+   vi.setSystemTime(new Date("2026-02-01T15:00:00.000Z"));
+   const nextDay = await post("q-api-10", cookie);
+   expect(nextDay.status).toBe(200);
+   expect(await nextDay.json()).toMatchObject({
+     access: { kind, freeDaily: 10, remaining: 9, resetAt: "2026-02-02T15:00:00.000Z" },
+   });
+   const yesterday = await post("q-api-0", cookie);
+   expect(yesterday.status).toBe(200);
+   expect(await yesterday.json()).toMatchObject({ access: { remaining: 8 } });
+ });
+
+ it("requires sign-in under the strict gate even with a valid guest cookie", async () => {
+   vi.stubEnv("WEB_STRICT_CONTENT_GATE", "true");
+   const fixture = await monthlyFixture();
+   wiring.runtime = fixture;
+   wiring.user = null;
+   const cookie = guestCookie(guestRealm("stripe-test", fixture.config.sourceInstance));
+
+   const response = await post("q-api-0", `practice_guest=${cookie}`);
+   expect(response.status).toBe(401);
+   expect(await response.json()).toMatchObject({ error: "sign_in_required" });
+   expect(response.headers.has("Set-Cookie")).toBe(false);
+   expect(fixture.account().grants).toEqual({});
+   expect(fetch).not.toHaveBeenCalled();
+ });
+
+ it("does not deliver a guest question when the shared ledger is unconfigured", async () => {
+   wiring.user = null;
+   const bootstrap = await post("q-api-0");
+   expect(bootstrap.status).toBe(428);
+   const cookie = bootstrap.headers.get("Set-Cookie")!.split(";")[0];
+   const response = await post("q-api-0", cookie);
+   expect(response.status).toBe(503);
+   const body = await response.json();
+   expect(body).toMatchObject({ error: "billing_unavailable", access: { kind: "unavailable", remaining: null } });
+   expect(body).not.toHaveProperty("question");
+   expect(fetch).not.toHaveBeenCalled();
+ });
+
  it("shares ten unique IDs with public listing, grading and direct question retrieval without strict mode", async () => {
    vi.stubEnv("WEB_STRICT_CONTENT_GATE", "false");
    wiring.runtime = await monthlyFixture();
