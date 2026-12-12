@@ -124,10 +124,10 @@ function passesBaseFilters(q: Question): boolean {
   return isPracticeReadyQuestion(q);
 }
 
-function passesFacets(q: Question, query: SearchQuery): boolean {
+function passesFacets(q: Question, query: SearchQuery, searchSeason: Season): boolean {
   if (query.exam && q.exam !== query.exam) return false;
   if (query.year && q.year !== query.year) return false;
-  if (query.season && q.season !== query.season) return false;
+  if (query.season && query.season !== q.season && query.season !== searchSeason) return false;
   if (query.session && q.session !== query.session) return false;
   if (query.category && q.category !== query.category) return false;
   if (query.topicTag && !q.topicTags.includes(query.topicTag)) return false;
@@ -162,13 +162,19 @@ export async function searchQuestions(query: SearchQuery): Promise<SearchRespons
 
   for (const q of pool) {
     if (!passesBaseFilters(q)) continue;
-    if (!passesFacets(q, query)) continue;
+    // Older April papers keep their original season in question URLs and saved searches.
+    const searchSeason = q.exam === "eisei1" && q.season === "published" &&
+      questionSourceEdition(q) === `${q.year}年4月公表問題` ? "april" : q.season;
+    if (!passesFacets(q, query, searchSeason)) continue;
     const score = scoreQuestion(q, tokens);
     if (score === 0) continue;
     matched.push({ q, score });
     facets.exam[q.exam] = (facets.exam[q.exam] ?? 0) + 1;
     facets.year[String(q.year)] = (facets.year[String(q.year)] ?? 0) + 1;
     facets.season[q.season] = (facets.season[q.season] ?? 0) + 1;
+    if (searchSeason !== q.season) {
+      facets.season[searchSeason] = (facets.season[searchSeason] ?? 0) + 1;
+    }
     facets.category[q.category] = (facets.category[q.category] ?? 0) + 1;
     facets.difficulty[String(q.difficulty)] =
       (facets.difficulty[String(q.difficulty)] ?? 0) + 1;
@@ -212,8 +218,8 @@ export async function searchQuestions(query: SearchQuery): Promise<SearchRespons
     ...(q.officialQuestionLabel ? {
       officialQuestionLabel: q.officialQuestionLabel,
       displayQuestionLabel: questionFormatCopy(q.officialQuestionLabel, { question: q, skillTestQuestionNumber: true }),
-      sourceEdition: questionSourceEdition(q),
     } : {}),
+    ...(q.officialQuestionLabel || q.exam === "eisei1" ? { sourceEdition: questionSourceEdition(q) } : {}),
     ...(q.part ? { part: q.part } : {}),
     category: q.category,
     topicTags: q.topicTags,

@@ -13,6 +13,7 @@ import { describe, it, expect, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 
 import { GET } from "@/app/api/search/questions/route";
+import type { SearchResponse } from "@/lib/search/question-index";
 
 function get(qs: string): Request {
   return new Request(`http://test/api/search/questions${qs}`);
@@ -40,6 +41,44 @@ describe("GET /api/search/questions — バリデーション (400)", () => {
 });
 
 describe("GET /api/search/questions — 正常系 (200) とレスポンス形状", () => {
+  it("第一種衛生管理者の4月公表分の件数を3年分集計する", async () => {
+    const unfiltered = await GET(get("?exam=eisei1&limit=1"));
+    const all: SearchResponse = await unfiltered.json();
+    expect(all.facets.season.april).toBe(132);
+
+    const res = await GET(get("?exam=eisei1&season=april&limit=1"));
+    expect(res.status).toBe(200);
+    const body: SearchResponse = await res.json();
+    expect(body.total).toBe(132);
+    expect(body.facets.season.april).toBe(132);
+    expect(body.facets.year).toEqual({ 2024: 44, 2025: 44, 2026: 44 });
+  });
+
+  it.each([[2024, "published"], [2025, "april"], [2026, "published"]])(
+    "第一種衛生管理者の%d年4月公表分44問を検索できる",
+    async (year, storedSeason) => {
+      const res = await GET(get(`?exam=eisei1&year=${year}&season=april&limit=44`));
+      expect(res.status).toBe(200);
+      const body: SearchResponse = await res.json();
+      expect(body.total).toBe(44);
+      expect(body.hits).toHaveLength(44);
+      expect(body.hits.map(q => q.qNumber)).toEqual(Array.from({ length: 44 }, (_, i) => i + 1));
+      for (const hit of body.hits) {
+        expect(hit.season).toBe(storedSeason);
+        expect(hit.sourceEdition).toBe(`${year}年4月公表問題`);
+      }
+    },
+  );
+
+  it("第一種衛生管理者の既存の公表問題検索では2025年10月公表分を返す", async () => {
+    const res = await GET(get("?exam=eisei1&year=2025&season=published&limit=44"));
+    expect(res.status).toBe(200);
+    const body: SearchResponse = await res.json();
+    expect(body.total).toBe(44);
+    expect(body.facets.season.april).toBeUndefined();
+    expect(body.hits[0].sourceEdition).toBe("2025年10月公表問題");
+  });
+
   it.each([
     ["jken-system", "jken-basic"], ["jken-system", "jken-programming"],
     ["jken-system", "jken-design"], ["kankoji1", "mondai-a"],

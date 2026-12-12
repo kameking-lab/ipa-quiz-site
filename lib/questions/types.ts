@@ -163,7 +163,7 @@ export const QUESTION_SEASONS = [
   "may", "september", "january", "round3", "november", "october", "december",
   "late", "annual", "july", "primary", "kansai", "tokyo", "february",
   "june", "august", "march", "round1", "round2", "round4", "session1",
-  "session2", "session3",
+  "session2", "session3", "april",
 ] as const;
 export type Season = (typeof QUESTION_SEASONS)[number];
 

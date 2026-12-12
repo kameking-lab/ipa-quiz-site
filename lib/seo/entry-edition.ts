@@ -13,6 +13,10 @@ const monthNumber: Readonly<Record<string, number>> = {
 
 export function editionOrder(q: Question): number {
   if (q.examDate && /^\d{4}-\d{2}-\d{2}$/.test(q.examDate)) return Number(q.examDate.replaceAll("-", ""));
+  if (q.exam === "eisei1" && q.season === "published") {
+    const month = /\/wp-content\/uploads\/\d{4}\/(04|10)\/LC/.exec(q.sourcePdfUrl)?.[1];
+    if (month) return q.year * 10000 + Number(month) * 100;
+  }
   return q.year * 10000 + (monthNumber[q.season] ?? 0) * 100;
 }
 

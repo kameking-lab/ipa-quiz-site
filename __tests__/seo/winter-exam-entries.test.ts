@@ -13,14 +13,17 @@ const edition = (exam: ExamCode, year: number, season: Season) =>
   getQuestionsByExamStrict(exam).filter(q => q.year === year && q.season === season);
 
 describe("冬の資格の年度別入口", () => {
-  it("第一種衛生管理者の10月公表版は44問とも年度クイズに含まれる", async () => {
-    const paper = edition("eisei1", 2026, "october");
-    const ids = await getPoolIds({ exam: "eisei1", year: 2026, season: "october", session: "gakka", mode: "year", inOrder: true });
-    expect(ids).toHaveLength(44);
-    expect(ids).toEqual(paper.map(q => q.id));
+  it("第一種衛生管理者は公表回ごとに44問を年度クイズに含める", async () => {
+    for (const [year, season] of [[2026, "october"], [2025, "april"]] as const) {
+      const paper = edition("eisei1", year, season);
+      const ids = await getPoolIds({ exam: "eisei1", year, season, session: "gakka", mode: "year", inOrder: true });
+      expect(ids).toHaveLength(44);
+      expect(ids).toEqual(paper.map(q => q.id));
+    }
     const params = Promise.resolve({ slug: "dai-1-shu-eisei-kanrisha" });
-    expect((await hubMetadata({ params })).title).toContain("264問");
+    expect((await hubMetadata({ params })).title).toContain("308問");
     expect((await hubMetadata({ params, searchParams: Promise.resolve({ year: "2026" }) })).title).toContain("88問");
+    expect((await hubMetadata({ params, searchParams: Promise.resolve({ year: "2025" }) })).title).toContain("88問");
   });
 
   it("介護福祉士のパート、FP1級の応用編、危険物乙4の通し演習を既存の入口につなぐ", () => {
