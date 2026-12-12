@@ -21,7 +21,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ChevronRight, Clock, Code2, PenLine, TrendingUp } from "lucide-react";
 
 import type { ExamCode } from "@/lib/questions/types";
-import { entryEditionCoverage, entryEditionLabel, orderedEntrySessions } from "@/lib/seo/entry-edition";
+import { entryEditionCoverage, orderedEntrySessions } from "@/lib/seo/entry-edition";
 import { publicExamLabel as examLabel } from "@/lib/exam-naming/history";
 import { entryExamName } from "@/lib/seo/exam-entry-copy";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
@@ -32,8 +32,6 @@ import {
   examMetaDescription,
   getAvailableExams,
   getQuestionsByExamStrict,
-  groupByCategory,
-  groupByYearSeason,
 } from "@/lib/seo/exam-meta";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { VideoExplanations } from "@/components/youtube/VideoExplanations";
@@ -48,6 +46,8 @@ import { ExamBrowseTabs, ExamYearLink } from "@/components/exam/ExamBrowseTabs";
 import { StudyListeningEntry } from "@/components/exam/StudyListeningEntry";
 import { ExamTopBrowse } from "@/components/exam/ExamTopBrowse";
 import { ExamStudyGuide } from "@/components/exam/ExamStudyGuide";
+import { ExamTrends } from "@/components/exam/ExamTrends";
+import { examTrends } from "@/lib/seo/exam-trends";
 import { ExamTopGuide } from "@/components/exam/ExamTopGuide";
 import { ExamPastQuestionGuide } from "@/components/exam/ExamPastQuestionGuide";
 import { ExamCbtFaq, ExamCbtSummary } from "@/components/exam/ExamCbtGuide";
@@ -153,15 +153,14 @@ export default async function ExamTopPage({
   // 作業療法士の第61・60回と視能訓練士の第56・55回は、データ上の年度 2025・2024（2026・2025年実施）。
   const latestTwoRoundCount = questions.filter((question) => question.year === 2025 || question.year === 2024).length;
   const publishedOriginalCount = questions.length + (code === "sharoushi" ? PUBLISHED_SENTAKU.length : 0);
-  const years = groupByYearSeason(questions).map((group) => {
-    const items = questions.filter((q) => q.year === group.year && q.season === group.season);
+  const trends = examTrends(questions);
+  const years = trends.editions.map(({ items, ...group }) => {
     const sessions = orderedEntrySessions(code, items.map(q => q.session));
     const coverageLabels = [...new Set(sessions.flatMap(session =>
       items.filter(q => q.session === session).map(questionPracticeSessionLabel)))];
     const limited = entryEditionCoverage(items);
     return {
       ...group,
-      label: entryEditionLabel(items),
       // The card's badge owns the total question count. Keep this line for the
       // covered range only so assistive technology and visual readers do not
       // encounter a duplicated value such as "67問 67問".
@@ -181,7 +180,7 @@ export default async function ExamTopPage({
     : code === "kikenbutsu-otsu4" ? regionalExamScheduleUrls.hazard
     : code.startsWith("shobo-setsubishi-") ? regionalExamScheduleUrls.fireEquipment : null;
   const nursingRegion = Object.hasOwn(juniorNursingEntries, code) ? juniorNursingEntries[code as keyof typeof juniorNursingEntries] : null;
-  const categories = groupByCategory(questions);
+  const categories = trends.categories.map(({ category, count }) => ({ category, count }));
   const topicPages = categories.filter(c => !mergedTopic(exam, c.category));
   const absUrl = `${SITE_BASE_URL}/${exam}`;
   const externalQualification = getQualificationByExamCode(code);
@@ -379,6 +378,7 @@ export default async function ExamTopPage({
         </> : <ExamCbtFaq exam={code} />)}
 
         <ExamStudyGuide exam={code} hasQuestions={questions.length > 0} />
+        <ExamTrends exam={code} trends={trends} />
 
         {/* Progress */}
         {showPractice && <section aria-label="進捗" className="mb-8 empty:hidden">
