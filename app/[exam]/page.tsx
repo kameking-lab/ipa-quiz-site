@@ -24,7 +24,8 @@ import type { ExamCode } from "@/lib/questions/types";
 import { entryEditionCoverage, entryEditionLabel, orderedEntrySessions } from "@/lib/seo/entry-edition";
 import { publicExamLabel as examLabel } from "@/lib/exam-naming/history";
 import { entryExamName } from "@/lib/seo/exam-entry-copy";
-import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
+import { SITE_NAME } from "@/lib/seo/config";
+import { searchBreadcrumbs } from "@/lib/seo/search-breadcrumbs";
 import { EXAM_STATS } from "@/lib/seo/exam-stats";
 import { FP2_PRACTICAL_EDITIONS, getPracticalEdition } from "@/lib/fp2/practical";
 import { FP3_PRACTICAL_EDITIONS, getPracticalEdition as getFp3PracticalEdition } from "@/lib/fp3/practical";
@@ -178,25 +179,18 @@ export default async function ExamTopPage({
   const nursingRegion = Object.hasOwn(juniorNursingEntries, code) ? juniorNursingEntries[code as keyof typeof juniorNursingEntries] : null;
   const categories = groupByCategory(questions);
   const topicPages = categories.filter(c => !mergedTopic(exam, c.category));
-  const absUrl = `${SITE_BASE_URL}/${exam}`;
   const externalQualification = getQualificationByExamCode(code);
+  const parentBreadcrumb = externalQualification
+    ? { name: "その他資格", href: "/qualifications" }
+    : { name: "IPA", href: "/ipa" };
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "ホーム", item: SITE_BASE_URL },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name,
-            item: absUrl,
-          },
-        ],
-      },
-    ],
+    "@graph": [searchBreadcrumbs([
+      { name: "ホーム", href: "/" },
+      parentBreadcrumb,
+      { name, href: `/${exam}` },
+    ])],
   };
 
   const hasAm1 = questions.some((q) => q.session === "am1");
@@ -220,10 +214,10 @@ export default async function ExamTopPage({
             <li aria-hidden="true">/</li>
             <li>
               <Link
-                href={externalQualification ? "/qualifications" : "/ipa"}
+                href={parentBreadcrumb.href}
                 className="inline-flex min-h-11 min-w-11 items-center py-1.5 hover:underline"
               >
-                {externalQualification ? "その他資格" : "IPA"}
+                {parentBreadcrumb.name}
               </Link>
             </li>
             <li aria-hidden="true">/</li>

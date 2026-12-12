@@ -31,6 +31,19 @@ describe("記述の独自解答例", () => {
     expect(screen.queryByRole("link", { name: /公式正答/ })).toBeNull();
   });
 
+  it("renders answer figure dimensions and names the existing zoom link after its visible text", () => {
+    const url = "/example.webp";
+    render(<DescriptiveAnswerCard question={{
+      ...question, answerImageUrls: [url], answerImageAltTexts: ["解答例の図面"],
+    }} imageSizes={{ [url]: { width: 480, height: 320 } }} defaultOpen />);
+    const image = screen.getByRole("img", { name: "解答例の図面" });
+    expect(image).toHaveAttribute("width", "480");
+    expect(image).toHaveAttribute("height", "320");
+    const zoom = screen.getByRole("link", { name: "図表を拡大して表示（解答例の図面、新しいタブ）" });
+    expect(zoom).toHaveAttribute("href", url);
+    expect(zoom).toHaveAttribute("target", "_blank");
+  });
+
   it("次へ進む操作を呼び出し、解答表示だけでは履歴を記録しない", () => {
     const onNext = vi.fn();
     const storage = vi.spyOn(Storage.prototype, "setItem");

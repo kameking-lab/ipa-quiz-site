@@ -15,9 +15,9 @@ import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { japanDate } from "@/lib/home/featured-exams";
 import { PlanCalendarButton } from "./PlanCalendarButton";
 import { QualificationSelect } from "@/components/qualifications/QualificationSelect";
+import { weekdayLabels } from "./ExamCountdownCalendar";
 import styles from "./HomePace.module.css";
 
-export const weekdayLabels = ["日", "月", "火", "水", "木", "金", "土"];
 const weekdayPresets = [
   { label: "毎日", days: [...EVERY_DAY] },
   { label: "平日だけ", days: [1, 2, 3, 4, 5] },

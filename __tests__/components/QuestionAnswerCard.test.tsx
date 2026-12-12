@@ -1,10 +1,11 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { render, screen, fireEvent, cleanup, within } from "@testing-library/react";
 
-import { QuestionAnswerCard } from "@/components/quiz/QuestionAnswerCard";
+import { QuestionAnswerCard, QuestionPageAnswerCard } from "@/components/quiz/QuestionAnswerCard";
 import { createHistoryStore } from "@/lib/storage/history";
 import { readLastQuestion } from "@/lib/storage/last-question";
 import { DENKEN3_QUESTIONS } from "@/data/questions/denken3";
+import { GYOSEI_QUESTIONS } from "@/data/questions/gyosei";
 import { QUESTIONS as KIKAI_HOZEN_DENKI1_QUESTIONS } from "@/data/questions/kikai-hozen-denki1";
 import type { ChoiceKey } from "@/lib/questions/types";
 
@@ -31,6 +32,15 @@ beforeEach(() => {
 });
 
 describe("QuestionAnswerCard — solve in place", () => {
+  it("reserves intrinsic space for a choice image in the answer button", () => {
+    const url = "/choice.webp";
+    render(<QuestionAnswerCard {...baseProps} choiceImageUrls={{ ア: url }} imageSizes={{ [url]: { width: 320, height: 180 } }} />);
+    const image = within(screen.getByRole("radio", { name: /選択肢 ア/ })).getByRole("img");
+    expect(image).toHaveAttribute("src", url);
+    expect(image).toHaveAttribute("width", "320");
+    expect(image).toHaveAttribute("height", "180");
+  });
+
   it("shows the official circle answer for a mixed-format mechanical-maintenance paper", () => {
     const q = KIKAI_HOZEN_DENKI1_QUESTIONS.find(q => q.officialAnswerNumber === "○" && Object.keys(q.choices ?? {}).length === 2)!;
     render(<QuestionAnswerCard {...baseProps} question={q} questionId={q.id} choices={q.choices!} answerKey={q.answer as ChoiceKey} exam={q.exam} year={q.year} season={q.season} session={q.session} qNumber={q.qNumber} />);
@@ -116,8 +126,11 @@ describe("QuestionAnswerCard — solve in place", () => {
   it("reveals the answer beside the explanation without recording an attempt", () => {
     render(<QuestionAnswerCard {...baseProps} explanation={<p>学習用の解説</p>} />);
     expect(screen.getByText("学習用の解説")).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: "採点せずに答えだけ見る" }));
+    const reveal = screen.getByRole("button", { name: "採点せずに答えだけ見る" });
+    reveal.focus();
+    fireEvent.click(reveal);
     expect(screen.getByText("正解は イ")).toBeVisible();
+    expect(screen.getByRole("group", { name: "正答" })).toHaveFocus();
     expect(screen.queryByText(/不正解/)).toBeNull();
     expect(createHistoryStore().getAllEntries()).toHaveLength(0);
     expect(readLastQuestion()).toBeNull();
@@ -133,7 +146,10 @@ describe("QuestionAnswerCard — solve in place", () => {
 
   it("disables further selection once revealed (answer is irreversible)", () => {
     render(<QuestionAnswerCard {...baseProps} />);
-    fireEvent.click(screen.getByRole("radio", { name: /選択肢 イ/ }));
+    const correct = screen.getByRole("radio", { name: /選択肢 イ/ });
+    correct.focus();
+    fireEvent.click(correct);
+    expect(screen.getByRole("group", { name: "採点結果" })).toHaveFocus();
     // a second click on another choice must not change the recorded outcome
     fireEvent.click(screen.getByRole("radio", { name: /選択肢 ア/ }));
     const entries = createHistoryStore().getAllEntries();
@@ -148,6 +164,36 @@ describe("QuestionAnswerCard — solve in place", () => {
     expect(createHistoryStore().getAllEntries()).toHaveLength(0);
     // banner still shows (UX works regardless of the history setting)
     expect(feedback().getByText("正解！")).toBeVisible();
+  });
+});
+
+describe("QuestionAnswerCard — native-b feedback", () => {
+  const question = GYOSEI_QUESTIONS.find(q => q.year === 2025 && q.qNumber === 41)!;
+
+  it("focuses the slot feedback after grading", () => {
+    render(<QuestionPageAnswerCard question={question} explanation={null} source={null} />);
+    const firstSlot = question.nativeB!.slots[0];
+    fireEvent.change(screen.getByRole("combobox", { name: firstSlot.label }), { target: { value: firstSlot.answer } });
+    const submit = screen.getByRole("button", { name: "回答を採点する" });
+    submit.focus();
+    fireEvent.click(submit);
+
+    const slotFeedback = screen.getByRole("region", { name: "各枠の結果と解説" });
+    expect(slotFeedback).toHaveFocus();
+    expect(within(slotFeedback).getByRole("status")).toHaveTextContent("正答枠数 1/4");
+    expect(createHistoryStore().getAllEntries()).toHaveLength(1);
+  });
+
+  it("focuses the slot feedback when revealing without grading", () => {
+    render(<QuestionPageAnswerCard question={question} explanation={null} source={null} />);
+    const reveal = screen.getByRole("button", { name: "採点せずに答えだけ見る" });
+    reveal.focus();
+    fireEvent.click(reveal);
+
+    const slotFeedback = screen.getByRole("region", { name: "各枠の結果と解説" });
+    expect(slotFeedback).toHaveFocus();
+    expect(within(slotFeedback).getByRole("status")).toHaveTextContent("各枠の正答と解説");
+    expect(createHistoryStore().getAllEntries()).toHaveLength(0);
   });
 });
 

@@ -29,3 +29,20 @@
 .questionPage:has([data-question-answered]) .next:hover {
   background: var(--primary-hover);
 }
+
+/* Reserve space when no intrinsic dimensions are available. */
+.questionPage [data-question-figure] > img:is(:not([width]), :not([height])),
+.questionPage [data-auto-ad-keep-clear="question-choices"] form img:is(:not([width]), :not([height])) {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+}
+
+.questionPage :global(.p3-choice) img {
+  object-fit: contain;
+}
+
+.questionPage :global(.p3-choice) img:is(:not([width]), :not([height])) {
+  width: 100%;
+  height: 176px;
+}

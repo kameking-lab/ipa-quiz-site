@@ -4,10 +4,12 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { join, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 import { serialize } from "node:v8";
+import sharp from "sharp";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { openQuestionCorpus, QUESTION_CORPUS_DIR, type QuestionCorpusManifest } from "@/lib/questions/corpus-files";
 import { questionPagePath } from "@/lib/seo/question-url";
 import { QUESTION_PAGE_INDEX_FILE, type QuestionPageIndex } from "@/lib/questions/question-page-index";
+import { readPublicImageSizes } from "@/lib/questions/read-public-image-sizes";
 import type { ExamCode, Question } from "@/lib/questions/types";
 
 const roots: string[] = [];
@@ -43,6 +45,19 @@ function fixture() {
 }
 
 describe("prebuilt question corpus", () => {
+  it("reads intrinsic sizes from local image files and ignores unsupported or external URLs", async () => {
+    const f = fixture();
+    const publicDir = join(f.root, "public");
+    mkdirSync(publicDir);
+    await sharp({ create: { width: 24, height: 18, channels: 3, background: "white" } })
+      .webp().toFile(join(publicDir, "answer figure.webp"));
+    writeFileSync(join(publicDir, "broken.webp"), "invalid image");
+    const url = "/answer%20figure.webp";
+    expect(await readPublicImageSizes([
+      url, "/missing.webp", "/broken.webp", "https://example.com" + url,
+    ], f.root)).toEqual({ [url]: { width: 24, height: 18 } });
+  });
+
   it("restores the binary format without losing optional undefined properties", () => {
     const f = fixture();
     const rows = [{ ...f.question, explanationSections: undefined }];
@@ -102,6 +117,11 @@ describe("prebuilt question corpus", () => {
     writeFileSync(join(f.dir, f.manifest.staticCorpus.file), "unreadable snapshot");
     f.save();
     const index: QuestionPageIndex = {
+      imageSizes: {
+        "/figure.webp": { width: 640, height: 800 },
+        "/answer.webp": { width: 480, height: 320 },
+        "/other.webp": { width: 100, height: 100 },
+      },
       canonicalPaths: new Map([[current.id, "/q/canonical"]]),
       candidates: [1, 0].map(offset => ({
         id: [first, second][offset].id, exam: "haiden-seigyo3", offset, session, type, year, category, topicTags,
@@ -117,6 +137,8 @@ describe("prebuilt question corpus", () => {
     const pages = await import("@/lib/questions/runtime-question-page-data");
     expect(pages.questionPageExamPool("denken3")).toEqual([current]);
     expect(pages.questionPageExamPool("__proto__" as ExamCode)).toEqual([]);
+    expect(pages.questionPageImageSizes({ ...current, imageUrls: ["/figure.webp"], answerImageUrls: ["/answer.webp", "/missing.webp"] }))
+      .toEqual({ "/figure.webp": { width: 640, height: 800 }, "/answer.webp": { width: 480, height: 320 } });
     expect(pages.questionPageCanonicalPath(current)).toBe("/q/canonical");
     expect(pages.questionPageCrossExam(current, 2)).toEqual({ questions: [second, first], mode: "topic" });
   });
@@ -134,6 +156,7 @@ describe("prebuilt question corpus", () => {
       return { ...original, readQuestionPageIndex: () => original.readQuestionPageIndex(f.root) };
     });
     const pages = await import("@/lib/questions/runtime-question-page-data");
+    expect(pages.questionPageImageSizes({ ...question, imageUrls: ["/figure.webp"] })).toEqual({});
     expect(pages.questionPageCanonicalPath(question)).toBe(questionPagePath(question));
     expect(pages.questionPageCrossExam(question, 2)).toEqual({ questions: [related], mode: "topic" });
   });

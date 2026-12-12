@@ -73,6 +73,76 @@ describe("monthly purchase copy and status", () => {
     expect(screen.getByText(/次回更新日.*月額980円（税込）/)).toBeInTheDocument();
     expect(screen.queryByText(/請求予定/)).toBeNull();
   });
+  it("continues keyboard navigation when opening and closing the renewal settings", () => {
+    render(<SubscriptionEnding today="2026-02-01" initial={{
+      orderId: "order", periodEnd: "2026-02-28T00:00:00Z", examDate: "2026-02-27", cancelAtPeriodEnd: false,
+    }} />);
+    const edit = screen.getByRole("button", { name: "更新設定を変更" });
+    expect(edit).not.toHaveFocus();
+    edit.focus();
+    fireEvent.click(edit);
+    expect(screen.getByRole("radio", { name: "試験日で自動終了" })).toHaveFocus();
+    expect(screen.getByLabelText("受験日")).toHaveValue("2026-02-27");
+    fireEvent.click(screen.getByRole("button", { name: "閉じる" }));
+    expect(screen.getByRole("button", { name: "更新設定を変更" })).toHaveFocus();
+  });
+  it("focuses the confirmation when the cancellation removes the edit button", async () => {
+    const initial = { orderId: "order", periodEnd: "2026-02-28T00:00:00Z", examDate: null, cancelAtPeriodEnd: false };
+    const fetchMock = vi.fn(async () => Response.json({ management: { ...initial, cancelAtPeriodEnd: true } }));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<SubscriptionEnding today="2026-02-01" initial={initial} />);
+    fireEvent.click(screen.getByRole("button", { name: "更新設定を変更" }));
+    expect(screen.getByRole("radio", { name: "毎月更新" })).toHaveFocus();
+    fireEvent.click(screen.getByRole("radio", { name: /で解約$/ }));
+    const submit = screen.getByRole("button", { name: "解約を予約" });
+    submit.focus();
+    fireEvent.click(submit);
+    await waitFor(() => expect(screen.getByRole("status")).toHaveFocus());
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(fetchMock).toHaveBeenCalledWith("/api/billing/ending", expect.objectContaining({
+      method: "PATCH", body: JSON.stringify({ orderId: "order", kind: "cancel" }),
+    }));
+  });
+  it("returns focus to the edit button when disabling the save button leaves focus on the body", async () => {
+    const initial = { orderId: "order", periodEnd: "2026-02-28T00:00:00Z", examDate: null, cancelAtPeriodEnd: false };
+    const response = Promise.withResolvers<Response>();
+    vi.stubGlobal("fetch", vi.fn(() => response.promise));
+    render(<SubscriptionEnding today="2026-02-01" initial={initial} />);
+    fireEvent.click(screen.getByRole("button", { name: "更新設定を変更" }));
+    const submit = screen.getByRole("button", { name: "保存" });
+    submit.focus();
+    fireEvent.click(submit);
+    expect(submit).toBeDisabled();
+
+    // JSDOM keeps focus on disabled buttons, so simulate the browser's fallback.
+    const activeElement = vi.spyOn(document, "activeElement", "get").mockReturnValue(document.body);
+    try {
+      response.resolve(Response.json({ management: initial }));
+      await screen.findByRole("button", { name: "更新設定を変更" });
+    } finally {
+      activeElement.mockRestore();
+    }
+    expect(screen.getByRole("button", { name: "更新設定を変更" })).toHaveFocus();
+  });
+  it.each([false, true])("preserves focus outside the form during save (outside element blurred: %s)", async (blurOutside) => {
+    const initial = { orderId: "order", periodEnd: "2026-02-28T00:00:00Z", examDate: null, cancelAtPeriodEnd: false };
+    const response = Promise.withResolvers<Response>();
+    vi.stubGlobal("fetch", vi.fn(() => response.promise));
+    render(<><a href="#contract">契約・お支払い</a><SubscriptionEnding today="2026-02-01" initial={initial} /></>);
+    fireEvent.click(screen.getByRole("button", { name: "更新設定を変更" }));
+    const submit = screen.getByRole("button", { name: "保存" });
+    submit.focus();
+    fireEvent.click(submit);
+    expect(submit).toBeDisabled();
+    const outsideLink = screen.getByRole("link", { name: "契約・お支払い" });
+    outsideLink.focus();
+    if (blurOutside) outsideLink.blur();
+
+    response.resolve(Response.json({ management: initial }));
+
+    await screen.findByRole("button", { name: "更新設定を変更" });
+    expect(blurOutside ? document.body : outsideLink).toHaveFocus();
+  });
   it.each([["duplicate_purchase_google","Google"],["duplicate_purchase_apple","Apple"],["duplicate_purchase_google_apple","Google / Apple"]])("shows only the other login method for %s", async (code,provider) => {
     vi.stubGlobal("fetch", vi.fn(async()=>Response.json({error:code},{status:409})));
     render(<AutoCheckout terms={"a".repeat(64)} returnTo={null} fallback="/billing" today="2026-11-19" />);

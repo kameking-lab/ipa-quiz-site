@@ -4,9 +4,9 @@ import { getQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical
 import { questionPagePath } from "@/lib/seo/question-url";
 import { getQuestionCorpus } from "./corpus-files";
 import { canonicalExamCode } from "./exam-aliases";
-import { readQuestionPageIndex, type QuestionPageIndex } from "./question-page-index";
+import { questionImageUrls, readQuestionPageIndex, type QuestionPageIndex } from "./question-page-index";
 import { getCrossExamRelatedQuestions, selectCrossExamRelatedQuestions } from "./related";
-import type { ExamCode, Question } from "./types";
+import type { ExamCode, Question, QuestionImageSizes } from "./types";
 
 let pageIndex: QuestionPageIndex | null | undefined;
 let fallbackQuestions: Question[] | undefined;
@@ -30,6 +30,17 @@ function getFallbackQuestions() {
 
 export function questionPageExamPool(exam: ExamCode): Question[] {
   return getQuestionCorpus().staticExamFile(canonicalExamCode(exam));
+}
+
+export function questionPageImageSizes(question: Question): QuestionImageSizes {
+  const urls = questionImageUrls(question);
+  if (!urls.length) return {};
+  const sizes = getPageIndex()?.imageSizes;
+  const selected: QuestionImageSizes = {};
+  for (const url of urls) {
+    if (sizes && Object.hasOwn(sizes, url)) selected[url] = sizes[url];
+  }
+  return selected;
 }
 
 export function questionPageCanonicalPath(question: Question): string {

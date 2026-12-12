@@ -33,7 +33,7 @@ import { recordStudyOnDate } from "@/lib/motivation/heatmap";
 import { readSettings } from "@/lib/storage/settings";
 import { posthogCapture } from "@/lib/posthog";
 import { observeJourney } from "@/lib/billing/journey-client";
-import type { ChoiceKey, ExamCode, Question, QuestionPart, Season, Session } from "@/lib/questions/types";
+import type { ChoiceKey, ExamCode, Question, QuestionImageSizes, QuestionPart, Season, Session } from "@/lib/questions/types";
 import { choiceDisplayLabel, choiceImageAlt, formatQuestionAnswerForDisplay, usesNumberedChoices } from "@/lib/questions/display";
 
 interface Props {
@@ -42,6 +42,7 @@ interface Props {
   questionId: string;
   choices?: Partial<Record<ChoiceKey, string>>;
   choiceImageUrls?: Partial<Record<ChoiceKey, string>>;
+  imageSizes?: QuestionImageSizes;
   answerKey: Question["answer"];
   answerText?: string;
   exam: ExamCode;
@@ -57,8 +58,9 @@ interface Props {
 }
 
 // Send one question through Flight, including for multi-select and image questions.
-export function QuestionPageAnswerCard({ question, explanation, source }: {
+export function QuestionPageAnswerCard({ question, explanation, source, imageSizes }: {
   question: Question;
+  imageSizes?: QuestionImageSizes;
   explanation: React.ReactNode;
   source: React.ReactNode;
 }) {
@@ -67,7 +69,7 @@ export function QuestionPageAnswerCard({ question, explanation, source }: {
     ? keys.map(key => question.choices?.[key as ChoiceKey]).filter(Boolean).join(" ／ ")
     : undefined;
   return <QuestionAnswerCard question={question} questionId={question.id} choices={question.choices}
-    choiceImageUrls={question.choiceImageUrls} answerKey={question.answer} answerText={answerText}
+    choiceImageUrls={question.choiceImageUrls} imageSizes={imageSizes} answerKey={question.answer} answerText={answerText}
     exam={question.exam} year={question.year} season={question.season} session={question.session}
     qNumber={question.qNumber} part={question.part} requiredSelections={question.requiredSelections}
     explanation={explanation} source={source} />;
@@ -108,6 +110,7 @@ function ScoredQuestionAnswerCard({
   questionId,
   choices,
   choiceImageUrls,
+  imageSizes,
   answerKey,
   answerText,
   exam,
@@ -134,7 +137,21 @@ function ScoredQuestionAnswerCard({
   const [revealed, setRevealed] = React.useState(false);
   const { moment, recordMoment } = useAnswerStudyMoment();
   const answerFinalized = React.useRef(false);
+  const answerCard = React.useRef<HTMLDivElement>(null);
+  const focusedControl = React.useRef<HTMLElement | null>(null);
   const [shortcutsReady, setShortcutsReady] = React.useState(false);
+
+  const reveal = React.useCallback(() => {
+    const active = document.activeElement;
+    focusedControl.current = active instanceof HTMLElement && answerCard.current?.contains(active) ? active : null;
+    setRevealed(true);
+  }, []);
+  const focusResult = React.useCallback((node: HTMLElement | null) => {
+    const control = focusedControl.current;
+    if (node && control && (!control.isConnected || control.matches(":disabled"))) {
+      node.focus();
+    }
+  }, []);
 
   const keys = React.useMemo(
     () => getChoiceKeys(choices),
@@ -148,7 +165,7 @@ function ScoredQuestionAnswerCard({
       if (isReferenceOnlyQuestionId(questionId) || isReferenceOnlyQuestionId(question?.id) || answerFinalized.current) return;
       // The result is final even if another input arrives before React renders it.
       answerFinalized.current = true;
-      setRevealed(true);
+      reveal();
       const now = Date.now();
       // localStorage may be disabled/full; the answer UX must still work.
       try {
@@ -167,7 +184,7 @@ function ScoredQuestionAnswerCard({
       posthogCapture("question_answered", { questionId, exam, correct });
       observeJourney({ qualification: exam, answer: true });
     },
-    [questionId, question, exam, year, season, session, qNumber, part, pet, recordMoment],
+    [questionId, question, exam, year, season, session, qNumber, part, pet, recordMoment, reveal],
   );
 
   const onNativeBAnswer = React.useCallback((selections: NativeBSelections) => {
@@ -212,7 +229,7 @@ function ScoredQuestionAnswerCard({
     answerFinalized.current = true;
     if (question) pet.reveal(question);
     setPicked([]);
-    setRevealed(true);
+    reveal();
   }
 
   // Number-key selection (1–4), mirroring QuizPlayer; ignore when typing in a
@@ -247,7 +264,7 @@ function ScoredQuestionAnswerCard({
     : formatAcceptedAnswers(answerKey);
 
   return (
-    <div data-study-presence-exam={exam} data-question-answered={answered || undefined} data-question-revealed={revealed || undefined} className="space-y-3">
+    <div ref={answerCard} data-study-presence-exam={exam} data-question-answered={answered || undefined} data-question-revealed={revealed || undefined} className="space-y-3">
       {(!question || (question.type !== "descriptive" && question.type !== "essay")) && <WeakMark id={questionId} />}
       {question?.acceptedAnswerCombinations && !revealed && (
         <Button className="min-h-12" disabled={picked.length < 1 || picked.length > requiredSelections}
@@ -261,7 +278,7 @@ function ScoredQuestionAnswerCard({
         </p>
       )}
       {native ? (
-        <NativeBAnswerInput key={questionId} data={question!.nativeB!} displayedImageUrls={question!.imageUrls} disabled={revealed} onAnswer={onNativeBAnswer} />
+        <NativeBAnswerInput key={questionId} data={question!.nativeB!} displayedImageUrls={question!.imageUrls} imageSizes={imageSizes} disabled={revealed} onAnswer={onNativeBAnswer} />
       ) : ordering ? (
         <OrderingAnswerInput key={questionId} question={question!} disabled={revealed} onAnswer={onOrderingAnswer} />
       ) : numeric ? (
@@ -279,6 +296,7 @@ function ScoredQuestionAnswerCard({
             displayLabel={choiceDisplayLabel(question ?? exam, key)}
             text={choices![key]!}
             imageUrl={choiceImageUrls?.[key]}
+            imageSize={imageSizes?.[choiceImageUrls?.[key] ?? ""]}
             imageAlt={choiceImageAlt(question ?? exam, key)}
             revealed={revealed}
             selected={multiSelect ? picked.includes(key) : selected === key}
@@ -293,7 +311,7 @@ function ScoredQuestionAnswerCard({
         ))}
       </div>}
 
-      {native && revealed && <NativeBFeedback data={question!.nativeB!} result={nativeBResult} />}
+      {native && revealed && <NativeBFeedback data={question!.nativeB!} result={nativeBResult} ref={focusResult} />}
 
       {/* Screen-reader announcement of the outcome. */}
       <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
@@ -311,7 +329,7 @@ function ScoredQuestionAnswerCard({
           採点せずに答えだけ見る
         </button>
       ) : (
-        <div role="group" aria-label={answered ? "採点結果" : "正答"}
+        <div ref={native ? undefined : focusResult} tabIndex={native ? undefined : -1} role="group" aria-label={answered ? "採点結果" : "正答"}
           data-outcome={answered && !isCorrect ? "incorrect" : "correct"}
           className={
             !answered || isCorrect
