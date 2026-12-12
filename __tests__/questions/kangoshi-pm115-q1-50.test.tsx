@@ -1,4 +1,4 @@
-import { KANGOSHI_BEFORE_COMPLETION, withArchivedNurseExplanation } from "../fixtures/kangoshi-before-completion";
+import { beforeNurseOfficialRecheck, KANGOSHI_BEFORE_COMPLETION, withArchivedNurseExplanation } from "../fixtures/kangoshi-before-completion";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -24,12 +24,13 @@ function canonical(value: unknown): unknown {
 }
 
 describe("saved 115th afternoon Q1–50 registration", () => {
-  it("preserves previous178 and excludes every held original, including unverified figures", () => {
+  it("matches the 178 registration hashes after verifying the source corrections and excludes every held original", () => {
     expect(proof.previousObjectHashes).toHaveLength(178);
     for (const previous of proof.previousObjectHashes) {
       const q = KANGOSHI_QUESTIONS.find(q => q.id === previous.id);
       expect(q, previous.id).toBeDefined();
-      expect(createHash("sha256").update(JSON.stringify(canonical(withArchivedNurseExplanation(q!)))).digest("hex"), previous.id).toBe(previous.sha256);
+      const archived = withArchivedNurseExplanation(beforeNurseOfficialRecheck(q!));
+      expect(createHash("sha256").update(JSON.stringify(canonical(archived))).digest("hex"), previous.id).toBe(previous.sha256);
     }
     expect(pm.map(q => q.qNumber).sort((a, b) => a - b)).toEqual(readyNumbers);
     expect(proof.heldIdsNotRegistered).toHaveLength(14);

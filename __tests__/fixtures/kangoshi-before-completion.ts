@@ -3,6 +3,7 @@ import { KANGOSHI_QUESTIONS } from "@/data/questions/kangoshi";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import type { Question } from "@/lib/questions/types";
 import previousExplanations from "./kangoshi-before-explanation-revisions.json";
+import officialRecheck from "./kangoshi-official-recheck.json";
 import { checkedPreviousExplanation } from "./updated-explanations";
 
 const completionKeys = new Map<string, string>([
@@ -29,6 +30,25 @@ const archivedExplanations: Readonly<Record<string, Pick<Question, "explanation"
 export function withArchivedNurseExplanation(question: Question): Question {
   const archived = archivedExplanations[question.id];
   return archived ? { ...question, ...archived } : checkedPreviousExplanation(question, true);
+}
+
+type RecheckedFields = Partial<Pick<Question, "question" | "choices">>;
+const recheckedQuestions: Readonly<Record<string, {
+  previous: RecheckedFields;
+  verified: RecheckedFields & { officialAnswerNumber?: string };
+}>> = officialRecheck;
+
+// Verify the December source corrections before reconstructing the October receipts.
+export function beforeNurseOfficialRecheck(question: Question): Question {
+  const revision = recheckedQuestions[question.id];
+  if (!revision) return question;
+
+  expect(question, question.id).toMatchObject(revision.verified);
+  const { choices, ...previous } = revision.previous;
+  const archived = { ...question, ...previous };
+  if (choices) archived.choices = { ...question.choices, ...choices };
+  if (revision.verified.officialAnswerNumber !== undefined) delete archived.officialAnswerNumber;
+  return archived;
 }
 
 // The registration receipts predate the explanation revisions. Recreate their

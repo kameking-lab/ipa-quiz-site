@@ -12,6 +12,7 @@ import { choiceDisplayLabel, usesNumberedChoices } from "@/lib/questions/display
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import type { ChoiceKey } from "@/lib/questions/types";
 import { EXAM_DESCRIPTIONS, examMetaDescription } from "@/lib/seo/exam-meta";
+import { beforeNurseOfficialRecheck } from "../fixtures/kangoshi-before-completion";
 
 const evidence = path.join(process.cwd(), "docs/evidence/nurse10-20261010");
 const evidenceQ6to10 = path.join(process.cwd(), "docs/evidence/nurse-q6-10-20261010");
@@ -63,11 +64,11 @@ describe("看護師国家試験（第115回・第114回 午前 問1〜75。第11
     }
   });
 
-  it("転記（問6〜10）: 公開文面・正答・ページ位置が証跡の転記と一致する", () => {
+  it("転記（問6〜10）: 公式再照合の修正と、修正前の転記証跡・正答・ページ位置が一致する", () => {
     expect(transcriptQ6to10).toHaveLength(10);
     for (const t of transcriptQ6to10) {
       expect(t.qNumber).toBeGreaterThanOrEqual(6);
-      const q = KANGOSHI_QUESTIONS.find((x) => x.year === YEAR_OF_ROUND[t.round] && x.session === "am" && x.qNumber === t.qNumber)!;
+      const q = beforeNurseOfficialRecheck(KANGOSHI_QUESTIONS.find((x) => x.year === YEAR_OF_ROUND[t.round] && x.session === "am" && x.qNumber === t.qNumber)!);
       expect(q.question).toBe(t.stem);
       KEYS.forEach((k, i) => expect(q.choices?.[k]).toBe(t.choices[String(i + 1) as "1"]));
       expect(q.answer).toBe(KEYS[Number(t.officialAnswer) - 1]);
@@ -77,12 +78,12 @@ describe("看護師国家試験（第115回・第114回 午前 問1〜75。第11
     }
   });
 
-  it("転記（問11〜25）: 公開文面・正答・ページ位置・図が証跡の転記と一致する", () => {
+  it("転記（問11〜25）: 公式再照合の修正と、修正前の転記証跡・正答・ページ位置・図が一致する", () => {
     expect(transcriptQ11to25).toHaveLength(30);
     expect(transcriptQ11to25.reduce((sum, t) => sum + Object.keys(t.choices).length, 0)).toBe(122);
     for (const t of transcriptQ11to25) {
       expect(t.qNumber).toBeGreaterThanOrEqual(11);
-      const q = KANGOSHI_QUESTIONS.find((x) => x.year === YEAR_OF_ROUND[t.round] && x.session === "am" && x.qNumber === t.qNumber)!;
+      const q = beforeNurseOfficialRecheck(KANGOSHI_QUESTIONS.find((x) => x.year === YEAR_OF_ROUND[t.round] && x.session === "am" && x.qNumber === t.qNumber)!);
       const keys = ALL_KEYS.slice(0, Object.keys(t.choices).length);
       expect(q.question).toBe(t.stem);
       keys.forEach((k, i) => expect(q.choices?.[k]).toBe(t.choices[String(i + 1)]));
@@ -103,11 +104,11 @@ describe("看護師国家試験（第115回・第114回 午前 問1〜75。第11
     );
   });
 
-  it("転記（問26〜50）: 49問の公開文面・正答・ページ位置・図が証跡と一致し、第115回問32はHOLDのまま未収録", () => {
+  it("転記（問26〜50）: 49問の公式再照合の修正と転記証跡を確認し、第115回問32は未収録", () => {
     expect(transcriptQ26to50).toHaveLength(49);
     expect(transcriptQ26to50.reduce((sum, t) => sum + Object.keys(t.choices).length, 0)).toBe(196);
     for (const t of transcriptQ26to50) {
-      const q = KANGOSHI_QUESTIONS.find((x) => x.year === YEAR_OF_ROUND[t.round] && x.session === "am" && x.qNumber === t.qNumber)!;
+      const q = beforeNurseOfficialRecheck(KANGOSHI_QUESTIONS.find((x) => x.year === YEAR_OF_ROUND[t.round] && x.session === "am" && x.qNumber === t.qNumber)!);
       expect(q.question).toBe(t.stem);
       KEYS.forEach((k, i) => expect(q.choices?.[k]).toBe(t.choices[String(i + 1)]));
       expect(q.answer).toBe(KEYS[Number(t.officialAnswer) - 1]);

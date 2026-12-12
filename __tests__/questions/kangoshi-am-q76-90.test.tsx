@@ -7,7 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn(), back: vi.fn() }) }));
 import YearPage from "@/app/[exam]/[yearSeason]/page";
 import { QuizPlayer } from "@/components/quiz/QuizPlayer";
-import { KANGOSHI_BEFORE_COMPLETION as KANGOSHI_QUESTIONS } from "../fixtures/kangoshi-before-completion";
+import { beforeNurseOfficialRecheck, KANGOSHI_BEFORE_COMPLETION as KANGOSHI_QUESTIONS } from "../fixtures/kangoshi-before-completion";
 import { isAcceptedAnswer, isCompleteSelectionCorrect } from "@/lib/questions/answers";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { isNumericAnswerCorrect, numericQuestionIssue } from "@/lib/questions/numeric";
@@ -39,12 +39,12 @@ beforeEach(() => {
 });
 
 describe("saved nursing AM Q76–90 local registration", () => {
-  it("preserves all 149 previous originals exactly and registers only the 29 ready originals", () => {
+  it("matches all 149 registration hashes after verifying the source corrections and registers only the 29 ready originals", () => {
     expect(receipt.previousObjectHashes).toHaveLength(149);
     for (const previous of receipt.previousObjectHashes) {
       const actual = KANGOSHI_QUESTIONS.find(q => q.id === previous.id);
       expect(actual, previous.id).toBeDefined();
-      expect(objectHash(actual!), previous.id).toBe(previous.sha256);
+      expect(objectHash(beforeNurseOfficialRecheck(actual!)), previous.id).toBe(previous.sha256);
     }
     expect(added).toHaveLength(29);
     expect(added.filter(q => q.year === 2024)).toHaveLength(15);
@@ -73,6 +73,7 @@ describe("saved nursing AM Q76–90 local registration", () => {
       }
     }
     const alternative = added.find(q => q.id === "kangoshi-2025-annual-am-q80")!;
+    expect(alternative.officialAnswerNumber).toBe("4・5");
     expect(alternative.requiredSelections).toBe(1);
     expect(alternative.answer).toEqual(["エ", "オ"]);
     expect(isAcceptedAnswer(alternative.answer, "エ")).toBe(true);
@@ -83,6 +84,7 @@ describe("saved nursing AM Q76–90 local registration", () => {
   it("registers the original numeric form without choices and grades only strict whole integers", () => {
     expect(numeric.type).toBe("numeric");
     expect(numeric.answer).toBe("42");
+    expect(numeric.question).toMatch(/\n\n解答：① ② 滴\/分$/);
     expect(numeric.numericAnswer).toEqual({ format: "integer", unit: "滴/分" });
     expect(numericQuestionIssue(numeric)).toBeUndefined();
     for (const key of ["choices", "choiceExplanations", "choiceImageUrls", "requiredSelections"]) expect(numeric).not.toHaveProperty(key);
