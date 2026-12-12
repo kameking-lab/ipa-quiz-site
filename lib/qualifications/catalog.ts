@@ -330,7 +330,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.dekyo.or.jp/shiken/charge/exam",
     officialReuseTermsUrl: "https://www.dekyo.or.jp/shiken/charge/exam",
     status: "live",
-    reuseSummary: "2025年度第1回と2026年度第1回は全3科目、2025年度第2回は本文・選択肢を確認できる問題を収録。",
+    reuseSummary: "2025年度第1回・第2回および2026年度第1回の各3科目、計216解答欄を収録。図を用いる問題には公式冊子の該当箇所を掲載。",
     attributionTemplate: "出典：日本データ通信協会 工事担任者試験 第一級デジタル通信。",
     remainingWork: [],
   },
@@ -3728,7 +3728,10 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     status: "live",
     reuseSummary: "公式問題・正答と全選択肢の独自解説を収録。",
     attributionTemplate: "出典：広島県・広島市教育委員会 広島県・広島市公立学校教員採用候補者選考試験。解説は過去問AIの独自作成。",
-    remainingWork: [],
+    remainingWork: [
+      "2025年度実施の教職に関する専門教育科目では、公開冊子で図や共通本文が省略された解答番号11〜14を収録対象外とする。",
+      "2026年度実施の小学校・小学部の教科専門では、公開冊子で国語の共通本文が省略された解答番号1〜6を収録対象外とする。",
+    ],
   },
   {
     slug: "kyoin-kobe", examCode: "kyoin-kobe", shortName: "神戸市教員採用試験", fullName: "神戸市立学校園教員採用選考試験",
