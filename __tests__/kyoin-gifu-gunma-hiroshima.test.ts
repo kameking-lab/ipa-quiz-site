@@ -46,6 +46,29 @@ describe("教員採用試験の教科専門", () => {
       .toMatchObject({ sourceAnswerUrl: expect.stringMatching(/676716\.pdf#page=4$/) });
   });
 
+  it("岐阜の高校独自問題は共通部分を再掲せず、非公開の図を要する番号を除く", () => {
+    for (const [session, expected] of [
+      ["senmon-ko-butsuri", "31645224"],
+      ["senmon-ko-kagaku", "-5755261"],
+      ["senmon-ko-seibutsu", "1-523--6"],
+      ["senmon-ko-katei", "624"],
+    ] as const) {
+      const keys = gifu.filter(q => q.session === session).map(q => [q.qNumber, q.answer]);
+      const official = Array.from(expected, (digit, index) =>
+        [31 - expected.length + index, "アイウエオカキク"[Number(digit) - 1]]
+      ).filter(([, answer]) => answer !== undefined);
+      expect(keys).toEqual(official);
+    }
+  });
+
+  it("群馬の中学校数学・養護は既存の小問を含めて解答例に対応させる", () => {
+    for (const [file, count] of [["683282", 23], ["683313", 19]] as const) {
+      const questions = gunma.filter(q => q.year === 2025 && q.sourcePdfUrl.includes(`/${file}.pdf`));
+      expect(questions).toHaveLength(count);
+      expect(new Set(questions.map(q => q.id)).size).toBe(count);
+    }
+  });
+
   it("同年度に複数科目がある場合も設問のURLが重複しない", () => {
     for (const data of [gifu, gunma, hiroshima]) {
       const paths = (data as unknown as Question[]).map(questionPagePath);
