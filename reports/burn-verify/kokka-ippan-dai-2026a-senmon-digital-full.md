@@ -1,0 +1,2 @@
+- kokka-ippan-dai-2026-annual-senmon-digital-q12 ／ 問題文「水平面に接して固定された」→「水平面に接して固定されている」。
+- kokka-ippan-dai-2026-annual-senmon-digital-q25 ／ 問題文と図を含む画像 → 装置の接続図Ⅰ・Ⅱと選択対象の図㋐～㋔だけを掲載。

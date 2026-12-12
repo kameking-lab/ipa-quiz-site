@@ -1,0 +1,2 @@
+- kawarabuki1-2025-late-gakka-b-008 ／ B群の選択肢ロと解説の「曲船」→「曲矩」。
+- kawarabuki1-2025-late-gakka-b-013 ／ B群の問題文と解説の「壺瓦」→「甍瓦」。
