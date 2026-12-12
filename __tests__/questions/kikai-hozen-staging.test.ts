@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
@@ -136,4 +137,22 @@ describe("機械保全技能検定 2級 機械系保全作業 学科 private sta
     expect(offenders.map((file) => path.relative(process.cwd(), file))).toEqual([path.join("data", "questions", "kikai-hozen", "index.ts")]);
     expect(existsSync(path.join(process.cwd(), "public", "images", "kikai-hozen"))).toBe(false);
   }, 120_000);
+
+  it("serves the same 2025 figures that were checked in staging", () => {
+    for (const q of byYear(2025)) {
+      for (const img of q.images) {
+        const relativeFile = `public/images/questions/kikai-hozen/${path.basename(img.path)}`;
+        const publicFile = path.join(process.cwd(), relativeFile);
+        if (!existsSync(publicFile)) {
+          const sparse = spawnSync("git", ["config", "--bool", "--get", "core.sparseCheckout"], { encoding: "utf8" });
+          if (sparse.status === 0 && sparse.stdout.trim() === "true") {
+            const entry = spawnSync("git", ["ls-files", "-t", "--", relativeFile], { encoding: "utf8" });
+            if (entry.status === 0 && entry.stdout.trim() === `S ${relativeFile}`) continue;
+          }
+        }
+        expect(existsSync(publicFile), relativeFile).toBe(true);
+        expect(sha256(readFileSync(publicFile)), relativeFile).toBe(img.sha256);
+      }
+    }
+  });
 });
