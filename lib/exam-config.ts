@@ -4576,7 +4576,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "senmon-eiyou", urlSlug: "senmon-eiyou", expectedQuestions: 50, label: "専門教科（栄養教諭）", categories: ["教育法規", "教育課程", "学校保健"] },
         { session: "senmon-yougo", urlSlug: "senmon-yougo", expectedQuestions: 38, label: "専門教科（養護教諭）", categories: ["学校保健", "学校環境衛生", "人体の構造と働き", "健康相談", "健康診断", "感染症予防", "救急処置", "保健教育"] },
         { session: "senmon-chuko-eigo", urlSlug: "senmon-chuko-eigo", expectedQuestions: 24, label: "専門教科（中高・英語）", categories: ["道徳教育", "外国語科教育", "英語"] },
-        { session: "senmon-chuko-katei", urlSlug: "senmon-chuko-katei", expectedQuestions: 3, label: "専門教科（中高・家庭）", categories: ["道徳教育"] },
+        { session: "senmon-chuko-katei", urlSlug: "senmon-chuko-katei", expectedQuestions: 43, label: "専門教科（中高・家庭）", categories: ["道徳教育", "衣生活", "食生活", "住生活", "保育と高齢者", "家族と福祉", "家庭経済・消費・環境", "被服実習", "調理実習", "学習指導要領"] },
         { session: "senmon-chu-gijutsu", urlSlug: "senmon-chu-gijutsu", expectedQuestions: 37, label: "専門教科（中学校・技術）", categories: ["道徳教育", "材料と加工の技術", "生物育成の技術", "エネルギー変換の技術", "情報の技術", "学習指導要領"] },
         { session: "senmon-chuko-hotai", urlSlug: "senmon-chuko-hotai", expectedQuestions: 53, label: "専門教科（中高・保健体育）", categories: ["道徳教育", "学習指導要領", "保健分野", "体育分野"] },
         { session: "senmon-chuko-bijutsu", urlSlug: "senmon-chuko-bijutsu", expectedQuestions: 55, label: "専門教科（中高・美術）", categories: ["道徳教育", "学習指導要領", "鑑賞", "デザイン・工芸", "表現"] },
