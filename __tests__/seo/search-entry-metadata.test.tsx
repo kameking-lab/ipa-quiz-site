@@ -23,11 +23,48 @@ import { getSitemapQuestions } from "@/lib/seo/sitemap-pagination";
 import { questionPagePath } from "@/lib/seo/question-url";
 import { getQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
 import { questionSnippet, questionTitle } from "@/lib/seo/question-meta";
+import { mergedTopic } from "@/lib/seo/topic-destinations";
 
 const entries = ["fp3", "kankoji2", "nw", "sa", "ap", "kikai-hozen", "kai-toku2", "tsushin2", "sc", "st"] as const;
 const studyGuideExams = ["ap", "sc", "nw", "fp3", "kankoji2"] as const;
 
 describe("search entry metadata", () => {
+  it.each([
+    ["ip", "ITパスポート", "ストラテジ系35問", "www.ipa.go.jp"],
+    ["takken", "宅建", "宅建業法20問", "www.retio.or.jp"],
+    ["kikenbutsu-otsu4", "危険物乙4", "法令15問", "www.shoubo-shiken.or.jp"],
+    ["fe", "基本情報技術者", "科目Aが20問", "www.ipa.go.jp"],
+    ["denko2", "第二種電気工事士", "配線図20問", "www.shiken.or.jp"],
+  ] as const)("links the exam overview and three review areas from /%s", async (exam, name, scoring, officialHost) => {
+    const metadata = await generateMetadata({ params: Promise.resolve({ exam }) });
+    expect(metadata.openGraph?.title).toContain(name);
+    expect(metadata.alternates?.canonical).toBe(`/${exam}`);
+    const html = renderToStaticMarkup(await ExamTopPage({ params: Promise.resolve({ exam }) }));
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const guide = doc.querySelector('[aria-labelledby="exam-guide-heading"]');
+    expect(guide?.textContent).toContain(scoring);
+    expect(guide?.querySelector(`a[href^="https://${officialHost}/"]`)).not.toBeNull();
+    const links = [...(guide?.querySelectorAll<HTMLAnchorElement>('a[href*="/topic/"], a[href^="/quiz?"]') ?? [])];
+    expect(links).toHaveLength(3);
+    for (const link of links) {
+      const url = new URL(link.getAttribute("href")!, "https://kakomon-ai.jp");
+      const isPractice = url.pathname === "/quiz";
+      const category = isPractice ? url.searchParams.get("category")! : decodeURIComponent(url.pathname.split("/").at(-1)!);
+      const count = getQuestionsByExamStrict(exam).filter(q => q.category === category).length;
+      expect(count).toBeGreaterThan(0);
+      expect(link.textContent).toContain(`${count.toLocaleString("ja-JP")}問`);
+      expect(isPractice).toBe(Boolean(mergedTopic(exam, category)));
+      if (isPractice) expect(url.searchParams.get("exam")).toBe(exam);
+    }
+  });
+
+  it("distinguishes the FE CBT questions from the legacy morning and afternoon papers", async () => {
+    const metadata = await generateMetadata({ params: Promise.resolve({ exam: "fe" }) });
+    expect(metadata.openGraph?.title).toContain("科目A・B、旧午前・午後");
+    expect(metadata.openGraph?.title).toContain("1,875問");
+    expect(metadata.description).toContain("科目A・Bの公開問題104問と旧午前・午後1,771問");
+  });
+
   it("keeps the rendered titles and snippets distinct across all qualification entries", async () => {
     const dedicated = new Map([["denken1", denken1], ["denken2", denken2], ["denken3", denken3]]);
     const metadata = await Promise.all(getAvailableExams().map(exam =>
@@ -172,7 +209,7 @@ describe("search entry metadata", () => {
   });
 
   it("omits the new guide on untargeted exam tops", async () => {
-    const html = renderToStaticMarkup(await ExamTopPage({ params: Promise.resolve({ exam: "fe" }) }));
+    const html = renderToStaticMarkup(await ExamTopPage({ params: Promise.resolve({ exam: "sg" }) }));
     expect(html).not.toContain('id="exam-guide-heading"');
   });
 

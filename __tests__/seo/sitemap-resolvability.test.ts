@@ -1,5 +1,5 @@
 import { questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { Metadata } from "next";
 
 import { ALL_QUESTIONS } from "@/data/questions";
@@ -7,6 +7,8 @@ import { generateMetadata as editionMetadata } from "@/app/[exam]/[yearSeason]/p
 import { generateMetadata as categoryMetadata } from "@/app/[exam]/topic/[topicSlug]/page";
 import { generateMetadata as questionMetadata } from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
 import { generateMetadata as topicMetadata } from "@/app/topics/[slug]/page";
+import { generateMetadata as denko2SkillMetadata, generateStaticParams as denko2SkillParams } from "@/app/denko2/skill/[id]/page";
+import { DENKO2_SKILL_PROBLEMS } from "@/lib/denko2/skills";
 import { loadExamPaper } from "@/lib/exam-library-papers";
 import { getAllBlogSummaries } from "@/data/blog";
 import { getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
@@ -115,6 +117,49 @@ function isResolvable(path: string): boolean {
 }
 
 describe("sitemap data-driven URLs all resolve (no 404s emitted)", () => {
+  it.each(["セキュリティ", "ネットワーク"])("indexes the dedicated IT Passport %s guide", async category => {
+    const topicSlug = encodeURIComponent(category);
+    const path = `/ip/topic/${topicSlug}`;
+    const metadata = await categoryMetadata({ params: Promise.resolve({ exam: "ip", topicSlug }) });
+    expect(locs(renderExamsSitemapXml())).toContain(path);
+    expect(metadata.alternates?.canonical).toBe(path);
+    expect(metadata.robots).toEqual({ index: true, follow: true });
+    expect(metadata.description).toContain(category);
+  });
+
+  it.each([false, true])("lists only canonical Denko 2 skills when the content gate is %s", async gated => {
+    vi.stubEnv("WEB_STRICT_CONTENT_GATE", String(gated));
+    try {
+      const skillIndex = "/denko2/skill";
+      const paths = locs(renderExamsSitemapXml());
+      const listed = paths.filter(path => path.startsWith(`${skillIndex}/`));
+      expect(paths).toContain(skillIndex);
+      expect(denko2SkillParams().map(({ id }) => id)).toEqual(DENKO2_SKILL_PROBLEMS.map(({ id }) => id));
+
+      const byPair = new Map<string, string[]>();
+      for (const problem of DENKO2_SKILL_PROBLEMS) {
+        const pair = `${problem.questionPdfSha256}:${problem.answerPdfSha256}`;
+        byPair.set(pair, [...(byPair.get(pair) ?? []), problem.id]);
+      }
+      expect(byPair.size).toBe(130);
+      expect(DENKO2_SKILL_PROBLEMS.length - byPair.size).toBe(91);
+      const representatives: string[] = [];
+      for (const ids of byPair.values()) {
+        const canonical = `${skillIndex}/${ids.sort()[0]}`;
+        representatives.push(canonical);
+        for (const id of ids) {
+          const metadata = await denko2SkillMetadata({ params: Promise.resolve({ id }) });
+          expect(metadata.alternates?.canonical).toBe(canonical);
+          expect(metadata.robots).toEqual(gated ? { index: false, follow: true } : undefined);
+          expect(metadata.description).toBeTruthy();
+        }
+      }
+      expect(listed.sort()).toEqual(gated ? [] : representatives.sort());
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("all safety exam papers in the main sitemap contain playable questions", () => {
     const paths = locs(renderMainSitemapXml()).filter((path) => path.startsWith("/e-learning/exams/"));
     expect(paths.length).toBeGreaterThan(0);

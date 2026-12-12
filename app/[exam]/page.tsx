@@ -53,7 +53,7 @@ import { ExamPastQuestionGuide } from "@/components/exam/ExamPastQuestionGuide";
 import { ExamCbtFaq, ExamCbtSummary } from "@/components/exam/ExamCbtGuide";
 import { isExamEntryCode } from "@/lib/seo/exam-entry";
 import { examSearchMetadata } from "@/lib/seo/exam-search-metadata";
-import { EXAM_TOP_GUIDES } from "@/lib/seo/exam-top-guide";
+import { EXAM_TOP_GUIDES, getExamTopGuide } from "@/lib/seo/exam-top-guide";
 import { KanriCoverageNote } from "@/components/exam/KanriCoverageNote";
 import { Tsushin1CoverageNote } from "@/components/exam/Tsushin1CoverageNote";
 import { ExamOfficialResources } from "@/components/exam/ExamOfficialResources";
@@ -114,7 +114,7 @@ export async function generateMetadata({
     "exam",
     code === "literas" ? "公式例題" : "過去問",
   );
-  if (EXAM_TOP_GUIDES[code] && count === 0) image.alt = title;
+  if (getExamTopGuide(code) && count === 0) image.alt = title;
   return {
     title: { absolute: title },
     description,
@@ -142,7 +142,7 @@ export default async function ExamTopPage({
   const code = exam as ExamCode;
   const questions = getQuestionsByExamStrict(code);
   const hasStudyGuide = Boolean(EXAM_TOP_GUIDES[code]);
-  const showPractice = !hasStudyGuide || questions.length > 0;
+  const showPractice = !getExamTopGuide(code) || questions.length > 0;
   const name = entryExamName(code);
   const rigakuCoverage = code === "rigaku-ryohoshi" ? {
     sixtyFirstAm: questions.filter((question) => question.year === 2026 && question.session === "am").length,
@@ -378,7 +378,7 @@ export default async function ExamTopPage({
           </details>
         </> : <ExamCbtFaq exam={code} />)}
 
-        <ExamStudyGuide exam={code} hasQuestions={questions.length > 0} />
+        <ExamStudyGuide exam={code} hasQuestions={questions.length > 0} topics={categories} />
 
         {/* Progress */}
         {showPractice && <section aria-label="進捗" className="mb-8 empty:hidden">
