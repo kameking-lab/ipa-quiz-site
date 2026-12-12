@@ -51,6 +51,8 @@ export function sessionLabel(session: string, exam?: ExamCode): string {
     "senmon-shakai": "専門教科（中学校・社会）",
     "senmon-shogakko-eigo": "専門（小学校・英語コースの独自問題）",
     "senmon-sugaku": "専門教科（中学校・数学）",
+    "senmon-koko-hotai": "専門教科（高校・保健体育）",
+    "senmon-koko-ongaku": "専門教科（高校・音楽）",
     "senmon-tokushi": "専門教科（特別支援学校）",
     "senmon-katei": "専門教科（中学校・家庭）",
     "senmon-bijutsu": "専門教科（中学校・美術）",

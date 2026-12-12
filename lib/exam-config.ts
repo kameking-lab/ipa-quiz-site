@@ -4618,6 +4618,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "senmon-bijutsu", urlSlug: "senmon-bijutsu", expectedQuestions: 34, label: "専門教科（中学校・美術）", categories: ["教育課程", "表現", "鑑賞", "デザイン・工芸"] },
         { session: "senmon-katei", urlSlug: "senmon-katei", expectedQuestions: 41, label: "専門教科（中学校・家庭）", categories: ["教育課程", "住生活", "消費生活・環境", "家族・家庭生活", "食生活", "衣生活"] },
         { session: "senmon-tokushi", urlSlug: "senmon-tokushi", expectedQuestions: 42, label: "専門教科（特別支援学校）", categories: ["教育法規", "教育課程", "特別支援教育"] },
+        { session: "senmon-koko-ongaku", urlSlug: "senmon-koko-ongaku", expectedQuestions: 42, label: "専門教科（高校・音楽）", categories: ["学習指導要領", "西洋音楽史", "日本と世界の音楽", "歌唱・器楽", "音楽と著作権", "楽典"] },
+        { session: "senmon-koko-hotai", urlSlug: "senmon-koko-hotai", expectedQuestions: 36, label: "専門教科（高校・保健体育）", categories: ["学習指導要領", "保健", "競技規則"] },
     ], seasons: ["annual"], yearRange: { start: 2024, end: 2026 },
 },
   "kyoin-nagasaki": {
