@@ -58,7 +58,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "憲法"
     ],
     "difficulty": 3,
-    "explanation": "公立学校の教員が職務として行った成績評価への批判です。引用判例の基準は、公共性のある行動への意見・論評と名誉の保護を調整するものです。",
+    "explanation": "公立学校の教員が職務として行った成績評価への批判です。引用判例の基準は、公共性のある行動への意見・論評と名誉の保護を調整するものです。公益目的があり、前提事実が主要な点で真実と証明され、人身攻撃にまで及ばない場合には、社会的評価が下がっても違法性が否定されます。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -103,7 +103,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "憲法"
     ],
     "difficulty": 3,
-    "explanation": "最高裁は、職業規制をめぐる事情の比較衡量は第一次的に立法府の役割とし、合理的裁量の範囲内にある判断を尊重しました。",
+    "explanation": "最高裁は、職業規制をめぐる事情の比較衡量は第一次的に立法府の役割とし、合理的裁量の範囲内にある判断を尊重しました。裁判所は、規制の目的や必要性に加え、どのような手段で職業の自由をどれだけ制約するかを見て、裁量の限界を超えていないか審査します。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -148,7 +148,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "憲法"
     ],
     "difficulty": 3,
-    "explanation": "憲法38条1項の保障は手続の名目だけで決まりません。実質的に刑事責任追及の資料収集に直接つながる手続にも及びます。",
+    "explanation": "憲法38条1項の保障は手続の名目だけで決まりません。実質的に刑事責任追及の資料収集に直接つながる手続にも及びます。行政調査と呼ばれる場合も、その手続が一般にどのような機能を果たすかを調べて、不利益な供述の強要に当たるかを検討します。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -193,7 +193,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "憲法"
     ],
     "difficulty": 3,
-    "explanation": "憲法70条で総辞職が必要になります。71条により、新しい総理大臣が任命されるまで従前の内閣が職務を続けます。",
+    "explanation": "憲法70条で総辞職が必要になります。71条により、新しい総理大臣が任命されるまで従前の内閣が職務を続けます。総理大臣が欠けた後、国会が後任を指名しても任命までには時間差があり得ます。その間も行政に空白を生じさせない仕組みです。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -238,7 +238,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "憲法"
     ],
     "difficulty": 3,
-    "explanation": "証人の姿が見えなくなる措置と、対審そのものの非公開は区別します。傍聴人が審理を見聞できる形で公開が続くため、憲法82条違反ではありません。",
+    "explanation": "証人の姿が見えなくなる措置と、対審そのものの非公開は区別します。傍聴人が審理を見聞できる形で公開が続くため、憲法82条違反ではありません。遮へいで制限されるのは証人の外見を直接見ることです。質問や証言の内容は引き続き傍聴できます。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -327,7 +327,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "行政法"
     ],
     "difficulty": 3,
-    "explanation": "ウ・オが妥当です。給水申込みの拒否に正当な理由がある場合と、随意契約の規律に反しても私法上の契約が当然には無効とならない場合とを区別します。",
+    "explanation": "ウ・オが妥当です。給水申込みの拒否に正当な理由がある場合と、随意契約の規律に反しても私法上の契約が当然には無効とならない場合とを区別します。ウでは合理的な供給計画でも対応できない点、オでは契約を無効にしなければ法令の趣旨を損なう特別の事情がない点が決め手です。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -373,7 +373,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "行政法"
     ],
     "difficulty": 3,
-    "explanation": "調査を拒んだ者に刑罰を科すには、調査を行う権限に加えて、拒否を処罰できる法律上の根拠が必要です。調査権限と罰則の根拠をそれぞれ確認します。",
+    "explanation": "調査を拒んだ者に刑罰を科すには、調査を行う権限に加えて、拒否を処罰できる法律上の根拠が必要です。調査権限と罰則の根拠をそれぞれ確認します。どのような行為が犯罪となるかをあらかじめ法律で定める罪刑法定主義によるものです。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -419,7 +419,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "行政法"
     ],
     "difficulty": 3,
-    "explanation": "行政手続法6条は標準処理期間の設定を努力義務とし、設定した場合は公にすることを義務付けています。公表場所は申請の提出先の事務所への備付けなどです。",
+    "explanation": "行政手続法6条は標準処理期間の設定を努力義務とし、設定した場合は公にすることを義務付けています。公表場所は申請の提出先の事務所への備付けなどです。標準処理期間は通常どれほど待つかを申請者が予測するための目安で、個々の処分についての法定期限とは異なります。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -464,7 +464,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "行政法"
     ],
     "difficulty": 3,
-    "explanation": "行政手続法13条が聴聞と弁明を振り分け、29条が原則として弁明書による手続を定めています。行政庁が認めた場合は口頭でも弁明できます。",
+    "explanation": "行政手続法13条が聴聞と弁明を振り分け、29条が原則として弁明書による手続を定めています。行政庁が認めた場合は口頭でも弁明できます。意見を聴く必要がある場合に、まず許認可の取消しなど聴聞の対象に該当するかを調べ、残る場合に弁明の手続を用います。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -509,7 +509,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "行政法"
     ],
     "difficulty": 3,
-    "explanation": "行政手続法2条7号で、行政庁への通知のうち「申請に該当するもの」は届出の定義から除かれています。法定の届出義務を履行した時点は37条で確認します。",
+    "explanation": "行政手続法2条7号で、行政庁への通知のうち「申請に該当するもの」は届出の定義から除かれています。法定の届出義務を履行した時点は37条で確認します。形式上の要件を満たす届出が提出先の事務所に到達すれば義務は履行され、許可のような行政庁の判断を待つ必要はありません。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -554,7 +554,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "行政法"
     ],
     "difficulty": 3,
-    "explanation": "行政不服審査法42条では、審理を終えた審理員が意見書を作成し、事件記録とともに審査庁へ提出します。意見書を踏まえて裁決を行う主体は審査庁です。",
+    "explanation": "行政不服審査法42条では、審理を終えた審理員が意見書を作成し、事件記録とともに審査庁へ提出します。意見書を踏まえて裁決を行う主体は審査庁です。したがって、審理員が意見書で処分の取消しを相当と述べた段階では、処分はまだ取り消されていません。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -645,7 +645,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "行政法"
     ],
     "difficulty": 3,
-    "explanation": "行政不服審査法82条1項では、処分を口頭でする場合は書面による教示義務の例外となります。利害関係人から書面での教示を求められた場合は同条3項が適用されます。",
+    "explanation": "行政不服審査法82条1項では、処分を口頭でする場合は書面による教示義務の例外となります。利害関係人から書面での教示を求められた場合は同条3項が適用されます。処分時に相手方から請求がなくても行う教示と、利害関係人の求めに応じて行う教示とでは、書面が必要になる条件が異なります。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -690,7 +690,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "行政法"
     ],
     "difficulty": 3,
-    "explanation": "行政事件訴訟法44条が民事保全法上の仮処分を排除するのは公権力の行使に当たる行為です。該当しない行為では仮処分を検討できます。",
+    "explanation": "行政事件訴訟法44条が民事保全法上の仮処分を排除するのは公権力の行使に当たる行為です。該当しない行為では仮処分を検討できます。例えば行政主体が私人と対等な立場で結ぶ売買契約では、相手方が行政主体であることだけで仮処分が排除されることはありません。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -735,7 +735,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "行政法"
     ],
     "difficulty": 3,
-    "explanation": "公的機関が公共施設の管理者として行う開発行為への同意は、開発許可とは別の手続です。同意の拒否自体に抗告訴訟の対象となる処分性は認められません。",
+    "explanation": "公的機関が公共施設の管理者として行う開発行為への同意は、開発許可とは別の手続です。同意の拒否自体に抗告訴訟の対象となる処分性は認められません。後続の申請が事実上難しくなることと、拒否によって直接に申請者の権利義務が確定することは区別して考えます。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -780,7 +780,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "行政法"
     ],
     "difficulty": 3,
-    "explanation": "審査請求前置を定める行政事件訴訟法8条は、無効等確認訴訟に準用されません。取消訴訟とは提起の要件が異なります。",
+    "explanation": "審査請求前置を定める行政事件訴訟法8条は、無効等確認訴訟に準用されません。取消訴訟とは提起の要件が異なります。取消訴訟に関する条文のうち、無効等確認訴訟にも使えるものは38条で指定されています。そこに8条が含まれていないため、裁決を待つ必要はありません。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -825,7 +825,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "行政法"
     ],
     "difficulty": 3,
-    "explanation": "建築確認の事務は、確認権限を持つ建築主事が置かれた公共団体に帰属します。指定確認検査機関が確認した場合も、その事務について公共団体が賠償責任を負い得ます。",
+    "explanation": "建築確認の事務は、確認権限を持つ建築主事が置かれた公共団体に帰属します。指定確認検査機関が確認した場合も、その事務について公共団体が賠償責任を負い得ます。実際に確認を行った機関の名称だけで判断せず、法令がその建築物の確認をどの公共団体の事務としているかを調べます。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -872,7 +872,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "行政法"
     ],
     "difficulty": 3,
-    "explanation": "イ・ウが妥当です。周辺への被害は侵害の程度や防止措置などを総合して判断します。差止めと損害賠償で違法性の判断が分かれることがあります。",
+    "explanation": "イ・ウが妥当です。周辺への被害は侵害の程度や防止措置などを総合して判断します。差止めと損害賠償で違法性の判断が分かれることがあります。過去の被害を金銭で補う場合と違い、将来の利用を止めると施設の利用者にも影響が及ぶため、同じ被害でも結論が変わり得ます。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -917,7 +917,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "行政法"
     ],
     "difficulty": 3,
-    "explanation": "地方自治法14条3項は、条例違反について条例で定められる過料に5万円の上限を設けています。罰金についても、条例で定められる上限が別にあります。",
+    "explanation": "出題当時の制度では、地方自治法14条3項は、条例違反について条例で定められる過料に5万円の上限を設けています。罰金についても、条例で定められる上限が別にあります。過料は金銭を納めさせる行政上の制裁で、刑罰である罰金の限度額をそのまま使うことはできません。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1007,7 +1007,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "行政法"
     ],
     "difficulty": 3,
-    "explanation": "地方自治法252条の17の2は、都道府県知事の事務の一部を条例により市町村に処理させる制度を定めています。",
+    "explanation": "地方自治法252条の17の2は、都道府県知事の事務の一部を条例により市町村に処理させる制度を定めています。この事務処理の特例では、都道府県の条例で対象の事務を定めます。知事が市町村長に口頭で依頼するだけで権限が移る仕組みではありません。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1052,7 +1052,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "行政法"
     ],
     "difficulty": 3,
-    "explanation": "国家行政組織法1条・3条・5条の順に、内閣府、委員会、法律、分担管理、内閣総理大臣が入ります。委員会と庁は各省の外局として置かれます。",
+    "explanation": "国家行政組織法1条・3条・5条の順に、内閣府、委員会、法律、分担管理、内閣総理大臣が入ります。委員会と庁は各省の外局として置かれます。内閣府は同法が組織の基準を定める対象から除かれます。各省の長である各省大臣は、主任の大臣として行政事務を分担管理します。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1097,7 +1097,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "行政法"
     ],
     "difficulty": 3,
-    "explanation": "地方自治法244条3項は、公の施設を利用する住民への不当な差別的取扱いを禁じています。この住民は日本国籍を有する者に限られません。",
+    "explanation": "地方自治法244条3項は、公の施設を利用する住民への不当な差別的取扱いを禁じています。この住民は日本国籍を有する者に限られません。地方自治法10条は市町村の区域内に住所があることを住民の基準としています。選挙権の国籍要件を施設利用に持ち込むことはできません。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1142,7 +1142,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "民法"
     ],
     "difficulty": 3,
-    "explanation": "民法94条2項の第三者には、虚偽表示の目的について新たな法律上の利害関係を得た者が当たります。仮装譲渡の対象は土地で、地上建物を借りたＣの利害は間接的です。",
+    "explanation": "民法94条2項の第三者には、虚偽表示の目的について新たな法律上の利害関係を得た者が当たります。仮装譲渡の対象は土地で、地上建物を借りたＣの利害は間接的です。Ｃの賃借権は建物に関するものなので、土地の仮装譲渡について善意でも、ＡはＣに土地の譲渡の無効を主張できます。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1187,7 +1187,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "民法"
     ],
     "difficulty": 3,
-    "explanation": "所有の意思の推定は、賃貸借のような他主占有権原の証明に限らず、所有者なら通常取らない行動など、他主占有をうかがわせる事情でも覆り得ます。",
+    "explanation": "所有の意思の推定は、賃貸借のような他主占有権原の証明に限らず、所有者なら通常取らない行動など、他主占有をうかがわせる事情でも覆り得ます。例えば占有者が真の所有者に土地を借りたいと申し入れた事実は、自分の所有物として占有していたかを疑わせる事情になります。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1232,7 +1232,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "民法"
     ],
     "difficulty": 3,
-    "explanation": "民法398条の3では、元本・利息・損害金などについて優先弁済を受けられるのは、合計で極度額までです。",
+    "explanation": "民法398条の3では、元本・利息・損害金などについて優先弁済を受けられるのは、合計で極度額までです。極度額は後順位のＣが先順位の担保の範囲を把握するための上限です。最後の２年分の利息でも、上限に上乗せしてＣに優先することはできません。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1277,7 +1277,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "民法"
     ],
     "difficulty": 3,
-    "explanation": "買主が適法な引渡しの提供を拒んだ後に、双方に責任のない事情で目的物が滅失した場合は、民法567条2項により解除や代金支払の拒絶ができません。",
+    "explanation": "買主が適法な引渡しの提供を拒んだ後に、双方に責任のない事情で目的物が滅失した場合は、民法567条2項により解除や代金支払の拒絶ができません。Ａが契約どおりに甲を持参したのにＢが受け取らなかったため、現実に引渡しを終えていなくても、この時点で滅失の危険はＢに移ります。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1322,7 +1322,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "民法"
     ],
     "difficulty": 3,
-    "explanation": "民法541条ただし書により、催告期間が終わった時点の不履行が契約と取引上の社会通念に照らして軽微なら解除できません。",
+    "explanation": "民法541条ただし書により、催告期間が終わった時点の不履行が契約と取引上の社会通念に照らして軽微なら解除できません。代金の一部が残る場合、売主は残額の支払を求められますが、契約全体を解消できるほどの不履行かは別に判断します。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1367,7 +1367,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "民法"
     ],
     "difficulty": 3,
-    "explanation": "民法612条1項により、賃借権を譲渡するときも、賃借物を転貸するときも、賃貸人の承諾が必要です。本問では建物の譲渡後に賃貸人となったＣの承諾が必要です。",
+    "explanation": "民法612条1項により、賃借権を譲渡するときも、賃借物を転貸するときも、賃貸人の承諾が必要です。本問では建物の譲渡後に賃貸人となったＣの承諾が必要です。転貸ではＢが賃借人の地位にとどまるものの、実際に建物を使う人が変わる点は譲渡と共通しています。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1412,7 +1412,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "民法"
     ],
     "difficulty": 3,
-    "explanation": "民法404条では、特約がなければ最初に利息が生じた時点の法定利率を使います。その後の法定利率改定で同じ債権の適用利率は変わりません。",
+    "explanation": "民法404条では、特約がなければ最初に利息が生じた時点の法定利率を使います。その後の法定利率改定で同じ債権の適用利率は変わりません。したがって、改定日の前後で貸付期間を二つに分け、新旧それぞれの利率で利息を計算し直す必要はありません。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1457,7 +1457,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "民法"
     ],
     "difficulty": 3,
-    "explanation": "民法720条1項では、他人の不法行為から身を守るためやむを得ず第三者に損害を与えた者は、賠償責任を負いません。被害者は危険を生じさせた加害者に請求できます。",
+    "explanation": "民法720条1項では、他人の不法行為から身を守るためやむを得ず第三者に損害を与えた者は、賠償責任を負いません。被害者は危険を生じさせた加害者に請求できます。本問では窓を壊す原因を作った暴漢と、逃げ込むために窓を割った人とを分けて、窓の所有者が誰に請求できるかを考えます。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1502,7 +1502,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "民法"
     ],
     "difficulty": 3,
-    "explanation": "民法897条の祭祀財産には通常の相続財産と異なる承継ルールがあります。被相続人による指定が優先し、指定がなければ慣習によります。",
+    "explanation": "民法897条の祭祀財産には通常の相続財産と異なる承継ルールがあります。被相続人による指定が優先し、指定がなければ慣習によります。系譜、祭具、墳墓を相続分に応じて分けると祭祀を続けにくいため、祖先の祭祀を主宰する人がまとめて承継します。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1548,7 +1548,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "商法・会社法"
     ],
     "difficulty": 3,
-    "explanation": "商法18条の2は、残存債権者を害することを知って営業を譲渡し、譲受人もその事情を知っていた場合、承継した財産の価額を限度に履行請求を認めます。",
+    "explanation": "商法18条の2は、残存債権者を害することを知って営業を譲渡し、譲受人もその事情を知っていた場合、承継した財産の価額を限度に履行請求を認めます。無償譲渡によって甲の手元に丙への支払に充てる財産が残らない危険があるため、債務を引き受けていない乙にも請求できるのです。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1593,7 +1593,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "商法・会社法"
     ],
     "difficulty": 3,
-    "explanation": "イ・ウが誤りです。発起設立で定款上の発行可能株式総数を変更するには発起人全員の同意、募集設立でその定めを設けるには創立総会の決議が必要です。",
+    "explanation": "イ・ウが誤りです。発起設立で定款上の発行可能株式総数を変更するには発起人全員の同意、募集設立でその定めを設けるには創立総会の決議が必要です。募集設立では発起人以外の株式引受人も参加するので、発起人だけの同意で設立時の重要事項を決めることはできません。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1638,7 +1638,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "商法・会社法"
     ],
     "difficulty": 3,
-    "explanation": "会社法179条の3では対象会社の承認が必要です。取締役会設置会社では取締役会が決議するため、株主総会の承認を要するとした記述が誤りです。",
+    "explanation": "会社法179条の3では対象会社の承認が必要です。取締役会設置会社では取締役会が決議するため、株主総会の承認を要するとした記述が誤りです。特別支配株主が売渡しの対価や取得日を決めて通知する段階と、通知を受けた対象会社がその内容を承認する段階を分けて考えます。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1683,7 +1683,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "商法・会社法"
     ],
     "difficulty": 3,
-    "explanation": "会社法306条による検査役の選任は裁判所に申し立てます。株主総会の招集手続や決議方法を調査するため、取締役に選任を求める制度ではありません。",
+    "explanation": "会社法306条による検査役の選任は裁判所に申し立てます。株主総会の招集手続や決議方法を調査するため、取締役に選任を求める制度ではありません。招集や議事運営に関わる取締役から独立した立場で、手続に不正がないかを調べられるようにするためです。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -1728,7 +1728,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "商法・会社法"
     ],
     "difficulty": 3,
-    "explanation": "ウ・エが正しい組合せです。会計参与は株主総会で選任し、その資格は公認会計士・監査法人・税理士・税理士法人に限られます。",
+    "explanation": "ウ・エが正しい組合せです。会計参与は株主総会で選任し、その資格は公認会計士・監査法人・税理士・税理士法人に限られます。会計参与は取締役と共同して計算書類などを作成する会社の役員です。そこで選任手続に加え、会計や税務についての専門資格が求められます。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -2403,7 +2403,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "基礎知識"
     ],
     "difficulty": 3,
-    "explanation": "ウ・オが妥当です。欧州評議会は人権・民主主義・法の支配を推進します。欧州経済領域はＥＵと参加するＥＦＴＡ諸国の間に域内市場を広げる枠組みです。",
+    "explanation": "ウ・オが妥当です。欧州評議会は人権・民主主義・法の支配を推進します。欧州経済領域はＥＵと参加するＥＦＴＡ諸国の間に域内市場を広げる枠組みです。名称の似た欧州理事会はＥＵの政治的な方向を定める機関です。欧州評議会はＥＵから独立し、ＥＵ加盟国以外も参加しています。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -2491,7 +2491,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "基礎知識"
     ],
     "difficulty": 3,
-    "explanation": "ア・ウが妥当でありません。当時の店舗統計ではコンビニの方が郵便局より多く、郵便局は地域特産品などの物販も行っています。",
+    "explanation": "ア・ウが妥当でありません。出題当時の店舗統計ではコンビニの方が郵便局より多く、郵便局は地域特産品などの物販も行っています。郵便物の取扱いに加え、例えば地域の産品を紹介するカタログで注文を受け付けることも、郵便局での物販に当たります。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -2581,7 +2581,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "基礎知識"
     ],
     "difficulty": 3,
-    "explanation": "ア・エが妥当です。国土に占める森林の割合は日本が中国を上回り、森林整備の財源として国税の森林環境税の導入が決まっていました。",
+    "explanation": "ア・エが妥当です。出題当時の資料では、国土に占める森林の割合は日本が中国を上回り、森林整備の財源として国税の森林環境税の導入が決まっていました。森林率は森林面積を国土面積で割った割合です。森林の面積そのものが大きい国ほど森林率が高いとは限りません。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -2626,7 +2626,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "基礎知識"
     ],
     "difficulty": 3,
-    "explanation": "2016年の大統領選挙の結果を受けて2017年に就任したのはドナルド・トランプです。ヒラリー・クリントンが就任したという記述が誤りです。",
+    "explanation": "2016年の大統領選挙の結果を受けて2017年に就任したのはドナルド・トランプです。ヒラリー・クリントンが就任したという記述が誤りです。クリントンは全米の一般投票の総得票数では上回りましたが、大統領を決める選挙人票ではトランプが過半数を得ました。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -2671,7 +2671,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "基礎知識"
     ],
     "difficulty": 3,
-    "explanation": "湿地保全のラムサール条約、国連環境計画、気候変動枠組条約、京都議定書、パリ協定の順です。エとオは気候変動枠組条約の締約国会議で採択されました。",
+    "explanation": "湿地保全のラムサール条約、国連環境計画、気候変動枠組条約、京都議定書、パリ協定の順です。エとオは気候変動枠組条約の締約国会議で採択されました。会議の開催地と回数を結び付けると、京都での第３回が京都議定書、パリでの第21回がパリ協定に対応します。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -2756,7 +2756,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "基礎知識"
     ],
     "difficulty": 3,
-    "explanation": "ア・イが妥当です。オプトインは事前の許可を得る手続で、プラットフォーム事業者は他の利用者や事業者がサービスを使う基盤を提供します。",
+    "explanation": "ア・イが妥当です。オプトインは事前の許可を得る手続で、プラットフォーム事業者は他の利用者や事業者がサービスを使う基盤を提供します。情報利用を始める前に本人の同意を得るのがオプトインで、本人の申出に応じて利用を止めるオプトアウトと区別します。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
@@ -2783,7 +2783,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "ア": "アは事前許可の手続、イはサービス等の基盤を提供する事業者を説明しています。",
       "イ": "アは妥当ですが、デジタルトランスフォーメーションはデジタル技術による業務や事業などの変革です。",
       "ウ": "イは妥当ですが、テレワークとは情報通信技術を使って勤務場所などの制約を減らす働き方です。",
-      "エ": "ウのＤＸもオのベース・レジストリも、本文の説明には対応しません。",
+      "エ": "ウのＤＸはデジタル技術による事業や業務の変革を指します。オのベース・レジストリは住所など社会で共通に使う基礎データの台帳で、個人のお気に入り一覧とは異なります。",
       "オ": "エのテレビ電話はテレワークの手段の一つです。オのブラウザへの登録はブックマークを指します。"
     },
     "explanationCoverage": "full"
@@ -2800,7 +2800,7 @@ export const GYOSEI_2022_QUESTIONS: Question[] = [
       "基礎知識"
     ],
     "difficulty": 3,
-    "explanation": "認定個人情報保護団体に関する事務は、個人情報保護法が個人情報保護委員会の所掌事務として定めています。",
+    "explanation": "認定個人情報保護団体に関する事務は、個人情報保護法が個人情報保護委員会の所掌事務として定めています。対象事業者に関する苦情処理などを行う民間団体を委員会が認定します。団体が担う業務と、その団体を認定し監督する行政の役割を区別します。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.gyosei-shiken.or.jp/pdf/r4_mondai.pdf",
     "sourceAnswerUrl": "https://gyosei-shiken.or.jp/doc/exam/r4ans.html",
