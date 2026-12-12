@@ -76,9 +76,10 @@ describe("morning-I canonical representative", () => {
   });
 
   it.each([
+    ["nw", "2017-spring", "q1"],
     ["sa", "2024-spring", "q29"],
     ["pm", "2025-autumn", "q27"],
-  ])("canonicalizes the empty-image alias %s/%s/%s to SC and omits it from sitemaps", async (exam, yearSeason, qnum) => {
+  ])("canonicalizes the shared question %s/%s/%s to SC and omits the alias from sitemaps", async (exam, yearSeason, qnum) => {
     const params = { exam, yearSeason, section: "am1", qnum };
     const alias = findQuestionByRoute(ALL_QUESTIONS, params)!;
     const representative = getQuestionCanonicalRepresentative(ALL_QUESTIONS, alias);

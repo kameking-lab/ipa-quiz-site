@@ -9,23 +9,25 @@ import type { ChoiceKey, Question } from "@/lib/questions/types";
 
 const exams = ["sg", "sc", "nw"] as const;
 const sessions = new Set(["am", "am1", "am2", "kamoku-a"]);
-const genericVerdict = /^(?:(?:この選択肢|本選択肢)(?:は|が))?(?:正解|正答|不正解|誤答|正しい|誤り|適切|不適切|あてはまる|あてはまらない)(?:です|である)?$/u;
+const choiceSubject = /^(?:この選択肢|本選択肢)[はが]/u;
+const genericVerdict = /^(?:正解|正答|不正解|誤答|正しい|誤り|適切|不適切|あてはまる|あてはまらない)(?:です|である)?$/u;
 const genericReason = /^(?:(?:設問|問題)(?:文)?の)?(?:条件|要件|定義|趣旨)(?:を満た(?:す|さない|します|しません)|(?:に|と)(?:合う|合わない|合います|合いません|一致する|一致しない|一致します|一致しません))/u;
 const reasonEnding = /^(?:ため|ので|から)?(?:です|である)?$/u;
 const causeConnector = /^(?:ため|ので|から)/u;
 const genericAnswer = /^(?:正解|正答)は[アイウエオカキクケコ](?:です|である)?$/u;
 
 function normalize(text: string): string {
-  return text.normalize("NFKC").replace(/[\s。、．，.!！「」『』]/gu, "");
+  return text.normalize("NFKC").replace(/[\s。、.,!「」『』]/gu, "");
 }
 
 function isGenericSentence(sentence: string): boolean {
-  if (genericVerdict.test(sentence) || genericAnswer.test(sentence)) return true;
+  const predicate = sentence.replace(choiceSubject, "");
+  if (genericVerdict.test(predicate) || genericAnswer.test(sentence)) return true;
 
-  const suffix = sentence.replace(genericReason, "");
-  if (suffix === sentence) return false;
+  const suffix = predicate.replace(genericReason, "");
+  if (suffix === predicate) return false;
   return reasonEnding.test(suffix)
-    || (causeConnector.test(suffix) && genericVerdict.test(suffix.replace(causeConnector, "")));
+    || (causeConnector.test(suffix) && genericVerdict.test(suffix.replace(causeConnector, "").replace(choiceSubject, "")));
 }
 
 export function isBoilerplate(reason: string, choice: string): boolean {
