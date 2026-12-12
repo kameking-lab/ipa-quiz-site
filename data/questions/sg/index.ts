@@ -19,6 +19,7 @@ import type { Question } from "@/lib/questions/types";
 import { BY_YEAR_QUESTIONS } from "./by-year";
 
 
+import explanations2023 from "./2023-cbt-choice-explanations.json";
 import official2026 from "./sg-2026cbt-kamoku-a-official.json";
 
 
@@ -31,7 +32,14 @@ import official2017AutumnPm from "./official-2017-autumn-pm.json";
 
 const RAW_SG_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...official2026 as Question[]];
 
-export const SG_QUESTIONS: Question[] = appendReplenishedQuestions(applyIpaCorrections("sg", RAW_SG_QUESTIONS), [
+// 問14は共通の補正処理で追加されるため、補正後に選択肢別の解説を付ける。
+const choiceExplanationsById: Record<string, Question["choiceExplanations"]> = explanations2023;
+const corrected = applyIpaCorrections("sg", RAW_SG_QUESTIONS).map(q => {
+  const choiceExplanations = choiceExplanationsById[q.id];
+  return choiceExplanations ? { ...q, choiceExplanations } : q;
+});
+
+export const SG_QUESTIONS: Question[] = appendReplenishedQuestions(corrected, [
   plan7074,
   official2016AutumnPm,
   official2016SpringPm,
