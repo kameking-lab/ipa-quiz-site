@@ -21,19 +21,19 @@ it("shows provider authentication for an existing session only when explicit rea
   } finally {m.auth.mockResolvedValue(null);}
 });
 
-it("on the way to Checkout shows only the title, the provider buttons (Apple and Google) and one-line notes", async () => {
+it("explains that plan selection follows sign-in from the free limit", async () => {
   const html = renderToStaticMarkup(await SignInPage({ searchParams: Promise.resolve({ callbackUrl: "/billing/start?returnTo=%2Fq%2Fap%2F2023-spring%2Fam%2Fq12&from=limit&paywall_version=trial_first_v1" }) }));
   expect(text(html)).toContain("ログインして続ける");
   const copy = text(html);
   expect(copy).toContain("ログインだけでは請求されません。");
-  const terms = "毎月更新は初回7日間無料。その後は月額980円（税込）で自動更新。いつでも解約可。無料体験はアカウント・カード各1回。対象外の場合は申込時に請求されます。解約は契約管理から。無料期間内に解約すれば請求はありません。";
-  expect(copy).toContain(terms);
-  expect(copy.indexOf(terms)).toBeLessThan(copy.indexOf("Appleでサインイン"));
+  const guidance = "ログイン後に利用するプランを選べます。";
+  expect(copy).toContain(guidance);
+  expect(copy.indexOf(guidance)).toBeLessThan(copy.indexOf("Appleでサインイン"));
   expect(html).toContain('href="/billing/terms"');
   expect(text(html)).toContain("Appleでサインイン");
   expect(text(html)).toContain("Google でログイン");
   expect(html).toContain("data-purchase-focus");
-  for (const removed of ["メールアドレス", "または", "履歴クラウド同期", "ログインだけで課金は始まりません", "購入画面に戻る", "あと2ステップ"]) expect(text(html)).not.toContain(removed);
+  for (const removed of ["メールアドレス", "または", "履歴クラウド同期", "初回7日間無料", "購入画面に戻る", "あと2ステップ"]) expect(copy).not.toContain(removed);
 });
 it("opens the existing login methods from a duplicate warning even with a current session", async () => {
   m.auth.mockResolvedValue({ user: { id: "owner" } });

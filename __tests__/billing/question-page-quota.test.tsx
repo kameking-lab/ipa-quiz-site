@@ -65,10 +65,10 @@ describe("individual question pages count toward the shared daily free 10", () =
     </QuestionPracticeGate>);
     const frame = container.firstElementChild as HTMLElement;
     vi.spyOn(frame, "getBoundingClientRect").mockReturnValue(new DOMRect(0, -1800, 390, 3400));
-    expect(await screen.findByRole("heading", { name: "7日間無料で続きを解く" })).toBeVisible();
+    expect(await screen.findByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
     expect(frame.style.minHeight).toBe("3400px");
     expect(screen.getByText("問題文テキスト").closest(".paywalled-question")).toHaveAttribute("hidden");
-    expect(screen.getByRole("link", { name: /無料体験の申込へ/ })).toHaveAttribute("href", "/billing/start?returnTo=" + encodeURIComponent("/q/ap/2023-spring/am/1") + "&from=limit&paywall_version=trial_first_v1");
+    expect(screen.getByRole("link", { name: /プランを選ぶ/ })).toHaveAttribute("href", "/billing/start?returnTo=" + encodeURIComponent("/q/ap/2023-spring/am/1") + "&from=limit&paywall_version=trial_first_v1");
     expect(fetcher).toHaveBeenCalledWith("/api/billing/question", expect.objectContaining({ method: "POST", body: JSON.stringify({ id: "ap-2023h-am-q1", shuffle: false }) }));
     expect(fetcher.mock.calls.filter(([url]) => url === "/api/billing/question")).toHaveLength(1);
     await waitFor(() => expect(funnelCalls()).toHaveLength(1));
@@ -114,7 +114,7 @@ describe("individual question pages count toward the shared daily free 10", () =
     expect(frame).toHaveClass("min-h-svh");
     expect(frame.style.minHeight).toBe("720px");
     finishSchedule(Response.json({ sessions: [] }));
-    expect(await screen.findByRole("heading", { name: "7日間無料で続きを解く" })).toBeVisible();
+    expect(await screen.findByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
     expect(frame.style.minHeight).toBe("720px");
   });
 

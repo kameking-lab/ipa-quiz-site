@@ -8,8 +8,11 @@ import { ShareButtons } from "@/components/ShareButtons";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import { buildOrgNode, buildWebPageNode } from "@/lib/seo/structured-data";
+import { PLAN_OFFER } from "@/lib/billing/plan-offer";
+import { ExamPlanSummary } from "@/components/billing/MonthlyOffer";
 
 const PAGE_URL = `${SITE_BASE_URL}/about`;
+const monthlyPrice = PLAN_OFFER.priceYen.toLocaleString("ja-JP");
 const PAGE_DESCRIPTION =
   "過去問AIは、IPA・FP・電気・医療・福祉・不動産等の公開過去問を資格ごとに学べるサービスです。各問題に公式出典を表示し、無料の学習機能と月額プランを提供しています。";
 
@@ -158,12 +161,17 @@ export default function AboutPage() {
         <p>
           過去問AI は IPA 情報処理技術者試験の学習機会を広げることを目的とした
           <strong>教育貢献プロジェクト</strong>として運営されています。
-          個別問題・原紙・保存済み履歴の閲覧と復習は無料です。連続演習はログインなしでも1日10問まで無料で、日本時間0時に更新されます。履歴の同期などは無料ログインで利用できます。
+          個別問題・原紙・保存済み履歴の閲覧と復習は無料です。連続演習はログインなしでも1日{PLAN_OFFER.freeDaily}問まで無料で、日本時間0時に更新されます。履歴の同期などは無料ログインで利用できます。
         </p>
         <p>
-          対象の連続演習を回数制限なく使う月額プランは税込980円で毎月自動更新され、期間末解約を予約できます。
+          有料プランでは対象の演習を回数制限なく利用できます。
           {aiAccessClaimsEnabled() && <> {AI_QUOTA_COPY}</>}
         </p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li><strong>月額（毎月更新）</strong>は、対象の方なら初回{PLAN_OFFER.trialDays}日間無料です。無料期間後は月額{monthlyPrice}円（税込）で毎月自動更新します。いつでも解約できます。</li>
+          <li><strong>試験日まで</strong>は、無料体験なしで申込時に{monthlyPrice}円（税込）をお支払いいただきます。<ExamPlanSummary />試験日までに更新日を迎える場合も同額です。</li>
+        </ul>
+        <p>受付状況や詳しい内容は<Link href="/billing" className="underline">料金・プランの案内</Link>をご覧ください。</p>
         <p className="text-xs text-zinc-500 dark:text-zinc-400">
           返金・解約の条件と販売者情報の開示（ご請求があれば遅滞なく開示）は
           <Link href="/billing/terms" className="underline">月額プランの条件</Link>をご確認ください。法令上の権利は制限しません。

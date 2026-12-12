@@ -11,6 +11,7 @@ import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
 import { firstCheckoutExamDate, publishedExamSessions } from "@/lib/billing/exam-end";
 import { getExamSchedule } from "@/lib/study-plan/schedule-server";
 import { examSignupState } from "@/lib/billing/subscription/exam-signups";
+import { paywallCountdown } from "@/lib/billing/paywall-countdown";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "使う期間を選ぶ", robots: { index: false, follow: false } };
@@ -51,12 +52,13 @@ export default async function StartCheckoutPage({ searchParams }: { searchParams
   const examCode = target?.pathname.startsWith("/q/") ? target.pathname.split("/")[2] : target?.searchParams.get("exam");
   const exam = ALL_QUIZ_EXAM_CODES.find(code => code === examCode);
   const now = new Date();
+  const today = jstDateString(now);
   const firstExamDate = firstCheckoutExamDate(now, config.examFullMonth);
   const examSignupsOpen = await examSignupState(config) === "open";
-  const officialDates = !limitSource && examSignupsOpen && exam
-    ? publishedExamSessions((await getExamSchedule(exam)).sessions, firstExamDate, exam)
-    : undefined;
-  return <AutoCheckout terms={monthlyTerms(config)} returnTo={back} fallback={fallback} today={jstDateString(now)}
-    firstExamDate={firstExamDate} trialDays={trialDays} exam={exam} officialDates={officialDates} quotedAt={now.toISOString()}
+  const schedule = !limitSource && examSignupsOpen && exam ? await getExamSchedule(exam) : undefined;
+  const officialDates = schedule ? publishedExamSessions(schedule.sessions, firstExamDate, exam) : undefined;
+  const officialPlanDisplayDate = schedule ? paywallCountdown(exam, today, null, schedule.sessions)?.date : undefined;
+  return <AutoCheckout terms={monthlyTerms(config)} returnTo={back} fallback={fallback} today={today}
+    firstExamDate={firstExamDate} trialDays={trialDays} exam={exam} officialDates={officialDates} officialPlanDisplayDate={officialPlanDisplayDate} quotedAt={now.toISOString()}
     examFullMonth={config.examFullMonth} examSignupsOpen={examSignupsOpen} testMode={config.mode === "stripe-test"} limitSource={limitSource} />;
 }

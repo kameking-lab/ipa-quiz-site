@@ -7,6 +7,15 @@ export const PAYWALLED_SELECTOR = `.${PAYWALLED_CLASS}`;
 export const PRACTICE_PAYWALL_VERSION = "trial_first_v1";
 export const LIMIT_DEFAULT_PLAN = "monthly_trial";
 
+const EXAM_FIRST_WITHIN_DAYS = 7;
+
+export function planDisplayOrder(showExam: boolean, daysUntilExam?: number) {
+  if (!showExam) return "monthly_only";
+  return daysUntilExam !== undefined && daysUntilExam >= 0 && daysUntilExam <= EXAM_FIRST_WITHIN_DAYS ? "exam_first" : "monthly_first";
+}
+
+export type PlanDisplayOrder = ReturnType<typeof planDisplayOrder>;
+
 export type LimitSource = "limit" | typeof PRACTICE_PAYWALL_VERSION;
 
 /** A tab opened before rollout carries only from=limit. Keep its return path without attributing a new offer. */

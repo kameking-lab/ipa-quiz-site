@@ -19,7 +19,7 @@ describe("monthly purchase copy and status", () => {
     expect(screen.getByRole("combobox", { name: "試験の回" })).toHaveValue("first");
     expect(screen.getByRole("radio", { name: "試験日まで" })).toHaveAccessibleDescription(/今日\s*980円\s*（合計980円）\s*。\s*試験後の\s*12月19日\s*に自動終了。/);
     const monthly = screen.getByRole("radio", { name: "毎月更新" });
-    expect(monthly).toHaveAccessibleDescription(/初回7日間無料（アカウント・カード\s*各1回\s*）。\s*無料が終わる日に\s*980円\s*、以後毎月\s*980円\s*を自動更新。期間内の解約は請求なし。/);
+    expect(monthly).toHaveAccessibleDescription(/初回7日間無料ですべての演習を利用できます（アカウント・カード\s*各1回\s*）。無料期間後は月額\s*980円\s*（税込）で毎月自動更新。いつでも解約できます。期間内の解約は請求なし。/);
     expect(screen.getByRole("radio", { name: "毎月更新" })).not.toBeChecked();
     fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
     await waitFor(() => expect(replace).toHaveBeenCalledWith("https://checkout.stripe.com/c/pay/cs_test_fixture"));

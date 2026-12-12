@@ -11,7 +11,7 @@
 
 import { inject, track } from "@vercel/analytics";
 import { nativeClient } from "@/mobile/shared/contracts";
-import type { PaywallStep } from "@/lib/billing/paywall";
+import type { PaywallStep, PlanDisplayOrder } from "@/lib/billing/paywall";
 import type { StudyReviewReason } from "@/lib/sharing/milestones";
 
 export type AnalyticsEvent =
@@ -22,7 +22,7 @@ export type AnalyticsEvent =
   | { name: "quiz_complete"; exam: string; total: number; accuracy: number }
   | { name: "copilot_send"; exam: string; premium: boolean; actionId?: string }
   | { name: "copilot_limit_reached"; remaining: 0 }
-  | { name: "pricing_view"; source: "home" | "upsell" | "direct" }
+  | { name: "pricing_view"; source: "home" | "upsell" | "direct"; plan_order?: PlanDisplayOrder }
   | { name: "email_signup"; source: "pricing" | "upsell-dialog" | "other"; plan?: string }
   | { name: "streak_milestone"; days: 3 | 7 | 14 | 30 | 100 }
   | { name: "exam_select"; exam: string }

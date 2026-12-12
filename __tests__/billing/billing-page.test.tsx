@@ -1,10 +1,14 @@
 // @vitest-environment node
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-const mocks = vi.hoisted(() => ({ status: vi.fn(), identity: vi.fn(), config: { mode: "stripe-live", enabled: true, termsVersion: "approved", priceYen: 980, freeDaily: 10 } }));
+const mocks = vi.hoisted(() => ({
+  status: vi.fn(), identity: vi.fn(), examSignupState: vi.fn(),
+  config: { mode: "stripe-live", enabled: true, termsVersion: "approved", priceYen: 980, freeDaily: 10, examFullMonth: true },
+}));
 vi.mock("@/lib/billing/runtime", () => ({ billingIdentity: mocks.identity }));
 vi.mock("@/lib/billing/subscription/runtime", () => ({ monthlyRuntime: () => ({ service: { status: mocks.status } }) }));
 vi.mock("@/lib/billing/subscription/config", async importOriginal => ({ ...await importOriginal<typeof import("@/lib/billing/subscription/config")>(), monthlyConfig: () => mocks.config }));
+vi.mock("@/lib/billing/subscription/exam-signups", () => ({ examSignupState: mocks.examSignupState }));
 import BillingPage from "@/app/billing/page";
 import BillingTermsPage from "@/app/billing/terms/page";
 const page = async (returnTo?: string) => renderToStaticMarkup(await BillingPage({ searchParams: Promise.resolve(returnTo ? { returnTo } : {}) }));
@@ -12,16 +16,25 @@ const text = (html: string) => html.replace(/<[^>]*>/g, "");
 beforeEach(() => {
   vi.clearAllMocks(); mocks.config.enabled = true;
   mocks.identity.mockResolvedValue("alice");
+  mocks.examSignupState.mockResolvedValue("open");
   mocks.status.mockResolvedValue({ entitled: false, canManage: false, subscription: null, trialDays: 7 });
 });
-describe("monthly billing page: one button, one line of terms", () => {
-  it("keeps the required subscription terms in one line and sends the button straight to checkout", async () => {
+describe("billing page plan comparison", () => {
+  it("shows the two plans and carries the return path to plan selection", async () => {
     const html = await page("/q/ap/2023-spring/am/1");
-    for (const required of ["申し込む", "月額980円（税込）", "初回7日間無料", "毎月自動更新", "解約は契約管理から", "条件・特商法表示"]) expect(text(html)).toContain(required);
-    expect(html).toContain('aria-label="月額プランに申し込む"');
+    for (const required of ["月額（毎月更新）", "初回7日間無料", "月額980円（税込）", "毎月自動更新", "いつでも解約できます", "解約は契約管理から",
+      "試験日まで何問でも解けます", "試験後は自動更新せず、次の更新日に終了します", "無料体験はなく、申込時に980円（税込）", "条件・特商法表示"]) expect(text(html)).toContain(required);
+    expect(html).toContain('aria-label="プランを選ぶ"');
     expect(html).toContain('href="/billing/start?returnTo=%2Fq%2Fap%2F2023-spring%2Fam%2F1"');
     expect(html).toContain('href="/billing/terms"');
     expect(html).toContain('aria-describedby="monthly-price-amount monthly-terms"');
+  });
+  it("offers monthly only while exam signups are paused", async () => {
+    mocks.examSignupState.mockResolvedValue("paused");
+    const html = await page();
+    expect(text(html)).toContain("月額（毎月更新）");
+    expect(text(html)).not.toContain("試験日まで");
+    expect(html).toContain('href="/billing/start"');
   });
   it("groups links to the full seller disclosure, terms and privacy beside the offer", async () => {
     const html = await page();
