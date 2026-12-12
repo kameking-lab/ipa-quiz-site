@@ -1,0 +1,2 @@
+- kikai-seizu3-2025-late-gakka-019 ／ 運動を伝える。 → 運動を伝達する。
+- kikai-seizu3-2025-late-gakka-023 ／ 工作機械のことをいう。 → 工作機械のことである。
