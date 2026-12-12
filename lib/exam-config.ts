@@ -4452,7 +4452,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     { session: "dokugeki-nougyou", urlSlug: "dokugeki-nougyou", expectedQuestions: 50, label: "農業用品目", categories: ["毒物及び劇物に関する法規", "基礎化学", "毒物及び劇物の性質、貯蔵、識別及びその他取扱方法"] },
     { session: "dokugeki-tokutei", urlSlug: "dokugeki-tokutei", expectedQuestions: 50, label: "特定品目", categories: ["毒物及び劇物に関する法規", "基礎化学", "毒物及び劇物の性質、貯蔵、識別及びその他取扱方法"] },
   ],
-  seasons: ["annual"], yearRange: { start: 2022, end: 2025 },
+  seasons: ["annual"], yearRange: { start: 2022, end: 2026 },
 },
   "dokugeki-tokyo": {
   code: "dokugeki-tokyo", nameFull: "毒物劇物取扱者試験（東京都）", urlSlug: "dokugeki-tokyo", level: "specialist",
