@@ -1,0 +1,1 @@
+照合不可（問題PDF未取得・正答のみ確認済み）。令和7年度技術士第一次試験の部門共通基礎科目で、農業部門の基礎と同じ30問を参照する。正答番号と選択肢キーは公式正答表の1ページ目と一致した。問題文・選択肢・空欄・図・数式・単位・記号は、公式問題PDFとの直接照合が未完了。[公式問題PDF](https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf) · [公式正答表](https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1) · [農業部門の基礎の照合記録](pe-first-agriculture-2025a-kiso-full.md)

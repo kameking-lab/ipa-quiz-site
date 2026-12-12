@@ -1,0 +1,1 @@
+照合不可（2026年度実施・令和9年度採用の高校公民に対応する問題データが `origin/main` に0問）。[公式問題PDF](https://www.pref.hiroshima.lg.jp/uploaded/attachment/676673.pdf)と[公式採点基準PDF](https://www.pref.hiroshima.lg.jp/uploaded/attachment/676701.pdf)の掲載を確認した。`data/questions/kyoin-hiroshima/release-papers.json` の2026年度分は教職教養と小学校・小学部の教科専門。

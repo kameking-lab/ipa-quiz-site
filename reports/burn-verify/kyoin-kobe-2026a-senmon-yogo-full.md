@@ -1,0 +1,1 @@
+照合不可（2026年度実施・2027年度採用の養護教諭専門に対応する問題データが `origin/main` に0問）。[公式問題PDF](https://www.city.kobe.lg.jp/documents/85876/18_yougo.pdf)と[公式正答・配点表PDF（解答番号1〜40）](https://www.city.kobe.lg.jp/documents/85876/18yougo_kaitou.pdf)の掲載を確認した。`data/questions/kyoin-kobe/release-papers.json` の2026年度分は教職・一般教養、小学校専門、小学校英語コース独自問題。

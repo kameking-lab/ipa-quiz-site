@@ -1,0 +1,1 @@
+照合不可（問題PDF未取得・正答のみ確認済み）。令和7年度技術士第一次試験の部門共通適性科目15問は、正答番号と選択肢キーが公式正答表の2ページ目と一致した。問題文・選択肢・空欄・図・記号は、公式問題PDFとの直接照合が未完了。[公式問題PDF](https://www.engineer.or.jp/c_topics/011/attached/attach_11457_2.pdf) · [公式正答表](https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=2)
