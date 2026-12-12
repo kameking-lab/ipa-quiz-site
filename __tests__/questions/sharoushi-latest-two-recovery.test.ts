@@ -17,7 +17,13 @@ import ready from "@/data/questions/sharoushi/remaining-verified-20261011.json";
 
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 const kana = ["ア", "イ", "ウ", "エ", "オ"];
-const verified2026: Record<string, string> = {
+const verified: Record<string, string> = {
+  "sharoushi-2025-annual-rousai-q8": "C",
+  "sharoushi-2025-annual-koyou-q2": "D",
+  "sharoushi-2025-annual-koyou-q6": "A",
+  "sharoushi-2025-annual-koyou-q7": "A",
+  "sharoushi-2025-annual-koyou-q8": "E",
+  "sharoushi-2025-annual-ippan-q5": "B",
   "sharoushi-2026-annual-ippan-q5": "A",
   "sharoushi-2026-annual-ippan-q8": "B",
   "sharoushi-2026-annual-kounen-q4": "D",
@@ -61,18 +67,18 @@ describe("Sharoushi saved-original recovery", () => {
     expect(new Set([...baseline.publicIds, ...baseline.pendingPr.originals, ...owned]).size).toBe(140);
   });
 
-  it("keeps the remaining unresolved questions out of public routes and sitemap", () => {
+  it("preserves historical holds separately from the newly sourced public questions", () => {
     expect(recovered).toHaveLength(2);
     const publicIds = new Set(ALL_QUESTIONS.map(q => q.id));
     const sitemapIds = new Set(getSitemapQuestions().map(q => q.id));
     for (const question of [...recovered, ...held] as Question[]) {
       expect(question.needsReview).toBe(true);
       expect(isPracticeReadyQuestion(question)).toBe(false);
-      if (!Object.hasOwn(verified2026, question.id)) {
-        expect(publicIds.has(question.id)).toBe(false);
-        expect(sitemapIds.has(question.id)).toBe(false);
-        expect(findQuestionByRoute(ALL_QUESTIONS, {exam: "sharoushi", yearSeason: `${question.year}-annual`, section: question.session, qnum: `q${question.qNumber}`})).toBeUndefined();
-      }
+      expect(publicIds.has(question.id)).toBe(true);
+      expect(sitemapIds.has(question.id)).toBe(true);
+      const published = findQuestionByRoute(ALL_QUESTIONS, {exam: "sharoushi", yearSeason: `${question.year}-annual`, section: question.session, qnum: `q${question.qNumber}`});
+      expect(published?.officialAnswerNumber).toBe(verified[question.id]);
+      expect(published?.needsReview).toBe(false);
       expect(Object.keys(question.choices ?? {})).toEqual(kana);
       expect(Object.keys(question.choiceExplanations ?? {})).toEqual(kana);
     }
@@ -86,28 +92,28 @@ describe("Sharoushi saved-original recovery", () => {
     const stopped = manifest.rows.filter(q => !q.recoveredPayload);
     expect(stopped.map(q => q.id).sort()).toEqual(["sharoushi-2025-annual-ippan-q5", "sharoushi-2026-annual-ippan-q5"]);
     for (const row of stopped) {
-      if (!Object.hasOwn(verified2026, row.id)) expect(publicIds.has(row.id)).toBe(false);
+      expect(publicIds.has(row.id)).toBe(true);
       expect(recovered.some(q => q.id === row.id)).toBe(false);
     }
     expect(manifest.externalSendStoppedChoices).toHaveLength(3);
     expect(manifest.additionalSameReasonStopsPreserved).toEqual(["sharoushi-2025-annual-koyou-q2:dated-manual", "sharoushi-2026-annual-kounen-q4:E-period"]);
   });
 
-  it("fills the four verified gaps with official answers and complete explanations", () => {
-    const paper = SHAROUSHI_QUESTIONS.filter(q => q.year === 2026);
-    expect(paper).toHaveLength(70);
-    for (const [id, answer] of Object.entries(verified2026)) {
-      const matches = paper.filter(q => q.id === id);
+  it("fills the ten verified gaps with official answers and complete explanations", () => {
+    for (const year of [2025, 2026]) expect(SHAROUSHI_QUESTIONS.filter(q => q.year === year)).toHaveLength(70);
+    for (const [id, answer] of Object.entries(verified)) {
+      const matches = SHAROUSHI_QUESTIONS.filter(q => q.id === id);
       expect(matches, id).toHaveLength(1);
 
       const [question] = matches;
       expect(question.officialAnswerNumber, id).toBe(answer);
       expect(question.answer, id).toBe(kana["ABCDE".indexOf(answer)]);
       expect(Object.keys(question.choiceExplanations ?? {}), id).toEqual(kana);
+      expect(Object.values(question.choiceExplanations ?? {}).every(Boolean)).toBe(true);
       expect(isPracticeReadyQuestion(question), id).toBe(true);
       expect(findQuestionByRoute(ALL_QUESTIONS, {
         exam: "sharoushi",
-        yearSeason: "2026-annual",
+        yearSeason: `${question.year}-annual`,
         section: question.session,
         qnum: `q${question.qNumber}`,
       })?.id).toBe(id);
