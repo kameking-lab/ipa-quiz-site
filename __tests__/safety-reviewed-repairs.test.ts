@@ -51,8 +51,19 @@ describe("source-reviewed safety repairs", () => {
       expect(get(paper, number).prompt).toMatch(/内に入れる.*組合せ/);
     }
     expect(get("emkohyo-20260217", 12).prompt).toBe("局所振動障害に関する次の記述のうち、誤っているものはどれか。");
+    expect(get("emkohyo-EM20261801", 2).prompt).toMatch(/［㋑］.*［㋺］.*［㋩］/u);
     expect(get("cskohyo-CS20251904", 4).prompt).toContain("1×10¹² Ω");
-    expect(get("emkohyo-EM20261801", 12).choices[1]!.text).toContain("aₓ²＋aᵧ²＋a_z²");
+    const vibration = loadExamPaper("emkohyo-EM20261801")!.find((q) => q.number === 12)!;
+    const axisSum = "a_x²＋a_y²＋a_z²";
+    expect(vibration.presentation?.choices[1]?.text).toContain(`a_hv＝√（${axisSum}）`);
+    expect(vibration.explanation).toContain(`a_hv＝√（${axisSum}）`);
+    expect(vibration.choiceExplanation?.choices[1]?.reason).toContain(`√(${axisSum})`);
+    const dependabilityChoices = get("cskohyo-CS20261901", 5).choices;
+    expect(dependabilityChoices[0]!.text).toContain("（t₁,t₂）");
+    expect(dependabilityChoices[4]!.text).toContain("（t₁,t₂）");
+    const faultTree = loadExamPaper("cskohyo-CS20261901")![22]!;
+    expect(faultTree.presentation?.prompt).toContain("P_T = P_A（P_B + P_C + P_D）");
+    expect(faultTree.choiceExplanation?.correctChoice).toBe(3);
     const em15 = get("emkohyo-EM20261807", 15).figures;
     expect(em15.find((f) => f.src.endsWith("text-q15-p10-fig2.webp"))!.width).toBe(454);
     expect(em15.map((f) => f.alt)).toEqual(["問15・選択肢1の図表", "問15・選択肢2の図表", "問15・選択肢3の図表", "問15・選択肢5の図表"]);
