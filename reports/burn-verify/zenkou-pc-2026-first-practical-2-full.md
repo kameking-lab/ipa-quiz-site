@@ -1,0 +1,1 @@
+照合不可（origin/mainに第51回2級実技の1課題のデータがない）。公式冊子で表・グラフの作成条件、表の最小値・最大値・合計・増減率、積み上げ棒グラフの完成例、採点基準を確認。[問題](https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=40)・[採点基準](https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=42)・[解答例](https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=43)

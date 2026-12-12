@@ -12,9 +12,9 @@
       "1級・プログラミングの基礎知識"
     ],
     "difficulty": 2,
-    "question": "次の流れ図は2分探索法のアルゴリズムを表している。①〜⑤の空欄を埋めて、流れ図を完成させなさい。",
+    "question": "次の流れ図は2分探索法のアルゴリズムを表している。①〜⑤の空欄を埋めて、流れ図を完成させなさい。\n\n探索対象のデータは配列 D(1)〜D(N) に昇順に格納されている。変数 KEY に入力された探索値が見つかったら配列内の位置を出力し、見つからなかったら「見つからない！」と表示する。\n\n流れ図中の「￥」は整数の商を求める記号である。例えば「P ￥ 10」は P を10で割った商を表す。ループ開始端の式は繰返しの終了条件を示す。\n\n探索範囲の下限を LOW、上限を HIGH とすると、中央の位置は MID＝（LOW＋HIGH）÷2（整数値）で求められる。この位置にある配列の値と探索値を比較する。探索値の方が大きければ MID より上限側を、小さければ下限側を次の探索範囲として、比較を繰り返す。",
     "answer": "① LOW\n② HIGH\n③ MID\n④ LOW\n⑤ HIGH",
-    "explanation": "LOWとHIGHが探索範囲の下限・上限で、中央の添字がMID。中央と探索値を比較し、探索値が大きければLOWを、小さければHIGHを更新する。",
+    "explanation": "探索範囲の下限 LOW は1、上限 HIGH は N で初期化する。両端の和を2で割った整数の商が中央の添字 MID になる。D(MID) が KEY より小さければ左半分と中央を除けるので LOW を MID＋1 に、大きければ右半分と中央を除けるので HIGH を MID−1 に更新する。",
     "hasImage": true,
     "officialQuestionLabel": "大問1",
     "sourceExamSession": "第76回 1級・プログラミングの基礎知識",
@@ -24,13 +24,17 @@
     "license": "ZENKOU-owner-decision",
     "lastUpdated": "2026-11-19",
     "imageUrls": [
-      "/images/questions/zenkou-joho/76-joho-programming-p30-01.webp"
+      "/question-assets/zenkou-joho/76-joho-programming-p30-q01.webp",
+      "/question-assets/zenkou-joho/76-joho-programming-p30-q01-example.webp"
     ],
     "imageAltTexts": [
-      "大問1の原文と流れ図またはプログラム。"
+      "2分探索の流れ図。変数と式に①〜⑤の空欄がある。",
+      "探索値が10のときの3回の比較で、探索範囲の両端と中央の位置がどう変わるかを示す図。"
     ],
     "modelAnswer": "① LOW\n② HIGH\n③ MID\n④ LOW\n⑤ HIGH",
-    "scoringCriteria": "公式解答を表示し、解答を自己確認する。"
+    "modelAnswerAuthority": "official",
+    "officialAnswerExample": true,
+    "scoringCriteria": "公式の配点は各空欄4点、計20点。論理的に正しく、余計な繰返しや代入がなければ別解も認められる。"
   },
   {
     "id": "zenkou-joho-2026-early-joho-programming-q02-02",
@@ -45,9 +49,9 @@
       "1級・プログラミングの基礎知識"
     ],
     "difficulty": 2,
-    "question": "次の流れ図は、2つの既約分数を入力し、分母の最大公約数を求めて通分するものである。①〜⑤の空欄を埋めて、流れ図を完成させなさい。",
+    "question": "2つの既約分数 b/a と d/c を入力し、ユークリッドの互除法で分母の最大公約数 GCD を求め、通分した結果を表示する。①〜⑤の空欄を埋めて、流れ図を完成させなさい。\n\nLCM は2つの分母の最小公倍数を表す。関数 func(a, c) は、a と c を引数に取り、最大公約数を返す。ループ開始端に書かれた条件を満たしたら繰返しを終える。\n\nユークリッドの互除法では、大きい方の自然数を小さい方で割り、余りがあれば小さい方と余りの組で割り算を続ける。割り切れたときの除数が最大公約数になる。この流れ図では同じ処理を引き算で行う。",
     "answer": "① a×c\n② a\n③ ＝\n④ p－q\n⑤ q－p",
-    "explanation": "分母a、cの積を最大公約数で割るとLCMになる。互除法を引き算で行う関数は、pとqが等しくなるまで大きい方から小さい方を引く。",
+    "explanation": "分母 a と c の積を GCD で割ると LCM になる。b/a は分子と分母に LCM/a を掛けるので、新しい分子 r は b×LCM/a になる。互除法では、大きい方から小さい方を引いても最大公約数は変わらない。p＞q なら p を p−q に、p＜q なら q を q−p に更新し、p＝q になったらその値を返す。",
     "hasImage": true,
     "officialQuestionLabel": "大問2",
     "sourceExamSession": "第76回 1級・プログラミングの基礎知識",
@@ -57,13 +61,15 @@
     "license": "ZENKOU-owner-decision",
     "lastUpdated": "2026-11-19",
     "imageUrls": [
-      "/images/questions/zenkou-joho/76-joho-programming-p31-02.webp"
+      "/question-assets/zenkou-joho/76-joho-programming-p31-q02.webp"
     ],
     "imageAltTexts": [
-      "大問2の原文と流れ図またはプログラム。"
+      "通分の主処理と最大公約数を返す関数 func(a, c) の流れ図。式や終了条件に①〜⑤の空欄がある。"
     ],
     "modelAnswer": "① a×c\n② a\n③ ＝\n④ p－q\n⑤ q－p",
-    "scoringCriteria": "公式解答を表示し、解答を自己確認する。"
+    "modelAnswerAuthority": "official",
+    "officialAnswerExample": true,
+    "scoringCriteria": "公式の配点は各空欄4点、計20点。論理的に正しく、余計な繰返しや代入がなければ別解も認められる。"
   },
   {
     "id": "zenkou-joho-2026-early-joho-programming-q03-03",
@@ -78,9 +84,9 @@
       "1級・プログラミングの基礎知識"
     ],
     "difficulty": 2,
-    "question": "奇数nを入力したとき、n次の魔方陣を作成する。①〜⑤の空欄を埋めて、流れ図を完成させなさい。",
+    "question": "1から n² までの異なる整数を正方形に並べ、縦・横・斜めの合計がすべて等しくなるようにしたものを n 次の魔方陣という。奇数 n を入力して n 次の魔方陣を作るプログラムについて、①〜⑤の空欄を埋めて、流れ図を完成させなさい。\n\nループ開始端では、変数＝初期値、終値、増分の順に繰返しを指定する。`j % n` は j を n で割った余りを表す。配列宣言では n×n の2次元配列 a を確保し、左上のマスを a(1, 1) とする。\n\n**考え方**\n\n（1）1行目の中央に1を入れる（図(a)）。\n（2）次の数を右斜め上のマスに順に入れる。\n（3）枠の外に出たら、反対側の端に入れる（図(b)の2、図(c)の4）。\n（4）進む先に数が入っていたら、現在のマスのすぐ下に入れる（図(d)の6）。この場合、入れようとしている数を n で割った余りは1になる。\n（5）n² まで繰り返す。\n\n**ヒント**\n\ni. 1行目の中央は y＝1、x＝(n＋1)/2 である。\nii. 右上へ進むには、x を1増やし、y を1減らす。\niii. 上端を越えたかは y の値で判断する。\niv. 右端を越えたかは x の値で判断する。",
     "answer": "① y＋1\n② x＋1\n③ y－1\n④ n\n⑤ 1",
-    "explanation": "通常は右上へ進み、右端を超えたら列1、上端を超えたら行nへ戻る。次に入れる値をnで割った余りが1のときは、右上ではなく現在位置の1行下へ進む。",
+    "explanation": "最初の1は1行目の中央に置く。値 j を置くときは、通常は列 x を1増やし、行 y を1減らして右上へ進む。右端を越えたら列1に、上端を越えたら行 n に移る。j を n で割った余りが1のときは右上のマスが埋まっているので、列はそのままで行 y を1増やす。",
     "hasImage": true,
     "officialQuestionLabel": "大問3",
     "sourceExamSession": "第76回 1級・プログラミングの基礎知識",
@@ -96,7 +102,9 @@
       "大問3の原文と流れ図またはプログラム。"
     ],
     "modelAnswer": "① y＋1\n② x＋1\n③ y－1\n④ n\n⑤ 1",
-    "scoringCriteria": "公式解答を表示し、解答を自己確認する。"
+    "modelAnswerAuthority": "official",
+    "officialAnswerExample": true,
+    "scoringCriteria": "公式の配点は各空欄4点、計20点。論理的に正しく、余計な繰返しや代入がなければ別解も認められる。"
   },
   {
     "id": "zenkou-joho-2026-early-joho-programming-q04-04",
@@ -111,9 +119,9 @@
       "1級・プログラミングの基礎知識"
     ],
     "difficulty": 2,
-    "question": "シンプソン法を利用して定積分の近似値を求める。①〜⑤の空欄を埋めて、プログラムを完成させなさい。",
+    "question": "シンプソン法で定積分 ∫₀¹ 4/(x²＋1) dx の近似値を求める。①〜⑤の空欄を埋めて、プログラムを完成させなさい。区分の幅はキーボードから入力した分割数を基に設定する。\n\n```c\n#include <stdio.h>\n#define f(x) 4.0 / (x * x + 1.0)\n\nint main(void)\n{\n    int n, ①, k;\n    double x, y0, y1, y2, h, ②;\n\n    while (1) {\n        printf(\"分割数を入力(0で終了)\\n\");\n        scanf(\"%d\", &n);\n\n        if (n == 0) {/*終了条件*/\n            ③;\n        }\n        else if (n < 0) {/*再入力*/\n            continue;\n        }\n\n        kubun = 2 * n;\n        h = 1.0 / (double) ④;\n        x = 0.0;\n        menseki = 0.0;\n\n        for (k = 1; k < kubun; k += 2) {\n            y0 = f(x);\n            x += h;\n            y1 = f(x);\n            x += h;\n            y2 = f(x);\n\n            ⑤ += h * (y0 + 4.0 * y1 + y2) / 3.0;\n        }\n\n        printf(\"面積=%.10f\\n\", menseki);\n    }\n\n    return 0;\n}\n```\n\nヒント。等間隔に取った3点 (x₀, f(x₀))、(x₁, f(x₁))、(x₂, f(x₂)) を通る2次曲線で関数を近似する。区分の幅を h とすると、x₀ から x₂ までの面積は (h/3) × {f(x₀)＋4f(x₁)＋f(x₂)} で近似できる。",
     "answer": "① kubun\n② menseki\n③ break\n④ kubun\n⑤ menseki",
-    "explanation": "区間を2n個に分け、刻み幅は1.0をkubunで割って求める。分割数0でbreakし、各区間の加重和をmensekiに足し込む。",
+    "explanation": "区間 [0, 1] を2n個に分けるので、区分数を入れる変数は kubun、幅 h は 1.0/kubun になる。分割数に0が入力されたら break で入力ループを抜ける。各回で隣り合う2区分について、3点の関数値を1：4：1で重み付けして h/3 を掛け、その面積を menseki に加える。",
     "hasImage": true,
     "officialQuestionLabel": "大問4",
     "sourceExamSession": "第76回 1級・プログラミングの基礎知識",
@@ -123,13 +131,15 @@
     "license": "ZENKOU-owner-decision",
     "lastUpdated": "2026-11-19",
     "imageUrls": [
-      "/images/questions/zenkou-joho/76-joho-programming-p33-04.webp"
+      "/question-assets/zenkou-joho/76-joho-programming-p33-q04.webp"
     ],
     "imageAltTexts": [
-      "大問4の原文と流れ図またはプログラム。"
+      "幅 h で区切った積分区間と、3点を通る2次曲線で求めるシンプソン法の近似面積の図。"
     ],
     "modelAnswer": "① kubun\n② menseki\n③ break\n④ kubun\n⑤ menseki",
-    "scoringCriteria": "公式解答を表示し、解答を自己確認する。"
+    "modelAnswerAuthority": "official",
+    "officialAnswerExample": true,
+    "scoringCriteria": "公式の配点は各空欄4点、計20点。論理的に正しく、余計な繰返しや代入がなければ別解も認められる。"
   },
   {
     "id": "zenkou-joho-2026-early-joho-programming-q05-05",
@@ -144,24 +154,20 @@
       "1級・プログラミングの基礎知識"
     ],
     "difficulty": 2,
-    "question": "与えられた文字列の文字数を求め、小文字を大文字に変換して表示する。①〜⑤の空欄を埋めて、プログラムを完成させなさい。",
+    "question": "与えられた文字列の文字数を求め、アルファベットの小文字を大文字に変換して表示する。①〜⑤の空欄を埋めて、プログラムを完成させなさい。\n\n```c\n#include <stdio.h>\nint mojisu(char *);\nvoid henkan(char *);\n\nint main(void)\n{\n    char moji[] = \"Tokyo Osaka Nagoya\";\n    int nagasa;\n\n    printf(\"文字列は %s\\n\", moji);\n\n    nagasa = ①;\n    printf(\"文字列は %d\\n\", nagasa);\n\n    henkan(moji);\n    printf(\"変換後は %s\\n\", moji);\n\n    return 0;\n}\n\nint mojisu(char *m)\n{\n    int i;\n\n    i = 0;\n    while (② != '\\0') {\n        i++;\n        m++;\n    }\n\n    return ③;\n}\n\nvoid henkan(④ *m)\n{\n    while (*m != '\\0') {\n        if ((*m >= 'a') && (*m <= 'z')) {\n            *m = *m - ('a' - 'A');\n        }\n        ⑤;\n    }\n}\n```",
     "answer": "① mojisu(moji)\n② *m\n③ i\n④ char\n⑤ m++",
-    "explanation": "mojisuはポインタで終端文字まで走査し、カウントiを返す。変換関数はcharへのポインタで1文字ずつ小文字を大文字に変え、m++で次に進む。",
-    "hasImage": true,
+    "explanation": "mojisu(moji) に文字列の先頭を渡す。関数 mojisu は *m が終端文字 \\0 になるまでの文字を数え、カウント i を返す。henkan の引数は char 型へのポインタで、*m が 'a'〜'z' のときだけ対応する大文字に変換する。文字を変換したかどうかにかかわらず m++ で次の文字へ進む。",
+    "hasImage": false,
     "officialQuestionLabel": "大問5",
     "sourceExamSession": "第76回 1級・プログラミングの基礎知識",
     "sourcePdfUrl": "https://zenkoukyo.or.jp/web/content/uploads/76joho_kekka.pdf#page=34",
     "sourceAnswerUrl": "https://zenkoukyo.or.jp/web/content/uploads/76joho_kekka.pdf#page=59",
-    "sourceAttribution": "出典：公益社団法人全国工業高等学校長協会 2026年度 第76回 1級・プログラミングの基礎知識 大問5。図表は公式PDFから切り出し、解説は過去問AI作成。",
+    "sourceAttribution": "出典：公益社団法人全国工業高等学校長協会 2026年度 第76回 1級・プログラミングの基礎知識 大問5。解説は過去問AI作成。",
     "license": "ZENKOU-owner-decision",
     "lastUpdated": "2026-11-19",
-    "imageUrls": [
-      "/images/questions/zenkou-joho/76-joho-programming-p34-05.webp"
-    ],
-    "imageAltTexts": [
-      "大問5の原文と流れ図またはプログラム。"
-    ],
     "modelAnswer": "① mojisu(moji)\n② *m\n③ i\n④ char\n⑤ m++",
-    "scoringCriteria": "公式解答を表示し、解答を自己確認する。"
+    "modelAnswerAuthority": "official",
+    "officialAnswerExample": true,
+    "scoringCriteria": "公式の配点は各空欄4点、計20点。論理的に正しく、余計な繰返しや代入がなければ別解も認められる。"
   }
 ]
