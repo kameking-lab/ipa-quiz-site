@@ -54,6 +54,10 @@ describe("教員採用試験の教科専門", () => {
       ["senmon-yogo", "34315-1-24---1433-4-"],
       ["senmon-eiyo", "34123352133222-52--5"],
       ["senmon-chu-bijutsu", "-12-4---536-42-53512"],
+      ["senmon-ko-kogyo-denki", "4432123321"],
+      ["senmon-ko-kogyo-kenchiku", "3314251313"],
+      ["senmon-ko-kogyo-kagaku", "2534134-31"],
+      ["senmon-ko-kogyo-design", "3345342535"],
       ["senmon-ko-butsuri", "31645224"],
       ["senmon-ko-kagaku", "-5755261"],
       ["senmon-ko-seibutsu", "1-523--6"],
@@ -67,6 +71,12 @@ describe("教員採用試験の教科専門", () => {
       ).filter(([, answer]) => answer !== undefined);
       expect(keys).toEqual(official);
     }
+  });
+
+  it("岐阜の工業では共通問題と機械系の公開番号を区別する", () => {
+    const keys = (session: string) => gifu.filter(q => q.session === session).map(q => [q.qNumber, q.answer]);
+    expect(keys("senmon-ko-kogyo")).toEqual([[15, "ア"], [16, "エ"], [17, "エ"], [18, "ウ"], [19, "エ"], [20, "オ"]]);
+    expect(keys("senmon-ko-kogyo-kikai")).toEqual([[22, "エ"], [24, "エ"], [25, "イ"], [27, "ウ"], [28, "エ"], [29, "オ"]]);
   });
 
   it("岐阜の高校商業は解答番号21の複数正答を保持する", () => {
