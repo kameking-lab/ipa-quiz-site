@@ -826,7 +826,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
       { session: "senmon", urlSlug: "senmon", expectedQuestions: 80, label: "専門試験（行政区分）", categories: ["政治学", "行政学", "憲法", "行政法", "民法（総則・物権）", "民法（債権・親族・相続）", "ミクロ経済学", "マクロ経済学", "財政学・経済事情", "経営学", "国際関係", "社会学", "心理学", "教育学", "英語（基礎）", "英語（一般）"] },
       { session: "senmon-ringaku", urlSlug: "senmon-ringaku", expectedQuestions: 40, label: "専門試験（林学区分）", categories: ["森林資源", "森林環境", "森林政策", "林業経済", "造林", "森林経理", "森林計測", "森林土壌", "森林保護", "樹木生理", "林木育種", "森林生態", "林業作業", "林道工学", "木材加工", "木材科学", "治山", "森林水文"] },
     ], "seasons": ["annual"], "yearRange": { start: 2024, end: 2026 }},
-  "kokka-sogo-in": {"code": "kokka-sogo-in", "nameFull": "国家公務員採用総合職試験（院卒者試験）", "urlSlug": "kokka-sogo-in", "level": "specialist", "sessions": [{"session": "kiso", "urlSlug": "kiso", "expectedQuestions": 30, "label": "基礎能力試験", "categories": ["判断推理", "数的推理", "資料解釈"]}], "seasons": ["annual"], "yearRange": {"start": 2026, "end": 2026}},
+  "kokka-sogo-in": {"code": "kokka-sogo-in", "nameFull": "国家公務員採用総合職試験（院卒者試験）", "urlSlug": "kokka-sogo-in", "level": "specialist", "sessions": [{"session": "kiso", "urlSlug": "kiso", "expectedQuestions": 30, "label": "基礎能力試験", "categories": ["文章理解", "判断推理", "数的推理", "資料解釈", "時事", "情報"]}], "seasons": ["annual"], "yearRange": {"start": 2024, "end": 2026}},
   "toukei1": {"code": "toukei1", "nameFull": "統計検定1級", "urlSlug": "toukei1", "level": "specialist", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 5, "label": "統計数理（記述式）", "categories": ["推定・モデル選択", "十分統計量・漸近分布", "回帰分析・相関係数", "仮説検定・検出力", "確率分布・最尤推定"]}, {"session": "practical", "urlSlug": "practical", "expectedQuestions": 15, "label": "統計応用（記述式）", "categories": ["標本調査・層化抽出", "多変量正規分布・コレスキー分解", "因子分析・因子回転", "重回帰・残差回帰", "無作為化回答法・最尤推定", "ポアソン分布・ハードルモデル", "打切り回帰・トービットモデル", "ARCHモデル・条件付き分散", "品質管理・工程能力指数", "マルコフ連鎖・尤度比検定", "最小二乗・バイアスと分散", "順位和検定・検出力", "ポアソン・ガンマ共役モデル", "生存時間分析・競合リスク", "多重検定・FWER"]}], "seasons": ["annual"], "yearRange": {"start": 2025, "end": 2025}},
   literas: {"code": "literas", "nameFull": "Literas（リテラス）論理言語力検定", "urlSlug": "literas", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 3, "label": "社会理解力の公式例題", "categories": ["2級・社会理解力", "3級・社会理解力"]}], "seasons": ["published"], "yearRange": { start: 2025, end: 2025 }},
   "kogai-01": {"code": "kogai-01", "nameFull": "公害防止管理者 公害総論", "urlSlug": "kogai-01", "level": "specialist", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 15, "label": "公害総論", "categories": ["ダイオキシン類", "リスクマネジメント", "二酸化炭素排出量", "公害の歴史", "公害苦情件数", "公害関係法令", "公害防止管理者制度", "土壌汚染と地盤沈下", "地下水質", "有害大気汚染物質", "浮遊粒子状物質", "環境基本法", "環境基本計画", "環境基準", "産業廃棄物の再生利用"]}], "seasons": ["annual"], "yearRange": {"start": 2022, "end": 2026}},
@@ -4466,6 +4466,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
   "homusho-senmonshokuin": {
     code: "homusho-senmonshokuin", nameFull: "法務省専門職員（人間科学）採用試験", urlSlug: "homusho-senmonshokuin", level: "advanced",
     sessions: [
+      { session: "kiso", urlSlug: "kiso", expectedQuestions: 30, label: "基礎能力試験", categories: ["基礎能力試験"] },
         { session: "psychology", urlSlug: "psychology", expectedQuestions: 20, label: "専門試験（矯正心理専門職の必須問題）", categories: ["認知心理学", "学習心理学", "感情心理学", "人格心理学", "心理検査", "発達心理学", "社会心理学", "臨床心理学", "心理統計"] },
 
       { session: "senmon", urlSlug: "senmon", expectedQuestions: 40, label: "専門試験（法務教官・保護観察官・矯正心理専門職の共通問題）", categories: ["心理学", "教育学", "社会福祉", "社会学"] },
@@ -4503,6 +4504,10 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     sessions: [
         { session: "kyotsu", urlSlug: "kyotsu", expectedQuestions: 10, label: "第1次選考 教職教養", categories: ["教育法規", "教育心理", "特別支援教育", "生徒指導"] },
         { session: "senmon", urlSlug: "senmon", expectedQuestions: 20, label: "第1次選考 教科専門（小学校）", categories: ["国語", "社会", "算数・数学", "理科", "技術", "保健体育", "家庭科", "英語", "教育課程"] },
+        { session: "senmon-chu-sugaku", urlSlug: "senmon-chu-sugaku", expectedQuestions: 30, label: "第1次選考 教科専門（中高共通・中学校数学）", categories: ["中学校・数学"] },
+        { session: "senmon-chu-rika", urlSlug: "senmon-chu-rika", expectedQuestions: 20, label: "第1次選考 教科専門（中学校・理科）", categories: ["中学校・理科"] },
+        { session: "senmon-tokushi", urlSlug: "senmon-tokushi", expectedQuestions: 5, label: "第1次選考 教科専門（特別支援学校・独自問題）", categories: ["特別支援学校"] },
+        { session: "senmon-ko-sugaku", urlSlug: "senmon-ko-sugaku", expectedQuestions: 3, label: "第1次選考 教科専門（高等学校数学・独自問題）", categories: ["高等学校・数学"] },
     ], seasons: ["annual"], yearRange: { start: 2025, end: 2025 },
 },
   "kyoin-gunma": {
@@ -4522,7 +4527,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
             session: "senmon",
             urlSlug: "senmon",
             expectedQuestions: 5,
-            label: "教科専門（中学校・英語）",
+            label: "教科専門",
             categories: ["中学校・英語"],
         },
         {
@@ -4562,6 +4567,11 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     sessions: [
       { session: "kyotsu", urlSlug: "kyotsu", expectedQuestions: 22, label: "第1次選考 教職教養", categories: ["教育法規", "教育課程", "教育心理", "学習評価", "特別支援教育", "学校保健", "生徒指導"] },
       { session: "senmon", urlSlug: "senmon", expectedQuestions: 59, label: "教科専門（小学校・小学部）", categories: ["小学校専門・国語", "小学校専門・社会", "小学校専門・算数", "小学校専門・理科", "小学校専門・生活", "小学校専門・音楽", "小学校専門・図画工作", "小学校専門・家庭", "小学校専門・体育", "小学校専門・外国語"] },
+      { session: "senmon-chu-sugaku", urlSlug: "senmon-chu-sugaku", expectedQuestions: 26, label: "教科専門（中高共通・中学校数学）", categories: ["中学校・数学"] },
+      { session: "senmon-ko-sugaku", urlSlug: "senmon-ko-sugaku", expectedQuestions: 10, label: "教科専門（高等学校数学・独自問題）", categories: ["高等学校・数学"] },
+      { session: "senmon-ko-joho", urlSlug: "senmon-ko-joho", expectedQuestions: 16, label: "教科専門（高等学校・情報）", categories: ["高等学校・情報"] },
+      { session: "senmon-ko-shogyo", urlSlug: "senmon-ko-shogyo", expectedQuestions: 21, label: "教科専門（高等学校・商業）", categories: ["高等学校・商業"] },
+      { session: "senmon-eiyo", urlSlug: "senmon-eiyo", expectedQuestions: 20, label: "教科専門（栄養）", categories: ["栄養"] },
       { session: "kyoshoku-sho", urlSlug: "kyoshoku-sho", expectedQuestions: 19, label: "教職教養（小学校・養護・栄養）", categories: ["教育法規", "教育課程", "教育心理", "教育原理", "特別支援教育", "学校保健", "生徒指導"] },
       { session: "kyoshoku-chuko", urlSlug: "kyoshoku-chuko", expectedQuestions: 19, label: "教職教養（中学校・高等学校）", categories: ["教育法規", "教育課程", "教育心理", "教育原理", "特別支援教育", "学校保健", "生徒指導"] },
     ],
@@ -4573,6 +4583,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "kyotsu", urlSlug: "kyotsu", expectedQuestions: 50, label: "教職・一般教養", categories: ["教育法規", "教育施策", "生徒指導", "教育史", "教育心理", "特別支援教育", "国語", "算数・数学", "社会", "美術", "音楽", "保健体育", "理科", "英語", "技術", "家庭科", "資料解釈", "判断推理", "数的推理"] },
         { session: "senmon", urlSlug: "senmon", expectedQuestions: 76, label: "専門（小学校）", categories: ["教育課程", "国語", "算数・数学", "社会", "理科", "音楽", "美術", "保健体育", "家庭科", "英語"] },
         { session: "senmon-shogakko-eigo", urlSlug: "senmon-shogakko-eigo", expectedQuestions: 73, label: "専門（小学校・英語コースの独自問題）", categories: ["英語"] },
+        { session: "senmon-youchien", urlSlug: "senmon-youchien", expectedQuestions: 69, label: "専門教科（幼稚園）", categories: ["教育法規", "幼稚園教育要領", "特別支援教育", "学校安全", "幼児理解", "自然との関わり", "造形表現", "教育史"] },
+        { session: "senmon-tokushi", urlSlug: "senmon-tokushi", expectedQuestions: 45, label: "専門教科（特別支援学校）", categories: ["教育法規", "特別支援教育", "教育課程"] },
     ], seasons: ["annual"], yearRange: { start: 2022, end: 2026 },
 },
   "kyoin-kochi": {
@@ -4587,10 +4599,21 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     sessions: [
         { session: "kyotsu", urlSlug: "kyotsu", expectedQuestions: 15, label: "教職教養（小・中・義務・特支）", categories: ["教育法規", "教育課程", "生徒指導", "教育史", "教育施策", "特別支援教育", "教育心理"] },
         { session: "kyotsu-koko", urlSlug: "kyotsu-koko", expectedQuestions: 10, label: "教職教養（高校）", categories: ["教育法規", "教育課程", "学校安全", "生徒指導", "教育施策"] },
-        { session: "senmon", urlSlug: "senmon", expectedQuestions: 26, label: "専門教科（小学校）", categories: ["社会", "算数・数学", "理科", "音楽", "図画工作", "家庭科", "英語", "教育課程"] },
-        { session: "senmon-shakai", urlSlug: "senmon-shakai", expectedQuestions: 19, label: "専門教科（中学校・社会）", categories: ["地理", "歴史", "公民"] },
-        { session: "senmon-sugaku", urlSlug: "senmon-sugaku", expectedQuestions: 14, label: "専門教科（中学校・数学）", categories: ["算数・数学", "教育課程"] },
+        { session: "senmon", urlSlug: "senmon", expectedQuestions: 54, label: "専門教科（小学校）", categories: ["国語", "社会", "算数・数学", "理科", "音楽", "図画工作", "体育", "家庭科", "英語", "教育課程"] },
+        { session: "senmon-shakai", urlSlug: "senmon-shakai", expectedQuestions: 42, label: "専門教科（中学校・社会）", categories: ["地理", "歴史", "公民"] },
+        { session: "senmon-sugaku", urlSlug: "senmon-sugaku", expectedQuestions: 32, label: "専門教科（中学校・数学）", categories: ["算数・数学", "教育課程"] },
         { session: "ippan", urlSlug: "ippan", expectedQuestions: 30, label: "一般教養（高校）", categories: ["教育法規", "教育施策", "国語", "社会", "算数・数学", "理科", "英語"] },
+        { session: "senmon-rika", urlSlug: "senmon-rika", expectedQuestions: 30, label: "専門教科（中学校・理科）", categories: ["生物", "物理", "地学", "化学", "理科教育"] },
+        { session: "senmon-yougo", urlSlug: "senmon-yougo", expectedQuestions: 68, label: "専門教科（養護教諭）", categories: ["養護教諭の職務", "健康観察", "健康診断", "現代的健康課題", "保健教育"] },
+        { session: "senmon-eiyou", urlSlug: "senmon-eiyou", expectedQuestions: 55, label: "専門教科（栄養教諭）", categories: ["食育", "学校給食"] },
+        { session: "senmon-eigo", urlSlug: "senmon-eigo", expectedQuestions: 13, label: "専門教科（中学校・英語）", categories: ["英作文", "外国語科教育"] },
+        { session: "senmon-hotai", urlSlug: "senmon-hotai", expectedQuestions: 69, label: "専門教科（中学校・保健体育）", categories: ["体育分野", "保健分野", "学習指導要領"] },
+        { session: "senmon-chu-gijutsu", urlSlug: "senmon-chu-gijutsu", expectedQuestions: 28, label: "専門教科（中学校・技術）", categories: ["材料と加工の技術", "生物育成の技術", "エネルギー変換の技術", "情報の技術", "学習指導要領"] },
+        { session: "senmon-kokugo", urlSlug: "senmon-kokugo", expectedQuestions: 11, label: "専門教科（中学校・国語）", categories: ["文法", "教育課程"] },
+        { session: "senmon-ongaku", urlSlug: "senmon-ongaku", expectedQuestions: 35, label: "専門教科（中学校・音楽）", categories: ["鑑賞", "器楽", "教育課程"] },
+        { session: "senmon-bijutsu", urlSlug: "senmon-bijutsu", expectedQuestions: 34, label: "専門教科（中学校・美術）", categories: ["教育課程", "表現", "鑑賞", "デザイン・工芸"] },
+        { session: "senmon-katei", urlSlug: "senmon-katei", expectedQuestions: 41, label: "専門教科（中学校・家庭）", categories: ["教育課程", "住生活", "消費生活・環境", "家族・家庭生活", "食生活", "衣生活"] },
+        { session: "senmon-tokushi", urlSlug: "senmon-tokushi", expectedQuestions: 42, label: "専門教科（特別支援学校）", categories: ["教育法規", "教育課程", "特別支援教育"] },
     ], seasons: ["annual"], yearRange: { start: 2024, end: 2026 },
 },
   "kyoin-nagasaki": {

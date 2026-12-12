@@ -62,7 +62,10 @@ describe("LQ3 existing manuscript adoption", () => {
         count += reasons!.length;
         expect(question.originalPdf).toMatch(/^https:\/\/www\.engineer\.or\.jp\//);
         expect(question.answerPdf).toMatch(/#page=\d+$/);
-        expect(question.presentation?.prompt).toBe(question.text);
+        const editorialNote = question.id === "gijutsushi1-oyo-2025-annual-senmon-q12"
+          ? "\n\n（注）冊子の「芳香族炭化水素」は「芳香族化合物」と読み替えてください。"
+          : "";
+        expect(question.presentation?.prompt).toBe(question.text + editorialNote);
         if (!question.referenceOnly) {
           expect(question.presentation?.choices).toHaveLength(5);
           expect(gradeExamAnswer(question, question.correctChoice)).toBe("correct");
@@ -89,6 +92,21 @@ describe("LQ3 existing manuscript adoption", () => {
     view.unmount();
     render(<ExamQuestionPlayer {...props} />);
     expect(screen.getByRole("heading", {name:"正解"})).toBeInTheDocument();
+  });
+
+  // 令和7年度 技術士第一次試験 Ⅲ専門科目 正答表（問1〜35の順）
+  // https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf
+  it.each([
+    ["pe-first-environment-2025", "31514335523141325332454235442532122"], // p.21
+    ["pe-first-information-2025", "32545114313521443522343131214431344"], // p.18
+    ["pe-first-marine-2025", "34245141315123143545223455315534154"], // p.4
+  ])("grades all 35 questions in %s against the official key", (examId, key) => {
+    const questions = loadExamPaper(examId)!;
+    expect(questions).toHaveLength(35);
+    questions.forEach((question, index) => {
+      expect(question.number).toBe(index + 1);
+      expect(gradeExamAnswer(question, Number(key[index])), question.id).toBe("correct");
+    });
   });
 
   it("grades information Q25 from the official key and keeps its source figures", () => {

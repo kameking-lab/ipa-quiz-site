@@ -143,6 +143,8 @@ describe("測量士補 private staging (sokuryoshiho)", () => {
     expect(q12.question).toContain("2.5 mm√S");
     expect(q12.explanation).toContain("4.1 mm");
     expect(q12.explanation).toContain("2.5√2.2≒3.71 mm");
+    const publicFigure = path.join(ROOT, "public", "images", "questions", "sokuryoshiho", "2026-q12-fig.webp");
+    expect(sha256(readFileSync(publicFigure))).toBe(q12.images?.[0]?.sha256);
   });
 
   it("marks the underlined parts of 2026 No.25 explicitly", () => {

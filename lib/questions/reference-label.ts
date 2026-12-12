@@ -7,7 +7,7 @@ function documentUrl(url: string): string {
 /** Describe the document's role, without treating an answer key as a textbook. */
 export function questionReferenceLabel(q: Pick<Question, "exam" | "sourcePdfUrl" | "sourceAnswerUrl">, url: string): string {
   const value = documentUrl(url);
-  if (q.exam === "zenkou-pc" && /^https:\/\/zenkoukyo\.or\.jp\/web\/content\/uploads\/(?:43|45|47)pc_data\.zip$/.test(value)) {
+  if (q.exam === "zenkou-pc" && /^https:\/\/zenkoukyo\.or\.jp\/web\/content\/uploads\/(?:43|45|47|51)pc_data\.zip$/.test(value)) {
     return "1級実技の公式データ（ZIP）";
   }
   if (value === documentUrl(q.sourcePdfUrl)) {

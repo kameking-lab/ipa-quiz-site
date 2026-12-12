@@ -166,10 +166,11 @@ export const SC_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "ウ": "IP アドレスAを攻撃元とするサービス妨害攻撃",
       "エ": "IPアドレスAを攻撃元とするパスワードリスト攻撃"
     },
-    "answer": "エ",
-    "explanation": "送信元Aから、宛先が未使用IPアドレスであるSYN/ACKパケットが大量に観測される状況は、Aがマルウェア感染などによりDoS攻撃の攻撃元として活動している兆候と解釈できます。Aが意図的にSYN/ACKパケットを大量生成し、ネットワークリソースや自身のシステムリソースを消費することで、広義のサービス妨害攻撃とみなされます。",
+    "answer": "ア",
+    "explanation": "SYN/ACKはTCPの接続要求に対する応答です。接続要求を出すはずのない未使用IPアドレスにAから大量の応答が届いているため、バックスキャッタが観測されたと考えられます。Aは応答を返している側であり、サービス妨害攻撃の標的と推定できます。",
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_sc_am2_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_ans.pdf",
     "license": "IPA-public"
   },
   {

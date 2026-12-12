@@ -1,11 +1,10 @@
-// Reuse dates only for identical resolved records (including corrections). Bootstrap
-// changed records from the commits that last changed their source object or patch.
+// Keep verified dates for unchanged records and date changed records from their source history.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import ts from "typescript";
 import { getQuestionCorpus } from "@/lib/questions/corpus-files";
 import { getRecordedLastUpdatedISO } from "@/lib/questions/last-updated";
-import { paperHash, questionPapers, type ContentDates } from "@/lib/seo/question-content-date";
+import { contentDay, paperHash, questionContentHash, questionPapers, type ContentDates } from "@/lib/seo/question-content-date";
 import snapshot from "@/lib/seo/question-content-dates.json";
 
 const output = "lib/seo/question-content-dates.json";
@@ -14,18 +13,29 @@ const corpus = getQuestionCorpus();
 const papers = questionPapers(corpus.staticCodes().flatMap(exam => corpus.staticExam(exam)));
 const manifest: ContentDates = {};
 const pending = new Set<string>();
+const refresh = new Map<string, { hash: string; hashes: string[]; previousPositions: Map<string | null, number> }>();
 for (const [key, paper] of papers) {
   const hash = paperHash(paper);
-  if (previous[key]?.hash === hash) manifest[key] = previous[key];
-  else {
-    for (const q of paper) pending.add(q.id);
-    manifest[key] = { hash, dates: [] };
+  const stored = previous[key];
+  // Each fingerprint includes the ID. Keep it even for verified papers so
+  // an edit or insertion cannot invalidate the dates of the other records.
+  const hashes = paper.map(questionContentHash);
+  if (stored?.hash === hash) {
+    const { dates, added } = stored;
+    manifest[key] = { hash, dates, ...(added === undefined ? {} : { added }), recordHashes: hashes };
+    continue;
   }
+  const previousPositions = new Map(stored?.recordHashes?.map((fingerprint, i) => [fingerprint, i]));
+  paper.forEach((q, i) => {
+    if (!previousPositions.has(hashes[i])) pending.add(q.id);
+  });
+  refresh.set(key, { hash, hashes, previousPositions });
 }
 const sourceDates = new Map<string, string>();
 const addedDates = new Map<string, string>();
+const dirtyIds = new Set<string>();
 function git(...args: string[]) {
-  return execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  return execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"], maxBuffer: 64 * 1024 * 1024 });
 }
 function sourceRecord(node: ts.ObjectLiteralExpression, ast: ts.SourceFile) {
   for (const property of node.properties) {
@@ -37,6 +47,25 @@ function sourceRecord(node: ts.ObjectLiteralExpression, ast: ts.SourceFile) {
   // Some corrections are stored as { "question-id": { explanation: ... } }.
   const parent = node.parent;
   return ts.isPropertyAssignment(parent) && ts.isStringLiteralLike(parent.name) ? { id: parent.name.text, idLine: undefined } : undefined;
+}
+
+function sourceRanges(file: string, source: string) {
+  if (!Array.from(source.matchAll(/["']([\p{L}\p{N}_-]+)["']/gu), match => match[1]).some(id => pending.has(id))) return [];
+  const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, file.endsWith(".json") ? ts.ScriptKind.JSON : ts.ScriptKind.TS);
+  const ranges: { id: string; idLine?: number; start: number; end: number; node: ts.ObjectLiteralExpression }[] = [];
+  function visit(node: ts.Node) {
+    if (ts.isObjectLiteralExpression(node)) {
+      const record = sourceRecord(node, ast);
+      if (record && pending.has(record.id)) {
+        ranges.push({ ...record, start: ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1,
+          end: ast.getLineAndCharacterOfPosition(node.end).line + 1, node });
+        return;
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(ast);
+  return ranges;
 }
 
 function readSourceDates() {
@@ -54,26 +83,29 @@ function readSourceDates() {
       revisions.set(line, dates);
     }
   }
-  const dirty = new Set(git("diff", "--name-only", "HEAD", "--", "data/questions").trim().split("\n"));
-  for (const file of git("ls-files", "data/questions").trim().split("\n")) {
+  const tracked = new Set(git("ls-tree", "-r", "--name-only", "HEAD", "--", "data/questions").trim().split("\n"));
+  const dirty = new Set([
+    ...git("diff", "--name-only", "--no-renames", "HEAD", "--", "data/questions").trim().split("\n"),
+    ...git("ls-files", "--others", "--exclude-standard", "--", "data/questions").trim().split("\n"),
+  ].filter(file => /\.(json|ts)$/.test(file)));
+  for (const file of new Set([...tracked, ...dirty])) {
+    if (!/\.(json|ts)$/.test(file)) continue;
     const days = revisions.get(file);
-    if (!days?.some(Boolean) || dirty.has(file)) continue;
-    const source = readFileSync(file, "utf8");
-    if (!Array.from(source.matchAll(/["']([\p{L}\p{N}_-]+)["']/gu), match => match[1]).some(id => pending.has(id))) continue;
-    const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, file.endsWith(".json") ? ts.ScriptKind.JSON : ts.ScriptKind.TS);
-    const ranges: { id: string; idLine?: number; start: number; end: number }[] = [];
-    function visit(node: ts.Node) {
-      if (ts.isObjectLiteralExpression(node)) {
-        const record = sourceRecord(node, ast);
-        if (record && pending.has(record.id)) {
-          ranges.push({ ...record, start: ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1, end: ast.getLineAndCharacterOfPosition(node.end).line + 1 });
-          return;
-        }
+    if (!days?.some(Boolean) && !dirty.has(file)) continue;
+    // Match record locations to the same revision used by blame.
+    const workingSource = existsSync(file) ? readFileSync(file, "utf8") : "";
+    const source = dirty.has(file) ? (tracked.has(file) ? git("show", `HEAD:${file}`) : "") : workingSource;
+    const ranges = sourceRanges(file, source);
+    if (dirty.has(file)) {
+      // Compare each object or correction by ID, including objects added to or removed from the file.
+      const working = new Map(sourceRanges(file, workingSource).map(({ id, node }) => [id, node.getText()]));
+      for (const { id, node } of ranges) {
+        if (working.get(id) !== node.getText()) dirtyIds.add(id);
+        working.delete(id);
       }
-      ts.forEachChild(node, visit);
+      for (const id of working.keys()) dirtyIds.add(id);
     }
-    visit(ast);
-    if (!ranges.length) continue;
+    if (!ranges.length || !days?.some(Boolean)) continue;
     const oneDate = new Set(days).size === 1;
     const lineDates: string[] = [];
     if (!oneDate) {
@@ -106,17 +138,40 @@ function packDays(days: (string | null)[]) {
   const first = days[0];
   return first && days.every(date => date === first) ? first : days;
 }
-for (const [key, paper] of papers) {
-  if (previous[key] === manifest[key]) continue;
-  const days = paper.map(q => {
+let unresolved = 0;
+for (const [key, { hash, hashes, previousPositions }] of refresh) {
+  const paper = papers.get(key)!;
+  const stored = previous[key];
+  const needsDate: string[] = [];
+  const records = paper.map((q, i) => {
+    const fingerprint = hashes[i];
+    const index = previousPositions.get(fingerprint);
+    const added = contentDay(stored?.added, index) ?? addedDates.get(q.id) ?? null;
+    if (index !== undefined) {
+      return { fingerprint, modified: contentDay(stored?.dates, index) ?? null, added };
+    }
+    const source = sourceDates.get(q.id);
     const recorded = getRecordedLastUpdatedISO(q)?.slice(0, 10);
-    return [sourceDates.get(q.id), recorded].filter(Boolean).sort().at(-1) ?? null;
+    // Only known working-tree changes invalidate a recorded date.
+    if (dirtyIds.has(q.id)) {
+      needsDate.push(q.id);
+      return { fingerprint: null, modified: null, added };
+    }
+    const modified = [source, recorded].filter(Boolean).sort().at(-1) ?? null;
+    return { fingerprint, modified, added };
   });
-  manifest[key].dates = packDays(days);
-  const added = paper.map(q => addedDates.get(q.id) ?? null);
-  if (added.some(Boolean)) manifest[key].added = packDays(added);
+  const added = records.map(record => record.added);
+  const dates = {
+    dates: packDays(records.map(record => record.modified)),
+    ...(added.some(Boolean) ? { added: packDays(added) } : {}),
+    recordHashes: records.map(record => record.fingerprint),
+  };
+  manifest[key] = needsDate.length
+    ? { ...dates, pending: needsDate }
+    : { hash, ...dates };
+  unresolved += needsDate.length;
 }
 // One entry per paper keeps review diffs local when a question is corrected.
 const lines = Object.keys(manifest).sort().map(key => `  ${JSON.stringify(key)}: ${JSON.stringify(manifest[key])}`);
 writeFileSync(output, "{\n" + lines.join(",\n") + "\n}\n");
-console.log(`Verified ${papers.size} papers; refreshed source dates for ${pending.size} records.`);
+console.log(`Verified ${papers.size} papers; checked source dates for ${pending.size} records (${unresolved} pending).`);

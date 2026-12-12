@@ -47,11 +47,12 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "ウ": "集中型 DBMSを導入するか、分散型 DBMSを導入するかによって内容が変わる。",
       "エ": "対象世界の情報構造を抽象化して表現したものである。"
     },
-    "answer": "イ",
+    "answer": "エ",
     "explanation": "概念データモデルは、特定のデータベース実装技術に依存せず、現実世界や業務に存在する情報（エンティティとその関連性）を抽象的に表現するものです。これにより、データ構造をビジネス要件に基づいて理解・設計できます。",
     "explanationCoverage": "full",
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_am2_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -596,7 +597,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
     "category": "障害回復",
     "topicTags": [],
     "difficulty": 3,
-    "question": "4台の磁気ディスクで構成された RAID6 のディスクアレイシステムがあり、パリティの計算方法は次のとおりである。磁気ディスク2と磁気ディスク3が故障したとき、データブロック A1, A2 を復元するのに必要なデータブロックの組合せとして、適切なものはどれか。ここで、パリティの計算方法では“データブロック X”の内容を“X”で示し、④は排他的論理和を示す。",
+    "question": "4台の磁気ディスクで構成された RAID6 のディスクアレイシステムがあり、パリティの計算方法は次のとおりである。磁気ディスク2と磁気ディスク3が故障したとき、データブロック A1, A2 を復元するのに必要なデータブロックの組合せとして、適切なものはどれか。ここで、パリティの計算方法では“データブロック X”の内容を“X”で示し、⊕は排他的論理和を示す。",
     "choices": {
       "ア": "B1, Ap, Av",
       "イ": "B1, Ap, Bv",

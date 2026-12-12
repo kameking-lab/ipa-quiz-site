@@ -3,6 +3,7 @@ import { TAKKEN_2025_QUESTIONS } from "@/data/questions/takken/2025";
 import { TAKKEN_2026_QUESTIONS } from "@/data/questions/takken/2026";
 import { KANRI_EIYOSHI_QUESTIONS } from "@/data/questions/kanri-eiyoshi";
 import eikenQuestions from "@/data/questions/eiken2/2026-session2.json";
+import naganoQuestions from "@/data/questions/kyoin-nagano/release-papers.json";
 import { isAcceptedAnswer } from "@/lib/questions/answers";
 import { choiceDisplayLabel, formatQuestionAnswerForDisplay, questionChoiceLabels } from "@/lib/questions/display";
 import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
@@ -10,6 +11,7 @@ import { shuffleChoices } from "@/lib/questions/filter";
 import { practiceSessionCoverageLabel, practiceSessionLabel } from "@/lib/questions/practice-session";
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
 import type { Question } from "@/lib/questions/types";
+import { buildQuestionJsonLd } from "@/lib/seo/question-jsonld";
 
 describe("printed choice labels", () => {
   const takken = TAKKEN_2025_QUESTIONS[0];
@@ -52,6 +54,41 @@ describe("printed choice labels", () => {
     expect(q.sourcePdfUrl).toContain("#page=");
     expect(choiceDisplayLabel(q, "エ")).toBe("4");
     expect(formatQuestionAnswerForDisplay(q, q.answer)).toBe("4");
+  });
+
+  it("matches the official labels on all 49 Nagano questions with at least 16 choices", () => {
+    const questions = (naganoQuestions as Question[]).filter(q => Object.keys(q.choices ?? {}).length >= 16);
+    expect(questions).toHaveLength(49);
+    for (const question of questions) {
+      const labels = Object.values(questionChoiceLabels(question));
+      const printed = question.session === "senmon-ongaku" || question.session === "senmon-yougo"
+        ? "アイウエオカキクケコサシスセソタチツテトナニヌネノ"
+        : "abcdefghijklmnopqrstuvwxyz";
+      expect(labels, question.id).toEqual([...printed.slice(0, labels.length)]);
+      expect(formatQuestionAnswerForDisplay(question, question.answer), question.id).toBe(question.officialAnswerNumber);
+    }
+  });
+
+  it.each([
+    ["chu-gijutsu-21", "テ", "s", "調べる"],
+    ["eiyou-35", "ノ", "y", "直前"],
+  ] as const)("renders Nagano %s with the same choice symbol in the explanation and JSON-LD", (id, key, printed, answerText) => {
+    const question = (naganoQuestions as Question[]).find(q => q.id === `kyoin-nagano-2026-annual-senmon-${id}`)!;
+    expect(displayQuestionExplanation(question, `正答は${key}です。選択肢「${key}」が該当する。`))
+      .toBe(`正答は${printed}です。選択肢「${printed}」が該当する。`);
+    const jsonLd = buildQuestionJsonLd({
+      question,
+      pageUrlAbs: "https://kakomon-ai.jp/q/example",
+      title: "長野県教員採用選考",
+    });
+    expect(jsonLd["@graph"][0]).toMatchObject({
+      hasPart: { acceptedAnswer: { text: `${printed}: ${answerText}` } },
+    });
+  });
+
+  it("does not apply a Nagano word bank's labels to the rest of its booklet", () => {
+    const question = (naganoQuestions as Question[]).find(q => q.id === "kyoin-nagano-2026-annual-senmon-eiyou-46")!;
+    expect(choiceDisplayLabel(question, "ア")).toBe("1");
   });
 });
 

@@ -16,6 +16,23 @@ const byPath = new Map(pool.map(q => [questionPagePath(q), q]));
 const byId = new Map(pool.map(q => [q.id, q]));
 
 describe("IPA question archive", () => {
+  it.each([
+    ["db-2025a-am1", 30],
+    ["db-2025a-am2", 25],
+    ["db-2025a-pm1", 3],
+    ["db-2025a-pm2", 2],
+    ["fe-2026cbt-kamoku-a", 20],
+    ["fe-2026cbt-kamoku-b", 6],
+  ] as const)("keeps the published range of %s playable", (prefix, count) => {
+    const questions = pool.filter(q => q.id.startsWith(prefix + "-q"));
+    expect(questions.map(q => q.qNumber).sort((a, b) => a - b))
+      .toEqual(Array.from({ length: count }, (_, i) => i + 1));
+    for (const q of questions) {
+      expect(isPracticeReadyQuestion(q), q.id).toBe(true);
+      expect(ipaArchiveDestination(questionPagePath(q)), q.id).toBeUndefined();
+    }
+  });
+
   it("keeps every playable paper slot and resolves retired questions in one step", () => {
     const failures = [];
     for (const [path, q] of byPath) {
