@@ -1,6 +1,7 @@
 import {FIELD_LABELS,sentakuParagraphs,sentakuPath} from "./sentaku-format";
 export {FIELD_LABELS,sentakuParagraphs,sentakuPath} from "./sentaku-format";
 import { z } from "zod";
+import explanations from "@/data/questions/sharoushi/sentaku/explanations.json";
 import originalData from "@/data/questions/sharoushi/sentaku/originals.json";
 
 const text = z.string().trim().min(1);
@@ -49,7 +50,24 @@ export function parseSentakuOriginals(input:unknown):SentakuQuestion[]{
  return items;
 }
 // Original fields never enter the multiple-choice practice registry or count as separate questions.
-export const SENTAKU_ORIGINALS=parseSentakuOriginals(originalData);
+// 原本の照合用ハッシュを保ち、解説だけを問題ID・空欄IDで差し替える。
+const notes: Partial<Record<string, {
+  explanation: string;
+  blanks: Partial<Record<string, string>>;
+}>> = explanations;
+
+export const SENTAKU_ORIGINALS = parseSentakuOriginals(originalData.map(question => {
+  const note = notes[question.id];
+  if (!note) return question;
+  return {
+    ...question,
+    explanation: note.explanation,
+    blanks: question.blanks.map(field => ({
+      ...field,
+      explanation: note.blanks[field.id] ?? field.explanation,
+    })),
+  };
+}));
 export const PUBLISHED_SENTAKU=SENTAKU_ORIGINALS.filter(q=>q.review.status==="approved");
 export const SENTAKU_EDITIONS=[...new Set(PUBLISHED_SENTAKU.map(q=>String(q.year)))].sort().reverse();
 
