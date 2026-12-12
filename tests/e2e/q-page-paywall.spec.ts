@@ -51,7 +51,8 @@ test("/q pages share the free 10; plan → sign-in → Checkout → back to the 
   await page.route("https://checkout.stripe.com/**", route => route.fulfill({ contentType: "text/html; charset=utf-8",
     body: `<!doctype html><html lang="ja"><meta name="viewport" content="width=device-width"><body style="font-family:sans-serif;padding:32px"><h1>Stripe Checkout（スタブ）</h1><p>e2e@example.com</p><a id="pay" href="${origin}/billing/success?order=order-e2e" style="display:block;margin-top:24px;padding:14px;background:#0a2540;color:#fff;border-radius:8px;text-align:center;text-decoration:none">申し込む</a><p style="font-size:12px">月額980円（税込）・毎月自動更新・いつでも解約可（期間末まで利用可）。返金は条件のとおり。 利用条件</p></body></html>` }));
   await page.route("**/api/billing/status?**", route => route.fulfill({ json: paid
-    ? { billingModel: "subscription", entitled: true, expiresAt: null, canManage: true, purchase: { id: "order-e2e", status: "paid", expiresAt: null } }
+    ? { billingModel: "subscription", entitled: true, expiresAt: null, canManage: true,
+      purchase: { id: "order-e2e", status: "paid", expiresAt: null, returnTo: new URL(startUrl).searchParams.get("returnTo") } }
     : { billingModel: "subscription", entitled: false, expiresAt: null, purchase: { id: "order-e2e", status: "pending", expiresAt: null } } }));
 
   // Ten different question pages, following each page's rel=next link.
@@ -76,10 +77,11 @@ test("/q pages share the free 10; plan → sign-in → Checkout → back to the 
 
   // The 11th question: the limit screen replaces the question for a person.
   await page.goto(url);
-  const plan = page.getByRole("link", { name: "無料体験の申込へ" });
+  const plan = page.getByRole("link", { name: "7日間無料で始める" });
   await expect(page.getByRole("heading", { name: "7日間無料で続きを解く" })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole("region", { name: "問題文" })).toBeHidden();
-  await expect(plan).toHaveAttribute("href", `/billing/start?returnTo=${encodeURIComponent(url)}&from=limit&paywall_version=trial_first_v1`);
+  const checkoutPath = `/billing/start?returnTo=${encodeURIComponent(url)}&from=limit&paywall_version=trial_first_v1&intent=trial`;
+  await expect(plan).toHaveAttribute("href", checkoutPath);
   await expect(page.getByText(/何問でも.*広告なし。/)).toBeVisible();
   // Anonymous and the bonus unused: the second button goes to sign-in, then the feedback form.
   const bonus = page.getByRole("link", { name: "意見を送ってあと10問" });
@@ -92,7 +94,11 @@ test("/q pages share the free 10; plan → sign-in → Checkout → back to the 
   // Tap 1: plan → (real /billing/start) → sign-in with the provider buttons only.
   await plan.tap();
   await page.waitForURL(/\/auth\/signin\?/, { timeout: 120_000 });
-  expect(new URL(page.url()).searchParams.get("callbackUrl")).toBe(`/billing/start?returnTo=${encodeURIComponent(url)}&from=limit&paywall_version=trial_first_v1`);
+  const callback = new URL(new URL(page.url()).searchParams.get("callbackUrl")!, origin);
+  expect(callback.searchParams.get("trialAttempt")).toMatch(/^[a-f0-9-]{36}$/);
+  callback.searchParams.delete("trialAttempt");
+  expect(callback.pathname + callback.search).toBe(checkoutPath);
+  await expect(page.getByRole("link", { name: "元の学習ページに戻る" })).toHaveAttribute("href", url);
   const google = page.getByRole("button", { name: /Google でログイン/ });
   await expect(google).toBeVisible({ timeout: 60_000 });
   if (process.env.E2E_PAYWALL_APPLE === "1") await expect(page.getByRole("button", { name: "Appleでサインイン" })).toBeVisible();

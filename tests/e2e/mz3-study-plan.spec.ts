@@ -183,7 +183,7 @@ test("the 10th answer is normal and only the next blocked question presents the 
   await page.getByRole("radio", { name: /正しい選択肢/ }).click();
   await expect(page.getByText("今日の無料10問はここまで")).toHaveCount(0);
   await page.getByRole("button", { name: "次の問題へ" }).click();
-  const apply = page.getByRole("link", { name: "無料体験の申込へ" });
+  const apply = page.getByRole("link", { name: "7日間無料で始める" });
   const stop = page.getByRole("link", { name: "明日また無料で10問" });
   await expect(page.getByRole("heading", { name: "7日間無料で続きを解く" })).toBeVisible();
   await expect(apply).toHaveAttribute("href", /returnTo=/);

@@ -1,4 +1,4 @@
-import { billingHref } from "@/lib/billing/quiz-return";
+import { billingHref, readTrialAttempt, safeQuizReturn } from "@/lib/billing/quiz-return";
 import { PRACTICE_PAYWALL_VERSION, readLimitSource } from "@/lib/billing/paywall";
 import { MonthlyTrialDetails, MonthlyTrialSummary } from "@/components/billing/MonthlyOffer";
 import {NativeSignInBoundary} from "@/mobile/src/NativeSignInBoundary";
@@ -57,9 +57,11 @@ export default async function SignInPage({
   if (session?.user && !reauthenticate) redirect(callbackUrl);
 
   const errorMessage = sp.error ? friendlyAuthError(sp.error) : null;
-  // On the way to Checkout: the provider buttons only, then straight on to payment.
   const forPurchase = callbackUrl === "/billing" || callbackUrl.startsWith("/billing?") || callbackUrl === "/billing/start" || callbackUrl.startsWith("/billing/start?");
   const target = new URL(callbackUrl, "https://www.kakomon-ai.jp");
+  const returnTo = forPurchase ? safeQuizReturn(target.searchParams.get("returnTo")) : null;
+  const intent = target.pathname === "/billing/start" ? target.searchParams.get("intent") : null;
+  const startsTrial = intent === "trial" && !!readTrialAttempt(target.searchParams.get("trialAttempt"));
   const limitSource = forPurchase ? readLimitSource(target.searchParams.get("from"), target.searchParams.get("paywall_version")) : undefined;
   const fromLimit = !!limitSource;
   const fromCurrentOffer = limitSource === PRACTICE_PAYWALL_VERSION;
@@ -69,6 +71,7 @@ export default async function SignInPage({
     authConfig.providers.map((p) => (typeof p === "function" ? p().id : p.id))
       .filter(id => id !== "app-review" && id !== "credentials"),
   );
+  const hasOAuth = ["google", "github", "apple"].some(id => providerIds.has(id));
 
   return (
     <NativeSignInBoundary returnTo={callbackUrl} switchAccount={switchAccount}>
@@ -82,8 +85,9 @@ export default async function SignInPage({
             {switchAccount ? "もう一度ログイン" : fromLimit ? "ログインして続ける" : forPurchase ? "ログインして決済へ" : reauthenticate ? "もう一度ログイン" : "過去問AIにログイン"}
           </h1>
           {fromLimit && <div className="mt-2 space-y-1 text-sm text-muted-foreground">
-            <MonthlyTrialSummary />
-            <MonthlyTrialDetails />
+            {intent === "exam" ? <p>ログイン後に、試験日までのプランの料金と終了日を確認できます。</p>
+              : <><MonthlyTrialSummary /><MonthlyTrialDetails /></>}
+            {startsTrial && <p>ログイン後に決済画面へ進みます。</p>}
             <p>ログインだけでは請求されません。</p>
             <Link href="/billing/terms" className="inline-block py-1 underline underline-offset-4">条件・特商法表示</Link>
           </div>}
@@ -116,13 +120,13 @@ export default async function SignInPage({
               />
               {nativeLogin&&!providerIds.has("apple")&&<p className="text-sm">アプリの通常ログインはAppleログインの設定後に利用できます。審査担当者は下の審査用ログインをご利用ください。</p>}
 
-              {providerIds.has("nodemailer") && (!forPurchase || switchAccount) && (
+              {providerIds.has("nodemailer") && (!forPurchase || switchAccount || !hasOAuth) && (
                 <>
-                  <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-wider text-muted-foreground">
+                  {hasOAuth && <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-wider text-muted-foreground">
                     <span className="h-px flex-1 bg-border" />
                     または
                     <span className="h-px flex-1 bg-border" />
-                  </div>
+                  </div>}
                   <EmailSignInForm callbackUrl={callbackUrl} clearSession={clearSession} fromCurrentOffer={fromCurrentOffer} />
                 </>
               )}
@@ -137,7 +141,7 @@ export default async function SignInPage({
                 </strong>
               </p>
               <Link
-                href={forPurchase ? billingHref(target.searchParams.get("returnTo") ?? "", limitSource) : callbackUrl.startsWith("/quiz") || callbackUrl.startsWith("/q/") ? callbackUrl : "/search"}
+                href={forPurchase ? billingHref(returnTo ?? "", limitSource) : callbackUrl.startsWith("/quiz") || callbackUrl.startsWith("/q/") ? callbackUrl : "/search"}
                 className="mt-4 inline-flex min-h-11 items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline"
               >
                 {forPurchase ? "月額プランに戻る" : "学習に戻る"}
@@ -145,6 +149,10 @@ export default async function SignInPage({
             </div>
           )}
         </div>
+
+        {returnTo && <Link href={returnTo} className="mx-auto flex min-h-11 w-fit items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
+          元の学習ページに戻る
+        </Link>}
 
         {/* Legal */}
         <p className="mt-5 text-center text-xs leading-6 text-muted-foreground">

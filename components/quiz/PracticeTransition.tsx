@@ -5,7 +5,9 @@ import { useAccountStatus } from "@/components/account/AccountNavigation";
 import { QrCode } from "lucide-react";
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { QuestionSkeleton } from "./QuestionSkeleton";
-import { saveQuizReturn } from "@/lib/billing/quiz-return";
+import { planStartHref, saveQuizReturn } from "@/lib/billing/quiz-return";
+import { createTrialCheckoutHref } from "@/lib/billing/trial-checkout-client";
+import { SiteAnchor } from "@/components/navigation/SiteLink";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { sendFunnelEvent } from "@/lib/billing/funnel-client";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
@@ -94,6 +96,7 @@ function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, o
   const accountStatus = useAccountStatus(!native);
   const [accountTrial, setAccountTrial] = useState<"available" | "unavailable" | "unknown">("unknown");
   const trial = accountStatus === "unauthenticated" ? "available" : accountStatus === "authenticated" ? accountTrial : "unknown";
+  const startTrial = !native && trial === "available";
   useEffect(() => {
     setAccountTrial("unknown");
     if (native || accountStatus !== "authenticated") return;
@@ -112,7 +115,7 @@ function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, o
   const countdown = paywallCountdown(exam, currentDay ?? today, planDate, sessions);
   const device = typeof navigator === "undefined" ? null : paywallDevice(navigator, native);
   useEffect(() => {
-    if (native || !examFullMonth) return;
+    if (native) return;
     const controller = new AbortController();
     const timeout = setTimeout(() => {
       setExamSignupsOpen(false);
@@ -126,7 +129,7 @@ function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, o
         if (!controller.signal.aborted) setExamSignupsOpen(open);
       });
     return () => { clearTimeout(timeout); controller.abort(); };
-  }, [native, examFullMonth]);
+  }, [native]);
   useEffect(() => {
     if (!exam || checkoutPlanDate) return;
     const controller = new AbortController();
@@ -170,6 +173,13 @@ function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, o
     });
     try { saveQuizReturn(window.sessionStorage, resumeHref); } catch { /* The link itself carries the return path. */ }
   };
+  function startMonthly(event: MouseEvent<HTMLAnchorElement>) {
+    start();
+    if (!startTrial || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const fallback = event.currentTarget.href;
+    void createTrialCheckoutHref(resumeHref, PRACTICE_PAYWALL_VERSION).then(href => window.location.assign(href ?? fallback));
+  }
   return <section onClickCapture={trackAction} data-native-banner-exclude aria-labelledby="practice-limit-title" className="p3-page p3-limit study-column space-y-3 pb-8">
     <div className="p3-landscape p3-hero min-h-[6.75rem]! grid-cols-[minmax(0,1fr)_4.75rem]! items-start! gap-2! overflow-hidden px-3! py-2! sm:grid-cols-[minmax(0,1fr)_5.5rem]! sm:px-4!">
       <div className="pt-2">
@@ -190,13 +200,19 @@ function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, o
       <div id={native ? undefined : "daily-limit-summary"} className="space-y-1 text-sm leading-5">
         <p className="font-semibold">何問でも解けて、広告なし。</p>
         {!native && <MonthlyTrialSummary trial={trial} />}
-        {!native && examSignupsOpen && checkoutDate && <p>申込画面で、{examDateLabel(checkoutDate)}の試験後に自動終了するプランも選べます。</p>}
+        {!native && device === "desktop" && <p>このPCで申し込めます。</p>}
+        {startTrial && accountStatus === "unauthenticated" && <p>ログイン後に決済画面へ進みます。</p>}
       </div>
     </div>
     <DailyLimitActions free={free}>
-      <MonthlyPlanLink returnTo={resumeHref} onClick={start} label={native ? "月額プランで続きを解く" : trial === "available" ? "無料体験の申込へ" : "毎月更新の申込へ"}
+      <MonthlyPlanLink returnTo={resumeHref} onClick={startMonthly} label={native ? "月額プランで続きを解く" : startTrial ? `${PLAN_OFFER.trialDays}日間無料で始める` : "毎月更新の申込へ"}
+        startTrial={startTrial}
         describedBy={native ? undefined : "daily-limit-summary monthly-terms"} limitSource={PRACTICE_PAYWALL_VERSION} keepClickInApp />
     </DailyLimitActions>
+    {!native && examSignupsOpen === true && <SiteAnchor href={planStartHref(resumeHref, PRACTICE_PAYWALL_VERSION, { intent: "exam" })}
+      data-paywall-action="upgrade" onClick={start} className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4">
+      {checkoutDate ? `${examDateLabel(checkoutDate)}の試験後に自動終了するプランを見る` : "試験後に自動終了するプランを見る"}
+    </SiteAnchor>}
     <DailyLimitConditions showTrial={trial === "available"} native={native} examFullMonth={examFullMonth && examSignupsOpen === true} examDate={checkoutDate} quotedAt={now} />
     {device === "desktop" && <div className="rounded-xl border border-border px-4">
       <button type="button" aria-expanded={qrOpen} aria-controls="paywall-qr" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4"

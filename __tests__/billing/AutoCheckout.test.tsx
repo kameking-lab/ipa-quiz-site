@@ -72,7 +72,7 @@ it.each(["purchase_email_unverified", "duplicate_purchase_google", "duplicate_pu
   const href = new URL(link.getAttribute("href")!, window.location.origin);
   expect(href.pathname).toBe("/auth/signin");
   expect(href.searchParams.get("switchAccount")).toBe("1");
-  expect(href.searchParams.get("callbackUrl")).toBe(`/billing/start?returnTo=${encodeURIComponent(returnTo)}`);
+  expect(href.searchParams.get("callbackUrl")).toBe(`/billing/start?returnTo=${encodeURIComponent(returnTo)}&intent=monthly`);
 });
 
 it("keeps the plan fallback for a checkout service error", async () => {

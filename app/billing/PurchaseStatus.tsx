@@ -67,6 +67,7 @@ export function PurchaseStatus({ order, canceled = false, closeCheckout = false,
     return () => { disposed = true; clearTimeout(timer); state.request++; state.active = false; };
   }, [check, canceled]);
   const complete = status?.purchase?.id === order && status.purchase.status === "paid" && status.entitled;
+  const purchaseReturn = status?.purchase?.id === order ? status.purchase.returnTo : null;
   useEffect(() => {
     if (!complete) return;
     notifyWebAdPurchase();
@@ -92,16 +93,15 @@ export function PurchaseStatus({ order, canceled = false, closeCheckout = false,
   // Paid: go straight back to the page the plan button was tapped on (no extra tap).
   useEffect(() => {
     if (!complete) return;
-    const savedReturn = safeQuizReturn(status?.purchase?.returnTo);
-    let back = savedReturn;
+    let tabReturn: string | null = null;
     try {
-      const orderedReturn = savedReturn ?? readQuizReturn(window.sessionStorage, Date.now(), order);
-      back = orderedReturn ?? readQuizReturn(window.sessionStorage);
-    } catch { /* Stay on the confirmation. */ }
+      tabReturn = readQuizReturn(window.sessionStorage, Date.now(), order);
+    } catch { /* Use the return path saved with the order. */ }
+    const back = tabReturn ?? safeQuizReturn(purchaseReturn);
     if (!back) return;
     sendFunnelEvent("purchase_returned");
     location.replace(back);
-  }, [complete, order, status?.purchase?.returnTo]);
+  }, [complete, order, purchaseReturn]);
   const pending = status?.purchase?.status === "pending";
   const examCancelAt = status?.subscription?.examCancelAt;
   const labels: Record<string, string> = { failed: "支払いは成立していません。", suspended: "返金手続を確認中のため利用を一時停止しています。", refunded: "返金により、この購入の利用は停止しています。", expired: "利用期間が満了しました。無料の演習・履歴は引き続き使えます。" };
@@ -110,9 +110,9 @@ export function PurchaseStatus({ order, canceled = false, closeCheckout = false,
   return <div className="space-y-5">
     <h1 className="text-2xl font-bold">{title}</h1>
     <p role="status" aria-live="polite">{!order ? "注文番号を確認できません。料金ページから契約管理をご確認ください。" : error || (complete ? "プランをご利用いただけます。学習を続けましょう。" : pending ? "確認が反映されるまで少しお待ちください。再購入は不要です。" : status?.purchase ? labels[status.purchase.status] ?? "この注文の利用状況を確認できません。再購入せずお問い合わせください。" : status ? "この注文の購入情報を確認できません。" : "購入状況を確認しています…")}</p>
-    {complete && <QuizResumeLinks order={order} primary />}
+    {complete && <QuizResumeLinks order={order} returnTo={purchaseReturn} primary />}
     {!complete && order && (!needsLogin || accountStatus !== "unauthenticated") && <button type="button" disabled={busy} className="min-h-12 rounded-xl border border-border bg-background px-4 py-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50" onClick={() => void check()}>{busy ? "確認中…" : "購入状況を再確認"}</button>}
-    {!complete && <QuizResumeLinks order={order} showLogin={needsLogin} />}
+    {!complete && <QuizResumeLinks order={order} returnTo={purchaseReturn} showLogin={needsLogin} />}
     {canceled && <p className="text-sm">画面から戻るだけで新しい請求や解約は行いません。別のタブで支払済みの場合は、上の購入状況をご確認ください。</p>}
     {order && <details className="rounded-xl border border-border p-4">
       <summary className="flex min-h-11 cursor-pointer items-center font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">注文・契約の詳細</summary>

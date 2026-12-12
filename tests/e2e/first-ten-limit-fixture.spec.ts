@@ -40,7 +40,7 @@ test("quota UI fixture: ten uninterrupted answers, then the plan offer and free 
   await expect(page.getByRole("heading", { name: "7日間無料で続きを解く" })).toBeVisible();
   expect(granted.size).toBe(10);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("ipa-quiz:history:v1")!).entries.length)).toBe(10);
-  const plan = page.getByRole("link", { name: "無料体験の申込へ", exact: true });
+  const plan = page.getByRole("link", { name: "7日間無料で始める", exact: true });
   await expect(plan).toHaveAttribute("href", /returnTo=/);
   await expect(page.getByText(/何問でも.*広告なし。/)).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);

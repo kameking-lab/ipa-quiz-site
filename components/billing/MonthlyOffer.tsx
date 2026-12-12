@@ -1,6 +1,6 @@
 import Link from "@/components/navigation/IntentLink";
 import { SiteAnchor } from "@/components/navigation/SiteLink";
-import type { ReactNode } from "react";
+import type { MouseEventHandler, ReactNode } from "react";
 import type { LimitSource } from "@/lib/billing/paywall";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { examEndTimestamp, fullMonthExamFixedDates } from "@/lib/billing/exam-end";
@@ -25,10 +25,10 @@ export function DailyLimitActions({ children, free }: { children: ReactNode; fre
   </div>;
 }
 
-export function MonthlyPlanLink({ returnTo, onClick, label, describedBy = "monthly-price-amount monthly-terms", keepClickInApp, limitSource }: {
-  returnTo: string; onClick?: () => void; label?: string; describedBy?: string; keepClickInApp?: boolean; limitSource?: LimitSource;
+export function MonthlyPlanLink({ returnTo, onClick, label, describedBy = "monthly-price-amount monthly-terms", keepClickInApp, limitSource, startTrial }: {
+  returnTo: string; onClick?: MouseEventHandler<HTMLAnchorElement>; label?: string; describedBy?: string; keepClickInApp?: boolean; limitSource?: LimitSource; startTrial?: boolean;
 }) {
-  return <SiteAnchor data-monthly-plan data-paywall-action={limitSource ? "upgrade" : undefined} data-keep-click-in-app={keepClickInApp ? "" : undefined} href={planStartHref(returnTo, limitSource)} onClick={onClick} aria-label={label ?? "月額プランに申し込む"} aria-describedby={describedBy}
+  return <SiteAnchor data-monthly-plan data-paywall-action={limitSource ? "upgrade" : undefined} data-keep-click-in-app={keepClickInApp ? "" : undefined} href={planStartHref(returnTo, limitSource, { intent: startTrial ? "trial" : undefined })} onClick={onClick} aria-label={label ?? "月額プランに申し込む"} aria-describedby={describedBy}
     className={monthlyActionClass + " bg-primary text-primary-foreground hover:bg-primary/90"}>
     {label ?? "申し込む"}
   </SiteAnchor>;

@@ -313,7 +313,7 @@ for (const native of [false, true]) {
     const limitHeading = page.getByRole("heading", { name: native ? "今日の無料10問はここまで" : "7日間無料で続きを解く" });
     await expect(limitHeading).toBeVisible();
     if (native) await expect(page.getByText(/7日間無料/)).toHaveCount(0);
-    await expect(page.getByRole("link", { name: native ? "月額プランで続きを解く" : "無料体験の申込へ", exact: true })).toHaveAttribute("href", /returnTo=/);
+    await expect(page.getByRole("link", { name: native ? "月額プランで続きを解く" : "7日間無料で始める", exact: true })).toHaveAttribute("href", /returnTo=/);
     await expect(page.getByRole("radio")).toHaveCount(0);
     expect(grants).toBeGreaterThan(0);
     await expect(page.getByText(/何問でも.*広告なし。/)).toBeVisible();

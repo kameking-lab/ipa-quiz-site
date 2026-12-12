@@ -31,7 +31,7 @@ describe("individual question pages count toward the shared daily free 10", () =
     render(<QuestionPracticeGate id="ap-2023h-am-q1" enabled><p>問題文テキスト</p></QuestionPracticeGate>);
     expect(await screen.findByRole("heading", { name: "7日間無料で続きを解く" })).toBeTruthy();
     expect(screen.getByText("問題文テキスト").closest(".paywalled-question")).toHaveAttribute("hidden");
-    expect(screen.getByRole("link", { name: /無料体験の申込へ/ })).toHaveAttribute("href", "/billing/start?returnTo=" + encodeURIComponent("/q/ap/2023-spring/am/1") + "&from=limit&paywall_version=trial_first_v1");
+    expect(screen.getByRole("link", { name: /7日間無料で始める/ })).toHaveAttribute("href", "/billing/start?returnTo=" + encodeURIComponent("/q/ap/2023-spring/am/1") + "&from=limit&paywall_version=trial_first_v1&intent=trial");
     expect(fetcher).toHaveBeenCalledWith("/api/billing/question", expect.objectContaining({ method: "POST", body: JSON.stringify({ id: "ap-2023h-am-q1", shuffle: false }) }));
     await waitFor(() => expect(funnelCalls()).toHaveLength(1));
     expect(await events()[0].text()).toBe(JSON.stringify({ event: "free_limit_reached", cohort: "web_unknown" }));
@@ -100,7 +100,7 @@ describe("return path after purchase", () => {
     expect(safeQuizReturn("/q/ap/2023-spring/am/1")).toBe("/q/ap/2023-spring/am/1");
     expect(safeQuizReturn("/quiz?mode=year&question=q1")).toBe("/quiz?mode=year&question=q1");
     expect(safeQuizReturn("/essay/pm/pm-2024-q1")).toBe("/essay/pm/pm-2024-q1");
-    for (const bad of ["/quiz?mode=year", "/billing", "/billing/start?returnTo=/q/a", "/auth/signin", "/api/funnel", "//evil.example/q", "https://evil.example/q", "/q/a#x", "/q/\\evil"]) expect(safeQuizReturn(bad)).toBeNull();
+    for (const bad of ["/quiz?mode=year", "/billing", "/billing/start?returnTo=/q/a", "/auth/signin", "/api/funnel", "//evil.example/q", "/p/..//evil.example/q", "https://evil.example/q", "/q/a#x", "/q/\\evil"]) expect(safeQuizReturn(bad)).toBeNull();
     expect(planStartHref("/q/a")).toBe("/billing/start?returnTo=%2Fq%2Fa");
     expect(planStartHref("https://evil.example")).toBe("/billing/start");
   });
@@ -108,7 +108,8 @@ describe("return path after purchase", () => {
     saveQuizReturn(sessionStorage, "/q/ap/2023-spring/am/1", Date.now(), "order-1");
     const replace = vi.fn();
     vi.stubGlobal("location", { ...window.location, replace });
-    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ billingModel: "subscription", entitled: true, expiresAt: null, purchase: { id: "order-1", status: "paid", expiresAt: null } })));
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ billingModel: "subscription", entitled: true, expiresAt: null,
+      purchase: { id: "order-1", status: "paid", expiresAt: null, returnTo: "/q/ap/2023-spring/am/2" } })));
     render(<PurchaseStatus order="order-1" testMode={false} />);
     await waitFor(() => expect(replace).toHaveBeenCalledWith("/q/ap/2023-spring/am/1"));
     expect(await events()[0].text()).toBe(JSON.stringify({ event: "purchase_returned" }));
