@@ -1,0 +1,1 @@
+- tekkin-zumen2-2024-late-gakka-b-010 ／ 問題文「配置される」→「配される」

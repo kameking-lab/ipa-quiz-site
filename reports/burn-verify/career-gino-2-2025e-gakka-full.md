@@ -1,0 +1,12 @@
+- career-gino-2-2025-early-gakka-q2 ／ 問題文の範囲記号 ~ → ～、問題文の文中の改行 → 連続した文
+- career-gino-2-2025-early-gakka-q4 ／ 選択肢ウの文中の改行 → 連続した文
+- career-gino-2-2025-early-gakka-q5 ／ 選択肢イの文中の改行 → 連続した文
+- career-gino-2-2025-early-gakka-q11 ／ 選択肢イの文中の改行 → 連続した文
+- career-gino-2-2025-early-gakka-q15 ／ 選択肢エの文中の改行 → 連続した文
+- career-gino-2-2025-early-gakka-q16 ／ 問題文の文中の改行 → 連続した文、選択肢イの範囲記号 ~ → ～、選択肢イの文中の改行 → 連続した文
+- career-gino-2-2025-early-gakka-q17 ／ 選択肢エの文中の改行 → 連続した文
+- career-gino-2-2025-early-gakka-q22 ／ 問題文の範囲記号 ~ → ～、問題文の文中の改行 → 連続した文
+- career-gino-2-2025-early-gakka-q26 ／ 選択肢イの文中の改行 → 連続した文
+- career-gino-2-2025-early-gakka-q27 ／ 選択肢アの文中の改行 → 連続した文、選択肢ウの文中の改行 → 連続した文、選択肢エの列挙番号を算用数字 → 丸数字に復元
+- career-gino-2-2025-early-gakka-q28 ／ 選択肢アの列挙番号を算用数字 → 丸数字に復元、選択肢イの列挙番号を算用数字 → 丸数字に復元、選択肢ウの列挙番号を算用数字 → 丸数字に復元、選択肢ウの文中の改行 → 連続した文
+- career-gino-2-2025-early-gakka-q50 ／ 選択肢エ末尾にPDFの欄外表記あり → 「報告すべきではない。」で終了
