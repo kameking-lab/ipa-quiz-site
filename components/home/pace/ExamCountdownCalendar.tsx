@@ -23,6 +23,8 @@ export function countdownQualifier(source?: ExamDateSource, basisYear?: number) 
   if (source === "estimated" || basisYear !== undefined) return "（見込み）";
 }
 
+export const weekdayLabels = ["日", "月", "火", "水", "木", "金", "土"];
+
 function CalendarCard({ target }: { target: HomeCalendar["primary"] }) {
   const source = target.kind === "exam" ? target.examDateSource : undefined;
   const examToday = target.kind === "exam" && target.days === 0 && source !== "estimated";

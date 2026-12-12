@@ -72,7 +72,7 @@ describe("home plan entry", () => {
     fireEvent.change(search, { target: { value: "北海道 調理師" } });
     expect(screen.getByRole("link", { name: "調理師試験（北海道）" })).toHaveAttribute("href", "/chori-hokkaido");
     fireEvent.click(screen.getByRole("button", { name: "学習計画を作る" }));
-    fireEvent.change(screen.getByLabelText("受ける資格"), { target: { value: "group:chori" } });
+    fireEvent.change(await screen.findByLabelText("受ける資格"), { target: { value: "group:chori" } });
     expect(screen.queryByLabelText("受験日")).not.toBeInTheDocument();
     const child = screen.getByLabelText("地域");
     expect(child).toHaveValue("");
@@ -94,9 +94,12 @@ describe("home plan entry", () => {
     }
     expect(screen.getByRole("searchbox", { name: "資格名・略称で検索" })).toHaveAttribute("placeholder", returning ? "ほかの資格をさがす" : "受ける資格は？");
     expect(screen.getByRole("img", { name: "チワワがスタートで待機中" })).toBeVisible();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(fetch).not.toHaveBeenCalledWith("/api/billing/status", expect.anything());
     fireEvent.click(screen.getByRole("button", { name: "学習計画を作る" }));
-    expect(screen.getByRole("dialog", { name: "学習計画を作る" })).toBeVisible();
+    expect(await screen.findByRole("dialog", { name: "学習計画を作る" })).toBeVisible();
     expect(await screen.findByLabelText("受験日")).toBeVisible();
+    expect(fetch).toHaveBeenCalledWith("/api/billing/status", expect.anything());
   });
 
   it("discards a slow catalog after switching qualifications", async () => {

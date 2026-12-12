@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { StudySearchField } from "@/components/ui/StudySearchField";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import type { HomeDirectoryDomain } from "@/lib/home/home-directory";
-import { groupHomeDirectory, groupHomeDirectoryItems } from "@/lib/home/grouped-directory";
+import { groupHomeDirectoryItems } from "@/lib/home/grouped-directory";
 import { calculatePace, weakQuestions, type AnswerAttempt, type PacePlan } from "@/lib/study-plan/pace";
 import { listPacePlans, savePacePlan, deletePacePlan, retainConfirmedExamDays } from "@/lib/study-plan/pace-storage";
 import { answersToday, homeCalendar } from "@/lib/study-plan/home";
@@ -31,19 +31,19 @@ import { HomeWeather } from "@/components/home/HomeWeather";
 import { readStreak } from "@/lib/streak/storage";
 import { nativeClient } from "@/mobile/shared/contracts";
 import { canRemindForPlan } from "@/mobile/shared/study-reminder-plan";
-import { CountdownDate, countdownQualifier, ExamCountdownCalendar, TodayCalendar } from "./ExamCountdownCalendar";
+import { CountdownDate, countdownQualifier, ExamCountdownCalendar, TodayCalendar, weekdayLabels } from "./ExamCountdownCalendar";
 import { PlanCalendarButton } from "./PlanCalendarButton";
 import { PostExamQualifications } from "./PostExamQualifications";
-import { PlanCreateSheet, weekdayLabels } from "./PlanCreateSheet";
 import { PaceTrack, StartTrack } from "./PaceTrack";
-import { QualificationDirectory } from "./QualificationDirectory";
 import { HomeEventArt, useHomeEvent } from "@/components/home/HomeEventArt";
 import styles from "./HomePace.module.css";
 
 const StudyReminderControl = dynamic(() => import("@/mobile/src/StudyReminderControl").then(module => module.StudyReminderControl), { ssr: false });
+const PlanCreateSheet = dynamic(() => import("./PlanCreateSheet").then(module => module.PlanCreateSheet));
 
 interface Resume { exam: string; name: string; href: string; caption: string }
 type PlanPrefill = { exam: string; examDate?: string; sessionId?: string };
+type HomeSheet = "create" | "edit" | "switch" | "detail" | null;
 
 function HomePlanReferral({ keys, onOpen }: { keys: readonly string[]; onOpen(prefill: PlanPrefill): void }) {
   const search = useSearchParams();
@@ -59,15 +59,14 @@ function HomePlanReferral({ keys, onOpen }: { keys: readonly string[]; onOpen(pr
   return null;
 }
 const shortDate = (date: string) => `${Number(date.slice(5, 7))}/${Number(date.slice(8))}`;
-export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = false, showDirectory = false, children }: {
+export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = false, directory, children }: {
   domains: readonly HomeDirectoryDomain[]; planExamKeys: readonly string[]; initialDate?: string; createOnLoad?: boolean;
-  showDirectory?: boolean; children?: ReactNode;
+  directory?: ReactNode; children?: ReactNode;
 }) {
   const router = useRouter();
   const items = useMemo(() => domains.flatMap(d => [...d.featured, ...d.compact]), [domains]);
   const event = useHomeEvent();
   const directoryItems = useMemo(() => groupHomeDirectoryItems(items), [items]);
-  const directoryDomains = useMemo(() => showDirectory ? groupHomeDirectory(domains) : [], [showDirectory, domains]);
   const planItems = useMemo(() => items.filter(item => planExamKeys.includes(item.key)), [items, planExamKeys]);
   const examFor = useMemo(() => historyExamLookup(items.map(item => item.key),
     Object.fromEntries(items.flatMap(item => (item.historyPrefixes ?? []).map(prefix => [prefix, item.key])))), [items]);
@@ -78,7 +77,13 @@ export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = fa
   const [ready, setReady] = useState(false);
   const [study, setStudy] = useState<ReturnType<typeof readHomeStudy> | null>(null);
   const [resolvedResume, setResolvedResume] = useState<{ query: string; entry: Resume | null } | null>(null);
-  const [sheet, setSheet] = useState<"create" | "edit" | "switch" | "detail" | null>(null);
+  const [sheet, setActiveSheet] = useState<HomeSheet>(null);
+  const [planSheetRequested, setPlanSheetRequested] = useState(false);
+  const setSheet = useCallback((next: HomeSheet) => {
+    // Keep the editor mounted after its first open so that its close animation runs.
+    if (next === "create" || next === "edit") setPlanSheetRequested(true);
+    setActiveSheet(next);
+  }, []);
   const [prefill, setPrefill] = useState<PlanPrefill>();
   const [created, setCreated] = useState<PacePlan>();
   const [passMoment, setPassMoment] = useState<{ planId: string; moment: StudyMoment }>();
@@ -97,7 +102,7 @@ export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = fa
     window.history.replaceState(window.history.state, "", url);
   }, [router, createOnLoad]);
   const referralKeys = useMemo(() => planItems.map(item => item.key), [planItems]);
-  const openPrefilled = useCallback((value: PlanPrefill) => { setPrefill(value); setSheet("create"); }, []);
+  const openPrefilled = useCallback((value: PlanPrefill) => { setPrefill(value); setSheet("create"); }, [setSheet]);
   const [query, setQuery] = useState("");
   const [stars, setStars] = useState<string[]>([]);
   const [error, setError] = useState("");
@@ -375,17 +380,12 @@ export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = fa
         {term && !matched.length && <p role="status" className="py-4 text-sm text-muted-foreground">該当する資格が見つかりませんでした。</p>}
       </section>}
       {children && <div className={styles.room}>{children}</div>}
-      {showDirectory && <div className={styles.directory}>
-        <details id="home-qualification-directory">
-          <summary className="study-focus min-h-12 cursor-pointer py-3 text-sm underline underline-offset-4 hover:text-primary">資格・区分一覧</summary>
-          <div className="mt-2"><QualificationDirectory domains={directoryDomains} compactMarkup /></div>
-        </details>
-      </div>}
+      {directory && <div className={styles.directory}>{directory}</div>}
     </section>
     {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
-    <PlanCreateSheet open={sheet === "create" || sheet === "edit"} editing={sheet === "edit" ? plan : undefined} onOpenChange={open => { if (!open) { setSheet(null); setPrefill(undefined); } }} items={planItems}
+    {planSheetRequested && <PlanCreateSheet open={sheet === "create" || sheet === "edit"} editing={sheet === "edit" ? plan : undefined} onOpenChange={open => { if (!open) { setSheet(null); setPrefill(undefined); } }} items={planItems}
       initialExam={prefill?.exam ?? initialExam} initialDate={prefill?.examDate} initialSessionId={prefill?.sessionId}
-      onCreated={saved => { if (sheet !== "edit") setCreated(saved); else setCreated(undefined); setActive(saved.id); refresh(); }} />
+      onCreated={saved => { if (sheet !== "edit") setCreated(saved); else setCreated(undefined); setActive(saved.id); refresh(); }} />}
     <Sheet open={sheet === "switch"} onOpenChange={open => setSheet(open ? "switch" : null)}><SheetContent side="bottom" aria-describedby={undefined} className={`${styles.sheet} mx-auto max-h-[min(85dvh,calc(100dvh-var(--safe-top)-1rem))] max-w-[640px] overflow-y-auto pb-[max(1.5rem,var(--safe-bottom))]`}><SheetHeader><SheetTitle>受ける資格</SheetTitle></SheetHeader><div className="mt-5 space-y-2">
       {groupQualifications(plans, p => p.exam).map(row => {
         const planButton = (p: PacePlan, label: string) => <button key={p.id} type="button" onClick={() => { setActive(p.id); setSheet(null); }} className="flex min-h-12 w-full items-center justify-between rounded-xl bg-muted px-4 text-left text-sm"><span>{label}<span className="ml-2 text-xs text-muted-foreground">{p.examDate}</span></span>{plan?.id === p.id ? "✓" : ""}</button>;

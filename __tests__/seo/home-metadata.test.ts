@@ -1,6 +1,20 @@
 import { describe, expect, it } from "vitest";
+import { Children, isValidElement, type ReactElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
-import { metadata } from "@/app/page";
+import HomePage, { metadata } from "@/app/page";
+import { HomePace } from "@/components/home/pace/HomePace";
+
+it("renders the qualification directory on the server outside the pace component", () => {
+  const pace = Children.toArray(HomePage().props.children).find(
+    (child): child is ReactElement<React.ComponentProps<typeof HomePace>> =>
+      isValidElement(child) && child.type === HomePace,
+  );
+  const html = renderToStaticMarkup(pace?.props.directory);
+  expect(html).toContain('id="home-qualification-directory"');
+  expect(html).toContain('href="/ap"');
+  expect(html).toContain('href="/ipa"');
+});
 
 /**
  * Home SERP-snippet quality (致命傷⑦).

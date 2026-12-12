@@ -2,7 +2,7 @@
 
 import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { useState } from "react";
-import type { Question } from "@/lib/questions/types";
+import type { Question, QuestionImageSizes } from "@/lib/questions/types";
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/ui/markdown";
 import { AiTransparencyDisclaimer } from "./AiTransparencyDisclaimer";
@@ -10,6 +10,7 @@ import { QuestionFigures } from "./QuestionFigures";
 
 interface Props {
   question: Question;
+  imageSizes?: QuestionImageSizes;
   defaultOpen?: boolean;
   showExplanation?: boolean;
   onReveal?: (open: boolean) => void;
@@ -20,6 +21,7 @@ interface Props {
 /** 記述・作図を解答例と比較する。 */
 export function DescriptiveAnswerCard({
   question,
+  imageSizes,
   defaultOpen = false,
   showExplanation = true,
   onReveal,
@@ -56,7 +58,7 @@ export function DescriptiveAnswerCard({
         {officialExample
           ? <p className="my-2 whitespace-pre-wrap break-words text-sm leading-relaxed">{modelAnswer}</p>
           : <Markdown>{modelAnswer}</Markdown>}
-        <QuestionFigures question={{ ...question, imageUrls: question.answerImageUrls, imageAltTexts: question.answerImageAltTexts }} />
+        <QuestionFigures question={{ ...question, imageUrls: question.answerImageUrls, imageAltTexts: question.answerImageAltTexts }} imageSizes={imageSizes} />
         {showOfficialExplanation && (
           <div className="mt-5 border-t border-border pt-4">
             <h3 className="font-semibold">独自解説</h3>

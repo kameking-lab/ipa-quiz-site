@@ -232,6 +232,8 @@ processedParts: string[];
 }
 
 
+export type QuestionImageSizes = Record<string, { width: number; height: number }>;
+
 export interface Question {
   answerImageUrls?: string[];
   answerImageAltTexts?: string[];

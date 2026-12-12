@@ -20,7 +20,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-import { questionPageCanonicalPath, questionPageCrossExam, questionPageExamPool } from "@/lib/questions/question-page-data";
+import { questionPageCanonicalPath, questionPageCrossExam, questionPageExamPool, questionPageImageSizes } from "@/lib/questions/question-page-data";
 import { getRelatedBlogPosts } from "@/lib/blog/related-content";
 import { isPlaceholderExplanation, isPracticeReadyQuestion } from "@/lib/questions/filter";
 import {
@@ -173,6 +173,7 @@ export default async function QuestionPage({
   const practiceReady = isPracticeReadyQuestion(q);
   if (!practiceReady && !(isReferenceOnlyQuestionId(q.id) && !q.needsReview && !hasUnrenderableContent(q))) notFound();
 
+  const imageSizes = await questionPageImageSizes(q);
   const answerKeys = Array.isArray(q.answer) ? q.answer : [q.answer];
   const questionNumber = questionNumberForLearner(q);
   const questionContext = questionHeadingContext(q);
@@ -396,7 +397,7 @@ export default async function QuestionPage({
         {q.questionAudioUrl ? (
           <audio key={q.id} src={q.questionAudioUrl} controls preload="none" aria-label="聞き取り音声" className="my-3 w-full" />
         ) : null}
-        <QuestionFigures question={q} />
+        <QuestionFigures question={q} imageSizes={imageSizes} />
       </section>
 
       {/* Choices + solve-in-place. The choice text ships in the prerendered
@@ -406,13 +407,13 @@ export default async function QuestionPage({
       {hasAnswerCard && (
         <section aria-label={q.type === "native-b" ? "五つの空欄と解答" : q.type === "numeric" ? "数値記入と解答" : "選択肢と解答"} className="mt-4" data-auto-ad-keep-clear="question-choices">
           <h2 className="mb-1.5 text-sm font-bold">{q.type === "native-b" ? "五つの空欄" : q.type === "numeric" ? "数値記入" : "選択肢"}</h2>
-          <QuestionPageAnswerCard key={q.id} question={q} explanation={explanation} source={source} />
+          <QuestionPageAnswerCard key={q.id} question={q} explanation={explanation} source={source} imageSizes={imageSizes} />
         </section>
       )}
 
       {selfReviewed && (
         <div className="mt-5">
-          <DescriptiveAnswerCard question={q} showExplanation={false} />
+          <DescriptiveAnswerCard question={q} showExplanation={false} imageSizes={imageSizes} />
         </div>
       )}
 
