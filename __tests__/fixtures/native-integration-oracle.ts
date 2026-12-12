@@ -135,7 +135,9 @@ export const integrationOracle = {
         }
       ],
       "originalCount": 120,
-      "normalizedRuntimeSha256": "8da12389d95870d404baf89aa4b775d9e1bd94061abb0c1f89942ac9e40ee1a9"
+      "normalizedRuntimeSha256": "8da12389d95870d404baf89aa4b775d9e1bd94061abb0c1f89942ac9e40ee1a9",
+      // May 2026 A-19 was reviewed against HZ805. Its explanation uses choice number 1.
+      "reviewedRuntimeSha256": "f0f9442dd643787f106b36fd6a36fe3f4041c97925ecc4c72c8467beca6af09b"
     },
     "maritime-special1": {
       "sourceCommit": "34196216168dc36cf2fe287b4559bd51edabc450",
@@ -168,7 +170,10 @@ export const integrationOracle = {
         }
       ],
       "originalCount": 110,
-      "normalizedRuntimeSha256": "7d1b91735ce6441b16dbb34cb00eaaaf1379ce42b5cad68e9110615386f16aaa"
+      "normalizedRuntimeSha256": "7d1b91735ce6441b16dbb34cb00eaaaf1379ce42b5cad68e9110615386f16aaa",
+      // May 2026 A-17 was reviewed against IZ805. Its explanation uses choice number 4.
+      // Other explanation updates are verified separately and restored to the producer version before hashing.
+      "reviewedRuntimeSha256": "144512ca1cdc3f78cbedfe9727db1871d0951d4d104c822fe9d0195d897ecfdf"
     },
     "maritime-radar": {
       "sourceCommit": "8bda096d7855185ee66bb9df9b53c772cedc758c",

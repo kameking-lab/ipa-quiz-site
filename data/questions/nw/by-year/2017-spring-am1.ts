@@ -449,7 +449,7 @@ export const NW_QUESTIONS_2017_SPRING_AM1: Question[] = [
     }
   },
   {
-    "needsReview": true,
+    "needsReview": false,
     "id": "nw-2017h-am1-q16",
     "exam": "nw",
     "session": "am1",
@@ -460,24 +460,26 @@ export const NW_QUESTIONS_2017_SPRING_AM1: Question[] = [
     "category": "開発技術",
     "topicTags": [],
     "difficulty": 3,
-    "question": "汎化の適切な例はどれか。",
+    "question": "汎化の適切な例はどれか。各選択肢の矢印は、下位の三つの概念から上位概念へ向かう白抜き三角形の矢印を表す。",
     "choices": {
-      "ア": "",
-      "イ": "",
-      "ウ": "",
-      "エ": ""
+      "ア": "人・犬・猫 → 哺乳類",
+      "イ": "アクセル・ブレーキ・ハンドル → 自動車",
+      "ウ": "受注・在庫・出荷 → 商品",
+      "エ": "会社名・住所・電話番号 → 取引先"
     },
     "answer": "ア",
     "explanation": "汎化は、いくつかの具体的な種類から、それらをまとめる上位の種類を考えることです。「犬は哺乳類の一種」と言えるように、下位は上位の一種です。部品が全体の一部だったり、項目が相手の情報だったりする関係は別です。",
     "choiceExplanations": {
-      "ア": "人、犬、猫はそれぞれ哺乳類の一種です。具体的な種類をまとめて一般的な分類にする汎化の関係です。",
-      "イ": "アクセル、ブレーキ、ハンドルは車を構成する部品です。ブレーキ自体が自動車の一種という関係ではありません。",
-      "ウ": "受注、在庫、出荷は商品を扱うときの仕事や状態です。受注や出荷そのものが商品の一種という関係ではありません。",
-      "エ": "会社名や電話番号は、取引先について記録する情報です。電話番号自体が取引先の一種ではないので、汎化ではありません。"
+      "ア": "人・犬・猫はどれも哺乳類の一種です。このようにクラスの共通性を取り出し、上位クラスにまとめる関係を汎化と呼びます。",
+      "イ": "アクセルなどは自動車を構成する部品です。「アクセルは自動車の一種」とは言えません。",
+      "ウ": "受注・在庫・出荷は、商品に関わる業務や状態を表す語です。商品の種類を上位概念にまとめた関係ではありません。",
+      "エ": "会社名・住所・電話番号は取引先を記述する属性です。取引先の下位クラスには当たりません。"
     },
-    "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2017h-1_1/2017h-1h_nw_am1_qs.pdf",
-    "license": "IPA-public"
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_koudo_am1_qs.pdf",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_koudo_am1_ans.pdf",
+    "explanationCoverage": "full"
   },
   {
     "id": "nw-2017h-am1-q17",

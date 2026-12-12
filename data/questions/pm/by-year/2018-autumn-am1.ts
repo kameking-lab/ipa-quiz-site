@@ -185,7 +185,7 @@ export const PM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "license": "IPA-public"
   },
   {
-    "needsReview": true,
+    "needsReview": false,
     "id": "pm-2018a-am1-q7",
     "exam": "pm",
     "session": "am1",
@@ -198,22 +198,27 @@ export const PM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "difficulty": 3,
     "question": "1桁の2進数A,Bを加算し、Xに桁上がり、Yに桁上げなしの和(和の1桁目)が得られる論理回路はどれか。",
     "choices": {
-      "ア": "",
-      "イ": "",
-      "ウ": "",
-      "エ": ""
+      "ア": "X＝A AND B、Y＝A XOR B",
+      "イ": "X＝A OR B、Y＝A XOR B",
+      "ウ": "X＝A OR B、Y＝A AND B",
+      "エ": "X＝A AND B、Y＝A OR B"
     },
     "answer": "ア",
     "explanation": "二進数は0と1だけで数を表し、1＋1は二進数の10です。桁上がりXが1になるのは入力が両方1の場合だけなので、論理積（AND）です。右の桁Yが1になるのは0＋1か1＋0の場合だけなので、排他的論理和（XOR）です。",
     "choiceExplanations": {
-      "ア": "桁上がりをAND、下位の和をXORで求めるので、00、01、10、11の全入力で正しく加算できます。",
-      "イ": "ORを桁上がりにすると、0＋1や1＋0でも桁上がりが1になり、正しい結果になりません。",
-      "ウ": "桁上がりがOR、和がANDなので、0＋1などで必要な和1が出ず、桁上がりも誤ります。",
-      "エ": "1＋1では桁上がりは1ですが下位の和は0です。ORだと下位の和も1となってしまいます。"
+      "ア": "A、Bが両方1のときだけ桁上がりするので X はAND、片方だけ1のときに1の位が1になるので Y はXORです。",
+      "イ": "A＝1、B＝0でもORの出力Xが1になります。1＋0では桁上がりしません。",
+      "ウ": "A＝1、B＝0ではX＝1、Y＝0になります。1＋0の正しい出力はX＝0、Y＝1です。",
+      "エ": "A＝B＝1のとき、ORの出力Yが1になります。和は二進数の10なので、1の位Yは0です。"
     },
     "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2018h00_2/2018h00a_pm_am1_qs.pdf",
-    "license": "IPA-public"
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_koudo_am1_qs.pdf",
+    "license": "IPA-public",
+    "imageUrls": [
+      "/questions/ipa-audit-20260913/sc-2018a-am1-q7.png"
+    ],
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_koudo_am1_ans.pdf",
+    "explanationCoverage": "full"
   },
   {
     "id": "pm-2018a-am1-q8",
@@ -276,7 +281,7 @@ export const PM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     }
   },
   {
-    "needsReview": true,
+    "needsReview": false,
     "id": "pm-2018a-am1-q10",
     "exam": "pm",
     "session": "am1",
@@ -287,24 +292,29 @@ export const PM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "category": "データベース",
     "topicTags": [],
     "difficulty": 3,
-    "question": "データベースシステムにおいて、二つのプログラムが同ーデータへのアクセス要求を行うとき、後続プログラムのアクセス要求に対する並行実行の可否の組合せのうち、適切なものはどれか。ここで、表中の○は二つのプログラムが並行して実行されることを表し、×は先行プログラムの実行終了まで後続プログラムは待たされることを表す。",
+    "question": "データベースシステムにおいて、二つのプログラムが同一データへのアクセス要求を行うとき、後続プログラムのアクセス要求に対する並行実行の可否の組合せのうち、適切なものはどれか。ここで、表中の○は二つのプログラムが並行して実行されることを表し、×は先行プログラムの実行終了まで後続プログラムは待たされることを表す。",
     "choices": {
-      "ア": "",
-      "イ": "",
-      "ウ": "",
-      "エ": ""
+      "ア": "先行共用・後続共用：○／先行排他・後続共用：○／先行共用・後続排他：○／先行排他・後続排他：×",
+      "イ": "先行共用・後続共用：○／先行排他・後続共用：×／先行共用・後続排他：○／先行排他・後続排他：×",
+      "ウ": "先行共用・後続共用：○／先行排他・後続共用：○／先行共用・後続排他：×／先行排他・後続排他：×",
+      "エ": "先行共用・後続共用：○／先行排他・後続共用：×／先行共用・後続排他：×／先行排他・後続排他：×"
     },
     "answer": "エ",
     "explanation": "ロックは、同じデータを複数の処理が使うときの約束です。共用ロックでは複数の処理が同じ値を読めます。排他ロックでは値を更新するので、他の処理は読むことも更新することも待ちます。表で○にできるのは「先行が共用、後続も共用」の組だけです。",
     "choiceExplanations": {
-      "ア": "先行排他と後続共用、先行共用と後続排他を許しており、排他ロックによる他処理の排除に反します。",
-      "イ": "先行が共用でも後続が排他なら取得を待つ必要があり、その組合せを○としている点が誤りです。",
-      "ウ": "先行が排他なら後続の共用も待たせる必要があり、その組合せを○としている点が誤りです。",
-      "エ": "共用と共用だけが並行可能で、排他を含む三つの組合せは全て待機となるため、正しい対応です。"
+      "ア": "先行と後続のどちらが排他モードでも、他方が共用なら同時にアクセスできるとしています。排他モードは他方の共用アクセスも防ぎます。",
+      "イ": "先行が共用のときに後続の排他アクセスを認めています。先行が共用ロックを保持している間は排他ロックを取得できません。",
+      "ウ": "先行が排他のときに後続の共用アクセスを認めています。先行の排他ロックが解除されるまで後続は待ちます。",
+      "エ": "同じデータを両方が共用モードで参照する場合だけ並行実行できます。いずれかが排他モードなら、もう一方のアクセスと両立しません。"
     },
     "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2018h00_2/2018h00a_pm_am1_qs.pdf",
-    "license": "IPA-public"
+    "imageUrls": [
+      "/questions/ipa-archive/2018h30a_koudo_am1-q10.webp"
+    ],
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_koudo_am1_qs.pdf",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_koudo_am1_ans.pdf",
+    "explanationCoverage": "full"
   },
   {
     "id": "pm-2018a-am1-q11",
@@ -571,7 +581,7 @@ export const PM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     }
   },
   {
-    "needsReview": true,
+    "needsReview": false,
     "id": "pm-2018a-am1-q20",
     "exam": "pm",
     "session": "am1",
@@ -582,24 +592,26 @@ export const PM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "category": "サービスマネジメント",
     "topicTags": [],
     "difficulty": 3,
-    "question": "図は、ITIL 2011 edition のサービスライフサイクルの各段階の説明と流れである。a~dの段階名の適切な組合せはどれか。",
+    "question": "図は、ITIL 2011 editionのサービスライフサイクルの各段階の説明と流れである。a〜dの段階名の適切な組合せはどれか。\n\n流れ：a → b → c → d → 継続的サービス改善。\n\na：ITサービス及びITサービスマネジメントに対する全体的な戦略を確立する。\nb：事業要件を取り入れ、事業が求める品質、信頼性及び柔軟性に応えるサービスと、それを支えるプラクティス及び管理ツールを作り出す。\nc：サービス及びサービス変更を運用に利用できるようにするために、前の段階の成果を受け取り、事業のニーズを満たすかどうかをテストし、本番環境に展開する。\nd：顧客とサービス提供者にとっての価値を確保できるように、ITサービスを効果的かつ効率的に提供しサポートする。\n継続的サービス改善：ITサービスマネジメントプロセスとITサービスに対する改善の管理を責務とし、効率性、有効性及び費用対効果を向上させるために、サービス提供者のパフォーマンスを継続的に測定して、プロセス、ITサービス、インフラストラクチャに改善を加える。",
     "choices": {
-      "ア": "",
-      "イ": "",
-      "ウ": "",
-      "エ": ""
+      "ア": "a：サービスストラテジ、b：サービスオペレーション、c：サービストランジション、d：サービスデザイン",
+      "イ": "a：サービスストラテジ、b：サービスデザイン、c：サービストランジション、d：サービスオペレーション",
+      "ウ": "a：サービスデザイン、b：サービスストラテジ、c：サービストランジション、d：サービスオペレーション",
+      "エ": "a：サービスデザイン、b：サービストランジション、c：サービスストラテジ、d：サービスオペレーション"
     },
     "answer": "イ",
     "explanation": "ITIL 2011の図では、サービスの仕事を段階ごとに分けます。まず何を提供するか決めるストラテジ（a）、要求を満たす仕組みを考えるデザイン（b）、準備して実際の環境に移すトランジション（c）、日々届けて支えるオペレーション（d）の順です。",
     "choiceExplanations": {
-      "ア": "bの段階で行うのはサービスの設計です。オペレーションは利用者へ日々提供する段階なので、bとdが逆です。",
-      "イ": "方針を立てるaがストラテジ、形にするbがデザイン、導入するcがトランジション、日々運用するdがオペレーションです。",
-      "ウ": "設計の前に、提供するサービスの目的や方針を決めます。aがデザインでbがストラテジという順番ではありません。",
-      "エ": "aの方針を決める段階がストラテジ、cの実際に移す段階がトランジションです。この組ではaからcまでの対応がずれています。"
+      "ア": "bは品質や信頼性を満たすサービスを設計する段階です。日常のサービス提供を担当するオペレーションはdに入ります。",
+      "イ": "aで戦略を決め、bでサービスを設計し、cでテストして本番に移し、dで提供・支援します。設問の説明と各段階の役割がすべて一致しています。",
+      "ウ": "aが扱うのは提供するサービスの全体戦略で、個々のサービス設計は、その方針を受けてbで行います。",
+      "エ": "aの全体戦略はストラテジ、bのサービス設計はデザインです。成果をテストして本番環境に展開するトランジションはcに当たります。"
     },
-    "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2018h00_2/2018h00a_pm_am1_qs.pdf",
-    "license": "IPA-public"
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_koudo_am1_qs.pdf",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_koudo_am1_ans.pdf",
+    "explanationCoverage": "full"
   },
   {
     "id": "pm-2018a-am1-q21",

@@ -24,17 +24,17 @@ import { getQualificationByExamCode } from '@/lib/qualifications/catalog';
 import { GET as nextGET } from '@/app/api/questions/next/route';
 import { GET as searchGET } from '@/app/api/search/questions/route';
 import { POST as duePOST } from '@/app/api/review/due/route';
-const hold='radio21-amateur1-2026-05-kogaku-q19';
+const reviewedA19='radio21-amateur1-2026-05-kogaku-q19';
 const am = AMATEUR1_QUESTIONS.filter(q => q.year === 2026 && (q.season === 'may' || q.season === 'august'));
-const cases=[{exam:'amateur1',qs:am,stored:120,ready:119,periodCounts:[59,60]},{exam:'maritime-special1',qs:sea,stored:53,ready:53,periodCounts:[24,29]}] as const;
-describe('235-ready separated candidate integration',()=>{
- it('keeps 248 stored originals, 247 ready, one exact protected HOLD and the combined registered exam codes',()=>{const all=[...avi,...am,...sea];expect(all).toHaveLength(248);expect(new Set(all.map(q=>q.id)).size).toBe(248);expect(all.filter(isPracticeReadyQuestion)).toHaveLength(247);expect(all.filter(q=>!isPracticeReadyQuestion(q)).map(q=>q.id)).toEqual([hold]);expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));});
+const cases=[{exam:'amateur1',qs:am,stored:120,ready:120,periodCounts:[60,60]},{exam:'maritime-special1',qs:sea,stored:53,ready:53,periodCounts:[24,29]}] as const;
+describe('248-ready separated candidate integration',()=>{
+ it('keeps 248 stored originals ready with the combined registered exam codes',()=>{const all=[...avi,...am,...sea];expect(all).toHaveLength(248);expect(new Set(all.map(q=>q.id)).size).toBe(248);expect(all.filter(isPracticeReadyQuestion)).toHaveLength(248);expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));});
  for(const {exam,qs,stored,ready,periodCounts} of cases){
   it(`${exam}: preserves exact normalized final data and every source asset`,async()=>{
    const publicPool = await getQuestionsForExam(exam);
    const reviewedIds = new Set(qs.map(q => q.id));
    const initial = qs.filter(q => q.session !== 'eigo-kaiwa');
-   expect(runtimeFingerprint(restoreNichimuSourceUrls(initial.map(q => checkedPreviousExplanation(q))))).toBe(integrationOracle.producers[exam].normalizedRuntimeSha256);
+   expect(runtimeFingerprint(restoreNichimuSourceUrls(initial.map(q => checkedPreviousExplanation(q))))).toBe(exam === 'amateur1' ? integrationOracle.producers.amateur1.reviewedRuntimeSha256 : integrationOracle.producers[exam].normalizedRuntimeSha256);
    if (exam === 'maritime-special1') {
     const english = qs.filter(q => q.session === 'eigo-kaiwa');
     expect(english.map(q => q.id)).toEqual([1, 2, 3, 4, 5].map(n => 'radio21-maritime-special1-2026-06-english-q0' + n));
@@ -47,7 +47,7 @@ describe('235-ready separated candidate integration',()=>{
    expect(qs.every(q=>q.exam===exam&&q.year===2026)).toBe(true);
    for(const q of qs){expect(shuffleChoices(q)).toBe(q);expect(usesNumberedChoices(exam)).toBe(true);expect(choiceDisplayLabel(exam,'ア')).toBe('1');for(const url of [...(q.imageUrls??[]),...(q.nativeB?.bankImageUrls??[])])expect(existsSync(path.join(process.cwd(),'public',url.slice(1)))).toBe(true);}
   });
-  it(`${exam}: shows only practice-ready totals and free past-paper scope`,()=>{
+  it(`${exam}: shows only practice-ready totals and published past-paper scope`,()=>{
    const pool = getQuestionsByExamStrict(exam);
    const reviewedIds = new Set(qs.map(q => q.id));
    const reviewed = pool.filter(q => reviewedIds.has(q.id));
@@ -58,10 +58,16 @@ describe('235-ready separated candidate integration',()=>{
    expect(home.periodLabel).toBe(`${groupByYearSeason(pool).length}期分`);
    const catalog=getQualificationByExamCode(exam)!;
    expect(catalog.status).toBe('live');
-   expect(catalog.reuseSummary).toContain('無料');
-   expect(catalog.reuseSummary).toContain('回数制限なく');
+   if (exam === 'amateur1') {
+    expect(catalog.reuseSummary).toContain('2026年5月・8月・11月の工学・法規の公表過去問を収録');
+    expect(catalog.reuseSummary).toContain('B問題は原問単位で5枠を個別採点');
+    expect(catalog.reuseSummary).not.toMatch(/無料|無制限|回数制限/);
+   } else {
+    expect(catalog.reuseSummary).toContain('無料');
+    expect(catalog.reuseSummary).toContain('回数制限なく');
+   }
   });
-  it(`${exam}: retains source numbering and all ready search results without the HOLD`,async()=>{
+  it(`${exam}: retains source numbering and all ready search results`,async()=>{
    const readyQs=getQuestionsByExamStrict(exam);
    expect(new Set(qs.map(questionPagePath)).size).toBe(stored);
    const hits:{id:string}[]=[];
@@ -78,16 +84,16 @@ describe('235-ready separated candidate integration',()=>{
     expect(findQuestionByRoute([...qs],{exam:ex!,yearSeason:ys!,section:section!,qnum:qnum!})?.id).toBe(q.id);
    }
   });
-  it(`${exam}: public unauthenticated next API and due review preserve original IDs and protect HOLD`,async()=>{for(const q of qs){const res=await nextGET(new Request(`http://localhost/api/questions/next?id=${q.id}&shuffle=1`));if(q.id===hold){expect(res.status).toBe(409);expect((await res.json()).error).toBe('content_under_review');}else{expect(res.status).toBe(200);expect(await res.json()).toEqual(q);}}const res=await duePOST(new Request('http://localhost/api/review/due',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({exam,historyIds:qs.map(q=>q.id),reviewStore:{},today:'2026-10-15'})}));expect(res.status).toBe(200);const data=await res.json();expect(new Set(data.questions.map((q:{id:string})=>q.id))).toEqual(new Set(qs.filter(isPracticeReadyQuestion).map(q=>q.id)));});
+  it(`${exam}: public unauthenticated next API and due review preserve original IDs`,async()=>{for(const q of qs){const res=await nextGET(new Request(`http://localhost/api/questions/next?id=${q.id}&shuffle=1`));expect(res.status).toBe(200);expect(await res.json()).toEqual(q);}const res=await duePOST(new Request('http://localhost/api/review/due',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({exam,historyIds:qs.map(q=>q.id),reviewStore:{},today:'2026-10-15'})}));expect(res.status).toBe(200);const data=await res.json();expect(new Set(data.questions.map((q:{id:string})=>q.id))).toEqual(new Set(qs.filter(isPracticeReadyQuestion).map(q=>q.id)));});
  }
- it('excludes A19 from load, ID lookup, sitemap, server subject pools and explicit history pool',async()=>{
-  expect(getAllQuestions().some(q=>q.id===hold)).toBe(false);
-  expect(getQuestionById(hold)).toBeUndefined();
-  expect(getIndexableQuestions().some(q=>q.id===hold)).toBe(false);
-  expect(getSitemapQuestions().some(q=>q.id===hold)).toBe(false);
+ it('includes the reviewed A-19 in load, ID lookup, sitemap, server subject pools and explicit history pool',async()=>{
+  expect(getAllQuestions().some(q=>q.id===reviewedA19)).toBe(true);
+  expect(getQuestionById(reviewedA19)?.answer).toBe('ア');
+  expect(getIndexableQuestions().some(q=>q.id===reviewedA19)).toBe(true);
+  expect(getSitemapQuestions().some(q=>q.id===reviewedA19)).toBe(true);
   const readyQs = getQuestionsByExamStrict('amateur1');
   expect(getSitemapQuestions().filter(q=>q.exam==='amateur1')).toEqual(readyQs);
-  expect(await getExplicitPoolIds([hold,am[0]!.id].join(','))).toEqual([am[0]!.id]);
+  expect(await getExplicitPoolIds([reviewedA19,am[0]!.id].join(','))).toEqual([reviewedA19,am[0]!.id]);
   for(const session of ['houki','kogaku'] as const){
    expect(new Set(await getPoolIds({exam:'amateur1',session,mode:'random'}))).toEqual(new Set(readyQs.filter(q=>q.session===session).map(q=>q.id)));
   }
