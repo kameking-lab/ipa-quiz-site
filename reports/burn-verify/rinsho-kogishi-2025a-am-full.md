@@ -1,0 +1,22 @@
+- rinsho-kogishi-2025-annual-am-q4 ／ NAD（改行）+ → NAD⁺
+- rinsho-kogishi-2025-annual-am-q7 ／ HCO3（改行）- → HCO₃⁻、CO2 → CO₂、O2 → O₂
+- rinsho-kogishi-2025-annual-am-q13 ／ CO2 → CO₂、SpO2 → SpO₂
+- rinsho-kogishi-2025-annual-am-q20 ／ B12 → B₁₂
+- rinsho-kogishi-2025-annual-am-q30 ／ 問題文・選択肢を含む画像 → 公式PDFの図のみ（カプノグラムの波形とA〜Eの各点）
+- rinsho-kogishi-2025-annual-am-q40 ／ 問題文・選択肢を含む画像 → 公式PDFの図のみ（図1はBF形装着部の記号、図2はCF形装着部の記号）
+- rinsho-kogishi-2025-annual-am-q42 ／ 問題文・選択肢を含む画像 → 公式PDFの図のみ（R₁、R₂、C₁と電圧測定器を示す漏れ電流測定器具の回路図）
+- rinsho-kogishi-2025-annual-am-q43 ／ 問題文・選択肢を含む画像 → 公式PDFの図のみ（ME機器と接地部、信号入力部、患者接続部のA〜Eを示した配置図）
+- rinsho-kogishi-2025-annual-am-q46 ／ 問題文・選択肢を含む画像 → 公式PDFの図のみ（一様な電界内の点A・Bと電荷の移動方向）
+- rinsho-kogishi-2025-annual-am-q50 ／ 問題文・選択肢を含む画像 → 公式PDFの図のみ（図1はRC並列回路、図2は複素インピーダンスのベクトル軌跡とア〜オ）
+- rinsho-kogishi-2025-annual-am-q51 ／ 問題文・選択肢を含む画像 → 公式PDFの図のみ（一次・二次巻線の巻数比と二次側の抵抗を示す変圧回路）
+- rinsho-kogishi-2025-annual-am-q54 ／ 問題文・選択肢を含む画像 → 公式PDFの図のみ（P点と出力電圧を示した演算増幅器回路）
+- rinsho-kogishi-2025-annual-am-q55 ／ 問題文・選択肢を含む画像 → 公式PDFの図のみ（SとRの入力と、Qと反転Qの出力を示したRSフリップフロップ）
+- rinsho-kogishi-2025-annual-am-q63 ／ 問題文・選択肢を含む画像 → 公式PDFの図のみ（等価変換前の図1と、伝達関数Aを含む変換後の図2）
+- rinsho-kogishi-2025-annual-am-q64 ／ PETCO2 → PETCO₂
+- rinsho-kogishi-2025-annual-am-q67 ／ PaCO2 → PaCO₂、FIO2 → FIO₂
+- rinsho-kogishi-2025-annual-am-q70 ／ 問題文・選択肢を含む画像 → 公式PDFの図のみ（ポンプの流入口と流出口を示す図）
+- rinsho-kogishi-2025-annual-am-q73 ／ 問題文・選択肢を含む画像 → 公式PDFの図のみ（Swan-Ganzカテーテルの形状）
+- rinsho-kogishi-2025-annual-am-q76 ／ 問題文・選択肢を含む画像 → 公式PDFの図のみ（血液透析回路におけるア〜オの位置）
+- rinsho-kogishi-2025-annual-am-q77 ／ 問題文・選択肢を含む画像 → 公式PDFの図のみ（ダイアライザの中空糸の内径と長さ）
+- rinsho-kogishi-2025-annual-am-q80 ／ m/s2 → m/s²、問題文・選択肢を含む画像 → 公式PDFの図のみ（点滴スタンドの支柱と輸液バッグの位置関係）
+- rinsho-kogishi-2025-annual-am-q83 ／ 問題文・選択肢を含む画像 → 公式PDFの図のみ（上腕での動脈圧波形と測定点）
