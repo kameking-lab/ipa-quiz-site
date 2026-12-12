@@ -125,7 +125,7 @@ function expectedParts(question: Question, intent: boolean) {
       source: "range" as const,
     };
   }
-  return { labels: [], source: "unknown" as const };
+  return { labels: [] as string[], source: "unknown" as const };
 }
 
 function officialAnswerPdf(value: string | undefined): URL | null {
