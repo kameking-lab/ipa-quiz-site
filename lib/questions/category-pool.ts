@@ -1,4 +1,6 @@
 import type { ExamCode, Question } from "./types";
+import { answerInputIssue } from "./answer-input";
+import { isPracticeReadyQuestion } from "./practice-readiness";
 
 /**
  * AP相当の知識範囲を、AP/FE/IP/SG共通カリキュラムから横断的に学習するためのマッピング。
@@ -31,10 +33,18 @@ export const AP_TOPIC_GROUPS: Array<{
   {
     label: "コンピュータシステム",
     byExam: {
-      ap: ["コンピュータシステム"],
+      ap: ["コンピュータシステム", "コンピュータ構成要素", "システム構成要素", "ソフトウェア", "ハードウェア"],
       fe: ["コンピュータシステム"],
       ip: ["コンピュータシステム", "テクノロジ"],
     },
+  },
+  {
+    label: "ユーザーインタフェース",
+    byExam: { ap: ["ユーザーインタフェース"] },
+  },
+  {
+    label: "情報メディア",
+    byExam: { ap: ["情報メディア"] },
   },
   {
     label: "データベース",
@@ -72,7 +82,7 @@ export const AP_TOPIC_GROUPS: Array<{
   {
     label: "開発技術",
     byExam: {
-      ap: ["開発技術"],
+      ap: ["開発技術", "ソフトウェア開発管理技術"],
       fe: ["開発技術"],
       ip: ["開発技術"],
     },
@@ -80,7 +90,7 @@ export const AP_TOPIC_GROUPS: Array<{
   {
     label: "マネジメント（PM・SM）",
     byExam: {
-      ap: ["プロジェクトマネジメント", "サービスマネジメント"],
+      ap: ["プロジェクトマネジメント", "サービスマネジメント", "システム監査"],
       fe: ["マネジメント"],
       ip: ["マネジメント"],
     },
@@ -88,7 +98,16 @@ export const AP_TOPIC_GROUPS: Array<{
   {
     label: "ストラテジ（経営・法務）",
     byExam: {
-      ap: ["システム戦略", "経営戦略", "企業と法務"],
+      ap: [
+        "システム戦略",
+        "システム企画",
+        "経営戦略",
+        "経営戦略マネジメント",
+        "技術戦略マネジメント",
+        "ビジネスインダストリ",
+        "企業と法務",
+        "企業活動",
+      ],
       fe: ["ストラテジ"],
       ip: ["ストラテジ"],
     },
@@ -96,6 +115,12 @@ export const AP_TOPIC_GROUPS: Array<{
 ];
 
 export const AP_GROUP_EXAMS: ExamCode[] = ["ap", "fe", "ip", "sg"];
+
+export function isApTopicQuestion({ exam, session, type }: Pick<Question, "exam" | "session" | "type">): boolean {
+  return AP_GROUP_EXAMS.includes(exam) &&
+    (session === "am" || session === "am1" || session === "am2" || session === "kamoku-a") &&
+    (type === "multiple-choice" || type === "numeric" || type === "ordering");
+}
 
 export interface TopicGroupCount {
   label: string;
@@ -112,14 +137,7 @@ export interface TopicGroupCount {
 export function countApTopicGroups(allQuestions: Question[]): TopicGroupCount[] {
   const idx = new Map<ExamCode, Map<string, number>>();
   for (const q of allQuestions) {
-    if (
-      q.session !== "am" &&
-      q.session !== "am1" &&
-      q.session !== "am2" &&
-      q.session !== "kamoku-a"
-    )
-      continue;
-    if (q.type !== "multiple-choice" && q.type !== "numeric" && q.type !== "ordering") continue;
+    if (!isApTopicQuestion(q) || !isPracticeReadyQuestion(q) || answerInputIssue(q)) continue;
     let m = idx.get(q.exam);
     if (!m) {
       m = new Map();
