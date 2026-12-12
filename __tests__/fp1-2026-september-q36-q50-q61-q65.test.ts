@@ -36,6 +36,9 @@ describe("FP1 September 2026 finite sourced addition", () => {
 
   it("keeps Q47's five-row gift table readable by the existing renderer", () => {
     const q47 = basic.find((q) => q.qNumber === 47)!;
+    expect(q47.question).toContain("Ａさんが2026年９月13日に死亡した");
+    expect(q47.question).toContain("相続税の課税価格に加算される金額の合計額");
+    expect(q47.question).toContain("Ａさん以外の者から贈与を受けたことはない");
     const table = parseQuestionBlocks(q47.question).find((block) => block.kind === "table");
     expect(table?.header).toHaveLength(5);
     expect(table?.rows).toHaveLength(5);
