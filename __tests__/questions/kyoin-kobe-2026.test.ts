@@ -33,7 +33,7 @@ const answerKeys = {
   "senmon-chuko-kokugo": "4 1 2 5 3 4 2 2 1 2 5 4 2 4 5 4 5 2 5 5 4 3 5 3 4 1 3 4 1 2 3 4 1 2 5 3 2 3",
   "senmon-chuko-shakai": "3 5 4 1 2 4 3 6 4 1 5 5 5 2 3 4 5 3 1 3 3 4 2 6 4 2 5 3 2 2 1 2 4 3 5 3 1 3 5 5 1",
   "senmon-chuko-sugaku": "4 1 2 3 7 2 4 - - - - - - - - 2 - - - - - - - - - - - - - - - -",
-  "senmon-chuko-rika": "4 1 2",
+  "senmon-chuko-rika": "4 1 2 4 1 2 - - - - 4 - 4 - - - 4 - - - - 2 - - - - 4 2 4 4 2 2 5 1 3 - 2 2 4 4 6 3 4 2 1 6 3 1 - - 1 5 - - 4 3",
   "senmon-chuko-ongaku": "4 1 2",
   "senmon-chuko-bijutsu": "3 5 4",
   "senmon-chuko-hotai": "4 1 2",
