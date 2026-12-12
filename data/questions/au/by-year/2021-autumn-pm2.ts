@@ -33,7 +33,7 @@ export const AU_QUESTIONS_2021_AUTUMN_PM2: Question[] = [
     "answerImageAltTexts": [
       "IPA公式出題趣旨 問1（公式PDF 1ページ）"
     ],
-    "explanation": "ロボットの開発から変更・運用までの段階ごとにリスクを分ける。必要なコントロールを挙げた後、それが実際に機能していることを、承認記録、テスト証跡、運用記録などの監査証拠で確かめる手続へ落とし込む。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm2_qs.pdf) / [公式出題趣旨](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm2_ans.pdf)",
+    "explanation": "**設問ア**　問題冊子3ページでは、自動化の対象と効果に加え、ロボットを誰が開発・運用・保守するかを求めています。例えばユーザー部門が受注照合を自動化する事例なら、手作業が何件減るか、実行結果や例外に誰が対応するかを示します。\n\n**設問イ**　本文は、例外の多い業務を選んだりテストパターンが不足したりするリスクを挙げています。開発前には業務責任者が適用範囲を承認し、例外データもテストします。運用・保守では、入力画面の変更で処理が止まる場合に備え、変更通知と再テストの担当を決めます。\n\n**設問ウ**　設問イのコントロールに一つずつ監査手続を対応させます。例えば画面変更日の前後をサンプルに取り、変更通知、改修の承認と回帰テストの記録、実行ログを照合すると、定めた手続が実際の変更時に機能したかを確かめられます。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm2_qs.pdf) / [公式出題趣旨](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm2_ans.pdf)",
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm2_qs.pdf",
     "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm2_ans.pdf",
     "sourceAttribution": "出典：IPA（独立行政法人情報処理推進機構）2021年秋期 システム監査技術者 午後II",
@@ -72,7 +72,7 @@ export const AU_QUESTIONS_2021_AUTUMN_PM2: Question[] = [
     "answerImageAltTexts": [
       "IPA公式出題趣旨 問2（公式PDF 1ページ）"
     ],
-    "explanation": "他の監査結果は、そのまま結論へ流用せず、自分の監査目的と対象範囲に合うかを先に確認する。実施者の能力・独立性、手続の適切性、指摘後の対応を評価し、利用できない範囲は追加手続と計画変更で補う。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm2_qs.pdf) / [公式出題趣旨](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm2_ans.pdf)",
+    "explanation": "**設問ア**　監査の目的と対象を先に示し、利用を検討した別の監査が誰によって、何を対象に実施されたかを説明します。例えば販売システムの権限管理を評価する監査で、既に内部統制評価が同じシステムのID発行と棚卸しを確認していた事例です。\n\n**設問イ**　本文では他の監査結果を使える範囲の特定が求められています。例えばID棚卸しについて、対象期間とシステムが一致し、手続で部門責任者による確認まで検証していたなら、その結果は自分の監査目的にも関係します。違う統制まで一括して利用できるとはいえません。\n\n**設問ウ**　実施者の能力と監査対象からの独立性、調書にある手続と証拠、指摘事項の是正状況を確認します。対象期間の途中で権限申請フローが変わり、従来の評価が新しいフローを扱っていなければ、変更後の申請を追加でサンプリングし、監査範囲と日程を見直します。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm2_qs.pdf) / [公式出題趣旨](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm2_ans.pdf)",
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm2_qs.pdf",
     "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm2_ans.pdf",
     "sourceAttribution": "出典：IPA（独立行政法人情報処理推進機構）2021年秋期 システム監査技術者 午後II",
