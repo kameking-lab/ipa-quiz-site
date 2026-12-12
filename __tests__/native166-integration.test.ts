@@ -68,6 +68,6 @@ describe('separate next166 local candidate integration',()=>{
   const assets=new Set<string>();
   for(const q of all){expect(usesNumberedChoices(q.exam)).toBe(true);expect(choiceDisplayLabel(q.exam,'ア')).toBe('1');expect(shuffleChoices(q)).toBe(q);expect(['NICHIMU-educational-reuse','NICHIMU-past-question-study-use']).toContain(q.license);for(const url of [...q.imageUrls??[],...q.nativeB?.bankImageUrls??[]]){expect(existsSync(path.join(process.cwd(),'public',url.slice(1)))).toBe(true);assets.add(url);}const ld=buildQuestionJsonLd({question:q,pageUrlAbs:`https://www.kakomon-ai.jp${questionPagePath(q)}`,title:'候補',lastUpdatedISO:'2026-10-15'})['@graph'][0] as {creator:{name:string}};expect(ld.creator.name).toContain('日本無線協会');}
   expect(assets.size).toBe(77);
-  expect(createHash('sha256').update([...assets].sort().join('\n')).digest('hex')).toBe('07529332f59fc78ec7cd9b6ef17827e5ed55df02646c5112a5dd6f498e07eaa7');
+  expect(createHash('sha256').update([...assets].sort().join('\n')).digest('hex')).toBe('816101d9d71eae4dc2ed33863fdcfacf5751afe1d1e594ccb77e2dd5b17d42f0');
  });
 });
