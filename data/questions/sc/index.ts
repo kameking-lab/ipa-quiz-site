@@ -80,6 +80,25 @@ import official2018SpringPm1 from "./official-2018-spring-pm1.json";
 
 import official2020AutumnPm2 from "./official-2020-autumn-pm2.json";
 
+import official2009SpringPm1 from "./official-2009-spring-pm1.json";
+
+import official2010SpringPm1 from "./official-2010-spring-pm1.json";
+
+import official2010AutumnPm1 from "./official-2010-autumn-pm1.json";
+
+import official2012AutumnPm2 from "./official-2012-autumn-pm2.json";
+
+import official2013SpringPm2 from "./official-2013-spring-pm2.json";
+
+import official2014SpringPm1 from "./official-2014-spring-pm1.json";
+
+import official2014AutumnPm2 from "./official-2014-autumn-pm2.json";
+
+import official2015SpringPm1 from "./official-2015-spring-pm1.json";
+
+import official2015AutumnPm1 from "./official-2015-autumn-pm1.json";
+
+import official2015SpringPm2 from "./official-2015-spring-pm2.json";
 
 const RAW_SC_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQuestions as Question[])];
 
@@ -132,4 +151,14 @@ export const SC_QUESTIONS: Question[] = appendReplenishedQuestions([...applyChoi
   official2018AutumnPm1,
   official2018SpringPm1,
   official2020AutumnPm2,
+  official2009SpringPm1,
+  official2010SpringPm1,
+  official2010AutumnPm1,
+  official2012AutumnPm2,
+  official2013SpringPm2,
+  official2014SpringPm1,
+  official2014AutumnPm2,
+  official2015SpringPm1,
+  official2015AutumnPm1,
+  official2015SpringPm2,
 ]);
