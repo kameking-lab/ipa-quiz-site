@@ -34,11 +34,12 @@ export function questionPageExamPool(exam: ExamCode): Question[] {
 }
 
 export function questionPageImageSizes(question: Question) {
-  if (question.figureDimensions) return question.figureDimensions;
-  // Older corpora keep the dimensions in the page index.
+  const missing = questionImageUrls(question).filter(url => !question.figureDimensions?.[url]);
+  const selected: QuestionImageSizes = { ...question.figureDimensions };
+  if (!missing.length) return selected;
+  // Older corpora may keep some or all dimensions in the page index.
   const sizes = getPageIndex()?.imageSizes;
-  const selected: QuestionImageSizes = {};
-  for (const url of questionImageUrls(question)) {
+  for (const url of missing) {
     if (sizes?.[url]) selected[url] = sizes[url];
   }
   return selected;

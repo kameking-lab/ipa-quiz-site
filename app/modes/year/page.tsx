@@ -1,6 +1,7 @@
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
+import SiteLink from "@/components/navigation/SiteLink";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ALL_QUESTIONS } from "@/data/questions";
 import { Badge } from "@/components/ui/badge";
@@ -125,7 +126,7 @@ export default async function YearModePage({
         ) : (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {items.map((item, idx) => (
-              <Link
+              <SiteLink
                 prefetch={false}
                 key={`${item.year}-${item.season}-${item.session}`}
                 href={`/quiz?mode=year&exam=${exam}&year=${item.year}&season=${item.season}&session=${item.session}&order=1`}
@@ -149,7 +150,7 @@ export default async function YearModePage({
                   </div>
                   <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
                 </div>
-              </Link>
+              </SiteLink>
             ))}
           </div>
         )}

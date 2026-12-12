@@ -48,7 +48,8 @@ it.each(["answer", "zoom"] as const)("opens a Denko2 choice diagram shown in the
   Object.defineProperty(dialog, "showModal", { value: () => { dialog.open = true; } });
   Object.defineProperty(dialog, "close", { value: () => { dialog.open = false; } });
   const choice = screen.getByRole("radio");
-  const zoom = screen.getByRole("button", { name: "選択肢アの図を拡大" });
+  const zoom = screen.getByRole("button", { name: "図表を拡大して表示（選択肢アの図）" });
+  expect(zoom).toHaveTextContent("図表を拡大して表示");
   const thumbnail = within(imageInAnswer ? choice : zoom).getByRole("img");
   expect(within(imageInAnswer ? zoom : choice).queryByRole("img")).not.toBeInTheDocument();
   expect(thumbnail).toHaveAttribute("src", src);

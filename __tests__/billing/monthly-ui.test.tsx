@@ -73,6 +73,19 @@ describe("monthly purchase copy and status", () => {
     expect(screen.getByText(/次回更新日.*月額980円（税込）/)).toBeInTheDocument();
     expect(screen.queryByText(/請求予定/)).toBeNull();
   });
+  it("continues keyboard navigation when opening and closing the renewal settings", () => {
+    render(<SubscriptionEnding today="2026-02-01" initial={{
+      orderId: "order", periodEnd: "2026-02-28T00:00:00Z", examDate: "2026-02-27", cancelAtPeriodEnd: false,
+    }} />);
+    const edit = screen.getByRole("button", { name: "更新設定を変更" });
+    expect(edit).not.toHaveFocus();
+    edit.focus();
+    fireEvent.click(edit);
+    expect(screen.getByRole("radio", { name: "試験日で自動終了" })).toHaveFocus();
+    expect(screen.getByLabelText("受験日")).toHaveValue("2026-02-27");
+    fireEvent.click(screen.getByRole("button", { name: "閉じる" }));
+    expect(screen.getByRole("button", { name: "更新設定を変更" })).toHaveFocus();
+  });
   it.each([["duplicate_purchase_google","Google"],["duplicate_purchase_apple","Apple"],["duplicate_purchase_google_apple","Google / Apple"]])("shows only the other login method for %s", async (code,provider) => {
     vi.stubGlobal("fetch", vi.fn(async()=>Response.json({error:code},{status:409})));
     render(<AutoCheckout terms={"a".repeat(64)} returnTo={null} fallback="/billing" today="2026-11-19" />);

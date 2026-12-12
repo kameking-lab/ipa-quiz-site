@@ -110,7 +110,11 @@ describe("prebuilt question corpus", () => {
     writeFileSync(join(f.dir, f.manifest.staticCorpus.file), "unreadable snapshot");
     f.save();
     const index: QuestionPageIndex = {
-      imageSizes: { "/figure.webp": { width: 640, height: 800 }, "/other.webp": { width: 100, height: 100 } },
+      imageSizes: {
+        "/figure.webp": { width: 640, height: 800 },
+        "/answer.webp": { width: 480, height: 320 },
+        "/other.webp": { width: 100, height: 100 },
+      },
       canonicalPaths: new Map([[current.id, "/q/canonical"]]),
       candidates: [1, 0].map(offset => ({
         id: [first, second][offset].id, exam: "haiden-seigyo3", offset, session, type, year, category, topicTags,
@@ -129,6 +133,8 @@ describe("prebuilt question corpus", () => {
     expect(pages.questionPageImageSizes(current)).toEqual({ "/figure.webp": { width: 640, height: 800 } });
     const enriched = { ...current, figureDimensions: { "/figure.webp": { width: 800, height: 400 } } };
     expect(pages.questionPageImageSizes(enriched)).toEqual(enriched.figureDimensions);
+    expect(pages.questionPageImageSizes({ ...enriched, answerImageUrls: ["/answer.webp", "/missing.webp"] }))
+      .toEqual({ "/figure.webp": { width: 800, height: 400 }, "/answer.webp": { width: 480, height: 320 } });
     expect(pages.questionPageCanonicalPath(current)).toBe("/q/canonical");
     expect(pages.questionPageCrossExam(current, 2)).toEqual({ questions: [second, first], mode: "topic" });
   });

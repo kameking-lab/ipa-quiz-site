@@ -4,19 +4,20 @@ import { useRef, useState, type ReactNode } from "react";
 import { CachedImage } from "@/mobile/shared/CachedImage";
 import { cn } from "@/lib/utils";
 
-export function ImageZoom({ src, alt, width, height, children, className, onOpen }: {
+export function ImageZoom({ src, alt, width, height, children, className, triggerLabel, onOpen }: {
   src: string;
   alt: string;
   width?: number;
   height?: number;
   children: ReactNode;
   className?: string;
+  triggerLabel?: string;
   onOpen?: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [opened, setOpened] = useState(false);
   return <>
-    <button type="button" aria-label={`${alt}を拡大`} aria-haspopup="dialog"
+    <button type="button" aria-label={triggerLabel ? `${triggerLabel}（${alt}）` : `${alt}を拡大`} aria-haspopup="dialog"
       className={cn("block cursor-zoom-in rounded focus-visible:outline-2 focus-visible:outline-primary", className)}
       onClick={() => {
         dialog.current?.showModal();

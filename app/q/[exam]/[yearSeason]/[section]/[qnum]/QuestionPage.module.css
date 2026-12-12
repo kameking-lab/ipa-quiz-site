@@ -49,10 +49,10 @@
   }
 }
 
-/* External figures and older corpus indexes can lack intrinsic dimensions. */
-.questionPage [aria-label="問題文"] figure > img:not([width]),
-.questionPage [aria-label="問題文"] figure button[aria-haspopup="dialog"] img:not([width]),
-.questionPage [data-auto-ad-keep-clear="question-choices"] form img:not([width]) {
+/* Reserve space for thumbs with no intrinsic dimensions, including answer examples. */
+.questionPage [aria-label="問題文"] figure > img:is(:not([width]), :not([height])),
+.questionPage button[aria-haspopup="dialog"] > img:is(:not([width]), :not([height])),
+.questionPage [data-auto-ad-keep-clear="question-choices"] form img:is(:not([width]), :not([height])) {
   width: 100%;
   height: 240px;
   object-fit: contain;
@@ -62,7 +62,7 @@
   object-fit: contain;
 }
 
-.questionPage :global(.p3-choice) img:not([width]) {
+.questionPage :global(.p3-choice) img:is(:not([width]), :not([height])) {
   width: 100%;
   height: 176px;
 }

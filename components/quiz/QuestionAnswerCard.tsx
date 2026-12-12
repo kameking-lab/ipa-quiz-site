@@ -178,7 +178,21 @@ function ScoredQuestionAnswerCard({
   const [revealed, setRevealed] = React.useState(false);
   const { moment, recordMoment } = useAnswerStudyMoment();
   const answerFinalized = React.useRef(false);
+  const answerCard = React.useRef<HTMLDivElement>(null);
+  const focusedControl = React.useRef<HTMLElement | null>(null);
   const [shortcutsReady, setShortcutsReady] = React.useState(false);
+
+  const reveal = React.useCallback(() => {
+    const active = document.activeElement;
+    focusedControl.current = active instanceof HTMLElement && answerCard.current?.contains(active) ? active : null;
+    setRevealed(true);
+  }, []);
+  const focusResult = React.useCallback((node: HTMLDivElement | null) => {
+    const control = focusedControl.current;
+    if (node && control && (!control.isConnected || control.matches(":disabled"))) {
+      node.focus();
+    }
+  }, []);
 
   const keys = React.useMemo(
     () => getChoiceKeys(choices),
@@ -192,7 +206,7 @@ function ScoredQuestionAnswerCard({
       if (isReferenceOnlyQuestionId(questionId) || isReferenceOnlyQuestionId(question?.id) || answerFinalized.current) return;
       // The result is final even if another input arrives before React renders it.
       answerFinalized.current = true;
-      setRevealed(true);
+      reveal();
       const now = Date.now();
       // localStorage may be disabled/full; the answer UX must still work.
       try {
@@ -211,7 +225,7 @@ function ScoredQuestionAnswerCard({
       posthogCapture("question_answered", { questionId, exam, correct });
       observeJourney({ qualification: exam, answer: true });
     },
-    [questionId, question, exam, year, season, session, qNumber, part, pet, recordMoment],
+    [questionId, question, exam, year, season, session, qNumber, part, pet, recordMoment, reveal],
   );
 
   const onNativeBAnswer = React.useCallback((selections: NativeBSelections) => {
@@ -256,7 +270,7 @@ function ScoredQuestionAnswerCard({
     answerFinalized.current = true;
     if (question) pet.reveal(question);
     setPicked([]);
-    setRevealed(true);
+    reveal();
   }
 
   // Number-key selection (1–4), mirroring QuizPlayer; ignore when typing in a
@@ -291,7 +305,7 @@ function ScoredQuestionAnswerCard({
     : formatAcceptedAnswers(answerKey);
 
   return (
-    <div data-study-presence-exam={exam} data-question-answered={answered || undefined} data-question-revealed={revealed || undefined} className="space-y-3">
+    <div ref={answerCard} data-study-presence-exam={exam} data-question-answered={answered || undefined} data-question-revealed={revealed || undefined} className="space-y-3">
       {question?.acceptedAnswerCombinations && !revealed && (
         <Button className="min-h-12" disabled={picked.length < 1 || picked.length > requiredSelections}
           onClick={() => recordOutcome(formatSelection(picked), isCompleteSelectionCorrect(answerKey, picked, requiredSelections, question.acceptedAnswerCombinations), { kind: "multiple-choice", selected: [...picked] })}>
@@ -361,7 +375,7 @@ function ScoredQuestionAnswerCard({
           採点せずに答えだけ見る
         </button>
       ) : (
-        <div role="group" aria-label={answered ? "採点結果" : "正答"}
+        <div ref={focusResult} tabIndex={-1} role="group" aria-label={answered ? "採点結果" : "正答"}
           data-outcome={answered && !isCorrect ? "incorrect" : "correct"}
           className={
             !answered || isCorrect

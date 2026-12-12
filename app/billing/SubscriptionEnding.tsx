@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { billingDateTime, examDateLabel } from "@/lib/billing/exam-end";
 import type { SubscriptionManagement } from "@/lib/billing/subscription/domain";
 
@@ -23,6 +23,16 @@ export function SubscriptionEnding({ initial, today }: { initial: SubscriptionMa
   const [date, setDate] = useState(initial.examDate ?? "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const hasEdited = useRef(false);
+  const checkedOption = useRef<HTMLInputElement>(null);
+  const editButton = useRef<HTMLButtonElement>(null);
+  const status = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (!hasEdited.current) return;
+    const target = editing ? checkedOption.current : editButton.current ?? status.current;
+    target?.focus();
+  }, [editing]);
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -52,36 +62,36 @@ export function SubscriptionEnding({ initial, today }: { initial: SubscriptionMa
   }
 
   return <section aria-label="契約の更新設定" className="space-y-3 rounded-xl border border-border px-4 py-3 text-sm">
-    <p role="status" className="font-semibold">{ending ? subscriptionEndingLabel(ending) : "契約は終了しました"}</p>
+    <p ref={status} tabIndex={-1} role="status" className="font-semibold">{ending ? subscriptionEndingLabel(ending) : "契約は終了しました"}</p>
     {ending?.nextRenewal && <p>次回更新日 {billingDateTime(ending.nextRenewal.at)} · 月額{ending.nextRenewal.monthlyAmount.toLocaleString("ja-JP")}円（税込）</p>}
     {ending?.examEndsAt && Date.parse(ending.examEndsAt) <= Date.parse(ending.periodEnd) && <p>次回の更新分の請求はありません。</p>}
     {ending && !ending.cancelAtPeriodEnd && (editing ? <form className="space-y-3 border-t border-border pt-3" onSubmit={save}>
       <fieldset className="space-y-1" disabled={busy}>
         <legend className="sr-only">契約の更新</legend>
         <label className="flex min-h-10 items-center gap-2">
-          <input type="radio" name="ending" checked={kind === "exam"} onChange={() => setKind("exam")} />試験日で自動終了
+          <input ref={kind === "exam" ? checkedOption : undefined} type="radio" name="ending" checked={kind === "exam"} onChange={() => setKind("exam")} />試験日で自動終了
         </label>
         {kind === "exam" && <label className="block space-y-1 pl-5">
           <span className="block">受験日</span>
           <input type="date" min={today} required value={date} onChange={event => setDate(event.target.value)}
-            className="min-h-11 max-w-full rounded-md border border-border bg-background px-2" />
+            className="min-h-11 max-w-full rounded-md border border-muted-foreground bg-background px-2" />
         </label>}
         <label className="flex min-h-10 items-center gap-2">
-          <input type="radio" name="ending" checked={kind === "renew"} onChange={() => setKind("renew")} />毎月更新
+          <input ref={kind === "renew" ? checkedOption : undefined} type="radio" name="ending" checked={kind === "renew"} onChange={() => setKind("renew")} />毎月更新
         </label>
         <label className="flex min-h-10 items-center gap-2">
           <input type="radio" name="ending" checked={kind === "cancel"} onChange={() => setKind("cancel")} />{periodLabel(ending.periodEnd)}で解約
         </label>
       </fieldset>
-      {error && <p role="alert" className="text-destructive">{error}</p>}
+      {error && <p role="alert" className="text-danger-soft-foreground">{error}</p>}
       <div className="flex flex-wrap items-center gap-3">
         <button type="submit" disabled={busy} className="min-h-11 rounded-lg bg-primary px-4 font-semibold text-primary-foreground disabled:opacity-50">
           {busy ? "保存中…" : kind === "cancel" ? "解約を予約" : "保存"}
         </button>
         <button type="button" disabled={busy} onClick={() => { setEditing(false); setError(""); }} className="min-h-11 px-2 underline">閉じる</button>
       </div>
-    </form> : <button type="button" className="min-h-11 underline underline-offset-4"
-      onClick={() => { setKind(ending.examDate ? "exam" : "renew"); setDate(ending.examDate ?? ""); setEditing(true); }}>
+    </form> : <button ref={editButton} type="button" className="min-h-11 underline underline-offset-4"
+      onClick={() => { hasEdited.current = true; setKind(ending.examDate ? "exam" : "renew"); setDate(ending.examDate ?? ""); setEditing(true); }}>
       更新設定を変更
     </button>)}
   </section>;

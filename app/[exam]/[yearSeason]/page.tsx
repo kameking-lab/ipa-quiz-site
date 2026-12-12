@@ -8,6 +8,7 @@ import { allowsAnnualQuiz } from "@/lib/questions/annual-quiz";
 import { answerInputIssue } from "@/lib/questions/answer-input";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
+import SiteLink from "@/components/navigation/SiteLink";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 
@@ -490,9 +491,9 @@ export default async function ExamYearSeasonPage({
                 <ul className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
                   {items.map((item) => item.explanationHref && (
                     <li key={item.id}>
-                      <Link href={item.explanationHref} prefetch={false} className="inline-flex min-h-11 items-center underline">
+                      <SiteLink href={item.explanationHref} prefetch={false} className="inline-flex min-h-11 items-center underline">
                         {item.questionLabel ?? ('問' + item.qNumber)}の解説を見る
-                      </Link>
+                      </SiteLink>
                     </li>
                   ))}
                 </ul>

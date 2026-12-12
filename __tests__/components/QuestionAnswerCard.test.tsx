@@ -130,8 +130,11 @@ describe("QuestionAnswerCard — solve in place", () => {
   it("reveals the answer beside the explanation without recording an attempt", () => {
     render(<QuestionAnswerCard {...baseProps} explanation={<p>学習用の解説</p>} />);
     expect(screen.getByText("学習用の解説")).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: "採点せずに答えだけ見る" }));
+    const reveal = screen.getByRole("button", { name: "採点せずに答えだけ見る" });
+    reveal.focus();
+    fireEvent.click(reveal);
     expect(screen.getByText("正解は イ")).toBeVisible();
+    expect(screen.getByRole("group", { name: "正答" })).toHaveFocus();
     expect(screen.queryByText(/不正解/)).toBeNull();
     expect(createHistoryStore().getAllEntries()).toHaveLength(0);
     expect(readLastQuestion()).toBeNull();
@@ -147,7 +150,10 @@ describe("QuestionAnswerCard — solve in place", () => {
 
   it("disables further selection once revealed (answer is irreversible)", () => {
     render(<QuestionAnswerCard {...baseProps} />);
-    fireEvent.click(screen.getByRole("radio", { name: /選択肢 イ/ }));
+    const correct = screen.getByRole("radio", { name: /選択肢 イ/ });
+    correct.focus();
+    fireEvent.click(correct);
+    expect(screen.getByRole("group", { name: "採点結果" })).toHaveFocus();
     // a second click on another choice must not change the recorded outcome
     fireEvent.click(screen.getByRole("radio", { name: /選択肢 ア/ }));
     const entries = createHistoryStore().getAllEntries();

@@ -5,6 +5,8 @@ import { questionBreadcrumbItems } from "@/lib/seo/question-jsonld";
 import { questionSearchGraph } from "@/lib/seo/search-breadcrumbs";
 import { questionPagePath } from "@/lib/seo/question-url";
 import { SITE_BASE_URL } from "@/lib/seo/config";
+import ExamPage from "@/app/[exam]/page";
+import { entryExamName } from "@/lib/seo/exam-entry-copy";
 import RecommendedBooksIndexPage from "@/app/recommended-books/page";
 import BookPage, { generateStaticParams as bookParams } from "@/app/recommended-books/[exam]/page";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -17,6 +19,26 @@ function schemas(node: ReactNode): unknown[] {
 }
 
 describe("search structured data", () => {
+  it.each([
+    { exam: "ap", parent: "IPA", path: "/ipa" },
+    { exam: "takken", parent: "その他資格", path: "/qualifications" },
+  ] as const)("includes $parent in the breadcrumb for $exam", async ({ exam, parent, path }) => {
+    const [data] = schemas(await ExamPage({ params: Promise.resolve({ exam }) }));
+    const listItem = (position: number, name: string, href: string) => ({
+      "@type": "ListItem", position, name, item: SITE_BASE_URL + href,
+    });
+    expect(data).toMatchObject({
+      "@graph": [{
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          listItem(1, "ホーム", "/"),
+          listItem(2, parent, path),
+          listItem(3, entryExamName(exam), `/${exam}`),
+        ],
+      }],
+    });
+  });
+
   it("emits a named, ordered breadcrumb trail for every published question", () => {
     const failures: string[] = [];
     for (const q of ALL_QUESTIONS) {

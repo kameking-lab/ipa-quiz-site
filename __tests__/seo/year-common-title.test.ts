@@ -1,8 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { generateMetadata, generateStaticParams } from "@/app/[exam]/[yearSeason]/page";
+import { renderToStaticMarkup } from "react-dom/server";
+import YearPage, { generateMetadata, generateStaticParams } from "@/app/[exam]/[yearSeason]/page";
+import YearModePage from "@/app/modes/year/page";
 import { getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
 import { isIpaTop } from "@/lib/seo/ipa-top";
 import type { ExamCode } from "@/lib/questions/types";
+
+it("renders the existing annual practice and explanation links in the initial HTML", async () => {
+  const yearMode = await YearModePage({ searchParams: Promise.resolve({ exam: "ap" }) });
+  const edition = await YearPage({ params: Promise.resolve({ exam: "ap", yearSeason: "2025-autumn" }) });
+  expect(renderToStaticMarkup(yearMode))
+    .toContain('href="/quiz?mode=year&amp;exam=ap&amp;year=2025&amp;season=autumn&amp;session=am&amp;order=1"');
+  expect(renderToStaticMarkup(edition)).toMatch(/href="\/q\/ap\/2025-autumn\/am\/q1"[^>]*>問1の解説を見る/);
+});
 
 describe("common morning-I year pages", () => {
   it("distinguishes each exam context without claiming specialist questions", async () => {

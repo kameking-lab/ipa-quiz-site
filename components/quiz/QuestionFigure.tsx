@@ -5,6 +5,8 @@ import { trackEvent } from "@/lib/analytics/events";
 import { CachedImage } from "@/mobile/shared/CachedImage";
 import { cn } from "@/lib/utils";
 
+const zoomLabel = "図表を拡大して表示";
+
 export function QuestionFigure({ src, alt, width, height, exam, placement, showThumbnail = true }: {
   src: string;
   alt: string;
@@ -20,7 +22,7 @@ export function QuestionFigure({ src, alt, width, height, exam, placement, showT
   return (
     <div className={showThumbnail ? "text-center" : "flex flex-wrap items-center gap-x-2 px-2"}>
       <ImageZoom src={src} alt={alt} width={width} height={height} className={showThumbnail ? "w-full" : undefined}
-        onOpen={trackZoom}>
+        triggerLabel={zoomLabel} onOpen={trackZoom}>
         {showThumbnail && (
           <CachedImage src={src} alt={alt} width={width} height={height} loading="lazy"
             className={cn("mx-auto h-auto w-full max-w-full md:w-auto",
@@ -28,7 +30,7 @@ export function QuestionFigure({ src, alt, width, height, exam, placement, showT
               placement === "choice_figure" && "rounded border border-border bg-white")} />
         )}
         <span className="inline-flex min-h-11 items-center px-2 text-sm font-semibold underline underline-offset-4">
-          図表を拡大して表示
+          {zoomLabel}
         </span>
       </ImageZoom>
       <a href={src} onClick={trackZoom} target="_blank" rel="noopener noreferrer"
