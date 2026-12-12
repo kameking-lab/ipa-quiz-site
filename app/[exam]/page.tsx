@@ -47,11 +47,13 @@ import { FirstPracticeEntry, FIRST_PRACTICE_EXAMS } from "@/components/exam/Firs
 import { ExamBrowseTabs, ExamYearLink } from "@/components/exam/ExamBrowseTabs";
 import { StudyListeningEntry } from "@/components/exam/StudyListeningEntry";
 import { ExamTopBrowse } from "@/components/exam/ExamTopBrowse";
+import { ExamStudyGuide } from "@/components/exam/ExamStudyGuide";
 import { ExamTopGuide } from "@/components/exam/ExamTopGuide";
 import { ExamPastQuestionGuide } from "@/components/exam/ExamPastQuestionGuide";
-import { ExamCbtSummary } from "@/components/exam/ExamCbtGuide";
+import { ExamCbtFaq, ExamCbtSummary } from "@/components/exam/ExamCbtGuide";
 import { isExamEntryCode } from "@/lib/seo/exam-entry";
 import { examSearchMetadata } from "@/lib/seo/exam-search-metadata";
+import { EXAM_TOP_GUIDES } from "@/lib/seo/exam-top-guide";
 import { KanriCoverageNote } from "@/components/exam/KanriCoverageNote";
 import { Tsushin1CoverageNote } from "@/components/exam/Tsushin1CoverageNote";
 import { ExamOfficialResources } from "@/components/exam/ExamOfficialResources";
@@ -112,6 +114,7 @@ export async function generateMetadata({
     "exam",
     code === "literas" ? "公式例題" : "過去問",
   );
+  if (EXAM_TOP_GUIDES[code] && count === 0) image.alt = title;
   return {
     title: { absolute: title },
     description,
@@ -138,6 +141,8 @@ export default async function ExamTopPage({
   if (!getAvailableExams().includes(exam as ExamCode)) notFound();
   const code = exam as ExamCode;
   const questions = getQuestionsByExamStrict(code);
+  const hasStudyGuide = Boolean(EXAM_TOP_GUIDES[code]);
+  const showPractice = !hasStudyGuide || questions.length > 0;
   const name = entryExamName(code);
   const rigakuCoverage = code === "rigaku-ryohoshi" ? {
     sixtyFirstAm: questions.filter((question) => question.year === 2026 && question.session === "am").length,
@@ -208,7 +213,7 @@ export default async function ExamTopPage({
     <main data-native-banner-page className="p3-page p3-exam flex-1">
       <div className="study-column pb-12">
         <JsonLd data={jsonLd} />
-      {!isExamEntryCode(code) && code !== "takken" && <TsuginoWelcome href={referralPracticeHref(questions, '/' + exam)} qualification={examLabel(code)} />}
+      {showPractice && !isExamEntryCode(code) && code !== "takken" && <TsuginoWelcome href={referralPracticeHref(questions, '/' + exam)} qualification={examLabel(code)} />}
 
         <nav aria-label="パンくずリスト" className="mb-1 text-xs text-muted-foreground">
           <ol className="flex flex-wrap items-center gap-1.5">
@@ -238,15 +243,17 @@ export default async function ExamTopPage({
             <div className="min-w-0 self-center">
               <h1 className="text-[clamp(1.35rem,5.65vw,1.625rem)] font-bold leading-tight tracking-tight wrap-anywhere sm:text-3xl">
                 <span className="block text-balance">{name}{code === "junkango-kansai" && "（関西広域連合）"}</span>{" "}
-                <span className="block text-xl">{code === "literas" ? "公式例題・解説" : "過去問・解説"}</span>
+                <span className="block text-xl">{!showPractice ? "試験ガイド" : code === "literas" ? "公式例題・解説" : "過去問・解説"}</span>
               </h1>
-              <p className="mt-2 text-sm leading-relaxed">{years[0]?.label} ／ 収録{publishedOriginalCount.toLocaleString("ja-JP")}問。登録なしで1日{PLAN_OFFER.freeDaily}問まで無料。</p>
+              <p className="mt-2 text-sm leading-relaxed">{showPractice
+                ? `${years[0]?.label ?? ""} ／ 収録${publishedOriginalCount.toLocaleString("ja-JP")}問。${hasStudyGuide ? "演習は" : "登録なしで"}1日${PLAN_OFFER.freeDaily}問まで無料。`
+                : "現在、このページで公開している演習問題はありません。"}</p>
             </div>
             <P3Mascot exam={code} />
           </div>
-          {isExamEntryCode(code) && <FirstPracticeEntry exam={code} referralHref={referralPracticeHref(questions, "/" + exam)} qualification={examLabel(code)} />}
+          {showPractice && isExamEntryCode(code) && <FirstPracticeEntry exam={code} referralHref={referralPracticeHref(questions, "/" + exam)} qualification={examLabel(code)} />}
         {/* Big CTA */}
-        {!FIRST_PRACTICE_EXAMS.some((entry) => entry === code) && <section aria-label="今すぐ解く" className="mt-2">
+        {showPractice && !FIRST_PRACTICE_EXAMS.some((entry) => entry === code) && <section aria-label="今すぐ解く" className="mt-2">
           {code === "fp2" || code === "fp3" ? (
             <div className="grid gap-3 sm:grid-cols-2">
               <Button asChild variant="gradient" size="lg" className="w-full font-semibold min-h-12 min-w-11 h-auto whitespace-normal py-2.5">
@@ -301,7 +308,7 @@ export default async function ExamTopPage({
             </Button>
           )}
         </section>}
-          <StudyListeningEntry key={code} exam={code} />
+          {showPractice && <StudyListeningEntry key={code} exam={code} />}
           <ExamListeningLink exam={code} />
           {latest && hygiene && <ul className="mt-3" aria-label="最新の公表問題"><ExamYearLink item={latest} exam={code} /></ul>}
           {!regionalScheduleUrl && <NextExamSchedule exam={code} />}
@@ -318,10 +325,10 @@ export default async function ExamTopPage({
             )}
           </nav>}
           {isExamEntryCode(code) && <ExamCbtSummary exam={code} />}
-          <div className="mt-3 flex flex-wrap gap-2 text-xs">
+          {showPractice && <div className="mt-3 flex flex-wrap gap-2 text-xs">
             <Badge variant="outline">{years.length} 期分</Badge>
             <Badge variant="outline">{categories.length} 分野</Badge>
-          </div>
+          </div>}
           {code === "fp1" && <p className="mt-3 text-sm">
             <Link href="/fp1/applied/202605" className="inline-flex min-h-[44px] items-center text-primary underline">2026年5月 学科応用編の問題一覧を見る（問51〜65・15原問・62回答欄）</Link>
           </p>}
@@ -357,24 +364,26 @@ export default async function ExamTopPage({
         )}
 
         {/* Browse tabs */}
-        {isExamEntryCode(code) ? <ExamTopBrowse exam={code} years={years} categories={topicPages} /> : <section aria-label="問題を探す" className="mb-8">
+        {showPractice && (isExamEntryCode(code) ? <ExamTopBrowse exam={code} years={years} categories={topicPages} /> : <section aria-label="問題を探す" className="mb-8">
           <ExamBrowseTabs exam={code} years={hygiene ? years.slice(1) : years} categories={topicPages} />
-        </section>}
+        </section>)}
 
         <VideoExplanations videos={listLatestExamVideos(code)} />
 
-        {isExamEntryCode(code) && <>
+        {isExamEntryCode(code) && (showPractice ? <>
           <ExamTopGuide exam={code} />
           <details className="mb-6 rounded-xl border border-border px-4">
             <summary className="min-h-11 cursor-pointer py-3 font-semibold">科目・収録範囲</summary>
             <ExamPastQuestionGuide exam={code} questions={questions} />
           </details>
-        </>}
+        </> : <ExamCbtFaq exam={code} />)}
+
+        <ExamStudyGuide exam={code} hasQuestions={questions.length > 0} />
 
         {/* Progress */}
-        <section aria-label="進捗" className="mb-8 empty:hidden">
+        {showPractice && <section aria-label="進捗" className="mb-8 empty:hidden">
           <ExamProgressBar exam={code} totalQuestions={questions.length} />
-        </section>
+        </section>}
 
         {/* Stats: pass rate / study hours / topic trend */}
         {(() => {
@@ -452,7 +461,6 @@ export default async function ExamTopPage({
           {code === "tohan" && <p className="mt-3 text-sm text-muted-foreground">令和6年度（2024年8月31日）・令和7年度（2025年8月23日）の試験を各120問、計240問収録しています。出典は関西広域連合の公式問題・正答です。解説は厚生労働省「試験問題の作成に関する手引き（令和7年4月）」に沿って作成しています。</p>}
           {code === "kanri" && <KanriCoverageNote questions={questions} />}
           {code === "civil2" && <p className="mt-3 text-sm text-muted-foreground">令和8年度前期と令和7年度10月実施分の第一次検定（土木）各全66問を収録。実試験ではNo.1〜5とNo.48〜66が必須、No.6〜16から9問、No.17〜36から6問、No.37〜47から6問を選びます。演習では全問を自由に解けます。</p>}
-          {code === "kankoji2" && <p className="mt-3 text-sm text-muted-foreground">掲載している第一次検定は各回52問。実試験ではNo.1〜6・No.24〜28・No.49〜52が必須、No.7〜23から9問、No.29〜38から8問、No.39〜48から8問を選びます。No.49〜52は正解が二つあり、両方を選ぶと正解です。演習では全問を自由に解けます。</p>}
           {code === "zoen2" && <p className="mt-3 text-sm text-muted-foreground">令和8年度前期と令和7年度後期の第一次検定を各全40問、計80問収録しています。各回とも実試験は40問全て必須です。公式問題・正答、図表、全選択肢の解説を確認できます。No.37〜40は複数の正答を全て選ぶ形式です。</p>}
           {code === "zoen1" && <p className="mt-3 text-sm text-muted-foreground">令和8年度の第一次検定の設問を収録しています。実試験は問題Aの36問と問題Bの29問が全て必須です。問題BのNo.24〜29は正解番号を全て選びます。</p>}
           {code === "tsushin2" && <p className="mt-3 text-sm text-muted-foreground">令和8年度前期の第一次検定の設問を収録しています。実試験は全65問のうち、設問群ごとの選択・必須条件に従って40問を解答します。</p>}

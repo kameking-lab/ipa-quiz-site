@@ -47,6 +47,7 @@ export type PostHogEventName =
   | "feedback_submitted"
   | "quiz_started"
   | "quiz_completed"
+  | "exam_study_guide_link_clicked"
   | "faq_expanded"
   | "blog_viewed"
   | "blog_practice_answered"
