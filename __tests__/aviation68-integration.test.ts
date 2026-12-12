@@ -27,11 +27,18 @@ import { POST as duePOST } from '@/app/api/review/due/route';
 import { buildQuestionJsonLd } from '@/lib/seo/question-jsonld';
 import { getHomeDirectory } from '@/lib/home/home-directory';
 import { tsuginoScheduleUrl,tsuginoLearningUrl } from '@/lib/tsugino-qualification';
-const revisedRuntimeSha256 = '432ec1e56da0fa78e3e62db91d58ef2e9533369a6a4c83b1eb46185ca3d3d220';
+const revisedRuntimeSha256 = '0253e73f17040fd59e81c734096c149bea333fddf7bc23f5dc6f864e80122f01';
 const revisedSourcePins: Readonly<Record<string, string>> = {
   "data/questions/land-special1/2026-june-kogaku.json": "7d5340562f62d4a7020478fff117329005130ef9bf682bc9ce9b6976bb3f3bc8",
   "data/questions/maritime4/two-sittings.json": "f950f53682b718671735f94575bf75cfbb606e0d5038387448ec3a57ffcc1a9c",
-  "data/questions/riku-tech1/2026-july-kiso.json": "803b9935d28b5612fff878b7900988999416afd492049201058eadefdf008b96"
+  "data/questions/riku-tech1/2026-january-houki.json": "de1146e83ee9ea2ad87c7a40c5785bea75e2837a913906cc12cc178df71ddeff",
+  "data/questions/riku-tech1/2026-january-kiso.json": "5580d43f4b06b39fd65fe6eaf98340055ae0125b607c95e6405cbec183ee5658",
+  "data/questions/riku-tech1/2026-january-kogaku-a.json": "fb77cf60f04d9167b146dce50d6c323225c97e8362c7f0fd47dc1edb5734f65a",
+  "data/questions/riku-tech1/2026-january-kogaku-b.json": "10989a84e25c5be877b54eb3799713a3e7e5dc4dfbbb2e1ed4bc85d17a4fadf6",
+  "data/questions/riku-tech1/2026-july-houki.json": "679d36aeee8341d596fe847661c57f2cf6196a023a9ce68a0e44af5c7989a135",
+  "data/questions/riku-tech1/2026-july-kiso.json": "bfa5b1c6938b1e5fe5a82d14b8cab16485fb15854dcadaa5ed5f0fc15c874b61",
+  "data/questions/riku-tech1/2026-july-kogaku-a.json": "6c7fe0085146de0a256f8e10aef1217af2de89572dda70123cd451f88d05d2c1",
+  "data/questions/riku-tech1/2026-july-kogaku-b.json": "b0d5121b10bf1c821119c9aed1a0a484f7aa379125aedebe55ed77200c5bead2"
 };
 const exam='aviation-comm';
 const revisedFigures: Record<string, string[]> = figureUpdates;
