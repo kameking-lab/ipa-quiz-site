@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { SOGO_RYOKO_QUESTIONS } from "@/data/questions/sogo-ryoko";
 import y2026 from "@/data/qualification-staging/sogo-ryoko/2026.json";
 import y2025 from "@/data/qualification-staging/sogo-ryoko/2025.json";
 import manifest from "@/data/qualification-staging/sogo-ryoko/manifest.json";
@@ -71,4 +72,17 @@ describe("sogo-ryoko staging (旅行業法令・約款 2026/2025, private)", () 
     expect(Object.keys(manifest.notYetIncluded)).toEqual(["kokunai", "kaigai"]);
     expect(readFileSync("data/questions/index.ts", "utf8")).not.toContain("qualification-staging/sogo-ryoko");
   });
+});
+
+it("retains the applicable terms in standalone 2026 questions", () => {
+  const live = SOGO_RYOKO_QUESTIONS.filter(q => q.year === 2026 && q.session === "yakkan");
+  expect(live).toHaveLength(30);
+  for (const q of live) {
+    const terms = q.qNumber <= 20 ? "標準旅行業約款"
+      : q.qNumber <= 25 ? "日本航空の国際運送約款"
+      : q.qNumber <= 28 ? "日本航空の国内旅客運送約款"
+      : q.qNumber === 29 ? "一般貸切旅客自動車運送事業標準運送約款"
+      : "モデル宿泊約款";
+    expect(q.question).toBe(`【${terms}】\n${y2026.find(row => row.id === q.id)?.question}`);
+  }
 });

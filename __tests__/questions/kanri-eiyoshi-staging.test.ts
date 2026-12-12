@@ -245,3 +245,15 @@ it("presents the preceding case information needed to answer 第39回 q189 and q
   expect(question192?.question).toContain("保健所から、有症者の便と３月３日夕食のちらし寿司の保存食から、ノロウイルスが検出されたと報告があった。");
   expect(question192?.imageUrls).toEqual(["/images/questions/kanri-eiyoshi/39-pm-p52.webp"]);
 });
+
+it("keeps 第40回 figure references specific to the question and retains printed notation", () => {
+  expect(round40Am[0].question).toContain("【Ａ】");
+  expect(round40Am[80].question).toContain("C₁₈H₃₆O₂");
+  const figures = [...round40Am, ...round40Pm].filter(q => q.hasImage);
+  expect(figures).toHaveLength(29);
+  for (const q of figures) expect(q.imageUrls).toHaveLength(1);
+  for (const [number, page] of [[171, 37], [172, 38], [173, 40], [193, 54], [194, 54], [195, 54]]) {
+    expect(round40Pm[number - 98].imageUrls).toEqual([`assets/40-pm-p${page}.webp`]);
+  }
+  expect(round40Pm[192 - 98].sharedContext).toContain("納品された牛肉の品質を確認する。");
+});

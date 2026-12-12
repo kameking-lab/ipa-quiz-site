@@ -8,9 +8,9 @@ For --round 39, use the archived 2025 directory with original numeric PDF names
 and Poppler (pdftotext, pdftoppm) plus Pillow for rendering.
 For --round 36, 37 or 38, use the corresponding archived directory, pypdfium2 and Pillow for the
 question PDFs (Japanese CID fonts), and Poppler for the answer sheet.
---render writes page images (webp, 110 dpi, grayscale) for questions whose figures/tables
-are needed, into data/qualification-staging/kanri-eiyoshi/assets/. Rounds 36–39
-also copy the assets to public/images/questions/kanri-eiyoshi/.
+--render writes grayscale WebP assets to data/qualification-staging/kanri-eiyoshi/assets/
+and public/images/questions/kanri-eiyoshi/. Round 40 uses cropped figures at 216 dpi.
+Rounds 36–39 use page images at 110 dpi.
 """
 import argparse
 import hashlib
@@ -234,7 +234,7 @@ def parse(pdf: Path, first: int, last: int):
         else:
             choices = {KEYS[NUM[k] - 1]: join(v) for k, v in q['choices'].items()}
         if q['n'] in IMAGE_CHOICES:
-            choices = {KEYS[NUM[k] - 1]: f'構造式{k}（原本ページ画像の{k}を参照）' for k in q['choices']}
+            choices = {KEYS[NUM[k] - 1]: f'構造式{k}' for k in q['choices']}
         if q['n'] in CHART_AXIS_PREFIX:
             last = list(choices)[-1]
             cut = choices[last].index(CHART_AXIS_PREFIX[q['n']])
@@ -731,6 +731,56 @@ def parse_38(pdf, first, last):
         yield row
 
 
+# Question number -> (PDF page, top, bottom). Coordinates include figure notes, in points.
+FIGURES_40 = {
+    3: (5, 245, 425), 5: (6, 285, 405), 18: (12, 113, 650), 58: (24, 134, 638),
+    66: (27, 243, 635), 67: (28, 226, 360), 91: (36, 265, 364), 95: (37, 423, 570),
+    97: (38, 405, 615), 138: (22, 264, 540), 142: (24, 265, 495), 146: (26, 245, 565),
+    156: (30, 245, 535), 158: (31, 425, 555), 162: (33, 230, 352), 164: (34, 263, 445),
+    171: (37, 331, 654), 172: (38, 225, 600), 173: (40, 65, 287), 177: (42, 408, 600),
+    186: (48, 326, 650), 190: (51, 305, 475), 193: (54, 324, 654), 196: (55, 355, 648),
+}
+SHARED_FIGURES_40 = {191: 190, 192: 190, 194: 193, 195: 193, 198: 196}
+
+
+def notation_40(text):
+    text = re.sub(r'(?<=\d)\. +(?=\d)', '.', text)
+    text = re.sub(r'kg/m[2２]', 'kg/m²', text)
+    text = text.replace('Ca2+', 'Ca²⁺').replace('Na+', 'Na⁺').replace('C18H36O2', 'C₁₈H₃₆O₂')
+    subscripts = str.maketrans('126', '₁₂₆')
+    return re.sub(r'ビタミンB[126]+', lambda m: m[0].translate(subscripts), text)
+
+
+def prepare_40(row, previous):
+    n = row['qNumber']
+    figure = SHARED_FIGURES_40.get(n, n)
+    if figure in FIGURES_40:
+        page = FIGURES_40[figure][0]
+        row['imageUrls'] = [f'assets/40-{row["session"]}-p{page:02d}.webp']
+        row['sourcePages'] = sorted({*row['sourcePages'], page})
+    row['choices'] = {k: notation_40(v) for k, v in row['choices'].items()}
+    row['question'] = notation_40(row['question'])
+    if n == 1:
+        row['question'] = row['question'].replace('Ａ', '【Ａ】')
+    if n == 48:
+        stem, passage = row['question'].split('１つ選べ。')
+        row['question'] = stem + '１つ選べ。\n' + re.sub('[abc]', r'【\g<0>】', passage)
+    if 'sharedContext' not in row:
+        return
+    row['sharedContext'] = notation_40(row['sharedContext'])
+    follow_ups = {
+        180: (179, '術後８日目の経過'), 189: (187, '研修会で取り上げたインシデント'),
+        192: (191, '対応'), 197: (196, '優先的に実施を促す内容'),
+        198: (197, '初回の研修内容'), 200: (199, '食事調査方法'),
+    }
+    if n in follow_ups:
+        number, label = follow_ups[n]
+        prior = previous[number - 1]
+        note = (prior['question'].split('4日目の食事開始前')[0] if n == 180
+                else prior['choices'][prior['answer']])
+        row['sharedContext'] += f'\n【問{number}の{label}】{note}'
+
+
 def skeleton(src: Path, round_number=40):
     files = files_for_round(round_number)
     if round_number == 36:
@@ -832,6 +882,8 @@ def skeleton(src: Path, round_number=40):
                 report, _ = previous['question'].split('ノロウイルスの汚染が疑われる作業工程として', 1)
                 r['sharedContext'] += f'\n\n【問191の報告と図】{report}'
                 r['sourcePages'] = sorted({*r['sourcePages'], *previous['sourcePages']})
+            if round_number == 40:
+                prepare_40(r, rows)
             r['sourceTextSha256'] = sha((r.get('sharedContext', '') + '\n' + r['question'] + '\n' + '\n'.join(r['choices'].values())).encode('utf-8'))
             rows.append(r)
     return rows
@@ -866,11 +918,24 @@ def render(src: Path, pages_by_session, round_number=40):
             continue
         import fitz
 
-        doc = fitz.open(src / f'40_{sess}.pdf')
-        for p in sorted(pages):
-            pix = doc[p - 1].get_pixmap(dpi=110, colorspace=fitz.csGRAY)
-            img = Image.frombytes('L', (pix.width, pix.height), pix.samples)
-            img.save(DEST / 'assets' / f'40-{sess}-p{p:02d}.webp', 'WEBP', quality=70, method=6)
+        from PIL import ImageOps
+
+        PUBLIC_IMAGES.mkdir(parents=True, exist_ok=True)
+        clips = {page: (top, bottom) for n, (page, top, bottom) in FIGURES_40.items()
+                 if (n <= 97) == (sess == 'am')}
+        with fitz.open(src / f'40_{sess}.pdf') as doc:
+            for p in sorted(pages):
+                page = doc[p - 1]
+                top, bottom = clips[p]
+                clip = fitz.Rect(0, top, page.rect.width, bottom)
+                pix = page.get_pixmap(dpi=216, clip=clip, colorspace=fitz.csGRAY)
+                img = Image.frombytes('L', (pix.width, pix.height), pix.samples)
+                box = ImageOps.invert(img).getbbox()
+                if not box or box[1] == 0 or box[3] == img.height:
+                    raise ValueError(f'Check figure bounds for {sess} page {p}')
+                asset = DEST / 'assets' / f'40-{sess}-p{p:02d}.webp'
+                ImageOps.expand(img.crop(box), 24, 255).save(asset, 'WEBP', lossless=True)
+                shutil.copyfile(asset, PUBLIC_IMAGES / asset.name)
 
 
 def check(src: Path, round_number=40):
@@ -901,6 +966,8 @@ def check(src: Path, round_number=40):
         fields += ('session', 'sourcePages', 'caseLabel', 'sharedContext', 'figureCaptions', 'contextFigureCaptions')
     if round_number == 36:
         fields += ('scoring', 'scoringNote', 'scoringNoticeUrl', 'imageUrls')
+    if round_number == 40:
+        fields += ('sourcePages', 'sharedContext', 'imageUrls')
     for r in rows:
         s = saved.get(r['qNumber'])
         if not s:
