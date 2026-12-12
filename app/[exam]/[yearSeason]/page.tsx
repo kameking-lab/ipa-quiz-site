@@ -30,7 +30,7 @@ import { parseQuestionYearSeason, questionPagePath } from "@/lib/seo/question-ur
 import { isPlaceholderExplanation, isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { VideoExplanations } from "@/components/youtube/VideoExplanations";
-import { listEditionVideos } from "@/lib/youtube/catalog";
+import { listEditionListeningVideos, listEditionVideos } from "@/lib/youtube/catalog";
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -196,8 +196,10 @@ export default async function ExamYearSeasonPage({
     ? editionPracticeLinks(pool, `/${code}/${yearSeason}`)
     : [];
   const sessionCodes: ReadonlySet<string> = new Set(sessionMap.keys());
-  const videos = listEditionVideos(code, parsed.year, parsed.season)
-    .filter((video) => sessionCodes.has(video.sessionCode));
+  const videos = [
+    ...listEditionVideos(code, parsed.year, parsed.season).filter((video) => sessionCodes.has(video.sessionCode)),
+    ...listEditionListeningVideos(code, parsed.year, parsed.season),
+  ];
   let sessionGroups: SessionGroup[] = [...sessionMap.entries()].map(
     ([session, items]) => ({
       session,

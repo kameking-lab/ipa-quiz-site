@@ -8,6 +8,7 @@ vi.mock("@/data/youtube/videos.json", async () => {
   const { firstVideo, secondVideo } = await import("./fixtures");
   return { default: [firstVideo, secondVideo] };
 });
+vi.mock("@/data/youtube/listening-videos.json", () => ({ default: { featured: {}, published: [] } }));
 
 vi.mock("@/components/quiz/QuizPlayer", () => ({ QuizPlayer: () => <p>問題本文</p> }));
 

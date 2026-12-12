@@ -1,11 +1,16 @@
 import "server-only";
 import rows from "@/data/youtube/videos.json";
-import { youtubeCatalogSchema } from "./schema";
+import listening from "@/data/youtube/listening-videos.json";
+import { youtubeCatalogSchema, youtubeListeningCatalogSchema } from "./schema";
 import type { Question } from "@/lib/questions/types";
 import type { YoutubeVideo } from "./schema";
 
 const videos = youtubeCatalogSchema.parse(rows)
   .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+const listeningVideos = youtubeListeningCatalogSchema.parse(listening.published)
+  .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+const listeningByExam = Map.groupBy(listeningVideos, (video) => video.examCode);
+const listeningByPaper = Map.groupBy(listeningVideos, (video) => video.libraryPaperId);
 const latestByQuestion = new Map<string, YoutubeVideo>();
 for (const video of videos) {
   for (const id of video.questionIds) {
@@ -29,4 +34,18 @@ export function listEditionVideos(examCode: string, year: number, periodCode: st
 
 export function listLatestExamVideos(examCode: string): YoutubeVideo[] {
   return videos.filter((video) => video.examCode === examCode).slice(0, 3);
+}
+
+export function listExamListeningVideos(examCode: string) {
+  return listeningByExam.get(examCode) ?? [];
+}
+
+export function listEditionListeningVideos(examCode: string, year: number, periodCode: string) {
+  return listExamListeningVideos(examCode).filter((video) =>
+    !video.libraryPaperId && video.year === year && video.periodCode === periodCode
+  );
+}
+
+export function listLibraryPaperListeningVideos(paperId: string) {
+  return listeningByPaper.get(paperId) ?? [];
 }

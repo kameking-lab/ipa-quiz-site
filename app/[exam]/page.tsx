@@ -37,7 +37,7 @@ import {
 } from "@/lib/seo/exam-meta";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { VideoExplanations } from "@/components/youtube/VideoExplanations";
-import { listLatestExamVideos } from "@/lib/youtube/catalog";
+import { listExamListeningVideos, listLatestExamVideos } from "@/lib/youtube/catalog";
 import { ExamListeningLink } from "@/components/youtube/ExamListeningLink";
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { Badge } from "@/components/ui/badge";
@@ -138,6 +138,10 @@ export default async function ExamTopPage({
   if (!getAvailableExams().includes(exam as ExamCode)) notFound();
   const code = exam as ExamCode;
   const questions = getQuestionsByExamStrict(code);
+  const videos = [
+    ...listLatestExamVideos(code),
+    ...listExamListeningVideos(code),
+  ];
   const name = entryExamName(code);
   const rigakuCoverage = code === "rigaku-ryohoshi" ? {
     sixtyFirstAm: questions.filter((question) => question.year === 2026 && question.session === "am").length,
@@ -302,7 +306,7 @@ export default async function ExamTopPage({
           )}
         </section>}
           <StudyListeningEntry key={code} exam={code} />
-          <ExamListeningLink exam={code} />
+          <ExamListeningLink exam={code} listedYoutubeIds={videos.map((video) => video.youtubeId)} />
           {latest && hygiene && <ul className="mt-3" aria-label="最新の公表問題"><ExamYearLink item={latest} exam={code} /></ul>}
           {!regionalScheduleUrl && <NextExamSchedule exam={code} />}
           {code === "denko2" && (
@@ -361,7 +365,7 @@ export default async function ExamTopPage({
           <ExamBrowseTabs exam={code} years={hygiene ? years.slice(1) : years} categories={topicPages} />
         </section>}
 
-        <VideoExplanations videos={listLatestExamVideos(code)} />
+        <VideoExplanations videos={videos} />
 
         {isExamEntryCode(code) && <>
           <ExamTopGuide exam={code} />

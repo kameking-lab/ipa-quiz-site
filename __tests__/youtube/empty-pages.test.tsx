@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { jsonLdTypes, pages } from "./pages";
 
 vi.mock("@/data/youtube/videos.json", () => ({ default: [] }));
+vi.mock("@/data/youtube/listening-videos.json", () => ({ default: { featured: {}, published: [] } }));
 
 beforeEach(() => {
   vi.stubEnv("WEB_STRICT_CONTENT_GATE", "");
