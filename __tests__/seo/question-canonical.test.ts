@@ -77,6 +77,7 @@ describe("morning-I canonical representative", () => {
 
   it.each([
     ["sa", "2024-spring", "q29"],
+    ["au", "2025-autumn", "q14"],
     ["pm", "2025-autumn", "q27"],
   ])("canonicalizes the empty-image alias %s/%s/%s to SC and omits it from sitemaps", async (exam, yearSeason, qnum) => {
     const params = { exam, yearSeason, section: "am1", qnum };

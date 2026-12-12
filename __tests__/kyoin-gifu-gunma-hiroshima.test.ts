@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import gifu from "@/data/questions/kyoin-gifu/release-papers.json";
 import gunma from "@/data/questions/kyoin-gunma/release-papers.json";
 import hiroshima from "@/data/questions/kyoin-hiroshima/release-papers.json";
+import { parseQuestionBlocks } from "@/components/quiz/QuestionBody";
 import type { Question } from "@/lib/questions/types";
 import { questionHeading } from "@/lib/seo/question-meta";
 import { questionPagePath } from "@/lib/seo/question-url";
@@ -15,6 +16,19 @@ describe("教員採用試験の教科専門", () => {
     expect(middle.filter(q => q.type === "numeric").map(q => q.answer).join("")).toBe("6767623138621");
     expect(middle.slice(-3).map(q => q.answer)).toEqual(["ウ", "オ", "エ"]);
     expect(high.map(q => [q.qNumber, q.answer])).toEqual([[38, "ウ"], [39, "ア"], [40, "エ"]]);
+  });
+
+  it("岐阜の数学21・22で解答前に正規分布表を参照できる", () => {
+    const questions = gifu.filter(q => q.session === "senmon-chu-sugaku" && [21, 22].includes(q.qNumber));
+    expect(questions.map(q => q.answer)).toEqual(["ウ", "イ"]);
+    for (const q of questions) {
+      const table = parseQuestionBlocks(q.question).find(block => block.kind === "table");
+      expect(table?.rows).toEqual(expect.arrayContaining([
+        ["0.5", "0.1915", "1.5", "0.4332"],
+        ["0.6", "0.2257", "1.6", "0.4452"],
+        ["0.7", "0.2580", "1.7", "0.4554"],
+      ]));
+    }
   });
 
   it("群馬の一般教養・教職の訂正版と全員正答の扱いを保持する", () => {

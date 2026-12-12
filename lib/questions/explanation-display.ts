@@ -3,12 +3,13 @@ import { choiceDisplayLabel, officialChoiceStyle } from "./display";
 import { questionFormatCopy } from "./format-copy";
 import type { ChoiceKey, ExamCode, Question } from "./types";
 
-const kana = "[アイウエオカキクケコサシスセソタ]";
+const kana = `[${CHOICE_KEYS.join("")}]`;
 const explicitChoice = new RegExp(`(選択肢[ 　]*)(?:「(${kana})」|[（(](${kana})[）)]|(${kana})(?![ァ-ヿー]))`, "gu");
 const numericChoice = /(選択肢[ 　]*)(?:「([1-9１-９])」|[（(]([1-9１-９])[）)]|([1-9１-９])(?![0-9０-９.]|番目))/gu;
 const exactAnswerLead = /^(?:結論[：:]\s*)?(?:正解|正答)(?:は|[：:]\s*)(?:「([^」]+)」|([（(][0-9０-９a-zA-ZＡ-Ｚａ-ｚァ-ヿ]+[）)])|([0-9０-９①-⑳a-zA-ZＡ-Ｚａ-ｚァ-ヿ]+))(?:です)?(?:。|\.(?!\d))\s*/u;
 const pairedAnswer = new RegExp(`((?:正解|正答)は)(${kana}[（(](?:原図の)?[1-9１-９][）)](?:[と・、]${kana}[（(][1-9１-９][）)])*)(?=です|[。]|$)`, "gu");
 const pairedLabel = new RegExp(`(${kana})[（(](原図の)?([1-9１-９])[）)]`, "gu");
+const answerLead = new RegExp(`^(?:結論[：:]\\s*)?(?:正解|正答)(?:は|[：:]\\s*)(「?)(${kana})(」?)(?=です|で[、あり]|[。．、，\\s（(])`, "u");
 
 function comparableLabel(label: string) {
   return label.normalize("NFKC").replace(/^\((.*)\)$/u, "$1").replace(/^(\d+)\)$/u, "$1");
@@ -71,7 +72,7 @@ export function displayQuestionExplanation(question: ExamCode | ExplanationQuest
     const leading = firstLead[0].replace(printed, label);
     return leading + remaining;
   }
-  return prose.replace(/^(?:結論[：:]\s*)?(?:正解|正答)(?:は|[：:]\s*)(「?)([アイウエオカキクケコサシスセソタ])(」?)(?=です|で[、あり]|[。．、，\s（(])/u,
+  return prose.replace(answerLead,
     (match, open: string, key: string, close: string) => key === answer && label !== answer
       ? match.replace(open + key + close, open + label + close)
       : match);

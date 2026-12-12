@@ -17,12 +17,14 @@ const refresh = new Map<string, { hash: string; hashes: string[]; previousPositi
 for (const [key, paper] of papers) {
   const hash = paperHash(paper);
   const stored = previous[key];
+  // Each fingerprint includes the ID. Keep it even for verified papers so
+  // an edit or insertion cannot invalidate the dates of the other records.
+  const hashes = paper.map(questionContentHash);
   if (stored?.hash === hash) {
     const { dates, added } = stored;
-    manifest[key] = { hash, dates, ...(added === undefined ? {} : { added }) };
+    manifest[key] = { hash, dates, ...(added === undefined ? {} : { added }), recordHashes: hashes };
     continue;
   }
-  const hashes = paper.map(questionContentHash);
   const previousPositions = new Map(stored?.recordHashes?.map((fingerprint, i) => [fingerprint, i]));
   paper.forEach((q, i) => {
     if (!previousPositions.has(hashes[i])) pending.add(q.id);
@@ -162,9 +164,10 @@ for (const [key, { hash, hashes, previousPositions }] of refresh) {
   const dates = {
     dates: packDays(records.map(record => record.modified)),
     ...(added.some(Boolean) ? { added: packDays(added) } : {}),
+    recordHashes: records.map(record => record.fingerprint),
   };
   manifest[key] = needsDate.length
-    ? { ...dates, recordHashes: records.map(record => record.fingerprint), pending: needsDate }
+    ? { ...dates, pending: needsDate }
     : { hash, ...dates };
   unresolved += needsDate.length;
 }

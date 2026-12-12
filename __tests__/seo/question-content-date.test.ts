@@ -37,3 +37,22 @@ it("preserves the dates of unchanged questions when a paper is regenerated with 
   expect(after.get(third.id)).toEqual(before.get(third.id));
   expect(after.get(edited.id)?.modified).toBeUndefined();
 });
+
+it("uses the saved record fingerprints when a published paper gains an earlier question", () => {
+  const first = { exam: "ip", year: 2025, season: "cbt", session: "am", id: "ip1", qNumber: 1, question: "A" } as Question;
+  const second = { ...first, id: "ip2", qNumber: 2 };
+  const [key, paper] = [...questionPapers([first, second])][0];
+  const manifest = {
+    [key]: {
+      hash: paperHash(paper),
+      dates: ["2026-05-01", "2026-06-12"],
+      added: ["2026-04-30", "2026-05-20"],
+      recordHashes: paper.map(questionContentHash),
+    },
+  };
+  const inserted = { ...first, id: "ip0", qNumber: 0 };
+  const dates = questionContentDates([inserted, first, second], manifest);
+  expect(dates.get(inserted.id)).toEqual({});
+  expect(dates.get(first.id)).toEqual({ modified: "2026-05-01", added: "2026-04-30" });
+  expect(dates.get(second.id)).toEqual({ modified: "2026-06-12", added: "2026-05-20" });
+});

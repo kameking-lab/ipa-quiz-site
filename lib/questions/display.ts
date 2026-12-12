@@ -3,12 +3,16 @@ import type { ChoiceKey, ExamCode, Question } from "./types";
 import { formatNumericAnswer } from "./numeric";
 import { CHOICE_KEYS, getChoiceKeys } from "./answers";
 import { questionFormatCopy } from "./format-copy";
-import { officialChoiceStyles } from "./official-choice-labels";
+import { officialChoiceStyles, officialChoiceStylesByQuestion } from "./official-choice-labels";
 
 type ChoiceContext = Pick<Question, "exam" | "sourcePdfUrl"> & Partial<Pick<Question, "choices" | "type" | "qNumber">>;
 
 export function officialChoiceStyle(question: ChoiceContext) {
-  return officialChoiceStyles[(question.sourcePdfUrl ?? "").split("#", 1)[0]];
+  const booklet = (question.sourcePdfUrl ?? "").split("#", 1)[0];
+  const number = question.qNumber;
+  const style = number === undefined ? undefined : officialChoiceStylesByQuestion[booklet]
+    ?.find(({ first, last }) => number >= first && number <= last)?.style;
+  return style ?? officialChoiceStyles[booklet];
 }
 
 const DENKEN_CHOICE_KEYS: readonly ChoiceKey[] = ["ア", "イ", "ウ", "エ", "オ"];

@@ -2,6 +2,27 @@
 // identify individual questions in the same booklet.
 export type OfficialChoiceStyle = "number" | "number-1-to-0" | "number-close" | "parenthesized-number" | "circled-number" | "lowercase-letter" | "kana" | "fp3-academic";
 
+// 長野の冊子では設問ごとに語群の記号が異なる。番号はサイトでの通し番号。
+export const officialChoiceStylesByQuestion: Readonly<Partial<Record<string, readonly {
+  first: number;
+  last: number;
+  style: OfficialChoiceStyle;
+}[]>>> = {
+  "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/05_onngaku.pdf": [
+    { first: 8, last: 17, style: "kana" }, // 問3(1)① a～j
+  ],
+  "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/08_gijutu.pdf": [
+    { first: 21, last: 28, style: "lowercase-letter" }, // 問5 A～H
+  ],
+  "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/12_yougo.pdf": [
+    { first: 1, last: 13, style: "kana" }, // 問1(1)①～⑬
+  ],
+  "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/13_eiyou.pdf": [
+    { first: 12, last: 19, style: "lowercase-letter" }, // 問2-2 ①～⑧
+    { first: 34, last: 43, style: "lowercase-letter" }, // 問4-1 ①～⑩
+  ],
+};
+
 export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoiceStyle>>> = {
   // biru-kan
   "https://www.jahmec.or.jp/kokka/shiken_pdf/2022/2022shiken_am.pdf": "parenthesized-number",
