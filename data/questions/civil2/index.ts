@@ -1,4 +1,5 @@
 import type { ChoiceKey, Question, Season } from "@/lib/questions/types";
+import octoberNotes from "./2025-october-notes.json";
 import source2025Required from "./2025-october-batch-01-05.json";
 import source2025 from "./2025-october-batch-06-10.json";
 import source2025b from "./2025-october-batch-11-16.json";
@@ -17,6 +18,9 @@ import source2025n from "./2025-october-batch-52-58.json";
 import source2025o from "./2025-october-batch-59-66.json";
 import source2026 from "./2026-early.json";
 import source2026Late from "./2026-late.json";
+
+// 2025年の照合済み原本は解説を含めてハッシュ検証するため、補足は別に管理する。
+const notes2025: Readonly<Record<number, string>> = octoberNotes;
 
 const keys: readonly ChoiceKey[] = ["ア", "イ", "ウ", "エ"];
 
@@ -46,6 +50,7 @@ type Civil2Source = {
 
 function toQuestions(source: Civil2Source): Question[] {
   return source.questions.map((item) => {
+    const note = source.year === 2025 ? notes2025[item.number] : undefined;
     const answer = keys[item.officialAnswerNumber - 1];
     if (!answer || item.choices.length !== 4 || item.choiceExplanations.length !== 4) {
       throw new Error(`Invalid civil2 ${source.year}-${source.season} source record No.${item.number}`);
@@ -70,7 +75,7 @@ function toQuestions(source: Civil2Source): Question[] {
       choices: Object.fromEntries(keys.map((key, index) => [key, item.choices[index]])),
       answer,
       officialAnswerNumber: String(item.officialAnswerNumber),
-      explanation: item.explanation,
+      explanation: note ? `${item.explanation}\n\n${note}` : item.explanation,
       choiceExplanations: Object.fromEntries(keys.map((key, index) => [key, item.choiceExplanations[index]])),
       explanationCoverage: "full",
       hasImage: Boolean(item.imageUrl),
