@@ -4,10 +4,13 @@ import { ContentPage } from "@/mobile/server/ContentPage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NativeReader } from "@/components/denken2/NativeReader";
-import { DENKEN3_NATIVE_QUESTIONS, denken3NativeQuestionPath, denken3NativeSittingLabel, getDenken3NativePart, getDenken3NativeQuestion } from "@/lib/denken3/native";
+import { denken3NativeQuestionPath, denken3NativeSittingLabel, getDenken3NativePart, getDenken3NativeQuestion } from "@/lib/denken3/native";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => DENKEN3_NATIVE_QUESTIONS.map(q => ({ edition: q.sitting, subject: q.subject, number: `q${q.number}` }));
+export const dynamicParams = true;
+// The subject indexes link to these originals, which are cached on first access.
+export function generateStaticParams() {
+  return [];
+}
 type Props = { params: Promise<{ edition: string; subject: string; number: string }> };
 function resolve(edition: string, subject: string, number: string) {
   if (!/^q(?:[1-9]|1[0-8])$/.test(number)) return undefined;
@@ -21,13 +24,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ) : { title: "問題が見つかりません", robots: { index: false } };
 }
 export default async function Page({ params }: Props) {
-  if (strictContentGateEnabled()) { const gatedParams=await params; return <ContentPage path={`/denken3/${gatedParams.edition}/${gatedParams.subject}/${gatedParams.number}`}/>; }
-
   const { edition, subject, number } = await params;
   const q = resolve(edition, subject, number);
   if (!q) notFound();
   const part = getDenken3NativePart(q.sitting, q.subject);
   if (!part) notFound();
+  if (strictContentGateEnabled()) {
+    return <ContentPage path={denken3NativeQuestionPath(q.sitting, q.subject, q.number)} />;
+  }
   return <NativeReader question={q} readerConfig={{
     examName: "電験三種", examPath: "/denken3", editionSlug: q.sitting,
     editionLabel: `${denken3NativeSittingLabel(q.sitting)} 一次試験`,

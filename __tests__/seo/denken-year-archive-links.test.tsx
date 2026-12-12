@@ -34,10 +34,12 @@ describe("dedicated electrical-exam hubs link to existing year archives", () => 
       ? ["/denken3?year=2026&season=first#denken3-subjects", ...archives]
       : archives);
     expect(new Set(links).size).toBe(links.length);
-    const staticParams = await generateStaticParams();
+    const staticParams = (await generateStaticParams()).filter((params) => params.exam === exam);
+    expect(staticParams).toEqual(years
+      .filter((year) => year.year === years[0]?.year)
+      .map((year) => ({ exam, yearSeason: year.key })));
     for (const year of years) {
       const params = { exam, yearSeason: year.key };
-      expect(staticParams).toContainEqual(params);
       const metadata = await generateMetadata({ params: Promise.resolve(params) });
       expect(metadata.alternates?.canonical).toBe(`/${exam}/${year.key}`);
       const yearDoc = documentFor(renderToStaticMarkup(await YearPage({ params: Promise.resolve(params) })));

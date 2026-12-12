@@ -291,6 +291,9 @@ const nextConfig: NextConfig = {
     // One page worker on the 8 GB build machine: two workers sometimes ran out
     // of memory while prerendering (~7,000 pages). /q already uses on-demand ISR.
     cpus: 1,
+    // Each worker can render several pages concurrently. Cap in-flight
+    // renders below Next's default of eight on the standard build machine.
+    staticGenerationMaxConcurrency: 4,
     optimizePackageImports: [
       "lucide-react",
       "@radix-ui/react-dialog",
