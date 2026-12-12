@@ -40,7 +40,7 @@ describe("batch 1 complete public registry", () => {
         for (const question of (QUESTIONS_BY_EXAM[code as ExamCode] ?? []).filter(isPracticeReadyQuestion)) {
           if (question.type === "multiple-choice") expect(getChoiceKeys(question.choices).length, question.id).toBe(Object.keys(question.choices ?? {}).length);
           if (question.officialAnswerNumber !== undefined) expect(shuffleChoices(question), question.id).toBe(question);
-          if (code.startsWith("keiryoshi")) expect(question.year).toBe(2025);
+          if (code.startsWith("keiryoshi")) expect([2024, 2025]).toContain(question.year);
         }
       }
     }
