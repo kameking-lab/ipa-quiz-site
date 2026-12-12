@@ -4618,6 +4618,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "senmon-bijutsu", urlSlug: "senmon-bijutsu", expectedQuestions: 34, label: "専門教科（中学校・美術）", categories: ["教育課程", "表現", "鑑賞", "デザイン・工芸"] },
         { session: "senmon-katei", urlSlug: "senmon-katei", expectedQuestions: 41, label: "専門教科（中学校・家庭）", categories: ["教育課程", "住生活", "消費生活・環境", "家族・家庭生活", "食生活", "衣生活"] },
         { session: "senmon-tokushi", urlSlug: "senmon-tokushi", expectedQuestions: 42, label: "専門教科（特別支援学校）", categories: ["教育法規", "教育課程", "特別支援教育"] },
+        { session: "senmon-koko-komin", urlSlug: "senmon-koko-komin", expectedQuestions: 77, label: "専門教科（高校・公民）", categories: ["共通・歴史総合", "共通・地理総合", "共通・公共", "西洋思想", "東洋思想・日本思想", "政治・司法", "経済"] },
         { session: "senmon-koko-rika", urlSlug: "senmon-koko-rika", expectedQuestions: 84, label: "専門教科（高校・理科）", categories: ["物理", "化学", "生物", "地学"] },
         { session: "senmon-koko-sugaku", urlSlug: "senmon-koko-sugaku", expectedQuestions: 25, label: "専門教科（高校・数学）", categories: ["小問集合", "場合の数", "図形と計量", "複素数と方程式", "数列", "無理方程式", "ベクトル"] },
         { session: "senmon-koko-kogyo", urlSlug: "senmon-koko-kogyo", expectedQuestions: 49, label: "専門教科（高校・工業）", categories: ["共通問題", "領域A", "領域B"] },
