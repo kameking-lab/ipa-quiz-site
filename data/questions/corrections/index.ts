@@ -29,6 +29,9 @@ export function applyIpaCorrections(exam: ExamCode, questions: Question[]): Ques
     return {
       ...q,
       ...(source ? { sourcePdfUrl: source.question } : {}),
+      ...(q.exam === "fe" && q.session === "kamoku-b" && !q.sourceAnswerUrl && source
+        ? { sourceAnswerUrl: source.answer }
+        : {}),
       ...explanation,
       ...verified,
       ...figure,
