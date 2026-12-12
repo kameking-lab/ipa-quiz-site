@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import type { Question, ExamCode, Session } from "@/lib/questions/types";
 import {
   getCrossExamRelatedQuestions,
+  getEditionContinuation,
   getSameExamOtherYears,
   getSameExamRelatedQuestions,
   getSessionNeighbors,
@@ -123,6 +124,28 @@ describe("getCrossExamRelatedQuestions — category-group fallback (tags unset)"
 describe("getSameExamRelatedQuestions", () => {
   const current = q({ id: "ap-self", exam: "ap", category: "基礎理論" });
 
+  it("ranks distinct subject matches ahead of recency and breaks ties independently of input order", () => {
+    const self = { ...current, topicTags: ["暗号", "署名", "第1回"] };
+    const pool = [
+      q({ id: "edition", exam: "ap", topicTags: ["第1回"] }),
+      q({ id: "b", exam: "ap", topicTags: ["署名", "署名"] }),
+      q({ id: "a", exam: "ap", topicTags: ["暗号"] }),
+      q({ id: "both", exam: "ap", topicTags: ["暗号", "署名"], year: 2020 }),
+    ];
+    for (const candidates of [pool, [...pool].reverse()]) {
+      expect(getSameExamRelatedQuestions(self, candidates, 3).map(x => x.id)).toEqual(["both", "a", "b"]);
+    }
+  });
+
+  it("keeps a path around the category even for older questions without tags", () => {
+    const pool = Array.from({ length: 8 }, (_, i) => q({ id: String(i), exam: "ap", year: 2020 + i }));
+    for (const [i, item] of pool.entries()) {
+      const links = getSameExamRelatedQuestions(item, pool, 5);
+      expect(new Set(links).size).toBe(5);
+      expect(links).toContain(pool[(i + 1) % pool.length]);
+    }
+  });
+
   it("excludes self, other categories, and non-linkable targets; refills the slot", () => {
     const pool = [
       q({ id: "ap-self", exam: "ap", category: "基礎理論" }), // self
@@ -215,4 +238,17 @@ describe("getSessionNeighbors", () => {
     expect(onAm2.prev).toBeNull();
     expect(onAm2.next).toBeNull();
   });
+});
+
+it("connects the canonical sections of a sitting and wraps without leaving the year", () => {
+  const first = q({ id: "first", exam: "ap", session: "am1" });
+  const alias = { ...first, id: "alias", qNumber: 2 };
+  const second = { ...first, id: "second", qNumber: 3 };
+  const last = q({ id: "last", exam: "ap", session: "am2" });
+  const pool = [second, first, alias, { ...last, year: 2020 }, { ...last, needsReview: true }, last];
+  const next = (item: Question) => getEditionContinuation(item, pool, x => x.id !== alias.id);
+  expect(next(first)).toBe(second);
+  expect(next(second)).toBe(last);
+  expect(next(last)).toBe(first);
+  expect(getEditionContinuation(first, [first], () => true)).toBeUndefined();
 });

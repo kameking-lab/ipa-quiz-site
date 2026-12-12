@@ -134,8 +134,8 @@ it("consolidates single-answer electrical originals across both URL families and
   const machinery = byId.get("denken3-2025-lower-machinery-q01")!;
   const machineryOriginal = "/denken3/2025-lower/machine/q1";
   const machineryHtml = renderToStaticMarkup(<ExamQuestionLinks exam="denken3" questions={[machinery]} />);
-  expect(machineryHtml).toContain(`href="${questionPagePath(machinery)}"`);
-  expect(machineryHtml).not.toContain(`href="${machineryOriginal}"`);
+  expect(machineryHtml).not.toContain(`href="${questionPagePath(machinery)}"`);
+  expect(machineryHtml).toContain(`href="${machineryOriginal}"`);
   const path = ["q", "denken3", "2025-second", "houki", "q01"];
   const redirect = await resolveLegacyExam(new NextRequest(SITE_BASE_URL + "/" + path.join("/") + "?ref=archive"), {
     params: Promise.resolve({ path }),
@@ -150,18 +150,18 @@ it("consolidates single-answer electrical originals across both URL families and
   }
 });
 
-it("keeps the machinery practice ID and tracks explanation links on the edition page", async () => {
+it("uses the canonical machinery URL and tracks explanation links on the edition page", async () => {
   const edition = await ExamYearSeasonPage({ params: Promise.resolve({ exam: "denken3", yearSeason: "2025-second" }) });
   const capture = vi.spyOn(analytics, "posthogCapture").mockImplementation(() => {});
   try {
     const view = render(edition);
     const details = view.getByText("問題別の解説").closest("details")!;
-    const practice = "/q/denken3/2025-second/kikai/q1";
-    expect(details.querySelector('a[href="/denken3/2025-lower/machine/q1"]')).toBeNull();
-    const link = details.querySelector(`a[href="${practice}"]`)!;
+    const original = "/denken3/2025-lower/machine/q1";
+    expect(details.querySelector('a[href="/q/denken3/2025-second/kikai/q1"]')).toBeNull();
+    const link = details.querySelector(`a[href="${original}"]`)!;
     link.addEventListener("click", event => event.preventDefault());
     fireEvent.click(link);
-    expect(capture).toHaveBeenCalledWith("question_discovery_link_clicked", { variant: "exam_year", destination: practice });
+    expect(capture).toHaveBeenCalledWith("question_discovery_link_clicked", { variant: "exam_year", destination: original });
   } finally {
     capture.mockRestore();
   }

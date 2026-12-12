@@ -32,7 +32,7 @@ export function isLinkableTarget(q: Question): boolean {
 }
 
 /**
- * 同一試験区分・同一分野の関連問題（プール配列順の先頭 limit 件）。
+ * 同一試験区分・同一分野の関連問題（共通の論点が多い順に limit 件）。
  * リンク可能な対象のみ（needsReview=404 / プレースホルダ=noindex を除外）。
  * 除外を slice の前に適用することで、空いた枠は実問題で補充される。
  */
@@ -43,7 +43,8 @@ export function getSameExamRelatedQuestions(
   excludeIds?: ReadonlySet<string>,
   canLink = isLinkableTarget,
 ): Question[] {
-  return examPool
+  const tags = new Set(current.topicTags.filter(isSubjectTopicTag));
+  const candidates = examPool
     .filter(
       (x) =>
         x.exam === current.exam &&
@@ -52,7 +53,26 @@ export function getSameExamRelatedQuestions(
         !excludeIds?.has(x.id) &&
         canLink(x),
     )
-    .slice(0, limit);
+    .map(question => ({
+      question,
+      shared: new Set(question.topicTags.filter(tag => tags.has(tag))).size,
+    }))
+    .sort((a, b) => b.shared - a.shared || b.question.year - a.question.year ||
+      a.question.id.localeCompare(b.question.id, "en"));
+  const selected = candidates.slice(0, limit).map(({ question }) => question);
+
+  // 5枠のうち最後の1枠で同分野をID順に一周させ、古い回やタグの少ない問題にもリンクする。
+  if (limit >= 5 && candidates.length > limit) {
+    let first: Question | undefined;
+    let successor: Question | undefined;
+    for (const { question } of candidates) {
+      if (!first || question.id < first.id) first = question;
+      if (question.id > current.id && (!successor || question.id < successor.id)) successor = question;
+    }
+    const target = successor ?? first;
+    if (target && !selected.includes(target)) selected[limit - 1] = target;
+  }
+  return selected;
 }
 
 /**
@@ -76,6 +96,23 @@ export function getSessionNeighbors(
     prev: idx > 0 ? sessionPool[idx - 1] : null,
     next: idx >= 0 && idx < sessionPool.length - 1 ? sessionPool[idx + 1] : null,
   };
+}
+
+/** セッション末尾や共通問題の手前から、同じ回の正規ページへつなぐ。 */
+export function getEditionContinuation(
+  current: Question,
+  examPool: Question[],
+  isCanonical: (question: Question) => boolean,
+): Question | undefined {
+  const paper = examPool.filter(x => x.exam === current.exam && x.year === current.year &&
+    x.season === current.season && isCanonical(x) && isPracticeReadyQuestion(x));
+  const groups = Map.groupBy(paper, x => x.session);
+  const ordered = [...groups.values()].flatMap(items =>
+    items.sort((a, b) => a.qNumber - b.qNumber || (a.part ?? "").localeCompare(b.part ?? "")));
+  const index = ordered.findIndex(x => x.id === current.id);
+  if (index < 0 || ordered.length < 2) return;
+  // 最後の区分から最初の区分へ。単一区分は年度一覧への導線を維持する。
+  return ordered[index + 1] ?? (groups.size > 1 ? ordered[0] : undefined);
 }
 
 /**

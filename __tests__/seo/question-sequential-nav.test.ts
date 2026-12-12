@@ -130,7 +130,7 @@ describe("/q 前後ナビ — ページ構造ガード (SSR でクローラブ�
     expect(source).toContain('aria-label="解説のあとに学ぶ"');
     expect(source).toContain("次の問題へ");
     expect(source).toContain("年度の問題一覧へ戻る");
-    expect(source).toContain("const nextHref = next ? questionPagePath(next) : breadcrumbItems[2].href;");
+    expect(source).toContain("const nextHref = nextPath ?? breadcrumbItems[2].href;");
     expect(source).toContain("href={nextHref}");
   });
 

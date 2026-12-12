@@ -4,8 +4,7 @@ import { expect, it } from "vitest";
 import HtmlSitemapPage from "@/app/sitemap/page";
 import YearPage from "@/app/[exam]/[yearSeason]/page";
 import { getIndexableQuestions } from "@/lib/seo/sitemap-pagination";
-import { matchingDenken3OriginalPath } from "@/lib/denken3/native";
-import { questionPagePath } from "@/lib/seo/question-url";
+import { questionPageCanonicalPath } from "@/lib/questions/question-page-data";
 import { orderQuestionChunks } from "@/lib/seo/question-sitemap-chunks";
 
 function findArchive(node: ReactNode): ReactNode {
@@ -24,7 +23,7 @@ it("links to every published question via the HTML sitemap and its year archive"
   for (const q of getIndexableQuestions()) {
     const archive = `/${q.exam}/${q.year}-${q.season}`;
     const questions = years.get(archive) ?? [];
-    questions.push(matchingDenken3OriginalPath(q, { requireSameId: true }) ?? questionPagePath(q));
+    questions.push(questionPageCanonicalPath(q));
     years.set(archive, questions);
   }
   expect(years.size).toBeGreaterThan(100);
@@ -35,6 +34,8 @@ it("links to every published question via the HTML sitemap and its year archive"
     const page = await YearPage({ params: Promise.resolve({ exam, yearSeason }) });
     const links = hrefs(renderToStaticMarkup(findArchive(page)));
     missing.push(...questions.filter(q => !links.has(q)));
+    const expected = new Set(questions);
+    for (const link of links) if (!expected.has(link)) missing.push(link);
   }
   expect(missing).toEqual([]);
 });

@@ -32,6 +32,13 @@ it("renders the heading, printed text, choices and commentary before hydration",
     details => details.querySelector("summary")?.textContent === "関連資料",
   );
   expect(resources?.open).toBe(true);
+  const same = [...resources!.querySelectorAll("section")].find(section =>
+    section.querySelector("h3")?.textContent === "同じ分野の問題");
+  const expected = new Set(getSitemapQuestions().filter(x => x.exam === q.exam && x.category === q.category).map(questionPagePath));
+  const links = [...same!.querySelectorAll("a")];
+  expect(links.length).toBeGreaterThan(0);
+  expect(links.length).toBeLessThanOrEqual(5);
+  expect(links.every(link => expected.has(link.getAttribute("href")!))).toBe(true);
   expect(resources?.querySelector('a[href^="/q/"]')).not.toBeNull();
 });
 
@@ -40,6 +47,12 @@ it("links a shared-paper reader to distinct canonical questions in related mater
   const self = (await generateMetadata({ params })).alternates?.canonical;
   const doc = new DOMParser().parseFromString(renderToStaticMarkup(await QuestionPage({ params })), "text/html");
   const paths = [...doc.querySelectorAll('details[open] section li a[href^="/q/"]')].map(a => a.getAttribute("href")!);
+  const crumbs = doc.querySelector('nav[aria-label="パンくずリスト"]')!;
+  expect([...crumbs.querySelectorAll("a")].map(a => a.getAttribute("href"))).toEqual(["/", "/nw", "/nw/2009-autumn"]);
+  expect(crumbs.querySelector('[aria-current="page"]')?.textContent).toContain("2");
+  const neighbors = [...doc.querySelectorAll('nav[aria-label="問題ナビ"] a')].map(a => a.getAttribute("href"));
+  expect(neighbors).toEqual(["/q/sc/2009-autumn/am1/q1", "/q/sc/2009-autumn/am1/q4"]);
+  expect(paths.some(path => neighbors.includes(path))).toBe(false);
   const published = new Set(getSitemapQuestions().map(questionPagePath));
   expect(paths.length).toBeGreaterThan(0);
   expect(new Set(paths).size).toBe(paths.length);
@@ -47,13 +60,13 @@ it("links a shared-paper reader to distinct canonical questions in related mater
   expect(paths.every(path => published.has(path))).toBe(true);
 });
 
-it("keeps Denken3 previous and next links on the exercise routes", async () => {
+it("uses canonical Denken3 originals for previous and next links", async () => {
   const params = Promise.resolve({ exam: "denken3", yearSeason: "2025-second", section: "kikai", qnum: "q2" });
   const doc = new DOMParser().parseFromString(renderToStaticMarkup(await QuestionPage({ params })), "text/html");
-  const practice = "/q/denken3/2025-second/kikai";
-  expect(doc.querySelector('nav[aria-label="問題ナビ"] a')?.getAttribute("href")).toBe(`${practice}/q1`);
-  expect(doc.querySelector('nav[aria-label="解説のあとに学ぶ"] a')?.getAttribute("href")).toBe(`${practice}/q3`);
-  expect(doc.querySelector('link[rel="next"]')?.getAttribute("href")).toMatch(new RegExp(`${practice}/q3$`));
+  const original = "/denken3/2025-lower/machine";
+  expect(doc.querySelector('nav[aria-label="問題ナビ"] a')?.getAttribute("href")).toBe(`${original}/q1`);
+  expect(doc.querySelector('nav[aria-label="解説のあとに学ぶ"] a')?.getAttribute("href")).toBe(`${original}/q3`);
+  expect(doc.querySelector('link[rel="next"]')?.getAttribute("href")).toMatch(new RegExp(`${original}/q3$`));
   expect((await generateMetadata({ params })).alternates?.canonical).toBe("/denken3/2025-lower/machine/q2");
 });
 
