@@ -86,3 +86,15 @@ it("keeps fraction, square-root and squared terms from the original formula opti
   // v_rms = 2πfA/√2; the original supplies peak-to-peak displacement.
   expect(Math.sqrt(2) * 5.88 / (2 * Math.PI * 0.106e-3 / 2) / 1_000).toBeCloseTo(25, 0);
 });
+
+it.each([
+  [34, "乾燥している必要がある。", "ア"],
+  [41, "6.3mm/sである。", "ア"],
+  [45, "亀裂進展速度が速い場合などに観察される。", "イ"],
+  [48, "対策:配管を太くし、なるべく曲がり部分をなくす。", "エ"],
+] as const)("keeps the continuation of option エ from the official paper for diagnostic question %i", (number, ending, answer) => {
+  const question = QUESTIONS_BY_EXAM["kikai-hozen-setsubi1"]![number - 1];
+  expect(question.qNumber).toBe(number);
+  expect(question.choices?.エ?.endsWith(ending)).toBe(true);
+  expect(question.answer).toBe(answer);
+});
