@@ -80,7 +80,7 @@ export default function Denken3Page() {
         label: `${denken3NativeSittingLabel(latestSitting)}の問題一覧`,
       }} />
       <p className="mt-7 text-sm leading-relaxed text-muted-foreground">
-        問題・正答の出典：一般財団法人 電気技術者試験センター。電力1問は公式正答と一般解説を掲載し、選択肢ごとの解説は図表の根拠を確認後に追加します。
+        問題・正答の出典：一般財団法人 電気技術者試験センター。
       </p>
     </main>
   );
