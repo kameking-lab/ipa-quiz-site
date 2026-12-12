@@ -1,0 +1,2 @@
+- sequence2-2025-late-gakka-a-021 ／ 問題文・式・解説の波高値と実効値の添字を Vp、Ve → V_P、V_e に修正。
+- sequence2-2025-late-gakka-b-020 ／ 問題文・解説の管理図の記号を x̄−R → X̄−R に修正。
