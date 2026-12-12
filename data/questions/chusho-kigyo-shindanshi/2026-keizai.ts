@@ -87,7 +87,7 @@ export const CHUSHO_2026_A_QUESTIONS: Question[] = [
       "/images/questions/chusho-kigyo-shindanshi/2026/keizai/2026-keizai-q2.png"
     ],
     "imageAltTexts": [
-      "令和8年度 経済学・経済政策 第2問の公式図表。軸、曲線、点の名称および原データを原本のまま表示。"
+      "第2問の経常収支のグラフ（日本、アメリカ）。ドイツ、イギリスのグラフは公式問題PDFの4ページに掲載。"
     ],
     "license": "JF-CMCA-attributed"
   },

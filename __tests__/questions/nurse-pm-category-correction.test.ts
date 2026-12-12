@@ -1,10 +1,10 @@
-import { beforeNurseSourceLineBreak, withArchivedNurseExplanation } from "../fixtures/kangoshi-before-completion";
+import { beforeNurseSourceLineBreak, withArchivedNurseContent } from "../fixtures/kangoshi-before-completion";
 import { describe, expect, it } from "vitest";
 import { KANGOSHI_QUESTIONS as ALL_KANGOSHI_QUESTIONS } from "@/data/questions/kangoshi";
 // This frozen source-intake regression covers 2024/2025; medical-history.test.tsx covers older years.
 const KANGOSHI_QUESTIONS = ALL_KANGOSHI_QUESTIONS
   .filter(question => question.year >= 2024)
-  .map(withArchivedNurseExplanation);
+  .map(withArchivedNurseContent);
 import delta from "@/docs/evidence/nurse-pm-category-correction-20261010/DELTA.json";
 import before427 from "@/docs/evidence/nurse-afternoon-three-go-20261010/INTEGRATION.json";
 import { historicalNurseHash, nurseObjectHash } from "./nurse-pm-category-hash";

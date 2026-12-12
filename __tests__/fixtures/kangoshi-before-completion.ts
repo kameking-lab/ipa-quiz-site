@@ -1,7 +1,8 @@
 import { expect } from "vitest";
 import { KANGOSHI_QUESTIONS } from "@/data/questions/kangoshi";
+import { CHOICE_KEYS } from "@/lib/questions/answers";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
-import type { Question } from "@/lib/questions/types";
+import type { ChoiceKey, Question } from "@/lib/questions/types";
 import previousExplanations from "./kangoshi-before-explanation-revisions.json";
 import { checkedPreviousExplanation } from "./updated-explanations";
 
@@ -26,16 +27,72 @@ const completionKeys = new Map<string, string>([
 const archivedExplanations: Readonly<Record<string, Pick<Question, "explanation" | "choiceExplanations">>> =
   previousExplanations;
 
-export function withArchivedNurseExplanation(question: Question): Question {
+const restoredSourceText: Readonly<Record<number, readonly (readonly [string, string])[]>> = {
+  14: [["atrial fibrillation\n", ""]],
+  17: [["gout\n", ""]],
+  30: [["\nencephalitis\n", "\n"]],
+  34: [["\ncerebral infarction\n", "\n"]],
+  48: [["unstable angina\n", ""]],
+  50: [["polymyositis\n", ""]],
+  52: [["Ménièreʼs disease\n", ""]],
+  53: [["bladder cancer\n", ""]],
+  56: [["pruritus senilis\n", ""]],
+  58: [["\nhypertension\n", "\n"]],
+  59: [["\ndementia\n", "\n"]],
+  66: [["stagnation mastitis\n", ""]],
+  69: [["\nschizophrenia\n", "\n"]],
+  97: [["\nBasedow disease\n", ""], ["¹²³I", "123I"]],
+  98: [["\nBasedow disease\n", ""]],
+  99: [["\nBasedow disease\n", ""]],
+  100: [
+    ["\nchronic subdural hematoma\n", ""],
+    ["\nosteoarthritis of the left knee\n", ""],
+    ["\nhypertension\n", ""],
+    ["\ndyslipidemia\n", ""],
+  ],
+  105: [["\nfemoral fracture\n", ""]],
+};
+
+const restoredChoiceText: Readonly<Record<number, Partial<Record<ChoiceKey, string>>>> = {
+  29: { ア: "tongue cancer", イ: "laryngeal cancer", ウ: "esophageal cancer", エ: "epipharyngeal cancer" },
+  49: { ア: "liver cyst", イ: "fatty liver", ウ: "hepatocellular carcinoma", エ: "acute hepatitis A" },
+  56: { ア: "varicella" },
+  61: { ア: "measles", イ: "erythema infectiosum", ウ: "varicella", エ: "mumps" },
+  73: { ウ: "acute stress disorder", エ: "post-traumatic stress disorder" },
+  100: { ア: "osteoarthritis of the left knee" },
+};
+
+export function withArchivedNurseContent(question: Question): Question {
   const archived = archivedExplanations[question.id];
-  return archived ? { ...question, ...archived } : checkedPreviousExplanation(question, true);
+  const previous = archived ? { ...question, ...archived } : checkedPreviousExplanation(question, true);
+  if (question.year !== 2025 || question.session !== "pm") return previous;
+
+  const replacements = restoredSourceText[question.qNumber];
+  const choiceTerms = restoredChoiceText[question.qNumber];
+  if (!replacements && !choiceTerms) return previous;
+
+  const questionText = (replacements ?? []).reduce((text, [current, original]) => {
+    expect(text, question.id).toContain(current);
+    return text.replace(current, original);
+  }, previous.question);
+  if (!choiceTerms) return { ...previous, question: questionText };
+
+  const choices = { ...previous.choices };
+  for (const key of CHOICE_KEYS) {
+    const term = choiceTerms[key];
+    if (!term) continue;
+    const prefix = `${term}\n`;
+    const choice = choices[key] ?? "";
+    expect(choice.slice(0, prefix.length), `${question.id}:${key}`).toBe(prefix);
+    choices[key] = choice.slice(prefix.length);
+  }
+  return { ...previous, question: questionText, choices };
 }
 
-// The registration receipts predate the explanation revisions. Recreate their
-// explanation fields while checking all other fields against the current data.
+// The registration receipts predate the explanation and source-text revisions.
 export const KANGOSHI_BEFORE_COMPLETION = KANGOSHI_QUESTIONS
   .filter(question => (question.year === 2024 || question.year === 2025) && !completionKeys.has(question.id))
-  .map(question => withArchivedNurseExplanation(checkedPreviousExplanation(question)));
+  .map(question => withArchivedNurseContent(checkedPreviousExplanation(question)));
 
 export function expectKangoshiCompletion(): void {
   const current = KANGOSHI_QUESTIONS.filter(question => question.year === 2024 || question.year === 2025);

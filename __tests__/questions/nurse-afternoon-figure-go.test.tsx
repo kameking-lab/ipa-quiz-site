@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { withArchivedNurseContent } from "../fixtures/kangoshi-before-completion";
 import { historicalNurseHash } from "./nurse-pm-category-hash";
 import { QuestionFigures } from "@/components/quiz/QuestionFigures";
 import { KANGOSHI_QUESTIONS as ALL_KANGOSHI_QUESTIONS } from "@/data/questions/kangoshi";
@@ -44,7 +45,10 @@ describe("nursing PM original figures added after 416 originals", () => {
       expect(question.year).toBe(figure.year);
       expect(question.session).toBe("pm");
       expect(question.qNumber).toBe(figure.qNumber);
-      expect(question.question).toBe(figure.sourceStem);
+      expect(withArchivedNurseContent(question).question).toBe(figure.sourceStem);
+      if (figure.id === "kangoshi-2025-annual-pm-q58") {
+        expect(question.question).toContain("\nhypertension\n高血圧症");
+      }
       expect(Object.values(question.choices ?? {})).toEqual(figure.sourceChoices);
       expect(question.officialAnswerNumber).toBe(figure.officialKey[0]);
       expect(question.answer).toBe(Object.keys(question.choices ?? {})[Number(figure.officialKey[0]) - 1]);
