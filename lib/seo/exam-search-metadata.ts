@@ -18,6 +18,13 @@ export function examSearchMetadata(exam: ExamCode, count: number, coverageDescri
     title: "リテラス論理言語力検定の公式例題｜2級・3級の社会理解力と解説",
     description: coverageDescription + "演習は1日" + PLAN_OFFER.freeDaily + "問まで無料です。",
   };
+  if (exam.startsWith("keiryoshi")) {
+    const metadata = formatExamSearchMetadata(name, count, years, { exam });
+    return {
+      ...metadata,
+      description: coverageDescription + "演習は1日" + PLAN_OFFER.freeDaily + "問まで無料です。",
+    };
+  }
   if (exam === "kikenbutsu-otsu4") {
     const latest = questions.filter(q => q.year === 2026 && q.season === "published").length;
     return {
