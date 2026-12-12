@@ -8,9 +8,9 @@ For --round 39, use the archived 2025 directory with original numeric PDF names
 and Poppler (pdftotext, pdftoppm) plus Pillow for rendering.
 For --round 36, 37 or 38, use the corresponding archived directory, pypdfium2 and Pillow for the
 question PDFs (Japanese CID fonts), and Poppler for the answer sheet.
---render writes page images (webp, 110 dpi, grayscale) for questions whose figures/tables
-are needed, into data/qualification-staging/kanri-eiyoshi/assets/. Rounds 36–39
-also copy the assets to public/images/questions/kanri-eiyoshi/.
+--render writes images (webp, 110 dpi, grayscale) into
+data/qualification-staging/kanri-eiyoshi/assets/. Round 39 PM uses figure and
+table crops. Rounds 36–39 also copy the assets to public/images/questions/kanri-eiyoshi/.
 """
 import argparse
 import hashlib
@@ -81,6 +81,26 @@ FIGURE_PAGES_39 = {
     121: [13], 139: [21], 148: [25], 159: [30], 161: [31], 166: [33], 167: [34],
     171: [37], 172: [38], 174: [39], 175: [39], 176: [41], 177: [42],
     182: [46], 188: [50], 191: [52], 192: [52], 196: [56], 199: [58], 200: [58],
+}
+# Figure/table bounds, including captions and footnotes, in 110 dpi PDF render pixels.
+FIGURE_CROPS_39_PM = {
+    13: (131, 510, 658, 752),
+    21: (99, 458, 668, 969),
+    25: (65, 385, 737, 819),
+    30: (50, 417, 739, 643),
+    31: (213, 397, 575, 780),
+    33: (53, 384, 739, 932),
+    34: (54, 447, 734, 713),
+    37: (167, 520, 619, 997),
+    38: (35, 326, 753, 705),
+    39: (31, 571, 758, 790),
+    41: (44, 698, 744, 952),
+    42: (75, 421, 713, 668),
+    46: (97, 330, 691, 518),
+    50: (162, 123, 626, 678),
+    52: (50, 113, 739, 762),
+    56: (90, 117, 698, 473),
+    58: (94, 123, 694, 396),
 }
 COMBINATION_HEADERS_39 = {
     124: ('エネルギー（kcal/日）', '脂肪（g/日）', '飽和脂肪酸（g/日未満）'),
@@ -861,7 +881,11 @@ def render(src: Path, pages_by_session, round_number=40):
                                       str(page), str(src / FILES_39[sess])], check=True, capture_output=True).stdout
                 name = f'39-{sess}-p{page:02d}.webp'
                 asset = DEST / 'assets' / name
-                Image.open(io.BytesIO(pgm)).save(asset, 'WEBP', quality=70, method=6)
+                with Image.open(io.BytesIO(pgm)) as image:
+                    if sess == 'pm' and page in FIGURE_CROPS_39_PM:
+                        image.crop(FIGURE_CROPS_39_PM[page]).save(asset, 'WEBP', lossless=True)
+                    else:
+                        image.save(asset, 'WEBP', quality=70, method=6)
                 shutil.copyfile(asset, PUBLIC_IMAGES / name)
             continue
         import fitz
