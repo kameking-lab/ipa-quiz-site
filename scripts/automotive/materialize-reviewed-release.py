@@ -1,4 +1,4 @@
-"""Materialize existing reviewed content and image pages without rewriting questions."""
+"""Materialize reviewed questions' image bindings and qualification metadata."""
 import hashlib
 import json
 import shutil
@@ -31,18 +31,33 @@ for directory in [BASE / 'task-4', BASE / 'task-5']:
         assets.setdefault(p.name, p)
 public = ROOT / 'public/automotive'
 public.mkdir(parents=True, exist_ok=True)
+# Reviewed crops are stored as content-addressed release images.
+figure_overrides = json.loads((DATA / 'figure-overrides.json').read_text(encoding='utf-8'))
 bindings = {}
 for q in raw:
-    bindings[q['id']] = []
-    assert not q['sourceFigureRequired'] or q['sourceFigureAssets'], q['id']
+    question_id = q['id']
+    bindings[question_id] = []
+    page_overrides = figure_overrides.pop(question_id, {})
+    assert not q['sourceFigureRequired'] or q['sourceFigureAssets'], question_id
     for asset in q['sourceFigureAssets']:
-        src = assets[Path(asset['relativePath']).name]
-        sha = hashlib.sha256(src.read_bytes()).hexdigest()
-        target = public / (sha + '.webp')
-        if not target.exists():
-            shutil.copyfile(src, target)
-        bindings[q['id']].append({'url': '/automotive/' + target.name,
-                                  'physicalPage': asset['physicalPage'], 'sha256': sha})
+        page = asset['physicalPage']
+        sha = page_overrides.pop(str(page), None)
+        if sha is not None:
+            target = public / (sha + '.webp')
+            if not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest() != sha:
+                raise ValueError(f'{question_id}, page {page}: missing or invalid figure crop {sha}')
+        else:
+            src = assets[Path(asset['relativePath']).name]
+            sha = hashlib.sha256(src.read_bytes()).hexdigest()
+            target = public / (sha + '.webp')
+            if not target.exists():
+                shutil.copyfile(src, target)
+        bindings[question_id].append({'url': '/automotive/' + target.name,
+                                      'physicalPage': page, 'sha256': sha})
+    if page_overrides:
+        raise ValueError(f'{question_id}: figure crops have no matching source pages: {list(page_overrides)}')
+if figure_overrides:
+    raise ValueError(f'Figure crops have no matching reviewed questions: {list(figure_overrides)}')
 (DATA / 'assets.json').write_text(json.dumps(bindings, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
 metadata = [{'subject': s, 'exam': 'jidosha-' + s, 'name': name, 'questionsPerPaper': count,
              'stored': sum(q['subject'] == s for q in originals),
