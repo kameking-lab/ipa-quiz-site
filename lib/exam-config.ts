@@ -4578,7 +4578,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "senmon-chuko-eigo", urlSlug: "senmon-chuko-eigo", expectedQuestions: 24, label: "専門教科（中高・英語）", categories: ["道徳教育", "外国語科教育", "英語"] },
         { session: "senmon-chuko-katei", urlSlug: "senmon-chuko-katei", expectedQuestions: 3, label: "専門教科（中高・家庭）", categories: ["道徳教育"] },
         { session: "senmon-chu-gijutsu", urlSlug: "senmon-chu-gijutsu", expectedQuestions: 3, label: "専門教科（中学校・技術）", categories: ["道徳教育"] },
-        { session: "senmon-chuko-hotai", urlSlug: "senmon-chuko-hotai", expectedQuestions: 3, label: "専門教科（中高・保健体育）", categories: ["道徳教育"] },
+        { session: "senmon-chuko-hotai", urlSlug: "senmon-chuko-hotai", expectedQuestions: 53, label: "専門教科（中高・保健体育）", categories: ["道徳教育", "学習指導要領", "保健分野", "体育分野"] },
         { session: "senmon-chuko-bijutsu", urlSlug: "senmon-chuko-bijutsu", expectedQuestions: 55, label: "専門教科（中高・美術）", categories: ["道徳教育", "学習指導要領", "鑑賞", "デザイン・工芸", "表現"] },
         { session: "senmon-chuko-ongaku", urlSlug: "senmon-chuko-ongaku", expectedQuestions: 63, label: "専門教科（中高・音楽）", categories: ["道徳教育", "表現", "器楽", "鑑賞", "学習指導要領"] },
         { session: "senmon-chuko-rika", urlSlug: "senmon-chuko-rika", expectedQuestions: 56, label: "専門教科（中高・理科）", categories: ["道徳教育", "教育課程", "理科教育"] },
