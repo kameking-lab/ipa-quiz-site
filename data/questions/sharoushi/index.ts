@@ -40,12 +40,13 @@ import ippan2026 from "./ippan-2026-annual.json";
 
 import remainingVerified from "./remaining-verified-20261011.json";
 
+import supplement2025 from "./2025-annual-supplement.json";
 import supplement2026 from "./2026-annual-supplement.json";
 
 const correctedExplanations: Partial<Record<string, Pick<Question, "explanation" | "choiceExplanations">>> = explanationCorrections;
 
 /**
- * 第58・57回の既存択一式と、第56回の択一式全7科目70問。
+ * 第56〜58回の択一式は各回7科目70問。
  * 各科目の公式問番号1〜10は独立して保持する。
  */
 export const SHAROUSHI_SOURCE_QUESTIONS: Question[] = [
@@ -71,6 +72,7 @@ export const SHAROUSHI_SOURCE_QUESTIONS: Question[] = [
   ...(kokunen2025 as Question[]),
   ...(kokunen2026 as Question[]),
   ...(remainingVerified as Question[]),
+  ...(supplement2025 as Question[]),
   ...(supplement2026 as Question[]),
 ].sort((a, b) => b.year - a.year || a.session.localeCompare(b.session) || a.qNumber - b.qNumber);
 

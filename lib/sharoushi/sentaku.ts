@@ -1,6 +1,7 @@
 import {FIELD_LABELS,sentakuParagraphs,sentakuPath} from "./sentaku-format";
 export {FIELD_LABELS,sentakuParagraphs,sentakuPath} from "./sentaku-format";
 import { z } from "zod";
+import edition2024 from "@/data/questions/sharoushi/sentaku/2024.json";
 import originalData from "@/data/questions/sharoushi/sentaku/originals.json";
 
 const text = z.string().trim().min(1);
@@ -11,7 +12,7 @@ const blank = z.object({ id: label, answerOptionId: z.number().int().positive(),
   evidenceStatus: z.enum(["not-directly-verified", "direct-primary-verified"]), reviewFlags: z.array(text), primaryRefs: z.array(text).optional(),
 }).strict();
 const common = {
-  id: text, year: z.union([z.literal(2025), z.literal(2026)]), examRound: z.union([z.literal(57),z.literal(58)]),
+  id: text, year: z.union([z.literal(2024), z.literal(2025), z.literal(2026)]), examRound: z.union([z.literal(56),z.literal(57),z.literal(58)]),
   questionNumber: z.number().int().min(1).max(8), subject: text, format: z.literal("official-cloze"),
   lawAsOf: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), stem: text, rawSourceText: text,
   sourcePdfPhysicalPages: z.array(z.number().int().positive()).min(1), sourcePdfSha256: hash,
@@ -26,12 +27,12 @@ const schema = z.discriminatedUnion("wordBankMode", [
 ]).superRefine((q,ctx) => {
   const fail=(message:string)=>ctx.addIssue({code:"custom",message});
   if(q.id!==`sharoushi-${q.year}-sentaku-q${String(q.questionNumber).padStart(2,"0")}`) fail("Original identity mismatch");
-  if(q.examRound!==q.year-1968 || q.lawAsOf!==(q.year===2025?"2025-04-11":"2026-04-10")) fail("Edition / law date mismatch");
+  if(q.examRound!==q.year-1968 || q.lawAsOf!==(q.year===2024?"2024-04-12":q.year===2025?"2025-04-11":"2026-04-10")) fail("Edition / law date mismatch");
   if(q.blanks.map(b=>b.id).join("")!=="ABCDE") fail("Five ordered original fields required");
   const tokens=[...q.stem.matchAll(/\{\{([^{}]+)\}\}/g)].map(m=>m[1]);
   if(tokens.some(t=>!FIELD_LABELS.includes(t as typeof FIELD_LABELS[number])) || FIELD_LABELS.some(l=>!tokens.includes(l))) fail("Invalid or missing stem field");
   if(/[{}]/.test(q.stem.replace(/\{\{[A-E]\}\}/g,""))) fail("Malformed stem field");
-  if((q.wordBankMode==="per-blank-4") !== (q.year===2026 && [2,3,4].includes(q.questionNumber))) fail("Official bank mode mismatch");
+  if((q.wordBankMode==="per-blank-4") !== ((q.year===2024 && q.questionNumber===3) || (q.year===2026 && [2,3,4].includes(q.questionNumber)))) fail("Official bank mode mismatch");
   if(q.sourcePdfPhysicalPages.some((p,i,a)=>i>0 && p<=a[i-1])) fail("Source pages must be ordered and unique");
   if(sentakuParagraphs(q.rawSourceText).join("")!==q.stem) fail("Original body differs from normalized stem");
   const banks=q.wordBankMode==="shared-20"?[q.sharedWordBank]:Object.values(q.blankWordBanks);
@@ -49,7 +50,7 @@ export function parseSentakuOriginals(input:unknown):SentakuQuestion[]{
  return items;
 }
 // Original fields never enter the multiple-choice practice registry or count as separate questions.
-export const SENTAKU_ORIGINALS=parseSentakuOriginals(originalData);
+export const SENTAKU_ORIGINALS=parseSentakuOriginals([...edition2024, ...originalData]);
 export const PUBLISHED_SENTAKU=SENTAKU_ORIGINALS.filter(q=>q.review.status==="approved");
 export const SENTAKU_EDITIONS=[...new Set(PUBLISHED_SENTAKU.map(q=>String(q.year)))].sort().reverse();
 
