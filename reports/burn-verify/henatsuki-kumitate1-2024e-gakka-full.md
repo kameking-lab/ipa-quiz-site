@@ -1,0 +1,1 @@
+- henatsuki-kumitate1-2024-early-gakka-b-001 ／ 選択肢ニ「精度が良い。」→「精度がよい。」（公式PDF B群 1、4ページ）

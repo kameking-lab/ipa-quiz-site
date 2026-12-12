@@ -1,0 +1,1 @@
+- kikai-seizu-tegaki1-2025-late-gakka-b-018 ／ 問題文「切削の運動で」→「切削運動で」（公式PDF B群 18、8ページ）

@@ -1,0 +1,2 @@
+- kikai-seizu-cad1-2023-late-gakka-b-004 ／ 問題文「（可変容量形）の記号」→「（可変容量形）の図記号」（公式PDF B群 4、5ページ）
+- kikai-seizu-cad1-2023-late-gakka-b-011 ／ 問題文「（JIS）で規定されている」→「（JIS）に規定されている」（公式PDF B群 11、7ページ）
