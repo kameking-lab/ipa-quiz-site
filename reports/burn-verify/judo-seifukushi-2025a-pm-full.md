@@ -1,0 +1,2 @@
+- judo-seifukushi-2025-annual-pm-q15 ／ 別冊No.1の見出しが途中で切れた画像 → 左右表示と各画像名を含む頭部画像3点のみ
+- judo-seifukushi-2025-annual-pm-q101 ／ 選択肢1「水泳の選手に多い」→「水泳の選手に多い。」
