@@ -134,6 +134,7 @@ import { DEKYO_DIGITAL2_QUESTIONS } from "./dekyo-digital2";
 import { SAKUI_ROTARY1_QUESTIONS } from "./sakui-rotary1";
 
 import { KOUKU_KANSEIKAN_QUESTIONS } from "./kouku-kanseikan";
+import { MAFF_CHIKUSAN_QUESTIONS } from "./maff-chikusan";
 
 import { CFP_REALESTATE_QUESTIONS } from "./cfp-realestate";
 
@@ -1292,6 +1293,7 @@ export const QUESTIONS_BY_EXAM: Partial<Record<ExamCode, Question[]>> = {
   ...(isExamPublished("dekyo-digital2") ? { "dekyo-digital2": DEKYO_DIGITAL2_QUESTIONS } : {}),
   ...(isExamPublished("sakui-rotary1") ? { "sakui-rotary1": SAKUI_ROTARY1_QUESTIONS } : {}),
   ...(isExamPublished("kouku-kanseikan") ? { "kouku-kanseikan": KOUKU_KANSEIKAN_QUESTIONS } : {}),
+  ...(isExamPublished("maff-chikusan") ? { "maff-chikusan": MAFF_CHIKUSAN_QUESTIONS } : {}),
   ...(isExamPublished("cfp-realestate") ? { "cfp-realestate": CFP_REALESTATE_QUESTIONS } : {}),
   ...(isExamPublished("building-cleaning3") ? { "building-cleaning3": BUILDING_CLEANING3_QUESTIONS } : {}),
   ...(isExamPublished("kogai-taiki-gairon") ? { "kogai-taiki-gairon": KOGAI_TAIKI_GAIRON_QUESTIONS } : {}),

@@ -400,7 +400,7 @@ export const EXAM_DESCRIPTIONS: Partial<Record<ExamCode, string>> = {
   shakai: "社会福祉士国家試験の第34回〜第38回（令和3〜7年度）を収録。「2つ選びなさい」の問題も2肢そろえて採点し、公式問題・正答と全選択肢の学習用解説を確認できます。",
   seishin: "精神保健福祉士国家試験の第24回〜第28回を収録。第26回は専門科目のみ。公式問題・正答と全選択肢の学習用解説を確認できます。",
   tohan: "登録販売者試験の令和5年度の前半60問と令和6・7年度の各120問、計300問を収録。公式正答と、厚生労働省の手引きに沿った全選択肢の解説を確認できます。",
-  kanri: "管理業務主任者試験の2023〜2025年度の公式問題を、公式正答と全選択肢の解説付きで演習できます。各年度の出題範囲と法令基準日を確認できます。",
+  kanri: "管理業務主任者試験の公式問題を、公式正答と全選択肢の解説付きで演習できます。各年度の出題範囲と法令基準日を確認できます。",
   eisei1: "第一種衛生管理者の2025年10月・2026年4月公表版各44問と、2026年10月公表版の労働生理10問を部分収録、計98問。全選択肢の解説付き。2025年10月・2026年4月公表版の法令問題は2026年1月以降施行の法令には対応していません。",
   soukan: "技術士第二次試験 総合技術監理部門の必須科目Ⅰ－1（択一式）を令和7年度・令和8年度の2回分収録。日本技術士会の公式正答と、経済性・人的資源・情報・安全・社会環境の5管理に沿った全選択肢の解説で学べます。解説は当サイトの独自作成です。",
   eisei2: "第二種衛生管理者の2025年10月・2026年4月公表版各30問と、2026年10月公表版の労働生理10問を部分収録、計70問。全選択肢の解説付き。2025年10月・2026年4月公表版の法令問題は2026年1月以降施行の法令には対応していません。",
@@ -551,6 +551,7 @@ export function examTopTitle(exam: ExamCode): string {
 
 export function examTopDescription(exam: ExamCode, questionCount: number): string {
     if (isIpaTop(exam)) return ipaTopDescription(exam, examFullName(exam), getQuestionsByExamStrict(exam));
+    if (exam === "maff-chikusan") return examMetaDescription(exam, questionCount);
     if (exam === "kokka-ippan-dai" || exam === "kokka-sogo-in" || exam === "toukei1" || exam === "literas" || exam === "cfp" || exam === "boueki-c" || exam === "service2" || exam === "apef3" || exam === "ishi" || exam === "shika-ishi" || exam === "rinsho-kensagishi" || exam === "shinryo-hoshasengishi" || exam === "gijutsushi1-kensetsu")
         return examMetaDescription(exam, questionCount);
     const base = questionFormatCopy(EXAM_DESCRIPTIONS[exam] ?? "");
@@ -558,6 +559,7 @@ export function examTopDescription(exam: ExamCode, questionCount: number): strin
 }
 
 const EXAM_FULL_NAMES: Record<ExamCode, string> = {
+  "maff-chikusan": "農林水産省 畜産系技術職員採用試験",
   "kaijo-hoan-gakko": "海上保安学校学生採用試験",
   keimukan: "刑務官採用試験",
   "kokka-sogo-kyoyo": "国家公務員採用総合職試験（大卒程度試験・教養区分）",
@@ -1082,6 +1084,7 @@ export function examFullName(exam: ExamCode): string {
 }
 
 const EXAM_META_DESC_DIVERSE: Record<ExamCode, (c: string, y: number, k: number) => string> = {
+  "maff-chikusan": (c) => `農林水産省 畜産系技術職員採用試験の${publishedYearRange("maff-chikusan")}の専門試験（多肢選択式）から${c}問を収録。家畜の繁殖、飼料、衛生などを公式正答と全肢解説で学べます。`,
   "kaijo-hoan-gakko": (c) => `海上保安学校学生採用試験の基礎能力試験と学科試験から${c}問を収録。公式正答と全肢の解説で演習できます。`,
   keimukan: (c) => `刑務官採用試験の基礎能力試験から${c}問を収録。公式正答と全肢の解説で演習できます。`,
   "kokka-sogo-kyoyo": (c) => `国家総合職（大卒程度・教養区分）の基礎能力試験Ⅰ部・Ⅱ部から${c}問を収録。公式正答と全肢の解説で演習できます。`,

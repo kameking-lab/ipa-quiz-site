@@ -4,6 +4,24 @@
 
 このファイルは、実際に収録した問題だけについて、公式公開元・正答・再利用条件を再検証できる形で記録する。PDF 本体は権利者の公式 URL を参照し、リポジトリには複製しない。SHA-256 は検証日に公式 URL から取得したバイト列に対する値である。
 
+## 農林水産省 畜産系技術職員採用試験（2026-12-12確認）
+
+| 年度・原本 | 照合箇所 | SHA-256 |
+| --- | --- | --- |
+| 2025 [専門択一問題](https://www.maff.go.jp/j/joinus/recruit/2tikusan/attach/pdf/zooexam-23.pdf) | 表紙p.1、No.1〜50の本文・選択肢と各問の出典ページ。 | 未取得 |
+| 2025 [正答番号表](https://www.maff.go.jp/j/joinus/recruit/2tikusan/attach/pdf/zooexam-25.pdf) | p.1のNo.1〜50すべて。登録正答と一致。 | 未取得 |
+| 2026 [専門択一問題](https://www.maff.go.jp/j/joinus/recruit/2tikusan/attach/pdf/zooexam-26.pdf) | 表紙p.1、No.1〜50の本文・選択肢と各問の出典ページ。再照合はNo.5 p.4、No.19 p.9、No.36 p.17、No.40 p.19、No.41 p.20。 | 未取得 |
+| 2026 [正答番号表](https://www.maff.go.jp/j/joinus/recruit/2tikusan/attach/pdf/zooexam-28.pdf) | p.1のNo.1〜50すべて。登録正答と一致。 | 未取得 |
+
+- ローカル取得はプロキシに接続できず、昇格申請も処理エラーになった。公式サイトのPDF表示で照合した。SHA-256欄には公式配布PDFのバイト列を取得できた時点で記録する。
+- 法令の日付は受験案内の第1次試験日を参照日とした。問題冊子の受験心得に一律の法令基準日の指定は見つからなかった。2025年度No.8・40は2025年6月1日時点の乳等命令の別表と家畜伝染病予防法第2条、2026年度No.41は2026年5月31日時点の同法第16条・第17条の2および防疫指針で確認した。 [2025年度受験案内](https://careers.maff.go.jp/cmsdata/filelib/2025chikujyukenannai.pdf)・[2026年度受験案内](https://careers.maff.go.jp/cmsdata/filelib/2026chikusan_jyukenannai.pdf)・[乳等命令](https://www.mhlw.go.jp/web/t_doc?dataId=78333000&dataType=0)・[家畜伝染病予防法](https://www.maff.go.jp/j/council/seisaku/eisei/bukai79/attach/pdf/260410-12.pdf)・[防疫指針](https://www.maff.go.jp/j/syouan/douei/eisei/e_koutei/kaisei_kadenhou/pdf/fmd_guide3.pdf)
+- 省のコンテンツには個別の権利表記がない範囲で公共データ利用規約第1.0版が適用される。各問で出典と改題を表示する。 [農林水産省の利用条件](https://www.maff.go.jp/j/use/link.html)
+
+## 過年度の追加収録（2026-12-12確認）
+
+- 管理業務主任者2019年度は、p.1の法令基準日、p.3の問1、p.35の正答2を照合。民法第5条、第120条、第887条、第915条、第919条、第922条、第923条、第939条を参照した。 [公式冊子](https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r01.pdf)・[利用条件](https://www.kanrikyo.or.jp/kanri/pdf/kakomonshiyou.pdf)
+- FP1級実技は3回ともp.1の法令基準日と別PDFの公式模範解答を確認した。照合した設問は2024年9月問10 p.11、2025年9月問10 p.9、2026年9月問20 p.19。各問に公式原本のURLと用語・法令の参照資料を付した。 [公式原本の対照表](../plan10/official-ingestion-20261211.md#管理業務主任者日本fp協会の追加収録)・[利用条件](https://www.jafp.or.jp/exam/mohan/files/exam_riyou.pdf)
+
 ## 管理業務主任者試験（2026-09-27検証）
 
 - 2026年度試験日: 12月6日。公式[試験概要](https://www.kanrikyo.or.jp/kanri/shiken_r08/pdf/gaiyou.pdf)で確認。
