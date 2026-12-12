@@ -36,7 +36,7 @@ describe("KHK official-source and practice registration", () => {
         const q = registered.find((item) => item.qNumber === source.number)!;
         expect(q.originalContent?.body).toBe(source.questionDraft);
         expect(q.question).toContain(source.questionDraft);
-        expect(q.explanation).toBe(source.explanationDraft);
+        expect(checkedPreviousExplanation(q).explanation).toBe(source.explanationDraft);
         expect(q.sourcePdfUrl).toBe(source.sourcePdfUrl);
         expect(q.sourceAnswerUrl).toBe(source.sourceAnswerUrl);
         expect(q.imageUrls).toHaveLength(q.imageAltTexts!.length);
@@ -70,7 +70,7 @@ describe("KHK official-source and practice registration", () => {
     expect(published2026.every(q => q.year === 2026 && q.publicAllowed && !q.needsReview)).toBe(true);
     const approved = [...PUBLIC_KHK_KAGAKU_QUESTIONS, ...published2026];
     const synchronous = QUESTIONS_BY_EXAM["khk-kagaku"];
-    expect(synchronous?.map(question => checkedPreviousExplanation(question))).toEqual(approved);
+    expect(synchronous?.map(question => question.year === 2026 ? checkedPreviousExplanation(question) : question)).toEqual(approved);
     expect(ALL_QUIZ_EXAM_CODES).toContain("khk-kagaku");
     expect(getRegisteredExamCodes()).toContain("khk-kagaku");
     expect(getAvailableExams()).toContain("khk-kagaku");
