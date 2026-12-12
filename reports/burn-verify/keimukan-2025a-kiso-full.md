@@ -1,0 +1,7 @@
+- keimukan-2025-annual-kiso-q03 ／ ICT の注記記号なし → 本文と注に「＊」を復元
+- keimukan-2025-annual-kiso-q05 ／ 注番号なし → いさご＊1、蜑＊2 と対応する注番号を復元
+- keimukan-2025-annual-kiso-q06 ／ 注番号なし → Eclipse＊1、totality＊2 と対応する注番号を復元
+- keimukan-2025-annual-kiso-q07 ／ 注番号なし → scorching＊1、hydrated＊2、dehydration＊3 と対応する注番号を復元
+- keimukan-2025-annual-kiso-q15 ／ 問題文末「確率はどれか。1」→「確率はどれか。」（選択肢1の分子の重複を削除）
+- keimukan-2025-annual-kiso-q25 ／ 本文の枠なしのＡ・Ｂ・Ｃ → ［Ａ］・［Ｂ］・［Ｃ］（Ｃは2か所）
+- keimukan-2025-annual-kiso-q40 ／ 本文の枠なしのＡ・Ｂ・Ｃ → ［Ａ］・［Ｂ］・［Ｃ］（各2か所）

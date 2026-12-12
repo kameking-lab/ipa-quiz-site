@@ -1,0 +1,1 @@
+- kokka-ippan-kou-2025-annual-tekisei-q057 ／ 正本・副本ともに3行3列「ご」→「こ」（相違箇所は6か所のまま）
