@@ -4584,7 +4584,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "senmon-chuko-rika", urlSlug: "senmon-chuko-rika", expectedQuestions: 3, label: "専門教科（中高・理科）", categories: ["道徳教育"] },
         { session: "senmon-chuko-sugaku", urlSlug: "senmon-chuko-sugaku", expectedQuestions: 3, label: "専門教科（中高・数学）", categories: ["道徳教育"] },
         { session: "senmon-chuko-shakai", urlSlug: "senmon-chuko-shakai", expectedQuestions: 3, label: "専門教科（中高・社会）", categories: ["道徳教育"] },
-        { session: "senmon-chuko-kokugo", urlSlug: "senmon-chuko-kokugo", expectedQuestions: 3, label: "専門教科（中高・国語）", categories: ["道徳教育"] },
+        { session: "senmon-chuko-kokugo", urlSlug: "senmon-chuko-kokugo", expectedQuestions: 38, label: "専門教科（中高・国語）", categories: ["道徳教育", "国語科教育", "教育課程"] },
         { session: "senmon-youchien", urlSlug: "senmon-youchien", expectedQuestions: 69, label: "専門教科（幼稚園）", categories: ["教育法規", "幼稚園教育要領", "特別支援教育", "学校安全", "幼児理解", "自然との関わり", "造形表現", "教育史"] },
         { session: "senmon-tokushi", urlSlug: "senmon-tokushi", expectedQuestions: 45, label: "専門教科（特別支援学校）", categories: ["教育法規", "特別支援教育", "教育課程"] },
     ], seasons: ["annual"], yearRange: { start: 2022, end: 2026 },
