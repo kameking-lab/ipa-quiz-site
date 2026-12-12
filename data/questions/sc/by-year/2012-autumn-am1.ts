@@ -341,7 +341,7 @@ export const SC_QUESTIONS_2012_AUTUMN_AM1: Question[] = [
       "エ": "ディジタル署名に公開鍵暗号方式が使用されることはなく、共通鍵暗号方式が使用される。"
     },
     "answer": "イ",
-    "explanation": "共通鍵暗号方式は、暗号化と復号の両方に同じ鍵（共通鍵）を使用する暗号方式です。送信者と受信者が事前にこの共通鍵を共有しておく必要があります。",
+    "explanation": "AESなどの共通鍵暗号では、送信者が暗号化に使った鍵と同じ鍵で受信者が復号します。この鍵を第三者が入手すると、その人も暗号文を読めるので、通信する当事者だけで安全に共有します。これに対し、RSAで通信内容を秘匿するときは、受信者の公開鍵で暗号化し、受信者の秘密鍵で復号します。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2012h-6_2/2012h-6a_sc_am1_qs.pdf",
     "license": "IPA-public"

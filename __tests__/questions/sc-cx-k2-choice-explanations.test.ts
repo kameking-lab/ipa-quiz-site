@@ -93,18 +93,26 @@ describe("SC cx-k2 choice explanations", () => {
     expect(question.explanation).not.toContain("SYNを2回送信");
   });
 
-  it("covers 2014–2018 except two inconsistent transcriptions", () => {
+  it("covers 2014–2018 except the incomplete SQL transcription", () => {
     const targets = [...original.values()].filter(q =>
       q.year >= 2014 && q.year <= 2018 && q.session === "am2"
       && q.type === "multiple-choice" && Object.keys(q.choices ?? {}).length === 4
       && !q.choiceExplanations && !(q.id in existingOverlay),
     );
-    expect(targets).toHaveLength(247);
+    expect(targets).toHaveLength(246);
     expect(targets.filter(q => q.id in overlay)).toHaveLength(245);
     expect(targets.filter(q => !(q.id in overlay)).map(q => q.id).sort()).toEqual([
-      "sc-2014a-am2-q21", // Transcribed cycle is option ア, but the answer is イ.
       "sc-2016h-am2-q21", // SQL and input parameter quotations are incomplete.
     ]);
+  });
+
+  it("traces the cycle in the corrected waiting graph", () => {
+    const graph = published.get("sc-2014a-am2-q21")!;
+    expect(graph.answer).toBe("イ");
+    for (const edge of ["A→C", "C→B", "B→A"]) expect(graph.choices?.イ).toContain(edge);
+    expect(graph.explanation).toContain("A→C→B→A");
+    expect(graph.choiceExplanations?.イ).toContain("A→C→B→A");
+    expect(Object.keys(graph.choiceExplanations!).sort()).toEqual(Object.keys(graph.choices!).sort());
   });
 
   it("explains the standard edition in the older paper rather than the reuse source", () => {
