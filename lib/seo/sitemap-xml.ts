@@ -34,6 +34,9 @@ import { getQualificationHubEntries } from "@/lib/exam-qualification-hub-data";
 import { getPublishedQualificationGroups } from "@/lib/qualifications/published-groups";
 import { QUALIFICATION_GROUPS, qualificationGroupPath } from "@/lib/qualifications/groups";
 import { EXAM_CODE_ALIASES } from "@/lib/questions/exam-aliases";
+import { isExamPublished } from "@/lib/qualifications/catalog";
+import { DENKO2_CANONICAL_SKILL_PROBLEMS } from "@/lib/denko2/skills";
+import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 
 // Hub blog article slugs from PR #241 — receive elevated priority 0.8
 const HUB_BLOG_SLUGS = new Set([
@@ -369,7 +372,11 @@ export function renderExamsSitemapXml(): string {
   const nativeSubjects = [...new Set(NATIVE_QUESTIONS.map(q => nativeSubjectPath(q.year, q.subject)))];
   const denken1Subjects = [...new Set(DENKEN1_NATIVE_QUESTIONS.map(q => denken1NativeSubjectPath(q.year, q.subject)))];
   const denken3Subjects = [...new Set(DENKEN3_NATIVE_QUESTIONS.map(q => denken3NativeSubjectPath(q.sitting, q.subject)))];
-  const nativeRoutes = [...chushoSitemapPaths(), ...nativeSubjects, ...nativeQuestionPaths(), ...secondarySitemapPaths(), ...denken1Subjects, ...denken1NativeQuestionPaths(), ...denken3Subjects, ...denken3NativeQuestionPaths()]
+  const skillPaths = isExamPublished("denko2") ? [
+    "/denko2/skill",
+    ...(strictContentGateEnabled() ? [] : DENKO2_CANONICAL_SKILL_PROBLEMS.map(problem => `/denko2/skill/${problem.id}`)),
+  ] : [];
+  const nativeRoutes = [...chushoSitemapPaths(), ...nativeSubjects, ...nativeQuestionPaths(), ...secondarySitemapPaths(), ...denken1Subjects, ...denken1NativeQuestionPaths(), ...denken3Subjects, ...denken3NativeQuestionPaths(), ...skillPaths]
     .map(path => ({ url: `${SITE_BASE_URL}${path}`, changeFrequency: "yearly" as const, priority: 0.6 }));
   return renderUrlSet([...getExamHubRoutes().filter(entry => !entry.inPrioritySitemap), ...sentakuSitemapPaths().map(path => ({ url: `${SITE_BASE_URL}${path}`, changeFrequency: "yearly", priority: 0.6 })), ...nativeRoutes]);
 }

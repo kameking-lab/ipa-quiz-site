@@ -24,6 +24,7 @@ import { questionPagePath } from "@/lib/seo/question-url";
 import { decodeRouteSegment } from "@/lib/seo/route-segment";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { topicContext } from "@/lib/seo/topic-context";
+import { examTopicIntroduction } from "@/lib/seo/exam-topic-intros";
 import { isPlaceholderExplanation } from "@/lib/questions/filter";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/badge";
@@ -67,7 +68,9 @@ export async function generateMetadata({
   const topic = topicHeading(examName, categoryLabel);
   const title = `${topic} 過去問・解説`;
   const subject = examName === categoryLabel ? examName : `${examName}の「${categoryLabel}」`;
-  const description = `${subject}の過去問${questionCount.toLocaleString("ja-JP")}問を掲載。出題年度と問題文から選び、答えと解説を確認できます。`;
+  const introduction = examTopicIntroduction(exam, category)?.split("。", 1)[0];
+  const detail = introduction ? `${introduction}。` : "出題年度と問題文から選び、答えと解説を確認できます。";
+  const description = `${subject}の過去問${questionCount.toLocaleString("ja-JP")}問を掲載。${detail}`;
   const image = qualificationOgImage(topic, questionCount, "topic");
   return {
     title,
@@ -105,6 +108,7 @@ export default async function ExamTopicPage({
   const categoryLabel = practiceCategoryLabel(category, code);
   const examName = examLabel(code);
   const topic = topicHeading(examName, categoryLabel);
+  const introduction = examTopicIntroduction(code, category);
   const relatedEdition = (
     (code === "kaigo" && category === "生活支援技術") ||
     (code === "sagyo-ryohoshi" && category === "身体障害作業療法")
@@ -185,13 +189,14 @@ export default async function ExamTopicPage({
             {examName !== categoryLabel && `${examName} `}
             <span className="text-primary">{categoryLabel}</span>
           </h1>
+          {introduction && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{introduction}</p>}
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
             <Badge variant="outline">{pool.length} 問</Badge>
             {context.mentions && <span>解説で扱う主な用語：{questionFormatCopy(context.mentions)}</span>}
-            <span>関連分野：{context.related.map(({ href, label }, i) => (
+            {context.related.length > 0 && <span>関連分野：{context.related.map(({ href, label }, i) => (
               <span key={label}>{i > 0 && "、"}{href
                 ? <Link href={href} prefetch={false} className="underline">{label}</Link> : label}</span>
-            ))}</span>
+            ))}</span>}
           </div>
         </header>
 
