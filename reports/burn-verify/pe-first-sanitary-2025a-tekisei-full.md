@@ -1,0 +1,1 @@
+照合不可（公式問題PDF取得不能。正答表および既存原稿との一致は確認済み）。令和7年度の部門共通15問の正答は公式正答表と一致し、本文・全75肢は既存原稿と一致した。図版1点は既存の切り出し記録のハッシュと一致した。 [公式問題PDF](https://www.engineer.or.jp/c_topics/011/attached/attach_11457_2.pdf) [公式正答表](https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=2) [原稿の照合記録1](../lq4b-20261104/partial-content-acceptance.json) [原稿の照合記録2](../lq4c-20261104/acceptance.json)

@@ -1,0 +1,1 @@
+照合不可（2026年度の労働基準監督A専門試験・記述式は労働法と労働事情の2問。人事院の問題PDFの掲載先は確認できたが、origin/mainに該当する記述式の問題データがなく、公式解答例も確認できなかった）。 [公式問題PDF](https://www.jinji.go.jp/content/000018509.pdf) [公式受験案内](https://www.jinji.go.jp/content/900036112.pdf#page=2) [公式正答公表ページ](https://www.jinji.go.jp/saiyo/seitou.html)
