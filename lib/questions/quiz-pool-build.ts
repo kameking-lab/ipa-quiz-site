@@ -1,5 +1,6 @@
 import type { Question } from "./types";
 import { answerInputIssue } from "./answer-input";
+import { isApTopicQuestion } from "./category-pool";
 import { isPlanScorableQuestion, isPracticeReadyQuestion } from "./filter";
 import type { QuizPoolIndex, QuizPoolVariant } from "./quiz-pool-index";
 
@@ -17,8 +18,10 @@ export function projectQuizPool(questions: readonly Question[]): QuizPoolIndex {
     const answerable = !answerInputIssue(q);
     if (answerable) sittings.set(`${q.year}/${q.season}/${q.session}`, [q.year, q.season, q.session]);
     if (answerable && isPracticeReadyQuestion(q)) {
-      rows.push([q.id, q.year, q.season, q.session, q.qNumber, q.category, q.topicTags,
-        q.isCalculation === true ? 1 : 0, isPlanScorableQuestion(q) ? 1 : 0]);
+      const row: [...QuizPoolIndex["rows"][number]] = [q.id, q.year, q.season, q.session, q.qNumber, q.category, q.topicTags,
+        q.isCalculation === true ? 1 : 0, isPlanScorableQuestion(q) ? 1 : 0];
+      if (isApTopicQuestion(q)) row[9] = 1;
+      rows.push(row);
     } else {
       otherCategories.push([q.id, q.category]);
     }

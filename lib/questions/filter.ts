@@ -1,33 +1,14 @@
-import { isReferenceOnlyQuestionId } from "./assessment";
-import { nativeBQuestionIssue } from "./native-b";
-import { numericQuestionIssue } from "./numeric";
-import { orderingQuestionIssue } from "./ordering";
-import { hasUnrenderableContent } from "./content-quality";
 import { answerInputIssue } from "./answer-input";
 import type { Question, QuizFilter } from "./types";
 import { canonicalExamCode } from "./exam-aliases";
 import type { HistoryStore } from "@/lib/storage/history";
 import { weakQuestionStatus } from "@/lib/study-plan/pace";
 import { usesNumberedChoices } from "./display";
-import { compareInOrderQuestions } from "./pool-filters";
+import { compareInOrderQuestions, quizPoolMatches } from "./pool-filters";
+import { isPracticeReadyQuestion } from "./practice-readiness";
 
 export { compareInOrderQuestions } from "./pool-filters";
-
-
-
-export function isPlaceholderExplanation(q: Question): boolean {
-  const explanation = q.explanation.trim();
-  return /^正解は[アイウエ]です[。.]?$/.test(explanation) || explanation === "";
-}
-
-/**
- * A question can be advertised in an IPA paper list only when the interactive
- * player can render and explain it. Keeping this predicate shared prevents a
- * paper page from promising more questions than the quiz can actually serve.
- */
-export function isPracticeReadyQuestion(q: Question): boolean {
-  return !q.officialScoring && q.publicAllowed !== false && !isReferenceOnlyQuestionId(q.id) && !nativeBQuestionIssue(q) && !numericQuestionIssue(q) && !orderingQuestionIssue(q) && !hasUnrenderableContent(q) && !q.needsReview && !isPlaceholderExplanation(q);
-}
+export { isPlaceholderExplanation, isPracticeReadyQuestion } from "./practice-readiness";
 
 export function isPlanScorableQuestion(q: Question): boolean {
   if (!isPracticeReadyQuestion(q)) return false;
@@ -57,21 +38,7 @@ export function filterQuestions(
     const exam = canonicalExamCode(filter.exam);
     pool = pool.filter((q) => q.exam === exam);
   }
-  if (filter.year) pool = pool.filter((q) => q.year === filter.year);
-  if (filter.season) pool = pool.filter((q) => q.season === filter.season);
-  if (filter.session) pool = pool.filter((q) => q.session === filter.session);
-  if (filter.topicTag) {
-    pool = pool.filter((q) => q.topicTags.includes(filter.topicTag!));
-  }
-  if (filter.categoryGroup && filter.categoryGroup.length > 0) {
-    const set = new Set(filter.categoryGroup);
-    pool = pool.filter((q) => set.has(q.category));
-  } else if (filter.category) {
-    pool = pool.filter((q) => q.category === filter.category);
-  }
-  if (filter.calculationOnly) {
-    pool = pool.filter((q) => q.isCalculation === true);
-  }
+  pool = pool.filter(quizPoolMatches(filter));
   if (filter.mode === "review" && history) {
     const included = reviewIdFilter(history);
     pool = pool.filter(q => isPlanScorableQuestion(q) && included(q.id));

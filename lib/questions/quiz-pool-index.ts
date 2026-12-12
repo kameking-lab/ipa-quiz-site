@@ -36,7 +36,7 @@ export function quizPoolVariant(query: URLSearchParams, exam: string, yearsByExa
 // Keep the wire format compact. This is an allowlist of public selection fields.
 export type QuizPoolRow = readonly [
   id: string, year: number, season: Season, session: Session, qNumber: number,
-  category: string, topicTags: string[], calculation: 0 | 1, reviewable: 0 | 1,
+  category: string, topicTags: string[], calculation: 0 | 1, reviewable: 0 | 1, apTopicEligible?: 1,
 ];
 export type QuizPoolIndex = {
   rows: QuizPoolRow[];
@@ -129,11 +129,11 @@ export function selectQuizPool(query: QuizPoolQuery, indexes: ReadonlyMap<string
     poolIds = query.ids.filter(id => ids.has(id));
   } else {
     const group = [...new Set(filter.examGroup?.map(canonicalExamCode))];
-    const rows = group.length ? group.flatMap(code => getIndex(code)?.rows ?? []) : examIndex?.rows ?? [];
     const matches = quizPoolMatches(filter);
-    const pool = rows.filter(([, year, season, session, , category, topicTags, calculation, reviewable]) =>
-      (filter.mode !== "review" || reviewable === 1) &&
-      matches({ year, season, session, category, topicTags, isCalculation: calculation === 1 }));
+    const pool = (group.length ? group : [exam]).flatMap((code) =>
+      (getIndex(code)?.rows ?? []).filter(([, year, season, session, , category, topicTags, calculation, reviewable, apTopicEligible]) =>
+        (filter.mode !== "review" || reviewable === 1) &&
+        matches({ exam: code, year, season, session, category, topicTags, isCalculation: calculation === 1, apTopicEligible })));
     if (filter.inOrder) {
       pool.sort((a, b) => compareInOrderQuestions({ session: a[3], qNumber: a[4] }, { session: b[3], qNumber: b[4] }, filter));
     }
