@@ -4618,6 +4618,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "senmon-bijutsu", urlSlug: "senmon-bijutsu", expectedQuestions: 34, label: "専門教科（中学校・美術）", categories: ["教育課程", "表現", "鑑賞", "デザイン・工芸"] },
         { session: "senmon-katei", urlSlug: "senmon-katei", expectedQuestions: 41, label: "専門教科（中学校・家庭）", categories: ["教育課程", "住生活", "消費生活・環境", "家族・家庭生活", "食生活", "衣生活"] },
         { session: "senmon-tokushi", urlSlug: "senmon-tokushi", expectedQuestions: 42, label: "専門教科（特別支援学校）", categories: ["教育法規", "教育課程", "特別支援教育"] },
+        { session: "senmon-koko-kogyo", urlSlug: "senmon-koko-kogyo", expectedQuestions: 49, label: "専門教科（高校・工業）", categories: ["共通問題", "領域A", "領域B"] },
         { session: "senmon-koko-shogyo", urlSlug: "senmon-koko-shogyo", expectedQuestions: 48, label: "専門教科（高校・商業）", categories: ["ビジネス基礎", "ビジネス計算", "簿記会計", "情報処理"] },
         { session: "senmon-koko-nogyo", urlSlug: "senmon-koko-nogyo", expectedQuestions: 65, label: "専門教科（高校・農業）", categories: ["共通問題Ⅰ", "共通問題Ⅱ", "共通問題Ⅲ", "農業生産・農業経営", "食品製造・食品流通", "国土保全・環境創造"] },
         { session: "senmon-koko-katei", urlSlug: "senmon-koko-katei", expectedQuestions: 96, label: "専門教科（高校・家庭）", categories: ["家族と介護", "子どもの発達", "消費生活", "衣生活", "住生活", "食生活"] },
