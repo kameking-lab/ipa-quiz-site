@@ -27,10 +27,11 @@ import { POST as duePOST } from '@/app/api/review/due/route';
 import { buildQuestionJsonLd } from '@/lib/seo/question-jsonld';
 import { getHomeDirectory } from '@/lib/home/home-directory';
 import { tsuginoScheduleUrl,tsuginoLearningUrl } from '@/lib/tsugino-qualification';
-const revisedRuntimeSha256 = '432ec1e56da0fa78e3e62db91d58ef2e9533369a6a4c83b1eb46185ca3d3d220';
+const revisedRuntimeSha256 = 'f94e0a44837c0a3256a4c442efe854bb6754605769a6bfb4f174312b63ef78ad';
 const revisedSourcePins: Readonly<Record<string, string>> = {
-  "data/questions/land-special1/2026-june-kogaku.json": "7d5340562f62d4a7020478fff117329005130ef9bf682bc9ce9b6976bb3f3bc8",
-  "data/questions/maritime4/two-sittings.json": "f950f53682b718671735f94575bf75cfbb606e0d5038387448ec3a57ffcc1a9c",
+  "data/questions/land-special1/2026-june-houki.json": "99433da8059c40e7fb41e7285ad8055b657887735a58020082ec6b4f86324feb",
+  "data/questions/land-special1/2026-june-kogaku.json": "647ccb7d40989d34cb06dbc9c60a142f091e6b99322a7133edefb9e8cf4163c7",
+  "data/questions/maritime4/two-sittings.json": "0a424a7bd13a94a7ddfd80c58036d19091523848849a6ca447631a2f5ca84646",
   "data/questions/riku-tech1/2026-july-kiso.json": "803b9935d28b5612fff878b7900988999416afd492049201058eadefdf008b96"
 };
 const exam='aviation-comm';

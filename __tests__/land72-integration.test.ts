@@ -55,7 +55,7 @@ describe("land special1 72 A-booklet candidate", () => {
     for (const q of LAND_SPECIAL1_QUESTIONS) {
       const binding = pins.rows.find(r => r.id === q.id)!;
       expect(binding).toBeDefined();
-      expect(hash(q.question)).toBe(binding.nativeStemSha256);
+      expect(hash(q.question)).toBe(binding.officialReviewStemSha256 ?? binding.runtimeStemSha256);
       expect(q.answer).toBe(keys[Number(q.officialAnswerNumber) - 1]);
       expect(q.officialAnswerNumber).toBe(String(binding.officialAnswerNumber));
       expect(Object.keys(q.choices!)).toEqual(keys.slice(0, binding.reasonBindings.length));

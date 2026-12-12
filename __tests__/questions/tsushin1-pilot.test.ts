@@ -58,10 +58,12 @@ describe("1級電気通信工事 令和8年度第一次検定全90原問", () =>
   it("失われやすい指数・否定式・周波数添字を復元する", () => {
     const findA = (number: number) => yearQuestions.find((q) => q.session === "mondai-a" && q.qNumber === number)!;
     expect(findA(1).choices?.エ).toContain("10⁻¹");
+    expect(findA(3).question).toContain("最大目盛 I_a ＝ 20［mA］");
+    expect(findA(3).question).toContain("抵抗値 R_S ＝ 10［Ω］");
     expect(findA(9).choices?.ウ).toContain("B̄");
     expect(findA(19).choices?.ア).toContain("G₁G₂");
-    expect(findA(29).choices?.イ).toContain("f₂");
-    expect(findA(29).choices?.イ).toContain("f₄");
+    expect(findA(29).choices?.イ).toContain("f₂と周波数 f₇");
+    expect(findA(29).choices?.ウ).toContain("f₁と周波数 f₄");
     expect(findA(55).choices?.エ).toContain("竪穴区画");
   });
 });

@@ -122,8 +122,8 @@ describe("three qualification native338 integration", () => {
         assets.add(url);
       }
     }
-    expect(assets.size).toBe(185);
-    expect(createHash("sha256").update([...assets].sort().join("\n")).digest("hex")).toBe("f6928e3fb5cc6496ee32386cbf0cf4bedd9bdd59d011e03fd33b3415a717c38e");
+    expect(assets.size).toBe(176);
+    expect(createHash("sha256").update([...assets].sort().join("\n")).digest("hex")).toBe("083644d307e2aec6d659f4081e5387422e678961d64c7b863062f90ea150e6ea");
     expect(getQualificationByExamCode("land-special1")?.reuseSummary).toContain("13:30 B版72問は未収録");
   });
 });
