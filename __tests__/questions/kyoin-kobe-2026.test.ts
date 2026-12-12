@@ -28,6 +28,7 @@ const answerKeys = {
   "senmon-chuko-katei": "4 1 2",
   "senmon-chuko-eigo": "4 1 2 3 3 5 2 1 3 4 1 4 - - - - - 2 4 4 2 2 4 2",
   "senmon-yougo": "4 3 5 4 1 4 3 2 5 4 5 2 4 5 2 4 5 5 1 2 5 3 1 4 1 4 3 2 3 2 2 3 1 3 3 3 3 3",
+  "senmon-eiyou": "5 3 5 7 8 5 6 4 1 3 5 7 8 6 5 8 5 3 125 6 5 7 4 3 2 8 3 7 3 4 1 2 4 5 5 2 3 9 5 6 5 6 4 7 6 4 5 4 2 4",
 };
 for (const [session, key] of Object.entries(answerKeys)) {
   it(`神戸市の${session}で公式解答と選択肢の対応を確認する`, () => {
