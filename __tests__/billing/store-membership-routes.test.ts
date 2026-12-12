@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET } from "@/app/api/billing/status/route";
 import { POST as openQuestion } from "@/app/api/billing/question/route";
+import { POST as receiveStoreNotification } from "@/app/api/mobile/revenuecat/route";
 import { webAdAccess } from "@/lib/ads/web-ads";
 import { consumeAiUsage, prepareAiUsage } from "@/lib/ai/usage-server";
 import { MonthlyService } from "@/lib/billing/subscription/service";
@@ -13,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   service: null as MonthlyService | null,
   account: { userId: "bob", appUserId: "", expiresAt: null as Date | null, checkedAt: null as Date | null, productionExpiresAt: null as Date | null, sandboxExpiresAt: null as Date | null },
   identitySecret: "public-fixture-identity-for-membership-tests",
+  webhookAuthorization: "Bearer public-fixture-webhook-secret",
   storeLookup: vi.fn<() => Response>(),
 }));
 vi.mock("@/lib/auth", () => ({ auth: async () => mocks.userId ? { user: { id: mocks.userId } } : null }));
@@ -28,14 +30,22 @@ vi.mock("@/lib/db/prisma", () => ({ prisma: {
   $executeRawUnsafe: async () => 1,
   $queryRawUnsafe: async (sql: string, ...args: unknown[]) => {
     if (sql.startsWith('UPDATE "MobileRevenueCatAccount"')) {
+      if (args[0] !== mocks.account.appUserId || args[6] !== mocks.account.userId) return [];
       Object.assign(mocks.account, { expiresAt: args[1], checkedAt: args[2], productionExpiresAt: args[3], sandboxExpiresAt: args[4] });
-    } else if (!sql.startsWith("SELECT")) throw new Error("unexpected query");
+    } else if (sql.includes('WHERE "userId"=$1')) {
+      if (args[0] !== mocks.account.userId) return [];
+    } else if (sql.includes('WHERE "appUserId"=$1')) {
+      if (args[0] !== mocks.account.appUserId) return [];
+    } else throw new Error("unexpected query");
     return [{ ...mocks.account }];
   },
 } }));
 vi.mock("@/mobile/server/config", () => ({
   mobileConfig: () => ({ enabled: true }),
-  requireMobileReady: () => ({ identitySecret: mocks.identitySecret, apiKey: "fixture", productId: "monthly", entitlement: "pro", environment: "APP_STORE" }),
+  requireMobileReady: () => ({
+    identitySecret: mocks.identitySecret, apiKey: "fixture", productId: "monthly", entitlement: "pro", environment: "APP_STORE",
+    appId: "fixture-app", webhookAuthorization: mocks.webhookAuthorization,
+  }),
 }));
 vi.mock("@/lib/billing/duplicate-purchase-runtime", () => ({ auditDuplicatePurchases: async () => {} }));
 
@@ -53,12 +63,13 @@ function practice(number: number) {
   }));
 }
 
-function storeReceipt(expiresAt = now + 86_400_000, refunded = false) {
+function storeReceipt(expiresAt = now + 86_400_000, refunded = false, canceled = false) {
   const expiration = new Date(expiresAt).toISOString();
   return Response.json({ subscriber: {
     entitlements: { pro: { product_identifier: "monthly", expires_date: expiration, purchase_date: new Date(0).toISOString() } },
     subscriptions: { monthly: { store: "app_store", is_sandbox: false, expires_date: expiration,
-      ...(refunded && { refunded_at: new Date(now).toISOString() }) } },
+      ...(refunded && { refunded_at: new Date(now).toISOString() }),
+      ...(canceled && { unsubscribe_detected_at: new Date(now).toISOString() }) } },
   } });
 }
 
@@ -72,7 +83,7 @@ beforeEach(() => {
   mocks.storeLookup.mockReset();
   vi.stubGlobal("fetch", async (url: string) => {
     if (url === "/api/billing/status") return GET(statusRequest);
-    if (url.startsWith("https://api.revenuecat.com/v1/subscribers/")) return mocks.storeLookup();
+    if (url === `https://api.revenuecat.com/v1/subscribers/${mocks.account.appUserId}`) return mocks.storeLookup();
     throw new Error("unexpected transport");
   });
 });
@@ -198,6 +209,38 @@ describe.each([false, true])("App Store study membership (AI quota rollout: %s)"
       expect(await (await practice(i)).json()).toMatchObject({ access: { kind: "trial", remaining: 10 - i } });
     }
     expect((await practice(11)).status).toBe(429);
+  });
+
+  it("refreshes from RevenueCat on cancellation and expiration notifications", async () => {
+    const expiresAt = now + 30_000;
+    const notify = (type: string) => receiveStoreNotification(new Request(
+      `${monthlyFixtureConfig.origin}/api/mobile/revenuecat`, {
+        method: "POST", headers: { authorization: mocks.webhookAuthorization },
+        body: JSON.stringify({ event: {
+          id: `fixture-${type}`, type, app_id: "fixture-app", environment: "PRODUCTION", app_user_id: mocks.account.appUserId,
+        } }),
+      },
+    ));
+    mocks.storeLookup.mockImplementation(() => storeReceipt(expiresAt));
+    expect((await notify("INITIAL_PURCHASE")).status).toBe(200);
+    expect(mocks.account.productionExpiresAt).toEqual(new Date(expiresAt));
+
+    mocks.storeLookup.mockImplementation(() => storeReceipt(expiresAt, false, true));
+    vi.mocked(Date.now).mockReturnValue(expiresAt - 1);
+    expect((await notify("CANCELLATION")).status).toBe(200);
+    expect(await (await GET(statusRequest)).json()).toMatchObject({
+      entitled: true, appStore: true, expiresAt: new Date(expiresAt).toISOString(),
+    });
+    expect(await (await practice(1)).json()).toMatchObject({ access: { kind: "pass", remaining: null } });
+    expect((await aiUsage()).access.kind).toBe(rollout ? "paid" : "legacy");
+
+    vi.mocked(Date.now).mockReturnValue(expiresAt);
+    expect((await notify("EXPIRATION")).status).toBe(200);
+    expect(mocks.account.productionExpiresAt).toBeNull();
+    expect(await (await GET(statusRequest)).json()).toMatchObject({ entitled: false, appStore: false });
+    expect(await (await practice(1)).json()).toMatchObject({ access: { kind: "trial", remaining: 9 } });
+    expect((await aiUsage()).access.kind).toBe(rollout ? "free" : "legacy");
+    expect(mocks.storeLookup).toHaveBeenCalledTimes(3);
   });
 
   it("keeps anonymous ad and guest-cookie behavior", async () => {
