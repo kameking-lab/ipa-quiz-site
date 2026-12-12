@@ -1,0 +1,15 @@
+- katei-hoiku-2025-second-gakka-q23 ／ 問題文「せりふ」→「セリフ」
+- katei-hoiku-2025-second-gakka-q24 ／ 絵本の選び方の抜粋・空欄（　）→ 共通文の全空欄を復元し、解答箇所を（1）と明示
+- katei-hoiku-2025-second-gakka-q25 ／ 絵本の選び方の抜粋・空欄（　）→ 共通文の全空欄を復元し、解答箇所を（2）と明示
+- katei-hoiku-2025-second-gakka-q26 ／ 絵本の選び方の抜粋・空欄（　）→ 共通文の全空欄を復元し、解答箇所を（3）と明示
+- katei-hoiku-2025-second-gakka-q27 ／ 絵本の選び方の抜粋・空欄（　）→ 共通文の全空欄を復元し、解答箇所を（4）と明示
+- katei-hoiku-2025-second-gakka-q40 ／ 正答・解説の音名「へ」→「ヘ」（片仮名）
+- katei-hoiku-2025-second-gakka-q42 ／ 解説の音名「へ」→「ヘ」（片仮名）
+- katei-hoiku-2025-second-gakka-q59 ／ 語りの台本の作り方の抜粋・空欄（　）→ 共通文の全空欄を復元し、解答箇所を（1）と明示
+- katei-hoiku-2025-second-gakka-q60 ／ 語りの台本の作り方の抜粋・空欄（　）→ 共通文の全空欄を復元し、解答箇所を（2）と明示
+- katei-hoiku-2025-second-gakka-q61 ／ 語りの台本の作り方の抜粋・空欄（　）→ 共通文の全空欄を復元し、解答箇所を（3）と明示
+- katei-hoiku-2025-second-gakka-q62 ／ 語りの台本の作り方の抜粋・空欄（　）→ 共通文の全空欄を復元し、解答箇所を（4）と明示
+- katei-hoiku-2025-second-gakka-q72 ／ 予防接種の抜粋・空欄（　）→ 共通文の全空欄を復元し、解答箇所を（1）と明示
+- katei-hoiku-2025-second-gakka-q73 ／ 予防接種の抜粋・空欄（　）→ 共通文の全空欄を復元し、解答箇所を（2）と明示
+- katei-hoiku-2025-second-gakka-q74 ／ 予防接種の抜粋・空欄（　）→ 共通文の全空欄を復元し、解答箇所を（3）と明示
+- katei-hoiku-2025-second-gakka-q75 ／ 予防接種の抜粋・空欄（　）→ 共通文の全空欄を復元し、解答箇所を（4）と明示
