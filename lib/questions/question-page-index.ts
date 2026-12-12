@@ -18,8 +18,6 @@ export function questionImageUrls(question: Question): string[] {
     ...(question.imageUrls ?? []),
     ...(question.answerImageUrls ?? []),
     ...Object.values(question.choiceImageUrls ?? {}),
-    ...(question.nativeB?.bankImageUrls ?? []),
-    ...(question.nativeB?.candidates ?? []).map(candidate => candidate.imageUrl),
   ];
   return [...new Set(urls.filter((url): url is string => Boolean(url?.trim())))];
 }

@@ -152,6 +152,13 @@ function ScoredQuestionAnswerCard({
       node.focus();
     }
   }, []);
+  const focusNativeBResult = React.useCallback((container: HTMLDivElement | null) => {
+    const feedback = container?.firstElementChild;
+    if (feedback instanceof HTMLElement) {
+      feedback.tabIndex = -1;
+      focusResult(feedback);
+    }
+  }, [focusResult]);
 
   const keys = React.useMemo(
     () => getChoiceKeys(choices),
@@ -278,7 +285,7 @@ function ScoredQuestionAnswerCard({
         </p>
       )}
       {native ? (
-        <NativeBAnswerInput key={questionId} data={question!.nativeB!} displayedImageUrls={question!.imageUrls} imageSizes={imageSizes} disabled={revealed} onAnswer={onNativeBAnswer} />
+        <NativeBAnswerInput key={questionId} data={question!.nativeB!} displayedImageUrls={question!.imageUrls} disabled={revealed} onAnswer={onNativeBAnswer} />
       ) : ordering ? (
         <OrderingAnswerInput key={questionId} question={question!} disabled={revealed} onAnswer={onOrderingAnswer} />
       ) : numeric ? (
@@ -311,7 +318,11 @@ function ScoredQuestionAnswerCard({
         ))}
       </div>}
 
-      {native && revealed && <NativeBFeedback data={question!.nativeB!} result={nativeBResult} ref={focusResult} />}
+      {native && revealed && (
+        <div ref={focusNativeBResult}>
+          <NativeBFeedback data={question!.nativeB!} result={nativeBResult} />
+        </div>
+      )}
 
       {/* Screen-reader announcement of the outcome. */}
       <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">

@@ -3,13 +3,12 @@
 /* eslint-disable @next/next/no-img-element -- Original paper crops retain their intrinsic aspect ratio and exact bytes. */
 
 import * as React from "react";
-import type { NativeBData, NativeBGrade, QuestionImageSizes } from "@/lib/questions/types";
+import type { NativeBData, NativeBGrade } from "@/lib/questions/types";
 import type { NativeBSelections } from "@/lib/questions/native-b";
 import { QuestionBody } from "./QuestionBody";
 
-export function NativeBAnswerInput({ data, disabled, onAnswer, displayedImageUrls = [], imageSizes, initialValue = {} }: {
+export function NativeBAnswerInput({ data, disabled, onAnswer, displayedImageUrls = [], initialValue = {} }: {
   data: NativeBData; disabled: boolean; onAnswer: (selections: NativeBSelections) => void; displayedImageUrls?: readonly string[];
-  imageSizes?: QuestionImageSizes;
   initialValue?: Record<string, string>;
 }) {
   const [selections, setSelections] = React.useState<Record<string, string>>(initialValue);
@@ -23,8 +22,8 @@ export function NativeBAnswerInput({ data, disabled, onAnswer, displayedImageUrl
     onAnswer(selections);
   }}>
     <p className="text-sm">各枠に一つずつ選んでください。同じ候補を複数の枠で選べます。未回答の枠があっても採点できます。</p>
-    {visibleBankImages.map((url) => <img key={url} src={url} alt={data.bankImageAltTexts?.[data.bankImageUrls!.indexOf(url)] ?? "公式問題の共通語群・数式表"} {...imageSizes?.[url]} className="h-auto max-h-none max-w-full rounded border" />)}
-    {data.candidates.some((candidate) => candidate.imageUrl) && <div aria-label="候補の原図" className="space-y-3">{data.candidates.map((candidate) => candidate.imageUrl && !displayedImageUrls.includes(candidate.imageUrl) && !visibleBankImages.includes(candidate.imageUrl) && <figure key={candidate.id}><figcaption>{candidate.id}: {candidate.label}</figcaption><img src={candidate.imageUrl} alt={`候補 ${candidate.id} の原図`} {...imageSizes?.[candidate.imageUrl]} className="h-auto max-w-full" /></figure>)}</div>}
+    {visibleBankImages.map((url) => <img key={url} src={url} alt={data.bankImageAltTexts?.[data.bankImageUrls!.indexOf(url)] ?? "公式問題の共通語群・数式表"} className="max-h-none max-w-full rounded border" />)}
+    {data.candidates.some((candidate) => candidate.imageUrl) && <div aria-label="候補の原図" className="space-y-3">{data.candidates.map((candidate) => candidate.imageUrl && !displayedImageUrls.includes(candidate.imageUrl) && !visibleBankImages.includes(candidate.imageUrl) && <figure key={candidate.id}><figcaption>{candidate.id}: {candidate.label}</figcaption><img src={candidate.imageUrl} alt={`候補 ${candidate.id} の原図`} className="max-w-full" /></figure>)}</div>}
     <fieldset disabled={disabled} className="space-y-3">
       <legend className="sr-only">{data.slots.length === 4 ? "四つの独立した回答枠" : "五つの独立した回答枠"}</legend>
       {data.slots.map((slot, index) => <div key={slot.label}>
@@ -39,8 +38,8 @@ export function NativeBAnswerInput({ data, disabled, onAnswer, displayedImageUrl
   </form>;
 }
 
-export function NativeBFeedback({ data, result, ref }: { data: NativeBData; result?: NativeBGrade; ref?: React.Ref<HTMLElement> }) {
-  return <section ref={ref} tabIndex={ref ? -1 : undefined} aria-label="各枠の結果と解説" className="space-y-4 rounded-xl border bg-background p-4 text-foreground">
+export function NativeBFeedback({ data, result }: { data: NativeBData; result?: NativeBGrade }) {
+  return <section aria-label="各枠の結果と解説" className="space-y-4 rounded-xl border bg-background p-4 text-foreground">
     <p role="status" className="font-semibold">{result ? `正答枠数 ${result.correctSlots}/${result.totalSlots}${result.isCorrect ? "（全枠正解）" : ""}` : "各枠の正答と解説"}</p>
     {data.officialScoring && <p className="text-sm">公式配点情報: {[data.officialScoring.maxPoints !== undefined && `満点 ${data.officialScoring.maxPoints}点`, data.officialScoring.pointsPerSlot !== undefined && `1枠 ${data.officialScoring.pointsPerSlot}点`, data.officialScoring.note].filter(Boolean).join(" / ")}</p>}
     <ol className="space-y-4">
