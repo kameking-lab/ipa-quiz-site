@@ -1,6 +1,8 @@
 import type { Difficulty, Question, Season } from "@/lib/questions/types";
 import reviewed from "./reviewed.json";
 import editorialExplanations from "./editorial-explanations.json";
+import sourceFigureCorrections from "./source-figure-corrections.json";
+import sourceTranscriptionCorrections from "./source-transcription-corrections.json";
 import assets from "./assets.json";
 import qualifications from "./qualifications.json";
 import priorSittings from "./prior-sittings.json";
@@ -13,8 +15,15 @@ export type AutomotiveExamCode =
   | "jidosha-body" | "jidosha-electrical";
 
 export const AUTOMOTIVE_QUALIFICATIONS = qualifications;
-const imageBindings: Record<string, Array<{ url: string; physicalPage: number }>> = { ...assets, ...priorAssets };
+const imageBindings: Record<string, Array<{ url: string; physicalPage: number }>> = {
+  ...assets,
+  ...priorAssets,
+  // Keep the verified crops when the original page bindings are regenerated.
+  ...sourceFigureCorrections,
+};
 const revisions: Record<string, Pick<Partial<Question>, "explanation" | "choiceExplanations"> | undefined> = editorialExplanations;
+// Apply corrections from the official papers while preserving the accepted source packets.
+const transcriptions: Record<string, Pick<Partial<Question>, "question" | "choices"> | undefined> = sourceTranscriptionCorrections;
 // Clarifications for the published explanations, preserving the reviewed source packet.
 const explanationNotes: Partial<Record<string, string>> = {
   "jidosha-2026-first-2-gasoline-q21": "公式正答は③です。②の停止距離は、一般には運転者が危険を認知してから車両が停止するまでの空走距離と制動距離の和を指します。",
@@ -31,6 +40,8 @@ export const AUTOMOTIVE_PRIOR_SITTING_IDS: ReadonlySet<string> = new Set(priorSi
 /** Existing accepted candidates only. The remaining saved originals stay in staging. */
 export const AUTOMOTIVE_QUESTIONS: Question[] = [...reviewed, ...priorSittings].map((q) => ({
   ...q,
+  question: transcriptions[q.id]?.question ?? q.question,
+  choices: { ...q.choices, ...transcriptions[q.id]?.choices },
   choiceExplanations: revisions[q.id]?.choiceExplanations ?? q.choiceExplanations,
   explanation: [revisions[q.id]?.explanation ?? q.explanation, explanationNotes[q.id]].filter(Boolean).join(" "),
   exam: `jidosha-${q.subject}` as AutomotiveExamCode,

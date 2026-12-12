@@ -8,6 +8,8 @@ import { AUTOMOTIVE_QUESTIONS, getAutomotiveQuestions } from "@/data/questions/a
 import metadata from "@/data/questions/automotive/qualifications.json";
 import reviewed from "@/data/questions/automotive/reviewed.json";
 import editorialExplanations from "@/data/questions/automotive/editorial-explanations.json";
+import sourceFigureCorrections from "@/data/questions/automotive/source-figure-corrections.json";
+import sourceTranscriptionCorrections from "@/data/questions/automotive/source-transcription-corrections.json";
 import priorSittings from "@/data/questions/automotive/prior-sittings.json";
 import recovery from "@/data/qualification-staging/automotive/latest-two/qa/lq1b-recovery-ledger.json";
 import continuation from "@/data/qualification-staging/automotive/latest-two/qa/lq1c-progress.json";
@@ -102,21 +104,31 @@ describe("recovered automotive release", () => {
   it("matches each official answer and retains all four explanations and required image bytes", () => {
     const tables = official.tables as Record<string, Record<string, { answers: Array<{ qNumber: number; answer: string | string[] }> }>>;
     const revisions: Record<string, Pick<Partial<Question>, "explanation" | "choiceExplanations"> | undefined> = editorialExplanations;
+    const transcriptions: Record<string, Pick<Partial<Question>, "question" | "choices"> | undefined> = sourceTranscriptionCorrections;
+    expect(reviewed.map((q) => q.id)).toEqual(expect.arrayContaining(Object.keys(transcriptions)));
     for (const q of reviewed) {
       const table = tables[`jaspa-${q.fiscalYear}-${q.term}`][q.subject];
       expect(table.answers.find((r) => r.qNumber === q.qNumber)?.answer, q.id).toEqual(q.answer);
       const released = AUTOMOTIVE_QUESTIONS.find((r) => r.id === q.id)!;
-      expect(released.question, q.id).toBe(q.question);
-      expect(released.choices, q.id).toEqual(q.choices);
+      expect(released.question, q.id).toBe(transcriptions[q.id]?.question ?? q.question);
+      expect(released.choices, q.id).toEqual({ ...q.choices, ...transcriptions[q.id]?.choices });
       expect(released.choiceExplanations, q.id).toEqual(revisions[q.id]?.choiceExplanations ?? q.choiceExplanations);
       expect(questionSourceEdition(released), q.id).toContain(q.term === "first" ? "第1回" : "第2回");
       expect(EXAM_CONFIGS[released.exam].sessions[0].categories, q.id).toContain(q.category);
-      for (const key of ["ア", "イ", "ウ", "エ"] as const) expect(q.choiceExplanations[key].trim().length, q.id).toBeGreaterThan(0);
+      for (const key of ["ア", "イ", "ウ", "エ"] as const) expect(released.choiceExplanations?.[key]?.trim().length, q.id).toBeGreaterThan(0);
       if (q.sourceFigureRequired) expect(released.imageUrls?.length, q.id).toBeGreaterThan(0);
       for (const url of released.imageUrls ?? []) {
         const bytes = fs.readFileSync(path.join(process.cwd(), "public", url));
         expect(createHash("sha256").update(bytes).digest("hex") + ".webp", q.id).toBe(path.basename(url));
       }
+    }
+  });
+
+  it("uses the verified figure crops and keeps their source page references", () => {
+    for (const [id, figures] of Object.entries(sourceFigureCorrections)) {
+      const released = AUTOMOTIVE_QUESTIONS.find((q) => q.id === id);
+      expect(released?.imageUrls, id).toEqual(figures.map((figure) => figure.url));
+      expect(released?.imageAltTexts, id).toEqual(figures.map((figure) => expect.stringContaining(`PDF ${figure.physicalPage}ページ`)));
     }
   });
 });
