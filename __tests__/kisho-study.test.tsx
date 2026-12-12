@@ -32,7 +32,14 @@ describe('気象予報士の通常学習導線', () => {
     for (const q of KISHO_QUESTIONS) {
       expect(shuffleChoices(q)).toEqual(q);
       expect(Object.keys(q.choiceExplanations!)).toHaveLength(5);
-      expect(q.imageUrls?.every(url => url.startsWith('/images/kisho/'))).toBe(true);
+      if (q.hasImage) {
+        expect(q.imageUrls?.length, q.id).toBeGreaterThan(0);
+        expect(q.imageUrls?.every(url => url.startsWith('/images/kisho/')), q.id).toBe(true);
+        expect(q.imageAltTexts, q.id).toHaveLength(q.imageUrls!.length);
+      } else {
+        expect(q.imageUrls, q.id).toBeUndefined();
+        expect(q.imageAltTexts, q.id).toBeUndefined();
+      }
     }
     expect(choiceDisplayLabel('kisho', 'オ')).toBe('5');
     expect(defaultPracticeSession('kisho')).toBe('ippan');

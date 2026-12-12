@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { KISHO_CANDIDATES } from "@/data/questions/kisho";
+import { KISHO_CANDIDATES, KISHO_QUESTIONS } from "@/data/questions/kisho";
+import { correctRound66Question } from "@/data/questions/kisho/round-66-corrections";
 import { KishoCandidateSchema } from "@/data/questions/kisho/schema";
 import { KISHO_PRIVATE_QUESTIONS, KISHO_SOURCE_MANIFEST, gradeKishoAcademic } from "@/lib/kisho-private";
+import type { RawQuestion } from "@/lib/kisho-private/types";
+import { KISHO_STUDY_QUESTIONS } from "@/lib/kisho-study";
 
 // Pinned official answers from the already independently accepted source packet.
 const fixedAnswers = {
@@ -50,5 +53,52 @@ describe("kisho latest two official rounds", () => {
     const raw = JSON.parse(readFileSync("data/qualification-staging/kisho-65-66-private/raw-combined.json", "utf8")).questions.find((q: {id: string}) => q.id === "kisho-65-senmon-q04");
     expect(q.explanation).not.toBe(raw.explanation);
     expect(KishoCandidateSchema.safeParse({...q, choiceExplanations: {ア: "理由"}}).success).toBe(false);
+  });
+  it("retains the round 66 choice wording and marked phrases in both learning routes", () => {
+    const quiz = new Map(KISHO_QUESTIONS.map(question => [question.id, question]));
+    const study = new Map(KISHO_STUDY_QUESTIONS.map(({ raw }) => [raw.id, raw]));
+    for (const questions of [quiz, study]) {
+      expect(questions.get("kisho-66-ippan-q07")?.choices?.エ).toBe("(a)無し／(b)無し／(c)有り／(d)有り");
+      expect(questions.get("kisho-66-ippan-q07")?.choiceExplanations?.オ).toContain("南北風成分が東に向かって増加し、温度移流に東西差が生じる");
+      expect(questions.get("kisho-66-ippan-q09")?.choices?.エ).toBe("(a)誤／(b)正／(c)誤／(d)誤");
+      expect(questions.get("kisho-66-ippan-q11")?.question).toContain("世界全体の【年平均地上気温の変化は、海上より陸上の方が大きい】。");
+      for (const [id, count] of [
+        ["ippan-q10", 4], ["ippan-q11", 3], ["senmon-q01", 3],
+        ["senmon-q02", 3], ["senmon-q06", 3], ["senmon-q11", 4],
+      ] as const) {
+        expect(questions.get(`kisho-66-${id}`)?.question.match(/【\S[^】]*】/gu)).toHaveLength(count);
+      }
+      const modelQuestion = questions.get("kisho-66-senmon-q04")!;
+      expect(modelQuestion.answer).toBe("イ");
+      expect(modelQuestion.explanation).toMatch(/\(a\)は正。.*\(b\)は正。.*\(c\)は誤。/u);
+      for (const choice of ["イ", "ウ", "オ"] as const) {
+        expect(modelQuestion.choiceExplanations?.[choice]).toContain("最大78時間先（約3日先）");
+      }
+    }
+  });
+  it("keeps round 66 academic corrections stable after regenerating the study data", () => {
+    const round = KISHO_STUDY_QUESTIONS.filter(({ raw }) => raw.id.startsWith("kisho-66-") && raw.type === "multiple-choice");
+    expect(round).toHaveLength(30);
+    for (const { raw } of round) {
+      const quiz = KISHO_QUESTIONS.find(question => question.id === raw.id)!;
+      const generatedQuestion: RawQuestion = JSON.parse(JSON.stringify(quiz));
+      expect(correctRound66Question(generatedQuestion), raw.id).toEqual(generatedQuestion);
+      expect(raw.question, raw.id).toBe(generatedQuestion.question);
+    }
+  });
+  it("uses figure crops for round 66 academic questions that reference figures", () => {
+    const round = KISHO_QUESTIONS.filter(question => question.id.startsWith("kisho-66-"));
+    const illustrated = round.filter(question => question.hasImage);
+    expect(illustrated.map(question => question.id)).toEqual([
+      "kisho-66-ippan-q03", "kisho-66-ippan-q06", "kisho-66-ippan-q07",
+      "kisho-66-senmon-q07", "kisho-66-senmon-q08", "kisho-66-senmon-q15",
+    ]);
+    const crops = illustrated.flatMap(question => question.imageUrls ?? []);
+    expect(crops).toHaveLength(8);
+    for (const crop of crops) {
+      expect(crop).toMatch(/^\/images\/kisho\/r66\/figures\//u);
+      expect(readFileSync(`public${crop}`).subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+    }
+    expect(round.filter(question => !question.hasImage).every(question => !question.imageUrls)).toBe(true);
   });
 });

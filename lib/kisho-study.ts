@@ -1,6 +1,7 @@
 import studyData from '@/data/questions/kisho/study-data.json';
 import { KISHO_HISTORICAL_ROUNDS } from "@/data/questions/kisho/history";
 import round64 from "@/data/questions/kisho/round-64.json";
+import { correctRound66Question } from "@/data/questions/kisho/round-66-corrections";
 import type { ImageAsset, PrivateQuestion } from '@/lib/kisho-private/types';
 
 type StudyQuestion = Pick<PrivateQuestion, "raw" | "source" | "fields">;
@@ -16,7 +17,10 @@ const round64Practical2Assets = new Set(round64Practical2.flatMap(({ source, fie
 ]));
 
 export const KISHO_STUDY_QUESTIONS: readonly StudyQuestion[] = [
-  ...(studyData.questions as unknown as StudyQuestion[]),
+  ...(studyData.questions as unknown as StudyQuestion[]).map(item => ({
+    ...item,
+    raw: correctRound66Question(item.raw),
+  })),
   ...round64Practical2,
   ...KISHO_HISTORICAL_ROUNDS.flatMap(round => round.practical),
 ];
