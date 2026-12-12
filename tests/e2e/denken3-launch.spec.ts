@@ -36,11 +36,11 @@ test("branch parts have distinct direct pages and official labels", async ({ pag
   await expect(page.getByRole("radio")).toHaveCount(5);
 });
 
-test("official-summary paper discloses its explanation scope", async ({ page }) => {
+test("power q1 now shows per-choice explanations instead of the summary-only notice", async ({ page }) => {
   await page.goto("/q/denken3/2025-second/denryoku/q1");
-  await expect(page.getByText("公式正答と一般解説").first()).toBeVisible();
+  await expect(page.getByText("公式正答と一般解説")).toHaveCount(0);
   await expect(page.getByRole("radio")).toHaveCount(5);
   await page.getByRole("radio", { name: /選択肢 \(3\)/ }).click();
   await expect(page.getByText(/正答は \(3\)/)).toBeVisible();
-  await expect(page.getByRole("heading", { name: "各選択肢の解説" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "各選択肢の解説" })).toHaveCount(1);
 });
