@@ -105,7 +105,8 @@ export const DENKO2_REVIEWED_QUESTIONS: Question[] = papers.flatMap((paper) =>
     question: item.question,
     choices: mapped(item.choices),
     answer: choiceMap[item.officialAnswer],
-    explanation: item.explanation,
+    // The trailing official answer label uses the paper's choices, while the quiz uses choiceMap.
+    explanation: item.explanation.replace(new RegExp(`。公式正答は${item.officialAnswer}。$`), "。"),
     choiceExplanations: mapped(item.choiceExplanations),
     imageUrls: item.imageUrls,
     choiceImageUrls: item.choiceImageUrls ? mapped(item.choiceImageUrls) : undefined,

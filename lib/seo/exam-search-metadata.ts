@@ -33,7 +33,7 @@ export function examSearchMetadata(exam: ExamCode, count: number, coverageDescri
     }
     return {
       title,
-      description: `${reviewGuide.coverage}を${new Set(years).size}年分・${questionCount}問収録。答えと解説つき。1日${PLAN_OFFER.freeDaily}問まで無料です。${reviewGuide.snippet}`,
+      description: `${reviewGuide.coverage}を${new Set(years).size}年分${questionCount}問収録。答えと解説つき。1日${PLAN_OFFER.freeDaily}問まで無料です。${reviewGuide.snippet}`,
     };
   }
   const guide = EXAM_TOP_GUIDES[exam];

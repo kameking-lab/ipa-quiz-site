@@ -1,6 +1,7 @@
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { getMockConfig } from "@/lib/mock-exam/config";
 import type { ExamCode } from "@/lib/questions/types";
+import { EXAM_OFFICIAL_LINKS } from "@/lib/seo/exam-resources";
 
 interface GuideLink {
   label: string;
@@ -50,7 +51,7 @@ export const EXAM_REVIEW_GUIDES: Partial<Record<ExamCode, ExamTopGuide>> = {
     sources: [
       { label: "IPA ITパスポート試験の概要", href: "https://www.ipa.go.jp/shiken/kubun/ip.html" },
       { label: "IPA 試験要綱・シラバス", href: ipaSyllabus.href },
-      { label: "IPA 2025年度の公開問題（PDF）", href: "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=2" },
+      { label: "IPA ITパスポート試験の公開問題・解答例", href: EXAM_OFFICIAL_LINKS.ip.pastQuestions },
     ],
   },
   takken: {
