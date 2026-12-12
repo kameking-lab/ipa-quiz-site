@@ -38,20 +38,23 @@ describe("clinical engineering source gate", () => {
     }
   });
 
-  it("uses JAAME's official sources and preserves the exact seven summary-only explanations", () => {
-    const summaryKeys = new Map([
+  it("uses JAAME's official sources and preserves the seven reviewed answer keys", () => {
+    const officialKeys = new Map([
       [23, "1,2,3,4,5"], [42, "2"], [43, "4"], [65, "4"], [66, "3"], [71, "2"], [72, "3"],
     ]);
-    const summaries = RINSHO_KOGISHI_QUESTIONS.filter(q => q.explanationCoverage === "official-summary");
-    expect(summaries.map(q => [q.year, q.session, q.qNumber, q.officialAnswerNumber])).toEqual(
-      [...summaryKeys].map(([number, key]) => [2024, "am", number, key]),
-    );
+    const reviewed = RINSHO_KOGISHI_QUESTIONS.filter(q => q.year === 2024 && q.session === "am" && officialKeys.has(q.qNumber));
+    expect(reviewed.map(q => [q.qNumber, q.officialAnswerNumber])).toEqual([...officialKeys]);
     for (const q of RINSHO_KOGISHI_QUESTIONS) {
       const round = q.year - 1986;
       expect(q.sourcePdfUrl?.split("#")[0]).toBe(`https://www.jaame.or.jp/ce/pdf/${round}${q.session}.pdf`);
       expect(q.sourceAnswerUrl?.split("#")[0]).toBe(`https://www.jaame.or.jp/ce/pdf/${round}ans.pdf`);
       expect(Object.values(q.choices ?? {})).toHaveLength(5);
-      expect(Object.values(q.choiceExplanations ?? {}), q.id).toHaveLength(q.explanationCoverage === "official-summary" ? 0 : 5);
+      expect(q.explanationCoverage, q.id).not.toBe("official-summary");
+      const explainedChoices = Object.entries(q.choiceExplanations ?? {})
+        .filter(([, explanation]) => explanation.trim())
+        .map(([key]) => key)
+        .sort();
+      expect(explainedChoices, q.id).toEqual(Object.keys(q.choices ?? {}).sort());
       expect(q.explanation.trim().length, q.id).toBeGreaterThan(10);
       expect(questionSourceExam(q)).toBe("臨床工学技士");
     }
