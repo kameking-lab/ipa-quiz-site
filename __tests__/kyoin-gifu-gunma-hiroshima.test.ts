@@ -68,8 +68,8 @@ describe("教員採用試験の教科専門", () => {
     }
   });
 
-  it("群馬の中高数学・養護は既存の小問を含めて解答例に対応させる", () => {
-    for (const [file, count] of [["683282", 23], ["683297", 22], ["683313", 19]] as const) {
+  it("群馬の中高数学・高校情報・養護は既存の小問を含めて解答例に対応させる", () => {
+    for (const [file, count] of [["683282", 23], ["683297", 22], ["683305", 35], ["683313", 19]] as const) {
       const questions = gunma.filter(q => q.year === 2025 && q.sourcePdfUrl.includes(`/${file}.pdf`));
       expect(questions).toHaveLength(count);
       expect(new Set(questions.map(q => q.id)).size).toBe(count);
