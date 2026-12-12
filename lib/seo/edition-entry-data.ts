@@ -31,7 +31,7 @@ export const editionEntries: Readonly<Partial<Record<ExamCode, Readonly<Record<s
   seishin: {
     "2025-annual": { round: 28, calendarYear: 2026, sourceUrl: "https://www.sssc.or.jp/seishin/past_exam/index.html" },
     "2024-annual": { round: 27, calendarYear: 2025, total: 132 },
-    "2023-annual": { round: 26, calendarYear: 2024 },
+    "2023-annual": { round: 26, calendarYear: 2024, total: 163 },
     "2022-annual": { round: 25, calendarYear: 2023 },
     "2021-annual": { round: 24, calendarYear: 2022 },
   },

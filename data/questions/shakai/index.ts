@@ -27,7 +27,7 @@ const SHAKAI_2024_QUESTIONS: Question[] = [...SHAKAI_2024_KYOTSU, ...SHAKAI_2024
   toSsscQuestion("shakai", SHAKAI_2024_SOURCE, { ...SEISHIN_2024_SHARED.questionPdfs, ...SHAKAI_2024_SOURCE.questionPdfs }, item));
 
 /** 第36回（令和5年度）の全150問。午前の共通科目1〜83と午後の専門科目84〜150。 */
-const SHAKAI_2023_SOURCE = source2023 as SsscSource;
+export const SHAKAI_2023_SOURCE = source2023 as SsscSource;
 const SHAKAI_2023_QUESTIONS: Question[] = SHAKAI_2023_SOURCE.questions.map((item) =>
   toSsscQuestion("shakai", SHAKAI_2023_SOURCE, SHAKAI_2023_SOURCE.questionPdfs, item));
 

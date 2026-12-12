@@ -1507,9 +1507,9 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.sssc.or.jp/seishin/past_exam/index.html",
     officialReuseTermsUrl: "https://www.sssc.or.jp/pastissues/index.html",
     status: "live",
-    reuseSummary: "第24回〜第28回を全選択肢の解説付きで収録。第26回は専門科目のみ。第27・28回は各回専門48問・共通84問。",
+    reuseSummary: "第24回〜第28回を全選択肢の解説付きで収録。第26回は専門80問・共通83問。第27・28回は各回専門48問・共通84問。",
     attributionTemplate: "出典：公益財団法人社会福祉振興・試験センター 第○回精神保健福祉士国家試験 問題○",
-    remainingWork: ["第26回の共通科目は未収録", "法改正で成立しなくなった問題の失効管理"],
+    remainingWork: ["法改正で成立しなくなった問題の失効管理"],
 },
   {
     slug: "sekou-kenchiku1", examCode: "sekou-1kenchiku",
