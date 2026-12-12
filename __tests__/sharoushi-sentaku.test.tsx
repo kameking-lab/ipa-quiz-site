@@ -72,9 +72,12 @@ describe("社労士選択式 原問契約",()=>{
  });
  it("canonicalを原問URLへ固定する",async()=>{for(const q of PUBLISHED_SENTAKU){const m=await generateMetadata({params:Promise.resolve({edition:String(q.year),number:String(q.questionNumber)})});expect(m.alternates?.canonical).toBe(`/sharoushi/sentaku/${q.year}/${q.questionNumber}`);}});
  it.each([["2025","4","共通の語群（①〜⑳）"],["2026","2","空欄ごとの語群（各①〜④）"]])("%s/%sのreaderは解答を最初に開かず原語群を表示する",(year,number,title)=>{
-  const {container}=render(<SentakuReader question={getSentakuQuestion(year,number)!}/>);
+  const question=getSentakuQuestion(year,number)!;
+  const {container}=render(<SentakuReader question={question}/>);
   expect(screen.getByRole("heading",{name:title})).toBeInTheDocument();
   const answers=container.querySelector('[data-testid="sentaku-answers"]')!;expect(answers).not.toHaveAttribute("open");
+  expect(answers).toContainElement(screen.getByText(question.explanation));
+  for (const blank of question.blanks) expect(answers).toContainElement(screen.getByText(blank.explanation));
   expect(container.querySelector('[aria-label="語群"]')!.querySelectorAll("li")).toHaveLength(20);
   expect(container.querySelectorAll('a[href*="#page="]').length).toBeGreaterThan(0);
   expect(screen.queryByText("回答済み")).not.toBeInTheDocument();
