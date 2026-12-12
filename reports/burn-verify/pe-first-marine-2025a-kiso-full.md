@@ -1,0 +1,1 @@
+照合不可（公式問題PDFを取得できず。部門共通の基礎30問の本文・全150肢・解説は過去の照合済み原稿と一致し、正答は公式正答表と全30問一致。図版4点は過去の切り出し記録と一致し、図と文字を目視確認）。 [公式問題PDF](https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf) [公式正答表](https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=1) [照合記録](../lq4e-20261104/acceptance.json)
