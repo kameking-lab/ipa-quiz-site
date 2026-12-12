@@ -1,6 +1,5 @@
 import { billingHref } from "@/lib/billing/quiz-return";
 import { PRACTICE_PAYWALL_VERSION, readLimitSource } from "@/lib/billing/paywall";
-import { MonthlyTrialDetails, MonthlyTrialSummary } from "@/components/billing/MonthlyOffer";
 import {NativeSignInBoundary} from "@/mobile/src/NativeSignInBoundary";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
@@ -82,8 +81,7 @@ export default async function SignInPage({
             {switchAccount ? "もう一度ログイン" : fromLimit ? "ログインして続ける" : forPurchase ? "ログインして決済へ" : reauthenticate ? "もう一度ログイン" : "過去問AIにログイン"}
           </h1>
           {fromLimit && <div className="mt-2 space-y-1 text-sm text-muted-foreground">
-            <MonthlyTrialSummary />
-            <MonthlyTrialDetails />
+            <p>ログイン後に利用するプランを選べます。</p>
             <p>ログインだけでは請求されません。</p>
             <Link href="/billing/terms" className="inline-block py-1 underline underline-offset-4">条件・特商法表示</Link>
           </div>}
