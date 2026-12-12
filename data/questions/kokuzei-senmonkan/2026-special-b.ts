@@ -24,7 +24,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "正十七角形の外角は一つ当たり360°÷17です。内角は180°からその値を引くので、約158.8°になります。",
+    "explanation": "正十七角形の外角の和は360°で、各外角は360°÷17≒21.18°となる。内角はその補角だから180°−21.18°≒158.82°であり、150°以上160°未満に入る。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -36,7 +36,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=2",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "140°未満なら外角が40°を超える。",
+      "イ": "150°未満なら外角は30°より大きくなる。",
+      "ウ": "正十七角形の外角の和は360°で、各外角は360°÷17≒21.18°となる。内角はその補角だから180°−21.18°≒158.82°であり、150°以上160°未満に入る。",
+      "エ": "160°以上なら外角は20°以下になる。",
+      "オ": "170°以上では外角が10°以下になり小さすぎる。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q2",
@@ -61,7 +68,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "二つの不等式をそれぞれ解き、数直線に表します。共通範囲が空になる条件を求める際は、二つの端点が一致する場合の等号に注意します。",
+    "explanation": "最初の範囲は3/2≦x≦7/2、次は3/k−1≦x≦3/k＋1。共通点がない条件は3/k−1＞7/2または3/k＋1＜3/2で、正のkについて解くとk＜2/3またはk＞6となる。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -73,7 +80,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=3",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "最初の範囲は3/2≦x≦7/2、次は3/k−1≦x≦3/k＋1。共通点がない条件は3/k−1＞7/2または3/k＋1＜3/2で、正のkについて解くとk＜2/3またはk＞6となる。",
+      "イ": "k＝1ならx＝2が両方を満たす。",
+      "ウ": "k＝2ではx＝2が共通範囲に入る。",
+      "エ": "k＝4ではx＝3/2が両方を満たす。",
+      "オ": "kが小さく第二の区間が右に離れる場合を含まない。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q3",
@@ -98,7 +112,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "真理値表で結果が1になる入力の組合せを書き出します。その組合せだけが1になるか、候補の論理式に各行の値を代入して確認します。",
+    "explanation": "結果が１の行は101、110、111の三つで、いずれもX＝1である。この条件の下ではYとZの少なくとも一方が１ならよいため、論理式はX・(Y＋Z)となる。\nア：001でZだけが１でも結果が１になる。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -110,7 +124,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=4",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "001でZだけが１でも結果が１になる。",
+      "イ": "110でZが０なので結果が０になる。",
+      "ウ": "101でYが０なので結果が０になる。",
+      "エ": "結果が１の行は101、110、111の三つで、いずれもX＝1である。この条件の下ではYとZの少なくとも一方が１ならよいため、論理式はX・(Y＋Z)となる。",
+      "オ": "100でもXだけで結果が１になる。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q4",
@@ -135,7 +156,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "出る目の二乗をそれぞれ求め、すべての目の確率1/6を掛けて足します。0²＋1²＋2²＋3²＋4²＋5²は55なので、期待値は約9.17です。",
+    "explanation": "目は０から５までの６通りでそれぞれ確率は1/6。二乗の期待値は(0＋1＋4＋9＋16＋25)÷6＝55/6≒9.17だから、最も近い整数は９となる。\nオ：15なら二乗和が90となり実際の55を超える。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -147,7 +168,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=5",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "７との差は２を超え、９との差より大きい。",
+      "イ": "目は０から５までの６通りでそれぞれ確率は1/6。二乗の期待値は(0＋1＋4＋9＋16＋25)÷6＝55/6≒9.17だから、最も近い整数は９となる。",
+      "ウ": "11との中点10より期待値は小さい。",
+      "エ": "13を平均にするには二乗和が78必要になる。",
+      "オ": "15なら二乗和が90となり実際の55を超える。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q5",
@@ -172,7 +200,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "オ",
     "officialAnswerNumber": "5",
-    "explanation": "円に内接する四角形の対角は和が180°です。共通の対角線の長さを二つの三角形で余弦定理によって表すと、余弦の値を辺の長さで表せます。",
+    "explanation": "対角は補角なので∠ADCの余弦は−cosθ。余弦定理でAC²を二通りに表すと32−32cosθ＝x²＋25＋10x cosθ。整理すると分母は32＋10xになる。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -184,7 +212,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=5",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "補角による符号の反転を落としている。",
+      "イ": "積の係数２が抜け、移項後の符号も逆。",
+      "ウ": "余弦項には辺CDの長さ５も掛かる。",
+      "エ": "余弦定理の積の係数２を落としている。",
+      "オ": "対角は補角なので∠ADCの余弦は−cosθ。余弦定理でAC²を二通りに表すと32−32cosθ＝x²＋25＋10x cosθ。整理すると分母は32＋10xになる。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q6",
@@ -209,7 +244,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "x軸について対称にすると、元の関数全体に負号が付きます。その結果をy=f(x)と置けば、右へ3、上へ2の移動後はy=f(x−3)＋2です。",
+    "explanation": "元の式はy＝−(x−3)²−3。x軸で反転すると頂点は(3,3)で上に開く。右へ３、上へ２移すとy＝(x−6)²＋5＝x²−12x＋41となる。\nイ：軸はx＝6だが反転後の二次係数は正になる。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -221,7 +256,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=6",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "下に開き、軸もx＝0である。",
+      "イ": "軸はx＝6だが反転後の二次係数は正になる。",
+      "ウ": "元の式はy＝−(x−3)²−3。x軸で反転すると頂点は(3,3)で上に開く。右へ３、上へ２移すとy＝(x−6)²＋5＝x²−12x＋41となる。",
+      "エ": "軸がx＝3/2で右へ３移した位置と異なる。",
+      "オ": "軸がx＝−9/2で移動先より左にある。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q7",
@@ -246,7 +288,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "ABとACの両方に垂直であることを内積で確かめます。AB=(1,0,2)、AC=(−1,3,1)なので、(2,1,−1)はどちらとの内積も0です。",
+    "explanation": "AB＝(1,0,2)、AC＝(−1,3,1)の両方と内積が０になる方向は(2,1,−1)。Dからこのベクトルの1/2倍だけ進むとx＝0になり、y＝7/2、z＝3/2となる。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -258,7 +300,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=7",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "AB＝(1,0,2)、AC＝(−1,3,1)の両方と内積が０になる方向は(2,1,−1)。Dからこのベクトルの1/2倍だけ進むとx＝0になり、y＝7/2、z＝3/2となる。",
+      "イ": "Dからの変位のy成分が０で、必要な1/2と違う。",
+      "ウ": "xが１増える間にyも1/2増える必要がある。",
+      "エ": "yの増分２はxの増分の半分にならない。",
+      "オ": "平面上のCだが、DCとABの内積は０にならない。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q8",
@@ -283,7 +332,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "回転軸に垂直な断面を描き、外側と内側の半径をそれぞれ求めます。断面積は半径そのものの差ではなく、それぞれの二乗の差に円周率を掛けた値です。",
+    "explanation": "高さyでの外半径は1−y²、内半径は1−y。断面積を積分するとπ∫₀¹(2y−3y²＋y⁴)dy＝π(1−1＋1/5)＝π/5となる。\nア：積分後に残るy⁴の積分は1/5であり1/6ではない。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -295,7 +344,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=7",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "積分後に残るy⁴の積分は1/5であり1/6ではない。",
+      "イ": "高さyでの外半径は1−y²、内半径は1−y。断面積を積分するとπ∫₀¹(2y−3y²＋y⁴)dy＝π(1−1＋1/5)＝π/5となる。",
+      "ウ": "π/3は内側の円すいの体積だけである。",
+      "エ": "8π/15は穴を除く前の外側全体の体積である。",
+      "オ": "2π/3は外側全体の8π/15よりも大きい。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q9",
@@ -320,7 +376,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "接点では二つの曲線の値と微分係数が一致します。二つの条件式を連立し、接点の座標と定数を求めます。",
+    "explanation": "二式の差をf(x)＝x³−x²−2ax＋12と置く。接点ではf＝f′＝0なので2a＝3x²−2xを代入し、(x−2)(2x²＋3x＋6)＝0。実根は２だけで、a＝4を得る。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -332,7 +388,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=8",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "a＝1なら接点候補２で導関数の差が６残る。",
+      "イ": "a＝2ならx＝2で二曲線の高さが８違う。",
+      "ウ": "a＝3ならx＝2で傾きの差は２になる。",
+      "エ": "二式の差をf(x)＝x³−x²−2ax＋12と置く。接点ではf＝f′＝0なので2a＝3x²−2xを代入し、(x−2)(2x²＋3x＋6)＝0。実根は２だけで、a＝4を得る。",
+      "オ": "a＝5ではx＝2で傾きの差が−2となる。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q10",
@@ -357,7 +420,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "約分した分数の分母の素因数が2と5だけなら、10の累乗を分母にできます。分子の17と約分できる場合も含め、100以下の分母を数えます。",
+    "explanation": "約分後の分母は２と５だけを素因数に持つ。100以下の2ⁱ5ʲはj＝0,1,2で各７、５、３個。さらに17で約分できる17×(1,2,4,5)の４個を加えて19個となる。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -369,7 +432,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=9",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "17を掛けない場合だけでも15個ある。",
+      "イ": "17で約分して有限小数や整数となる４個を落としている。",
+      "ウ": "約分後の分母は２と５だけを素因数に持つ。100以下の2ⁱ5ʲはj＝0,1,2で各７、５、３個。さらに17で約分できる17×(1,2,4,5)の４個を加えて19個となる。",
+      "エ": "17の倍数は100以下で５個しかなく８個は追加できない。",
+      "オ": "17の倍数を全て加えても20個を超えない。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q11",
@@ -394,7 +464,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "底辺の中点に垂線を下ろすと、等辺1、底辺の半分x/2の直角三角形ができます。内接円の半径は面積を半周長で割って求めます。",
+    "explanation": "底辺の半分がx、斜辺が１なので、高さは三平方の定理より√(1−x²)。面積Sは底辺2xと高さの積の半分である。内心から三辺へ垂線を下ろすとS＝(1＋x)rだから、r＝x√(1−x²)/(1＋x)。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -406,7 +476,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=10",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "面積が半分になり、半径の根号内も和になっている。",
+      "イ": "半径は合うが底辺をxとして面積を半減している。",
+      "ウ": "半径の計算で高さの根号内は１からx²を引く。",
+      "エ": "底辺の半分がx、斜辺が１なので、高さは三平方の定理より√(1−x²)。面積Sは底辺2xと高さの積の半分である。内心から三辺へ垂線を下ろすとS＝(1＋x)rだから、r＝x√(1−x²)/(1＋x)。",
+      "オ": "半径の分子は面積に等しく、係数xも必要である。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q12",
@@ -431,7 +508,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "二つの接点の接線の傾きはそれぞれ1/sと3/tです。傾きと切片がともに等しくなる条件から、同じ直線になる接点を決めます。",
+    "explanation": "接線の傾きが等しいので1/s＝3/t、従ってt＝3s。切片も等しいからln(3s)−1＝3ln(t)−3となり、ln(t)＝1。t＝eで傾き3/e、切片０を得る。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -443,7 +520,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=11",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "傾きは接点の横座標eで３を割る。",
+      "イ": "傾きが逆数で、切片も０にならない。",
+      "ウ": "傾きは合うがx＝eでy＝3に届かない。",
+      "エ": "接線の傾きが等しいので1/s＝3/t、従ってt＝3s。切片も等しいからln(3s)−1＝3ln(t)−3となり、ln(t)＝1。t＝eで傾き3/e、切片０を得る。",
+      "オ": "x＝eでy＝3＋1/eとなり接点を通らない。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q13",
@@ -468,7 +552,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "実体上の権利がない第三者の登記の抹消請求と、裁判による共有物の分割方法を区別します。妥当な記述は、単独での抹消請求と持分全部を取得させる分割を示すアとエです。",
+    "explanation": "出題当時の民法では、実体のない登記の抹消は保存行為として共有者が単独で請求できる。裁判による分割では一人が他の共有者に金銭を支払って全部を取得する方法も認められ、アとエが妥当。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -480,7 +564,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=12",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "イの自己持分の譲渡には他の共有者の同意を要しない。",
+      "イ": "出題当時の民法では、実体のない登記の抹消は保存行為として共有者が単独で請求できる。裁判による分割では一人が他の共有者に金銭を支払って全部を取得する方法も認められ、アとエが妥当。",
+      "ウ": "イの譲渡制限はなく、ウも他の共有者への帰属を見落としている。",
+      "エ": "ウは相続人のいない共有者の持分を直ちに国庫に帰属させている。",
+      "オ": "オの組合財産は清算前に自由に分割請求できない。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q14",
@@ -505,7 +596,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "共有株式は権利行使者を決めて会社に通知するのが原則です。株式を発行した会社が権利行使に同意した場合の例外まで述べている選択肢1が該当します。",
+    "explanation": "共有株式について複数の人が別々に議決権を行使すると会社は意思を確定できない。そこで権利行使者一人を指定して会社に通知するのが原則で、会社が行使に同意した場合に例外がある。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -517,7 +608,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=13",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "共有株式について複数の人が別々に議決権を行使すると会社は意思を確定できない。そこで権利行使者一人を指定して会社に通知するのが原則で、会社が行使に同意した場合に例外がある。",
+      "イ": "会社は基準日を定めて権利行使者を確定できる。",
+      "ウ": "悪意又は重大な過失があれば株券の善意取得は認められない。",
+      "エ": "譲渡人等には会社に承認の可否の決定を求める手続がある。",
+      "オ": "相続等で取得した譲渡制限株式の売渡請求を定款で定められる。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q15",
@@ -542,7 +640,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "オ",
     "officialAnswerNumber": "5",
-    "explanation": "利害関係者が企業の状況を誤って判断しないよう、重要な会計方針を注記するというエが明瞭性の原則に対応します。",
+    "explanation": "明瞭性の原則は、利害関係者が企業の状況を誤解しないよう、必要な情報を明確に表示することを求める。重要な会計方針の注記もこの目的に沿うため、エだけが妥当である。\nア：アは企業会計原則自体の改訂と個別の会計基準の整備を混同している。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -554,7 +652,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=14",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "アは企業会計原則自体の改訂と個別の会計基準の整備を混同している。",
+      "イ": "イの複式簿記は重要事項だけを選んで記録する方法ではない。",
+      "ウ": "ウが説明する将来の損失への備えは保守主義の原則である。",
+      "エ": "エは妥当だがウは真実性と保守主義を取り違えている。",
+      "オ": "明瞭性の原則は、利害関係者が企業の状況を誤解しないよう、必要な情報を明確に表示することを求める。重要な会計方針の注記もこの目的に沿うため、エだけが妥当である。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q16",
@@ -579,7 +684,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "アは会計基準の改定が相次いだ動き、イは開示の対象が財務指標以外にも広がった動きを述べています。この二つが公式正答の組合せです。",
+    "explanation": "アの会計ビッグバンでは連結会計や金融商品会計などが整備された。イの環境や企業統治に関する情報も中長期の企業価値を評価する材料となるため、開示対象が非財務情報へ広がっている。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -591,7 +696,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=15",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "アの会計ビッグバンでは連結会計や金融商品会計などが整備された。イの環境や企業統治に関する情報も中長期の企業価値を評価する材料となるため、開示対象が非財務情報へ広がっている。",
+      "イ": "ウに反し、有価証券報告書などを電子開示するEDINETがある。",
+      "ウ": "イは妥当だが、ウの電子開示が未導入という前提が誤り。",
+      "エ": "エのIFRSは国際会計基準審議会が設定する原則主義の基準である。",
+      "オ": "ウは電子開示の現状、エはIFRSの設定主体と考え方を誤っている。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q17",
@@ -616,7 +728,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "オ",
     "officialAnswerNumber": "5",
-    "explanation": "二進小数と八進小数を、各桁の位に対応する分数の和として表します。同じ分母にそろえて足した後、結果を十六進法の各桁に分けます。",
+    "explanation": "小数点から４桁ずつ区切ると２進数の0.100101は16進数の0.94。８進数の0.65は２進数の0.110101なので16進数の0.D4。和は16進数で1.68となり、1.6以上である。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -628,7 +740,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=16",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "小数第１位だけでも９とDの和で繰上がりが生じる。",
+      "イ": "繰上がり後に小数第１位は６残るため1.2を超える。",
+      "ウ": "1.68は上限の1.4を超えている。",
+      "エ": "1.6ちょうどでもこの区間には含まれない。",
+      "オ": "小数点から４桁ずつ区切ると２進数の0.100101は16進数の0.94。８進数の0.65は２進数の0.110101なので16進数の0.D4。和は16進数で1.68となり、1.6以上である。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q18",
@@ -653,7 +772,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "ベクトルを列に並べ、行基本変形によって独立な列の数を調べます。生成される空間の次元は、ベクトルの数そのものではなく、この行列の階数です。",
+    "explanation": "a₃＝a₁＋2a₂である。a₁とa₂は第３成分を比べると比例せず、さらにa₄だけ第２成分が１なので独立な列は３本。直交補空間の次元は全体の４から３を引いた１となる。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -665,7 +784,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=16",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "a₃は従属するので全空間を張らない。",
+      "イ": "a₃＝a₁＋2a₂である。a₁とa₂は第３成分を比べると比例せず、さらにa₄だけ第２成分が１なので独立な列は３本。直交補空間の次元は全体の４から３を引いた１となる。",
+      "ウ": "a₄を加えると独立な列が３本になる。",
+      "エ": "３はW自体の次元である。",
+      "オ": "４になるにはWが零空間でなければならない。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q19",
@@ -690,7 +816,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "オ",
     "officialAnswerNumber": "5",
-    "explanation": "単位行列は固有値が重複していても対角化できます。直交行列の固有値がすべて1になるとは限らず、可換性だけで個々の行列の対角化可能性も保証されません。",
+    "explanation": "アは単位行列が反例で、対角行列でも固有値は重複し得る。イは−Iが直交行列で固有値−1を持つ。ウも、対角化できないジョルダン細胞が単位行列と可換なので成立しない。三つとも誤りである。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -702,7 +828,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=17",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "単位行列の固有値は１だけでアは成り立たない。",
+      "イ": "アに加えイも固有値がすべて１という部分が誤り。",
+      "ウ": "可換でも個々の行列の対角化可能性は保証されない。",
+      "エ": "アもウも対角化できる条件を過大に解釈している。",
+      "オ": "アは単位行列が反例で、対角行列でも固有値は重複し得る。イは−Iが直交行列で固有値−1を持つ。ウも、対角化できないジョルダン細胞が単位行列と可換なので成立しない。三つとも誤りである。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q20",
@@ -727,7 +860,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "部品や構成要素の信頼性を向上させて故障の発生を避ける考え方です。故障が発生しても動作を継続させる設計とは、対策を置く段階が異なります。",
+    "explanation": "問題は故障の発生そのものを避ける設計を問う。高信頼の部品の採用や品質管理で不具合の原因を減らす考え方は、故障を回避するという意味のフォールトアボイダンスである。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -739,7 +872,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=17",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "フールプルーフは利用者の誤操作を防ぐ設計。",
+      "イ": "フェールセーフは故障時に安全な状態へ移す設計。",
+      "ウ": "フェールソフトは障害時にも機能を縮小して運転を続ける。",
+      "エ": "問題は故障の発生そのものを避ける設計を問う。高信頼の部品の採用や品質管理で不具合の原因を減らす考え方は、故障を回避するという意味のフォールトアボイダンスである。",
+      "オ": "フォールトトレランスは故障が起きても機能を維持する考え方。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q21",
@@ -764,7 +904,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "オ",
     "officialAnswerNumber": "5",
-    "explanation": "最初にリスクを特定し、その特質や大きさを分析します。その後、分析結果をリスク基準と比較して、受容できるかを評価します。",
+    "explanation": "まずリスクを発見、認識して記述する特定（エ）を行う。次に特質とレベルを調べる分析（イ）、最後に基準と比較して許容できるかを決める評価（ア）と進む。対応策の実施はこの後である。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -776,7 +916,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=18",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "アは分析結果を使うためイより後になる。",
+      "イ": "分析対象を特定するエが抜けている。",
+      "ウ": "何を分析するかを決めるエがイより先である。",
+      "エ": "分析を飛ばして評価し、対応のウを含めている。",
+      "オ": "まずリスクを発見、認識して記述する特定（エ）を行う。次に特質とレベルを調べる分析（イ）、最後に基準と比較して許容できるかを決める評価（ア）と進む。対応策の実施はこの後である。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q22",
@@ -801,7 +948,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "マスク255.255.255.224では第4オクテットの下位5ビットがホスト部です。146を含む32刻みの区間は128から159で、ネットワークアドレスは10.1.2.128/27です。",
+    "explanation": "224は２進数で11100000なので、先頭の24ビットと合わせてネットワーク部は27ビット。最後のオクテットの区切りは32刻みとなり、146を含む128～159の先頭がネットワークアドレスである。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -813,7 +960,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=18",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "/26なら最後のマスクは192になる。",
+      "イ": "224は２進数で11100000なので、先頭の24ビットと合わせてネットワーク部は27ビット。最後のオクテットの区切りは32刻みとなり、146を含む128～159の先頭がネットワークアドレスである。",
+      "ウ": "/28では最後のマスクは240になり区間も16刻みになる。",
+      "エ": "144は32の倍数ではなく/27の境界にならない。",
+      "オ": "144は/28で区切った場合の先頭であり指定のマスクと異なる。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q23",
@@ -838,7 +992,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "菱形の条件が成立するかを各回で確かめ、変数に代入される値を順番に書き出します。印刷される値は、最後に終了条件へ進んだ時点の値です。",
+    "explanation": "大きい数から小さい数を引くと公約数は変わらない。876から204を４回引いて60、204から60を３回引いて24を得る。60から24を２回引くと12になり、24から12を引けば両者が一致する。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -850,7 +1004,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=19",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "６は公約数だが両方が12になった時点で終了する。",
+      "イ": "８は204を割り切れない。",
+      "ウ": "10は876を割り切れない。",
+      "エ": "大きい数から小さい数を引くと公約数は変わらない。876から204を４回引いて60、204から60を３回引いて24を得る。60から24を２回引くと12になり、24から12を引けば両者が一致する。",
+      "オ": "24と60は等しくないため引き算が続く。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q24",
@@ -875,7 +1036,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "毎分6,000回転なので、1回転は60秒÷6,000=10ミリ秒です。目的の位置が来るまでに平均して半回転待つため、5ミリ秒です。",
+    "explanation": "毎分6,000回転は毎秒100回転なので１回転は10ミリ秒。目的の位置まで平均で半回転待つため、平均回転待ち時間５ミリ秒に平均位置決め時間３ミリ秒を加えて８ミリ秒となる。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -887,7 +1048,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=20",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "毎分6,000回転は毎秒100回転なので１回転は10ミリ秒。目的の位置まで平均で半回転待つため、平均回転待ち時間５ミリ秒に平均位置決め時間３ミリ秒を加えて８ミリ秒となる。",
+      "イ": "10ミリ秒は１回転の時間に相当する。",
+      "ウ": "13ミリ秒は常に１回転待つとした値。",
+      "エ": "15ミリ秒は平均回転待ち時間に１回転分を加えている。",
+      "オ": "18ミリ秒は位置決めに加えて1.5回転も待つ計算になる。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q25",
@@ -912,7 +1080,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "1ポイントを1/72インチとして、22ポイントをインチに換算します。360dpiを掛けると22×360÷72=110ドットです。",
+    "explanation": "１インチは72ポイントで、画面では縦に360ドットが並ぶ。従って１ポイントが360÷72＝5ドットとなり、正方フォントの一辺は22×5＝110ドットになる。\nア：55では１ポイント当たり2.5ドットで半分しかない。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -924,7 +1092,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=20",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "55では１ポイント当たり2.5ドットで半分しかない。",
+      "イ": "１インチは72ポイントで、画面では縦に360ドットが並ぶ。従って１ポイントが360÷72＝5ドットとなり、正方フォントの一辺は22×5＝110ドットになる。",
+      "ウ": "165では１ポイント当たり7.5ドットになる。",
+      "エ": "220は縦横二辺の長さを合計した値に相当する。",
+      "オ": "275は１インチ900ドットのときの値になる。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q26",
@@ -949,7 +1124,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "オ",
     "officialAnswerNumber": "5",
-    "explanation": "設問の定義で挙げられるのは、自己を伝染させる機能、発病前に潜伏する機能、ファイル等に影響を及ぼす発病機能です。この三つを選びます。",
+    "explanation": "出題当時の対策基準で列挙されるのは、条件が整うまで症状を出さない潜伏、他へ広がる自己伝染、意図しない動作を引き起こす発病の三機能である。情報窃取や侵入経路の設置は定義上の列挙に含まれない。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -961,7 +1136,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=21",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "アの情報窃取が入りウの自己伝染が抜ける。",
+      "イ": "アとエは列挙された三機能に含まれない。",
+      "ウ": "潜伏と自己伝染を両方欠いている。",
+      "エ": "エの代わりにオの発病機能が必要。",
+      "オ": "出題当時の対策基準で列挙されるのは、条件が整うまで症状を出さない潜伏、他へ広がる自己伝染、意図しない動作を引き起こす発病の三機能である。情報窃取や侵入経路の設置は定義上の列挙に含まれない。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q27",
@@ -986,7 +1168,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "4人の通勤時間の平均を求め、各人と平均との差を二乗して平均します。最後に平方根を取ると、結果を元の単位の分で表せます。",
+    "explanation": "４人の平均は25分で、偏差は−15、−5、5、15分。二乗和500を人数４で割ると分散は125分²になる。単位を分に戻すため平方根を取り、√125≒11.18分となる。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -998,7 +1180,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=22",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "8.6の二乗は約74で分散125より小さい。",
+      "イ": "9.7の二乗は約94で分散に届かない。",
+      "ウ": "４人の平均は25分で、偏差は−15、−5、5、15分。二乗和500を人数４で割ると分散は125分²になる。単位を分に戻すため平方根を取り、√125≒11.18分となる。",
+      "エ": "12.7の二乗は約161で分散を超える。",
+      "オ": "13.1の二乗は約172で分散を超える。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q28",
@@ -1023,7 +1212,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "資格Aの保有者に対象を限定します。そのうち資格Bも持つ人の割合なので、両方を持つ割合15%をAを持つ割合40%で割り、37.5%です。",
+    "explanation": "全体を100人とすると資格Aの保有者は40人で、その中に両方の資格を持つ人が15人いる。Aの保有を条件にしているから、求める割合は15÷40×100＝37.5％である。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1035,7 +1224,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=23",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "40人の10.5％は4.2人相当で15人に届かない。",
+      "イ": "40人の27.5％は11人で両方を持つ人数より少ない。",
+      "ウ": "全体を100人とすると資格Aの保有者は40人で、その中に両方の資格を持つ人が15人いる。Aの保有を条件にしているから、求める割合は15÷40×100＝37.5％である。",
+      "エ": "40人の44.5％は17.8人相当で15人を超える。",
+      "オ": "40人の50.5％は20.2人相当で両方を持つ人数を超える。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q29",
@@ -1060,7 +1256,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "カード2枚の組合せを数え、高い賞金の条件に入る組合せを先に分けます。二つの条件を同時に満たす場合を二重計上せず、賞金を各確率で重み付けします。",
+    "explanation": "全組合せは52×51÷2＝1326通り。同数は13×6＝78通り。指定の16枚を含む組は1326−36×35÷2＝696通りで、同数との重複24通りを除く。期待値は(672×1000＋78×5000)÷1326≒800.90円。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1072,7 +1268,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=24",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "794円では賞金総額1,062,000円を1326で割った商に届かない。",
+      "イ": "全組合せは52×51÷2＝1326通り。同数は13×6＝78通り。指定の16枚を含む組は1326−36×35÷2＝696通りで、同数との重複24通りを除く。期待値は(672×1000＋78×5000)÷1326≒800.90円。",
+      "ウ": "重複24通りに千円も加えると約819円になるが併給されない。",
+      "エ": "824円では1326組の賞金総額が実際より大きくなる。",
+      "オ": "833円では同数78組以外に千円の組が672組より多く必要。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q30",
@@ -1097,7 +1300,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "オ",
     "officialAnswerNumber": "5",
-    "explanation": "平均は2×3−2=4です。独立なので分散は係数を二乗して足し、2²×2＋(−1)²×1=9になります。",
+    "explanation": "正規分布の独立な変数の線形結合も正規分布に従う。平均は2×3−2＝4。分散では係数を二乗し、共分散は０なので2²×2＋(−1)²×1＝9となる。\nア：平均でXの係数を正しく反映せず、分散でも二乗が抜けている。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1109,7 +1312,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=25",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "平均でXの係数を正しく反映せず、分散でも二乗が抜けている。",
+      "イ": "分散は９だが平均は６から２を引いた４。",
+      "ウ": "分散を2×2＋1としており係数の二乗が抜ける。",
+      "エ": "Yの係数は二乗すると正なので分散を引いてはいけない。",
+      "オ": "正規分布の独立な変数の線形結合も正規分布に従う。平均は2×3−2＝4。分散では係数を二乗し、共分散は０なので2²×2＋(−1)²×1＝9となる。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q31",
@@ -1134,7 +1344,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "95%の両側の幅を1.96×√(0.7×0.3/n)と近似します。これが0.02以下となる最小の整数nを選びます。",
+    "explanation": "両側95％なので上側2.5％点の1.96を使う。誤差の上限1.96√(0.7×0.3/n)を0.02以下とすると、n≧1.96²×0.21÷0.02²＝2016.84。人数は切り上げる。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1146,7 +1356,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=26",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "865人では誤差が約0.031になる。",
+      "イ": "1225人では誤差が約0.026になる。",
+      "ウ": "1537人では誤差が約0.023となり上限を超える。",
+      "エ": "両側95％なので上側2.5％点の1.96を使う。誤差の上限1.96√(0.7×0.3/n)を0.02以下とすると、n≧1.96²×0.21÷0.02²＝2016.84。人数は切り上げる。",
+      "オ": "2500人でも満たすが2017人まで減らせる。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q32",
@@ -1171,7 +1388,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "標本平均と帰無仮説の平均の差2.4gを、標準誤差5÷√16=1.25gで割ると1.92です。5%の両側検定の臨界値1.96に届かず、帰無仮説を棄却しません。",
+    "explanation": "標本平均の標準偏差は5/√16＝1.25g。検定統計量は(852.4−850)/1.25＝1.92となる。対立仮説が両側なので絶対値を1.96と比べ、これを下回るため棄却しない。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1183,7 +1400,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=27",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "1.92は片側の1.64を超えるが両側の棄却域には入らない。",
+      "イ": "標本平均の標準偏差は5/√16＝1.25g。検定統計量は(852.4−850)/1.25＝1.92となる。対立仮説が両側なので絶対値を1.96と比べ、これを下回るため棄却しない。",
+      "ウ": "標本平均の差2.4を1.25で割ると1.98にはならない。",
+      "エ": "結論は合うが1.98ならむしろ両側の棄却域に入る。",
+      "オ": "2.04なら平均差が2.55g必要になる。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q33",
@@ -1208,7 +1432,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "オ",
     "officialAnswerNumber": "5",
-    "explanation": "斜面では重力の斜面方向成分が一定です。水平面ではばねと接していない間は加速度が0で、接している間は縮みが大きいほど左向きの加速度が大きくなります。",
+    "explanation": "斜面上では重力の斜面成分による正の一定加速度、水平面では０となる。ばねに触れると圧縮量に比例した負の加速度が生じ、最も縮んだ時に絶対値が最大になり、自然長で０に戻る。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1220,7 +1444,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=28",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "斜面で増えるのは速さであり加速度は一定。",
+      "イ": "斜面で加速度は減少せず、ばねの力も一定ではない。",
+      "ウ": "斜面部分は合うが、ばねに触れている間の加速度が一定になっている。",
+      "エ": "ばね部分は合うが斜面で重力の成分は変わらない。",
+      "オ": "斜面上では重力の斜面成分による正の一定加速度、水平面では０となる。ばねに触れると圧縮量に比例した負の加速度が生じ、最も縮んだ時に絶対値が最大になり、自然長で０に戻る。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q34",
@@ -1245,7 +1476,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "斜面上では重力の斜面方向成分と動摩擦力が上昇を妨げます。つり下げられた物体の運動方程式と連立し、共通の加速度を消去して張力を求めます。",
+    "explanation": "Pの下降方向の抵抗はmg sin60°＋√3mg cos60°＝√3mg。両物体を合わせると加速度は(3−√3)g/4。Qについて3mg−T＝3maだからT＝(3＋3√3)mg/4となる。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1257,7 +1488,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=33",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "加速度の式から斜面側の抵抗を正しく差し引けていない。",
+      "イ": "斜面側の抵抗を無視したときの張力に相当する。",
+      "ウ": "Qの重力から3maを引いた定数項は6/4でなく3/4。",
+      "エ": "Pの下降方向の抵抗はmg sin60°＋√3mg cos60°＝√3mg。両物体を合わせると加速度は(3−√3)g/4。Qについて3mg−T＝3maだからT＝(3＋3√3)mg/4となる。",
+      "オ": "この張力はPに働く抵抗√3mgより小さく上昇加速できない。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q35",
@@ -1282,7 +1520,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "糸の張力は運動方向に垂直です。静かに放した位置Aと位置Dの高さの差から位置エネルギーの減少を求め、運動エネルギーと等置します。",
+    "explanation": "AはOと同じ高さであり、CはOよりrだけ下、Dはさらにr cosθだけ下にある。張力は仕事をしないので、3mg・r(1＋cosθ)＝3mv²/2より速さは√{2gr(1＋cosθ)}となる。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1294,7 +1532,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=34",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "OからCの高さの差を2rとしている。",
+      "イ": "AはOと同じ高さであり、CはOよりrだけ下、Dはさらにr cosθだけ下にある。張力は仕事をしないので、3mg・r(1＋cosθ)＝3mv²/2より速さは√{2gr(1＋cosθ)}となる。",
+      "ウ": "θ＝0の最下点で落差がrとなり実際の2rに合わない。",
+      "エ": "上昇とともに速さが増す形になっている。",
+      "オ": "θ＝90°では落差rなのに速さの二乗が3grになる。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q36",
@@ -1319,7 +1564,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "鉛直方向の力の和と回転のモーメントの和をそれぞれ0とします。片方の支点をモーメントの基準に選ぶと、その支点の反力が式から消えます。",
+    "explanation": "傾き始める境界でAからの垂直抗力が０になる。一様な棒の重心はBの左l₁/2にあるから、BまわりのモーメントはMg・l₁/2＝2mgx。従ってx＝Ml₁/(4m)。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1331,7 +1576,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=35",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "傾き始める境界でAからの垂直抗力が０になる。一様な棒の重心はBの左l₁/2にあるから、BまわりのモーメントはMg・l₁/2＝2mgx。従ってx＝Ml₁/(4m)。",
+      "イ": "小球が重いほど短い距離で傾くので質量比が逆。",
+      "ウ": "重心からBまでの距離には左右の張出しが寄与しない。",
+      "エ": "質量比が逆で、腕の長さにも張出しが含まれている。",
+      "オ": "棒の全長を腕とした値で重心からBまでの距離と違う。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q37",
@@ -1356,7 +1608,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "オ",
     "officialAnswerNumber": "5",
-    "explanation": "楕円の長半径は遠日点と近日点の距離の平均です。ケプラーの第3法則で地球の公転周期と比較した後、遠日点から近日点までに必要な周期の半分を求めます。",
+    "explanation": "遠日点と近日点の距離の和が長軸なので長半径は(R₁＋R₂)/2。地球の周期Tとの比は長半径の比の3/2乗で、AからBまではさらに半周期だから、所要時間は(√2/8)(1＋R₂/R₁)^(3/2)T。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1368,7 +1620,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=36",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "金星自身の公転周期に相当する。",
+      "イ": "金星の半周期であり探査機の長半径を使っていない。",
+      "ウ": "長半径の計算で遠日点距離R₁が抜けている。",
+      "エ": "探査機の１周期に当たり、AからBへの時間の２倍。",
+      "オ": "遠日点と近日点の距離の和が長軸なので長半径は(R₁＋R₂)/2。地球の周期Tとの比は長半径の比の3/2乗で、AからBまではさらに半周期だから、所要時間は(√2/8)(1＋R₂/R₁)^(3/2)T。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q38",
@@ -1393,7 +1652,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "アルファ崩壊の回数は質量数の減少を4で割って求めます。その回数だけ原子番号を2ずつ減らし、最終的な原子番号との差からベータ崩壊の回数を決めます。",
+    "explanation": "質量数は238から206へ32減る。α崩壊１回で４減るので８回必要で、このとき原子番号は92−16＝76となる。β⁻崩壊ごとに原子番号が１増え、82に達するには６回必要である。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1405,7 +1664,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=37",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "２回では原子番号78にとどまる。",
+      "イ": "４回では原子番号80にとどまる。",
+      "ウ": "質量数は238から206へ32減る。α崩壊１回で４減るので８回必要で、このとき原子番号は92−16＝76となる。β⁻崩壊ごとに原子番号が１増え、82に達するには６回必要である。",
+      "エ": "８はα崩壊の回数でありβ⁻崩壊なら84になる。",
+      "オ": "10回では原子番号86となり鉛を超える。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q39",
@@ -1430,7 +1696,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "体積を立方メートル、温度を絶対温度に直し、PV=nRTに代入します。27℃を27Kと扱わないことと、立方センチメートルの換算が要点です。",
+    "explanation": "状態方程式PV＝nRTで、27℃は300K、830cm³は8.30×10⁻⁴m³。P＝0.050×8.3×300÷(8.30×10⁻⁴)＝1.5×10⁵Paとなる。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1442,7 +1708,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=37",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "PVが83JでnRTの124.5Jに届かない。",
+      "イ": "状態方程式PV＝nRTで、27℃は300K、830cm³は8.30×10⁻⁴m³。P＝0.050×8.3×300÷(8.30×10⁻⁴)＝1.5×10⁵Paとなる。",
+      "ウ": "PVが166Jとなり、同じ物質量では400Kに相当する。",
+      "エ": "PVが207.5JとなりnRTより大きい。",
+      "オ": "物質量を２倍の0.100molとしたときの圧力である。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q40",
@@ -1467,7 +1740,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "両端が固定された弦は両端が節になります。腹が三つなので630mmは半波長三つ分で、波長0.42mに振動数440Hzを掛けて速さを求めます。",
+    "explanation": "固定端はともに節で、隣り合う節の間隔は半波長。腹が三つあるので0.630m＝3λ/2からλ＝0.420m。速さは440×0.420＝184.8m/sである。\nウ：この速さなら波長は約0.77mで３半波長が収まらない。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1479,7 +1752,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=38",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "固定端はともに節で、隣り合う節の間隔は半波長。腹が三つあるので0.630m＝3λ/2からλ＝0.420m。速さは440×0.420＝184.8m/sである。",
+      "イ": "弦全体を１波長としており腹が二つになる。",
+      "ウ": "この速さなら波長は約0.77mで３半波長が収まらない。",
+      "エ": "必要な波長が１mを超え、図の定在波より長い。",
+      "オ": "弦に腹が一つだけのときの速さに近い。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q41",
@@ -1504,7 +1784,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "塩酸の物質量はpHから水素イオン濃度を求めて体積を掛けます。酢酸も一価の酸なので、その物質量を加えた量の水酸化ナトリウムが中和に必要です。",
+    "explanation": "pH１の塩酸0.5Lには0.1×0.5＝0.05molの水素イオンがある。酢酸も一価で中和には全量の0.1mol分が必要なので、NaOH水溶液は(0.05＋0.1)÷0.2＝0.75L必要。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1516,7 +1796,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=38",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "塩酸だけを中和する量である。",
+      "イ": "酢酸だけを中和する量である。",
+      "ウ": "pH１の塩酸0.5Lには0.1×0.5＝0.05molの水素イオンがある。酢酸も一価で中和には全量の0.1mol分が必要なので、NaOH水溶液は(0.05＋0.1)÷0.2＝0.75L必要。",
+      "エ": "0.30molの塩基を加えるため必要量の２倍。",
+      "オ": "0.60molの塩基を加えるため必要量の４倍。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q42",
@@ -1541,7 +1828,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "オ",
     "officialAnswerNumber": "5",
-    "explanation": "反応の前後で同じ元素の酸化数を比較します。酸化数が上がる元素と下がる元素があるものを選び、単なる中和やイオン交換と区別します。",
+    "explanation": "Cでは硫黄が＋4から＋6、過酸化水素の酸素が−1から−2に変わる。Eでは銀が０から＋1、硝酸の窒素の一部が＋5から＋2に変わる。酸化数が増減するのはこの二反応である。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1553,7 +1840,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=39",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "AのCrは反応の前後とも＋6。",
+      "イ": "AもDも各元素の酸化数が変化しない。",
+      "ウ": "Bの窒素は−3のままでDも沈殿生成にすぎない。",
+      "エ": "Eは該当するがBではアンモニウムからアンモニアになっても窒素は−3。",
+      "オ": "Cでは硫黄が＋4から＋6、過酸化水素の酸素が−1から−2に変わる。Eでは銀が０から＋1、硝酸の窒素の一部が＋5から＋2に変わる。酸化数が増減するのはこの二反応である。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q43",
@@ -1578,7 +1872,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "オ",
     "officialAnswerNumber": "5",
-    "explanation": "浸透圧と体積から、浸透圧の式ΠV=nRTで溶質の物質量を計算します。溶かしたタンパク質の質量を、その物質量で割るとモル質量が得られます。",
+    "explanation": "非電解質なのでΠV＝(m/M)RT。体積を0.025Lとし、M＝0.90×8.3×10³×300÷(8.3×10²×0.025)＝108000より、分子量は約1.1×10⁵。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1590,7 +1884,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=39",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "体積を2.5Lとした場合の値に近い。",
+      "イ": "正しい分子量の約20分の１で同じ質量なら浸透圧が約20倍になる。",
+      "ウ": "体積を0.25Lとした値に近い。",
+      "エ": "体積を２倍の50mLとした値に近い。",
+      "オ": "非電解質なのでΠV＝(m/M)RT。体積を0.025Lとし、M＝0.90×8.3×10³×300÷(8.3×10²×0.025)＝108000より、分子量は約1.1×10⁵。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q44",
@@ -1615,7 +1916,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "隣り合う元素の性質が似ていることと、遷移元素が金属であることが本問の正しい組合せです。単体をアルカリ金属より軟らかいとする記述や、化合物が主に無色だとする記述と区別します。",
+    "explanation": "遷移元素は最外殻より内側の電子配置が順次変化し、最外殻電子数が１、２のものが多い。このため隣り合う元素の性質が似ており、いずれも金属である。AとBが該当する。\nウ：Cは逆でアルカリ金属より硬く高融点のものが多い。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1627,7 +1928,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=40",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "遷移元素は最外殻より内側の電子配置が順次変化し、最外殻電子数が１、２のものが多い。このため隣り合う元素の性質が似ており、いずれも金属である。AとBが該当する。",
+      "イ": "Dに反して銅イオンなど有色のものが多い。",
+      "ウ": "Cは逆でアルカリ金属より硬く高融点のものが多い。",
+      "エ": "Bは正しいがDの無色が多いという記述は誤り。",
+      "オ": "Cの硬さと融点、Dの色に関する傾向がいずれも逆。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q45",
@@ -1652,7 +1960,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "生成エンタルピーを、生成物側と反応物側で化学反応式の係数を掛けて合計します。生成物の合計から反応物の合計を引くと、反応エンタルピーが求められます。",
+    "explanation": "H₂とO₂からH₂O₂を１mol作るとき、切る結合はH–HとO＝O、作る結合はO–Hが２本とO–Oが１本。求める値をxとして436＋498−(2×463＋x)＝−142よりx＝150。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1664,7 +1972,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=40",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "134を入れると生成エンタルピーが−126となる。",
+      "イ": "H₂とO₂からH₂O₂を１mol作るとき、切る結合はH–HとO＝O、作る結合はO–Hが２本とO–Oが１本。求める値をxとして436＋498−(2×463＋x)＝−142よりx＝150。",
+      "ウ": "259では生成エンタルピーが−251になる。",
+      "エ": "329では生成エンタルピーが−321になる。",
+      "オ": "383では生成エンタルピーが−375になる。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q46",
@@ -1689,7 +2004,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "化学式の異なる二つの塩を混同しないようにします。炭酸ナトリウムの水和物が水和水を失って粉末になる現象は風解です。",
+    "explanation": "炭酸ナトリウム十水和物が結晶水を失って粉末になる現象は風解。炭酸水素ナトリウムの熱分解は2NaHCO₃→Na₂CO₃＋CO₂＋H₂Oであり、BとDが正しい。\nイ：Dは正しいがAが炭酸ナトリウムを重曹としている。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1701,7 +2016,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=41",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "Aの重曹はNaHCO₃の別名。",
+      "イ": "Dは正しいがAが炭酸ナトリウムを重曹としている。",
+      "ウ": "Cは逆で炭酸水素ナトリウムの方が水に溶けにくい。",
+      "エ": "炭酸ナトリウム十水和物が結晶水を失って粉末になる現象は風解。炭酸水素ナトリウムの熱分解は2NaHCO₃→Na₂CO₃＋CO₂＋H₂Oであり、BとDが正しい。",
+      "オ": "Dは合うがCは二つの塩の溶けやすさが逆。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q47",
@@ -1726,7 +2048,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "効用が二つの数の小さい方で決まるので、最適点では3xと2yが等しくなります。この比を予算式3x＋6y=168に代入して、Y財の購入量を求めます。",
+    "explanation": "効用は3xと2yの小さい方なので、一方だけを増やしても余る。補完財の最適な組合せでは3x＝2y。予算制約3x＋6y＝168に代入すると8y＝168からy＝21、x＝14。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1738,7 +2060,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=42",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "14はX財の最適消費量。",
+      "イ": "14はX財の量であり、一方で他方を代替できない。",
+      "ウ": "x＝y＝16では3xと2yが等しくならない。",
+      "エ": "効用は3xと2yの小さい方なので、一方だけを増やしても余る。補完財の最適な組合せでは3x＝2y。予算制約3x＋6y＝168に代入すると8y＝168からy＝21、x＝14。",
+      "オ": "量は正しいが効用が最小値で決まるので補完関係にある。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q48",
@@ -1763,7 +2092,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "オ",
     "officialAnswerNumber": "5",
-    "explanation": "各企業について、相手の生産量を所与として利潤を最大化する条件を求めます。二つの反応関数が同時に成り立つ生産量を求め、市場全体の数量を逆需要関数に入れます。",
+    "explanation": "価格は210−qA−qB。各社が相手の数量を固定して利潤を最大化すると、210−(8/3)qA−qB＝0、210−qA−3qB＝0。連立してqA＝60、qB＝50よりP＝100。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1775,7 +2104,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=43",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "総量110でAが40ならBは70となりBの最適反応に合わない。",
+      "イ": "Aが40、Bが60ではAの限界利潤が正で増産の余地がある。",
+      "ウ": "各社50では費用の小さいAに増産の余地がある。",
+      "エ": "価格90ならBが60必要だがAが60のときBは50が最適。",
+      "オ": "価格は210−qA−qB。各社が相手の数量を固定して利潤を最大化すると、210−(8/3)qA−qB＝0、210−qA−3qB＝0。連立してqA＝60、qB＝50よりP＝100。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q49",
@@ -1800,7 +2136,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "オ",
     "officialAnswerNumber": "5",
-    "explanation": "消費、投資などの式を市場均衡の条件に代入し、国民所得と利子率について連立方程式を作ります。それぞれの市場の条件を同時に満たす値を選びます。",
+    "explanation": "貨幣供給が一定なので0.5ΔY−1.5Δr＝0よりΔr＝10。消費の増加は0.5×(30＋50)＝40、投資の変化は−20。従って30＝40−20＋ΔGよりΔG＝10。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1812,7 +2148,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=44",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "２では目標時の総需要の増加が22にとどまる。",
+      "イ": "４では目標時の総需要の増加が24にとどまる。",
+      "ウ": "６では目標時の総需要の増加が26にとどまる。",
+      "エ": "８では目標時の総需要の増加が28にとどまる。",
+      "オ": "貨幣供給が一定なので0.5ΔY−1.5Δr＝0よりΔr＝10。消費の増加は0.5×(30＋50)＝40、投資の変化は−20。従って30＝40−20＋ΔGよりΔG＝10。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q50",
@@ -1837,7 +2180,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "貨幣乗数はマネーストックをマネタリーベースで割った値です。800÷5=160のうち銀行が中央銀行に預ける準備預金が20なので、現金は140です。",
+    "explanation": "貨幣乗数はマネーストックをマネタリーベースで割った比率なので、ベースは800÷5＝160。これは現金と中央銀行への準備預金の合計だから、現金は160−20＝140となる。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1849,7 +2192,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=45",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "現金５ならベース25で乗数は32になる。",
+      "イ": "現金12ならベース32で乗数は25になる。",
+      "ウ": "現金75ならベース95で乗数は５を上回る。",
+      "エ": "貨幣乗数はマネーストックをマネタリーベースで割った比率なので、ベースは800÷5＝160。これは現金と中央銀行への準備預金の合計だから、現金は160−20＝140となる。",
+      "オ": "現金190ではベース210となり乗数は５を下回る。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q51",
@@ -1874,7 +2224,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "この設問では、2024年度のGDPを名目と実質の二つの伸び率で比較し、名目の水準も確認します。公式正答は三つの確認点を満たす選択肢1です。",
+    "explanation": "出題当時の2024年度の数値では、物価変動を含む名目GDPとその影響を除いた実質GDPがともに前年度を上回り、名目の水準は600兆円を超えた。伸び率の符号と金額の両方が一致する。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1886,7 +2236,14 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=46",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "出題当時の2024年度の数値では、物価変動を含む名目GDPとその影響を除いた実質GDPがともに前年度を上回り、名目の水準は600兆円を超えた。伸び率の符号と金額の両方が一致する。",
+      "イ": "2018年10月を含む回復局面はその後の景気後退で途切れている。",
+      "ウ": "出題当時の2022年以降には既に前年比で１％を超える物価上昇がみられた。",
+      "エ": "出題当時の自動車への追加関税と相互関税の税率や適用時期を混同している。",
+      "オ": "出題当時の2024年には既に１ドル130円を超える円安の局面があった。"
+    }
   },
   {
     "id": "kokuzei-senmonkan-2026-annual-special-b-q52",
@@ -1911,7 +2268,7 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     },
     "answer": "オ",
     "officialAnswerNumber": "5",
-    "explanation": "各系列の下落が大きい年と、その後の反発の時期を図で対応させます。図にある地域の系列を、単一年の値だけでなく期間全体の形で見分けます。",
+    "explanation": "図で2020年の落ち込みが最も大きいAはユーロ圏、同年もプラスで2022年に８％を超すBはベトナム。2022年にマイナスとなるDがロシアで、残るCが世界全体に対応する。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1923,6 +2280,13 @@ export const KOKUZEI_2026_SPECIAL_B_QUESTIONS: Question[] = [
     "sourcePdfUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=47",
     "sourceAnswerUrl": "https://www.jinji.go.jp/content/000018502.pdf#page=60",
     "sourceAttribution": "出典：人事院「令和8年度国税専門官採用試験 国税専門B 専門（多肢選択式）」問題・正答番号表。",
-    "license": "JINJI-attributed"
+    "license": "JINJI-attributed",
+    "choiceExplanations": {
+      "ア": "2020年にプラスのBをロシアとしている。",
+      "イ": "2020年に約６％落ち込むAと約３％落ち込むCが逆。",
+      "ウ": "2022年のBの突出とDのマイナスが説明できない。",
+      "エ": "BとDが逆で、2022年に高成長の系列はベトナム。",
+      "オ": "図で2020年の落ち込みが最も大きいAはユーロ圏、同年もプラスで2022年に８％を超すBはベトナム。2022年にマイナスとなるDがロシアで、残るCが世界全体に対応する。"
+    }
   }
 ];
