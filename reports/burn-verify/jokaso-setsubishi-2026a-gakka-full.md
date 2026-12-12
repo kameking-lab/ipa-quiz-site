@@ -1,0 +1,55 @@
+# 令和8年浄化槽設備士試験 学科の公式照合
+
+対象は全50問。問題文・選択肢・正答は公式資料と照合した。空欄を囲む枠はテキストでは角括弧で表した。
+[公式問題PDF](https://www.jeces.or.jp/files/libs/4387/202607140947083453.pdf)・[公式正答PDF](https://www.jeces.or.jp/files/libs/4388/202607140947168145.pdf)
+
+- jokaso-setsubishi-2026-annual-gakka-q1 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q2 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q3 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q4 ／ 選択肢の列見出しが画像内のみ → 本文に「BOD（mg/L）・T-N（mg/L）」を記載。本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q5 ／ 選択肢の列見出しが画像内のみ → 本文に「Ａ・Ｂ」を記載。本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q6 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q7 ／ 設問全体の画像 → 集中荷重を受ける梁と4つの曲げモーメント図だけを切り出した原典画像（834×529 px）。
+- jokaso-setsubishi-2026-annual-gakka-q8 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q9 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q10 ／ 選択肢の列見出しが画像内のみ → 本文に「項目・単位」を記載。本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q11 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q12 ／ 設問全体の画像 → 汚泥の体積を表す式の選択肢だけを切り出した原典画像（282×252 px）。
+- jokaso-setsubishi-2026-annual-gakka-q13 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q14 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q15 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q16 ／ 設問全体の画像 → 一次処理装置の4つの模式図だけを切り出した原典画像（849×715 px）。
+- jokaso-setsubishi-2026-annual-gakka-q17 ／ 設問全体の画像 → 生物濾過槽に関する4つの模式図だけを切り出した原典画像（856×701 px）。
+- jokaso-setsubishi-2026-annual-gakka-q18 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q19 ／ 選択肢の列見出しが画像内のみ → 本文に「設計諸元・長時間ばっ気方式・標準活性汚泥方式」を記載。本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q20 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q21 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q22 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q23 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q24 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q25 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q26 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q27 ／ 設問全体の画像 → 作業A〜Iのネットワーク工程表だけを切り出した原典画像（385×244 px）。
+- jokaso-setsubishi-2026-annual-gakka-q28 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q29 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q30 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q31 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q32 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q33 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q34 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q35 ／ 選択肢の列見出しが画像内のみ → 本文に「用途・色」を記載。本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q36 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q37 ／ 選択肢の列見出しが画像内のみ → 本文に「単位装置・必要な機能・使用機器」を記載。本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q38 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q39 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q40 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q41 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q42 ／ 設問全体の画像 → 浄化槽の処理工程と循環水の経路だけを切り出した原典画像（950×150 px）。
+- jokaso-setsubishi-2026-annual-gakka-q43 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q44 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q45 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q46 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q47 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q48 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q49 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
+- jokaso-setsubishi-2026-annual-gakka-q50 ／ 本文・選択肢を重ねて表示する原典画像 → 照合済みのテキストを表示。
