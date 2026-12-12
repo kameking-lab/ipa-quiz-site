@@ -71,7 +71,10 @@ describe("automatic completion and retries", () => {
     mock.pathname = pathname;
     owner();
     render(<CloudSyncAutoSync />);
-    await waitFor(() => expect(sessionStorage.getItem(LS_KEYS.syncSessionSuccessPrefix + "A")).toBe("1"));
+    await waitFor(() => {
+      expect(mock.syncAll).toHaveBeenCalledWith({ expectedUserId: "A", oncePerSession: true });
+      expect(sessionStorage.getItem(LS_KEYS.syncSessionInFlightPrefix + "A")).toBeNull();
+    });
     expect(mock.syncAll).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("status")).toBeNull();
   });
@@ -81,19 +84,14 @@ describe("automatic completion and retries", () => {
     await act(async () => { await Promise.resolve(); });
     expect(mock.syncAll).not.toHaveBeenCalled();
   });
-  it("retries partial on focus, and records success only after all types complete", async () => {
+  it("retries partial sync on focus", async () => {
     owner();
     mock.syncAll.mockImplementationOnce(async () => result("partial"));
     render(<CloudSyncAutoSync />);
     await screen.findByText(/一部の同期に失敗しました/);
-    expect(sessionStorage.getItem(LS_KEYS.syncSessionSuccessPrefix + "A")).toBeNull();
     expect(sessionStorage.getItem(LS_KEYS.syncSessionInFlightPrefix + "A")).toBeNull();
     fireEvent(window, new Event("focus"));
     await screen.findByText("学習履歴・ブックマーク・タグ・学習計画を同期しました。");
-    expect(mock.syncAll).toHaveBeenCalledTimes(2);
-    expect(sessionStorage.getItem(LS_KEYS.syncSessionSuccessPrefix + "A")).toBe("1");
-    fireEvent(window, new Event("focus"));
-    await act(async () => { await Promise.resolve(); });
     expect(mock.syncAll).toHaveBeenCalledTimes(2);
   });
   it("keeps in-flight and success guards scoped to the current user", async () => {
@@ -106,10 +104,23 @@ describe("automatic completion and retries", () => {
     expect(sessionStorage.getItem(LS_KEYS.syncSessionSuccessPrefix + "A")).toBeNull();
     await act(async () => finish(result("ok")));
     expect(sessionStorage.getItem(LS_KEYS.syncSessionInFlightPrefix + "A")).toBeNull();
+    sessionStorage.setItem(LS_KEYS.syncSessionSuccessPrefix + "A", "1");
+    fireEvent(window, new Event("focus"));
+    await act(async () => { await Promise.resolve(); });
+    expect(mock.syncAll).toHaveBeenCalledTimes(1);
     user = "B";
     owner();
     fireEvent(window, new Event("focus"));
-    await waitFor(() => expect(mock.syncAll).toHaveBeenCalledWith({ expectedUserId: "B" }));
-    await waitFor(() => expect(sessionStorage.getItem(LS_KEYS.syncSessionSuccessPrefix + "B")).toBe("1"));
+    await waitFor(() => expect(mock.syncAll).toHaveBeenCalledWith({ expectedUserId: "B", oncePerSession: true }));
+  });
+  it("clears the progress indicator when the session was already synced", async () => {
+    owner();
+    const automatic = Promise.withResolvers<null>();
+    mock.syncAll.mockReturnValueOnce(automatic.promise);
+    render(<CloudSyncAutoSync />);
+    await screen.findByText("同期中…");
+    await act(async () => automatic.resolve(null));
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(sessionStorage.getItem(LS_KEYS.syncSessionInFlightPrefix + "A")).toBeNull();
   });
 });

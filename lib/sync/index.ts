@@ -50,8 +50,11 @@ const activeSyncs = new Map<string, Promise<SyncAllResult>>();
  * Sync all four opt-in data types. Returns per-type status plus an overall
  * verdict. Safe for signed-out users — every endpoint returns 401 and we
  * report "unauthenticated" without mutating anything destructively.
+ * An automatic sync returns null if this account has already synced in the tab.
  */
-export async function syncAll(options: SyncOptions = {}): Promise<SyncAllResult> {
+export function syncAll(options: SyncOptions & { oncePerSession: true }): Promise<SyncAllResult | null>;
+export function syncAll(options?: SyncOptions & { oncePerSession?: false }): Promise<SyncAllResult>;
+export async function syncAll(options: SyncOptions & { oncePerSession?: boolean } = {}): Promise<SyncAllResult | null> {
   const started = await beginSync(options);
   if (!started.context) {
     const status = started.status;
@@ -60,12 +63,22 @@ export async function syncAll(options: SyncOptions = {}): Promise<SyncAllResult>
     } };
   }
   const context = started.context;
+  let successKey: string | undefined;
+  try {
+    successKey = LS_KEYS.syncSessionSuccessPrefix + encodeURIComponent(context.userId);
+    // Manual sync can finish while the automatic caller awaits the session check.
+    if (options.oncePerSession && sessionStorage.getItem(successKey) === "1") return null;
+  } catch { /* optional guard */ }
   const active = activeSyncs.get(context.ownerToken);
   if (active) return active;
   const sync = syncOwnedData(context);
   activeSyncs.set(context.ownerToken, sync);
   try {
-    return await sync;
+    const result = await sync;
+    if (result.overall === "ok" && successKey) {
+      try { sessionStorage.setItem(successKey, "1"); } catch { /* optional guard */ }
+    }
+    return result;
   } finally {
     activeSyncs.delete(context.ownerToken);
   }
