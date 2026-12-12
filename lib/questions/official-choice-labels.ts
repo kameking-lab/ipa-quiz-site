@@ -1,6 +1,6 @@
 // Official booklets checked for their printed choice labels. Page fragments
 // identify individual questions in the same booklet.
-export type OfficialChoiceStyle = "number" | "number-close" | "parenthesized-number" | "circled-number" | "lowercase-letter" | "kana" | "fp3-academic";
+export type OfficialChoiceStyle = "number" | "number-1-to-0" | "number-close" | "parenthesized-number" | "circled-number" | "lowercase-letter" | "kana" | "fp3-academic";
 
 export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoiceStyle>>> = {
   // biru-kan
@@ -253,6 +253,10 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
 
   // kokka-ippan-dai
   "https://www.jinji.go.jp/content/000016344.pdf": "number",
+
+  // kyoin-kobe
+  "https://www.city.kobe.lg.jp/documents/85876/02_youchien.pdf": "number-1-to-0",
+  "https://www.city.kobe.lg.jp/documents/85876/17_tokushi.pdf": "number-1-to-0",
 
   // kokuzei-senmonkan
   "https://www.jinji.go.jp/content/000007526.pdf": "number",

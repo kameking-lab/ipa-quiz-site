@@ -233,6 +233,7 @@ export function choiceDisplayLabel(context: ExamCode | ChoiceContext, key: Choic
       if (style === "parenthesized-number") return `(${position + 1})`;
       if (style === "number-close") return `${position + 1})`;
       if (style === "number") return String(position + 1);
+      if (style === "number-1-to-0") return position === 9 ? "0" : String(position + 1);
     }
     if (TRUE_FALSE_ANSWER_EXAMS.has(exam) && context.type === "multiple-choice" && getChoiceKeys(context.choices).length === 2) {
       return key === "ア" ? "○" : key === "イ" ? "×" : key;

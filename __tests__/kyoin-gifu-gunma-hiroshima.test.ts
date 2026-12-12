@@ -3,6 +3,7 @@ import gifu from "@/data/questions/kyoin-gifu/release-papers.json";
 import gunma from "@/data/questions/kyoin-gunma/release-papers.json";
 import hiroshima from "@/data/questions/kyoin-hiroshima/release-papers.json";
 import type { Question } from "@/lib/questions/types";
+import { questionHeading } from "@/lib/seo/question-meta";
 import { questionPagePath } from "@/lib/seo/question-url";
 
 describe("教員採用試験の教科専門", () => {
@@ -51,5 +52,13 @@ describe("教員採用試験の教科専門", () => {
       const paths = (data as unknown as Question[]).map(questionPagePath);
       expect(new Set(paths).size).toBe(paths.length);
     }
+  });
+
+  it.each([
+    [261, "小学校 大問1(1)"],
+    [182, "高等学校　物理 大問1(1)"],
+  ])("群馬の教科専門 q%i の見出しには冊子の校種・科目を表示する", (qNumber, printed) => {
+    const question = (gunma as Question[]).find(q => q.year === 2025 && q.session === "senmon" && q.qNumber === qNumber)!;
+    expect(questionHeading(question)).toContain(`教科専門 ${printed}`);
   });
 });

@@ -1,6 +1,10 @@
 import { expect, it } from "vitest";
 import papers from "@/data/questions/kyoin-kobe/release-papers.json";
+import { choiceDisplayLabel, formatQuestionAnswerForDisplay } from "@/lib/questions/display";
 import { configuredPracticeSessionLabel } from "@/lib/questions/practice-session";
+import type { Question } from "@/lib/questions/types";
+import { buildQuestionJsonLd } from "@/lib/seo/question-jsonld";
+import { questionPagePath } from "@/lib/seo/question-url";
 
 it("神戸市特別支援の全45解答欄を照合し、⓪を最後の選択肢に対応させる", () => {
   expect(configuredPracticeSessionLabel("senmon-tokushi", "kyoin-kobe")).toBe("専門教科（特別支援学校）");
@@ -34,3 +38,23 @@ for (const [session, key] of Object.entries(answerKeys)) {
     });
   });
 }
+
+it.each([
+  ["senmon-tokushi", "11"],
+  ["senmon-tokushi", "34"],
+  ["senmon-tokushi", "45"],
+  ["senmon-youchien", "10"],
+  ["senmon-youchien", "92"],
+])("神戸市の%sの解答番号%sは選択肢と正答を0で表示する", (session, label) => {
+  const question = (papers as Question[]).find(q => q.year === 2026 && q.session === session && q.officialQuestionLabel === label)!;
+  expect(question.officialAnswerNumber).toBe(0);
+  expect(question.answer).toBe("コ");
+  expect(choiceDisplayLabel(question, "ケ")).toBe("9");
+  expect(choiceDisplayLabel(question, "コ")).toBe("0");
+  expect(formatQuestionAnswerForDisplay(question, question.answer)).toBe("0");
+
+  const graph = buildQuestionJsonLd({
+    question, pageUrlAbs: `https://www.kakomon-ai.jp${questionPagePath(question)}`, title: question.question,
+  })["@graph"];
+  expect(graph[0]).toMatchObject({ hasPart: { acceptedAnswer: { text: `0: ${question.choices?.コ}` } } });
+});

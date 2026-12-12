@@ -4527,7 +4527,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
             session: "senmon",
             urlSlug: "senmon",
             expectedQuestions: 5,
-            label: "教科専門（中学校・英語）",
+            label: "教科専門",
             categories: ["中学校・英語"],
         },
         {
