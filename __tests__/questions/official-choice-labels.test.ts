@@ -3,13 +3,15 @@ import { TAKKEN_2025_QUESTIONS } from "@/data/questions/takken/2025";
 import { TAKKEN_2026_QUESTIONS } from "@/data/questions/takken/2026";
 import { KANRI_EIYOSHI_QUESTIONS } from "@/data/questions/kanri-eiyoshi";
 import eikenQuestions from "@/data/questions/eiken2/2026-session2.json";
+import { loadAdditionalPapers } from "@/data/questions/additional-papers";
+import { buildQuestionContext } from "@/lib/ai/prompts";
 import { isAcceptedAnswer } from "@/lib/questions/answers";
 import { choiceDisplayLabel, formatQuestionAnswerForDisplay, questionChoiceLabels } from "@/lib/questions/display";
 import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
 import { shuffleChoices } from "@/lib/questions/filter";
 import { practiceSessionCoverageLabel, practiceSessionLabel } from "@/lib/questions/practice-session";
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
-import type { Question } from "@/lib/questions/types";
+import type { ChoiceKey, Question } from "@/lib/questions/types";
 
 describe("printed choice labels", () => {
   const takken = TAKKEN_2025_QUESTIONS[0];
@@ -52,6 +54,35 @@ describe("printed choice labels", () => {
     expect(q.sourcePdfUrl).toContain("#page=");
     expect(choiceDisplayLabel(q, "エ")).toBe("4");
     expect(formatQuestionAnswerForDisplay(q, q.answer)).toBe("4");
+  });
+
+  it("keeps the 第40回ビジネス基礎 symbols and stored grading keys in sync", () => {
+    const byNumber = new Map((loadAdditionalPapers("zensho-eco-78") ?? [])
+      .filter(q => q.year === 2025).map(q => [q.qNumber, q]));
+    const groups = [
+      { first: 56, keys: "アイイアア", symbols: "ＡＢＢＡＡ", labels: { ア: "Ａ", イ: "Ｂ" } },
+      { first: 66, keys: "アカイオア", symbols: "○オアエ○", labels: { ア: "○", イ: "ア", ウ: "イ", エ: "ウ", オ: "エ", カ: "オ" } },
+    ];
+    for (const { first, keys, symbols, labels } of groups) {
+      for (const [offset, symbol] of [...symbols].entries()) {
+        const question = byNumber.get(first + offset)!;
+        expect(questionChoiceLabels(question)).toEqual(labels);
+        const key = keys[offset];
+        expect(isAcceptedAnswer(question.answer, key)).toBe(true);
+        expect(question.officialAnswerNumber).toBe(symbol);
+        expect(formatQuestionAnswerForDisplay(question, question.answer)).toBe(symbol);
+        expect(shuffleChoices(question)).toBe(question);
+        const prompt = buildQuestionContext(question, key, true);
+        for (const [choiceKey, label] of Object.entries(labels)) {
+          const choice = question.choices?.[choiceKey as ChoiceKey];
+          const explanation = question.choiceExplanations?.[choiceKey as ChoiceKey];
+          expect(prompt).toContain(`- ${label}: ${choice}\n`);
+          expect(prompt).toContain(`- ${label}: ${explanation}\n`);
+        }
+        expect(prompt).toContain(`## 正解\n${symbol}\n`);
+        expect(prompt).toContain(`選択: ${symbol} / 正解`);
+      }
+    }
   });
 });
 

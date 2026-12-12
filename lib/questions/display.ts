@@ -222,6 +222,12 @@ export function choiceDisplayLabel(context: ExamCode | ChoiceContext, key: Choic
   if (typeof context !== "string") {
     const style = officialChoiceStyle(context);
     const position = CHOICE_KEYS.indexOf(key);
+    if (exam === "zensho-eco-78" && context.qNumber !== undefined &&
+        context.sourcePdfUrl?.split("#", 1)[0] === "https://zensho.or.jp/puf/download/exam/pastexam/2026/eco_40_business.pdf") {
+      // Keep the stored grading keys while displaying the symbols printed in each answer group.
+      if (context.qNumber >= 56 && context.qNumber <= 60) return ["Ａ", "Ｂ"][position] ?? key;
+      if (context.qNumber >= 66 && context.qNumber <= 70) return ["○", "ア", "イ", "ウ", "エ", "オ"][position] ?? key;
+    }
     if (style && position >= 0) {
       if (style === "kana") return key;
       if (style === "fp3-academic") {
