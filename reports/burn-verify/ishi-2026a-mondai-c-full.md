@@ -1,0 +1,25 @@
+全75問を公式問題・正答表と照合。正答は全問一致。23問を修正。
+
+- ishi-2026-annual-mondai-c-q3 ／ PaCO2 → PaCO₂
+- ishi-2026-annual-mondai-c-q8 ／ ビタミンB12 → ビタミンB₁₂
+- ishi-2026-annual-mondai-c-q36 ／ SpO2 → SpO₂
+- ishi-2026-annual-mondai-c-q41 ／ SpO2 → SpO₂
+- ishi-2026-annual-mondai-c-q43 ／ SpO2 → SpO₂
+- ishi-2026-annual-mondai-c-q49 ／ SpO2 → SpO₂、FT4 → FT₄
+- ishi-2026-annual-mondai-c-q51 ／ SpO2 → SpO₂
+- ishi-2026-annual-mondai-c-q60 ／ SpO2 → SpO₂
+- ishi-2026-annual-mondai-c-q61 ／ mmH2O → mmH₂O、mm3 → mm³
+- ishi-2026-annual-mondai-c-q62 ／ mmH2O → mmH₂O、mm3 → mm³、別冊No.4の見出しが途中で切れた画像 → MRIの2断面のみ
+- ishi-2026-annual-mondai-c-q63 ／ mmH2O → mmH₂O、mm3 → mm³
+- ishi-2026-annual-mondai-c-q64 ／ SpO2 → SpO₂、FT3 → FT₃、FT4 → FT₄
+- ishi-2026-annual-mondai-c-q65 ／ SpO2 → SpO₂、FT3 → FT₃、FT4 → FT₄
+- ishi-2026-annual-mondai-c-q66 ／ SpO2 → SpO₂、FT3 → FT₃、FT4 → FT₄
+- ishi-2026-annual-mondai-c-q67 ／ SpO2 → SpO₂、PCO2 → PCO₂、HCO3- → HCO₃⁻
+- ishi-2026-annual-mondai-c-q68 ／ SpO2 → SpO₂、PCO2 → PCO₂、HCO3- → HCO₃⁻、別冊No.5の見出しが途中で切れた画像 → 番号・名称付きの物品写真①〜⑤のみ
+- ishi-2026-annual-mondai-c-q69 ／ SpO2 → SpO₂、PCO2 → PCO₂、HCO3- → HCO₃⁻
+- ishi-2026-annual-mondai-c-q70 ／ SpO2 → SpO₂、別冊No.6の注記なし → 「※ 黒色部分は熱傷範囲を示す。」を含む図
+- ishi-2026-annual-mondai-c-q71 ／ SpO2 → SpO₂、別冊No.6の注記なし → 「※ 黒色部分は熱傷範囲を示す。」を含む図
+- ishi-2026-annual-mondai-c-q72 ／ SpO2 → SpO₂、別冊No.6の注記なし → 「※ 黒色部分は熱傷範囲を示す。」を含む図
+- ishi-2026-annual-mondai-c-q73 ／ SpO2 → SpO₂
+- ishi-2026-annual-mondai-c-q74 ／ SpO2 → SpO₂
+- ishi-2026-annual-mondai-c-q75 ／ SpO2 → SpO₂
