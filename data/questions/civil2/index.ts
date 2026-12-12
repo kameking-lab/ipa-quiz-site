@@ -1,4 +1,5 @@
 import type { ChoiceKey, Question, Season } from "@/lib/questions/types";
+import { civil2October2025Notes } from "./2025-october-explanation-notes";
 import source2025Required from "./2025-october-batch-01-05.json";
 import source2025 from "./2025-october-batch-06-10.json";
 import source2025b from "./2025-october-batch-11-16.json";
@@ -70,7 +71,7 @@ function toQuestions(source: Civil2Source): Question[] {
       choices: Object.fromEntries(keys.map((key, index) => [key, item.choices[index]])),
       answer,
       officialAnswerNumber: String(item.officialAnswerNumber),
-      explanation: item.explanation,
+      explanation: item.explanation + (source.year === 2025 ? civil2October2025Notes[item.number] ?? "" : ""),
       choiceExplanations: Object.fromEntries(keys.map((key, index) => [key, item.choiceExplanations[index]])),
       explanationCoverage: "full",
       hasImage: Boolean(item.imageUrl),

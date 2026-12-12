@@ -1,4 +1,5 @@
 import type { ChoiceKey, Question } from "@/lib/questions/types";
+import { denko2First2026Notes } from "./2026-first-explanation-notes";
 import candidate from "./drafts/20260524.json";
 
 type OfficialChoice = "イ" | "ロ" | "ハ" | "ニ";
@@ -40,7 +41,7 @@ export function createDenko22026Questions(pilot: Question[]): Question[] {
       examDate: "2026-05-24", type: "multiple-choice", category,
       topicTags: previous?.topicTags ?? [category], difficulty: previous?.difficulty ?? 2,
       question: q.question, choices: mapped(q.choices), answer: choiceMap[q.officialAnswer],
-      explanation: q.nativeExplanation, choiceExplanations: mapped(q.nativeChoiceExplanations), explanationCoverage: "full",
+      explanation: q.nativeExplanation + (denko2First2026Notes[q.number] ?? ""), choiceExplanations: mapped(q.nativeChoiceExplanations), explanationCoverage: "full",
       imageUrls, choiceImageUrls,
       imageAltTexts: imageUrls.map((_, i) => q.number >= 31 ? (i === 0 ? "設問31〜50共通の建物平面図。番号①〜⑲と配線経路を示す。" : i === 1 ? "共通配線図の分電盤結線図。回路記号と電圧・遮断器・負荷を示す。" : "配線図の共通施工条件1〜7。VVF工事、漏電遮断器、図記号、全接続、3路0端子の条件を示す。") : (q.diagramDescription ?? `公式問${q.number}の図または写真`)),
       hasImage: Boolean(imageUrls.length || Object.keys(choiceImageUrls).length),
