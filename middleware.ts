@@ -209,8 +209,21 @@ export const config = {
     "/api/admin",
     "/api/admin/:path*",
     "/e-learning/exams",
-    "/:exam/:edition",
-    "/:exam/:year/:season",
+    // legacyExamPath accepts years, eras and numbered sittings (Japanese and
+    // full-width forms can arrive percent-encoded). Keep ordinary API and
+    // asset paths out of the routing function.
+    "/:exam/:edition((?:[0-9%]|[rRhH][0-9%元]|第|令和|平成)[^/]*)",
+    "/:exam/:year((?:[0-9%]|[rRhH][0-9%元]|第|令和|平成)[^/]*)/:season",
+    // Next skips config redirects for the /_next prefix and reruns the
+    // middleware matcher after removing the trailing slash. Keep main's
+    // two- and three-segment coverage here, including Next's transport suffixes.
+    "/:nextRoot(_[nN][eE][xX][tT][^/]*)/:second/:third?",
+    // Anchor the explicit data prefix so Next's optional prefix cannot stack with it.
+    "/:nextRoot((?<=^/)_next)/data/:buildId/:page/:leaf/:extra?",
+    "/:topics([tT][oO][pP][iI][cC][sS])/:slug",
+    "/:exam/:topic([tT][oO][pP][iI][cC])/:slug",
+    "/:root([qQ])/:exam",
+    "/:root([qQ])/:exam/:edition",
     "/:root([qQ])/:exam/:edition/:section",
     "/:ap([aA][pP])/:root([qQ])/:edition/:question",
     "/:ap([aA][pP])/:edition/:section/:question",

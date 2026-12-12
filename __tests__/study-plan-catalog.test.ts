@@ -34,6 +34,7 @@ it("deduplicates IDs, keeps source order, and excludes ungraded/self-assessed/re
   ]);
   const response = await get("ip");
   expect(response.ok).toBe(true);
+  expect(response.headers.get("cache-control")).toContain("s-maxage=86400");
   const { questions } = await response.json();
   expect(questions.map((q: Question) => q.id)).toEqual([base.id, old.id]);
   expect(questions[0]).not.toHaveProperty("answer");
@@ -45,7 +46,9 @@ it("keeps paper IDs addressable across sittings and excludes reference pages and
     { id: id + "-q2", choiceCount: 4, correctChoice: 2, answerAuthority: "official", number: 2, referenceOnly: true },
     { id: id + "-q3", choiceCount: 0, correctChoice: null, answerAuthority: "descriptive", number: 3 },
   ]);
-  const { questions } = await (await get("library")).json();
+  const response = await get("library");
+  expect(response.headers.get("cache-control")).toContain("s-maxage=86400");
+  const { questions } = await response.json();
   expect(questions.map((q: { id: string }) => q.id)).toEqual(["paper-two-q1", "paper-one-q1"]);
   expect(questions.every((q: { year: number }) => q.year === 2026)).toBe(true);
   expect(questions[0]).toMatchObject({ paperId: "paper-two", exam: "library", qNumber: 1 });
@@ -58,5 +61,24 @@ it("keeps paper IDs addressable across sittings and excludes reference pages and
 it("distinguishes an empty available catalog from an unknown qualification", async () => {
   bank.mockResolvedValue([]);
   expect(await (await get("ip")).json()).toEqual({ questions: [] });
-  expect((await get("unknown")).status).toBe(404);
+  const missing = await get("unknown");
+  expect(missing.status).toBe(404);
+  expect(missing.headers.get("cache-control") ?? "").not.toContain("s-maxage");
+});
+
+it("serves the available sitting with no-store when another sitting is unavailable", async () => {
+  const paper = [{ id: "paper-one-q1", number: 1, correctChoice: 2, choiceCount: 4, answerAuthority: "official" }];
+  loadPaper.mockImplementation(id => id === "paper-one" ? paper : null);
+  const partial = await get("library");
+  expect(partial.status).toBe(200);
+  expect(partial.headers.get("cache-control")).toBe("no-store");
+  expect((await partial.json()).questions.map((q: Question) => q.id)).toEqual(["paper-one-q1"]);
+});
+
+it("caches an empty catalog when all sittings load and none has scorable questions", async () => {
+  loadPaper.mockReturnValue([{ choiceCount: 0, correctChoice: null, answerAuthority: "descriptive" }]);
+  const empty = await get("library");
+  expect(empty.status).toBe(200);
+  expect(await empty.json()).toEqual({ questions: [] });
+  expect(empty.headers.get("cache-control")).toContain("s-maxage=86400");
 });
