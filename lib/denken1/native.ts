@@ -144,5 +144,4 @@ export const denken1NativeSubjectPath = (year: number, subject: Denken1NativeSub
 export const denken1NativeQuestionPath = (year: number, subject: Denken1NativeSubject, number: number) => `${denken1NativeSubjectPath(year, subject)}/q${number}`;
 export const denken1NativeQuestionPaths = () => DENKEN1_NATIVE_QUESTIONS.map(q => denken1NativeQuestionPath(q.year, q.subject, q.number));
 export const getDenken1NativePart = (year: number, subject: string) => DENKEN1_NATIVE_PARTS.find(p => p.year === year && p.subject === subject);
-export const getDenken1NativeQuestions = (year: number, subject: string) => DENKEN1_NATIVE_QUESTIONS.filter(q => q.year === year && q.subject === subject);
 export const getDenken1NativeQuestion = (year: number, subject: string, number: number) => DENKEN1_NATIVE_QUESTIONS.find(q => q.year === year && q.subject === subject && q.number === number);

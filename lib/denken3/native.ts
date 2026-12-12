@@ -163,7 +163,6 @@ export function getDenken3NativePart(sitting: string, subject: string) {
   const matching = DENKEN3_NATIVE_PARTS.filter(p => p.sitting === sitting && p.subject === subject);
   return matching.length ? { ...matching[0]!, questions: matching.flatMap(p => p.questions).sort((a, b) => a.number - b.number) } : undefined;
 }
-export const getDenken3NativeQuestions = (sitting: string, subject: string) => DENKEN3_NATIVE_QUESTIONS.filter(q => q.sitting === sitting && q.subject === subject);
 export const getDenken3NativeQuestion = (sitting: string, subject: string, number: number) => DENKEN3_NATIVE_QUESTIONS.find(q => q.sitting === sitting && q.subject === subject && q.number === number);
 
 const singleSlotBySource = new Map(DENKEN3_NATIVE_QUESTIONS.filter(q => q.slots.length === 1).map(q => [

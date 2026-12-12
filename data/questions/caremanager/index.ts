@@ -71,9 +71,6 @@ function toQuestion(item: Item): Question {
 }
 
 
-const fullPapers = [...(y2025 as unknown as Item[]), ...(y2024 as unknown as Item[])].map(toQuestion);
-
-
 /** 全国共通の介護支援専門員実務研修受講試験。 */
 export const CAREMANAGER_QUESTIONS: Question[] = appendReplenishedQuestions([
   ...(y2026 as Item[]),

@@ -68,12 +68,6 @@ const choiceExplanationOverlays: unknown[] = [
 ];
 
 
-const QB13_OFFICIAL_QUESTIONS: Question[] = choiceExplanationOverlays.reduce<Question[]>(
-  (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
-  applyIpaCorrections("ap", RAW_AP_QUESTIONS),
-);
-
-
 export const AP_QUESTIONS: Question[] = appendReplenishedQuestions([...choiceExplanationOverlays.reduce<Question[]>(
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
   applyIpaCorrections("ap", RAW_AP_QUESTIONS),

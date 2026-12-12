@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import manifest from "@/reports/LQ3D-20261104/adoption-manifest.json";
 import keys2024 from "@/reports/LQ3B-20261104/official-keys-2024.json";
@@ -9,7 +9,6 @@ import keys2025 from "@/reports/LQ3B-20261104/official-keys-2025.json";
 import { loadPeFirstPaper } from "@/lib/exam-library/pe-first";
 import { PE_FIRST_CATALOG } from "@/lib/exam-library/pe-first-catalog";
 import { gradeExamAnswer } from "@/lib/exam-library-model";
-import { ExamQuestionPlayer } from "@/components/exam-library/exam-question-player";
 
 afterEach(cleanup);
 

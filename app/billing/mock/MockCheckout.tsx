@@ -9,6 +9,7 @@ export function MockCheckout({ order }: { order: string }) {
     try {
       const res = await fetch("/api/billing/mock", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ order, outcome }) });
       if (!res.ok) { setMessage("本人確認・テスト設定・保存先を確認してください。"); return; }
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- The mock checkout returns via a full document navigation, like the real provider.
       window.location.assign(`/billing/success?order=${encodeURIComponent(order)}`);
     } catch { setMessage("テスト処理に失敗しました。状態を確認してから再試行してください。"); }
     finally { setBusy(false); }

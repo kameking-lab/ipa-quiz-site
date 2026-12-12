@@ -24,7 +24,6 @@ const packet = z.object({ sourceIndexUrl: z.literal("https://www.shiken.or.jp/ch
 export type SecondaryQuestion = z.infer<typeof question>;
 export type SecondarySubject = SecondaryQuestion["subject"];
 export const SECONDARY_SUBJECT_NAMES: Record<SecondarySubject, string> = { "power-management": "電力・管理", "machine-control": "機械・制御" };
-export const SECONDARY_SOURCE_INDEX = packet.sourceIndexUrl;
 export const SECONDARY_QUESTIONS = packet.questions;
 export const secondaryQuestionPath = (q: Pick<SecondaryQuestion, "year" | "subject" | "number">) => `/denken2/secondary/${q.year}/${q.subject}/q${q.number}`;
 export const secondarySitemapPaths = () => ["/denken2/secondary", ...SECONDARY_QUESTIONS.map(secondaryQuestionPath)];

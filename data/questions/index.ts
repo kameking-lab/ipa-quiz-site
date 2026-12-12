@@ -815,7 +815,7 @@ import { TOHAN_QUESTIONS } from "./tohan";
 import { KANRI_QUESTIONS } from "./kanri";
 
 
-import {DENKEN3_YEAR_PAPERS, DENKEN3_PRACTICE_QUESTIONS, ALL_DENKEN3_QUESTIONS} from "./denken3";
+import { DENKEN3_YEAR_PAPERS } from "./denken3";
 
 
 import {DENKEN2_PRACTICE_QUESTIONS} from "./denken2";

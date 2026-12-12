@@ -72,12 +72,6 @@ const RAW_PM_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQ
 
 
 // Keep overlays ordered so future independent batches can be layered here.
-const QB13_OFFICIAL_QUESTIONS: Question[] = [cxK5ChoiceExplanations].reduce(
-  (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
-  applyIpaCorrections("pm", RAW_PM_QUESTIONS),
-);
-
-// Keep overlays ordered so future independent batches can be layered here.
 export const PM_QUESTIONS: Question[] = appendReplenishedQuestions([...[cxK5ChoiceExplanations].reduce(
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
   applyIpaCorrections("pm", RAW_PM_QUESTIONS),

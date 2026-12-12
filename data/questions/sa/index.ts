@@ -55,11 +55,6 @@ const RAW_SA_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQ
 
 const CHOICE_EXPLANATION_OVERLAYS = [laneChoiceExplanations];
 
-const QB13_OFFICIAL_QUESTIONS: Question[] = CHOICE_EXPLANATION_OVERLAYS.reduce(
-  (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
-  applyIpaCorrections("sa", RAW_SA_QUESTIONS),
-);
-
 export const SA_QUESTIONS: Question[] = appendReplenishedQuestions([...CHOICE_EXPLANATION_OVERLAYS.reduce(
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
   applyIpaCorrections("sa", RAW_SA_QUESTIONS),

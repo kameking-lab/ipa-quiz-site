@@ -54,15 +54,3 @@ export type ExamEntryCode = keyof typeof EXAM_ENTRIES;
 export function isExamEntryCode(exam: ExamCode | string): exam is ExamEntryCode {
   return Object.hasOwn(EXAM_ENTRIES, exam);
 }
-
-export function examEntrySummary(exam: ExamEntryCode): string {
-  return `${EXAM_ENTRIES[exam].scope}の掲載済み過去問を年度別・分野別に演習。午後対策と学習の進め方もここから確認できます。`;
-}
-
-export function examEntryDescription(exam: ExamEntryCode, name: string, count: number): string {
-  const entry = EXAM_ENTRIES[exam];
-  const status = entry.aiEssay
-    ? "午後Iの記述対策ガイドと午後IIの論述練習問題も確認できます。"
-    : `${entry.afternoon}の対策ガイドと公式問題へのリンクを案内します。`;
-  return `${name}の${entry.scope}過去問${count.toLocaleString("ja-JP")}問を年度別・分野別に掲載。正答・学習用解説を確認し、ログイン不要でまず10問。${status}`;
-}

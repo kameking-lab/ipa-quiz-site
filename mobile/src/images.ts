@@ -12,9 +12,9 @@ export function imageUrl(raw: string): string | null {
 }
 export function cachedImage(raw: string): Promise<string> {
   const url=imageUrl(raw); if (!url) return Promise.resolve(raw);
-  return offlineOrCached(url, raw);
+  return offlineOrCached(url);
 }
-async function offlineOrCached(url: string, raw: string): Promise<string> {
+async function offlineOrCached(url: string): Promise<string> {
   const index = await downloads.list();
   const asset = Object.values(index).flatMap(e=>Object.entries(e.assets ?? {})).find(([key])=>key===url)?.[1];
   if (asset) {

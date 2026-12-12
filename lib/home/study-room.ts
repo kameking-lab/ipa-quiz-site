@@ -27,19 +27,6 @@ export function measuredRoom(snapshot: StudyPresenceSnapshot | StudyPresenceToda
   return { seats, hidden: Math.max(0, snapshot.count - seats.length), stage: roomStage(seats.length) };
 }
 
-export const MASCOT_VISIT_KEY = "study-room-mascot-visit:v1";
-let memorySeed: number | undefined;
-/** Per-tab visit seed; storage-denied browsers retain it across room remounts. */
-export function mascotVisitSeed() {
-  try {
-    const stored = sessionStorage.getItem(MASCOT_VISIT_KEY);
-    if (stored !== null && /^\d+$/.test(stored) && Number(stored) <= 0xffffffff) return Number(stored);
-  } catch { /* Private mode can deny storage. */ }
-  memorySeed ??= crypto.getRandomValues(new Uint32Array(1))[0];
-  try { sessionStorage.setItem(MASCOT_VISIT_KEY, String(memorySeed)); } catch { /* Memory fallback. */ }
-  return memorySeed;
-}
-
 /** Deterministic per-visit random source (the same visit draws the same room). */
 export function randomFor(seed: number) {
   let value = seed >>> 0;

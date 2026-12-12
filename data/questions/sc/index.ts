@@ -23,8 +23,6 @@ import official2020AutumnPm1 from "./official-2020-autumn-pm1.json";
 
 import { applyIpaCorrections } from "../corrections";
 
-import { applyIpaChoiceExplanationAdditions } from "../corrections/choice-explanations-20261118";
-
 import { applyChoiceExplanationOverlay } from "@/lib/questions/apply-choice-explanations";
 
 import type { Question } from "@/lib/questions/types";
@@ -82,24 +80,6 @@ import official2020AutumnPm2 from "./official-2020-autumn-pm2.json";
 
 
 const RAW_SC_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQuestions as Question[])];
-
-
-const QB13_OFFICIAL_QUESTIONS: Question[] = applyChoiceExplanationOverlay(
-  applyChoiceExplanationOverlay(
-    applyIpaCorrections("sc", RAW_SC_QUESTIONS),
-    { ...choiceExplanations, ...cxK7ChoiceExplanations },
-  ),
-  cxK2ChoiceExplanations,
-);
-
-
-const EXPLAINED_SC_QUESTIONS: Question[] = applyChoiceExplanationOverlay(
-  applyChoiceExplanationOverlay(
-    applyIpaCorrections("sc", RAW_SC_QUESTIONS),
-    { ...choiceExplanations, ...cxK7ChoiceExplanations },
-  ),
-  cxK2ChoiceExplanations,
-);
 
 
 export const SC_QUESTIONS: Question[] = appendReplenishedQuestions([...applyChoiceExplanationOverlay(

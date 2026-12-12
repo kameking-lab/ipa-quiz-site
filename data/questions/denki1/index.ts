@@ -15,22 +15,6 @@ import source2022 from "./2022-annual.json";
 
 const keys: ChoiceKey[] = ["ア", "イ", "ウ", "エ", "オ"];
 
-interface SourceQuestion {
-  number: number;
-  pdfPage: number;
-  question: string;
-  choices: string[];
-  officialAnswerNumbers: number[];
-  category: string;
-  topic: string;
-  explanation: string;
-  choiceExplanations: string[];
-  imageUrl?: string;
-  figureDescription?: string;
-  officialReferenceUrls: string[];
-  isCalculation: boolean;
-}
-
 type Source = Omit<typeof source2026, "questions"> & {
   selectionGroups?: typeof source2021.selectionGroups;
   questions: (Omit<(typeof source2026.questions)[number], "imageUrl" | "figureDescription"> & {

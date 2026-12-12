@@ -1,9 +1,6 @@
 import { appendReplenishedQuestions } from "../published";
 import data from "./2025-suri-selected.json";
 
-import suri from "./2025-suri-selected.json";
-
-
 import ouyo from "./2025-ouyo.json";
 
 

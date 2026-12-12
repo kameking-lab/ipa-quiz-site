@@ -1,6 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 for (const group of ['a', 'f']) {
-  const base = new URL(`opus-${group}`, import.meta.url);
   const raw = JSON.parse(readFileSync(new URL(`opus-${group}-raw.json`, import.meta.url), 'utf8'));
   const body = raw.result.replace(/^```json\s*/, '').replace(/\s*```\s*$/, '');
   const parsed = JSON.parse(body);

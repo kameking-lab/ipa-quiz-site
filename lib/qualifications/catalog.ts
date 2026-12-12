@@ -1,8 +1,5 @@
 import khkPublication from "@/data/qualification-staging/khk-kagaku/manifest.json";
 
-import { DENKEN1_NATIVE_FIELD_COUNT, DENKEN1_NATIVE_QUESTIONS, DENKEN1_NATIVE_YEARS_LABEL, DENKEN1_PUBLISHED_ORIGINAL_COUNT } from "@/lib/denken1/native";
-
-
 import type { ExamCode } from "@/lib/questions/types";
 
 

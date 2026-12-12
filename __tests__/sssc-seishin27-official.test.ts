@@ -23,7 +23,6 @@ type Final = {
   held: Record<string, string>;
   reviewLog: { number: number; history: [string, string][] }[];
 };
-type Hold = Record<Session, Record<string, { origin: string; status: string; subject: string; reason: string; ref?: string }>>;
 
 const KEYS: readonly ChoiceKey[] = ["ア", "イ", "ウ", "エ", "オ"];
 const SESSIONS: readonly Session[] = ["senmon", "kyotsu"];
@@ -37,7 +36,6 @@ const SEISHIN_2024 = SEISHIN_2024_ALL.filter((q) => !(q.session === "kyotsu" && 
 const bySession = (session: Session) => SEISHIN_2024.filter((q) => q.session === session);
 const keys = readJson<{ sourceFile: { file: string; sha256: string }; kyotsuEqualsShakai37Questions1to84: boolean } & Record<Session, Record<string, number[]>>>("answer-keys.json");
 const sources = readJson<{ termsUrl: string; round: number; fiscalYear: number; examDate: string; files: Record<string, { url: string; sha256: string }> }>("sources.json");
-const hold = readJson<Hold>("hold.json");
 const transcription = (session: Session) => readJson<Transcription>(`${session}-source-transcription.json`);
 const shakai37 = path.join(process.cwd(), "reports/sssc-shakai37-20260928");
 

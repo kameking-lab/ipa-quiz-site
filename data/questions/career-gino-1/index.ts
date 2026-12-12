@@ -1,4 +1,3 @@
-import late2025 from "./2025-late.json";
 import type { Question } from "@/lib/questions/types";
 
 import year2025 from "./2025.json";

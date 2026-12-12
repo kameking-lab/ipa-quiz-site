@@ -9,41 +9,6 @@ function Fraction({ numerator, denominator }: { numerator: string; denominator: 
   );
 }
 
-const ORIGINAL = "/images/denken3/2026-upper-native/theory-q05-p08.jpg";
-
-/** Only for 2026 upper theory Q5: the source page is retained without alteration. */
-export function CircuitOriginalGuide() {
-  return <section aria-label="原問の回路図と部品" className="mt-6 rounded-xl border border-border p-4">
-    <h2 className="font-semibold">原問の回路図</h2>
-    <p className="mt-2 text-sm">原本画像の回路付近を拡大しています。全体は下の公式問題の原本画像で確認できます。</p>
-    <svg viewBox="300 320 310 300" role="img" aria-label="原問の回路図。上側の負荷抵抗 R は 0.5 オームで左右の共通線の間につながる。その下の4本の枝は左右の共通線の間に並列につながり、各枝は左に内部抵抗 r 0.1 オーム、右に起電力 E 9 ボルトの電池を直列に持つ。4個の電池は同じ向き。" className="mt-3 h-auto w-full max-w-xl bg-white">
-      <image href={ORIGINAL} x="0" y="0" width="897" height="1258" />
-    </svg>
-    <a className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline" href={ORIGINAL} target="_blank" rel="noopener noreferrer">原本ページ全体を開く</a>
-    <h3 className="mt-3 font-semibold">部品と接続</h3>
-    <div className="mt-2 overflow-x-auto">
-      <table className="w-full border-collapse text-left text-sm leading-7">
-        <caption className="text-left font-semibold">原問の部品と値</caption>
-        <thead><tr><th scope="col">部品</th><th scope="col">記号と値</th><th scope="col">個数</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">電池の起電力</th><td>E = 9 V</td><td>4</td></tr>
-          <tr><th scope="row">各電池の内部抵抗</th><td>r = 0.1 Ω</td><td>4</td></tr>
-          <tr><th scope="row">負荷抵抗</th><td>R = 0.5 Ω</td><td>1</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p className="mt-2 text-sm leading-7">各枝は電池と内部抵抗を直列に接続し、4本の枝は同じ向きで共通端子間に並列接続。負荷抵抗 R もその共通端子間に接続します。</p>
-    <details className="mt-3 text-sm leading-7">
-      <summary className="cursor-pointer font-semibold">原図の記号の見方</summary>
-      <ul className="mt-2 list-disc space-y-1 pl-5">
-        <li>長方形は抵抗を表します。</li>
-        <li>長さの異なる2本の平行線は電池を表し、長い線の側が正極です。</li>
-        <li>線上の黒丸は、その位置で線が接続されていることを示します。</li>
-      </ul>
-    </details>
-  </section>;
-}
-
 /** A site-created learning aid, shown only after the existing reveal control. */
 export function CircuitEquivalentGuide() {
   return <section aria-label="等価回路の学習補助" className="my-4 rounded-xl border border-border p-4">

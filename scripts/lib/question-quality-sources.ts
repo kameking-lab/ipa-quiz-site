@@ -140,5 +140,15 @@ export function checkQuestionSources(
 }
 
 export function questionSourceRegistrations(root: string): string[] {
-  return ["data/questions/index.ts", "lib/questions/get-questions.ts", ...listFiles(root, "app").filter(file => ROUTE_ENTRY.test(file))];
+  // 採用済みのデータとは別に保存する転記原稿・解説差分も出典監査で追跡する。
+  const archivedSources = [
+    "data/questions/career-gino-1/2025-late.json",
+    "data/questions/corrections/choice-explanations-20261118.ts",
+  ].filter(file => statSync(resolve(root, file), { throwIfNoEntry: false })?.isFile());
+  return [
+    "data/questions/index.ts",
+    "lib/questions/get-questions.ts",
+    ...archivedSources,
+    ...listFiles(root, "app").filter(file => ROUTE_ENTRY.test(file)),
+  ];
 }

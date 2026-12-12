@@ -8,9 +8,6 @@ import "server-only";
 
 import { EXAM_QUESTION_COUNTS } from "@/lib/constants/exam-question-counts";
 
-import { DENKEN1_NATIVE_PARTS, DENKEN1_PUBLISHED_ORIGINAL_COUNT } from "@/lib/denken1/native";
-
-
 import { getExamPaperStats } from "@/lib/exam-library-papers";
 
 

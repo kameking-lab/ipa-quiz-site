@@ -24,8 +24,6 @@ import { mergeStAccepted399 } from "./accepted399-20261024";
 
 import { applyIpaCorrections } from "../corrections";
 
-import { applyIpaChoiceExplanationAdditions } from "../corrections/choice-explanations-20261118";
-
 import { applyChoiceExplanationOverlay } from "@/lib/questions/apply-choice-explanations";
 
 import type { Question } from "@/lib/questions/types";
@@ -95,14 +93,6 @@ const residualReasons = Object.fromEntries(
 export const ST_PR757_ADOPTED_IDS = Object.keys(residualReasons);
 
 const QB13_OFFICIAL_QUESTIONS: Question[] = applyChoiceExplanationOverlay(
-  EXPLAINED_ST_QUESTIONS.map(q => {
-    if (residualReasons[q.id]) return { ...q, ...sourceCorrections[q.id] };
-    return q;
-  }),
-  residualReasons,
-);
-
-const RESOLVED_ST_QUESTIONS: Question[] = applyChoiceExplanationOverlay(
   EXPLAINED_ST_QUESTIONS.map(q => {
     if (residualReasons[q.id]) return { ...q, ...sourceCorrections[q.id] };
     return q;

@@ -16,7 +16,7 @@ const question: Question = {
   hasImage: false, sourcePdfUrl: "https://www.ipa.go.jp/example.pdf", license: "IPA-public",
 };
 
-const rules = (overrides: Partial<Question> = {}, imageExists = (_url: string) => false) =>
+const rules = (overrides: Partial<Question> = {}, imageExists: (url: string) => boolean = () => false) =>
   checkQuestionQuality({ ...question, ...overrides }, imageExists).map(issue => issue.rule);
 
 describe("公開問題の品質ゲート", () => {

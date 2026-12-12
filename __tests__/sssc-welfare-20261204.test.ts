@@ -23,7 +23,7 @@ function expectOfficialAnswers(qs: Question[], table: Record<string, number[]>) 
     expect(requiredSelectionCount(q), q.id).toBe(answer.length);
     expect(isCompleteSelectionCorrect(q.answer, answer.map((n) => K[n - 1]!)), q.id).toBe(true);
     expect(Object.keys(q.choiceExplanations ?? {}), q.id).toEqual([...K]);
-    answer.length && Object.values(q.choiceExplanations ?? {}).forEach((text, i) => {
+    Object.values(q.choiceExplanations ?? {}).forEach((text, i) => {
       expect(text.startsWith(answer.includes(i + 1) ? "正しい" : "誤り"), `${q.id}/${i + 1}`).toBe(true);
     });
   }

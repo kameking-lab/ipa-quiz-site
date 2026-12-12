@@ -196,4 +196,3 @@ export function getNativeQuestionSource(year: number, subject: NativeSubject): P
 }
 export const getNativeSubjectQuestions = (year: number, subject: NativeSubject) => NATIVE_QUESTIONS.filter(q => q.year === year && q.subject === subject);
 export const getNativeQuestion = (year: number, subject: string, number: number) => NATIVE_QUESTIONS.find(q => q.year === year && q.subject === subject && q.number === number);
-export const normalizeNativeChoiceLabel = normalize;

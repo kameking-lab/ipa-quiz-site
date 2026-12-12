@@ -55,14 +55,6 @@ const RAW_SM_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQ
 
 // Apply overlays after official corrections; preserve existing explanations for
 // questions not included in a later overlay.
-const QB13_OFFICIAL_QUESTIONS: Question[] = [laneChoiceExplanations].reduce(
-  (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
-  applyIpaCorrections("sm", RAW_SM_QUESTIONS),
-);
-
-
-// Apply overlays after official corrections; preserve existing explanations for
-// questions not included in a later overlay.
 export const SM_QUESTIONS: Question[] = appendReplenishedQuestions([...[laneChoiceExplanations].reduce(
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
   applyIpaCorrections("sm", RAW_SM_QUESTIONS),

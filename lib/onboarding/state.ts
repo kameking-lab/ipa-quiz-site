@@ -95,16 +95,6 @@ export function setSelectedExam(exam: ExamCode): OnboardingState {
   return next;
 }
 
-export function resetOnboardingForTesting(): void {
-  if (!isBrowser()) return;
-  try {
-    window.localStorage.removeItem(ONBOARDING_LS_KEY);
-    window.localStorage.removeItem(DEAD_LEGACY_ONBOARDED_KEY);
-  } catch {
-    /* ignore */
-  }
-}
-
 /**
  * One-time removal of the dead legacy onboarding flag from existing users'
  * localStorage. Side-effect-free: deletes a key that no code reads or writes
