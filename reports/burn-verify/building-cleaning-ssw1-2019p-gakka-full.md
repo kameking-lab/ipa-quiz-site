@@ -1,0 +1,6 @@
+- building-cleaning-ssw1-2019-published-gakka-q09 ／ 選択肢の文字のみ → 文字を残し、公式問題冊子3ページから床面清掃の二つの作業順序を示す写真を追加。
+- building-cleaning-ssw1-2019-published-gakka-q10 ／ 選択肢の文字のみ → 文字を残し、公式問題冊子3ページから床磨き機の片付けの二つの作業順序を示す写真を追加。
+- building-cleaning-ssw1-2019-published-gakka-q11 ／ 選択肢の文字のみ → 文字を残し、公式問題冊子3ページから衛生陶器清掃の二つの作業順序を示す写真を追加。
+- building-cleaning-ssw1-2019-published-gakka-q12 ／ 選択肢の文字のみ → 文字を残し、公式問題冊子4ページから洗浄ボタン、便ふた、便座の裏面を赤い矢印で示す写真を追加。
+- building-cleaning-ssw1-2019-published-gakka-q16 ／ 選択肢の文字のみ → 文字を残し、公式問題冊子5ページからトイレに入るときの三つの声掛けを示す吹き出しを追加。
+- building-cleaning-ssw1-2019-published-gakka-q17 ／ 選択肢の文字のみ → 文字を残し、公式問題冊子5ページからトイレ清掃中のお客様への三つの対応を示す吹き出しを追加。
