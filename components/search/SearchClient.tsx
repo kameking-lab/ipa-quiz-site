@@ -29,7 +29,7 @@ import type {
 type SearchSort = "relevance" | "year_desc" | "category" | "random";
 
 const EXAM_OPTIONS = ALL_QUIZ_EXAM_CODES;
-const SEASON_OPTIONS: Season[] = ["spring", "autumn", "cbt", "published", "first", "second", "early", "may", "september", "january", "october", "late", "annual", "july", "primary", "kansai", "february", "june", "august", "march", "round1", "round2"];
+const SEASON_OPTIONS: Season[] = ["spring", "autumn", "cbt", "published", "first", "second", "early", "may", "september", "january", "october", "late", "annual", "july", "primary", "kansai", "february", "june", "august", "march", "april", "round1", "round2"];
 const DIFFICULTY_OPTIONS: Difficulty[] = [1, 2, 3, 4, 5];
 const DEBOUNCE_MS = 300;
 
@@ -326,7 +326,7 @@ function FacetPanel({ facets, query, onChange }: FacetPanelProps) {
     .map(code => ({ key: code, name: examLabel(code), count: facets?.exam[code] ?? 0 }));
   const fields = [
     {key: "year", label: "年度", options: Object.entries(facets?.year ?? {}).sort((a,b) => Number(b[0])-Number(a[0])).map(([v,n]) => [v, v+"年", n])},
-    {key: "season", label: "実施回", options: SEASON_OPTIONS.filter(v => (facets?.season[v] ?? 0) > 0 || query.season === v).map(v => [v, seasonLabel(v), facets?.season[v] ?? 0])},
+    {key: "season", label: "実施回", options: SEASON_OPTIONS.filter(v => (facets?.season[v] ?? 0) > 0 || query.season === v).map(v => [v, v === "april" ? "4月公表" : seasonLabel(v), facets?.season[v] ?? 0])},
     {key: "category", label: "分野", options: Object.entries(facets?.category ?? {}).sort((a,b) => b[1]-a[1]).map(([v,n]) => [v,questionFormatCopy(v),n])},
     {key: "difficulty", label: "難度", options: DIFFICULTY_OPTIONS.filter(v => (facets?.difficulty[String(v)] ?? 0) > 0 || query.difficulty === String(v)).map(v => [String(v), "★".repeat(v), facets?.difficulty[String(v)] ?? 0])},
   ] as const;

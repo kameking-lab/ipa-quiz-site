@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 
 const EXAM_CODES = ALL_QUIZ_EXAM_CODES;
 
-const SEASONS = ["spring", "autumn", "cbt", "published", "first", "second", "early", "may", "september", "january", "october", "late", "annual", "july", "primary", "kansai", "february", "june", "august", "march", "round1", "round2"] as const;
+const SEASONS = ["spring", "autumn", "cbt", "published", "first", "second", "early", "may", "september", "january", "october", "late", "annual", "july", "primary", "kansai", "february", "june", "august", "march", "april", "round1", "round2"] as const;
 const SESSIONS = [...PRACTICE_SESSIONS, "pm1", "pm2"] as const;
 
 const QuerySchema = z.object({

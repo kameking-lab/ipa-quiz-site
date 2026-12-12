@@ -27,14 +27,19 @@ const FIRST_CLASS_ANSWERS = [
 
 describe("衛生管理者2026年10月公表版", () => {
   for (const [exam, all, source, first, total, answers] of [
-    ["eisei1", EISEI1_QUESTIONS, source1, 1, 132, FIRST_CLASS_ANSWERS],
+    ["eisei1", EISEI1_QUESTIONS, source1, 1, 176, FIRST_CLASS_ANSWERS],
     ["eisei2", EISEI2_QUESTIONS, source2, 1, 90, SECOND_CLASS_ANSWERS],
   ] as const) {
     it(`${exam}: 収録範囲と旧版の法令適用時点を併記する`, () => {
       // https://www.exam.or.jp/lckohyo/ （2026-11-10確認）
       for (const description of [EXAM_DESCRIPTIONS[exam], examMetaDescription(exam, total)]) {
-        expect(description).toContain("2026年10月公表版");
-        expect(description).toContain("2025年10月・2026年4月公表版の法令問題は2026年1月以降施行の法令には対応していません。");
+        if (exam === "eisei1") {
+          expect(description).toContain("2025年4月・10月、2026年4月・10月公表版");
+          expect(description).toContain("法令問題は各公表版の出題当時の法令に基づきます。");
+        } else {
+          expect(description).toContain("2026年10月公表版");
+          expect(description).toContain("2025年10月・2026年4月公表版の法令問題は2026年1月以降施行の法令には対応していません。");
+        }
       }
     });
 
@@ -93,6 +98,11 @@ describe("衛生管理者2026年10月公表版", () => {
       expect(october?.textContent).toContain(`収録 ${answers.length} 問`);
       expect(october?.textContent).not.toContain("10月試験");
       expect(doc.body.textContent).toContain("2026年4月公表問題");
+      if (exam === "eisei1") {
+        const april = Array.from(doc.querySelectorAll("a")).find(a => a.href.includes("season=april"));
+        expect(april?.textContent).toContain("2025年4月公表問題");
+        expect(april?.textContent).toContain("収録 44 問");
+      }
     });
   }
 });

@@ -563,6 +563,9 @@ export function formatYearSeason(year: number, season: string, exam?: string): s
     if (exam === "suken" && (season === "second" || season === "primary" || season === "published")) {
       return `${year}年公開問題`;
     }
+    if (exam === "eisei1" && season === "april") {
+      return `${year}年4月公表問題`;
+    }
     const label = seasonLabel(season);
     if (MONTH_SEASONS.includes(season) || season === "published") return `${year}年${label}`;
     const reiwa = year - 2018;
