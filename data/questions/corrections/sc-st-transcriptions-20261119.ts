@@ -618,6 +618,7 @@ export const SC_ST_TRANSCRIPTIONS: Record<string, Transcription> = {
       "ウ": "A→B、A→C、A→D",
       "エ": "A→C、B→C、D→C"
     },
+    "explanation": "X→Yは、XがYのロック解放を待っていることを表します。イではA→C→B→Aと循環し、A、B、Cは互いのロックが解放されるまで処理を進められません。アの待ち先をたどるとAで止まり、ウはB、C、D、エはCで止まるため、いずれも循環はありません。",
     "hasImage": false,
     "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_sc_am2_ans.pdf",
     "lastUpdated": "2026-11-19"
