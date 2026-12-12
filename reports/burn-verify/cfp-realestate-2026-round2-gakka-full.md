@@ -1,0 +1,50 @@
+- cfp-realestate-2026-round2-gakka-q1 ／ 設問・選択肢を含む画像 → 共通設例だけ
+- cfp-realestate-2026-round2-gakka-q2 ／ 設問・選択肢を含む画像 → 共通設例だけ
+- cfp-realestate-2026-round2-gakka-q3 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q4 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q5 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q6 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q7 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q8 ／ 列が連結した利回り表 → 物件別に空欄と数値を区切った表、設問・選択肢を含む画像 → 共通設例と設問の資料だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q9 ／ 項の順序が崩れたＤＣＦ法の式 → 総和・分数・指数と復帰価格の式を復元、設問・選択肢を含む画像 → 共通設例と設問の資料だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q10 ／ 設問・選択肢を含む画像 → 共通設例だけ、設例の式の欠落・改行崩れ → 標準的画地の単価式と減価額・かげ地割合の分数を復元、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q11 ／ 設問・選択肢を含む画像 → 共通設例だけ、設例の式の欠落・改行崩れ → 標準的画地の単価式と減価額・かげ地割合の分数を復元、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q12 ／ 「価格１１１」等 → 素地価格の３項の割引式と月数別の複利現価率表、設問・選択肢を含む画像 → 共通設例と設問の資料だけ、設例の式の欠落・改行崩れ → 標準的画地の単価式と減価額・かげ地割合の分数を復元、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q13 ／ 設問・選択肢を含む画像 → 共通設例だけ、設例の式の欠落・改行崩れ → 標準的画地の単価式と減価額・かげ地割合の分数を復元、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q14 ／ 設問・選択肢を含む画像 → 共通設例だけ、設例の式の欠落・改行崩れ → 標準的画地の単価式と減価額・かげ地割合の分数を復元、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q15 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q16 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q17 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q18 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q19 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q20 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q21 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q22 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q23 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q24 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q25 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q26 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q27 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q28 ／ 設問・選択肢を含む画像 → 共通設例だけ
+- cfp-realestate-2026-round2-gakka-q29 ／ 設問・選択肢を含む画像 → 共通設例だけ
+- cfp-realestate-2026-round2-gakka-q30 ／ 設問・選択肢を含む画像 → 共通設例だけ
+- cfp-realestate-2026-round2-gakka-q31 ／ 設問・選択肢を含む画像 → 共通設例だけ
+- cfp-realestate-2026-round2-gakka-q32 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q33 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q34 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q35 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q36 ／ 設問・選択肢を含む画像 → 共通設例だけ
+- cfp-realestate-2026-round2-gakka-q37 ／ 設問・選択肢を含む画像 → 共通設例だけ
+- cfp-realestate-2026-round2-gakka-q38 ／ 設問・選択肢を含む画像 → 共通設例だけ
+- cfp-realestate-2026-round2-gakka-q39 ／ 設問・選択肢を含む画像 → 共通設例だけ
+- cfp-realestate-2026-round2-gakka-q40 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q41 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q42 ／ 語順の崩れた底地の評価式と表 → 残存期間／設定期間の現価率の比と各表の列を復元、設問・選択肢を含む画像 → 共通設例と設問の資料だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q43 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q44 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q45 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q46 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q47 ／ 設問・選択肢を含む画像 → 共通設例だけ、面積単位ｍ2 → ｍ²
+- cfp-realestate-2026-round2-gakka-q48 ／ 設問・選択肢を含む画像 → 共通設例だけ
+- cfp-realestate-2026-round2-gakka-q49 ／ 設問・選択肢を含む画像 → 共通設例だけ
+- cfp-realestate-2026-round2-gakka-q50 ／ 設問・選択肢を含む画像 → 共通設例だけ

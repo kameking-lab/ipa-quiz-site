@@ -1,0 +1,1 @@
+- kikai-kensa1-2025-late-gakka-a-002 ／ 触針先端の半径 rtip → rₜᵢₚ（tipを下付きに修正）

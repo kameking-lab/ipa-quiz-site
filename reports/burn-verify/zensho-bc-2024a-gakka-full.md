@@ -1,0 +1,5 @@
+- zensho-bc-2024-annual-gakka-q41 ／ 共通文の④のみ → ④＿＿＿＿と空欄を明示し、連結した会話を改行
+- zensho-bc-2024-annual-gakka-q42 ／ 共通文の④のみ → ④＿＿＿＿と空欄を明示し、連結した会話を改行
+- zensho-bc-2024-annual-gakka-q43 ／ 共通文の④のみ → ④＿＿＿＿と空欄を明示し、連結した会話を改行
+- zensho-bc-2024-annual-gakka-q44 ／ 共通文の④のみ → ④＿＿＿＿と空欄を明示し、連結した会話を改行
+- zensho-bc-2024-annual-gakka-q45 ／ 共通文の④のみ → ④＿＿＿＿と空欄を明示し、連結した会話を改行
