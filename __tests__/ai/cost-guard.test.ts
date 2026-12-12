@@ -78,6 +78,7 @@ describe("cost-guard monthly cap", () => {
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
     vi.restoreAllMocks();
+    vi.useRealTimers();
   });
 
   it("allows requests when monthly total is below ¥50,000", async () => {
@@ -96,6 +97,39 @@ describe("cost-guard monthly cap", () => {
     const { checkMonthlyCostCap } = await import("@/lib/ai/cost-guard");
     const status = await checkMonthlyCostCap();
     expect(status.allowed).toBe(false);
+  });
+
+  it("uses the new budget at JST month rollover and settles against the reserved month", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-30T14:59:59.999Z"));
+    const november = "ai_cost:2026-11";
+    const december = "ai_cost:2026-12";
+    const { fetchMock } = installKvMock();
+    const { checkMonthlyCostCap, recordAiCost, RESERVE_COST_LUA, SETTLE_COST_LUA } = await import("@/lib/ai/cost-guard");
+    const budget = { tier: "flash-lite" as const, inputTokens: 0, outputTokens: 1_000_000, label: "fixture" };
+
+    fetchMock.mockResolvedValueOnce(Response.json({ result: [0, "49999"] }));
+    expect(await checkMonthlyCostCap("gemini", budget)).toEqual({
+      allowed: false, totalJpy: 49_999, capJpy: 50_000, reason: "cost_capped",
+    });
+    expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toEqual([
+      "EVAL", RESERVE_COST_LUA, 2, november, expect.stringMatching(/^ai_cost:2026-11:reservation:/), 60, 50_000, expect.any(Number),
+    ]);
+
+    vi.setSystemTime(new Date("2026-11-30T15:00:00.000Z"));
+    fetchMock.mockResolvedValueOnce(Response.json({ result: [1, "60"] }));
+    const current = await checkMonthlyCostCap("gemini", budget);
+    expect(current).toMatchObject({ allowed: true, totalJpy: 60, reservation: { key: december, amount: 60 } });
+    expect(JSON.parse(String(fetchMock.mock.lastCall?.[1]?.body))).toEqual([
+      "EVAL", RESERVE_COST_LUA, 2, december, current.reservation?.receipt, 60, 50_000, expect.any(Number),
+    ]);
+
+    vi.setSystemTime(new Date("2026-12-31T15:00:00.000Z"));
+    fetchMock.mockResolvedValueOnce(Response.json({ result: "0" }));
+    expect(await recordAiCost({ ...budget, outputTokens: 0, reservation: current.reservation })).toBe("recorded");
+    expect(JSON.parse(String(fetchMock.mock.lastCall?.[1]?.body))).toEqual([
+      "EVAL", SETTLE_COST_LUA, 2, december, current.reservation?.receipt, 0, 50_000, expect.any(Number),
+    ]);
   });
 
   it("fails closed for real providers when KV is not configured; mock incurs no spend", async () => {
