@@ -1,3 +1,4 @@
+import supplementalExplanations from "./supplemental-explanations.json";
 import { appendReplenishedQuestions } from "../published";
 import officialWrittenQuestions from "./official-2022-spring-pm1.json";
 
@@ -63,7 +64,7 @@ const QB13_OFFICIAL_QUESTIONS: Question[] = [laneChoiceExplanations].reduce(
 
 // Apply overlays after official corrections; preserve existing explanations for
 // questions not included in a later overlay.
-export const SM_QUESTIONS: Question[] = appendReplenishedQuestions([...[laneChoiceExplanations].reduce(
+const BASE_SM_QUESTIONS: Question[] = appendReplenishedQuestions([...[laneChoiceExplanations].reduce(
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
   applyIpaCorrections("sm", RAW_SM_QUESTIONS),
 ), ...official2023Spring as Question[]], [
@@ -83,3 +84,11 @@ export const SM_QUESTIONS: Question[] = appendReplenishedQuestions([...[laneChoi
   official2016AutumnPm1,
   official2016AutumnPm2,
 ]);
+
+const supplements: Record<string, Partial<Pick<Question, "explanation" | "choiceExplanations">>> =
+  supplementalExplanations;
+
+export const SM_QUESTIONS: Question[] = BASE_SM_QUESTIONS.map((question) => {
+  const supplement = supplements[question.id];
+  return supplement ? { ...question, ...supplement } : question;
+});

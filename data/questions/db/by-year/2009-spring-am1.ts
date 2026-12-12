@@ -24,6 +24,12 @@ export const DB_QUESTIONS_2009_SPRING_AM1: Question[] = [
     },
     "answer": "ア",
     "explanation": "この近似計算はテイラー展開の一種であり、(1+a)ⁿ = 1 + na + {n(n-1)/2}a² + ... と展開できます。aが1に比べて非常に小さい場合、a²以降の項は無視できるほど小さくなるため、1+naという近似が可能になります。",
+    "choiceExplanations": {
+      "ア": "nを固定して二項展開すると、一次の項までの和が1+naです。aの絶対値が十分小さければ二次以上の項の影響が小さくなります。",
+      "イ": "nを固定して二項展開すると、一次の項までの和が1+naです。nを超えるほど大きなaでは二次以上の項も大きくなります。",
+      "ウ": "nを固定して二項展開すると、一次の項までの和が1+naです。正の整数nに対してa>nとなり、a²を無視できません。",
+      "エ": "nを固定して二項展開すると、一次の項までの和が1+naです。naが大きいと二次の項と一次の項の比である(n−1)a/2も小さいとは限りません。"
+    },
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2009h-9_1/2009h-9h_db_am1_qs.pdf",
     "license": "IPA-public"

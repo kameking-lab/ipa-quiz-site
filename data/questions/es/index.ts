@@ -1,3 +1,4 @@
+import supplementalExplanations from "./supplemental-explanations.json";
 import { appendReplenishedQuestions } from "../published";
 import officialWrittenQuestions from "./official-2025-autumn-pm2.json";
 
@@ -62,7 +63,7 @@ const RAW_ES_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQ
 // Keep independent overlays ordered, after the official question corrections.
 const CHOICE_EXPLANATION_OVERLAYS: unknown[] = [cxK6ChoiceExplanations];
 
-export const ES_QUESTIONS: Question[] = appendReplenishedQuestions([...CHOICE_EXPLANATION_OVERLAYS.reduce<Question[]>(
+const BASE_ES_QUESTIONS: Question[] = appendReplenishedQuestions([...CHOICE_EXPLANATION_OVERLAYS.reduce<Question[]>(
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
   applyIpaCorrections("es", RAW_ES_QUESTIONS),
 ), ...official2025Autumn as Question[]], [
@@ -83,3 +84,11 @@ export const ES_QUESTIONS: Question[] = appendReplenishedQuestions([...CHOICE_EX
   official2019SpringAm2,
   official2018SpringAm2,
 ]);
+
+const supplements: Record<string, Partial<Pick<Question, "explanation" | "choiceExplanations">>> =
+  supplementalExplanations;
+
+export const ES_QUESTIONS: Question[] = BASE_ES_QUESTIONS.map((question) => {
+  const supplement = supplements[question.id];
+  return supplement ? { ...question, ...supplement } : question;
+});
