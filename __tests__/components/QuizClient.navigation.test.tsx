@@ -116,7 +116,7 @@ describe("question navigation with the real player", () => {
     });
     render(<QuizClient billingGateEnabled poolIds={ids} mode="year" backHref="/ap" />);
     await shown(1); answer(); next();
-    await screen.findByRole("region", { name: "今日の無料10問はここまで" });
+    await screen.findByRole("region", { name: "7日間無料で続きを解く" });
     previous();
     await screen.findByRole("region", { name: "正解の解説" });
     expect(grant).toHaveBeenCalledTimes(2);
@@ -128,12 +128,15 @@ describe("question navigation with the real player", () => {
     const onReviewed = vi.fn();
     const props = { total: 3, mode: "review", onNext: vi.fn(), onPrevious: vi.fn(), onReviewed };
     const view = render(<QuizPlayer {...props} index={1} question={questions[1]} />);
-    answer(); previous();
+    answer();
+    const at = createHistoryStore().getAllEntries()[0].at;
+    expect(onReviewed).toHaveBeenCalledExactlyOnceWith(ids[1], true, at);
+    previous();
     view.rerender(<QuizPlayer {...props} index={0} question={questions[0]} />);
     skip();
     view.rerender(<QuizPlayer {...props} index={1} question={questions[1]} />);
     previous();
-    expect(onReviewed).toHaveBeenCalledExactlyOnceWith(ids[1], true);
+    expect(onReviewed).toHaveBeenCalledExactlyOnceWith(ids[1], true, at);
   });
 
   it("restores the submitted numeric value and explanation", () => {

@@ -1,3 +1,4 @@
+import { getIpPracticeQuestions, IpYearPractice } from "@/components/exam/IpYearPractice";
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
 import { defaultPracticeSession, parsePracticeSession, practiceCategoryLabel, PRACTICE_SESSIONS } from "@/lib/questions/practice-session";
 import { PracticeSessionTabs } from "@/components/quiz/PracticeSessionTabs";
@@ -51,8 +52,9 @@ export default async function TopicModePage({
   const params = await searchParams;
   const exam: ExamCode = isExamCode(params.exam) ? params.exam : DEFAULT_EXAM;
   const label = examLabel(exam);
-  const session = parsePracticeSession(params.session) ?? defaultPracticeSession(exam);
-  const sessions = PRACTICE_SESSIONS.filter((s) => ALL_QUESTIONS.some((q) => q.exam === exam && q.session === s));
+  const questions = exam === "ip" ? getIpPracticeQuestions() : ALL_QUESTIONS;
+  const session = exam === "ip" ? "am" : parsePracticeSession(params.session) ?? defaultPracticeSession(exam);
+  const sessions = PRACTICE_SESSIONS.filter((s) => questions.some((q) => q.exam === exam && q.session === s));
 
   // AP は AP+FE+IP+SG を横断して分野プール（合計 4,980+問）。
   const isApPool = exam === "ap";
@@ -60,7 +62,7 @@ export default async function TopicModePage({
 
   const byCategory = new Map<string, { count: number; tags: Set<string> }>();
   if (!isApPool) {
-    for (const q of ALL_QUESTIONS) {
+    for (const q of questions) {
       if (q.exam !== exam || q.session !== session) continue;
       const entry = byCategory.get(q.category) ?? { count: 0, tags: new Set() };
       entry.count += 1;
@@ -106,6 +108,8 @@ export default async function TopicModePage({
             {isApPool && <Badge variant="soft">AP+FE+IP+SG 横断</Badge>}
           </div>
         </header>
+
+        {exam === "ip" && <IpYearPractice pool={questions} />}
 
         {isApPool ? (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

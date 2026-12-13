@@ -73,12 +73,14 @@ it("keeps the free eleventh body and key behind the server denial",async()=>{
     await screen.findByText(`許可本文${n}`);
     fireEvent.click(screen.getByRole("button",{name:"スキップして次へ"}));
   }
-  await screen.findByRole("heading",{name:"今日の無料10問はここまで"});expect(granted.size).toBe(10);
+  await screen.findByRole("heading",{name:"毎月更新で続きを解く"});expect(granted.size).toBe(10);
   expect(screen.queryByText("許可本文11")).not.toBeInTheDocument();expect(screen.queryByRole("radiogroup")).not.toBeInTheDocument();
 });
 it("resumes the requested middle ID without fetching the first question",async()=>{
   const {fetcher}=mockGrants(false);mount(questions[5].id);await screen.findByText("許可本文6");
-  await waitFor(()=>expect(fetcher).toHaveBeenCalledTimes(1));expect(JSON.parse(String(fetcher.mock.calls[0][1]?.body)).id).toBe(questions[5].id);
+  // 利用状況の集計（/api/activity）は2秒後にまとめて送られるため、問題本文の取得だけを数える。
+  const questionCalls=()=>fetcher.mock.calls.filter(c=>String(c[0])==="/api/billing/question");
+  await waitFor(()=>expect(questionCalls()).toHaveLength(1));expect(JSON.parse(String(questionCalls()[0][1]?.body)).id).toBe(questions[5].id);
 });
 it("does not persist opted-out answers into a fresh tab",async()=>{
   mockGrants(false);const first=mount();await screen.findByText("許可本文1");

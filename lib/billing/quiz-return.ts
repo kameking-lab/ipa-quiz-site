@@ -1,3 +1,5 @@
+import type { LimitSource } from "./paywall";
+
 // UI navigation only. Never authorizes practice or changes billing/history data.
 const KEY = "ipa-quiz:billing-return:v1";
 const TTL = 48 * 60 * 60 * 1000;
@@ -12,7 +14,7 @@ export function safeQuizReturn(value: unknown): string | null {
   if (typeof value !== "string" || value.length > 8192 || !value.startsWith("/") || value.startsWith("//") || /[\\\u0000- ]/.test(value)) return null;
   try {
     const url = new URL(value, "https://quiz.invalid");
-    if (url.origin !== "https://quiz.invalid" || url.hash) return null;
+    if (url.origin !== "https://quiz.invalid" || url.pathname.startsWith("//") || url.hash) return null;
     if (/^\/(billing|auth|api)(\/|$)/.test(url.pathname)) return null;
     if (url.pathname === "/quiz" && !url.searchParams.get("question")) return null;
     return url.pathname + url.search;
@@ -47,14 +49,37 @@ export function studyCheckoutHeading(href: string | null) {
   return target.pathname === "/me" && target.searchParams.has("exam") ? "月額プランで今週の復習を始める" : null;
 }
 
-export function billingHref(href: string): string {
-  const safe = safeQuizReturn(href);
-  return safe ? `/billing?returnTo=${encodeURIComponent(safe)}` : "/billing";
+export function billingHref(href: string, source?: LimitSource): string {
+  const params = offerParams(href, source);
+  return params.size ? `/billing?${params}` : "/billing";
 }
 
-/** The plan button leads to checkout setup and carries the original study location. */
-export function planStartHref(href: string, fromLimit = false): string {
+export type CheckoutIntent = "trial" | "exam" | "monthly";
+
+export function readCheckoutIntent(value: unknown): CheckoutIntent | undefined {
+  return value === "trial" || value === "exam" || value === "monthly" ? value : undefined;
+}
+
+export function readTrialAttempt(value: unknown): string | undefined {
+  return typeof value === "string" && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(value) ? value : undefined;
+}
+
+/** Carry the original study location through plan selection or a direct trial signup. */
+export function planStartHref(href: string, source?: LimitSource | boolean, selection?: {
+  intent?: CheckoutIntent; trialAttempt?: string; examDate?: string | null;
+}): string {
+  const params = offerParams(href, source);
+  if (selection?.intent) params.set("intent", selection.intent);
+  if (selection?.intent === "trial" && selection.trialAttempt) params.set("trialAttempt", selection.trialAttempt);
+  if (selection?.intent === "exam" && selection.examDate) params.set("examDate", selection.examDate);
+  return params.size ? `/billing/start?${params}` : "/billing/start";
+}
+
+function offerParams(href: string, source?: LimitSource | boolean): URLSearchParams {
   const safe = safeQuizReturn(href);
-  if (safe) return `/billing/start?returnTo=${encodeURIComponent(safe)}${fromLimit ? "&from=limit" : ""}`;
-  return fromLimit ? "/billing/start?from=limit" : "/billing/start";
+  const params = new URLSearchParams();
+  if (safe) params.set("returnTo", safe);
+  if (source) params.set("from", "limit");
+  if (typeof source === "string" && source !== "limit") params.set("paywall_version", source);
+  return params;
 }

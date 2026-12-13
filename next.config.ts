@@ -202,6 +202,7 @@ const nextConfig: NextConfig = {
         destination: "/q/ishi/2025-annual/mondai-e/:question",
         permanent: true,
       },
+      { source: "/sitemap/questions/0.xml", destination: "/sitemap.xml", statusCode: 301 },
       // /quiz with no mode query → home (broken entry point)
       {
         source: "/quiz",
@@ -287,9 +288,12 @@ const nextConfig: NextConfig = {
     // its imports have been replaced. Compile the small runtime graph fresh;
     // development caching and the application's ISR caches remain enabled.
     turbopackFileSystemCacheForBuild: false,
-    // Keep two page workers alongside the compiler on the 8 GB build machine.
-    // /q already uses on-demand ISR; this limits the other prerendered routes.
-    cpus: 2,
+    // One page worker on the 8 GB build machine: two workers sometimes ran out
+    // of memory while prerendering (~7,000 pages). /q already uses on-demand ISR.
+    cpus: 1,
+    // Each worker can render several pages concurrently. Cap in-flight
+    // renders below Next's default of eight on the standard build machine.
+    staticGenerationMaxConcurrency: 4,
     optimizePackageImports: [
       "lucide-react",
       "@radix-ui/react-dialog",

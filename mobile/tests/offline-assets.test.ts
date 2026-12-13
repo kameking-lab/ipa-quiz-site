@@ -1,14 +1,14 @@
 import {beforeEach,expect,it,vi} from "vitest";
 import {webcrypto} from "node:crypto";
-const m=vi.hoisted(()=>({files:new Map<string,string>(),get:vi.fn(),fail:false}));
-vi.mock("@capacitor/core",()=>({Capacitor:{isNativePlatform:()=>false},CapacitorHttp:{get:m.get}}));
+const m=vi.hoisted(()=>({files:new Map<string,string>(),get:vi.fn(),fail:false,native:false,protect:vi.fn(),write:vi.fn()}));
+vi.mock("@capacitor/core",()=>({registerPlugin:()=>({protectFile:m.protect,writeProtected:m.write}),Capacitor:{isNativePlatform:()=>m.native},CapacitorHttp:{get:m.get}}));
 vi.mock("@capacitor/filesystem",()=>({Directory:{Data:"DATA"},Filesystem:{
   writeFile:async({path,data}:{path:string;data:string})=>{if(m.fail)throw Error("disk full");m.files.set(path,data);},
   readFile:async({path}:{path:string})=>({data:m.files.get(path)}),deleteFile:async({path}:{path:string})=>{m.files.delete(path);}
 }}));
 import {requiredImages,saveAssets,checkAssets,removeAssets,localAssetSrc} from "../src/offline-assets";
 import registry from "../../data/exam-library/answer-figures.json";
-beforeEach(()=>{vi.stubGlobal("crypto",webcrypto);m.files.clear();m.fail=false;m.get.mockReset().mockResolvedValue({status:200,data:"aW1hZ2U="});});
+beforeEach(()=>{vi.stubGlobal("crypto",webcrypto);m.files.clear();m.fail=false;m.native=false;m.write.mockReset();m.protect.mockReset();m.get.mockReset().mockResolvedValue({status:200,data:"aW1hZ2U="});});
 it("enumerates unseen nested and Markdown diagrams and saves them durably as one verified pack",async()=>{
   const content=[{question:"![図](/images/unseen.png)",answers:{figure:"/images/answer.svg"}}];
   expect(requiredImages(content)).toEqual(["https://www.kakomon-ai.jp/images/answer.svg","https://www.kakomon-ai.jp/images/unseen.png"]);
@@ -50,4 +50,22 @@ it("independently verifies all seven renderer-registry figures after a durable-o
     const incomplete={...restarted};delete incomplete[url];await expect(checkAssets(content,incomplete)).rejects.toThrow("不足");
   }
   expect(m.get).toHaveBeenCalledTimes(7);
+});
+
+it("fails closed on interrupted native protection and retries only through the protected writer", async () => {
+  const content = ["/images/1.png", "/images/2.png"];
+  const signal = new AbortController().signal;
+  m.native = true;
+  m.write.mockImplementationOnce(async ({path,data}) => {m.files.set(path,data);})
+    .mockRejectedValueOnce(Error("protection unavailable"));
+  await expect(saveAssets(content,"offline-assets/test",signal)).rejects.toThrow("protection unavailable");
+  expect(m.files.size).toBe(0);
+  m.write.mockImplementation(async ({path,data}) => {m.files.set(path,data);});
+  const saved = await saveAssets(content,"offline-assets/test",signal);
+  expect(m.write).toHaveBeenCalledTimes(4);
+  m.protect.mockRejectedValueOnce(Error("locked"));
+  await expect(checkAssets(content,saved)).rejects.toThrow("locked");
+  expect(m.files.size).toBe(2);
+  await checkAssets(content,saved);
+  await expect(localAssetSrc(Object.values(saved)[0])).rejects.toThrow("会員権利");
 });

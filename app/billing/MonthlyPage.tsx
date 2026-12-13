@@ -13,9 +13,12 @@ import { SubscriptionEnding } from "./SubscriptionEnding";
 import { aiAccessClaimsEnabled } from "@/lib/ai/quota-copy";
 import { AI_QUOTA_COPY } from "@/lib/constants/ai-quota";
 import { BillingError, MEMBERSHIP_CHECK_PENDING, MEMBERSHIP_CHECK_PENDING_MESSAGE } from "@/lib/billing/domain";
+import type { LimitSource } from "@/lib/billing/paywall";
+import { safeQuizReturn } from "@/lib/billing/quiz-return";
+import Link from "@/components/navigation/IntentLink";
 
 /** One button and one line of terms; the full conditions live on /billing/terms. */
-export default async function MonthlyPage({ returnTo }: { returnTo?: string } = {}) {
+export default async function MonthlyPage({ returnTo, limitSource }: { returnTo?: string; limitSource?: LimitSource } = {}) {
   let config: ReturnType<typeof monthlyConfig> | null = null;
   try { config = monthlyConfig(); } catch { /* Keep the unconfigured sales page closed. */ }
   let canManage = false, hasContract = false, showTrial = true, management: SubscriptionManagement | null = null;
@@ -43,13 +46,14 @@ export default async function MonthlyPage({ returnTo }: { returnTo?: string } = 
       hasContract ||= state.entitled || !!await revenueCatAccess(userId, { allowStoredStudyAccess: true });
     }
   } catch (error) { checkingMembership = error instanceof BillingError && error.code === MEMBERSHIP_CHECK_PENDING; }
-  return <MonthlyPlanView {...{ canManage, hasContract, showTrial, management, returnTo, checkingMembership }} salesOpen={config?.enabled === true} today={jstDateString(new Date())} />;
+  return <MonthlyPlanView {...{ canManage, hasContract, showTrial, management, returnTo, limitSource, checkingMembership }} salesOpen={config?.enabled === true} today={jstDateString(new Date())} />;
 }
 
-export function MonthlyPlanView({ canManage, hasContract, showTrial, management, returnTo, salesOpen, today, checkingMembership = false }: {
+export function MonthlyPlanView({ canManage, hasContract, showTrial, management, returnTo, limitSource, salesOpen, today, checkingMembership = false }: {
   canManage: boolean; hasContract: boolean; showTrial: boolean; management: SubscriptionManagement | null;
-  returnTo?: string; salesOpen: boolean; today: string; checkingMembership?: boolean;
+  returnTo?: string; limitSource?: LimitSource; salesOpen: boolean; today: string; checkingMembership?: boolean;
 }) {
+  const studyHref = safeQuizReturn(returnTo);
   return <>
     <BillingPageBeacon />
     <section aria-labelledby="monthly-price" className="p3-page p3-billing study-column space-y-4 pb-8">
@@ -70,12 +74,15 @@ export function MonthlyPlanView({ canManage, hasContract, showTrial, management,
       {management ? <SubscriptionEnding key={management.orderId} initial={management} today={today} />
         : hasContract ? <p role="status" className="text-sm">契約済みです（支払確認中を含む）。</p>
         : checkingMembership ? <p role="status" className="text-sm">{MEMBERSHIP_CHECK_PENDING_MESSAGE}</p>
-        : salesOpen ? <MonthlyPlanLink returnTo={returnTo ?? ""} />
+        : salesOpen ? <MonthlyPlanLink limitSource={limitSource} returnTo={returnTo ?? ""} label="Webで申し込む" />
         : <p role="status" className="rounded-lg bg-muted px-4 py-3 text-sm">現在、新規申込を受け付けていません。</p>}
       {canManage && (management ? <ManageSubscriptionButton label="契約・お支払い" /> : <ManageSubscriptionButton />)}
       <div className="p3-listed px-4 py-3">
         <MonthlyConditions showTrial={!hasContract && !checkingMembership && showTrial} contract={hasContract} />
       </div>
+      {studyHref && <Link href={studyHref} className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
+        元の学習ページに戻る
+      </Link>}
     </section>
   </>;
 }

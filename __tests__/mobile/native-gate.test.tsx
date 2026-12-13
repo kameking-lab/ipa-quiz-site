@@ -6,6 +6,7 @@ vi.mock("@/mobile/src/downloads",()=>({downloads:{authorize:m.authorize}}));
 vi.mock("@/lib/billing/guest-client",()=>({fetchPracticeQuestion:m.practice}));
 vi.mock("next/dynamic",()=>({default:()=>()=>null}));
 import {NativeQuestionGate,useNativeQuestionGrant} from "@/mobile/shared/NativeQuestionGate";
+import * as continuation from "@/lib/analytics/explanation-continuation";
 beforeEach(()=>{vi.resetAllMocks();vi.stubGlobal("location",{protocol:"capacitor:"});});
 afterEach(()=>{vi.useRealTimers();vi.unstubAllGlobals();});
 it("reuses online mock grants on revisits but invalidates them after entitlement changes",async()=>{
@@ -27,6 +28,21 @@ it("continues to authorize downloaded questions on every visit even in a mock se
   hook.rerender({id:"ip-1"});await act(async()=>{});
   expect(m.authorize).toHaveBeenCalledTimes(3);
   expect(m.practice).not.toHaveBeenCalled();
+});
+it.each([true, false])("finishes a native reader continuation after its quota decision (granted=%s)", async granted => {
+  vi.stubGlobal("location", new URL("https://www.kakomon-ai.jp/denken3/2025-lower/machine/q2"));
+  const finish = vi.spyOn(continuation, "finishExplanationContinuation").mockImplementation(() => {});
+  const id = "denken3-2025-lower-machine-q02";
+  try {
+    if (granted) m.practice.mockResolvedValue({});
+    else m.practice.mockRejectedValue(new Error("daily_limit"));
+    render(<NativeQuestionGate webQuota id={id}><p>問題文</p></NativeQuestionGate>);
+    expect(finish).not.toHaveBeenCalled();
+    await act(async () => {});
+    expect(finish.mock.calls).toEqual([granted ? [id] : [id, false]]);
+  } finally {
+    finish.mockRestore();
+  }
 });
 it("removes an already visible offline question as soon as rights are revoked",async()=>{
   m.authorize.mockResolvedValueOnce({validatedUntil:Date.now()+60000});

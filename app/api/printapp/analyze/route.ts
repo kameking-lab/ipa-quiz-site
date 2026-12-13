@@ -109,7 +109,7 @@ export async function POST(req: Request): Promise<Response> {
     const tier = tierForModel(MODEL);
     const budget = textBudget(tier, system, messages, MAX_OUTPUT_TOKENS);
     if (hasImage) budget.inputTokens = IMAGE_INPUT_TOKEN_BOUND;
-    const cap = await checkMonthlyCostCap(provider.name, budget);
+    const cap = await checkMonthlyCostCap(provider.name, { ...budget, scope: "non-learning" });
     if (!cap.allowed) return reply({ error: "現在解析を利用できません。", code: cap.reason }, 503);
 
     let completion: StreamCompletion | undefined;

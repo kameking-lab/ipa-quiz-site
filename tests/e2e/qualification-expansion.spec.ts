@@ -111,7 +111,7 @@ test("denko2 publishes five full sittings with wrong-choice explanations and ret
   const explanations = page.getByRole("region", { name: "不正解の解説" });
   await expect(explanations).toBeVisible();
   await expect(explanations.getByRole("heading", { name: "あなたが選んだ「ア」が違う理由" })).toBeVisible();
-  await expect(explanations.getByRole("region", { name: "選択肢ごとの解説" }).locator("dd")).toHaveCount(3);
+  await expect(explanations.getByRole("region", { name: "選択肢ごとの解説" }).locator("dd")).toHaveCount(4);
   await page.goBack();
   await expect(page).toHaveURL(/\/denko2\/2024-first$/);
   await expect(page.locator('a[href*="question=denko2-2024-first-gakka-q1&"]')).toBeVisible();

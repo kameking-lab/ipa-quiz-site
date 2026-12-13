@@ -10,6 +10,7 @@ import { withConfirmedExamDay } from "./countdown";
 import type { ExamSchedule } from "./schedule";
 
 const date = z.string().refine(value => dayNumber(value) !== null);
+const MAX_PACE_PLANS = 20;
 const timestamp = z.string().refine(value => Number.isFinite(Date.parse(value)));
 export const pacePlanSchema = z.object({
   kind: z.literal("exam-pace-v1"), id: z.string().min(1), exam: z.string().min(1), sessionId: z.string().nullable(),
@@ -46,7 +47,7 @@ export function listPacePlans(): PacePlan[] {
 }
 export function savePacePlan(plan: PacePlan): boolean {
   const parsed = pacePlanSchema.safeParse(plan);
-  return parsed.success && write(LS_KEYS.pacePlans, [parsed.data, ...listPacePlans().filter(p => p.id !== plan.id)].slice(0, 20));
+  return parsed.success && write(LS_KEYS.pacePlans, [parsed.data, ...listPacePlans().filter(p => p.id !== plan.id)].slice(0, MAX_PACE_PLANS));
 }
 export function retainConfirmedExamDays(requestedPlans: readonly PacePlan[], schedule: ExamSchedule | null, today: string): PacePlan[] {
   const plans = listPacePlans();
@@ -113,6 +114,7 @@ export function getPaceSyncEntries(): StudyPlanSyncEntry[] {
 export function mergePaceSyncEntries(entries: readonly StudyPlanSyncEntry[]): void {
   const previousPlans = listPacePlans();
   const plans = new Map(previousPlans.map(p => [p.id, p]));
+  const pending = new Set(plans.keys());
   const deleted = readDeleted();
   let activity: ActivityState | null = null;
   for (const entry of entries) {
@@ -122,7 +124,9 @@ export function mergePaceSyncEntries(entries: readonly StudyPlanSyncEntry[]): vo
     }
     const plan = pacePlanSchema.safeParse(preserveStudyWeekdays(entry.payload, plans.get(entry.id)));
     if (plan.success && plan.data.id === entry.id && !deleted[entry.id]) {
-      if (entry.updatedAt > Date.parse(plans.get(entry.id)?.updatedAt ?? "") || !plans.has(entry.id)) plans.set(entry.id, plan.data);
+      const localTime = Date.parse(plans.get(entry.id)?.updatedAt ?? "");
+      if (entry.updatedAt >= localTime) pending.delete(entry.id);
+      if (entry.updatedAt > localTime || !plans.has(entry.id)) plans.set(entry.id, plan.data);
     }
     const remote = activitySchema.safeParse(entry.progress);
     if (remote.success) {
@@ -134,7 +138,11 @@ export function mergePaceSyncEntries(entries: readonly StudyPlanSyncEntry[]): vo
     }
   }
   write(LS_KEYS.pacePlanDeleted, deleted, false);
-  const nextPlans = [...plans.values()].filter(p => !deleted[p.id]).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 20);
+  // A download can precede a refused upload, or race a new local edit.
+  // Reserve space for every local version still missing from the snapshot.
+  const active = [...plans.values()].filter(p => !deleted[p.id]).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  let slots = MAX_PACE_PLANS - active.filter(p => pending.has(p.id)).length;
+  const nextPlans = active.filter(p => pending.has(p.id) || slots-- > 0);
   if (JSON.stringify(previousPlans) !== JSON.stringify(nextPlans) && write(LS_KEYS.pacePlans, nextPlans, false)) {
     window.dispatchEvent(new Event("study-plan:synced"));
   }

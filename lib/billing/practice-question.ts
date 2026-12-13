@@ -3,11 +3,11 @@ import { z } from "zod";
 import { findQuestionById } from "@/lib/questions/pool-server";
 import { isPracticeReadyQuestion, shuffleChoices } from "@/lib/questions/filter";
 import { billingConfig, gateReady } from "@/lib/billing/config";
-import { BILLING_SAMPLE_ID } from "@/lib/billing/sample";
+import { isPublicPracticeSample } from "@/lib/billing/sample";
 import { json, optionalBillingIdentity, optionalBillingSession, sameOrigin } from "@/lib/billing/runtime";
 import { BillingError, DailyLimitError, jstDay } from "@/lib/billing/domain";
 import { monthlyConfig, monthlySelected } from "@/lib/billing/subscription/config";
-import { cookieHeader, guestClaim, guestCookie, guestGrant, guestRealm, readGuestCookie, resetAt } from "@/lib/billing/guest-practice";
+import { cookieHeader, guestClaim, guestCookie, guestGrant, guestIssueRetryAfter, guestRealm, readGuestCookie, resetAt } from "@/lib/billing/guest-practice";
 import type { PracticeAccess } from "@/lib/billing/practice-contract";
 import { studyMembership } from "@/lib/billing/study-membership";
 import { aiQuotaEnabled } from "@/lib/ai/access-config";
@@ -39,7 +39,7 @@ export async function practiceQuestion(request: Request, retryIds?: Set<string>)
     if (!enabled) access.kind = "free";
     else {
       sameOrigin(request);
-      if (!strict && !native && id === BILLING_SAMPLE_ID) access.kind = "sample";
+      if (isPublicPracticeSample(id, strict, native)) access.kind = "sample";
       else {
         const session = await optionalBillingSession();
         const userId = session?.user?.id;
@@ -77,13 +77,15 @@ export async function practiceQuestion(request: Request, retryIds?: Set<string>)
           }
           if (!userId && !guest) {
             access.kind = "guest";
+            access.retryAfter = await guestIssueRetryAfter(request, realm, now);
+            if (access.retryAfter !== null) throw new BillingError("guest_rate_limited", 429);
             access.remaining = config.freeDaily;
             const response = json({ error: "guest_cookie_required", access }, 428);
             response.headers.append("Set-Cookie", cookieHeader(guestCookie(realm, now), new URL(request.url).protocol === "https:"));
             return response;
           }
           if (!userId && guest) {
-            const result = await guestGrant(realm, guest, question.id, config.freeDaily, now, request);
+            const result = await guestGrant(realm, guest, question.id, config.freeDaily, now);
             access.kind = "guest";
             if (result.status === "claimed") throw new BillingError("sign_in_required", 401);
             if (result.status === "rate") { access.retryAfter = result.retry ?? 60; throw new BillingError("guest_rate_limited", 429); }

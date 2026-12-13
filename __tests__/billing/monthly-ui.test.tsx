@@ -62,7 +62,8 @@ describe("monthly purchase copy and status", () => {
     fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("受付を休止しています");
     expect(screen.queryByRole("radio", { name: "試験日まで" })).toBeNull();
-    expect(screen.getByRole("radio", { name: "毎月更新" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "毎月更新" })).not.toBeChecked();
+    expect(screen.getByRole("button", { name: "期間を選んでください" })).toBeDisabled();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
   it("labels legacy recurring billing as a renewal date and the monthly rate", () => {

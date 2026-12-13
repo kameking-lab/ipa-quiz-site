@@ -28,8 +28,8 @@ export async function contentGrant(request: Request, id: string, { paper, app = 
   }), retryIds);
 }
 export async function permittedBatch(request: Request, rows: Question[], options?: GrantOptions) {
-  if (!requiresPracticeContentGrant(request, options?.app)) return { rows, response: null };
   const eligible = rows.filter(isPracticeReadyQuestion);
+  if (!requiresPracticeContentGrant(request, options?.app)) return { rows: eligible, response: null };
   const allowed: Question[] = [];
   // A limit can occur before a question the learner already opened today.
   // Candidate IDs stay on the server. Each still goes through the ordinary grant.

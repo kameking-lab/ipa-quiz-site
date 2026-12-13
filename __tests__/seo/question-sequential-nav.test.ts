@@ -127,11 +127,14 @@ describe("/q 前後ナビ — ページ構造ガード (SSR でクローラブ�
   });
 
   it("解説後のナビから次問か年度一覧へ進める", () => {
-    expect(source).toContain('aria-label="解説のあとに学ぶ"');
+    const continuation = readFileSync(join(process.cwd(), "components/quiz/ExplanationContinuation.tsx"), "utf8");
+    expect(continuation).toContain('aria-label="解説のあとに学ぶ"');
+    expect(continuation).toContain("href={nextHref}");
+    expect(source).toContain("destinations={destinations}");
     expect(source).toContain("次の問題へ");
     expect(source).toContain("年度の問題一覧へ戻る");
     expect(source).toContain("const nextHref = next ? questionPagePath(next) : breadcrumbItems[2].href;");
-    expect(source).toContain("href={nextHref}");
+    expect(source).toContain("nextHref={nextHref}");
   });
 
   it("前後ナビの選択を getSessionNeighbors に委譲する", () => {

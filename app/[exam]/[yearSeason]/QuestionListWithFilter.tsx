@@ -54,7 +54,7 @@ function readSolvedMap(): SolvedMap {
   }
 }
 
-export function QuestionListWithFilter({ groups, exam, showSectionNavigation = false }: { groups: SessionGroup[]; exam?: ExamCode; showSectionNavigation?: boolean }) {
+export function QuestionListWithFilter({ groups, exam, reviewHref, showSectionNavigation = false }: { groups: SessionGroup[]; exam?: ExamCode; reviewHref?: string; showSectionNavigation?: boolean }) {
   const [solved, setSolved] = React.useState<SolvedMap>({});
   const [hydrated, setHydrated] = React.useState(false);
 
@@ -89,7 +89,7 @@ export function QuestionListWithFilter({ groups, exam, showSectionNavigation = f
       {hydrated && answered > 0 && (
         <div className="mb-5 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
           <span>{answered} / {total} 解答済み</span>
-          {wrong > 0 && exam && <SiteAnchor href={'/quiz?' + new URLSearchParams({ exam, mode: "review", reviewKind: "wrong" })} className="inline-flex min-h-11 items-center underline">間違えた問題を復習</SiteAnchor>}
+          {wrong > 0 && exam && <SiteAnchor href={reviewHref ?? '/quiz?' + new URLSearchParams({ exam, mode: "review", reviewKind: "wrong" })} className="inline-flex min-h-11 items-center underline">間違えた問題を復習</SiteAnchor>}
         </div>
       )}
 

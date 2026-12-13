@@ -12,4 +12,5 @@ export const SITE_BASE_URL = resolveBaseUrl();
 
 export const SITE_NAME = "過去問AI";
 export const SITE_TAGLINE = "資格の過去問演習";
-export const SITE_DESCRIPTION = "IT・医療・福祉・不動産など、資格の公開過去問を実施回や分野から選べます。公式出典・正答と学習用解説を確認しながら、1日10問まで無料で演習できます。";
+// 共通設定に問題データを読み込まず、資格数の下限と掲載例は home-metadata.test.ts で照合する。
+export const SITE_DESCRIPTION = "過去問演習は1日10問まで無料。スマホで解いて、迷ったらその場でAIに質問。ITパスポート・基本情報技術者・宅建・看護師など、500以上の資格・試験区分の公開過去問を解説付きで収録。";

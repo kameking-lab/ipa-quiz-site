@@ -6,7 +6,8 @@ import type { ExamQuestion } from "@/lib/exam-library-model";
 import type { CatalogEntry } from "../shared/contracts";
 import type {Material} from "../shared/material-types";
 import { filterQuestions } from "@/lib/questions/filter";
-import { deriveSessionPool } from "@/lib/questions/session-pool";
+import { advanceAppointment } from "@/lib/learning/review-queue";
+import { deriveSavedReviewPool, deriveSessionPool } from "@/lib/questions/session-pool";
 import { createHistoryStore } from "@/lib/storage/history";
 import { startSession } from "@/lib/motivation/session";
 import type { Question, QuizMode } from "@/lib/questions/types";
@@ -48,7 +49,8 @@ function App({ offlineFallback = false }: { offlineFallback?: boolean }) {
   const event = useHomeEvent();
   const [saved,setSaved]=useState<DownloadIndex>({}),[notice,setNotice]=useState(offlineFallback?"オフラインです。保存した問題と通知はここで使えます。":"");
   const [online,setOnline]=useState(typeof navigator==="undefined"?true:navigator.onLine),[busy,setBusy]=useState(false);
-  const [mode,setMode]=useState<QuizMode>("random"),[year,setYear]=useState(""),[category,setCategory]=useState(""),[session,setSession]=useState("");
+  const [selection,setSelection]=useState<QuizMode | "unscheduled">("random"),[year,setYear]=useState(""),[category,setCategory]=useState(""),[session,setSession]=useState("");
+  const mode = selection === "unscheduled" ? "review" : selection;
   const [pool,setPool]=useState<Question[]>([]),[index,setIndex]=useState(0),[question,setQuestion]=useState<Question|null>(null);
   const [library,setLibrary]=useState<{entry:CatalogEntry;questions:ExamQuestion[]}|null>(null);
   const [materials,setMaterials]=useState<Material[]>([]),[materialIndex,setMaterialIndex]=useState(0);
@@ -77,7 +79,7 @@ function App({ offlineFallback = false }: { offlineFallback?: boolean }) {
       if(!disposed)setNotice("この端末の学習履歴を読み込めませんでした。問題は解けますが、端末内の履歴は更新されません。");
     });
     void observeConnection(setOnline).then(keep).catch(log("network status"));
-    void observeReminderTap(()=>{ setPool([]);setLibrary(null);setMaterials([]);setQuestion(null);setMode("review"); }).then(keep).catch(log("reminder listener"));
+    void observeReminderTap(()=>{ setPool([]);setLibrary(null);setMaterials([]);setQuestion(null);setSelection("review"); }).then(keep).catch(log("reminder listener"));
     if(Capacitor.isNativePlatform()) {
       void observeLogin(ORIGIN,e=>setNotice(String(e))).then(keep).catch(log("login listener"));
       void NativeApp.addListener("appStateChange",s=>{
@@ -126,10 +128,15 @@ function App({ offlineFallback = false }: { offlineFallback?: boolean }) {
       setLibrary({entry,questions});return;
     }
     const questions=await downloads.load(code);
-    const filtered=filterQuestions(questions,{ mode,year:year?Number(year):undefined,category:category||undefined,session:session as Question["session"]||undefined,inOrder:mode==="year" },history);
-    const ids=deriveSessionPool(filtered.map(q=>q.id),mode,Object.fromEntries(filtered.map(q=>[q.id,q.category])));
-    const byId=new Map(filtered.map(q=>[q.id,q]));
-    const next=ids.map(id=>byId.get(id)!);
+    const filtered=filterQuestions(questions,{ mode,year:year?Number(year):undefined,category:category||undefined,session:session as Question["session"]||undefined,inOrder:mode==="year" },mode==="review" ? undefined : history);
+    let next: Question[];
+    if (mode === "review") {
+      next = deriveSavedReviewPool(filtered, selection === "unscheduled");
+    } else {
+      const ids=deriveSessionPool(filtered.map(q=>q.id),mode,Object.fromEntries(filtered.map(q=>[q.id,q.category])));
+      const byId=new Map(filtered.map(q=>[q.id,q]));
+      next=ids.map(id=>byId.get(id)!);
+    }
     if(!next.length)throw new Error("条件に合う問題がありません。");
     startSession(mode);setPool(next);setIndex(0);
   }
@@ -152,7 +159,12 @@ function App({ offlineFallback = false }: { offlineFallback?: boolean }) {
   const status=notice&&<p role="status" className="native-notice">{notice}</p>;
   if(materials.length) return <>{header}{status}<div className="native-shell"><label className="flex flex-col gap-1">保存した問題<select className={field} value={materialIndex} onChange={e=>setMaterialIndex(Number(e.target.value))}>{materials.map((m,i)=><option key={m.id} value={i}>{m.title}</option>)}</select></label><Suspense fallback={<p>表示を準備しています…</p>}><MaterialReader material={materials[materialIndex]}/></Suspense></div></>;
   if(library?.entry.paper) return <>{header}{status}<div className="native-shell"><ExamQuestionPlayer examId={library.entry.paper.id} examTitle={library.entry.name} pdfUrl={library.entry.paper.pdfUrl} indexUrl={library.entry.paper.indexUrl} questions={library.questions}/></div></>;
-  if(pool.length) return <>{header}{status}<p className="native-shell-note">有料会員の保存済み問題を使用中。AI・クラウド同期はオンライン画面で利用できます。</p><div className="native-quiz"><QuizPlayer question={question} index={index} total={pool.length} mode={mode} exam={pool[index]?.exam} backHref="/" onNext={()=>{
+  if(pool.length) return <>{header}{status}<p className="native-shell-note">有料会員の保存済み問題を使用中。AI・クラウド同期はオンライン画面で利用できます。</p><div className="native-quiz"><QuizPlayer question={question} index={index} total={pool.length} mode={mode} exam={pool[index]?.exam} backHref="/"
+    onReviewed={mode === "review" ? (id, correct, at) => {
+      advanceAppointment(id, correct, at);
+      void persist(owner).catch(log("persist review"));
+    } : undefined}
+    onNext={()=>{
       void run(async()=>{await downloads.authorize();await persist(owner);if(index+1>=pool.length){setPool([]);setQuestion(null);setNotice("演習が終わりました。");}else setIndex(i=>i+1);});
     }}/></div></>;
   if(selected) {
@@ -166,7 +178,7 @@ function App({ offlineFallback = false }: { offlineFallback?: boolean }) {
         <p className="text-sm text-muted-foreground">{isSaved?"保存問題は通信なしで解けます。":online?"ログイン不要で1日10問まで無料です。":"オフラインです。通信できる場所で解けます。"}</p>
       </div>
       {isSaved&&quiz&&<details className="native-card"><summary className="native-summary">出題条件（保存問題）</summary><div className="grid grid-cols-2 gap-3 pb-3">
-        <label className="flex flex-col gap-1 text-sm">モード<select className={field} value={mode} onChange={ev=>setMode(ev.target.value as QuizMode)}>{[["random","ランダム"],["year","年度別"],["topic","分野別"],["review","復習"],["unanswered","未回答"],["weakness","苦手"]].map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label>
+        <label className="flex flex-col gap-1 text-sm">モード<select className={field} value={selection} onChange={ev=>setSelection(ev.target.value as typeof selection)}>{[["random","ランダム"],["year","年度別"],["topic","分野別"],["review","今日の復習"],["unscheduled","復習予定のない正解"],["unanswered","未回答"],["weakness","苦手"]].map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label>
         <label className="flex flex-col gap-1 text-sm">年度<input className={field} inputMode="numeric" placeholder="すべて" value={year} onChange={ev=>setYear(ev.target.value)}/></label>
         <label className="flex flex-col gap-1 text-sm">分野<input className={field} placeholder="すべて" value={category} onChange={ev=>setCategory(ev.target.value)}/></label>
         <label className="flex flex-col gap-1 text-sm">科目<input className={field} placeholder="例 am / pm" value={session} onChange={ev=>setSession(ev.target.value)}/></label>

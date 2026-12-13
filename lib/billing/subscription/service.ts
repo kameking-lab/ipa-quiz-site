@@ -1361,6 +1361,10 @@ export class MonthlyService {
           expiresAt: paid && sub && paid.subscriptionId === sub.id ? new Date(paid.periodEnd * 1000).toISOString() : null, amount: signup.amount } : null };
     }, true);
   }
+  async practiceQuotaReached(userId: string, day: string, guestIds: readonly string[]) {
+    return this.tx(userId, async a => new Set([...(a.grants[day] ?? []), ...guestIds]).size >= this.config.freeDaily, true);
+  }
+
   async grant(userId: string, questionId: string, snapshots: ReadonlyArray<{ day: string; ids: string[] }> = [], allowNew = true, requestDay?: string) {
     const result = await this.tx(userId, async a => {
       const now = this.clock();

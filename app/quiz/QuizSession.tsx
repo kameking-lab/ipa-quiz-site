@@ -2,6 +2,9 @@
 import { deriveSessionPool } from "@/lib/questions/session-pool";
 
 import * as React from "react";
+import { ExplanationAccess } from "@/components/quiz/ExplanationContinuation";
+import { finishExplanationContinuation } from "@/lib/analytics/explanation-continuation";
+import { questionPracticeIndex, type TopicContinuation } from "@/lib/questions/question-topic-practice";
 import type { QuizPlayer } from "@/components/quiz/QuizPlayer";
 import type { Question, QuizMode } from "@/lib/questions/types";
 import { startSession } from "@/lib/motivation/session";
@@ -46,6 +49,7 @@ export function QuizSession({
   billingGateEnabled = false,
   fixedBatch = false,
   showPlanInstall = false,
+  resolveTopic,
 }: {
   Player: React.ComponentType<React.ComponentProps<typeof QuizPlayer>>;
   poolIds: string[];
@@ -61,10 +65,20 @@ export function QuizSession({
   billingGateEnabled?: boolean;
   fixedBatch?: boolean;
   showPlanInstall?: boolean;
+  resolveTopic?: (question: Question) => Promise<TopicContinuation>;
 }) {
   const [sessionIds, setSessionIds] = React.useState<string[] | null>(null);
   const [index, setIndex] = React.useState(0);
   const [current, setCurrent] = React.useState<Question | null>(null);
+  const [topic, setTopic] = React.useState<{ id: string; destination: TopicContinuation } | null>(null);
+  React.useEffect(() => {
+    if (!current || !resolveTopic) return;
+    let active = true;
+    void resolveTopic(current).then(destination => {
+      if (active) setTopic({ id: current.id, destination });
+    }).catch(() => { /* The topic index remains available. */ });
+    return () => { active = false; };
+  }, [current, resolveTopic]);
   const [loadError, setLoadError] = React.useState(false);
   const [accessError, setAccessError] = React.useState<string | null>(null);
   const accountStatus = useAccountStatus(!!accessError);
@@ -73,6 +87,10 @@ export function QuizSession({
   const [invalidQuestionId, setInvalidQuestionId] = React.useState(false);
   const [retryCount, setRetryCount] = React.useState(0);
   const requiresGrant = nativeClient() || billingGateEnabled;
+  const cache = React.useRef<Map<string, Question>>(new Map());
+  const grants = React.useRef(new Map<string, PracticeAccess | null>());
+  const [grantGeneration, setGrantGeneration] = React.useState(0);
+  const suspended = React.useRef(false);
   const activeRequest = React.useRef<AbortController | null>(null);
   const retryQuestion = React.useCallback(() => {
     activeRequest.current?.abort();
@@ -80,11 +98,38 @@ export function QuizSession({
     setRetryCount(count => count + 1);
   }, []);
   React.useLayoutEffect(() => {
-    // One subscription covers the question, its in-flight grant and the limit screen.
     if (!requiresGrant) return;
-    window.addEventListener("mobile:entitlement-changed", retryQuestion);
-    return () => window.removeEventListener("mobile:entitlement-changed", retryQuestion);
-  }, [requiresGrant, retryQuestion]);
+    let signingOut = false;
+    const reset = () => {
+      activeRequest.current?.abort();
+      cache.current.clear();
+      grants.current.clear();
+      latestAccess.current = null;
+      setCurrent(null);
+      setAccess(null);
+      setAccessError(null);
+      setLoadError(false);
+      setGrantGeneration(n => n + 1);
+    };
+    // Do not grant again with a cookie that is about to be replaced.
+    const pause = () => { suspended.current = true; reset(); };
+    const stop = () => { signingOut = true; pause(); };
+    const resume = () => { if (!signingOut) { suspended.current = false; reset(); } };
+    window.addEventListener("mobile:entitlement-changed", reset);
+    window.addEventListener("mobile:offline-rights-changed", reset);
+    window.addEventListener("mobile:signing-out", stop);
+    window.addEventListener("mobile:account-deleted", stop);
+    window.addEventListener("mobile:session-changing", pause);
+    window.addEventListener("mobile:session-unchanged", resume);
+    return () => {
+      window.removeEventListener("mobile:entitlement-changed", reset);
+      window.removeEventListener("mobile:offline-rights-changed", reset);
+      window.removeEventListener("mobile:signing-out", stop);
+      window.removeEventListener("mobile:account-deleted", stop);
+      window.removeEventListener("mobile:session-changing", pause);
+      window.removeEventListener("mobile:session-unchanged", resume);
+    };
+  }, [requiresGrant]);
   const transitionHost = React.useRef<HTMLDivElement>(null);
   const navigating = React.useRef(false);
   const reportedLimits = React.useRef(new Set<string>());
@@ -106,8 +151,6 @@ export function QuizSession({
     transitionHost.current?.scrollIntoView({ block: "start", behavior: "instant" });
     if (current || loadError) navigating.current = false;
   }, [index, current, loadError]);
-  const cache = React.useRef<Map<string, Question>>(new Map());
-  const grants = React.useRef(new Map<string, PracticeAccess | null>());
   const initializedPool = React.useRef<string | null>(null);
   const writtenQuestionId = React.useRef<string | undefined>(undefined);
   const sessionSignature = JSON.stringify([mode, wrongOnly, poolIds, followQuestionUrl ? undefined : initialQuestionId, mockResultId, fixedBatch]);
@@ -192,7 +235,7 @@ export function QuizSession({
 
   // Prefetch the next question only while the practice gate is off.
   React.useLayoutEffect(() => {
-    if (!sessionIds || sessionIds.length === 0) return;
+    if (suspended.current || !sessionIds || sessionIds.length === 0) return;
     const currentId = sessionIds[index];
     if (!currentId) return;
     const url = new URL(window.location.href);
@@ -232,6 +275,9 @@ export function QuizSession({
           setLoadError(true);
           latestAccess.current = error instanceof PracticeRequestError ? error.access : null;
           setAccess(latestAccess.current);
+          if (error instanceof PracticeRequestError && error.code === "daily_limit") {
+            finishExplanationContinuation(id, false);
+          }
           setAccessError(error instanceof Error ? error.message : null);
         }
       }
@@ -252,7 +298,7 @@ export function QuizSession({
       controller.abort();
       activeRequest.current = null;
     };
-  }, [sessionIds, index, mode, retryCount, requiresGrant]);
+  }, [sessionIds, index, mode, retryCount, requiresGrant, grantGeneration]);
 
   const navigate = React.useCallback((offset: number) => {
     const targetIndex = index + offset;
@@ -326,24 +372,28 @@ export function QuizSession({
     {loadError && <>{renderLoadError()}{index > 0 && <button type="button" onClick={handlePrevious} className="mx-auto mb-4 flex min-h-12 items-center rounded-xl border border-border px-5">前の問題</button>}</>}
     <div hidden={loadError} ref={loadError ? undefined : transitionHost} tabIndex={-1} aria-label={`${index + 1}問目 / ${sessionIds.length}問`} className="min-h-[100dvh] scroll-mt-24 outline-none">
       {access?.feedbackBonus && <p role="status" className="mx-auto max-w-4xl px-4 py-3 text-sm">意見による追加10問を利用中です。追加枠は残り{access.feedbackBonus.remaining}問です。</p>}
-      <Player
-      key={sessionSignature}
-      quiet
-      managesPracticeGrant
-      practiceBreaks
-      answerPending={requiresGrant && !access}
-      question={current}
-      index={index}
-      total={sessionIds.length}
-      mode={mode}
-      backHref={backHref}
-      backLabel={backLabel}
-      exam={exam}
-      onNext={handleNext}
-      onPrevious={handlePrevious}
-      onFinish={fixedBatch ? clearBatchQuestion : undefined}
-      showPlanInstall={showPlanInstall}
-      />
+      <ExplanationAccess.Provider value={access}>
+        <Player
+          key={sessionSignature + grantGeneration}
+          quiet
+          managesPracticeGrant
+          practiceBreaks
+          answerPending={requiresGrant && !access}
+          question={current}
+          index={index}
+          total={sessionIds.length}
+          mode={mode}
+          backHref={backHref}
+          backLabel={backLabel}
+          exam={exam}
+          onNext={handleNext}
+          onPrevious={handlePrevious}
+          onFinish={fixedBatch ? clearBatchQuestion : undefined}
+          showPlanInstall={showPlanInstall}
+          sessionNextQuestionId={sessionIds[index + 1]}
+          topicContinuation={current ? (topic?.id === current.id ? topic.destination : questionPracticeIndex(current)) : undefined}
+        />
+      </ExplanationAccess.Provider>
     </div>
     </>
   );

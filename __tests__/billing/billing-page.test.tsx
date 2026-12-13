@@ -18,8 +18,9 @@ describe("monthly billing page: one button, one line of terms", () => {
   it("keeps the required subscription terms in one line and sends the button straight to checkout", async () => {
     const html = await page("/q/ap/2023-spring/am/1");
     for (const required of ["申し込む", "月額980円（税込）", "初回7日間無料", "毎月自動更新", "解約は契約管理から", "条件・特商法表示"]) expect(text(html)).toContain(required);
-    expect(html).toContain('aria-label="月額プランに申し込む"');
+    expect(html).toContain('aria-label="Webで申し込む"');
     expect(html).toContain('href="/billing/start?returnTo=%2Fq%2Fap%2F2023-spring%2Fam%2F1"');
+    expect(html).toContain('href="/q/ap/2023-spring/am/1"');
     expect(html).toContain('href="/billing/terms"');
     expect(html).toContain('aria-describedby="monthly-price-amount monthly-terms"');
   });

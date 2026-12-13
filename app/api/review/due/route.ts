@@ -4,10 +4,13 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { findQuestionById } from "@/lib/questions/pool-server";
 import type { Question } from "@/lib/questions/types";
-import { isPlanScorableQuestion } from "@/lib/questions/filter";
+import { isReviewQuestion, REVIEW_BATCH_SIZE } from "@/lib/learning/review-due";
+import { limitQuestionRequests } from "@/lib/rate-limit/questionRequests";
 import { EXAM_LABELS } from "@/lib/utils";
 
 export const runtime = "nodejs";
+
+// buildReviewRequest includes every scheduled ID in historyIds.
 
 const ReviewRecordSchema = z.object({
   nextReviewAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -16,8 +19,11 @@ const ReviewRecordSchema = z.object({
 const BodySchema = z.object({
   view: z.literal("queue").optional(),
   exam: z.string().refine((value) => Object.hasOwn(EXAM_LABELS, value)).optional(),
-  historyIds: z.array(z.string().min(1).max(120)).max(5000),
-  reviewStore: z.record(z.string(), ReviewRecordSchema),
+  historyIds: z.array(z.string().min(1).max(120)).max(REVIEW_BATCH_SIZE),
+  reviewStore: z.custom<Record<string, unknown>>((value) =>
+    value !== null && typeof value === "object" && !Array.isArray(value) &&
+    Object.keys(value).length <= REVIEW_BATCH_SIZE,
+  ).pipe(z.record(z.string(), ReviewRecordSchema)),
   today: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
 
@@ -34,16 +40,23 @@ export async function POST(req: Request) {
   try {
     parsed = BodySchema.parse(await req.json());
   } catch {
-    return NextResponse.json({ error: "invalid body" }, { status: 400 });
+    return NextResponse.json({ error: "invalid body" }, {
+      status: 400, headers: { "Cache-Control": "private, no-store" },
+    });
   }
 
+  const denial = await limitQuestionRequests(req, "review");
+  if (denial) return denial;
   const { today, exam } = parsed;
   let { historyIds, reviewStore } = parsed;
+  const historyQuestions = new Map<string, Question | undefined>();
   if (exam) {
     // Resolve actual question metadata: qualification codes and IDs can contain hyphens.
+    const historyIdSet = new Set(historyIds);
     const scopedIds = new Set<string>();
-    for (const id of new Set([...historyIds, ...Object.keys(reviewStore)])) {
+    for (const id of new Set([...historyIdSet, ...Object.keys(reviewStore)])) {
       const question = await findQuestionById(id);
+      if (historyIdSet.has(id)) historyQuestions.set(id, question);
       if (question?.exam === exam) scopedIds.add(id);
     }
     historyIds = historyIds.filter((id) => scopedIds.has(id));
@@ -62,8 +75,10 @@ export async function POST(req: Request) {
     const record = reviewStore[id];
     if (record && record.nextReviewAt > today) continue;
 
-    const q = await findQuestionById(id);
-    if (q && isPlanScorableQuestion(q)) dueQuestions.push(q);
+    // A stored undefined means this ID was already looked up and was missing.
+    if (!historyQuestions.has(id)) historyQuestions.set(id, await findQuestionById(id));
+    const q = historyQuestions.get(id);
+    if (q && isReviewQuestion(q)) dueQuestions.push(q);
   }
 
   const ordered = shuffle(dueQuestions);

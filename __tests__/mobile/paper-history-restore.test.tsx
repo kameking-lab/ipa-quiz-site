@@ -32,10 +32,10 @@ for(const used of [0,4,10])for(const save of [false,true])it(`restores 11 answer
   expect(within(section).getByText("正解",{selector:"dt"}).nextElementSibling).toHaveTextContent("5問");
   fireEvent.click(screen.getByRole("button",{name:"問11を開く"}));
   if(used===10) {
-    await screen.findByRole("heading",{name:"今日の無料10問はここまで"});fireEvent.click(screen.getByRole("button",{name:"結果を見る"}));
+    await screen.findByRole("heading",{name:"毎月更新で続きを解く"});fireEvent.click(screen.getByRole("button",{name:"結果を見る"}));
     expect(await screen.findByRole("heading",{name:"結果と見直し"})).toBeVisible();
     fireEvent.click(screen.getByRole("button",{name:"間違えた6問を解き直す"}));
-    await screen.findByRole("heading",{name:"今日の無料10問はここまで"});fireEvent.click(screen.getByRole("button",{name:"結果を見る"}));
+    await screen.findByRole("heading",{name:"毎月更新で続きを解く"});fireEvent.click(screen.getByRole("button",{name:"結果を見る"}));
     expect(screen.getByText("11／12問")).toBeVisible();
     if(save)expect(Object.values(JSON.parse(localStorage.getItem(examProgressKey(paper))!).answers).filter(a=>(a as {submitted:boolean}).submitted)).toHaveLength(11);
   } else {

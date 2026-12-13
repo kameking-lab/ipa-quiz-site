@@ -28,7 +28,8 @@ test.describe("1級土木施工管理 第一次検定", () => {
     await expect(figure).toBeVisible();
     expect(await figure.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(100);
     await page.getByRole("radio", { name: /選択肢 ア/ }).click();
-    await expect(page.getByText(/不正解 — 正解は ウ/)).toBeVisible();
+    await expect(page.getByRole("group", { name: "採点結果" }).getByText("不正解", { exact: true })).toBeVisible();
+    await expect(page.getByRole("group", { name: "採点結果" }).getByText(/^正解: ウ(?:$| —)/)).toBeVisible();
   });
 
   test("問題B No.6 は正答エで正解になる", async ({ page }) => {
