@@ -1,4 +1,4 @@
-import { SITE_DESCRIPTION as description } from "@/lib/seo/config";
+import { SITE_DESCRIPTION as description, SITE_NAME } from "@/lib/seo/config";
 import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
 import type { Metadata } from "next";
 import { HomePace } from "@/components/home/pace/HomePace";
@@ -12,7 +12,10 @@ import { buildOrgNode, buildWebsiteNode } from "@/lib/seo/structured-data";
 import styles from "./HomePage.module.css";
 import { HomeAppPromo } from "@/components/app-store/HomeAppPromo";
 
-const title = "資格の公開過去問と学習用解説 — 過去問AI";
+const domains = getHomeDirectory();
+const totalQuestions = domains.reduce((sum, domain) => sum + domain.totalQuestions, 0);
+const count = totalQuestions >= 10_000 ? `${Math.floor(totalQuestions / 10_000)}万問以上` : "";
+const title = `${SITE_NAME}｜資格の過去問${count}を解説つきで無料演習`;
 export const metadata: Metadata = withCanonicalSocialMetadata({
   title, description,
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
@@ -21,8 +24,6 @@ export const metadata: Metadata = withCanonicalSocialMetadata({
 export const revalidate = 300;
 
 export default function HomePage() {
-  const domains = getHomeDirectory();
-
   return (
     <main data-native-banner-page className={`${styles.home} p3-page p3-home study-column flex-1`}>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [buildWebsiteNode(description), buildOrgNode()] }} />
