@@ -14,6 +14,7 @@ type QualificationHubScope =
 
 export interface QualificationHub {
   slug: string;
+  directoryKey?: string;
   name: string;
   group: ExamGroupId;
   description: string;
@@ -67,6 +68,14 @@ export const QUALIFICATION_HUBS: readonly QualificationHub[] = [
     description:
       "クレーン・デリック運転士（限定なし）の公表過去問を公表回別に解けます。公式正答で採点し、間違えた問題を解き直せます。",
     scope: { kind: "subjects", names: ["クレーン・デリック運転士（限定なし）"] },
+  },
+  {
+    slug: "happa-gishi",
+    directoryKey: "lckohyo-発破技士",
+    name: "発破技士",
+    group: "lckohyo",
+    description: "発破技士の公表過去問を公表回別に確認できます。公式問題冊子と正答、既存の学習用解説を掲載しています。",
+    scope: { kind: "subjects", names: ["発破技士"] },
   },
   {
     slug: "sagyo-kankyo-sokuteishi",

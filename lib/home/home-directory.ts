@@ -602,7 +602,7 @@ function safetyItems(): HomeDirectoryItem[] {
 
     return [{
 
-      key: hub.slug,
+      key: hub.directoryKey ?? hub.slug,
 
       historyPrefixes: papers.map(paper => `${paper.id}-`),
 

@@ -5,7 +5,7 @@ import { CHOICE_KEYS, getChoiceKeys } from "./answers";
 import { questionFormatCopy } from "./format-copy";
 import { officialChoiceStyles } from "./official-choice-labels";
 
-type ChoiceContext = Pick<Question, "exam" | "sourcePdfUrl"> & Partial<Pick<Question, "choices" | "type" | "qNumber">>;
+type ChoiceContext = Pick<Question, "exam" | "sourcePdfUrl"> & Partial<Pick<Question, "choices" | "type" | "qNumber" | "officialChoiceLabels">>;
 
 export function officialChoiceStyle(question: ChoiceContext) {
   return officialChoiceStyles[(question.sourcePdfUrl ?? "").split("#", 1)[0]];
@@ -220,6 +220,8 @@ const IROHA_CHOICE_EXAMS = new Set<ExamCode>([
 export function choiceDisplayLabel(context: ExamCode | ChoiceContext, key: ChoiceKey): string {
   const exam = typeof context === "string" ? context : context.exam;
   if (typeof context !== "string") {
+    const printedLabel = context.officialChoiceLabels?.[key];
+    if (printedLabel) return printedLabel;
     const style = officialChoiceStyle(context);
     const position = CHOICE_KEYS.indexOf(key);
     if (style && position >= 0) {
