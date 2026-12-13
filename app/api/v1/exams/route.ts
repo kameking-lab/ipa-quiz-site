@@ -38,7 +38,8 @@ export async function GET(req: Request) {
     {
       headers: {
         ...buildRateLimitHeaders(rl),
-        "Cache-Control": "public, max-age=300, stale-while-revalidate=900",
+        // 残り回数は利用者ごとに異なる。
+        "Cache-Control": "private, no-store",
       },
     },
   );
