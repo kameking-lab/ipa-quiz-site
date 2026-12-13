@@ -1,0 +1,1 @@
+照合不可（公式資料は公開済み。`origin/main` の `data/exam-library/pe-first/` に2026年度の電気電子部門専門科目が未収録。照合済み0問、未照合35問）。[日本技術士会の問題冊子](https://www.engineer.or.jp/c_topics/012/attached/attach_12s03001e_6.pdf)・[正答表の電気電子部門](https://www.engineer.or.jp/c_topics/004/attached/attach_4106_3.pdf#page=6)

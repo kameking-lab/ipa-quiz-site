@@ -1,0 +1,1 @@
+照合不可（公式資料は公開済み。`origin/main` の `data/questions/shohi-sodan/` に2026年度のマークシート式試験が未収録。照合済み0件、未照合160解答欄）。[国民生活センターの試験問題](https://www.kokusen.go.jp/shikaku/pdf/26shiken_mondai.pdf)・[正答表](https://www.kokusen.go.jp/shikaku/pdf/26shiken_mondai.pdf#page=35)
