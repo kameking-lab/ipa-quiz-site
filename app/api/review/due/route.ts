@@ -39,11 +39,14 @@ export async function POST(req: Request) {
 
   const { today, exam } = parsed;
   let { historyIds, reviewStore } = parsed;
+  const historyQuestions = new Map<string, Question | undefined>();
   if (exam) {
     // Resolve actual question metadata: qualification codes and IDs can contain hyphens.
+    const historyIdSet = new Set(historyIds);
     const scopedIds = new Set<string>();
-    for (const id of new Set([...historyIds, ...Object.keys(reviewStore)])) {
+    for (const id of new Set([...historyIdSet, ...Object.keys(reviewStore)])) {
       const question = await findQuestionById(id);
+      if (historyIdSet.has(id)) historyQuestions.set(id, question);
       if (question?.exam === exam) scopedIds.add(id);
     }
     historyIds = historyIds.filter((id) => scopedIds.has(id));
@@ -62,7 +65,9 @@ export async function POST(req: Request) {
     const record = reviewStore[id];
     if (record && record.nextReviewAt > today) continue;
 
-    const q = await findQuestionById(id);
+    // A stored undefined means this ID was already looked up and was missing.
+    if (!historyQuestions.has(id)) historyQuestions.set(id, await findQuestionById(id));
+    const q = historyQuestions.get(id);
     if (q && isPlanScorableQuestion(q)) dueQuestions.push(q);
   }
 
