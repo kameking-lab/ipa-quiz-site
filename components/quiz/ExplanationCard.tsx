@@ -11,6 +11,7 @@ import { choiceDisplayLabel, formatQuestionAnswerForDisplay } from "@/lib/questi
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { AiTransparencyDisclaimer } from "./AiTransparencyDisclaimer";
+import { WhyWrongButton } from "./WhyWrongButton";
 import { QuestionAiFollowup } from "./QuestionAiFollowup";
 import { QuestionBody, QuestionInlineText } from "./QuestionBody";
 import { QuestionSourcePresentation } from "./QuestionSourcePresentation";
@@ -94,6 +95,7 @@ export function ExplanationCard({
         <LearningPetCorner qualificationId={question.exam} questionId={question.id} compact />
       </div>
 
+      {!isCorrect && selected && <WhyWrongButton question={question} selected={selected} />}
       {isPlaceholderExplanation(question.explanation) ? (
         <div className="selectable-content mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
           解説は準備中です。AI コパイロットに詳しい解説を依頼してください。

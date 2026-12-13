@@ -17,6 +17,7 @@ import type { PetLearningSubmission } from "@/lib/pet/client/learning-submission
 import type { NativeBGrade } from "@/lib/questions/types";
 import { gradeNativeB, serializeNativeBSelections, type NativeBSelections } from "@/lib/questions/native-b";
 import { NativeBAnswerInput, NativeBFeedback } from "./NativeBAnswer";
+import { WhyWrongButton } from "./WhyWrongButton";
 import { QuestionAiFollowup } from "./QuestionAiFollowup";
 import { isAcceptedAnswer, formatAcceptedAnswers, CHOICE_SHORTCUTS, getChoiceKeys, isCompleteSelectionCorrect, formatSelection, selectionInstruction } from "@/lib/questions/answers";
 import { Button } from "@/components/ui/button";
@@ -344,6 +345,7 @@ function ScoredQuestionAnswerCard({
           {question ? <div className="mt-3"><LearningPetCorner qualificationId={question.exam} questionId={question.id} compact /></div> : null}
         </div>
       )}
+      {revealed && !isCorrect && question && selected && <WhyWrongButton question={question} selected={selected} />}
       {revealed && <RikuTech2CylinderGuide questionId={questionId} revealed={revealed} />}
       {explanation}
       {answered && revealed && question && <AnswerStudyShare moment={moment} id={question.id} path={questionPagePath(question)} title={questionShareTitle(question.question)} />}

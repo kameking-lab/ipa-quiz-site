@@ -7,9 +7,8 @@ const { streamChat } = vi.hoisted(() => ({ streamChat: vi.fn() }));
 vi.mock("@/lib/copilot/gemini-flash38", () => ({
   createCopilotGeminiProvider: () => ({ name: "gemini", streamChat }),
 }));
-vi.mock("@/lib/ai/provider", async importOriginal => ({
-  ...await importOriginal<typeof import("@/lib/ai/provider")>(),
-  getProvider: async () => ({ name: "mock", streamChat }),
+vi.mock("@/lib/ai/providers/mock", () => ({
+  createMockProvider: () => ({ name: "mock", streamChat }),
 }));
 vi.mock("@/lib/ai/normal-use-server", () => ({ checkAiNormalUse: async () => ({ ok: true }) }));
 vi.mock("@/lib/monitoring/sentry", () => ({ captureException: vi.fn() }));

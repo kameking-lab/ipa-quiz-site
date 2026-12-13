@@ -1,8 +1,10 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { FE_QUESTIONS_2024_CBT_KAMOKU_A } from "@/data/questions/fe/by-year/2024-cbt-kamoku-a";
 import type { LLMProvider } from "@/lib/ai/provider";
 import { POST } from "@/app/api/copilot/exam-library/route";
 import { POST as postCopilot } from "@/app/api/copilot/route";
 
+const comparisonQuestion = FE_QUESTIONS_2024_CBT_KAMOKU_A.find(q => q.qNumber === 4)!;
 const io = vi.hoisted(() => ({
   access: vi.fn(), limit: vi.fn(), service: vi.fn(), cap: vi.fn(), cost: vi.fn(),
   reserve: vi.fn(), settle: vi.fn(), countPaid: vi.fn(),
@@ -19,12 +21,19 @@ vi.mock("@/lib/ai/cost-guard", async importOriginal => ({
 vi.mock("@/lib/ai/provider", () => ({ getProvider: () => ({ name: "gemini", streamChat: io.generate }) }));
 vi.mock("@/lib/monitoring/sentry", () => ({ captureException: vi.fn() }));
 vi.mock("@/lib/copilot/source", () => ({ getCopilotSource: () => ({
-  getQuestion: () => ({
+  getQuestion: (id: string) => id === comparisonQuestion.id ? comparisonQuestion : ({
     id: "ap-2023h-am-q1", exam: "ap", year: 2023, season: "spring", session: "am",
     qNumber: 1, type: "multiple-choice", question: "テスト問題", category: "テクノロジ系",
     topicTags: [], choices: { ア: "選択肢" }, answer: "ア", explanation: "解説",
   }),
 }) }));
+vi.mock("@/lib/copilot/rag-pipeline", () => ({
+  runCopilotRAGPipeline: ({ question }: { question: { id: string } }) => ({
+    hasGrounding: question.id === comparisonQuestion.id,
+    ragResult: { passages: [{ doc: { id: "q:" + question.id } }], topScore: 30, rerankerUsed: "none" },
+    ragDirective: null, ragContextBlock: "", citationFooter: "\n- [1] [問題](/q/fe)",
+  }),
+}));
 vi.mock("@/lib/billing/content-policy", () => ({ strictContentGateEnabled: () => false }));
 vi.mock("@/lib/exam-library-catalog", () => ({ findExamEntry: () => ({
   label: "試験", subject: "科目", pdfUrl: "https://example.test/test.pdf",
@@ -186,5 +195,80 @@ it.each(["copilot", "exam-library"])("%s releases a free slot when the shared se
   expect(io.reserve).toHaveBeenCalledBefore(io.service);
   expect(io.settle).toHaveBeenCalledExactlyOnceWith(expect.anything(), false);
   expect(io.cost).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ inputTokens: 0, outputTokens: 0 }));
+  expect(io.generate).not.toHaveBeenCalled();
+});
+
+function compare(selectedChoice: string, comparisonChoices = ["69", "73", "77", "80"]) {
+  return postCopilot(new Request("https://example.test/api/copilot", {
+    method: "POST",
+    body: JSON.stringify({
+      question: { id: comparisonQuestion.id }, selectedChoice, comparisonChoices,
+      quickAction: "why-wrong", responseLength: "short", messages: [{ role: "user", content: "比較" }],
+    }),
+  }));
+}
+
+it("並べ替え後も同じ誤答だけが再試行になり、同じ記号の別の誤答は新規になる", async () => {
+  const completed = new Set<string>();
+  io.reserve.mockImplementation(async ({ limit }, request) => {
+    const key = JSON.stringify(request);
+    const resetAt = Date.now() + 60_000;
+    return {
+      status: completed.has(key) ? "repeat" : "reserved",
+      remaining: limit - completed.size, resetAt, lease: { key, expiresAt: resetAt },
+    };
+  });
+  io.settle.mockImplementation(async ({ key }, delivered) => {
+    if (delivered) completed.add(key);
+    return { status: delivered ? "completed" : "released", remaining: 0, resetAt: Date.now() + 60_000 };
+  });
+  io.generate.mockImplementation(async function* (input) {
+    yield JSON.stringify({ status: "compared", sentence: "改善後の値を両方使うと、稼働率は80％です。[1]" });
+    input.onComplete?.({ finishReason: "STOP", truncated: false });
+  });
+
+  const shuffled = ["77", "80", "69", "73"];
+  for (const [key, choices, expected, count] of [
+    ["ア", undefined, "pending", 1], // 69
+    ["ア", shuffled, "pending", 2], // 77
+    ["ウ", undefined, "0", 2], // 77
+    ["ウ", shuffled, "0", 2], // 69
+  ] as const) {
+    const response = await compare(key, choices);
+    expect(response.headers.get("X-AI-Quota-Consumed")).toBe(expected);
+    expect(await response.text()).toContain("80％");
+    expect(completed.size).toBe(count);
+  }
+  expect(io.settle).toHaveBeenCalledTimes(4);
+  expect(io.cost).toHaveBeenCalledTimes(4);
+});
+
+it.each([
+  "根拠が不十分なため、試験実施団体の資料をご確認ください。[1]",
+  "掲載資料だけでは正誤を判定できません。[1]",
+  '{"status":"insufficient"}',
+  '{"status":"insufficient","sentence":"判断材料がありません。[1]"}',
+  '{"status":"compared","sentence":"根拠が不十分なため、試験実施団体の資料をご確認ください。[1]"}',
+  '{"status":"compared","sentence":"引用なし。"}',
+  '{"status":"compared","sentence":"別の出典。[2]"}',
+  '{"status":"compared","sentence":"一文。二文。[1]"}',
+  '{"status":"compared","sentence":"途中で切れた。[1]',
+])("比較が成立しないときは表示せず無料枠を戻し、実測費用だけを計上する (%s)", async text => {
+  io.generate.mockImplementation(async function* (input) {
+    yield text;
+    input.onComplete?.({ finishReason: "STOP", truncated: false, promptTokens: 18, totalTokens: 25 });
+  });
+  const response = await compare("ウ");
+  expect(await response.text()).toBe("");
+  expect(io.settle).toHaveBeenCalledExactlyOnceWith(expect.anything(), false);
+  expect(io.cost).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ inputTokens: 18, outputTokens: 7 }));
+});
+
+it("並べ替え後の正解、不正な記号や選択肢は無料枠の予約前に拒否する", async () => {
+  const shuffled = ["77", "80", "69", "73"];
+  expect((await compare("イ", shuffled)).status).toBe(400);
+  expect((await compare("ア・イ", shuffled)).status).toBe(400);
+  expect((await compare("ア", ["77", "77", "69", "73"])).status).toBe(400);
+  expect(io.reserve).not.toHaveBeenCalled();
   expect(io.generate).not.toHaveBeenCalled();
 });

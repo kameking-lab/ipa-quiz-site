@@ -1,3 +1,4 @@
+import { WHY_WRONG_MESSAGE } from "@/lib/copilot/why-wrong";
 import type { LLMProvider, StreamChatParams } from "../provider";
 
 const SAMPLE_RESPONSES: Record<string, string> = {
@@ -58,7 +59,12 @@ export function createMockProvider(): LLMProvider {
     async *streamChat(params: StreamChatParams): AsyncIterable<string> {
       const isPrintapp = params.responseMimeType === "application/json"
         && params.system.startsWith("あなたは学校から配布されるプリント");
-      const reply = isPrintapp ? JSON.stringify({
+      const isComparison = params.responseMimeType === "application/json"
+        && params.messages.at(-1)?.content.endsWith(WHY_WRONG_MESSAGE);
+      const reply = isComparison ? JSON.stringify({
+        status: "compared",
+        sentence: "（モック）選んだ答えと正解の違いは、問題文の条件をどこまで反映しているかです。[1]",
+      }) : isPrintapp ? JSON.stringify({
         type: "お知らせ", fullText: "モック解析", events: [{ eventName: "モックの予定", eventDate: "" }],
       }) : pickReply(params.messages);
       const chunks = reply.match(/.{1,24}/gs) ?? [reply];
@@ -69,7 +75,7 @@ export function createMockProvider(): LLMProvider {
         await new Promise((r) => setTimeout(r, 30));
         yield chunk;
       }
-      if (isPrintapp) params.onComplete?.({ finishReason: "STOP", truncated: false, promptTokens: 0, outputTokens: 0 });
+      if (isPrintapp || isComparison) params.onComplete?.({ finishReason: "STOP", truncated: false, promptTokens: 0, outputTokens: 0 });
     },
   };
 }
