@@ -55,6 +55,7 @@ describe("printapp analysis API", () => {
     expect(await response.json()).toEqual({ ...notice, analysisMode: "ai", finishReason: "STOP" });
     expect(f.stream.mock.calls[0][0]).toMatchObject({ model: COPILOT_MODEL, messages: [{ images: [{ data: image.imageBase64, mimeType: image.mimeType }] }] });
     expect(f.ip).toHaveBeenCalledWith(expect.any(Request), "printapp-analyze", { requireKv: true });
+    expect(f.cap).toHaveBeenCalledWith("gemini", expect.objectContaining({ scope: "non-learning" }));
     expect(f.cap).toHaveBeenCalledWith("gemini", expect.objectContaining({ tier: "flash-3.8", inputTokens: 1_048_576, outputTokens: 32_768 }));
   });
 
@@ -113,6 +114,7 @@ describe("printapp analysis API", () => {
     expect(f.stream.mock.calls[0][0].messages[0].images).toBeUndefined();
     await POST(request({ ...image, userPrompt: "予定をすべて抽出" }));
     expect(f.stream.mock.calls[1][0].messages[0].content).toContain("予定をすべて抽出");
+    expect(f.cap.mock.calls.map(([, budget]) => budget.scope)).toEqual(["non-learning", "non-learning"]);
   });
 
   it.each(["cost_capped", "budget_unavailable"])("blocks %s before provider work", async (reason) => {
