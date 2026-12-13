@@ -6,7 +6,7 @@ import { AutoCheckout } from "@/app/billing/start/AutoCheckout";
 import { PurchaseStatus } from "@/app/billing/PurchaseStatus";
 vi.mock("@/app/billing/QuizResumeLinks", () => ({ QuizResumeLinks: () => null }));
 vi.mock("@/app/billing/ManageSubscriptionButton", () => ({ ManageSubscriptionButton: () => null }));
-const capture = vi.fn();
+const capture = vi.fn().mockReturnValue({});
 beforeEach(() => {
   localStorage.clear(); sessionStorage.clear(); capture.mockClear();
   history.replaceState({}, "", "/billing?utm_source=tsugino_shikaku&utm_content=fp3.hero");

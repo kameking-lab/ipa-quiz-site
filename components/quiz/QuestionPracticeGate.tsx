@@ -20,7 +20,8 @@ const PAGE_PAYWALL_JSON_LD = JSON.stringify({ "@context": "https://schema.org", 
  * leaves the page as it is.
  */
 export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall = false, children }: { id: string; exam?: string; enabled: boolean; paper?: string; declarePaywall?: boolean; children: ReactNode }) {
-  const [limited, setLimited] = useState(false);
+  const [blockedId, setBlockedId] = useState<string | null>(null);
+  const limited = enabled && blockedId === id;
   const [attempt, setAttempt] = useState(0);
   const [resumeHref, setResumeHref] = useState("/");
   useEffect(() => {
@@ -28,9 +29,9 @@ export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall 
     setResumeHref(window.location.pathname + window.location.search);
     const controller = new AbortController();
     fetchPracticeQuestion(id, false, controller.signal, paper)
-      .then(() => setLimited(false))
+      .then(() => { if (!controller.signal.aborted) setBlockedId(null); })
       .catch((error: unknown) => {
-        if (!controller.signal.aborted) setLimited(error instanceof PracticeRequestError && error.code === "daily_limit");
+        if (!controller.signal.aborted) setBlockedId(error instanceof PracticeRequestError && error.code === "daily_limit" ? id : null);
       });
     return () => controller.abort();
   }, [id, enabled, paper, attempt]);

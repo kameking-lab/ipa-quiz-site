@@ -70,6 +70,11 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
 
   useEffect(() => {
     if (paused) return;
+    if (fromLimit && !exam) {
+      // A plan from another qualification must not set this order's end date.
+      setDates({ sessions: [] });
+      return;
+    }
     const lastAnswer = exam ? undefined : createHistoryStore().getAllEntries().sort((a, b) => b.at - a.at)
       .map(entry => recordExam(entry.id)).find(Boolean);
     const recent = exam ?? lastAnswer ?? readLastQuestion()?.exam;
@@ -84,13 +89,17 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
       if (!controller.signal.aborted) setDates({ exam: currentExam, planDate: plan?.examDate, sessions });
     });
     return () => controller.abort();
-  }, [exam, firstExamDate, officialDates, paused]);
+  }, [exam, firstExamDate, officialDates, paused, fromLimit]);
 
-  const sessions = dates?.sessions.filter(choice => choice.date >= earliestDate) ?? [];
+  // Size the loading cards from the server's dates while the local plan is read.
+  const sessions = (dates?.sessions ?? officialDates ?? []).filter(choice => choice.date >= earliestDate);
   const planDate = dates?.planDate && dates.planDate >= earliestDate ? dates.planDate : null;
-  const defaultSession = defaultPublishedExamDate(sessions);
-  const renewal = paused ? "monthly" : chosenRenewal ?? (planDate || defaultSession ? "exam" : null);
-  const dateOption = chosenDateOption ?? (planDate ? "plan" : defaultSession?.key ?? "manual");
+  const multipleDates = new Set(sessions.map(session => session.date)).size > 1;
+  const defaultSession = fromLimit && multipleDates ? undefined : defaultPublishedExamDate(sessions);
+  const renewal = paused
+    ? fromLimit && chosenRenewal !== "monthly" ? null : "monthly"
+    : chosenRenewal ?? (planDate || defaultSession ? "exam" : null);
+  const dateOption = chosenDateOption ?? (planDate ? "plan" : defaultSession?.key ?? (sessions.length ? "" : "manual"));
   const selectedDate = (dateOption === "plan" ? planDate : dateOption === "manual" ? manualDate
     : sessions.find(session => session.key === dateOption)?.date) || null;
   const valid = selectedDate !== null && selectedDate >= earliestDate && selectedDate < "9999-12-31" && dayNumber(selectedDate) !== null;
@@ -145,13 +154,14 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
         return;
       }
       if (!testMode) await trackDailyFunnel("checkout_started");
-      posthogCapture("checkout_started", { plan: "monthly", test_mode: testMode, source: "plan_button" });
+      posthogCapture("checkout_started", { plan: "monthly", test_mode: testMode, source: "plan_button", from_limit: fromLimit, renewal },
+        typeof body.orderId === "string" ? body.orderId : undefined);
       observeJourney({ stage: "checkout" });
       flushJourney();
       try {
         if (returnTo) {
           saveQuizReturn(window.sessionStorage, returnTo);
-          if (typeof body.orderId === "string") saveQuizReturn(window.sessionStorage, returnTo, Date.now(), body.orderId);
+          if (typeof body.orderId === "string") saveQuizReturn(window.sessionStorage, returnTo, Date.now(), body.orderId, fromLimit);
         }
       } catch { /* Returning to the question is a convenience; payment does not depend on it. */ }
       location.replace(body.url);
@@ -163,27 +173,32 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
     }
   }
   const trialTerms = trialDays > 0
-    ? <>初回{trialDays}日間無料（アカウント・カード<span className="whitespace-nowrap">各1回</span>）。<span className="whitespace-nowrap">無料が終わる日に{monthlyAmount}</span>、以後毎月{monthlyAmount}を自動更新。期間内の解約は請求なし。</>
+    ? <><strong>初回{trialDays}日間無料</strong>（アカウント・カード<span className="whitespace-nowrap">各1回</span>）。<span className="whitespace-nowrap">無料が終わる日に{monthlyAmount}</span>、以後毎月{monthlyAmount}を自動更新。期間内の解約は請求なし。</>
     : <>今日{monthlyAmount}、以後毎月{monthlyAmount}を自動更新。</>;
   const offeredDate = renewal === "exam" ? valid ? selectedDate : null : planDate ?? defaultSession?.date ?? null;
-  return <form onSubmit={submit} className="p3-page p3-limit mx-auto w-full max-w-md space-y-4 sm:py-4">
-    <div className="space-y-1"><h1 className="text-2xl font-bold">使う期間を選ぶ</h1><MonthlyPrice compact /></div>
-    {!ready && <div role="status" className="min-h-56 rounded-xl border border-border bg-card"><span className="sr-only">使う期間を読み込んでいます</span></div>}
+  return <form onSubmit={submit} className="p3-page p3-limit mx-auto w-full max-w-lg space-y-4 sm:py-4">
+    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <h1 className="text-xl font-bold sm:text-2xl">使う期間を選ぶ</h1>
+      <MonthlyPrice compact />
+    </div>
+    <ExamEndFields today={earliestDate} exam={dates ? dates.exam : exam} planDate={planDate} sessions={sessions} allowExam={!paused}
+      renewal={renewal} onRenewal={setChosenRenewal} dateOption={dateOption} onDateOption={setChosenDateOption}
+      manualDate={manualDate} onManualDate={setManualDate} disabled={pending} loading={!ready}
+      examTerms={<>{examPaymentTerms(offeredDate, quote, examFullMonth, trialDays)}{examFullMonth && "無料期間なし。"}</>} monthlyTerms={trialTerms} />
+    {!ready && <div role="status" className="h-14 rounded-xl bg-muted">
+      <span className="sr-only">使う期間を読み込んでいます</span>
+    </div>}
     {ready && <>
-      <ExamEndFields today={earliestDate} exam={dates?.exam} planDate={planDate} sessions={sessions} allowExam={!paused}
-        renewal={renewal} onRenewal={setChosenRenewal} dateOption={dateOption} onDateOption={setChosenDateOption}
-        manualDate={manualDate} onManualDate={setManualDate} disabled={pending}
-        examTerms={examPaymentTerms(offeredDate, quote, examFullMonth, trialDays)} monthlyTerms={trialTerms} />
       {error && <p role="alert" className="text-sm font-semibold text-destructive">{error.message}</p>}
       {error?.signIn
-        ? <Button asChild className="min-h-12 w-full"><Link href={`/auth/signin?switchAccount=1&callbackUrl=${encodeURIComponent(self)}`}>ログインし直す</Link></Button>
+        ? <Button asChild size="xl" className="min-h-14 w-full"><Link href={`/auth/signin?switchAccount=1&callbackUrl=${encodeURIComponent(self)}`}>ログインし直す</Link></Button>
         : <Button type="submit" disabled={pending || !canSubmit}
           aria-describedby={renewal === "exam" ? "exam-billing-summary" : renewal === "monthly" ? "monthly-billing-summary" : undefined}
-          className="h-auto min-h-12 w-full whitespace-normal py-2 disabled:opacity-100 disabled:bg-[#DDE4DC] disabled:text-[#44564C] dark:disabled:bg-primary-soft dark:disabled:text-primary-soft-foreground">
+          size="xl" className="min-h-14 w-full whitespace-normal px-4 py-3 transition-transform disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100">
           {pending ? "決済画面へ移動しています…" : !renewal ? "期間を選んでください" : !canSubmit ? "受験日を選んでください" : "決済へ進む"}
         </Button>}
       <MonthlyLegalLinks />
-      {error && !error.signIn && <Link href={fallback} className="text-sm underline">料金・契約の画面へ</Link>}
+      {error && !error.signIn && <Link href={fallback} className="study-link">料金・契約の画面へ</Link>}
     </>}
   </form>;
 }

@@ -15,7 +15,7 @@ import { posthogCapture } from "@/lib/posthog";
 import { nativeClient } from "@/mobile/shared/contracts";
 import { clearBatchQuestion } from "@/lib/study-plan/client";
 import { SignedOutOnly, useAccountStatus } from "@/components/account/AccountNavigation";
-import { recordExam } from "@/lib/me/records";
+import { practiceExam } from "@/lib/billing/practice-exam";
 
 const MAX_POOL = 80;
 import { getMockExamHistory } from "@/lib/mock-exam/storage";
@@ -87,18 +87,6 @@ export function QuizSession({
   }, [requiresGrant, retryQuestion]);
   const transitionHost = React.useRef<HTMLDivElement>(null);
   const navigating = React.useRef(false);
-  const reportedLimits = React.useRef(new Set<string>());
-  React.useEffect(() => {
-    // Count a successful final free grant or confirmed denial, never AI/rate errors.
-    if (!access || !["guest", "trial"].includes(access.kind) ||
-        (access.remaining !== 0 && accessError !== "daily_limit")) return;
-    if (accessError && accessError !== "daily_limit") return;
-    const key = access.resetAt;
-    if (reportedLimits.current.has(key)) return;
-    reportedLimits.current.add(key);
-    posthogCapture("practice_free_limit_reached", { exam, free_daily: access.freeDaily,
-      reset_at: access.resetAt, reason: accessError === "daily_limit" ? "denied" : "last_free_question" });
-  }, [access, accessError, exam]);
   // Layout timing prevents a paint at the old footer after the question collapses.
   React.useLayoutEffect(() => {
     if (!navigating.current) return;
@@ -290,8 +278,8 @@ export function QuizSession({
     const loginHref = `/auth/signin?callbackUrl=${encodeURIComponent(window.location.pathname + window.location.search)}`;
     if (accessError === "daily_limit") {
       return <div data-quiz-limit ref={transitionHost} tabIndex={-1} aria-label="本日の無料演習の終了" className="min-h-[100dvh] scroll-mt-24 outline-none">
-        <PracticeDailyLimit resumeHref={window.location.pathname + window.location.search} exam={exam === "search" ? recordExam(sessionIds[index]) : exam}
-          freeDaily={access?.freeDaily} onUnlocked={retryQuestion} />
+        <PracticeDailyLimit resumeHref={window.location.pathname + window.location.search} exam={practiceExam(sessionIds[index], exam) ?? (exam === "search" ? null : exam)}
+          sessionRemaining={sessionIds.length - index} freeDaily={access?.freeDaily} onUnlocked={retryQuestion} />
       </div>;
     }
     const checkingMembership = accessError === MEMBERSHIP_CHECK_PENDING;
