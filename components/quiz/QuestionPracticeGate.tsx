@@ -2,6 +2,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { fetchPracticeQuestion, PracticeRequestError } from "@/lib/billing/guest-client";
 import { PAYWALLED_CLASS, PAYWALLED_SELECTOR } from "@/lib/billing/paywall";
+import { RememberOfflineQuestion } from "@/components/offline/RememberOfflineQuestion";
+import type { OfflineQuestionLink } from "@/lib/pwa/offline-questions";
 import { PracticeDailyLimit } from "./PracticeTransition";
 
 /** Search and preview crawlers read the full page (declared as paywalled content in JSON-LD). */
@@ -19,7 +21,8 @@ const PAGE_PAYWALL_JSON_LD = JSON.stringify({ "@context": "https://schema.org", 
  * outcome (free gate off, paid, bonus, not a quota question, network error)
  * leaves the page as it is.
  */
-export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall = false, children }: { id: string; exam?: string; enabled: boolean; paper?: string; declarePaywall?: boolean; children: ReactNode }) {
+export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall = false, offlineLink, children }: { id: string; exam?: string; enabled: boolean; paper?: string; declarePaywall?: boolean; offlineLink?: OfflineQuestionLink; children: ReactNode }) {
+  const [granted, setGranted] = useState("");
   const [limited, setLimited] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [resumeHref, setResumeHref] = useState("/");
@@ -28,13 +31,14 @@ export function QuestionPracticeGate({ id, exam, enabled, paper, declarePaywall 
     setResumeHref(window.location.pathname + window.location.search);
     const controller = new AbortController();
     fetchPracticeQuestion(id, false, controller.signal, paper)
-      .then(() => setLimited(false))
+      .then(() => { if (!controller.signal.aborted) { setLimited(false); setGranted(id); } })
       .catch((error: unknown) => {
         if (!controller.signal.aborted) setLimited(error instanceof PracticeRequestError && error.code === "daily_limit");
       });
     return () => controller.abort();
   }, [id, enabled, paper, attempt]);
   return <>
+    {offlineLink && !limited && (!enabled || granted === id) && <RememberOfflineQuestion link={offlineLink} />}
     {declarePaywall && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: PAGE_PAYWALL_JSON_LD }} />}
     <div className={PAYWALLED_CLASS} hidden={limited}>{children}</div>
     {limited && <div role="region" aria-label="本日の無料演習の終了"><PracticeDailyLimit exam={exam} resumeHref={resumeHref} onUnlocked={() => setAttempt(n => n + 1)} /></div>}

@@ -1,5 +1,16 @@
-import { test, expect } from "./helpers/fixtures";
+import { test, expect, type Page } from "./helpers/fixtures";
 import { LS_KEYS } from "../../lib/storage/keys";
+
+async function waitForSaved(page: Page, path: string) {
+  await expect.poll(() => page.evaluate(questionPath => new Promise<boolean>(resolve => {
+    const channel = new MessageChannel();
+    channel.port1.onmessage = ({data}) => {
+      channel.port1.close();
+      resolve(data.includes(questionPath));
+    };
+    navigator.serviceWorker.controller!.postMessage({ type: "CHECK_QUESTIONS", paths: [questionPath] }, [channel.port2]);
+  }), path), {timeout: 30000}).toBe(true);
+}
 
 test("a previously visited real question remains readable offline in standalone", async ({ page, context }) => {
   await context.addInitScript(() => {
@@ -19,6 +30,7 @@ test("a previously visited real question remains readable offline in standalone"
     return false;
   }, path)).toBe(true);
   await page.goto("/");
+  await waitForSaved(page, path);
   await context.setOffline(true);
   await page.goto(path);
   await expect(choices).toBeVisible();
@@ -33,8 +45,56 @@ test("an offline fallback opened for the first time lists a newly visited questi
   await page.goto(path);
   await expect.poll(() => page.evaluate(({ key, path }) => (JSON.parse(localStorage.getItem(key) ?? "[]") as { href: string }[])
     .some(row => row.href === path), { key: LS_KEYS.offlineQuestions, path })).toBe(true);
+  await waitForSaved(page, path);
   await context.setOffline(true);
   await page.goto("/offline-test-unvisited");
   await expect(page.locator("h1", { hasText: "オフライン演習" })).toBeVisible();
   await expect(page.locator(`[aria-labelledby="offline-recent-heading"] a[href="${path}"]`)).toBeVisible();
+});
+
+test("grades two saved questions after optional chunks are evicted and hides an evicted figure", async ({ page, context }) => {
+  const paths = ["/q/ap/2023-spring/am/q1", "/q/ap/2023-spring/am/q2"];
+  await page.goto("/");
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  for (const path of paths) {
+    await page.goto(path);
+    await waitForSaved(page, path);
+  }
+  const figure = "/questions/ipa-archive/2023r05h_ap_am-q2.webp";
+  await context.setOffline(true);
+  // Drop JS absent from both documents (including idle-only chunks).
+  await page.evaluate(async paths => {
+    const html = (await Promise.all(paths.map(async path => (await caches.match(path))!.text()))).join("");
+    for (const name of (await caches.keys()).filter(n => n.startsWith("ipa-quiz-static-"))) {
+      const cache = await caches.open(name);
+      for (const request of await cache.keys()) {
+        const file = new URL(request.url).pathname.split("/").pop()!;
+        if (file.endsWith(".js") && !html.includes(file)) await cache.delete(request);
+      }
+    }
+  }, paths);
+  const cold = await context.newPage();
+  await cold.goto(paths[0]);
+  for (const [i,path] of paths.entries()) {
+    await expect(cold).toHaveURL(new RegExp(path+"$"));
+    await expect(cold.getByText("オフライン中", {exact:false}).first()).toBeVisible();
+    if (i === 1) {
+      const image = cold.locator(`img[src="${figure}"]`).first();
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(()=>image.evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    }
+    await cold.getByRole("radio").first().click();
+    await expect(cold.getByRole("group",{name:"採点結果"})).toBeVisible();
+    await expect(cold.locator("#explanation")).toBeVisible();
+    if (i === 0) await cold.locator(`a[href="${paths[1]}"]`).filter({hasText:"次の問題"}).first().click();
+  }
+  expect(await cold.evaluate(async figure => {
+    for (const name of await caches.keys()) {
+      if (name.startsWith("ipa-quiz-figures-") && await (await caches.open(name)).delete(figure)) return true;
+    }
+    return false;
+  }, figure)).toBe(true);
+  await cold.goto("/offline");
+  await expect(cold.locator(`a[href="${paths[0]}"]`).first()).toBeVisible();
+  await expect(cold.locator(`a[href="${paths[1]}"]`)).toHaveCount(0);
 });

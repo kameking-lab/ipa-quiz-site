@@ -15,7 +15,8 @@ export function useNativeQuestionGrant(id?: string, paper?: string, cacheOnlineG
     const refresh=()=>{grantedIds.current.clear();setPermission({id:"",allowed:false,error:""});setAttempt(n=>n+1);};
     window.addEventListener("mobile:entitlement-changed",refresh);
     window.addEventListener("mobile:offline-rights-changed",refresh);
-    return()=>{window.removeEventListener("mobile:entitlement-changed",refresh);window.removeEventListener("mobile:offline-rights-changed",refresh);};
+    if (location.protocol === "capacitor:") window.addEventListener("mobile:lease-renewed",refresh);
+    return()=>{window.removeEventListener("mobile:lease-renewed",refresh);window.removeEventListener("mobile:entitlement-changed",refresh);window.removeEventListener("mobile:offline-rights-changed",refresh);};
   },[]);
   useEffect(()=>{
     if (!nativeClient() || !id) return;

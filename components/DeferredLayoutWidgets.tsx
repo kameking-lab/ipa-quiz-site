@@ -1,37 +1,37 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { OfflineIndicator } from "@/components/offline/OfflineIndicator";
 import { useEffect, useState } from "react";
 import { cleanupDeadOnboardingKeys } from "@/lib/onboarding/state";
 
 // Layout-level widgets that are not part of the LCP. Loaded on idle / after first paint
 // to keep the critical path lean and improve INP.
+// Optional chunks can be evicted independently. An import failure must not
+// propagate to the route boundary and unmount the exercise.
+const omitWidget = () => () => null;
 const KeyboardShortcutsHelp = dynamic(
-  () => import("@/components/KeyboardShortcutsHelp").then((m) => m.KeyboardShortcutsHelp),
+  () => import("@/components/KeyboardShortcutsHelp").then((m) => m.KeyboardShortcutsHelp, omitWidget),
   { ssr: false },
 );
 const StreakTracker = dynamic(
-  () => import("@/lib/streak/StreakTracker").then((m) => m.StreakTracker),
+  () => import("@/lib/streak/StreakTracker").then((m) => m.StreakTracker, omitWidget),
   { ssr: false },
 );
 const BadgeTracker = dynamic(
-  () => import("@/components/motivation/BadgeTracker").then((m) => m.BadgeTracker),
-  { ssr: false },
-);
-const OfflineIndicator = dynamic(
-  () => import("@/components/offline/OfflineIndicator").then((m) => m.OfflineIndicator),
+  () => import("@/components/motivation/BadgeTracker").then((m) => m.BadgeTracker, omitWidget),
   { ssr: false },
 );
 const PetCloudSync = dynamic(
-  () => import("@/components/pet/PetCloudSync").then((m) => m.PetCloudSync),
+  () => import("@/components/pet/PetCloudSync").then((m) => m.PetCloudSync, omitWidget),
   { ssr: false },
 );
 const CloudSyncAutoSync = dynamic(
-  () => import("@/components/sync/CloudSyncAutoSync").then((m) => m.CloudSyncAutoSync),
+  () => import("@/components/sync/CloudSyncAutoSync").then((m) => m.CloudSyncAutoSync, omitWidget),
   { ssr: false },
 );
 const Toaster = dynamic(
-  () => import("@/components/ui/Toaster").then((m) => m.Toaster),
+  () => import("@/components/ui/Toaster").then((m) => m.Toaster, omitWidget),
   { ssr: false },
 );
 

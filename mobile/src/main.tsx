@@ -5,8 +5,8 @@ import { ExamQuestionPlayer } from "@/components/exam-library/exam-question-play
 import type { ExamQuestion } from "@/lib/exam-library-model";
 import type { CatalogEntry } from "../shared/contracts";
 import type {Material} from "../shared/material-types";
-import { filterQuestions } from "@/lib/questions/filter";
-import { deriveSessionPool } from "@/lib/questions/session-pool";
+import { savedPool, materialTarget, isMaterialList, restoreSavedSession } from "./saved-study";
+import { useVerifiedDownloads } from "./useVerifiedDownloads";
 import { createHistoryStore } from "@/lib/storage/history";
 import { startSession } from "@/lib/motivation/session";
 import type { Question, QuizMode } from "@/lib/questions/types";
@@ -14,6 +14,7 @@ import { downloads, type DownloadIndex } from "./downloads";
 import { hydrateImages } from "./images";
 import { persistStudy, restoreStudy, studyOwner } from "./portable-storage";
 import { isOnline, observeConnection, observeReminderTap, setReminder } from "./platform";
+import { reminderDestination } from "./reminder-target";
 import { observeStudyReminderTap, refreshStudyReminders } from "./study-reminders";
 import { observeLogin } from "./login";
 import { refreshDeviceRights } from "./refresh-rights";
@@ -44,17 +45,24 @@ const onlineHref=(e:CatalogEntry)=>e.href??(e.code.startsWith("library.")?`/e-le
 const primaryButton="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-4 text-base font-semibold text-primary-foreground disabled:opacity-50";
 const secondaryButton="inline-flex min-h-11 items-center justify-center rounded-xl border border-border bg-background px-4 text-sm font-medium disabled:opacity-50";
 const field="min-h-11 w-full rounded-xl border border-border bg-background px-3";
-function App({ offlineFallback = false }: { offlineFallback?: boolean }) {
+function App({ offlineFallback, reminder }: { offlineFallback: boolean; reminder: string }) {
   const event = useHomeEvent();
-  const [saved,setSaved]=useState<DownloadIndex>({}),[notice,setNotice]=useState(offlineFallback?"オフラインです。保存した問題と通知はここで使えます。":"");
+  const [saved,setSaved]=useState<DownloadIndex>({}),[notice,setNotice]=useState(offlineFallback?"オフラインです。":"");
   const [online,setOnline]=useState(typeof navigator==="undefined"?true:navigator.onLine),[busy,setBusy]=useState(false);
-  const [mode,setMode]=useState<QuizMode>("random"),[year,setYear]=useState(""),[category,setCategory]=useState(""),[session,setSession]=useState("");
-  const [pool,setPool]=useState<Question[]>([]),[index,setIndex]=useState(0),[question,setQuestion]=useState<Question|null>(null);
+  const [mode,setMode]=useState<QuizMode>(reminder === "/review" ? "review" : "random"),[year,setYear]=useState(""),[category,setCategory]=useState(""),[session,setSession]=useState("");
+  const [pool,setPool]=useState<Question[]>([]),[index,setIndex]=useState(0);
   const [library,setLibrary]=useState<{entry:CatalogEntry;questions:ExamQuestion[]}|null>(null);
   const [materials,setMaterials]=useState<Material[]>([]),[materialIndex,setMaterialIndex]=useState(0);
+  const [packOwner,setPackOwner]=useState<string|null>(null);
   const [owner,setOwner]=useState<string|null>(null),[time,setTime]=useState("20:00");
   const [ready,setReady]=useState(false);
   const [query,setQuery]=useState(""),[selected,setSelected]=useState<CatalogEntry|null>(null);
+  const studying=!!(materials.length || library || pool.length);
+  const verified = useVerifiedDownloads(saved, packOwner, ready && !studying && !busy, selected?.code);
+  const selection = selected && verified(selected.code);
+  const available = selection?.questions;
+  const matchCount = useMemo(() => available ? savedPool(available,mode,year,category,session).length : undefined,
+    [available,mode,year,category,session]);
   const ownerRef=useRef<string|null>(null),readyRef=useRef(false),reading=useRef(false),running=useRef(false);
   // False when the study snapshot could not be read: never overwrite it then.
   const persistAllowed=useRef(true);
@@ -67,27 +75,40 @@ function App({ offlineFallback = false }: { offlineFallback?: boolean }) {
     let disposed=false; const disposers:Array<()=>void>=[];
     const keep=(dispose:()=>void)=>{ if(disposed) dispose(); else disposers.push(dispose); };
     keep(observePetStudyWrites(()=>({ready:readyRef.current&&persistAllowed.current,owner:ownerRef.current}),e=>setNotice(String(e))));
-    const markReady=(id:string|null)=>{ if(!disposed){ownerRef.current=id;readyRef.current=true;setOwner(id);setReady(true);} };
     void downloads.list().then(v=>{ if(!disposed) setSaved(v); }).catch(log("saved index"));
-    void downloads.rights().then(async r=>{
-      const id=await studyOwner(r?.access.userId??null);await restoreStudy(id);markReady(id);
-    }).catch(error=>{
-      // The app must stay usable: study online, but do not overwrite history we could not read.
-      log("study restore")(error);persistAllowed.current=false;markReady(null);
-      if(!disposed)setNotice("この端末の学習履歴を読み込めませんでした。問題は解けますが、端末内の履歴は更新されません。");
+    void downloads.rights()
+      .then(rights => restoreSavedSession(rights?.access.userId ?? null))
+      .catch(error => ({owner:null, packOwner:null, canPersist:false as const, error}))
+      .then(session => {
+        if (disposed) return;
+        persistAllowed.current = session.canPersist;
+        if (!session.canPersist) {
+          log("study restore")(session.error);
+          setNotice("この端末の学習履歴を読み込めませんでした。問題は解けますが、端末内の履歴は更新されません。");
+        }
+        ownerRef.current = session.owner;
+        readyRef.current = true;
+        setOwner(session.owner);
+        setPackOwner(session.packOwner);
+        setReady(true);
+      });
+    const saveAnswer = () => queueMicrotask(() => {
+      if (readyRef.current && reading.current) void persist(ownerRef.current).catch(log("persist answer"));
     });
+    window.addEventListener("study-plan:changed", saveAnswer);
+    keep(() => window.removeEventListener("study-plan:changed", saveAnswer));
     void observeConnection(setOnline).then(keep).catch(log("network status"));
-    void observeReminderTap(()=>{ setPool([]);setLibrary(null);setMaterials([]);setQuestion(null);setMode("review"); }).then(keep).catch(log("reminder listener"));
+    void observeReminderTap(()=>{ setPool([]);setLibrary(null);setMaterials([]);setMode("review"); }).then(keep).catch(log("reminder listener"));
     if(Capacitor.isNativePlatform()) {
       void observeLogin(ORIGIN,e=>setNotice(String(e))).then(keep).catch(log("login listener"));
       void NativeApp.addListener("appStateChange",s=>{
         if(s.isActive)void refreshStudyReminders().catch(log("study reminders"));
         if(!readyRef.current)return;
         if(!s.isActive)void persistLeaving(ownerRef.current).catch(log("persist study"));
-        else void refreshDeviceRights().then(()=>{if(reading.current)return downloads.authorize();}).catch(e=>{setPool([]);setQuestion(null);setLibrary(null);setMaterials([]);setNotice(String(e));});
+        else void refreshDeviceRights().then(()=>{if(reading.current)return downloads.authorize();}).catch(e=>{setPool([]);setLibrary(null);setMaterials([]);setNotice(String(e));});
       }).then(h=>keep(()=>{ void h.remove(); })).catch(log("app state listener"));
     }
-    const home=()=>{setPool([]);setQuestion(null);setLibrary(null);setMaterials([]);};window.addEventListener("mobile:home",home);
+    const home=()=>{setPool([]);setLibrary(null);setMaterials([]);};window.addEventListener("mobile:home",home);
     window.addEventListener("mobile:offline-rights-changed",home);
     const deleted=()=>{readyRef.current=false;ownerRef.current=null;home();};window.addEventListener("mobile:account-deleted",deleted);
     const timer=setInterval(()=>{
@@ -98,18 +119,17 @@ function App({ offlineFallback = false }: { offlineFallback?: boolean }) {
     return()=>{window.removeEventListener("mobile:account-deleted",deleted);disposed=true;disposers.forEach(d=>d());clearInterval(timer);window.removeEventListener("mobile:home",home);window.removeEventListener("mobile:offline-rights-changed",home);};
   },[]);
   useEffect(()=>{
-    if(online&&ready)void refreshDeviceRights().catch(e=>{setPool([]);setQuestion(null);setLibrary(null);setMaterials([]);setNotice(String(e));});
+    if(online&&ready)void refreshDeviceRights().catch(e=>{setPool([]);setLibrary(null);setMaterials([]);setNotice(String(e));});
   },[online,ready]);
-  useEffect(()=>{
-    let cancelled=false;setQuestion(null);
-    const current=pool[index]; if(!current)return;
-    void downloads.authorize().then(()=>hydrateImages(current)).then(q=>{ if(!cancelled)setQuestion(q); }).catch(e=>{ if(!cancelled){setPool([]);setNotice(String(e));} });
-    return()=>{cancelled=true;};
-  },[pool,index]);
   const results=useMemo(()=>{
     const q=query.trim().toLowerCase();
-    return q?EXAMS.filter(e=>e.name.toLowerCase().includes(q)||e.code.toLowerCase().includes(q)):EXAMS;
-  },[query]);
+    const items = EXAMS.filter(e=>!q || e.name.toLowerCase().includes(q) || e.code.toLowerCase().includes(q));
+    // The server can publish a new paper before the app's next catalog update.
+    for (const {entry} of Object.values(saved)) {
+      if (!EXAMS.some(e=>e.code===entry.code) && (!q || entry.name.toLowerCase().includes(q) || entry.code.toLowerCase().includes(q))) items.push(entry);
+    }
+    return items.sort((a,b)=>Number(!!saved[b.code])-Number(!!saved[a.code]));
+  },[query,saved]);
   async function run(fn:()=>Promise<void>) {
     if(running.current)return;
     if(!readyRef.current){setNotice("学習履歴を準備しています。少し待ってからお試しください。");return;}
@@ -117,62 +137,86 @@ function App({ offlineFallback = false }: { offlineFallback?: boolean }) {
   }
   async function begin(code:string) {
     await refreshDeviceRights();
-    if(code.startsWith("material.")) {
-      setMaterials(await hydrateImages(await downloads.load<Material>(code)));setMaterialIndex(0);return;
-    }
-    if(code.startsWith("library.")) {
-      const entry=EXAMS.find(e=>e.code===code)!;
-      const questions=await hydrateImages(await downloads.load<ExamQuestion>(code));
-      setLibrary({entry,questions});return;
-    }
-    const questions=await downloads.load(code);
-    const filtered=filterQuestions(questions,{ mode,year:year?Number(year):undefined,category:category||undefined,session:session as Question["session"]||undefined,inOrder:mode==="year" },history);
-    const ids=deriveSessionPool(filtered.map(q=>q.id),mode,Object.fromEntries(filtered.map(q=>[q.id,q.category])));
-    const byId=new Map(filtered.map(q=>[q.id,q]));
-    const next=ids.map(id=>byId.get(id)!);
-    if(!next.length)throw new Error("条件に合う問題がありません。");
-    startSession(mode);setPool(next);setIndex(0);
+    const {questions, file} = await downloads.open<Question | Material | ExamQuestion>(code);
+    if (file.owner !== packOwner) throw new Error("会員状態を再確認してください。");
+    const material = code.startsWith("material."), paper = code.startsWith("library.");
+    const rows = material || paper ? questions : savedPool(questions as Question[],mode,year,category,session);
+    if (!rows.length) throw new Error("条件に合う問題がありません。");
+    const local = await hydrateImages(rows, file.assets);
+    if ((await downloads.authorize()).access.userId !== packOwner) throw new Error("会員状態を再確認してください。");
+    if (material) { setMaterials(local as Material[]); setMaterialIndex(0); return; }
+    if (paper) { setLibrary({entry:file.entry, questions:local as ExamQuestion[]}); return; }
+    startSession(mode);setPool(local as Question[]);setIndex(0);
+  }
+  function moveMaterial(next: number) {
+    void run(async () => {
+      await downloads.authorize();
+      setMaterialIndex(next);
+      window.scrollTo(0, 0);
+    });
   }
   async function openOnline(path="/") {
     // History hand-off must not block studying: log and continue online.
     await persistLeaving(owner).catch(log("persist before online"));
     location.assign(ORIGIN+path);
   }
-  const studying=!!(materials.length||library?.entry.paper||pool.length);
-  const toList=()=>{setPool([]);setQuestion(null);setLibrary(null);setMaterials([]);setSelected(null);};
+
+  const toList=()=>{setPool([]);setLibrary(null);setMaterials([]);setSelected(null);};
   const header=<header className="native-header">
     <strong className="text-lg font-bold tracking-tight">過去問AI</strong>
     <span className={`rounded-full px-2 py-0.5 text-xs ${online?"bg-primary/10 text-primary":"bg-muted text-muted-foreground"}`}>{online?"オンライン":"オフライン"}</span>
     {studying||selected
       ? <button className={`${secondaryButton} ml-auto`} onClick={toList}>資格一覧</button>
+      : reminder !== "/" ? <button className={`${secondaryButton} ml-auto`} disabled={!online || busy} onClick={()=>void run(()=>openOnline(reminder))}>{reminder === "/review" ? "オンラインで復習" : reminder.includes("?plan=")?"学習計画を開く":"今日の問題を開く"}</button>
       : offlineFallback||!online
         ? <button className={`${secondaryButton} ml-auto`} onClick={()=>{try{sessionStorage.removeItem(HANDOFF_KEY);}catch{/* best effort */}location.replace(ORIGIN+"/");}}>オンラインで開く</button>
         : <button className={`${secondaryButton} ml-auto`} onClick={()=>void run(()=>openOnline("/settings#app-settings"))}>会員・設定</button>}
   </header>;
   const status=notice&&<p role="status" className="native-notice">{notice}</p>;
-  if(materials.length) return <>{header}{status}<div className="native-shell"><label className="flex flex-col gap-1">保存した問題<select className={field} value={materialIndex} onChange={e=>setMaterialIndex(Number(e.target.value))}>{materials.map((m,i)=><option key={m.id} value={i}>{m.title}</option>)}</select></label><Suspense fallback={<p>表示を準備しています…</p>}><MaterialReader material={materials[materialIndex]}/></Suspense></div></>;
+  if(materials.length) return <>{header}{status}<div className="native-shell" onClickCapture={event=>{
+    const anchor = (event.target as Element).closest("a[href]");
+    if (!anchor) return;
+    const next = materialTarget(anchor.getAttribute("href")!, materials);
+    if (next >= 0) {
+      event.preventDefault();
+      moveMaterial(next);
+    } else if (isMaterialList(anchor.getAttribute("href")!, materials[materialIndex])) {
+      event.preventDefault();
+      const list = document.getElementById("saved-material");
+      list?.scrollIntoView({block:"center"});
+      list?.focus();
+    }
+  }}><label className="flex flex-col gap-1">保存した問題<select id="saved-material" className={field} disabled={busy} value={materialIndex} onChange={e=>moveMaterial(Number(e.target.value))}>{materials.map((m,i)=><option key={m.id} value={i}>{m.title}</option>)}</select></label><Suspense fallback={<p>表示を準備しています…</p>}><MaterialReader key={materials[materialIndex].id} material={materials[materialIndex]}/></Suspense></div></>;
   if(library?.entry.paper) return <>{header}{status}<div className="native-shell"><ExamQuestionPlayer examId={library.entry.paper.id} examTitle={library.entry.name} pdfUrl={library.entry.paper.pdfUrl} indexUrl={library.entry.paper.indexUrl} questions={library.questions}/></div></>;
-  if(pool.length) return <>{header}{status}<p className="native-shell-note">有料会員の保存済み問題を使用中。AI・クラウド同期はオンライン画面で利用できます。</p><div className="native-quiz"><QuizPlayer question={question} index={index} total={pool.length} mode={mode} exam={pool[index]?.exam} backHref="/" onNext={()=>{
-      void run(async()=>{await downloads.authorize();await persist(owner);if(index+1>=pool.length){setPool([]);setQuestion(null);setNotice("演習が終わりました。");}else setIndex(i=>i+1);});
-    }}/></div></>;
+  if(pool.length) return <>{header}{status}<div className="native-quiz">
+    <QuizPlayer question={pool[index]} index={index} total={pool.length} mode={mode} exam={pool[index].exam}
+      backHref="/" onFinish={()=>void persist(owner).catch(log("persist result"))}
+      onNext={()=>void run(async()=>{
+        await downloads.authorize();
+        void persist(owner).catch(log("persist study"));
+        setIndex(i=>i+1);
+      })}/>
+  </div></>;
   if(selected) {
-    const e=selected,isSaved=!!saved[e.code],quiz=!e.code.startsWith("library.")&&!e.code.startsWith("material.");
+    const e=selected,hasFile=!!saved[e.code],quiz=!e.code.startsWith("library.")&&!e.code.startsWith("material.");
+    const count = matchCount ?? selection?.count;
+    const groupSize = Object.values(saved).filter(s => s.entry.qualification && s.entry.qualification === e.qualification).length;
     return <>{header}{status}<main className="native-main space-y-5" data-mobile-ready={ready}>
-      <div><h1 className="text-2xl font-bold leading-snug">{e.name}</h1><p className="text-sm text-muted-foreground">{e.count.toLocaleString()}問{isSaved?" · 保存済み":""}</p></div>
+      <div><h1 className="text-2xl font-bold leading-snug">{e.name}</h1><p className="text-sm text-muted-foreground">{(count ?? e.count).toLocaleString()}問{selection && count ? " · 保存済み" : ""}</p></div>
       <div className="space-y-3">
-        {isSaved
-          ? <><button className={primaryButton} disabled={busy} onClick={()=>void run(()=>begin(e.code))}>保存問題で学習</button><button className={`${secondaryButton} w-full`} disabled={busy} onClick={()=>void run(()=>openOnline(onlineHref(e)))}>オンラインで解く</button></>
+        {hasFile
+          ? <><button className={primaryButton} disabled={!ready || busy || count === 0} onClick={()=>void run(()=>begin(e.code))}>{busy ? "教材を確認中…" : "保存問題で学習"}</button><button className={`${secondaryButton} w-full`} disabled={busy} onClick={()=>void run(()=>openOnline(onlineHref(e)))}>オンラインで解く</button></>
           : <button className={primaryButton} disabled={busy} onClick={()=>void run(()=>openOnline(onlineHref(e)))}>問題を解く</button>}
-        <p className="text-sm text-muted-foreground">{isSaved?"保存問題は通信なしで解けます。":online?"ログイン不要で1日10問まで無料です。":"オフラインです。通信できる場所で解けます。"}</p>
+        <p className="text-sm text-muted-foreground">{selection ? count === 0 ? "条件に合う問題がありません。" : `オフラインで利用可能 · ${new Date(selection.until).toLocaleString("ja-JP")}まで` : hasFile ? "" : online?"ログイン不要で1日10問まで無料です。":"オフラインです。通信できる場所で解けます。"}</p>
       </div>
-      {isSaved&&quiz&&<details className="native-card"><summary className="native-summary">出題条件（保存問題）</summary><div className="grid grid-cols-2 gap-3 pb-3">
+      {hasFile&&quiz&&<details className="native-card"><summary className="native-summary">出題条件（保存問題）</summary><div className="grid grid-cols-2 gap-3 pb-3">
         <label className="flex flex-col gap-1 text-sm">モード<select className={field} value={mode} onChange={ev=>setMode(ev.target.value as QuizMode)}>{[["random","ランダム"],["year","年度別"],["topic","分野別"],["review","復習"],["unanswered","未回答"],["weakness","苦手"]].map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label>
         <label className="flex flex-col gap-1 text-sm">年度<input className={field} inputMode="numeric" placeholder="すべて" value={year} onChange={ev=>setYear(ev.target.value)}/></label>
         <label className="flex flex-col gap-1 text-sm">分野<input className={field} placeholder="すべて" value={category} onChange={ev=>setCategory(ev.target.value)}/></label>
         <label className="flex flex-col gap-1 text-sm">科目<input className={field} placeholder="例 am / pm" value={session} onChange={ev=>setSession(ev.target.value)}/></label>
       </div></details>}
       <div className="native-card"><QualificationCardActions code={e.qualification ?? e.code}/></div>
-      {isSaved&&<button className={secondaryButton} disabled={busy} onClick={()=>void run(async()=>{await downloads.removeQualification(e.code);setSaved(await downloads.list());})}>保存を削除</button>}
+      {hasFile&&<button className={secondaryButton} disabled={busy} onClick={()=>void run(async()=>{await downloads.removeQualification(e.code);setSaved(await downloads.list());})}>{groupSize > 1 ? `この資格の${groupSize}教材を削除` : "保存を削除"}</button>}
     </main></>;
   }
   return <>{header}{status}<main className="native-main space-y-6" data-mobile-ready={ready}>
@@ -188,8 +232,8 @@ function App({ offlineFallback = false }: { offlineFallback?: boolean }) {
       <h2 id="pick-title" className="text-lg font-bold">資格を選んで始める</h2>
       <input type="search" aria-label="資格名で探す" className={field} placeholder="資格名で探す（例：宅建、ITパスポート）" value={query} onChange={e=>setQuery(e.target.value)}/>
       {!query&&<div className="grid grid-cols-2 gap-2">{POPULAR.map(code=>EXAMS.find(e=>e.code===code)).filter((e):e is CatalogEntry=>!!e).map(e=><button key={e.code} className="native-pick" onClick={()=>setSelected(e)}>{e.name}</button>)}</div>}
-      <h3 className="pt-2 text-sm font-semibold text-muted-foreground">{query?`検索結果 ${results.length}件`:`すべての資格（${EXAMS.length}）`}</h3>
-      <ul className="native-list">{results.map(e=><li key={e.code}><button className="native-exam" onClick={()=>setSelected(e)}><span className="min-w-0 flex-1 break-words">{e.name}</span><span className="shrink-0 text-xs text-muted-foreground">{saved[e.code]?"保存済み · ":""}{e.count.toLocaleString()}問</span></button></li>)}</ul>
+      <h3 className="pt-2 text-sm font-semibold text-muted-foreground">{query?`検索結果 ${results.length}件`:`すべての資格（${results.length}）`}</h3>
+      <ul className="native-list">{results.map(e=><li key={e.code}><button className="native-exam" onClick={()=>setSelected(e)}><span className="min-w-0 flex-1 break-words">{e.name}</span><span className="shrink-0 text-xs text-muted-foreground">{verified(e.code)?"保存済み · ":""}{(verified(e.code)?.count ?? e.count).toLocaleString()}問</span></button></li>)}</ul>
       {!results.length&&<p className="text-sm text-muted-foreground">該当する資格がありません。</p>}
     </section>
     <section aria-labelledby="reminder-title" className="native-card space-y-3">
@@ -199,7 +243,7 @@ function App({ offlineFallback = false }: { offlineFallback?: boolean }) {
     </section>
     <details className="native-card"><summary className="native-summary">その他の機能</summary><div className="space-y-5 pb-3">
       <div className="space-y-2"><h2 className="text-sm font-semibold">オンラインの学習機能</h2><div className="grid grid-cols-2 gap-2">{ONLINE_MENU.map(([path,label])=><button key={path} className={secondaryButton} onClick={()=>void run(()=>openOnline(path))}>{label}</button>)}</div></div>
-      <div className="space-y-1"><h2 className="text-sm font-semibold">保存済みの問題（有料会員）</h2><p className="text-sm text-muted-foreground">資格別の事前ダウンロードは有料会員専用です。「会員・設定」から保存できます。失効後は保存問題を利用できません。</p></div>
+      <div className="space-y-1"><h2 className="text-sm font-semibold">問題の事前保存（有料会員）</h2><p className="text-sm text-muted-foreground">資格別の事前ダウンロードは有料会員専用です。「会員・設定」から保存できます。失効後は保存問題を利用できません。</p></div>
       <div className="space-y-1"><h2 className="text-sm font-semibold">この端末の学習履歴</h2><p className="text-sm">{stats.total}問 · 正解{stats.correct}問 · 正答率{stats.accuracy}%</p><ol className="space-y-1 text-xs text-muted-foreground">{history.getAllEntries().slice(-20).reverse().map((a,i)=><li key={`${a.at}-${i}`} className="break-all">{a.correct?"正解":"誤答"} · {a.id} · {new Date(a.at).toLocaleString("ja-JP")}</li>)}</ol></div>
       <button className={secondaryButton} onClick={()=>void run(async()=>{await Share.share({title:"過去問AI",text:`累計${stats.total}問を学習しました`,url:ORIGIN});})}>学習結果を共有</button>
     </div></details>
@@ -253,11 +297,12 @@ async function start() {
   installHomeScene(homeSceneForHour);
   initHomeEventLayout();
   // A notification can launch the bundled document before the online UI exists.
-  let booting = true;
-  let destination = "/";
+  let root: ReturnType<typeof createRoot> | null = null;
+  const renderLocal = () => root?.render(<StartupBoundary><App reminder={destination} offlineFallback={recentHandoffFailed()}/></StartupBoundary>);
+  let destination = reminderDestination(location.search);
   void observeStudyReminderTap(path => {
-    if (booting) destination = path;
-    else location.replace(ORIGIN + path);
+    destination = path;
+    renderLocal();
   }).catch(log("study reminder tap"));
   // Install native ad-host blocking before any UI/deep-link can leave the shell.
   // Never rejects: on failure ads simply stay disabled.
@@ -271,14 +316,13 @@ async function start() {
   await step("pet support",installNativePetSupport);
   // index.html's boot splash (Chihuahua on the launch-screen colour) stays up
   // until the web home replaces the page; the offline shell renders over it.
-  if (await shouldOpenWebHome() || destination !== "/") {
-    await openWebHome(() => { booting = false; return destination; });
+  if (await shouldOpenWebHome()) {
+    await openWebHome(() => destination);
     return;
   }
-  booting = false;
   void refreshStudyReminders().catch(log("study reminders"));
-  const root = createRoot(document.getElementById("root")!);
-  root.render(<StartupBoundary><App offlineFallback={recentHandoffFailed()}/></StartupBoundary>);
+  root = createRoot(document.getElementById("root")!);
+  renderLocal();
 }
 void start().catch(error => {
   log("startup")(error);

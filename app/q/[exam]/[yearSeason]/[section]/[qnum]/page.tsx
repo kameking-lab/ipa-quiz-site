@@ -44,8 +44,8 @@ import { questionSearchText, searchExcerpt } from "@/lib/seo/question-search-tex
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { hasCuratedLearningRelations } from "@/lib/term-relations/curated-origins";
 import { QuestionPageAnswerCard } from "@/components/quiz/QuestionAnswerCard";
-import { RememberOfflineQuestion } from "@/components/offline/RememberOfflineQuestion";
-import { offlineQuestionLink } from "@/lib/pwa/offline-questions";
+import { OfflineStudyLink } from "@/components/offline/RememberOfflineQuestion";
+import { offlineQuestionLink, questionAssets } from "@/lib/pwa/offline-questions";
 import { DescriptiveAnswerCard } from "@/components/quiz/DescriptiveAnswerCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { QuestionVideoExplanation } from "@/components/youtube/VideoExplanations";
@@ -290,9 +290,8 @@ export default async function QuestionPage({
       {next && (
         <link rel="next" href={`${SITE_BASE_URL}${questionPagePath(next)}`} />
       )}
-    <main data-study-presence-exam={q.exam} className={`${styles.questionPage} p3-page p3-question study-column`}>
+    <main data-offline-assets={practiceReady ? questionAssets(q) : undefined} data-study-presence-exam={q.exam} className={`${styles.questionPage} p3-page p3-question study-column`}>
       <JsonLd data={jsonLd} />
-      <RememberOfflineQuestion link={offlineQuestionLink(q)} />
 
       {/* Breadcrumb — no viewport prefetch: rarely clicked, and each prefetch
           downloads another page's RSC payload on every question view. */}
@@ -380,7 +379,7 @@ export default async function QuestionPage({
       {/* Question, answer and explanation: past the shared daily free 10 a person
           sees the limit screen here instead (crawlers keep the full text; the
           part is declared paywalled in JSON-LD — flexible sampling). */}
-      <QuestionPracticeGate id={q.id} exam={q.exam} enabled={gateEnabled ?? false}>
+      <QuestionPracticeGate id={q.id} exam={q.exam} enabled={gateEnabled ?? false} offlineLink={practiceReady ? offlineQuestionLink(q) : undefined}>
       <section
         aria-label="問題文"
         data-auto-ad-keep-clear="question-body"
@@ -420,7 +419,7 @@ export default async function QuestionPage({
       </QuestionPracticeGate>
 
       <nav aria-label="解説のあとに学ぶ" className="mt-4 print:hidden">
-        <Link href={nextHref} prefetch={false} className="study-link">{nextLabel}</Link>
+        <OfflineStudyLink href={nextHref} className="study-link">{nextLabel}</OfflineStudyLink>
       </nav>
 
       <details className="my-6 border-y border-hairline print:hidden">
@@ -469,12 +468,12 @@ export default async function QuestionPage({
 
       <nav aria-label="問題ナビ" className={`${styles.navigation} fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-card print:hidden`}>
         <div className="mx-auto flex w-full max-w-[44rem] items-center gap-2 px-4 py-2">
-          {prev && <Link href={questionPagePath(prev)} prefetch={false} className="study-focus flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1 rounded-xl border border-input px-2.5 text-sm hover:bg-muted">
+          {prev && <OfflineStudyLink href={questionPagePath(prev)} previous className="study-focus flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1 rounded-xl border border-input px-2.5 text-sm hover:bg-muted">
             <ArrowLeft aria-hidden="true" className="size-4 shrink-0" /> 前の問題へ
-          </Link>}
-          <Link href={nextHref} prefetch={false} className={`${styles.next} study-focus flex min-w-0 flex-1 items-center justify-between gap-2 px-3 py-2 text-sm font-semibold`}>
+          </OfflineStudyLink>}
+          <OfflineStudyLink href={nextHref} className={`${styles.next} study-focus flex min-w-0 flex-1 items-center justify-between gap-2 px-3 py-2 text-sm font-semibold`}>
             {nextLabel}<ArrowRight aria-hidden="true" className="size-5 shrink-0" />
-          </Link>
+          </OfflineStudyLink>
         </div>
       </nav>
 

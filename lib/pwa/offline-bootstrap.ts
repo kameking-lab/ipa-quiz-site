@@ -1,3 +1,4 @@
+import { cachedQuestionPaths } from "./question-cache";
 import { LS_KEYS } from "@/lib/storage/keys";
 
 // An HTML-only install has no copy of the offline page's Next.js chunk yet.
@@ -5,10 +6,10 @@ import { LS_KEYS } from "@/lib/storage/keys";
 export function offlineBootstrap() {
   return `(${showSavedLinks.toString()})(${JSON.stringify([
     LS_KEYS.offlineQuestions, LS_KEYS.history, LS_KEYS.bookmarks, LS_KEYS.lastQuestion,
-  ])});`;
+  ])}, ${cachedQuestionPaths.toString()});`;
 }
 
-function showSavedLinks([savedKey, historyKey, bookmarksKey, lastKey]: string[]) {
+function showSavedLinks([savedKey, historyKey, bookmarksKey, lastKey]: string[], check: typeof cachedQuestionPaths) {
   const root = document.currentScript?.parentElement;
   if (!root) return;
 
@@ -16,7 +17,7 @@ function showSavedLinks([savedKey, historyKey, bookmarksKey, lastKey]: string[])
     try { return JSON.parse(localStorage.getItem(key) ?? "null"); } catch { return null; }
   }
 
-  function show() {
+  async function show() {
     if (!root || root.hasAttribute("data-offline-ready")) return;
     root.querySelector("[data-offline-status]")!.textContent = "オフラインモード";
     const rows = read(savedKey);
@@ -28,6 +29,12 @@ function showSavedLinks([savedKey, historyKey, bookmarksKey, lastKey]: string[])
         }
       }
     }
+    const last = read(lastKey);
+    const suffix = /^[ab]$/.test(last?.part) ? last.part : /^[1-5]$/.test(last?.part) ? `-${last.part}` : "";
+    const href = typeof last?.qNumber === "number" ? `/q/${last.exam}/${last.year}-${last.season}/${last.session}/q${last.qNumber}${suffix}` : "";
+    const available = await check(saved.values());
+    if (root.hasAttribute("data-offline-ready")) return;
+    for (const [id, link] of saved) if (!available.has(link.href)) saved.delete(id);
     const history = read(historyKey);
     const stars = Array.isArray(history?.starredIds) ? history.starredIds : [];
     const bookmarks = Object.keys(read(bookmarksKey)?.entries ?? {});
@@ -56,18 +63,13 @@ function showSavedLinks([savedKey, historyKey, bookmarksKey, lastKey]: string[])
     const count = root.querySelector("[data-offline-bookmark-count]");
     if (count) count.textContent = String(starCount);
     render("[data-offline-saved-recent]", recent, 20);
-    const last = read(lastKey);
-    if (last && typeof last.qNumber === "number") {
-      const suffix = /^[ab]$/.test(last.part) ? last.part : /^[1-5]$/.test(last.part) ? `-${last.part}` : "";
-      const href = `/q/${last.exam}/${last.year}-${last.season}/${last.session}/q${last.qNumber}${suffix}`;
-      if (/^\/q\/[\w/-]+$/.test(href)) {
-        const anchor = document.createElement("a");
-        anchor.href = href;
-        anchor.textContent = "最後の問題に戻る";
-        root.querySelector("[data-offline-saved-last]")?.append(anchor);
-      }
+    if (available.has(href) && /^\/q\/[\w/-]+$/.test(href)) {
+      const anchor = document.createElement("a");
+      anchor.href = href;
+      anchor.textContent = "最後の問題に戻る";
+      root.querySelector("[data-offline-saved-last]")?.append(anchor);
     }
   }
 
-  if (!navigator.onLine || location.pathname !== "/offline") show();
+  if (!navigator.onLine || location.pathname !== "/offline") void show();
 }

@@ -2,7 +2,7 @@ import { Capacitor, CapacitorHttp } from "@capacitor/core";
 import { Filesystem, Directory } from "@capacitor/filesystem";
 import { Preferences } from "@capacitor/preferences";
 import { downloads, hex } from "./downloads";
-import { localAssetSrc } from "./offline-assets";
+import { localAssetSrc, requiredImages, type SavedAsset } from "./offline-assets";
 const ORIGIN = "https://www.kakomon-ai.jp", KEY="kakomon:image-cache:v1", MAX_BYTES=100*1048576;
 interface Cached { path: string; bytes: number; at: number }
 let queue: Promise<unknown>=Promise.resolve();
@@ -12,14 +12,14 @@ export function imageUrl(raw: string): string | null {
 }
 export function cachedImage(raw: string): Promise<string> {
   const url=imageUrl(raw); if (!url) return Promise.resolve(raw);
-  return offlineOrCached(url, raw);
+  return offlineOrCached(url);
 }
-async function offlineOrCached(url: string, raw: string): Promise<string> {
+async function offlineOrCached(url: string): Promise<string> {
   const index = await downloads.list();
-  const asset = Object.values(index).flatMap(e=>Object.entries(e.assets ?? {})).find(([key])=>key===url)?.[1];
-  if (asset) {
-    await downloads.authorize();
-    return localAssetSrc(asset);
+  if (Object.values(index).some(e => e.assets?.[url])) {
+    const rights = await downloads.authorize();
+    const asset = Object.values(index).find(e => e.owner === rights.access.userId && e.assets?.[url])?.assets?.[url];
+    if (asset) return localAssetSrc(asset);
   }
   if (pending.has(url)) return pending.get(url)!;
   const job=queue.then(async()=>{
@@ -51,20 +51,37 @@ async function offlineOrCached(url: string, raw: string): Promise<string> {
   }).catch(()=>url);
   queue=job.catch(()=>{}); pending.set(url,job); void job.finally(()=>pending.delete(url)); return job;
 }
-export async function hydrateImages<T>(value: T): Promise<T> {
-  const entries=await downloads.list();
-  const assets=new Map(Object.values(entries).flatMap(e=>Object.entries(e.assets??{})));
-  if(assets.size)await downloads.authorize();
-  async function visit(v:unknown):Promise<unknown>{
-    if(typeof v==="string") {
-      let url:string;try{url=new URL(v,ORIGIN).href;}catch{return v;}
-      const asset=assets.get(url);
-      if(asset)return localAssetSrc(asset);
-      return imageUrl(v)?await cachedImage(v):v;
+// Use only the files verified with this particular edition. A different pack
+// (or another account) can have a different figure at the very same URL.
+export async function hydrateImages<T>(value: T, assets: Record<string, SavedAsset> = {}): Promise<T> {
+  const sources = new Map<string, string>();
+  for (const url of requiredImages(value)) {
+    if (!assets[url]) throw new Error("図表が不足しています。再ダウンロードしてください。");
+    sources.set(url, await localAssetSrc(assets[url]));
+  }
+  if (!sources.size) return value;
+  function resolve(raw: string) {
+    try { return sources.get(new URL(raw, ORIGIN).href) ?? raw; } catch { return raw; }
+  }
+  // react-markdown rejects custom schemes. Only shorten the native file URL
+  // returned for a verified image in this pack, never arbitrary Markdown URLs.
+  function markdownImage(raw: string) {
+    const src = resolve(raw);
+    if (src !== raw && src.startsWith("capacitor://localhost/_capacitor_file_/")) {
+      return new URL(src).pathname;
     }
-    if(Array.isArray(v))return Promise.all(v.map(visit));
-    if(v&&typeof v==="object")return Object.fromEntries(await Promise.all(Object.entries(v).map(async([k,w])=>[k,await visit(w)])));
+    return src;
+  }
+  function visit(v: unknown): unknown {
+    if (typeof v === "string") {
+      if (v.startsWith("data:")) return v;
+      if (v.includes("![")) return v.replace(/(!\[[^\]]*\]\()([^\s)]+)/g,
+        (_, prefix: string, url: string) => prefix + markdownImage(url));
+      return resolve(v);
+    }
+    if (Array.isArray(v)) return v.map(visit);
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k,w])=>[k,visit(w)]));
     return v;
   }
-  return await visit(value) as T;
+  return visit(value) as T;
 }

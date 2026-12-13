@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "@/components/navigation/IntentLink";
+import { SiteAnchor } from "@/components/navigation/SiteLink";
 import { WifiOff } from "lucide-react";
 
 export function OfflineIndicator() {
@@ -31,12 +31,12 @@ export function OfflineIndicator() {
       <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50/95 px-3 py-1.5 text-xs font-medium text-amber-800 shadow-sm backdrop-blur dark:border-amber-900/40 dark:bg-amber-950/80 dark:text-amber-200">
         <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
         オフライン中
-        <Link
+        <SiteAnchor
           href="/offline"
           className="ml-1 underline decoration-amber-400 underline-offset-2 hover:text-amber-900 dark:hover:text-amber-100"
         >
           演習可能な問題を見る
-        </Link>
+        </SiteAnchor>
       </div>
     </div>
   );

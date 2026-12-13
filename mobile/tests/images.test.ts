@@ -34,3 +34,24 @@ it("never sends credentials to external hosts or API paths through the image cac
   expect(imageUrl("https://external.test/a.png")).toBeNull();expect(imageUrl("/api/private.png")).toBeNull();
   expect(await cachedImage("javascript:alert(1)")).toBe("javascript:alert(1)");expect(m.get).not.toHaveBeenCalled();
 });
+
+it("renders the verified 2024 refrigeration answer diagram through Markdown on iOS", async () => {
+  const {hydrateImages} = await import("../src/images");
+  const {Markdown} = await import("../../components/ui/markdown");
+  const {createElement} = await import("react");
+  const {renderToStaticMarkup} = await import("react-dom/server");
+  const {default: rows} = await import("../../data/questions/khk-reito-1/latest-two.json");
+  const modelAnswer = rows.find(q => q.id === "khk-reito-1-2024-annual-kogaku-q2")!.modelAnswer!;
+  const url = "https://www.kakomon-ai.jp/questions/khk-reito/2024-gakushiki-q2-answer-diagram.png";
+  const assets = {[url]:{path:"offline-assets/reito/1.png",bytes:5,sha256:"verified"}};
+  const answer = await hydrateImages(modelAnswer, assets);
+  const src = "/_capacitor_file_/cache/offline-assets/reito/1.png";
+  expect(answer).toContain("]("+src+")");
+  const html = renderToStaticMarkup(createElement(Markdown,{children:answer}));
+  expect(html).toMatch(/<img [^>]*src="\/_capacitor_file_\/cache\/offline-assets\/reito\/1\.png"/);
+  expect(html).toContain("公式解答例のp–h線図");
+  const unknown = "![図](capacitor://localhost/_capacitor_file_/private.png)";
+  await expect(hydrateImages(unknown,assets)).rejects.toThrow("外部画像は保存できません");
+  expect(renderToStaticMarkup(createElement(Markdown,{children:unknown}))).not.toContain("private.png");
+  expect(m.get).not.toHaveBeenCalled();
+});

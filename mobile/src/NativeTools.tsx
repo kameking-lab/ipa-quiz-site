@@ -12,6 +12,7 @@ import { usePathname } from "next/navigation";
 import { hideNativeBanner, useAdPrivacyOptions, useNativeBanner } from "./native-banner";
 import { pausePracticeAds, useNativeInterstitial } from "./native-interstitial";
 import type { MobileConfiguration, MobileEntitlement, CatalogEntry } from "../shared/contracts";
+import { useVerifiedDownloads } from "./useVerifiedDownloads";
 import { downloads, type DownloadIndex } from "./downloads";
 import { Membership, deviceMembership, purchaseError, nativePublicSdkKey, describeStoreError, StoreError, checkNativePurchase, startNativePurchase, recoverNativePurchase } from "./purchases";
 import { fallbackPurchaseExpiry, reconcilePendingPurchase, retryPendingApproval, savePendingPurchase, type PendingPurchase, type PendingPurchaseStatus } from "./pending-purchase";
@@ -20,7 +21,8 @@ import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { PURCHASE_MESSAGES } from "@/lib/billing/purchase-messages";
 import { sendConversion } from "@/lib/billing/conversion-client";
 import { sendFunnelEvent } from "@/lib/billing/funnel-client";
-import { observeReminderTap, setReminder } from "./platform";
+import { localStudyUrl, localReminderUrl } from "./reminder-target";
+import { observeReminderTap, setReminder, isOnline } from "./platform";
 import { persistStudy, restoreStudy } from "./portable-storage";
 import { cachedImage } from "./images";
 import { NativePageQualificationActions } from "./QualificationActions";
@@ -33,8 +35,6 @@ const defaultMembership = deviceMembership;
 /** User-facing text for a failure: the message, without the "Error: " prefix String(e) adds. */
 export function noticeText(error: unknown): string { return error instanceof Error ? error.message : String(error); }
 export const SITE_ORIGIN = "https://www.kakomon-ai.jp";
-// The bundled shell: offline study with saved questions (paid downloads).
-const localUrl = "capacitor://localhost/index.html?local=1";
 // 「登録」/「購入を復元」 tapped while signed out: sign in first, then carry on
 // automatically when the panel reopens after the sign-in return.
 const INTENT_KEY = "kakomon:purchase-intent:v1";
@@ -97,6 +97,14 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
   // sits above the site header, so without scrolling to it the tap looked dead.
   const [revealTick,setRevealTick]=useState(0);
   const heading=useRef<HTMLHeadingElement>(null);
+  const [showDownloads,setShowDownloads]=useState(false);
+  const verified = useVerifiedDownloads(saved, access?.userId ?? null, open && showDownloads && !!access?.entitled);
+  const groups = new Map<string, CatalogEntry[]>();
+  for (const item of catalog) {
+    const key = item.qualification ?? item.code;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key)!.push(item);
+  }
   const [downloading,setDownloading]=useState(false);
   const [downloadCode,setDownloadCode]=useState<string|null>(null), [downloadProgress,setDownloadProgress]=useState("");
   const abort = useRef<AbortController | null>(null), user = useRef<string | null>(null);
@@ -212,7 +220,12 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     const online = () => { void refresh(true).catch(report); };
     window.addEventListener("online", online);
     keep(() => window.removeEventListener("online", online));
-    void observeReminderTap(()=>window.location.assign(`${SITE_ORIGIN}/review`)).then(keep);
+    void observeReminderTap(()=>{
+      void isOnline().catch(()=>navigator.onLine).then(async connected=>{
+        if (!connected && studyReady.current) await persistStudyAfterPets(user.current).catch(report);
+        if (!disposed) location.assign(connected ? `${SITE_ORIGIN}/review` : localReminderUrl("/review"));
+      });
+    }).then(keep);
     void Purchases.addCustomerInfoUpdateListener(()=>{ void refresh(true).catch(report); }).then(id=>keep(()=>{ void Purchases.removeCustomerInfoUpdateListener({ listenerToRemove: id }); })).catch(()=>{});
     const interval = window.setInterval(()=>{ void refresh().catch(report); },60000);
     const deleted=()=>{pausePracticeAds();hideNativeBanner();setStudyReviewPaid(false);studyReady.current=false;user.current=null;abort.current?.abort();setAccess(null);setOffer(null);clearInterval(interval);};
@@ -471,25 +484,41 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
             <button className={secondary} onClick={()=>void Browser.open({ url:"https://apps.apple.com/account/subscriptions" })}>App Storeで管理・解約</button></div>
           {!access.userId && <button type="button" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 disabled:opacity-60 touch-manipulation"
             aria-busy={!!signingIn} disabled={!!signingIn} onClick={()=>startLogin()}>{signingIn==="finishing"?"ログインしています…":signingIn?"ログイン画面を開いています…":"ログイン"}</button>}
-          <details className="rounded-xl border border-border px-3"><summary className="flex min-h-11 cursor-pointer items-center font-semibold">資格ごとの事前ダウンロード（有料会員限定）</summary>
-            <div className="space-y-2 pb-3"><p className="text-sm">必要な図表も事前に取得・検証し、すべて保存できた資格のみ保存済みになります。保存した問題は会員権利の有効期限内で利用できます。オフラインの権利確認は最大24時間です。</p>
+          <details open={showDownloads} onToggle={event=>setShowDownloads(event.currentTarget.open)} className="rounded-xl border border-border px-3"><summary className="flex min-h-11 cursor-pointer items-center font-semibold">資格ごとの事前ダウンロード（有料会員限定）</summary>
+            <div className="space-y-2 pb-3"><p className="text-sm">資格ごとに図表もまとめて保存します。オフラインで利用できるのは会員確認から最大24時間です。</p>
             {access.entitled && !access.lease && access.leaseError && <p role="status" className="text-sm">事前ダウンロードは現在準備中です（{access.leaseError}）。オンラインの有料機能はそのまま使えます。</p>}
-            {catalog.map(e=><div key={e.code} className="flex flex-wrap items-center justify-between gap-2 border-b border-border py-2"><span className="min-w-0 break-words">{e.name} · {e.count}問 · {(e.bytes/1048576).toFixed(1)}MB {saved[e.code] ? "保存済み" : ""}</span>
+            {[...groups.values()].map(group=>{
+              const e = group[0];
+              const existing = group.filter(part => saved[part.code]);
+              const size = group.reduce((n,part)=>n+part.bytes,0);
+              const label = group.length > 1 ? `${group.length}教材まとめて` : "";
+              return <div key={e.code} className="flex flex-wrap items-center justify-between gap-2 border-b border-border py-2">
+              <div className="min-w-0 break-words">{group.map(part=>{
+                const local = verified(part.code);
+                return <p key={part.code}>{part.name} · {part.count}問 {local &&
+                  (local.file.entry.revision === part.revision ? "保存済み" : `旧版${local.count}問を利用可`)}</p>;
+              })}
+              <p className="text-xs text-muted-foreground">{label} 本文 {(size/1048576).toFixed(1)}MB＋図表</p></div>
               <span className="flex gap-2"><button className={secondary} disabled={busy} onClick={()=>void run(async()=>{
                 if (!access.entitled) { setNotice("事前ダウンロードは有料会員の特典です。無料でもオンラインで全資格から1日10問使えます。"); return; }
                 await refresh(true); abort.current=new AbortController();
                 setDownloading(true);setDownloadCode(e.code);setDownloadProgress("準備中…");
-                const group=e.qualification?catalog.filter(item=>item.qualification===e.qualification):[e];
-                try { for(const part of group) await downloads.download(part.code,path=>fetch(path,{ cache:"no-store",signal:abort.current!.signal }), (n,total)=>setDownloadProgress(`${part.name}: ${n}/${total}問`),abort.current.signal); }
-                finally {setDownloading(false);setDownloadCode(null);abort.current=null;}
-                setSaved(await downloads.list()); setNotice(`${e.name}を保存しました。`);
+                const {signal} = abort.current;
+                try {
+                  await downloads.downloadGroup(group,path=>fetch(path,{cache:"no-store",signal}),
+                    (n,total,part)=>setDownloadProgress(`${part.name} ${n}/${total}問`),signal);
+                  setNotice(`${e.name}${group.length>1 ? `など${group.length}教材` : ""}を保存しました。`);
+                } finally {
+                  setDownloading(false);setDownloadCode(null);abort.current=null;
+                  setSaved(await downloads.list());
+                }
               })}>{access.entitled ? "保存・更新" : "有料特典を見る"}</button>
-              {saved[e.code] && <button className={secondary} disabled={busy} onClick={()=>void run(async()=>{ await downloads.removeQualification(e.code); setSaved(await downloads.list()); })}>削除</button>}</span>{downloading && downloadCode===e.code && <div className="w-full space-y-2"><p role="status">{e.name}: {downloadProgress}</p><button className={secondary} onClick={()=>abort.current?.abort()}>ダウンロード中止</button></div>}</div>)}
+              {existing.length > 0 && <button className={secondary} disabled={busy} onClick={()=>void run(async()=>{ await downloads.removeQualification(existing[0].code); setSaved(await downloads.list()); })}>{existing.length > 1 ? `${existing.length}教材まとめて` : ""}削除</button>}</span>{downloading && downloadCode===e.code && <div className="w-full space-y-2"><p role="status">{downloadProgress}</p><button className={secondary} onClick={()=>abort.current?.abort()}>ダウンロード中止</button></div>}</div>;})}
             </div>
           </details>
         </>}
       </section>
-      <button className={`${secondary} w-full`} onClick={()=>void run(async()=>{await persistStudyAfterPets(user.current);location.assign(localUrl);})}>保存した問題をオフラインで解く</button>
+      <button className={`${secondary} w-full`} onClick={()=>void run(async()=>{await persistStudyAfterPets(user.current);location.assign(localStudyUrl);})}>保存した問題をオフラインで解く</button>
       <section aria-labelledby="native-reminder" className={card}>
         <h2 id="native-reminder" className="font-bold">毎日の学習通知</h2>
         <label className="flex items-center gap-3">時刻 <input className="min-h-11 rounded-xl border border-border bg-background px-3" type="time" value={time} onChange={e=>setTime(e.target.value)} /></label>

@@ -175,3 +175,122 @@ describe("build-versioned service worker", () => {
     expect(reply).toHaveBeenLastCalledWith({ version: "build-3" });
   });
 });
+
+async function message(w:ReturnType<typeof worker>, data:unknown) {
+  const waits:Promise<unknown>[] = [];
+  const reply = vi.fn();
+  w.listeners.message({data,ports:[{postMessage:reply}],waitUntil:(job:Promise<unknown>)=>waits.push(job)});
+  await Promise.all(waits);
+  return reply.mock.calls[0]?.[0];
+}
+const documentResponse = (images:string[]) => new Response(
+  `<link rel="stylesheet" href="/_next/static/question.css"><script src="/_next/static/grade.js" async=""></script><main data-offline-assets="${encodeURIComponent(JSON.stringify(images))}">問題と解説</main>`,
+  {headers:{"Content-Type":"text/html; charset=utf-8"}}
+);
+it("warms a router-only visit and checks lazy figures, grading chunks and the full document again after eviction",async()=>{
+  const w = worker();
+  const path = "/q/ap/2024-spring/am/q1";
+  const check = () => message(w,{type:"CHECK_QUESTIONS",paths:[path,"/q/ip/unvisited"]});
+  const figures = ["/images/stem.png","/images/choice.png","/images/explanation.png"];
+  w.fetch.mockResolvedValueOnce(new Response("Flight",{headers:{"Content-Type":"text/x-component"}}));
+  await w.request(path+"?_rsc=abc","cors");
+  expect(await check()).toEqual([]);
+  w.fetch.mockResolvedValueOnce(documentResponse(figures))
+    .mockResolvedValueOnce(new Response("body{}",{headers:{"Content-Type":"text/css"}}))
+    .mockResolvedValueOnce(new Response("grade()",{headers:{"Content-Type":"application/javascript"}}))
+    .mockImplementation(async()=>new Response("image",{headers:{"Content-Type":"image/png"}}));
+  await message(w,{type:"SAVE_QUESTION",path});
+  expect(await check()).toEqual([path]);
+  w.fetch.mockRejectedValue(new Error("airplane mode"));
+  expect(await (await w.request(path))?.text()).toContain("問題と解説");
+  for(const image of figures) expect(await (await w.request(image,"cors"))?.text()).toBe("image");
+  expect(await (await w.request("/_next/static/grade.js","cors"))?.text()).toBe("grade()");
+  for(const [cache,url] of [["figures",figures[2]],["static","/_next/static/grade.js"],["content",path]]) {
+    const entries = await w.caches.open("ipa-quiz-"+cache+"-build-2");
+    const original = (await entries.match(url))!;
+    await entries.delete(url);
+    expect(await check()).toEqual([]);
+    await entries.put(url,original);
+  }
+});
+it("rejects unrelated HTML, API and external asset paths without fetching them",async()=>{
+  const w = worker();
+  const path = "/q/ip/question";
+  const cache = await w.caches.open("ipa-quiz-content-build-2");
+  for(const page of [new Response("fallback"),documentResponse(["/api/private.png"]),documentResponse(["https://example.com/a.png"])]) {
+    await cache.put(path,page);
+    expect(await message(w,{type:"CHECK_QUESTIONS",paths:[path]})).toEqual([]);
+  }
+  await message(w,{type:"SAVE_QUESTION",path});
+  await message(w,{type:"SAVE_QUESTION",path:"/api/private"});
+  expect(w.fetch).not.toHaveBeenCalled();
+});
+
+const question = "/q/ap/2024-spring/am/q1";
+const checkQuestion = (w: ReturnType<typeof worker>) => message(w,{type:"CHECK_QUESTIONS",paths:[question]});
+const saveQuestion = (w: ReturnType<typeof worker>) => message(w,{type:"SAVE_QUESTION",path:question});
+const css = () => new Response("body{}",{headers:{"Content-Type":"text/css"}});
+const js = () => new Response("grade()",{headers:{"Content-Type":"application/javascript"}});
+
+it("never turns a normal visit or a migrated page into a grant, even with every dependency cached",async()=>{
+  const w = worker();
+  await w.lifecycle("install");
+  const old = await w.caches.open("ipa-quiz-content-old");
+  await old.put(question,documentResponse([]));
+  await w.lifecycle("activate");
+  w.fetch.mockResolvedValueOnce(documentResponse([])).mockResolvedValueOnce(css()).mockResolvedValueOnce(js());
+  await w.request(question);
+  await w.request("/_next/static/question.css","cors");
+  await w.request("/_next/static/grade.js","cors");
+  expect(await checkQuestion(w)).toEqual([]);
+  w.fetch.mockRejectedValue(new Error("offline"));
+  for (const path of [question,question+"?from=bookmark",question+"/"]) {
+    expect(await (await w.request(path))?.text()).toBe("new HTML"); // /offline
+  }
+  expect((await w.request(question+"?_rsc=1","cors"))?.type).toBe("error");
+});
+
+it("revalidates migrated HTML and publishes the new document only after all Flight chunks and figures arrive",async()=>{
+  const w = worker();
+  const legacy = await w.caches.open("ipa-quiz-content-old");
+  await legacy.put(question,new Response("<main>旧版</main>",{headers:{"Content-Type":"text/html"}}));
+  await w.lifecycle("install");
+  await w.lifecycle("activate");
+  const oldPage = documentResponse([]);
+  w.fetch.mockResolvedValueOnce(oldPage).mockResolvedValueOnce(css()).mockResolvedValueOnce(js());
+  await saveQuestion(w);
+  expect(w.fetch).toHaveBeenCalledWith(question,{cache:"no-cache"});
+  expect(await checkQuestion(w)).toEqual([question]);
+
+  const chunk = "/_next/static/chunks/answer.js";
+  const html = (await documentResponse(["/answer.svg"]).text()).replace("問題と解説","新版") +
+    '<script>self.__next_f.push([1,'+JSON.stringify('1:I[42,["static/chunks/answer.js"],"Answer"]')+'])</script>';
+  const updated = () => new Response(html,{headers:{"Content-Type":"text/html"}});
+  w.fetch.mockResolvedValueOnce(updated()).mockResolvedValueOnce(js()).mockRejectedValueOnce(new Error("lost connection"));
+  await saveQuestion(w);
+  expect(await checkQuestion(w)).toEqual([question]);
+  w.fetch.mockRejectedValueOnce(new Error("offline"));
+  expect(await (await w.request(question))?.text()).toContain("問題と解説");
+
+  w.fetch.mockResolvedValueOnce(updated()).mockResolvedValueOnce(js())
+    .mockResolvedValueOnce(new Response("<svg/>",{headers:{"Content-Type":"image/svg+xml"}}));
+  await saveQuestion(w);
+  expect(await checkQuestion(w)).toEqual([question]);
+  w.fetch.mockRejectedValue(new Error("offline"));
+  expect(await (await w.request(question))?.text()).toContain("新版");
+  const cache = await w.caches.open("ipa-quiz-static-build-2");
+  expect(await cache.delete(chunk)).toBe(true);
+  expect(await checkQuestion(w)).toEqual([]);
+  expect(await (await w.request(question))?.text()).toBe("new HTML");
+});
+
+it("rejects untrusted assets in a newly fetched canonical document",async()=>{
+  const w = worker();
+  for(const path of ["/api/private.png","https://example.com/file.png"]) {
+    w.fetch.mockResolvedValueOnce(documentResponse([path]));
+    await saveQuestion(w);
+    expect(await checkQuestion(w)).toEqual([]);
+  }
+  expect(w.fetch).toHaveBeenCalledTimes(2);
+  expect(w.fetch).toHaveBeenCalledWith(question,{cache:"no-cache"});
+});
