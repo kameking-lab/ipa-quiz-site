@@ -3,7 +3,7 @@ import { z } from "zod";
 import { findQuestionById } from "@/lib/questions/pool-server";
 import { isPracticeReadyQuestion, shuffleChoices } from "@/lib/questions/filter";
 import { billingConfig, gateReady } from "@/lib/billing/config";
-import { BILLING_SAMPLE_ID } from "@/lib/billing/sample";
+import { isPublicPracticeSample } from "@/lib/billing/sample";
 import { json, optionalBillingIdentity, optionalBillingSession, sameOrigin } from "@/lib/billing/runtime";
 import { BillingError, DailyLimitError, jstDay } from "@/lib/billing/domain";
 import { monthlyConfig, monthlySelected } from "@/lib/billing/subscription/config";
@@ -39,7 +39,7 @@ export async function practiceQuestion(request: Request, retryIds?: Set<string>)
     if (!enabled) access.kind = "free";
     else {
       sameOrigin(request);
-      if (!strict && !native && id === BILLING_SAMPLE_ID) access.kind = "sample";
+      if (isPublicPracticeSample(id, strict, native)) access.kind = "sample";
       else {
         const session = await optionalBillingSession();
         const userId = session?.user?.id;

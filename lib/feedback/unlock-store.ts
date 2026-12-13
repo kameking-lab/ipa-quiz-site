@@ -60,6 +60,13 @@ export class FeedbackUnlockStore {
     });
   }
   async claim(i: UnlockIdentity) { return this.grant(i, "", null); }
+  /** Existing account grants only. Never claim a browser wallet or spend a bonus here. */
+  async grantedIds(account: string, day: string) {
+    const rows = await this.db.query<{ question_id: string }>(`SELECT g.question_id FROM feedback_unlock_grant g
+      JOIN feedback_unlock f ON f.event_id=g.event_id
+      WHERE f.user_id=$1 AND NOT f.retired AND g.day=$2`, [account, day]);
+    return rows.map(row => row.question_id);
+  }
   async grant(i: UnlockIdentity, day: string, questionId: string | null, retryIds?: Set<string>) {
     if (!i.account) return null;
     return this.db.transaction(async sql => {

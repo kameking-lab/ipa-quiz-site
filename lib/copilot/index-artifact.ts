@@ -31,6 +31,7 @@ interface IndexDirectory {
   docLen: Uint32Array;
   avgDocLen: number;
   glossaryDocIndices: number[];
+  questionRefs?: SearchIndex["questionRefs"];
 }
 
 export function corpusFingerprint(docs: readonly CorpusDoc[]): string {
@@ -104,6 +105,7 @@ export function serializeIndex(index: InvertedIndex, fingerprint = corpusFingerp
     docLen: index.docLen,
     avgDocLen: index.avgDocLen,
     glossaryDocIndices: [...index.glossaryDocIndices],
+    questionRefs: index.docs.map(doc => doc.kind === "question" ? [doc.id, doc.meta.exam] : null),
   };
   return { directory: gzipSync(serialize(directory)), postings: postings.bytes() };
 }
@@ -153,7 +155,7 @@ export function openPackedIndex(
     }
     return postings;
   };
-  return { termIds, offsets, docLen, avgDocLen, glossaryDocIndices, getDoc, getPostings };
+  return { termIds, offsets, docLen, avgDocLen, glossaryDocIndices, getDoc, getPostings, questionRefs: directory.questionRefs };
 }
 
 function decodePostings(raw: Buffer, length: number, docCount: number) {

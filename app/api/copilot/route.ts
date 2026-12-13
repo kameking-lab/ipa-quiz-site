@@ -5,13 +5,14 @@ import { requestsNewQuestion, ORIGINAL_QUESTION_ONLY_MESSAGE } from "@/lib/copil
 import { z } from "zod";
 import { getProvider } from "@/lib/ai/provider";
 import type { LLMProvider } from "@/lib/ai/provider";
-import type { QuickActionId, LearnerProfile, ResponseLength } from "@/lib/ai/prompts";
+import type { QuickActionId, ResponseLength } from "@/lib/ai/prompts";
 import { checkAiNormalUse, checkFreeAiServiceUse } from "@/lib/ai/normal-use-server";
 import { copilotRateLimitResponse } from "@/lib/copilot/rate-limit-response";
 import type { Question } from "@/lib/questions/types";
 import { isCompleteSelectionCorrect, requiredSelectionCount } from "@/lib/questions/answers";
 import { ragEnabled } from "@/lib/copilot/rag";
 import { runCopilotRAGPipeline } from "@/lib/copilot/rag-pipeline";
+import { relatedQuestionAccess } from "@/lib/copilot/question-access";
 import { getCopilotSource, type CopilotSource } from "@/lib/copilot/source";
 import { captureException } from "@/lib/monitoring/sentry";
 import { assembleCopilotPrompt } from "@/lib/copilot/prompt-assembly";
@@ -100,9 +101,10 @@ async function handlePost(req: Request, track: (context: AiUsageContext) => void
       { status: 400, headers: { "Cache-Control": "no-store" } },
     );
   }
+  let grant: Response | null = null;
   if (requiresPracticeContentGrant(req, true)) {
     const { contentGrant } = await import("@/lib/billing/content-grant");
-    const grant = await contentGrant(req, question.id, { app: true });
+    grant = await contentGrant(req, question.id, { app: true });
     if (!grant.ok) return grant;
   }
   const selectedKeys = payload.selectedChoice?.split("・") ?? [];
@@ -134,6 +136,7 @@ async function handlePost(req: Request, track: (context: AiUsageContext) => void
     quickAction,
     // The assembler below includes this same question's complete context before RAG.
     questionContextIncluded: true,
+    loadQuestionAccess: () => relatedQuestionAccess(req, grant),
     source,
   });
   const promptStartedAt = performance.now();
@@ -144,7 +147,8 @@ async function handlePost(req: Request, track: (context: AiUsageContext) => void
     selectedChoice,
     isCorrect,
     quickAction,
-    learnerProfile: payload.learnerProfile as LearnerProfile | undefined,
+    learnerProfile: payload.learnerProfile,
+    source,
     responseLength: payload.responseLength as ResponseLength | undefined,
     ragDirective: rag.ragDirective,
     ragContextBlock: rag.ragContextBlock,
