@@ -228,7 +228,7 @@ export default function OperatorPage() {
           </div>
           <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
             <p>
-              月額プランの価格・支払方法・提供期間・解約・返金は <Link href="/billing/terms" className="font-medium text-primary underline-offset-4 hover:underline">月額プランの条件・特定商取引法に基づく表示</Link> に記載しています。
+              月額プランの自動更新・解約・返金は <Link href="/billing/terms" className="font-medium text-primary underline-offset-4 hover:underline">月額プランの条件</Link> に記載しています。
             </p>
             <SellerDisclosureLine />
             <p>運営に関するお問い合わせは <Link href="/contact" className="font-medium text-primary underline-offset-4 hover:underline">お問い合わせフォーム</Link> よりお寄せください。</p>

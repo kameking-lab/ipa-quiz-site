@@ -302,17 +302,17 @@ export function QuizSession({
           ? "この端末の本日の演習枠はアカウントへの引継ぎが開始されています。続きは同じアカウントでログインして再試行してください。"
           : "利用状態を確認できません。もう一度お試しください。"
         : accessError === "guest_cookie_required"
-          ? "このブラウザーでCookieを保存できませんでした。Cookieの設定をご確認ください。公開問題や無料復習もご利用いただけます。"
+          ? "このブラウザーでCookieを保存できませんでした。Cookieの設定をご確認ください。"
           : accessError === "guest_rate_limited"
             ? `短時間の操作が続いています。${access?.retryAfter != null ? `${access.retryAfter}秒ほど待ってから` : "少し待ってから"}もう一度お試しください。`
             : "問題を読み込めませんでした。少し待ってからもう一度お試しください。";
     return <div ref={transitionHost} tabIndex={-1} role="alert" className="mx-auto min-h-[100dvh] max-w-xl scroll-mt-24 space-y-4 px-4 py-10 text-center outline-none">
       <p className="font-semibold">{message}</p>
       <p>この端末に保存した学習記録は削除されません。<SignedOutOnly>履歴の同期などは無料ログインで利用できます。</SignedOutOnly></p>
-      <nav aria-label="無料で続ける・保存と利用条件" className="flex flex-wrap justify-center gap-3">
-        <Link href="/review" className="underline">保存済みの履歴・無料復習</Link>
+      <nav aria-label="学習記録と利用条件" className="flex flex-wrap justify-center gap-3">
+        <Link href="/account/dashboard" className="underline">保存済みの学習記録</Link>
         <SignedOutOnly><Link className="underline" href={loginHref}>この問題から再開するためにログイン</Link></SignedOutOnly>
-        {!checkingMembership && <Link href="/billing" className="underline">無料試用・料金と利用条件</Link>}
+        <Link href="/billing" className="underline">料金と利用条件</Link>
       </nav>
       <div className="flex flex-wrap justify-center gap-3">
         {accessError !== "daily_limit" ? <button type="button" onClick={retryQuestion} className="min-h-11 rounded-xl bg-primary px-5 py-2 font-semibold text-primary-foreground">再読み込み</button> : null}

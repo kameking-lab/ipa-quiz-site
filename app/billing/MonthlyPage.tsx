@@ -1,6 +1,6 @@
 import { billingIdentity } from "@/lib/billing/runtime";
 import { monthlyConfig } from "@/lib/billing/subscription/config";
-import { MONTHLY_PUBLIC_OFFER } from "@/lib/billing/subscription/public-offer";
+import { FREE_PRACTICE_LIMIT } from "@/lib/billing/practice-copy";
 import { monthlyRuntime } from "@/lib/billing/subscription/runtime";
 import { MonthlyConditions, MonthlyPlanLink, MonthlyPrice } from "@/components/billing/MonthlyOffer";
 import { ManageSubscriptionButton } from "./ManageSubscriptionButton";
@@ -18,8 +18,11 @@ import { BillingError, MEMBERSHIP_CHECK_PENDING, MEMBERSHIP_CHECK_PENDING_MESSAG
 export default async function MonthlyPage({ returnTo }: { returnTo?: string } = {}) {
   let config: ReturnType<typeof monthlyConfig> | null = null;
   try { config = monthlyConfig(); } catch { /* Keep the unconfigured sales page closed. */ }
-  let canManage = false, hasContract = false, showTrial = true, management: SubscriptionManagement | null = null;
-  let checkingMembership = false;
+  let hasContract = false, showTrial = true, management: SubscriptionManagement | null = null;
+  // Keep both exits until each lookup can rule out a contract. The portal
+  // authenticates again and checks for an existing customer on click.
+  let webManagement: "portal" | "sign-in" | null = config ? "portal" : null;
+  let checkingMembership = false, showAppStoreManagement = !!config;
   try {
     if (config) {
       const userId = await billingIdentity();
@@ -37,18 +40,23 @@ export default async function MonthlyPage({ returnTo }: { returnTo?: string } = 
           state = await service.status(userId);
         } catch { /* Keep the last verified contract state if Stripe is unavailable. */ }
       }
-      canManage = state.canManage; hasContract = !!state.subscription && !terminal(state.subscription.status);
+      webManagement = state.canManage ? "portal" : null;
+      hasContract = state.entitled || (!!state.subscription && !terminal(state.subscription.status));
       showTrial = state.trialDays > 0;
       management = state.management;
-      hasContract ||= state.entitled || !!await revenueCatAccess(userId, { allowStoredStudyAccess: true });
+      showAppStoreManagement = !!await revenueCatAccess(userId, { allowStoredStudyAccess: true });
+      hasContract ||= showAppStoreManagement;
     }
-  } catch (error) { checkingMembership = error instanceof BillingError && error.code === MEMBERSHIP_CHECK_PENDING; }
-  return <MonthlyPlanView {...{ canManage, hasContract, showTrial, management, returnTo, checkingMembership }} salesOpen={config?.enabled === true} today={jstDateString(new Date())} />;
+  } catch (error) {
+    if (error instanceof BillingError && error.code === "sign_in_required") webManagement = "sign-in";
+    checkingMembership = error instanceof BillingError && error.code === MEMBERSHIP_CHECK_PENDING;
+  }
+  return <MonthlyPlanView {...{ webManagement, hasContract, showTrial, management, returnTo, checkingMembership, showAppStoreManagement }} salesOpen={config?.enabled === true} today={jstDateString(new Date())} />;
 }
 
-export function MonthlyPlanView({ canManage, hasContract, showTrial, management, returnTo, salesOpen, today, checkingMembership = false }: {
-  canManage: boolean; hasContract: boolean; showTrial: boolean; management: SubscriptionManagement | null;
-  returnTo?: string; salesOpen: boolean; today: string; checkingMembership?: boolean;
+export function MonthlyPlanView({ webManagement, hasContract, showTrial, management, returnTo, salesOpen, today, checkingMembership = false, showAppStoreManagement = false }: {
+  webManagement: "portal" | "sign-in" | null; hasContract: boolean; showTrial: boolean; management: SubscriptionManagement | null;
+  returnTo?: string; salesOpen: boolean; today: string; checkingMembership?: boolean; showAppStoreManagement?: boolean;
 }) {
   return <>
     <BillingPageBeacon />
@@ -62,7 +70,7 @@ export function MonthlyPlanView({ canManage, hasContract, showTrial, management,
           <MonthlyMascot />
         </div>
         <p className="p3-billing-offer p3-listed text-sm leading-relaxed">
-          <span>無料は過去問1日{MONTHLY_PUBLIC_OFFER.freeDaily}問。</span>
+          <span>個別問題の閲覧・演習・復習は{FREE_PRACTICE_LIMIT}。</span>
           <span>月額なら過去問を回数無制限で解けて、全分野の弱点から今週の復習を始められ、広告も出なくなります。</span>
           {aiAccessClaimsEnabled() && <span>{AI_QUOTA_COPY}</span>}
         </p>
@@ -72,7 +80,11 @@ export function MonthlyPlanView({ canManage, hasContract, showTrial, management,
         : checkingMembership ? <p role="status" className="text-sm">{MEMBERSHIP_CHECK_PENDING_MESSAGE}</p>
         : salesOpen ? <MonthlyPlanLink returnTo={returnTo ?? ""} />
         : <p role="status" className="rounded-lg bg-muted px-4 py-3 text-sm">現在、新規申込を受け付けていません。</p>}
-      {canManage && (management ? <ManageSubscriptionButton label="契約・お支払い" /> : <ManageSubscriptionButton />)}
+      {showAppStoreManagement &&
+        <a className="inline-flex min-h-11 items-center underline" href="https://apps.apple.com/account/subscriptions">App Storeで管理・解約</a>}
+      {webManagement && <ManageSubscriptionButton signInRequired={webManagement === "sign-in"}
+        label={management ? "契約・お支払い" : showAppStoreManagement ? "ウェブ契約の管理・解約" : undefined}
+      />}
       <div className="p3-listed px-4 py-3">
         <MonthlyConditions showTrial={!hasContract && !checkingMembership && showTrial} contract={hasContract} />
       </div>

@@ -2,6 +2,9 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ReviewClient } from "@/app/review/ReviewClient";
 import { DueReview } from "@/app/review/DueReview";
+import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
+import { monthlyFixture } from "@/__tests__/billing/monthly-fixture";
+import { DailyLimitError } from "@/lib/billing/domain";
 import { QuizPlayer } from "@/components/quiz/QuizPlayer";
 import { createHistoryStore } from "@/lib/storage/history";
 import { toggleBookmark } from "@/lib/storage/bookmarks";
@@ -82,6 +85,45 @@ describe("weak list uses the common assessed history", () => {
     fireEvent.click(screen.getByRole("button", { name: /次の問題/ }));
     await screen.findByRole("radio", { name: /^選択肢 ア/ });
     expect(grants).toEqual([q.id, second.id]);
+  });
+  it("shares the last slot with individual pages, allows same-day review and counts it again at JST midnight", async () => {
+    const f = await monthlyFixture();
+    f.setNow("2026-01-31T14:59:59Z");
+    for (let i = 0; i < 9; i++) await f.service.grant("alice", "fe-" + i);
+    const opened: string[] = [];
+    vi.mocked(fetch).mockImplementation(async (url, init) => {
+      if (String(url) === "/api/review/due") return Response.json({
+        questions: [{ id: "ip-other", exam: "ip" }, { id: q.id, exam: "ip" }], seenCount: 2,
+      });
+      if (String(url) !== "/api/billing/question") return new Response(null, { status: 204 });
+      const { id } = JSON.parse(String(init?.body));
+      opened.push(id);
+      try {
+        const grant = await f.service.grant("alice", id);
+        return Response.json({ question: { ...q, id }, access: {
+          ...grant, freeDaily: 10, resetAt: "2026-01-31T15:00:00Z", retryAfter: null,
+        } });
+      } catch (error) {
+        if (!(error instanceof DailyLimitError)) throw error;
+        return Response.json({ error: "daily_limit" }, { status: 429 });
+      }
+    });
+    const page = render(<QuestionPracticeGate id={q.id} enabled>本文</QuestionPracticeGate>);
+    await act(async () => {});
+    expect(f.account().grants["2026-01-31"]).toHaveLength(10);
+    page.unmount();
+    const review = render(<DueReview initialExam="ip" />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("今日の無料枠（全資格共通で1日10問）に達しました。");
+    fireEvent.click(screen.getByRole("button", { name: "次の復習問題へ" }));
+    await screen.findByRole("radio", { name: /^選択肢 ア/ });
+    expect(opened).toEqual([q.id, "ip-other", q.id]);
+    expect(f.account().grants["2026-01-31"]).toHaveLength(10);
+    expect(createHistoryStore().getAllEntries()).toHaveLength(0);
+    review.unmount();
+    f.setNow("2026-01-31T15:00:00Z");
+    render(<QuestionPracticeGate id={q.id} enabled>本文</QuestionPracticeGate>);
+    await act(async () => {});
+    expect(f.account().grants["2026-02-01"]).toEqual([q.id]);
   });
   it("corrects the newest recorded grade without pressing next and updates the track", async () => {
     const history = createHistoryStore();

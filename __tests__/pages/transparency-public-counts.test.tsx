@@ -65,7 +65,7 @@ describe("transparency published counts", () => {
     expect(page.container).not.toHaveTextContent("運営費の概算");
     expect(view.getByText("無料の学習機能と月額プランを提供する。")).toBeInTheDocument();
     expect(view.getByText("無料枠 / 月額980円")).toBeInTheDocument();
-    expect(page.container).toHaveTextContent("個別問題・原紙・保存済み履歴の閲覧と復習は無料です。連続演習には1日10問の無料枠と税込980円の月額プランがあります。");
+    expect(page.container).toHaveTextContent("原紙と保存済みの学習履歴は無料で閲覧できます。個別問題の閲覧・連続演習・復習は、ログインなしでも全資格共通で1日10問まで無料です。同じ日に同じ問題を再度取得しても、追加では数えません。無料枠は日本時間0時に更新します。月額プランは税込980円です。");
     expect(page.container).toHaveTextContent("AIコパイロットは無料で質問できます。");
     expect(page.container).not.toHaveTextContent(AI_QUOTA_COPY);
     vi.stubEnv("AI_QUOTA_ROLLOUT", "true");

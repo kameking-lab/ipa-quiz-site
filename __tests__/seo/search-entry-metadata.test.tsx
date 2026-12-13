@@ -25,6 +25,7 @@ describe("search entry metadata", () => {
     const metadata = await Promise.all(getAvailableExams().map(exam =>
       dedicated.get(exam) ?? generateMetadata({ params: Promise.resolve({ exam }) })));
     metadata.push(ipa);
+    for (const entry of metadata) expect(entry.description).not.toMatch(/無料.{0,3}回数制限な|個別問題の閲覧は無料/);
     const titles = metadata.map(entry => {
       const title = entry.title;
       if (!title || typeof title !== "object" || !("absolute" in title)) throw new Error("Missing absolute entry title");
@@ -136,6 +137,7 @@ describe("article end practice card", () => {
       const document = new DOMParser().parseFromString(html, "text/html");
       const cards = [...document.querySelectorAll("main > section")].filter(section => section.querySelector('a[href="/billing"]'));
       expect(cards, post.slug).toHaveLength(1);
+      expect(cards[0].textContent, post.slug).toContain("問題・解説は全資格共通で1日10問まで無料");
       const cta = cards[0].querySelector("a[aria-label]");
       expect(cta, post.slug).not.toBeNull();
       const body = document.querySelector("#article-body");
@@ -144,7 +146,7 @@ describe("article end practice card", () => {
       if (post.practicePlacement === "none") {
         expect(cta?.getAttribute("href"), post.slug).toBe(`/${post.exam}`);
       } else {
-        const label = `この資格の過去問を解く（全${getExamQuestionCount(post.exam!).toLocaleString("ja-JP")}問・無料）`;
+        const label = `この資格の過去問を解く（全${getExamQuestionCount(post.exam!).toLocaleString("ja-JP")}問）`;
         expect(cta?.textContent, post.slug).toContain(label);
         expect(cta?.getAttribute("aria-label"), post.slug).toContain(label);
         expect(cta?.getAttribute("href"), post.slug).toBe(`/quiz?mode=random&exam=${post.exam}`);

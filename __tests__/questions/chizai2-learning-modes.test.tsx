@@ -75,6 +75,10 @@ describe("知財2級の学習モード間で資格と問題集合を保持", () 
     access.entitled = false;
     const params = { exam: "chizai2", session: "practical", category: questions[0].category, topic: questions[0].topicTags[0], returnTo: "/modes/topic?exam=chizai2" };
     const denied = await StreamQuizPage({ searchParams: Promise.resolve(params) });
+    const html = renderToStaticMarkup(denied);
+    expect(html).toContain("通常の演習は全資格共通で1日10問まで無料です。");
+    expect(html).toMatch(/href="\/billing"[^>]*>料金・利用条件を確認<\/a>/);
+    expect(html).not.toMatch(/無料試用|移行期間/);
     expect(Object.fromEntries(quizLinks(denied)[0].searchParams)).toMatchObject({ ...params, mode: "random" });
   });
 

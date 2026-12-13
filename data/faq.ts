@@ -1,3 +1,4 @@
+import { FREE_PRACTICE_DESCRIPTION } from "@/lib/billing/practice-copy";
 
 import { PRICE_PAGE_LINK } from "@/lib/billing/price-page-link";
 
@@ -86,7 +87,7 @@ export const FAQS: FaqItem[] = [
   {
     category: "billing",
     question: "利用料金は？ 本当に無料ですか？",
-    answer: "個別問題・原紙・保存済み履歴の閲覧と復習は無料です。連続演習はログインなしでも1日10問の無料枠があり、日本時間0時に更新されます。無料ログインで履歴を同期できます。月額プランは税込980円で毎月自動更新され、契約管理から期間末解約を予約できます。",
+    answer: `原紙と保存済みの学習履歴は無料で閲覧できます。${FREE_PRACTICE_DESCRIPTION}無料ログインで履歴を同期できます。月額プランは税込980円で毎月自動更新されます。期間末解約はウェブ購入なら「料金・月額プラン」の契約管理、App Store購入ならApp Storeのサブスクリプションから予約できます。`,
     sources: [PRICE_PAGE_LINK],
   },
   {
@@ -98,8 +99,8 @@ export const FAQS: FaqItem[] = [
   {
     category: "billing",
     question: "月額プランの条件はどこで確認できますか？",
-    answer: "月額980円（税込）の毎月自動更新、無料枠、対象機能、期間末解約、返金、事業者情報の開示請求方法は「料金・月額プラン」に常時表示しています。日割返金はありません。重複請求・誤請求や当社の障害の場合は個別に確認し返金します。法令上の権利は制限しません。販売停止中も契約条件をご確認いただけます。",
-    sources: [PRICE_PAGE_LINK],
+    answer: "月額プランの対象機能・自動更新・解約・返金は「月額プランの条件」で確認できます。ウェブ購入では日割返金はありません。重複請求・誤請求や当社の障害の場合は個別に確認し返金します。App Store購入の返金はAppleへ申請してください。法令上の権利は制限しません。",
+    sources: [{ label: "月額プランの条件", href: "/billing/terms" }],
   },
 
   // ── AI 解説 ─────────────────────────────────────────

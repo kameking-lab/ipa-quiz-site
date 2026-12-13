@@ -7,6 +7,7 @@ import { filterQuestions } from "@/lib/questions/filter";
 import { StreamQuizLoader } from "@/components/quiz/stream/StreamQuizLoader";
 import { QuizModeTabs } from "@/components/quiz/QuizModeTabs";
 import { ALL_QUIZ_EXAM_CODES, EXAM_CONFIGS } from "@/lib/exam-config";
+import { FREE_PRACTICE_LIMIT } from "@/lib/billing/practice-copy";
 import { streamAccess } from "@/lib/billing/stream-access";
 import Link from "@/components/navigation/IntentLink";
 import { practiceGateEnabled } from "@/lib/billing/practice-access";
@@ -43,9 +44,9 @@ export default async function StreamQuizPage({
     const trial = new URLSearchParams({ mode: "random", exam });
     for (const key of ["session", "topic", "category", "returnTo"] as const) if (sp[key]) trial.set(key, sp[key]);
     return <main className="mx-auto max-w-2xl space-y-4 p-6"><h1 className="text-2xl font-bold">連続演習の利用条件</h1>
-      <p>ストリーム学習には有効な利用権が必要です。無料試用は通常の演習から続けられます。</p>
-      <Link className="block underline" href={`/quiz?${trial}`}>同じ学習条件で無料試用を続ける</Link>
-      <Link className="block underline" href="/billing">料金・移行期間を確認</Link><Link className="block underline" href="/review">保存済み履歴の復習</Link></main>;
+      <p>ストリーム学習には有効な利用権が必要です。通常の演習は{FREE_PRACTICE_LIMIT}です。</p>
+      <Link className="block underline" href={`/quiz?${trial}`}>同じ学習条件で通常の演習へ</Link>
+      <Link className="block underline" href="/billing">料金・利用条件を確認</Link><Link className="block underline" href="/review">保存済み履歴の復習</Link></main>;
   }
 
   const all = await getQuestionsForExam(exam);

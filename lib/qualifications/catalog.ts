@@ -762,7 +762,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialReuseTermsUrl: "https://www.mlit.go.jp/link.html", status: "live",
 
-    reuseSummary: "令和7・8年度の短答式160原問を無料・回数制限なしで演習できます。原文・公式正答・全肢解説・原表を保持し、出典と加工内容を表示します。令和7年度行政法規問19は印刷原文と法令用語の違いを注記し、採点は公式正答5を使用します。",
+    reuseSummary: "令和7・8年度の短答式160原問を1日10問まで無料で演習できます。原文・公式正答・全肢解説・原表を保持し、出典と加工内容を表示します。令和7年度行政法規問19は印刷原文と法令用語の違いを注記し、採点は公式正答5を使用します。",
 
     attributionTemplate: "出典：国土交通省 不動産鑑定士試験（短答式）問題・正答。公共データ利用規約に基づき過去問AIが加工。解説は過去問AIの独自作成。",
 
@@ -779,7 +779,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialReuseTermsUrl: "https://www.fsa.go.jp/cpaaob/copyright.html", status: "live",
 
-    reuseSummary: "令和8年試験第I回・第II回の短答式186原問を無料・回数制限なしで演習できます。原文・公式正答・実際の5肢または6肢の全解説と共通設例・図表を保持し、出典と加工内容を表示します。",
+    reuseSummary: "令和8年試験第I回・第II回の短答式186原問を1日10問まで無料で演習できます。原文・公式正答・実際の5肢または6肢の全解説と共通設例・図表を保持し、出典と加工内容を表示します。",
 
     attributionTemplate: "出典：公認会計士・監査審査会 令和8年公認会計士試験短答式問題・正答。公共データ利用規約に基づき過去問AIが加工。解説は過去問AIの独自作成。",
 
@@ -794,7 +794,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
 
-    reuseSummary: "2026年1月・7月の公表過去問190原問を保存し、189原問を無料で回数制限なく演習できます。原問の番号・図・語群を保持し、B問題は原問単位で5枠を個別採点します。法令は各実施回当時の内容です。",
+    reuseSummary: "2026年1月・7月の公表過去問190原問を保存し、189原問を1日10問まで無料で演習できます。原問の番号・図・語群を保持し、B問題は原問単位で5枠を個別採点します。法令は各実施回当時の内容です。",
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第二級陸上無線技術士試験 公表過去問（日本語・非英語部分）。解説は過去問AI作成。",
 
@@ -809,7 +809,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
 
-    reuseSummary: "2026年5月・8月の公表過去問110原問を保存し、109原問を無料で回数制限なく演習できます。B問題は原問単位で5枠を個別採点します。法令は各実施回当時の内容です。",
+    reuseSummary: "2026年5月・8月の公表過去問110原問を保存し、109原問を1日10問まで無料で演習できます。B問題は原問単位で5枠を個別採点します。法令は各実施回当時の内容です。",
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第二級アマチュア無線技士試験 公表過去問（日本語・非英語部分）。解説は過去問AI作成。",
 
@@ -824,7 +824,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
 
-    reuseSummary: "2026年2月・6月の公表過去問48原問を、無料で回数制限なく演習できます。原問番号・全肢解説と必要図を保持しています。法令は各実施回当時の内容です。",
+    reuseSummary: "2026年2月・6月の公表過去問48原問を、1日10問まで無料で演習できます。原問番号・全肢解説と必要図を保持しています。法令は各実施回当時の内容です。",
 
     attributionTemplate: "出典：公益財団法人日本無線協会 レーダー級海上特殊無線技士試験 公表過去問（日本語・非英語部分）。解説は過去問AI作成。",
 
@@ -835,7 +835,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     slug: "amateur1", examCode: "amateur1", shortName: "第一級アマチュア無線技士", fullName: "第一級アマチュア無線技士試験",
     domain: "electrical", administrator: "公益財団法人日本無線協会",
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
-    reuseSummary: "2026年5月・8月・11月の工学・法規180原問を保存し、179原問を無料で回数制限なく演習できます。B問題は原問単位で5枠を個別採点します。法令は各実施回当時の内容です。",
+    reuseSummary: "2026年5月・8月・11月の工学・法規180原問を保存し、179原問を1日10問まで無料で演習できます。B問題は原問単位で5枠を個別採点します。法令は各実施回当時の内容です。",
     attributionTemplate: "出典：公益財団法人日本無線協会 第一級アマチュア無線技士試験 公表過去問（日本語・非英語部分）。解説は過去問AI作成。",
     remainingWork: [],
 },
@@ -847,7 +847,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
 
-    reuseSummary: "2026年2月・6月の日本語の工学・法規48原問を、無料で回数制限なく演習できます。英語の筆記・口述、通信術は含みません。法令は各実施回当時の内容です。",
+    reuseSummary: "2026年2月・6月の日本語の工学・法規48原問を、1日10問まで無料で演習できます。英語の筆記・口述、通信術は含みません。法令は各実施回当時の内容です。",
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第一級海上特殊無線技士試験 公表過去問（日本語・非英語部分）。解説は過去問AI作成。",
 
@@ -864,7 +864,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
 
-    reuseSummary: "2026年2月・8月の公表済み日本語筆記2回、各回の無線工学14問・法規20問、計68原問を収録。公式正答・全肢解説・本文や数式と語群を保持した原問題画像で、無料で回数制限なく演習できます。B問題は1原問の5枠を個別に採点します。2026年8月期の英会話7問も演習できます。法令は各実施回当時の内容です。",
+    reuseSummary: "2026年2月・8月の公表済み日本語筆記2回、各回の無線工学14問・法規20問、計68原問を収録。公式正答・全肢解説・本文や数式と語群を保持した原問題画像で、1日10問まで無料で演習できます。B問題は1原問の5枠を個別に採点します。2026年8月期の英会話7問も演習できます。法令は各実施回当時の内容です。",
 
     attributionTemplate: "出典：公益財団法人日本無線協会 航空無線通信士試験 ○年○月 法規・無線工学 A/B問○（問題・正答）。原問題画像の切出しと解説は過去問AIが作成・加工。",
 
@@ -881,7 +881,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
 
-    reuseSummary: "2026年3月・9月の無線工学の基礎・無線工学A・無線工学B各25問と法規各20問、計190原問を収録。公式正答・全肢の独自解説・原問題画像で無料、回数制限なく演習できます。B問題40原問は各5枠を個別に採点します。2026年9月期の英語筆記24解答も演習できます。法令は各実施回当時の内容です。",
+    reuseSummary: "2026年3月・9月の無線工学の基礎・無線工学A・無線工学B各25問と法規各20問、計190原問を収録。公式正答・全肢の独自解説・原問題画像で1日10問まで無料で演習できます。B問題40原問は各5枠を個別に採点します。2026年9月期の英語筆記24解答も演習できます。法令は各実施回当時の内容です。",
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第二級海上無線通信士試験 ○年○月 ○科目 A/B問○（問題・正答）。解説と原図の切出しは過去問AIが作成・加工。",
 
@@ -898,7 +898,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
 
-    reuseSummary: "2026年3月・9月の日本語筆記4科目190問を無料・回数制限なしで演習できます。公式問題画像と全肢解説を掲載し、B40問は各5枠を個別採点します。2026年9月期の英語筆記24解答・英会話7問も演習できます。",
+    reuseSummary: "2026年3月・9月の日本語筆記4科目190問を1日10問まで無料で演習できます。公式問題画像と全肢解説を掲載し、B40問は各5枠を個別採点します。2026年9月期の英語筆記24解答・英会話7問も演習できます。",
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第一級海上無線通信士試験 科目別過去問。解説は過去問AIが作成・校閲。",
 
@@ -915,7 +915,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
 
-    reuseSummary: "2026年3月・9月の公表済み日本語筆記2回を収録。各回の無線工学の基礎・無線工学A・無線工学B・法規各25問、地理40問、計280原問を保存し、このうち270原問を無料で回数制限なく演習できます。A問題160原問・B問題40原問は原問番号と原問題画像を保持し、B問題は各5枠を個別採点します。地理80原問のうち70原問は選択式で演習できます。英語の筆記・通信術（実技）は未収録です。法令は各実施回当時の内容です。",
+    reuseSummary: "2026年3月・9月の公表済み日本語筆記2回を収録。各回の無線工学の基礎・無線工学A・無線工学B・法規各25問、地理40問、計280原問を保存し、このうち270原問を1日10問まで無料で演習できます。A問題160原問・B問題40原問は原問番号と原問題画像を保持し、B問題は各5枠を個別採点します。地理80原問のうち70原問は選択式で演習できます。英語の筆記・通信術（実技）は未収録です。法令は各実施回当時の内容です。",
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第一級総合無線通信士試験 ○年○月 無線工学の基礎・無線工学A・無線工学B・法規・地理 A/B問○（問題・正答）。原問題画像の切出しと解説は過去問AIが作成・加工。",
 
@@ -932,7 +932,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
 
-    reuseSummary: "2026年3月・9月の公表済み日本語筆記2回を収録。各回の無線工学の基礎・無線工学A・無線工学B・法規各25問、地理40問、計280原問を無料で回数制限なく演習できます。A問題160原問・B問題40原問は原問番号と原問題画像を保持し、B問題は各5枠を個別採点します。地理80原問は選択式です。2026年9月期の英語筆記24解答・英会話7問も演習できます。法令は各実施回当時の内容です。",
+    reuseSummary: "2026年3月・9月の公表済み日本語筆記2回を収録。各回の無線工学の基礎・無線工学A・無線工学B・法規各25問、地理40問、計280原問を1日10問まで無料で演習できます。A問題160原問・B問題40原問は原問番号と原問題画像を保持し、B問題は各5枠を個別採点します。地理80原問は選択式です。2026年9月期の英語筆記24解答・英会話7問も演習できます。法令は各実施回当時の内容です。",
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第二級総合無線通信士試験 ○年○月 無線工学の基礎・無線工学A・無線工学B・法規・地理 A/B問○（問題・正答）。原問題画像の切出しと解説は過去問AIが作成・加工。",
 
@@ -949,7 +949,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
 
-    reuseSummary: "2026年3月・9月の公表済み日本語筆記2回、各回の無線工学の基礎25問・無線工学25問・法規20問、計140原問を収録。公式正答と独自解説・原問題画像で無料、回数制限なく演習できます。B問題38原問は各5枠を個別に採点します。2026年9月期の英語筆記24解答も演習できます。法令は各実施回当時の内容です。",
+    reuseSummary: "2026年3月・9月の公表済み日本語筆記2回、各回の無線工学の基礎25問・無線工学25問・法規20問、計140原問を収録。公式正答と独自解説・原問題画像で1日10問まで無料で演習できます。B問題38原問は各5枠を個別に採点します。2026年9月期の英語筆記24解答も演習できます。法令は各実施回当時の内容です。",
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第三級総合無線通信士試験 ○年○月 無線工学の基礎・無線工学・法規 A/B問○（問題・正答）。原問題画像の切出しと解説は過去問AIが作成・加工。",
 
@@ -1097,7 +1097,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     shortName: "第二級海上特殊無線技士", fullName: "第二級海上特殊無線技士試験",
     domain: "electrical", administrator: "公益財団法人日本無線協会",
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
-    reuseSummary: "日本無線協会が公表した2022年10月・2023年2月の旧筆記2回分、各回法規12問・無線工学12問の48原問を収録。公式正答・全選択肢の独自解説・原図付きの過去問を無料で回数制限なく学習できます。現在のCBT例題、英語、独自問題は演習に含みません。法令は各試験当時の内容です。",
+    reuseSummary: "日本無線協会が公表した2022年10月・2023年2月の旧筆記2回分、各回法規12問・無線工学12問の48原問を収録。公式正答・全選択肢の独自解説・原図付きの過去問を1日10問まで無料で学習できます。現在のCBT例題、英語、独自問題は演習に含みません。法令は各試験当時の内容です。",
     attributionTemplate: "出典：公益財団法人日本無線協会 第二級海上特殊無線技士試験 ○年○月 法規・無線工学 問○（問題・正答）。解説は過去問AIが独自作成。",
     remainingWork: ["現行法令との違いを学習時に確認"],
 },

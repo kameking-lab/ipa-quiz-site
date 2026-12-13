@@ -63,7 +63,7 @@ describe('aviation communication exam integration',()=>{
    expect(qs.filter(q=>q.part==='a').map(q=>q.qNumber)).toEqual(Array.from({length:session==='kogaku'?10:14},(_,i)=>i+1));
    expect(qs.filter(q=>q.part==='b').map(q=>q.qNumber)).toEqual(Array.from({length:session==='kogaku'?4:6},(_,i)=>i+1));
   }
-  const catalog=getQualificationByExamCode(exam)!;expect(catalog.status).toBe('live');expect(catalog.reuseSummary).toContain('2026年8月期の英会話7問');expect(catalog.reuseSummary).toContain('無料で回数制限なく');expect(questions.every(q=>q.year===2026&&['february','august'].includes(q.season))).toBe(true);
+  const catalog=getQualificationByExamCode(exam)!;expect(catalog.status).toBe('live');expect(catalog.reuseSummary).toContain('2026年8月期の英会話7問');expect(catalog.reuseSummary).toContain('1日10問まで無料');expect(catalog.reuseSummary).not.toContain('無料で回数制限なく');expect(questions.every(q=>q.year===2026&&['february','august'].includes(q.season))).toBe(true);
  });
  it('keeps all 99 canonical routes and search hits including A/B parts distinct',async()=>{
   expect(new Set(expected2026.map(questionPagePath)).size).toBe(99);

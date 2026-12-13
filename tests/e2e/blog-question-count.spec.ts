@@ -23,7 +23,8 @@ test.describe("blog ↔ exam-list question-count consistency (SSOT)", () => {
     const blogHtml = await (await request.get("/blog/ip-nani-kara-benkyou")).text();
     // React inserts comment markers at interpolation boundaries.
     const clean = blogHtml.replace(/<!--[^>]*-->/g, "");
-    const m = clean.match(/この資格の過去問を解く（全([\d,]+)問・無料）/);
+    const m = clean.match(/この資格の過去問を解く（全([\d,]+)問）/);
+    expect(clean).toContain("問題・解説は全資格共通で1日10問まで無料");
     expect(m, "blog IP CTA must show the qualification's question count").not.toBeNull();
     const blog = Number(m![1].replace(/,/g, ""));
 

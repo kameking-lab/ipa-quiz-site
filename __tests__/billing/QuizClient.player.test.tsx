@@ -157,6 +157,7 @@ describe("QuizClient with the real player and local learning stores", () => {
     [428, "guest_cookie_required", baseAccess, /Cookieを保存できませんでした/],
     [429, "guest_rate_limited", { ...baseAccess, retryAfter: 60 }, /60秒ほど待って/],
     [503, "billing_unavailable", { ...baseAccess, kind: "unavailable", remaining: null }, /問題を読み込めませんでした/],
+    [503, "membership_check_pending", { ...baseAccess, kind: "unavailable", remaining: null }, /月額会員の更新を確認中です/],
   ])("keeps free exits and storage when %s %s is returned", async (status, error, access, message) => {
     localStorage.setItem(LS_KEYS.history, JSON.stringify({ entries: [{ id: "prior", correct: false, selected: "ア", at: 1 }], starredIds: [] }));
     const history = localStorage.getItem(LS_KEYS.history);
@@ -164,7 +165,9 @@ describe("QuizClient with the real player and local learning stores", () => {
     vi.stubGlobal("fetch", fetcher);
     render(<QuizClient billingGateEnabled poolIds={["normal-question"]} mode="year" backHref="/fe" />);
     await screen.findByText(message as RegExp);
-    expect(screen.getByRole("link", { name: "保存済みの履歴・無料復習" })).toHaveAttribute("href", "/review");
+    expect(screen.getByRole("link", { name: "保存済みの学習記録" })).toHaveAttribute("href", "/account/dashboard");
+    expect(screen.queryByText(/無料復習/)).toBeNull();
+    expect(screen.getByRole("link", { name: "料金と利用条件" })).toHaveAttribute("href", "/billing");
     expect(screen.getByRole("link", { name: "科目選択へ戻る" })).toHaveAttribute("href", "/fe");
     expect(localStorage.getItem(LS_KEYS.history)).toBe(history);
     // Optional local pet views verify auth independently of billing. Count the

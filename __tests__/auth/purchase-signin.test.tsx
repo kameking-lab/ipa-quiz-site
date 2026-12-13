@@ -40,9 +40,11 @@ it("opens the existing login methods from a duplicate warning even with a curren
   } finally { m.auth.mockResolvedValue(null); }
 });
 
-it("keeps the ordinary sign-in page (with email and the site footer) for other destinations", async () => {
-  const html = renderToStaticMarkup(await SignInPage({ searchParams: Promise.resolve({ callbackUrl: "/review" }) }));
+it.each(["/review", "/billing#monthly-price"])("keeps ordinary sign-in including email for %s", async callbackUrl => {
+  const html = renderToStaticMarkup(await SignInPage({ searchParams: Promise.resolve({ callbackUrl }) }));
   expect(text(html)).toContain("Appleでサインイン");
+  expect(text(html)).toContain("メールアドレスでログイン");
+  expect(text(html)).not.toContain("ログインして決済へ");
   expect(html).not.toContain("data-purchase-focus");
   expect(text(html)).toContain("または");
 });

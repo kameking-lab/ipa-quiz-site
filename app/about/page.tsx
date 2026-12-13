@@ -1,3 +1,4 @@
+import { FREE_PRACTICE_DESCRIPTION } from "@/lib/billing/practice-copy";
 import { socialImageUrl } from "@/lib/seo/og-image";
 import { AI_ACCESS_DESCRIPTION, AI_COUNTING_DESCRIPTION, BROWSER_AUDIO_DESCRIPTION, LEGACY_AI_COPY, aiAccessClaimsEnabled } from "@/lib/ai/quota-copy";
 import { AI_QUOTA_COPY } from "@/lib/constants/ai-quota";
@@ -84,8 +85,8 @@ export default function AboutPage() {
           <strong>誰もが平等に学べる場</strong>として公開している教育貢献プロジェクトです。
         </p>
         <p>
-          個別問題・原紙・保存済み履歴の閲覧と復習は<strong>無料</strong>です。
-          連続演習には無料枠と月額プランがあり、学習機会を広げながら運営を継続することを目指しています。
+          原紙と保存済みの学習履歴は<strong>無料</strong>で閲覧できます。
+          個別問題の閲覧・連続演習・復習には共通の無料枠と月額プランがあり、学習機会を広げながら運営を継続することを目指しています。
         </p>
       </section>
 
@@ -158,14 +159,14 @@ export default function AboutPage() {
         <p>
           過去問AI は IPA 情報処理技術者試験の学習機会を広げることを目的とした
           <strong>教育貢献プロジェクト</strong>として運営されています。
-          個別問題・原紙・保存済み履歴の閲覧と復習は無料です。連続演習はログインなしでも1日10問まで無料で、日本時間0時に更新されます。履歴の同期などは無料ログインで利用できます。
+          原紙と保存済みの学習履歴は無料で閲覧できます。{FREE_PRACTICE_DESCRIPTION}履歴の同期などは無料ログインで利用できます。
         </p>
         <p>
-          対象の連続演習を回数制限なく使う月額プランは税込980円で毎月自動更新され、期間末解約を予約できます。
+          対象の過去問を回数制限なく使う月額プランは税込980円で毎月自動更新され、期間末解約を予約できます。
           {aiAccessClaimsEnabled() && <> {AI_QUOTA_COPY}</>}
         </p>
         <p className="text-xs text-zinc-500 dark:text-zinc-400">
-          返金・解約の条件と販売者情報の開示（ご請求があれば遅滞なく開示）は
+          販売者情報はご請求があれば遅滞なく開示します。返金・解約については
           <Link href="/billing/terms" className="underline">月額プランの条件</Link>をご確認ください。法令上の権利は制限しません。
         </p>
       </section>

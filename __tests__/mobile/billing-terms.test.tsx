@@ -9,7 +9,10 @@ afterEach(()=>{cleanup();m.native=true;m.path="/billing/terms";});
 it("shows App Store terms and refund help in the native app",()=>{
   render(<NativePurchaseBoundary>web checkout</NativePurchaseBoundary>);
   expect(screen.getByRole("heading")).toHaveTextContent("App Store");
+  expect(screen.getByText(/価格はアプリの会員・設定/)).toHaveTextContent("自動更新");
+  expect(screen.getByRole("link",{name:"特定商取引法に基づく表示"})).toHaveAttribute("href","/operator");
   expect(screen.getByRole("link",{name:"Appleの返金申請方法"})).toHaveAttribute("href","https://support.apple.com/118223");
+  expect(screen.getByRole("link",{name:"App Storeで管理・解約"})).toHaveAttribute("href","https://apps.apple.com/account/subscriptions");
   expect(screen.queryByText("native membership")).toBeNull();
 });
 it("continues to replace native web checkout",()=>{

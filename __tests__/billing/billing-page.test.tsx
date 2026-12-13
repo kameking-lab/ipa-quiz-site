@@ -1,6 +1,9 @@
 // @vitest-environment node
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { BillingError } from "@/lib/billing/domain";
+import { revenueCatAccess } from "@/mobile/server/revenuecat";
+vi.mock("@/mobile/server/revenuecat", () => ({ revenueCatAccess: vi.fn(async () => null) }));
 const mocks = vi.hoisted(() => ({ status: vi.fn(), identity: vi.fn(), config: { mode: "stripe-live", enabled: true, termsVersion: "approved", priceYen: 980, freeDaily: 10 } }));
 vi.mock("@/lib/billing/runtime", () => ({ billingIdentity: mocks.identity }));
 vi.mock("@/lib/billing/subscription/runtime", () => ({ monthlyRuntime: () => ({ service: { status: mocks.status } }) }));
@@ -44,6 +47,35 @@ describe("monthly billing page: one button, one line of terms", () => {
     mocks[target].mockRejectedValue(Error("fixture_unavailable"));
     const html = await page();
     expect(html).toContain('href="/billing/start"');
+    expect(html).toMatch(/<button[^>]*>ウェブ契約の管理・解約<\/button>/);
+    expect(html).toContain('href="https://apps.apple.com/account/subscriptions"');
+    expect(html).not.toContain("/auth/signin");
+  });
+  it("returns signed-out subscribers to management after login, even while sales are closed", async () => {
+    mocks.config.enabled = false;
+    mocks.identity.mockRejectedValueOnce(new BillingError("sign_in_required", 401));
+    const html = await page("/quiz");
+    expect(html).toMatch(/href="\/auth\/signin\?callbackUrl=%2Fbilling%23monthly-price"[^>]*>ウェブ契約の管理・解約<\/a>/);
+    expect(html).toContain('href="https://apps.apple.com/account/subscriptions"');
+    expect(html).not.toContain("/billing/start");
+    expect(mocks.status).not.toHaveBeenCalled();
+  });
+  it("keeps App Store management available while verification is pending without offering checkout", async () => {
+    vi.mocked(revenueCatAccess).mockRejectedValueOnce(new BillingError("membership_check_pending", 503));
+    const html = await page();
+    expect(html).toContain("月額会員の更新を確認中です");
+    expect(html).toContain('href="https://apps.apple.com/account/subscriptions"');
+    expect(html).not.toContain("/billing/start");
+    expect(html).not.toContain("初回7日間無料");
+  });
+  it("keeps the Web contract when the other store is unavailable", async () => {
+    mocks.status.mockResolvedValue({ entitled: true, canManage: true, subscription: null });
+    vi.mocked(revenueCatAccess).mockRejectedValueOnce(Error("unavailable"));
+    const html = await page();
+    expect(html).toContain("ウェブ契約の管理・解約");
+    expect(html).toContain('href="https://apps.apple.com/account/subscriptions"');
+    expect(html).not.toContain("/billing/start");
+    expect(html).not.toContain("初回7日間無料");
   });
   it.each(["active", "past_due"])("does not offer an additional contract to an existing %s account", async status => {
     mocks.status.mockResolvedValue({ entitled: status === "active", canManage: true, subscription: { status } });
@@ -63,7 +95,10 @@ describe("monthly billing page: one button, one line of terms", () => {
     expect(html).not.toContain("/billing/start");
   });
   it("moves the full conditions and the 特商法 items to /billing/terms", () => {
-    const t = text(renderToStaticMarkup(<BillingTermsPage />));
+    const html = renderToStaticMarkup(<BillingTermsPage />);
+    expect(html).toMatch(/href="\/billing"[^>]*>契約管理<\/a>/);
+    expect(html).toContain('href="https://apps.apple.com/account/subscriptions"');
+    const t = text(html);
     for (const required of ["特定商取引法に基づく表示", "販売価格", "月額980円（税込）", "毎月自動更新", "契約管理から次回更新を停止", "支払・提供期間", "申込時に980円（税込）を請求し、以後1か月ごとに980円（税込）を請求します", "確認済みの利用期間を超えて利用権は延長されません", "日割返金はありません", "ご請求があれば遅滞なく開示します", "kenshi.ycc@gmail.com", "1日10問", "対応端末・ブラウザーの読み上げは無料"]) expect(t).toContain(required);
   });
 });

@@ -59,7 +59,8 @@ describe('235-ready separated candidate integration',()=>{
    const catalog=getQualificationByExamCode(exam)!;
    expect(catalog.status).toBe('live');
    expect(catalog.reuseSummary).toContain('無料');
-   expect(catalog.reuseSummary).toContain('回数制限なく');
+   expect(catalog.reuseSummary).toContain('1日10問まで無料');
+   expect(catalog.reuseSummary).not.toContain('回数制限なく');
   });
   it(`${exam}: retains source numbering and all ready search results without the HOLD`,async()=>{
    const readyQs=getQuestionsByExamStrict(exam);

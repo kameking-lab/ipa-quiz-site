@@ -20,9 +20,16 @@ it("terms identify the adoption date and period-end cancellation without removin
   for(const text of ["2026年10月28日","期間末解約を予約した後","日割返金はありません","重複請求・誤請求","法令上の権利は制限しません","返金と解約は別"])expect(source).toContain(text);
 });
 
-it("billing FAQ exposes the named price link through structured sources", () => {
+it("billing FAQ links the plan and the full conditions directly from their respective answers", () => {
   const entries = FAQS.filter(entry => entry.category === "billing" && /月額|980円/.test(entry.answer));
-  expect(entries.length).toBeGreaterThan(0);
+  expect(entries).toHaveLength(2);
   expect(PRICE_PAGE_LINK).toEqual({ href: "/billing", label: "料金・月額プラン" });
-  for (const entry of entries) expect(entry.sources).toContainEqual(PRICE_PAGE_LINK);
+  expect(entries[0].sources).toEqual([PRICE_PAGE_LINK]);
+  expect(entries[0].answer).toContain("ウェブ購入なら「料金・月額プラン」の契約管理");
+  expect(entries[0].answer).toContain("App Store購入ならApp Storeのサブスクリプション");
+  expect(entries[1].sources).toEqual([{ label: "月額プランの条件", href: "/billing/terms" }]);
+  expect(entries[1].answer).toContain("対象機能・自動更新・解約・返金");
+  expect(entries[1].answer).not.toMatch(/980円|無料枠|事業者情報の開示請求方法/);
+  expect(entries[1].answer).toContain("ウェブ購入では日割返金はありません");
+  expect(entries[1].answer).toContain("App Store購入の返金はAppleへ申請");
 });

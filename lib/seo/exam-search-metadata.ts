@@ -60,7 +60,7 @@ export function formatExamSearchMetadata(name: string, count: number, years: rea
   const partial = /(?:部分|一部)収録|原問|公表版/.test(coverage);
   const readableCoverage = questionFormatCopy(coverage);
   const formats = [...new Set(readableCoverage.match(/○×問題|択一問題|[45]択/gu))];
-  const scope = partial || useCoverage ? readableCoverage.split("。")[0].replace("無料・回数制限なしで", "") + "。"
+  const scope = partial || useCoverage ? readableCoverage.split("。")[0] + "。"
     : formats.length ? formats.join("・") + "を掲載。" : "";
   const browse = "年度別・分野別の一覧から過去問を選び、間違えた問題や苦手な分野の問題を繰り返し解いて復習できます。";
   const detail = (lead.length + scope.length > 110

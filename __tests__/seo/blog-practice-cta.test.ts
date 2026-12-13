@@ -29,7 +29,8 @@ describe("ブログ記事 → 演習 CTA — 両分岐が実在ルートを指�
     expect(source).not.toContain("13 区分・");
     expect(source).not.toContain("TOTAL_QUESTIONS_PUBLISHED");
     expect(source.match(/href="\/billing"/g)).toHaveLength(2);
-    expect(source).toContain("問題・解説の閲覧は無料");
+    expect(source.match(/問題・解説は\{FREE_PRACTICE_LIMIT\}/g)).toHaveLength(2);
+    expect(source).not.toContain("問・無料）");
   });
 
   it("試験タグの無い記事は汎用の演習入口（ホーム /）へ誘導する", () => {

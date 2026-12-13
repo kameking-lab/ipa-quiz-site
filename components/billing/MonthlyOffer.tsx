@@ -51,11 +51,11 @@ export function DailyLimitConditions({ native, examFullMonth, examDate, quotedAt
   const fixed = cutoff === null ? null : fullMonthExamFixedDates(quotedAt.getTime() / 1000, cutoff, PLAN_OFFER.priceYen);
   return <div className="space-y-1 text-sm leading-5 text-muted-foreground">
     <div id="monthly-terms" className="space-y-1.5">
-      {native ? <p className="text-[13px]">毎月自動更新。解約はApp Storeのサブスクリプションから。</p> : <>
+      {native ? <p className="text-[13px]">毎月自動更新。解約は<a className="underline" href="https://apps.apple.com/account/subscriptions">App Storeのサブスクリプション</a>から。</p> : <>
         {examFullMonth && <p><strong className="font-semibold">試験日で自動終了</strong>　{fixed
           ? <>今日{monthlyAmount}{fixed.renewal && <>、{fixed.renewal}に{monthlyAmount}</>}<span className="whitespace-nowrap">（合計{fixed.total}）</span>。<span className="whitespace-nowrap">{fixed.end}</span>に自動終了。無料期間なし。</>
           : <>今日{monthlyAmount}、以後1か月ごとに{monthlyAmount}。受験日のあと、次の更新日に<span className="whitespace-nowrap">請求なしで終了。</span>無料期間なし。</>}</p>}
-        <p><strong className="font-semibold">毎月更新</strong>　初回{PLAN_OFFER.trialDays}日間無料（アカウント・カード<span className="whitespace-nowrap">各1回</span>）、その後は月{monthlyAmount}を自動更新。<span className="whitespace-nowrap">無料期間中の解約</span>は請求なし。解約は契約管理から。</p>
+        <p><strong className="font-semibold">毎月更新</strong>　初回{PLAN_OFFER.trialDays}日間無料（アカウント・カード<span className="whitespace-nowrap">各1回</span>）、その後は月{monthlyAmount}を自動更新。<span className="whitespace-nowrap">無料期間中の解約</span>は請求なし。解約は<Link className="underline" href="/billing">契約管理</Link>から。</p>
       </>}
     </div>
     <MonthlyLegalLinks keepPracticeOpen />

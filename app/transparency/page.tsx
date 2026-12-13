@@ -1,3 +1,4 @@
+import { FREE_PRACTICE_DESCRIPTION } from "@/lib/billing/practice-copy";
 import { socialImageUrl } from "@/lib/seo/og-image";
 import type { Metadata } from "next";
 import { HISTORY_PRIVACY_COPY, AI_RATE_LIMIT_PRIVACY_COPY } from "@/lib/privacy/disclosure";
@@ -191,7 +192,7 @@ export default async function TransparencyPage() {
             </li>
             <li>
               <strong>シェア・フィードバックと月額プランで運営を支える。</strong>
-              個別問題・原紙・保存済み履歴の閲覧と復習は無料です。連続演習には1日10問の無料枠と税込980円の月額プランがあります。{aiAccessClaimsEnabled() ? AI_ACCESS_DESCRIPTION : LEGACY_AI_COPY}
+              原紙と保存済みの学習履歴は無料で閲覧できます。{FREE_PRACTICE_DESCRIPTION}月額プランは税込980円です。{aiAccessClaimsEnabled() ? AI_ACCESS_DESCRIPTION : LEGACY_AI_COPY}
             </li>
             <li>
               <strong>意思決定を公開する。</strong>

@@ -88,7 +88,8 @@ describe("maritime2 registered original-only candidate", () => {
   it("shows the free past-paper scope and all three published sittings at home", () => {
     const catalog=getQualificationByExamCode(exam)!;
     expect(catalog.shortName).toBe("第二級海上無線通信士");
-    for(const text of ["無料","回数制限なく","190原問","英語筆記24解答"])expect(catalog.reuseSummary).toContain(text);
+    expect(catalog.reuseSummary).not.toContain("回数制限なく");
+    for(const text of ["無料","1日10問まで無料","190原問","英語筆記24解答"])expect(catalog.reuseSummary).toContain(text);
     const home=getHomeDirectory().flatMap(d=>[...d.featured,...d.compact]).find(q=>q.key===exam)!;
     expect(home.href).toBe("/maritime2");expect(home.questionCount).toBe(289);expect(home.periodLabel).toBe("3期分");
   });

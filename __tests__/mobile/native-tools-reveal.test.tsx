@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { Preferences } from "@capacitor/preferences";
+import { Browser } from "@capacitor/browser";
 import { MonthlyPlanLink } from "@/components/billing/MonthlyOffer";
 import type { AppStorePurchaseHold } from "@/lib/billing/subscription/domain";
 
@@ -205,14 +206,17 @@ it("lets a blocked native buyer reopen the existing login for the paid account",
   expect(buy).toHaveBeenCalledTimes(1);
 });
 
-it("exposes Web contract management when an unpaid renewal blocks the iOS purchase", async () => {
+it("exposes Web management before and after a blocked iOS purchase even when rights have expired", async () => {
   const buy = vi.fn(async () => { throw new StoreError("ウェブの契約が残っています。", "web_subscription_exists"); });
   const offer = vi.fn(async () => ({ product: { priceString: "¥980" } }));
   const membership = { ...deviceMembership, buy, offer } as unknown as typeof deviceMembership;
-  vi.stubGlobal("fetch", vi.fn(async input => String(input).includes("/api/mobile/catalog") ? Response.json({ exams: [] }) : Response.json({ ...entitlement, entitlement: { userId: "native-user", entitled: false } })));
+  vi.stubGlobal("fetch", vi.fn(async input => String(input).includes("/api/mobile/catalog") ? Response.json({ exams: [] }) : Response.json({ ...entitlement, entitlement: { userId: "native-user", entitled: false, source: "free" } })));
   render(<NativeTools membershipOnly membership={membership} />);
-  expect(screen.queryByRole("button", { name: "ウェブ契約の管理・解約" })).toBeNull();
+  await screen.findByText("無料会員");
+  expect(screen.getByRole("button", { name: "ウェブ契約の管理・解約" })).toBeEnabled();
+  expect(buy).not.toHaveBeenCalled();
   fireEvent.click(await screen.findByRole("button", { name: "¥980 / 月で登録" }));
+  await screen.findByText("ウェブの契約が残っています。");
   expect(await screen.findByRole("button", { name: "ウェブ契約の管理・解約" })).toBeVisible();
 });
 
@@ -586,13 +590,44 @@ it("does not show login while the native session is still loading", async () => 
   expect(screen.queryByRole("button", { name: "ログイン" })).toBeNull();
 });
 
-it("does not infer a signed-out native session from a failed membership request", async () => {
-  vi.stubGlobal("fetch", vi.fn(async () => new Response(null, { status: 503 })));
+it.each(["503", "invalid JSON", "missing fields"])("keeps both management actions on first membership failure (%s)", async failure => {
+  vi.stubGlobal("fetch", vi.fn(async () => failure === "503" ? new Response(null, { status: 503 })
+    : failure === "invalid JSON" ? new Response("<html>") : Response.json({})));
   const { container } = render(<NativeTools membershipOnly />);
   await act(async () => {});
   expect(screen.queryByRole("button", { name: "ログイン" })).toBeNull();
   expect(container.querySelector('a[href*="/auth/signin"]')).toBeNull();
+  expect(screen.getByRole("alert")).toHaveTextContent("会員状態を確認できません");
+  expect(screen.queryByText("会員状態を確認しています…")).toBeNull();
   expect(screen.getByRole("button", { name: "会員状態を再確認" })).toBeVisible();
+  expect(screen.getByRole("button", { name: "ウェブ契約の管理・解約" })).toBeEnabled();
+  expect(screen.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", "/terms");
+  expect(screen.queryByRole("button", { name: /月で登録|購入を復元/ })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "App Storeで管理・解約" }));
+  expect(Browser.open).toHaveBeenCalledWith({ url: "https://apps.apple.com/account/subscriptions" });
+});
+
+it("keeps management available after a Web member's next check fails and recovers on retry", async () => {
+  let offline = false;
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+    if (url === "/api/mobile/catalog") return Response.json({ exams: [] });
+    if (offline) throw new Error("offline");
+    return Response.json({ ...entitlement, entitlement: { userId: "owner", entitled: true, source: "web" } });
+  }));
+  render(<NativeTools />);
+  fireEvent.click(screen.getByRole("button", { name: "会員・設定" }));
+  await screen.findByText("ウェブの有料会員です。追加購入は不要です。");
+  offline = true;
+  await act(async () => { window.dispatchEvent(new Event("online")); });
+  expect(await screen.findByRole("alert")).toHaveTextContent("通信エラー");
+  for (const name of ["ウェブ契約の管理・解約", "App Storeで管理・解約"]) {
+    expect(screen.getByRole("button", { name })).toBeEnabled();
+  }
+  expect(screen.queryByRole("button", { name: /月で登録/ })).toBeNull();
+  offline = false;
+  fireEvent.click(screen.getByRole("button", { name: "会員状態を再確認" }));
+  await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+  expect(screen.getByRole("button", { name: "ウェブ契約の管理・解約" })).toBeEnabled();
 });
 
 it("does not restore paid offline rights from a response arriving after logout begins", async () => {

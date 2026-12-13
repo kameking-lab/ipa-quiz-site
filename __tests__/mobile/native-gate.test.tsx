@@ -35,6 +35,8 @@ it("removes an already visible offline question as soon as rights are revoked",a
   m.authorize.mockRejectedValue(new Error("revoked"));
   await act(async()=>{window.dispatchEvent(new Event("mobile:offline-rights-changed"));});
   expect(screen.queryByText("saved question content")).toBeNull();expect(screen.getByText("revoked")).toBeVisible();
+  expect(screen.getByRole("link", { name: "会員・設定" })).toHaveAttribute("href", "/settings#app-settings");
+  expect(screen.getByRole("link", { name: "学習メニューへ" })).toHaveAttribute("href", "/");
   expect(m.practice).not.toHaveBeenCalled();
 });
 it("does not accept an old in-flight authorization after the revocation event",async()=>{

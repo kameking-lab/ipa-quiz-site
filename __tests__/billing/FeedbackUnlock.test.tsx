@@ -41,8 +41,9 @@ it("puts the plan first and the feedback bonus second, accepts multiple choices,
   expect(screen.getByText("何問でも解けて、広告なし。")).toBeVisible();
   expect(purchase.classList.contains("bg-primary")).toBe(true);
   expect(screen.getByRole("link", { name: "条件・特商法表示" })).toHaveAttribute("target", "_blank");
+  expect(screen.getByRole("link", { name: "契約管理" })).toHaveAttribute("href", "/billing");
   // Offer, disclosure and policies share the original return-to-question flow.
-  expect(screen.getAllByRole("link").map(link => link.textContent)).toEqual(["月額プランで続きを解く", "明日また無料で10問", "条件・特商法表示", "利用規約", "プライバシーポリシー"]);
+  expect(screen.getAllByRole("link").map(link => link.textContent)).toEqual(["月額プランで続きを解く", "明日また無料で10問", "契約管理", "条件・特商法表示", "利用規約", "プライバシーポリシー"]);
   expect(screen.getByRole("link", { name: "明日また無料で10問" })).toHaveAttribute("href", "/");
   fireEvent.click(button);
   fireEvent.click(screen.getByLabelText("解説をもっと詳しく"));

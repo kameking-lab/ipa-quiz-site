@@ -16,7 +16,7 @@ import { downloads, type DownloadIndex } from "./downloads";
 import { Membership, deviceMembership, purchaseError, nativePublicSdkKey, describeStoreError, StoreError, checkNativePurchase, startNativePurchase, recoverNativePurchase } from "./purchases";
 import { fallbackPurchaseExpiry, reconcilePendingPurchase, retryPendingApproval, savePendingPurchase, type PendingPurchase, type PendingPurchaseStatus } from "./pending-purchase";
 import { beginLogin, observeLogin } from "./login";
-import { PLAN_OFFER } from "@/lib/billing/plan-offer";
+import { FREE_PRACTICE_LIMIT } from "@/lib/billing/practice-copy";
 import { PURCHASE_MESSAGES } from "@/lib/billing/purchase-messages";
 import { sendConversion } from "@/lib/billing/conversion-client";
 import { sendFunnelEvent } from "@/lib/billing/funnel-client";
@@ -60,7 +60,6 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
   const [catalog, setCatalog] = useState<CatalogEntry[]>([]), [saved, setSaved] = useState<DownloadIndex>({});
   const [notice, setNotice] = useState(""), [busy, setBusy] = useState(false), [time, setTime] = useState("20:00");
   const [purchaseSignIn, setPurchaseSignIn] = useState(false);
-  const [manageWebPurchase, setManageWebPurchase] = useState(false);
   const [signingIn, setSigningIn] = useState<"" | "opening" | "finishing">("");
   const signInReset = useRef<{ timer?: ReturnType<typeof setTimeout> } | null>(null);
   useEffect(() => {
@@ -116,7 +115,10 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
   const refresh = useCallback((fresh = false) => {
     const task=refreshing.current.then(async()=>{
     const response = await fetch("/api/mobile/entitlement", { method: fresh ? "POST" : "GET", cache: "no-store" }).catch(()=>null);
-    if (!response?.ok) {
+    const result = response?.ok ? await response.json().catch(() => null) as {
+      entitlement: MobileEntitlement; configuration: MobileConfiguration; requiresAppLogin?: boolean;
+    } | null : null;
+    if (!result?.configuration || typeof result.entitlement?.entitled !== "boolean") {
       hideNativeBanner();
       setStudyReviewPaid(false);
       // Keep what we last knew (signed in / member): replacing it with a login
@@ -125,11 +127,10 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
       // A failed request proves no revocation. Existing offline leases still
       // go through signature, owner and expiry checks when opened.
       if (response && [401, 403].includes(response.status)) await downloads.invalidate();
-      const message=await statusFailureText(response);
+      const message=await statusFailureText(response?.ok ? null : response);
       setStatusError(message); throw new StatusError(message);
     }
     setStatusError("");
-    const result = await response.json() as { entitlement: MobileEntitlement; configuration: MobileConfiguration; requiresAppLogin?: boolean };
     if (result.entitlement.entitled || result.entitlement.userId !== user.current) hideNativeBanner();
     result.configuration.sdkKey = await nativePublicSdkKey(result.configuration.sdkKey);
     if (signingOut.current) throw new StatusError("ログアウト中です。");
@@ -181,11 +182,10 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     if(running.current || signingOut.current)return;
     running.current=true;
     if (options?.pauseAds) pausePracticeAds();
-    setBusy(true); setNotice(""); setPurchaseSignIn(false); setManageWebPurchase(false);
+    setBusy(true); setNotice(""); setPurchaseSignIn(false);
     try { await fn(); } catch(error) {
       const {cancelled,pending}=purchaseError(error);
       setPurchaseSignIn(error instanceof StoreError && error.code === "purchase_signin");
-      setManageWebPurchase(error instanceof StoreError && error.code === "web_subscription_exists");
       // A failed membership check is already on screen as statusError.
       setNotice(error instanceof StatusError?"":cancelled?"購入をキャンセルしました。":pending?"購入の承認待ちです。再購入せず、承認後に権利を再確認してください。":actionFailureText(error,"処理を完了できませんでした"));
     }
@@ -446,10 +446,9 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
       {purchaseSignIn && <button type="button" className={secondary} disabled={busy || !!signingIn} onClick={()=>startLogin(true)}>ログインし直す</button>}
       <section aria-labelledby="native-plan" className={card}>
         <h2 id="native-plan" className="font-bold">{!access?.entitled && purchaseHeading ? purchaseHeading : "月額プラン"}</h2>
-        <p className="text-sm">演習は無料で1日{PLAN_OFFER.freeDaily}問。月額プランなら何問でも解けて、広告なし。</p>
+        <p className="text-sm">個別問題の閲覧・演習・復習は{FREE_PRACTICE_LIMIT}。月額プランなら何問でも解けて、広告なし。</p>
         {!access ? <>{!statusError && <><p role="status">会員状態を確認しています…</p><button className={secondary} disabled={busy} onClick={()=>void run(async()=>{ await refresh(true); })}>会員状態を再確認</button></>}</> : <>
           <p className="font-semibold">{access.entitled ? access.source === "web" ? "ウェブの有料会員です。追加購入は不要です。" : "App Storeの有料会員です。" : "無料会員"}</p>
-          {(access.source === "web" || manageWebPurchase) && <ManageSubscriptionButton label="ウェブ契約の管理・解約"/>}
           {purchasePending === "processing" && <p role="status" className="text-sm">購入内容をサーバーで確認中です。再購入せず「購入を復元」または会員状態の再確認をご利用ください。</p>}
           {purchasePending && purchasePending !== "processing" && !access.entitled && <div className="text-sm">
             <p role="status">購入の承認待ちです。</p>
@@ -460,15 +459,21 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
             {offer.product.priceString} / 月で登録
           </button>}
           {!access.entitled && !offer && (offerLoading ? <p className="text-sm">App Storeの価格を読み込んでいます…</p> : offerError && <div role="alert" className="space-y-2 rounded-xl border border-destructive/40 p-3 text-sm"><p className="break-words">{offerError}</p><button className={secondary} disabled={busy} onClick={()=>void run(async()=>{ await loadOffer(await refresh(true)); })}>商品情報を再読み込み</button></div>)}
-          <div className="space-y-1 text-xs leading-5 text-muted-foreground">
-            {offer && !access.entitled && <p id="native-purchase-terms">表示価格は税込です。購入時にApple IDに請求され、毎月自動更新されます。解約はApp Storeのサブスクリプションから。</p>}
-            <nav aria-label="App Storeの契約に関する情報" className="flex flex-wrap gap-x-4 [&_a]:inline-flex [&_a]:min-h-8 [&_a]:items-center [&_a]:underline [&_a]:underline-offset-4">
-              <Link href="/operator">特商法表示</Link><Link href="/terms">利用規約</Link><Link href="/privacy">プライバシーポリシー</Link>
-              <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple標準使用許諾契約</a>
-            </nav>
-          </div>
-          <div className="grid gap-2 sm:grid-cols-2"><button className={secondary} disabled={busy || !config?.sdkKey || !!signingIn} onClick={() => restore()}>購入を復元</button>
-            <button className={secondary} onClick={()=>void Browser.open({ url:"https://apps.apple.com/account/subscriptions" })}>App Storeで管理・解約</button></div>
+        </>}
+        <div className="space-y-1 text-xs leading-5 text-muted-foreground">
+          {access && offer && !access.entitled && <p id="native-purchase-terms">表示価格は税込です。購入時にApple IDに請求され、毎月自動更新されます。解約はApp Storeのサブスクリプションから。</p>}
+          <nav aria-label="App Storeの契約に関する情報" className="flex flex-wrap gap-x-4 [&_a]:inline-flex [&_a]:min-h-8 [&_a]:items-center [&_a]:underline [&_a]:underline-offset-4">
+            <Link href="/operator">特商法表示</Link><Link href="/terms">利用規約</Link><Link href="/privacy">プライバシーポリシー</Link>
+            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple標準使用許諾契約</a>
+          </nav>
+        </div>
+        <ManageSubscriptionButton label="ウェブ契約の管理・解約"/>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {access && <button className={secondary} disabled={busy || !config?.sdkKey || !!signingIn} onClick={() => restore()}>購入を復元</button>}
+          <button className={secondary} onClick={()=>void Browser.open({ url:"https://apps.apple.com/account/subscriptions" })
+            .catch(() => setNotice("リンクを開けませんでした。再度お試しください。"))}>App Storeで管理・解約</button>
+        </div>
+        {access && <>
           {!access.userId && <button type="button" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 disabled:opacity-60 touch-manipulation"
             aria-busy={!!signingIn} disabled={!!signingIn} onClick={()=>startLogin()}>{signingIn==="finishing"?"ログインしています…":signingIn?"ログイン画面を開いています…":"ログイン"}</button>}
           <details className="rounded-xl border border-border px-3"><summary className="flex min-h-11 cursor-pointer items-center font-semibold">資格ごとの事前ダウンロード（有料会員限定）</summary>
@@ -476,7 +481,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
             {access.entitled && !access.lease && access.leaseError && <p role="status" className="text-sm">事前ダウンロードは現在準備中です（{access.leaseError}）。オンラインの有料機能はそのまま使えます。</p>}
             {catalog.map(e=><div key={e.code} className="flex flex-wrap items-center justify-between gap-2 border-b border-border py-2"><span className="min-w-0 break-words">{e.name} · {e.count}問 · {(e.bytes/1048576).toFixed(1)}MB {saved[e.code] ? "保存済み" : ""}</span>
               <span className="flex gap-2"><button className={secondary} disabled={busy} onClick={()=>void run(async()=>{
-                if (!access.entitled) { setNotice("事前ダウンロードは有料会員の特典です。無料でもオンラインで全資格から1日10問使えます。"); return; }
+                if (!access.entitled) { setNotice(`事前ダウンロードは有料会員の特典です。オンラインの演習は${FREE_PRACTICE_LIMIT}です。`); return; }
                 await refresh(true); abort.current=new AbortController();
                 setDownloading(true);setDownloadCode(e.code);setDownloadProgress("準備中…");
                 const group=e.qualification?catalog.filter(item=>item.qualification===e.qualification):[e];
