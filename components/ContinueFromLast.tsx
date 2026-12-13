@@ -58,7 +58,6 @@ export function ContinueFromLast() {
     <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-4 shadow-sm dark:border-emerald-800 dark:bg-emerald-950/30">
       <Link
         href={resumeHref}
-        aria-label={`前回の続きから: ${examLabel(last.exam)} ${formatYearSeason(last.year, last.season, last.exam)} ${sessionLabel(last.session, last.exam)} 問${last.qNumber}${last.part ? `(${last.part})` : ""} を再開`}
         className="group flex items-center gap-3 rounded-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
       >
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow">
@@ -66,7 +65,7 @@ export function ContinueFromLast() {
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold text-emerald-900 dark:text-emerald-100">
-            前回の続き 問{last.qNumber}{last.part ? `(${last.part})` : ""} を再開
+            前回の問題を開く 問{last.qNumber}{last.part ? `(${last.part})` : ""}
           </p>
           <p className="mt-0.5 truncate text-xs text-emerald-700 dark:text-emerald-300">
             {examLabel(last.exam)} {formatYearSeason(last.year, last.season, last.exam)} {sessionLabel(last.session, last.exam)}

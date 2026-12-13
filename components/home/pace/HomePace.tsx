@@ -322,7 +322,10 @@ export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = fa
             mood={{ studiedToday: completedToday > 0, seed: `${previousExam ?? ""}:${today}` }} />
         </div>
         <div className="p3-event-panel" data-event-panel="actions">
-          <Link className="study-primary mt-2" href={resume?.href ?? previousItem?.href ?? "/search"}>続きを解く <ArrowRight aria-hidden="true" className="size-5 shrink-0" /></Link>
+          <Link className="study-primary mt-2" href={resume?.href ?? previousItem?.href ?? "/search"}>
+            {resume ? "前回の問題を開く" : previousItem ? "この資格を開く" : "資格を探す"}
+            <ArrowRight aria-hidden="true" className="size-5 shrink-0" />
+          </Link>
           <button type="button" className="study-link" aria-haspopup="dialog" onClick={() => setSheet("create")}>学習計画を作る</button>
         </div>
         </> : <>
