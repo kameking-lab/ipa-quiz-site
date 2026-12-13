@@ -115,7 +115,9 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
   const inSite = typeof location !== "undefined" && location.origin === SITE_ORIGIN;
   const refresh = useCallback((fresh = false) => {
     const task=refreshing.current.then(async()=>{
+    let generation = downloads.generation;
     const response = await fetch("/api/mobile/entitlement", { method: fresh ? "POST" : "GET", cache: "no-store" }).catch(()=>null);
+    if (generation !== downloads.generation) throw new StatusError("ログイン状態が変わりました。");
     if (!response?.ok) {
       hideNativeBanner();
       setStudyReviewPaid(false);
@@ -133,8 +135,12 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     if (result.entitlement.entitled || result.entitlement.userId !== user.current) hideNativeBanner();
     result.configuration.sdkKey = await nativePublicSdkKey(result.configuration.sdkKey);
     if (signingOut.current) throw new StatusError("ログアウト中です。");
+    if (generation !== downloads.generation) throw new StatusError("ログイン状態が変わりました。");
     if (studyReady.current && result.entitlement.userId !== user.current) {
-      abort.current?.abort(); await downloads.invalidate(); await membership.disconnect(); studyReady.current=false;
+      abort.current?.abort();
+      const invalidating = downloads.invalidate();
+      generation = downloads.generation;
+      await invalidating; await membership.disconnect(); studyReady.current=false;
     }
     if (!studyReady.current) {
       await restoreStudy(result.entitlement.userId);
@@ -153,13 +159,13 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     const signature=JSON.stringify([result.entitlement.userId,result.entitlement.entitled]);
     if(accessSignature.current!==signature) { accessSignature.current=signature;window.dispatchEvent(new Event("mobile:entitlement-changed")); }
     if (signingOut.current) throw new StatusError("ログアウト中です。");
+    if (generation !== downloads.generation) throw new StatusError("ログイン状態が変わりました。");
     setAccess(result.entitlement); setConfig(result.configuration);
     setStudyReviewPaid(!result.requiresAppLogin && result.entitlement.entitled);
     if (result.entitlement.entitled && result.entitlement.lease) await downloads.updateRights(result.entitlement, result.configuration.leasePublicKey).catch(()=>{setNotice("オフライン用の検証キーは配布設定待ちです。オンラインの学習・会員権利は利用できます。");});
-    else if (!result.entitlement.entitled && !result.requiresAppLogin) await downloads.invalidate();
     else {
       const cached = await downloads.rights();
-      if (cached && cached.access.userId !== result.entitlement.userId) await downloads.invalidate();
+      if (cached && (cached.access.userId !== result.entitlement.userId || (!result.entitlement.entitled && !result.requiresAppLogin))) await downloads.invalidate();
     }
     setSaved(await downloads.list());
     const returning = returnOnConfirmation.current;
@@ -220,7 +226,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     const signingOutNow=()=>{signingOut.current=true;deleted();};
     window.addEventListener("mobile:signing-out",signingOutNow);
     const mirror=window.setInterval(()=>{if(studyReady.current)void persistStudy(user.current).catch(e=>setNotice(noticeText(e)));},5000);
-    const cacheVisibleImages=()=>document.querySelectorAll<HTMLImageElement>("img").forEach(img=>{if(img.complete && img.naturalWidth>0)void cachedImage(img.currentSrc||img.src);});
+    const cacheVisibleImages=()=>document.querySelectorAll<HTMLImageElement>("img").forEach(img=>{if(img.complete && img.naturalWidth>0)void cachedImage(img.currentSrc||img.src).catch(()=>{});});
     const imageObserver=new MutationObserver(cacheVisibleImages); imageObserver.observe(document.body,{childList:true,subtree:true});
     document.addEventListener("load",cacheVisibleImages,true);cacheVisibleImages();
     // Web checkout must never run from the native WebView, even via direct navigation.
