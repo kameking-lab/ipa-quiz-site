@@ -66,6 +66,7 @@ test("grades two saved questions after optional chunks are evicted and hides an 
   // Drop JS absent from both documents (including idle-only chunks).
   const documents = await page.evaluate(paths =>
     Promise.all(paths.map(async path => (await caches.match(path))!.text())), paths);
+  const requiredScripts = requiredQuestionScripts(documents);
   await page.evaluate(async scripts => {
     const required = new Set(scripts);
     for (const name of (await caches.keys()).filter(n => n.startsWith("ipa-quiz-static-"))) {
@@ -75,13 +76,29 @@ test("grades two saved questions after optional chunks are evicted and hides an 
         if (pathname.endsWith(".js") && !required.has(pathname)) await cache.delete(request);
       }
     }
-  }, requiredQuestionScripts(documents));
+  }, requiredScripts);
   for (const path of paths) await waitForSaved(page, path);
   const cold = await context.newPage();
+  const failedScripts: string[] = [];
+  function reportFailure(url: string, reason: string) {
+    const { pathname } = new URL(url);
+    if (!pathname.startsWith("/_next/static/") || !pathname.endsWith(".js")) return;
+    const required = requiredScripts.includes(pathname);
+    if (required) failedScripts.push(url);
+    console.error(`[offline ${required ? "required" : "optional"}] ${url} ${reason}`);
+  }
+  cold.on("requestfailed", request => reportFailure(request.url(), request.failure()?.errorText ?? "failed"));
+  cold.on("response", response => {
+    if (response.status() >= 400) reportFailure(response.url(), String(response.status()));
+  });
+  cold.on("pageerror", error => console.error("[offline page]", error));
   await cold.goto(paths[0]);
   for (const [i,path] of paths.entries()) {
     await expect(cold).toHaveURL(new RegExp(path+"$"));
     await expect(cold.getByText("オフライン中", {exact:false}).first()).toBeVisible();
+    // The worker can reveal the saved status before React binds the choices.
+    await expect(cold.getByRole("radiogroup")).toHaveAttribute("data-shortcuts-ready", "true");
+    expect(failedScripts).toEqual([]);
     if (i === 1) {
       const image = cold.locator(`img[src="${figure}"]`).first();
       await image.scrollIntoViewIfNeeded();
@@ -90,6 +107,7 @@ test("grades two saved questions after optional chunks are evicted and hides an 
     await cold.getByRole("radio").first().click();
     await expect(cold.getByRole("group",{name:"採点結果"})).toBeVisible();
     await expect(cold.locator("#explanation")).toBeVisible();
+    expect(failedScripts).toEqual([]);
     if (i === 0) await cold.locator(`a[href="${paths[1]}"]`).filter({hasText:"次の問題"}).first().click();
   }
   expect(await cold.evaluate(async figure => {

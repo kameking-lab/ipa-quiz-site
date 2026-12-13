@@ -1,39 +1,58 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { OfflineIndicator } from "@/components/offline/OfflineIndicator";
-import { useEffect, useState } from "react";
+import { type ComponentType, useEffect, useState } from "react";
 import { cleanupDeadOnboardingKeys } from "@/lib/onboarding/state";
+import { watchConnectivity } from "@/lib/pwa/question-cache";
 
-// Layout-level widgets that are not part of the LCP. Loaded on idle / after first paint
-// to keep the critical path lean and improve INP.
-// Optional chunks can be evicted independently. An import failure must not
-// propagate to the route boundary and unmount the exercise.
-const omitWidget = () => () => null;
-const KeyboardShortcutsHelp = dynamic(
-  () => import("@/components/KeyboardShortcutsHelp").then((m) => m.KeyboardShortcutsHelp, omitWidget),
-  { ssr: false },
-);
-const StreakTracker = dynamic(
-  () => import("@/lib/streak/StreakTracker").then((m) => m.StreakTracker, omitWidget),
-  { ssr: false },
-);
-const BadgeTracker = dynamic(
-  () => import("@/components/motivation/BadgeTracker").then((m) => m.BadgeTracker, omitWidget),
-  { ssr: false },
-);
-const PetCloudSync = dynamic(
-  () => import("@/components/pet/PetCloudSync").then((m) => m.PetCloudSync, omitWidget),
-  { ssr: false },
-);
-const CloudSyncAutoSync = dynamic(
-  () => import("@/components/sync/CloudSyncAutoSync").then((m) => m.CloudSyncAutoSync, omitWidget),
-  { ssr: false },
-);
-const Toaster = dynamic(
-  () => import("@/components/ui/Toaster").then((m) => m.Toaster, omitWidget),
-  { ssr: false },
-);
+const widgets = {
+  shortcuts: () => import("@/components/KeyboardShortcutsHelp").then(m => m.KeyboardShortcutsHelp),
+  streak: () => import("@/lib/streak/StreakTracker").then(m => m.StreakTracker),
+  badges: () => import("@/components/motivation/BadgeTracker").then(m => m.BadgeTracker),
+  sync: () => import("@/components/sync/CloudSyncAutoSync").then(m => m.CloudSyncAutoSync),
+  pet: () => import("@/components/pet/PetCloudSync").then(m => m.PetCloudSync),
+  toaster: () => import("@/components/ui/Toaster").then(m => m.Toaster),
+};
+
+// Only remember successful imports. React.lazy would also cache a rejected
+// import or an empty fallback for the rest of the page's lifetime.
+function IdleWidget({ load }: { load: () => Promise<ComponentType> }) {
+  const [Widget, setWidget] = useState<ComponentType | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    let pending = false;
+    let retry = false;
+    async function start() {
+      if (pending) {
+        retry = true;
+        return;
+      }
+      pending = true;
+      try {
+        const component = await load();
+        if (!active) return;
+        unsubscribe();
+        setWidget(() => component);
+      } catch {
+        // Recovery can race an in-flight offline request.
+        pending = false;
+        if (active && retry) {
+          retry = false;
+          void start();
+        }
+      }
+    }
+    const unsubscribe = watchConnectivity(offline => { if (!offline) void start(); });
+    void start();
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, [load]);
+
+  return Widget ? <Widget /> : null;
+}
 
 export function DeferredLayoutWidgets() {
   // A cold offline visit needs the saved-question link even if the browser
@@ -62,14 +81,5 @@ function IdleWidgets() {
 
   if (!ready) return null;
 
-  return (
-    <>
-      <KeyboardShortcutsHelp />
-      <StreakTracker />
-      <BadgeTracker />
-      <CloudSyncAutoSync />
-      <PetCloudSync />
-      <Toaster />
-    </>
-  );
+  return Object.entries(widgets).map(([key, load]) => <IdleWidget key={key} load={load} />);
 }

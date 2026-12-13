@@ -239,6 +239,27 @@ const saveQuestion = (w: ReturnType<typeof worker>) => message(w,{type:"SAVE_QUE
 const css = () => new Response("body{}",{headers:{"Content-Type":"text/css"}});
 const js = () => new Response("grade()",{headers:{"Content-Type":"application/javascript"}});
 
+it("retains the oldest shared grading script when adding a stylesheet to a full cache", async () => {
+  const w = worker();
+  const cache = await w.caches.open("ipa-quiz-static-build-2");
+  const grade = "/_next/static/grade.js";
+  await cache.put(grade, js());
+  for (let i = 0; i < 199; i++) await cache.put(`/_next/static/optional-${i}.js`, js());
+  w.fetch.mockResolvedValueOnce(documentResponse([])).mockResolvedValueOnce(css());
+  await saveQuestion(w);
+
+  expect(await cache.keys()).toHaveLength(200);
+  expect(await cache.match("/_next/static/optional-0.js")).toBeUndefined();
+  w.fetch.mockResolvedValueOnce(js());
+  await w.request("/_next/static/late-idle.js", "cors");
+  expect(await cache.keys()).toHaveLength(200);
+  w.fetch.mockRejectedValue(new Error("offline"));
+  expect(await checkQuestion(w)).toEqual([question]);
+  expect(await (await w.request(question))?.text()).toContain("問題と解説");
+  expect(await (await w.request(grade, "cors"))?.text()).toBe("grade()");
+  expect(await (await w.request("/_next/static/question.css", "cors"))?.text()).toBe("body{}");
+});
+
 it("marks only offline navigations to saved questions and the offline shell", async () => {
   const w = worker();
   const shell = "<!DOCTYPE html><html lang=\"ja\"><body>演習</body></html>";
@@ -384,7 +405,8 @@ it("pins lazy figures to the offline client across recovery and a new save in an
   expect(await (await load("new-tab"))?.text()).toBe("new figure");
 });
 
-it.each(["figure", "HTML"])("keeps the previous document and both figures on a %s write failure", async failure => {
+it.each([["figure", false], ["HTML", false], ["HTML", true]] as const)(
+  "keeps the previous document and both figures on a %s write failure (full cache: %s)", async (failure, atCapacity) => {
   const w = worker();
   const paths = ["/stem.svg", "/answer.svg"];
   const figures = "ipa-quiz-figures-build-2";
@@ -397,6 +419,11 @@ it.each(["figure", "HTML"])("keeps the previous document and both figures on a %
     .mockResolvedValueOnce(image("old stem")).mockResolvedValueOnce(image("old answer"));
   await saveQuestion(w);
   expect(await checkQuestion(w)).toEqual([question]);
+  // Exercise rollback even when staging the replacement forces a trim.
+  const figuresCache = await w.caches.open(figures);
+  if (atCapacity) {
+    for (let i = paths.length; i < 400; i++) await figuresCache.put(`/old-${i}.svg`, image("other"));
+  }
   const open = w.caches.open;
   const failed = vi.fn();
   const spy = vi.spyOn(w.caches, "open").mockImplementation(async name => {
@@ -428,7 +455,9 @@ it.each(["figure", "HTML"])("keeps the previous document and both figures on a %
   await update();
   spy.mockRestore();
   expect(failed).toHaveBeenCalledOnce();
-  expect(await (await open(figures)).keys()).toHaveLength(2);
+  const remaining = await figuresCache.keys();
+  expect(remaining).toHaveLength(atCapacity ? 398 : 2);
+  expect(remaining.filter(key => paths.some(path => key.url.endsWith(path)))).toHaveLength(2);
   // A normal online request for the same URL cannot replace the old bytes.
   w.fetch.mockResolvedValueOnce(image("online"));
   expect(await (await w.request(paths[0], "cors"))?.text()).toBe("online");
