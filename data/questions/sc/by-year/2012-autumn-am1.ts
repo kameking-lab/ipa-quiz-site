@@ -293,7 +293,7 @@ export const SC_QUESTIONS_2012_AUTUMN_AM1: Question[] = [
       "エ": "a:認証局の公開鍵 b:Web サーバの秘密鍵"
     },
     "answer": "ウ",
-    "explanation": "SSLハンドシェイクにおいて、クライアントはWebサーバから受け取ったサーバ証明書の正当性を、信頼できる第三者機関である認証局の公開鍵を用いて確認します。その後、クライアントは共通鍵生成用のデータをWebサーバの公開鍵で暗号化し、Webサーバへ送付することで、安全に共通鍵を共有します。",
+    "explanation": "設問の手順では、まず認証局の公開鍵でサーバ証明書の署名を検証します。次に、証明書に含まれるWebサーバの公開鍵を使って、共通鍵を生成するためのデータを暗号化します。Webサーバは自分の秘密鍵でこのデータを復号し、両者はそれぞれ同じデータから通信に使う共通鍵を導出します。この説明は設問に示された鍵交換方式に対応します。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2012h-6_2/2012h-6a_sc_am1_qs.pdf",
     "license": "IPA-public"

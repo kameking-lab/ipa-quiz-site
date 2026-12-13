@@ -215,7 +215,7 @@ export const SC_QUESTIONS_2010_AUTUMN_AM2: Question[] = [
       "エ": "PC のマルウェア対策ソフトの定義ファイルを確認し、最新になっている場合だけ通信を許可する。"
     },
     "answer": "イ",
-    "explanation": "ARP (Address Resolution Protocol) は、IPアドレスとMACアドレスの対応付けを解決するプロトコルです。ARPの仕組みを利用してPCのMACアドレスを取得し、あらかじめ登録されたMACアドレスリストと照合することで、登録されていない不正なPCからの通信を拒否できます。これはMACアドレスフィルタリングとして知られるアクセス制御手法です。",
+    "explanation": "ARPは、同一リンクでIPv4アドレスに対応するMACアドレスを調べるためのプロトコルです。設問の判定では、得られたMACアドレスを事前登録リストと照合し、一致したアドレスの通信を許可します。ARPで確認できるのはアドレスの対応で、端末のソフトウェア構成や端末そのものの真正性は別途確認が必要です。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2010h-8_2/2010h-8a_sc_am2_qs.pdf",
     "license": "IPA-public"
@@ -287,7 +287,7 @@ export const SC_QUESTIONS_2010_AUTUMN_AM2: Question[] = [
       "エ": "付加されたディジタル署名を受信側が検証する。"
     },
     "answer": "ウ",
-    "explanation": "SPF (Sender Policy Framework) は、送信元ドメインが許可したサーバ以外からのメール送信を防ぐ仕組みです。受信側は、SMTP通信のMAIL FROMコマンドで指定された送信ドメインのDNSレコードを参照し、実際にメールを送信してきたサーバのIPアドレスがそのドメインによって許可されているかを検証します。",
+    "explanation": "受信側は、SMTPのMAIL FROMで示されたドメインのSPFレコードをDNSから取得し、接続してきた送信サーバのIPアドレスが許可されているかを検証します。確認するのはSMTPでやり取りする送信元の情報です。受信側は、得られた判定を受信や拒否を決める材料に使います。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2010h-8_2/2010h-8a_sc_am2_qs.pdf",
     "license": "IPA-public"
