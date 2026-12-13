@@ -36,31 +36,28 @@ const Toaster = dynamic(
 );
 
 export function DeferredLayoutWidgets() {
+  // A cold offline visit needs the saved-question link even if the browser
+  // never gets an idle period to load optional widgets.
+  return (
+    <>
+      <OfflineIndicator />
+      <IdleWidgets />
+    </>
+  );
+}
+
+function IdleWidgets() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     // One-time cleanup of the dead legacy onboarding key (phase 11 / #9).
     cleanupDeadOnboardingKeys();
-    const ric =
-      (typeof window !== "undefined" &&
-        (window as Window & {
-          requestIdleCallback?: (cb: () => void) => number;
-        }).requestIdleCallback) ||
-      ((cb: () => void) => window.setTimeout(cb, 200));
-    const handle = ric(() => setReady(true));
-    return () => {
-      const ci =
-        (typeof window !== "undefined" &&
-          (window as Window & {
-            cancelIdleCallback?: (handle: number) => void;
-          }).cancelIdleCallback) ||
-        clearTimeout;
-      try {
-        ci(handle as number);
-      } catch {
-        /* noop */
-      }
-    };
+    if (typeof window.requestIdleCallback === "function") {
+      const handle = window.requestIdleCallback(() => setReady(true));
+      return () => window.cancelIdleCallback(handle);
+    }
+    const timer = window.setTimeout(() => setReady(true), 200);
+    return () => window.clearTimeout(timer);
   }, []);
 
   if (!ready) return null;
@@ -70,7 +67,6 @@ export function DeferredLayoutWidgets() {
       <KeyboardShortcutsHelp />
       <StreakTracker />
       <BadgeTracker />
-      <OfflineIndicator />
       <CloudSyncAutoSync />
       <PetCloudSync />
       <Toaster />

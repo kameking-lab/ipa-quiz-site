@@ -31,7 +31,7 @@ export class Downloads {
   private serializeRights<T>(fn: () => Promise<T>): Promise<T> { const p = this.rightsQueue.then(fn); this.rightsQueue = p.catch(()=>{}); return p; }
   list() { return read<DownloadIndex>(INDEX, {}); }
   async rights() { return read<Rights | null>(RIGHTS, null); }
-  authorize() { return this.serializeRights(async () => {
+  private checkRights(mode: "study" | "list") { return this.serializeRights(async () => {
     const r = await this.rights();
     if (!r?.access.userId || !r.access.entitled) throw new Error("事前ダウンロードは有料会員専用です。");
     try {
@@ -39,11 +39,17 @@ export class Downloads {
       const lease=await verifyLease(r.access.lease, this.trustedPublicKey, r.access.userId, Date.now(), r.lastSeen);
       r.validatedUntil=lease.expiresAt;
     }
-    catch (error) { await this.clearRights(); throw error; }
+    catch (error) {
+      // An automatic list refresh must leave the owner available for renewal.
+      if (mode === "study") await this.clearRights();
+      throw error;
+    }
+    if (mode === "list") return r;
     r.lastSeen = Math.max(Date.now(), r.lastSeen);
     await Preferences.set({ key: RIGHTS, value: JSON.stringify(r) });
     return r;
   }); }
+  authorize() { return this.checkRights("study"); }
   updateRights(access: MobileEntitlement, publicKey: string) { return this.serializeRights(async () => {
     const old = await this.rights();
     if (!access.entitled || old?.access.userId && old.access.userId !== access.userId) await this.clearRights();
@@ -62,8 +68,14 @@ export class Downloads {
     if (typeof window !== "undefined") window.dispatchEvent(new Event("mobile:offline-rights-changed"));
   }
   invalidate() { return this.serializeRights(() => this.clearRights()); }
-  async open<T = Question>(code: string, signal?: AbortSignal) {
-    const r = await this.authorize(), entry = (await this.list())[code];
+  inspect(code: string, signal: AbortSignal) {
+    return this.readPack<Question>(code, "list", signal);
+  }
+  open<T = Question>(code: string, signal?: AbortSignal) {
+    return this.readPack<T>(code, "study", signal);
+  }
+  private async readPack<T>(code: string, mode: "study" | "list", signal?: AbortSignal) {
+    const r = await this.checkRights(mode), entry = (await this.list())[code];
     if (!entry || entry.entry.code !== code || entry.owner !== r.access.userId) throw new Error("この資格を先にダウンロードしてください。");
     const data = await Filesystem.readFile({ directory: Directory.Data, path: entry.path, encoding: Encoding.UTF8 })
       .catch(() => { throw new Error("保存した問題を読み込めません。再ダウンロードしてください。"); });
@@ -74,7 +86,7 @@ export class Downloads {
     checkRows(questions, entry.entry);
     if (code.startsWith("library.") && !entry.entry.paper) throw new Error("原紙を再ダウンロードしてください。");
     await checkAssets(questions, entry.assets ?? {}, signal);
-    const current = await this.authorize();
+    const current = await this.checkRights(mode);
     if (current.access.userId !== r.access.userId || (await this.list())[code]?.path !== entry.path) throw new Error("アカウントが変更されました。問題を選び直してください。");
     return { questions: questions as T[], file: entry, until: current.validatedUntil };
   }

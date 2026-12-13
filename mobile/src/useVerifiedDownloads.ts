@@ -30,7 +30,7 @@ export function useVerifiedDownloads(index: DownloadIndex, owner: string | null,
       for (const code of codes) {
         if (signal.aborted) return;
         try {
-          const {file, questions, until} = await downloads.open(code,signal);
+          const {file, questions, until} = await downloads.inspect(code, signal);
           if (signal.aborted || !until || until <= Date.now() ||
               file.owner !== owner || file.path !== index[code].path) return;
           const quiz = !code.startsWith("library.") && !code.startsWith("material.");

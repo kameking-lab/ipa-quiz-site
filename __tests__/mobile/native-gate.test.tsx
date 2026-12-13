@@ -1,8 +1,8 @@
 import {act,render,renderHook,screen} from "@testing-library/react";
 import {afterEach,beforeEach,expect,it,vi} from "vitest";
-const m=vi.hoisted(()=>({authorize:vi.fn(),practice:vi.fn(),open:vi.fn()}));
+const m=vi.hoisted(()=>({authorize:vi.fn(),practice:vi.fn(),inspect:vi.fn()}));
 vi.mock("@/mobile/shared/contracts",()=>({nativeClient:()=>true}));
-vi.mock("@/mobile/src/downloads",()=>({downloads:{authorize:m.authorize,open:m.open}}));
+vi.mock("@/mobile/src/downloads",()=>({downloads:{authorize:m.authorize,inspect:m.inspect}}));
 vi.mock("@/lib/billing/guest-client",()=>({fetchPracticeQuestion:m.practice}));
 vi.mock("next/dynamic",()=>({default:()=>()=>null}));
 import {NativeQuestionGate,useNativeQuestionGrant} from "@/mobile/shared/NativeQuestionGate";
@@ -73,13 +73,14 @@ it("only advertises the verified part of FP2, then removes it on expiry or owner
   const entry = {name:"FP2",qualification:"fp2",code:"fp2",revision:"original",count:1,bytes:30,years:[],categories:[],sessions:[]};
   const practical = {path:"b",owner:"owner",entry:{...entry,code:"material.fp2-practical",material:true}};
   const index = {fp2:{path:"a",owner:"owner",entry}, [practical.entry.code]:practical};
-  m.open.mockImplementation(async(code:string)=>{
+  m.inspect.mockImplementation(async(code:string)=>{
     if (code === "fp2") throw new Error("missing figure");
     return {file:practical,questions:[{id:"fp2-test"}],until:Date.now()+1000};
   });
   const hook = renderHook(({owner})=>useVerifiedDownloads(index,owner,true),{initialProps:{owner:"owner"}});
   await act(async()=>{});
   expect(hook.result.current("fp2")).toBeUndefined();
+  expect(m.authorize).not.toHaveBeenCalled();
   expect(hook.result.current(practical.entry.code)?.count).toBe(1);
   await act(async()=>{vi.advanceTimersByTime(1000);});
   expect(hook.result.current(practical.entry.code)).toBeUndefined();

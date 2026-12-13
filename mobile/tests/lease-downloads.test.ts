@@ -57,6 +57,23 @@ it("expiry, sign-out and an online 403 disable already downloaded questions",asy
   await d.updateRights(rights(),publicKey);await expect(d.download("ip",async()=>new Response(null,{status:403}),()=>{},new AbortController().signal)).rejects.toThrow();await expect(d.load("ip")).rejects.toThrow();
   await d.updateRights(rights(),publicKey);vi.spyOn(Date,"now").mockReturnValue(Date.now()+7200000);await expect(d.load("ip")).rejects.toThrow("期限");vi.restoreAllMocks();
 });
+it("hides expired packs without losing the owner required for online renewal", async () => {
+  const {d, request, questions} = await fixture();
+  const signal = new AbortController().signal;
+  await d.download("ip", request, () => {}, signal);
+  const before = await d.rights();
+  const clock = vi.spyOn(Date, "now").mockReturnValue(Date.now() + 7200000);
+  try {
+    await expect(d.inspect("ip", signal)).rejects.toThrow("期限");
+    expect(await d.rights()).toEqual(before);
+    await d.updateRights(rights(), publicKey);
+    expect((await d.inspect("ip", signal)).questions).toEqual(questions);
+    await expect(d.load("ip")).resolves.toEqual(questions);
+    await d.invalidate();
+    await expect(d.inspect("ip", signal)).rejects.toThrow("有料会員専用");
+    expect(await d.rights()).toBeNull();
+  } finally { clock.mockRestore(); }
+});
 it("invalidation wins over an authorization write already in flight",async()=>{
   const {d}=await fixture();
   let release!:()=>void,started!:()=>void;

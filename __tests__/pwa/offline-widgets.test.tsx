@@ -18,8 +18,20 @@ vi.mock("@/components/ui/Toaster",()=>({Toaster:()=>null}));
 afterEach(()=>{
   cleanup();
   localStorage.clear();
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
+it("shows offline navigation before idle widgets start and removes it on reconnect", () => {
+  vi.stubGlobal("requestIdleCallback", vi.fn(() => 1));
+  vi.stubGlobal("cancelIdleCallback", vi.fn());
+  vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+  render(<DeferredLayoutWidgets />);
+  expect(screen.getByText("オフライン中")).toBeVisible();
+  expect(screen.getByRole("link", { name: "演習可能な問題を見る" })).toHaveAttribute("href", "/offline");
+  fireEvent(window, new Event("online"));
+  expect(screen.queryByText("オフライン中")).toBeNull();
+});
+
 it("keeps local grading, explanation and offline navigation after an idle import fails", async()=>{
   vi.spyOn(navigator,"onLine","get").mockReturnValue(false);
   vi.spyOn(globalThis,"fetch").mockRejectedValue(new Error("offline"));

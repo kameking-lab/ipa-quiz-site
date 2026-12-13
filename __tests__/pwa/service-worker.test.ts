@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
+import { createInlinedDataReadableStream } from "next/dist/server/app-render/use-flight-response";
 import { describe, expect, it, vi } from "vitest";
 
 const origin = "https://pwa.test";
@@ -29,17 +30,17 @@ function worker(version = "build-2") {
     addEventListener: (name: string, listener: (event: unknown) => void) => { listeners[name] = listener; },
     skipWaiting: vi.fn(), location: { origin }, clients: { claim: vi.fn() },
   };
-  runInNewContext(source.replace("__PWA_BUILD_ID__", version), { self, caches, fetch, Response, URL });
+  runInNewContext(source.replace("__PWA_BUILD_ID__", version), { self, caches, fetch, Response, URL, atob, crypto });
   async function lifecycle(name: string) {
     const waits: Promise<unknown>[] = [];
     listeners[name]({ waitUntil: (promise: Promise<unknown>) => waits.push(promise) });
     await Promise.all(waits);
   }
-  async function request(path: string, mode = "navigate", headers?: HeadersInit) {
+  async function request(path: string, mode = "navigate", headers?: HeadersInit, referrer?: string) {
     const waits: Promise<unknown>[] = [];
     let result: Promise<Response> | undefined;
     listeners.fetch({
-      request: { url: `${origin}${path}`, method: "GET", mode, headers: new Headers(headers) },
+      request: { url: `${origin}${path}`, method: "GET", mode, headers: new Headers(headers), referrer },
       waitUntil: (promise: Promise<unknown>) => waits.push(promise),
       respondWith: (response: Promise<Response>) => { result = response; },
     });
@@ -232,6 +233,33 @@ const saveQuestion = (w: ReturnType<typeof worker>) => message(w,{type:"SAVE_QUE
 const css = () => new Response("body{}",{headers:{"Content-Type":"text/css"}});
 const js = () => new Response("grade()",{headers:{"Content-Type":"application/javascript"}});
 
+it("requires a grading chunk split across Next Flight scripts before publishing and after eviction", async () => {
+  const w = worker();
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      for (const part of ['1:I[42,["static/imm', 'utable/chunks/ans', 'wer.js"],"Answer"]']) {
+        controller.enqueue(new TextEncoder().encode(part));
+      }
+      controller.close();
+    },
+  });
+  const flight = await new Response(createInlinedDataReadableStream(stream, undefined, null)).text();
+  expect(flight).not.toContain("answer.js");
+  const html = await documentResponse([]).text() + flight;
+  const page = () => new Response(html, { headers: { "Content-Type": "text/html" } });
+  const chunk = "/_next/static/immutable/chunks/answer.js";
+  w.fetch.mockResolvedValueOnce(page()).mockResolvedValueOnce(css()).mockResolvedValueOnce(js())
+    .mockRejectedValueOnce(new Error("missing grading chunk"));
+  await saveQuestion(w);
+  expect(w.fetch).toHaveBeenLastCalledWith(chunk, { cache: "no-cache" });
+  expect(await checkQuestion(w)).toEqual([]);
+  w.fetch.mockResolvedValueOnce(page()).mockResolvedValueOnce(css()).mockResolvedValueOnce(js()).mockResolvedValueOnce(js());
+  await saveQuestion(w);
+  expect(await checkQuestion(w)).toEqual([question]);
+  expect(await (await w.caches.open("ipa-quiz-static-build-2")).delete(chunk)).toBe(true);
+  expect(await checkQuestion(w)).toEqual([]);
+});
+
 it("never turns a normal visit or a migrated page into a grant, even with every dependency cached",async()=>{
   const w = worker();
   await w.lifecycle("install");
@@ -250,7 +278,11 @@ it("never turns a normal visit or a migrated page into a grant, even with every 
   expect((await w.request(question+"?_rsc=1","cors"))?.type).toBe("error");
 });
 
-it("revalidates migrated HTML and publishes the new document only after all Flight chunks and figures arrive",async()=>{
+it.each([
+  ["Flight", "static/chunks"],
+  ["Flight", "static/immutable/chunks"],
+  ["Turbopack", "static/immutable/chunks"],
+])("revalidates migrated HTML and publishes the new document only after all %s chunks (%s) and figures arrive",async(source, directory)=>{
   const w = worker();
   const legacy = await w.caches.open("ipa-quiz-content-old");
   await legacy.put(question,new Response("<main>旧版</main>",{headers:{"Content-Type":"text/html"}}));
@@ -262,9 +294,12 @@ it("revalidates migrated HTML and publishes the new document only after all Flig
   expect(w.fetch).toHaveBeenCalledWith(question,{cache:"no-cache"});
   expect(await checkQuestion(w)).toEqual([question]);
 
-  const chunk = "/_next/static/chunks/answer.js";
+  const chunk = `/_next/${directory}/answer.js`;
+  const bootstrap = source === "Flight"
+    ? `self.__next_f.push([1,${JSON.stringify(`1:I[42,["${directory}/answer.js"],"Answer"]`)}])`
+    : `(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push(["${directory}/answer.js"]);`;
   const html = (await documentResponse(["/answer.svg"]).text()).replace("問題と解説","新版") +
-    '<script>self.__next_f.push([1,'+JSON.stringify('1:I[42,["static/chunks/answer.js"],"Answer"]')+'])</script>';
+    `<script>${bootstrap}</script>`;
   const updated = () => new Response(html,{headers:{"Content-Type":"text/html"}});
   w.fetch.mockResolvedValueOnce(updated()).mockResolvedValueOnce(js()).mockRejectedValueOnce(new Error("lost connection"));
   await saveQuestion(w);
@@ -282,6 +317,65 @@ it("revalidates migrated HTML and publishes the new document only after all Flig
   expect(await cache.delete(chunk)).toBe(true);
   expect(await checkQuestion(w)).toEqual([]);
   expect(await (await w.request(question))?.text()).toBe("new HTML");
+});
+
+it.each(["figure", "HTML"])("keeps the previous document and both figures on a %s write failure", async failure => {
+  const w = worker();
+  const paths = ["/stem.svg", "/answer.svg"];
+  const figures = "ipa-quiz-figures-build-2";
+  const page = async (edition: string) => new Response(
+    (await documentResponse(paths).text()).replace("問題と解説", edition),
+    { headers: { "Content-Type": "text/html" } },
+  );
+  const image = (text: string) => new Response(text, { headers: { "Content-Type": "image/svg+xml" } });
+  w.fetch.mockResolvedValueOnce(await page("old")).mockResolvedValueOnce(css()).mockResolvedValueOnce(js())
+    .mockResolvedValueOnce(image("old stem")).mockResolvedValueOnce(image("old answer"));
+  await saveQuestion(w);
+  expect(await checkQuestion(w)).toEqual([question]);
+  const open = w.caches.open;
+  const failed = vi.fn();
+  const spy = vi.spyOn(w.caches, "open").mockImplementation(async name => {
+    const cache = await open(name);
+    const put = cache.put;
+    cache.put = async (key, response) => {
+      if (failure === "HTML" ? name === "ipa-quiz-content-build-2" : name === figures && String(key).endsWith(paths[1])) {
+        failed();
+        throw new Error("quota");
+      }
+      await put(key, response);
+    };
+    return cache;
+  });
+  const update = async () => {
+    w.fetch.mockResolvedValueOnce(await page("new")).mockResolvedValueOnce(image("new stem"))
+      .mockResolvedValueOnce(image("new answer"));
+    await saveQuestion(w);
+  };
+  const checkEdition = async (edition: string) => {
+    w.fetch.mockRejectedValue(new Error("offline"));
+    expect(await checkQuestion(w)).toEqual([question]);
+    expect(await (await w.request(question))?.text()).toContain(edition);
+    for (const [i, path] of paths.entries()) {
+      const response = await w.request(path, "cors", undefined, origin + question);
+      expect(await response?.text()).toBe(edition + (i ? " answer" : " stem"));
+    }
+  };
+  await update();
+  spy.mockRestore();
+  expect(failed).toHaveBeenCalledOnce();
+  expect(await (await open(figures)).keys()).toHaveLength(2);
+  // A normal online request for the same URL cannot replace the old bytes.
+  w.fetch.mockResolvedValueOnce(image("online"));
+  expect(await (await w.request(paths[0], "cors"))?.text()).toBe("online");
+  await checkEdition("old");
+  await update();
+  await checkEdition("new");
+  const cache = await open(figures);
+  const latest = (await cache.keys()).filter(key => key.url.endsWith(paths[0])).at(-1)!;
+  expect(await (await cache.match(latest))?.text()).toBe("new stem");
+  expect(await cache.delete(latest)).toBe(true);
+  expect(await checkQuestion(w)).toEqual([]);
+  expect((await w.request(paths[0], "cors", undefined, origin + question))?.type).toBe("error");
 });
 
 it("rejects untrusted assets in a newly fetched canonical document",async()=>{
