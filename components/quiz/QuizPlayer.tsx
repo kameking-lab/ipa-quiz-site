@@ -333,17 +333,22 @@ function ScoredQuizPlayer({
   }, [question, answerPending, updateAnswer, commitAnswer]);
 
   React.useLayoutEffect(() => {
+    let helpTimer: number | undefined;
     const handler = (e: KeyboardEvent) => {
       if (!question || answerPending || breakScore !== null || isSelfReviewedDescriptiveQuestion(question)) return;
       if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === "Escape") {
+        window.clearTimeout(helpTimer);
+        if (showKeyboardHelp) setShowKeyboardHelp(false);
+        return;
+      }
       if (e.target instanceof HTMLElement) {
         if (e.target.isContentEditable || e.target.closest('[contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"]')) return;
         const control = e.target.closest('input, textarea, select, button, summary, a, [contenteditable="true"], [role="dialog"]');
         const choiceShortcut = !revealed && e.target.closest('[role="radio"], [role="checkbox"]') && CHOICE_SHORTCUTS.includes(e.key);
         if (control && !choiceShortcut) return;
       }
-      // Don't hijack browser/OS shortcuts: Ctrl/Cmd+R reloads, Ctrl/Cmd+1–4
-      // switches tabs, etc. Shift is allowed (no modifier-less "?" conflict).
+      // Leave browser/OS shortcuts alone. Shift is needed for "?".
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (!revealed && question.type !== "ordering") {
         const i = CHOICE_SHORTCUTS.indexOf(e.key);
@@ -352,28 +357,38 @@ function ScoredQuizPlayer({
           onSelect(getChoiceKeys(question.choices)[i]);
           return;
         }
-      } else if (revealed) {
-        if ((e.target === document.body || e.target === document || e.target === window) &&
-          (e.key === "Enter" || e.key === " " || e.key === "ArrowRight")) {
-          e.preventDefault();
-          goNext();
-          return;
-        }
-      }
-      if (e.key === "?") {
+      } else if (revealed && (e.key === "Enter" || e.key === "ArrowRight" || e.key === " ")) {
+        if (completed || e.defaultPrevented || e.repeat || e.shiftKey) return;
+        const fromPage = e.target === document.body || e.target === document || e.target === window;
+        // Only the focused result itself opts in. Keep Space available for scrolling there.
+        const fromResult = e.key !== " " && e.target === answerResultRef.current && e.target === document.activeElement;
+        if (!fromPage && !fromResult) return;
+        if (document.querySelector(
+          'dialog[open], :is([role="dialog"], [role="alertdialog"]):not(dialog, [hidden], [aria-hidden="true"], [data-state="closed"])',
+        )) return;
         e.preventDefault();
-        setShowKeyboardHelp((v) => !v);
+        goNext();
         return;
       }
-      if (e.key === "Escape") {
+      if (e.key === "?" && !e.repeat) {
+        window.clearTimeout(helpTimer);
         if (showKeyboardHelp) {
           setShowKeyboardHelp(false);
+        } else if (!e.defaultPrevented) {
+          // The layout help can register after us. Wait for all keydown listeners
+          // before opening the standalone player's fallback.
+          helpTimer = window.setTimeout(() => {
+            if (!e.defaultPrevented) setShowKeyboardHelp(true);
+          }, 0);
         }
       }
     };
     window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [question, answerPending, breakScore, revealed, onSelect, goNext, showKeyboardHelp]);
+    return () => {
+      window.clearTimeout(helpTimer);
+      window.removeEventListener("keydown", handler);
+    };
+  }, [question, answerPending, breakScore, completed, revealed, onSelect, goNext, showKeyboardHelp]);
 
   const touchStart = React.useRef<{ x: number; y: number; at: number } | null>(null);
   const suppressClickUntil = React.useRef(0);
