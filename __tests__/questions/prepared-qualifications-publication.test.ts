@@ -1,10 +1,10 @@
 import { questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
-import { describe, expect, it } from "vitest";
+import { assert, describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { QUESTIONS_BY_EXAM } from "@/data/questions";
+import { ALL_QUESTIONS, QUESTIONS_BY_EXAM } from "@/data/questions";
 import { ALL_QUIZ_EXAM_CODES, EXAM_CONFIGS } from "@/lib/exam-config";
 import { getQualificationByExamCode, isExamPublished } from "@/lib/qualifications/catalog";
 import { getQuestionsForExam, getRegisteredExamCodes } from "@/lib/questions/get-questions";
@@ -17,6 +17,8 @@ import QualificationsPage from "@/app/qualifications/page";
 import QualificationGroupPage from "@/app/qualifications/[slug]/page";
 import { qualificationGroupMember, qualificationGroupPath } from "@/lib/qualifications/groups";
 import { generateStaticParams, generateMetadata } from "@/app/[exam]/page";
+import { generateMetadata as questionMetadata } from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
+import { SITE_BASE_URL } from "@/lib/seo/config";
 import { getAvailableExams, getQuestionsByExamStrict, groupByYearSeason } from "@/lib/seo/exam-meta";
 import { questionPagePath, findQuestionByRoute } from "@/lib/seo/question-url";
 import { renderExamsSitemapXml, renderQuestionsSitemapChunkXml } from "@/lib/seo/sitemap-xml";
@@ -27,6 +29,24 @@ import type { ExamCode, Question } from "@/lib/questions/types";
 const exams: ExamCode[] = ["unko-kanrisha-ryokaku", "shobo-setsubishi-kou1", "kikenbutsu-kou", "kikenbutsu-hei", "shobo-setsubishi-kou4", "shobo-setsubishi-otsu6", "kikenbutsu-otsu4", "unko-kanrisha-kamotsu"];
 const officialAnswerEvidence = join(process.cwd(), "data/replenishment-ledgers/annual-supplements-20261122");
 
+function sameNumberRepeats(from: ExamCode, to: ExamCode, sitting: string, numbers: number[]) {
+  return numbers.map(n => [`/q/${from}/${sitting}/gakka/q${n}`, `/q/${to}/${sitting}/gakka/q${n}`] as const);
+}
+
+// 本文・選択肢・正答が一致する別資格の出題。判定ロジックや生成済みの転送表から期待値を作らない。
+const expectedRepeats = new Map<string, string>([
+  ...sameNumberRepeats("unko-kanrisha-ryokaku", "unko-kanrisha-kamotsu", "2020-round2", [9, 10, 13, 14]),
+  ...sameNumberRepeats("shobo-setsubishi-kou4", "shobo-setsubishi-kou1", "2026-published", [1, 2, 3, 4, 5, 6, 17, 18, 19, 20]),
+  ...sameNumberRepeats("shobo-setsubishi-otsu6", "shobo-setsubishi-otsu4", "2026-published", [1, 2, 3, 4, 5, 6, 7]),
+  ...sameNumberRepeats("kikenbutsu-otsu4", "kikenbutsu-otsu3", "2026-published", Array.from({ length: 25 }, (_, i) => i + 1)),
+  ["/q/kikenbutsu-otsu4/2026-published/gakka/q34", "/q/kikenbutsu-kou/2026-published/gakka/q41"],
+]);
+
+function routeParams(path: string) {
+  const [, , exam, yearSeason, section, qnum] = path.split("/");
+  return { exam, yearSeason, section, qnum };
+}
+
 describe("eight prepared qualifications are published", () => {
   const counts: Record<string, number> = {
     "kikenbutsu-otsu4": 35, "kikenbutsu-kou": 45, "kikenbutsu-hei": 25,
@@ -34,7 +54,16 @@ describe("eight prepared qualifications are published", () => {
     "unko-kanrisha-kamotsu": 86, "unko-kanrisha-ryokaku": 92,
   };
   const examSitemap = renderExamsSitemapXml();
-  const questionSitemap = questionSitemapChunks().map(({ id }) => renderQuestionsSitemapChunkXml(id)).join("");
+  const questionUrls = new Set(questionSitemapChunks().flatMap(({ id }) =>
+    Array.from(renderQuestionsSitemapChunkXml(id).matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1]),
+  ));
+
+  it("omits only the 47 repeated question URLs from the eight qualifications' sitemap entries", () => {
+    const paths = exams.flatMap(exam => getQuestionsByExamStrict(exam).map(questionPagePath));
+    const omitted = paths.filter(path => !questionUrls.has(SITE_BASE_URL + path));
+    expect(omitted).toHaveLength(47);
+    expect(omitted.sort()).toEqual([...expectedRepeats.keys()].sort());
+  });
 
   it("links to all eight qualifications from the directory and includes each hub in static generation", async () => {
     const doc = new DOMParser().parseFromString(renderToStaticMarkup(createElement(QualificationsPage)), "text/html");
@@ -109,9 +138,26 @@ describe("eight prepared qualifications are published", () => {
       expect(hits.map(hit => hit.id).sort()).toEqual(questions.map(q => q.id).sort());
       for (const q of questions) {
         const path = questionPagePath(q);
-        expect(questionSitemap, q.id).toContain(`${path}</loc>`);
-        const [, , exam, yearSeason, section, qnum] = path.split("/");
-        expect(findQuestionByRoute(questions, { exam, yearSeason, section, qnum })?.id).toBe(q.id);
+        const params = routeParams(path);
+        expect(findQuestionByRoute(questions, params)?.id).toBe(q.id);
+
+        // 同一問題でも各資格の出題枠は残し、サイトマップには正規URLだけを載せる。
+        const canonical = expectedRepeats.get(path) ?? path;
+        const metadata = await questionMetadata({ params: Promise.resolve(params) });
+        expect(metadata.alternates?.canonical, q.id).toBe(canonical);
+        expect(questionUrls.has(SITE_BASE_URL + canonical), `${q.id} → ${canonical}`).toBe(true);
+        if (canonical !== path) {
+          const representative = findQuestionByRoute(ALL_QUESTIONS, routeParams(canonical));
+          assert.isDefined(representative, canonical);
+          expect(isPracticeReadyQuestion(representative), canonical).toBe(true);
+          for (const key of [
+            "type", "question", "choices", "answer", "requiredSelections", "acceptedAnswerCombinations",
+            "hasImage", "imageUrls", "choiceImageUrls", "answerImageUrls", "originalContent",
+            "questionNotice", "sourcePresentation", "lawReferenceDate",
+          ] as const) {
+            expect(representative[key], `${q.id} → ${canonical} (${key})`).toEqual(q[key]);
+          }
+        }
       }
     });
 
