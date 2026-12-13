@@ -58,6 +58,8 @@ export function MonthlyPlanView({ canManage, hasContract, showTrial, management,
           <div className="p3-price-sign">
             <h1 id="monthly-price" className="text-lg font-bold">月額プラン</h1>
             <MonthlyPrice />
+            {!hasContract && !checkingMembership && showTrial && MONTHLY_PUBLIC_OFFER.trialDays > 0 &&
+              <p className="text-sm font-semibold [.native-app_&]:hidden">自動更新は初回{MONTHLY_PUBLIC_OFFER.trialDays}日間無料</p>}
           </div>
           <MonthlyMascot />
         </div>
@@ -74,7 +76,7 @@ export function MonthlyPlanView({ canManage, hasContract, showTrial, management,
         : <p role="status" className="rounded-lg bg-muted px-4 py-3 text-sm">現在、新規申込を受け付けていません。</p>}
       {canManage && (management ? <ManageSubscriptionButton label="契約・お支払い" /> : <ManageSubscriptionButton />)}
       <div className="p3-listed px-4 py-3">
-        <MonthlyConditions showTrial={!hasContract && !checkingMembership && showTrial} contract={hasContract} />
+        <MonthlyConditions contract={hasContract} />
       </div>
     </section>
   </>;

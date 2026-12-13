@@ -1,4 +1,5 @@
 "use client";
+import { reportPracticeLimit } from "@/lib/billing/guest-client";
 import { SiteAnchor } from "@/components/navigation/SiteLink";
 import Link from "@/components/navigation/IntentLink";
 import { DailyLimitActions, MonthlyPrice, monthlyActionClass } from "@/components/billing/MonthlyOffer";
@@ -28,6 +29,8 @@ function AuthorizedPaper({paper,paperIndex=[],paperTitle=paper,initialId,initial
     const response = await fetch("/api/billing/question", {method:"POST",credentials:"same-origin",cache:"no-store",signal,
       headers:{"Content-Type":"application/json","X-Kakomon-Paper":paper},body:JSON.stringify({id,shuffle:false})});
     const body = await response.json();
+    if (!signal.aborted && (response.ok || body.error === "daily_limit"))
+      reportPracticeLimit(body.access, response.ok ? "last_free_question" : "denied", id);
     if (!response.ok) throw new Error(body.error);
     return body.question as ExamQuestion;
   }, [paper,paperIndex]);
@@ -45,7 +48,14 @@ function AuthorizedSingleContent({items,paper,material=false,initialId,explanati
     const controller=new AbortController();setValue(null);setError("");
     void fetch("/api/billing/question",{method:"POST",credentials:"same-origin",cache:"no-store",signal:controller.signal,
       headers:{"Content-Type":"application/json",...(paper?{"X-Kakomon-Paper":paper}:{}),...(material?{"X-Kakomon-Material":"1"}:{})},body:JSON.stringify({id,shuffle:false})
-    }).then(async r=>{const b=await r.json();if(!r.ok)throw new Error(b.error);if(!controller.signal.aborted)setValue({id,data:b.question});}).catch(e=>{if(!controller.signal.aborted)setError(e instanceof Error?e.message:"会員状態を確認できません。");});
+    }).then(async response => {
+      const body = await response.json();
+      if (controller.signal.aborted) return;
+      if (response.ok || body.error === "daily_limit")
+        reportPracticeLimit(body.access, response.ok ? "last_free_question" : "denied", id);
+      if (!response.ok) throw new Error(body.error);
+      setValue({id, data: body.question});
+    }).catch(e=>{if(!controller.signal.aborted)setError(e instanceof Error?e.message:"会員状態を確認できません。");});
     return()=>controller.abort();
   },[id,paper,material,attempt]);
   const index=items.findIndex(i=>i.id===id),next=()=>{if(index+1<items.length)setId(items[index+1].id);};

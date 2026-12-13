@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import { BillingError } from "../domain";
 import { refundState } from "../finance";
-import { examCheckoutWindowEnd, examDateBeforeEnd, examDateLabel, fullMonthExamFixedDates, fullMonthExamPaymentTerms, fullMonthExamQuoteLabels, monthlyBoundaryAtOrAfter, nextJstDate, trialFirstChargeAt } from "../exam-end";
+import { checkoutWindowEnd, examDateBeforeEnd, examDateLabel, fullMonthExamFixedDates, fullMonthExamPaymentTerms, fullMonthExamQuoteLabels, monthlyBoundaryAtOrAfter, nextChargeNotice, nextJstDate } from "../exam-end";
 import { holdsPayment, invoiceCardOutstanding, stripeMinimumYenCharge, terminal, type DisputeState, type EndingChange, type FullMonthEndCheck, type Invoice, type MemberEnding, type MonthlyConfig, type MonthlyProvider, type Observation, type Payment, type Signup, type Target, type WebhookObservationHint } from "./domain";
 
 const id = z.string().regex(/^[a-z]+_[A-Za-z0-9_]+$/);
@@ -148,31 +148,35 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     const body: Record<string, string> = { mode: "subscription", integration_identifier: `kakomon-monthly-${suffix}`, customer: customerId, client_reference_id: signup.id,
       "line_items[0][price]": signup.priceId, "line_items[0][quantity]": "1", "adaptive_pricing[enabled]": "false", "automatic_tax[enabled]": "false",
       success_url: `${this.c.origin}/billing/success?order=${signup.id}`, cancel_url: `${this.c.origin}/billing/cancel?order=${signup.id}`,
-      locale: "ja", "branding_settings[display_name]": "過去問AI", "allowed_payment_method_types[0]": "card",
-      // One line of required terms next to Stripe's pay button (price, renewal, cancellation, refund, terms link).
-      "custom_text[submit][message]": trialDays
-        ? `初回${trialDays}日間無料（アカウント・カード各1回）。無料期間が終わる日（申込から${trialDays}日後）に${signup.amount}円（税込）を請求し、以後毎月自動更新。無料期間中に契約管理から解約すれば請求はありません。以前に無料期間を使ったカードでは申込時に${signup.amount}円（税込）を請求します。${this.c.seller.refund} [利用条件](${this.c.origin}/billing/terms)`
-        : `申込時に${signup.amount}円（税込）を請求し、以後1か月ごとに${signup.amount}円（税込）で自動更新。契約管理で次回更新を停止できます（期間末まで利用可）。${this.c.seller.refund} [利用条件](${this.c.origin}/billing/terms)` };
+      locale: "ja", "branding_settings[display_name]": "過去問AI", "allowed_payment_method_types[0]": "card" };
     if (trialDays) body["subscription_data[trial_period_days]"] = String(trialDays);
     const examEnd = signup.examEndAt === undefined ? undefined : String(signup.examEndAt);
+    const created = Math.floor(Date.parse(signup.createdAt) / 1000);
+    let nextCharge = nextChargeNotice(created, trialDays, signup.examEndAt, signup.examFullMonth, signup.amount);
+    const cancel = `[契約管理](${this.c.origin}/billing)の「更新設定を変更・解約」からいつでも解約でき、期間末まで利用できます。`;
+    const terms = `[利用条件](${this.c.origin}/billing/terms)`;
+    let payment: string;
     if (signup.examFullMonth && signup.examEndAt !== undefined) {
-      const created = Math.floor(Date.parse(signup.createdAt) / 1000);
       const { expires, charges, ending } = fullMonthExamQuoteLabels(created, signup.examEndAt, signup.amount);
       const renewal = fullMonthExamFixedDates(created, signup.examEndAt, signup.amount)?.renewal;
+      if (renewal) nextCharge = `次回請求日 ${renewal}。`;
       body.expires_at = String(expires);
       body["subscription_data[description]"] = monthlyDescription;
-      body["custom_text[submit][message]"] = `受験日 ${examDateBeforeEnd(signup.examEndAt)}。${fullMonthExamPaymentTerms(signup.amount)}${renewal ? `更新の請求日は${renewal}です。` : ""}終了予定日 ${ending}。支払総額 ${charges}（税込）。決済時刻で終了日・回数が確定します。日割り・日割返金はありません。[契約管理](${this.c.origin}/billing) · [利用条件・特商法表示](${this.c.origin}/billing/terms)`;
+      payment = `期間で自動終了（受験日 ${examDateBeforeEnd(signup.examEndAt)}）。${fullMonthExamPaymentTerms(signup.amount)}終了予定日 ${ending}。支払総額 ${charges}（税込）。決済時刻で終了日・回数が確定します。日割り・日割返金はありません。`;
     } else if (signup.examEndAt !== undefined) {
       const date = examDateBeforeEnd(signup.examEndAt);
       const deadline = `${examDateLabel(date)}まで利用可（${examDateLabel(nextJstDate(date))} 0時に自動終了・日本時間）。`;
-      const created = Math.floor(Date.parse(signup.createdAt) / 1000);
-      const expires = examCheckoutWindowEnd(created, signup.examEndAt);
-      const firstCharge = signup.examEndAt <= trialFirstChargeAt(created, trialDays) ? "無料期間内に終了する場合は請求なし。" : "無料期間の終了日に初回請求。";
-      body["custom_text[submit][message]"] = `${deadline}${trialDays
-        ? `初回${trialDays}日間無料。${firstCharge}以前に無料期間を使ったカードではすぐに${signup.amount}円（税込）を請求します。`
-        : `初回は${signup.amount}円（税込）を今すぐ請求します。`} 終了まで月額${signup.amount}円（税込）。終了前の最終更新分は日割りで、50円未満なら請求しません。${this.c.seller.refund} [利用条件](${this.c.origin}/billing/terms)`;
-      body.expires_at = String(expires);
+      payment = `${deadline}${trialDays
+        ? `初回${trialDays}日間無料。無料期間内に終了すれば請求はありません。以前に無料期間を使ったカードではすぐに${signup.amount}円（税込）を請求します。`
+        : `初回は${signup.amount}円（税込）を今すぐ請求します。`} 終了まで月額${signup.amount}円（税込）。最終更新分は日割りで、${stripeMinimumYenCharge}円未満なら請求しません。${this.c.seller.refund}`;
+      body.expires_at = String(checkoutWindowEnd(created, signup.examEndAt));
+    } else {
+      body.expires_at = String(checkoutWindowEnd(created));
+      payment = trialDays
+        ? `初回${trialDays}日間無料（アカウント・カード各1回）。無料期間が終わる日（申込から${trialDays}日後）に${signup.amount}円（税込）を請求し、以後解約まで月額${signup.amount}円（税込）で毎月自動更新。無料期間中に契約管理から解約すれば請求はありません。以前に無料期間を使ったカードでは申込時に${signup.amount}円（税込）を請求します。${this.c.seller.refund}`
+        : `申込時に${signup.amount}円（税込）を請求し、以後1か月ごとに${signup.amount}円（税込）で自動更新。${this.c.seller.refund}`;
     }
+    body["custom_text[submit][message]"] = `${payment}${trialDays ? "無料期間が適用される場合、" : ""}${nextCharge}申込完了後から利用できます。${cancel} ${terms}`;
     for (const prefix of ["metadata", "subscription_data[metadata]"]) {
       body[`${prefix}[signup_id]`] = signup.id; body[`${prefix}[source_instance]`] = this.c.sourceInstance; body[`${prefix}[terms_hash]`] = signup.terms;
       if (examEnd) body[`${prefix}[exam_end_at]`] = examEnd;
@@ -193,7 +197,7 @@ export class StripeMonthlyProvider implements MonthlyProvider {
       id, livemode: z.boolean(), mode: z.literal("subscription"), customer: z.literal(customerId),
       client_reference_id: z.literal(signup.id), metadata: z.object({
         signup_id: z.literal(signup.id), source_instance: z.literal(this.c.sourceInstance), terms_hash: z.literal(signup.terms),
-        exam_billing: z.literal("full_month").optional(),
+        exam_billing: z.literal("full_month").optional(), exam_end_at: z.string().optional(),
       }),
       status: z.enum(["open", "complete", "expired"]), subscription: ref.nullable().optional(),
     });
@@ -204,7 +208,8 @@ export class StripeMonthlyProvider implements MonthlyProvider {
     if (!sessions.length) return null;
     if (sessions.length !== 1) throw new BillingError("checkout_conflict", 503);
     const session = schema.parse(sessions[0]); this.mode(session);
-    if (signup.sessionId && session.id !== signup.sessionId || session.metadata.exam_billing !== (signup.examFullMonth ? "full_month" : undefined))
+    if (signup.sessionId && session.id !== signup.sessionId || session.metadata.exam_end_at !== signup.examEndAt?.toString()
+      || session.metadata.exam_billing !== (signup.examFullMonth ? "full_month" : undefined))
       throw new BillingError("checkout_owner_mismatch", 503);
     return { id: session.id, status: session.status, ...(session.subscription ? { subscriptionId: session.subscription } : {}) };
   }

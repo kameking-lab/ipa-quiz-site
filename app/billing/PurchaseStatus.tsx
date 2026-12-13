@@ -5,7 +5,7 @@ import { PRICE_PAGE_LINK } from "@/lib/billing/price-page-link";
 import { QuizResumeLinks } from "./QuizResumeLinks";
 import { ManageSubscriptionButton } from "./ManageSubscriptionButton";
 import { posthogCapture } from "@/lib/posthog";
-import { readQuizReturn, safeQuizReturn } from "@/lib/billing/quiz-return";
+import { markPaidReviewReturn, readQuizReturn, safeQuizReturn, takeLimitReturn } from "@/lib/billing/quiz-return";
 import { sendFunnelEvent } from "@/lib/billing/funnel-client";
 import { purchaseJourney } from "@/lib/billing/journey-client";
 import { useAccountStatus } from "@/components/account/AccountNavigation";
@@ -80,15 +80,31 @@ export function PurchaseStatus({ order, canceled = false, closeCheckout = false,
     try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { /* Analytics remains best effort. */ }
     posthogCapture("practice_feedback_customer_confirmation_viewed", { billingModel: status?.billingModel ?? "pass" });
   }, [complete, order, status?.billingModel, status?.feedbackSubmitted]);
-  const reported = useRef(false);
-  const cancellationReported = useRef(false);
-  useEffect(() => { if (canceled && !cancellationReported.current) { cancellationReported.current = true; sendConversion("checkout_canceled"); } }, [canceled]);
+  const reported = useRef<string | null>(null);
+  const returnedOrder = useRef<string | null>(null);
   useEffect(() => {
-    if (!complete || reported.current) return;
-    reported.current = true;
-    posthogCapture("checkout_completed", { plan: status?.billingModel === "subscription" ? "monthly" : "pass", test_mode: testMode });
-  }, [complete, status?.billingModel, testMode]);
-  useEffect(() => { if (canceled) sendFunnelEvent("checkout_canceled"); }, [canceled]);
+    if (!canceled || !order || returnedOrder.current === order || status?.purchase?.id !== order ||
+        status.entitled || !["pending", "expired", "failed"].includes(status.purchase.status)) return;
+    returnedOrder.current = order;
+    sendConversion("checkout_canceled");
+    sendFunnelEvent("checkout_canceled");
+    posthogCapture("checkout_canceled", { plan: closeCheckout ? "monthly" : "pass", test_mode: testMode }, order);
+  }, [canceled, closeCheckout, order, testMode, status]);
+  useEffect(() => {
+    if (!complete || reported.current === order) return;
+    reported.current = order;
+    posthogCapture("checkout_completed", { plan: status?.billingModel === "subscription" ? "monthly" : "pass", test_mode: testMode }, order);
+  }, [complete, order, status?.billingModel, testMode]);
+  useEffect(() => {
+    // Only a confirmed, closed Checkout can return to the original practice
+    // gate. Pending, paid and unrelated orders keep their status flow.
+    if (!canceled || !closeCheckout || !order || !status || status.entitled ||
+        status.purchase?.id !== order || status.purchase.status !== "expired") return;
+    try {
+      const back = takeLimitReturn(window.sessionStorage, order, status.purchase.returnTo);
+      if (back) location.replace(back);
+    } catch { /* The confirmation page still has its normal resume links. */ }
+  }, [canceled, closeCheckout, order, status]);
   // Paid: go straight back to the page the plan button was tapped on (no extra tap).
   useEffect(() => {
     if (!complete) return;
@@ -97,6 +113,7 @@ export function PurchaseStatus({ order, canceled = false, closeCheckout = false,
     try {
       const orderedReturn = savedReturn ?? readQuizReturn(window.sessionStorage, Date.now(), order);
       back = orderedReturn ?? readQuizReturn(window.sessionStorage);
+      if (orderedReturn) markPaidReviewReturn(window.sessionStorage, order, orderedReturn);
     } catch { /* Stay on the confirmation. */ }
     if (!back) return;
     sendFunnelEvent("purchase_returned");

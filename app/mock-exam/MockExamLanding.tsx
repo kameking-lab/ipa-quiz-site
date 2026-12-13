@@ -22,7 +22,9 @@ import { examLabel, EXAM_LABELS } from "@/lib/utils";
 import { useRovingRadioGroup } from "@/lib/a11y/use-roving-radio";
 import { Loader2, Timer, ChevronDown } from "lucide-react";
 import { MockExamRunner } from "./MockExamRunner";
-import { fetchPracticeBatch } from "@/lib/billing/guest-client";
+import { PracticeDailyLimit } from "@/components/quiz/PracticeTransition";
+import { takeReturnedLimit } from "@/lib/billing/quiz-return";
+import { fetchPracticeBatch, reportPracticeLimit } from "@/lib/billing/guest-client";
 
 const AVAILABLE_EXAMS = Object.keys(MOCK_EXAM_CONFIGS) as MockExamCode[];
 
@@ -53,6 +55,7 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery }: { i
     React.useState<MockExamActiveSession | null>(null);
   const [running, setRunning] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
+  const [limitedExam, setLimitedExam] = React.useState<MockExamCode | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [history, setHistory] = React.useState<
     ReturnType<typeof getMockExamHistoryByExam>
@@ -76,6 +79,12 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery }: { i
   const questionCount = countOptions.includes(Number(countChoice)) ? Number(countChoice) : config.questions;
   const examMinutes = Math.ceil(config.minutes * questionCount / config.questions);
 
+  React.useEffect(() => {
+    const returned = takeReturnedLimit();
+    if (returned?.pathname === "/mock-exam" && returned.searchParams.get("exam") === initialExam &&
+        returned.searchParams.get("count") === countFromQuery) setLimitedExam(initialExam);
+  }, [initialExam, countFromQuery]);
+
   const startMock = async () => {
     setLoading(true);
     setError(null);
@@ -84,9 +93,12 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery }: { i
       const res = await fetchPracticeBatch(`/api/mock-exam/${exam}?mode=balanced&count=${questionCount}`);
       if (!res.ok) {
         const body = (await res.json().catch(() => null)) as
-          | { error?: string; message?: string }
+          | { error?: string; message?: string; access?: unknown }
           | null;
-        setError(body?.error === "daily_limit" ? "今日の無料演習の上限に達しました。" : body?.message ?? "問題の取得に失敗しました。");
+        if (body?.error === "daily_limit") {
+          reportPracticeLimit(body.access, "denied");
+          setLimitedExam(exam);
+        } else setError(body?.message ?? "問題の取得に失敗しました。");
         return;
       }
       const data = (await res.json()) as MockExamFetchResponse;
@@ -94,6 +106,7 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery }: { i
         setError("問題が不足しています。");
         return;
       }
+      reportPracticeLimit(data.access, "last_free_question", data.questions.at(-1)?.id);
       // Starting fresh: drop any previous saved session for any exam.
       clearActiveSession();
       setQuestions(data.questions);
@@ -206,10 +219,11 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery }: { i
         exams={AVAILABLE_EXAMS}
         current={exam}
         defaultExam="ap"
-        onSelect={(next) => { setExam(next); setCountChoice("full"); }}
+        onSelect={(next) => { setLimitedExam(null); setExam(next); setCountChoice("full"); }}
       />
 
-      <Card className="mb-4 min-h-[200px]">
+      {limitedExam === exam ? <PracticeDailyLimit exam={exam} resumeHref={`/mock-exam?exam=${exam}&count=${questionCount}`}
+        onUnlocked={() => setLimitedExam(null)} /> : <Card className="mb-4 min-h-[200px]">
         <CardContent className="pt-5">
           <h2 className="mb-3 line-clamp-2 text-base font-semibold">{config.label}</h2>
           <div className="grid grid-cols-3 gap-4 text-center">
@@ -250,7 +264,7 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery }: { i
             </p>
           </div>}
         </CardContent>
-      </Card>
+      </Card>}
 
       {/* History area: reserve space to prevent CLS when localStorage history loads */}
       <div className="mt-6" aria-live="polite">
