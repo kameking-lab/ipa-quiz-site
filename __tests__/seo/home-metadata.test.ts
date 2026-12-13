@@ -51,7 +51,7 @@ describe("home metadata — SERP snippet quality", () => {
     const domains = getHomeDirectory();
     const questions = domains.reduce((sum, domain) => sum + domain.totalQuestions, 0);
     const qualifications = domains.reduce((sum, domain) => sum + domain.qualificationCount, 0);
-    expect(title).toContain(`${Math.floor(questions / 10_000)}万問以上`);
+    expect(title).toBe(`${SITE_NAME}｜資格の過去問${Math.floor(questions / 10_000)}万問以上を解説つきで無料で始める`);
     const advertised = desc.match(/([1-9]\d*)以上の資格・試験区分/);
     expect(advertised).not.toBeNull();
     expect(qualifications).toBeGreaterThanOrEqual(Number(advertised?.[1]));

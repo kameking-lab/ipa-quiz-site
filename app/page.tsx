@@ -15,7 +15,7 @@ import { HomeAppPromo } from "@/components/app-store/HomeAppPromo";
 const domains = getHomeDirectory();
 const totalQuestions = domains.reduce((sum, domain) => sum + domain.totalQuestions, 0);
 const count = totalQuestions >= 10_000 ? `${Math.floor(totalQuestions / 10_000)}万問以上` : "";
-const title = `${SITE_NAME}｜資格の過去問${count}を解説つきで無料演習`;
+const title = `${SITE_NAME}｜資格の過去問${count}を解説つきで無料で始める`;
 export const metadata: Metadata = withCanonicalSocialMetadata({
   title, description,
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
