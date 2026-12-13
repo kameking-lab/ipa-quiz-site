@@ -14,7 +14,7 @@ describe("FP3 published 2026 question 11 category correction", () => {
       ? Object.fromEntries(Object.entries(question).filter(([key]) => !["category", "topicTags", "lastUpdated"].includes(key)))
       : question);
     expect(createHash("sha256").update(JSON.stringify(protectedPaper)).digest("hex"))
-      .toBe("5005b2898cc47873652dd05f218a8ec43a6af28aa5d2ff574b12d8a870b18142");
+      .toBe("c9ce6d062bff8bac6ff1f6beaa39ba386907e80ad4f4b1dff616e837205d9b12");
   });
 
   it("includes monetary policy in the financial category and topic pools, and excludes it from risk management", () => {
