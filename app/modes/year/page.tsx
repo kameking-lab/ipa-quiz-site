@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { examLabel, formatYearSeason } from "@/lib/utils";
 import type { ExamCode, Season, Session } from "@/lib/questions/types";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { questionPracticeSessionLabel } from "@/lib/questions/practice-session";
 import { countByExam, examMetaDescription } from "@/lib/seo/exam-meta";
 import { questionSourceEdition } from "@/lib/questions/source-label";
@@ -60,6 +61,7 @@ export default async function YearModePage({
   for (const q of ALL_QUESTIONS) {
     if (q.exam !== exam) continue;
     if (q.session === "pm" || q.session === "pm1" || q.session === "pm2") continue;
+    if (exam === "ap" && (q.session !== "am" || !isPracticeReadyQuestion(q))) continue;
     const key = `${q.year}-${q.season}-${q.session}`;
     const existing = groups.get(key);
     if (existing) {
