@@ -128,12 +128,15 @@ describe("question navigation with the real player", () => {
     const onReviewed = vi.fn();
     const props = { total: 3, mode: "review", onNext: vi.fn(), onPrevious: vi.fn(), onReviewed };
     const view = render(<QuizPlayer {...props} index={1} question={questions[1]} />);
-    answer(); previous();
+    answer();
+    const at = createHistoryStore().getAllEntries()[0].at;
+    expect(onReviewed).toHaveBeenCalledExactlyOnceWith(ids[1], true, at);
+    previous();
     view.rerender(<QuizPlayer {...props} index={0} question={questions[0]} />);
     skip();
     view.rerender(<QuizPlayer {...props} index={1} question={questions[1]} />);
     previous();
-    expect(onReviewed).toHaveBeenCalledExactlyOnceWith(ids[1], true);
+    expect(onReviewed).toHaveBeenCalledExactlyOnceWith(ids[1], true, at);
   });
 
   it("restores the submitted numeric value and explanation", () => {

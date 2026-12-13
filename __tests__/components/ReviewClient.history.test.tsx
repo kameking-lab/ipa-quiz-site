@@ -4,6 +4,9 @@ import { ReviewClient } from "@/app/review/ReviewClient";
 import { DueReview } from "@/app/review/DueReview";
 import { QuizPlayer } from "@/components/quiz/QuizPlayer";
 import { createHistoryStore } from "@/lib/storage/history";
+import { readLegacyAppointments } from "@/lib/learning/review-queue";
+import { deriveSavedReviewPool } from "@/lib/questions/session-pool";
+import { getLearningActions } from "@/lib/study-plan/pace-storage";
 import { toggleBookmark } from "@/lib/storage/bookmarks";
 import { LS_KEYS } from "@/lib/storage/keys";
 import { IP_QUESTIONS } from "@/data/questions/ip";
@@ -20,7 +23,7 @@ beforeEach(() => {
   next.mockClear();
   vi.stubGlobal("fetch", vi.fn(async (url: string) => url.endsWith("/catalog/ip") ? Response.json({ questions: [q] }) : new Response(null, { status: 204 })));
 });
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe("weak list uses the common assessed history", () => {
   it("lists one parent for regional due questions and requests the selected region", async () => {
@@ -42,7 +45,7 @@ describe("weak list uses the common assessed history", () => {
     expect(fetchDue).toHaveBeenCalledWith("/api/review/due", expect.objectContaining({ body: expect.stringContaining('"exam":"chori-nara"') }));
   });
 
-  it("keeps the due-review grant path, records on grading, and reschedules only on advance", async () => {
+  it("reschedules once on grading and keeps the result after finishing", async () => {
     const history = createHistoryStore();
     history.record(old);
     const legacy = { [q.id]: { nextReviewAt: "2020-01-01", level: 1, correctStreak: 1 } };
@@ -54,12 +57,123 @@ describe("weak list uses the common assessed history", () => {
     fireEvent.click(await screen.findByRole("radio", { name: new RegExp("^選択肢 " + key) }));
     expect(history.getAllEntries()).toMatchObject([old, { id: q.id, correct: true }]);
     expect(history.getWrongIds()).not.toContain(q.id);
-    expect(JSON.parse(localStorage.getItem(LS_KEYS.reviewSchedule)!)).toEqual(legacy);
+    const graded = readLegacyAppointments();
+    expect(graded[q.id]).toMatchObject({ level: 2, correctStreak: 2, lastReviewedAt: history.getAllEntries()[1].at });
     expect(fetch).toHaveBeenCalledWith("/api/review/due", expect.objectContaining({ method: "POST" }));
     fireEvent.click(screen.getByRole("button", { name: "結果を見る" }));
     expect(JSON.parse(localStorage.getItem(LS_KEYS.reviewSchedule)!)[q.id]).toMatchObject({ level: 2, correctStreak: 2 });
+    expect(readLegacyAppointments()).toEqual(graded);
     expect(history.getAllEntries()).toHaveLength(2);
   });
+
+  it.each([true, false])("persists before closing at JST midnight (correct=%s)", async correct => {
+    const at = Date.parse("2026-12-12T14:59:59Z");
+    const clock = vi.spyOn(Date, "now").mockReturnValue(at);
+    const history = createHistoryStore();
+    history.record({ ...old, at: at - 1000 });
+    vi.mocked(fetch).mockImplementation(async url => String(url) === "/api/review/due"
+      ? Response.json({ questions: [q], seenCount: 1 }) : new Response(null, { status: 204 }));
+    const view = render(<DueReview initialExam="ip" />);
+    const key = Object.keys(q.choices!).find(k => (k === q.answer) === correct);
+    const choice = await screen.findByRole("radio", { name: new RegExp("^選択肢 " + key) });
+    fireEvent.click(choice);
+    fireEvent.click(choice);
+    view.unmount();
+    const nextReviewAt = correct ? "2026-12-15" : "2026-12-13";
+    expect(readLegacyAppointments()[q.id]).toEqual({ questionId: q.id, level: Number(correct),
+      correctStreak: Number(correct), lastReviewedAt: at, nextReviewAt });
+    expect(history.getAllEntries()).toHaveLength(2);
+    expect(deriveSavedReviewPool([q])).toEqual([]);
+    clock.mockReturnValue(at + 1000);
+    expect(deriveSavedReviewPool([q])).toEqual(correct ? [] : [q]);
+  });
+
+  it.each([true, false])("does not write a review with recording off (previous miss=%s)", async previous => {
+    const history = createHistoryStore();
+    if (previous) history.record(old);
+    history.toggleStar(q.id);
+    localStorage.setItem(LS_KEYS.settings, JSON.stringify({ recordHistory: false }));
+    vi.mocked(fetch).mockImplementation(async url => String(url) === "/api/review/due"
+      ? Response.json({ questions: [q], seenCount: 1 }) : new Response(null, { status: 204 }));
+    render(<DueReview initialExam="ip" />);
+    fireEvent.click(await screen.findByRole("radio", { name: new RegExp("^選択肢 " + q.answer) }));
+    localStorage.setItem(LS_KEYS.settings, JSON.stringify({ recordHistory: true }));
+    fireEvent.click(screen.getByRole("button", { name: "結果を見る" }));
+    expect(history.getAllEntries()).toEqual(previous ? [old] : []);
+    expect(history.getStarredIds()).toEqual([q.id]);
+    expect(getLearningActions()).toEqual([]);
+    expect(localStorage.getItem(LS_KEYS.reviewSchedule)).toBeNull();
+    expect(localStorage.getItem(LS_KEYS.spacedRepetition)).toBeNull();
+  });
+
+  it("sends unscheduled correct IDs only on request", async () => {
+    createHistoryStore().record({ ...old, correct: true });
+    const requests: string[][] = [];
+    vi.mocked(fetch).mockImplementation(async (url, init) => {
+      if (String(url) !== "/api/review/due") return new Response(null, { status: 204 });
+      const body = JSON.parse(String(init?.body));
+      expect(body).not.toHaveProperty("unscheduledIds");
+      requests.push(body.historyIds);
+      return Response.json({ questions: body.historyIds.length ? [q] : [], seenCount: body.historyIds.length });
+    });
+    render(<DueReview initialExam="ip" />);
+    await screen.findByText("復習キューはまだ空です");
+    expect(requests).toEqual([[]]);
+    fireEvent.click(screen.getByRole("button", { name: "復習予定のない正解を解き直す" }));
+    await screen.findByRole("radio", { name: /^選択肢 ア/ });
+    expect(requests).toEqual([[], [q.id]]);
+  });
+
+  it.each([false, true])("splits 5,001 IDs before exam filtering and merges unique questions (unscheduled=%s)", async unscheduled => {
+    const ids = Array.from({ length: 5001 }, (_, i) => "ip-review-" + i);
+    // Synced activity can outgrow the 2,000 locally retained history rows.
+    localStorage.setItem(LS_KEYS.learningActivity, JSON.stringify({
+      kind: "study-activity-v1", id: "activity", updatedAt: new Date().toISOString(),
+      actions: ids.map(id => ({ id, questionId: id, exam: "ip", kind: "answer", at: old.at, correct: unscheduled })),
+    }));
+    const batches: { historyIds: string[]; reviewStore: Record<string, unknown>; exam: string; view: string }[] = [];
+    const first = { ...q, id: ids[0] }, last = { ...q, id: ids[5000] };
+    vi.mocked(fetch).mockImplementation(async (url, init) => {
+      if (String(url) !== "/api/review/due") return new Response(null, { status: 204 });
+      const body = JSON.parse(String(init?.body));
+      if (!body.historyIds.length) return Response.json({ questions: [], seenCount: 0 });
+      batches.push(body);
+      return Response.json({ questions: batches.length === 1 ? [first] : [first, last], seenCount: body.historyIds.length });
+    });
+    render(<DueReview initialExam="ip" />);
+    if (unscheduled) {
+      await screen.findByText("復習キューはまだ空です");
+      fireEvent.click(screen.getByRole("button", { name: "復習予定のない正解を解き直す" }));
+    }
+    expect(await screen.findByRole("progressbar", { name: "クイズ進捗" })).toHaveAttribute("aria-valuemax", "2");
+    expect(batches.map(b => b.historyIds.length)).toEqual([5000, 1]);
+    expect(batches.flatMap(b => b.historyIds)).toEqual(ids);
+    for (const batch of batches) {
+      expect(batch).toMatchObject({ exam: "ip", view: "queue" });
+      expect(Object.keys(batch.reviewStore)).toEqual(unscheduled ? [] : batch.historyIds);
+    }
+  });
+
+  it("discards partial results on a batch error and shows the earliest scoped date after retry", async () => {
+    const schedule = Object.fromEntries(Array.from({ length: 5001 }, (_, i) =>
+      ["ip-" + i, { nextReviewAt: i === 5000 ? "2099-01-01" : "2099-01-02" }]));
+    localStorage.setItem(LS_KEYS.reviewSchedule, JSON.stringify(schedule));
+    let count = 0;
+    vi.mocked(fetch).mockImplementation(async url => {
+      if (String(url) !== "/api/review/due") return new Response(null, { status: 204 });
+      count++;
+      if (count === 2) return new Response(null, { status: 503 });
+      return Response.json({ questions: [], seenCount: count === 3 ? 1 : 0, nextReviewDate: count === 4 ? "2099-01-01" : "2099-01-02" });
+    });
+    render(<DueReview initialExam="ip" />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("復習問題を読み込めませんでした");
+    expect(screen.queryByText("2099-01-02")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "再読み込み" }));
+    expect(await screen.findByText("2099-01-01")).toBeVisible();
+    expect(screen.getByText("今日の復習は完了です")).toBeVisible();
+    expect(count).toBe(4);
+  });
+
   it("uses a free review slot only as each question is displayed", async () => {
     const second = { ...q, id: "ip-review-second" };
     const grants: string[] = [];
@@ -79,9 +193,12 @@ describe("weak list uses the common assessed history", () => {
     render(<DueReview initialExam="ip" />);
     fireEvent.click(await screen.findByRole("radio", { name: /^選択肢 ア/ }));
     expect(grants).toEqual([q.id]);
+    const graded = readLegacyAppointments();
+    expect(graded[q.id].lastReviewedAt).toBe(createHistoryStore().getAllEntries()[0].at);
     fireEvent.click(screen.getByRole("button", { name: /次の問題/ }));
     await screen.findByRole("radio", { name: /^選択肢 ア/ });
     expect(grants).toEqual([q.id, second.id]);
+    expect(readLegacyAppointments()).toEqual(graded);
   });
   it("corrects the newest recorded grade without pressing next and updates the track", async () => {
     const history = createHistoryStore();

@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { findQuestionById } from "@/lib/questions/pool-server";
 import type { Question } from "@/lib/questions/types";
-import { isPlanScorableQuestion } from "@/lib/questions/filter";
+import { isReviewQuestion, REVIEW_BATCH_SIZE } from "@/lib/learning/review-due";
 import { EXAM_LABELS } from "@/lib/utils";
 
 export const runtime = "nodejs";
@@ -16,7 +16,7 @@ const ReviewRecordSchema = z.object({
 const BodySchema = z.object({
   view: z.literal("queue").optional(),
   exam: z.string().refine((value) => Object.hasOwn(EXAM_LABELS, value)).optional(),
-  historyIds: z.array(z.string().min(1).max(120)).max(5000),
+  historyIds: z.array(z.string().min(1).max(120)).max(REVIEW_BATCH_SIZE),
   reviewStore: z.record(z.string(), ReviewRecordSchema),
   today: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
@@ -63,7 +63,7 @@ export async function POST(req: Request) {
     if (record && record.nextReviewAt > today) continue;
 
     const q = await findQuestionById(id);
-    if (q && isPlanScorableQuestion(q)) dueQuestions.push(q);
+    if (q && isReviewQuestion(q)) dueQuestions.push(q);
   }
 
   const ordered = shuffle(dueQuestions);

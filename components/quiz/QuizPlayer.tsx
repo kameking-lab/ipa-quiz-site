@@ -84,7 +84,7 @@ interface Props {
   onPrevious?: () => void;
   onFinish?: () => void;
   showPlanInstall?: boolean;
-  onReviewed?: (id: string, correct: boolean) => void;
+  onReviewed?: (id: string, correct: boolean, at: number) => void;
   quiet?: boolean;
   managesPracticeGrant?: boolean;
   answerPending?: boolean;
@@ -131,7 +131,7 @@ function ScoredQuizPlayer({
   }, [questionId]);
   // Keep the synchronous submission guard across visits, including events from
   // the same render. Navigation itself never creates another learning attempt.
-  const finalizedAttempts = React.useRef(new Map<string, { correct: boolean; reviewed: boolean }>());
+  const finalizedAttempts = React.useRef(new Map<string, boolean>());
   const { recordAnswer: recordActivityAnswer, recordExplanation, endRef: explanationEndRef } = useQuestionActivity(question, revealed, true);
   const { moment, recordMoment } = useAnswerStudyMoment();
   const [preparedExplanationId, setPreparedExplanationId] = React.useState<string | null>(null);
@@ -206,24 +206,15 @@ function ScoredQuizPlayer({
     question?.id ?? "",
   );
 
-  const leaveQuestion = React.useCallback(() => {
-    const finalized = question && finalizedAttempts.current.get(question.id);
-    if (onReviewed && question && finalized && !finalized.reviewed) {
-      finalizedAttempts.current.set(question.id, { ...finalized, reviewed: true });
-      onReviewed(question.id, finalized.correct);
-    }
-    recordExplanation();
-  }, [onReviewed, question, recordExplanation]);
-
   const goPrevious = React.useCallback(() => {
     if (answerPending || index === 0 || !onPrevious) return;
-    leaveQuestion();
+    recordExplanation();
     onPrevious();
-  }, [answerPending, index, onPrevious, leaveQuestion]);
+  }, [answerPending, index, onPrevious, recordExplanation]);
 
   const goNext = React.useCallback(() => {
     if (answerPending || breakScore !== null) return;
-    leaveQuestion();
+    recordExplanation();
     if (index + 1 >= total) {
       onFinish?.();
       setCompleted(true);
@@ -234,18 +225,18 @@ function ScoredQuizPlayer({
       lastBreak.current = stats.answered;
       const recent = Array.from(finalizedAttempts.current.values()).slice(-PRACTICE_BREAK_SIZE);
       if (breakAds && recent.length === PRACTICE_BREAK_SIZE) {
-        setBreakScore(recent.filter(answer => answer.correct).length);
+        setBreakScore(recent.filter(Boolean).length);
         return;
       }
     }
     onNext();
-  }, [answerPending, breakScore, index, total, onNext, onFinish, leaveQuestion, practiceBreaks, revealed, stats.answered, breakAds]);
+  }, [answerPending, breakScore, index, total, onNext, onFinish, recordExplanation, practiceBreaks, revealed, stats.answered, breakAds]);
 
   const commitAnswer = React.useCallback(
     (selection: string, correct: boolean, petAnswer: Extract<PetLearningSubmission, { source: "question" }>["answer"], nativeBResult?: NativeBGrade) => {
       if (!question || answerPending || finalizedAttempts.current.has(question.id)) return;
       // Click, shortcut and form events can share the same ungraded render.
-      finalizedAttempts.current.set(question.id, { correct, reviewed: false });
+      finalizedAttempts.current.set(question.id, correct);
       updateAnswer({ revealed: true });
       const now = Date.now();
       recordActivityAnswer(correct, now);
@@ -260,6 +251,7 @@ function ScoredQuizPlayer({
       }
       if (readSettings().recordHistory) {
         history.record({ id: question.id, selected: selection, correct, at: now, ...(nativeBResult ? { nativeBResult } : {}) });
+        onReviewed?.(question.id, correct, now);
       }
       writeLastQuestion({
         exam: question.exam,
@@ -292,7 +284,7 @@ function ScoredQuizPlayer({
         setBurst({ level, nonce: Date.now() });
       }
     },
-    [question, answerPending, updateAnswer, history, combo, pendingAchievement, pet, recordActivityAnswer, recordMoment],
+    [question, answerPending, updateAnswer, history, onReviewed, combo, pendingAchievement, pet, recordActivityAnswer, recordMoment],
   );
 
   const onNativeBAnswer = React.useCallback((selections: NativeBSelections) => {
