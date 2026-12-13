@@ -1,3 +1,4 @@
+import { getIpPracticeQuestions, ipEditionLabel, IpYearPractice } from "@/components/exam/IpYearPractice";
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
@@ -56,8 +57,9 @@ export default async function YearModePage({
   const exam: ExamCode = isExamCode(params.exam) ? params.exam : DEFAULT_EXAM;
   const label = examLabel(exam);
 
+  const questions = exam === "ip" ? getIpPracticeQuestions() : ALL_QUESTIONS;
   const groups = new Map<string, YearGroup>();
-  for (const q of ALL_QUESTIONS) {
+  for (const q of questions) {
     if (q.exam !== exam) continue;
     if (q.session === "pm" || q.session === "pm1" || q.session === "pm2") continue;
     const key = `${q.year}-${q.season}-${q.session}`;
@@ -72,7 +74,8 @@ export default async function YearModePage({
         session: q.session,
         count: 1,
         sessionLabels: new Set([questionPracticeSessionLabel(q)]),
-        sourceLabel: exam === "eisei1" || exam === "eisei2" ? questionSourceEdition(q) : undefined,
+        sourceLabel: exam === "ip" ? ipEditionLabel([q])
+          : exam === "eisei1" || exam === "eisei2" ? questionSourceEdition(q) : undefined,
       });
   }
   const items = [...groups.values()].sort(
@@ -111,6 +114,8 @@ export default async function YearModePage({
             <Badge variant="outline">合計 {total.toLocaleString("ja-JP")} 問</Badge>
           </div>
         </header>
+
+        {exam === "ip" && <IpYearPractice pool={questions} />}
 
         {items.length === 0 ? (
           <div className="rounded-2xl border border-border bg-card p-6 text-center text-sm text-muted-foreground">

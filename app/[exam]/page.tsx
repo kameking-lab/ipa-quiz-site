@@ -1,3 +1,4 @@
+import { getIpPracticeQuestions, IpYearPractice } from "@/components/exam/IpYearPractice";
 import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { qualificationOgImage } from "@/lib/seo/og-image";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
@@ -137,7 +138,7 @@ export default async function ExamTopPage({
   const { exam } = await params;
   if (!getAvailableExams().includes(exam as ExamCode)) notFound();
   const code = exam as ExamCode;
-  const questions = getQuestionsByExamStrict(code);
+  const questions = code === "ip" ? getIpPracticeQuestions() : getQuestionsByExamStrict(code);
   const name = entryExamName(code);
   const rigakuCoverage = code === "rigaku-ryohoshi" ? {
     sixtyFirstAm: questions.filter((question) => question.year === 2026 && question.session === "am").length,
@@ -355,6 +356,8 @@ export default async function ExamTopPage({
             </a>
           </section>
         )}
+
+        {code === "ip" && <IpYearPractice pool={questions} />}
 
         {/* Browse tabs */}
         {isExamEntryCode(code) ? <ExamTopBrowse exam={code} years={years} categories={topicPages} /> : <section aria-label="問題を探す" className="mb-8">

@@ -24,6 +24,7 @@ import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import {
   getAvailableExams,
   getQuestionsByExamStrict,
+  groupByCategory,
   groupByYearSeason,
 } from "@/lib/seo/exam-meta";
 import { parseQuestionYearSeason, questionPagePath } from "@/lib/seo/question-url";
@@ -38,6 +39,8 @@ import {
   QuestionListWithFilter,
   type SessionGroup,
 } from "./QuestionListWithFilter";
+import { getIpPracticeQuestions } from "@/components/exam/IpYearPractice";
+import { IpYearQuestionList } from "./IpYearQuestionList";
 import { displayQuestionGroupLabel } from "./question-list-label";
 
 export const dynamicParams = false;
@@ -165,7 +168,7 @@ export default async function ExamYearSeasonPage({
   if (!parsed) notFound();
 
   const code = exam as ExamCode;
-  const all = getQuestionsByExamStrict(code);
+  const all = code === "ip" ? getIpPracticeQuestions() : getQuestionsByExamStrict(code);
   const scoringNotes = code === "hoikushi"
     ? all.filter(q => q.year === parsed.year && q.season === parsed.season && q.officialScoring?.kind === "credit-for-all")
     : [];
@@ -422,7 +425,7 @@ export default async function ExamYearSeasonPage({
         </header>
 
         {practiceLinks.length > 0 && <EditionPracticeLinks title="出題範囲を選ぶ" links={practiceLinks} />}
-        <section aria-label="クイズを始める" className="mb-4">
+        {code !== "ip" && <section aria-label="クイズを始める" className="mb-4">
           <div className="grid gap-2 sm:grid-cols-2">
             {code === "ishi" && sessionMap.size === 6 ? (
               <Button asChild variant="gradient" size="lg" className="w-full min-h-12 sm:col-span-2">
@@ -441,7 +444,7 @@ export default async function ExamYearSeasonPage({
               </Button>
             ))}
           </div>
-        </section>
+        </section>}
 
         {code === "st" && parsed.year === 2009 && parsed.season === "autumn" && (
           <aside aria-label="午前Ⅱ 問23の別教材" className="mb-8 rounded-2xl border border-border bg-card px-4 py-3 text-sm">
@@ -472,7 +475,11 @@ export default async function ExamYearSeasonPage({
           </aside>
         )}
         <VideoExplanations videos={videos} />
-        <QuestionListWithFilter groups={sessionGroups} exam={code} showSectionNavigation={!!civil2Sections || subjectSections || code === "civil1" || code === "zoen1" || code === "tsushin1"} />
+        {code === "ip" ? (
+          <IpYearQuestionList groups={sessionGroups} edition={yearSeason} qualification={histLabel} categories={groupByCategory(pool)} />
+        ) : (
+          <QuestionListWithFilter groups={sessionGroups} exam={code} showSectionNavigation={!!civil2Sections || subjectSections || code === "civil1" || code === "zoen1" || code === "tsushin1"} />
+        )}
         <details className="rounded-xl border border-border px-4 text-sm">
           <summary className="min-h-11 cursor-pointer py-3 font-semibold">問題別の解説</summary>
           {sessionGroups.map(({ id, session, label: sessionLabel, items }) => (
