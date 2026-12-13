@@ -103,7 +103,7 @@ function ExamScheduleRow({ exam }: { exam: string }) {
     <div className="flex flex-wrap items-center gap-x-3">
       {examCountdown && <ExamPlanButton exam={exam} examDate={examCountdown.date} sessionId={scheduled?.sessionId}
         dateSource={scheduled ? examCountdown.basisYear === undefined ? "official" : "estimated" : undefined} />}
-      <a className="study-focus inline-flex min-h-8 items-center rounded text-xs underline underline-offset-4"
+      <a className="study-focus inline-flex min-h-11 items-center rounded text-sm underline underline-offset-4"
         href={tsuginoQualificationHref(qualificationId, "exam_schedule")}>申込方法は次の資格で確認</a>
     </div>
   </section>;
@@ -122,7 +122,7 @@ function OfficialScheduleRow({ exam, schedule, today, allowPlan }: { exam: strin
   return <section className="my-4 space-y-1 border-t border-border pt-3 text-sm text-muted-foreground" aria-label="試験日程">
     <div className="flex flex-wrap items-center justify-between gap-x-3">
       <h2 className="font-semibold text-foreground">次の試験 {schedule.name}</h2>
-      <a className="inline-flex min-h-8 items-center text-xs underline underline-offset-4" href={schedule.sourceUrl}>公式の試験案内</a>
+      <a className="study-focus inline-flex min-h-11 items-center rounded text-sm underline underline-offset-4" href={schedule.sourceUrl}>公式の試験案内</a>
     </div>
     {schedule.exams.map(window => <p className="flex flex-wrap gap-x-3 tabular-nums" key={window.label}>
       <span>{window.label} <ScheduleDates {...window} /></span>

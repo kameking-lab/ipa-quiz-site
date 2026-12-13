@@ -102,7 +102,7 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
           (paper ? "border-danger-soft-foreground bg-danger-soft text-danger-soft-foreground" : "border-red-500 bg-red-50 text-red-950 dark:border-red-400 dark:bg-red-950/50 dark:text-red-100"),
         revealed &&
           state === "idle" &&
-          (paper ? "border-hairline bg-card text-muted-foreground" : "border-border bg-card opacity-60"),
+          "border-hairline bg-card text-muted-foreground",
       )}
     >
       <span
@@ -121,10 +121,12 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
       >
         {displayLabel ?? choiceKey}
       </span>
-      <div className={cn("min-w-0 flex-1 text-base", paper ? "leading-[1.7]" : "pt-1 leading-relaxed")}>
+      <div className={cn("min-w-0 flex-1 text-base leading-[1.7] wrap-anywhere", !paper && "pt-0.5")}>
         <QuestionBody text={text} />
         {(state === "selected" || state === "revealed-correct" || state === "wrong") && (
-          <span aria-hidden="true" className="mt-2 block text-sm font-semibold">
+          <span aria-hidden="true" className="mt-1 flex items-center gap-1.5 text-sm font-semibold">
+            {state === "revealed-correct" && <Check className="size-4 shrink-0" />}
+            {state === "wrong" && <X className="size-4 shrink-0" />}
             {state === "selected" ? "選択中" : state === "wrong" ? "選択した答え（不正解）" : selected ? "正解（選択した答え）" : "正解"}
           </span>
         )}
@@ -134,15 +136,6 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
           <img src={imageUrl} alt={imageAlt ?? `${text}の回路図`} className="mt-3 h-auto max-h-44 max-w-full rounded border border-border bg-white p-2" loading="lazy" />
         )}
       </div>
-      {state === "revealed-correct" && (
-        <Check
-          aria-hidden="true"
-          className={cn("size-5 shrink-0", paper ? "text-success-soft-foreground" : "text-emerald-700 dark:text-emerald-300")}
-        />
-      )}
-      {state === "wrong" && (
-        <X aria-hidden="true" className={cn("size-5 shrink-0", paper ? "text-danger-soft-foreground" : "text-red-700 dark:text-red-300")} />
-      )}
     </button>
   );
 });

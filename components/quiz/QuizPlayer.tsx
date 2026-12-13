@@ -516,7 +516,7 @@ function ScoredQuizPlayer({
   return (
     <div className="p3-page p3-quiz flex min-h-[calc(100dvh-3.5rem)] flex-col bg-background" data-revealed={revealed || undefined}>
       <div role="region" aria-label="クイズナビゲーション" className="sticky top-0 z-20 flex flex-col border-b border-border bg-card">
-        <div className="flex items-center gap-2 px-3 py-2 sm:py-2.5">
+        <div className="mx-auto flex w-full max-w-2xl flex-wrap items-center gap-x-2 gap-y-1 px-3 sm:py-2">
           <Button
             variant="ghost"
             size="icon"
@@ -526,8 +526,8 @@ function ScoredQuizPlayer({
           >
             <ArrowLeft aria-hidden="true" className="h-5 w-5" />
           </Button>
-          {!onFinish && <div className="text-sm font-medium text-zinc-700 dark:text-zinc-300">モード: {quizModeLabel(mode)}</div>}
-          <div className="ml-auto flex items-center gap-2 text-sm font-medium text-zinc-700 sm:gap-3 dark:text-zinc-300">
+          {!onFinish && <div className="text-sm font-medium text-foreground">モード: {quizModeLabel(mode)}</div>}
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-sm font-medium text-foreground sm:gap-x-3">
             {combo >= 2 && <ComboCounter combo={combo} />}
             <span
               className="flex items-center gap-1"
@@ -547,7 +547,7 @@ function ScoredQuizPlayer({
               <span aria-hidden="true">
                 過去問 {stats.correct}/{stats.answered}
                 {stats.answered > 0 && (
-                  <span className="ml-1 text-xs text-zinc-500 dark:text-zinc-400">
+                  <span className="ml-1 text-xs text-muted-foreground">
                     ({Math.round((stats.correct / stats.answered) * 100)}%)
                   </span>
                 )}
@@ -571,10 +571,12 @@ function ScoredQuizPlayer({
         </div>
       </div>
 
-      <div className="mx-3 mt-2 sm:mx-6"><WeakMark id={question.id} /></div>
+      <div className="mt-1 px-3 sm:px-6">
+        <div className="mx-auto max-w-2xl"><WeakMark id={question.id} /></div>
+      </div>
       <div className="flex flex-1">
         <main aria-label="問題と解説"
-          className="min-w-0 w-full flex-1 px-3 pb-12 pt-3 sm:px-6"
+          className="min-w-0 w-full flex-1 px-3 pb-12 pt-1 sm:px-6"
           onTouchStart={onTouchStart}
           onTouchMove={event => {
             if (touchStart.current && (event.touches.length !== 1 || Math.abs(event.touches[0].clientY - touchStart.current.y) > 30)) touchStart.current = null;
@@ -585,7 +587,7 @@ function ScoredQuizPlayer({
             if (Date.now() < suppressClickUntil.current) { event.preventDefault(); event.stopPropagation(); }
           }}
         >
-          <div ref={questionStartRef} tabIndex={-1} className="relative mx-auto max-w-2xl scroll-mt-24 space-y-4 outline-none">
+          <div ref={questionStartRef} tabIndex={-1} className="relative mx-auto max-w-2xl scroll-mt-24 space-y-2 outline-none sm:space-y-4">
             <QuestionCard
               illustrated
               question={question}
@@ -618,6 +620,7 @@ function ScoredQuizPlayer({
                 getChoiceKeys(question.choices).map((key, idx) => (
                   <ChoiceButton
                     key={key}
+                    paper
                     choiceKey={key}
                     displayLabel={choiceDisplayLabel(question, key)}
                     text={question.choices![key]!}

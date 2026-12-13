@@ -31,7 +31,7 @@ export function Badge({
     warn:
       "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100 border-transparent",
     outline:
-      "border border-border text-muted-foreground bg-transparent",
+      "border border-border text-muted-foreground bg-transparent in-[.p3-landscape]:bg-card",
   };
   return (
     <span

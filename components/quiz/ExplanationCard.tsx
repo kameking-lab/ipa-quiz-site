@@ -86,7 +86,7 @@ export function ExplanationCard({
           >
             {isCorrect ? "正解!" : "不正解"}
           </span>
-          <span className="basis-full break-words text-sm text-zinc-700 dark:text-zinc-300">
+          <span className="basis-full text-base font-medium wrap-anywhere text-foreground">
             正解: {answerLabel}
             {selected ? ` / あなた: ${formatQuestionAnswerForDisplay(question, selected)}` : ""}
           </span>
@@ -99,7 +99,7 @@ export function ExplanationCard({
           解説は準備中です。AI コパイロットに詳しい解説を依頼してください。
         </div>
       ) : (
-        <div className="selectable-content mb-4 min-w-0 text-sm leading-7 text-zinc-800 [overflow-wrap:anywhere] dark:text-zinc-100">
+        <div className="selectable-content mb-4 min-w-0 text-base leading-[1.8] wrap-anywhere text-foreground">
           <QuestionBody text={displayQuestionExplanation(question, question.explanation, true)} linkReferences />
         </div>
       )}
@@ -110,7 +110,7 @@ export function ExplanationCard({
       {!isCorrect && selected && selectedChoiceExplanation && (
         <section
           aria-label="あなたが選んだ誤答の理由"
-          className="mb-4 rounded-xl border border-red-300 bg-red-50 p-3 text-sm leading-relaxed text-red-950 dark:border-red-800 dark:bg-red-950/40 dark:text-red-100"
+          className="mb-4 rounded-xl border border-red-300 bg-red-50 p-3 text-base leading-[1.75] wrap-anywhere text-red-950 dark:border-red-800 dark:bg-red-950/40 dark:text-red-100"
         >
           <h3 className="mb-1 font-semibold">あなたが選んだ「{choiceDisplayLabel(question, selected as ChoiceKey)}」が違う理由</h3>
           <p><QuestionInlineText text={selectedChoiceExplanation} linkReferences /></p>
@@ -118,25 +118,25 @@ export function ExplanationCard({
       )}
 
       {remainingChoiceExplanations.length > 0 && (
-        <section aria-label="選択肢ごとの解説" className="mb-4 rounded-xl border border-border bg-card p-3">
-          <h3 className="mb-2 text-sm font-semibold text-zinc-900 dark:text-zinc-50">
+        <section aria-label="選択肢ごとの解説" className="mb-4 rounded-xl border border-border bg-card p-2 sm:p-3">
+          <h3 className="mb-2 px-2 text-base font-semibold text-foreground">
             {!isCorrect && selectedChoiceExplanation ? "ほかの選択肢" : "選択肢ごとの解説"}
           </h3>
-          <dl className="space-y-2 text-sm leading-relaxed">
+          <dl className="space-y-2 text-base leading-[1.75]">
             {remainingChoiceExplanations.map(([key, explanation]) => (
               <div
                 key={key}
                 data-selected-choice={key === selected ? "true" : undefined}
                 data-correct-choice={isAcceptedAnswer(question.answer, key) || undefined}
                 className={cn(
-                  "grid grid-cols-[1.75rem_1fr] gap-2 rounded-lg px-2 py-1",
+                  "grid grid-cols-[max-content_minmax(0,1fr)] gap-2 rounded-lg px-2 py-2",
                   key === selected && !isCorrect
                     ? "bg-red-100 ring-1 ring-red-300 dark:bg-red-950/50 dark:ring-red-800"
                     : undefined,
                 )}
               >
-                <dt className="font-bold text-zinc-900 dark:text-zinc-100">{choiceDisplayLabel(question, key as ChoiceKey)}</dt>
-                <dd className="text-zinc-700 dark:text-zinc-300">
+                <dt className="font-bold whitespace-nowrap text-primary">{choiceDisplayLabel(question, key as ChoiceKey)}</dt>
+                <dd className="wrap-anywhere text-foreground">
                   <QuestionInlineText text={displayQuestionExplanation(question, explanation)} linkReferences />
                 </dd>
               </div>
@@ -148,7 +148,7 @@ export function ExplanationCard({
       <QuestionAiFollowup key={question.id} question={question} selectedChoice={selected} isCorrect={isCorrect} />
       <AiTransparencyDisclaimer question={question} />
       <div className="mt-4">
-        <Button size="xl" onClick={onNext} className="min-w-11 whitespace-normal px-5 py-2.5">
+        <Button size="xl" onClick={onNext} className="w-full min-w-11 whitespace-normal px-5 py-2.5 sm:w-auto">
           {nextLabel}<ArrowRight aria-hidden="true" className="h-4 w-4" />
         </Button>
       </div>

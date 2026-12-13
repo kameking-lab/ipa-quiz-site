@@ -49,7 +49,7 @@ import { offlineQuestionLink } from "@/lib/pwa/offline-questions";
 import { DescriptiveAnswerCard } from "@/components/quiz/DescriptiveAnswerCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { QuestionVideoExplanation } from "@/components/youtube/VideoExplanations";
-import { P3Mascot } from "@/components/ui/P3Mascot";
+import { P3Mascot, questionHeroClassName } from "@/components/ui/P3Mascot";
 import { Badge } from "@/components/ui/badge";
 import { ExplanationLayers } from "@/components/quiz/ExplanationLayers";
 import { QuestionBody, QuestionInlineText } from "@/components/quiz/QuestionBody";
@@ -249,11 +249,11 @@ export default async function QuestionPage({
           {q.choiceExplanations && q.choices && (
             <div className="mt-6">
               <h3 className="mb-2 font-bold text-foreground">各選択肢の解説</h3>
-              <dl className="divide-y divide-hairline text-sm leading-[1.75]">
+              <dl className="divide-y divide-hairline text-base leading-[1.75]">
                 {Object.entries(q.choices).map(([key, choice]) => (
-                  <div key={key} className={`grid grid-cols-[26px_minmax(0,1fr)] gap-2 rounded-lg py-2.5 px-2 ${answerKeys.includes(key as ChoiceKey) ? "bg-success-soft" : ""}`}>
-                    <dt className="font-bold text-primary">{choiceDisplayLabel(q, key as ChoiceKey)}</dt>
-                    <dd>
+                  <div key={key} className={`grid grid-cols-[max-content_minmax(0,1fr)] gap-2 rounded-lg py-2.5 px-2 ${answerKeys.includes(key as ChoiceKey) ? "bg-success-soft" : ""}`}>
+                    <dt className="font-bold whitespace-nowrap text-primary">{choiceDisplayLabel(q, key as ChoiceKey)}</dt>
+                    <dd className="wrap-anywhere">
                       <div className="font-medium text-foreground"><QuestionBody text={choice} /></div>
                       <p className="mt-1 text-muted-foreground">
                         <QuestionInlineText text={displayQuestionExplanation(q, q.choiceExplanations?.[key as ChoiceKey])} linkReferences />
@@ -344,13 +344,13 @@ export default async function QuestionPage({
       </nav>
 
       {/* Header */}
-      <header className="p3-landscape p3-hero p3-question-hero mb-3" data-auto-ad-keep-clear="question-hero">
+      <header className={`${questionHeroClassName} p3-question-hero mb-2 sm:mb-3`} data-auto-ad-keep-clear="question-hero">
         <div className="min-w-0 self-center">
         <h1 className="font-semibold leading-tight text-foreground">
-          <span className="block text-[13px] text-muted-foreground">{questionContext}</span>{" "}
-          <span className="mt-1 block font-display text-[32px] font-semibold tabular-nums">{questionNumber}</span>
+          <span className="block text-sm break-keep wrap-anywhere">{questionContext}</span>{" "}
+          <span className="mt-1 block font-display text-2xl leading-tight tabular-nums sm:text-[32px]">{questionNumber}</span>
         </h1>
-        <p className="mt-1 text-[13px] text-muted-foreground">{categoryLabel}</p>
+        <p className="mt-1 text-sm text-foreground">{categoryLabel}</p>
         {(q.explanationCoverage === "official-summary" || q.isCalculation) && (
           <div className="mt-2 flex flex-wrap gap-2 text-xs">
             {q.explanationCoverage === "official-summary" && <Badge variant="outline">公式正答と一般解説</Badge>}
