@@ -1,0 +1,5 @@
+第55回 ねずみ、昆虫等の防除。公式問166～180のうち14問を照合し、2問の表示を修正した。問178は表記の一部が未照合。全15問の正答番号と採点キーは公式正答一覧と一致した。問171の画像は選択肢だけの切り出しで、全5肢を判読できた。[公式午後問題](https://www.jahmec.or.jp/kokka/shiken_pdf/2025/2025shiken_pm.pdf#page=25) ／ [公式正答一覧](https://www.jahmec.or.jp/kokka/shiken_pdf/2025/2025kizyun_seitou.pdf)
+
+- `biru-kan-2025-pm-174` ／ 選択肢（5）の末尾が切れた組合せ画像とテキストの併記 → 公式と照合した全5肢をテキストで表示。[公式問題 PDF 27ページ](https://www.jahmec.or.jp/kokka/shiken_pdf/2025/2025shiken_pm.pdf#page=27)
+- `biru-kan-2025-pm-178` ／ 照合不可（設問・本文の長音）。公式PDFの抽出文と日本ペストコントロール協会の掲載資料で表記が異なり、公式の原本画像を再確認できなかった。「ローラー式」への修正を保留し、設問・本文とも従来の「ローラ式」に戻した。[公式問題 PDF 28ページ](https://www.jahmec.or.jp/kokka/shiken_pdf/2025/2025shiken_pm.pdf#page=28) ／ [日本ペストコントロール協会掲載資料 39ページ](https://pestcontrol.or.jp/relays/download/40/1362/973/0/?file=%2Ffiles%2Flibs%2F3000%2F202604031045427824.pdf#page=39)
+- `biru-kan-2025-pm-180` ／ 選択肢（2）の「LD50、LC50やIC50」→「LD₅₀、LC₅₀やIC₅₀」。同じ数値を、両公開先の抽出結果に合わせて下付きで表示した。[公式問題 PDF 29ページ（www）](https://www.jahmec.or.jp/kokka/shiken_pdf/2025/2025shiken_pm.pdf#page=29) ／ [公式問題 PDF 29ページ（ns）](https://ns.jahmec.or.jp/kokka/shiken_pdf/2025/2025shiken_pm.pdf#page=29)

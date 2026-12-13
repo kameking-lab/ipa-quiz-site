@@ -1,0 +1,5 @@
+第55回 建築物の環境衛生。公式問21～45のうち一致（22問）。問25・30・35は表記の一部が未照合。全25問の正答番号と採点キーは公式正答一覧と一致した。[公式午前問題](https://www.jahmec.or.jp/kokka/shiken_pdf/2025/2025shiken_am.pdf#page=11) ／ [公式正答一覧](https://www.jahmec.or.jp/kokka/shiken_pdf/2025/2025kizyun_seitou.pdf)
+
+- `biru-kan-2025-am-025` ／ 照合不可（設問の用語）。抽出結果に「温熱環境指数」と「温熱環境指標」の両方があり、原本画像を再確認できなかった。「温熱環境指標」への修正を保留し、従来の「温熱環境指数」に戻した。[公式問題 PDF 12ページ（www）](https://www.jahmec.or.jp/kokka/shiken_pdf/2025/2025shiken_am.pdf#page=12) ／ [公式問題 PDF 12ページ（ns）](https://ns.jahmec.or.jp/kokka/shiken_pdf/2025/2025shiken_am.pdf#page=12)
+- `biru-kan-2025-am-030` ／ 照合不可（設問・本文の空欄の形状）。抽出結果に「□」と「［ ］」の両方があり、原本画像を再確認できなかった。「□」への修正を保留し、従来の「［ ］」に戻した。[公式問題 PDF 13ページ（www）](https://www.jahmec.or.jp/kokka/shiken_pdf/2025/2025shiken_am.pdf#page=13) ／ [公式問題 PDF 13ページ（ns）](https://ns.jahmec.or.jp/kokka/shiken_pdf/2025/2025shiken_am.pdf#page=13)
+- `biru-kan-2025-am-035` ／ 照合不可（選択肢（2）の漢字）。抽出結果に「杆体」と「桿体」の両方があり、原本画像を再確認できなかった。「桿体」への修正を保留し、選択肢・解説を従来の「杆体」に戻した。[公式問題 PDF 14ページ（www）](https://www.jahmec.or.jp/kokka/shiken_pdf/2025/2025shiken_am.pdf#page=14) ／ [公式問題 PDF 14ページ（ns）](https://ns.jahmec.or.jp/kokka/shiken_pdf/2025/2025shiken_am.pdf#page=14)

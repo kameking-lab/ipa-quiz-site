@@ -1,0 +1,1 @@
+一致（100問）。未照合は0問。原本18大問の100解答欄について、本文・語群・対応表・○×・空欄番号・数値と単位を照合した。原本の出題部分は文字と表で構成され、現行データでは対応表をテキストで表示している。100問すべての採点キーが公式正答と一致した。[山口県の公式問題・PDF 3ページ](https://www.pref.yamaguchi.lg.jp/uploaded/attachment/213285.pdf#page=3) ／ [公式正答・PDF 12ページ](https://www.pref.yamaguchi.lg.jp/uploaded/attachment/213285.pdf#page=12)

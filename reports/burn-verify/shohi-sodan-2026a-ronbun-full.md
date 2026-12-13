@@ -1,0 +1,1 @@
+照合不可（照合済み0題、未照合2題）。公式問題PDFの30ページで、テーマ1の消費者団体訴訟制度とテーマ2の訪問購入を確認した。`origin/main` に2026年度の論文データがなく、比較対象がない。国民生活センターは論文の模範解答を公表していない。[国民生活センターの掲載案内](https://www.kokusen.go.jp/shikaku/shikaku.html) ／ [論文試験問題・PDF 30ページ](https://www.kokusen.go.jp/shikaku/pdf/26shiken_mondai.pdf#page=30)
