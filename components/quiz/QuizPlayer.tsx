@@ -379,7 +379,13 @@ function ScoredQuizPlayer({
   const suppressClickUntil = React.useRef(0);
   const onTouchStart = (e: React.TouchEvent) => {
     touchStart.current = null;
-    if (e.touches.length !== 1 || (e.target instanceof Element && e.target.closest('button, a, input, select, textarea, summary, [role="radio"], [role="checkbox"], [contenteditable="true"]'))) return;
+    if (e.touches.length !== 1) return;
+    if (e.target instanceof Element) {
+      if (e.target.closest('button, a, input, select, textarea, summary, [role="radio"], [role="checkbox"], [contenteditable="true"]')) return;
+      // 解説や資料でも QuestionBody を使う。本文の横長の枠は左右端でもスクロールに任せる。
+      const frame = e.target.closest("[data-quiz-question] [data-question-scroll-x]");
+      if (frame && !frame.closest("[data-source-presentation]") && frame.scrollWidth > frame.clientWidth) return;
+    }
     touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, at: Date.now() };
   };
   const onTouchEnd = (e: React.TouchEvent) => {
@@ -586,11 +592,13 @@ function ScoredQuizPlayer({
           }}
         >
           <div ref={questionStartRef} tabIndex={-1} className="relative mx-auto max-w-2xl scroll-mt-24 space-y-4 outline-none">
-            <QuestionCard
-              illustrated
-              question={question}
-              progress={{ current: index, total }}
-            />
+            <div data-quiz-question>
+              <QuestionCard
+                illustrated
+                question={question}
+                progress={{ current: index, total }}
+              />
+            </div>
 
             {question.acceptedAnswerCombinations && !revealed && (
               <Button className="min-h-11 min-w-11 h-auto whitespace-normal py-2.5" disabled={answerPending || picked.length < 1 || picked.length > requiredSelections}
