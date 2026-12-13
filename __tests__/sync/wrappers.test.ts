@@ -4,6 +4,7 @@ import { syncCustomTags } from "@/lib/sync/custom-tag-sync";
 import { syncStudyPlans } from "@/lib/sync/study-plan-sync";
 import { getAllBookmarks, clearAllBookmarks } from "@/lib/storage/bookmarks";
 import { getCustomTags, getCustomTagColor } from "@/lib/storage/custom-tags";
+import { LS_KEYS } from "@/lib/storage/keys";
 import { listPlans } from "@/lib/study-plan/storage";
 import type { StudyPlan } from "@/lib/study-plan/types";
 
@@ -158,5 +159,55 @@ describe("syncStudyPlans", () => {
 
     expect(status.state).toBe("unauthenticated");
     expect(listPlans()).toHaveLength(0);
+  });
+});
+
+describe("split snapshot retries", () => {
+  it("sends a shrinking tag in the tail even if the first batch exceeds capacity", async () => {
+    const tags = Array.from({ length: 201 }, (_, sortOrder) => ({
+      name: "t" + sortOrder, color: sortOrder === 200 ? "red" : "blue", sortOrder, updatedAt: 2,
+    }));
+    localStorage.setItem(LS_KEYS.customTags, JSON.stringify({ tags: Object.fromEntries(tags.map(t => [t.name, t])) }));
+    const fetcher = okFetch([{ ...tags[0], name: "server" }])
+      .mockResolvedValueOnce(new Response(null, { status: 413 }));
+    vi.stubGlobal("fetch", fetcher);
+    expect(await syncCustomTags(context)).toMatchObject({ state: "error", limitReached: true });
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(JSON.parse(fetcher.mock.calls[1][1].body).entries).toEqual([tags[200]]);
+    expect(getCustomTags()).toEqual(tags);
+    expect((await syncCustomTags(context)).state).toBe("ok");
+    expect(fetcher.mock.calls[2][1].body).toEqual(fetcher.mock.calls[0][1].body);
+    expect(getCustomTags().map(t => t.name)).toContain("server");
+  });
+
+  it.each([413, 429])("retains every tag after HTTP %i on a later batch and resends the tail", async code => {
+    const tags = Array.from({ length: 201 }, (_, sortOrder) => ({
+      name: "t" + sortOrder, color: "red", sortOrder, updatedAt: 1,
+    }));
+    localStorage.setItem(LS_KEYS.customTags, JSON.stringify({ tags: Object.fromEntries(tags.map(t => [t.name, t])) }));
+    const good = () => ({ ok: true, status: 200, json: async () => ({
+      entries: [{ ...tags[0], name: "server" }], merged: 1, total: 202,
+    }) });
+    const fetcher = vi.fn().mockResolvedValueOnce(good()).mockResolvedValueOnce({ ok: false, status: code })
+      .mockResolvedValue(good());
+    vi.stubGlobal("fetch", fetcher);
+    expect(await syncCustomTags(context)).toMatchObject({ state: "error", ...(code === 413 && { limitReached: true }) });
+    expect(getCustomTags()).toEqual(tags);
+    expect(await syncCustomTags(context)).toEqual({ state: "ok", merged: 2, total: 202 });
+    expect(getCustomTags().map(t => t.name)).toContain("server");
+    const batches = fetcher.mock.calls.map(call => JSON.parse(call[1].body).entries);
+    expect(batches.map(batch => batch.length)).toEqual([200, 1, 200, 1]);
+    expect(batches[3]).toEqual([tags.at(-1)]);
+  });
+
+  it("sends all pace tombstones across manual plan batches and keeps them on refusal", async () => {
+    const markers = Object.fromEntries(Array.from({ length: 51 }, (_, i) => ["deleted-" + i, 1]));
+    localStorage.setItem(LS_KEYS.pacePlanDeleted, JSON.stringify(markers));
+    const fetcher = okFetch([]).mockResolvedValueOnce({ ok: true, status: 200,
+      json: async () => ({ entries: [], merged: 50, total: 50 }) }).mockResolvedValueOnce({ ok: false, status: 413 });
+    vi.stubGlobal("fetch", fetcher);
+    expect(await syncStudyPlans(context)).toMatchObject({ state: "error", limitReached: true });
+    expect(JSON.parse(localStorage.getItem(LS_KEYS.pacePlanDeleted)!)).toEqual(markers);
+    expect(fetcher.mock.calls.map(call => JSON.parse(call[1].body).entries.length)).toEqual([50, 1]);
   });
 });

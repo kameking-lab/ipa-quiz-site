@@ -1,5 +1,6 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 import { syncHistory } from "@/lib/sync/history-sync";
+import { postSnapshot } from "@/lib/sync/client";
 import { syncAll, readSyncMeta } from "@/lib/sync";
 import { beginSync, readOwnership } from "@/lib/sync/ownership";
 import { LS_KEYS } from "@/lib/storage/keys";
@@ -162,4 +163,46 @@ describe("history merge and account ownership", () => {
     expect(localStorage.getItem(LS_KEYS.customTags) ?? "").not.toContain("ghost");
     expect(readSyncMeta("A").lastSyncedAt).toBe(0);
   });
+});
+
+it("stops a split snapshot before the next batch if the account changed during a 413", async () => {
+  post.mockImplementationOnce(async () => {
+    current = "B";
+    return new Response(null, { status: 413 });
+  });
+  const entries = Array.from({ length: 201 }, (_, i) => ({ name: String(i), updatedAt: 1 }));
+  const result = await postSnapshot("tags", "/api/account/custom-tag-sync", entries, { userId: "A", ownerToken: "a-token" });
+  expect(result.status).toEqual({ state: "deferred", reason: "account_changed" });
+  expect(result.entries).toEqual(entries);
+  expect(post).toHaveBeenCalledTimes(1);
+});
+
+it.each([true, false])("resumes a throttled page only for the same owner (switch=%s)", async switched => {
+  vi.useFakeTimers();
+  try {
+    const original = localStorage.getItem(LS_KEYS.history);
+    const cursor = { at: 1, rowId: "x" };
+    post.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({
+      entries: [{ id: "p1", at: 1, correct: true }], nextCursor: cursor, merged: 0, total: 1,
+    }) }).mockResolvedValueOnce({ ok: false, status: 429, headers: new Headers({ "Retry-After": "1" }) })
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({
+        entries: [{ id: "p2", at: 2, correct: false }], nextCursor: null, merged: 0, total: 1,
+      }) });
+    const sync = syncHistory();
+    await vi.advanceTimersByTimeAsync(999);
+    expect(post).toHaveBeenCalledTimes(2);
+    expect(localStorage.getItem(LS_KEYS.history)).toBe(original);
+    if (switched) current = "B";
+    await vi.advanceTimersByTimeAsync(1);
+    const result = await sync;
+    if (switched) {
+      expect(result.state).toBe("deferred");
+      expect(post).toHaveBeenCalledTimes(2);
+      expect(localStorage.getItem(LS_KEYS.history)).toBe(original);
+    } else {
+      expect(result.state).toBe("ok");
+      expect(post.mock.calls[2][1].body).toBe(post.mock.calls[1][1].body);
+      expect(data().entries).toEqual([{ id: "p1", at: 1, correct: true }, { id: "p2", at: 2, correct: false }, entry]);
+    }
+  } finally { vi.useRealTimers(); }
 });

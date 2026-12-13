@@ -90,6 +90,7 @@ async function syncOwnedData(context: SyncContext): Promise<SyncAllResult> {
   if (states.some((s) => s === "deferred")) overall = "deferred";
   else if (states.every((s) => s === "unauthenticated")) overall = "unauthenticated";
   else if (states.every((s) => s === "unavailable")) overall = "unavailable";
+  else if (Object.values(byType).some(s => s.state === "ok" && s.limitReached)) overall = "partial";
   else if (states.every((s) => s === "ok")) overall = "ok";
   else if (states.some((s) => s === "ok")) overall = "partial";
   else overall = "error";

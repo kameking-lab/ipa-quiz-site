@@ -89,3 +89,12 @@ describe("user-scoped completion metadata", () => {
     expect(readSyncMeta(USER).lastSyncedAt).toBe(0);
   });
 });
+
+it("keeps a capacity-limited history sync eligible for retry even after a successful download", async () => {
+  drive("ok", "ok", "ok", "ok");
+  vi.mocked(postSync).mockResolvedValueOnce({ status: { state: "ok", merged: 1, total: 1, limitReached: true }, entries: [] });
+  expect((await syncAll()).overall).toBe("partial");
+  expect(readSyncMeta(USER).lastSyncedAt).toBe(0);
+  expect((await syncAll()).overall).toBe("ok");
+  expect(readSyncMeta(USER).lastSyncedAt).toBeGreaterThan(0);
+});
