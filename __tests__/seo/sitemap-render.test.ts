@@ -1,7 +1,8 @@
 /// <reference types="vite/client" />
-import { priorityQuestionSitemapEntries, questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
+import { LEGACY_QUESTION_SITEMAP_SIZE, priorityQuestionSitemapEntries, questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
 import { describe, expect, it, vi } from "vitest";
 import { GET as getPrioritySitemap, generateStaticParams as priorityParams } from "@/app/sitemap/priority/[id]/route";
+import { GET as getQuestionSitemap, generateStaticParams as questionParams } from "@/app/sitemap/questions/[id]/route";
 
 import { qualificationGroupPath } from "@/lib/qualifications/groups";
 import { getPublishedQualificationGroups } from "@/lib/qualifications/published-groups";
@@ -293,6 +294,67 @@ describe("renderBooksSitemapXml", () => {
 });
 
 describe("renderQuestionsSitemapChunkXml pagination", () => {
+  function fetchChunk(id: string) {
+    return getQuestionSitemap(new Request(`${SITE_BASE_URL}/sitemap/questions/${id}`), {
+      params: Promise.resolve({ id }),
+    });
+  }
+
+  it("serves every indexed and legacy question sitemap as bounded UTF-8 XML within 2 seconds per file", async () => {
+    const indexed = locs(renderSitemapIndexXml())
+      .filter(path => path.startsWith("/sitemap/questions/"))
+      .map(path => path.slice("/sitemap/questions/".length));
+    const expected = getSitemapQuestions().map(questionPagePath);
+    const legacy = Array.from({ length: Math.ceil(expected.length / LEGACY_QUESTION_SITEMAP_SIZE) }, (_, i) => `${i}.xml`);
+    expect(legacy).toEqual(expect.arrayContaining(["0.xml", "1.xml", "2.xml"]));
+    const ids = (await questionParams()).map(({ id }) => id);
+    expect(ids.toSorted()).toEqual([...indexed, ...legacy].toSorted());
+
+    const parser = new DOMParser();
+    const ns = "http://www.sitemaps.org/schemas/sitemap/0.9";
+    for (const id of ids) {
+      const start = performance.now();
+      const response = await fetchChunk(id);
+      const body = await response.arrayBuffer();
+      expect(performance.now() - start, id).toBeLessThan(2_000);
+      expect(response.status, id).toBe(200);
+      expect(response.headers.get("Content-Type"), id).toBe("application/xml; charset=utf-8");
+      expect(body.byteLength, id).toBeLessThanOrEqual(50_000_000);
+      const xml = new TextDecoder("utf-8", { fatal: true }).decode(body);
+      expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'), id).toBe(true);
+      const doc = parser.parseFromString(xml, "application/xml");
+      expect(doc.documentElement.localName, id).toBe("urlset");
+      expect(doc.documentElement.namespaceURI, id).toBe(ns);
+      const count = doc.getElementsByTagNameNS(ns, "url").length;
+      expect(count, id).toBeGreaterThan(0);
+      expect(doc.getElementsByTagNameNS(ns, "loc").length, id).toBe(count);
+      const page = legacy.indexOf(id);
+      if (page === -1) {
+        expect(count, id).toBeLessThanOrEqual(SITEMAP_CHUNK_SIZE);
+      } else {
+        const offset = page * LEGACY_QUESTION_SITEMAP_SIZE;
+        expect(count, id).toBeLessThanOrEqual(LEGACY_QUESTION_SITEMAP_SIZE);
+        expect(locs(xml), id).toEqual(expected.slice(offset, offset + LEGACY_QUESTION_SITEMAP_SIZE));
+      }
+    }
+  });
+
+  it("rejects unknown IDs and respects the content gate for both URL formats", async () => {
+    for (const id of ["00.xml", "9999.xml", "missing-1.xml"]) {
+      await expect(fetchChunk(id)).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+    }
+    const named = questionSitemapChunks()[0].id;
+    vi.stubEnv("WEB_STRICT_CONTENT_GATE", "true");
+    try {
+      expect(await questionParams()).toEqual([]);
+      for (const id of ["0.xml", named]) {
+        await expect(fetchChunk(id)).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+      }
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("partitions all indexable questions across chunks without loss or overlap", () => {
     const seen = priorityPaths.filter(path => path.startsWith("/q/"));
     for (const { id, exam } of questionSitemapChunks()) {

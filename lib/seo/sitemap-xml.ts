@@ -15,7 +15,7 @@ import {
   groupByCategory,
   groupByYearSeason,
 } from "./exam-meta";
-import { priorityQuestionSitemapEntries, questionSitemapChunks } from "./question-sitemap-chunks";
+import { priorityQuestionSitemapEntries, questionSitemapChunks, questionSitemapFiles } from "./question-sitemap-chunks";
 import { SITEMAP_CHUNK_SIZE } from "./sitemap-pagination";
 import { isPrioritySitemapEntry } from "./sitemap-priority";
 import { getAllTopics } from "./topics";
@@ -391,8 +391,8 @@ export function renderBooksSitemapXml(): string {
 }
 
 export function renderQuestionsSitemapChunkXml(id: string): string {
-  const chunk = questionSitemapChunks().find(chunk => chunk.id === id);
-  return renderUrlSet((chunk?.entries ?? []).map(({ path, date }) => ({
+  const entries = questionSitemapFiles().get(id)?.entries() ?? [];
+  return renderUrlSet(entries.map(({ path, date }) => ({
     url: `${SITE_BASE_URL}${path}`, lastModified: date, changeFrequency: "yearly", priority: 0.5,
   })));
 }
