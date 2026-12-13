@@ -1,3 +1,4 @@
+import { languageExamGuides } from "./language-exam-guides";
 import { questionFormatCopy } from "@/lib/questions/format-copy";
 import type { ExamCode } from "@/lib/questions/types";
 import { entryExamName, entrySubjects, entryTitle } from "./exam-entry-copy";
@@ -6,6 +7,14 @@ import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { examMetaDescription, getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
 
 export function examSearchMetadata(exam: ExamCode, count: number, coverageDescription = examMetaDescription(exam, count)) {
+  const languageGuide = languageExamGuides[exam];
+  if (languageGuide && count > 0) {
+    const size = count.toLocaleString("ja-JP");
+    return {
+      title: `${languageGuide.title}｜${size}${exam.startsWith("jlpt") ? "大問" : "問"}`,
+      description: `${languageGuide.description(size)}演習は1日${PLAN_OFFER.freeDaily}問まで無料です。`,
+    };
+  }
   const questions = getQuestionsByExamStrict(exam);
   const years = questions.map(q => q.year);
   const facts = exam === "kanri" ? "各年度の法令基準日も確認できます。"

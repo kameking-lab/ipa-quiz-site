@@ -1,3 +1,4 @@
+import { languageExamGuides, languageReviewTopics } from "@/lib/seo/language-exam-guides";
 import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { qualificationOgImage } from "@/lib/seo/og-image";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
@@ -176,8 +177,9 @@ export default async function ExamTopPage({
     : code === "kikenbutsu-otsu4" ? regionalExamScheduleUrls.hazard
     : code.startsWith("shobo-setsubishi-") ? regionalExamScheduleUrls.fireEquipment : null;
   const nursingRegion = Object.hasOwn(juniorNursingEntries, code) ? juniorNursingEntries[code as keyof typeof juniorNursingEntries] : null;
-  const categories = groupByCategory(questions);
-  const topicPages = categories.filter(c => !mergedTopic(exam, c.category));
+  const rawCategories = groupByCategory(questions);
+  const categories = languageExamGuides[code] ? languageReviewTopics(code, rawCategories) : rawCategories;
+  const topicPages = languageExamGuides[code] ? rawCategories : categories.filter(c => !mergedTopic(exam, c.category));
   const absUrl = `${SITE_BASE_URL}/${exam}`;
   const externalQualification = getQualificationByExamCode(code);
 
