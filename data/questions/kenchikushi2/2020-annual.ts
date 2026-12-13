@@ -1645,15 +1645,8 @@ export const KENCHIKUSHI2_2020_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "大引は床荷重を束に渡す部材です。「どこで継ぐか」と「どんな形で継ぐか」を別々に見ます。この設問では、持出し寸法よりも、荷重を受ける面を確保できる継手の形が決め手です。",
-    "choiceExplanations": {
-      "ア": "外気に通じる小屋裏は天井断熱の場合、断熱区画の外になります。",
-      "イ": "梁の背を上にすれば、荷重による下向きのたわみに備えられます。",
-      "ウ": "束から持ち出して継ぐ場合は腰掛けあり継ぎなどとし、そぎ継ぎは用いません。",
-      "エ": "設問の長さは、やむを得ず桁に短材を使う場合の下限を満たします。",
-      "オ": "上端がそろうため面材を根太と横架材で直接支え、緊結できます。"
-    },
-    "explanationCoverage": "full",
+    "explanation": "大引の継手の支点からの持出し寸法と仕口の形状を分けて確認します。そぎ継ぎとした選択肢が不適当です。",
+    "explanationCoverage": "official-summary",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2020-1st-gakka3_4.pdf#page=19",
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2020-1st-gokakukijun.pdf",
