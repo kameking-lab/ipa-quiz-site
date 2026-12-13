@@ -36,9 +36,9 @@ export function MonthlyPlanLink({ returnTo, onClick, label, describedBy = "month
 export function MonthlyConditions({ showTrial = true, contract = false }: { showTrial?: boolean; contract?: boolean }) {
   return <div className="space-y-1 text-[13px] leading-5 text-muted-foreground [&>nav]:text-[13px]">
     <p id="monthly-terms">
-      {showTrial && PLAN_OFFER.trialDays > 0 && <span className="block [.native-app_&]:hidden">毎月更新は初回{PLAN_OFFER.trialDays}日間無料（アカウント・カード各1回）。<span className="inline-block">無料期間中の解約は請求なし。</span></span>}
-      {!contract && <><span className="[.native-app_&]:hidden">継続する場合は毎月自動更新。解約は契約管理から。</span>
+      {!contract && <><span className="[.native-app_&]:hidden">受験日に合わせて自動終了（受付中のみ）または毎月自動更新。解約は契約管理から。</span>
         <span className="hidden [.native-app_&]:inline">毎月自動更新。解約はApp Storeのサブスクリプションから。</span></>}
+      {showTrial && PLAN_OFFER.trialDays > 0 && <span className="block [.native-app_&]:hidden">自動更新は初回{PLAN_OFFER.trialDays}日間無料（アカウント・カード各1回）。<span className="inline-block">無料期間中の解約は請求なし。</span></span>}
     </p>
     <MonthlyLegalLinks />
   </div>;

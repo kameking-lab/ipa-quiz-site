@@ -4,6 +4,42 @@ import { monthlyTerms } from "@/lib/billing/subscription/service";
 beforeEach(() => vi.stubGlobal("fetch", () => { throw new Error("External fetch forbidden"); }));
 afterEach(() => vi.unstubAllGlobals());
 describe("monthly Stripe adapter (public API fixtures)", () => {
+  it.each(["exam", "monthly"])("uses the same price and only schedules an end for the exam option (%s)", async renewal => {
+    const examEndAt = renewal === "exam" ? Date.parse("2027-02-10T15:00:00Z") / 1000 : undefined;
+    const f = await monthlyStripeFixture({ examFullMonth: true, examEndAt, startedAt: "2027-01-31T00:00:00Z" });
+    const request = vi.mocked(f.fetcher).mock.calls.find(([url]) => String(url).endsWith("/checkout/sessions"))!;
+    const body = request[1]?.body as URLSearchParams;
+    expect(body.get("line_items[0][price]")).toBe("price_monthly");
+    expect(body.get("subscription_data[metadata][exam_end_at]")).toBe(examEndAt?.toString() ?? null);
+    const text = body.get("custom_text[submit][message]");
+    expect(text).toContain("980円（税込）");
+    expect(text).toContain("更新設定を変更・解約");
+    expect(text).toContain(renewal === "exam" ? "期間で自動終了" : "で自動更新");
+    expect(text).toContain(renewal === "exam" ? "次回請求なし" : "次回請求日 2月28日");
+    await f.service.receive(f.event(), "initial", f.provider);
+    expect(f.sub.cancel_at).toBe(renewal === "exam" ? f.line.period.end : null);
+    expect(f.sub.cancel_at_period_end).toBe(false);
+  });
+  it.each([
+    ["2027-01-15", true],
+    ["2027-01-31", true],
+    ["2027-04-15", false],
+  ] as const)("shows remaining renewals for a legacy exam ending on %s", async (examDate, endsEarly) => {
+    const examEndAt = Date.parse(examDate + "T15:00:00Z") / 1000;
+    const f = await monthlyStripeFixture({ startedAt: "2027-01-01T00:00:00Z", examEndAt });
+    await f.service.receive(f.event(), "initial", f.provider);
+    const { management } = await f.service.status("alice");
+    expect(management?.examDate).toBe(examDate);
+    expect(management?.examEndsAt).toBeUndefined();
+    expect(management?.nextRenewal).toEqual(endsEarly ? undefined : { at: "2027-02-01T00:00:00.000Z", monthlyAmount: 980 });
+    expect(f.sub.cancel_at).toBe(examEndAt);
+  });
+  it("does not reopen an auto-renewing checkout with conflicting exam metadata", async () => {
+    const f = await monthlyStripeFixture();
+    f.session.status = "open";
+    f.session.metadata.exam_end_at = "1800000000";
+    await expect(f.service.checkout("alice", monthlyTerms(f.config), f.provider)).rejects.toMatchObject({ code: "checkout_owner_mismatch" });
+  });
   it("creates recurring Checkout with durable idempotency and a card allowlist", async () => {
     const f = await monthlyStripeFixture();
     const call = vi.mocked(f.fetcher).mock.calls.find(([url]) => String(url).endsWith("/checkout/sessions"))!;

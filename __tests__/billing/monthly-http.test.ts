@@ -28,6 +28,53 @@ beforeEach(() => {
 });
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 describe("signed monthly HTTP handler -> adapter -> service -> transactional memory (offline)", () => {
+  it.each([{}, { examDate: null }, { renewal: "exam" }, { renewal: "monthly", examDate: "2027-02-03" },
+    { renewal: "monthly", quoteStart: 123 }])("rejects missing or inconsistent renewal consent %j", async choice => {
+    const f = await monthlyStripeFixture();
+    wiring.runtime = f;
+    const before = vi.mocked(f.fetcher).mock.calls.length;
+    const response = await checkout(new Request("http://localhost:3338/api/billing/checkout", {
+      method: "POST", headers: { origin: "http://localhost:3338" },
+      body: JSON.stringify({ terms: monthlyTerms(f.config), ...choice }),
+    }));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: "invalid_renewal" });
+    expect(vi.mocked(f.fetcher)).toHaveBeenCalledTimes(before);
+  });
+  it.each(["monthly", "exam"])("extends only on verified payment and preserves the %s end policy across retries", async renewal => {
+    const examEndAt = renewal === "exam" ? Date.parse("2026-03-16T15:00:00Z") / 1000 : undefined;
+    const f = await monthlyStripeFixture({ examFullMonth: true, examEndAt });
+    wiring.runtime = f;
+    expect((await webhook(request(f.event()))).status).toBe(200);
+    const start = f.line.period.end, end = Date.parse("2026-03-31T00:00:00Z") / 1000;
+    const expiresAt = new Date(end * 1000).toISOString();
+    const stopAt = renewal === "exam" ? end : null;
+    expect(f.sub.cancel_at).toBe(stopAt);
+    expect((await f.service.status("alice")).expiresAt).toBe(new Date(start * 1000).toISOString());
+    f.setClock(new Date(start * 1000));
+    Object.assign(f.invoice, { id: "in_cycle", billing_reason: "subscription_cycle", status: "open", amount_paid: 0, amount_remaining: 980 });
+    Object.assign(f.sub, { latest_invoice: f.invoice.id, status: "past_due" });
+    Object.assign(f.sub.items.data[0], { current_period_start: start, current_period_end: end });
+    f.line.period = { start, end };
+    const failed = f.event("invoice.payment_failed", f.invoice.id, "evt_failed");
+    expect((await webhook(request(failed))).status).toBe(200);
+    const overdue = await f.service.status("alice");
+    expect(overdue).toMatchObject({ entitled: false, expiresAt: null, canManage: true });
+    expect(overdue.management).not.toHaveProperty("nextRenewal");
+
+    f.setClock(new Date((start + 86400) * 1000));
+    f.sub.status = "active";
+    Object.assign(f.invoice, { status: "paid", amount_paid: 980, amount_remaining: 0 });
+    f.payment.id = "pi_cycle";
+    Object.assign(f.allocation, { id: "inpay_cycle", invoice: f.invoice.id, payment: { type: "payment_intent", payment_intent: f.payment.id } });
+    const paid = f.event("invoice.paid", f.invoice.id, "evt_paid");
+    for (const event of [paid, paid, failed]) expect((await webhook(request(event))).status).toBe(200);
+    const state = await f.service.status("alice");
+    expect(state).toMatchObject({ entitled: true, expiresAt });
+    expect(f.sub.cancel_at).toBe(stopAt);
+    expect(state.management?.nextRenewal).toEqual(renewal === "monthly" ? { at: expiresAt, monthlyAmount: 980 } : undefined);
+    expect(Object.keys(f.store.accounts.get("stripe-test:alice")!.invoices)).toHaveLength(2);
+  });
   it("receives and replays a signed paid invoice without duplicating rights or money", async () => {
     const f = await monthlyStripeFixture(); wiring.runtime = f;
     expect((await webhook(request(f.event()))).status).toBe(200); expect((await webhook(request(f.event()))).status).toBe(200);
@@ -46,7 +93,7 @@ describe("signed monthly HTTP handler -> adapter -> service -> transactional mem
   it("sales-off blocks new checkout but existing billing and portal stay operable", async () => {
     const f = await monthlyStripeFixture(); wiring.runtime = f; f.config.enabled = false;
     const post = (body: unknown) => new Request("http://localhost:3338/api/billing", { method: "POST", headers: { origin: "http://localhost:3338" }, body: JSON.stringify(body) });
-    expect((await checkout(post({ terms: monthlyTerms(f.config) }))).status).toBe(503);
+    expect((await checkout(post({ terms: monthlyTerms(f.config), renewal: "monthly" }))).status).toBe(503);
     expect((await webhook(request(f.event()))).status).toBe(200); expect((await portal(post({}))).status).toBe(200);
     wiring.user = "bob"; expect((await portal(post({}))).status).toBe(404); expect((await portal(post({ customer: "cus_monthly" }))).status).not.toBe(200);
   });
@@ -96,8 +143,9 @@ describe("signed monthly HTTP handler -> adapter -> service -> transactional mem
     expect((await signupSwitch(change("open"))).status).toBe(303);
     expect(await examSignupState(f.config)).toBe("open");
   });
-  it("only the signed-in member can change renewal, including while sales are closed", async () => {
-    const f = await monthlyStripeFixture(); wiring.runtime = f;
+  it.each(["monthly", "exam"])("allows only the signed-in member to cancel %s, including while sales are closed", async renewal => {
+    const examEndAt = renewal === "exam" ? Date.parse("2026-04-15T15:00:00Z") / 1000 : undefined;
+    const f = await monthlyStripeFixture({ examFullMonth: true, examEndAt }); wiring.runtime = f;
     await webhook(request(f.event()));
     f.config.enabled = false;
     const patch = (body: unknown, origin = "http://localhost:3338") => new Request("http://localhost:3338/api/billing/ending", {
@@ -110,6 +158,14 @@ describe("signed monthly HTTP handler -> adapter -> service -> transactional mem
     wiring.user = "bob";
     expect((await ending(patch(cancel))).status).toBe(404);
     wiring.user = "alice";
+    expect((await portal(new Request("http://localhost:3338/api/billing/portal", {
+      method: "POST", headers: { origin: "http://localhost:3338" }, body: "{}",
+    }))).status).toBe(200);
     expect(await (await ending(patch(cancel))).json()).toMatchObject({ management: { cancelAtPeriodEnd: true } });
+    expect(f.sub.cancel_at).toBe(f.line.period.end);
+    f.setClock(new Date(f.line.period.end * 1000 - 1));
+    expect((await f.service.status("alice")).entitled).toBe(true);
+    f.setClock(new Date(f.line.period.end * 1000));
+    expect((await f.service.status("alice")).entitled).toBe(false);
   });
 });
