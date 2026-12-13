@@ -56,15 +56,12 @@ const RAW_SA_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQ
 
 const CHOICE_EXPLANATION_OVERLAYS = [laneChoiceExplanations, am1ChoiceExplanations];
 
-const QB13_OFFICIAL_QUESTIONS: Question[] = CHOICE_EXPLANATION_OVERLAYS.reduce(
+const questionsWithChoiceExplanations = CHOICE_EXPLANATION_OVERLAYS.reduce(
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
   applyIpaCorrections("sa", RAW_SA_QUESTIONS),
 );
 
-export const SA_QUESTIONS: Question[] = appendReplenishedQuestions([...CHOICE_EXPLANATION_OVERLAYS.reduce(
-  (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
-  applyIpaCorrections("sa", RAW_SA_QUESTIONS),
-), ...official2024Spring as Question[]], [
+export const SA_QUESTIONS: Question[] = appendReplenishedQuestions([...questionsWithChoiceExplanations, ...official2024Spring as Question[]], [
   SA_OFFICIAL_2021_SPRING_PM1,
   SA_QUESTIONS_2021_SPRING_PM2,
   officialQb12,

@@ -73,16 +73,12 @@ const RAW_PM_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQ
 
 
 // Keep overlays ordered so future independent batches can be layered here.
-const QB13_OFFICIAL_QUESTIONS: Question[] = [cxK5ChoiceExplanations, am1ChoiceExplanations].reduce(
+const questionsWithChoiceExplanations = [cxK5ChoiceExplanations, am1ChoiceExplanations].reduce(
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
   applyIpaCorrections("pm", RAW_PM_QUESTIONS),
 );
 
-// Keep overlays ordered so future independent batches can be layered here.
-export const PM_QUESTIONS: Question[] = appendReplenishedQuestions([...[cxK5ChoiceExplanations, am1ChoiceExplanations].reduce(
-  (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
-  applyIpaCorrections("pm", RAW_PM_QUESTIONS),
-), ...official2022Autumn as Question[]], [
+export const PM_QUESTIONS: Question[] = appendReplenishedQuestions([...questionsWithChoiceExplanations, ...official2022Autumn as Question[]], [
   official2025AutumnPM2,
   officialQb12,
   officialQb13,

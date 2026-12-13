@@ -767,7 +767,7 @@ export const SA_QUESTIONS_2011_AUTUMN_AM1: Question[] = [
       "エ": "二次的著作物を入手した購入者が、その複製を再配布することを禁止してはならない。"
     },
     "answer": "ア",
-    "explanation": "GPL（GNU General Public License）の最も重要なルールの一つは「コピーレフト」であり、GPL適用ソフトウェアを改変して配布する場合、その二次的著作物もGPLでライセンスし、請求があればソースコードを公開する義務が生じます。これにより、ソフトウェアの自由が保証されます。",
+    "explanation": "IPAの正答はアです。GPLが適用される改変版を製品に載せて配布する場合、受領者が改変部分を含む対応ソースコードを入手できるようにします。具体的な提供方法や請求できる費用は適用されるGPLの版や配布方法で異なります。\n\nIPAの原本ではエは購入者の再配布を「禁止しなければならない」としています。掲載文では否定の向きが逆です。GPLの条件に従って受領者が再配布する権利に、配布者が追加の制限を課すことはできません。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2011h-7_2/2011h-7a_sa_am1_qs.pdf",
     "license": "IPA-public"

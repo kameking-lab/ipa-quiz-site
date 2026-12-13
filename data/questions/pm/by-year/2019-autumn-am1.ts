@@ -23,7 +23,7 @@ export const PM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
       "エ": "S-(A∩B)"
     },
     "answer": "ア",
-    "explanation": "集合論の定義において、A∩B（積集合）とA-B（差集合）は一般的に異なる集合を表します。そのため、通常A∩BがA-Bに等しくなることはありません。本問の出題意図を正確に読み解くことは困難ですが、もし正解が「ア:A-B」であるならば、設問の「A∩Bに等しいものはどれか」という部分が誤記であり、実際には「AからBを除いた差集合に等しいものはどれか」を問うていると解釈できます。",
+    "explanation": "IPAの原本が問うのは、AとBの両方の補集合の積、つまり「AにもBにも属さない要素の集合」です。公式正答のアもAに補集合の上線が付き、「Aに属さない要素からBに属する要素を除く」と読むので、同じ集合になります。掲載文では補集合の上線が欠けています。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2019h01_2/2019h01a_pm_am1_qs.pdf",
     "license": "IPA-public"
@@ -137,7 +137,7 @@ export const PM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
       "エ": "rx+(1-r) y"
     },
     "answer": "イ",
-    "explanation": "CPUから見た平均アクセス時間は、キャッシュヒット時とキャッシュミス時のそれぞれのアクセス時間と発生確率を用いて算出されます。読み込みたい命令コードがキャッシュに存在する確率が(1-r)、その際のアクセス時間がxナノ秒です。一方、キャッシュに存在しない確率がrであり、この際にかかる主記憶へのアクセス時間がyナノ秒と解釈すると、平均アクセス時間はそれぞれの時間の加重平均として「(1-r)・x + r・y」と表されます。",
+    "explanation": "原本では、読みたい命令がキャッシュにない確率を r と置いています。キャッシュにある場合は確率1−rでxナノ秒、ない場合は確率rでyナノ秒です。設問のように管理のオーバーヘッドを無視すると、加重平均は (1−r)x＋ry となります。アクセス確率が与えられているので、キャッシュと主記憶の容量の比で重み付けする必要はありません。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2019h01_2/2019h01a_pm_am1_qs.pdf",
     "license": "IPA-public"

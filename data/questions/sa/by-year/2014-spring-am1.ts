@@ -53,7 +53,7 @@ export const SA_QUESTIONS_2014_SPRING_AM1: Question[] = [
       "エ": "d"
     },
     "answer": "ウ",
-    "explanation": "有限オートマトンが最後が110で終わるビット列を受理するには、このパターンを正確に認識する状態に到達する必要があります。与えられた状態遷移表をトレースすると、状態aから1→b、1→d、0→cと遷移するため、ビット列が110で終わった際に到達する状態cが受理状態となります。",
+    "explanation": "末尾の110を読み始める直前の状態はa、b、c、dのどれでも構いません。最初の1を読むとbかdに移り、次の1でどちらもdにそろいます。最後の0でdからcに移るので、公式正答はウです。この表では010もcに到達するため、末尾が110の列だけを受理する条件まで課すと、cを受理状態にするだけでは区別できません。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2014h-4_1/2014h-4h_sa_am1_qs.pdf",
     "license": "IPA-public"
