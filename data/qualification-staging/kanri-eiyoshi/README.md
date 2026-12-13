@@ -37,7 +37,7 @@ python scripts/ingest-kanri-eiyoshi.py --round 38 --source-dir <dir>
 python scripts/ingest-kanri-eiyoshi.py --round 38 --source-dir <dir> --render "$(jq -c '.round38.imagePages' data/qualification-staging/kanri-eiyoshi/source-audit.json)"
 ```
 
-第39回はローカルの2025年PDFディレクトリ（原本の数字ファイル名のまま）と Poppler、画像処理には Pillow を使用する。
+第39回はローカルの2025年PDFディレクトリ（原本の数字ファイル名のまま）と Poppler、画像処理には Pillow を使用する。午前の添付画像は表題・表・出典注記、または番号付きの構造式を切り出して収録する。
 
 ```sh
 python scripts/ingest-kanri-eiyoshi.py --round 39 --source-dir <dir>

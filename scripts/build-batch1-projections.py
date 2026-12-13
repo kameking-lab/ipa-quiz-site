@@ -5,9 +5,9 @@ No network, database, provider, or deployment access. Output is deterministic.
 from pathlib import Path
 import collections
 import hashlib
+import io
 import json
 import re
-import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data/questions/batch1'
@@ -17,21 +17,35 @@ questions = collections.defaultdict(list)
 excluded = []
 assets = {}
 
+# Remove the prompt above Q113 and the transcribed choices below Q138
+# from the published images while preserving the reviewed source images.
+BIRU_KAN_FIGURE_CROPS = {
+    'biru-kan-2025-pm-113': (0, 91, 1725, 843),
+    'biru-kan-2025-pm-138': (0, 0, 1713, 321),
+}
+
 def read(path):
     return json.loads((ROOT / path).read_text(encoding='utf-8-sig'))
 
-def asset(path):
+def asset(path, crop=None):
     if path.startswith('/') and (ROOT / 'public' / path.lstrip('/')).is_file():
         return path
     source = ROOT / path
     if not source.is_file():
         raise ValueError(f'Missing accepted image: {path}')
-    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    content = source.read_bytes()
+    if crop is not None:
+        from PIL import Image
+
+        with Image.open(io.BytesIO(content)) as image, io.BytesIO() as output:
+            image.crop(crop).save(output, format='PNG', optimize=True)
+            content = output.getvalue()
+    digest = hashlib.sha256(content).hexdigest()
     url = f'/images/questions/batch1/{digest}{source.suffix.lower()}'
     dest = ROOT / 'public' / url.lstrip('/')
     dest.parent.mkdir(exist_ok=True, parents=True)
     if not dest.exists():
-        shutil.copyfile(source, dest)
+        dest.write_bytes(content)
     assets[path] = {'url': url, 'sha256': digest}
     return url
 
@@ -97,7 +111,19 @@ for directory, exam in [('lq4c-biru-kan', 'biru-kan'), ('lq4b-engineer-first', '
             n = base(q, exam, packet['year'], session)
             n['officialQuestionLabel'] = q['printedNumber']
             figures = q.get('figures', [])
-            n.update(question=q['questionText'], choices=choice_map(q['choices'].values()),
+            question_text = q['questionText']
+            choices = choice_map(q['choices'].values())
+            if q['id'] == 'biru-kan-2025-am-067':
+                # Match the official morning booklet, p. 21, without changing the reviewed manuscript.
+                choices['エ'] = '潜熱利用蓄熱材としては、氷・無機水和塩類等が利用されている。'
+            if q['id'] == 'biru-kan-2025-pm-137':
+                # The official afternoon booklet, p. 13, boxes terms already in the text.
+                question_text = question_text.replace('次の文章の空欄内の語句', '次の文章の［　］内の語句', 1)
+            crop = BIRU_KAN_FIGURE_CROPS.get(q['id'])
+            figure_alts = [g['alt'] for g in figures]
+            if q['id'] == 'biru-kan-2025-pm-138':
+                figure_alts = ['公式原図。浄化槽の処理フロー、汚泥と脱離液の経路、空欄のア・イ・ウを示す。']
+            n.update(question=question_text, choices=choices,
                      answer=KEYS[q['officialAnswer']-1], officialAnswerNumber=q['officialAnswer'],
                      explanation=q['explanation'], choiceExplanations=choice_map(q['choiceExplanations'].values()),
                      explanationCoverage='full', sourcePdfUrl=q['sourceQuestionUrl'],
@@ -105,8 +131,8 @@ for directory, exam in [('lq4c-biru-kan', 'biru-kan'), ('lq4b-engineer-first', '
                      officialReferenceUrls=q.get('explanationReferenceUrls', []),
                      license='JAHMEC-owner-authorized' if exam == 'biru-kan' else 'IPEJ-attributed',
                      category=packet['subject'], questionNotice=f'公式問番号：{q["printedNumber"]}。',
-                     hasImage=bool(figures), imageUrls=[asset(g['path']) for g in figures],
-                     imageAltTexts=[g['alt'] for g in figures])
+                     hasImage=bool(figures), imageUrls=[asset(g['path'], crop) for g in figures],
+                     imageAltTexts=figure_alts)
             if q['hasRequiredFigure'] and not figures:
                 raise ValueError(f'Missing reviewed figure: {q["id"]}')
             questions[exam].append(n)
