@@ -138,8 +138,15 @@ export const PM_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
     },
     "explanationCoverage": "full",
     "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am2_qs.pdf",
-    "license": "IPA-public"
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_qs.pdf",
+    "license": "IPA-public",
+    "imageUrls": [
+      "/questions/ipa-archive/2024r06a_pm_am2-q5-figure.webp"
+    ],
+    "imageAltTexts": [
+      "作業A〜Iの所要日数・結合点・ダミー作業を示すアローダイアグラム"
+    ],
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf"
   },
   {
     "id": "pm-2024a-am2-q6",
@@ -152,7 +159,7 @@ export const PM_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
     "category": "スケジュール管理",
     "topicTags": [],
     "difficulty": 3,
-    "question": "四つのアクティビティ A~D によって実行する開発プロジェクトがある。図は、各アクティビティの PDM (プレシデンスダイアグラム法)における依存関係を表す。条件に従ってアクティビティを実行するとき、この開発プロジェクトの最少所要日数は何日か。",
+    "question": "四つのアクティビティ A~D によって実行する開発プロジェクトがある。図は、各アクティビティの PDM (プレシデンスダイアグラム法)における依存関係を表す。条件に従ってアクティビティを実行するとき、この開発プロジェクトの最少所要日数は何日か。\n\n〔条件〕\n・各アクティビティは，最終3日間に，連続して試験設備を使用する。\n・試験設備は1台であって，同時に複数のアクティビティが使用することはできない。\n・試験設備以外の資源にアクティビティ間の競合はない。",
     "choices": {
       "ア": "18",
       "イ": "19",
@@ -169,8 +176,15 @@ export const PM_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
     },
     "explanationCoverage": "full",
     "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am2_qs.pdf",
-    "license": "IPA-public"
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_qs.pdf",
+    "license": "IPA-public",
+    "imageUrls": [
+      "/questions/ipa-archive/2024r06a_pm_am2-q6-figure.webp"
+    ],
+    "imageAltTexts": [
+      "アクティビティA〜Dの所要日数とFS依存関係を示すプレシデンスダイアグラム"
+    ],
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf"
   },
   {
     "id": "pm-2024a-am2-q7",
@@ -233,7 +247,7 @@ export const PM_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
     "category": "コスト管理",
     "topicTags": [],
     "difficulty": 3,
-    "question": "あるソフトウェア開発部門では、開発工数E(人月)と開発規模 L (k ステップ)との関係を、E=5.2L0.98 としている。L=10 としたときの生産性 (k ステップ/人月)は、およそ幾らか。",
+    "question": "あるソフトウェア開発部門では、開発工数E(人月)と開発規模 L (k ステップ)との関係を、E = 5.2 × L^(0.98) としている。L=10 としたときの生産性 (k ステップ/人月)は、およそ幾らか。",
     "choices": {
       "ア": "0.2",
       "イ": "0.5",
@@ -244,8 +258,9 @@ export const PM_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
     "explanation": "生産性（kステップ/人月）は、開発規模（kステップ）を開発工数（人月）で割ることで算出されます。与えられた式E=5.2L^0.98にL=10を代入すると、開発工数Eは約49.66人月と計算されます。したがって、生産性はおよそ10kステップ / 49.66人月 = 0.201 kステップ/人月となり、選択肢の中ではアが最も適切です。",
     "explanationCoverage": "full",
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am2_qs.pdf",
-    "license": "IPA-public"
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_qs.pdf",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf"
   },
   {
     "id": "pm-2024a-am2-q10",
@@ -293,7 +308,7 @@ export const PM_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
     "question": "JIS Q 21500:2018 (プロジェクトマネジメントの手引)によれば、対象群“リスク”の活動内容のうち、プロセス“リスクへの対応”で実施するものはどれか。",
     "choices": {
       "ア": "プロジェクトの混乱を最小限にするために、リスク対応の有効性を評価しながらのリスク対応の進捗をレビューする。",
-      "イ": "プロジェクトの目標への脅威を軽減するために、プロジェクトの予算及びスケジュールに資源と活動とを投入することによって、リスクを扱う。",
+      "イ": "プロジェクトの目標への脅威を軽減するために、プロジェクトの予算及びスケジュールに資源と活動を投入することによって、リスクを扱う。",
       "ウ": "プロジェクトのライフサイクルを通じて、プロジェクトの目標に影響を与えることがある潜在的リスク事象及びその特性の決定を繰り返す。",
       "エ": "リスクの優先順位を定めるために、各リスクの発生確率及びそのリスクが発生した場合にプロジェクトの目標に及ぼす結果を推定する。"
     },
@@ -301,8 +316,9 @@ export const PM_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
     "explanation": "JIS Q 21500:2018のプロセス「リスクへの対応」では、特定されたリスクに対して、プロジェクトの目標への脅威を軽減または機会を増大させるための具体的な行動を計画し、実行します。これには、リスク回避、転嫁、軽減、受容などの戦略に従い、プロジェクトの予算やスケジュールに資源と活動を投入することが含まれます。",
     "explanationCoverage": "full",
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am2_qs.pdf",
-    "license": "IPA-public"
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_qs.pdf",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf"
   },
   {
     "id": "pm-2024a-am2-q12",
@@ -315,7 +331,7 @@ export const PM_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
     "category": "コスト管理",
     "topicTags": [],
     "difficulty": 3,
-    "question": "新しく編成するプロジェクトチームの開発要員投入計画に基づいて PC をレンタルで調達する。調達の条件を満たすレンタル費用の最低金額は何千円か。",
+    "question": "新しく編成するプロジェクトチームの開発要員投入計画に基づいて PC をレンタルで調達する。調達の条件を満たすレンタル費用の最低金額は何千円か。\n\n〔調達の条件〕\n(1) PCのレンタル契約は月初日から月末日までの1か月単位であって，日割りによる精算は行わない。\n(2) PC1台のレンタル料金は月額5千円である。\n(3) 台数にかかわらず，レンタルPCの受入れ時のセットアップに2週間，返却時のデータ消去に1週間を要し，この期間はレンタル期間に含める。\n(4) セットアップとデータ消去は，プロジェクトチームの開発要員とは別の要員が行う。\n(5) 開発要員は月初日に着任し，月末日に離任する。\n(6) 開発要員の役割にかかわらず，共通仕様のPCを1人が1台使用する。\n(7) レンタル期間中にPCを他の開発要員に引き渡す場合，データ消去，セットアップ及び引渡しの期間は不要である。",
     "choices": {
       "ア": "350",
       "イ": "470",
@@ -332,8 +348,15 @@ export const PM_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
     },
     "explanationCoverage": "full",
     "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am2_qs.pdf",
-    "license": "IPA-public"
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_qs.pdf",
+    "license": "IPA-public",
+    "imageUrls": [
+      "/questions/ipa-archive/2024r06a_pm_am2-q12-figure.webp"
+    ],
+    "imageAltTexts": [
+      "開発要員投入計画。設計者・プログラマ・テスタの月別人数（単位：人）"
+    ],
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf"
   },
   {
     "id": "pm-2024a-am2-q13",
@@ -421,7 +444,7 @@ export const PM_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
     "category": "スコープ管理",
     "topicTags": [],
     "difficulty": 3,
-    "question": "アジャイル開発において、質の高いユーザーストーリーを作成するための観点として“INVEST”がある。ユーザーストーリーに対する評価のうち、“INVEST”の観点に合致するものはどれか。",
+    "question": "アジャイル開発において、質の高いユーザーストーリーを作成するための観点として“INVEST”がある。ユーザーストーリーに対する評価のうち、“INVEST”の観点に合致したものはどれか。",
     "choices": {
       "ア": "開発者にとって、価値があるものになっている。",
       "イ": "作業期間に対して適切な大きさになっている。",
@@ -432,8 +455,9 @@ export const PM_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
     "explanation": "アジャイル開発におけるユーザーストーリーの品質指標「INVEST」において、「S: Small（小さい）」の観点は、ユーザーストーリーが作業期間に対して適切な大きさであるべきことを示します。これにより、スプリント内で完了できる単位となり、見積もりや計画が容易になります。",
     "explanationCoverage": "full",
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am2_qs.pdf",
-    "license": "IPA-public"
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_qs.pdf",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf"
   },
   {
     "id": "pm-2024a-am2-q17",
@@ -453,8 +477,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
       "ウ": "プロセスやツールに価値があることを認めながらも、実用的なプラクティスに、より価値をおく。",
       "エ": "包括的なドキュメントに価値があることを認めながらも、動くソフトウェアに、より価値をおく。"
     },
-    "answer": "イ",
-    "explanation": "「アジャイルソフトウェア開発宣言」では、特定の価値観の対比を述べており、「契約交渉よりも顧客との協調」を重視しています。顧客との協調の目的は、顧客のビジネス価値（競争力や満足度）を最大化することであるため、契約交渉に価値を認めつつも、顧客の競争力と満足度向上に重きを置くという記述は、宣言の精神に合致しています。",
+    "answer": "エ",
+    "explanation": "正解はエです。アジャイルソフトウェア開発宣言は、文書にも価値を認めた上で、実際に動くソフトウェアをさらに重視します。文書を不要とする宣言ではありません。他の対比では、計画順守より変化への対応、契約交渉より顧客との協調、プロセスやツールより個人と対話を重視します。アからウはアジャイルに関連する言葉を含みますが、宣言が掲げる対比の相手とは異なります。",
     "choiceExplanations": {
       "ア": "計画に従うことと対になる価値は、状況が変わったときに対応することです。自己組織化は宣言に付随する原則の一つに現れます。",
       "イ": "契約交渉と対になるのは、顧客と協力しながら開発を進めることです。競争力や満足度の向上は、その協力と同じ意味ではありません。",
@@ -463,8 +487,9 @@ export const PM_QUESTIONS_2024_AUTUMN_AM2: Question[] = [
     },
     "explanationCoverage": "full",
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am2_qs.pdf",
-    "license": "IPA-public"
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_qs.pdf",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf"
   },
   {
     "id": "pm-2024a-am2-q18",
