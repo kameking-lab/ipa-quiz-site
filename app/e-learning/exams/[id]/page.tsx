@@ -18,6 +18,7 @@ import {
   isScorableQuestion,
   isHealthConsultantSubject,
   type ExamCatalogEntry,
+  type ExamQuestion,
 } from "@/lib/exam-library-model";
 import { listAvailableExamIds, loadExamPaper } from "@/lib/exam-library-papers";
 import { examLibraryHref } from "@/lib/exam-library-navigation";
@@ -46,6 +47,29 @@ function resolveExam(id: string) {
 
 function examTitle(entry: ExamCatalogEntry): string {
   return `${entry.subject} ${entry.label}`;
+}
+
+function questionForPlayer(question: ExamQuestion): ExamQuestion {
+  const choice = question.choiceExplanation;
+  // 参照専用（IDで判定するものを含む）は旧解説を直接表示する。採点可能な択一だけを対象にする。
+  if (!question.explanation || !choice || !isScorableQuestion(question)) return question;
+
+  // 専用ローダーの原紙には出典配列がない形式もある。パネルで表示できるものだけに絞る。
+  if (
+    question.choiceCount !== 5 || choice.correctChoice !== question.correctChoice ||
+    !choice.sourceHash || (question.presentation && choice.sourceHash !== question.presentation.sourceHash) ||
+    typeof choice.summary !== "string" || !choice.summary.trim() ||
+    !Array.isArray(choice.sources) || (!choice.sources.length && !choice.provisionalReview) ||
+    !choice.sources.every(source => source?.title && source.url) ||
+    !Array.isArray(choice.choices) || choice.choices.length !== question.choiceCount ||
+    !choice.choices.every((item, index) =>
+      item?.number === index + 1 && typeof item.reason === "string" && item.reason.trim() &&
+      item.verdict === (item.number === question.correctChoice ? "correct" : "incorrect"))
+  ) return question;
+
+  const copy = { ...question };
+  delete copy.explanation;
+  return copy;
 }
 
 function examDescription(entry: ExamCatalogEntry, questionCount: number, scoredCount: number): string {
@@ -166,7 +190,7 @@ export default async function ExamPage({ params, searchParams }: ExamPageProps) 
         pdfUrl={examSourcePdfUrl(entry)}
         sourceMode={entry.sourceMode}
         indexUrl={entry.indexUrl}
-        questions={questions}
+        questions={questions.map(questionForPlayer)}
       />
 
       <ExamSourceNotes entry={entry} className="mt-10" />
