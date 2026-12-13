@@ -53,8 +53,9 @@ export async function POST(req: Request) {
 
   let merged = 0;
   if (incoming.length > 0) {
+    const questionIds = [...new Set(incoming.map((entry) => entry.questionId))];
     const existing = await prisma.bookmark.findMany({
-      where: { userId },
+      where: { userId, questionId: { in: questionIds } },
       select: { questionId: true, updatedAt: true },
     });
     const existingMap = new Map(
