@@ -76,8 +76,26 @@ export function questionSocialTitle(q: Question): string {
   return [name, edition, session, questionNumberForLearner(q)].filter(Boolean).join(" ");
 }
 
+function apAfternoonSubject(q: Question): string | undefined {
+  if (q.exam !== "ap" || q.session !== "pm" || q.type !== "descriptive") return;
+
+  const firstLine = q.question.split(/[\r\n]/u, 1)[0].trim();
+  const number = /^問\s*([\d０-９]+)\s*/u.exec(firstLine);
+  if (!number || Number(number[1].normalize("NFKC")) !== q.qNumber) return;
+
+  // 「点検に関する監査について」のように、主題自体に「に関する」を含むことがある。
+  const opening = firstLine.slice(number[0].length);
+  const match = /^([^。！？]+?)(?:に関する|について)[，、,]?\s*次の記述を読んで/u.exec(opening)
+    ?? /^([^。！？]+)。\s*(?:次の本文・図表を読み、設問に答えよ|原本の設問に答えよ)。$/u.exec(opening);
+  const subject = match?.[1].trim();
+  if (!subject) return;
+  if (Array.from(subject).length <= STEM_MAX) return subject;
+  // 長い英語の併記を先に省き、括弧の後に続く日本語の主題を残す。
+  return subject.replace(/（[A-Za-z][A-Za-z -]*）|\([A-Za-z][A-Za-z -]*\)/gu, "").trim() || subject;
+}
+
 export function questionTitle(q: Question): string {
-  const stem = searchExcerpt(questionFormatCopy(questionSearchText(q)), STEM_MAX);
+  const stem = searchExcerpt(questionFormatCopy(apAfternoonSubject(q) ?? questionSearchText(q)), STEM_MAX);
   const figure = isImageOnlyQuestion(q) ? "（図表問題）" : "";
   return stem + figure + TITLE_SEPARATOR + questionSearchIdentity(q);
 }
