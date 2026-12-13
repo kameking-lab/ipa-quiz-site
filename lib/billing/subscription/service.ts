@@ -11,7 +11,7 @@ type ReadAppStorePurchaseStatus = (userId: string, mode: Realm) => Promise<AppSt
 
 export function monthlyTerms(c: MonthlyConfig) {
   return createHash("sha256").update(JSON.stringify({ version: c.termsVersion, price: c.priceYen, priceId: c.priceId,
-    freeDaily: c.freeDaily, interval: "month", autoRenew: true, cancel: "period-end", unpaidGraceDays: 0,
+    freeDaily: c.freeDaily, interval: "month", renewal: "exam-default-or-explicit-monthly", cancel: "period-end", unpaidGraceDays: 0,
     refund: "partial-preserves-access;full-invoice-only;cancel-separate-v2", seller: c.seller,
     ...(c.examFullMonth ? { exam: "upfront-full-month;end-at-renewal-boundary-v2" } : {}),
     ...(c.trialDays > 0 ? { trialDays: c.trialDays, trial: "first-contract;card-required;cancel-before-end-no-charge" } : {}) })).digest("hex");
@@ -259,9 +259,11 @@ export class MonthlyService {
           }
           continue;
         }
+        const now = this.clock();
         const reusable = signup.url && signup.sessionId && signup.terms === terms && signup.examEndAt === examEndAt && signup.exam === exam
           && (!fullMonth || quoteStart === undefined || fullMonthExamQuoteStart(Date.parse(signup.createdAt) / 1000) === quoteStart)
-          && this.clock().getTime() - Date.parse(signup.createdAt) < staleSignupMs;
+          && (fullMonth || jstDay(new Date(signup.createdAt)) === jstDay(now))
+          && now.getTime() - Date.parse(signup.createdAt) < staleSignupMs;
         if (reusable) {
           await checkMembers(plan.ids, checkAppStore);
           const session = customerId && await provider.checkoutSession(customerId, signup);
@@ -1335,7 +1337,7 @@ export class MonthlyService {
         ? { orderId: activeSignup.id, periodEnd, examDate, cancelAtPeriodEnd: sub.cancelAtPeriodEnd && !examDate,
           ...(examEndsAt ? { examEndsAt } : {}),
           ...(examEndPending ? { examEndPending: true } : {}),
-          ...((!examDate || examEndsAt) && sub.status !== "past_due" && !sub.renewalBlocked && !endsByCurrentPeriod(sub) && cutoff > sub.periodEnd
+          ...(!examEndPending && sub.status !== "past_due" && !sub.renewalBlocked && !endsByCurrentPeriod(sub) && cutoff > sub.periodEnd
             ? { nextRenewal: { at: periodEnd, monthlyAmount: sub.amount } } : {}) } : null;
       const current = sub ? Object.values(a.invoices).filter(i => i.subscriptionId === sub.id && within(i.periodStart, i.periodEnd, this.clock().getTime() / 1000)) : [];
       const refunded = current.some(i => fullyRefunded(a, i));

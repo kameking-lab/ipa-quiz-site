@@ -25,7 +25,7 @@ export function ExamEndFields({ today, exam, planDate, sessions, renewal, onRene
       <label className="flex min-h-11 cursor-pointer gap-2.5 px-3.5 py-3 font-semibold">
         <input type="radio" name="renewal" value="exam" checked={renewal === "exam"} onChange={() => onRenewal("exam")}
           aria-describedby="exam-billing-summary" className={radio} />
-        試験日まで
+        期間で自動終了
       </label>
       {renewal === "exam" && <div className="space-y-2 px-3.5 pb-2 pl-10 text-sm">
         {exam && <p className="font-medium">{examLabel(exam)}</p>}
@@ -45,9 +45,9 @@ export function ExamEndFields({ today, exam, planDate, sessions, renewal, onRene
     </div>}
     <div className={card}>
       <label className="flex min-h-11 cursor-pointer gap-2.5 px-3.5 py-3 font-semibold">
-        <input type="radio" name="renewal" value="continue" checked={renewal === "monthly"} onChange={() => onRenewal("monthly")}
+        <input type="radio" name="renewal" value="monthly" checked={renewal === "monthly"} onChange={() => onRenewal("monthly")}
           aria-describedby="monthly-billing-summary" className={radio} />
-        毎月更新
+        自動更新（いつでも解約できる）
       </label>
       <p id="monthly-billing-summary" className="px-3.5 pb-3 text-sm leading-6 text-muted-foreground">{monthlyTerms}</p>
     </div>
