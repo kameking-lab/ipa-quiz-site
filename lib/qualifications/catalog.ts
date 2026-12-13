@@ -1732,7 +1732,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "第20回（令和7年度）・第19回（令和6年度）の全50問を収録。日本貸金業協会に明示の転載条件はなく、衛生管理者・技術士総合技術監理部門と同様に出典を明記し、解説が独自作成で同協会と無関係であることを各問に表示する。",
+    reuseSummary: "日本貸金業協会の公式問題・正答を年度別に掲載。法令・制度は各回の出題基準日時点です。解説は過去問AIの独自作成です。",
 
     attributionTemplate: "出典：一般社団法人日本貸金業協会 令和○年度（第○回）貸金業務取扱主任者資格試験問題（問題・正答）問○",
 

@@ -531,7 +531,7 @@ const OTHER_CARDS: readonly OtherCardDef[] = [
   { code: "soukan", name: "技術士 総合技術監理部門", sub: "第二次試験 択一式（令和7・8年度）", domain: "construction" },
   { code: "hoikushi", name: "保育士試験", sub: "令和5〜8年度の筆記8回分1,106問", domain: "welfare" },
   { code: "mankan", name: "マンション管理士", sub: "年度別の公式過去問", domain: "money" },
-  { code: "kashikin", name: "貸金業務取扱主任者", sub: "第18〜20回公式問題（150問）", domain: "money" },
+  { code: "kashikin", name: "貸金業務取扱主任者", sub: "年度別の公式問題と解説", domain: "money" },
   { code: "sharoushi", name: "社会保険労務士", sub: "第55〜58回の択一式（第56・58回は全問）と選択式を収録", domain: "welfare" },
   { code: "kangoshi", name: "看護師", sub: "第113回239問・第115・114回午前午後を収録", domain: "welfare" },
   { code: "biyoshi", name: "美容師", sub: "第53・54回の106問", domain: "welfare" },
