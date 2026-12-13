@@ -3,6 +3,7 @@ import { PRACTICE_SESSIONS } from "@/lib/questions/practice-session";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { searchQuestions } from "@/lib/search/question-index";
+import { limitQuestionRequests } from "@/lib/rate-limit/questionRequests";
 import type { ExamCode, Season, Session, Difficulty } from "@/lib/questions/types";
 
 export const runtime = "nodejs";
@@ -46,10 +47,12 @@ export async function GET(req: Request) {
   if (!parsed.success) {
     return NextResponse.json(
       { error: "invalid query", issues: parsed.error.flatten() },
-      { status: 400 },
+      { status: 400, headers: { "Cache-Control": "private, no-store" } },
     );
   }
 
+  const denial = await limitQuestionRequests(req, "search");
+  if (denial) return denial;
   const data = parsed.data;
 
   const result = await searchQuestions({

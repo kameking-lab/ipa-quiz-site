@@ -5,9 +5,13 @@ import { z } from "zod";
 import { findQuestionById } from "@/lib/questions/pool-server";
 import type { Question } from "@/lib/questions/types";
 import { isPlanScorableQuestion } from "@/lib/questions/filter";
+import { limitQuestionRequests } from "@/lib/rate-limit/questionRequests";
 import { EXAM_LABELS } from "@/lib/utils";
 
 export const runtime = "nodejs";
+
+// buildReviewRequest includes every scheduled ID in historyIds.
+const MAX_REVIEW_ITEMS = 5_000;
 
 const ReviewRecordSchema = z.object({
   nextReviewAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -16,8 +20,11 @@ const ReviewRecordSchema = z.object({
 const BodySchema = z.object({
   view: z.literal("queue").optional(),
   exam: z.string().refine((value) => Object.hasOwn(EXAM_LABELS, value)).optional(),
-  historyIds: z.array(z.string().min(1).max(120)).max(5000),
-  reviewStore: z.record(z.string(), ReviewRecordSchema),
+  historyIds: z.array(z.string().min(1).max(120)).max(MAX_REVIEW_ITEMS),
+  reviewStore: z.custom<Record<string, unknown>>((value) =>
+    value !== null && typeof value === "object" && !Array.isArray(value) &&
+    Object.keys(value).length <= MAX_REVIEW_ITEMS,
+  ).pipe(z.record(z.string(), ReviewRecordSchema)),
   today: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
 
@@ -34,9 +41,13 @@ export async function POST(req: Request) {
   try {
     parsed = BodySchema.parse(await req.json());
   } catch {
-    return NextResponse.json({ error: "invalid body" }, { status: 400 });
+    return NextResponse.json({ error: "invalid body" }, {
+      status: 400, headers: { "Cache-Control": "private, no-store" },
+    });
   }
 
+  const denial = await limitQuestionRequests(req, "review");
+  if (denial) return denial;
   const { today, exam } = parsed;
   let { historyIds, reviewStore } = parsed;
   if (exam) {
