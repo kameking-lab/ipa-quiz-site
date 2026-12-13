@@ -97,14 +97,16 @@ describe("prebuilt question corpus", () => {
     const current = { ...f.question, topicTags };
     const first = { ...current, id: "first", exam: "haiden-seigyo3" as const };
     const second = { ...first, id: "second" };
-    f.manifest.staticExams = { denken3: f.entry([current]), "haiden-seigyo3": f.entry([first, second]) };
+    const canonical = { ...first, id: "canonical" };
+    f.manifest.staticExams = { denken3: f.entry([current]), "haiden-seigyo3": f.entry([first, second, canonical]) };
     f.manifest.staticCorpus = { file: "static-corpus.v8.gz", count: 3 };
     writeFileSync(join(f.dir, f.manifest.staticCorpus.file), "unreadable snapshot");
     f.save();
     const index: QuestionPageIndex = {
       canonicalPaths: new Map([[current.id, "/q/canonical"]]),
-      candidates: [1, 0].map(offset => ({
-        id: [first, second][offset].id, exam: "haiden-seigyo3", offset, session, type, year, category, topicTags,
+      canonicalIds: new Map([[current.id, "canonical"]]),
+      candidates: [2, 1, 0].map(offset => ({
+        id: [first, second, canonical][offset].id, exam: "haiden-seigyo3", offset, session, type, year, category, topicTags,
       })),
     };
     writeFileSync(join(f.root, QUESTION_PAGE_INDEX_FILE), gzipSync(serialize(index)));
@@ -124,8 +126,9 @@ describe("prebuilt question corpus", () => {
   it("keeps canonical and related links when the question-page index is missing", async () => {
     const f = fixture();
     const question = { ...f.question, topicTags: ["electrical circuits"] };
-    const related = { ...question, id: "related", exam: "haiden-seigyo3" as const };
-    f.manifest.staticExams = { denken3: f.entry([question]), "haiden-seigyo3": f.entry([related]) };
+    const duplicate = { ...question, id: "duplicate", exam: "haiden-seigyo3" as const };
+    const related = { ...duplicate, id: "related", qNumber: 2, question: "誘電体の静電容量を求めよ。" };
+    f.manifest.staticExams = { denken3: f.entry([question]), "haiden-seigyo3": f.entry([duplicate, related]) };
     f.save();
     const corpus = openQuestionCorpus(f.root);
     vi.doMock("@/lib/questions/corpus-files", () => ({ getQuestionCorpus: () => corpus }));
@@ -135,7 +138,9 @@ describe("prebuilt question corpus", () => {
     });
     const pages = await import("@/lib/questions/runtime-question-page-data");
     expect(pages.questionPageCanonicalPath(question)).toBe(questionPagePath(question));
+    expect(pages.questionPageCanonicalPath(duplicate)).toBe(questionPagePath(question));
     expect(pages.questionPageCrossExam(question, 2)).toEqual({ questions: [related], mode: "topic" });
+    expect(pages.questionPageCrossExam(duplicate, 2).questions).toEqual([]);
   });
 
   it("rejects invalid versions, paths, and question counts", () => {

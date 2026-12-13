@@ -8,7 +8,7 @@ import { getFp1ExtensionQuestions } from "@/lib/fp1/published-extension";
 import { publicBlogDates } from "@/lib/blog/editorial";
 import { getAllBlogSummaries } from "@/data/blog";
 import { SITE_BASE_URL } from "./config";
-import { mergedTopic } from "./topic-destinations";
+import { hasExamTopicPage } from "./topic-destinations";
 import {
   getAvailableExams,
   getQuestionsByExamStrict,
@@ -191,7 +191,7 @@ function getExamHubRoutes(): UrlEntry[] {
       });
     }
     for (const c of groupByCategory(questions)) {
-      if (mergedTopic(exam, c.category)) continue;
+      if (!hasExamTopicPage(exam, c.category)) continue;
       entries.push({
         url: `${SITE_BASE_URL}/${exam}/topic/${encodeURIComponent(c.category)}`,
 

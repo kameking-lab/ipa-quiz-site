@@ -274,6 +274,14 @@ describe("renderMainSitemapXml route contract", () => {
   });
 });
 
+it("omits category paths shadowed by electrical paper routes, keeping the papers", () => {
+  const paths = locs(renderExamsSitemapXml());
+  expect(paths.some(path => /^\/denken[123]\/topic\//.test(path))).toBe(false);
+  for (const exam of ["denken1", "denken2", "denken3"]) {
+    expect(paths.some(path => path.startsWith("/" + exam + "/"))).toBe(true);
+  }
+});
+
 describe("renderBooksSitemapXml", () => {
   const xml = renderBooksSitemapXml();
   const bookLocs = locs(xml);

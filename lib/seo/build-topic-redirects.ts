@@ -1,6 +1,7 @@
 import type { Question } from "@/lib/questions/types";
 import { qualificationGroupPath, QUALIFICATION_GROUPS } from "@/lib/qualifications/groups";
 import { topicEvidence } from "./topic-evidence";
+import { supportsExamTopicRoute } from "./topic-destinations";
 import { isSubjectName, topicTagToSlug } from "./topic-names";
 
 type Groups = Map<string, Question[]>;
@@ -57,7 +58,7 @@ export function buildTopicRedirects(questions: Question[]) {
   for (const [key, pool] of categories) {
     const signature = membership(pool);
     const identical = byMembers.get(signature);
-    if (identical || !hasSubjectEvidence(pool, pool[0].category)) {
+    if (identical || !supportsExamTopicRoute(pool[0].exam) || !hasSubjectEvidence(pool, pool[0].category)) {
       decisions.set(key, identical ?? commonEditionOrExam(pool));
     } else {
       byMembers.set(signature, categoryPath(pool[0]));
