@@ -30,6 +30,7 @@ export function ExamEndFields({ today, exam, planDate, sessions, renewal, onRene
       {renewal === "exam" && <div className="space-y-2 px-3.5 pb-2 pl-10 text-sm">
         {exam && <p className="font-medium">{examLabel(exam)}</p>}
         {(sessions.length > 0 || planDate) && <select aria-label="試験の回" className={field} value={dateOption} required onChange={event => onDateOption(event.target.value)}>
+          {!dateOption && <option value="" disabled>受験日を選択</option>}
           {planDate && <option value="plan">学習計画 · {examDateLabel(planDate)}</option>}
           {sessions.map(session => <option key={session.key} value={session.key}>{session.label} · {examDateLabel(session.date)}</option>)}
           <option value="manual">試験日を手入力</option>

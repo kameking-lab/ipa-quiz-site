@@ -1,4 +1,5 @@
 import "server-only";
+import type { PracticeAccess } from "./practice-contract";
 import { practiceQuestion } from "./practice-question";
 import { BILLING_SAMPLE_ID } from "./sample";
 import { NATIVE_HEADER } from "@/mobile/shared/contracts";
@@ -35,19 +36,27 @@ export async function permittedBatch(request: Request, rows: Question[], options
   // Candidate IDs stay on the server. Each still goes through the ordinary grant.
   const retryIds = new Set([BILLING_SAMPLE_ID]);
   let limit: Response | null = null;
+  let access: PracticeAccess | undefined;
   for (const row of eligible) {
     if (limit && !retryIds.has(row.id)) continue;
     const grant = await contentGrant(request, row.id, options, retryIds);
     if (!grant.ok) {
-      if (grant.status === 429 && (await grant.clone().json()).error === "daily_limit") {
-        limit ??= grant;
-        continue;
+      if (grant.status === 429) {
+        const denied = await grant.clone().json();
+        if (denied.error === "daily_limit") {
+          limit ??= grant;
+          access = denied.access;
+          continue;
+        }
       }
       return { rows: [], response: grant };
     }
     allowed.push(row);
     // The paid grant covers this request's entire server-selected, practice-ready batch.
-    if ((await grant.json()).access?.kind === "pass") return { rows: eligible, response: null };
+    const granted: PracticeAccess | undefined = (await grant.json()).access;
+    if (granted?.kind === "pass") return { rows: eligible, response: null };
+    // A sample or a reopened question must not hide the last free grant.
+    if (access?.remaining !== 0 && (granted?.kind === "guest" || granted?.kind === "trial")) access = granted;
   }
-  return { rows: allowed, response: allowed.length ? null : limit };
+  return { rows: allowed, response: allowed.length ? null : limit, access };
 }

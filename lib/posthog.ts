@@ -42,6 +42,7 @@ export type PostHogEventName =
   | "study_listening_upgrade_clicked"
   | "checkout_started"
   | "checkout_completed"
+  | "checkout_canceled"
   | "question_answered"
   | "ai_query_sent"
   | "feedback_submitted"
@@ -75,19 +76,76 @@ const pending: { name: PostHogEventName; props?: PostHogEventProps }[] = [];
 const landed = new Set<string>();
 const deliveredStages = new Set<string>();
 
+type CheckoutName = "checkout_started" | "checkout_completed" | "checkout_canceled";
+interface CheckoutEvent {
+  name: CheckoutName;
+  order: string;
+  props: PostHogEventProps;
+  at: number;
+}
+
+const checkoutKey = "kakomon:pending-checkout-events:v1";
+const checkoutTTL = 24 * 60 * 60 * 1000;
+
+// Only the checkout fields below may be replayed. Never pass the local order
+// key or arbitrary sessionStorage contents to capture().
+function checkoutProps(props: PostHogEventProps): PostHogEventProps {
+  const result: PostHogEventProps = { plan: props.plan === "monthly" ? "monthly" : "pass", test_mode: props.test_mode === true };
+  if (props.source === "plan_button") result.source = props.source;
+  if (typeof props.from_limit === "boolean") result.from_limit = props.from_limit;
+  if (props.renewal === "monthly" || props.renewal === "exam") result.renewal = props.renewal;
+  return result;
+}
+
+function readCheckouts(): CheckoutEvent[] {
+  try {
+    const items = JSON.parse(sessionStorage.getItem(checkoutKey) ?? "[]");
+    if (!Array.isArray(items)) return [];
+    return items.slice(-10).filter(item => item && typeof item.order === "string" && item.props &&
+      ["checkout_started", "checkout_completed", "checkout_canceled"].includes(item.name) &&
+      item.at <= Date.now() && Date.now() - item.at < checkoutTTL);
+  } catch { return []; }
+}
+
+function writeCheckouts(items: CheckoutEvent[]) {
+  try {
+    if (items.length) sessionStorage.setItem(checkoutKey, JSON.stringify(items.slice(-10)));
+    else sessionStorage.removeItem(checkoutKey);
+  } catch { /* Storage can be disabled. Navigation must still work. */ }
+}
+
+function deliverCheckout(event: CheckoutEvent, replay = false): boolean {
+  const key = `order:${event.order}`;
+  if (hasReferralStage(key, event.name)) return true;
+  if (!posthogClient) return false;
+  try {
+    const accepted = posthogClient.capture(event.name, { ...referralProps(), ...checkoutProps(event.props) },
+      { send_instantly: true, transport: "sendBeacon", ...(replay ? { timestamp: new Date(event.at) } : {}) });
+    if (!accepted) return false;
+    markReferralStage(key, event.name);
+    return true;
+  } catch { return false; }
+}
+
 function deliver(name: PostHogEventName, props?: PostHogEventProps): void {
   if (!posthogClient) {
     if (isPostHogConfigured && pending.length < 100) pending.push({ name, props });
     return;
   }
-  const referralId = typeof props?.referral_id === "string" ? props.referral_id : null;
+  // An untagged visitor can also cross several documents (/quiz, /q and the
+  // Checkout return). Mark the quota window only after the SDK accepts it.
+  const referralId = typeof props?.referral_id === "string" ? props.referral_id
+    : name === "practice_free_limit_reached" ? "direct" : null;
   const stage = name === "referral_landed" ? "landed"
     : name === "practice_free_limit_reached" ? `free_limit:${props?.reset_at ?? "unknown"}`
     : name === "checkout_completed" ? "checkout_completed" : null;
   const key = referralId && stage ? `${referralId}:${stage}` : null;
   if (key && (deliveredStages.has(key) || hasReferralStage(referralId!, stage!))) return;
   try {
-    posthogClient.capture(name, props);
+    if (name === "checkout_started" || name === "checkout_canceled" || name === "checkout_completed") {
+      // These events can immediately precede a full-document navigation.
+      posthogClient.capture(name, props, { send_instantly: true, transport: "sendBeacon" });
+    } else posthogClient.capture(name, props);
     if (key) {
       deliveredStages.add(key);
       markReferralStage(referralId!, stage!);
@@ -100,7 +158,10 @@ function deliver(name: PostHogEventName, props?: PostHogEventProps): void {
 
 export function setPostHogClient(client: PostHog | null): void {
   posthogClient = client;
-  if (client) for (const event of pending.splice(0)) deliver(event.name, event.props);
+  if (!client) return;
+  const checkouts = readCheckouts();
+  if (checkouts.length) writeCheckouts(checkouts.filter(event => !deliverCheckout(event, true)));
+  for (const event of pending.splice(0)) deliver(event.name, event.props);
 }
 
 export function getPostHogClient(): PostHog | null {
@@ -108,7 +169,7 @@ export function getPostHogClient(): PostHog | null {
 }
 
 /** Configured clients buffer hydration events until the lazy SDK is ready. */
-export function posthogCapture(name: PostHogEventName, props?: PostHogEventProps): void {
+export function posthogCapture(name: PostHogEventName, props?: PostHogEventProps, localOrder?: string): void {
   if (name === "question_answered" || name === "blog_practice_answered") {
     if (typeof props?.exam === "string") reportStudyAnswer(props.exam);
     sendConversion("guest_answered");
@@ -122,6 +183,14 @@ export function posthogCapture(name: PostHogEventName, props?: PostHogEventProps
     if (referral && !landed.has(referral.referral_id)) {
       landed.add(referral.referral_id);
       deliver("referral_landed", attribution);
+    }
+    if (localOrder && (name === "checkout_started" || name === "checkout_completed" || name === "checkout_canceled")) {
+      const event: CheckoutEvent = { name, order: localOrder, props: checkoutProps(props ?? {}), at: Date.now() };
+      if (!deliverCheckout(event)) {
+        const others = readCheckouts().filter(item => item.order !== localOrder || item.name !== name);
+        writeCheckouts([...others, event]);
+      }
+      return;
     }
     deliver(name, referral ? { ...attribution, ...props } : props);
   } catch {

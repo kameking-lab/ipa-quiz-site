@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import Link from "@/components/navigation/IntentLink";
+import { PracticeDailyLimit } from "@/components/quiz/PracticeTransition";
 import { QuizPlayer } from "@/components/quiz/QuizPlayer";
 import { QuestionSkeleton } from "@/components/quiz/QuestionSkeleton";
 import { QualificationSelect } from "@/components/qualifications/QualificationSelect";
@@ -11,7 +12,8 @@ import { quizBackHref } from "@/lib/questions/practice-session";
 import type { Question } from "@/lib/questions/types";
 import { readSettings } from "@/lib/storage/settings";
 import { EXAM_LABELS, examLabel } from "@/lib/utils";
-import { fetchPracticeBatch, fetchPracticeQuestion, PracticeRequestError } from "@/lib/billing/guest-client";
+import { takeReturnedLimit } from "@/lib/billing/quiz-return";
+import { fetchPracticeBatch, fetchPracticeQuestion, PracticeRequestError, reportPracticeLimit } from "@/lib/billing/guest-client";
 
 type DueEntry = Pick<Question, "id" | "exam"> | Question;
 type DueQueue = { questions: DueEntry[]; seenCount: number; nextReviewDate: string | null };
@@ -34,7 +36,9 @@ function DueQuestion({ entry, ...player }: { entry: DueEntry } & Omit<ComponentP
     <div data-pull-refresh-disabled hidden={typeof value === "string"}>
       <QuizPlayer {...player} question={typeof value === "object" ? value : null} managesPracticeGrant={!("question" in entry)} />
     </div>
-    {value === "daily_limit" && <><p role="alert">今日の無料演習の上限に達しました。</p>
+    {value === "daily_limit" && <>
+      <PracticeDailyLimit exam={entry.exam} resumeHref={`/review?${new URLSearchParams({ exam: entry.exam, question: entry.id })}`}
+        onUnlocked={() => setRetry(n => n + 1)} />
       {player.index + 1 < player.total && <button className="study-link" onClick={player.onNext}>次の復習問題へ</button>}</>}
     {value === "unavailable" && <><p role="alert">復習問題を読み込めませんでした</p>
       <button className="study-link" onClick={() => { setLoaded(undefined); setRetry(n => n + 1); }}>再読み込み</button></>}
@@ -47,10 +51,15 @@ export function DueReview({ initialExam, returnTo }: { initialExam: string; retu
   const [revision, setRevision] = useState(0);
   const [queue, setQueue] = useState<DueQueue | "daily_limit" | null>();
   const [index, setIndex] = useState(0);
+  const resumeQuestion = useRef<string | null>(null);
   const reviewed = useRef(new Set<string>());
   const knownExam = !exam || Object.hasOwn(EXAM_LABELS, exam);
   useEffect(() => {
     if (!knownExam) return;
+    const returned = takeReturnedLimit();
+    if (returned?.pathname === "/review" && returned.searchParams.get("exam") === exam) {
+      resumeQuestion.current = returned.searchParams.get("question");
+    }
     const controller = new AbortController();
     setQueue(undefined);
     setIndex(0);
@@ -64,11 +73,18 @@ export function DueReview({ initialExam, returnTo }: { initialExam: string; retu
       if (!response.ok) {
         const body = await response.json().catch(() => null);
         if (body?.error !== "daily_limit") throw new Error("review_unavailable");
-        if (!controller.signal.aborted) setQueue("daily_limit");
+        if (!controller.signal.aborted) {
+          reportPracticeLimit(body.access, "denied");
+          setQueue("daily_limit");
+        }
         return;
       }
       const result: DueQueue = await response.json();
       if (controller.signal.aborted) return;
+      // Keep the new queue and its normal grants, but put the blocked ID first.
+      const resumeIndex = result.questions.findIndex(q => q.id === resumeQuestion.current);
+      resumeQuestion.current = null;
+      if (resumeIndex > 0) result.questions.unshift(...result.questions.splice(resumeIndex, 1));
       if (!exam) setChoices([...new Set(result.questions.map(q => q.exam))]);
       if (result.questions.length) startSession("review");
       setQueue(result);
@@ -91,7 +107,8 @@ export function DueReview({ initialExam, returnTo }: { initialExam: string; retu
       }} />}
     {!knownExam ? <p role="alert">指定された資格を確認できません。復習する資格を選んでください。</p>
       : queue === undefined ? <div role="status"><span className="sr-only">復習問題を読み込み中…</span><QuestionSkeleton /></div>
-      : queue === "daily_limit" ? <p role="alert">今日の無料演習の上限に達しました。</p>
+      : queue === "daily_limit" ? <PracticeDailyLimit exam={exam} resumeHref={exam ? `/review?exam=${encodeURIComponent(exam)}` : "/review"}
+          onUnlocked={() => setRevision(n => n + 1)} />
       : queue === null ? <><p role="alert">復習問題を読み込めませんでした</p><button className="study-link" onClick={() => setRevision(n => n + 1)}>再読み込み</button></>
       : queue.questions.length ? <DueQuestion key={exam} quiet mode="review" exam={exam || queue.questions[index].exam}
           entry={queue.questions[index]} index={index} total={queue.questions.length}

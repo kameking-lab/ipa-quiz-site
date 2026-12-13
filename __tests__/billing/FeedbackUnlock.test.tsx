@@ -6,7 +6,7 @@ import { FeedbackUnlock } from "@/components/quiz/FeedbackUnlock";
 import { PracticeDailyLimit } from "@/components/quiz/PracticeTransition";
 beforeEach(() => { window.history.replaceState({}, "", "/quiz"); vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", ""); vi.clearAllMocks(); sessionStorage.clear(); });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
-it("waits for both the official date and signup availability before showing the offer copy", async () => {
+it("shows both exits immediately and adds the official date and terms without a second view", async () => {
   let finish!: (response: Response) => void;
   let finishSignups!: (response: Response) => void;
   vi.stubGlobal("fetch", vi.fn((url: string) => url === "/api/exam-schedule/kaigo"
@@ -14,16 +14,30 @@ it("waits for both the official date and signup availability before showing the 
     : url === "/api/billing/exam-signups" ? new Promise<Response>(resolve => { finishSignups = resolve; })
     : Promise.resolve(Response.json({ eligible: false }))));
   render(<PracticeDailyLimit exam="kaigo" resumeHref="/quiz?exam=kaigo&question=q1" />);
-  expect(screen.queryByRole("heading")).toBeNull();
-  expect(screen.queryByText(/今日の無料/)).toBeNull();
+  expect(screen.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
+  expect(screen.getByText("介護福祉士")).toBeVisible();
+  const plan = screen.getByRole("link", { name: "月額プランで続きを解く" });
+  expect(plan).toHaveClass("min-h-12", "w-full");
+  expect(screen.getByRole("link", { name: "明日また無料で10問" })).toBeVisible();
+  expect(screen.queryByText("試験日で自動終了")).toBeNull();
+  expect(capture).toHaveBeenCalledWith("practice_limit_viewed", { freeDaily: 10, platform: "web", exam_date_known: false });
   await act(async () => finish(Response.json({ sessions: [{
     qualificationId: "kaigo", id: "fixture", label: "公式日程のテスト", examDate: "2099-01-31", scheduleStatus: "official",
     sourceUrl: "https://example.invalid/exam",
   }] })));
-  expect(screen.queryByRole("heading")).toBeNull();
+  expect(screen.getByText("公式試験日 1月31日")).toBeVisible();
+  expect(screen.queryByText("試験日で自動終了")).toBeNull();
   await act(async () => finishSignups(Response.json({ open: true })));
-  expect(screen.getByText("1月31日の試験後に自動終了できます。")).toBeVisible();
+  expect(screen.getByText("試験日で自動終了")).toBeVisible();
+  expect(screen.getByText(/解説.*AIに質問/)).toBeVisible();
+  expect(screen.getByRole("link", { name: "月額プランで続きを解く" })).toBe(plan);
+  expect(capture.mock.calls.filter(([event]) => event === "practice_limit_viewed")).toHaveLength(1);
   expect(screen.getByText("何問でも解けて、広告なし。")).toBeVisible();
+  plan.addEventListener("click", event => event.preventDefault());
+  fireEvent.click(plan);
+  expect(capture).toHaveBeenCalledWith("practice_upgrade_clicked", expect.objectContaining({
+    exam_date_known_at_view: false, exam_date_known: true,
+  }));
 });
 it("puts the plan first and the feedback bonus second, accepts multiple choices, and resumes only after storage success", async () => {
   const resume = vi.fn();
