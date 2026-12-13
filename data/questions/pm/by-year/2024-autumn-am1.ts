@@ -22,7 +22,7 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "ウ": "学習モデルの汎化性能を高めるために、単一のモデルで関連する複数の課題を学習することによって、課題間に共通する要因を獲得する。",
       "エ": "学習モデルの汎化性能を評価するために、データを複数のグループに分割し、一部を学習に残りを評価に使い、順にグループを入れ替えて学習と評価を繰り返す。"
     },
-    "answer": "イ",
+    "answer": "エ",
     "explanation": "教師あり学習では、正解付きの例から見分け方を学びます。初めて見る例でも答えられる力を汎化性能といいます。例えば例を5組に分け、毎回4組を練習に、残り1組を試験に使います。試験にする組を交代させて5回評価し、その結果をまとめます。分け方1回だけに評価が左右されにくいこの方法が、エの交差検証です。",
     "choiceExplanations": {
       "ア": "モデルが複雑になるほど不利にする項を加えるのは、正則化です。練習例だけに合わせすぎるのを抑える手段です。",
@@ -31,7 +31,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "データをグループに分け、学習に使わなかった組で評価します。評価用の組を交代して学習からやり直すのが交差検証です。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -61,7 +62,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "「CBA+×」は、まずBとAを足して、その結果をCと掛けます。元の式で先に行うのはBとCの掛け算です。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -91,7 +93,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "nが差の倍数だと、差の方がnより小さくても成り立ちます。n = 10、a = 3、b = 1 では、10は2の倍数でも余りは別です。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -121,7 +124,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "0.95はキャッシュで見つかる割合であり、時間の比ではありません。その95％の処理では高速なキャッシュを使います。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -151,7 +155,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "セッションを共有するので、別のサーバが利用者とのやり取りの状態を引き継げます。1台が故障してもサービスを継続できる構成です。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -181,7 +186,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "同じ大きさの枠にページを入れるので、枠と枠の間に使えない小さな隙間はできません。ページの中に使わない分が残ることはあります。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -211,7 +217,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "字句解析は、入力の文字列をキーワード、名前、数値、記号などのまとまりに切り分けます。解析の最初に行います。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -235,7 +242,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
     "answer": "ウ",
     "explanation": "アクチュエーターは、電気、油圧、空圧などのエネルギー源を、回転運動や直線運動といった物理的な動き、あるいは力へと変換する装置です。制御システムからの指令を受けて、機械を実際に動かす役割を担い、モーターやソレノイドバルブなどが典型的な例です。",
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public",
     "choiceExplanations": {
       "ア": "目標値とセンサーから得た制御量を比べ、差がなくなるように操作量を決めて出力するのは、制御器（コントローラー）の役割です。アクチュエーターは、制御器が出した操作量を受け取り、実際の動きに変える側の装置です。",
@@ -271,7 +279,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "350Mビット/秒なら、圧縮しないデータの 800 × 600 × 24 × 30 = 345,600,000 ビット/秒に近くなります。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -285,7 +294,7 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
     "category": "データベース",
     "topicTags": [],
     "difficulty": 3,
-    "question": "化粧品の製造を行っているA社では、販売代理店を通じて商品販売を行っている。今後の販売戦略に活用するために、次の三つの表を設計した。これらの表を用いるだけでは得ることのできない情報はどれか。",
+    "question": "化粧品の製造を行っているA社では、販売代理店を通じて商品販売を行っている。今後の販売戦略に活用するために、次の三つの表を設計した。これらの表を用いるだけでは得ることのできない情報はどれか。\n\n| 表 | 項目 |\n|---|---|\n| 顧客 | 顧客ID、氏名、性別、生年月日 |\n| 販売代理店別日別販売 | 販売代理店ID、日付、商品ID、販売数量 |\n| 商品購入 | 顧客ID、販売代理店ID、商品ID、購入数量 |",
     "choices": {
       "ア": "商品ごとの販売数量の日別差異",
       "イ": "性別ごとの売れ筋商品",
@@ -301,7 +310,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "代理店ごとの売れ筋は、販売表を代理店IDと商品IDで分けて販売数量を足すと分かります。購入者も日付も必要ありません。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -331,7 +341,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "別名を登録するのはCNAMEレコードです。NSレコードは、その範囲の名前の情報を管理するサーバを指定します。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -361,7 +372,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "pingは、相手が通信に応答するかを調べるものです。通信でARPの情報が更新される場合はありますが、pingの表示からMACは分かりません。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -391,7 +403,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "本物のメールアカウントを他人が使う事例です。ディープウェブという言葉が出ても、AIによる声や画像の加工は含まれていません。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -421,7 +434,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "セキュリティ製品の種類を見分ける番号としています。CVEは製品の分類ではなく、具体的な弱点を参照するために使います。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -451,7 +465,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "外からサーバに届く問合せの受付を制限しています。サーバ自身が送った問合せへの返事が本物かを判断する対策とは別です。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -475,7 +490,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
     "answer": "ア",
     "explanation": "エクスプロイトコードは「攻撃コード」とも呼ばれ、ソフトウェアやシステムのセキュリティ上の脆弱性を悪用して、本来意図されていない動作を引き起こしたり、不正なアクセスを行ったりするためのプログラムです。セキュリティの研究者などが脆弱性の検証や概念実証のために作成することもあります。",
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public",
     "choiceExplanations": {
       "ア": "エクスプロイトコードは、ソフトウェアの脆弱性を突いて、不正なコード実行や権限昇格など本来意図しない動作を起こさせる攻撃コードです。悪用もできますが、パッチ適用前後に脆弱性が実際に再現するかを確かめる検証や、ペネトレーションテストにも使われます。",
@@ -499,7 +515,7 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
     "choices": {
       "ア": "ソフトウェアに障害が発生してから1時間以内に、利用者が使用できること",
       "イ": "ソフトウェアの使用方法を、利用者が1時間以内に習得できること",
-      "ウ": "利用者から要望のある機能の改善を、1週間以内に完了すること",
+      "ウ": "利用者から要望のある機能の改善を、1週間以内に完了できること",
       "エ": "利用者の使用したい機能が、100%提供できていること"
     },
     "answer": "イ",
@@ -511,7 +527,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "必要な機能を100％そろえるのは、機能が目的を満たすかの目標です。機能がそろっていても、使い方が難しい場合があります。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -535,7 +552,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
     "answer": "ウ",
     "explanation": "スコープ管理は、プロジェクトの成果物や作業範囲を定義し、その範囲が逸脱しないよう監視・制御するプロセスです。計画していた外部システムとの連携作業を、外部要因によって別プロジェクトに移管することは、当初のプロジェクトスコープを変更・調整する活動に該当します。",
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public",
     "choiceExplanations": {
       "ア": "開発ツールの教育が不十分だったため教育期間を2日延長するのは、要員の能力開発に関わる資源（チーム）のマネジメントや、日程調整の活動です。プロジェクトで行う作業の範囲そのものは変わっていません。",
@@ -571,7 +589,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "設計が終わった部品から開発を始めると、他の部品の設計と開発の一部が重なります。この前倒しがファストトラッキングです。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -601,7 +620,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "中断から1日以内に戻すのはRTOです。復旧するのは重要なサービスだけと範囲も決めているので、こちらはRLOです。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -625,7 +645,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
     "answer": "ア",
     "explanation": "ウォークスルー法は、業務プロセスや情報システム内のデータ処理の流れを、生成から活用までを実際に追跡し、組み込まれたコントロールの有効性を確認する監査技法です。書面上の追跡だけでなく、実際の運用状況の観察やインタビューも含まれます。",
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public",
     "choiceExplanations": {
       "ア": "ウォークスルー法は、データの生成・入力・処理・出力・活用までの流れと、そこに組み込まれたコントロールを、書面上で、又は実際に追跡して、手続やコントロールが実在し機能しているかを確かめる監査技法です。",
@@ -661,7 +682,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "調査しきれなかった項目を追加で確認する作業です。すでに報告して提案した改善を監査人が確認する活動とは区別します。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -685,7 +707,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
     "answer": "イ",
     "explanation": "DX推進指標においてITシステムに求められる要素は、ビジネス環境の変化に迅速に適応し、新たなサービスを速やかに提供できる俊敏性（アジリティ）が重要とされています。そのため、環境変化への迅速な対応とデリバリースピードに対応できるITシステムであることが経営者が確認すべき事項です。",
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public",
     "choiceExplanations": {
       "ア": "ITシステムの全体設計や協働できるベンダーの選定を担う人材の育成・確保は、DX推進指標では、ITシステムを構築するための体制・人材に関する確認事項です。ITシステムそのものが備えるべき“ITシステムに求められる要素”には含まれません。",
@@ -705,7 +728,7 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
     "category": "経営戦略",
     "topicTags": [],
     "difficulty": 3,
-    "question": "BPRによって業務を見直した場合、これまで従業員5人で年間計9,000時間掛かっていた業務が7,000時間で実現可能なことと、その7,000時間のうちの2,000時間分の業務は外部委託が可能なことが分かった。この結果を基にBPRを実施した次のシナリオaからdのうち、当該部門において、年間当たりの金額面の効果が最も高いものはどれか。なお、いずれのシナリオも年初から実施することとし、条件に記載した時間や費用以外は考慮しないものとする。\n[条件]\n(1) 年間計9,000時間の内訳は従業員1人当たり1,800時間とする。\n(2) 従業員1人当たりの年間の人件費は600万円とする。\n(3) 外部委託が可能な 2,000時間分の業務を、外部委託した場合の年間費用は 700万円とする。外部委託の契約は1年単位で年間費用の700万円は固定である。\n(4) 従業員の空いた時間は別の付加価値業務が行えるようになり、従業員 1人につき100時間当たり20万円の利益を得ることができる。\n(5) 従業員4人で当該業務を行う場合は、残り1人は他部門に異動する。当該部門では、1人分の人件費の削減効果だけを考慮する。\n(6) BPR実施後、当該業務に関わらない従業員の人件費は金額面の効果とみなす。",
+    "question": "BPRによって業務を見直した場合、これまで従業員5人で年間計9,000時間掛かっていた業務が7,000時間で実現可能なことと、その7,000時間のうちの2,000時間分の業務は外部委託が可能なことが分かった。この結果を基にBPRを実施した次のシナリオaからdのうち、当該部門において、年間当たりの金額面の効果が最も高いものはどれか。なお、いずれのシナリオも年初から実施することとし、条件に記載した時間や費用以外は考慮しないものとする。\n[条件]\n(1) 年間計9,000時間の内訳は従業員1人当たり1,800時間とする。\n(2) 従業員1人当たりの年間の人件費は600万円とする。\n(3) 外部委託が可能な 2,000時間分の業務を、外部委託した場合の年間費用は 700万円とする。外部委託の契約は1年単位で年間費用の700万円は固定である。\n(4) 従業員の空いた時間は別の付加価値業務が行えるようになり、従業員 1人につき100時間当たり20万円の利益を得ることができる。\n(5) 従業員4人で当該業務を行う場合は、残り1人は他部門に異動する。当該部門では、1人分の人件費の削減効果だけを考慮する。\n(6) BPR実施後、当該業務に関わらない従業員の人件費は金額面の効果とみなす。\n\n| シナリオ | 当該業務を行う従業員数 | 外部委託 |\n|---|---|---|\n| a | 4人 | する |\n| b | 4人 | しない |\n| c | 5人 | する |\n| d | 5人 | しない |",
     "choices": {
       "ア": "シナリオa",
       "イ": "シナリオb",
@@ -721,7 +744,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "dは5人で委託しません。空きは 9,000 − 7,000 = 2,000 時間です。人件費は減らず、空きによる利益400万円が効果です。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -751,7 +775,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "ユースケース図は、利用者などがシステムに何をできるかを整理します。作業の分岐や同時に進む順序を詳しく表す図ではありません。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -775,7 +800,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
     "answer": "ウ",
     "explanation": "コ・クリエーション戦略は、企業が顧客や外部パートナーと共同で価値を創造するアプローチです。商品やサービスの開発だけでなく、顧客がそれらを通じて得られる経験そのものまでを含めて共創し、差別化可能な価値を生み出すことを目指します。",
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public",
     "choiceExplanations": {
       "ア": "営業部門と製造部門の協働は社内の連携にとどまります。しかも自前主義を徹底する戦略は、外部の顧客やパートナーと価値を共に創るコ・クリエーション（共創）とは正反対の考え方です。",
@@ -805,7 +831,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
     "answer": "ウ",
     "explanation": "「ダーウィンの海」とは、事業化された製品が市場に投入された後、激しい競合との競争を勝ち抜き、産業として定着するまでの困難な段階を指します。研究、開発、事業化といった前段階の障壁である「死の谷」や「魔の川」とは区別されます。",
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public",
     "choiceExplanations": {
       "ア": "キャズムは、新製品が市場に広がる過程で、アーリーアダプターからアーリーマジョリティへ移る間にある深い溝を指します。顧客層の違いから生じる普及の障壁であり、研究→開発→事業化→産業化という段階の区分に基づく用語ではありません。",
@@ -825,7 +852,7 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
     "category": "データベース",
     "topicTags": [],
     "difficulty": 3,
-    "question": "構成表の製品Aを300個出荷しようとするとき、部品bの正味所要量は何個か。ここで、A, a, b, c の在庫量は在庫表のとおりとする。また、他の仕掛残,注文残,引当残などはないものとする。",
+    "question": "構成表の製品Aを300個出荷しようとするとき、部品bの正味所要量は何個か。ここで、A, a, b, c の在庫量は在庫表のとおりとする。また、他の仕掛残,注文残,引当残などはないものとする。\n\n構成表（単位：個）\n| 品名 | 構成部品 a | 構成部品 b | 構成部品 c |\n|---|---|---|---|\n| A | 3 | 2 | 0 |\n| a | ／ | 1 | 2 |\n\n在庫表（単位：個）\n| 品名 | 在庫量 |\n|---|---|\n| A | 100 |\n| a | 100 |\n| b | 300 |\n| c | 400 |",
     "choices": {
       "ア": "200",
       "イ": "600",
@@ -841,7 +868,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "1,500個は、Aを300個すべて作ると仮定し、直接2個、aを通して3個のbを全部数えた値です。各段階の在庫を考慮していません。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -871,7 +899,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "先に事業戦略を作って経営戦略に分けるとしており、順番が逆です。会社全体の方針を各事業の方針に展開します。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   },
   {
@@ -901,7 +930,8 @@ export const PM_QUESTIONS_2024_AUTUMN_AM1: Question[] = [
       "エ": "A社が出した仕事の指示についての苦情です。派遣元と連携しながら、指示を出す派遣先A社も苦情に対応する必要があります。"
     },
     "hasImage": false,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_2/2024h06a_pm_am1_qs.pdf",
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf",
     "license": "IPA-public"
   }
 ];
