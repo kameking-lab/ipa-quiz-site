@@ -3,7 +3,7 @@
 
 import * as React from "react";
 import { SiteAnchor } from "@/components/navigation/SiteLink";
-import { cachedQuestionPaths } from "@/lib/pwa/question-cache";
+import { cachedQuestionPaths, isOfflineDocument, watchConnectivity } from "@/lib/pwa/question-cache";
 import { WifiOff, BookmarkCheck, History } from "lucide-react";
 import { createHistoryStore } from "@/lib/storage/history";
 import { getAllBookmarks } from "@/lib/storage/bookmarks";
@@ -28,7 +28,7 @@ export function OfflineHome({ bootstrap }: { bootstrap: string }) {
 
     function refresh() {
       const current = ++generation;
-      setOnline(navigator.onLine);
+      setOnline(!isOfflineDocument());
       const saved = readOfflineQuestions();
       const last = readLastQuestion();
       const stars = [...new Set([...history.getStarredIds(), ...getAllBookmarks().map(row => row.questionId)])];
@@ -49,13 +49,11 @@ export function OfflineHome({ bootstrap }: { bootstrap: string }) {
 
     refresh();
     window.addEventListener("pageshow", refresh);
-    window.addEventListener("online", refresh);
-    window.addEventListener("offline", refresh);
+    const unsubscribe = watchConnectivity(refresh);
     return () => {
       generation++;
       window.removeEventListener("pageshow", refresh);
-      window.removeEventListener("online", refresh);
-      window.removeEventListener("offline", refresh);
+      unsubscribe();
     };
   }, []);
 

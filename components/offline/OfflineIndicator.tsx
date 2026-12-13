@@ -2,23 +2,20 @@
 
 import * as React from "react";
 import { SiteAnchor } from "@/components/navigation/SiteLink";
+import { checkFallbackRecovery, isOfflineDocument, watchConnectivity } from "@/lib/pwa/question-cache";
 import { WifiOff } from "lucide-react";
 
 export function OfflineIndicator() {
   const [offline, setOffline] = React.useState(false);
 
   React.useEffect(() => {
-    if (typeof navigator === "undefined") return;
-    setOffline(!navigator.onLine);
-    const on = () => setOffline(false);
-    const off = () => setOffline(true);
-    window.addEventListener("online", on);
-    window.addEventListener("offline", off);
-    return () => {
-      window.removeEventListener("online", on);
-      window.removeEventListener("offline", off);
-    };
+    setOffline(isOfflineDocument());
+    return watchConnectivity(setOffline);
   }, []);
+
+  React.useEffect(() => {
+    if (offline) return checkFallbackRecovery();
+  }, [offline]);
 
   if (!offline) return null;
 

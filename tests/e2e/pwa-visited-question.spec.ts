@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "./helpers/fixtures";
+import { requiredQuestionScripts } from "./helpers/question-chunks";
 import { LS_KEYS } from "../../lib/storage/keys";
 
 async function waitForSaved(page: Page, path: string) {
@@ -63,16 +64,19 @@ test("grades two saved questions after optional chunks are evicted and hides an 
   const figure = "/questions/ipa-archive/2023r05h_ap_am-q2.webp";
   await context.setOffline(true);
   // Drop JS absent from both documents (including idle-only chunks).
-  await page.evaluate(async paths => {
-    const html = (await Promise.all(paths.map(async path => (await caches.match(path))!.text()))).join("");
+  const documents = await page.evaluate(paths =>
+    Promise.all(paths.map(async path => (await caches.match(path))!.text())), paths);
+  await page.evaluate(async scripts => {
+    const required = new Set(scripts);
     for (const name of (await caches.keys()).filter(n => n.startsWith("ipa-quiz-static-"))) {
       const cache = await caches.open(name);
       for (const request of await cache.keys()) {
-        const file = new URL(request.url).pathname.split("/").pop()!;
-        if (file.endsWith(".js") && !html.includes(file)) await cache.delete(request);
+        const { pathname } = new URL(request.url);
+        if (pathname.endsWith(".js") && !required.has(pathname)) await cache.delete(request);
       }
     }
-  }, paths);
+  }, requiredQuestionScripts(documents));
+  for (const path of paths) await waitForSaved(page, path);
   const cold = await context.newPage();
   await cold.goto(paths[0]);
   for (const [i,path] of paths.entries()) {

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { createInlinedDataReadableStream } from "next/dist/server/app-render/use-flight-response";
 import { describe, expect, it, vi } from "vitest";
+import { requiredQuestionScripts } from "../../tests/e2e/helpers/question-chunks";
 
 const origin = "https://pwa.test";
 const source = readFileSync("lib/pwa/sw.js", "utf8");
@@ -36,10 +37,12 @@ function worker(version = "build-2") {
     listeners[name]({ waitUntil: (promise: Promise<unknown>) => waits.push(promise) });
     await Promise.all(waits);
   }
-  async function request(path: string, mode = "navigate", headers?: HeadersInit, referrer?: string) {
+  async function request(path: string, mode = "navigate", headers?: HeadersInit, referrer?: string, client = "") {
     const waits: Promise<unknown>[] = [];
     let result: Promise<Response> | undefined;
     listeners.fetch({
+      clientId: mode === "navigate" ? "" : client,
+      resultingClientId: mode === "navigate" ? client : "",
       request: { url: `${origin}${path}`, method: "GET", mode, headers: new Headers(headers), referrer },
       waitUntil: (promise: Promise<unknown>) => waits.push(promise),
       respondWith: (response: Promise<Response>) => { result = response; },
@@ -157,6 +160,9 @@ describe("build-versioned service worker", () => {
     const w = worker();
     vi.spyOn(w.caches, "open").mockRejectedValue(new Error("quota"));
     expect(await (await w.request("/"))?.text()).toBe("new HTML");
+    vi.spyOn(w.caches, "keys").mockRejectedValue(new Error("storage disabled"));
+    w.fetch.mockResolvedValueOnce(new Response("image"));
+    expect(await (await w.request("/image.png", "cors", undefined, origin + question, "tab"))?.text()).toBe("image");
   });
 
   it("bounds RSC variants of the home page while retaining the offline shell", async () => {
@@ -233,6 +239,29 @@ const saveQuestion = (w: ReturnType<typeof worker>) => message(w,{type:"SAVE_QUE
 const css = () => new Response("body{}",{headers:{"Content-Type":"text/css"}});
 const js = () => new Response("grade()",{headers:{"Content-Type":"application/javascript"}});
 
+it("marks only offline navigations to saved questions and the offline shell", async () => {
+  const w = worker();
+  const shell = "<!DOCTYPE html><html lang=\"ja\"><body>演習</body></html>";
+  const html = shell.replace("演習", await documentResponse([]).text());
+  const page = (body: string) => new Response(body, {
+    headers: { "Content-Type": "text/html", "Content-Encoding": "gzip", "Content-Length": "123" },
+  });
+  w.fetch.mockResolvedValueOnce(page(shell));
+  await w.lifecycle("install");
+  w.fetch.mockResolvedValueOnce(page(html)).mockResolvedValueOnce(css()).mockResolvedValueOnce(js());
+  await saveQuestion(w);
+  w.fetch.mockResolvedValueOnce(page(html));
+  expect(await (await w.request(question))?.text()).toBe(html);
+  w.fetch.mockRejectedValue(new Error("offline"));
+  for (const path of [question, "/offline", "/unvisited"]) {
+    const response = await w.request(path);
+    expect(await response?.text()).toBe((path === question ? html : shell).replace("<html ", "<html data-offline-document "));
+    expect(response?.headers.has("content-encoding")).toBe(false);
+    expect(response?.headers.has("content-length")).toBe(false);
+  }
+  expect(await (await (await w.caches.open("ipa-quiz-content-build-2")).match(question))?.text()).toBe(html);
+});
+
 it("requires a grading chunk split across Next Flight scripts before publishing and after eviction", async () => {
   const w = worker();
   const stream = new ReadableStream<Uint8Array>({
@@ -248,6 +277,7 @@ it("requires a grading chunk split across Next Flight scripts before publishing 
   const html = await documentResponse([]).text() + flight;
   const page = () => new Response(html, { headers: { "Content-Type": "text/html" } });
   const chunk = "/_next/static/immutable/chunks/answer.js";
+  expect(requiredQuestionScripts([html])).toEqual(["/_next/static/grade.js", chunk]);
   w.fetch.mockResolvedValueOnce(page()).mockResolvedValueOnce(css()).mockResolvedValueOnce(js())
     .mockRejectedValueOnce(new Error("missing grading chunk"));
   await saveQuestion(w);
@@ -256,7 +286,17 @@ it("requires a grading chunk split across Next Flight scripts before publishing 
   w.fetch.mockResolvedValueOnce(page()).mockResolvedValueOnce(css()).mockResolvedValueOnce(js()).mockResolvedValueOnce(js());
   await saveQuestion(w);
   expect(await checkQuestion(w)).toEqual([question]);
-  expect(await (await w.caches.open("ipa-quiz-static-build-2")).delete(chunk)).toBe(true);
+  const cache = await w.caches.open("ipa-quiz-static-build-2");
+  const optional = "/_next/static/immutable/chunks/idle.js";
+  await cache.put(optional, js());
+  const required = new Set(requiredQuestionScripts([html]));
+  for (const request of await cache.keys()) {
+    const { pathname } = new URL(request.url);
+    if (pathname.endsWith(".js") && !required.has(pathname)) await cache.delete(request);
+  }
+  expect(await cache.match(optional)).toBeUndefined();
+  expect(await checkQuestion(w)).toEqual([question]);
+  expect(await cache.delete(chunk)).toBe(true);
   expect(await checkQuestion(w)).toEqual([]);
 });
 
@@ -317,6 +357,31 @@ it.each([
   expect(await cache.delete(chunk)).toBe(true);
   expect(await checkQuestion(w)).toEqual([]);
   expect(await (await w.request(question))?.text()).toBe("new HTML");
+});
+
+it("pins lazy figures to the offline client across recovery and a new save in another tab", async () => {
+  const w = worker();
+  const url = "/answer.svg";
+  const image = (edition: string) => new Response(edition, { headers: { "Content-Type": "image/svg+xml" } });
+  const load = (client: string) => w.request(url, "cors", undefined, origin + question, client);
+  w.fetch.mockResolvedValueOnce(documentResponse([url])).mockResolvedValueOnce(css())
+    .mockResolvedValueOnce(js()).mockResolvedValueOnce(image("old figure"));
+  await saveQuestion(w);
+  w.fetch.mockRejectedValueOnce(new Error("offline"));
+  expect(await (await w.request(question, "navigate", undefined, undefined, "saved-tab"))?.text()).toContain("問題と解説");
+
+  w.fetch.mockImplementation(async () => image("online figure"));
+  expect(await (await load("saved-tab"))?.text()).toBe("old figure");
+  expect(await (await load("online-tab"))?.text()).toBe("online figure");
+  w.fetch.mockResolvedValueOnce(documentResponse([url])).mockResolvedValueOnce(image("new figure"));
+  await saveQuestion(w);
+  w.fetch.mockRejectedValueOnce(new Error("offline"));
+  await w.request(question, "navigate", undefined, undefined, "new-tab");
+  expect(await (await load("new-tab"))?.text()).toBe("new figure");
+  expect(await (await load("saved-tab"))?.text()).toBe("old figure");
+  expect(await (await w.caches.open("ipa-quiz-figures-build-2")).delete(url)).toBe(true);
+  expect((await load("saved-tab"))?.type).toBe("error");
+  expect(await (await load("new-tab"))?.text()).toBe("new figure");
 });
 
 it.each(["figure", "HTML"])("keeps the previous document and both figures on a %s write failure", async failure => {

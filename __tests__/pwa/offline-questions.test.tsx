@@ -1,10 +1,11 @@
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { OfflineHome } from "@/components/offline/OfflineHome";
 import { offlineBootstrap } from "@/lib/pwa/offline-bootstrap";
 import { LS_KEYS } from "@/lib/storage/keys";
 import { saveOfflineQuestions } from "@/lib/storage/offline-questions";
-import { OfflineStudyLink } from "@/components/offline/RememberOfflineQuestion";
+import { OfflineStudyLink, RememberOfflineQuestion } from "@/components/offline/RememberOfflineQuestion";
+import { OfflineIndicator } from "@/components/offline/OfflineIndicator";
 
 const ready = { id:"ap-1", exam:"ap", href:"/q/ap/2024-spring/am/q1", label:"応用情報 問1" } as const;
 const missing = { ...ready, id:"ap-2", href:"/q/ap/2024-spring/am/q2", label:"応用情報 問2" };
@@ -14,9 +15,13 @@ beforeEach(()=>{
   localStorage.setItem(LS_KEYS.lastQuestion,JSON.stringify({exam:"ap",year:2024,season:"spring",session:"am",qNumber:2,answeredAt:1}));
   localStorage.setItem(LS_KEYS.history,JSON.stringify({entries:[],starredIds:[ready.id,missing.id]}));
   vi.spyOn(navigator,"onLine","get").mockReturnValue(false);
-  Object.defineProperty(navigator,"serviceWorker",{configurable:true,value:{controller:{
-    postMessage:({paths}:{paths:string[]},[port]:MessagePort[])=>{port.postMessage(paths.filter(p=>p===ready.href));port.close();},
-  }}});
+  Object.defineProperty(navigator, "serviceWorker", { configurable: true, value: Object.assign(new EventTarget(), {
+    controller: { postMessage: ({ paths }: { paths?: string[] }, ports?: MessagePort[]) => {
+      if (!paths || !ports) return;
+      ports[0].postMessage(paths.filter(path => path === ready.href));
+      ports[0].close();
+    } },
+  }) });
 });
 afterEach(()=>{
   vi.restoreAllMocks();
@@ -24,6 +29,51 @@ afterEach(()=>{
   localStorage.clear();
   cleanup();
   document.body.replaceChildren();
+  document.documentElement.removeAttribute("data-offline-document");
+});
+
+it("uses the worker fallback in a new tab even if the browser still reports online", async () => {
+  vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("offline"));
+  vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
+  document.documentElement.setAttribute("data-offline-document", "");
+  render(<>
+    <OfflineStudyLink href={missing.href} className="study-link">次の問題へ</OfflineStudyLink>
+    <OfflineIndicator />
+  </>);
+  expect(screen.getByText("オフライン中")).toBeVisible();
+  expect(screen.getByRole("link", { name: "保存した問題へ" })).toHaveAttribute("href", "/offline");
+  fireEvent(window, new Event("online"));
+  expect(screen.queryByText("オフライン中")).toBeNull();
+  expect(screen.getByRole("link", { name: "次の問題へ" })).toHaveAttribute("href", missing.href);
+});
+
+it("resumes indicators, navigation and saving on network recovery without an online event", async () => {
+  vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
+  const request = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(new Response("", { status: 503 }))
+    .mockResolvedValue(Response.json({ start_url: "/" }));
+  const send = vi.spyOn(navigator.serviceWorker.controller!, "postMessage");
+  const saves = () => send.mock.calls.filter(([data]) => data.type === "SAVE_QUESTION");
+  document.documentElement.setAttribute("data-offline-document", "");
+  render(<>
+    <OfflineStudyLink href={missing.href} className="study-link">次の問題へ</OfflineStudyLink>
+    <RememberOfflineQuestion link={ready} />
+    <OfflineHome bootstrap="" />
+    <OfflineIndicator />
+  </>);
+  await waitFor(() => expect(screen.getAllByRole("link", { name: ready.label })).toHaveLength(2));
+  expect(request).toHaveBeenCalledWith("/manifest.webmanifest", expect.objectContaining({ cache: "no-store" }));
+  expect(screen.getByText("オフライン中")).toBeVisible();
+  expect(screen.getByText("オフラインモード")).toBeVisible();
+  expect(screen.getByRole("link", { name: "保存した問題へ" })).toBeVisible();
+  expect(saves()).toHaveLength(0);
+  fireEvent(window, new Event("focus"));
+  await screen.findByText("オンラインに復帰しました");
+  expect(document.documentElement).not.toHaveAttribute("data-offline-document");
+  expect(screen.queryByText("オフライン中")).toBeNull();
+  expect(screen.getByRole("link", { name: "次の問題へ" })).toHaveAttribute("href", missing.href);
+  expect(saves()).toEqual([[{ type: "SAVE_QUESTION", path: ready.href }]]);
+  fireEvent(window, new Event("focus"));
+  expect(request).toHaveBeenCalledTimes(2);
 });
 
 it("only links complete questions from the HTML-only first offline launch",async()=>{

@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "@/components/navigation/IntentLink";
 import { SiteAnchor } from "@/components/navigation/SiteLink";
 import type { OfflineQuestionLink } from "@/lib/pwa/offline-questions";
-import { cachedQuestionPaths } from "@/lib/pwa/question-cache";
+import { cachedQuestionPaths, isOfflineDocument, watchConnectivity } from "@/lib/pwa/question-cache";
 import { readOfflineQuestions, saveOfflineQuestions } from "@/lib/storage/offline-questions";
 import { readSettings } from "@/lib/storage/settings";
 
@@ -13,11 +13,15 @@ export function RememberOfflineQuestion({ link }: { link: OfflineQuestionLink })
     if (!readSettings().recordHistory) return;
     saveOfflineQuestions([link], Date.now());
     const save = () => {
-      if (navigator.onLine) navigator.serviceWorker?.controller?.postMessage({type:"SAVE_QUESTION", path:link.href});
+      if (!isOfflineDocument()) navigator.serviceWorker?.controller?.postMessage({type:"SAVE_QUESTION", path:link.href});
     };
     save();
+    const unsubscribe = watchConnectivity(offline => { if (!offline) save(); });
     navigator.serviceWorker?.addEventListener("controllerchange", save);
-    return () => navigator.serviceWorker?.removeEventListener("controllerchange", save);
+    return () => {
+      unsubscribe();
+      navigator.serviceWorker?.removeEventListener("controllerchange", save);
+    };
   }, [link]);
   return null;
 }
@@ -31,7 +35,7 @@ export function OfflineStudyLink({href, previous, children, className}: {
     let generation = 0;
     function update() {
       const current = ++generation;
-      if (navigator.onLine) { setOffline(null); return; }
+      if (!isOfflineDocument()) { setOffline(null); return; }
       setOffline("");
       const adjacent = [...readOfflineQuestions().values()].filter(row => row.href === href);
       void cachedQuestionPaths(adjacent).then(paths => {
@@ -39,12 +43,10 @@ export function OfflineStudyLink({href, previous, children, className}: {
       });
     }
     update();
-    window.addEventListener("online",update);
-    window.addEventListener("offline",update);
+    const unsubscribe = watchConnectivity(update);
     return () => {
       generation++;
-      window.removeEventListener("online",update);
-      window.removeEventListener("offline",update);
+      unsubscribe();
     };
   },[href]);
   if (offline === null) return <Link className={className} href={href} prefetch={false}>{children}</Link>;

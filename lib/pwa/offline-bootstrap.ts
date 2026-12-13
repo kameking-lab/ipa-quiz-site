@@ -1,4 +1,4 @@
-import { cachedQuestionPaths } from "./question-cache";
+import { cachedQuestionPaths, isOfflineDocument } from "./question-cache";
 import { LS_KEYS } from "@/lib/storage/keys";
 
 // An HTML-only install has no copy of the offline page's Next.js chunk yet.
@@ -6,10 +6,10 @@ import { LS_KEYS } from "@/lib/storage/keys";
 export function offlineBootstrap() {
   return `(${showSavedLinks.toString()})(${JSON.stringify([
     LS_KEYS.offlineQuestions, LS_KEYS.history, LS_KEYS.bookmarks, LS_KEYS.lastQuestion,
-  ])}, ${cachedQuestionPaths.toString()});`;
+  ])}, ${cachedQuestionPaths.toString()}, ${isOfflineDocument.toString()});`;
 }
 
-function showSavedLinks([savedKey, historyKey, bookmarksKey, lastKey]: string[], check: typeof cachedQuestionPaths) {
+function showSavedLinks([savedKey, historyKey, bookmarksKey, lastKey]: string[], check: typeof cachedQuestionPaths, offline: typeof isOfflineDocument) {
   const root = document.currentScript?.parentElement;
   if (!root) return;
 
@@ -71,5 +71,5 @@ function showSavedLinks([savedKey, historyKey, bookmarksKey, lastKey]: string[],
     }
   }
 
-  if (!navigator.onLine || location.pathname !== "/offline") void show();
+  if (offline() || location.pathname !== "/offline") void show();
 }
