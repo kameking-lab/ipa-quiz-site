@@ -98,14 +98,25 @@ function makeSnippet(text: string, tokens: string[]): string {
   return (start > 0 ? "…" : "") + flat.slice(start, end) + (end < flat.length ? "…" : "");
 }
 
+function countOccurrences(text: string, token: string): number {
+  if (token.length === 0) return 0;
+  let count = 0;
+  let index = text.indexOf(token);
+  while (index !== -1) {
+    count++;
+    index = text.indexOf(token, index + token.length);
+  }
+  return count;
+}
+
 function scoreQuestion(q: Question, tokens: string[]): number {
   if (tokens.length === 0) return 1;
   const haystackBody = (q.question + " " + (q.explanation ?? "")).toLowerCase();
   const haystackTags = (q.category + " " + q.topicTags.join(" ")).toLowerCase();
   let score = 0;
   for (const t of tokens) {
-    const bodyHits = haystackBody.split(t).length - 1;
-    const tagHits = haystackTags.split(t).length - 1;
+    const bodyHits = countOccurrences(haystackBody, t);
+    const tagHits = countOccurrences(haystackTags, t);
     if (bodyHits || tagHits) {
       score += bodyHits + tagHits * 3;
       continue;
