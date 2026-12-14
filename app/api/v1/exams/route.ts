@@ -9,6 +9,7 @@ export const runtime = "nodejs";
 
 export async function GET(req: Request) {
   const rl = await checkApiRateLimit(req);
+  const headers = { ...buildRateLimitHeaders(rl), "Cache-Control": "private, no-store" };
   if (!rl.ok) {
     return NextResponse.json(
       {
@@ -19,7 +20,7 @@ export async function GET(req: Request) {
             : "1 日あたりのリクエスト上限に達しました。",
         resetAt: rl.resetAt,
       },
-      { status: 429, headers: buildRateLimitHeaders(rl) },
+      { status: 429, headers },
     );
   }
 
@@ -33,13 +34,5 @@ export async function GET(req: Request) {
     }))
     .sort((a, b) => b.questionCount - a.questionCount);
 
-  return NextResponse.json(
-    { exams },
-    {
-      headers: {
-        ...buildRateLimitHeaders(rl),
-        "Cache-Control": "public, max-age=300, stale-while-revalidate=900",
-      },
-    },
-  );
+  return NextResponse.json({ exams }, { headers });
 }

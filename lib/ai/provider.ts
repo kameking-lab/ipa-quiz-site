@@ -64,7 +64,14 @@ export interface LLMProvider {
 
 export type ProviderId = "gemini" | "claude" | "openai" | "mock";
 
-export async function getProvider(preferred?: ProviderId): Promise<LLMProvider> {
+export async function getProvider(preferred?: ProviderId | "copilot"): Promise<LLMProvider> {
+  // Question chat uses its existing Flash adapter regardless of the grading provider.
+  if (preferred === "copilot") {
+    const key = process.env.GEMINI_API_KEY;
+    if (!key) return getProvider("mock");
+    const { createCopilotGeminiProvider } = await import("@/lib/copilot/gemini-flash38");
+    return createCopilotGeminiProvider(key);
+  }
   const envProvider = (process.env.LLM_PROVIDER as ProviderId | undefined) ?? "gemini";
   const id = preferred ?? envProvider;
 

@@ -1,0 +1,339 @@
+[
+  {
+    "id": "zenkou-pc-2026-first-pc-practical-1-q1",
+    "exam": "zenkou-pc",
+    "session": "pc-practical-1",
+    "year": 2026,
+    "season": "first",
+    "qNumber": 1,
+    "sourceExamYear": 2026,
+    "sourceExamSession": "第51回 1級・実技",
+    "officialQuestionLabel": "問1",
+    "subject": "データベース",
+    "category": "データベース",
+    "topicTags": [
+      "データベース",
+      "実技"
+    ],
+    "difficulty": 3,
+    "type": "descriptive",
+    "question": "パン販売システムの表1「syouhin」と表2「siire」を結びつけるキー項目を、それぞれ答えなさい。ZenSQLでは >解答1,解答2 の形式で入力する。",
+    "answer": "s_id, hinban",
+    "officialAnswerNumber": "s_id, hinban",
+    "modelAnswer": ">s_id, hinban",
+    "modelAnswerAuthority": "official",
+    "officialAnswerExample": true,
+    "explanation": "商品表の商品コード s_id と仕入れ表の品番 hinban が同じ商品を指す。zaikosu は在庫数、genka は原価を表す。",
+    "scoringCriteria": "両方正解で10点。",
+    "hasImage": true,
+    "imageUrls": [
+      "/question-assets/zenkou-pc/51-practical-1-schema.webp"
+    ],
+    "imageAltTexts": [
+      "パン販売システムの商品表syouhin（s_id、hinmei、tanka）、仕入れ表siire（hinban、zaikosu、genka）、売上表uriage（id、resiito_id、s_id、uriagebi）。"
+    ],
+    "answerImageUrls": [],
+    "answerImageAltTexts": [],
+    "sourcePdfUrl": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=27",
+    "sourceAnswerUrl": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=29",
+    "officialReferenceUrls": [
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_data.zip",
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=26",
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=30"
+    ],
+    "sourceAttribution": "公益社団法人全国工業高等学校長協会「第51回パソコン利用技術検定試験」1級実技",
+    "license": "ZENKOUKYO-owner-authorized"
+  },
+  {
+    "id": "zenkou-pc-2026-first-pc-practical-1-q2",
+    "exam": "zenkou-pc",
+    "session": "pc-practical-1",
+    "year": 2026,
+    "season": "first",
+    "qNumber": 2,
+    "sourceExamYear": 2026,
+    "sourceExamSession": "第51回 1級・実技",
+    "officialQuestionLabel": "問2",
+    "subject": "データベース",
+    "category": "データベース",
+    "topicTags": [
+      "データベース",
+      "実技"
+    ],
+    "difficulty": 3,
+    "type": "descriptive",
+    "question": "「syouhin」のすべての項目を、tanka の安い順に表示するSQL文を作成しなさい。",
+    "answer": "SELECT *\nFROM syouhin\nORDER BY tanka ASC;",
+    "officialAnswerNumber": "SELECT *\nFROM syouhin\nORDER BY tanka ASC;",
+    "modelAnswer": "```sql\nSELECT *\nFROM syouhin\nORDER BY tanka ASC;\n```",
+    "modelAnswerAuthority": "official",
+    "officialAnswerExample": true,
+    "explanation": "全列を取得するには SELECT * を使う。安い順は単価の昇順なので、ORDER BY tanka ASC とする。ASC は省略できる。",
+    "scoringCriteria": "20点。",
+    "hasImage": true,
+    "imageUrls": [
+      "/question-assets/zenkou-pc/51-practical-1-schema.webp"
+    ],
+    "imageAltTexts": [
+      "パン販売システムの商品表syouhin（s_id、hinmei、tanka）、仕入れ表siire（hinban、zaikosu、genka）、売上表uriage（id、resiito_id、s_id、uriagebi）。"
+    ],
+    "answerImageUrls": [
+      "/question-assets/zenkou-pc/51-practical-1-output-2.webp"
+    ],
+    "answerImageAltTexts": [
+      "問2のSQL実行結果。単価の安い順の全8商品。"
+    ],
+    "sourcePdfUrl": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=27",
+    "sourceAnswerUrl": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=29",
+    "officialReferenceUrls": [
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_data.zip",
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=26",
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=30"
+    ],
+    "sourceAttribution": "公益社団法人全国工業高等学校長協会「第51回パソコン利用技術検定試験」1級実技",
+    "license": "ZENKOUKYO-owner-authorized"
+  },
+  {
+    "id": "zenkou-pc-2026-first-pc-practical-1-q3",
+    "exam": "zenkou-pc",
+    "session": "pc-practical-1",
+    "year": 2026,
+    "season": "first",
+    "qNumber": 3,
+    "sourceExamYear": 2026,
+    "sourceExamSession": "第51回 1級・実技",
+    "officialQuestionLabel": "問3",
+    "subject": "データベース",
+    "category": "データベース",
+    "topicTags": [
+      "データベース",
+      "実技"
+    ],
+    "difficulty": 3,
+    "type": "descriptive",
+    "question": "tanka が200円より高い商品の s_id、hinmei、tanka を、tanka の高い順に表示するSQL文を作成しなさい。",
+    "answer": "SELECT s_id, hinmei, tanka\nFROM syouhin\nWHERE tanka > 200\nORDER BY tanka DESC;",
+    "officialAnswerNumber": "SELECT s_id, hinmei, tanka\nFROM syouhin\nWHERE tanka > 200\nORDER BY tanka DESC;",
+    "modelAnswer": "```sql\nSELECT s_id, hinmei, tanka\nFROM syouhin\nWHERE tanka > 200\nORDER BY tanka DESC;\n```",
+    "modelAnswerAuthority": "official",
+    "officialAnswerExample": true,
+    "explanation": "200円ちょうどは含めないので条件は tanka > 200 とする。DESC を指定すると、370円、350円、250円、230円の順になる。",
+    "scoringCriteria": "20点。",
+    "hasImage": true,
+    "imageUrls": [
+      "/question-assets/zenkou-pc/51-practical-1-schema.webp"
+    ],
+    "imageAltTexts": [
+      "パン販売システムの商品表syouhin（s_id、hinmei、tanka）、仕入れ表siire（hinban、zaikosu、genka）、売上表uriage（id、resiito_id、s_id、uriagebi）。"
+    ],
+    "answerImageUrls": [
+      "/question-assets/zenkou-pc/51-practical-1-output-3.webp"
+    ],
+    "answerImageAltTexts": [
+      "問3のSQL実行結果。単価が200円を超える4商品。"
+    ],
+    "sourcePdfUrl": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=27",
+    "sourceAnswerUrl": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=29",
+    "officialReferenceUrls": [
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_data.zip",
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=26",
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=30"
+    ],
+    "sourceAttribution": "公益社団法人全国工業高等学校長協会「第51回パソコン利用技術検定試験」1級実技",
+    "license": "ZENKOUKYO-owner-authorized"
+  },
+  {
+    "id": "zenkou-pc-2026-first-pc-practical-1-q4",
+    "exam": "zenkou-pc",
+    "session": "pc-practical-1",
+    "year": 2026,
+    "season": "first",
+    "qNumber": 4,
+    "sourceExamYear": 2026,
+    "sourceExamSession": "第51回 1級・実技",
+    "officialQuestionLabel": "問4",
+    "subject": "データベース",
+    "category": "データベース",
+    "topicTags": [
+      "データベース",
+      "実技"
+    ],
+    "difficulty": 3,
+    "type": "descriptive",
+    "question": "各商品の利益を（tanka − genka）で計算したものを rieki とし、s_id、hinmei、rieki を rieki の高い順に表示するSQL文を作成しなさい。",
+    "answer": "SELECT syouhin.s_id, syouhin.hinmei, (syouhin.tanka - siire.genka) AS rieki\nFROM syouhin, siire\nWHERE syouhin.s_id = siire.hinban\nORDER BY (syouhin.tanka - siire.genka) DESC;",
+    "officialAnswerNumber": "SELECT syouhin.s_id, syouhin.hinmei, (syouhin.tanka - siire.genka) AS rieki\nFROM syouhin, siire\nWHERE syouhin.s_id = siire.hinban\nORDER BY (syouhin.tanka - siire.genka) DESC;",
+    "modelAnswer": "```sql\nSELECT syouhin.s_id, syouhin.hinmei, (syouhin.tanka - siire.genka) AS rieki\nFROM syouhin, siire\nWHERE syouhin.s_id = siire.hinban\nORDER BY (syouhin.tanka - siire.genka) DESC;\n```",
+    "modelAnswerAuthority": "official",
+    "officialAnswerExample": true,
+    "explanation": "商品コードと品番で2表を結び、単価から原価を引く。計算結果に rieki と名前を付け、利益の降順に並べる。先頭のメンチカツサンドは370−260＝110円。",
+    "scoringCriteria": "25点。",
+    "hasImage": true,
+    "imageUrls": [
+      "/question-assets/zenkou-pc/51-practical-1-schema.webp"
+    ],
+    "imageAltTexts": [
+      "パン販売システムの商品表syouhin（s_id、hinmei、tanka）、仕入れ表siire（hinban、zaikosu、genka）、売上表uriage（id、resiito_id、s_id、uriagebi）。"
+    ],
+    "answerImageUrls": [
+      "/question-assets/zenkou-pc/51-practical-1-output-4.webp"
+    ],
+    "answerImageAltTexts": [
+      "問4のSQL実行結果。商品別の利益を110円から30円まで降順に表示。"
+    ],
+    "sourcePdfUrl": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=27",
+    "sourceAnswerUrl": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=29",
+    "officialReferenceUrls": [
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_data.zip",
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=26",
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=30"
+    ],
+    "sourceAttribution": "公益社団法人全国工業高等学校長協会「第51回パソコン利用技術検定試験」1級実技",
+    "license": "ZENKOUKYO-owner-authorized"
+  },
+  {
+    "id": "zenkou-pc-2026-first-pc-practical-1-q5",
+    "exam": "zenkou-pc",
+    "session": "pc-practical-1",
+    "year": 2026,
+    "season": "first",
+    "qNumber": 5,
+    "sourceExamYear": 2026,
+    "sourceExamSession": "第51回 1級・実技",
+    "officialQuestionLabel": "問5",
+    "subject": "データベース",
+    "category": "データベース",
+    "topicTags": [
+      "データベース",
+      "実技"
+    ],
+    "difficulty": 3,
+    "type": "descriptive",
+    "question": "2026/7/1の resiito_id ごとの売上合計（goukei）を求め、uriagebi、resiito_id、goukei を goukei の高い順に表示するSQL文を作成しなさい。売上日は数値型のyyyymmdd形式で、販売した個数分のレコードがある。",
+    "answer": "SELECT uriage.uriagebi, uriage.resiito_id, SUM(syouhin.tanka) AS goukei\nFROM syouhin, uriage\nWHERE syouhin.s_id = uriage.s_id\nGROUP BY uriage.uriagebi, uriage.resiito_id\nHAVING uriage.uriagebi = 20260701\nORDER BY SUM(syouhin.tanka) DESC;",
+    "officialAnswerNumber": "SELECT uriage.uriagebi, uriage.resiito_id, SUM(syouhin.tanka) AS goukei\nFROM syouhin, uriage\nWHERE syouhin.s_id = uriage.s_id\nGROUP BY uriage.uriagebi, uriage.resiito_id\nHAVING uriage.uriagebi = 20260701\nORDER BY SUM(syouhin.tanka) DESC;",
+    "modelAnswer": "```sql\nSELECT uriage.uriagebi, uriage.resiito_id, SUM(syouhin.tanka) AS goukei\nFROM syouhin, uriage\nWHERE syouhin.s_id = uriage.s_id\nGROUP BY uriage.uriagebi, uriage.resiito_id\nHAVING uriage.uriagebi = 20260701\nORDER BY SUM(syouhin.tanka) DESC;\n```",
+    "modelAnswerAuthority": "official",
+    "officialAnswerExample": true,
+    "explanation": "商品コードで売上と商品を結び、売上日とレシート番号ごとに単価を合計する。HAVING で指定日だけを残し、合計の降順に並べる。レシート番号4は250＋350＋230＝830円で最大となる。",
+    "scoringCriteria": "25点。",
+    "hasImage": true,
+    "imageUrls": [
+      "/question-assets/zenkou-pc/51-practical-1-schema.webp"
+    ],
+    "imageAltTexts": [
+      "パン販売システムの商品表syouhin（s_id、hinmei、tanka）、仕入れ表siire（hinban、zaikosu、genka）、売上表uriage（id、resiito_id、s_id、uriagebi）。"
+    ],
+    "answerImageUrls": [
+      "/question-assets/zenkou-pc/51-practical-1-output-5.webp"
+    ],
+    "answerImageAltTexts": [
+      "問5のSQL実行結果。レシート番号4、2、1、5、3の順に830、310、300、180、150円。"
+    ],
+    "sourcePdfUrl": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=27",
+    "sourceAnswerUrl": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=29",
+    "officialReferenceUrls": [
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_data.zip",
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=26",
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=30"
+    ],
+    "sourceAttribution": "公益社団法人全国工業高等学校長協会「第51回パソコン利用技術検定試験」1級実技",
+    "license": "ZENKOUKYO-owner-authorized"
+  },
+  {
+    "id": "zenkou-pc-2026-first-pc-practical-2-q1",
+    "exam": "zenkou-pc",
+    "session": "pc-practical-2",
+    "year": 2026,
+    "season": "first",
+    "qNumber": 1,
+    "sourceExamYear": 2026,
+    "sourceExamSession": "第51回 2級・実技",
+    "officialQuestionLabel": "実技問題",
+    "subject": "表計算",
+    "category": "表計算",
+    "topicTags": [
+      "表計算",
+      "実技"
+    ],
+    "difficulty": 2,
+    "type": "descriptive",
+    "question": "表計算ソフトで「目的別訪日外客数の推移」の表と積み上げ棒グラフを見本に従って作成しなさい。A1に受検番号を入力する。※印には計算式を使い、I列に目的別の最小値、J列に最大値、8行目に各年度の合計、9行目に（今年度の合計−昨年度の合計）÷昨年度の合計を小数第1位までの百分率で表示する。グラフの大きさと色は任意。試験時間は30分で、A4縦1枚に印刷する。",
+    "answer": "I5:J5　66 / 33611\nI6:J6　18 / 1757\nI7:J7　161 / 2060\nC8:H8　31882 / 4116 / 245 / 3832 / 25066 / 36870\nC9:H9　2.2% / −87.1% / −94.0% / 1464.1% / 554.1% / 47.1%\n横軸は2019〜2024年度、縦軸は訪日外客数（千人）を0〜40000の5000刻みとし、観光・商用・その他を積み上げる。",
+    "officialAnswerNumber": "I5:J5　66 / 33611\nI6:J6　18 / 1757\nI7:J7　161 / 2060\nC8:H8　31882 / 4116 / 245 / 3832 / 25066 / 36870\nC9:H9　2.2% / −87.1% / −94.0% / 1464.1% / 554.1% / 47.1%\n横軸は2019〜2024年度、縦軸は訪日外客数（千人）を0〜40000の5000刻みとし、観光・商用・その他を積み上げる。",
+    "modelAnswer": "I5:J5　66 / 33611\nI6:J6　18 / 1757\nI7:J7　161 / 2060\nC8:H8　31882 / 4116 / 245 / 3832 / 25066 / 36870\nC9:H9　2.2% / −87.1% / −94.0% / 1464.1% / 554.1% / 47.1%\n横軸は2019〜2024年度、縦軸は訪日外客数（千人）を0〜40000の5000刻みとし、観光・商用・その他を積み上げる。",
+    "modelAnswerAuthority": "official",
+    "officialAnswerExample": true,
+    "explanation": "I5 は =MIN(C5:H5)、J5 は =MAX(C5:H5) として7行目までコピーする。D8 は =SUM(D5:D7)、D9 は =(D8-C8)/C8 とし、H列までコピーする。グラフには合計・増減率を含めず、3つの訪日目的を凡例に示す。",
+    "scoringCriteria": "表60点（受検番号10点、表題5点、入力データ20点、※印のデータ20点、罫線5点）、グラフ40点（種類15点、表題5点、軸目盛20点）。",
+    "hasImage": true,
+    "imageUrls": [
+      "/question-assets/zenkou-pc/51-practical-2-question.webp"
+    ],
+    "imageAltTexts": [
+      "2019〜2024年度の観光・商用・その他の訪日外客数と積み上げ棒グラフの見本。"
+    ],
+    "answerImageUrls": [
+      "/question-assets/zenkou-pc/51-practical-2-answer.webp"
+    ],
+    "answerImageAltTexts": [
+      "目的別訪日外客数の推移の完成例。最小値・最大値、年度別合計・増減率と積み上げ棒グラフ。"
+    ],
+    "sourcePdfUrl": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=40",
+    "sourceAnswerUrl": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=43",
+    "officialReferenceUrls": [
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=42",
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=44"
+    ],
+    "sourceAttribution": "公益社団法人全国工業高等学校長協会「第51回パソコン利用技術検定試験」2級実技",
+    "license": "ZENKOUKYO-owner-authorized"
+  },
+  {
+    "id": "zenkou-pc-2026-first-pc-practical-3-q1",
+    "exam": "zenkou-pc",
+    "session": "pc-practical-3",
+    "year": 2026,
+    "season": "first",
+    "qNumber": 1,
+    "sourceExamYear": 2026,
+    "sourceExamSession": "第51回 3級・実技",
+    "officialQuestionLabel": "実技問題",
+    "subject": "ワープロ",
+    "category": "ワープロ",
+    "topicTags": [
+      "ワープロ",
+      "実技"
+    ],
+    "difficulty": 2,
+    "type": "descriptive",
+    "question": "ワープロソフトで、指定の入力内容と書式に従い「三平方の定理」の文書を作成しなさい。A4縦1枚、余白は上下30mm・左右25mm、横書き36字×40行、指定以外は明朝体10.5ポイントとする。受検番号を1行目、検定年月日を3行目に全角で右寄せする。試験時間は30分で、終了後に印刷する。",
+    "answer": "三平方の定理\n\n　直角三角形の３辺の長さの関係を表した定理を、三平方の定理（ピタゴラスの定理）という。斜辺の２乗は直角をはさむ２辺の２乗の和に等しくなる。また、その逆も成り立つ。\n\n図１　直角三角形\nc²＝a²＋b²\n\n参考　三角形の種類\nc²＝a²＋b² ⇒ 直角三角形\nc²＞a²＋b² ⇒ 鈍角三角形\nc²＜a²＋b² ⇒ 鋭角三角形",
+    "officialAnswerNumber": "三平方の定理\n\n　直角三角形の３辺の長さの関係を表した定理を、三平方の定理（ピタゴラスの定理）という。斜辺の２乗は直角をはさむ２辺の２乗の和に等しくなる。また、その逆も成り立つ。\n\n図１　直角三角形\nc²＝a²＋b²\n\n参考　三角形の種類\nc²＝a²＋b² ⇒ 直角三角形\nc²＞a²＋b² ⇒ 鈍角三角形\nc²＜a²＋b² ⇒ 鋭角三角形",
+    "modelAnswer": "三平方の定理\n\n　直角三角形の３辺の長さの関係を表した定理を、三平方の定理（ピタゴラスの定理）という。斜辺の２乗は直角をはさむ２辺の２乗の和に等しくなる。また、その逆も成り立つ。\n\n図１　直角三角形\nc²＝a²＋b²\n\n参考　三角形の種類\nc²＝a²＋b² ⇒ 直角三角形\nc²＞a²＋b² ⇒ 鈍角三角形\nc²＜a²＋b² ⇒ 鋭角三角形",
+    "modelAnswerAuthority": "official",
+    "officialAnswerExample": true,
+    "explanation": "5行目のタイトルは28ポイントの太字で中央に置く。本文は7行目から全角1字下げる。図は底辺をa、右辺をb、斜辺をcとし、右下に直角記号を入れる。図の下に図番号と題名、さらに式を中央揃えで配置する。表題は表の上に置き、各セルの文字は上下左右とも中央に揃える。",
+    "scoringCriteria": "初期設定10点、受検番号・検定年月日10点、タイトル10点、入力文字20点、図20点、式10点、表20点。",
+    "hasImage": true,
+    "imageUrls": [
+      "/question-assets/zenkou-pc/51-practical-3-question.webp"
+    ],
+    "imageAltTexts": [
+      "三平方の定理の入力内容と書式。本文、直角三角形、式、三角形の種類の表。"
+    ],
+    "answerImageUrls": [
+      "/question-assets/zenkou-pc/51-practical-3-answer.webp"
+    ],
+    "answerImageAltTexts": [
+      "三平方の定理の完成例。本文の下に直角三角形、式、三角形の種類の表を中央揃えで配置。"
+    ],
+    "sourcePdfUrl": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=54",
+    "sourceAnswerUrl": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=57",
+    "officialReferenceUrls": [
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=56",
+      "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=58"
+    ],
+    "sourceAttribution": "公益社団法人全国工業高等学校長協会「第51回パソコン利用技術検定試験」3級実技",
+    "license": "ZENKOUKYO-owner-authorized"
+  }
+]

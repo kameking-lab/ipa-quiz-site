@@ -160,6 +160,7 @@ export function openPrebuiltCopilotSource(rootDir: string = process.cwd()): Copi
   return {
     kind: "prebuilt",
     getQuestion,
+    getCategories: exam => [...new Set(corpus.staticExamFile(exam).map(q => q.category))],
     index: () => index ??= loadIndex().catch((error: unknown) => {
       index = undefined;
       throw error;

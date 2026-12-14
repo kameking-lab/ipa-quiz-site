@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { ALL_QUIZ_EXAM_CODES, EXAM_CONFIGS } from "@/lib/exam-config";
 import { getQuestionsForExam } from "@/lib/questions/get-questions";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
-import { questionPagePath } from "@/lib/seo/question-url";
+import { paperQuestionPath } from "@/lib/seo/question-paper";
 import { questionPracticeSessionLabel } from "@/lib/questions/practice-session";
 import { questionSourceEdition } from "@/lib/questions/source-label";
 import type { ExamCode } from "@/lib/questions/types";
@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
   if (q.session) practice.set("session", q.session);
   practice.set("question", q.id);
   return NextResponse.json({
-    exam, name: EXAM_CONFIGS[exam].nameFull, href: `/quiz?${practice}`, sourceHref: questionPagePath(q),
+    exam, name: EXAM_CONFIGS[exam].nameFull, href: `/quiz?${practice}`, sourceHref: paperQuestionPath(q),
     caption: `${questionSourceEdition(q)} ${questionPracticeSessionLabel(q)} · 問${q.qNumber}${q.part ? ` (${q.part})` : ""}`,
     total: paper.length, validIds: questions.map((other) => other.id),
     reviewHref: `/quiz?mode=review&scope=exam&reviewKind=wrong&exam=${exam}`, yearHref: `/${exam}`,

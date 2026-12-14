@@ -5,7 +5,7 @@ import {
   mergeServerPlans,
 } from "@/lib/study-plan/storage";
 import type { StudyPlan, ProgressMap } from "@/lib/study-plan/types";
-import { postSync, type SyncStatus } from "./client";
+import { postSnapshot, type SyncStatus } from "./client";
 import type { StudyPlanSyncEntry } from "./types";
 import { ownsSyncContext, type SyncContext } from "./ownership";
 import { getPaceSyncEntries, mergePaceSyncEntries } from "@/lib/study-plan/pace-storage";
@@ -27,14 +27,15 @@ export async function syncStudyPlans(context: SyncContext): Promise<SyncStatus> 
   const paceOwner = window.localStorage.getItem(LS_KEYS.paceSyncOwner);
   const includePace = !paceOwner || paceOwner === context.userId;
 
-  const { status, entries: server } = await postSync<StudyPlanSyncEntry>(
+  const { status, entries: server } = await postSnapshot<StudyPlanSyncEntry>(
+    "plans",
     "/api/account/study-plan-sync",
     [...entries, ...(includePace ? getPaceSyncEntries() : [])],
     context,
     { includePace },
   );
 
-  if (status.state === "ok") {
+  if (status.state === "ok" && !status.limitReached) {
     if (!ownsSyncContext(context)) return { state: "deferred", reason: "account_changed" };
     if (includePace && (!window.localStorage.getItem(LS_KEYS.paceSyncOwner) || window.localStorage.getItem(LS_KEYS.paceSyncOwner) === context.userId)) {
       window.localStorage.setItem(LS_KEYS.paceSyncOwner, context.userId);

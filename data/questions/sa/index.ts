@@ -1,3 +1,4 @@
+import am1ChoiceExplanations from "./choice-explanations-am1.json";
 import { appendReplenishedQuestions } from "../published";
 import officialWrittenQuestions from "./official-2023-spring-pm1.json";
 
@@ -53,17 +54,14 @@ import official2017AutumnPm1 from "./official-2017-autumn-pm1.json";
 
 const RAW_SA_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQuestions as Question[])];
 
-const CHOICE_EXPLANATION_OVERLAYS = [laneChoiceExplanations];
+const CHOICE_EXPLANATION_OVERLAYS = [laneChoiceExplanations, am1ChoiceExplanations];
 
-const QB13_OFFICIAL_QUESTIONS: Question[] = CHOICE_EXPLANATION_OVERLAYS.reduce(
+const questionsWithChoiceExplanations = CHOICE_EXPLANATION_OVERLAYS.reduce(
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
   applyIpaCorrections("sa", RAW_SA_QUESTIONS),
 );
 
-export const SA_QUESTIONS: Question[] = appendReplenishedQuestions([...CHOICE_EXPLANATION_OVERLAYS.reduce(
-  (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
-  applyIpaCorrections("sa", RAW_SA_QUESTIONS),
-), ...official2024Spring as Question[]], [
+export const SA_QUESTIONS: Question[] = appendReplenishedQuestions([...questionsWithChoiceExplanations, ...official2024Spring as Question[]], [
   SA_OFFICIAL_2021_SPRING_PM1,
   SA_QUESTIONS_2021_SPRING_PM2,
   officialQb12,

@@ -151,3 +151,9 @@ export const officialExamSchedules: Readonly<Partial<Record<string, OfficialExam
     application: application("2027-01-07", "2027-01-27"),
   },
 };
+
+/** A regional schedule or a window of possible days cannot identify this learner's exam day. */
+export function singleOfficialExamDay(schedule: OfficialExamSchedule) {
+  const [first] = schedule.exams;
+  return !schedule.regional && schedule.exams.length === 1 && (!first.end || first.end === first.start) ? first.start : null;
+}

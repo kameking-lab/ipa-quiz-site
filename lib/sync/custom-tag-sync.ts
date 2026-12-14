@@ -5,7 +5,7 @@ import {
   ensureCatalogForNames,
   mergeServerCustomTags,
 } from "@/lib/storage/custom-tags";
-import { postSync, type SyncStatus } from "./client";
+import { postSnapshot, type SyncStatus } from "./client";
 import type { CustomTagSyncEntry } from "./types";
 import { ownsSyncContext, type SyncContext } from "./ownership";
 
@@ -24,13 +24,14 @@ export async function syncCustomTags(context: SyncContext): Promise<SyncStatus> 
     updatedAt: t.updatedAt,
   }));
 
-  const { status, entries: server } = await postSync<CustomTagSyncEntry>(
+  const { status, entries: server } = await postSnapshot<CustomTagSyncEntry>(
+    "tags",
     "/api/account/custom-tag-sync",
     entries,
     context,
   );
 
-  if (status.state === "ok") {
+  if (status.state === "ok" && !status.limitReached) {
     if (!ownsSyncContext(context)) return { state: "deferred", reason: "account_changed" };
     mergeServerCustomTags(
       server.map((s) => ({

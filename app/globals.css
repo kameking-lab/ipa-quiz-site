@@ -136,10 +136,11 @@ html:is([data-web-ads-paused], [data-web-ads-reloading], :has(#web-ads-excluded-
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 2px);
-  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-xl: var(--radius);
+  --radius-2xl: 20px;
 
   /* Shadows (4 tiers) */
+  --shadow-paper: var(--paper-shadow);
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
   --shadow-lg: 0 10px 20px -3px rgb(0 0 0 / 0.08), 0 4px 8px -4px rgb(0 0 0 / 0.05);
@@ -168,7 +169,15 @@ html:is([data-web-ads-paused], [data-web-ads-reloading], :has(#web-ads-excluded-
 }
 
 @utility study-surface {
-  @apply rounded-lg border border-hairline bg-card p-4;
+  @apply rounded-2xl bg-card p-4 shadow-paper;
+}
+
+@utility study-title {
+  @apply text-[28px] leading-[1.3] font-bold tracking-[-0.01em];
+}
+
+@utility study-press {
+  @apply motion-safe:transition-[scale,background-color] motion-safe:duration-150 motion-safe:active:scale-[.98];
 }
 
 @utility study-row {
@@ -180,7 +189,7 @@ html:is([data-web-ads-paused], [data-web-ads-reloading], :has(#web-ads-excluded-
 }
 
 @utility study-primary {
-  @apply study-focus inline-flex min-h-12 w-full items-center justify-between gap-2 rounded-xl bg-primary px-4 py-2 text-left text-base font-semibold text-primary-foreground hover:bg-primary-hover;
+  @apply study-focus study-press inline-flex min-h-12 w-full items-center justify-between gap-2 rounded-xl bg-primary px-4 py-2 text-left text-base font-semibold text-primary-foreground hover:bg-primary-hover active:bg-primary-hover;
 }
 
 @utility study-link {
@@ -191,34 +200,34 @@ html:is([data-web-ads-paused], [data-web-ads-reloading], :has(#web-ads-excluded-
    Light theme
    --------------------------------------------------------------------------- */
 :root {
-  --background: #f7f2e8;
-  --foreground: #1f2421;
+  --background: #FBF7EF;
+  --foreground: #1E2A24;
 
-  --card: #fffcf6;
+  --card: #FFFFFF;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
 
-  --muted: #ede4d3;
-  --muted-foreground: #5b5f59;
-  --accent: #e8e1d3;
+  --muted: #F2EEE6;
+  --muted-foreground: #5B6660;
+  --accent: #E9E5DC;
   --accent-foreground: var(--foreground);
 
-  --primary: #2f4a3a;
+  --primary: #1F6B4F;
   --primary-foreground: #ffffff;
-  --primary-hover: #1e3327;
-  --primary-soft: #edf3eb;
+  --primary-hover: #18563F;
+  --primary-soft: #E8F3EC;
   --primary-soft-foreground: var(--primary);
 
   --secondary: var(--muted);
   --secondary-foreground: var(--foreground);
 
-  --destructive: #dc2626;
+  --destructive: #C8414F;
   --destructive-foreground: #ffffff;
-  --success: #059669;
-  --success-foreground: #ffffff;
-  --warning: #d97706;
-  --warning-foreground: #ffffff;
+  --success: #1E8E5A;
+  --success-foreground: #05110A;
+  --warning: #F2A33A;
+  --warning-foreground: #412808;
   --warning-soft: #fcebd9;
   --warning-soft-foreground: #8a4108;
   --success-soft: #ddeee3;
@@ -226,7 +235,7 @@ html:is([data-web-ads-paused], [data-web-ads-reloading], :has(#web-ads-excluded-
   --danger-soft: #f8e2dc;
   --danger-soft-foreground: #8c2a1c;
   --shu: #b4472a;
-  --progress-track: #ede4d3;
+  --progress-track: #F2EEE6;
   --activity-1: #d6e6d8;
   --activity-2: #aac9ae;
   --activity-3: #659772;
@@ -234,18 +243,21 @@ html:is([data-web-ads-paused], [data-web-ads-reloading], :has(#web-ads-excluded-
   --room-wall: #efe3cf;
   --room-floor: #d9c3a0;
 
-  --border: #e4daca;
-  --hairline: rgb(31 36 33 / .10);
+  --border: var(--hairline);
+  --hairline: rgba(60,40,20,.08);
   --input: #807763;
   --ring: #54735d;
 
-  --radius: 0.875rem;
+  --radius: 14px;
+  --paper-shadow: 0 1px 2px rgba(60,40,20,.06), 0 6px 20px rgba(60,40,20,.07);
+  --bar-shadow: 0 -5px 20px rgba(60,40,20,.06);
+  --hero-navy: linear-gradient(135deg, #1D2B4A, #2B3F6B);
 
   /* Legacy aliases (kept so older components keep working until migrated) */
   --brand-primary: var(--primary);
   --brand-primary-hover: var(--primary-hover);
   --brand-primary-light: var(--primary-soft);
-  --brand-accent: #f59e0b;
+  --brand-accent: #F2A33A;
   --brand-text-on-primary: var(--primary-foreground);
 }
 
@@ -253,16 +265,18 @@ html:is([data-web-ads-paused], [data-web-ads-reloading], :has(#web-ads-excluded-
    Dark theme
    --------------------------------------------------------------------------- */
 .dark {
-  --background: #1e211b;
-  --foreground: #f6efe1;
+  --background: #121613;
+  --paper-shadow: 0 0 0 1px var(--hairline);
+  --bar-shadow: none;
+  --foreground: #E9EEEA;
 
-  --card: #292c24;
+  --card: #1A201C;
 
-  --muted: #34362c;
-  --muted-foreground: #c3c5b6;
-  --accent: #3a3c30;
+  --muted: #252F29;
+  --muted-foreground: #A3ADA7;
+  --accent: #304037;
 
-  --primary: #a8c7ab;
+  --primary: #9bd1ad;
   --primary-foreground: #172c20;
   --primary-hover: #c3dac1;
   --primary-soft: #303f33;
@@ -285,14 +299,14 @@ html:is([data-web-ads-paused], [data-web-ads-reloading], :has(#web-ads-excluded-
   --activity-1: #364a38;
   --activity-2: #4f6951;
   --activity-3: #76967a;
-  --activity-4: #a8c7ab;
+  --activity-4: #9bd1ad;
   --room-wall: #39352a;
   --room-floor: #4a4131;
 
-  --border: #49473a;
-  --hairline: rgb(246 239 225 / .13);
+  --border: var(--hairline);
+  --hairline: rgb(233 238 234 / .16);
   --input: #92927d;
-  --ring: #a8c7ab;
+  --ring: #9bd1ad;
 }
 
 /* ---------------------------------------------------------------------------
@@ -315,6 +329,7 @@ body {
   min-height: 100dvh;
   overflow-x: clip;
   font-feature-settings: "cv11", "ss01";
+  font-variant-numeric: tabular-nums;
 }
 
 /* Keep the defaults below Tailwind's semantic border and focus utilities. */
@@ -346,7 +361,7 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }

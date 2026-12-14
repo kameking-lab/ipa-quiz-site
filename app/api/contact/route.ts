@@ -187,8 +187,12 @@ export async function POST(req: Request) {
     }
   }
 
+  const notify = () => sendSlackMessage(
+    `受付番号: ${receiptId}\n${buildSlackText(maskedPayload, hashIp(ip))}`,
+    { format: "plain_text", summary: "問い合わせを受け付けました" },
+  );
   if (payload.kind !== "feedback") {
-    const slackDelivered = await sendSlackMessage(`受付番号: ${receiptId}\n${buildSlackText(maskedPayload, hashIp(ip))}`);
+    const slackDelivered = await notify();
     const delivered = slackDelivered || await forwardEmail();
     if (!delivered) return NextResponse.json({ ok: false, error: "delivery_failed", message: "運営への送信を確認できませんでした。入力内容を残したまま、時間をおいて再送信してください。" }, { status: 503 });
     return NextResponse.json({ ok: true, receiptId, delivery: "delivered" });
@@ -217,7 +221,6 @@ export async function POST(req: Request) {
   // 常にスコープ内なので本番では起きないが、ここで throw すると
   // 「通知の都合で利用者の問い合わせが 500 になって失われる」という、最も
   // 避けたい失敗になる。素の void へ落として通知は試みる。
-  const notify = () => sendSlackMessage(buildSlackText(maskedPayload, hashIp(ip)));
   try {
     after(notify);
   } catch {
@@ -250,8 +253,12 @@ function buildSlackText(payload: z.infer<typeof BodySchema>, ipHash: string): st
       return `${head}\n選択: ${payload.choice}${payload.source ? ` / ${payload.source}` : ""}\n${payload.comment || "(コメントなし)"}`;
     case "question-comment":
       return `${head}\n問題: ${payload.questionId}\n${payload.comment}`;
-    case "question-rating":
-      return `${head}\n問題: ${payload.questionId} / 評価: ${payload.rating}\n${payload.context ? "添付情報（利用者報告・正規版の保証ではありません）\n" + questionReportContextLines(payload.context,payload.questionId).map(line => line.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")).join("\n") + "\n" : ""}${payload.comment || "(コメントなし)"}`;
+    case "question-rating": {
+      const context = payload.context
+        ? ["添付情報（利用者報告・正規版の保証ではありません）", ...questionReportContextLines(payload.context, payload.questionId)]
+        : [];
+      return [head, `問題: ${payload.questionId} / 評価: ${payload.rating}`, ...context, payload.comment || "(コメントなし)"].join("\n");
+    }
     case "contact":
       return `${head}\n種別: ${payload.category}\nお名前: ${payload.name || "(未記入)"} / メール: ${payload.email || "(未記入)"}\n${payload.body}`;
   }

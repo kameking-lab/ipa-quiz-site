@@ -1,0 +1,84 @@
+type Block =
+  | { kind: "p"; text: string }
+  | { kind: "code"; text: string }
+  | { kind: "table"; header: string[]; rows: string[][] };
+
+// 区切り行 (`---|---` や `| :--- | ---: |`)。標準的な Markdown テーブルは
+// 前後にパイプを付ける (`|---|---|`) ため、先頭/末尾の任意パイプも許容する。
+// これが無いと PDF 由来の前後パイプ付きテーブルが平文段落に化けて描画される。
+const TABLE_SEPARATOR_RE = /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/;
+
+function splitCells(line: string): string[] {
+  // Trim leading/trailing pipe so "| a | b |" -> ["a", "b"].
+  let s = line.trim();
+  if (s.startsWith("|")) s = s.slice(1);
+  if (s.endsWith("|")) s = s.slice(0, -1);
+  return s.split("|").map((c) => c.trim());
+}
+
+function looksLikePipeRow(line: string): boolean {
+  return line.includes("|");
+}
+
+/**
+ * 1 ブロック分のパイプテーブルを構築する。失敗したら null。
+ * 仕様: 1行目=ヘッダ、2行目=`---|---` 形式の区切り、3行目以降=データ。
+ */
+function tryConsumeTable(
+  lines: string[],
+  start: number,
+): { block: Block; nextIndex: number } | null {
+  if (start + 1 >= lines.length) return null;
+  const headerLine = lines[start];
+  const sepLine = lines[start + 1];
+  if (!looksLikePipeRow(headerLine)) return null;
+  // 単列表は | 見出し | / | --- | のように明示する。通常の --- は表にしない。
+  if (!looksLikePipeRow(sepLine)) return null;
+  if (!TABLE_SEPARATOR_RE.test(sepLine)) return null;
+
+  const header = splitCells(headerLine);
+  const rows: string[][] = [];
+  let i = start + 2;
+  while (i < lines.length && lines[i].trim() !== "" && looksLikePipeRow(lines[i])) {
+    rows.push(splitCells(lines[i]));
+    i += 1;
+  }
+  if (rows.length === 0) return null;
+
+  return { block: { kind: "table", header, rows }, nextIndex: i };
+}
+
+export function parseQuestionBlocks(text: string): Block[] {
+  const lines = text.split("\n");
+  const blocks: Block[] = [];
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    if (line.trim() === "") {
+      i += 1;
+      continue;
+    }
+    const fence = line.trim().match(/^(`{3,}|~{3,})[\w+-]*\s*$/);
+    if (fence) {
+      const marker = fence[1];
+      const code: string[] = [];
+      i += 1;
+      while (i < lines.length && !new RegExp(`^${marker[0]}{${marker.length},}\\s*$`).test(lines[i].trim())) {
+        code.push(lines[i]);
+        i += 1;
+      }
+      blocks.push({ kind: "code", text: code.join("\n") });
+      if (i < lines.length) i += 1;
+      continue;
+    }
+    const tableAttempt = tryConsumeTable(lines, i);
+    if (tableAttempt) {
+      blocks.push(tableAttempt.block);
+      i = tableAttempt.nextIndex;
+      continue;
+    }
+    blocks.push({ kind: "p", text: line });
+    i += 1;
+  }
+  return blocks;
+}

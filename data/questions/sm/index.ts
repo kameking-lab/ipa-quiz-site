@@ -1,3 +1,4 @@
+import supplementalExplanations from "./supplemental-explanations.json";
 import { appendReplenishedQuestions } from "../published";
 import officialWrittenQuestions from "./official-2022-spring-pm1.json";
 
@@ -28,6 +29,10 @@ import { BY_YEAR_QUESTIONS } from "./by-year";
 import { SM_2021_SPRING_PM2_QUESTIONS } from "./2021-spring-pm2";
 
 import laneChoiceExplanations from "./choice-explanations-cx-k8sm.json";
+import am2ChoiceExplanations2019 from "./choice-explanations-2019-am2.json";
+import am2ChoiceExplanations2016 from "./choice-explanations-2016-am2.json";
+import am2ChoiceExplanations2017 from "./choice-explanations-2017-am2.json";
+import am2ChoiceExplanations2018 from "./choice-explanations-2018-am2.json";
 
 import official2023Spring from "./2023-spring-pm2-official-qb1.json";
 
@@ -61,12 +66,7 @@ const QB13_OFFICIAL_QUESTIONS: Question[] = [laneChoiceExplanations].reduce(
 );
 
 
-// Apply overlays after official corrections; preserve existing explanations for
-// questions not included in a later overlay.
-export const SM_QUESTIONS: Question[] = appendReplenishedQuestions([...[laneChoiceExplanations].reduce(
-  (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
-  applyIpaCorrections("sm", RAW_SM_QUESTIONS),
-), ...official2023Spring as Question[]], [
+const REPLENISHED_SM_QUESTIONS = appendReplenishedQuestions([...QB13_OFFICIAL_QUESTIONS, ...official2023Spring as Question[]], [
   official2025SpringPM1,
   officialQb12,
   officialQb13,
@@ -83,3 +83,18 @@ export const SM_QUESTIONS: Question[] = appendReplenishedQuestions([...[laneChoi
   official2016AutumnPm1,
   official2016AutumnPm2,
 ]);
+
+const BASE_SM_QUESTIONS = [
+  am2ChoiceExplanations2019,
+  am2ChoiceExplanations2018,
+  am2ChoiceExplanations2017,
+  am2ChoiceExplanations2016,
+].reduce(applyChoiceExplanationOverlay, REPLENISHED_SM_QUESTIONS);
+
+const supplements: Record<string, Partial<Pick<Question, "explanation" | "choiceExplanations">>> =
+  supplementalExplanations;
+
+export const SM_QUESTIONS: Question[] = BASE_SM_QUESTIONS.map((question) => {
+  const supplement = supplements[question.id];
+  return supplement ? { ...question, ...supplement } : question;
+});
