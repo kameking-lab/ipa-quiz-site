@@ -2021,7 +2021,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     fullName: "診療放射線技師国家試験",
     domain: "welfare",
     administrator: "厚生労働省",
-    officialQuestionsUrl: "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06b_01.pdf",
+    officialQuestionsUrl: "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp260424-06.html",
     officialReuseTermsUrl: "https://www.mhlw.go.jp/chosakuken/index.html",
     status: "live",
     reuseSummary: "第77・78回（2025・2026年実施）の午前・午後から398原問を全五肢解説・必要図版付きで収録。第77回は午前100・午後100問、第78回は午前98・午後100問です。第76回（2024年）の午前100問、第75・74回（2023・2022年）の午前各10問も収録しています。第78回午前23は公式に採点除外、午前15は公式別冊図が省略されているため出題対象に含めていません。解説は独自作成です。",
