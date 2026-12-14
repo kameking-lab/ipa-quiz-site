@@ -9,6 +9,7 @@ import { serialize } from "node:v8";
 import { ALL_QUESTIONS, QUESTIONS_BY_EXAM } from "@/data/questions";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { buildTopicRedirects } from "@/lib/seo/build-topic-redirects";
+import previousTopicRedirects from "@/lib/seo/topic-redirects.generated.json";
 import { getQuestionsForExam, getRegisteredExamCodes } from "@/lib/questions/get-questions";
 import { openQuestionCorpus, QUESTION_CORPUS_DIR, STATIC_CORPUS_FILE, type QuestionCorpusManifest } from "@/lib/questions/corpus-files";
 import { QUESTION_PAGE_INDEX_FILE, type QuestionPageIndex } from "@/lib/questions/question-page-index";
@@ -125,7 +126,7 @@ async function main() {
   const archive = buildIpaArchiveIndex(ALL_QUESTIONS);
   const lines = Object.entries(archive).map(([paper, rules]) => `  ${JSON.stringify(paper)}: ${JSON.stringify(rules)}`);
   writeFileSync(join(root, "lib/seo/ipa-archive-index.json"), "{\n" + lines.join(",\n") + "\n}\n");
-  const groups = buildTopicRedirects(ALL_QUESTIONS.filter(isPracticeReadyQuestion));
+  const groups = buildTopicRedirects(ALL_QUESTIONS.filter(isPracticeReadyQuestion), previousTopicRedirects);
   // One destination per line keeps the checked-in development snapshot reviewable.
   const rows = Object.entries(groups).map(([path, names]) => `  ${JSON.stringify(path)}: ${JSON.stringify(names)}`);
   writeFileSync(join(root, "lib/seo/topic-redirects.generated.json"), `{\n${rows.join(",\n")}\n}\n`);

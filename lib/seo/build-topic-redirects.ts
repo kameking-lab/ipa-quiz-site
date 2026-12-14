@@ -32,7 +32,7 @@ function hasSubjectEvidence(pool: Question[], name: string) {
 
 // Build offline. Only the compact list of source names per final destination
 // is used by middleware; no question text or registry enters its bundle.
-export function buildTopicRedirects(questions: Question[]) {
+export function buildTopicRedirects(questions: Question[], previousGroups: Record<string, readonly string[]>) {
   const tags: Groups = new Map();
   const categories: Groups = new Map();
   const exams: Groups = new Map();
@@ -49,6 +49,11 @@ export function buildTopicRedirects(questions: Question[]) {
   for (const [exam, pool] of exams) byMembers.set(membership(pool), examHome(exam));
 
   const decisions = new Map<string, string>();
+  const retainedPaths = new Set(Object.keys(previousGroups));
+  // Keep published 301s and reserve their destinations so new rules cannot form chains.
+  for (const [destination, sources] of Object.entries(previousGroups)) {
+    for (const source of sources) decisions.set(source, destination);
+  }
   const categoryPath = (q: Question) => `/${q.exam}/topic/${encodeURIComponent(q.category)}`;
   const editionPath = (q: Question) => `/${q.exam}/${q.year}-${q.season}`;
   function commonEditionOrExam(pool: Question[]) {
@@ -57,27 +62,34 @@ export function buildTopicRedirects(questions: Question[]) {
       ? editionPath(first) : examHome(first.exam);
   }
   for (const [key, pool] of categories) {
+    if (decisions.has(key)) continue;
     const signature = membership(pool);
     const identical = byMembers.get(signature);
     const first = pool[0];
-    if (identical || !supportsExamTopicRoute(first.exam) ||
+    const path = categoryPath(first);
+    if (retainedPaths.has(path)) {
+      if (!identical) byMembers.set(signature, path);
+    } else if (identical || !supportsExamTopicRoute(first.exam) ||
         (!examTopicIntroduction(first.exam, first.category) && !hasSubjectEvidence(pool, first.category))) {
       decisions.set(key, identical ?? commonEditionOrExam(pool));
     } else {
-      byMembers.set(signature, categoryPath(first));
+      byMembers.set(signature, path);
     }
   }
 
   const keptTags = new Set<string>();
   const sortedTags = [...tags].sort(([a], [b]) => a.localeCompare(b, "ja") || a.localeCompare(b, "en"));
   for (const [slug, pool] of sortedTags) {
-    if (exams.has(slug) || !hasSubjectEvidence(pool, slug)) continue;
+    const key = `topics/${slug}`;
+    const path = `/topics/${encodeURIComponent(slug)}`;
+    const retained = retainedPaths.has(path);
+    if (decisions.has(key) || (!retained && (exams.has(slug) || !hasSubjectEvidence(pool, slug)))) continue;
     const signature = membership(pool);
     const identical = byMembers.get(signature);
-    if (identical) decisions.set(`topics/${slug}`, identical);
+    if (identical && !retained) decisions.set(key, identical);
     else {
       keptTags.add(slug);
-      byMembers.set(signature, `/topics/${encodeURIComponent(slug)}`);
+      if (!identical) byMembers.set(signature, path);
     }
   }
   for (const [slug, pool] of tags) {
