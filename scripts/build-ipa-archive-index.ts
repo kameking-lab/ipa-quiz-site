@@ -9,6 +9,8 @@ import missingFigures from "../data/questions/missing-figure-ids.json";
 // These IDs existed in published IPA modules, but the registry now omits them.
 const omittedIds = [...missingFigures, "st-2009a-am2-q23"];
 const ipaCodes = new Set<string>(IPA_TOP_CODES);
+// DB, ES, PM and SC already redirect to this copy of the shared booklet slot.
+const publishedSharedPaperTarget = "au-2016a-am1-q7";
 
 function ranges(numbers: number[]) {
   const result: string[] = [];
@@ -39,7 +41,11 @@ export function buildIpaArchiveIndex(questions: Question[]) {
   const sourceKey = (q: Question) => [q.sourcePdfUrl, q.year, q.season, q.session, q.qNumber].join("|");
   for (const q of ipa.filter(isPracticeReadyQuestion)) {
     const key = sourceKey(q);
-    if (!samePaper.has(key) || q.exam === "sc") samePaper.set(key, q);
+    const current = samePaper.get(key);
+    if (!current || q.id === publishedSharedPaperTarget ||
+        (q.exam === "sc" && current.id !== publishedSharedPaperTarget)) {
+      samePaper.set(key, q);
+    }
   }
   const byId = new Map(ipa.map(q => [q.id, q]));
   const duplicatesById: Record<string, string> = duplicates;

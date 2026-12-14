@@ -6,6 +6,14 @@ import archiveDuplicates from "@/docs/question-sources/ipa-archive-duplicates.js
 
 const existingTargets = new Set([BILLING_SAMPLE_ID, ...Object.values(archiveDuplicates)]);
 
+// Already published 301s can be cached. Keep their destinations when a new
+// edition changes the preferred representative of an exact repeat group.
+const publishedRepeatTargets = new Map([
+  ["ap-2017a-am-q66", "ap-2012a-am-q66"],
+  ["ap-2025h-am-q14", "ap-2021h-am-q17"],
+  ["sc-2019a-am1-q1", "sc-2012a-am1-q1"],
+]);
+
 function bookletSlot(q: Question) {
   return [q.sourcePdfUrl, q.year, q.season, q.session, q.qNumber].join("|");
 }
@@ -87,12 +95,17 @@ export function repeatedQuestions(questions: readonly Question[], representative
       if (matches.length < 2) continue;
       const papers = new Set(matches.map(q => [q.exam, q.year, q.season, q.session, q.subject].join("/")));
       if (papers.size !== matches.length) continue;
-      // Keep the fixed public sample and prefer earlier appearances, so a new
-      // edition does not normally move an already indexed URL.
-      const first = matches.sort((a, b) =>
+      // Prefer a published destination within the exact match group. For new
+      // groups, keep the fixed public sample and prefer earlier appearances.
+      const publishedTargets = new Set(matches.map(q => publishedRepeatTargets.get(q.id)));
+      const first = matches.find(q => publishedTargets.has(q.id)) ?? matches.sort((a, b) =>
         priority(b) - priority(a) ||
         a.year - b.year || a.id.localeCompare(b.id, "en"))[0];
-      for (const q of matches) if (q !== first && priority(q) < 2) repeats.set(q.id, first);
+      for (const q of matches) {
+        if (q !== first && (priority(q) < 2 || publishedRepeatTargets.get(q.id) === first.id)) {
+          repeats.set(q.id, first);
+        }
+      }
     }
   }
   return repeats;

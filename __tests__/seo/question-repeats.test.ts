@@ -62,6 +62,18 @@ describe("repeated printed questions", () => {
     expect(questionRedirects(pool)).toEqual({ [questionPagePath(earlier)]: questionPagePath(live) });
   });
 
+  it.each([
+    ["/q/ap/2017-autumn/am/q66", "/q/ap/2012-autumn/am/q66", "/q/sa/2017-autumn/am1/q25"],
+    ["/q/ap/2025-spring/am/q14", "/q/ap/2021-spring/am/q17", "/q/sa/2017-autumn/am1/q6"],
+    ["/q/sc/2019-autumn/am1/q1", "/q/sc/2012-autumn/am1/q1", "/q/sa/2019-autumn/am1/q1"],
+  ])("keeps the published redirect from %s to %s after adding %s", (from, to, added) => {
+    const redirects = questionRedirects(ALL_QUESTIONS);
+    expect(redirects[from]).toBe(to);
+    expect(redirects[to]).toBeUndefined();
+    const question = findQuestionByRoute(ALL_QUESTIONS, paramsFor(added))!;
+    expect(questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, question))).toBe(to);
+  });
+
   it("requires identical material, answer and playable sources", () => {
     const changes: Partial<Question>[] = [
       { choices: { ...repeat.choices, ア: "4" } }, { answer: "ア" }, { requiredSelections: 2 },
