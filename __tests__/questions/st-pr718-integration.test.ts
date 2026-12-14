@@ -12,7 +12,9 @@ import releaseRuntimePins from "@/__tests__/fixtures/cx-release-20261110-runtime
 const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 describe("PR718 gap-only adoption on current main", () => {
   it("preserves every original and all previously reviewed explanations", () => {
-    const receiptQuestions = ST_QUESTIONS.filter(q => q.session === "am1" || q.session === "am2");
+    const receiptQuestions = ST_QUESTIONS.filter(q =>
+      (q.session === "am1" || q.session === "am2") && !/^st-201[5-9]a-am1-q/.test(q.id),
+    );
     expect(receiptQuestions).toHaveLength(879);
     expect(new Set(ST_QUESTIONS.map(q => q.id)).size).toBe(ST_QUESTIONS.length);
     const residual = new Set(ST_PR757_ADOPTED_IDS);

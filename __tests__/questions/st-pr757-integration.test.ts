@@ -36,6 +36,9 @@ describe("PR757 source corrections on current main", () => {
         expect(q?.choiceExplanations).toBeUndefined();
       }
     }
-    expect(ST_QUESTIONS.filter(q => q.choiceExplanations)).toHaveLength(877);
+    const explainedBeforeAutumnAm1Replenishment = ST_QUESTIONS.filter(q =>
+      q.choiceExplanations && !/^st-201[5-9]a-am1-q/.test(q.id),
+    );
+    expect(explainedBeforeAutumnAm1Replenishment).toHaveLength(877);
   });
 });
