@@ -166,7 +166,7 @@ function LimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, onUnlo
           <p className="text-base leading-relaxed text-pretty text-muted-foreground">解説を読んで、わからない選択肢はAIに質問できます。</p>
         </div>
         <DailyLimitActions free={free}>
-          <MonthlyPlanLink returnTo={resumeHref} onClick={start} label="月額プランで続きを解く" fromLimit keepClickInApp featured />
+          <MonthlyPlanLink returnTo={resumeHref} onClick={start} label="月額プランで続きを解く" fromLimit keepClickInApp />
         </DailyLimitActions>
       </div>
     </div>
