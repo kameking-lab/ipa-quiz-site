@@ -1,9 +1,10 @@
 import { getProvider, type ChatMessage, type StreamCompletion } from "@/lib/ai/provider";
-import { checkMonthlyCostCap, recordAiCost, textBudget } from "@/lib/ai/cost-guard";
+import { budgetCallerHash, checkMonthlyCostCap, recordAiCost, retainNonLearningCost, textBudget } from "@/lib/ai/cost-guard";
 import { tierForModel } from "@/lib/ai/cost-tracker";
 import { providerErrorDiagnostic } from "@/lib/ai/provider-error";
 import { COPILOT_MODEL } from "@/lib/copilot/model";
 import { checkIpRateLimit } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit/server";
 import { imageMime, inputSchemas, isAction, MAX_BODY_BYTES, MAX_IMAGE_BYTES, MAX_TEXT_CHARS, outputSchemas } from "@/lib/reizoko/schema";
 import { systemPrompt } from "@/lib/reizoko/prompts";
 
@@ -109,11 +110,11 @@ export async function POST(req: Request, context: { params: Promise<{ action: st
       // Each retry needs its own atomic reservation. Never reuse a settled receipt.
       const cap = await checkMonthlyCostCap(provider.name, { ...budget, scope: "non-learning" });
       if (!cap.allowed) return reply({ error: "現在シェフを利用できません。", code: cap.reason }, 503);
-      signal.throwIfAborted();
       let completion: StreamCompletion | undefined;
       let output = "";
       stage = "stream";
       try {
+        signal.throwIfAborted();
         for await (const chunk of provider.streamChat({ system, messages, model: COPILOT_MODEL,
           maxTokens: MAX_OUTPUT_TOKENS, responseMimeType: "application/json", signal,
           onComplete: (value) => { completion = value; },
@@ -122,16 +123,18 @@ export async function POST(req: Request, context: { params: Promise<{ action: st
           if (output.length > 512_000) throw new Error("output too large");
         }
       } finally {
+        const attribution = { label: `reizoko-${action}`, callerHash: budgetCallerHash(getClientIp(req), cap.reservation) };
         const valid = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n) && n >= 0;
         if (valid(completion?.promptTokens) && valid(completion?.outputTokens)
           && (completion.thoughtsTokens === undefined || valid(completion.thoughtsTokens))
           && (completion.totalTokens === undefined || valid(completion.totalTokens))) {
           const billedOutput = Math.max(completion.outputTokens + (completion.thoughtsTokens ?? 0),
             (completion.totalTokens ?? 0) - completion.promptTokens);
-          await recordAiCost({ tier, label: `reizoko-${action}`, inputTokens: completion.promptTokens,
+          await recordAiCost({ tier, ...attribution, inputTokens: completion.promptTokens,
             outputTokens: billedOutput, reservation: cap.reservation });
+        } else {
+          await retainNonLearningCost(cap.reservation, attribution);
         }
-        // Missing usage/failed streams retain the full conservative reservation.
         console.info("[reizoko] completion", { action, attempt, provider: provider.name, model: COPILOT_MODEL,
           costKey: cap.reservation?.key, finishReason: completion?.finishReason, truncated: completion?.truncated,
           promptTokens: completion?.promptTokens, outputTokens: completion?.outputTokens, elapsedMs: Date.now() - started });

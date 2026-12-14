@@ -19,22 +19,41 @@ def command(name, *args):
         value = store.get(args[0])
         if isinstance(value, dict): raise RuntimeError('WRONGTYPE')
         return value
+    if name == 'HGET': return store.get(args[0], {}).get(args[1])
     if name == 'EXISTS': return int(args[0] in store)
     writes.append((name, args))
+    if name == 'SETEX':
+        store[args[0]] = args[2]
+        return 'OK'
+    if name == 'HSET':
+        store.setdefault(args[0], {}).update(zip(args[1::2], args[2::2]))
+        return 1
     if name == 'MSET':
         store.update(zip(args[::2], args[1::2]))
         return 'OK'
+    if name in ('HINCRBY', 'ZINCRBY'):
+        key, field, delta = args if name == 'HINCRBY' else (args[0], args[2], args[1])
+        counts = store.setdefault(key, {})
+        counts[field] = counts.get(field, 0) + int(delta)
+        return counts[field]
     if name == 'EXPIRE': return 1
     if name == 'DEL': store.pop(args[0], None); return 1
     raise RuntimeError('Unexpected Redis command')
 
 def fail(message): raise RuntimeError(message)
 lua = LuaRuntime(unpack_returned_tuples=True)
-lua.globals().redis = lua.table_from({'call': command, 'error_reply': fail})
+lua.globals().redis = lua.table_from({'call': command, 'pcall': command, 'error_reply': fail})
 
-def run(name, month='ai_cost:old-month', receipt='receipt', amount=6, scope='learning'):
-    lua.globals().KEYS = lua.table_from([month, receipt, month + ':learning'])
-    lua.globals().ARGV = lua.table_from([str(amount), '50000', '6048000', '20000', scope])
+def run(name, month='ai_cost:old-month', receipt='receipt', amount=6, scope='learning', stats=None, cap=20000):
+    keys = [month, receipt, month + ':learning']
+    args = [str(amount), '50000', '6048000', str(cap), scope]
+    if name == 'RESERVE_COST_LUA' and scope == 'non-learning':
+        keys.append(month + ':apps')
+    if stats:
+        keys.extend([month + ':apps', month + ':callers'])
+        args.extend(stats)
+    lua.globals().KEYS = lua.table_from(keys)
+    lua.globals().ARGV = lua.table_from(args)
     return lua.execute(scripts[name])
 
 store['ai_cost:old-month'] = '49990'
@@ -102,4 +121,55 @@ for invalid in ('corrupt', '-1', 'NaN', 'inf', {}):
     else: raise AssertionError('Invalid counter was accepted')
     assert len(writes) == before and 'bad-receipt' not in store
 
-print('PASS: exact Lua admission, duplicate settlement, month rollover, retained reservations and corrupt-state rejection')
+# A held image budget must not inflate daily spend, even with a duplicate callback.
+stats = ['printapp', '2026-12-31', '0123456789abcdef']
+store.update({'alerts': '31000', 'alerts:learning': '10000'})
+assert run('RESERVE_COST_LUA', 'alerts', 'img', 250, 'non-learning', cap=30000)[1] == 1
+result = run('SETTLE_COST_LUA', 'alerts', 'img', .06, stats=stats)
+assert [float(result[i]) for i in (1, 2, 3)] == [31000.06, 21000.06, .06]
+run('SETTLE_COST_LUA', 'alerts', 'img', .06, stats=stats)
+run('RESERVE_COST_LUA', 'alerts', 'learning-call', 10)
+run('SETTLE_COST_LUA', 'alerts', 'learning-call', 1, stats=stats)
+assert store['alerts:apps'] == {'printapp': 6000000, 'printapp:count': 1, '2026-12-31': 6000000,
+                                'pending': 0, 'used': '21000.06000000', 'total': '31000.06000000'}
+assert store['alerts:callers'] == {'0123456789abcdef': 1}
+for key in ('alerts:apps', 'alerts:callers'):
+    assert ('EXPIRE', (key, 6048000)) in writes
+
+# Only confirmed charges count toward alerts while a second image is in flight.
+store['parallel'] = '9900'
+for image in ('one', 'two'):
+    assert run('RESERVE_COST_LUA', 'parallel', image, 272.7936, 'non-learning')[1] == 1
+first = run('SETTLE_COST_LUA', 'parallel', 'one', 1.125, stats=stats)
+assert [float(first[i]) for i in (1, 2, 3)] == [10173.9186, 9901.125, 1.125]
+second = run('SETTLE_COST_LUA', 'parallel', 'two', 1.125, stats=stats)
+assert [float(second[i]) for i in (1, 2, 3)] == [9902.25, 9902.25, 2.25]
+# Simulate an acknowledgement lost after a successful settlement.
+recovered = run('SETTLE_COST_LUA', 'parallel', 'two', 0, stats=stats + ['retain'])
+assert [float(recovered[i]) for i in (1, 2, 3)] == [9902.25, 9902.25, 2.25]
+assert store['parallel:apps']['printapp:count'] == 2
+
+# Failed streams still consume the full reservation exactly once, before denial.
+crossings = {}
+for i in range(1, 75):
+    receipt = f'failed-{i}'
+    result = run('RESERVE_COST_LUA', 'failed', receipt, 272.7936, 'non-learning')
+    if i == 74:
+        assert result[1] == -1
+        break
+    assert result[1] == 1
+    result = run('SETTLE_COST_LUA', 'failed', receipt, 0, stats=stats + ['retain'])
+    run('SETTLE_COST_LUA', 'failed', receipt, 0, stats=stats + ['retain'])
+    assert float(result[1]) == float(result[2]) == float(result[3]) == round(272.7936 * i, 4)
+    for limit in (2000, 10000, 16000):
+        if float(result[2]) > limit: crossings.setdefault(limit, i)
+assert crossings == {2000: 8, 10000: 37, 16000: 59}
+assert store['failed:apps']['printapp:count'] == 73 and store['failed:apps']['pending'] == 0
+assert store['failed:callers'] == {'0123456789abcdef': 73}
+# A delayed actual charge adjusts only the amounts.
+run('SETTLE_COST_LUA', 'failed', 'failed-1', 1.125, stats=stats)
+assert store['failed:apps']['printapp:count'] == 73 and store['failed:apps']['pending'] == 0
+assert store['failed:apps']['printapp'] == store['failed:apps'][stats[1]] == 72 * 27279360000 + 112500000
+assert float(store['failed']) == 19642.2642
+
+print('PASS: exact Lua admission, duplicate settlement, month rollover, retained reservations, corrupt-state rejection and alert counters')

@@ -20,18 +20,37 @@
 
 import { costJpy } from "@/lib/ai/cost-tracker";
 import type { ModelTier } from "@/lib/ai/cost-tracker";
-import { randomUUID } from "node:crypto";
+import { createHmac, randomUUID } from "node:crypto";
+import { isIP } from "node:net";
 import { logAiKvFailure } from "./kv-diagnostics";
 
 export const MONTHLY_COST_CAP_JPY = 50_000;
 export const MONTHLY_COST_WARN_JPY = 40_000;
 
 // 31 days at regular prices: 500 Flash 3.8 explanations/day (2k in, 1.2k out)
-// + 15 Flash grading calls/day (8k in, 8k out) = ¥29,462.40. Learning may
-// also use any unspent part of the shared cap.
+// + 15 Flash grading calls/day (8k in, 8k out) = ¥29,462.40. This is the
+// default reserve. Raising the non-learning cap reduces the guaranteed share.
 export const MONTHLY_LEARNING_RESERVE_JPY = 30_000;
-const NON_LEARNING_CAP_JPY = MONTHLY_COST_CAP_JPY - MONTHLY_LEARNING_RESERVE_JPY;
+const DEFAULT_NON_LEARNING_CAP_JPY = MONTHLY_COST_CAP_JPY - MONTHLY_LEARNING_RESERVE_JPY;
 type BudgetScope = "learning" | "non-learning";
+
+function nonLearningCap(): number {
+  const raw = process.env.AI_NON_LEARNING_CAP_JPY;
+  if (raw === undefined) return DEFAULT_NON_LEARNING_CAP_JPY;
+  const cap = Number(raw);
+  if (/^\d+$/.test(raw) && cap >= DEFAULT_NON_LEARNING_CAP_JPY && cap <= 40_000) return cap;
+  console.warn("[cost-guard] AI_NON_LEARNING_CAP_JPY が不正です。月額20,000円を適用します。");
+  return DEFAULT_NON_LEARNING_CAP_JPY;
+}
+
+// Never send an IP to the budget store. Rotate the pseudonym at the JST month boundary.
+export function budgetCallerHash(ip: string, reservation?: CostReservation): string | undefined {
+  const secret = process.env.AUTH_SECRET || process.env.KV_REST_API_TOKEN;
+  if (!secret || !reservation || !isIP(ip) || ip === "0.0.0.0" || ip === "::") return;
+  return createHmac("sha256", secret).update(`ai-budget:v1:${reservation.key}:${ip}`).digest("hex").slice(0, 16);
+}
+
+const CALLER_HASH = /^[a-f0-9]{16}$/;
 
 const KV_TIMEOUT_MS = 1_500;
 // Month bucket + threshold-notification flags live ~70 days, comfortably past
@@ -109,12 +128,13 @@ async function kvExpire(key: string, ttlSec: number): Promise<void> {
   await kvFetch(`/expire/${encodeURIComponent(key)}/${ttlSec}`);
 }
 
+function jstDay(now: Date): string {
+  return new Date(now.getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
 /** JST month bucket key, e.g. "ai_cost:2026-05". */
 export function monthlyCostKey(now: Date = new Date()): string {
-  const jst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
-  const y = jst.getUTCFullYear();
-  const m = String(jst.getUTCMonth() + 1).padStart(2, "0");
-  return `ai_cost:${y}-${m}`;
+  return `ai_cost:${jstDay(now).slice(0, 7)}`;
 }
 
 /**
@@ -142,7 +162,13 @@ export interface CostCapStatus {
   reservation?: CostReservation;
 }
 
-export interface CostReservation { key: string; receipt: string; amount: number }
+export interface CostReservation {
+  key: string;
+  receipt: string;
+  amount: number;
+  // Keep settlement on the same JST day and allowance as admission.
+  nonLearning?: { day: string; cap: number };
+}
 
 /** Text-only byte fallback plus framing overhead; never estimate admission as chars/2. */
 export function textBudget(tier: ModelTier, system: string, messages: readonly { content: string }[], maxTokens: number): RecordCostInput {
@@ -197,28 +223,79 @@ if redis.call('EXISTS', KEYS[2]) ~= 0 then return redis.error_reply('duplicate r
 if total + amount > cap then return {0, yen(total)} end
 if scope == 'non-learning' and total - learning + amount > otherCap then return {-1, yen(total)} end
 if scope == 'learning' then learning = learning + amount end
-return {1, write(total + amount, learning, scope .. ':' .. ARGV[1])}
+local updated = write(total + amount, learning, scope .. ':' .. ARGV[1])
+-- Admission still counts every hold. Only the early warnings subtract live holds.
+if scope == 'non-learning' and KEYS[4] then
+  redis.pcall('HINCRBY', KEYS[4], 'pending', amount)
+  redis.pcall('EXPIRE', KEYS[4], ttl)
+end
+return {1, updated}
 `;
 
 export const SETTLE_COST_LUA = `-- SEC1_SETTLE
 ${COST_STATE_LUA}
 if not raw then return redis.error_reply('invalid budget') end
 local receipt = redis.call('GET', KEYS[2])
-if not receipt then return yen(total) end
+local app, day, caller, mode = ARGV[6], ARGV[7], ARGV[8], ARGV[9]
+local function snapshot(updated, pending, daily)
+  if type(pending) ~= 'number' or pending < 0 or pending > total - learning then return updated end
+  local used = yen(total - learning - pending)
+  redis.pcall('HSET', KEYS[4], 'used', used, 'total', updated)
+  redis.pcall('EXPIRE', KEYS[4], ttl)
+  return {updated, used, type(daily) == 'number' and yen(daily) or false}
+end
+if not receipt then
+  -- A lost acknowledgement may hide a successful settlement. Read without recharging.
+  if KEYS[4] and mode == 'retain' then
+    local pending = tonumber(redis.pcall('HGET', KEYS[4], 'pending'))
+    local daily = tonumber(redis.pcall('HGET', KEYS[4], day))
+    return snapshot(yen(total), pending, daily)
+  end
+  return yen(total)
+end
 -- Only the stored receipt determines attribution. Legacy receipts are bare amounts.
 local scope, value = string.match(receipt, '^([^:]+):(.+)$')
 if scope and (not subtotal or (scope ~= 'learning' and scope ~= 'non-learning')) then
   return redis.error_reply('invalid budget')
 end
-local reserved = units(value or receipt)
+local retained = value and string.match(value, '^retained:(.+)$')
+local reserved = units(retained or value or receipt)
 local balance = scope == 'learning' and learning or total - learning
 if not reserved or reserved <= 0 or reserved > balance then return redis.error_reply('inconsistent budget') end
-local delta = amount - reserved
-if scope == 'learning' then learning = learning + delta end
-return write(total + delta, learning)
+local updated
+if mode == 'retain' then
+  -- Missing usage or ambiguous KV failure: keep the original charge. A late
+  -- measured settlement can still correct the amount, never the request count.
+  if scope ~= 'non-learning' or not KEYS[4] or retained then return yen(total) end
+  redis.call('SETEX', KEYS[2], ttl, 'non-learning:retained:' .. value)
+  amount = reserved
+  updated = yen(total)
+else
+  local delta = amount - reserved
+  total = total + delta
+  if scope == 'learning' then learning = learning + delta end
+  updated = write(total, learning)
+  if retained then amount = delta end
+end
+-- Stats failures must not turn a successful settlement into a failed one.
+if scope ~= 'non-learning' or not KEYS[4] then return updated end
+local pending = redis.pcall('HINCRBY', KEYS[4], 'pending', retained and 0 or -reserved)
+redis.pcall('HINCRBY', KEYS[4], app, amount)
+local daily = redis.pcall('HINCRBY', KEYS[4], day, amount)
+if not retained then
+  redis.pcall('HINCRBY', KEYS[4], app .. ':count', 1)
+  if caller ~= '' then
+    redis.pcall('ZINCRBY', KEYS[5], 1, caller)
+    redis.pcall('EXPIRE', KEYS[5], ttl)
+  end
+end
+return snapshot(updated, pending, daily)
 `;
 
-async function budgetCommand(script: string, reservation: CostReservation, amount: number, scope?: BudgetScope): Promise<unknown> {
+type CostAttribution = Pick<RecordCostInput, "label" | "callerHash">;
+
+async function budgetCommand(script: string, reservation: CostReservation, amount: number,
+  { scope, settlement, retain }: { scope?: BudgetScope; settlement?: CostAttribution; retain?: boolean }): Promise<unknown> {
   const operation = script === RESERVE_COST_LUA ? "cost-guard:reserve" : "cost-guard:settle";
   const cfg = kvConfig();
   if (!cfg) {
@@ -228,11 +305,20 @@ async function budgetCommand(script: string, reservation: CostReservation, amoun
   const signal = AbortSignal.timeout(KV_TIMEOUT_MS);
   let response: Response | undefined;
   try {
+    const keys = [reservation.key, reservation.receipt, `${reservation.key}:learning`];
+    const { nonLearning } = reservation;
+    const args = [amount, MONTHLY_COST_CAP_JPY, BUCKET_TTL_SEC, nonLearning?.cap ?? DEFAULT_NON_LEARNING_CAP_JPY, scope ?? ""];
+    if (nonLearning) keys.push(`${reservation.key}:apps`);
+    if (settlement && nonLearning) {
+      const { label, callerHash } = settlement;
+      const app = label.startsWith("printapp-") ? "printapp" : label.startsWith("reizoko-") ? "reizoko" : "other";
+      keys.push(`${reservation.key}:callers`);
+      args.push(app, nonLearning.day, callerHash && CALLER_HASH.test(callerHash) ? callerHash : "", retain ? "retain" : "settle");
+    }
     response = await fetch(cfg.url, { method: "POST", cache: "no-store", redirect: "error",
       headers: { Authorization: `Bearer ${cfg.token}`, "Content-Type": "application/json" },
       signal,
-      body: JSON.stringify(["EVAL", script, 3, reservation.key, reservation.receipt, `${reservation.key}:learning`,
-        amount, MONTHLY_COST_CAP_JPY, BUCKET_TTL_SEC, NON_LEARNING_CAP_JPY, scope ?? ""]),
+      body: JSON.stringify(["EVAL", script, keys.length, ...keys, ...args]),
     });
     const data: unknown = await response.json();
     const upstream = data && typeof data === "object" && "error" in data ? data.error : undefined;
@@ -259,19 +345,23 @@ export async function checkMonthlyCostCap(providerName?: string, budget?: Record
     return { allowed: true, totalJpy: 0, capJpy: MONTHLY_COST_CAP_JPY };
   }
   if (budget) {
-    const key = monthlyCostKey();
+    const now = new Date();
+    const key = monthlyCostKey(now);
     const amount = reservationCostJpy(budget);
     const scope = budget.scope ?? "learning";
-    const reservation = { key, amount, receipt: `${key}:reservation:${randomUUID()}` };
+    const reservation: CostReservation = { key, amount, receipt: `${key}:reservation:${randomUUID()}` };
+    if (scope === "non-learning") {
+      reservation.nonLearning = { day: jstDay(now), cap: nonLearningCap() };
+    }
     const unavailable: CostCapStatus = { allowed: false, totalJpy: null, capJpy: MONTHLY_COST_CAP_JPY, reason: "budget_unavailable" };
     if (!Number.isFinite(amount) || amount <= 0) return unavailable;
-    const result = await budgetCommand(RESERVE_COST_LUA, reservation, amount, scope);
+    const result = await budgetCommand(RESERVE_COST_LUA, reservation, amount, { scope });
     if (!Array.isArray(result) || result.length !== 2 || ![-1, 0, 1].includes(result[0])) return unavailable;
-    if (result[0] === -1 && scope !== "non-learning") return unavailable;
+    if (result[0] === -1 && !reservation.nonLearning) return unavailable;
     const total = budgetNumber(result[1]);
     if (total === null || result[0] === 1 && (total < amount || total > MONTHLY_COST_CAP_JPY)) return unavailable;
-    if (result[0] === -1 && await firstCrossing(`${key}:notified:non-learning-denied`)) {
-      await notifySlack(`[過去問AI] 学習以外のAI予算（月額 ¥${NON_LEARNING_CAP_JPY.toLocaleString()}）の残額が不足する生成を停止しました。`);
+    if (result[0] === -1 && reservation.nonLearning && await firstCrossing(`${key}:notified:non-learning-denied`)) {
+      await notifySlack(`[過去問AI] 学習以外のAI予算（月額 ${yen(reservation.nonLearning.cap)}）の残額が不足する生成を停止しました。`);
     }
     if (result[0] === 0 && await firstCrossing(`${key}:notified:reservation-denied`)) {
       await notifySlack(`[過去問AI] 月間AI予算の残額が不足する生成を停止しました（上限 ¥${MONTHLY_COST_CAP_JPY.toLocaleString()}）。費用カウンタと予約を確認してください。`);
@@ -299,6 +389,7 @@ export interface RecordCostInput {
   outputTokens: number;
   label: string;
   reservation?: CostReservation;
+  callerHash?: string;
 }
 
 // 1 回の AI 呼び出しが実際に月次の費用に計上されたかを、ログで確かめられるようにする
@@ -309,6 +400,27 @@ function logRecorded(label: string, jpy: number, monthTotalJpy: number | null): 
     jpy: Math.round(jpy * 10000) / 10000,
     monthTotalJpy: monthTotalJpy === null ? null : Math.round(monthTotalJpy * 100) / 100,
   });
+}
+
+async function checkEarlyAlerts(reservation: CostReservation, result: unknown) {
+  const { key, nonLearning } = reservation;
+  if (!nonLearning || !Array.isArray(result)) return;
+  const total = budgetNumber(result[0]);
+  const used = budgetNumber(result[1]);
+  if (total !== null && used !== null && used <= total) {
+    await notifyNonLearning(key, nonLearning.day, nonLearning.cap, total, used, budgetNumber(result[2]));
+  }
+}
+
+/** Complete an unmeasured call without releasing any part of its reservation. */
+export async function retainNonLearningCost(reservation: CostReservation | undefined, settlement: CostAttribution) {
+  if (!reservation?.nonLearning) return;
+  try {
+    const result = await budgetCommand(SETTLE_COST_LUA, reservation, 0, { settlement, retain: true });
+    await checkEarlyAlerts(reservation, result);
+  } catch {
+    console.error("[cost-guard] retained cost notification failed");
+  }
 }
 
 /**
@@ -323,12 +435,18 @@ export async function recordAiCost(input: RecordCostInput): Promise<"recorded" |
     if (!kvConfig()) return status;
     const jpy = costJpy(input.tier, input.inputTokens, input.outputTokens);
     if (input.reservation) {
-      // Keep the conservative charge on missing/ambiguous settlement; never retry.
-      const total = budgetNumber(await budgetCommand(SETTLE_COST_LUA, input.reservation, jpy));
-      if (total === null) return status;
+      // Never repeat a measured write after an ambiguous response.
+      const { key, nonLearning } = input.reservation;
+      const result = await budgetCommand(SETTLE_COST_LUA, input.reservation, jpy, { settlement: input });
+      const total = budgetNumber(nonLearning && Array.isArray(result) ? result[0] : result);
+      if (total === null) {
+        if (nonLearning) await retainNonLearningCost(input.reservation, input);
+        return status;
+      }
       logRecorded(input.label, jpy, total);
       status = "recorded";
-      await maybeNotifyThresholds(input.reservation.key, total);
+      await maybeNotifyThresholds(key, total);
+      if (nonLearning) await checkEarlyAlerts(input.reservation, result);
       return status;
     }
     if (jpy <= 0) return status;
@@ -352,17 +470,113 @@ export async function recordAiCost(input: RecordCostInput): Promise<"recorded" |
   return status;
 }
 
-/**
- * Increment a notification flag; returns true only on the first crossing so each
- * threshold notifies once per month. Uses incr+expire (both confirmed-supported
- * KV ops) rather than SET NX to avoid REST encoding ambiguity.
- */
-async function firstCrossing(flagKey: string): Promise<boolean> {
+/** Keep existing stop flags permanent for the month. For retryable alerts,
+ * claim with an atomic expiry so a lost KV reply cannot strand a flag. */
+async function firstCrossing(flagKey: string, claimSeconds?: number): Promise<boolean> {
+  if (claimSeconds) {
+    const claim = await kvFetch<{ result: unknown }>(`/set/${encodeURIComponent(flagKey)}/1/NX/EX/${claimSeconds}`);
+    return claim?.result === "OK";
+  }
   const n = await kvIncr(flagKey);
   if (n === null) return false; // KV unreachable → don't notify (avoid flaky spam)
   if (n === 1) {
     await kvExpire(flagKey, BUCKET_TTL_SEC);
     return true;
+  }
+  return false;
+}
+
+function yen(value: number): string {
+  return `¥${value.toLocaleString("ja-JP", { maximumFractionDigits: 8 })}`;
+}
+
+function topCallers(raw: unknown): string {
+  const callers: string[] = [];
+  if (Array.isArray(raw)) {
+    for (let i = 0; i < Math.min(raw.length, 10); i += 2) {
+      const id = raw[i];
+      const count = budgetNumber(raw[i + 1]);
+      if (typeof id === "string" && CALLER_HASH.test(id) && count && Number.isSafeInteger(count)) {
+        callers.push(`${id}（${count}回）`);
+      }
+    }
+  }
+  return callers.join("、") || "記録なし";
+}
+
+async function notifyNonLearning(key: string, day: string, cap: number, total: number, used: number, daily: number | null) {
+  const alerts: [string, string][] = [];
+  if (used >= cap / 2) alerts.push(["50", "月間上限の50%に到達"]);
+  if (used >= cap * 4 / 5) alerts.push(["80", "月間上限の80%に到達"]);
+  if (daily !== null && daily > cap / 10) alerts.push(["daily", "1日の使用額が月間上限の10%を超過。急増の原因を確認してください"]);
+  // A short claim prevents concurrent sends. Only a successful webhook earns
+  // the month-long flag. If the worker is interrupted the claim expires.
+  const flags = alerts.map(([id]) => `${key}:notified:non-learning-${id}`);
+  const first = await Promise.all(flags.map(flag => firstCrossing(flag, 60)));
+  if (!first.some(Boolean)) return;
+
+  const [apps, callers] = await Promise.all([
+    kvFetch<{ result: unknown }>(`/hmget/${encodeURIComponent(key + ":apps")}/printapp/printapp:count/reizoko/reizoko:count/other/other:count/used/total/${day}`),
+    kvFetch<{ result: unknown }>(`/zrevrange/${encodeURIComponent(key + ":callers")}/0/4/WITHSCORES`),
+  ]);
+  const values = apps?.result;
+  const breakdown = ["printapp", "reizoko", "その他"].map((app, index) => {
+    if (!Array.isArray(values)) return `${app} 記録なし`;
+    const amount = budgetNumber(values[2 * index] ?? 0);
+    const count = budgetNumber(values[2 * index + 1] ?? 0);
+    if (amount === null || count === null || !Number.isSafeInteger(count)) return `${app} 記録なし`;
+    return `${app} ${yen(amount / 100_000_000)}（${count}回）`;
+  });
+  // Parallel settlements may have advanced the app totals since this crossing.
+  // Display counters from the same hash snapshot when available.
+  if (Array.isArray(values)) {
+    const latest = budgetNumber(values[6]);
+    const overall = budgetNumber(values[7]);
+    const today = budgetNumber(values[8]);
+    if (latest !== null && overall !== null && latest >= used && latest <= overall) {
+      used = latest;
+      total = overall;
+      if (today !== null) daily = today / 100_000_000;
+    }
+  }
+  const summary = [
+    `今月の学習以外 ${yen(used)} / ${yen(cap)}　全体 ${yen(total)} / ${yen(MONTHLY_COST_CAP_JPY)}（予約分を含む）`,
+    `今月の内訳（使用量不明時は予約額）　${breakdown.join("、")}`,
+    `今日の学習以外（${day} JST）${daily === null ? "記録なし" : yen(daily)}`,
+    `上位呼び出し元: ${topCallers(callers?.result)}`,
+    "引き上げるには Vercel の AI_NON_LEARNING_CAP_JPY に 20000〜40000 の整数を設定して再デプロイしてください。全体上限は5万円です。",
+  ].join("\n");
+  for (const [i, [, title]] of alerts.entries()) {
+    if (!first[i]) continue;
+    const sent = await sendEarlyAlert(`⚠️ [過去問AI] 学習以外のAI予算　${title}\n${summary}`);
+    if (sent) await kvExpire(flags[i], BUCKET_TTL_SEC);
+    else await kvFetch(`/del/${encodeURIComponent(flags[i])}`);
+  }
+}
+
+// Share a one-second webhook slot across concurrent serverless workers.
+// Long Slack backoffs stay in KV so the AI response need not wait for them.
+const SLACK_SLOT = encodeURIComponent("ai_cost:non-learning:slack-slot");
+async function sendEarlyAlert(message: string): Promise<boolean> {
+  let attempts = 0;
+  let waited = 0;
+  while (attempts < 2) {
+    const slot = await kvFetch<{ result: unknown }>(`/set/${SLACK_SLOT}/1/NX/EX/1`);
+    if (slot?.result === null) {
+      const ttl = await kvFetch<{ result: number }>(`/pttl/${SLACK_SLOT}`);
+      if (typeof ttl?.result !== "number") return false;
+      const delay = Math.max(10, ttl.result);
+      waited += delay;
+      if (waited > 3000) return false;
+      await new Promise(resolve => setTimeout(resolve, delay));
+      continue;
+    }
+    if (slot?.result !== "OK") return false;
+    attempts++;
+    const result = await notifySlack(message);
+    if (typeof result === "boolean") return result;
+    const backoff = await kvFetch<{ result: unknown }>(`/set/${SLACK_SLOT}/1/EX/${result.retryAfter}`);
+    if (backoff?.result !== "OK") return false;
   }
   return false;
 }
@@ -385,21 +599,28 @@ async function maybeNotifyThresholds(monthKey: string, total: number): Promise<v
   }
 }
 
-async function notifySlack(message: string): Promise<void> {
+async function notifySlack(message: string): Promise<boolean | { retryAfter: number }> {
   const url = process.env.SLACK_WEBHOOK_URL;
   if (!url) {
     // Never fail-open silently: the breach is recorded in logs even without Slack.
     console.error("[cost-guard] threshold crossed but SLACK_WEBHOOK_URL is unset:", message);
-    return;
+    return false;
   }
   try {
-    await fetch(url, {
+    const response = await fetch(url, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ text: message }),
       signal: AbortSignal.timeout(KV_TIMEOUT_MS),
     });
+    if (response.ok) return true;
+    console.error("[cost-guard] Slack notification failed", response.status);
+    if (response.status === 429) {
+      const seconds = Number(response.headers.get("Retry-After"));
+      return { retryAfter: Number.isSafeInteger(seconds) && seconds > 0 ? seconds : 1 };
+    }
   } catch {
     console.error("[cost-guard] Slack notification failed");
   }
+  return false;
 }

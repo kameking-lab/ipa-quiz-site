@@ -6,11 +6,11 @@ import { createGeminiProvider } from "@/lib/ai/providers/gemini";
 import { COPILOT_MODEL } from "@/lib/copilot/model";
 import { inputSchemas, MAX_BODY_BYTES, MAX_IMAGE_BYTES, MAX_TEXT_CHARS, type Action } from "@/lib/reizoko/schema";
 
-const f = vi.hoisted(() => ({ provider: vi.fn(), ip: vi.fn(), cap: vi.fn(), cost: vi.fn(), stream: vi.fn() }));
+const f = vi.hoisted(() => ({ provider: vi.fn(), ip: vi.fn(), cap: vi.fn(), cost: vi.fn(), retain: vi.fn(), stream: vi.fn() }));
 vi.mock("@/lib/ai/provider", () => ({ getProvider: f.provider }));
 vi.mock("@/lib/rate-limit", () => ({ checkIpRateLimit: f.ip }));
 vi.mock("@/lib/ai/cost-guard", async (original) => ({
-  ...await original<typeof import("@/lib/ai/cost-guard")>(), checkMonthlyCostCap: f.cap, recordAiCost: f.cost,
+  ...await original<typeof import("@/lib/ai/cost-guard")>(), checkMonthlyCostCap: f.cap, recordAiCost: f.cost, retainNonLearningCost: f.retain,
 }));
 
 const proposal = { title: "にんじんスープ", desc: "にんじんのスープ", efficiency_note: "薄く切る", calorie_kcal: 100 };
@@ -116,6 +116,7 @@ describe("reizoko shared safety and compatibility", () => {
     });
     expect((await post("generate_recipe", baseRecipe)).status).toBe(200);
     expect(f.cost).not.toHaveBeenCalled();
+    expect(f.retain).toHaveBeenCalledOnce();
   });
   it("does not reserve or generate after admission exhausts the deadline", async () => {
     const aborted = AbortSignal.abort(new DOMException("Timed out", "TimeoutError"));
@@ -216,9 +217,12 @@ describe("reizoko shared safety and compatibility", () => {
     expect(response.status).toBe(502);
     expect(await response.text()).not.toContain("private synthetic");
     expect(f.cost).not.toHaveBeenCalled();
+    expect(f.retain).toHaveBeenCalledWith(expect.objectContaining({ receipt: "synthetic" }),
+      expect.objectContaining({ label: "reizoko-generate_recipe" }));
     f.stream.mockImplementation(async function* (p: StreamChatParams) { yield JSON.stringify(recipe); p.onComplete?.({ finishReason: "STOP", truncated: false }); });
     expect((await post("generate_recipe", baseRecipe)).status).toBe(200);
     expect(f.cost).not.toHaveBeenCalled();
+    expect(f.retain).toHaveBeenCalledTimes(2);
   });
   it("awaits cost settlement before responding", async () => {
     respond(recipe);
