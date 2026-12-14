@@ -9,6 +9,7 @@ import { composeAppStoreMail, sendAppStoreMail, type TransportFactory } from "@/
 import type { AppStoreNotificationRow } from "@/lib/billing/appstore/notification";
 import { PostgresAppStoreNotificationStore, type AppStoreNotificationStore } from "@/lib/billing/appstore/store";
 import { AppStoreNotificationVerifier } from "@/lib/billing/appstore/verify";
+import { acceptedStreams, rejectedStreams, streamedNotification } from "./notification-stream";
 
 // TEST-ONLY chain with Apple's OID markers (see fixtures/appstore/generate-test-chain.sh). Never trusted in production.
 const dir = join(__dirname, "fixtures/appstore");
@@ -65,6 +66,33 @@ beforeEach(() => {
 });
 
 describe("POST /api/billing/appstore/notifications", () => {
+  it.each(acceptedStreams)("verifies split notifications and deduplicates retries %j", async options => {
+    const payload = { signedPayload: jws(notification()) };
+    const receive = handler();
+    expect((await receive(streamedNotification(payload, options).request)).status).toBe(200);
+    const retry = await receive(streamedNotification(payload, options).request);
+    expect(retry.status).toBe(200);
+    expect(await retry.json()).toEqual({ received: true, duplicate: true });
+    expect(store.rows.size).toBe(1);
+    expect(notify).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(rejectedStreams)("stops on $name before verification or storage", async options => {
+    const { request, pull, cancel } = streamedNotification({ signedPayload: jws(notification()) }, options);
+    const verifier = new AppStoreNotificationVerifier([TEST_ROOT]);
+    const verify = vi.spyOn(verifier, "verify");
+    const openStore = vi.fn(() => store);
+    const response = await handler({ verifier, store: openStore })(request);
+    expect(response.status).toBe(options.status);
+    if (options.status === 413) expect(await response.json()).toEqual({ error: "too_large" });
+    expect(pull).toHaveBeenCalledTimes(options.pulls);
+    expect(cancel).toHaveBeenCalledTimes(options.end === "error" ? 0 : 1);
+    expect(request.body?.locked).toBe(false);
+    expect(verify).not.toHaveBeenCalled();
+    expect(openStore).not.toHaveBeenCalled();
+    expect(notify).not.toHaveBeenCalled();
+  });
+
   it("accepts a verified purchase and stores only non-personal fields", async () => {
     const payload = notification();
     const response = await post({ signedPayload: jws(payload) });

@@ -9,7 +9,7 @@ import { readOnboardingState } from "@/lib/onboarding/state";
 import { createHistoryStore } from "@/lib/storage/history";
 import { readStreak } from "@/lib/streak";
 import { examLabel, formatYearSeason } from "@/lib/utils";
-import { questionPagePath } from "@/lib/seo/question-url";
+import { paperQuestionPath } from "@/lib/seo/question-paper";
 import type { ExamCode, Season, Session } from "@/lib/questions/types";
 
 export interface RecommendationItem {
@@ -229,7 +229,7 @@ export function HomeReturningHeader({ recommendationPool }: Props) {
             </div>
           )}
           <Link
-            href={questionPagePath({
+            href={paperQuestionPath({
               exam: lastQuestion.exam,
               year: lastQuestion.year,
               season: lastQuestion.season,
@@ -255,7 +255,7 @@ export function HomeReturningHeader({ recommendationPool }: Props) {
             {recommendations.map((r) => (
               <li key={r.id}>
                 <Link
-                  href={questionPagePath({
+                  href={paperQuestionPath({
                     exam: r.exam,
                     year: r.year,
                     season: r.season,

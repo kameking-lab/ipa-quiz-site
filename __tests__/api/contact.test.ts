@@ -4,18 +4,26 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // question-rating / contact. These tests cover the folded-in question-rating
 // kind and the Slack forwarding added in the feedback-unification refactor.
 
+interface SlackMessage {
+  text: string;
+  blocks: { text: { text: string } }[];
+}
+
 function mockFetch() {
-  const slack: string[] = [];
+  const slack: SlackMessage[] = [];
   const fetchMock = vi.fn(async (input: string | URL, init?: RequestInit) => {
     const url = typeof input === "string" ? input : input.toString();
     if (url.includes("hooks.slack.test")) {
-      const body = init?.body ? JSON.parse(String(init.body)) : {};
-      slack.push(body.text ?? "");
+      slack.push(JSON.parse(String(init?.body)));
     }
     return new Response("ok", { status: 200 });
   });
   vi.stubGlobal("fetch", fetchMock);
-  return { slack, fetchMock };
+  return function slackText() {
+    expect(slack).toHaveLength(1);
+    expect(slack[0].text).toBe("問い合わせを受け付けました");
+    return slack[0].blocks.map((block) => block.text.text).join("");
+  };
 }
 
 function postJson(body: unknown): Request {
@@ -40,7 +48,7 @@ describe("POST /api/contact", () => {
   });
 
   it("accepts a question-rating and forwards it to Slack", async () => {
-    const { slack } = mockFetch();
+    const slackText = mockFetch();
     const { POST } = await import("@/app/api/contact/route");
     const res = await POST(
       postJson({
@@ -52,16 +60,22 @@ describe("POST /api/contact", () => {
     );
     expect(res.status).toBe(200);
     await new Promise((r) => setTimeout(r, 0));
-    expect(slack.some((m) => m.includes("ap-2025h-am-q1") && m.includes("report"))).toBe(true);
+    const text = slackText();
+    expect(text).toContain("ap-2025h-am-q1");
+    expect(text).toContain("report");
+    expect(text).toContain("選択肢ウの説明が誤りです");
   });
 
   it("forwards a feedback submission to Slack", async () => {
-    const { slack } = mockFetch();
+    const slackText = mockFetch();
     const { POST } = await import("@/app/api/contact/route");
     const res = await POST(postJson({ kind: "feedback", choice: "役立った", comment: "良い" }));
     expect(res.status).toBe(200);
     await new Promise((r) => setTimeout(r, 0));
-    expect(slack.some((m) => m.includes("feedback"))).toBe(true);
+    const text = slackText();
+    expect(text).toContain("feedback");
+    expect(text).toContain("役立った");
+    expect(text).toContain("良い");
   });
 
   it("rejects an unknown kind with 400", async () => {

@@ -49,7 +49,7 @@ describe("server-confirmed funnel steps", () => {
     window.history.replaceState({}, "", `/?utm_source=tsugino_shikaku&utm_content=${encodeURIComponent(raw)}`);
     const touch = { utm_source: "tsugino_shikaku", utm_content: content };
     expect(firstTouch()).toEqual(touch);
-    const request = post({ terms: monthlyTerms(f.config) });
+    const request = post({ terms: monthlyTerms(f.config), renewal: "monthly" });
     request.headers.set("cookie", document.cookie);
     const response = await checkout(request);
     const result = await response.json();
@@ -66,13 +66,13 @@ describe("server-confirmed funnel steps", () => {
   it("counts checkout_started per signed-in user only after a Checkout session exists", async () => {
     const f = await monthlyStripeFixture(); wiring.runtime = f;
     f.session.status = "open";
-    const response = await checkout(post({ terms: monthlyTerms(f.config) }));
+    const response = await checkout(post({ terms: monthlyTerms(f.config), renewal: "monthly" }));
     expect(response.status).toBe(200);
     expect(record).toHaveBeenCalledWith("checkout_started", "user:alice");
     // The fixture already created its pending session: retrieving its URL is not a creation.
     expect(conversion.record).not.toHaveBeenCalled();
     record.mockClear();
-    expect((await checkout(post({ terms: "0".repeat(64) }))).status).not.toBe(200);
+    expect((await checkout(post({ terms: "0".repeat(64), renewal: "monthly" }))).status).not.toBe(200);
     expect(record).not.toHaveBeenCalled();
   });
   it("counts a newly created session after commit and leaves Checkout usable when measurement fails", async () => {
@@ -82,14 +82,14 @@ describe("server-confirmed funnel steps", () => {
       const prior = account.signups[f.result.orderId];
       Object.assign(prior, { state: "failed", sessionId: null, url: null });
     });
-    const response = await checkout(post({ terms: monthlyTerms(f.config) }));
+    const response = await checkout(post({ terms: monthlyTerms(f.config), renewal: "monthly" }));
     expect(response.status).toBe(200);
     const { orderId } = await response.json();
     expect(orderId).not.toBe(f.result.orderId);
     expect((await f.service.status("alice", orderId)).purchase?.status).toBe("pending");
     expect(conversion.record).toHaveBeenCalledExactlyOnceWith("checkout_created", "web", orderId);
     expect(conversion.save).toHaveBeenCalledWith(orderId, "web");
-    expect((await checkout(post({ terms: monthlyTerms(f.config) }))).status).toBe(200);
+    expect((await checkout(post({ terms: monthlyTerms(f.config), renewal: "monthly" }))).status).toBe(200);
     expect(conversion.record).toHaveBeenCalledTimes(1);
   });
   it("counts checkout_completed once per Stripe session from the verified webhook, not for other events", async () => {
@@ -133,7 +133,8 @@ describe("Stripe Checkout stays minimal", () => {
     const session = calls.find(c => c.path === "checkout/sessions")!.body!;
     expect(session.get("locale")).toBe("ja");
     expect(session.get("payment_method_types[0]")).toBeNull();
-    expect(session.get("custom_text[submit][message]")).toContain("申込時に980円（税込）を請求し、以後1か月ごとに980円（税込）で自動更新。契約管理で次回更新を停止できます（期間末まで利用可）。");
+    expect(session.get("custom_text[submit][message]")).toContain("申込時に980円（税込）を請求し、以後1か月ごとに980円（税込）で自動更新。");
+    expect(session.get("custom_text[submit][message]")).toContain("「更新設定を変更・解約」からいつでも解約でき、期間末まで利用できます。");
     expect(session.get("custom_text[submit][message]")).toContain(`[利用条件](${f.config.origin}/billing/terms)`);
   });
   it("never blocks the purchase when the email prefill fails", async () => {

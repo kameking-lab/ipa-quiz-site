@@ -84,6 +84,12 @@ export const DB_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     },
     "answer": "エ",
     "explanation": "ハッシュ関数はASCIIコードの1の位の数です。dのASCIIコードは100なので1の位は0、xのASCIIコードは120なので1の位も0となり、両者のハッシュ値が一致するため衝突が起こります。他の選択肢では、a(97→7)とi(105→5)、b(98→8)とr(114→4)、c(99→9)とl(108→8)のようにハッシュ値が異なります。",
+    "choiceExplanations": {
+      "ア": "aは97、iは105です。10で割った余りは7と5で、二つのキーはハッシュ表の異なる場所に割り当てられます。",
+      "イ": "bは98、rは114です。ASCIIコードの末尾は8と4なので、同じ場所への割当ては発生しません。",
+      "ウ": "原本のウは c と英小文字の l（エル）です。ASCIIコードはそれぞれ99と108で、末尾は9と8です。異なる場所に割り当てられます。",
+      "エ": "dは100、xは120です。ASCIIコードの差が20で、10で割った余りはどちらも0です。同じ場所を使うため衝突します。"
+    },
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2015h-3_2/2015h-3a_db_am1_qs.pdf",
     "license": "IPA-public"

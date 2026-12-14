@@ -9,9 +9,11 @@ import sourcePack75 from "@/data/exam-library/source-packs/keiryoshi-75.json";
 import { EXAM_CONFIGS } from "@/lib/exam-config";
 import { isAcceptedAnswer, isCompleteSelectionCorrect, requiredSelectionCount } from "@/lib/questions/answers";
 import { choiceDisplayLabel, formatQuestionAnswerForDisplay } from "@/lib/questions/display";
+import { filterQuestions } from "@/lib/questions/filter";
 import { getQuestionsForExam, getRegisteredExamCodes } from "@/lib/questions/get-questions";
 import { getQuestionById, getQuestionsByExam } from "@/lib/questions/load";
 import { getQualificationByExamCode, isExamPublished } from "@/lib/qualifications/catalog";
+import { examSearchMetadata } from "@/lib/seo/exam-search-metadata";
 import { questionPagePath } from "@/lib/seo/question-url";
 import { questionSourceEdition } from "@/lib/questions/source-label";
 import { buildQuestionJsonLd } from "@/lib/seo/question-jsonld";
@@ -83,7 +85,7 @@ describe("第76回計量士・未公開ステージング", () => {
     expect(formatQuestionAnswerForDisplay({ ...q, requiredSelections: 5 }, [...keys])).toBe("1・2・3・4・5");
   });
 
-  it("batch1公開後: 通常の一覧・同期/非同期ローダー・ID指定から公開前データを取得させない", async () => {
+  it("計量士の通常の一覧・同期/非同期ローダー・ID指定に原問が登録されている", async () => {
     for (const exam of exams) {
       expect(getQualificationByExamCode(exam)?.status).toBe("live");
       expect(isExamPublished(exam)).toBe(true);
@@ -106,14 +108,13 @@ describe("第76回計量士・未公開ステージング", () => {
   });
 });
 
-describe("第75回計量士・未公開ステージング", () => {
+describe("第75回計量士・原典照合と出題", () => {
   it("全200原問・1000肢解説を公式正答・2024年の出典と対応させる", () => {
     expect(sourcePack75.publicationStatus).toBe("staging");
     expect(sourcePack75.ingestedSourceQuestionCount).toBe(200);
     expect(source75).toHaveLength(200);
     const answers: Record<string, Record<string, string>> = official75.answers;
     for (const q of source75) {
-      expect(q.needsReview).toBe(true);
       expect(q.examDate).toBe("2024-12-15");
       expect(questionSourceEdition(q)).toBe("第75回（令和6年12月実施）");
       expect(q.officialAnswerNumber).toBe(answers[q.subject!]?.[q.qNumber]);
@@ -133,6 +134,37 @@ describe("第75回計量士・未公開ステージング", () => {
       if (q.lawReferenceDate || q.subject === "法規") {
         expect(q.lawReferenceDate).toBe("2024-12-15");
         expect(q.explanation).toContain("令和6年12月（出題時点）の法令");
+      }
+    }
+  });
+
+  it("要確認の3原問を除いた第75回の問題が同期・遅延ローダーから演習に出る", async () => {
+    expect(source75.filter(q => q.needsReview).map(q => `${q.subject}問${q.qNumber}`).sort()).toEqual([
+      "一基問10",
+      "法規問24",
+      "法規問6",
+    ]);
+    const counts = { keiryoshi: 97, "keiryoshi-nodo": 98, "keiryoshi-soon": 98 };
+    for (const exam of exams) {
+      const candidates = getKeiryoshiCandidates(exam);
+      const expectedIds = candidates.filter(q => q.year === 2024 && !q.needsReview).map(q => q.id).sort();
+      const filter = { mode: "year", exam, year: 2024 } as const;
+      expect(expectedIds).toHaveLength(counts[exam]);
+      expect(filterQuestions(getQuestionsByExam(exam), filter).map(q => q.id).sort()).toEqual(expectedIds);
+      expect(filterQuestions(await getQuestionsForExam(exam), filter).map(q => q.id).sort()).toEqual(expectedIds);
+    }
+  });
+
+  it("資格一覧と試験ページの案内に第75回・第76回の演習可能数と保留数を表示する", () => {
+    for (const exam of exams) {
+      const questions = getQuestionsByExam(exam);
+      const count75 = filterQuestions(questions, { mode: "year", exam, year: 2024 }).length;
+      const count76 = filterQuestions(questions, { mode: "year", exam, year: 2025 }).length;
+      const summary = getQualificationByExamCode(exam)?.reuseSummary;
+      for (const description of [summary, examSearchMetadata(exam, count75 + count76).description]) {
+        expect(description).toContain(`第76回（令和7年実施）${count76}問`);
+        expect(description).toContain(`第75回（令和6年実施）${count75}問`);
+        expect(description).toContain(`第75回の${100 - count75}問は確認中`);
       }
     }
   });

@@ -8,12 +8,15 @@ interface ListeningVideo {
   duration: string;
 }
 
-const videos: Readonly<Partial<Record<string, ListeningVideo>>> = listeningVideos;
+const videos: Readonly<Partial<Record<string, ListeningVideo>>> = listeningVideos.featured;
 
-export function ExamListeningLink({ exam }: { exam: string }) {
+export function ExamListeningLink({ exam, listedYoutubeIds = [] }: {
+  exam: string;
+  listedYoutubeIds?: readonly string[];
+}) {
   if (!Object.hasOwn(videos, exam)) return null;
   const video = videos[exam];
-  if (!video) return null;
+  if (!video || listedYoutubeIds.includes(video.youtubeId)) return null;
 
   return (
     <a

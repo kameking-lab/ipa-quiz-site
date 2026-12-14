@@ -136,6 +136,13 @@ export class BillingService {
     });
   }
 
+  async practiceQuotaReached(userId: string, day: string, guestIds: readonly string[]) {
+    return this.store.transaction(userId, this.mode(), async tx => {
+      if (!await tx.user()) throw new BillingError("sign_in_required", 401);
+      return new Set([...(await tx.grants(day)), ...guestIds]).size >= this.config.freeDaily;
+    });
+  }
+
   /** Merge immutable guest snapshots and commit them before returning a limit result. */
   async grant(userId: string, questionId: string, snapshots: ReadonlyArray<{ day: string; ids: string[] }> = [], allowNew = true, requestDay?: string) {
     const result = await this.store.transaction(userId, this.mode(), async tx => {

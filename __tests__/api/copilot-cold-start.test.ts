@@ -47,6 +47,7 @@ afterEach(() => {
 });
 
 it("allows a cold request to finish KV admission before loading its RAG index", async () => {
+  vi.stubEnv("GEMINI_API_KEY", "");
   vi.stubEnv("COPILOT_RAG_ENABLED", "true");
   let admitted = false;
   // Model a healthy KV response with a scaled-down deadline and a blocking

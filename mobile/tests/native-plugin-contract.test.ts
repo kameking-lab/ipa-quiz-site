@@ -54,8 +54,8 @@ const registrations = files("src").filter(path => /\.tsx?$/.test(path)).flatMap(
 });
 
 it("inventories every custom native plugin and matches both sides of the bridge", () => {
-  expect(nativeFiles).toHaveLength(6);
-  expect(plugins.map(plugin => plugin.className).sort()).toEqual(["KakomonSpeech", "NativeBannerAds", "QualificationBridgePlugin", "StudyListening", "StudyReviewPlugin", "TrackingTransparencyPlugin"]);
+  expect(nativeFiles).toHaveLength(7);
+  expect(plugins.map(plugin => plugin.className).sort()).toEqual(["DeviceProtection", "KakomonSpeech", "NativeBannerAds", "QualificationBridgePlugin", "StudyListening", "StudyReviewPlugin", "TrackingTransparencyPlugin"]);
   expect(new Set(plugins.map(plugin => plugin.identifier)).size).toBe(plugins.length);
   expect(new Set(plugins.map(plugin => plugin.jsName)).size).toBe(plugins.length);
   // The shared reader uses the injected Capacitor proxy so it also works in a browser.
@@ -109,3 +109,25 @@ for (const plugin of plugins) {
     expect(plugin.body).toMatch(/public let pluginMethods\s*:\s*\[CAPPluginMethod\]\s*=\s*\[/);
   });
 }
+
+it("includes the device-only Keychain and protected file implementation in generated App sources", () => {
+  const source = read("ios-assets/DeviceProtection.swift");
+  expect(source).toContain("kSecAttrAccessibleWhenUnlockedThisDeviceOnly");
+  expect(source).toContain("kSecAttrSynchronizable as String: false");
+  expect(source).toContain("SecItemUpdate");
+  expect(source).toContain("SecItemDelete");
+  expect(source).toContain(".completeFileProtection");
+  expect(source).toContain("FileProtectionType.complete");
+  expect(source).toContain("isExcludedFromBackup = true");
+  expect(source).toContain("isExcludedFromBackup == true");
+  expect(source).toContain('["exams", "offline-assets", "images"]');
+  expect(source).toContain("enumerator(at: folder");
+  expect(read("scripts/prepare-ios.mjs")).toContain("ios/App/App/DeviceProtection.swift");
+  expect(read("scripts/configure-ios.rb")).toContain("target.source_build_phase.add_file_reference(protection_source, true)");
+});
+
+it("checks protection and exact file contents before reusing an interrupted cache write", () => {
+  const source = read("ios-assets/DeviceProtection.swift").split('@objc func writeProtected')[1];
+  expect(source).toMatch(/path\.hasPrefix\("images\/"\), self\.manager\.fileExists[\s\S]*?try self\.protect\(file, directory: false\)[\s\S]*?if try Data\(contentsOf: file\) == content \{\s*call\.resolve\(\)\s*return/);
+  expect(source).toContain("[.completeFileProtection, .withoutOverwriting]");
+});

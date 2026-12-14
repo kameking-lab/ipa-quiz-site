@@ -21,6 +21,7 @@ import { NativeBAnswerInput, NativeBFeedback } from "../NativeBAnswer";
 import { DescriptiveAnswerCard } from "../DescriptiveAnswerCard";
 import { QuestionCard } from "../QuestionCard";
 import { QuestionBody } from "../QuestionBody";
+import { WhyWrongButton } from "../WhyWrongButton";
 import { QuestionFigures } from "../QuestionFigures";
 import { isAcceptedAnswer, CHOICE_SHORTCUTS, getChoiceKeys } from "@/lib/questions/answers";
 import Link from "@/components/navigation/IntentLink";
@@ -417,6 +418,7 @@ export function StreamQuizPlayer({ questions, backHref = "/ipa" }: { questions: 
               </span>
               <span className="text-muted-foreground">読んだら次の問題へ</span>
             </div>
+            {selected && <WhyWrongButton question={question} selected={selected} />}
             <div className="mt-2 text-foreground/85"><QuestionBody text={displayQuestionExplanation(question, question.explanation, true) || "解説は準備中です。"} /></div>
             <AnswerStudyShare moment={moment} id={question.id} path={questionPagePath(question)} title={questionShareTitle(question.question)} />
             <span ref={endRef} aria-hidden="true" className="block h-px" />

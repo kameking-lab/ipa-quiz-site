@@ -1,4 +1,5 @@
 import type { Question } from "@/lib/questions/types";
+import april2025 from "./2025-april.json";
 import source2025 from "./2025-october.json";
 import october2026 from "./2026-october.json";
 import { EISEI1_2026_BATCH_02 } from "./2026-batch-02";
@@ -265,4 +266,5 @@ export const EISEI1_QUESTIONS: Question[] = [
     lastUpdated: "2026-09-27",
   },
   ...(source2025 as Question[]),
+  ...(april2025 as Question[]),
 ];

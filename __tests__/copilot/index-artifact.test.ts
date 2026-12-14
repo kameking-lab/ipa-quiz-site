@@ -61,6 +61,19 @@ describe("prebuilt copilot index artifact", () => {
     expect(getDoc.mock.calls).toEqual([[0], [1], [2]]);
   });
 
+  it("opens only permitted documents while filling the requested slots in score order", () => {
+    const docs = Array.from({ length: 50 }, (_, i) => doc(`q:${i}`, "sql"));
+    const getDoc = vi.fn((i: number) => docs[i]);
+    const built = buildIndex(docs);
+    const packed = openPackedIndex(serializeIndex(built), corpusFingerprint(docs), docs.length, getDoc);
+    if (!packed) throw new Error("packed index not readable");
+    const allowed = vi.fn((id: string) => ["q:16", "q:23", "q:49"].includes(id));
+    expect(retrieve(packed, "sql", 2, allowed).map(c => c.doc.id)).toEqual(["q:16", "q:23"]);
+    expect(allowed).toHaveBeenCalledTimes(24);
+    expect(getDoc.mock.calls).toEqual([[16], [23]]);
+    expect(retrieve(built, "sql", 2, allowed)).toEqual(retrieve(packed, "sql", 2, allowed));
+  });
+
   it("accepts a known fingerprint without re-reading document text (prebuilt mode)", () => {
     const built = buildIndex(DOCS);
     const bytes = serializeIndex(built);

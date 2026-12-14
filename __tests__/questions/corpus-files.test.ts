@@ -5,6 +5,7 @@ import { join, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 import { serialize } from "node:v8";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { readPublicImageSizes } from "@/lib/questions/read-public-image-sizes";
 import { openQuestionCorpus, QUESTION_CORPUS_DIR, type QuestionCorpusManifest } from "@/lib/questions/corpus-files";
 import { questionPagePath } from "@/lib/seo/question-url";
 import { QUESTION_PAGE_INDEX_FILE, type QuestionPageIndex } from "@/lib/questions/question-page-index";
@@ -43,6 +44,13 @@ function fixture() {
 }
 
 describe("prebuilt question corpus", () => {
+  it("measures only allowlisted qualification assets for the page index", async () => {
+    const base = "/api/qualification-assets/khk-kagaku/";
+    const wide = base + "2024-AX-shared-1.png";
+    expect(await readPublicImageSizes([wide, base + "missing.png", base + "../image-assets.json"])).toEqual({
+      [wide]: { width: 1093, height: 313 },
+    });
+  });
   it("restores the binary format without losing optional undefined properties", () => {
     const f = fixture();
     const rows = [{ ...f.question, explanationSections: undefined }];
@@ -94,17 +102,20 @@ describe("prebuilt question corpus", () => {
     const f = fixture();
     const { session, type, year, category } = f.question;
     const topicTags = ["electrical circuits"];
-    const current = { ...f.question, topicTags };
+    const current = { ...f.question, topicTags, imageUrls: ["/figure.webp"] };
     const first = { ...current, id: "first", exam: "haiden-seigyo3" as const };
     const second = { ...first, id: "second" };
-    f.manifest.staticExams = { denken3: f.entry([current]), "haiden-seigyo3": f.entry([first, second]) };
+    const canonical = { ...first, id: "canonical" };
+    f.manifest.staticExams = { denken3: f.entry([current]), "haiden-seigyo3": f.entry([first, second, canonical]) };
     f.manifest.staticCorpus = { file: "static-corpus.v8.gz", count: 3 };
     writeFileSync(join(f.dir, f.manifest.staticCorpus.file), "unreadable snapshot");
     f.save();
     const index: QuestionPageIndex = {
+      imageSizes: { "/figure.webp": { width: 640, height: 800 }, "/other.webp": { width: 100, height: 100 } },
       canonicalPaths: new Map([[current.id, "/q/canonical"]]),
-      candidates: [1, 0].map(offset => ({
-        id: [first, second][offset].id, exam: "haiden-seigyo3", offset, session, type, year, category, topicTags,
+      canonicalIds: new Map([[current.id, "canonical"]]),
+      candidates: [2, 1, 0].map(offset => ({
+        id: [first, second, canonical][offset].id, exam: "haiden-seigyo3", offset, session, type, year, category, topicTags,
       })),
     };
     writeFileSync(join(f.root, QUESTION_PAGE_INDEX_FILE), gzipSync(serialize(index)));
@@ -117,15 +128,36 @@ describe("prebuilt question corpus", () => {
     const pages = await import("@/lib/questions/runtime-question-page-data");
     expect(pages.questionPageExamPool("denken3")).toEqual([current]);
     expect(pages.questionPageExamPool("__proto__" as ExamCode)).toEqual([]);
+    expect(pages.questionPageImageSizes(current)).toEqual({ "/figure.webp": { width: 640, height: 800 } });
+    const enriched = { ...current, figureDimensions: { "/figure.webp": { width: 800, height: 400 } } };
+    expect(pages.questionPageImageSizes(enriched)).toEqual(enriched.figureDimensions);
     expect(pages.questionPageCanonicalPath(current)).toBe("/q/canonical");
     expect(pages.questionPageCrossExam(current, 2)).toEqual({ questions: [second, first], mode: "topic" });
+  });
+
+  it("resolves an electrical original from the production exam pool", async () => {
+    const f = fixture();
+    const quiz = JSON.parse(readFileSync(resolve("data/questions/denken3/launch.json"), "utf8")) as Question[];
+    const question = quiz.find(q => q.id === "denken3-2025-lower-machinery-q01")!;
+    f.manifest.staticExams.denken3 = f.entry([question]);
+    f.save();
+    const corpus = openQuestionCorpus(f.root);
+    vi.doMock("@/lib/questions/corpus-files", () => ({ getQuestionCorpus: () => corpus }));
+    vi.doMock("@/lib/questions/question-page-index", async importOriginal => {
+      const original = await importOriginal<typeof import("@/lib/questions/question-page-index")>();
+      return { ...original, readQuestionPageIndex: () => original.readQuestionPageIndex(f.root) };
+    });
+    const pages = await import("@/lib/questions/runtime-question-page-data");
+    const [loaded] = pages.questionPageExamPool("denken3");
+    expect(pages.questionPageCanonicalPath(loaded)).toBe("/denken3/2025-lower/machine/q1");
   });
 
   it("keeps canonical and related links when the question-page index is missing", async () => {
     const f = fixture();
     const question = { ...f.question, topicTags: ["electrical circuits"] };
-    const related = { ...question, id: "related", exam: "haiden-seigyo3" as const };
-    f.manifest.staticExams = { denken3: f.entry([question]), "haiden-seigyo3": f.entry([related]) };
+    const duplicate = { ...question, id: "duplicate", exam: "haiden-seigyo3" as const };
+    const related = { ...duplicate, id: "related", qNumber: 2, question: "誘電体の静電容量を求めよ。" };
+    f.manifest.staticExams = { denken3: f.entry([question]), "haiden-seigyo3": f.entry([duplicate, related]) };
     f.save();
     const corpus = openQuestionCorpus(f.root);
     vi.doMock("@/lib/questions/corpus-files", () => ({ getQuestionCorpus: () => corpus }));
@@ -135,7 +167,9 @@ describe("prebuilt question corpus", () => {
     });
     const pages = await import("@/lib/questions/runtime-question-page-data");
     expect(pages.questionPageCanonicalPath(question)).toBe(questionPagePath(question));
+    expect(pages.questionPageCanonicalPath(duplicate)).toBe(questionPagePath(question));
     expect(pages.questionPageCrossExam(question, 2)).toEqual({ questions: [related], mode: "topic" });
+    expect(pages.questionPageCrossExam(duplicate, 2).questions).toEqual([]);
   });
 
   it("rejects invalid versions, paths, and question counts", () => {
