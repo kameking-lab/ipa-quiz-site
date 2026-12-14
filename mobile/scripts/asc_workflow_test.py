@@ -96,6 +96,25 @@ class TagExportTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.splitlines(), ["ASC_APP_VERSION=1.0.0", "ASC_BUILD_NUMBER=17", "SUBMIT_FOR_REVIEW=false"])
 
+    def test_ios106_routes_use_the_shared_metadata_workflow(self):
+        for action in ("", "ios106-submit-", "ios106-status-", "ios106-listing-check-", "ios106-listing-repair-"):
+            tag = f"asc-kakomon-{action}v1.0.6-b26-r01"
+            with self.subTest(tag=tag):
+                result = self.run_export(CM_TAG=tag, CM_TRIGGER_SOURCE="webhook")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                submit = "true" if action == "ios106-submit-" else "false"
+                self.assertEqual(result.stdout.splitlines(), [
+                    "ASC_APP_VERSION=1.0.6", "ASC_BUILD_NUMBER=26", f"SUBMIT_FOR_REVIEW={submit}",
+                ])
+
+    def test_ios106_rejects_legacy_submit_simulator_and_stale_build_tags(self):
+        for tag in ("asc-kakomon-submit-v1.0.6-b26-r01", "asc-kakomon-ios106-sim-v1.0.6-r01",
+                    "asc-kakomon-v1.0.6-b25-r01", "asc-kakomon-ios106-submit-v1.0.5-b26-r01"):
+            with self.subTest(tag=tag):
+                result = self.run_export(CM_TAG=tag, CM_TRIGGER_SOURCE="webhook")
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+
     def test_submit_tag_sets_true_without_exporting_secrets(self):
         result = self.run_export(CM_TAG="asc-kakomon-submit-v1.0.0-b17-r01", CM_TRIGGER_SOURCE="webhook", SUBMIT_FOR_REVIEW="false", ASC_REVIEW_CODE="test-secret-must-not-be-exported")
         self.assertEqual(result.returncode, 0, result.stderr)

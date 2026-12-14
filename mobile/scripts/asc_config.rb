@@ -7,6 +7,24 @@ module AscConfig
     demo_password: "ASC_REVIEW_CODE"
   }.freeze
 
+  # The shared metadata workflow runs this before installing any ASC tools.
+  # Keep one parser for the webhook, release version and TestFlight build.
+  def self.ios106?(env)
+    env.fetch("CM_TAG", "").start_with?("asc-kakomon-ios106-", "asc-kakomon-v1.0.6-")
+  end
+
+  def self.ios106(env)
+    require "json"
+    require "open3"
+    params = %w[CM_TAG CM_TRIGGER_SOURCE].to_h { |key| [key, env.fetch(key, "")] }
+    output, status = Open3.capture2(params, "python3", File.join(__dir__, "asc_ios104_review.py"), "--validate")
+    raise "Invalid iOS update request" unless status.success?
+    config = JSON.parse(output, symbolize_names: true)
+    submit = config[:mode] == "submit"
+    raise "Only the dedicated submit tag may submit" if !submit && env["SUBMIT_FOR_REVIEW"] == "true"
+    config.merge(submit: submit, copyright: !env.fetch("ASC_COPYRIGHT", "").strip.empty?)
+  end
+
   def self.request(env)
     values = env.to_h.dup
     tag = values.fetch("CM_TAG", "")
@@ -24,8 +42,10 @@ module AscConfig
   end
 
   def self.read(input)
+    return ios106(input) if ios106?(input)
     env = request(input)
     version = env.fetch("ASC_APP_VERSION", "1.0.0")
+    raise "Use a dedicated iOS 1.0.6 webhook tag" if version == "1.0.6"
     build = env.fetch("ASC_BUILD_NUMBER", "")
     raise "ASC_APP_VERSION must be a numeric marketing version" unless version.match?(/\A\d+\.\d+(?:\.\d+)?\z/)
     raise "Set ASC_BUILD_NUMBER to an existing uploaded integer build (never latest)" unless build.match?(/\A[1-9]\d*\z/)
@@ -52,9 +72,15 @@ end
 if $PROGRAM_NAME == __FILE__
   # CM_ENV is consumed by later steps, not sourced as shell code. Only public,
   # validated parameters go here. Full prerequisite validation runs next.
-  values = AscConfig.request(ENV)
-  config = AscConfig.read(values.merge("SUBMIT_FOR_REVIEW" => "false", "CM_TAG" => "", "ASC_REVIEW_INFO_READY" => "false"))
+  if AscConfig.ios106?(ENV)
+    config = AscConfig.read(ENV)
+    submit = config[:submit]
+  else
+    values = AscConfig.request(ENV)
+    config = AscConfig.read(values.merge("SUBMIT_FOR_REVIEW" => "false", "CM_TAG" => "", "ASC_REVIEW_INFO_READY" => "false"))
+    submit = values.fetch("SUBMIT_FOR_REVIEW", "false")
+  end
   puts "ASC_APP_VERSION=#{config[:version]}"
-  puts "ASC_BUILD_NUMBER=#{config[:build]}"
-  puts "SUBMIT_FOR_REVIEW=#{values.fetch('SUBMIT_FOR_REVIEW', 'false')}"
+  puts "ASC_BUILD_NUMBER=#{config[:build]}" if config[:build]
+  puts "SUBMIT_FOR_REVIEW=#{submit}"
 end

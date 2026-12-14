@@ -55,6 +55,12 @@ def validate(screenshots=False, root=ROOT):
     # No plaintext credential/contact placeholders may leak into deliver metadata.
     allowed = {"ja/" + name + ".txt" for name in (*limits, "keywords", "support_url", "privacy_url")}
     allowed.add("primary_category.txt")
+    release_notes = metadata / "release_notes.txt"
+    if release_notes.is_file():
+        notes_value = release_notes.read_text(encoding="utf-8").rstrip("\n")
+        if not notes_value.strip() or len(notes_value) > 4000:
+            raise ValueError("Invalid length: release_notes")
+        allowed.add("ja/release_notes.txt")
     files = {p.relative_to(root / "fastlane/metadata").as_posix() for p in (root / "fastlane/metadata").rglob("*") if p.is_file()}
     if files != allowed:
         raise ValueError("Unexpected or missing metadata files: " + str(files.symmetric_difference(allowed)))
