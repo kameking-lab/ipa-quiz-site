@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
 import { PRICE_PAGE_LINK } from "@/lib/billing/price-page-link";
+import { examFullMonthEnabled } from "@/lib/billing/subscription/config";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { AMAZON_ASSOCIATE_DISCLOSURE } from "@/data/recommended-books";
 import {
@@ -236,8 +237,12 @@ export default function TermsPage() {
                 本サービスは、IPA試験受験者への教育貢献を目的として、ボランティア有志により運営されています。
               </li>
               <li>個別問題・原紙・保存済み履歴の閲覧と復習は無料です。連続演習はログインなしでも1日10問まで無料で、日本時間0時に更新されます。履歴の同期などは無料ログインで利用できます。月額プランの詳細は <Link href={PRICE_PAGE_LINK.href} className="underline underline-offset-2">{PRICE_PAGE_LINK.label}</Link> をご確認ください。</li>
-              <li>ウェブの月額プランは税込{PLAN_OFFER.priceYen}円です。毎月更新に加え、受付中は試験日での自動終了を選べます。支払時期と終了のしくみは<Link href="/billing/terms" className="underline">月額プランの条件</Link>をご確認ください。受験日を選ぶと、申込画面と決済画面に支払総額と終了予定日を表示します。決済時刻によって変わる場合は範囲で表示し、決済時に確定します。契約管理から次回更新を停止でき、期間末解約を予約した後も支払済み期間末まで利用できます。日割返金はありません。重複請求・誤請求や当社の障害で利用できなかった場合は個別に確認し返金します。法令上の権利は制限しません。</li>
-              <li>ウェブの毎月更新に無料期間が付く場合は、申込から{PLAN_OFFER.trialDays}日後の無料期間終了日に税込{PLAN_OFFER.priceYen}円を初回請求します。無料期間内に解約すれば請求はありません。別のアカウントで無料期間を使ったカードでは申込時に請求します。</li>
+              <li>ウェブの月額プランは月額{PLAN_OFFER.priceYen}円（税込）です。「期間で自動終了」（受付中のみ）は受験日に合わせて決めた終了日まで毎月更新し、終了後の請求はありません。「自動更新」は終了日を設けず、解約まで毎月更新します。支払時期と終了条件は<Link href="/billing/terms" className="underline">月額プランの条件</Link>をご確認ください。</li>
+              <li>「期間で自動終了」では、{examFullMonthEnabled()
+                ? "受験日を選ぶと、申込画面と決済画面に支払総額と終了予定日を表示します。決済時刻によって変わる場合は範囲で表示し、決済時に確定します。"
+                : "受験日の翌日0時（日本時間）に終了します。最終更新分は日割りで、50円未満なら請求しません。"}</li>
+              <li>どちらの契約も、契約管理の「更新設定を変更・解約」からいつでも解約を予約できます。期間末解約を予約した後も現在の期間末まで利用でき、次の更新分は請求しません。日割返金はありません。重複請求・誤請求や当社の障害で利用できなかった場合は個別に確認し返金します。法令上の権利は制限しません。</li>
+              <li>ウェブの月額プランに無料期間が付く場合は、申込から{PLAN_OFFER.trialDays}日後に初回の請求日を迎えます。無料期間内に解約または自動終了すれば請求はありません。別のアカウントで無料期間を使ったカードでは申込時に請求します。</li>
               <li>App Storeで購入した月額プランはAppleの購入確認画面に表示された価格・条件が適用されます。管理・解約はApp Storeのサブスクリプション管理をご利用ください。返金は <a href="https://support.apple.com/118223" className="underline">Appleへ申請</a>し、可否はAppleが適用条件に基づいて判断します。法令上の権利は制限しません。</li>
               <li>ウェブ購入の部分返金では利用権と自動更新は変わらず、全額返金では該当請求期間の利用権を終了します。返金と解約は別の手続きです。</li>
               <li>

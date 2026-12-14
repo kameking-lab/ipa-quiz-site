@@ -5,7 +5,8 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn(), back: vi.fn() }),
 }));
 
-import { QuestionAnswerCard } from "@/components/quiz/QuestionAnswerCard";
+import { QuestionAnswerCard, QuestionPageAnswerCard } from "@/components/quiz/QuestionAnswerCard";
+import { QUESTIONS as passengerQuestions } from "@/data/questions/unko-kanrisha-ryokaku";
 import { QuizPlayer } from "@/components/quiz/QuizPlayer";
 import { KANKOJI2_2026_QUESTIONS } from "@/data/questions/kankoji2";
 import { createHistoryStore } from "@/lib/storage/history";
@@ -38,6 +39,23 @@ beforeEach(() => {
 });
 
 describe("「二つとも答えなさい」形式の採点", () => {
+  it("選んだ正答と未選択の正答を区別し、回答チップには表示番号を使う", () => {
+    const question = passengerQuestions.find(q => q.id === "unko-kanrisha-ryokaku-2024-cbt-q22")!;
+    render(<QuestionPageAnswerCard question={question} explanation={null} explanationSupplement={null}
+      destinations={{ nextHref: "/unko-kanrisha-ryokaku" }} source={null} />);
+    const [picked, wrong, missed] = screen.getAllByRole("checkbox");
+    fireEvent.click(picked);
+    fireEvent.click(wrong);
+    const result = screen.getByRole("group", { name: "採点結果" });
+    expect(result).toHaveTextContent("正解: 1・3 / あなた: 1・2");
+    expect(result.querySelectorAll("table")).toHaveLength(2);
+    expect(picked).toBeChecked();
+    expect(missed).not.toBeChecked();
+    expect(picked.querySelector(".p3-choice-number")).toHaveClass("bg-success-soft-foreground");
+    expect(missed.querySelector(".p3-choice-number")).toHaveClass("ring-success-soft-foreground");
+    expect(wrong).toHaveAttribute("data-state", "wrong");
+  });
+
   it("正答の二肢がそろった場合だけ正解とする", () => {
     expect(requiredSelectionCount(q49)).toBe(2);
     expect(q49.answer).toEqual(["イ", "エ"]);

@@ -226,7 +226,13 @@ describe("ExamQuestionPlayer", () => {
     })]);
     expect(screen.getByText("下図の装置に関する説明を選べ。")).toBeTruthy();
     expect(screen.getByRole("radio", { name: /^選択肢 1: 一/ })).toBeTruthy();
-    expect(screen.getByRole("img", { name: "問1の装置の図" }).getAttribute("src")).toBe(diagram);
+    const image = screen.getByRole("img", { name: "問1の装置の図" });
+    expect(image).toHaveAttribute("src", diagram);
+    expect(image).toHaveAttribute("width", "500");
+    expect(image).toHaveAttribute("height", "300");
+    const zoom = screen.getByRole("button", { name: "問1の装置の図を拡大" });
+    expect(zoom).toContainElement(image);
+    expect(zoom).toHaveAttribute("aria-haspopup", "dialog");
     expect(screen.queryByRole("button", { name: "文字で読む" })).toBeNull();
     expect(screen.queryByRole("button", { name: "原図で読む" })).toBeNull();
   });

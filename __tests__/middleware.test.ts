@@ -4,7 +4,7 @@ import type { ProxyMatcher } from "next/dist/build/analysis/get-page-static-info
 import { constructRequest } from "next/dist/experimental/testing/server/utils";
 import { getMiddlewareRouteMatcher } from "next/dist/shared/lib/router/utils/middleware-route-matcher";
 import { removeTrailingSlash } from "next/dist/shared/lib/router/utils/remove-trailing-slash";
-import { unstable_getResponseFromNextConfig } from "next/experimental/testing/server";
+import { unstable_doesMiddlewareMatch, unstable_getResponseFromNextConfig } from "next/experimental/testing/server";
 import { NextRequest, NextResponse } from "next/server";
 import { middleware, config, GONE_PATHS } from "@/middleware";
 import nextConfig from "@/next.config";
@@ -23,6 +23,24 @@ import nextConfig from "@/next.config";
 
 const REAL_USER = "admin";
 const REAL_PASS = "s3cret-パス"; // includes non-ASCII to exercise UTF-8 decode
+
+describe("middleware routing", () => {
+  it.each([
+    "/api/home/weather", "/api/search/questions", "/api/billing/status",
+    "/questions/ip/figure.png", "/blog/review", "/modes/year",
+  ])("skips ordinary API, asset and page requests to %s", url => {
+    expect(unstable_doesMiddlewareMatch({ config, url })).toBe(false);
+  });
+
+  it.each([
+    "/_next/image", "/admin", "/api/admin", "/api/admin/usage", "/e-learning/exams",
+    "/q/ap", "/Q/ap/2023-spring", "/q/ap/2023-spring/am/q1",
+    "/kaigo/第37回", "/ap/R5/春期", "/ap/%25E4%25BB%25A4%25E5%2592%258C5",
+    "/topics/example", "/TOPICS/example/", "/fe/topic/example", "/ap/2023-spring/",
+  ])("keeps admin protection, redirects and archive handling for %s", url => {
+    expect(unstable_doesMiddlewareMatch({ config, url })).toBe(true);
+  });
+});
 
 function req(headers: Record<string, string> = {}): NextRequest {
   return new NextRequest("https://www.kakomon-ai.jp/admin", { headers });

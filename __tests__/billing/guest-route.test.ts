@@ -82,3 +82,14 @@ describe("guest route", () => {
     m.grant.mockResolvedValueOnce({ kind: "trial", remaining: null }); const res = await POST(request()); expect((await res.json()).access.remaining).toBeNull(); expect(m.grant).toHaveBeenLastCalledWith("alice", "q1", [], false, expect.any(String));
   });
 });
+
+it.each([10, 3])("reports zero remaining with a successful mock batch of %i questions", async count => {
+  m.guest = "id";
+  for (let i = 1; i <= count; i++) m.guestGrant.mockResolvedValueOnce({ status: "ok", used: 10 - count + i });
+  if (count < 10) m.guestGrant.mockResolvedValueOnce({ status: "limit", used: 10, ids: [] });
+  const rows = Array.from({ length: 10 }, (_, i) => ({ ...nurseNumericQuestion, id: `ap-q${i}` }));
+  const result = await permittedBatch(request(), rows);
+  expect(result.response).toBeNull();
+  expect(result.rows).toEqual(rows.slice(0, count));
+  expect(result.access).toMatchObject({ kind: "guest", remaining: 0, freeDaily: 10 });
+});

@@ -1,3 +1,4 @@
+import { z } from "zod";
 import type { LLMProvider, StreamCompletion } from "@/lib/ai/provider";
 import { captureException } from "@/lib/monitoring/sentry";
 import { citationFooterForResponse, CITATION_UNVERIFIED_NOTICE } from "./citations";
@@ -12,6 +13,8 @@ export interface CopilotStreamInput {
   temperature?: number;
   clientSignal?: AbortSignal;
   requireCompleteAnswer?: boolean;
+  /** Inline comparisons are delivered as one complete, cited sentence or no answer. */
+  comparison?: boolean;
   /** Hold free answers until the provider finishes, so an incomplete answer can release its slot. */
   bufferAnswer?: boolean;
   /** Candidate source-list template; only answer-used references are appended. */
@@ -34,6 +37,30 @@ export interface CopilotStreamInput {
 
 const DEFAULT_TIMEOUT_MS = 35_000;
 const DEFAULT_TEMPERATURE = 0.7;
+
+const ComparisonResult = z.strictObject({
+  status: z.literal("compared"),
+  sentence: z.string().trim(),
+});
+
+function comparisonSentence(text: string): string | null {
+  // A refusal can also cite the question. Only an explicit comparison can be delivered.
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  const result = ComparisonResult.safeParse(data);
+  if (!result.success) return null;
+  const match = /^([^\r\n[\]]+?)[ \t]*\[1\][ \t]*(。?)$/u.exec(result.data.sentence);
+  if (!match) return null;
+  const sentence = (match[1] + match[2]).replace(/\*\*/g, "").trim();
+  if (!sentence || sentence.length > 150 || /。.+|^。$/u.test(sentence)) return null;
+  // Also reject a refusal mistakenly labelled as a comparison.
+  if (/(?:根拠|情報|資料).{0,8}(?:不足|不十分|足り|十分でな)|(?:回答|判断|比較|特定)できません|ご確認ください/u.test(sentence)) return null;
+  return sentence;
+}
 
 /**
  * Build the user-facing streaming Response body for `/api/copilot`.
@@ -93,6 +120,7 @@ export function createCopilotResponseStream(input: CopilotStreamInput): Readable
           model,
           maxTokens,
           temperature,
+          ...(input.comparison && { responseMimeType: "application/json" }),
           signal: upstreamAbort.signal,
           onComplete: (completion) => { usage = completion; },
         })) {
@@ -100,7 +128,7 @@ export function createCopilotResponseStream(input: CopilotStreamInput): Readable
           producedChars += chunk.length;
           responseText += chunk;
           upstreamAbort.signal.throwIfAborted();
-          if (!input.bufferAnswer) deliverBody(chunk);
+          if (!input.bufferAnswer && !input.comparison) deliverBody(chunk);
         }
         upstreamAbort.signal.throwIfAborted();
         clearTimeout(timeoutHandle);
@@ -112,6 +140,14 @@ export function createCopilotResponseStream(input: CopilotStreamInput): Readable
         phase = "citations";
         const usedFooter = hasGrounding ? citationFooterForResponse(citationFooter, responseText) : "";
         phase = "delivery";
+        if (input.comparison) {
+          // Never settle an unused or cut-off comparison as a delivered answer.
+          if (!usedFooter || usage?.truncated || usage?.finishReason !== "STOP") return;
+          const sentence = comparisonSentence(responseText);
+          if (sentence) deliverBody(sentence);
+          answered = bodyDelivered;
+          return;
+        }
         if (input.bufferAnswer) {
           deliverBody(responseText);
           answered = bodyDelivered;
@@ -140,6 +176,7 @@ export function createCopilotResponseStream(input: CopilotStreamInput): Readable
           });
         }
 
+        if (input.comparison) return;
         const fallback = timedOut
           ? producedAnyChunk
             ? "\n\n[タイムアウト] AI応答が途中で止まりました。短めの設定で再試行するか、もう一度お試しください。"

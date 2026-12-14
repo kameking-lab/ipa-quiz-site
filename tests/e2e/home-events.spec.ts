@@ -164,7 +164,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     await expect(header).toHaveCSS("background-color", color);
     const textColor = "rgb(244, 247, 245)";
     await expect(header.getByText("過去問AI", { exact: true })).toHaveCSS("color", textColor);
-    await expect(header.getByRole("link", { name: "メニュー" })).toHaveCSS("color", textColor);
+    await expect(header.getByRole("button", { name: "メニュー" })).toHaveCSS("color", textColor);
 
     await header.getByRole("link", { name: "さがす" }).click();
     await expect(page).toHaveURL(/\/search$/);
