@@ -1,0 +1,953 @@
+[
+  {
+    "id": "sa-2016a-am1-q1",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 1,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "0≦x≦1の範囲で単調に増加する連続関数f(x)がf(0)＜0≦f(1)を満たすときに、区間内でf(x)＝0であるxの値を近似的に求めるアルゴリズムにおいて、(2)は何回実行されるか。\n\n〔アルゴリズム〕\n\n1. x₀←0、x₁←1とする。\n2. x←(x₀＋x₁)／2とする。\n3. x₁−x＜0.001ならばxの値を近似値として終了する。\n4. f(x)≧0ならばx₁←xとして、そうでなければx₀←xとする。\n5. (2)に戻る。",
+    "choices": {
+      "ア": "10",
+      "イ": "20",
+      "ウ": "100",
+      "エ": "1,000"
+    },
+    "answer": "ア",
+    "explanation": "各反復でf(x)の符号から解を含む側だけを残すため、区間幅が半分になります。(2)のn回目におけるx₁−xは2⁻ⁿです。2⁻⁹≒0.001953、2⁻¹⁰≒0.000977なので、初めて0.001未満となるのは10回目です。",
+    "choiceExplanations": {
+      "ア": "10回目は1／1,024で0.001未満です。9回目にはまだ基準を満たさないので、ここで終了します。",
+      "イ": "2⁻²⁰も条件を満たしますが、処理は既に10回目で終了しています。",
+      "ウ": "幅は一定量を引くのではなく、毎回半分になります。100回反復する前に終了条件を満たします。",
+      "エ": "1／0.001は1,000ですが、等間隔に走査するアルゴリズムではありません。必要な回数は2の累乗で求めます。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "sa-2016a-am1-q2",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "表は、入力記号の集合が{0, 1}、状態集合が{a, b, c, d}である有限オートマトンの状態遷移表である。長さ3以上の任意のビット列を左（上位ビット）から順に読み込んで最後が110で終わっているものを受理するには、どの状態を受理状態とすればよいか。\n\n| 現在の状態 | 入力0 | 入力1 |\n|---|---|---|\n| a | a | b |\n| b | c | d |\n| c | a | b |\n| d | c | d |",
+    "choices": {
+      "ア": "a",
+      "イ": "b",
+      "ウ": "c",
+      "エ": "d"
+    },
+    "answer": "ウ",
+    "explanation": "末尾の最初の1でbまたはd、次の1で必ずd、最後の0でcに到達します。したがって、末尾が110の列を全て受理する選択肢はcです。表では末尾が10なら同じcに到達するため、この表だけで末尾の110だけを他の列から区別することはできません。",
+    "choiceExplanations": {
+      "ア": "入力110では、二つの1でdに達し、最後の0でcに移ります。aにとどまりません。",
+      "イ": "状態bには入力1で移ります。110の最後に読むのは0なので、bにはなりません。",
+      "ウ": "二つの1を読み終えた状態はdで、dから0でcに移ります。110で終わる列を受理するにはcを選びます。",
+      "エ": "dは末尾の11を読んだ時点の状態です。さらに0を読むとcへ移ります。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q3",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "ヒープソートの説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "ある間隔おきに取り出した要素から成る部分列をそれぞれ整列し、更に間隔を詰めて同様の操作を行い、間隔が1になるまでこれを繰り返す。",
+      "イ": "中間的な基準値を決めて、それよりも大きな値を集めた区分と、小さな値を集めた区分に要素を振り分ける。次に、それぞれの区分の中で同様な処理を繰り返す。",
+      "ウ": "隣り合う要素を比較して、大小の順が逆であれば、それらの要素を入れ替えるという操作を繰り返す。",
+      "エ": "未整列の部分を順序木にし、そこから最小値を取り出して整列済の部分に移す。この操作を繰り返して、未整列の部分を縮めていく。"
+    },
+    "answer": "エ",
+    "explanation": "ヒープソートは、未整列の要素を最小値または最大値が根に来る順序木に構成します。根を取り出し、残りを再びヒープにして未整列部分を縮めます。",
+    "choiceExplanations": {
+      "ア": "飛び飛びの要素を整列し、間隔を狭めるのはシェルソートです。",
+      "イ": "基準値を使って二つに分割し、各区分で処理を繰り返すのはクイックソートです。",
+      "ウ": "隣接要素を比較して交換する操作を繰り返すのはバブルソートです。",
+      "エ": "順序木から最小値を抜き、未整列部分を縮める操作がヒープを使うソートです。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q4",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "メモリインタリーブの目的として、適切なものはどれか。",
+    "choices": {
+      "ア": "同一のバンクに連続してアクセスしたとき、アクセス時間を短くする。",
+      "イ": "同一のバンクの連続したアドレスにアクセスしたとき、キャッシュミス発生時のアクセス時間を短くする。",
+      "ウ": "一つのバンクが故障しても、システムが停止しないようにする。",
+      "エ": "複数のバンクに割り振った連続したアドレスにアクセスしたとき、アクセス時間を短くする。"
+    },
+    "answer": "エ",
+    "explanation": "メモリインタリーブでは、連続アドレスを異なるメモリバンクへ分散します。先のバンクが処理中でも次のバンクへのアクセスを始められるため、連続転送が速くなります。",
+    "choiceExplanations": {
+      "ア": "同じバンクを連続して使うと、そのバンクの処理完了を待つため、インタリーブの効果を得られません。",
+      "イ": "キャッシュミスで主記憶を読む場合も、同じバンクに集中したアクセスは並行動作させにくくなります。",
+      "ウ": "故障時にも動作を継続するには冗長化などが必要です。インタリーブの主目的は読み書きの性能向上です。",
+      "エ": "別のバンクに順次アクセスを発行できるので、連続領域の転送を高速化できます。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q5",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 5,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "あるシステムにおいて、MTBF と MTTR がともに1.5倍になったとき、アベイラビリティ(稼働率)は何倍になるか。",
+    "choices": {
+      "ア": "2/3",
+      "イ": "1.5",
+      "ウ": "2.25",
+      "エ": "変わらない"
+    },
+    "answer": "エ",
+    "explanation": "稼働率はMTBF÷(MTBF＋MTTR)です。両方が同じ倍率で伸びると分子と分母に同じ係数が掛かるため、比は変わりません。",
+    "choiceExplanations": {
+      "ア": "2/3は1.5の逆数ですが、MTTRだけでなくMTBFも1.5倍となるので、この係数は打ち消し合います。",
+      "イ": "稼働時間に相当する分子は1.5倍ですが、分母の稼働時間と修理時間の合計も1.5倍です。",
+      "ウ": "二つの指標の積で稼働率を求めるわけではないので、倍率同士を掛ける必要はありません。",
+      "エ": "1.5×MTBF／[1.5×(MTBF＋MTTR)]は元の比と等しくなります。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "sa-2016a-am1-q6",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 6,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "プログラム実行時の主記憶管理に関する記述として、適切なものはどれか。",
+    "choices": {
+      "ア": "主記憶の空き領域を結合して一つの連続した領域にすることを、可変区画方式という。",
+      "イ": "プログラムが使用しなくなったヒープ領域を回収して再度使用可能にすることを、ガーベジコレクションという。",
+      "ウ": "プログラムの実行中に主記憶内でモジュールの格納位置を移動させることを、動的リンキングという。",
+      "エ": "プログラムの実行中に必要になった時点でモジュールをロードすることを、動的再配置という。"
+    },
+    "answer": "イ",
+    "explanation": "ガーベジコレクションは、参照されなくなったオブジェクトが占める領域を回収し、新しい割付けに使えるようにする処理です。",
+    "choiceExplanations": {
+      "ア": "分散した空き領域を使いやすいようまとめるのはメモリコンパクションです。可変区画方式は必要量に応じて領域を割り付ける方式です。",
+      "イ": "ヒープのうち不要になった部分を再利用できるようにするので、ガーベジコレクションに該当します。",
+      "ウ": "主記憶内で格納位置を移せるようにアドレスを調整するのは再配置の考え方です。動的リンキングは参照するモジュールを結び付けます。",
+      "エ": "呼出し時など必要になった時点でモジュールを読み込むのは動的ローディングです。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q7",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "次の条件を満足する論理回路はどれか。\n\n〔条件〕\n\n階段の上下にあるスイッチA又はBで、一つの照明を点灯・消灯する。すなわち、一方のスイッチの状態にかかわらず、他方のスイッチで照明を点灯・消灯できる。\n\n```text\n入力（スイッチ）\n     ┌──────────┐\nA ──▶│          │\n     │ 論理回路 ├──▶ 出力（照明）\nB ──▶│          │\n     └──────────┘\n```",
+    "choices": {
+      "ア": "AND",
+      "イ": "NAND",
+      "ウ": "NOR",
+      "エ": "XOR"
+    },
+    "answer": "エ",
+    "explanation": "照明の状態がどちらか一方のスイッチを切り替えるたびに反転する必要があります。XORでは二つのスイッチの値が異なると点灯し、等しいと消灯するのでこの条件を満たします。",
+    "choiceExplanations": {
+      "ア": "Bが0ならAを切り替えてもANDの結果は0のままで、照明は変化しません。",
+      "イ": "Bが0ならNANDの結果は常に1です。Aを切り替えても消灯できません。",
+      "ウ": "Bが1ならNORの結果は常に0となり、Aを切り替えても点灯できません。",
+      "エ": "Bが0なら出力はA、Bが1なら出力はAの否定です。どちらの状態でもAを変えると出力が反転し、Bについても同様です。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q8",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "ネットワーク",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "動画や音声などのマルチメディアコンテンツのレイアウトや再生のタイミングをXMLフォーマットで記述するための W3C 勧告はどれか。",
+    "choices": {
+      "ア": "Ajax",
+      "イ": "CSS",
+      "ウ": "SMIL",
+      "エ": "SVG"
+    },
+    "answer": "ウ",
+    "explanation": "SMILはSynchronized Multimedia Integration Languageの略語です。画像・音声・動画をいつ、どこに、どの順序で表示・再生するかをXMLで指定できます。",
+    "choiceExplanations": {
+      "ア": "AjaxはWeb画面から非同期にデータをやり取りする技法で、複数のメディアに再生時刻を指定する言語ではありません。",
+      "イ": "CSSは主に要素の見た目や配置を指定するスタイルシートです。設問のマルチメディア同期用XML規格ではありません。",
+      "ウ": "SMILではレイアウトとタイミングを記述し、複数のメディアを同期して提示できます。",
+      "エ": "SVGはベクトル図形の表現形式です。アニメーションの機能もありますが、動画や音声の提示を統合する設問の規格はSMILです。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q9",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "B+木インデックスが定義されている候補キーを利用して、1件のデータを検索するとき、データ総件数Xに対するB+木インデックスを格納するノードへのアクセス回数のオーダを表す式はどれか。",
+    "choices": {
+      "ア": "√X",
+      "イ": "logX",
+      "ウ": "X",
+      "エ": "X!"
+    },
+    "answer": "イ",
+    "explanation": "B＋木の探索は、根から葉に向けてキーに対応する枝を一段ずつたどります。平衡木の高さは、分岐数を基数とするデータ件数Xの対数に比例します。",
+    "choiceExplanations": {
+      "ア": "立方や平方に分割するブロック探索ではなく、多分岐の木を段ごとにたどるので√Xにはなりません。",
+      "イ": "各段で候補範囲が一定の割合に狭まるため、葉までの段数はO(log X)です。",
+      "ウ": "O(X)は全件を順番に確認する場合の増え方です。B＋木では目的の葉に向かう一経路だけを調べます。",
+      "エ": "O(X!)は並べ方を総当たりするような場合の増え方で、木をたどる探索には当てはまりません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q10",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 10,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "DBMSをシステム障害発生後に再立上げするとき、ロールフォワードすべきトランザクションとロールバックすべきトランザクションの組合せとして、適切なものはどれか。ここで、トランザクションの中で実行される処理内容は次のとおりとする。",
+    "choices": {
+      "ア": "ロールフォワード：T2、T5　ロールバック：T6",
+      "イ": "ロールフォワード：T2、T5　ロールバック：T3、T6",
+      "ウ": "ロールフォワード：T1、T2、T5　ロールバック：T6",
+      "エ": "ロールフォワード：T1、T2、T5　ロールバック：T3、T6"
+    },
+    "answer": "ア",
+    "explanation": "チェックポイントの後にコミットした書込みはT2とT5なので再適用します。障害時に未コミットで書込みを行ったT6は取り消します。T3とT4は読取り専用なので取り消す更新がありません。",
+    "choiceExplanations": {
+      "ア": "T2とT5は再適用、T6は取消しとなり、コミット時点と書込みの有無に一致します。",
+      "イ": "T3は未コミットでもReadしか行っていないので、取り消す書込みはありません。",
+      "ウ": "T1はチェックポイントより前にコミット済みです。このチェックポイントからのロールフォワード対象に含めません。",
+      "エ": "ロールフォワードにT1を、ロールバックに読取りだけのT3を含めているので、両方の対象が過大です。"
+    },
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public",
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2016a-am1-q10.png"
+    ]
+  },
+  {
+    "id": "sa-2016a-am1-q11",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 11,
+    "type": "multiple-choice",
+    "category": "ネットワーク",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "TCP/IP ネットワークにおける ARP の説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "IPアドレスから MACアドレスを得るプロトコルである。",
+      "イ": "IPネットワークにおける誤り制御のためのプロトコルである。",
+      "ウ": "ゲートウェイ間のホップ数によって経路を制御するプロトコルである。",
+      "エ": "端末に対して動的にIPアドレスを割り当てるためのプロトコルである。"
+    },
+    "answer": "ア",
+    "explanation": "ARPは同じリンクにいるIPv4機器のIPアドレスに対応するMACアドレスを調べ、イーサネットフレームをどの宛先に送るかを決めるために使います。",
+    "choiceExplanations": {
+      "ア": "既知のIPv4アドレスからイーサネットなどで使うMACアドレスを解決するので該当します。",
+      "イ": "宛先到達不能などIP通信のエラーを通知するのはICMPです。",
+      "ウ": "経由するルータの数を指標として経路を選ぶのはRIPです。",
+      "エ": "IPアドレスなどを端末に動的に割り当てるのはDHCPです。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q12",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 12,
+    "type": "multiple-choice",
+    "category": "ネットワーク",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "IPv6 において、拡張ヘッダを利用することによって実現できるセキュリティ機能はどれか。",
+    "choices": {
+      "ア": "URL フィルタリング機能",
+      "イ": "暗号化機能",
+      "ウ": "ウイルス検疫機能",
+      "エ": "情報漏えい検知機能"
+    },
+    "answer": "イ",
+    "explanation": "IPv6ではIPsecで使う拡張ヘッダを利用できます。ESPはIPパケットのペイロードなどを暗号化し、通信データの機密性を保護します。",
+    "choiceExplanations": {
+      "ア": "URLフィルタリングは通信先やURLの規則を評価する機能です。IPv6の拡張ヘッダでURLを判別するわけではありません。",
+      "イ": "ESPによってネットワーク層の通信内容を暗号化する機能が使えます。",
+      "ウ": "検疫は端末のセキュリティ状態を調べる機能です。拡張ヘッダがウイルスの有無を検査するわけではありません。",
+      "エ": "漏えい検知には、送信された内容や利用状況の監視が必要です。IPv6の拡張ヘッダ自体にこの機能はありません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q13",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 13,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "チャレンジレスポンス認証方式の特徴はどれか。",
+    "choices": {
+      "ア": "TLSによって、クライアント側で固定パスワードを暗号化して送信する。",
+      "イ": "端末のシリアル番号を、クライアント側で秘密鍵を使って暗号化して送信する。",
+      "ウ": "トークンという装置が自動的に表示する、認証のたびに異なるデータをパスワードとして送信する。",
+      "エ": "利用者が入力したパスワードと、サーバから送られたランダムなデータとをクライアント側で演算し、その結果を送信する。"
+    },
+    "answer": "エ",
+    "explanation": "チャレンジレスポンス認証では、サーバのランダムな要求値と利用者の秘密情報を演算し、生成した応答を返します。認証ごとに要求値が変わるので、同じ応答を再利用しにくくなります。",
+    "choiceExplanations": {
+      "ア": "固定パスワードをTLSで保護して送っているだけで、認証用のランダムな要求値に応じた計算は行っていません。",
+      "イ": "固定のシリアル番号の暗号化だけでは、サーバが毎回指定するチャレンジに対する応答になりません。",
+      "ウ": "トークンの表示値を使った認証の説明です。この選択肢にはサーバが送る要求値との演算が示されていません。",
+      "エ": "サーバが送るランダム値と入力したパスワードを使ってクライアントが応答を計算しているので該当します。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q14",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 14,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "アクセス制御に用いる認証デバイスの特徴に関する記述のうち、適切なものはどれか。",
+    "choices": {
+      "ア": "USB メモリにディジタル証明書を組み込み、認証デバイスとする場合は、利用するPCのMACアドレスを組み込む必要がある。",
+      "イ": "成人には虹彩の経年変化がなく、虹彩認証では、認証デバイスでのパターン更新がほとんど不要である。",
+      "ウ": "静電容量方式の指紋認証デバイスでは、LED 照明を設置した室内において正常に認証できなくなる可能性がある。",
+      "エ": "認証に利用する接触型 IC カードは、カード内のコイルの誘導起電力を利用している。"
+    },
+    "answer": "イ",
+    "explanation": "成人の虹彩模様は長期間安定しているため、虹彩認証では通常、経年変化を理由とした認証パターンの更新がほとんど必要ありません。",
+    "choiceExplanations": {
+      "ア": "証明書で認証するには対応する秘密鍵と証明書を利用します。利用するPCのMACアドレスを証明書に組み込むことは必須ではありません。",
+      "イ": "虹彩の細かな模様は成人後に大きく変わりにくく、登録した特徴を使い続けられます。",
+      "ウ": "静電容量方式は隆線と谷に対応する容量の違いを測定します。照明で指紋を撮像する光学方式とは原理が異なります。",
+      "エ": "コイルを使って電磁誘導で給電するのは非接触型ICカードの方式です。接触型は電極で接続します。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q15",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 15,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "OpenPGPやS/MIME において用いられるハイブリッド暗号方式の特徴はどれか。",
+    "choices": {
+      "ア": "暗号通信方式として IPsec と TLS を選択可能にすることによって利用者の利便性を高める。",
+      "イ": "公開鍵暗号方式と共通鍵暗号方式を組み合わせることによって鍵管理コストと処理性能の両立を図る。",
+      "ウ": "複数の異なる共通鍵暗号方式を組み合わせることによって処理性能を高める。",
+      "エ": "複数の異なる公開鍵暗号方式を組み合わせることによって安全性を高める。"
+    },
+    "answer": "イ",
+    "explanation": "ハイブリッド暗号では、本文を高速な共通鍵暗号で暗号化し、その鍵を相手に渡す部分で公開鍵暗号を使います。共通鍵暗号の速度と公開鍵暗号による鍵配送を組み合わせています。",
+    "choiceExplanations": {
+      "ア": "IPsecとTLSは通信を守るプロトコルです。メールの暗号化処理で鍵方式を組み合わせる特徴とは異なります。",
+      "イ": "本文と鍵の保護に合う方式を使い分けるため、処理速度と鍵配送の扱いやすさを両立できます。",
+      "ウ": "共通鍵暗号を複数組み合わせるだけでは、共通鍵を安全に届けるための公開鍵暗号の役割がありません。",
+      "エ": "公開鍵暗号のみで本文を処理するのではなく、本文の暗号化には高速な共通鍵暗号を使用します。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q16",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "UMLのユースケース図の説明はどれか。",
+    "choices": {
+      "ア": "外部からのトリガに応じて、オブジェクトの状態がどのように遷移するかを表現する。",
+      "イ": "クラスと関連から構成され、システムの静的な構造を表現する。",
+      "ウ": "システムとアクタの相互作用を表現する。",
+      "エ": "データの流れに注目してシステムの機能を表現する。"
+    },
+    "answer": "ウ",
+    "explanation": "ユースケース図は、利用者や外部システムをアクタとして示し、システムがアクタに対して提供する機能や利用場面との関係を表します。",
+    "choiceExplanations": {
+      "ア": "トリガを受けた状態の変化を表現するのは状態機械図です。",
+      "イ": "クラスやその関連から静的な構造を表現するのはクラス図です。",
+      "ウ": "システムの外側のアクタと、そのアクタが利用するユースケースとの関係を示すので該当します。",
+      "エ": "データの流れと処理を中心に記述するのはDFDなどの方法です。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q17",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 17,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "自社開発したソフトウェアの他社への使用許諾に関する説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "使用許諾対象が特許で保護された技術を使っていないソフトウェアであっても、使用許諾することは可能である。",
+      "イ": "既に自社の製品に搭載して販売していると、ソフトウェア単体では使用許諾対象にできない。",
+      "ウ": "既にハードウェアと組み合わせて特許を取得していると、ソフトウェア単体では使用許諾対象にできない。",
+      "エ": "ソースコードを無償で使用許諾すると、無条件でオープンソースソフトウェアになる。"
+    },
+    "answer": "ア",
+    "explanation": "自社が権利を持つソフトウェアは、他社と契約してその利用を認められます。特許で保護される技術が含まれていることは、ソフトウェアの使用許諾の要件ではありません。",
+    "choiceExplanations": {
+      "ア": "ソフトウェアの権利や契約に基づいて使用を認められるので、特許技術を使わないプログラムも許諾できます。",
+      "イ": "自社製品に組み込んで販売したソフトウェアでも、権利者が別途ソフトウェア単体での利用を許すことはできます。",
+      "ウ": "ハードウェアと組み合わせた特許を取得したことだけで、ソフトウェア単体を使用許諾の対象にできなくなるわけではありません。",
+      "エ": "ソースコードの使用料が無料でも、改変や再配布を認めるライセンス条件がなければ、無条件でオープンソースにはなりません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q18",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 18,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "PMBOK の統合変更管理プロセスにおいて、プロジェクトのプロダクト、サービス、所産、構成要素などに対する変更と実施状況を記録・報告したり、要求事項への適合性を検証する活動を支援したりする活動はどれか。",
+    "choices": {
+      "ア": "アーンド・バリュー・マネジメント",
+      "イ": "コンフィギュレーション・マネジメント",
+      "ウ": "コンフリクト・マネジメント",
+      "エ": "ポートフォリオマネジメント"
+    },
+    "answer": "イ",
+    "explanation": "構成管理は、成果物や構成要素の状態を識別し、変更の履歴や実施状況を記録・報告します。変更後の成果物が要求事項を満たすことを確かめる活動も支援します。",
+    "choiceExplanations": {
+      "ア": "アーンド・バリュー・マネジメントは、出来高を基に費用と進捗を測定する方法です。",
+      "イ": "構成要素の変更を識別・記録し、変更状況や要求への適合を追跡するのはコンフィギュレーションマネジメントです。",
+      "ウ": "コンフリクト・マネジメントは対立の解決や調整を行う活動で、成果物の変更履歴の管理とは異なります。",
+      "エ": "ポートフォリオマネジメントは戦略に合わせてプロジェクトなどを選択・管理します。個々の構成品の変更記録を指しません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q19",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 19,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "あるプロジェクトの作業が図のとおり計画されているとき、最短日数で終了するためには、作業 Hはプロジェクトの開始から遅くとも何日後に開始しなければならないか。",
+    "choices": {
+      "ア": "12",
+      "イ": "14",
+      "ウ": "18",
+      "エ": "21"
+    },
+    "answer": "エ",
+    "explanation": "全体の完了を決める最長経路はA→D→Gで8＋10＋12＝30日です。Hの後にはIの4日が必要なので、Hの最遅開始は30−4−5＝21日後です。",
+    "choiceExplanations": {
+      "ア": "12日後はCだけが終わる時点です。Hの開始には、結合点4からのダミー作業の先行条件も満たす必要があります。",
+      "イ": "14日後はB→Eの経路が結合点4に到達する時点です。結合点4はA→Dの18日後まで到達できません。",
+      "ウ": "18日後はHを開始できる最も早い時点です。全体の30日以内に終えるには、そこから3日遅らせられます。",
+      "エ": "Hを21日後に始めると26日後に終わり、Iが30日後に終わるので、全体の終了日を遅らせません。"
+    },
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public",
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2016a-am1-q19.png"
+    ],
+    "isCalculation": true
+  },
+  {
+    "id": "sa-2016a-am1-q20",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 20,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "過去のプロジェクトの開発実績から構築した作業配分モデルがある。システム要件定義からシステム内部設計までをモデルどおりに進めて 228 日で完了し、プログラム開発を開始した。現在、200 本のプログラムのうち 100本のプログラム開発を完了し、残りの 100 本は未着手の状況である。プログラム開発以降もモデルどおりに進捗すると仮定するとき、プロジェクトの完了まで、あと何日掛かるか。ここで、各プログラムの開発に掛かる工数及び期間は、全てのプログラムで同一であるものとする。",
+    "choices": {
+      "ア": "140",
+      "イ": "150",
+      "ウ": "161",
+      "エ": "172"
+    },
+    "answer": "イ",
+    "explanation": "最初の3工程に掛かった228日は全体の0.25＋0.21＋0.11＝0.57に当たるので、総期間は400日です。残りの開発は半分の22日、システム結合が44日、テストが84日で、合計150日です。",
+    "choiceExplanations": {
+      "ア": "残り開発22日、結合44日、テスト84日の全てを含めると140日では足りません。",
+      "イ": "残りの開発、結合、テストの期間比を足し、総期間を掛けます。400×(0.055＋0.11＋0.21)＝150日です。",
+      "ウ": "結合44日とテスト84日で128日です。残り100本の開発は全200本に掛かる44日の半分なので、22日を加えると150日です。",
+      "エ": "172日は開発工程を全て残した場合の44＋44＋84日です。既に終えた半分の22日を差し引きます。"
+    },
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public",
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2016a-am1-q20.png"
+    ],
+    "isCalculation": true
+  },
+  {
+    "id": "sa-2016a-am1-q21",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 21,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "次の処理条件で磁気ディスクに保存されているファイルを磁気テープにバックアップするとき、バックアップの運用に必要な磁気テープは最少で何本か。\n〔処理条件〕\n(1) 毎月初日(1日)にフルバックアップを取る。フルバックアップは1本の磁気テープに1回分を記録する。\n(2) フルバックアップを取った翌日から次のフルバックアップまでは、毎日、差分バックアップを取る。差分バックアップは、差分バックアップ用としてフルバックアップとは別の磁気テープに追記録し、1本に1か月分を記録する。\n(3) 常に6か月前の同一日までのデータについて、指定日の状態にファイルを復元できるようにする。ただし、6か月前の月に同一日が存在しない場合は、当該月の末日までのデータについて、指定日の状態にファイルを復元できるようにする(例:本日が10月31日の場合は、4月30日までのデータについて、指定日の状態にファイルを復元できるようにする)。",
+    "choices": {
+      "ア": "12",
+      "イ": "13",
+      "ウ": "14",
+      "エ": "15"
+    },
+    "answer": "ウ",
+    "explanation": "最も古い復元対象が6か月前の月末になる日を考えると、そこから当月まで月を数えて7か月分です。各月でフルバックアップ1本と差分バックアップ1本を保持するので、合計14本必要です。",
+    "choiceExplanations": {
+      "ア": "12本では6か月分しか保持できません。6か月前の月と当月を両方含めて7か月になります。",
+      "イ": "13本では、7か月のうち少なくとも一月分のフルまたは差分が欠け、月の途中の状態に復元できない日が生じます。",
+      "ウ": "対象になる7か月に、月初のフル1本と月内の差分1本ずつを持てばよいので14本です。",
+      "エ": "7か月より前の月に戻る必要はなく、差分も各月1本に追記できるので、15本目は不要です。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "sa-2016a-am1-q22",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 22,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "金融庁の“財務報告に係る内部統制の評価及び監査に関する実施基準”における“ITへの対応”に関する記述のうち、適切なものはどれか。",
+    "choices": {
+      "ア": "IT環境とは、企業内部に限られた範囲での IT の利用状況である。",
+      "イ": "ITの統制は、ITに係る全般統制及びITに係る業務処理統制から成る。",
+      "ウ": "IT の利用によって統制活動を自動化している場合、当該統制活動は有効であると評価される。",
+      "エ": "IT を利用せず手作業だけで内部統制を運用している場合、直ちに内部統制の不備となる。"
+    },
+    "answer": "イ",
+    "explanation": "財務報告に関するIT統制は、情報システム全体を支えるIT全般統制と、入力・処理・出力など個別業務のIT業務処理統制で構成されます。",
+    "choiceExplanations": {
+      "ア": "IT環境の把握には、外部サービスの利用なども関わるため、企業内部だけに限定されません。",
+      "イ": "開発・運用・アクセスなどの全般統制と、取引処理の正確性や網羅性などの業務処理統制を組み合わせます。",
+      "ウ": "自動化しただけでは統制の有効性は決まりません。設計や実際の運用を評価する必要があります。",
+      "エ": "手作業でも適切な確認や承認が行われていれば、ITを使わないという理由だけで不備とはなりません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q23",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "IT ベンダにおけるソリューションビジネスの推進で用いるバランススコアカードの、学習と成長の KPI の目標例はどれか。ここで、ソリューションとは“顧客の経営課題の達成に向けて、情報技術と専門家によるプロフェッショナルサービスを通して支援すること”とする。",
+    "choices": {
+      "ア": "サービスを提供した顧客に対して満足度調査を行い、満足度の平均を5段階評価で3.5以上とする。",
+      "イ": "再利用環境の整備によってソリューション事例の登録などを増やし、顧客提案数を前年度の1.5倍とする。",
+      "ウ": "情報戦略のコンサルティングサービスに重点を置くために、社内要員 30名をIT のプロフェッショナルとして育成する。",
+      "エ": "情報戦略立案やシステム企画立案に対するコンサルティングの受注金額を、全体の15%以上とする。"
+    },
+    "answer": "ウ",
+    "explanation": "バランススコアカードの学習と成長の視点には、人材の能力開発など、将来の業務改善を支える基盤が含まれます。社内のIT専門人材を育成する人数目標が該当します。",
+    "choiceExplanations": {
+      "ア": "顧客満足度は利用者の評価を測るため、顧客の視点です。",
+      "イ": "事例の再利用を整備して提案数を増やす目標は、業務の仕組みや実施状況の改善に関わります。",
+      "ウ": "社内要員の専門能力を高める目標であり、学習と成長の視点です。",
+      "エ": "受注金額の構成比は、売上に関係する財務の指標です。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q24",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 24,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "BI(Business Intelligence)の活用事例として、適切なものはどれか。",
+    "choices": {
+      "ア": "競合する他社が発行するアニュアルレポートなどの刊行物を入手し、経営戦略や財務状況を把握する。",
+      "イ": "業績の評価や経営戦略の策定を行うために、業務システムなどに蓄積された膨大なデータを分析する。",
+      "ウ": "電子化された学習教材を社員がネットワーク経由で利用することを可能にし、学習・成績管理を行う。",
+      "エ": "りん議や決裁など、日常の定型的業務を電子化することによって、手続を確実に行い、処理を迅速化する。"
+    },
+    "answer": "イ",
+    "explanation": "BIは、企業活動によって蓄積された大量のデータを集計・分析し、業績の把握や戦略の決定に役立てます。日常業務の単なる電子化とは分析の目的が異なります。",
+    "choiceExplanations": {
+      "ア": "他社の公開資料を読むのは競合調査です。蓄積された大量の業務データを分析するBIの活用はこの記述にありません。",
+      "イ": "業務データを解析し、戦略の策定や業績評価に向けた判断材料を作るので、BIの利用例です。",
+      "ウ": "教材の配信や成績管理は学習管理システムの利用例です。",
+      "エ": "りん議・決裁の電子化はワークフローの効率化です。データから事業の意思決定を支援する分析ではありません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q25",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 25,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "“情報システム・モデル取引・契約書”によれば、要件定義工程を実施する際に、ユーザ企業がベンダと締結する契約の形態について適切なものはどれか。",
+    "choices": {
+      "ア": "構築するシステムがどのような機能となるか明確になっていないので準委任契約にした。",
+      "イ": "仕様の決定権はユーザ側ではなくベンダ側にあるので準委任契約にした。",
+      "ウ": "ベンダに委託する作業の成果物が具体的に想定できないので請負契約にした。",
+      "エ": "ユーザ内のステークホルダとの調整を行う責任が曖昧にならないように請負契約にした。"
+    },
+    "answer": "ア",
+    "explanation": "要件定義の段階では、実現すべき機能がまだ明確でない場合があります。完成した成果物を約束する請負より、合意した作業を遂行する準委任が適するという考え方です。",
+    "choiceExplanations": {
+      "ア": "機能や完成条件が決まっていない段階で、要件をまとめる作業の支援を委託するので準委任が適しています。",
+      "イ": "要件や仕様の決定はユーザ側の責任も伴います。ベンダ側に決定権があるという前提は取引モデルの説明と合いません。",
+      "ウ": "成果物が具体化できない場合、請負で完成を約束しても何をもって完成とするかを定めにくくなります。",
+      "エ": "ユーザ内の関係者との調整は役割分担を明記して行います。調整責任を明確にすることが請負を選ぶ理由にはなりません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q26",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 26,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "ベンチマーキングを説明したものはどれか。",
+    "choices": {
+      "ア": "企業内に散在している知識を共有化し、全体の問題解決力を高めていく経営を行う。",
+      "イ": "迅速な意思決定のために、組織の階層をできるだけ少なくしたフラット型の組織構造によって経営を行う。",
+      "ウ": "優れた業績を上げている企業などとの比較分析を行い、結果を自社の経営改革に活用する。",
+      "エ": "他社にはまねのできない、企業独自のノウハウや技術などの強みを核とした経営を行う。"
+    },
+    "answer": "ウ",
+    "explanation": "ベンチマーキングは、優れた企業や部門の実績・手法と自社を比較して差を調べ、改善の目標や方法を見つける活動です。",
+    "choiceExplanations": {
+      "ア": "組織内の知識を共有して活用するのはナレッジマネジメントの説明です。",
+      "イ": "意思決定を速めるために階層を減らすのはフラット型組織の説明です。",
+      "ウ": "優れた実績や方法を基準に比較し、自社の経営改善に生かすのでベンチマーキングに当たります。",
+      "エ": "模倣が難しい固有の強みを中心に事業を営むのは、コアコンピタンスを生かす考え方です。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q27",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 27,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "アンゾフが提唱する成長マトリクスを説明したものはどれか。",
+    "choices": {
+      "ア": "自社の強みと弱み、市場における機会と脅威を、分類ごとに列挙して、事業戦略における企業の環境分析を行う。",
+      "イ": "製品と市場の視点から、事業拡大の方向性を市場浸透・製品開発・市場開拓・多角化に分けて、戦略を検討する。",
+      "ウ": "製品の市場占有率と市場成長率から、企業がそれぞれの事業に対する経営資源の最適配分を意思決定する。",
+      "エ": "製品の導入期・成長期・成熟期・衰退期の各段階に応じて、製品の改良、新品種の追加、製品廃棄などを計画する。"
+    },
+    "answer": "イ",
+    "explanation": "アンゾフの成長マトリクスは、製品と市場を既存・新規に分けて四つの成長方針を検討します。既存製品を新市場へ出す市場開拓などがその一つです。",
+    "choiceExplanations": {
+      "ア": "強み・弱み・機会・脅威を整理するのはSWOT分析です。",
+      "イ": "製品と市場の二軸で、市場浸透、製品開発、市場開拓、多角化の四方向を検討しています。",
+      "ウ": "市場占有率と市場成長率の二軸を使う方法はPPMです。",
+      "エ": "導入期から衰退期までの段階で対策を考えるのは、製品ライフサイクルの考え方です。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2016a-am1-q28",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 28,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "ある期間の生産計画において、図の部品表で表される製品Aの需要量が10個であるとき、部品Dの正味所要量は何個か。ここで、ユニットBの在庫残が5個、部品Dの在庫残が25個あり、他の在庫残、仕掛残、注文残、引当残などはないものとする。",
+    "choices": {
+      "ア": "80",
+      "イ": "90",
+      "ウ": "95",
+      "エ": "105"
+    },
+    "answer": "イ",
+    "explanation": "Aを10個作るにはBが40個とCが10個必要です。Bの在庫5個を使うので製造するBは35個です。必要なDは35×3＋10×1＝115個で、在庫25個を引くと90個です。",
+    "choiceExplanations": {
+      "ア": "80個はB用のDだけから在庫を引いた値です。C用のDが10個必要です。",
+      "イ": "B用105個とC用10個からDの在庫25個を引くと、正味所要量は90個です。",
+      "ウ": "Bの在庫5個は、B一つ当たりのDの使用量3個を考えてから差し引きの効果を求めます。5個をそのままDの数量から引く計算ではありません。",
+      "エ": "105個になるのはBを40個全て製造する場合です。在庫を使うのでDの需要をさらに15個減らせます。"
+    },
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public",
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2016a-am1-q28.png"
+    ],
+    "isCalculation": true
+  },
+  {
+    "id": "sa-2016a-am1-q29",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 29,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "故障率曲線において、図中のAの期間に実施すべきことはどれか。",
+    "choices": {
+      "ア": "設計段階では予想できなかった設計ミス、生産工程では発見できなかった欠陥などによって故障が発生するので、出荷前に試運転を行う。",
+      "イ": "対象の機器・部品が、様々な環境条件の下で使用されているうちに、偶発的に故障が発生するので、予備部品などを用意しておく。",
+      "ウ": "疲労・摩耗・劣化などの原因によって故障が発生するので、部品交換などの保全作業を行い、故障率を下げる。",
+      "エ": "摩耗故障が多く発生してくるので、定期的に適切な保守を行うことによって事故を未然に防止する。"
+    },
+    "answer": "イ",
+    "explanation": "図のAは、初期故障の山が過ぎ、摩耗による故障が増える前の偶発故障期です。故障率が低くほぼ一定でも、予測しにくい故障に備えて予備部品を確保します。",
+    "choiceExplanations": {
+      "ア": "出荷前の試運転などで発見したいのは主に設計・製造上の欠陥による初期故障です。Aはその期間の後です。",
+      "イ": "Aは故障率がほぼ一定で、突発的な故障が起きる時期なので予備部品を用意して対応します。",
+      "ウ": "摩耗などで故障率が上がる時期への保全対策です。図のAでは摩耗故障の増加はまだ始まっていません。",
+      "エ": "計画的な保守で摩耗故障を防ぐ対象はグラフ後半の上昇部分です。Aは偶発故障が中心です。"
+    },
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public",
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2016a-am1-q29.png"
+    ]
+  },
+  {
+    "id": "sa-2016a-am1-q30",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2016,
+    "season": "autumn",
+    "qNumber": 30,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "日本において、産業財産権と総称される四つの権利はどれか。",
+    "choices": {
+      "ア": "意匠権、実用新案権、商標権、特許権",
+      "イ": "意匠権、実用新案権、著作権、特許権",
+      "ウ": "意匠権、商標権、著作権、特許権",
+      "エ": "実用新案権、商標権、著作権、特許権"
+    },
+    "answer": "ア",
+    "explanation": "日本の産業財産権は、特許権、実用新案権、意匠権、商標権です。著作権は知的財産権に含まれますが、この四つとは別の制度です。",
+    "choiceExplanations": {
+      "ア": "特許、実用新案、意匠、商標が全てそろっており、産業財産権の範囲に一致します。",
+      "イ": "著作権を含めており、商品や役務の標識を保護する商標権が抜けています。",
+      "ウ": "著作権を含めており、物品の形状などの考案を保護する実用新案権が抜けています。",
+      "エ": "著作権を含めており、物品などのデザインを保護する意匠権が抜けています。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  }
+]
