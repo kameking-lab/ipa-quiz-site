@@ -6,6 +6,7 @@ import { LS_KEYS } from "@/lib/storage/keys";
 import { saveOfflineQuestions } from "@/lib/storage/offline-questions";
 import { OfflineStudyLink, RememberOfflineQuestion } from "@/components/offline/RememberOfflineQuestion";
 import { OfflineIndicator } from "@/components/offline/OfflineIndicator";
+import { checkFallbackRecovery, watchConnectivity } from "@/lib/pwa/question-cache";
 
 const ready = { id:"ap-1", exam:"ap", href:"/q/ap/2024-spring/am/q1", label:"応用情報 問1" } as const;
 const missing = { ...ready, id:"ap-2", href:"/q/ap/2024-spring/am/q2", label:"応用情報 問2" };
@@ -74,6 +75,23 @@ it("resumes indicators, navigation and saving on network recovery without an onl
   expect(saves()).toEqual([[{ type: "SAVE_QUESTION", path: ready.href }]]);
   fireEvent(window, new Event("focus"));
   expect(request).toHaveBeenCalledTimes(2);
+});
+
+it("ignores focus after reconnect even before the indicator effect cleans up", () => {
+  document.documentElement.setAttribute("data-offline-document", "");
+  const request = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("unexpected probe"));
+  const unsubscribe = watchConnectivity(vi.fn());
+  const stop = checkFallbackRecovery();
+  try {
+    vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
+    fireEvent(window, new Event("online"));
+    expect(document.documentElement).not.toHaveAttribute("data-offline-document");
+    fireEvent(window, new Event("focus"));
+    expect(request).not.toHaveBeenCalled();
+  } finally {
+    stop?.();
+    unsubscribe();
+  }
 });
 
 it("only links complete questions from the HTML-only first offline launch",async()=>{

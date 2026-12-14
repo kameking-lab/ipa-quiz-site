@@ -25,11 +25,13 @@ export function watchConnectivity(update: (offline: boolean) => void) {
 // If the connection never went down at the OS level there is no online event.
 // Only probe visible fallback documents. The worker bypasses the static manifest.
 export function checkFallbackRecovery() {
-  if (!document.documentElement.hasAttribute("data-offline-document")) return;
+  const isFallback = () => document.documentElement.hasAttribute("data-offline-document");
+  if (!isFallback()) return;
   const controller = new AbortController();
   let pending = false;
   async function check() {
-    if (pending || document.hidden || !navigator.onLine) return;
+    // Focus can arrive after watchConnectivity clears the marker but before React cleans up.
+    if (pending || document.hidden || !navigator.onLine || !isFallback()) return;
     pending = true;
     try {
       const response = await fetch("/manifest.webmanifest", {
