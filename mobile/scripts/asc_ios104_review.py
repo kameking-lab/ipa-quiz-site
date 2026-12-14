@@ -13,6 +13,7 @@ import sys
 import time
 
 from asc_setup import Client, HttpFailure, ROOT, SetupError, identity, ref, require, unique
+from asc_validate import screenshot_config
 
 
 APP = "/v1/apps/6830358918"
@@ -249,7 +250,7 @@ def verify_localized_metadata(client, path, fields, error_code):
 
 
 def verify_screenshots(client, localization_id):
-    config = json.loads((ROOT / "asc/capture.json").read_text(encoding="utf-8"))
+    config = screenshot_config(ROOT)
     directory = ROOT / "fastlane/screenshots/ja"
     expected = []
     for device in config["devices"]:
@@ -274,7 +275,7 @@ def verify_screenshots(client, localization_id):
                 return sum(map(len, expected))
         if attempt < 11:
             time.sleep(5)
-    raise DraftStateError(64, "ASC did not confirm both ordered Japanese screenshot sets")
+    raise DraftStateError(64, f"ASC did not confirm both ordered sets of {len(config['screens'])} Japanese screenshots")
 
 
 def verify_listing(client, version):

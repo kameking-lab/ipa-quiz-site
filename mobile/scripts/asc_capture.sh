@@ -38,4 +38,4 @@ STAGE=capture
 python3 -u scripts/asc_capture.py "$@"
 if [[ ${1:-} == --smoke || ${1:-} == --shots106 ]]; then exit 0; fi
 STAGE=validate-screenshots
-python3 scripts/asc_validate.py --screenshots
+python3 scripts/asc_validate.py --legacy-screenshots

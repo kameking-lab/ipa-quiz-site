@@ -69,8 +69,8 @@ class RepositoryWorkflowTest(unittest.TestCase):
 
 
 class AnonymousCaptureTest(unittest.TestCase):
-    def test_five_frames_never_request_quiz_or_fabricate_history(self):
-        self.assertEqual(list(asc_capture.CAPTURE_ROUTES), asc_capture.CONFIG["screens"])
+    def test_legacy_frames_never_request_quiz_or_fabricate_history(self):
+        self.assertEqual(list(asc_capture.CAPTURE_ROUTES), asc_capture.CONFIG["legacyScreens"])
         self.assertEqual(list(asc_capture.CAPTURE_ROUTES.values()), ["/", "/ap", "/review", "/account/dashboard", "reminder"])
         shell = (ROOT / "scripts/asc_capture.sh").read_text()
         self.assertIn("DEBUG ASC_CAPTURE", shell)

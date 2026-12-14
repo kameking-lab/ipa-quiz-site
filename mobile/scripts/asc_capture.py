@@ -49,7 +49,7 @@ def run(*args, timeout=120):
 
 
 # This is the ASC4 quota-free plan. Never add question, AI, auth or grant routes.
-CAPTURE_ROUTES = dict(zip(CONFIG["screens"], ("/", "/ap", "/review", "/account/dashboard", "reminder"), strict=True))
+CAPTURE_ROUTES = dict(zip(CONFIG["legacyScreens"], ("/", "/ap", "/review", "/account/dashboard", "reminder"), strict=True))
 SHOT_ROUTES = {name: "shot-" + name for name in CONFIG["shots106"]}
 ALLOWED_ROUTES = frozenset(("/", "/ap", "/review", "/account/dashboard", "reminder"))
 

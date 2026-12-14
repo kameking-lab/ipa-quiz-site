@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -11,26 +11,44 @@ async function fixture(fn) {
   const root = await mkdtemp(path.join(tmpdir(), 'asc9-images-'));
   try {
     await mkdir(path.join(root, 'asc'));
-    await mkdir(path.join(root, 'fastlane/screenshots/ja'), { recursive: true });
-    const image = path.join(root, 'fastlane/screenshots/ja/01-home-test.jpg');
-    const manifestPath = path.join(root, 'fastlane/screenshots/manifest.json');
-    const raw = Buffer.alloc(120 * 260 * 3);
-    for (let y = 0; y < 260; y++) for (let x = 0; x < 120; x++) {
-      const offset = (y * 120 + x) * 3;
-      raw.fill((y % 30 < 8 && x % 30 < 20) ? 40 : 240, offset, offset + 3);
-    }
-    await sharp(raw, { raw: { width: 120, height: 260, channels: 3 } }).jpeg().toFile(image);
-    await writeFile(path.join(root, 'asc/capture.json'), JSON.stringify({ devices: [{ slug: 'test', width: 120, height: 260 }], screens: ['01-home'] }));
-    const manifest = { authentication: 'anonymous', quota_grants: 0, images: [{ file: path.basename(image),
-      sha256: createHash('sha256').update(await readFile(image)).digest('hex'),
-      visual_review: { status: 'approved', reviewed_at: '2026-11-05T00:00:00Z', readable_japanese: true,
-        no_loading: true, no_empty_ad_slot: true, no_personal_information: true } }] };
+    const configPath = path.join(root, 'asc/capture.json');
+    await cp(new URL('../asc/capture.json', import.meta.url), configPath);
+    const directory = path.join(root, 'fastlane/screenshots');
+    await cp(new URL('../fastlane/screenshots/', import.meta.url), directory, { recursive: true });
+    const manifestPath = path.join(directory, 'manifest.json');
+    const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+    const image = path.join(directory, 'ja', manifest.images[0].file);
     const save = () => writeFile(manifestPath, JSON.stringify(manifest));
-    await save();
-    await fn({ root, image, manifest, save });
+    await fn({ root, configPath, image, manifest, save });
   } finally { await rm(root, { recursive: true, force: true }); }
 }
-test('fully decodes a reviewed nonblank set', () => fixture(async ({ root }) => checkRepository(root)));
+test('fully decodes the seven reviewed scenes in both sizes', () => fixture(async ({ root, manifest }) => {
+  assert.equal(manifest.images.length, 14);
+  await checkRepository(root);
+}));
+test('rejects a listing order different from the captured scenes', () => fixture(async ({ root, configPath }) => {
+  const config = JSON.parse(await readFile(configPath, 'utf8'));
+  config.screens.reverse();
+  await writeFile(configPath, JSON.stringify(config));
+  await assert.rejects(checkRepository(root), /Invalid listing order/);
+}));
+test('rejects mismatched scene, size or source evidence', () => fixture(async ({ root, manifest, save }) => {
+  const original = manifest.images[0];
+  for (const change of [{ scene: '01-home' }, { width: 0 }, { source_png_sha256: '' }, { source_run: null }]) {
+    manifest.images[0] = { ...original, ...change };
+    await save();
+    await assert.rejects(checkRepository(root), /Invalid capture evidence/);
+  }
+}));
+test('rejects unconfirmed copy or obscured content', () => fixture(async ({ root, manifest, save }) => {
+  const review = manifest.images[0].visual_review;
+  for (const key of ['copy_matches_offer', 'no_content_obscured', 'no_test_ad']) {
+    review[key] = false;
+    await save();
+    await assert.rejects(checkRepository(root), /Manual visual review/);
+    review[key] = true;
+  }
+}));
 test('rejects an image changed after review', () => fixture(async ({ root, image }) => {
   await writeFile(image, Buffer.from('changed'));
   await assert.rejects(checkRepository(root), /Hash mismatch/);
@@ -45,7 +63,8 @@ test('rejects corrupted JPEG even when its hash is updated', () => fixture(async
   await assert.rejects(checkRepository(root));
 }));
 test('rejects a blank JPEG even when reviewed and correctly hashed', () => fixture(async ({ root, image, manifest, save }) => {
-  const bytes = await sharp({ create: { width: 120, height: 260, channels: 3, background: '#fff' } }).jpeg().toBuffer();
+  const { width, height } = manifest.images[0];
+  const bytes = await sharp({ create: { width, height, channels: 3, background: '#fff' } }).jpeg().toBuffer();
   await writeFile(image, bytes); manifest.images[0].sha256 = createHash('sha256').update(bytes).digest('hex'); await save();
   await assert.rejects(checkRepository(root), /Blank image/);
 }));

@@ -1,5 +1,7 @@
 # ASC8: Appiumを使わない匿名撮影と準備待機の耐障害化
 
+この文書は旧撮影モードの診断記録。iOS 1.0.6 の7場面・14枚は[掲載手順](repository-screenshots.md)を参照する。
+
 対象の失敗情報（ユーザー提供）: タグ `asc-kakomon-v1.0.0-b2-r20261105-05`、
 Codemagic build `6aec4f386a1999f83b794cae`、コミット `2db26e7be`。
 ASC6のSimulator選択は成功したが、Appiumの `POST /session` がTimeoutErrorになった。
@@ -42,7 +44,7 @@ xcrun simctl launch --terminate-running-process "$UDID" jp.kakomon-ai.app \
 
 許可するルートは `/`、`/ap`、`/review`、`/account/dashboard`、ローカル画面を示す
 `reminder` の5つだけ。`/q/*`、`/quiz*`、認証、課金、任意URL、query付きルートは拒否する。
-撮影専用の課金権利、無料枠、サンプル履歴は作らない。ASC4と同じ5画面を各2サイズで撮影する。
+撮影専用の課金権利、無料枠、サンプル履歴は作らない。ASC4と同じ `legacyScreens` の各場面を2サイズで撮影する。
 
 ローカル起動時に広告ブロックとSDK公開設定保存が完了し、Reactのmainと実履歴復元の
 `data-mobile-ready=true` が揃ってから本番の既存ページへ移動する。WKWebViewの
@@ -87,8 +89,10 @@ artifacts指定がこれらを回収する。ログ購読は撮影・検証完�
 撮影失敗時も作成した端末だけをshutdown/deleteする。
 
 ステータスバーは9:41・Wi-Fi 3本・携帯電波4本・充電完了100%、外観はlightに固定する。
-`simctl io <UDID> screenshot --type=png` の原寸を `sips` でJPEG化し、既存の
-寸法・RGB・10枚・SHA-256検証が通ってから後続の掲載処理へ進む。
+`simctl io <UDID> screenshot --type=png` の原寸を `sips` でJPEG化する。
+引数なしの `asc_capture.sh` は撮影後に `asc_validate.py --legacy-screenshots` を実行し、
+`legacyScreens` の5場面×2サイズの寸法・RGB・枚数・SHA-256を確認する。
+掲載用の `asc_validate.py --screenshots` と提出前照合には引き続き `screens` の14枚が必要。
 元PNGを新たに撮り直すことなく、検証した同じフレームを変換する。
 
 撮影起動ではネイティブ広告設定をfalseにしてATT/CMPの自動要求を止め、広告ブロックは維持する。
@@ -99,7 +103,7 @@ Webダイアログは既存の明示的な拒否・スキップだけを使い�
 Appleは隠れた機能を禁じ、実際のアプリ体験に沿うスクリーンショットを求めている。
 そのため撮影実装を提出Release・実機から除き、通常UIの操作と撮影だけに限定している。
 同じソースを提出ビルドの生成に使っても、撮影引数による利用者向けの機能切替は生じない。
-審査結果そのものはAppleの判断であり保証ではない。次回Macで10枚を目視し、
+審査結果そのものはAppleの判断であり保証ではない。撮影結果を全枚目視し、
 提出対象ビルドと画面・文言・機能が一致することを確認する。
 
 一次資料: [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)、

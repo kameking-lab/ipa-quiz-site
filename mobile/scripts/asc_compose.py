@@ -173,7 +173,7 @@ def preview(directory):
     records = render(directory / "raw", directory / "ja")
     manifest = {"capture_engine": "Chromium preview", "style": MASTER, "images": records}
     (directory / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
-    rows = [(directory / "previous/ja", CONFIG["screens"], "前回　5枚"),
+    rows = [(directory / "previous/ja", CONFIG["legacyScreens"], "前回　5枚"),
             (directory / "ja", CONFIG["shots106"], "今回　7枚")]
     board = Image.new("RGB", (2598, 1770), "#F5F3EC")
     draw = ImageDraw.Draw(board)

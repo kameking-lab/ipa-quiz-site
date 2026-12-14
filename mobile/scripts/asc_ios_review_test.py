@@ -144,7 +144,7 @@ class IosUpdateReleaseTest(unittest.TestCase):
         version = {"id": "app", "attributes": {"appVersionState": "PREPARE_FOR_SUBMISSION",
                                                "releaseType": "AFTER_APPROVAL", "copyright": "example"}}
         for mismatch, code in (("whatsNew", 61), ("subtitle", 62), ("category", 63),
-                               ("order", 64), ("pending", 64), ("extra", 64), (None, None)):
+                               ("order", 64), ("pending", 64), ("legacy", 64), ("extra", 64), (None, None)):
             with self.subTest(mismatch=mismatch), patch.multiple(
                 "asc_ios104_review", identity=DEFAULT, verify_contact=DEFAULT, verify_notes=DEFAULT,
                 verify_advertising=DEFAULT, report=DEFAULT,
@@ -163,6 +163,8 @@ class IosUpdateReleaseTest(unittest.TestCase):
                     first.reverse()
                 elif mismatch == "pending":
                     second[0]["attributes"]["assetDeliveryState"]["state"] = "PENDING"
+                elif mismatch == "legacy":
+                    first, second = first[:5], second[:5]
                 sets = [groups, first, second]
                 if mismatch == "extra":
                     sets = [groups + [{"id": "unexpected"}], first, second, first]
@@ -174,7 +176,7 @@ class IosUpdateReleaseTest(unittest.TestCase):
                     self.assertEqual(error.exception.code, code)
                 else:
                     run(client, "listing", "26", release=IOS106)
-                    self.assertEqual(calls["report"].call_args.args[0]["japaneseScreenshots"], 10)
+                    self.assertEqual(calls["report"].call_args.args[0]["japaneseScreenshots"], 14)
                 client.create.assert_not_called()
                 client.patch.assert_not_called()
 

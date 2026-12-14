@@ -30,7 +30,7 @@ RUNは英数字で始まる英数字・ハイフン1〜40文字。普通の掲�
    `ASC_IAP_SCREENSHOT_SHA256`（小文字64桁）を設定。ローカル実行時だけ `ASC_IAP_SCREENSHOT_PATH` も使える。
    URLのリダイレクトは追わない。URLやキーをログへ出さない。ダウンロード画像のハッシュ・寸法を照合してからAPIへ。
    予約→Apple指定PUT/chunk→MD5でcommit→`COMPLETE`の観測まで実行。異なる既存画像は自動削除しない。
-   既存の匿名5画面撮影は会員・購入画面を撮らないため、この画像の撮影は別の技術作業。
+   掲載用の匿名撮影は会員・購入画面を撮らないため、この画像の撮影は別の技術作業。
 4. **settings**: `ASC_SETTINGS_CONFIRMED=true` は `setup.json` の年齢回答（医療Frequent、UGC・広告あり）、
    第三者コンテンツ利用権、ja、アプリ無料、日本先行配信を確認した意味。
    `ASC_EXPORT_EXEMPT_CONFIRMED=true` と `ASC_APP_VERSION=1.0.0` / `ASC_BUILD_NUMBER=実番号` も必要。

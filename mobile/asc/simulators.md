@@ -29,8 +29,7 @@ device typeの `minRuntimeVersion` / `maxRuntimeVersion`（数値またはString
 
 ## サイズと端末候補
 
-[ASC1 §8](../../../../Documents/Codex/2026-11-02/task-2/asc1-kakomon-listing.md)に従い、
-既定は中型Dynamic Islandと6.9インチ相当の各5枚、合計10枚を維持する。
+[iOS 1.0.6 の掲載画像](repository-screenshots.md)は中型と大型の各7枚、合計14枚。
 `capture.json` の `name` は従来の説明用ラベルで、実際の選択はwidth/heightを基準とする。
 
 | 縦向きpx | 候補（左から優先。同じruntimeで複数対応するとき） | 既定 |
