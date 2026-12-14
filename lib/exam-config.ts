@@ -4662,21 +4662,6 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     }],
     seasons: ["first", "second"], yearRange: { start: 2025, end: 2026 },
   },
-  "maff-chikusan": {
-    code: "maff-chikusan",
-    nameFull: "農林水産省 畜産系技術職員採用試験",
-    urlSlug: "maff-chikusan",
-    level: "advanced",
-    sessions: [{
-      session: "senmon",
-      urlSlug: "senmon",
-      expectedQuestions: 50,
-      label: "専門試験（多肢選択式）",
-      categories: ["畜産・育種", "飼養管理", "畜産行政・統計", "飼料・栄養", "食品・加工", "家畜生理・繁殖", "衛生・防疫"],
-    }],
-    seasons: ["annual"],
-    yearRange: { start: 2025, end: 2026 },
-  },
   "shokuhin-eisei-kanshiin": {
     code: "shokuhin-eisei-kanshiin", nameFull: "食品衛生監視員採用試験", urlSlug: "shokuhin-eisei-kanshiin", level: "advanced",
     sessions: [

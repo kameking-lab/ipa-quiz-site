@@ -1,6 +1,7 @@
 import type { Question } from "@/lib/questions/types";
 import { qualificationGroupPath, QUALIFICATION_GROUPS } from "@/lib/qualifications/groups";
 import { topicEvidence } from "./topic-evidence";
+import { supportsExamTopicRoute } from "./topic-destinations";
 import { isSubjectName, topicTagToSlug } from "./topic-names";
 import { examTopicIntroduction } from "./exam-topic-intros";
 
@@ -59,7 +60,8 @@ export function buildTopicRedirects(questions: Question[]) {
     const signature = membership(pool);
     const identical = byMembers.get(signature);
     const first = pool[0];
-    if (identical || (!examTopicIntroduction(first.exam, first.category) && !hasSubjectEvidence(pool, first.category))) {
+    if (identical || !supportsExamTopicRoute(first.exam) ||
+        (!examTopicIntroduction(first.exam, first.category) && !hasSubjectEvidence(pool, first.category))) {
       decisions.set(key, identical ?? commonEditionOrExam(pool));
     } else {
       byMembers.set(signature, categoryPath(first));

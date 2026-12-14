@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { StudySearchField } from "@/components/ui/StudySearchField";
 import { QualificationSelect } from "@/components/qualifications/QualificationSelect";
 import { examLabel, seasonLabel, formatYearSeason } from "@/lib/utils";
-import { questionPagePath } from "@/lib/seo/question-url";
+import { paperQuestionPath } from "@/lib/seo/question-paper";
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { LS_KEYS } from "@/lib/storage/keys";
 import { extractRecentlyViewedIds } from "@/lib/search/recently-viewed";
@@ -436,7 +436,7 @@ function ResultsPanel({ loading, error, result, tokens }: ResultsPanelProps) {
 }
 
 function ResultItem({ hit, tokens }: { hit: SearchHit; tokens: string[] }) {
-  const href = questionPagePath(hit);
+  const href = paperQuestionPath(hit);
   return (
     <Link
       href={href}

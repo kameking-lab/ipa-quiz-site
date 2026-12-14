@@ -10,7 +10,7 @@ import { readOfflineQuestions, saveOfflineQuestions } from "@/lib/storage/offlin
 import type { OfflineQuestionLink } from "@/lib/pwa/offline-questions";
 import { readLastQuestion } from "@/lib/storage/last-question";
 import { groupQualifications, qualificationGroupLabel } from "@/lib/qualifications/groups";
-import { questionPagePath } from "@/lib/seo/question-url";
+import { paperQuestionPath } from "@/lib/seo/question-paper";
 
 export function OfflineHome({ bootstrap }: { bootstrap: string }) {
   const root = React.useRef<HTMLDivElement>(null);
@@ -40,7 +40,7 @@ export function OfflineHome({ bootstrap }: { bootstrap: string }) {
         setBookmarked(links(stars, 30));
         setRecent(links(recentIds, 20));
       };
-      setLastHref(last ? questionPagePath(last) : null);
+      setLastHref(last ? paperQuestionPath(last) : null);
       updateLists();
 
       const missing = [...new Set([...stars.slice(0, 30), ...recentIds.slice(0, 20)])].filter(id => !saved.has(id));

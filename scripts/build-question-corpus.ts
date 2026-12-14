@@ -12,10 +12,10 @@ import { buildTopicRedirects } from "@/lib/seo/build-topic-redirects";
 import { getQuestionsForExam, getRegisteredExamCodes } from "@/lib/questions/get-questions";
 import { openQuestionCorpus, QUESTION_CORPUS_DIR, STATIC_CORPUS_FILE, type QuestionCorpusManifest } from "@/lib/questions/corpus-files";
 import { QUESTION_PAGE_INDEX_FILE, type QuestionPageIndex } from "@/lib/questions/question-page-index";
-import { getQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
+import { getQuestionCanonicalRepresentative, questionRedirects } from "@/lib/seo/question-canonical";
 import { questionPagePath } from "@/lib/seo/question-url";
 import type { ExamCode, Question } from "@/lib/questions/types";
-import { createQuestionFigureIndex } from "./question-figure-dimensions";
+import { createQuestionFigureIndex } from "@/lib/questions/question-figure-dimensions";
 
 function summarizePool(questions: Question[]) {
   const hash = createHash("sha256");
@@ -59,7 +59,7 @@ async function main() {
     }
     return { entry: { file, count: questions.length }, payloadHash };
   }
-  const pageIndex: QuestionPageIndex = { canonicalPaths: new Map(), candidates: [] };
+  const pageIndex: QuestionPageIndex = { canonicalPaths: new Map(), canonicalIds: new Map(), candidates: [] };
   const staticQuestions: Question[] = [];
   const staticPools = new Map<ExamCode, PoolSummary>();
   for (const exam of Object.keys(QUESTIONS_BY_EXAM) as ExamCode[]) {
@@ -72,8 +72,10 @@ async function main() {
       const { id, exam: questionExam, session, type, year, category, topicTags } = question;
       if (questionExam !== exam) throw new Error(`Question ${id} is in the wrong static exam pool: ${exam}`);
       const canonical = getQuestionCanonicalRepresentative(ALL_QUESTIONS, question);
-      if (canonical !== question) pageIndex.canonicalPaths.set(id, questionPagePath(canonical));
-      if (isPracticeReadyQuestion(question)) {
+      if (canonical.id !== id) {
+        pageIndex.canonicalPaths.set(id, questionPagePath(canonical));
+        pageIndex.canonicalIds.set(id, canonical.id);
+      } else if (isPracticeReadyQuestion(question)) {
         pageIndex.candidates.push({ id, exam: questionExam, offset, session, type, year, category, topicTags });
       }
     }
@@ -118,6 +120,8 @@ async function main() {
     throw new Error("Question corpus snapshot content mismatch");
   }
   // Keep the small archive routing table in sync with the corpus used by this deployment.
+  const redirects = questionRedirects(ALL_QUESTIONS);
+  writeFileSync(join(root, "lib/seo/question-redirects.generated.json"), JSON.stringify(redirects, null, 2) + "\n");
   const archive = buildIpaArchiveIndex(ALL_QUESTIONS);
   const lines = Object.entries(archive).map(([paper, rules]) => `  ${JSON.stringify(paper)}: ${JSON.stringify(rules)}`);
   writeFileSync(join(root, "lib/seo/ipa-archive-index.json"), "{\n" + lines.join(",\n") + "\n}\n");

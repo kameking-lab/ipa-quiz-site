@@ -5,6 +5,7 @@ import HtmlSitemapPage from "@/app/sitemap/page";
 import YearPage from "@/app/[exam]/[yearSeason]/page";
 import { getIndexableQuestions } from "@/lib/seo/sitemap-pagination";
 import { matchingDenken3OriginalPath } from "@/lib/denken3/native";
+import redirects from "@/lib/seo/question-redirects.generated.json";
 import { questionPagePath } from "@/lib/seo/question-url";
 import { orderQuestionChunks } from "@/lib/seo/question-sitemap-chunks";
 
@@ -24,7 +25,8 @@ it("links to every published question via the HTML sitemap and its year archive"
   for (const q of getIndexableQuestions()) {
     const archive = `/${q.exam}/${q.year}-${q.season}`;
     const questions = years.get(archive) ?? [];
-    questions.push(matchingDenken3OriginalPath(q, { requireSameId: true }) ?? questionPagePath(q));
+    const path = questionPagePath(q);
+    questions.push(matchingDenken3OriginalPath(q, { requireSameId: true }) ?? (Object.hasOwn(redirects, path) ? path + "?paper=1" : path));
     years.set(archive, questions);
   }
   expect(years.size).toBeGreaterThan(100);

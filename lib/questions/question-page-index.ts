@@ -10,6 +10,7 @@ export const QUESTION_PAGE_INDEX_FILE = "generated/question-page-index.v8.gz";
 export interface QuestionPageIndex {
   imageSizes?: QuestionImageSizes;
   canonicalPaths: Map<string, string>;
+  canonicalIds: Map<string, string>;
   candidates: Array<CrossExamCandidate & { offset: number }>;
 }
 

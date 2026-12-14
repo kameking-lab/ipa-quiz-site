@@ -44,11 +44,11 @@ import {
   questionPagePath,
   type QuestionRouteParams,
 } from "@/lib/seo/question-url";
-import { mergedTopic } from "@/lib/seo/topic-destinations";
+import { paperQuestionPath } from "@/lib/seo/question-paper";
+import { hasExamTopicPage, mergedTopic } from "@/lib/seo/topic-destinations";
 import { questionBreadcrumbItems, sessionLabel } from "@/lib/seo/question-jsonld";
-import { questionHeadingContext, questionSnippet, questionTitle, questionSocialTitle } from "@/lib/seo/question-meta";
-import { questionSearchText, searchExcerpt } from "@/lib/seo/question-search-text";
-import { practiceCategoryLabel } from "@/lib/questions/practice-session";
+import { questionHeadingContext, questionHeadingDetail, questionSnippet, questionTitle, questionSocialTitle } from "@/lib/seo/question-meta";
+import { questionSearchText, safeSearchLabel, searchCategory, searchExcerpt } from "@/lib/seo/question-search-text";
 import { hasCuratedLearningRelations } from "@/lib/term-relations/curated-origins";
 import { QuestionPageAnswerCard, QuestionPageExplanation } from "@/components/quiz/QuestionAnswerCard";
 import { RememberOfflineQuestion } from "@/components/offline/RememberOfflineQuestion";
@@ -189,22 +189,23 @@ export default async function QuestionPage({
 
   // 分野見出しリンクは /[exam]/topic/[category] へ張るが、そのページは
   // サイトマップに載る分野だけにリンクする。統合済みの分野は文字で表示する。
-  const topicPageExists = !mergedTopic(q.exam, q.category) &&
+  const categoryLabel = searchCategory(q);
+  const topicPageExists = Boolean(categoryLabel) && hasExamTopicPage(q.exam, q.category) &&
     (practiceReady || examPool.some(candidate => candidate.category === q.category && isPracticeReadyQuestion(candidate)));
-  const categoryLabel = practiceCategoryLabel(q.category, q.exam);
   const categoryHref = `/${q.exam}/topic/${encodeURIComponent(q.category)}`;
   const topicLinks = new Map<string, string>();
   // Reference-only questions do not contribute their tags to the topic index.
   const findTopic = !practiceReady && q.topicTags.length > 0
     ? (await import("@/lib/seo/topics")).findTopicBySlug
     : undefined;
-  for (const tag of q.topicTags.slice(0, 3)) {
+  const visibleTags = q.topicTags.filter(tag => safeSearchLabel(q, tag));
+  for (const tag of visibleTags.slice(0, 3)) {
     const slug = topicTagToSlug(tag);
     if (!slug) continue;
     const destination = mergedTopic("topics", slug);
     if (!destination && !practiceReady && !findTopic?.(slug)) continue;
     const href = destination ?? `/topics/${encodeURIComponent(slug)}`;
-    if ((topicPageExists && href === categoryHref) || topicLinks.has(href)) continue;
+    if (href === categoryHref || topicLinks.has(href)) continue;
     topicLinks.set(href, tag);
   }
 
@@ -217,8 +218,9 @@ export default async function QuestionPage({
   const excluded = new Set<string>();
   if (prev) excluded.add(prev.id);
   if (next) excluded.add(next.id);
+  const canonicalPath = questionPageCanonicalPath(q);
   const canLink = (candidate: Question) => isPracticeReadyQuestion(candidate) &&
-    questionPageCanonicalPath(candidate) === questionPagePath(candidate);
+    questionPagePath(candidate) !== canonicalPath && questionPageCanonicalPath(candidate) === questionPagePath(candidate);
   const otherYearsSameCategory = getSameExamOtherYears(q, examPool, 5, excluded, canLink);
   for (const question of otherYearsSameCategory) excluded.add(question.id);
   const related = getSameExamRelatedQuestions(q, examPool, 5, excluded, canLink);
@@ -228,7 +230,6 @@ export default async function QuestionPage({
   // category groups (AP/FE/IP/SG shared curriculum) so the rail still seeds
   // cross-exam internal links from /q instead of staying empty. Indexable
   // targets only — never links to needsReview (404) or placeholder pages.
-  const canonicalPath = questionPageCanonicalPath(q);
   const relatedPaths = new Set([canonicalPath, ...related.map(questionPagePath), ...otherYearsSameCategory.map(questionPagePath)]);
   const { questions: crossExamCandidates, mode: crossExamMode } = questionPageCrossExam(q, 5);
   const crossExamByTopic = crossExamCandidates.filter(candidate => {
@@ -248,10 +249,10 @@ export default async function QuestionPage({
   // breadcrumbs and quiz return target continue to use q, preserving the exam
   // context in which the visitor opened this shared morning-I question.
   const canonicalPageUrlAbs = `${SITE_BASE_URL}${canonicalPath}`;
-  const requestedPageUrlAbs = `${SITE_BASE_URL}${questionPagePath(q)}`;
+  const requestedPageUrlAbs = `${SITE_BASE_URL}${paperQuestionPath(q)}`;
 
   const breadcrumbItems = questionBreadcrumbItems(q, requestedPageUrlAbs);
-  const nextHref = next ? questionPagePath(next) : breadcrumbItems[2].href;
+  const nextHref = next ? paperQuestionPath(next) : breadcrumbItems[2].href;
   const nextLabel = next ? "次の問題へ" : "年度の問題一覧へ戻る";
   const gateEnabled = questionPracticeGate();
   const jsonLd = questionSearchGraph(breadcrumbItems, canonicalPageUrlAbs, gateEnabled === true && !hasPublicAnswer(q, gateEnabled));
@@ -292,10 +293,10 @@ export default async function QuestionPage({
   return (
     <>
       {prev && (
-        <link rel="prev" href={`${SITE_BASE_URL}${questionPagePath(prev)}`} />
+        <link rel="prev" href={`${SITE_BASE_URL}${paperQuestionPath(prev)}`} />
       )}
       {next && (
-        <link rel="next" href={`${SITE_BASE_URL}${questionPagePath(next)}`} />
+        <link rel="next" href={`${SITE_BASE_URL}${paperQuestionPath(next)}`} />
       )}
     <main data-study-presence-exam={q.exam} className={`${styles.questionPage} p3-page p3-question study-column`}>
       <JsonLd data={jsonLd} />
@@ -357,8 +358,8 @@ export default async function QuestionPage({
         <h1 className="font-semibold leading-tight text-foreground">
           <span className="block text-[13px] text-muted-foreground">{questionContext}</span>{" "}
           <span className="block text-xl font-semibold tabular-nums sm:text-[32px]">{questionNumber}</span>
+          <span className="block text-xs font-normal leading-normal text-muted-foreground">{questionHeadingDetail(q)}</span>
         </h1>
-        <p className="text-xs text-muted-foreground">{categoryLabel}</p>
         {(q.explanationCoverage === "official-summary" || q.isCalculation) && (
           <div className="mt-2 flex flex-wrap gap-2 text-xs">
             {q.explanationCoverage === "official-summary" && <Badge variant="outline">公式正答と一般解説</Badge>}
@@ -453,14 +454,14 @@ export default async function QuestionPage({
               <li key={href}><Link href={href} prefetch={false} className="underline">#{questionFormatCopy(tag, { question: q })}</Link></li>
             ))}
           </ul>
-          <CategoryStudyTip category={q.category} exam={q.exam} topicTags={q.topicTags} hasTopicPage={topicPageExists} />
+          {categoryLabel && <CategoryStudyTip category={q.category} exam={q.exam} topicTags={visibleTags} hasTopicPage={topicPageExists} />}
           <AfternoonEssayHint exam={q.exam} />
           <KamokuBStudyHint exam={q.exam} session={q.session} />
           {LearningLinks && <LearningLinks origin={learningOrigin} headingId="question-learning-links" />}
           {[
             { title: "関連する問題", questions: related },
             { title: crossExamMode === "topic" ? "他試験の同テーマ問題" : "他試験区分の同分野問題", questions: crossExamByTopic },
-            { title: '他年度の「' + categoryLabel + '」問題', questions: otherYearsSameCategory },
+            { title: categoryLabel ? '他年度の「' + categoryLabel + '」問題' : '他年度の問題', questions: otherYearsSameCategory },
           ].map(({ title, questions }) => questions.length > 0 && (
             <section key={title}>
               <h3 className="mb-2 font-semibold">{title}</h3>
@@ -490,7 +491,7 @@ export default async function QuestionPage({
 
       <nav aria-label="問題ナビ" className={`${styles.navigation} fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-card print:hidden`}>
         <div className="mx-auto flex w-full max-w-[44rem] items-center gap-2 px-4 py-2">
-          {prev && <Link href={questionPagePath(prev)} prefetch={false} className="study-focus flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1 rounded-xl border border-input px-2.5 text-sm hover:bg-muted">
+          {prev && <Link href={paperQuestionPath(prev)} prefetch={false} className="study-focus flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1 rounded-xl border border-input px-2.5 text-sm hover:bg-muted">
             <ArrowLeft aria-hidden="true" className="size-4 shrink-0" /> 前の問題へ
           </Link>}
           <FixedQuestionNextLink nextHref={nextHref} nextQuestionId={destinations.nextQuestionId} questionId={q.id} exam={q.exam} className={`${styles.next} study-focus flex min-w-0 flex-1 items-center justify-between gap-2 px-3 py-2 text-sm font-semibold`}>

@@ -62,20 +62,6 @@ export interface QualificationCatalogEntry {
  * 「公式に問題と正答がある」だけでは live にせず、転載条件まで確認する。
  */
 export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
-  {
-    slug: "maff-chikusan",
-    examCode: "maff-chikusan",
-    shortName: "農林水産省 畜産系技術職",
-    fullName: "農林水産省 畜産系技術職員採用試験",
-    domain: "legal",
-    administrator: "農林水産省",
-    officialQuestionsUrl: "https://www.maff.go.jp/j/joinus/recruit/2tikusan/zooexam.html",
-    officialReuseTermsUrl: "https://www.maff.go.jp/j/use/link.html",
-    status: "live",
-    reuseSummary: "農林水産省の公共データ利用規約に基づき、2025・2026年度の専門試験（多肢選択式）96問を出典・改題の表示と全肢解説付きで収録。",
-    attributionTemplate: "出典：農林水産省「畜産系技術職員採用試験 専門試験（多肢選択式）」をWeb演習用に改題。解説は過去問AIが作成。",
-    remainingWork: ["2025年度 No.5・49、2026年度 No.22・36の正答根拠の確認", "過年度分の照合と全肢解説"],
-  },
   {"slug": "eikenp2", "examCode": "eikenp2", "shortName": "英検準2級", "fullName": "実用英語技能検定 準2級", "domain": "personal-services", "administrator": "公益財団法人日本英語検定協会", "officialQuestionsUrl": "https://www.eiken.or.jp/eiken/exam/grade_p2/", "officialReuseTermsUrl": "https://www.eiken.or.jp/eiken/exam/grade_p2/", "status": "live", "reuseSummary": "英検準2級の2026年度第2回・第1回と2025年度第3回、計183問を収録。各回の読解29問・記述2問・リスニング30問を公式問題・正答・音源と独自解説で学べます。", "attributionTemplate": "出典：公益財団法人日本英語検定協会。解説は過去問AIの独自作成。", "remainingWork": []},
   {"slug": "zensho-calc-1", "examCode": "zensho-calc-1", "shortName": "全商ビジネス計算実務検定 1級", "fullName": "全商ビジネス計算実務検定 1級", "domain": "accounting", "administrator": "全国商業高等学校協会", "officialQuestionsUrl": "https://zensho.or.jp/examination/pastexams/calculating/", "officialReuseTermsUrl": "https://zensho.or.jp/examination/pastexams/calculating/", "status": "live", "reuseSummary": "第153回の1級普通計算部門から乗算・除算・見取算30問と公式解答を収録。", "remainingWork": []},
   {"slug": "suken-11", "examCode": "suken-11", "shortName": "算数検定 11級", "fullName": "実用数学技能検定 算数検定11級", "domain": "personal-services", "administrator": "日本数学検定協会", "officialQuestionsUrl": "https://www.su-gaku.net/suken/support/past_questions/", "officialReuseTermsUrl": "https://www.su-gaku.net/suken/support/past_questions/", "status": "live", "reuseSummary": "2020年公表の計算技能・算数技能20問と公式解答を収録。", "remainingWork": []},
@@ -1746,7 +1732,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "第20回（令和7年度）・第19回（令和6年度）の全50問を収録。日本貸金業協会に明示の転載条件はなく、衛生管理者・技術士総合技術監理部門と同様に出典を明記し、解説が独自作成で同協会と無関係であることを各問に表示する。",
+    reuseSummary: "日本貸金業協会の公式問題・正答を年度別に掲載。法令・制度は各回の出題基準日時点です。解説は過去問AIの独自作成です。",
 
     attributionTemplate: "出典：一般社団法人日本貸金業協会 令和○年度（第○回）貸金業務取扱主任者資格試験問題（問題・正答）問○",
 

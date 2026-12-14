@@ -8,14 +8,14 @@ import { getFp1ExtensionQuestions } from "@/lib/fp1/published-extension";
 import { publicBlogDates } from "@/lib/blog/editorial";
 import { getAllBlogSummaries } from "@/data/blog";
 import { SITE_BASE_URL } from "./config";
-import { mergedTopic } from "./topic-destinations";
+import { hasExamTopicPage } from "./topic-destinations";
 import {
   getAvailableExams,
   getQuestionsByExamStrict,
   groupByCategory,
   groupByYearSeason,
 } from "./exam-meta";
-import { priorityQuestionSitemapEntries, questionSitemapChunks } from "./question-sitemap-chunks";
+import { priorityQuestionSitemapEntries, questionSitemapChunks, questionSitemapFiles } from "./question-sitemap-chunks";
 import { SITEMAP_CHUNK_SIZE } from "./sitemap-pagination";
 import { isPrioritySitemapEntry } from "./sitemap-priority";
 import { getAllTopics } from "./topics";
@@ -195,7 +195,7 @@ function getExamHubRoutes(): UrlEntry[] {
       });
     }
     for (const c of groupByCategory(questions)) {
-      if (mergedTopic(exam, c.category)) continue;
+      if (!hasExamTopicPage(exam, c.category)) continue;
       entries.push({
         url: `${SITE_BASE_URL}/${exam}/topic/${encodeURIComponent(c.category)}`,
 
@@ -409,8 +409,8 @@ export function renderBooksSitemapXml(): string {
 }
 
 export function renderQuestionsSitemapChunkXml(id: string): string {
-  const chunk = questionSitemapChunks().find(chunk => chunk.id === id);
-  return renderUrlSet((chunk?.entries ?? []).map(({ path, date }) => ({
+  const entries = questionSitemapFiles().get(id)?.entries() ?? [];
+  return renderUrlSet(entries.map(({ path, date }) => ({
     url: `${SITE_BASE_URL}${path}`, lastModified: date, changeFrequency: "yearly", priority: 0.5,
   })));
 }

@@ -283,10 +283,10 @@ it("reads only today's unclaimed guest history without changing the device, minu
   const headers = { cookie: `practice_guest=${guestCookie(realm, now)}` };
   const request = new Request("https://example.test", { headers });
   const guest = readGuestCookie(request, realm, now)!;
-  await guestGrant(realm, guest, questions[1].id, 10, now);
-  await guestGrant(realm, guest, questions[2].id, 10, now);
-  await guestGrant(realm, "other", questions[3].id, 10, now);
-  await guestGrant(realm, guest, questions[3].id, 10, now - 86400000);
+  await guestGrant(realm, guest, questions[1].id, 10, now, request);
+  await guestGrant(realm, guest, questions[2].id, 10, now, request);
+  await guestGrant(realm, "other", questions[3].id, 10, now, request);
+  await guestGrant(realm, guest, questions[3].id, 10, now - 86400000, request);
   const before = structuredClone([kv.data, kv.ttl]);
   const reply = await send("copilot", {}, headers);
   await reply.text();

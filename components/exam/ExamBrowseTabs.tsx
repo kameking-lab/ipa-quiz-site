@@ -1,3 +1,5 @@
+import { languageExamGuides } from "@/lib/seo/language-exam-guides";
+import { LanguageExamGuide } from "./LanguageExamGuide";
 import Link from "@/components/navigation/IntentLink";
 import { ChevronRight } from "lucide-react";
 import type { ExamCode } from "@/lib/questions/types";
@@ -28,6 +30,7 @@ export function ExamYearLink({ exam, item: g }: { exam: ExamCode; item: YearItem
 }
 
 export function ExamBrowseTabs({ exam, years, categories }: Props) {
+  const guide = languageExamGuides[exam];
   return (
     <div className="space-y-4">
       <section id="years" aria-label="年度別の過去問" className="scroll-mt-20">
@@ -42,7 +45,9 @@ export function ExamBrowseTabs({ exam, years, categories }: Props) {
           </div>
         )}
       </section>
-      <details id="topics" className="scroll-mt-20 rounded-xl border border-border px-3">
+      {guide && categories.length > 0 ? (
+        <LanguageExamGuide exam={exam} guide={guide} categories={categories} />
+      ) : <details id="topics" className="scroll-mt-20 rounded-xl border border-border px-3">
         <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">分野別の過去問</summary>
         {categories.length === 0 ? (
           <p className="rounded-2xl border border-border bg-card p-5 text-sm text-muted-foreground">
@@ -69,7 +74,7 @@ export function ExamBrowseTabs({ exam, years, categories }: Props) {
             ))}
           </ul>
         )}
-      </details>
+      </details>}
       {isMockExamCode(exam) && (
         <details id="mock" className="scroll-mt-20 rounded-xl border border-border px-3">
           <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">模試</summary>

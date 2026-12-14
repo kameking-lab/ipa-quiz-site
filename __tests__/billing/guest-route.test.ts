@@ -12,7 +12,7 @@ vi.mock("@/lib/billing/runtime", () => ({ optionalBillingIdentity: async () => {
   billingRuntime: () => ({ service: { status: m.status, grant: m.grant } }), sameOrigin: () => {},
   json: (v: unknown, status = 200) => Response.json(v, { status, headers: { "Cache-Control": "private, no-store", Vary: "Cookie" } }) }));
 vi.mock("@/lib/billing/guest-practice", () => ({ readGuestCookie: () => { if (m.cookieFail) throw Error("secret unavailable"); return m.guest; }, guestCookie: () => "signed", cookieHeader: () => "practice_guest=signed; HttpOnly", guestRealm: () => "realm",
-  guestIssueRetryAfter: async () => null, guestGrant: m.guestGrant, guestClaim: m.claim, resetAt: () => "2026-10-30T15:00:00.000Z" }));
+  guestGrant: m.guestGrant, guestClaim: m.claim, resetAt: () => "2026-10-30T15:00:00.000Z" }));
 import { POST } from "@/app/api/billing/question/route";
 import { permittedBatch } from "@/lib/billing/content-grant";
 import { nurseNumericQuestion } from "@/__tests__/fixtures/nurse-numeric-question";
@@ -45,11 +45,11 @@ describe("guest route", () => {
     res = await POST(request()); expect(res.status).toBe(429); expect(res.headers.get("retry-after")).toBe("25"); expect((await res.json()).error).toBe("guest_rate_limited");
     expect(measurement).toHaveBeenCalledTimes(1);
   });
-  it("passes only the verified guest ID and grant parameters; signed-in users skip guest grants", async () => {
+  it("passes the request so the network+device cap applies to guests only; signed-in users never touch it", async () => {
     m.guest = "id"; m.guestGrant.mockResolvedValueOnce({ status: "ok", used: 1 });
     const guestRequest = request();
     expect((await POST(guestRequest)).status).toBe(200);
-    expect(m.guestGrant).toHaveBeenCalledWith("realm", "id", "q1", 10, expect.any(Number));
+    expect(m.guestGrant).toHaveBeenCalledWith("realm", "id", "q1", 10, expect.any(Number), guestRequest);
     m.guestGrant.mockClear(); m.user = "alice";
     expect((await POST(request("q2"))).status).toBe(200);
     expect(m.guestGrant).not.toHaveBeenCalled();

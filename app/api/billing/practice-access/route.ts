@@ -26,7 +26,7 @@ export async function GET(request: Request) {
     const now = Date.now();
     const guest = readGuestCookie(request, realm, now);
     if (!userId || !membership) {
-      return json({ limited: guest ? await guestQuotaReached(realm, guest, config.freeDaily, now) : false });
+      return json({ limited: guest ? await guestQuotaReached(realm, guest, config.freeDaily, now, request) : false });
     }
     const guestIds = guest ? await guestClaimPreview(realm, guest, userId, config.freeDaily, now) : [];
     return json({ limited: await membership.service.practiceQuotaReached(userId, jstDay(new Date(now)), guestIds) });

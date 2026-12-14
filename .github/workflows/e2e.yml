@@ -45,18 +45,7 @@ jobs:
           ADMIN_BASIC_USER: ${{ secrets.ADMIN_BASIC_USER }}
           ADMIN_BASIC_PASS: ${{ secrets.ADMIN_BASIC_PASS }}
 
-  # Only private drafts from this repository and protected main pushes are basic.
-  # Compare JSON so a string or number cannot match a boolean by coercion.
-  # Browser shards and quiz-timing already require a successful browser-build.
   unit-1:
-    if: &full-checks >-
-      ${{
-        !(toJSON(github.event.repository.private) == 'true' && (
-          (github.event_name == 'push' && github.ref == 'refs/heads/main' && toJSON(github.ref_protected) == 'true')
-          || (github.event_name == 'pull_request' && toJSON(github.event.pull_request.draft) == 'true'
-              && github.event.pull_request.head.repo.full_name == github.repository)
-        ))
-      }}
     uses: ./.github/workflows/unit-shard.yml
     with:
       shard: 1/4
@@ -65,7 +54,6 @@ jobs:
       ADMIN_BASIC_PASS: ${{ secrets.ADMIN_BASIC_PASS }}
 
   unit-2:
-    if: *full-checks
     uses: ./.github/workflows/unit-shard.yml
     with:
       shard: 2/4
@@ -74,7 +62,6 @@ jobs:
       ADMIN_BASIC_PASS: ${{ secrets.ADMIN_BASIC_PASS }}
 
   unit-3:
-    if: *full-checks
     uses: ./.github/workflows/unit-shard.yml
     with:
       shard: 3/4
@@ -83,7 +70,6 @@ jobs:
       ADMIN_BASIC_PASS: ${{ secrets.ADMIN_BASIC_PASS }}
 
   unit-4:
-    if: *full-checks
     uses: ./.github/workflows/unit-shard.yml
     with:
       shard: 4/4
@@ -93,15 +79,7 @@ jobs:
 
   quality:
     needs: [quality-checks, unit-1, unit-2, unit-3, unit-4]
-    # Keep always() on aggregates only, so a missing or skipped shard fails a full run.
-    if: &full-aggregate >-
-      ${{
-        always() && !(toJSON(github.event.repository.private) == 'true' && (
-          (github.event_name == 'push' && github.ref == 'refs/heads/main' && toJSON(github.ref_protected) == 'true')
-          || (github.event_name == 'pull_request' && toJSON(github.event.pull_request.draft) == 'true'
-              && github.event.pull_request.head.repo.full_name == github.repository)
-        ))
-      }}
+    if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -143,7 +121,6 @@ jobs:
           ADMIN_BASIC_PASS: ${{ secrets.ADMIN_BASIC_PASS }}
 
   browser-build:
-    if: *full-checks
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     # Keep the image aligned with pnpm-lock.yaml and with browser-shard.yml.
@@ -228,7 +205,7 @@ jobs:
                 return
               }
             }
-            // Protected private main pushes run basic checks without a build.
+            // A private baseline artifact may have expired.
             if (context.payload.repository?.private === true) {
               core.setOutput('rebuild', 'true')
               return
@@ -358,7 +335,7 @@ jobs:
 
   browser:
     needs: [browser-build, browser-1, browser-2, browser-3, browser-4, browser-5, browser-6]
-    if: *full-aggregate
+    if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     # Keep the image aligned with pnpm-lock.yaml and with browser-shard.yml.
@@ -411,18 +388,11 @@ jobs:
           path: playwright-report
           retention-days: 7
 
-  # A skipped check can satisfy branch protection. Reserve the required name for full runs.
+  # Keep the existing required check name and fail closed for every dependency.
   e2e:
-    name: >-
-      ${{
-        !(toJSON(github.event.repository.private) == 'true' && (
-          (github.event_name == 'push' && github.ref == 'refs/heads/main' && toJSON(github.ref_protected) == 'true')
-          || (github.event_name == 'pull_request' && toJSON(github.event.pull_request.draft) == 'true'
-              && github.event.pull_request.head.repo.full_name == github.repository)
-        )) && 'e2e' || 'basic-only'
-      }}
+    name: e2e
     needs: [quality, browser]
-    if: *full-aggregate
+    if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:

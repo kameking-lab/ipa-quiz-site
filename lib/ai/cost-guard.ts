@@ -26,36 +26,10 @@ import { logAiKvFailure } from "./kv-diagnostics";
 export const MONTHLY_COST_CAP_JPY = 50_000;
 export const MONTHLY_COST_WARN_JPY = 40_000;
 
-// 31 days at regular prices: 500 Flash 3.8 explanations/day (2k in, 1.2k out)
-// + 15 Flash grading calls/day (8k in, 8k out) = ¥29,462.40. Learning may
-// also use any unspent part of the shared cap.
-export const MONTHLY_LEARNING_RESERVE_JPY = 30_000;
-const NON_LEARNING_CAP_JPY = MONTHLY_COST_CAP_JPY - MONTHLY_LEARNING_RESERVE_JPY;
-type BudgetScope = "learning" | "non-learning";
-
 const KV_TIMEOUT_MS = 1_500;
 // Month bucket + threshold-notification flags live ~70 days, comfortably past
 // the month they track, then auto-expire.
 const BUCKET_TTL_SEC = 70 * 24 * 60 * 60;
-
-// Both Flash 3.8 rates in cost-tracker double at 09:00 JST, independently
-// of the monthly reset. Cover the entire time a receipt can still be settled,
-// including KV admission latency. Settlement always uses the measured usage
-// and the price at completion, releasing any unused part of the hold.
-const FLASH_38_STANDARD_START_MS = Date.UTC(2027, 0, 1);
-
-function reservationCostJpy({ tier, inputTokens, outputTokens }: RecordCostInput): number {
-  const now = Date.now();
-  const expiresAt = now + KV_TIMEOUT_MS + BUCKET_TTL_SEC * 1000;
-  const spansPriceChange = tier === "flash-3.8" && now < FLASH_38_STANDARD_START_MS
-    && expiresAt >= FLASH_38_STANDARD_START_MS;
-  if (spansPriceChange) {
-    const introductory = costJpy(tier, inputTokens, outputTokens);
-    // If the clock ticked over during pricing, read the standard rate directly.
-    if (Date.now() < FLASH_38_STANDARD_START_MS) return Number((introductory * 2).toFixed(8));
-  }
-  return Number(costJpy(tier, inputTokens, outputTokens).toFixed(8));
-}
 
 function kvConfig(): { url: string; token: string } | null {
   const url = process.env.KV_REST_API_URL?.replace(/\/$/, "");
@@ -151,74 +125,38 @@ export function textBudget(tier: ModelTier, system: string, messages: readonly {
     outputTokens: maxTokens };
 }
 
-// KEYS: existing monthly total, single-use receipt, learning subtotal.
-// total - learning includes all unclassified legacy spend and outstanding holds.
-// Old writers/receipts can still adjust the total without a migration or reset.
-// Use integer units within Lua to avoid drift when subtracting two JPY balances.
-// All current per-token prices fit in eight decimal places. KV remains in JPY.
-const COST_STATE_LUA = `
-local function units(raw)
-  local n = tonumber(raw)
-  if not n or n < 0 or n ~= n or n > 90000000 then return nil end
-  return math.floor(n * 100000000 + 0.5)
-end
-local function yen(n) return string.format('%.8f', n / 100000000) end
-local raw = redis.call('GET', KEYS[1])
-local subtotal = redis.call('GET', KEYS[3])
-local total = units(raw or '0')
-local learning = units(subtotal or '0')
-local amount, ttl = units(ARGV[1]), tonumber(ARGV[3])
-if not total or not learning or learning > total or (subtotal and not raw)
-  or not amount or not ttl or ttl < 1 or ttl ~= math.floor(ttl) then
-  return redis.error_reply('invalid budget')
-end
-
-local function write(nextTotal, nextLearning, receipt)
-  local updated = yen(nextTotal)
-  if receipt then
-    redis.call('MSET', KEYS[1], updated, KEYS[3], yen(nextLearning), KEYS[2], receipt)
-    redis.call('EXPIRE', KEYS[2], ttl)
-  else
-    redis.call('MSET', KEYS[1], updated, KEYS[3], yen(nextLearning))
-    redis.call('DEL', KEYS[2])
-  end
-  redis.call('EXPIRE', KEYS[1], ttl)
-  redis.call('EXPIRE', KEYS[3], ttl)
-  return updated
-end
-`;
-
 export const RESERVE_COST_LUA = `-- SEC1_RESERVE
-${COST_STATE_LUA}
-local cap, otherCap, scope = units(ARGV[2]), units(ARGV[4]), ARGV[5]
-if amount <= 0 or not cap or cap <= 0 or not otherCap or otherCap >= cap
-  or (scope ~= 'learning' and scope ~= 'non-learning') then return redis.error_reply('invalid budget') end
+local raw = redis.call('GET', KEYS[1])
+local total = raw and tonumber(raw) or 0
+local amount, cap, ttl = tonumber(ARGV[1]), tonumber(ARGV[2]), tonumber(ARGV[3])
+if (raw and not tonumber(raw)) or not total or total < 0 or total ~= total or total == math.huge
+  or not amount or amount <= 0 or amount ~= amount or amount == math.huge
+  or not cap or cap <= 0 or not ttl or ttl < 1 then return redis.error_reply('invalid budget') end
 if redis.call('EXISTS', KEYS[2]) ~= 0 then return redis.error_reply('duplicate reservation') end
-if total + amount > cap then return {0, yen(total)} end
-if scope == 'non-learning' and total - learning + amount > otherCap then return {-1, yen(total)} end
-if scope == 'learning' then learning = learning + amount end
-return {1, write(total + amount, learning, scope .. ':' .. ARGV[1])}
+if total + amount > cap then return {0, tostring(total)} end
+local updated = redis.call('INCRBYFLOAT', KEYS[1], ARGV[1])
+redis.call('EXPIRE', KEYS[1], ttl)
+redis.call('SET', KEYS[2], ARGV[1], 'EX', ttl)
+return {1, updated}
 `;
 
 export const SETTLE_COST_LUA = `-- SEC1_SETTLE
-${COST_STATE_LUA}
-if not raw then return redis.error_reply('invalid budget') end
+local raw = redis.call('GET', KEYS[1])
+local total = raw and tonumber(raw)
 local receipt = redis.call('GET', KEYS[2])
-if not receipt then return yen(total) end
--- Only the stored receipt determines attribution. Legacy receipts are bare amounts.
-local scope, value = string.match(receipt, '^([^:]+):(.+)$')
-if scope and (not subtotal or (scope ~= 'learning' and scope ~= 'non-learning')) then
-  return redis.error_reply('invalid budget')
-end
-local reserved = units(value or receipt)
-local balance = scope == 'learning' and learning or total - learning
-if not reserved or reserved <= 0 or reserved > balance then return redis.error_reply('inconsistent budget') end
-local delta = amount - reserved
-if scope == 'learning' then learning = learning + delta end
-return write(total + delta, learning)
+local reserved = receipt and tonumber(receipt)
+local actual = tonumber(ARGV[1])
+if not total or total < 0 or total ~= total or total == math.huge
+  or (receipt and (not reserved or reserved <= 0 or reserved ~= reserved or reserved == math.huge))
+  or not actual or actual < 0 or actual ~= actual or actual == math.huge then return redis.error_reply('invalid budget') end
+if not receipt then return tostring(total) end
+if total < reserved then return redis.error_reply('inconsistent budget') end
+local updated = redis.call('INCRBYFLOAT', KEYS[1], tostring(actual - reserved))
+redis.call('DEL', KEYS[2])
+return updated
 `;
 
-async function budgetCommand(script: string, reservation: CostReservation, amount: number, scope?: BudgetScope): Promise<unknown> {
+async function budgetCommand(script: string, reservation: CostReservation, amount: number): Promise<unknown> {
   const operation = script === RESERVE_COST_LUA ? "cost-guard:reserve" : "cost-guard:settle";
   const cfg = kvConfig();
   if (!cfg) {
@@ -231,8 +169,7 @@ async function budgetCommand(script: string, reservation: CostReservation, amoun
     response = await fetch(cfg.url, { method: "POST", cache: "no-store", redirect: "error",
       headers: { Authorization: `Bearer ${cfg.token}`, "Content-Type": "application/json" },
       signal,
-      body: JSON.stringify(["EVAL", script, 3, reservation.key, reservation.receipt, `${reservation.key}:learning`,
-        amount, MONTHLY_COST_CAP_JPY, BUCKET_TTL_SEC, NON_LEARNING_CAP_JPY, scope ?? ""]),
+      body: JSON.stringify(["EVAL", script, 2, reservation.key, reservation.receipt, amount, MONTHLY_COST_CAP_JPY, BUCKET_TTL_SEC]),
     });
     const data: unknown = await response.json();
     const upstream = data && typeof data === "object" && "error" in data ? data.error : undefined;
@@ -254,25 +191,19 @@ function budgetNumber(value: unknown): number | null {
  * Read the running monthly total and decide whether a new AI request may proceed.
  * The caller supplies its resolved provider name, never API-key presence.
  */
-export async function checkMonthlyCostCap(providerName?: string, budget?: RecordCostInput & { scope?: BudgetScope }): Promise<CostCapStatus> {
+export async function checkMonthlyCostCap(providerName?: string, budget?: RecordCostInput): Promise<CostCapStatus> {
   if (providerName === "mock") {
     return { allowed: true, totalJpy: 0, capJpy: MONTHLY_COST_CAP_JPY };
   }
   if (budget) {
-    const key = monthlyCostKey();
-    const amount = reservationCostJpy(budget);
-    const scope = budget.scope ?? "learning";
+    const key = monthlyCostKey(), amount = costJpy(budget.tier, budget.inputTokens, budget.outputTokens);
     const reservation = { key, amount, receipt: `${key}:reservation:${randomUUID()}` };
     const unavailable: CostCapStatus = { allowed: false, totalJpy: null, capJpy: MONTHLY_COST_CAP_JPY, reason: "budget_unavailable" };
     if (!Number.isFinite(amount) || amount <= 0) return unavailable;
-    const result = await budgetCommand(RESERVE_COST_LUA, reservation, amount, scope);
-    if (!Array.isArray(result) || result.length !== 2 || ![-1, 0, 1].includes(result[0])) return unavailable;
-    if (result[0] === -1 && scope !== "non-learning") return unavailable;
+    const result = await budgetCommand(RESERVE_COST_LUA, reservation, amount);
+    if (!Array.isArray(result) || result.length !== 2 || ![0, 1].includes(result[0])) return unavailable;
     const total = budgetNumber(result[1]);
     if (total === null || result[0] === 1 && (total < amount || total > MONTHLY_COST_CAP_JPY)) return unavailable;
-    if (result[0] === -1 && await firstCrossing(`${key}:notified:non-learning-denied`)) {
-      await notifySlack(`[過去問AI] 学習以外のAI予算（月額 ¥${NON_LEARNING_CAP_JPY.toLocaleString()}）の残額が不足する生成を停止しました。`);
-    }
     if (result[0] === 0 && await firstCrossing(`${key}:notified:reservation-denied`)) {
       await notifySlack(`[過去問AI] 月間AI予算の残額が不足する生成を停止しました（上限 ¥${MONTHLY_COST_CAP_JPY.toLocaleString()}）。費用カウンタと予約を確認してください。`);
     }

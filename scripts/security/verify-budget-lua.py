@@ -8,8 +8,7 @@ import re
 from lupa import LuaRuntime
 
 source = (Path(__file__).resolve().parents[2] / 'lib/ai/cost-guard.ts').read_text(encoding='utf8')
-state = re.search(r'const COST_STATE_LUA = `([\s\S]*?)`;', source)[1]
-scripts = {name: re.search(r'export const ' + name + r' = `([\s\S]*?)`;', source)[1].replace('${COST_STATE_LUA}', state)
+scripts = {name: re.search(r'export const ' + name + r' = `([\s\S]*?)`;', source)[1]
            for name in ('RESERVE_COST_LUA', 'SETTLE_COST_LUA')}
 store = {}
 writes = []
@@ -21,9 +20,10 @@ def command(name, *args):
         return value
     if name == 'EXISTS': return int(args[0] in store)
     writes.append((name, args))
-    if name == 'MSET':
-        store.update(zip(args[::2], args[1::2]))
-        return 'OK'
+    if name == 'INCRBYFLOAT':
+        store[args[0]] = str(float(store.get(args[0], 0)) + float(args[1]))
+        return store[args[0]]
+    if name == 'SET': store[args[0]] = str(args[1]); return 'OK'
     if name == 'EXPIRE': return 1
     if name == 'DEL': store.pop(args[0], None); return 1
     raise RuntimeError('Unexpected Redis command')
@@ -32,9 +32,9 @@ def fail(message): raise RuntimeError(message)
 lua = LuaRuntime(unpack_returned_tuples=True)
 lua.globals().redis = lua.table_from({'call': command, 'error_reply': fail})
 
-def run(name, month='ai_cost:old-month', receipt='receipt', amount=6, scope='learning'):
-    lua.globals().KEYS = lua.table_from([month, receipt, month + ':learning'])
-    lua.globals().ARGV = lua.table_from([str(amount), '50000', '6048000', '20000', scope])
+def run(name, month='ai_cost:old-month', receipt='receipt', amount=6):
+    lua.globals().KEYS = lua.table_from([month, receipt])
+    lua.globals().ARGV = lua.table_from([str(amount), '50000', '6048000'])
     return lua.execute(scripts[name])
 
 store['ai_cost:old-month'] = '49990'
@@ -58,43 +58,29 @@ run('SETTLE_COST_LUA', month='outage', receipt='lost-ack', amount=2)
 run('SETTLE_COST_LUA', month='outage', receipt='lost-ack', amount=2)
 assert float(store['outage']) == 2
 
-# Unclassified spend includes numeric receipts issued before the rollout.
+# Every caller shares the same counter, including numeric receipts from earlier releases.
 store.update({'mixed': '19994', 'legacy': '6'})
 assert run('RESERVE_COST_LUA', 'mixed', 'study', 30000)[1] == 1
-assert run('RESERVE_COST_LUA', 'mixed', 'image', 6, 'non-learning')[1] == 1
+assert run('RESERVE_COST_LUA', 'mixed', 'image', 6)[1] == 1
 assert run('RESERVE_COST_LUA', 'mixed', 'blocked', 1)[1] == 0
-assert run('RESERVE_COST_LUA', 'mixed', 'blocked', 1, 'non-learning')[1] == 0
 run('SETTLE_COST_LUA', 'mixed', 'study', .06)
-assert run('RESERVE_COST_LUA', 'mixed', 'blocked', .01, 'non-learning')[1] == -1
-run('SETTLE_COST_LUA', 'mixed', 'legacy', 1)
-run('SETTLE_COST_LUA', 'mixed', 'legacy', 0)
-assert run('RESERVE_COST_LUA', 'mixed', 'retry', 5, 'non-learning')[1] == 1
-run('SETTLE_COST_LUA', 'mixed', 'image', .01)
-run('SETTLE_COST_LUA', 'mixed', 'image', 0)
-assert float(store['mixed']) == 19994.07 and float(store['mixed:learning']) == .06
+assert run('RESERVE_COST_LUA', 'mixed', 'retry', 5)[1] == 1
+for receipt, actual in [('legacy', 1), ('image', .01)]:
+    run('SETTLE_COST_LUA', 'mixed', receipt, actual)
+    run('SETTLE_COST_LUA', 'mixed', receipt, 0)
+assert abs(float(store['mixed']) - 19994.07) < .00001
 
-# A Flash 3.8 call spanning the price change holds the standard-rate maximum.
-store.update({'january': '19980', 'january:learning': '0'})
-assert run('RESERVE_COST_LUA', 'january', 'flash', 38.664, 'non-learning')[1] == -1
-store.update({'january': '49980', 'january:learning': '30000'})
-assert run('RESERVE_COST_LUA', 'january', 'flash', 38.664, 'non-learning')[1] == 0
+store['january'] = '49980'
+assert run('RESERVE_COST_LUA', 'january', 'flash', 38.664)[1] == 0
 assert store['january'] == '49980' and 'flash' not in store
 store['january'] = '49961.336'
-assert run('RESERVE_COST_LUA', 'january', 'flash', 38.664, 'non-learning')[1] == 1
+assert run('RESERVE_COST_LUA', 'january', 'flash', 38.664)[1] == 1
 assert float(store['january']) == 50000
 run('SETTLE_COST_LUA', 'january', 'flash', 22.95)
 run('SETTLE_COST_LUA', 'january', 'flash', 22.95)
-assert float(store['january']) == 49984.286 and float(store['january:learning']) == 30000
+assert abs(float(store['january']) - 49984.286) < .00001
 
 for invalid in ('corrupt', '-1', 'NaN', 'inf', {}):
-    store['bad:learning'] = invalid
-    store['bad'] = '10'
-    before = len(writes)
-    try: run('RESERVE_COST_LUA', month='bad', receipt='bad-receipt', scope='non-learning')
-    except Exception: pass
-    else: raise AssertionError('Invalid learning subtotal was accepted')
-    assert len(writes) == before and 'bad-receipt' not in store
-    del store['bad:learning']
     store['bad'] = invalid
     before = len(writes)
     try: run('RESERVE_COST_LUA', month='bad', receipt='bad-receipt')

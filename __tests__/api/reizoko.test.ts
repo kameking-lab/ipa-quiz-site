@@ -62,7 +62,7 @@ describe.each(cases)("reizoko $label", ({ action, input, output, invalid }) => {
     expect(response.headers.get("x-reizoko-mode")).toBe("ai");
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(f.provider).toHaveBeenCalledWith("gemini");
-    expect(f.cap).toHaveBeenCalledWith("gemini", expect.objectContaining({ scope: "non-learning" }));
+    expect(f.cap).toHaveBeenCalledWith("gemini", expect.not.objectContaining({ scope: expect.anything() }));
     expect(f.ip).toHaveBeenCalledWith(expect.any(Request), `reizoko-${action}`, { requireKv: true });
     const params = f.stream.mock.calls[0][0] as StreamChatParams;
     expect(params).toMatchObject({ model: COPILOT_MODEL, maxTokens: 32_768, responseMimeType: "application/json" });
@@ -163,7 +163,7 @@ describe("reizoko shared safety and compatibility", () => {
     });
     expect((await post("generate_recipe", baseRecipe)).status).toBe(200);
     expect(f.cap).toHaveBeenCalledTimes(2);
-    expect(f.cap.mock.calls.map(([, budget]) => budget.scope)).toEqual(["non-learning", "non-learning"]);
+    expect(f.cap.mock.calls.map(([, budget]) => budget.scope)).toEqual([undefined, undefined]);
     expect(f.cost.mock.calls.map(([cost]) => cost.reservation.receipt)).toEqual(["attempt-0", "attempt-1"]);
     expect(f.stream.mock.calls[1][0].messages.at(-1).content).toContain("再生成");
   });

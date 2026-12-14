@@ -279,7 +279,7 @@ export const EXAM_DESCRIPTIONS: Partial<Record<ExamCode, string>> = {
   "sogo-ryoko": "令和8・7年度の旅行業法令・約款110問を収録。「すべて選ぶ」は全選択一致で採点します。",
   "shiho-tanto": "令和8・7年の短答式（憲法・民法・刑法）各77問を解答欄単位で収録。全記述に条文・判例を示した独自解説。",
   "yobi-tanto": "令和8・7年の短答式・法律基本科目 各95問を解答欄単位で収録。全記述に条文・判例を示した独自解説。",
-  "jlpt": "2012年版の公式問題集からN4の文字・語彙、文法、読解を収録。",
+  "jlpt": "公式問題集の2012年版（N1）と2018年版（N1〜N4）から文字・語彙、文法、読解を収録。",
   "zensho-bido": "第74回2級の筆記大問8問を、公式解答付きで収録。",
   "suken": "準2級1次・3級2次・4級1次の公開問題を収録。",
   "zensho-calc": "第151回の2級ビジネス計算部門20問を収録。",
@@ -406,7 +406,7 @@ export const EXAM_DESCRIPTIONS: Partial<Record<ExamCode, string>> = {
   eisei2: "第二種衛生管理者の2025年10月・2026年4月公表版各30問と、2026年10月公表版の労働生理10問を部分収録、計70問。全選択肢の解説付き。2025年10月・2026年4月公表版の法令問題は2026年1月以降施行の法令には対応していません。",
   hoikushi: "保育士試験の筆記問題を令和5年度前期〜令和8年度後期の8回分・1,106問収録。令和5年度後期は8科目、令和6年度後期は7科目です。令和8年度後期は157問を収録し、全員正解の2問は解説を掲載しています。全国保育士養成協議会の公式正答と解説を確認できます。",
   mankan: "マンション管理士試験の令和5〜7年度の公式問題と公式正答を収録。区分所有法・民法・標準管理規約などの選択肢ごとの解説で復習できます。法令・制度は各年度の出題基準日に対応しています。",
-  kashikin: "貸金業務取扱主任者資格試験の第18〜20回（令和5〜7年度）全50問を各回収録、計150問。日本貸金業協会の公式正答と、法及び関係法令・貸付け実務・資金需要者等の保護・財務及び会計の4分野に沿った全選択肢の解説で学べます。解説は当サイトの独自作成です。",
+  kashikin: "貸金業務取扱主任者資格試験の公式問題を年度別に掲載。日本貸金業協会の公式正答と、法及び関係法令・貸付け実務・資金需要者等の保護・財務及び会計の全選択肢の独自解説で学べます。",
   "chusho-kigyo-shindanshi": "中小企業診断士第1次試験の2025・2026年度全7科目と、2024年度の財務・会計、経営情報システムを収録。465原問・504設問を科目別・年度別に演習でき、全2314選択肢の理由と図表を確認できます。公式問題・正答・訂正情報に基づき、各問に出典を表示しています。解説は当サイトの独自作成です。",
   sharoushi: "社会保険労務士試験の第56〜58回の択一式各70問、第55回10問を収録。第56〜58回の選択式24原問は別掲載。各問に公式問題・正答の出典と全選択肢の独自解説を表示します。",
   kangoshi: "看護師国家試験の第115・114回は計479原問を収録。第115回は午前119問・午後120問、第114回は午前120問・午後120問です。過年度の原問と独自解説も掲載。第115回午前 問32は厚生労働省が採点対象から除外したため収録していません。",
@@ -551,7 +551,6 @@ export function examTopTitle(exam: ExamCode): string {
 
 export function examTopDescription(exam: ExamCode, questionCount: number): string {
     if (isIpaTop(exam)) return ipaTopDescription(exam, examFullName(exam), getQuestionsByExamStrict(exam));
-    if (exam === "maff-chikusan") return examMetaDescription(exam, questionCount);
     if (exam === "kokka-ippan-dai" || exam === "kokka-sogo-in" || exam === "toukei1" || exam === "literas" || exam === "cfp" || exam === "boueki-c" || exam === "service2" || exam === "apef3" || exam === "ishi" || exam === "shika-ishi" || exam === "rinsho-kensagishi" || exam === "shinryo-hoshasengishi" || exam === "gijutsushi1-kensetsu")
         return examMetaDescription(exam, questionCount);
     const base = questionFormatCopy(EXAM_DESCRIPTIONS[exam] ?? "");
@@ -559,7 +558,6 @@ export function examTopDescription(exam: ExamCode, questionCount: number): strin
 }
 
 const EXAM_FULL_NAMES: Record<ExamCode, string> = {
-  "maff-chikusan": "農林水産省 畜産系技術職員採用試験",
   "kaijo-hoan-gakko": "海上保安学校学生採用試験",
   keimukan: "刑務官採用試験",
   "kokka-sogo-kyoyo": "国家公務員採用総合職試験（大卒程度試験・教養区分）",
@@ -1084,7 +1082,6 @@ export function examFullName(exam: ExamCode): string {
 }
 
 const EXAM_META_DESC_DIVERSE: Record<ExamCode, (c: string, y: number, k: number) => string> = {
-  "maff-chikusan": (c) => `農林水産省 畜産系技術職員採用試験の${publishedYearRange("maff-chikusan")}の専門試験（多肢選択式）から${c}問を収録。家畜の繁殖、飼料、衛生などを公式正答と全肢解説で学べます。`,
   "kaijo-hoan-gakko": (c) => `海上保安学校学生採用試験の基礎能力試験と学科試験から${c}問を収録。公式正答と全肢の解説で演習できます。`,
   keimukan: (c) => `刑務官採用試験の基礎能力試験から${c}問を収録。公式正答と全肢の解説で演習できます。`,
   "kokka-sogo-kyoyo": (c) => `国家総合職（大卒程度・教養区分）の基礎能力試験Ⅰ部・Ⅱ部から${c}問を収録。公式正答と全肢の解説で演習できます。`,
@@ -1380,7 +1377,7 @@ const EXAM_META_DESC_DIVERSE: Record<ExamCode, (c: string, y: number, k: number)
   soukan: (c) => `技術士第二次試験 総合技術監理部門の択一式（必須科目Ⅰ－1）令和7・8年度から計${c}問を収録。公式正答と全選択肢の理由を5管理別に確認できます。法令は各年度の問題冊子が示す基準日時点です。`,
   hoikushi: (c) => `保育士試験の筆記8回分・計${c}問を収録。令和5年度後期は8科目、令和6年度後期は7科目です。令和8年度後期は157問を収録し、全員正解の2問は解説を掲載しています。全国保育士養成協議会の公式正答と解説を確認できます。解説は当サイトの独自作成で、同協議会とは関係ありません。`,
   mankan: (c, y, k) => `マンション管理士試験の令和5〜7年度公式問題から${y}年度分・${k}分野から${c}分野で収録。マンション管理センターの公式正答と、区分所有法・民法・標準管理規約に沿った全選択肢の理由を確認できます。法令・制度は各年度の出題基準日に対応しています。`,
-  kashikin: (c) => `貸金業務取扱主任者資格試験の第18〜20回から計${c}問を収録。公式正答と全選択肢の理由を4分野別に確認できます。法令は各回の出題基準日時点です。`,
+  kashikin: (c, y) => `貸金業務取扱主任者資格試験の公式問題を${y}回分・計${c}問収録。日本貸金業協会の公式正答と全選択肢の独自解説を分野別に確認できます。法令は各回の出題基準日時点です。`,
   "chusho-kigyo-shindanshi": (c) => `中小企業診断士第1次試験の2025・2026年度全7科目と2024年度の財務・会計、経営情報システムから、${c}解答単位を収録。各選択肢の学習用解説は当サイトの独自作成です。`,
   sharoushi: (c) => `社会保険労務士試験の択一式${c}問を収録。第56・58回は各全70問、第55・57回は一部収録。公式正答・出題時点の法令・全選択肢の独自解説を確認できます。`,
   yakuzaishi: (c) => `薬剤師国家試験の第110回1日目③の薬学理論45問や第108回2日目②の薬学実践40問など、計${c}原問を演習。厚生労働省の最終正答と全肢解説付き。`,

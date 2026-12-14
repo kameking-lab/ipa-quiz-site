@@ -15,7 +15,8 @@ let fallbackQuestions: Question[] | undefined;
 function getPageIndex() {
   if (pageIndex === undefined) {
     try {
-      pageIndex = readQuestionPageIndex();
+      const index = readQuestionPageIndex();
+      pageIndex = index.canonicalIds ? index : null;
     } catch (error) {
       // Older or incomplete deployments may only contain the per-exam corpus.
       if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
@@ -57,6 +58,8 @@ export function questionPageCanonicalPath(question: Question): string {
 export function questionPageCrossExam(question: Question, limit: number) {
   const index = getPageIndex();
   if (!index) return getCrossExamRelatedQuestions(question, getFallbackQuestions(), limit);
-  const { questions, mode } = selectCrossExamRelatedQuestions(question, index.candidates, limit);
+  const canonicalId = index.canonicalIds.get(question.id);
+  const { questions, mode } = selectCrossExamRelatedQuestions(question, index.candidates, limit,
+    candidate => candidate.id !== canonicalId);
   return { questions: questions.map(({ exam, offset }) => questionPageExamPool(exam)[offset]), mode };
 }

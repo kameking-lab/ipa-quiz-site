@@ -22,7 +22,7 @@ function runGate(jobs) {
 
 test('full runs evaluate both required jobs without skipping on failure', () => {
   assert.match(gate, /^    needs: \[quality, browser\]$/m);
-  assert.match(definitions.e2e.if, /^\$\{\{\s*always\(\) &&/);
+  assert.equal(definitions.e2e.if, '${{ always() }}');
   assert.equal(definitions.e2e.steps[0].if, undefined);
   assert.match(gate, /^          JOB_RESULTS: \$\{\{ toJSON\(needs\) \}\}$/m);
   assert.doesNotMatch(workflow, /continue-on-error:/);
@@ -71,7 +71,7 @@ for (const [aggregate, upstream, prefix, total] of [
     const jobs = [upstream, ...Array.from({ length: total }, (_, i) => prefix + '-' + (i + 1))];
     const section = job(aggregate);
     assert.ok(section.includes('needs: [' + jobs.join(', ') + ']'));
-    assert.match(definitions[aggregate].if, /^\$\{\{\s*always\(\) &&/);
+    assert.equal(definitions[aggregate].if, '${{ always() }}');
     const expression = section.match(/\$\{\{\s+(always\(\) && \([\s\S]+?\))\s+\}\}\r?\n\s+run: exit 1/)?.[1];
     assert.ok(expression, 'Exercise the actual failure step');
     // Actions accepts dashes in property names and returns null for a missing dependency.
@@ -144,7 +144,7 @@ test('main PRs also trigger checks when a draft becomes ready without a new push
     pull_request: { branches: ['main'], types: ['opened', 'synchronize', 'reopened', 'ready_for_review'] },
     push: { branches: ['main'] },
   });
-  assertMode(pullRequest(true, false, 'ready_for_review'), true);
+  assertFullRun(pullRequest(true, false, 'ready_for_review'));
   const names = ['quality-checks', ...units, 'quality', 'browser-build', 'quiz-timing', ...browsers, 'browser', 'e2e'];
   assert.deepEqual(Object.keys(definitions).sort(), names.sort());
   for (const name of names) {
@@ -192,46 +192,49 @@ function push(isPrivate, protectedRef = true) {
   };
 }
 
-function assertMode(github, full) {
-  for (const name of [...units, 'browser-build', 'quality', 'browser', 'e2e']) {
-    assert.equal(evaluate(definitions[name].if, github), full, name);
+function assertFullRun(github) {
+  for (const name of [...units, 'browser-build']) {
+    assert.equal(definitions[name].if, undefined, name);
   }
-  assert.equal(evaluate(definitions.e2e.name, github), full ? 'e2e' : 'basic-only');
+  for (const name of ['quality', 'browser', 'e2e']) {
+    assert.equal(evaluate(definitions[name].if, github), true, name);
+  }
+  assert.equal(definitions.e2e.name, 'e2e');
 }
 
 for (const action of ['opened', 'synchronize', 'reopened']) {
-  test(action + ' runs basic only for private same-repository drafts', () => {
+  test(action + ' runs every shard even for private same-repository drafts', () => {
     for (const isPrivate of [true, false, undefined]) {
       for (const draft of [true, false]) {
-        assertMode(pullRequest(isPrivate, draft, action), !(isPrivate === true && draft));
-        assertMode(pullRequest(isPrivate, draft, action, 'fork/project'), true);
+        assertFullRun(pullRequest(isPrivate, draft, action));
+        assertFullRun(pullRequest(isPrivate, draft, action, 'fork/project'));
       }
     }
   });
 }
 
-test('only a protected main push in a private repository runs basic checks', () => {
-  assertMode(push(true), false);
-  assertMode(push(false), true);
-  assertMode(push(true, false), true);
-  assertMode({ ...push(true), ref_protected: undefined }, true);
-  assertMode({ ...push(true), ref: 'refs/heads/other' }, true);
-  assertMode({ ...push(true), event_name: 'other' }, true);
+test('all main pushes run every shard regardless of visibility or protection', () => {
+  assertFullRun(push(true));
+  assertFullRun(push(false));
+  assertFullRun(push(true, false));
+  assertFullRun({ ...push(true), ref_protected: undefined });
+  assertFullRun({ ...push(true), ref: 'refs/heads/other' });
+  assertFullRun({ ...push(true), event_name: 'other' });
 });
 
 test('absent or malformed event fields and PR text cannot opt into basic checks', () => {
   for (const value of [undefined, null, '', 'true', 'false', '1', 1, 0, {}, [true]]) {
-    assertMode(push(value), true);
-    assertMode(pullRequest(value, true), true);
-    assertMode(pullRequest(true, value), true);
+    assertFullRun(push(value));
+    assertFullRun(pullRequest(value, true));
+    assertFullRun(pullRequest(true, value));
   }
   const draft = pullRequest(true, true);
   draft.event.pull_request.head.repo = null;
-  assertMode(draft, true);
+  assertFullRun(draft);
   const pr = pullRequest(false, false);
   pr.event.pull_request.body = 'repository.private=true draft=true';
   delete pr.event.repository;
-  assertMode(pr, true);
+  assertFullRun(pr);
 });
 
 test('timing stays limited to the existing same-repository branch on full runs', () => {
@@ -240,10 +243,10 @@ test('timing stays limited to the existing same-repository branch on full runs',
     const pr = pullRequest(isPrivate, false);
     assert.equal(evaluate(timing, pr), false);
     pr.head_ref = timingBranch;
-    assertMode(pr, true);
+    assertFullRun(pr);
     assert.equal(evaluate(timing, pr), true);
     pr.event.pull_request.draft = true;
-    assertMode(pr, !isPrivate);
+    assertFullRun(pr);
     assert.equal(evaluate(timing, pr), true); // Still requires browser-build.
     pr.event.pull_request.head.repo.full_name = 'fork/project';
     assert.equal(evaluate(timing, pr), false);

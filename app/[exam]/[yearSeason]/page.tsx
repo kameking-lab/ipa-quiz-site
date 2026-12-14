@@ -28,8 +28,8 @@ import {
   groupByCategory,
   groupByYearSeason,
 } from "@/lib/seo/exam-meta";
-import { matchingDenken3OriginalPath } from "@/lib/denken3/native";
-import { parseQuestionYearSeason, questionPagePath } from "@/lib/seo/question-url";
+import { editionQuestionPath } from "@/lib/seo/collection-questions";
+import { parseQuestionYearSeason } from "@/lib/seo/question-url";
 import { isPlaceholderExplanation, isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { VideoExplanations } from "@/components/youtube/VideoExplanations";
@@ -101,10 +101,6 @@ function editionExamName(pool: readonly Question[], commonOnly: boolean): string
   }
   const historical = examLabelAt(exam, year, season);
   return historical === examLabel(exam) ? entryExamName(exam) : historical;
-}
-
-function paperQuestionPath(q: Question): string {
-  return matchingDenken3OriginalPath(q, { requireSameId: true }) ?? questionPagePath(q);
 }
 
 function usesYearQuiz(question: Question): boolean {
@@ -228,8 +224,8 @@ export default async function ExamYearSeasonPage({
             : q.question,
         href: usesYearQuiz(q)
           ? `/quiz?${new URLSearchParams({ mode: "year", exam: q.exam, year: String(q.year), season: q.season, session: q.session, question: q.id, order: "1", returnTo: `/${exam}/${yearSeason}` }).toString()}`
-          : paperQuestionPath(q),
-        explanationHref: isPracticeReadyQuestion(q) ? paperQuestionPath(q) : undefined,
+          : editionQuestionPath(q),
+        explanationHref: isPracticeReadyQuestion(q) ? editionQuestionPath(q) : undefined,
       })),
     }),
   );
@@ -474,7 +470,7 @@ export default async function ExamYearSeasonPage({
             <ul className="flex flex-wrap gap-x-4">
               {scoringNotes.map(q => (
                 <li key={q.id}>
-                  <Link href={questionPagePath(q)} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
+                  <Link href={editionQuestionPath(q)} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
                     {q.subject && questionFormatCopy(q.subject)} 問{q.qNumber}の解説
                   </Link>
                 </li>

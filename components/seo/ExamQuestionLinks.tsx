@@ -4,7 +4,7 @@ import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { questionNumberForLearner } from "@/lib/questions/display";
 import { practiceCategoryLabel, questionPracticeSessionLabel, SPECIALIST_EXAMS } from "@/lib/questions/practice-session";
 import type { ExamCode, Question } from "@/lib/questions/types";
-import { collectionQuestionPath, questionEditions } from "@/lib/seo/collection-questions";
+import { collectionQuestionPath, editionQuestionPath, questionEditions } from "@/lib/seo/collection-questions";
 import { getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
 
@@ -27,14 +27,17 @@ function* roundRobin(groups: Iterable<Iterable<Question>>): Generator<Question> 
   }
 }
 
-function sampleByCategory(items: Question[], limit: number) {
-  if (items.length <= limit) return Map.groupBy(items, q => q.category);
+function sampleByCategory(items: Question[], limit: number, seen: Set<string>) {
   const sessions = Map.groupBy(items, q => q.session);
   const candidates = Array.from(sessions.values(), questions =>
     roundRobin(Map.groupBy(questions, q => q.category).values()),
   );
   const examples: Question[] = [];
-  for (const question of roundRobin(candidates)) {
+  for (const question of items.length <= limit ? items : roundRobin(candidates)) {
+    // Repeated questions from different sittings can share one destination.
+    const path = collectionQuestionPath(question);
+    if (seen.has(path)) continue;
+    seen.add(path);
     examples.push(question);
     if (examples.length === limit) break;
   }
@@ -56,13 +59,15 @@ export function ExamQuestionLinks({ exam, questions, editionListAnchor }: Props)
   const showAll = pool.length <= MAX_QUESTIONS;
   const visible = showAll ? editions : editions.slice(0, MAX_EDITIONS);
   const perEdition = showAll ? MAX_QUESTIONS : Math.floor(MAX_QUESTIONS / visible.length);
+  const seen = new Set<string>();
+  const samples = visible.map(edition => sampleByCategory(edition.items, perEdition, seen));
 
   return (
     <section aria-labelledby="exam-question-links" className="my-8 rounded-xl border border-border bg-card p-4">
       <h2 id="exam-question-links" className="mb-3 font-semibold">年度・分野別の問題と解説</h2>
       <QuestionDiscoveryLinks variant="qualification_top" className="space-y-4">
-        {visible.map(({ key, label, items }) => {
-          const fields = sampleByCategory(items, perEdition);
+        {visible.map(({ key, label, items }, index) => {
+          const fields = samples[index];
           const multipleSessions = new Set(items.map(q => q.session)).size > 1;
           const editionHref = `/${exam}/${key}`;
           return (
@@ -82,7 +87,7 @@ export function ExamQuestionLinks({ exam, questions, editionListAnchor }: Props)
                         <Link prefetch={false} href={destination} className="underline">{field}</Link>
                       )}
                       {group.map(q => (
-                        <Link prefetch={false} key={q.id} href={collectionQuestionPath(q)} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
+                        <Link prefetch={false} key={q.id} href={editionQuestionPath(q)} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
                           {q.session === "am1" && SPECIALIST_EXAMS.includes(exam)
                             ? "高度試験共通 午前I " : multipleSessions && questionPracticeSessionLabel(q) + " "}
                           {questionNumberForLearner(q)}

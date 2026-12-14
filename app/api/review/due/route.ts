@@ -5,7 +5,6 @@ import { z } from "zod";
 import { findQuestionById } from "@/lib/questions/pool-server";
 import type { Question } from "@/lib/questions/types";
 import { isReviewQuestion, REVIEW_BATCH_SIZE } from "@/lib/learning/review-due";
-import { limitQuestionRequests } from "@/lib/rate-limit/questionRequests";
 import { EXAM_LABELS } from "@/lib/utils";
 
 export const runtime = "nodejs";
@@ -45,8 +44,6 @@ export async function POST(req: Request) {
     });
   }
 
-  const denial = await limitQuestionRequests(req, "review");
-  if (denial) return denial;
   const { today, exam } = parsed;
   let { historyIds, reviewStore } = parsed;
   const historyQuestions = new Map<string, Question | undefined>();

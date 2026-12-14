@@ -1,5 +1,5 @@
 import { QuestionDiscoveryLinks } from "@/components/analytics/QuestionDiscoveryLinks";
-import { collectionQuestionPath, questionEditions } from "@/lib/seo/collection-questions";
+import { editionQuestionPath, questionEditions } from "@/lib/seo/collection-questions";
 import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { qualificationOgImage } from "@/lib/seo/og-image";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
@@ -224,7 +224,7 @@ export default async function ExamTopicPage({
                 {items.slice(0, perEdition).map(q => (
                   <li key={q.id}>
                     <Link
-                      href={collectionQuestionPath(q)}
+                      href={editionQuestionPath(q)}
                       prefetch={false}
                       className="group flex items-start gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-muted/30"
                     >
@@ -250,7 +250,7 @@ export default async function ExamTopicPage({
                 <ul aria-label={`${label}のその他の問題`} className="mt-2 flex flex-wrap gap-x-4 text-sm">
                   {items.slice(perEdition).map(q => (
                     <li key={q.id}>
-                      <Link href={collectionQuestionPath(q)} prefetch={false} className="inline-flex min-h-11 items-center underline">
+                      <Link href={editionQuestionPath(q)} prefetch={false} className="inline-flex min-h-11 items-center underline">
                         {questionPracticeSessionLabel(q)} {questionNumberForLearner(q)}
                       </Link>
                     </li>

@@ -107,7 +107,7 @@ export async function POST(req: Request, context: { params: Promise<{ action: st
       const budget = textBudget(tier, system, messages, MAX_OUTPUT_TOKENS);
       if (image) budget.inputTokens = IMAGE_INPUT_TOKEN_BOUND;
       // Each retry needs its own atomic reservation. Never reuse a settled receipt.
-      const cap = await checkMonthlyCostCap(provider.name, { ...budget, scope: "non-learning" });
+      const cap = await checkMonthlyCostCap(provider.name, budget);
       if (!cap.allowed) return reply({ error: "現在シェフを利用できません。", code: cap.reason }, 503);
       signal.throwIfAborted();
       let completion: StreamCompletion | undefined;

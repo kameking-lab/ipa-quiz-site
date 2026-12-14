@@ -383,7 +383,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       { exam: "ip", href: "/q/ip/2026-cbt/am/q16" },
       { exam: "fe", href: "/q/fe/2026-cbt/kamoku-a/q2" },
       { exam: "sg", href: "/q/sg/2026-cbt/kamoku-a/q5" },
-      { exam: "ap", href: "/q/ap/2025-autumn/am/q2" },
+      { exam: "ap", href: "/q/ap/2025-autumn/am/q6" },
     ],
   },
   {
@@ -453,7 +453,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       { exam: "ip", href: "/q/ip/2026-cbt/am/q21" },
       { exam: "fe", href: "/q/fe/2026-cbt/kamoku-a/q16" },
       { exam: "sg", href: "/q/sg/2026-cbt/kamoku-a/q3" },
-      { exam: "ap", href: "/q/ap/2025-autumn/am/q26" },
+      { exam: "ap", href: "/q/ap/2025-autumn/am/q32" },
     ],
   },
   {
@@ -776,7 +776,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       { exam: "ip", href: "/q/ip/2025-cbt/am/q70" },
       { exam: "fe", href: "/q/fe/2026-cbt/kamoku-a/q10" },
       { exam: "sg", href: "/q/sg/2026-cbt/kamoku-a/q5" },
-      { exam: "ap", href: "/q/ap/2025-autumn/am/q36" },
+      { exam: "ap", href: "/q/ap/2024-autumn/am/q41" },
     ],
   },
   {
@@ -789,7 +789,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     examples: [
       { exam: "ip", href: "/q/ip/2026-cbt/am/q46" },
       { exam: "fe", href: "/q/fe/2026-cbt/kamoku-a/q3" },
-      { exam: "sg", href: "/q/sg/2019-autumn/am/q40" },
+      { exam: "sg", href: "/q/sg/2018-autumn/am/q49" },
       { exam: "ap", href: "/q/ap/2025-autumn/am/q23" },
     ],
   },
@@ -895,7 +895,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       { exam: "ip", href: "/q/ip/2026-cbt/am/q36" },
       { exam: "fe", href: "/q/fe/2023-cbt/kamoku-a/q4" },
       { exam: "sg", href: "/q/sg/2026-cbt/kamoku-a/q4" },
-      { exam: "ap", href: "/q/ap/2025-autumn/am/q26" },
+      { exam: "ap", href: "/q/ap/2024-spring/am/q18" },
     ],
   },
   {
@@ -946,7 +946,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       "感染先のプログラムが動くと、埋め込まれたコードも実行され得る。独立して動作できるワームとは増殖の仕方が異なる。",
     examples: [
       { exam: "ip", href: "/q/ip/2020-autumn/am/q58" },
-      { exam: "fe", href: "/q/fe/2018-autumn/am/q78" },
+      { exam: "fe", href: "/q/fe/2016-autumn/am/q43" },
       { exam: "sg", href: "/q/sg/2017-spring/am/q14" },
       { exam: "ap", href: "/q/ap/2018-spring/am/q44" },
     ],
@@ -1124,8 +1124,8 @@ export const GLOSSARY: GlossaryTerm[] = [
     examples: [
       { exam: "ip", href: "/q/ip/2026-cbt/am/q68" },
       { exam: "fe", href: "/q/fe/2019-autumn/am/q44" },
-      { exam: "sg", href: "/q/sg/2019-autumn/am/q28" },
-      { exam: "ap", href: "/q/ap/2025-spring/am/q33" },
+      { exam: "sg", href: "/q/sg/2019-spring/am/q46" },
+      { exam: "ap", href: "/q/ap/2022-autumn/am/q32" },
     ],
   },
   {
@@ -1371,7 +1371,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       { exam: "ip", href: "/q/ip/2024-cbt/am/q57" },
       { exam: "fe", href: "/q/fe/2019-spring/am/q36" },
       { exam: "sg", href: "/q/sg/2023-cbt/kamoku-a/q4" },
-      { exam: "ap", href: "/q/ap/2023-autumn/am/q37" },
+      { exam: "ap", href: "/q/ap/2020-autumn/am/q42" },
     ],
   },
   {
@@ -1419,7 +1419,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     examples: [
       { exam: "sharoushi", href: "/q/sharoushi/2026-annual/gakka/q9" },
       { exam: "eisei1", href: "/q/eisei1/2026-october/gakka/q3" },
-      { exam: "eisei2", href: "/q/eisei2/2026-published/gakka/q2" },
+      { exam: "eisei2", href: "/q/eisei2/2026-october/gakka/q6" },
     ],
   },
   {
@@ -1535,7 +1535,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       { exam: "ip", href: "/q/ip/2024-cbt/am/q75" },
       { exam: "fe", href: "/q/fe/2019-autumn/am/q60" },
       { exam: "sg", href: "/q/sg/2026-cbt/kamoku-a/q6" },
-      { exam: "ap", href: "/q/ap/2025-spring/am/q40" },
+      { exam: "ap", href: "/q/ap/2023-spring/am/q37" },
     ],
   },
   {
@@ -1574,7 +1574,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       { exam: "ip", href: "/q/ip/2025-cbt/am/q60" },
       { exam: "fe", href: "/q/fe/2015-autumn/am/q32" },
       { exam: "sg", href: "/q/sg/2018-autumn/am/q18" },
-      { exam: "ap", href: "/q/ap/2025-spring/am/q33" },
+      { exam: "ap", href: "/q/ap/2022-autumn/am/q32" },
     ],
   },
   {
@@ -1585,7 +1585,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     detail:
       "宛先ポート番号で受け渡し先を指定する。配送や重複の防止はUDP自体では保証しない。",
     examples: [
-      { exam: "fe", href: "/q/fe/2019-spring/am/q33" },
+      { exam: "fe", href: "/q/fe/2017-autumn/am/q34" },
       { exam: "sg", href: "/q/sg/2018-autumn/am/q46" },
       { exam: "ap", href: "/q/ap/2025-autumn/am/q33" },
     ],
@@ -1717,7 +1717,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     detail:
       "品名と性状の両方を確認する。例えば第4類の性質は引火性液体である。",
     examples: [
-      { exam: "kikenbutsu-otsu4", href: "/q/kikenbutsu-otsu4/2026-published/gakka/q1" },
+      { exam: "kikenbutsu-otsu4", href: "/q/kikenbutsu-otsu4/2026-published/gakka/q26" },
     ],
   },
   {
@@ -1730,7 +1730,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     examples: [
       { exam: "sharoushi", href: "/q/sharoushi/2026-annual/gakka/q6" },
       { exam: "eisei1", href: "/q/eisei1/2026-october/gakka/q27" },
-      { exam: "eisei2", href: "/q/eisei2/2026-published/gakka/q9" },
+      { exam: "eisei2", href: "/q/eisei2/2026-october/gakka/q10" },
     ],
   },
   {
@@ -1834,7 +1834,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     examples: [
       { exam: "sharoushi", href: "/q/sharoushi/2026-annual/gakka/q8" },
       { exam: "eisei1", href: "/q/eisei1/2026-october/gakka/q12" },
-      { exam: "eisei2", href: "/q/eisei2/2025-published/gakka/q2" },
+      { exam: "eisei2", href: "/q/eisei2/2026-october/gakka/q3" },
     ],
   },
   {
@@ -1847,7 +1847,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     examples: [
       { exam: "sharoushi", href: "/q/sharoushi/2024-annual/gakka/q9" },
       { exam: "eisei1", href: "/q/eisei1/2026-published/gakka/q24" },
-      { exam: "eisei2", href: "/q/eisei2/2026-published/gakka/q5" },
+      { exam: "rodo-kijun-kantokukan", href: "/q/rodo-kijun-kantokukan/2024-annual/special-a/q2" },
     ],
   },
   {
@@ -1869,7 +1869,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     detail:
       "液体から出る蒸気が着火できる濃度になる温度に着目する。消防法では石油類の区分に1気圧での引火点を使う。",
     examples: [
-      { exam: "kikenbutsu-otsu4", href: "/q/kikenbutsu-otsu4/2026-published/gakka/q2" },
+      { exam: "kikenbutsu-otsu4", href: "/q/kikenbutsu-otsu4/2026-published/gakka/q29" },
     ],
   },
   {
@@ -1936,7 +1936,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     detail:
       "設置には原則として施設ごとに許可が必要になる。車両に固定したタンクを使う移動タンク貯蔵所も含む。",
     examples: [
-      { exam: "kikenbutsu-otsu4", href: "/q/kikenbutsu-otsu4/2026-published/gakka/q2" },
+      { exam: "kikenbutsu-otsu3", href: "/q/kikenbutsu-otsu3/2026-published/gakka/q2" },
     ],
   },
   {
@@ -1947,7 +1947,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     detail:
       "第二石油類の引火点の範囲は1気圧で21℃以上70℃未満である。軽油も同じ区分に挙げられている。",
     examples: [
-      { exam: "kikenbutsu-otsu4", href: "/q/kikenbutsu-otsu4/2026-published/gakka/q2" },
+      { exam: "kikenbutsu-otsu4", href: "/q/kikenbutsu-otsu4/2026-published/gakka/q31" },
     ],
   },
   {
@@ -1958,7 +1958,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     detail:
       "直接給油だけを行うものが基本となる。給油に加えて政令に定める作業を行うものも含む。",
     examples: [
-      { exam: "kikenbutsu-otsu4", href: "/q/kikenbutsu-otsu4/2026-published/gakka/q4" },
+      { exam: "kikenbutsu-otsu3", href: "/q/kikenbutsu-otsu3/2026-published/gakka/q4" },
     ],
   },
   {
@@ -1969,7 +1969,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     detail:
       "車両にタンクが固定されていることが要点である。容器を単に荷台に積む場合とは区別する。",
     examples: [
-      { exam: "kikenbutsu-otsu4", href: "/q/kikenbutsu-otsu4/2026-published/gakka/q4" },
+      { exam: "kikenbutsu-otsu3", href: "/q/kikenbutsu-otsu3/2026-published/gakka/q4" },
     ],
   },
   {
@@ -1980,7 +1980,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     detail:
       "この数量以上の危険物は原則として貯蔵所で貯蔵する。指定数量未満の貯蔵や取扱いについては市町村条例で技術上の基準を定める。",
     examples: [
-      { exam: "kikenbutsu-otsu4", href: "/q/kikenbutsu-otsu4/2026-published/gakka/q3" },
+      { exam: "kikenbutsu-otsu3", href: "/q/kikenbutsu-otsu3/2026-published/gakka/q3" },
     ],
   },
   {
@@ -1991,7 +1991,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     detail:
       "免状には甲種、乙種、丙種がある。免状の種類によって取り扱える危険物の範囲が異なる。",
     examples: [
-      { exam: "kikenbutsu-otsu4", href: "/q/kikenbutsu-otsu4/2026-published/gakka/q9" },
+      { exam: "kikenbutsu-otsu3", href: "/q/kikenbutsu-otsu3/2026-published/gakka/q9" },
     ],
   },
   {

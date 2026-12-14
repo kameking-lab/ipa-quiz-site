@@ -1,5 +1,4 @@
 // @vitest-environment node
-import { createHash } from "node:crypto";
 import { encode } from "next-auth/jwt";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -55,21 +54,34 @@ describe("real memory admission under concurrent requests", () => {
     expect((await checkRateLimit({ ip: "independent-ip", feedbackSubmitted: true, feedbackTokenId: "other-token" })).ok).toBe(true);
   });
 
-  it("shares one concurrent public API quota per school IP across unverified credentials", async () => {
+  it("preserves real legacy API key separation on the same school IP", async () => {
+    const { checkApiRateLimit } = await import("@/lib/api/rate-limit");
+    const { FREE_INITIAL_LIMIT } = await import("@/lib/rate-limit/server");
+    const request = (token: string) => new Request("https://example.test/api/v1/questions?exam=ap", {
+      headers: { authorization: `Bearer ${token}`, "x-forwarded-for": "192.0.2.1" },
+    });
+    const results = await Promise.all(Array.from({ length: FREE_INITIAL_LIMIT * 3 }, () =>
+      checkApiRateLimit(request("existing-student-key-one")),
+    ));
+    expect(results.filter((result) => result.ok)).toHaveLength(FREE_INITIAL_LIMIT);
+    expect((await checkApiRateLimit(request("existing-student-key-two"))).ok).toBe(true);
+  });
+
+  it("shares one concurrent public API quota per school IP across short credentials", async () => {
     vi.stubEnv("VERCEL", "1");
     vi.stubEnv("VERCEL_ENV", "production");
     const { checkApiRateLimit } = await import("@/lib/api/rate-limit");
     const { FREE_INITIAL_LIMIT } = await import("@/lib/rate-limit/server");
     const request = (token: string, ip = "192.0.2.1") => new Request("https://example.test/api/v1/questions?exam=ap", {
-      headers: { authorization: `Bearer ${token}`, "x-vercel-forwarded-for": ip },
+      headers: { authorization: `Bearer ${token}`, "x-forwarded-for": ip },
     });
     const results = await Promise.all(Array.from({ length: FREE_INITIAL_LIMIT * 3 }, (_, i) =>
-      checkApiRateLimit(request(`synthetic-student-key-${i}`)),
+      checkApiRateLimit(request(`short-${i}`)),
     ));
     expect(results.filter((result) => result.ok)).toHaveLength(FREE_INITIAL_LIMIT);
     expect(results.every(result => result.keyId === "ip:192.0.2.1")).toBe(true);
-    expect(await checkApiRateLimit(request("another-student-key"))).toMatchObject({ ok: false, reason: "daily" });
-    expect((await checkApiRateLimit(request("another-student-key", "192.0.2.2"))).ok).toBe(true);
+    expect(await checkApiRateLimit(request("short"))).toMatchObject({ ok: false, reason: "daily" });
+    expect((await checkApiRateLimit(request("short", "192.0.2.2"))).ok).toBe(true);
   });
 
   it("retains the first minute expiry; denied calls consume neither day nor token quota", async () => {
@@ -169,9 +181,9 @@ describe("configured KV compatibility (no atomic KV migration)", () => {
     vi.stubEnv("VERCEL_ENV", "production");
     const { commands, counts } = fakeKv();
     const { checkApiRateLimit } = await import("@/lib/api/rate-limit");
-    for (const token of ["synthetic-first", "synthetic-second".repeat(8)]) {
+    for (const token of ["short", "12345678901"]) {
       const result = await checkApiRateLimit(new Request("https://example.test/api/v1/exams", {
-        headers: { authorization: `Bearer ${token}`, "x-vercel-forwarded-for": "192.0.2.1" },
+        headers: { authorization: `Bearer ${token}`, "x-forwarded-for": "192.0.2.1" },
       }));
       expect(result.keyId).toBe("ip:192.0.2.1");
     }
@@ -180,12 +192,12 @@ describe("configured KV compatibility (no atomic KV migration)", () => {
     expect(commands.map(([, key]) => key)).toEqual(Array(5).fill(keys).flat());
   });
 
-  it("uses only the verified user ID digest for all KV operations across credential changes", async () => {
+  it("uses only the Bearer key for all KV operations across session changes", async () => {
     const { commands, counts } = fakeKv();
     const secret = "synthetic-session-secret-for-kv-test";
     const salt = "__Secure-authjs.session-token";
     const id = "synthetic-student";
-    const keyId = `user:${createHash("sha256").update(id).digest("hex")}`;
+    const keyId = "key:synthetic-student-key";
     vi.stubEnv("AUTH_URL", "https://example.test");
     vi.stubEnv("AUTH_SECRET", secret);
     vi.stubEnv("DATABASE_URL", "");
@@ -194,7 +206,7 @@ describe("configured KV compatibility (no atomic KV migration)", () => {
       const token = await encode({ token: { id, name: marker }, secret, salt });
       const result = await checkApiRateLimit(new Request("https://example.test/api/v1/exams", {
         headers: {
-          authorization: `Bearer synthetic-${marker}-credential`,
+          authorization: "Bearer synthetic-student-key",
           cookie: `${salt}=${token}; other=synthetic-${marker}-cookie`,
         },
       }));

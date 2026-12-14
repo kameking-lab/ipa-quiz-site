@@ -20,11 +20,12 @@ const domains: HomeDirectoryDomain[] = [{
   ],
 }];
 const catalog = [{ id: "ip-2024h-am-q1", exam: "ip", year: 2024, season: "spring" as const, session: "am" as const, qNumber: 1 }];
+const questionHref = "/quiz?mode=year&exam=ip&year=2024&season=spring&session=am&question=ip-2024h-am-q1";
 const plan = () => createPacePlan({ id: "past-pace", exam: "ip", sessionId: null, examDate: "2024-05-31", startDate: "2024-05-01" }, catalog, "2024-05-01T00:00:00+09:00");
 
 beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn(async (url: string) => Response.json(url.includes("schedule") ? { sessions: [] }
-    : url.includes("catalog") ? { questions: catalog } : url.includes("resume") ? { exam: "ip", name: "ITパスポート", href: "/ip", caption: "問1" }
+    : url.includes("catalog") ? { questions: catalog } : url.includes("resume") ? { exam: "ip", name: "ITパスポート", href: questionHref, caption: "問1" }
       : { entitled: false })));
 });
 afterEach(() => { cleanup(); localStorage.clear(); sessionStorage.clear(); vi.unstubAllGlobals(); });
@@ -88,9 +89,15 @@ describe("home plan entry", () => {
     if (returning) localStorage.setItem(LS_KEYS.lastQuestion, JSON.stringify({ ...catalog[0], answeredAt: 1 }));
     render(<HomePace domains={domains} planExamKeys={["ip", "fe"]} />);
     if (returning) {
-      expect(await screen.findByRole("link", { name: /続きを解く/ })).toBeVisible();
+      const question = await screen.findByRole("link", { name: "前回の問題を開く" });
+      expect(question).toBeVisible();
+      expect(question).toHaveAttribute("href", questionHref);
+      expect(screen.getByText("前回 問1")).toBeVisible();
       expect(screen.queryByRole("heading", { name: "最近解いた資格" })).not.toBeInTheDocument();
       expect(screen.queryByRole("heading", { name: "試験が近い資格" })).not.toBeInTheDocument();
+    } else {
+      expect(screen.queryByRole("link", { name: "前回の問題を開く" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("link", { name: "この資格を開く" })).not.toBeInTheDocument();
     }
     expect(screen.getByRole("searchbox", { name: "資格名・略称で検索" })).toHaveAttribute("placeholder", returning ? "ほかの資格をさがす" : "受ける資格は？");
     expect(screen.getByRole("img", { name: "チワワがスタートで待機中" })).toBeVisible();
@@ -129,14 +136,42 @@ describe("home plan entry", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(1);
   });
 
+  it("opens the saved library question with its question number visible", async () => {
+    sessionStorage.setItem(`${LS_KEYS.examLibrarySessionPrefix}eisei-paper`, JSON.stringify({ summary: {
+      examId: "eisei-paper", examTitle: "公表問題", lastQuestionId: "eisei-paper-q2", updatedAt: "2026-11-19T12:00:00+09:00",
+      answered: 1, total: 2, correct: 1, incorrect: 0, unscored: 0, scorable: 1,
+    } }));
+    const href = "/e-learning/exams/eisei-paper?question=eisei-paper-q2";
+    vi.mocked(fetch).mockImplementation(async url => url === "/api/home/resume?paper=eisei-paper&question=eisei-paper-q2"
+      ? Response.json({ exam: "eisei-paper", name: "衛生管理者", href, caption: "公表問題 · 問2" })
+      : Response.json({ entitled: false }));
+
+    render(<HomePace domains={domains} planExamKeys={["eisei"]} />);
+
+    const question = await screen.findByRole("link", { name: "前回の問題を開く" });
+    expect(question).toBeVisible();
+    expect(question).toHaveAttribute("href", href);
+    expect(screen.getByText("前回 公表問題 · 問2")).toBeVisible();
+  });
+
+  it("opens the qualification when history identifies only the qualification", () => {
+    createHistoryStore().record({ id: catalog[0].id, at: Date.now(), correct: true, selected: "ア" });
+    render(<HomePace domains={domains} planExamKeys={["ip", "fe"]} />);
+
+    const qualification = screen.getByRole("link", { name: "この資格を開く" });
+    expect(qualification).toBeVisible();
+    expect(qualification).toHaveAttribute("href", "/ip");
+    expect(screen.queryByRole("link", { name: "前回の問題を開く" })).not.toBeInTheDocument();
+  });
+
   it("stays on the first-visit screen when saved coordinates do not resolve and there are no answers", async () => {
     localStorage.setItem(LS_KEYS.lastQuestion, JSON.stringify({ ...catalog[0], qNumber: 999, answeredAt: 1 }));
     vi.stubGlobal("fetch", vi.fn(async (url: string) => url.includes("/api/home/resume?")
       ? Response.json(null, { status: 404 }) : Response.json({ entitled: false })));
     render(<HomePace domains={domains} planExamKeys={["ip", "fe"]} />);
     await waitFor(() => expect(fetch).toHaveBeenCalledWith(expect.stringContaining("qNumber=999"), expect.anything()));
-    expect(screen.getByPlaceholderText("受ける資格は？")).toBeEnabled();
-    expect(screen.queryByRole("link", { name: /続きを解く/ })).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByPlaceholderText("受ける資格は？")).toBeEnabled());
+    expect(screen.queryByRole("link", { name: "前回の問題を開く" })).not.toBeInTheDocument();
   });
 
   it.each([["合格", "passed"], ["不合格", "failed"], ["受けなかった", "absent"]] as const)("saves %s and offers the next step", async (label, result) => {

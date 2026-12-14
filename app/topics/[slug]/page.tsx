@@ -12,7 +12,7 @@ import { isPlaceholderExplanation } from "@/lib/questions/filter";
 import { questionNumberForLearner } from "@/lib/questions/display";
 import type { ExamCode, Question } from "@/lib/questions/types";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
-import { collectionQuestionPath } from "@/lib/seo/collection-questions";
+import { collectionQuestionPath, collectionRepresentative } from "@/lib/seo/collection-questions";
 import { QuestionDiscoveryLinks } from "@/components/analytics/QuestionDiscoveryLinks";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { entryEditionLabel } from "@/lib/seo/entry-edition";
@@ -109,7 +109,7 @@ export default async function TopicHubPage({
   const examBreakdown = new Map<ExamCode, number>();
   for (const q of pool) {
     const path = collectionQuestionPath(q);
-    if (!questionsByPath.has(path)) questionsByPath.set(path, q);
+    if (!questionsByPath.has(path)) questionsByPath.set(path, collectionRepresentative(q));
     examBreakdown.set(q.exam, (examBreakdown.get(q.exam) ?? 0) + 1);
   }
   const entries = [...questionsByPath];

@@ -74,7 +74,11 @@ export function QuestionBody({ text, linkReferences = false }: { text: string; l
     <>
       {blocks.map((b, i) => {
         if (b.kind === "code") {
-          return <pre key={i} className="my-3 overflow-x-auto rounded-lg bg-muted p-3 text-sm"><code>{b.text}</code></pre>;
+          return (
+            <pre key={i} data-question-scroll-x className="my-3 overflow-x-auto rounded-lg bg-muted p-3 text-sm">
+              <code>{b.text}</code>
+            </pre>
+          );
         }
         if (b.kind === "p") {
           return (
@@ -84,7 +88,7 @@ export function QuestionBody({ text, linkReferences = false }: { text: string; l
           );
         }
         return (
-          <div key={i} className="my-3 overflow-x-auto">
+          <div key={i} data-question-scroll-x className="my-3 overflow-x-auto">
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr>

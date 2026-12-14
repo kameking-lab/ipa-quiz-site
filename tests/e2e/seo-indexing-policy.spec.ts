@@ -38,6 +38,17 @@ test("noindex stream player is omitted from the XML sitemap", async ({ request }
   expect(await sitemap.text()).not.toContain("/quiz/stream");
 });
 
+test("the legacy question sitemap serves XML without a redirect", async ({ request }) => {
+  const sitemap = await request.get("/sitemap/questions/0.xml", { maxRedirects: 0 });
+  expect(sitemap.status()).toBe(200);
+  expect(sitemap.headers()["location"]).toBeUndefined();
+  expect(sitemap.headers()["content-type"]).toMatch(/^application\/xml/);
+  const xml = await sitemap.text();
+  expect(xml).toContain("<urlset ");
+  expect(xml.match(/<url>/g)).toHaveLength(10_000);
+  expect(xml).not.toContain("<sitemapindex");
+});
+
 test("all 18 indexed Kisho practical URLs serve their own question and search metadata", async ({ request, page }) => {
   const practical = new Map(KISHO_STUDY_QUESTIONS
     .filter(({ raw, source }) => raw.type === "descriptive" && (source.round === 65 || source.round === 66))

@@ -1,4 +1,4 @@
-import { readSyncRequest, checkSyncRate, syncError as error } from "@/lib/sync/request-server";
+import { readSyncRequest, syncError as error } from "@/lib/sync/request-server";
 import { HISTORY_REQUEST_BYTES } from "@/lib/sync/limits";
 import { answerKey, HISTORY_BATCH, isHistoryCursor, isTimestamp, type HistoryAnswer, type HistoryWindow } from "@/lib/sync/history-protocol";
 import { readHistoryPage, saveHistoryBatch, streamHistory } from "@/lib/sync/history-server";
@@ -29,10 +29,6 @@ export async function POST(req: Request) {
   const { userId, body, entries } = request;
   const page = body.historyPage;
   if (page !== undefined && !isWindow(page)) return error("invalid_history_page", 400);
-  if (!page) {
-    const denied = await checkSyncRate(userId, "legacy");
-    if (denied) return denied;
-  }
   if (entries.length > (page ? HISTORY_BATCH : LEGACY_MAX_ENTRIES)) return error("too_many_entries", 413);
   if (!entries.every(isEntry)) return error("invalid_history_entry", 400);
 

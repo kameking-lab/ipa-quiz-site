@@ -8,7 +8,7 @@ import { DENKO2_2026_PILOT } from "@/data/questions/denko2";
 import { trackEvent } from "@/lib/analytics/events";
 import { ChoiceButton } from "@/components/quiz/ChoiceButton";
 import { QuestionFigures } from "@/components/quiz/QuestionFigures";
-import { createQuestionFigureIndex } from "@/scripts/question-figure-dimensions";
+import { createQuestionFigureIndex } from "@/lib/questions/question-figure-dimensions";
 
 vi.mock("@/lib/analytics/events", () => ({ trackEvent: vi.fn() }));
 

@@ -47,8 +47,9 @@ const questions: Question[] = [
 
 const choiceHref = "/quiz?mode=year&exam=ap&year=2024&season=spring&session=am&question=choice&order=1&returnTo=%2Fap%2F2024-spring";
 const numericHref = "/quiz?mode=year&exam=ap&year=2024&season=spring&session=am&question=number&order=1&returnTo=%2Fap%2F2024-spring";
-const choiceExplanation = "/q/ap/2024-spring/am/q3";
-const numericExplanation = "/q/ap/2024-spring/am/q12";
+// この2問の通常URLは高度試験共通の代表問題へ転送される。年度一覧ではAPの出題位置を保つ。
+const choiceExplanation = "/q/ap/2024-spring/am/q3?paper=1";
+const numericExplanation = "/q/ap/2024-spring/am/q12?paper=1";
 const writtenExplanation = "/q/ap/2024-spring/pm/q3";
 const pendingHref = "/q/ap/2024-spring/pm/q4";
 // 選択式の正答と141文字目も、一覧に現れない文字で識別する。

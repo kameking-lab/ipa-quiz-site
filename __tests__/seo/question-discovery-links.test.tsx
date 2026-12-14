@@ -14,6 +14,8 @@ import { questionSitemapChunks, priorityQuestionSitemapEntries } from "@/lib/seo
 import ExamTopicPage from "@/app/[exam]/topic/[topicSlug]/page";
 import TopicPage from "@/app/topics/[slug]/page";
 import { generateMetadata as studyMetadata } from "@/app/kisho/study/[id]/page";
+import { GET as questionSitemap, generateStaticParams } from "@/app/sitemap/questions/[id]/route";
+import { collectionQuestionPath, editionQuestionPath } from "@/lib/seo/collection-questions";
 import { GET as sitemapIndex } from "@/app/sitemap.xml/route";
 import { QuestionDiscoveryLinks } from "@/components/analytics/QuestionDiscoveryLinks";
 import { ExamQuestionLinks } from "@/components/seo/ExamQuestionLinks";
@@ -28,7 +30,7 @@ import nextConfig from "@/next.config";
 
 const canonical = new Set(getSitemapQuestions().map(questionPagePath));
 
-it.each(["ap", "kangoshi", "takken", "nw"] as const)("renders canonical direct question links on /%s", async exam => {
+it.each(["ap", "kangoshi", "takken", "nw"] as const)("keeps the printed slots and their canonical destinations on /%s", async exam => {
   const html = renderToStaticMarkup(await ExamTopPage({ params: Promise.resolve({ exam }) }));
   const doc = new DOMParser().parseFromString(html, "text/html");
   const block = doc.querySelector('[aria-labelledby="exam-question-links"]')!;
@@ -36,9 +38,25 @@ it.each(["ap", "kangoshi", "takken", "nw"] as const)("renders canonical direct q
   expect(hrefs.length).toBeGreaterThan(0);
   expect(hrefs.length).toBeLessThanOrEqual(36);
   expect(new Set(hrefs).size).toBe(hrefs.length);
-  expect(hrefs.every(href => canonical.has(href!))).toBe(true);
+  const slots = new Map(getQuestionsByExamStrict(exam).map(q => [editionQuestionPath(q), q]));
+  const destinations = hrefs.map(href => {
+    const q = slots.get(href!)!;
+    expect(q.exam).toBe(exam);
+    return collectionQuestionPath(q);
+  });
+  expect(new Set(destinations).size).toBe(hrefs.length);
+  expect(destinations.every(path => canonical.has(path))).toBe(true);
   expect(block.querySelector(`h3 a[href^="/${exam}/"]`)).not.toBeNull();
   expect(block.querySelector(`a[href="/${exam}"]`)).toBeNull();
+});
+
+it.each([
+  ["sg", "/q/sg/2019-spring/am/q5", "問5"],
+  ["kikenbutsu-otsu4", "/q/kikenbutsu-otsu4/2026-published/gakka/q34", "問34"],
+] as const)("opens the printed question in the displayed %s exam", (exam, path, label) => {
+  const html = renderToStaticMarkup(<ExamQuestionLinks exam={exam} />);
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  expect(doc.querySelector(`a[href="${path}?paper=1"]`)?.textContent).toContain(label);
 });
 
 it("keeps each Denko2 sitting link unique alongside the direct question links", async () => {
@@ -65,7 +83,7 @@ it("advertises every question in a small collection only when question pages are
   const html = renderToStaticMarkup(block);
   const doc = new DOMParser().parseFromString(html, "text/html");
   const links = [...doc.querySelectorAll('a[href^="/q/"]')].map(a => a.getAttribute("href"));
-  expect(new Set(links)).toEqual(new Set(questions.map(questionPagePath)));
+  expect(new Set(links)).toEqual(new Set(questions.map(editionQuestionPath)));
   vi.stubEnv("WEB_STRICT_CONTENT_GATE", "true");
   try {
     expect(renderToStaticMarkup(block)).toBe("");
@@ -91,7 +109,7 @@ it("keeps every published question under its edition with at most 200 preview ca
     const section = doc.querySelector(`section[aria-labelledby="topic-edition-${key}"]`)!;
     expect(section.querySelector("h2")?.textContent).toBeTruthy();
     const paths = [...section.querySelectorAll("a[href]")].map(a => a.getAttribute("href"));
-    expect(new Set(paths)).toEqual(new Set(edition.map(questionPagePath)));
+    expect(new Set(paths)).toEqual(new Set(edition.map(editionQuestionPath)));
   }
 });
 
@@ -198,10 +216,16 @@ it("points the weather exam study reader at the published copy of the same quest
   expect((await studyMetadata({ params: Promise.resolve({ id: q.id }) })).alternates?.canonical).toBe(questionPagePath(q));
 });
 
-it("redirects the retired numbered question sitemap to the index of current chunks", async () => {
+it("serves the original numbered sitemap directly and advertises only current chunks", async () => {
   const response = await unstable_getResponseFromNextConfig({ url: SITE_BASE_URL + "/sitemap/questions/0.xml", nextConfig });
-  expect(response.status).toBe(301);
-  expect(getRedirectUrl(response)).toBe(SITE_BASE_URL + "/sitemap.xml");
+  expect(response.status).toBe(200);
+  expect(getRedirectUrl(response)).toBeNull();
+  const id = "0.xml";
+  expect(await generateStaticParams()).toContainEqual({ id });
+  const legacy = await questionSitemap(new Request(SITE_BASE_URL + "/sitemap/questions/" + id), { params: Promise.resolve({ id }) });
+  expect(legacy.status).toBe(200);
+  expect(legacy.headers.get("content-type")).toMatch(/^application\/xml/);
+  expect((await legacy.text()).match(/<url>/g)).toHaveLength(10_000);
   const xml = await (await sitemapIndex()).text();
   expect(xml).toMatch(/<loc>[^<]+\/sitemap\/questions\/[a-z0-9-]+-1\.xml<\/loc>/);
   expect(xml).not.toContain("/sitemap/questions/0.xml");

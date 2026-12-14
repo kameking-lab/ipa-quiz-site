@@ -27,13 +27,14 @@ test("real saved question and wrong answers stay within the selected exam", asyn
     localStorage.setItem("ipa-quiz:history:v1", JSON.stringify({ entries: [{ id: "ip-2011a-am-q1", selected: "ア", correct: false, at: Date.now() }, { id: "ap-2024a-am-q1", selected: "ア", correct: false, at: Date.now() }], starredIds: [] }));
   });
   await page.goto("/");
-  await expect(page.getByRole("link", { name: /続きを解く/ })).toHaveAttribute("href", "/quiz?mode=year&exam=ip&year=2011&season=autumn&session=am&question=ip-2011a-am-q1", { timeout: 30_000 });
+  const savedQuestion = page.getByRole("link", { name: "前回の問題を開く", exact: true });
+  await expect(savedQuestion).toHaveAttribute("href", "/quiz?mode=year&exam=ip&year=2011&season=autumn&session=am&question=ip-2011a-am-q1", { timeout: 30_000 });
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: (process.env.KP2_SCREENSHOTS ?? "test-results") + "/returning-390.png", fullPage: true });
 
 
-  await page.getByRole("link", { name: /続きを解く/ }).click();
+  await savedQuestion.click();
   await expect(page.getByRole("radio").first()).toBeVisible({ timeout: 30_000 });
   expect(new URL(page.url()).searchParams.get("question")).toBe("ip-2011a-am-q1");
 });
@@ -45,7 +46,7 @@ test("invalid saved coordinates produce no invented progress", async ({ page }) 
   expect((await resume).status()).toBe(404);
   await expect(page.locator('[data-home-state="new"]')).toBeVisible();
   await expect(page.getByPlaceholder("受ける資格は？")).toBeEnabled();
-  await expect(page.getByRole("link", { name: /続きを解く/ })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "前回の問題を開く", exact: true })).toHaveCount(0);
 });
 
 test("year list starts the chosen question without revealing its answer", async ({ page }) => {
@@ -132,7 +133,7 @@ test("safety paper resumes its real saved question without a guessed score", asy
     sessionStorage.setItem(`ipa-quiz:exam-library-session:v1:${paper}`, JSON.stringify({ progress: { version: 1, examId: paper, lastQuestionId: question, updatedAt: summary.updatedAt, answers: { [question]: { choice: null, memo: "検証用", submitted: true } } }, summary }));
   }, { paper, question, total: meta.total });
   await page.goto("/");
-  await expect(page.getByRole("link", { name: /続きを解く/ })).toHaveAttribute("href", `/e-learning/exams/${paper}?question=${question}`);
+  await expect(page.getByRole("link", { name: "前回の問題を開く", exact: true })).toHaveAttribute("href", `/e-learning/exams/${paper}?question=${question}`);
   await expect(page.getByRole("heading", { name: meta.name, exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: /間違えた/ })).toHaveCount(0);
 });

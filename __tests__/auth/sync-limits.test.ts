@@ -5,7 +5,8 @@ import { POST as tags } from "@/app/api/account/custom-tag-sync/route";
 import { POST as plans } from "@/app/api/account/study-plan-sync/route";
 import { POST as history } from "@/app/api/account/history-sync/route";
 import { ACTIVE_PLAN_LIMIT, MAX_ID_BYTES, SNAPSHOT_LIMITS } from "@/lib/sync/limits";
-import { SYNC_PER_MINUTE } from "@/lib/sync/request-server";
+
+const concurrentRequests = { bookmarks: 21, tags: 21, plans: 91, history: 241 };
 
 const mock = vi.hoisted(() => ({
   auth: vi.fn(), transaction: vi.fn(), lock: vi.fn(), $executeRaw: vi.fn(),
@@ -46,21 +47,23 @@ afterEach(() => {
 
 describe.each([["bookmarks", bookmarks], ["tags", tags], ["plans", plans], ["history", history]] as const)(
   "%s admission", (kind, handler) => {
-    it("checks the session before reading and counts concurrent requests by authenticated user", async () => {
+    it("checks the session before reading and validates the account even under concurrent load", async () => {
       vi.useFakeTimers();
       mock.auth.mockResolvedValueOnce(null);
       const guest = request();
       expect((await handler(guest)).status).toBe(401);
       expect(guest.bodyUsed).toBe(false);
       const options = kind === "history" ? { historyPage: {} } : {};
-      const calls = Array.from({ length: SYNC_PER_MINUTE[kind] }, () => handler(request([], options)));
+      const calls = Array.from({ length: concurrentRequests[kind] }, () => handler(request([], options)));
       const responses = await Promise.all(calls);
       expect(responses.every(r => r.status === 200)).toBe(true);
       const overflow = request([], options, "other");
       const result = await handler(overflow);
-      expect(result.status).toBe(429);
-      expect(Number(result.headers.get("Retry-After"))).toBeGreaterThan(0);
-      expect(overflow.bodyUsed).toBe(false);
+      expect(result.status).toBe(409);
+      expect(await result.json()).toEqual({ error: "account_changed" });
+      expect(result.headers.has("Retry-After")).toBe(false);
+      expect(overflow.bodyUsed).toBe(true);
+      expect(fetch).not.toHaveBeenCalled();
       mock.auth.mockResolvedValueOnce({ user: { id: "other" } });
       expect((await handler(request([], options, "other"))).status).toBe(200);
       vi.advanceTimersByTime(60_000);
@@ -84,26 +87,27 @@ describe.each([["bookmarks", bookmarks], ["tags", tags], ["plans", plans], ["his
   },
 );
 
-it.each([bookmarks, tags, plans, history])("requires shared admission in production before consuming the body", async handler => {
+it.each([bookmarks, tags, plans, history])("requires a database in production before consuming the body", async handler => {
   vi.stubEnv("NODE_ENV", "production");
+  vi.stubEnv("DATABASE_URL", undefined);
   const req = request();
-  expect((await handler(req)).status).toBe(503);
+  const response = await handler(req);
+  expect(response.status).toBe(503);
+  expect(await response.json()).toEqual({ error: "db_not_configured" });
   expect(req.bodyUsed).toBe(false);
   expect(fetch).not.toHaveBeenCalled();
   expect(mock.transaction).not.toHaveBeenCalled();
 });
 
-it("uses shared atomic admission when configured, without falling back on failures", async () => {
+it("sync does not expose account identifiers to KV or depend on its availability", async () => {
   vi.stubEnv("NODE_ENV", "production");
   vi.stubEnv("KV_REST_API_URL", "https://unit.invalid");
   vi.stubEnv("KV_REST_API_TOKEN", "unit");
-  vi.mocked(fetch).mockResolvedValueOnce(Response.json({ result: SYNC_PER_MINUTE.tags + 1 }));
-  expect((await tags(request())).status).toBe(429);
-  const body = JSON.parse(String(vi.mocked(fetch).mock.calls[0][1]?.body));
-  expect(body).toEqual(["EVAL", expect.stringContaining("INCR"), 1, expect.stringMatching(/^sync:tags:/)]);
-  expect(body[3]).not.toContain(userId);
-  expect((await tags(request())).status).toBe(503);
-  expect(mock.customTag.findMany).not.toHaveBeenCalled();
+  expect((await tags(request())).status).toBe(200);
+  expect((await tags(request([], {}, "other"))).status).toBe(409);
+  expect((await tags(request())).status).toBe(200);
+  expect(fetch).not.toHaveBeenCalled();
+  expect(mock.customTag.findMany).toHaveBeenCalledTimes(2);
 });
 
 const date = new Date(1);
@@ -288,12 +292,13 @@ describe("storage under the account lock", () => {
 });
 
 describe("legacy and paged history", () => {
-  it("budgets full downloads separately while permitting a paged retry", async () => {
+  it("serves repeated full downloads followed by a paged retry", async () => {
     vi.useFakeTimers();
-    for (let i = 0; i < SYNC_PER_MINUTE.legacy; i++) {
+    for (let i = 0; i < 6; i++) {
       expect(await (await history(request())).json()).toMatchObject({ total: 0 });
     }
-    expect((await history(request())).status).toBe(429);
+    expect((await history(request())).status).toBe(200);
+    expect(fetch).not.toHaveBeenCalled();
     expect((await history(request([], { historyPage: {} }))).status).toBe(200);
   });
 

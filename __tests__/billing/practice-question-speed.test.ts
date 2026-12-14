@@ -24,7 +24,7 @@ vi.mock("@/lib/billing/study-membership", () => ({ studyMembership: m.membership
 vi.mock("@/lib/billing/guest-practice", () => ({
   readGuestCookie: () => m.guest, guestCookie: () => "signed", cookieHeader: () => "practice_guest=signed; HttpOnly",
   guestRealm: () => "test", resetAt: () => "2026-12-01T15:00:00.000Z",
-  guestIssueRetryAfter: async () => null, guestGrant: m.guestGrant, guestClaim: m.guestClaim,
+  guestGrant: m.guestGrant, guestClaim: m.guestClaim,
 }));
 vi.mock("@/lib/feedback/unlock-runtime", () => ({
   readFeedbackBrowser: () => "feedback", feedbackBrowserHeader: () => "feedback_browser=renewed; HttpOnly",
