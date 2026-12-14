@@ -35,11 +35,11 @@ export function HomeResume({ domains }: { domains: readonly HomeDirectoryDomain[
   if (!resume) return null;
   return <section aria-labelledby="resume-title" className="study-resume">
     <p className="study-kicker">前回のページから</p>
-    <div className="study-resume-row"><div className="min-w-0"><h2 id="resume-title">{resume.name}</h2><p className="study-caption">{resume.caption} · この回の収録 {resume.total}問</p></div><SiteAnchor href={resume.href} className="study-primary">続きを開く<ArrowRight aria-hidden="true" className="h-4 w-4" /></SiteAnchor></div>
+    <div className="study-resume-row"><div className="min-w-0"><h2 id="resume-title">{resume.name}</h2><p className="study-caption">{resume.caption} · この回の収録 {resume.total}問</p></div><SiteAnchor href={resume.href} className="study-primary">前回の問題を開く<ArrowRight aria-hidden="true" className="h-4 w-4" /></SiteAnchor></div>
     <nav aria-label={`${resume.name}の学習`} className="study-resume-links">
       {resume.wrong > 0 && <SiteAnchor href={resume.reviewHref}>間違えた {resume.wrong}問を復習</SiteAnchor>}
-      <SiteAnchor href={resume.yearHref}>年度・科目を選ぶ</SiteAnchor>
-      <a href="#choose-qualification" onClick={(event) => { event.preventDefault(); const search = document.getElementById("qualification-search"); search?.focus(); search?.scrollIntoView({ block: "center", behavior: "instant" }); }}>別の資格を選ぶ</a>
+      <SiteAnchor href={resume.yearHref}>この資格を開く</SiteAnchor>
+      <a href="#choose-qualification" onClick={(event) => { event.preventDefault(); const search = document.getElementById("qualification-search"); search?.focus(); search?.scrollIntoView({ block: "center", behavior: "instant" }); }}>資格を探す</a>
     </nav>
   </section>;
 }

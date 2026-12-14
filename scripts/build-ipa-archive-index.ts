@@ -2,7 +2,7 @@ import duplicates from "../docs/question-sources/ipa-archive-duplicates.json";
 import { IPA_TOP_CODES } from "../lib/seo/ipa-top";
 import { isPracticeReadyQuestion } from "../lib/questions/filter";
 import { questionPagePath } from "../lib/seo/question-url";
-import { getQuestionCanonicalRepresentative } from "../lib/seo/question-canonical";
+import { sharedPaperRepresentative } from "../lib/seo/question-canonical";
 import type { Question } from "../lib/questions/types";
 import missingFigures from "../data/questions/missing-figure-ids.json";
 
@@ -48,7 +48,7 @@ export function buildIpaArchiveIndex(questions: Question[]) {
     const printed = q.session === "am1" ? samePaper.get(sourceKey(q)) : undefined;
     const duplicate = byId.get(duplicatesById[q.id]);
     const target = ready ? q : printed ?? (duplicate && isPracticeReadyQuestion(duplicate) ? duplicate : undefined);
-    const representative = target && getQuestionCanonicalRepresentative(ipa, target);
+    const representative = target && sharedPaperRepresentative(ipa, target);
     // A playable exam-specific page retains its own content and canonical. Only
     // a variant spelling or a previously broken URL redirects to its representative.
     let rule = "gone";

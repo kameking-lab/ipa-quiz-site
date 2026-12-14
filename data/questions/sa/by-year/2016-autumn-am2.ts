@@ -889,7 +889,7 @@ export const SA_QUESTIONS_2016_AUTUMN_AM2: Question[] = [
       "エ": "RSA"
     },
     "answer": "ア",
-    "explanation": "正解はア。本問ではWPA2の暗号化に用いるAESを選ぶ。AESを基礎とするCCMPに対応することが要点であり，公開鍵暗号のECCやRSAとは用途が異なる。",
+    "explanation": "正解はア。本問ではWPA2の暗号化に用いるAESを選ぶ。AESを基礎とするCCMPに対応することが要点であり，公開鍵暗号のECCやRSAとは用途が異なる。CCMPでは無線区間で送るデータの内容を保護し、改ざんも検出する。",
     "choiceExplanations": {
       "ア": "WPA2で用いるCCMPはAESを基礎としており，本問の暗号化アルゴリズムに該当する。",
       "イ": "ECCは楕円曲線を用いる公開鍵暗号の方式であり，WPA2のデータ暗号化に用いる方式ではない。",

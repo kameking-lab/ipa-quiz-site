@@ -110,6 +110,12 @@ describe("local event → HTTP KV → admin aggregate → rendered dashboard", (
     expect(data.rows.map(r => r.qualification).sort()).toEqual(["ap", "sagyo-kankyo-sokuteishi"]);
     expect(renderToStaticMarkup(<ActivityReport data={data} period="今日" />)).toContain(">2<");
   });
+  it("accepts and aggregates exam study guide clicks", async () => {
+    const click = { event: "exam_study_guide_link_clicked", qualification: "nw", page: "other" };
+    expect((await POST(request({ events: [click] }))).status).toBe(204);
+    expect((await readActivity("2026-11-11", "2026-11-11")).rows)
+      .toEqual([{ ...click, day: "2026-11-11", count: 1 }]);
+  });
   it("rejects arbitrary identifiers, raw URLs, unknown labels and oversized batches", async () => {
     const valid = { event: "page_view", qualification: "unknown", page: "other" };
     for (const body of [{ events: [{ ...valid, email: "private@example.invalid" }] }, { events: [{ ...valid, qualification: "private-user" }] }, { events: [{ ...valid, page: "/account?token=private" }] }, { events: [{ ...valid, event: "checkout_completed" }] }, { events: Array(33).fill(valid) }]) expect((await POST(request(body))).status).toBe(400);

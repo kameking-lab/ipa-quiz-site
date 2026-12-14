@@ -7,7 +7,6 @@ export const REFERENCE_ONLY_QUESTION_IDS: ReadonlySet<string> = new Set([
   "gijutsushi1-kensetsu-2025-annual-senmon-q13",
   "tsushin2-2025-late-gakka-q21",
   "kenchiku-setsubishi-2026-annual-am2-q18",
-  "radio21-amateur1-2026-05-kogaku-q19",
   "radio21-riku-tech2-2026-01-kogaku-b-q25",
   "yakuzaishi-2024-annual-theory-q111",
   "shika-ishi-2024-annual-mondai-d-q54",

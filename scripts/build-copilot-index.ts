@@ -80,7 +80,16 @@ async function main(): Promise<void> {
       }
     }
     for (const q of questions) {
-      if (JSON.stringify(source.getQuestion(q.id)) !== JSON.stringify(q)) throw new Error(`question mismatch ${q.id}`);
+      const restoredQuestion = source.getQuestion(q.id);
+      if (!restoredQuestion) throw new Error(`missing question ${q.id}`);
+      // 生成時に補完した寸法は除き、原本に明記された寸法とそれ以外の内容を照合する。
+      const { figureDimensions: restoredSizes, ...restoredContent } = restoredQuestion;
+      const { figureDimensions: sourceSizes, ...sourceContent } = q;
+      const sizesMatch = Object.entries(sourceSizes ?? {}).every(([url, size]) =>
+        restoredSizes?.[url]?.width === size.width && restoredSizes[url].height === size.height);
+      if (!sizesMatch || JSON.stringify(restoredContent) !== JSON.stringify(sourceContent)) {
+        throw new Error(`question mismatch ${q.id}`);
+      }
     }
   } catch (err) {
     rmSync(join(root, COPILOT_PREBUILT_DIR), { recursive: true, force: true });

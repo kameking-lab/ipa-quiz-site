@@ -9,6 +9,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export const EXAM_LABELS: Record<string, string> = {
+  "maff-chikusan": "農林水産省 畜産系技術職",
   "chori-nara": "調理師試験（奈良県）",
   "kaijo-hoan-gakko": "海上保安学校学生",
   "keimukan": "刑務官",
@@ -562,6 +563,9 @@ export function formatYearSeason(year: number, season: string, exam?: string): s
     }
     if (exam === "suken" && (season === "second" || season === "primary" || season === "published")) {
       return `${year}年公開問題`;
+    }
+    if (exam === "eisei1" && season === "april") {
+      return `${year}年4月公表問題`;
     }
     const label = seasonLabel(season);
     if (MONTH_SEASONS.includes(season) || season === "published") return `${year}年${label}`;

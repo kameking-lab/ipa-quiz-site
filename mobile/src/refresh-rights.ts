@@ -3,12 +3,13 @@ import { Network } from "@capacitor/network";
 import { downloads } from "./downloads";
 import type { MobileConfiguration, MobileEntitlement } from "../shared/contracts";
 export async function refreshDeviceRights() {
+  const generation = downloads.generation;
   if (!Capacitor.isNativePlatform() || !(await Network.getStatus().catch(()=>({connected:false}))).connected) return;
   const r=await downloads.rights();if(!r?.access.userId)return;
   // Temporary network failures do not revoke an already signed lease. The
   // caller still authorizes its signature, owner and expiry before loading.
   const response=await CapacitorHttp.get({url:"https://www.kakomon-ai.jp/api/mobile/entitlement",headers:{Accept:"application/json"},responseType:"json",disableRedirects:true,connectTimeout:10000,readTimeout:15000}).catch(()=>null);
-  if (!response) return;
+  if (!response || generation !== downloads.generation) return;
   if([401,403].includes(response.status)){await downloads.invalidate();throw new Error("オンライン画面でログインし、会員権利を再確認してください。");}
   if(response.status!==200)return;
   let data: unknown;

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LS_KEYS } from "@/lib/storage/keys";
+import { ACTIVE_PLAN_LIMIT } from "@/lib/sync/limits";
 import { createPacePlan } from "@/lib/study-plan/pace";
 import { getLearningActions, listPacePlans, recordLearningAction, savePacePlan } from "@/lib/study-plan/pace-storage";
 import { syncPacePlans, startPaceAutoSync } from "@/lib/study-plan/pace-sync";
@@ -123,4 +124,74 @@ describe("automatic StudyPlan-only sync", () => {
     window.dispatchEvent(new Event("online")); stop();
     await vi.advanceTimersByTimeAsync(3000); expect(mocks.session).toHaveBeenCalledTimes(1);
   });
+});
+
+it.each([413, 429])("does not evict pending plans during the read before an HTTP %i refusal", async status => {
+  for (let i = 0; i < 20; i++) savePacePlan({ ...plan, id: "local-" + i });
+  const before = listPacePlans();
+  const remote = { ...plan, id: "remote", updatedAt: "2026-11-19T01:00:00Z" };
+  const fetcher = vi.fn().mockResolvedValueOnce(Response.json({ entries: [
+    { id: remote.id, payload: remote, updatedAt: Date.parse(remote.updatedAt) },
+  ] })).mockResolvedValueOnce(new Response(null, { status }));
+  vi.stubGlobal("fetch", fetcher);
+  expect(await syncPacePlans()).toBe(status === 413 ? "limitReached" : "retry");
+  expect(listPacePlans()).toEqual(before);
+  expect(JSON.parse(fetcher.mock.calls[1][1].body).entries).toHaveLength(20);
+});
+
+it.each([0, 19])("restores a full account into free slots with %i unsent plans despite repeated activity refusals", async count => {
+  for (let i = 0; i < count; i++) savePacePlan({ ...plan, id: "local-" + i });
+  const local = listPacePlans();
+  const action = { id: "a", questionId: "q", exam: "ap", kind: "answer", at: 1000, correct: true };
+  const plans = Array.from({ length: ACTIVE_PLAN_LIMIT - 1 }, (_, i) => {
+    const payload = { ...plan, id: "remote-" + i, updatedAt: "2026-11-19T01:00:00Z" };
+    return { id: payload.id, payload, updatedAt: Date.parse(payload.updatedAt) };
+  });
+  const activity = { kind: "study-activity-v1", id: "remote-activity", actions: [action], updatedAt: plan.updatedAt };
+  const entries = [...plans, { id: activity.id, updatedAt: Date.parse(activity.updatedAt), payload: { kind: activity.kind }, progress: activity }];
+  const fetcher = vi.fn().mockImplementation(async (_url, options) => {
+    if (!JSON.parse(options.body).entries.length) return Response.json({ entries });
+    return new Response(null, { status: 413 });
+  });
+  vi.stubGlobal("fetch", fetcher);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    expect(await syncPacePlans()).toBe("limitReached");
+    expect(listPacePlans()).toHaveLength(20);
+    expect(listPacePlans()).toEqual(expect.arrayContaining([...local, plans[0].payload]));
+    expect(getLearningActions()).toEqual([action]);
+    const upload = JSON.parse(fetcher.mock.lastCall![1].body).entries;
+    expect(upload).toContainEqual(expect.objectContaining({
+      id: expect.not.stringMatching(/^remote-/), progress: expect.objectContaining({ actions: [action] }),
+    }));
+  }
+});
+
+it.each([413, 200])("continues after a capacity response (%i), keeps deletions and retries on the next sync", async code => {
+  const markers = Object.fromEntries(Array.from({ length: 51 }, (_, i) => ["deleted-" + i, 1]));
+  localStorage.setItem(LS_KEYS.pacePlanDeleted, JSON.stringify(markers));
+  const fetcher = vi.fn().mockResolvedValueOnce(Response.json({ entries: [] }))
+    .mockResolvedValueOnce(Response.json({ limitReached: true }, { status: code }))
+    .mockImplementation(async () => Response.json({ entries: [] }));
+  vi.stubGlobal("fetch", fetcher);
+  expect(await syncPacePlans()).toBe("limitReached");
+  expect(fetcher).toHaveBeenCalledTimes(3);
+  expect(JSON.parse(localStorage.getItem(LS_KEYS.pacePlanDeleted)!)).toEqual(markers);
+  expect(await syncPacePlans()).toBe("ok");
+  const sent = fetcher.mock.calls.map(call => JSON.parse(call[1].body).entries);
+  expect(sent.map(batch => batch.length)).toEqual([0, 50, 1, 0, 50, 1]);
+  expect(sent[2][0].id).toBe("deleted-50");
+  expect(sent[4]).toEqual(sent[1]);
+});
+
+it("stops after a refused batch when the account changes", async () => {
+  const markers = Object.fromEntries(Array.from({ length: 51 }, (_, i) => ["deleted-" + i, 1]));
+  localStorage.setItem(LS_KEYS.pacePlanDeleted, JSON.stringify(markers));
+  const fetcher = vi.fn().mockResolvedValueOnce(Response.json({ entries: [] })).mockImplementationOnce(async () => {
+    mocks.session.mockResolvedValue({ id: "B" });
+    return new Response(null, { status: 413 });
+  });
+  vi.stubGlobal("fetch", fetcher);
+  expect(await syncPacePlans()).toBe("local-only");
+  expect(fetcher).toHaveBeenCalledTimes(2);
+  expect(JSON.parse(localStorage.getItem(LS_KEYS.pacePlanDeleted)!)).toEqual(markers);
 });

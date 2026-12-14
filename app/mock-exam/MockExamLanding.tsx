@@ -21,12 +21,17 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { examLabel, EXAM_LABELS } from "@/lib/utils";
 import { useRovingRadioGroup } from "@/lib/a11y/use-roving-radio";
 import { Loader2, Timer, ChevronDown } from "lucide-react";
+import { PracticeDailyLimit } from "@/components/quiz/PracticeTransition";
 import { MockExamRunner } from "./MockExamRunner";
-import { fetchPracticeBatch } from "@/lib/billing/guest-client";
+import { jstDateString } from "@/lib/streak/core";
+import { useJapanDate } from "@/hooks/useJapanDate";
+import { takeReturnedLimit } from "@/lib/billing/quiz-return";
+import { fetchPracticeBatch, reportPracticeLimit } from "@/lib/billing/guest-client";
+import { nativeClient, NATIVE_HEADER } from "@/mobile/shared/contracts";
 
 const AVAILABLE_EXAMS = Object.keys(MOCK_EXAM_CONFIGS) as MockExamCode[];
 
-export function MockExamLanding({ examFromQuery, returnTo, countFromQuery }: { examFromQuery?: string; returnTo?: string; countFromQuery?: string }) {
+export function MockExamLanding({ examFromQuery, returnTo, countFromQuery, allowFeedback = true }: { examFromQuery?: string; returnTo?: string; countFromQuery?: string; allowFeedback?: boolean }) {
   if (examFromQuery !== undefined && !isMockExamCode(examFromQuery)) {
     const knownExam = Object.hasOwn(EXAM_LABELS, examFromQuery);
     return (
@@ -40,10 +45,10 @@ export function MockExamLanding({ examFromQuery, returnTo, countFromQuery }: { e
     );
   }
   const initialExam = examFromQuery ?? "ap";
-  return <SupportedMockExamLanding key={initialExam} initialExam={initialExam} returnTo={returnTo} countFromQuery={countFromQuery} />;
+  return <SupportedMockExamLanding key={JSON.stringify([initialExam, countFromQuery])} initialExam={initialExam} returnTo={returnTo} countFromQuery={countFromQuery} allowFeedback={allowFeedback} />;
 }
 
-function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery }: { initialExam: MockExamCode; returnTo?: string; countFromQuery?: string }) {
+function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery, allowFeedback }: { initialExam: MockExamCode; returnTo?: string; countFromQuery?: string; allowFeedback: boolean }) {
   const [exam, setExam] = React.useState<MockExamCode>(initialExam);
   const [countChoice, setCountChoice] = React.useState(countFromQuery ?? "full");
   const [questions, setQuestions] = React.useState<SlimMockQuestion[] | null>(
@@ -54,6 +59,12 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery }: { i
   const [running, setRunning] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const [checkingAccess, setCheckingAccess] = React.useState(false);
+  const [accessError, setAccessError] = React.useState(false);
+  const [denial, setDenial] = React.useState<{ exam: MockExamCode; day: string } | null>(null);
+  const today = useJapanDate();
+  const limited = denial?.exam === exam && denial.day === today;
+  const pending = React.useRef<AbortController | null>(null);
   const [history, setHistory] = React.useState<
     ReturnType<typeof getMockExamHistoryByExam>
   >([]);
@@ -76,32 +87,94 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery }: { i
   const questionCount = countOptions.includes(Number(countChoice)) ? Number(countChoice) : config.questions;
   const examMinutes = Math.ceil(config.minutes * questionCount / config.questions);
 
+  const resumeParams = new URLSearchParams({ exam, count: String(questionCount) });
+  if (returnTo && exam === initialExam) resumeParams.set("returnTo", returnTo);
+  const resumeHref = `/mock-exam?${resumeParams}`;
+
+  const checkAccess = React.useCallback(async (exam: MockExamCode, day: string) => {
+    pending.current?.abort();
+    const request = new AbortController();
+    pending.current = request;
+    setCheckingAccess(true);
+    setAccessError(false);
+    try {
+      const response = await fetch("/api/billing/practice-access", {
+        headers: nativeClient() ? { [NATIVE_HEADER]: "ios" } : undefined,
+        cache: "no-store",
+        signal: AbortSignal.any([request.signal, AbortSignal.timeout(10_000)]),
+      });
+      const body = response.ok ? await response.json() as { limited?: unknown } : null;
+      if (typeof body?.limited !== "boolean") throw new Error("access_unavailable");
+      if (request.signal.aborted) return;
+      setDenial(body.limited && day === jstDateString() ? { exam, day } : null);
+      if (!body.limited && location.hash === "#feedback-unlock") {
+        const url = new URL(location.href);
+        url.searchParams.delete("limitedOn");
+        url.hash = "";
+        window.history.replaceState(window.history.state, "", url);
+      }
+    } catch {
+      if (!request.signal.aborted) setAccessError(true);
+    } finally {
+      if (!request.signal.aborted) setCheckingAccess(false);
+    }
+  }, []);
+
+  // The callback URL identifies the previous step. The current account decides access.
+  const returnedFromLimit = React.useRef(false);
+  React.useEffect(() => {
+    const returned = takeReturnedLimit();
+    if (returned?.pathname === "/mock-exam" && returned.searchParams.get("exam") === initialExam &&
+        returned.searchParams.get("count") === countFromQuery) returnedFromLimit.current = true;
+    // The marker is single-use. Keep it across Strict Mode's abort and restart.
+    if (returnedFromLimit.current) {
+      void checkAccess(initialExam, jstDateString());
+    } else if (allowFeedback && location.hash === "#feedback-unlock") {
+      const day = new URLSearchParams(location.search).get("limitedOn");
+      if (day === jstDateString()) void checkAccess(initialExam, day);
+    }
+    return () => pending.current?.abort();
+  }, [allowFeedback, checkAccess, initialExam, countFromQuery]);
+
   const startMock = async () => {
+    pending.current?.abort();
+    const request = new AbortController();
+    pending.current = request;
     setLoading(true);
+    setCheckingAccess(false);
+    setAccessError(false);
     setError(null);
+    setDenial(null);
     setResumeState(null);
     try {
-      const res = await fetchPracticeBatch(`/api/mock-exam/${exam}?mode=balanced&count=${questionCount}`);
+      const res = await fetchPracticeBatch(`/api/mock-exam/${exam}?mode=balanced&count=${questionCount}`, { signal: request.signal });
       if (!res.ok) {
         const body = (await res.json().catch(() => null)) as
-          | { error?: string; message?: string }
+          | { error?: string; message?: string; access?: unknown }
           | null;
-        setError(body?.error === "daily_limit" ? "今日の無料演習の上限に達しました。" : body?.message ?? "問題の取得に失敗しました。");
+        if (request.signal.aborted) return;
+        if (body?.error === "daily_limit") {
+          reportPracticeLimit(body.access, "denied");
+          setDenial({ exam, day: jstDateString() });
+        } else setError(body?.message ?? "問題の取得に失敗しました。");
         return;
       }
       const data = (await res.json()) as MockExamFetchResponse;
+      if (request.signal.aborted) return;
       if (!data.questions || data.questions.length === 0) {
         setError("問題が不足しています。");
         return;
       }
+      reportPracticeLimit(data.access, "last_free_question", data.questions.at(-1)?.id);
       // Starting fresh: drop any previous saved session for any exam.
+      if (location.hash === "#feedback-unlock") window.history.replaceState(window.history.state, "", location.pathname + location.search);
       clearActiveSession();
       setQuestions(data.questions);
       setRunning(true);
     } catch {
-      setError("通信エラーが発生しました。再度お試しください。");
+      if (!request.signal.aborted) setError("通信エラーが発生しました。再度お試しください。");
     } finally {
-      setLoading(false);
+      if (!request.signal.aborted) setLoading(false);
     }
   };
 
@@ -206,7 +279,16 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery }: { i
         exams={AVAILABLE_EXAMS}
         current={exam}
         defaultExam="ap"
-        onSelect={(next) => { setExam(next); setCountChoice("full"); }}
+        onSelect={(next) => {
+          if (next === exam) return;
+          pending.current?.abort();
+          setLoading(false);
+          setCheckingAccess(false);
+          setAccessError(false);
+          setExam(next);
+          setCountChoice("full");
+          setDenial(null);
+        }}
       />
 
       <Card className="mb-4 min-h-[200px]">
@@ -223,13 +305,23 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery }: { i
 
           {questionCount < config.questions ? <p className="mt-2 text-xs text-muted-foreground">短時間演習です。制限時間は本番形式の問題数に比例して設定します。</p> : null}
 
-          {!savedSession && <div className="mt-5">
+          {limited && <PracticeDailyLimit exam={exam} resumeHref={resumeHref} allowFeedback={allowFeedback}
+            feedbackResumeHref={`${resumeHref}&limitedOn=${denial.day}`} onUnlocked={startMock}>
+            <button type="button" className="min-h-11 text-sm underline" disabled={checkingAccess}
+              onClick={() => void checkAccess(exam, jstDateString())} data-paywall-action="access_recheck">模試の利用状態を再確認</button>
+          </PracticeDailyLimit>}
+          {checkingAccess && <p role="status" className="mt-2 text-sm text-muted-foreground">模試の利用状態を確認しています…</p>}
+          {accessError && <div className="mt-2 text-sm">
+            <p role="alert">模試の利用状態を確認できませんでした。</p>
+            {!limited && <button type="button" className="min-h-11 underline" onClick={() => void checkAccess(exam, jstDateString())}>模試の利用状態を再確認</button>}
+          </div>}
+          {!savedSession && !limited && <div className="mt-5">
             <Button
               onClick={startMock}
               variant="primary"
               size="lg"
               className="w-full min-h-12 min-w-11 h-auto whitespace-normal py-2.5"
-              disabled={loading}
+              disabled={loading || checkingAccess}
             >
               {loading ? (
                 <>

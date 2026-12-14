@@ -19,6 +19,7 @@ function SentakuReaderBody({ question:q }: { question:SentakuQuestion }) {
    {q.wordBankMode==="shared-20"?<WordBank words={q.sharedWordBank}/>:<div className="space-y-6">{FIELD_LABELS.map(label=><section key={label} aria-label={`空欄${label}の語群`}><h3 className="mb-2 font-semibold">空欄 {label}</h3><WordBank words={q.blankWordBanks[label]}/></section>)}</div>}
   </section>
   <details className="mt-8 rounded-xl border border-primary/30 bg-card p-4 sm:p-5" data-testid="sentaku-answers"><summary className="min-h-11 cursor-pointer py-2 font-bold text-primary">公式正答と解説を見る</summary>
+   <p className="mt-4 text-sm leading-7">{q.explanation}</p>
    <div className="mt-4 space-y-6">{q.blanks.map(b=><section key={b.id}><h2 className="font-semibold">空欄 {b.id}　{String.fromCodePoint(0x2460+b.answerOptionId-1)} {b.answerText}</h2><p className="mt-2 text-sm leading-7">{b.explanation}</p></section>)}</div>
   </details>
   <section aria-label="出典" className="mt-8 space-y-3 text-xs leading-6 text-muted-foreground"><h2 className="font-semibold">出典</h2><p>全国社会保険労務士会連合会 試験センターの第{q.examRound}回公式問題・正答。原問の5空欄と語群番号を保持しています。文字間・改行・数字表記と空欄の表示を整え、解説は過去問AIが独自に作成しています。</p>

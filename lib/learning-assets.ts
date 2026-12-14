@@ -21,10 +21,13 @@ export function learningAssetUrls(value: unknown): string[] {
       if (v.startsWith("data:image/")) return;
       // Printed Windows drive paths have no web asset to cache.
       if (/^[a-z]:[\\/¥￥]/i.test(v)) return;
-      const candidates = [v, ...Array.from(v.matchAll(/(?:https?:\/\/[^\s"'<>()[\]]+|\/[\w./%-]+)\.(?:png|jpe?g|webp|gif|svg)(?:\?[^\s"'<>()[\]]*)?/gi), m=>m[0])];
+      // Exam text can itself contain URL examples (AP 2019 spring PM Q8).
+      // Only a URL field or a Markdown image is a file the reader displays.
+      const candidates = Array.from(v.matchAll(/!\[[^\]]*\]\(([^\s)]+)/g), match => match[1]);
+      if (/^(?:https?:\/\/|\.?\/)[^\s]+$/i.test(v)) candidates.push(v);
       for (const raw of candidates) {
         let u: URL; try { u = new URL(raw, ORIGIN); } catch { continue; }
-        if (/\.(png|jpe?g|webp|gif|svg)$/i.test(u.pathname)) {
+        if (/\.(png|jpe?g|webp|gif|svg)$/i.test(u.pathname) || /^\/audio\/questions\/.+\.mp3$/i.test(u.pathname)) {
           if (u.origin !== ORIGIN) throw new Error("外部画像は保存できません。");
           urls.add(u.href);
         } else if (referencePdfs && u.protocol === "https:" && u.hostname === "www.ipa.go.jp" && u.pathname.endsWith(".pdf")) urls.add(u.href);

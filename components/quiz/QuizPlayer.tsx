@@ -1,5 +1,4 @@
 "use client";
-import { WeakMark } from "@/components/quiz/WeakMark";
 import { isSelfReviewedDescriptiveQuestion } from "@/lib/questions/descriptive";
 import { answerInputIssue } from "@/lib/questions/answer-input";
 import { Markdown } from "@/components/ui/markdown";
@@ -31,6 +30,7 @@ import { isNumericAnswerCorrect } from "@/lib/questions/numeric";
 import { ChoiceButton } from "./ChoiceButton";
 import { AfternoonEssayHint } from "./AfternoonEssayHint";
 import { useQuizChoiceRoving } from "@/lib/a11y/use-quiz-choice-roving";
+import { ExplanationContinuation, type ExplanationDestinations } from "./ExplanationContinuation";
 import { ExplanationCard } from "./ExplanationCard";
 import { AnswerStudyShare, PlanCompletionShare, useAnswerStudyMoment } from "@/components/StudyAchievements";
 import { StudyReviewAfterResult } from "@/components/StudyReviewAfterResult";
@@ -47,6 +47,8 @@ import { comboLevel } from "@/lib/motivation/combo";
 import { recordSessionAnswer, sessionScore } from "@/lib/motivation/session";
 import { recordStudyOnDate } from "@/lib/motivation/heatmap";
 import { useQuestionActivity } from "@/lib/study-plan/use-question-activity";
+import { finishExplanationContinuation, trackExplanationContinuation, type ContinuationVariant } from "@/lib/analytics/explanation-continuation";
+import type { TopicContinuation } from "@/lib/questions/question-topic-practice";
 import { posthogCapture } from "@/lib/posthog";
 import { observeJourney } from "@/lib/billing/journey-client";
 import { readSettings } from "@/lib/storage/settings";
@@ -84,11 +86,14 @@ interface Props {
   onPrevious?: () => void;
   onFinish?: () => void;
   showPlanInstall?: boolean;
-  onReviewed?: (id: string, correct: boolean) => void;
+  onReviewed?: (id: string, correct: boolean, at: number) => void;
   quiet?: boolean;
   managesPracticeGrant?: boolean;
   answerPending?: boolean;
   practiceBreaks?: boolean;
+  explanationDestinations?: ExplanationDestinations;
+  sessionNextQuestionId?: string;
+  topicContinuation?: TopicContinuation;
 }
 
 
@@ -116,6 +121,9 @@ function ScoredQuizPlayer({
   quiet = false,
   answerPending = false,
   practiceBreaks = false,
+  explanationDestinations,
+  sessionNextQuestionId,
+  topicContinuation,
 }: Props) {
   const pet = usePetLearning();
   const router = useRouter();
@@ -131,7 +139,7 @@ function ScoredQuizPlayer({
   }, [questionId]);
   // Keep the synchronous submission guard across visits, including events from
   // the same render. Navigation itself never creates another learning attempt.
-  const finalizedAttempts = React.useRef(new Map<string, { correct: boolean; reviewed: boolean }>());
+  const finalizedAttempts = React.useRef(new Map<string, boolean>());
   const { recordAnswer: recordActivityAnswer, recordExplanation, endRef: explanationEndRef } = useQuestionActivity(question, revealed, true);
   const { moment, recordMoment } = useAnswerStudyMoment();
   const [preparedExplanationId, setPreparedExplanationId] = React.useState<string | null>(null);
@@ -179,6 +187,10 @@ function ScoredQuizPlayer({
     return () => cancelAnimationFrame(frame);
   }, [revealed, question?.id]);
 
+  React.useEffect(() => {
+    if (questionId && !answerPending) finishExplanationContinuation(questionId);
+  }, [questionId, answerPending]);
+
   // 最初の問題がロードされた瞬間に quiz_started を一度だけ送信
   React.useEffect(() => {
     if (quizStartedFiredRef.current || !question || isReferenceOnlyQuestionId(question.id)) return;
@@ -206,24 +218,33 @@ function ScoredQuizPlayer({
     question?.id ?? "",
   );
 
-  const leaveQuestion = React.useCallback(() => {
-    const finalized = question && finalizedAttempts.current.get(question.id);
-    if (onReviewed && question && finalized && !finalized.reviewed) {
-      finalizedAttempts.current.set(question.id, { ...finalized, reviewed: true });
-      onReviewed(question.id, finalized.correct);
-    }
-    recordExplanation();
-  }, [onReviewed, question, recordExplanation]);
-
   const goPrevious = React.useCallback(() => {
     if (answerPending || index === 0 || !onPrevious) return;
-    leaveQuestion();
+    recordExplanation();
     onPrevious();
-  }, [answerPending, index, onPrevious, leaveQuestion]);
+  }, [answerPending, index, onPrevious, recordExplanation]);
 
-  const goNext = React.useCallback(() => {
+  const goNext = React.useCallback((variant: ContinuationVariant) => {
     if (answerPending || breakScore !== null) return;
-    leaveQuestion();
+    if (questionId) {
+      const nextQuestionId = explanationDestinations?.nextQuestionId ?? sessionNextQuestionId;
+      let destination = explanationDestinations?.nextHref;
+      if (!destination && nextQuestionId) {
+        const url = new URL(location.href);
+        url.searchParams.set("question", nextQuestionId);
+        destination = url.pathname + url.search;
+      }
+      if (destination) trackExplanationContinuation({
+        action: nextQuestionId ? "next_question" : "paper_index",
+        variant, exam: question?.exam ?? exam, questionId, destination, nextQuestionId,
+        answered: finalizedAttempts.current.has(questionId),
+      });
+    }
+    recordExplanation();
+    if (explanationDestinations) {
+      router.push(explanationDestinations.nextHref);
+      return;
+    }
     if (index + 1 >= total) {
       onFinish?.();
       setCompleted(true);
@@ -234,18 +255,18 @@ function ScoredQuizPlayer({
       lastBreak.current = stats.answered;
       const recent = Array.from(finalizedAttempts.current.values()).slice(-PRACTICE_BREAK_SIZE);
       if (breakAds && recent.length === PRACTICE_BREAK_SIZE) {
-        setBreakScore(recent.filter(answer => answer.correct).length);
+        setBreakScore(recent.filter(Boolean).length);
         return;
       }
     }
     onNext();
-  }, [answerPending, breakScore, index, total, onNext, onFinish, leaveQuestion, practiceBreaks, revealed, stats.answered, breakAds]);
+  }, [answerPending, breakScore, index, total, onNext, onFinish, recordExplanation, practiceBreaks, revealed, stats.answered, breakAds, explanationDestinations, router, sessionNextQuestionId, questionId, question?.exam, exam]);
 
   const commitAnswer = React.useCallback(
     (selection: string, correct: boolean, petAnswer: Extract<PetLearningSubmission, { source: "question" }>["answer"], nativeBResult?: NativeBGrade) => {
       if (!question || answerPending || finalizedAttempts.current.has(question.id)) return;
       // Click, shortcut and form events can share the same ungraded render.
-      finalizedAttempts.current.set(question.id, { correct, reviewed: false });
+      finalizedAttempts.current.set(question.id, correct);
       updateAnswer({ revealed: true });
       const now = Date.now();
       recordActivityAnswer(correct, now);
@@ -260,6 +281,7 @@ function ScoredQuizPlayer({
       }
       if (readSettings().recordHistory) {
         history.record({ id: question.id, selected: selection, correct, at: now, ...(nativeBResult ? { nativeBResult } : {}) });
+        onReviewed?.(question.id, correct, now);
       }
       writeLastQuestion({
         exam: question.exam,
@@ -292,7 +314,7 @@ function ScoredQuizPlayer({
         setBurst({ level, nonce: Date.now() });
       }
     },
-    [question, answerPending, updateAnswer, history, combo, pendingAchievement, pet, recordActivityAnswer, recordMoment],
+    [question, answerPending, updateAnswer, history, onReviewed, combo, pendingAchievement, pet, recordActivityAnswer, recordMoment],
   );
 
   const onNativeBAnswer = React.useCallback((selections: NativeBSelections) => {
@@ -333,17 +355,22 @@ function ScoredQuizPlayer({
   }, [question, answerPending, updateAnswer, commitAnswer]);
 
   React.useLayoutEffect(() => {
+    let helpTimer: number | undefined;
     const handler = (e: KeyboardEvent) => {
       if (!question || answerPending || breakScore !== null || isSelfReviewedDescriptiveQuestion(question)) return;
       if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === "Escape") {
+        window.clearTimeout(helpTimer);
+        if (showKeyboardHelp) setShowKeyboardHelp(false);
+        return;
+      }
       if (e.target instanceof HTMLElement) {
         if (e.target.isContentEditable || e.target.closest('[contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"]')) return;
         const control = e.target.closest('input, textarea, select, button, summary, a, [contenteditable="true"], [role="dialog"]');
         const choiceShortcut = !revealed && e.target.closest('[role="radio"], [role="checkbox"]') && CHOICE_SHORTCUTS.includes(e.key);
         if (control && !choiceShortcut) return;
       }
-      // Don't hijack browser/OS shortcuts: Ctrl/Cmd+R reloads, Ctrl/Cmd+1–4
-      // switches tabs, etc. Shift is allowed (no modifier-less "?" conflict).
+      // Leave browser/OS shortcuts alone. Shift is needed for "?".
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (!revealed && question.type !== "ordering") {
         const i = CHOICE_SHORTCUTS.indexOf(e.key);
@@ -352,34 +379,50 @@ function ScoredQuizPlayer({
           onSelect(getChoiceKeys(question.choices)[i]);
           return;
         }
-      } else if (revealed) {
-        if ((e.target === document.body || e.target === document || e.target === window) &&
-          (e.key === "Enter" || e.key === " " || e.key === "ArrowRight")) {
-          e.preventDefault();
-          goNext();
-          return;
-        }
-      }
-      if (e.key === "?") {
+      } else if (revealed && (e.key === "Enter" || e.key === "ArrowRight" || e.key === " ")) {
+        if (completed || e.defaultPrevented || e.repeat || e.shiftKey) return;
+        const fromPage = e.target === document.body || e.target === document || e.target === window;
+        // Only the focused result itself opts in. Keep Space available for scrolling there.
+        const fromResult = e.key !== " " && e.target === answerResultRef.current && e.target === document.activeElement;
+        if (!fromPage && !fromResult) return;
+        if (document.querySelector(
+          'dialog[open], :is([role="dialog"], [role="alertdialog"]):not(dialog, [hidden], [aria-hidden="true"], [data-state="closed"])',
+        )) return;
         e.preventDefault();
-        setShowKeyboardHelp((v) => !v);
+        goNext("keyboard");
         return;
       }
-      if (e.key === "Escape") {
+      if (e.key === "?" && !e.repeat) {
+        window.clearTimeout(helpTimer);
         if (showKeyboardHelp) {
           setShowKeyboardHelp(false);
+        } else if (!e.defaultPrevented) {
+          // The layout help can register after us. Wait for all keydown listeners
+          // before opening the standalone player's fallback.
+          helpTimer = window.setTimeout(() => {
+            if (!e.defaultPrevented) setShowKeyboardHelp(true);
+          }, 0);
         }
       }
     };
     window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [question, answerPending, breakScore, revealed, onSelect, goNext, showKeyboardHelp]);
+    return () => {
+      window.clearTimeout(helpTimer);
+      window.removeEventListener("keydown", handler);
+    };
+  }, [question, answerPending, breakScore, completed, revealed, onSelect, goNext, showKeyboardHelp]);
 
   const touchStart = React.useRef<{ x: number; y: number; at: number } | null>(null);
   const suppressClickUntil = React.useRef(0);
   const onTouchStart = (e: React.TouchEvent) => {
     touchStart.current = null;
-    if (e.touches.length !== 1 || (e.target instanceof Element && e.target.closest('button, a, input, select, textarea, summary, [role="radio"], [role="checkbox"], [contenteditable="true"]'))) return;
+    if (e.touches.length !== 1) return;
+    if (e.target instanceof Element) {
+      if (e.target.closest('button, a, input, select, textarea, summary, [role="radio"], [role="checkbox"], [contenteditable="true"]')) return;
+      // 解説や資料でも QuestionBody を使う。本文の横長の枠は左右端でもスクロールに任せる。
+      const frame = e.target.closest("[data-quiz-question] [data-question-scroll-x]");
+      if (frame && !frame.closest("[data-source-presentation]") && frame.scrollWidth > frame.clientWidth) return;
+    }
     touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, at: Date.now() };
   };
   const onTouchEnd = (e: React.TouchEvent) => {
@@ -392,7 +435,7 @@ function ScoredQuizPlayer({
     if (dx < 0 && index + 1 < total && (onPrevious || revealed)) {
       suppressClickUntil.current = Date.now() + 400;
       e.preventDefault();
-      goNext();
+      goNext("swipe");
     } else if (dx > 0 && index > 0 && onPrevious) {
       suppressClickUntil.current = Date.now() + 400;
       e.preventDefault();
@@ -402,10 +445,10 @@ function ScoredQuizPlayer({
 
   const isLastQuestion = index + 1 >= total;
   const nextLabel = isLastQuestion ? "結果を見る" : "次の問題へ";
-  const renderNavigation = (showNext: boolean) => onPrevious && (
-    <nav aria-label="問題の移動" className="sticky bottom-0 z-20 mx-auto flex w-full max-w-2xl gap-3 border-t border-border bg-card p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-      <Button variant="outline" className="min-h-12 flex-1" disabled={index === 0 || answerPending} onClick={goPrevious}>前の問題</Button>
-      {showNext && <Button variant="primary" className="min-h-12 flex-1" disabled={answerPending} onClick={goNext}>{isLastQuestion ? nextLabel : "次の問題"}</Button>}
+  const renderNavigation = (showNext: boolean, fixed = false) => onPrevious && (
+    <nav aria-label="問題の移動" className={`${fixed ? "fixed inset-x-0" : "sticky"} bottom-0 z-20 mx-auto flex w-full max-w-2xl gap-2 border-t border-hairline bg-card px-3 py-2 shadow-(--bar-shadow) pb-[max(0.75rem,var(--safe-bottom))]`}>
+      <Button variant="outline" className="min-h-12 flex-1 px-2" disabled={index === 0 || answerPending} onClick={goPrevious}>前の問題</Button>
+      {showNext && <Button variant="primary" className="min-h-12 flex-1 px-2" disabled={answerPending} onClick={() => goNext(revealed && topicContinuation ? "explanation_footer" : "quiz_navigation")}>{revealed || isLastQuestion ? nextLabel : "次の問題"}</Button>}
     </nav>
   );
 
@@ -475,10 +518,21 @@ function ScoredQuizPlayer({
           key={question.id}
           question={question}
           defaultOpen={revealed}
+          showExplanation={!explanationDestinations}
           onReveal={open => updateAnswer({ revealed: open })}
-          onNext={!onPrevious || revealed ? goNext : undefined}
+          onNext={!explanationDestinations && !topicContinuation && (!onPrevious || revealed) ? () => goNext("explanation_footer") : undefined}
           nextLabel={nextLabel}
         />}
+        {!answerPending && explanationDestinations && <>
+          <section aria-label="解説" className="rounded-2xl border border-border bg-card p-5">
+            <Markdown>{displayQuestionExplanation(question, question.explanation)}</Markdown>
+          </section>
+          <ExplanationContinuation destinations={explanationDestinations} questionId={question.id} exam={question.exam} onNavigate={recordExplanation} />
+        </>}
+        {!answerPending && revealed && !explanationDestinations && topicContinuation && (
+          <ExplanationContinuation topic={topicContinuation} questionId={question.id} exam={question.exam}
+            onNext={() => goNext("explanation_footer")} nextLabel={nextLabel} onNavigate={recordExplanation} />
+        )}
         {renderNavigation(!revealed)}
       </main>
     );
@@ -495,7 +549,9 @@ function ScoredQuizPlayer({
         </div>
         <section aria-label="解説" className="space-y-4 rounded-2xl border border-border bg-card p-5">
           <Markdown>{displayQuestionExplanation(question, question.explanation)}</Markdown>
-          <Button onClick={goNext} className="min-h-11">{nextLabel}</Button>
+          {explanationDestinations
+            ? <ExplanationContinuation destinations={explanationDestinations} questionId={question.id} exam={question.exam} onNavigate={recordExplanation} />
+            : <Button onClick={() => goNext("explanation_footer")} className="min-h-11">{nextLabel}</Button>}
         </section>
         {renderNavigation(false)}
       </main>
@@ -512,11 +568,12 @@ function ScoredQuizPlayer({
     ? isCompleteSelectionCorrect(question.answer, picked, requiredSelections, question.acceptedAnswerCombinations)
     : isAcceptedAnswer(question.answer, selected);
   const selectionLabel = native ? nativeBResult?.slotResults.map((slot) => `${slot.label}: ${slot.selectedCandidateId ?? "未回答"}`).join(" / ") : ordering ? (orderedSelected?.filter(Boolean).join("→")) : numeric ? numericSelected : multiSelect ? (picked.length > 0 ? formatSelection(picked) : undefined) : selected;
+  const accuracy = stats.answered > 0 ? Math.round((stats.correct / stats.answered) * 100) : null;
 
   return (
     <div className="p3-page p3-quiz flex min-h-[calc(100dvh-3.5rem)] flex-col bg-background" data-revealed={revealed || undefined}>
       <div role="region" aria-label="クイズナビゲーション" className="sticky top-0 z-20 flex flex-col border-b border-border bg-card">
-        <div className="flex items-center gap-2 px-3 py-2 sm:py-2.5">
+        <div className="mx-auto flex w-full max-w-2xl flex-wrap items-center gap-x-2 gap-y-1 px-3 sm:py-2">
           <Button
             variant="ghost"
             size="icon"
@@ -526,8 +583,8 @@ function ScoredQuizPlayer({
           >
             <ArrowLeft aria-hidden="true" className="h-5 w-5" />
           </Button>
-          {!onFinish && <div className="text-sm font-medium text-zinc-700 dark:text-zinc-300">モード: {quizModeLabel(mode)}</div>}
-          <div className="ml-auto flex items-center gap-2 text-sm font-medium text-zinc-700 sm:gap-3 dark:text-zinc-300">
+          {!onFinish && <div className="text-sm font-medium text-foreground">モード: {quizModeLabel(mode)}</div>}
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-sm font-medium text-foreground sm:gap-x-3">
             {combo >= 2 && <ComboCounter combo={combo} />}
             <span
               className="flex items-center gap-1"
@@ -536,23 +593,19 @@ function ScoredQuizPlayer({
               <Timer aria-hidden="true" className="h-4 w-4" />
               <span aria-hidden="true" className="tabular-nums">{formatElapsed(elapsed)}</span>
             </span>
-            <span
-              aria-label={`過去問の正答 ${stats.correct} / 回答済み ${stats.answered}${
-                stats.answered > 0
-                  ? `（正答率 ${Math.round((stats.correct / stats.answered) * 100)}%）`
-                  : ""
-              }`}
-              className="tabular-nums"
-            >
-              <span aria-hidden="true">
-                過去問 {stats.correct}/{stats.answered}
-                {stats.answered > 0 && (
-                  <span className="ml-1 text-xs text-zinc-500 dark:text-zinc-400">
-                    ({Math.round((stats.correct / stats.answered) * 100)}%)
+            {!answerPending && (accuracy !== null ? (
+              <span
+                aria-label={`過去問の正答 ${stats.correct} / 回答済み ${stats.answered}（正答率 ${accuracy}%）`}
+                className="tabular-nums"
+              >
+                <span aria-hidden="true">
+                  過去問 {stats.correct}/{stats.answered}
+                  <span className="ml-1 text-xs text-muted-foreground">
+                    ({accuracy}%)
                   </span>
-                )}
+                </span>
               </span>
-            </span>
+            ) : <span>未回答</span>)}
           </div>
         </div>
         <div
@@ -562,7 +615,7 @@ function ScoredQuizPlayer({
           aria-valuemin={1}
           aria-valuemax={total}
           aria-valuetext={`${index + 1}問目 / 全${total}問`}
-          className="p3-quiz-progress h-2 bg-muted"
+          className="p3-quiz-progress h-1 bg-muted"
         >
           <div
             className="h-full bg-primary motion-safe:transition-all motion-safe:duration-300"
@@ -571,10 +624,9 @@ function ScoredQuizPlayer({
         </div>
       </div>
 
-      <div className="mx-3 mt-2 sm:mx-6"><WeakMark id={question.id} /></div>
       <div className="flex flex-1">
         <main aria-label="問題と解説"
-          className="min-w-0 w-full flex-1 px-3 pb-12 pt-3 sm:px-6"
+          className="min-w-0 w-full flex-1 px-3 pb-[calc(5rem+var(--safe-bottom))] pt-2 sm:px-6"
           onTouchStart={onTouchStart}
           onTouchMove={event => {
             if (touchStart.current && (event.touches.length !== 1 || Math.abs(event.touches[0].clientY - touchStart.current.y) > 30)) touchStart.current = null;
@@ -585,12 +637,14 @@ function ScoredQuizPlayer({
             if (Date.now() < suppressClickUntil.current) { event.preventDefault(); event.stopPropagation(); }
           }}
         >
-          <div ref={questionStartRef} tabIndex={-1} className="relative mx-auto max-w-2xl scroll-mt-24 space-y-4 outline-none">
-            <QuestionCard
-              illustrated
-              question={question}
-              progress={{ current: index, total }}
-            />
+          <div ref={questionStartRef} tabIndex={-1} className="relative mx-auto max-w-2xl scroll-mt-24 space-y-2 outline-none sm:space-y-4">
+            <div data-quiz-question>
+              <QuestionCard
+                illustrated
+                question={question}
+                progress={{ current: index, total }}
+              />
+            </div>
 
             {question.acceptedAnswerCombinations && !revealed && (
               <Button className="min-h-11 min-w-11 h-auto whitespace-normal py-2.5" disabled={answerPending || picked.length < 1 || picked.length > requiredSelections}
@@ -604,7 +658,7 @@ function ScoredQuizPlayer({
               </p>
             )}
             {native ? (
-              <NativeBAnswerInput initialValue={nativeBResult ? Object.fromEntries(nativeBResult.slotResults.map(slot => [slot.label, slot.selectedCandidateId ?? ""])) : undefined} key={question.id} data={question.nativeB!} displayedImageUrls={question.imageUrls} disabled={revealed || answerPending} onAnswer={onNativeBAnswer} />
+              <NativeBAnswerInput initialValue={nativeBResult ? Object.fromEntries(nativeBResult.slotResults.map(slot => [slot.label, slot.selectedCandidateId ?? ""])) : undefined} key={question.id} data={question.nativeB!} displayedImageUrls={question.imageUrls} imageSizes={question.figureDimensions} disabled={revealed || answerPending} onAnswer={onNativeBAnswer} />
             ) : ordering ? (
               <OrderingAnswerInput initialValue={orderedSelected} key={question.id} question={question} disabled={revealed || answerPending} onAnswer={onOrderingAnswer} />
             ) : numeric ? (
@@ -618,11 +672,14 @@ function ScoredQuizPlayer({
                 getChoiceKeys(question.choices).map((key, idx) => (
                   <ChoiceButton
                     key={key}
+                    paper
                     choiceKey={key}
                     displayLabel={choiceDisplayLabel(question, key)}
                     text={question.choices![key]!}
                     imageUrl={question.choiceImageUrls?.[key]}
                     imageAlt={choiceImageAlt(question, key)}
+                    imageExam={question.exam}
+                    imageDimensions={question.figureDimensions?.[question.choiceImageUrls?.[key] ?? ""]}
                     revealed={revealed}
                     selected={multiSelect ? picked.includes(key) : selected === key}
                     correct={isAcceptedAnswer(question.answer, key)}
@@ -647,17 +704,22 @@ function ScoredQuizPlayer({
                 it invisible, out of flow and inert until the explicit answer. */}
             {(revealed || preparedExplanationId === question.id) && (
               <div key={`explanation:${question.id}`} ref={answerResultRef} tabIndex={-1} aria-hidden={!revealed} inert={!revealed}
-                className={`scroll-mt-24 space-y-4 outline-none${revealed ? " k-reveal" : " invisible pointer-events-none absolute inset-x-0 top-0 h-0 overflow-hidden"}`} aria-label="解答結果">
+                className={`scroll-mt-24 space-y-4 outline-none${revealed ? "" : " invisible pointer-events-none absolute inset-x-0 top-0 h-0 overflow-hidden"}`} aria-label="解答結果">
                 <ExplanationCard
                   question={question}
                   nativeBResult={nativeBResult}
                   selected={selectionLabel}
                   isCorrect={isCorrect}
-                  onNext={goNext}
+                  onNext={() => goNext("explanation_footer")}
                   nextLabel={nextLabel}
+                  continuation={explanationDestinations ? { destinations: explanationDestinations, onNavigate: recordExplanation } : undefined}
+                  topic={topicContinuation}
+                  onTopicNavigate={recordExplanation}
+                  explanationEndRef={explanationEndRef}
+                  navigation={revealed && !native && !explanationDestinations ? renderNavigation(true, true) : undefined}
                 />
                 {revealed && <AnswerStudyShare moment={moment} id={question.id} path={questionPagePath(question)} title={questionShareTitle(question.question)} />}
-                <span ref={explanationEndRef} aria-hidden="true" className="block h-px" />
+                {revealed && (native || explanationDestinations) && renderNavigation(false, true)}
               </div>
             )}
 
@@ -672,7 +734,7 @@ function ScoredQuizPlayer({
       </div>
 
 
-      {renderNavigation(!revealed)}
+      {!revealed && renderNavigation(true, true)}
 
       {!quiet && burst && <FireworksBurst
         active
@@ -763,7 +825,8 @@ export function QuizCompleteScreen({
 }) {
   const resultHeadingRef = React.useRef<HTMLHeadingElement>(null);
   React.useEffect(() => { resultHeadingRef.current?.focus({ preventScroll: true }); resultHeadingRef.current?.scrollIntoView?.({ block: "center", behavior: "instant" }); }, []);
-  const accuracy = stats.answered > 0 ? Math.round((stats.correct / stats.answered) * 100) : 0;
+  const hasScore = stats.answered > 0;
+  const accuracy = hasScore ? Math.round((stats.correct / stats.answered) * 100) : 0;
 
   React.useEffect(() => {
     posthogCapture("quiz_completed", {
@@ -783,23 +846,25 @@ export function QuizCompleteScreen({
       <div className="w-full max-w-md rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-8">
         <div className="mb-6 text-center">
           <ChihuahuaMascot pose="celebrate" size={100} className="mx-auto mb-2" />
-          <h1 ref={resultHeadingRef} tabIndex={-1} className="text-2xl font-bold text-zinc-900 outline-none dark:text-zinc-50">{showBatchScore ? <>{stats.answered}問中{stats.correct}問正解</> : "クイズ完了！"}</h1>
-          {!showBatchScore && <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          <h1 ref={resultHeadingRef} tabIndex={-1} className="text-2xl font-bold text-zinc-900 outline-none dark:text-zinc-50">{showBatchScore && hasScore ? <>{stats.answered}問中{stats.correct}問正解</> : "クイズ完了！"}</h1>
+          {!hasScore ? <p className="mt-1 text-sm text-muted-foreground">回答した問題はありません</p> : !showBatchScore && <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             {accuracy >= 80 ? "素晴らしい！" : accuracy >= 60 ? "いい調子です！" : "次は満点を狙おう！"}
           </p>}
         </div>
 
-        <div className="mb-6 grid grid-cols-3 gap-2 text-center sm:gap-3">
-          <div className="flex flex-col items-center rounded-2xl bg-sky-50 p-3 dark:bg-sky-950/30">
-            <ProgressRing value={accuracy} size={56} strokeWidth={5} className="text-sky-600 dark:text-sky-400">
-              <span className="text-base font-bold tabular-nums">{accuracy}%</span>
-            </ProgressRing>
-            <div className="text-xs text-zinc-500 dark:text-zinc-400">正答率</div>
-          </div>
-          <div className="rounded-2xl bg-zinc-100 p-3 dark:bg-zinc-800">
-            <div className="text-xl font-bold tabular-nums text-zinc-800 sm:text-2xl dark:text-zinc-100">{stats.correct}/{stats.answered}</div>
-            <div className="text-xs text-zinc-500 dark:text-zinc-400">正解数</div>
-          </div>
+        <div className={`mb-6 grid gap-2 text-center sm:gap-3 ${hasScore ? "grid-cols-3" : "grid-cols-1"}`}>
+          {hasScore && <>
+            <div className="flex flex-col items-center rounded-2xl bg-sky-50 p-3 dark:bg-sky-950/30">
+              <ProgressRing value={accuracy} size={56} strokeWidth={5} className="text-sky-600 dark:text-sky-400">
+                <span className="text-base font-bold tabular-nums">{accuracy}%</span>
+              </ProgressRing>
+              <div className="text-xs text-zinc-500 dark:text-zinc-400">正答率</div>
+            </div>
+            <div className="rounded-2xl bg-zinc-100 p-3 dark:bg-zinc-800">
+              <div className="text-xl font-bold tabular-nums text-zinc-800 sm:text-2xl dark:text-zinc-100">{stats.correct}/{stats.answered}</div>
+              <div className="text-xs text-zinc-500 dark:text-zinc-400">正解数</div>
+            </div>
+          </>}
           <div className="rounded-2xl bg-zinc-100 p-3 dark:bg-zinc-800">
             <div className="text-xl font-bold tabular-nums text-zinc-800 sm:text-2xl dark:text-zinc-100">{`${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, "0")}`}</div>
             <div className="text-xs text-zinc-500 dark:text-zinc-400">経過時間</div>

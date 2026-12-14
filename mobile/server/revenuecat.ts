@@ -30,6 +30,14 @@ const subscriberSchema = z.object({ subscriber: z.object({
 }) });
 type StoreConfig = { entitlement: string; productId: string; environment: string };
 export type AppStoreAccessScope = "web" | "app";
+
+function accessPolicy(c: ReturnType<typeof mobileConfig>, userId: string, scope: AppStoreAccessScope, now: number) {
+  if (scope === "web") return { environment: "PRODUCTION", sandboxUntil: 0 };
+  if (c.environment === "SANDBOX") return { environment: "SANDBOX", sandboxUntil: Infinity };
+  const sandboxUntil = c.sandboxAccessUntil?.(userId, now) ?? 0;
+  return { environment: sandboxUntil > now ? "APP_STORE" : "PRODUCTION", sandboxUntil };
+}
+
 const UNEXPECTED_SUBSCRIBER_RESPONSE = "mobile_verification_unexpected_response";
 function parseSubscriber(body: unknown) {
   const parsed = subscriberSchema.safeParse(body);
@@ -100,14 +108,45 @@ async function fetchSubscriber(appUserId: string, apiKey: string, transport: typ
   return parseSubscriber(body);
 }
 
-/** Read-only lookup for callers that hold the billing lock. */
+// The subscriber document has one entry per product. A Sandbox entry cannot
+// revoke or extend a previously verified production period for that product.
+function retainedProduction(account: Pick<AccountRow, "productionExpiresAt" | "checkedAt">, subscriber: Subscriber | null, productId: string, now: number) {
+  const sub = subscriber?.subscriptions[productId];
+  return sub?.store === "app_store" && sub.is_sandbox && account.checkedAt
+    && account.productionExpiresAt && account.productionExpiresAt.getTime() > now ? account.productionExpiresAt : null;
+}
+
+async function accountForUser(userId: string) {
+  const [account] = await prisma.$queryRawUnsafe<AccountRow[]>('SELECT * FROM "MobileRevenueCatAccount" WHERE "userId"=$1', userId);
+  return account;
+}
+
+/** Callers hold the billing lock. Never start a duplicate-purchase audit here. */
 export async function readAppStorePurchaseStatus(userId: string, mode: Realm): Promise<AppStorePurchaseState> {
-  const [account] = await prisma.$queryRawUnsafe<Pick<AccountRow, "appUserId">[]>(
-    'SELECT "appUserId" FROM "MobileRevenueCatAccount" WHERE "userId"=$1', userId);
-  if (!account) return null;
-  const c = requireMobileReady();
-  const subscriber = await fetchSubscriber(account.appUserId, c.apiKey, fetch);
-  return subscriber === null ? null : purchaseStateForSubscriber(subscriber, { ...c, environment: mode === "stripe-live" ? "PRODUCTION" : "SANDBOX" }, Date.now());
+  let account = await accountForUser(userId);
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (!account) return null;
+    const c = requireMobileReady();
+    const subscriber = await fetchSubscriber(account.appUserId, c.apiKey, fetch);
+    if (mode !== "stripe-live") {
+      return subscriber && purchaseStateForSubscriber(subscriber, { ...c, environment: "SANDBOX" }, Date.now());
+    }
+    // A webhook may have revoked or restored the purchase during the lookup.
+    const latest = await accountForUser(userId);
+    if (!latest) return null;
+    if (account.appUserId !== latest.appUserId || account.checkedAt?.getTime() !== latest.checkedAt?.getTime()) {
+      account = latest;
+      continue;
+    }
+    const now = Date.now();
+    if (retainedProduction(latest, subscriber, c.productId, now)) return "active";
+    const state = subscriber && purchaseStateForSubscriber(subscriber, { ...c, environment: "PRODUCTION" }, now);
+    if (state === "active" || !latest.productionExpiresAt || latest.productionExpiresAt.getTime() <= now) return state;
+    // A confirmed loss of access must also invalidate the cached paid period.
+    if (await writeSnapshot(latest, { expiresAt: null, productionExpiresAt: null, sandboxExpiresAt: null }, now)) return state;
+    account = await accountForUser(userId);
+  }
+  throw new BillingError("mobile_verification_unavailable", 503);
 }
 
 export async function appStorePurchaseStatus(userId: string, requireVerification = false, scope: AppStoreAccessScope = "app"): Promise<AppStorePurchaseState> {
@@ -117,11 +156,10 @@ export async function appStorePurchaseStatus(userId: string, requireVerification
   for (let attempt = 0; attempt < 4; attempt++) {
     const account = await ensureRevenueCatAccount(userId);
     const subscriber = await fetchSubscriber(account.appUserId, c.apiKey, fetch), now = Date.now();
-    if (subscriber === null) return null;
-    const state = purchaseStateForSubscriber(subscriber, scope === "app" ? c : { ...c, environment: "PRODUCTION" }, now);
-    if (state !== "active") return state;
-    // Expose newly approved access before returning an active purchase, even
-    // if Apple's notification has yet to reach RevenueCat's webhook.
+    const { environment } = accessPolicy(c, userId, scope, now);
+    const state = environment !== "SANDBOX" && retainedProduction(account, subscriber, c.productId, now)
+      ? "active" : subscriber && purchaseStateForSubscriber(subscriber, { ...c, environment }, now);
+    // Fence revocations and approvals alike, even before the webhook arrives.
     if (await saveRevenueCatSnapshot(account, subscriber, c, now)) return state;
   }
   throw new BillingError("mobile_verification_unavailable", 503);
@@ -136,31 +174,53 @@ interface AccountRow {
 }
 export async function ensureRevenueCatAccount(userId: string) {
   const c = requireMobileReady(), appUserId = appUserIdentity(userId, c.identitySecret);
-  const read = () => prisma.$queryRawUnsafe<AccountRow[]>('SELECT * FROM "MobileRevenueCatAccount" WHERE "userId"=$1', userId);
   // Practice revalidates the persisted snapshot on every check. Existing
   // accounts need no write; the first creation remains safe across requests.
-  let rows = await read();
-  if (!rows[0]) {
+  let account = await accountForUser(userId);
+  if (!account) {
     await prisma.$executeRawUnsafe('INSERT INTO "MobileRevenueCatAccount" ("userId", "appUserId") VALUES ($1,$2) ON CONFLICT ("userId") DO NOTHING', userId, appUserId);
-    rows = await read();
+    account = await accountForUser(userId);
   }
-  if (rows[0]?.appUserId !== appUserId) throw new BillingError("mobile_identity_conflict", 503);
-  return rows[0];
+  if (account?.appUserId !== appUserId) throw new BillingError("mobile_identity_conflict", 503);
+  return account;
 }
-async function saveRevenueCatSnapshot(before: AccountRow, subscriber: Subscriber | null, c: StoreConfig, now: number, retryOverlapAudit = false) {
-  const productionExpiresAt = subscriber ? accessExpiration(subscriber, { ...c, environment: "PRODUCTION" }, now) : null;
-  const sandboxExpiresAt = subscriber ? accessExpiration(subscriber, { ...c, environment: "SANDBOX" }, now) : null;
-  const expiresAt = subscriber ? accessExpiration(subscriber, c, now) : null;
+type StoreExpiries = Pick<AccountRow, "productionExpiresAt" | "sandboxExpiresAt">;
+
+function permittedExpiry(row: StoreExpiries, policy: ReturnType<typeof accessPolicy>, now: number) {
+  const production = policy.environment === "SANDBOX" ? null : row.productionExpiresAt;
+  if (production && production.getTime() > now) return production;
+  if (policy.sandboxUntil > now && row.sandboxExpiresAt) {
+    return new Date(Math.min(row.sandboxExpiresAt.getTime(), policy.sandboxUntil));
+  }
+  return production;
+}
+
+async function saveRevenueCatSnapshot(before: AccountRow, subscriber: Subscriber | null, c: ReturnType<typeof mobileConfig>, now: number, retryOverlapAudit = false) {
+  const expiry = (environment: string) => {
+    const date = subscriber && accessExpiration(subscriber, { ...c, environment }, now);
+    return date ? new Date(date) : null;
+  };
+  const productionExpiresAt = expiry("PRODUCTION") ?? retainedProduction(before, subscriber, c.productId, now);
+  const sandboxExpiresAt = expiry("SANDBOX");
+  // Store receipt dates independently of the current tester list. The legacy
+  // column records the verified period, never permission to use it.
+  const expiresAt = c.environment === "SANDBOX" ? sandboxExpiresAt : productionExpiresAt ?? sandboxExpiresAt;
+  const saved = await writeSnapshot(before, { expiresAt, productionExpiresAt, sandboxExpiresAt }, now);
+  if (saved && (productionExpiresAt || sandboxExpiresAt)) {
+    await auditDuplicatePurchases(saved.userId, { retryOnFailure: retryOverlapAudit });
+  }
+  return saved;
+}
+
+async function writeSnapshot(before: AccountRow, dates: StoreExpiries & { expiresAt: Date | null }, now: number) {
+  const { expiresAt, productionExpiresAt, sandboxExpiresAt } = dates;
   const checkedAt = new Date(Math.max(now, (before.checkedAt?.getTime() ?? 0) + 1));
   // Fence concurrent refreshes, including two that finish in the same ms.
   const [saved] = await prisma.$queryRawUnsafe<AccountRow[]>(`UPDATE "MobileRevenueCatAccount"
     SET "expiresAt"=$2, "checkedAt"=$3, "productionExpiresAt"=$4, "sandboxExpiresAt"=$5
     WHERE "appUserId"=$1 AND "userId"=$7 AND "checkedAt" IS NOT DISTINCT FROM $6::timestamptz
-    RETURNING "userId","appUserId","expiresAt","checkedAt","productionExpiresAt","sandboxExpiresAt"`, before.appUserId, expiresAt ? new Date(expiresAt) : null, checkedAt,
-  productionExpiresAt ? new Date(productionExpiresAt) : null, sandboxExpiresAt ? new Date(sandboxExpiresAt) : null, before.checkedAt, before.userId);
-  if (saved && (productionExpiresAt || sandboxExpiresAt)) {
-    await auditDuplicatePurchases(saved.userId, { retryOnFailure: retryOverlapAudit });
-  }
+    RETURNING "userId","appUserId","expiresAt","checkedAt","productionExpiresAt","sandboxExpiresAt"`, before.appUserId, expiresAt, checkedAt,
+  productionExpiresAt, sandboxExpiresAt, before.checkedAt, before.userId);
   return saved;
 }
 
@@ -178,8 +238,8 @@ export async function refreshRevenueCat(appUserId: string, { transport = fetch, 
 }
 type AccessOptions = { scope?: AppStoreAccessScope; fresh?: boolean; allowStoredStudyAccess?: boolean };
 
-function needsStoreClassification(row: AccountRow, scope: AppStoreAccessScope) {
-  return scope === "web" && !!row.expiresAt && !row.productionExpiresAt && !row.sandboxExpiresAt;
+function needsStoreClassification(row: AccountRow) {
+  return !!row.expiresAt && !row.productionExpiresAt && !row.sandboxExpiresAt;
 }
 
 export async function revenueCatAccess(userId: string, { scope = "web", fresh = false, allowStoredStudyAccess = false }: AccessOptions = {}) {
@@ -188,10 +248,16 @@ export async function revenueCatAccess(userId: string, { scope = "web", fresh = 
   const account = await ensureRevenueCatAccount(userId);
   const now = Date.now();
   const checkedAt = account.checkedAt?.getTime() ?? 0;
-  const expiresForScope = (row: AccountRow) => scope === "app" ? row.expiresAt : row.productionExpiresAt;
-  const expiresAt = expiresForScope(account);
+  const expiresForScope = (row: AccountRow, at = Date.now()) =>
+    permittedExpiry(row, accessPolicy(config, userId, scope, at), at);
+  // A legacy writer could revoke or shorten just the app period. Resolve the
+  // conflicting dates with RevenueCat before relying on the Sandbox receipt.
+  const conflictingSandbox = (row: AccountRow, expiry: Date | null) =>
+    !!expiry && !row.productionExpiresAt && (!row.expiresAt || row.expiresAt < expiry);
+  const expiresAt = expiresForScope(account, now);
   if (!fresh && account.checkedAt && now - checkedAt <= 60_000
-    && !needsStoreClassification(account, scope) && (!expiresAt || expiresAt.getTime() > now)) {
+    && !needsStoreClassification(account) && !conflictingSandbox(account, expiresAt)
+    && (!expiresAt || expiresAt.getTime() > now)) {
     return expiresAt ? { ...account, expiresAt } : null;
   }
 
@@ -204,15 +270,17 @@ export async function revenueCatAccess(userId: string, { scope = "web", fresh = 
         || /^mobile_verification_unavailable_(429|5\d\d)$/.test(error.code)));
     if (fresh || !temporary) throw error;
     if (!allowStoredStudyAccess) {
-      if (needsStoreClassification(account, scope)) throw new BillingError(MEMBERSHIP_CHECK_PENDING, 503);
+      if (needsStoreClassification(account)) throw new BillingError(MEMBERSHIP_CHECK_PENDING, 503);
       throw error;
     }
     // Re-read after a failed lookup because a concurrent refresh may have changed the snapshot.
     row = await ensureRevenueCatAccount(userId);
-    if (needsStoreClassification(row, scope) || !row.checkedAt
-      || (!expiresForScope(row) && row.checkedAt.getTime() <= checkedAt)) {
+    const stored = expiresForScope(row);
+    if (needsStoreClassification(row) || !row.checkedAt
+      || ((!stored || conflictingSandbox(row, stored)) && row.checkedAt.getTime() <= checkedAt)) {
       throw new BillingError(MEMBERSHIP_CHECK_PENDING, 503);
     }
+    if (conflictingSandbox(row, stored)) return null;
   }
   const verifiedExpiry = row && expiresForScope(row);
   if (!row || (verifiedExpiry && verifiedExpiry.getTime() <= Date.now())) {

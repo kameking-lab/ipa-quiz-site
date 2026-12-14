@@ -4,7 +4,7 @@ import { sendSlackMessage } from "@/lib/notify/slack";
 
 // Characterization tests for the shared Slack Incoming Webhook sender used to
 // forward inbound user signals (feedback / comments / ratings / contact).
-// Contract: NEVER throws, returns a boolean, posts {text} as JSON; when the
+// Contract: NEVER throws, returns a boolean, posts {text} by default; when the
 // webhook URL is unset it logs (not silently lost) and returns false.
 
 function mockFetch(handler: (input: string | URL, init?: RequestInit) => Promise<Response>) {
@@ -66,5 +66,48 @@ describe("sendSlackMessage", () => {
       throw new Error("aborted");
     });
     await expect(sendSlackMessage("x")).resolves.toBe(false);
+  });
+
+  describe("plain_text", () => {
+    const options = { format: "plain_text", summary: "問い合わせを受け付けました" } as const;
+
+    it.each([
+      ["あ".repeat(2995), "&", "&amp;"],
+      ["あ".repeat(2996), "&", "&amp;"],
+      ["あ".repeat(2999), "😀", "😀"],
+      ["あ".repeat(2997), "👩‍💻", "👩‍💻"],
+      ["あ".repeat(2999), "\r\n", "\r\n"],
+    ])("preserves a complete character at the block boundary (#%#)", async (prefix, symbol, encoded) => {
+      vi.stubEnv("SLACK_WEBHOOK_URL", "https://hooks.slack.test/abc");
+      const fetchMock = mockFetch(async () => new Response("ok"));
+      const suffix = "<>&lt;\n終";
+      const tail = "&lt;&gt;&amp;lt;\n終";
+      const parts = prefix.length + encoded.length === 3000
+        ? [prefix + encoded, tail]
+        : [prefix, encoded + tail];
+
+      expect(await sendSlackMessage(prefix + symbol + suffix, options)).toBe(true);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toEqual({
+        text: options.summary,
+        unfurl_links: false,
+        unfurl_media: false,
+        blocks: parts.map((text) => ({ type: "section", text: { type: "plain_text", emoji: false, text } })),
+      });
+    });
+
+    it("returns false on failure without logging the body", async () => {
+      const fetchMock = mockFetch(async () => new Response("no", { status: 500 }));
+      vi.stubEnv("SLACK_WEBHOOK_URL", "");
+      const body = "テスト用の本文";
+      await expect(sendSlackMessage(body, options)).resolves.toBe(false);
+      expect(fetchMock).not.toHaveBeenCalled();
+      vi.stubEnv("SLACK_WEBHOOK_URL", "https://hooks.slack.test/abc");
+      await expect(sendSlackMessage(body, options)).resolves.toBe(false);
+      fetchMock.mockRejectedValueOnce(new Error(body));
+      await expect(sendSlackMessage(body, options)).resolves.toBe(false);
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toContain(body);
+    });
   });
 });

@@ -23,7 +23,7 @@ export const PM_QUESTIONS_2012_AUTUMN_AM1: Question[] = [
       "エ": "S-(A∩B)"
     },
     "answer": "ア",
-    "explanation": "問題文の「A∩B」に等しいものがアであると指示されているため、これは設問が「A-B」に等しいものを問うていると解釈できます。アのA-Bは、集合Aから集合Bの要素を除いた差集合を直接的に表すため、この解釈のもとで正解となります。",
+    "explanation": "IPAの原本が問うのは、AとBの両方の補集合の積、つまり「AにもBにも属さない要素の集合」です。公式正答のアもAに補集合の上線が付き、「Aに属さない要素からBに属する要素を除く」と読むので、同じ集合になります。掲載文では補集合の上線が欠けています。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2012h-6_2/2012h-6a_pm_am1_qs.pdf",
     "license": "IPA-public"

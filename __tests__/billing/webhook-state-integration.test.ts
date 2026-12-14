@@ -18,6 +18,8 @@ vi.mock("@/lib/billing/runtime", async () => {
 import { POST } from "@/app/api/billing/webhook/route";
 import { BillingService as Service } from "@/lib/billing/service";
 import { effectiveRefundJPY } from "@/lib/billing/finance";
+import { eventDigest } from "@/lib/billing/signature";
+import { acceptedStreams, rejectedStreams, streamedNotification, type StreamCase } from "./notification-stream";
 import { fixture } from "./stripe-fixture";
 
 const secret = "whsec_public_offline_fixture_not_a_credential";
@@ -51,6 +53,13 @@ async function deliver(value: ReturnType<typeof event>) {
   }));
 }
 const status = () => service.status("alice", f.purchase.id);
+function streamedPayment(options: StreamCase) {
+  const stream = streamedNotification(event("checkout.session.completed", "evt_stream"), options);
+  const t = Math.floor(Date.now() / 1000);
+  const sig = createHmac("sha256", secret).update(`${t}.`).update(stream.raw).digest("hex");
+  stream.request.headers.set("stripe-signature", `t=${t},v1=${sig}`);
+  return stream;
+}
 function unpaid(state = "processing") {
   f.session.payment_status = "unpaid"; f.intent.status = state; f.intent.amount_received = 0;
 }
@@ -60,6 +69,30 @@ function paid() {
 }
 
 describe("offline signed HTTP handler + Stripe adapter + service integration (no Stripe/DB connection)", () => {
+  it.each(acceptedStreams)("verifies split bytes and deduplicates retries %j", async options => {
+    const { request, raw } = streamedPayment(options);
+    expect((await POST(request)).status).toBe(200);
+    expect(f.store.events.get("stripe-test:evt_stream")?.digest).toBe(eventDigest(raw));
+    const deadline = (await status()).expiresAt;
+    expect((await POST(streamedPayment(options).request)).status).toBe(200);
+    expect(f.store.events.size).toBe(1);
+    expect(await status()).toMatchObject({ entitled: true, expiresAt: deadline });
+  });
+
+  it.each(rejectedStreams)("stops on $name without changing payment state", async options => {
+    const { request, pull, cancel } = streamedPayment(options);
+    const response = await POST(request);
+    expect(response.status).toBe(options.status);
+    if (options.status === 413) expect(await response.json()).toEqual({ error: "event_too_large" });
+    expect(pull).toHaveBeenCalledTimes(options.pulls);
+    expect(cancel).toHaveBeenCalledTimes(options.end === "error" ? 0 : 1);
+    expect(request.body?.locked).toBe(false);
+    expect(f.fetcher).not.toHaveBeenCalled();
+    expect(f.store.events.size).toBe(0);
+    expect(f.store.finances.size).toBe(0);
+    expect(await status()).toMatchObject({ entitled: false, purchase: { status: "pending" } });
+  });
+
   it("refund-first then older paid notification and duplicate never reopen or multiply money", async () => {
     const oldPaid = event("checkout.session.completed", "evt_old_paid", 1793015900);
     f.refund.status = "succeeded"; f.refunds.push({ ...f.refund });

@@ -7,9 +7,8 @@ const { streamChat } = vi.hoisted(() => ({ streamChat: vi.fn() }));
 vi.mock("@/lib/copilot/gemini-flash38", () => ({
   createCopilotGeminiProvider: () => ({ name: "gemini", streamChat }),
 }));
-vi.mock("@/lib/ai/provider", async importOriginal => ({
-  ...await importOriginal<typeof import("@/lib/ai/provider")>(),
-  getProvider: async () => ({ name: "mock", streamChat }),
+vi.mock("@/lib/ai/providers/mock", () => ({
+  createMockProvider: () => ({ name: "mock", streamChat }),
 }));
 vi.mock("@/lib/ai/normal-use-server", () => ({ checkAiNormalUse: async () => ({ ok: true }) }));
 vi.mock("@/lib/monitoring/sentry", () => ({ captureException: vi.fn() }));
@@ -88,7 +87,10 @@ async function request(route: typeof routes[number]) {
 function installKv(settle: () => Promise<Response>) {
   vi.stubGlobal("fetch", vi.fn(async (_url: string, init?: RequestInit) => {
     const command = JSON.parse(String(init?.body));
-    if (String(command[1]).includes("SEC1_RESERVE")) return Response.json({ result: [1, String(Number(command[5]) + 1)] });
+    if (String(command[1]).includes("SEC1_RESERVE")) {
+      const amount = Number(command[3 + Number(command[2])]);
+      return Response.json({ result: [1, String(amount + 1)] });
+    }
     expect(String(command[1])).toContain("SEC1_SETTLE");
     return settle();
   }));

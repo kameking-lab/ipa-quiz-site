@@ -1,11 +1,14 @@
 "use client";
 
-import { Suspense, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { PracticeLoading } from "@/components/quiz/PracticeTransition";
 import { PracticeSessionTabs } from "@/components/quiz/PracticeSessionTabs";
 import Link from "@/components/navigation/IntentLink";
 import { PACKED_POOL_SUFFIX, parseQuizPoolQuery, QUIZ_POOL_PATH, QUIZ_POOL_YEARS, quizPoolSources, quizPoolVariant, selectQuizPool, type QuizPoolIndex } from "@/lib/questions/quiz-pool-index";
+import { canonicalExamCode } from "@/lib/questions/exam-aliases";
+import { indexedTopicContinuation } from "@/lib/questions/question-topic-practice";
+import type { Question } from "@/lib/questions/types";
 import { QuizSession } from "./QuizSession";
 
 type QuizRenderer = typeof import("@/components/quiz/QuizPlayer").QuizPlayer;
@@ -119,6 +122,11 @@ function QuizSelection({ selection, question, revision, billingGateEnabled, Play
   const query = useMemo(() => parseQuizPoolQuery(new URLSearchParams(selection)), [selection]);
   const pools = useMemo(() => quizPoolSources(query), [query]);
   const variant = useMemo(() => quizPoolVariant(new URLSearchParams(selection), query.exam, QUIZ_POOL_YEARS), [selection, query.exam]);
+  const resolveTopic = useCallback(async (question: Question) => {
+    // Reuse the cache from quiz selection; filtered indexes may omit other sittings.
+    const index = await readIndex(revision, canonicalExamCode(question.exam));
+    return indexedTopicContinuation(question, Array.isArray(index) ? [] : index.rows);
+  }, [revision]);
   const [result, setResult] = useState(() => {
     if (query.redirectHref || typeof window === "undefined") return null;
     const ready = readReadyIndexes(revision, pools, variant);
@@ -178,6 +186,7 @@ function QuizSelection({ selection, question, revision, billingGateEnabled, Play
             categoryById={result.categoryById}
             wrongOnly={query.wrongOnly}
             mockResultId={query.mockResultId}
+            resolveTopic={resolveTopic}
           />
         </>
       ) : <PracticeLoading showSkeleton={false} />}

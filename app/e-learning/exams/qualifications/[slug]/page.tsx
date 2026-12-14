@@ -30,6 +30,8 @@ import { getQuestionsForExam } from "@/lib/questions/get-questions";
 import { answerInputIssue } from "@/lib/questions/answer-input";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { questionSourceEdition } from "@/lib/questions/source-label";
+import { VideoExplanations } from "@/components/youtube/VideoExplanations";
+import { listExamListeningVideos } from "@/lib/youtube/catalog";
 
 interface QualificationHubPageProps {
   params: Promise<{ slug: string }>;
@@ -37,6 +39,7 @@ interface QualificationHubPageProps {
 }
 
 interface HubPaper {
+  libraryPaperId?: string;
   subject: string;
   date: string;
   dateKind: ExamCatalogEntry["dateKind"];
@@ -55,7 +58,8 @@ async function getHubPapers(hub: QualificationHub): Promise<HubPaper[]> {
   const papers = getQualificationHubEntries(hub).flatMap((entry) => {
     const stats = getExamPaperStats(entry.id);
     return stats ? [{
-      subject: entry.subject, date: entry.date, dateKind: entry.dateKind, href: examPath(entry.id), ...stats,
+      libraryPaperId: entry.id, subject: entry.subject, date: entry.date,
+      dateKind: entry.dateKind, href: examPath(entry.id), ...stats,
     }] : [];
   });
   if (!hub.practiceExam) return papers;
@@ -115,6 +119,10 @@ export default async function QualificationHubPage({ params, searchParams }: Qua
   const papers = await selectedHubPapers(hub, searchParams);
   if (papers.length === 0) notFound();
 
+  const paperIds = new Set(papers.map((paper) => paper.libraryPaperId));
+  const videos = listExamListeningVideos(hub.slug).filter(({ libraryPaperId }) =>
+    libraryPaperId !== undefined && paperIds.has(libraryPaperId)
+  );
   const subjects = [...new Set(papers.map(paper => paper.subject))];
   const questionCount = papers.reduce((sum, paper) => sum + paper.questionCount, 0);
   const scoredCount = papers.reduce((sum, paper) => sum + paper.scoredCount, 0);
@@ -227,6 +235,8 @@ export default async function QualificationHubPage({ params, searchParams }: Qua
       </section>
 
       <ExamSourceNotes groupIds={[hub.group]} className="mt-10" />
+
+      <VideoExplanations videos={videos} />
 
       <section aria-labelledby="related-qualifications-heading" className="mt-10">
         <h2 id="related-qualifications-heading" className="text-lg font-bold">
