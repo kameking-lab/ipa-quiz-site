@@ -1,6 +1,13 @@
 import am1ChoiceExplanations from "./choice-explanations-am1.json";
 import { appendReplenishedQuestions } from "../published";
 import officialWrittenQuestions from "./official-2022-autumn-pm2.json";
+import official2011SpringAm1 from "./official-2011-spring-am1.json";
+import official2012SpringAm1 from "./official-2012-spring-am1.json";
+import official2013SpringAm1 from "./official-2013-spring-am1.json";
+import official2014SpringAm1 from "./official-2014-spring-am1.json";
+import official2015SpringAm2 from "./official-2015-spring-am2.json";
+import official2015SpringPm1 from "./official-2015-spring-pm1.json";
+import official2015SpringPm2 from "./official-2015-spring-pm2.json";
 
 import official2025AutumnPM2 from "./official-2025-autumn-pm2.json";
 
@@ -69,7 +76,14 @@ import official2018SpringPm2 from "./official-2018-spring-pm2.json";
 
 import official2018SpringPm1 from "./official-2018-spring-pm1.json";
 
-const RAW_PM_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQuestions as Question[])];
+const RAW_PM_QUESTIONS: Question[] = [
+  ...BY_YEAR_QUESTIONS,
+  ...officialWrittenQuestions as Question[],
+  ...official2011SpringAm1 as Question[],
+  ...official2012SpringAm1 as Question[],
+  ...official2013SpringAm1 as Question[],
+  ...official2014SpringAm1 as Question[],
+];
 
 
 // Keep overlays ordered so future independent batches can be layered here.
@@ -79,6 +93,9 @@ const questionsWithChoiceExplanations = [cxK5ChoiceExplanations, am1ChoiceExplan
 );
 
 export const PM_QUESTIONS: Question[] = appendReplenishedQuestions([...questionsWithChoiceExplanations, ...official2022Autumn as Question[]], [
+  official2015SpringAm2,
+  official2015SpringPm1,
+  official2015SpringPm2,
   official2025AutumnPM2,
   officialQb12,
   officialQb13,
