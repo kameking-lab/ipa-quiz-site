@@ -880,6 +880,47 @@
     "lastUpdated": "2026-11-19"
   },
   {
+    "id": "sm-2019a-am2-q23",
+    "exam": "sm",
+    "year": 2019,
+    "season": "autumn",
+    "session": "am2",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "DNS",
+      "DoS攻撃"
+    ],
+    "difficulty": 3,
+    "question": "DNS水責め攻撃（ランダムサブドメイン攻撃）はどれか。",
+    "choices": {
+      "ア": "標的のDNSキャッシュサーバに，ランダムかつ大量に生成した偽のサブドメインのDNS情報を注入する。",
+      "イ": "標的の権威DNSサーバに，ランダムかつ大量に生成した存在しないサブドメイン名を問い合わせる。",
+      "ウ": "標的のサーバに，ランダムに生成したサブドメインのDNS情報を格納した，大量のDNSレスポンスを送り付ける。",
+      "エ": "標的のサーバに，ランダムに生成したサブドメインのDNS情報を格納した，データサイズが大きいDNSレスポンスを送り付ける。"
+    },
+    "answer": "イ",
+    "officialAnswerNumber": "イ",
+    "explanation": "DNS水責め攻撃では、存在しないサブドメインへの問合せが権威DNSサーバの処理負荷を高めます。問合せ名が毎回異なるため、DNSキャッシュは以前の同じ名前に対する結果を使い回せません。",
+    "choiceExplanations": {
+      "ア": "誤りです。偽のDNS情報をキャッシュに登録させるのはDNSキャッシュポイズニングに当たります。この選択肢が説明するのは名前解決に使う情報の改変です。",
+      "イ": "正しいです。存在しないサブドメインへの問合せが権威DNSサーバの処理負荷になります。異なる名前への問合せでは、キャッシュ内の以前の応答を再利用できません。",
+      "ウ": "誤りです。受信側に多数の応答を集中させる説明です。DNS水責めで着目する負荷は、権威DNSサーバが大量の問合せを処理する際に生じます。",
+      "エ": "誤りです。この説明は応答1件当たりのサイズに着目しています。DNS水責めの負荷は、権威DNSサーバが異なる名前への問合せを繰り返し処理することで生じます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sm_am2_qs.pdf#page=15",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sm_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2019h31.html"
+    ],
+    "sourceAttribution": "出典：IPA「ITサービスマネージャ試験 2019年度秋期 午前II 問23」。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
     "id": "sm-2019a-am2-q24",
     "exam": "sm",
     "year": 2019,

@@ -13,6 +13,12 @@ import officialQb13 from "./official-2024-spring-pm2.json";
 import official2019AutumnAm2 from "./official-2019-autumn-am2.json";
 
 import official2018AutumnAm2 from "./official-2018-autumn-am2.json";
+import official2012AutumnAm1 from "./official-2012-autumn-am1.json";
+import official2013AutumnAm1 from "./official-2013-autumn-am1.json";
+import official2014AutumnAm1 from "./official-2014-autumn-am1.json";
+import official2014AutumnAm2 from "./official-2014-autumn-am2.json";
+import official2015AutumnAm2 from "./official-2015-autumn-am2.json";
+import official2015AutumnPm1 from "./official-2015-autumn-pm1.json";
 
 
 import official2019AutumnPm1 from "./official-2019-autumn-pm1.json";
@@ -72,6 +78,12 @@ const REPLENISHED_SM_QUESTIONS = appendReplenishedQuestions([...QB13_OFFICIAL_QU
   officialQb13,
   official2019AutumnAm2,
   official2018AutumnAm2,
+  official2012AutumnAm1,
+  official2013AutumnAm1,
+  official2014AutumnAm1,
+  official2014AutumnAm2,
+  official2015AutumnAm2,
+  official2015AutumnPm1,
   official2019AutumnPm1,
   official2019AutumnPm2,
   SM_2021_SPRING_PM2_QUESTIONS,

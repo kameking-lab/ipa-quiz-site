@@ -1,0 +1,1217 @@
+[
+  {
+    "id": "sm-2014a-am1-q1",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 1,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "カルノー図"
+    ],
+    "difficulty": 3,
+    "question": "A、B、C、Dを論理変数とするとき、次のカルノー図と等価な論理式はどれか。ここで、・は論理積、＋は論理和、¬XはXの否定を表す。\n\n| AB ＼ CD | 00 | 01 | 11 | 10 |\n|---|---|---|---|---|\n| 00 | 1 | 0 | 0 | 1 |\n| 01 | 0 | 1 | 1 | 0 |\n| 11 | 0 | 1 | 1 | 0 |\n| 10 | 0 | 0 | 0 | 0 |",
+    "choices": {
+      "ア": "A・B・¬C・D＋¬B・¬D",
+      "イ": "¬A・¬B・¬C・¬D＋B・D",
+      "ウ": "A・B・D＋¬B・¬D",
+      "エ": "¬A・¬B・¬D＋B・D"
+    },
+    "answer": "エ",
+    "explanation": "正答はエです。カルノー図の中央の四つの1は、行ABが01又は11、列CDが01又は11の領域です。ここではAとCは変化してもB=1、D=1が共通なので、論理項はB・Dになります。残る上段両端の二つの1は、左右端を隣接としてまとめます。A=0、B=0、D=0が共通でCだけが変化するため、~A・~B・~Dです。この二項の論理和が図全体の1を覆います。イの第一項ではC=1の上段右端を覆えず、アとウも余分な1を含みます。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=4",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14",
+    "choiceExplanations": {
+      "ア": "¬B・¬Dだけだと、A=1でも上の両端と同じ扱いになります。行AB=10の両端は0なので、範囲が広すぎます。",
+      "イ": "上のかたまりに¬Cも含めると、C=1のマスが対象から外れます。行AB=00、列CD=10の1を拾えません。",
+      "ウ": "A・B・Dでは中央のかたまりのうちA=0の行を拾えません。さらに¬B・¬DではA=1の行にも不要な1が付きます。",
+      "エ": "B・Dで中央の4マスを、¬A・¬B・¬Dで上の両端の2マスを表せます。両者を足すと1の全てを覆います。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問1」。",
+    "officialAnswerNumber": "エ",
+    "explanationCoverage": "full"
+  },
+  {
+    "id": "sm-2014a-am1-q2",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "M/M/1待ち行列"
+    ],
+    "difficulty": 3,
+    "question": "コンピュータによる伝票処理システムがある。このシステムは、伝票データをためる待ち行列をもち、 M/M/1 の待ち行列モデルが適用できるものとする。平均待ち時間がT秒以上となるのは、処理装置の利用率が少なくとも何%以上となったときか。ここで、伝票データをためる待ち行列の特徴は次のとおりである。\n・伝票データは、ポアソン分布に従って発生する。\n・伝票データのたまる数に制限はない。\n・1件の伝票データの処理時間は、平均T秒の指数分布に従う。",
+    "choices": {
+      "ア": "33",
+      "イ": "50",
+      "ウ": "67",
+      "エ": "80"
+    },
+    "answer": "イ",
+    "explanation": "M/M/1待ち行列モデルにおいて、平均待ち時間(Wq)は利用率(ρ)と平均処理時間(T)を用いて Wq = (ρ / (1 - ρ)) * T と表されます。平均待ち時間がT秒以上となる条件は、Wq ≧ T より、(ρ / (1 - ρ)) * T ≧ T となります。これを解くと ρ / (1 - ρ) ≧ 1 → ρ ≧ 1 - ρ → 2ρ ≧ 1 → ρ ≧ 0.5 となり、利用率が50%以上で平均待ち時間はT秒以上となります。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=4",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "利用率が約３分の１では平均待ち時間は約Ｔ／２であり、Ｔに届きません。平均待ち時間は、利用率をρとしてＴ×ρ／（１－ρ）で求められます。",
+      "イ": "ρ／（１－ρ）≧１を解くとρ≧０．５となり、境界は５０％です。平均待ち時間は、利用率をρとしてＴ×ρ／（１－ρ）で求められます。",
+      "ウ": "６７％でも条件を満たしますが、５０％から既に満たすので最小値ではありません。平均待ち時間は、利用率をρとしてＴ×ρ／（１－ρ）で求められます。",
+      "エ": "８０％では待ち時間は４Ｔになりますが、条件を満たし始める境界ではありません。平均待ち時間は、利用率をρとしてＴ×ρ／（１－ρ）で求められます。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問2」。",
+    "officialAnswerNumber": "イ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q3",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "最短経路"
+    ],
+    "difficulty": 3,
+    "question": "グラフに示される頂点V₁からV₄、V₅、V₆の各点への最短所要時間を求め、短い順に並べたものはどれか。ここで、グラフ中の数値は各区間の所要時間を表すものとし、最短所要時間が同一の場合には添字の小さい順に並べるものとする。",
+    "choices": {
+      "ア": "V4, V5, V6",
+      "イ": "V4, V6, V5",
+      "ウ": "V5, V4, V6",
+      "エ": "V5, V6, V4"
+    },
+    "answer": "イ",
+    "explanation": "正答はイです。V₁から近い頂点を順に確定すると、V₃へは1、V₂へはV₃を経由して1+1=2であり、直接の4より短くなります。V₄へはV₁→V₃→V₂→V₄で1+1+1=3です。そこからV₆へ進むと3+1=4、V₅へ進むと3+2=5となります。V₃からV₅への直接経路は1+5=6、V₂からV₅へも2+4=6なので、いずれも短縮できません。したがって対象三頂点の最短時間はV₄が3、V₆が4、V₅が5で、この順に並べます。",
+    "choiceExplanations": {
+      "ア": "V₁からV₃、V₂とたどれば所要時間2でV₂に到達します。V₄からV₅へは2、V₆へは1なので後二つが逆です。",
+      "イ": "V₁からV₃、V₂とたどれば所要時間2でV₂に到達します。V₄まで3、そこからV₆まで計4、V₅まで計5の順です。",
+      "ウ": "V₁からV₃、V₂とたどれば所要時間2でV₂に到達します。V₅はV₄経由でも5かかり、3で着くV₄より後です。",
+      "エ": "V₁からV₃、V₂とたどれば所要時間2でV₂に到達します。V₆へ最短で行く途中で既にV₄に到達しています。"
+    },
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=5",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14",
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2014a-am1-q3.png"
+    ],
+    "sharedFigureSourceId": "sc-2014a-am1-q3",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問3」。",
+    "officialAnswerNumber": "イ",
+    "explanationCoverage": "full"
+  },
+  {
+    "id": "sm-2014a-am1-q4",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "ライトバック方式"
+    ],
+    "difficulty": 3,
+    "question": "キャッシュの書込み方式には、ライトスルー方式とライトバック方式がある。ライトバック方式を使用する目的として、適切なものはどれか。",
+    "choices": {
+      "ア": "キャッシュと主記憶の一貫性(コヒーレンシ)を保ちながら、書込みを行う。",
+      "イ": "キャッシュミスが発生したときに、キャッシュの内容の主記憶への書き戻しを不要にする。",
+      "ウ": "個々のプロセッサがそれぞれのキャッシュをもつマルチプロセッサシステムにおいて、キャッシュ管理をライトスルー方式よりも簡単な回路構成で実現する。",
+      "エ": "プロセッサから主記憶への書込み頻度を減らす。"
+    },
+    "answer": "エ",
+    "explanation": "ライトバック方式は、プロセッサがキャッシュにデータを書き込む際に、まずキャッシュのみを更新し、主記憶への書き込みは後回しにする方式です。キャッシュ内のデータが変更されたことを示すダーティビットを立てておき、そのキャッシュブロックが追い出されるタイミングなどでまとめて主記憶に書き戻します。これにより、主記憶へのアクセス頻度が減少し、システムの全体的な処理速度を向上させることができます。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=5",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "書込みのたびに両方を更新して一致させるのは、ライトスルーの特徴です。ライトバックはキャッシュ内で更新し、必要になった段階で主記憶へ書き戻します。",
+      "イ": "更新済みのブロックを追い出す際には、主記憶への書戻しが必要になります。ライトバックはキャッシュ内で更新し、必要になった段階で主記憶へ書き戻します。",
+      "ウ": "更新状態の管理や他のキャッシュとの整合性管理が必要で、回路が簡単とはいえません。ライトバックはキャッシュ内で更新し、必要になった段階で主記憶へ書き戻します。",
+      "エ": "同じブロックへの複数の更新をキャッシュ内で済ませ、主記憶への書込みを減らせます。ライトバックはキャッシュ内で更新し、必要になった段階で主記憶へ書き戻します。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問4」。",
+    "officialAnswerNumber": "エ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q5",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 5,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "稼働率"
+    ],
+    "difficulty": 3,
+    "question": "2台のプリンタがあり、それぞれの稼働率が0.7 と 0.6である。この2台のいずれか一方が稼働していて、他方が故障している確率は幾らか。ここで、2台のプリンタの稼働状態は独立であり、プリンタ以外の要因は考慮しないものとする。",
+    "choices": {
+      "ア": "0.18",
+      "イ": "0.28",
+      "ウ": "0.42",
+      "エ": "0.46"
+    },
+    "answer": "エ",
+    "explanation": "プリンタAが稼働しBが故障する確率は P(A) * P(B') = 0.7 * (1 - 0.6) = 0.7 * 0.4 = 0.28 です。プリンタAが故障しBが稼働する確率は P(A') * P(B) = (1 - 0.7) * 0.6 = 0.3 * 0.6 = 0.18 です。これら2つの事象は排反であるため、いずれか一方が稼働していて他方が故障している確率はこれらの合計となり、0.28 + 0.18 = 0.46 となります。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=5",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "０．３×０．６で、１台目だけが故障している場合しか含んでいません。一方だけが動く二つの事象は同時に起こらないため、それぞれの確率を加えます。",
+      "イ": "０．７×０．４で、２台目だけが故障している場合しか含んでいません。一方だけが動く二つの事象は同時に起こらないため、それぞれの確率を加えます。",
+      "ウ": "０．７×０．６は２台とも稼働する確率で、一方だけが動く条件と違います。一方だけが動く二つの事象は同時に起こらないため、それぞれの確率を加えます。",
+      "エ": "０．７×０．４＋０．３×０．６＝０．４６で、両方の場合を含みます。一方だけが動く二つの事象は同時に起こらないため、それぞれの確率を加えます。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問5」。",
+    "officialAnswerNumber": "エ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q6",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 6,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "Linuxカーネル"
+    ],
+    "difficulty": 3,
+    "question": "Linux カーネルの説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "GUIが組み込まれていて、マウスを使った直感的な操作が可能である。",
+      "イ": "Web ブラウザ、ワープロソフト、表計算ソフトなどが含まれており, Linux カーネルだけで多くの業務が行える。",
+      "ウ": "シェルと呼ばれる CUIが組み込まれていて、文字での操作が可能である。",
+      "エ": "プロセス管理やメモリ管理などの、アプリケーションが動作するための基本機能を提供する。"
+    },
+    "answer": "エ",
+    "explanation": "正答はエです。カーネルはOSの中核で、プロセスの実行管理、メモリの割当て、機器の入出力などを管理し、アプリケーションがシステムコールを通じて基本機能を利用できるようにします。Linuxという名前で配布されるシステムには多くのソフトウェアが含まれますが、その全体とカーネルは区別が必要です。GUIは表示システムなど、Webブラウザやワープロはアプリケーション、シェルはコマンドを解釈するプログラムであり、これらがカーネルそのものに組み込まれているというア・イ・ウは不適切です。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=6",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "画面やマウスを扱うＧＵＩ環境は、カーネルとは別のソフトウェアとして動作します。カーネルはハードウェア資源を管理し、アプリケーションの実行を支える中核です。",
+      "イ": "ブラウザや文書作成ソフトはアプリケーションで、カーネルそのものには含まれません。カーネルはハードウェア資源を管理し、アプリケーションの実行を支える中核です。",
+      "ウ": "シェルは利用者のコマンドを解釈するプログラムで、カーネルとは別に動作します。カーネルはハードウェア資源を管理し、アプリケーションの実行を支える中核です。",
+      "エ": "プロセスへのＣＰＵ割当てやメモリの管理など、実行に必要な基本機能を提供します。カーネルはハードウェア資源を管理し、アプリケーションの実行を支える中核です。"
+    },
+    "lastUpdated": "2026-12-14",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問6」。",
+    "officialAnswerNumber": "エ",
+    "explanationCoverage": "full"
+  },
+  {
+    "id": "sm-2014a-am1-q7",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "NANDラッチ"
+    ],
+    "difficulty": 3,
+    "question": "図の論理回路において、S=1, R=1, X=0, Y=1 のとき,Sを一旦0にした後、再び1に戻した。この操作を行った後のX,Yの値はどれか。",
+    "choices": {
+      "ア": "X=0, Y=0",
+      "イ": "X=0, Y=1",
+      "ウ": "X=1, Y=0",
+      "エ": "X=1, Y=1"
+    },
+    "answer": "ウ",
+    "explanation": "正答はウです。各段はANDの後にNOTがあるのでNANDであり、交差した帰還線からX=NOT(S・Y)、Y=NOT(R・X)と表せます。最初はS=R=1、X=0、Y=1です。Sを0にすると上段はYに関係なくX=1となり、その1が下段へ戻るためY=NOT(1・1)=0になります。その後Sを1へ戻しても、上段にはY=0が入るのでX=NOT(1・0)=1のままです。下段もY=0を維持します。この回路は帰還によって状態を保持するため、最終値はX=1、Y=0です。",
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=6",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14",
+    "choiceExplanations": {
+      "ア": "X＝0なら下段の入力の一方が0なので、Yは必ず1です。下段の働きから、二つが同時に0のままになることはありません。",
+      "イ": "この組はSを変える前の状態です。Sが0の間にXが1、Yが0へ切り替わり、Sを戻した後もY＝0が上段へ戻ります。",
+      "ウ": "S＝0の間にXが1になるため、R＝1と合わせて下段のYが0になります。Sを1に戻してもこのYがX＝1を保ちます。",
+      "エ": "R＝1でX＝1なら、下段は両方の入力が1なのでY＝0です。NANDの結果から、XとYが両方とも1を保つことはできません。"
+    },
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2014a-am1-q7.png"
+    ],
+    "sharedFigureSourceId": "sc-2014a-am1-q7",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問7」。",
+    "officialAnswerNumber": "ウ",
+    "explanationCoverage": "full"
+  },
+  {
+    "id": "sm-2014a-am1-q8",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "コードの桁数"
+    ],
+    "difficulty": 3,
+    "question": "顧客に、英大文字 A~Zの26種類を用いた顧客コードを割り当てたい。現在の顧客総数は8,000人であって、新規顧客が毎年2割ずつ増えていくものとする。3年後まで顧客全員にコードを割り当てられるようにするための、顧客コードの最も少ない桁数は幾つか。",
+    "choices": {
+      "ア": "3",
+      "イ": "4",
+      "ウ": "5",
+      "エ": "6"
+    },
+    "answer": "ア",
+    "explanation": "3年後の顧客総数は、現在の8,000人に毎年2割増を3回適用することで計算できます。8,000 × 1.2 × 1.2 × 1.2 = 13,824人となります。使用できる文字は英大文字26種類なので、顧客コードの桁数Nに対して26のN乗が13,824以上となる最小のNを求めます。26の3乗は17,576となり、13,824人をカバーできるため、最も少ない桁数は3です。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=6",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "３年後は８０００×１．２の３乗＝１３８２４人で、２６の３乗の１７５７６通りに収まります。必要人数と、２６種類の文字で作れるコードの総数を比較して最小桁数を選びます。",
+      "イ": "４桁なら人数を収容できますが、３桁でも足りるため最小桁数ではありません。必要人数と、２６種類の文字で作れるコードの総数を比較して最小桁数を選びます。",
+      "ウ": "５桁は２６の５乗もの組合せを持ち、３年後の１３８２４人には過大です。必要人数と、２６種類の文字で作れるコードの総数を比較して最小桁数を選びます。",
+      "エ": "６桁でも収容は可能ですが、必要人数を満たす最小の３桁より多くなっています。必要人数と、２６種類の文字で作れるコードの総数を比較して最小桁数を選びます。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問8」。",
+    "officialAnswerNumber": "ア",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q9",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "候補キー"
+    ],
+    "difficulty": 3,
+    "question": "関係R(A, B, C, D, E, F)において、関数従属 A→B,C→D, C→E, {A, C} →Fが成立するとき、関係Rの候補キーはどれか。",
+    "choices": {
+      "ア": "A",
+      "イ": "C",
+      "ウ": "{A, C}",
+      "エ": "{A, C, E}"
+    },
+    "answer": "ウ",
+    "explanation": "関係Rの候補キーは、関係の全属性を一意に識別でき、かつそれ以上属性を取り除くと識別できなくなる最小属性集合です。与えられた関数従属関係A→B, C→D, C→E, {A, C} →Fから、{A, C}という属性集合が関係Rの全ての属性（A, B, C, D, E, F）を導出できるかを確認します。{A, C}があれば、AからB、CからDとE、そして{A, C}からFが導出されるため、Rの全属性が識別可能です。また、A単独やC単独では全属性を識別できないため、{A, C}は最小性も満たしており、候補キーとなります。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=7",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "Ａから決定できるのはＢまでで、Ｃ、Ｄ、Ｅ、Ｆをすべて決定できません。候補キーは、全属性を決定できる属性集合のうち、余分な属性を含まないものです。",
+      "イ": "ＣからはＤとＥを決定できますが、ＡとＢや、Ａも必要なＦは決定できません。候補キーは、全属性を決定できる属性集合のうち、余分な属性を含まないものです。",
+      "ウ": "ＡとＣからＢ、Ｄ、Ｅ、Ｆが決まり、片方を除くと全属性を決定できません。候補キーは、全属性を決定できる属性集合のうち、余分な属性を含まないものです。",
+      "エ": "全属性を決定できますが、ＥはＣから決まるので余分であり、最小性を満たしません。候補キーは、全属性を決定できる属性集合のうち、余分な属性を含まないものです。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問9」。",
+    "officialAnswerNumber": "ウ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q10",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 10,
+    "type": "multiple-choice",
+    "category": "ネットワーク",
+    "topicTags": [
+      "UDP"
+    ],
+    "difficulty": 3,
+    "question": "IP の上位階層のプロトコルとして、コネクションレスのデータグラム通信を実現し,信頼性のための確認応答や順序制御などの機能をもたないプロトコルはどれか。",
+    "choices": {
+      "ア": "ICMP",
+      "イ": "PPP",
+      "ウ": "TCP",
+      "エ": "UDP"
+    },
+    "answer": "エ",
+    "explanation": "TCP (Transmission Control Protocol)はコネクション型の信頼性のある通信を提供するのに対し、UDP (User Datagram Protocol)はコネクションレス型で、信頼性確保のための確認応答や順序制御といった機能を持たないプロトコルです。この特性により、UDPはオーバーヘッドが少なく、高速なデータ転送が必要なアプリケーション（例えばストリーミングやDNS）に適しています。ICMPはIPの補助プロトコル、PPPはデータリンク層のプロトコルであり、質問の趣旨とは異なります。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=7",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "ＩＣＭＰは到達不能などの制御情報やエラーを通知し、アプリケーションの転送用ではありません。求めるのは、ＩＰの上位で確認応答や順序制御を行わずにデータを運ぶ方式です。",
+      "イ": "ＰＰＰは回線上でフレームをやり取りするデータリンク層の方式で、ＩＰの上位ではありません。求めるのは、ＩＰの上位で確認応答や順序制御を行わずにデータを運ぶ方式です。",
+      "ウ": "ＴＣＰはコネクションを確立し、確認応答や再送、順序制御によって信頼性を確保します。求めるのは、ＩＰの上位で確認応答や順序制御を行わずにデータを運ぶ方式です。",
+      "エ": "ＵＤＰは接続確立をせずデータグラムを転送し、再送や順序制御を自身では提供しません。求めるのは、ＩＰの上位で確認応答や順序制御を行わずにデータを運ぶ方式です。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問10」。",
+    "officialAnswerNumber": "エ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q11",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 11,
+    "type": "multiple-choice",
+    "category": "ネットワーク",
+    "topicTags": [
+      "IPv4サブネット"
+    ],
+    "difficulty": 3,
+    "question": "サブネットマスクが 255.255.252.0のとき、IP アドレス 172.30.123.45 のホストが属するサブネットワークのアドレスはどれか。",
+    "choices": {
+      "ア": "172.30.3.0",
+      "イ": "172.30.120.0",
+      "ウ": "172.30.123.0",
+      "エ": "172.30.252.0"
+    },
+    "answer": "イ",
+    "explanation": "サブネットマスク255.255.252.0は、上位22ビットがネットワークアドレスであることを意味します。IPアドレス172.30.123.45の第3オクテット「123」を2進数で表すと「01111011」となり、サブネットマスクの第3オクテット「252」（2進数で「11111100」）とビット単位でAND演算を行います。これにより「01111000」が得られ、これは10進数で「120」に相当します。したがって、サブネットワークアドレスは172.30.120.0となります。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=7",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "第三オクテットの上位６ビットまで消しており、マスク２５２の適用結果ではありません。ネットワークアドレスは、ＩＰアドレスとサブネットマスクとのビット単位の論理積です。",
+      "イ": "第三オクテットは１２３と２５２の論理積で１２０となり、第四は０になります。ネットワークアドレスは、ＩＰアドレスとサブネットマスクとのビット単位の論理積です。",
+      "ウ": "第三オクテットの下位２ビットが残っており、ホスト部を０にする処理が不足しています。ネットワークアドレスは、ＩＰアドレスとサブネットマスクとのビット単位の論理積です。",
+      "エ": "２５２はマスクの値であり、ホストの第三オクテットにそのまま代入するものではありません。ネットワークアドレスは、ＩＰアドレスとサブネットマスクとのビット単位の論理積です。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問11」。",
+    "officialAnswerNumber": "イ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q12",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 12,
+    "type": "multiple-choice",
+    "category": "ネットワーク",
+    "topicTags": [
+      "SMTP-AUTH"
+    ],
+    "difficulty": 3,
+    "question": "SMTP-AUTH (SMTP Service Extension for Authentication)における認証の動作を説明したものはどれか。",
+    "choices": {
+      "ア": "SMTP サーバは、クライアントがアクセスしてきた場合に利用者認証を行い、認証が成功したとき電子メールを受け付ける。",
+      "イ": "サーバは認証局のディジタル証明書をもち、クライアントから送信された認証局の署名付きクライアント証明書の妥当性を確認する。",
+      "ウ": "電子メールを受信した際にパスワード認証が成功したクライアントのIPアドレスは、一定時間だけ SMTP サーバへの電子メールの送信が許可される。",
+      "エ": "パスワードを秘匿するために、パスワードからハッシュ値を計算して、その値で利用者が電子メールを受信する際の利用者認証を行う。"
+    },
+    "answer": "ア",
+    "explanation": "SMTP-AUTHは、SMTP (Simple Mail Transfer Protocol)にクライアント認証の機能を追加する拡張プロトコルです。この機能により、メールを送信しようとするクライアント（メールソフト）がSMTPサーバに対して利用者認証を行う必要が生じます。認証が成功した場合にのみ、SMTPサーバはクライアントからの電子メールの送信を受け付けるため、第三者による不正なメール中継（オープンリレー）を防ぐことができます。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=7",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "送信を受け付ける前にクライアントを認証し、正当な利用者からの送信を許可します。ＳＭＴＰ－ＡＵＴＨは、メールを送信する際にＳＭＴＰの手順内で利用者を認証します。",
+      "イ": "認証局の署名が付いたクライアント証明書を検証する説明で、ＳＭＴＰ認証の一般的動作ではありません。ＳＭＴＰ－ＡＵＴＨは、メールを送信する際にＳＭＴＰの手順内で利用者を認証します。",
+      "ウ": "受信成功後のＩＰアドレスを一時的に許可するのは、ＰＯＰ　ｂｅｆｏｒｅ　ＳＭＴＰの方式です。ＳＭＴＰ－ＡＵＴＨは、メールを送信する際にＳＭＴＰの手順内で利用者を認証します。",
+      "エ": "受信時にハッシュを用いる認証の説明であり、ＳＭＴＰによる送信時の認証とは異なります。ＳＭＴＰ－ＡＵＴＨは、メールを送信する際にＳＭＴＰの手順内で利用者を認証します。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問12」。",
+    "officialAnswerNumber": "ア",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q13",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 13,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "DNSキャッシュポイズニング"
+    ],
+    "difficulty": 3,
+    "question": "企業のDMZ 上で1台の DNS サーバを、インターネット公開用と、社内のPC, サーバからの名前解決の問合せに対応する社内用とで共用している。このDNS サーバが、DNS キャッシュポイズニングの被害を受けた結果,直接引き起こされ得る現象はどれか。",
+    "choices": {
+      "ア": "DNS サーバのハードディスク上に定義されている DNS サーバ名が書き換わり, 外部からの参照者が、DNSサーバに接続できなくなる。",
+      "イ": "DNS サーバのメモリ上にワームが常駐し、DNS 参照元に対して不正プログラムを送り込む。",
+      "ウ": "社内の利用者が、インターネット上の特定の Web サーバを参照する場合に、本来とは異なる Web サーバに誘導される。",
+      "エ": "社内の利用者間の電子メールについて、宛先メールアドレスが書き換えられ、送受信ができなくなる。"
+    },
+    "answer": "ウ",
+    "explanation": "DNSキャッシュポイズニングは、DNSサーバのキャッシュに偽のDNS情報を注入する攻撃です。この結果、DNSサーバは、あるドメイン名に対応するIPアドレスの問い合わせに対して、攻撃者が意図する偽のIPアドレスを返答してしまいます。そのため、社内利用者がインターネット上の特定のWebサーバを参照しようとした際に、本来のWebサーバではなく、攻撃者が用意した偽のWebサーバに誘導されることになります。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=8",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "攻撃対象は名前解決のキャッシュであり、ディスク上のサーバ名定義の変更そのものではありません。キャッシュポイズニングでは、名前解決の応答として使う一時保存データが汚染されます。",
+      "イ": "偽のＤＮＳ情報の保存と、ワームが常駐してプログラムを送る感染動作とは別の事象です。キャッシュポイズニングでは、名前解決の応答として使う一時保存データが汚染されます。",
+      "ウ": "正しいドメイン名を指定しても偽のＩＰアドレスが返り、別のＷｅｂサーバへ誘導され得ます。キャッシュポイズニングでは、名前解決の応答として使う一時保存データが汚染されます。",
+      "エ": "メールの配送先が影響を受ける可能性はありますが、メールの宛先文字列を書き換える攻撃ではありません。キャッシュポイズニングでは、名前解決の応答として使う一時保存データが汚染されます。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問13」。",
+    "officialAnswerNumber": "ウ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q14",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 14,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "Webアプリケーションの安全対策"
+    ],
+    "difficulty": 3,
+    "question": "Web アプリケーションにおけるセキュリティ上の脅威と対策の適切な組合せはどれか。",
+    "choices": {
+      "ア": "OS コマンドインジェクションを防ぐために、Web アプリケーションが発行するセッションIDを推測困難なものにする。",
+      "イ": "SQL インジェクションを防ぐために、Web アプリケーション内でデータベースへの問合せを作成する際にバインド機構を使用する。",
+      "ウ": "クロスサイトスクリプティングを防ぐために、外部から渡す入力データを Web サーバ内のファイル名として直接指定しない。",
+      "エ": "セッションハイジャックを防ぐために、Web アプリケーションからシェルを起動できないようにする。"
+    },
+    "answer": "イ",
+    "explanation": "SQLインジェクションは、Webアプリケーションがデータベースへの問合せを作成する際に、入力値を適切に処理しないことで、悪意のあるSQL文が挿入され実行されてしまう脆弱性です。この対策として最も適切なのは、バインド機構（プリペアドステートメント）を使用することです。バインド機構は、SQL文のテンプレートとパラメータを分離して扱うため、入力値がSQL文の一部として解釈されることを防ぎ、SQLインジェクション攻撃を無効化します。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=8",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "推測困難なセッションＩＤは乗っ取り対策であり、ＯＳコマンドへの不正入力を防ぎません。対策が防ぐ対象を、命令の混入、画面への出力、セッション識別の違いで整理します。",
+      "イ": "バインド機構はＳＱＬの構造と値を分離し、入力値が命令として解釈されることを防ぎます。対策が防ぐ対象を、命令の混入、画面への出力、セッション識別の違いで整理します。",
+      "ウ": "入力をファイル名に直接使わない対策はパストラバーサルなどに関係し、画面へのスクリプト混入対策ではありません。対策が防ぐ対象を、命令の混入、画面への出力、セッション識別の違いで整理します。",
+      "エ": "シェルの起動を避ける対策はＯＳコマンドインジェクションに関係し、セッションの不正利用を直接防ぎません。対策が防ぐ対象を、命令の混入、画面への出力、セッション識別の違いで整理します。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問14」。",
+    "officialAnswerNumber": "イ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q15",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 15,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "WPA2"
+    ],
+    "difficulty": 3,
+    "question": "無線LANを利用するとき、セキュリティ方式として WPA2 を選択することで利用される暗号化アルゴリズムはどれか。",
+    "choices": {
+      "ア": "AES",
+      "イ": "ECC",
+      "ウ": "RC4",
+      "エ": "RSA"
+    },
+    "answer": "ア",
+    "explanation": "正答はアです。WPA2で用いる代表的な暗号化・完全性保護の方式はCCMPで、その基礎となる共通鍵暗号がAESです。無線LANのデータを暗号化するアルゴリズムを問われているので、認証や鍵交換で利用する公開鍵暗号と混同しないことが重要です。RC4は旧来のWEPやWPAのTKIPで用いられたストリーム暗号です。ECCは楕円曲線に基づく公開鍵暗号技術、RSAも公開鍵暗号方式であり、この設問の無線データ暗号化方式には該当しません。WPA2とAESの対応を押さえます。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=9",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14",
+    "choiceExplanations": {
+      "ア": "正しいです。ＡＥＳは共通鍵暗号で、ＷＰＡ２で用いるＣＣＭＰの暗号化の基礎になります。設問が問うのは無線通信のデータ暗号化であり、公開鍵暗号による署名や鍵交換ではありません。",
+      "イ": "誤りです。ＥＣＣは楕円曲線を利用する公開鍵暗号技術で、ＷＰＡ２のデータ暗号化方式ではありません。設問が問うのは無線通信のデータ暗号化であり、公開鍵暗号による署名や鍵交換ではありません。",
+      "ウ": "誤りです。ＲＣ４はＷＥＰやＴＫＩＰに関係する方式で、ＷＰＡ２のＡＥＳによる暗号化とは異なります。設問が問うのは無線通信のデータ暗号化であり、公開鍵暗号による署名や鍵交換ではありません。",
+      "エ": "誤りです。ＲＳＡは公開鍵暗号の方式であり、ＷＰＡ２でフレームを暗号化するアルゴリズムではありません。設問が問うのは無線通信のデータ暗号化であり、公開鍵暗号による署名や鍵交換ではありません。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問15」。",
+    "officialAnswerNumber": "ア",
+    "explanationCoverage": "full"
+  },
+  {
+    "id": "sm-2014a-am1-q16",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "ブラックボックステスト"
+    ],
+    "difficulty": 3,
+    "question": "ブラックボックステストのテストデータの作成方法のうち、最も適切なものはどれか。",
+    "choices": {
+      "ア": "稼働中のシステムから実データを無作為に抽出し、テストデータを作成する。",
+      "イ": "機能仕様から同値クラスや限界値を識別し、テストデータを作成する。",
+      "ウ": "業務で発生するデータの発生頻度を分析し、テストデータを作成する。",
+      "エ": "プログラムの流れ図から、分岐条件に基づいたテストデータを作成する。"
+    },
+    "answer": "イ",
+    "explanation": "正答はイです。ブラックボックステストはプログラム内部の構造によらず、機能仕様に対して入力と出力が正しいかを確認します。同じように扱われる入力を同値クラスに分け、その代表値や、処理が切り替わる境界の値を選ぶ方法が適切です。アの実データの無作為抽出やウの発生頻度だけでは、まれな異常値や境界条件を漏らすおそれがあります。エは流れ図や内部の分岐条件を基準にするためホワイトボックステストの方法です。仕様に基づく同値分割・限界値分析と、内部構造に基づく検査を区別します。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=9",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14",
+    "choiceExplanations": {
+      "ア": "実際のデータから無作為に選ぶと、よくある値を試せても、入力を受け付けるかが切り替わる珍しい値を含むとは限りません。",
+      "イ": "同値クラスとは、仕様上同じ扱いになる値をまとめたものです。その代表と、扱いが変わる境目を選ぶと仕様を確かめられます。",
+      "ウ": "発生頻度は普段よく通る処理を知る手掛かりです。めったに来ない異常な値でも、仕様上の扱いを確認する必要があります。",
+      "エ": "流れ図の分岐に合わせて選ぶのは、プログラムの中身を見て試すホワイトボックステストです。機能の仕様から選ぶ方法とは違います。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問16」。",
+    "officialAnswerNumber": "イ",
+    "explanationCoverage": "full"
+  },
+  {
+    "id": "sm-2014a-am1-q17",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 17,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [
+      "委託開発の著作権"
+    ],
+    "difficulty": 3,
+    "question": "組込み機器用のソフトウェアを開発委託する契約書に開発成果物の著作権の帰属先が記載されていない場合,委託元であるソフトウェア発注者に発生するおそれがある問題はどれか。ここで、ソフトウェアは委託先が全て自主開発するものとする。",
+    "choices": {
+      "ア": "開発成果物を、委託元で開発する別のソフトウェアに適用できなくなる。",
+      "イ": "ソースコードを公開することが義務付けられる。",
+      "ウ": "ソフトウェアをバイナリ形式でしか販売できなくなる。",
+      "エ": "ハードウェアと合わせて、アルゴリズムに関する特許を取得できなくなる。"
+    },
+    "answer": "ア",
+    "explanation": "著作権は、特段の契約がない限り、著作物を創作した者（開発委託先）に原始的に帰属します。そのため、開発成果物の著作権の帰属先が契約書に明記されていない場合、著作権は委託先に残ります。この状況では、委託元は開発成果物を自由に利用、改変、再配布することができなくなり、例えば、その成果物を基に別のソフトウェアを開発したり、改変したりする際に著作権者の許諾が必要となるなどの問題が発生するおそれがあります。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=9",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "委託先に権利が残ると、別のソフトウェアへの転用に必要な許諾を得られないおそれがあります。出題当時の著作権法を前提とし、委託料の支払だけでは著作権の移転は決まりません。",
+      "イ": "帰属先を契約に書かないことから、ソースコードを一般に公開する義務は生じません。出題当時の著作権法を前提とし、委託料の支払だけでは著作権の移転は決まりません。",
+      "ウ": "バイナリ形式だけに販売を限定する決まりは、著作権の帰属先が未記載という条件からは導けません。出題当時の著作権法を前提とし、委託料の支払だけでは著作権の移転は決まりません。",
+      "エ": "特許取得は発明や出願などに関する別の問題で、著作権帰属の未記載だけでは取得不能になりません。出題当時の著作権法を前提とし、委託料の支払だけでは著作権の移転は決まりません。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問17」。",
+    "officialAnswerNumber": "ア",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q18",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 18,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "構成管理"
+    ],
+    "difficulty": 3,
+    "question": "ソフトウェア開発プロジェクトで行う構成管理の対象項目として、適切なものはどれか。",
+    "choices": {
+      "ア": "開発作業の進捗状況",
+      "イ": "成果物に対するレビューの実施結果",
+      "ウ": "プログラムのバージョン",
+      "エ": "プロジェクト組織の編成"
+    },
+    "answer": "ウ",
+    "explanation": "ソフトウェア開発プロジェクトにおける構成管理は、ソフトウェアのライフサイクルで生成される様々な成果物（構成アイテム）のバージョンや変更履歴を体系的に管理する活動です。主な対象物には、要求仕様書、設計書、ソースコード、テストデータ、実行ファイル、ドキュメントなどがあり、中でもプログラムのバージョンは、変更履歴の追跡や異なる版間の整合性維持のために構成管理の中心的な対象となります。開発進捗や組織編成はプロジェクト管理の対象です。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=9",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "作業が予定どおり進んでいるかを把握するのは進捗管理で、成果物の版の識別とは異なります。構成管理では、成果物の版や変更の履歴を管理し、正しい組合せを再現できるようにします。",
+      "イ": "レビューの結果は主に品質確認に関する情報で、設問で代表的な構成管理対象となるのは版です。構成管理では、成果物の版や変更の履歴を管理し、正しい組合せを再現できるようにします。",
+      "ウ": "プログラムのバージョンを識別すれば、変更前後の内容やリリースする組合せを管理できます。構成管理では、成果物の版や変更の履歴を管理し、正しい組合せを再現できるようにします。",
+      "エ": "組織の編成は役割や責任、要員の配置を決める活動で、ソフトウェアの版管理とは異なります。構成管理では、成果物の版や変更の履歴を管理し、正しい組合せを再現できるようにします。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問18」。",
+    "officialAnswerNumber": "ウ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q19",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 19,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [
+      "ファストトラッキング"
+    ],
+    "difficulty": 3,
+    "question": "工期を短縮させるために、クリティカルパス上の作業に“ファストトラッキング”技法を適用した対策はどれか。",
+    "choices": {
+      "ア": "時間外勤務を実施する。",
+      "イ": "生産性を高められる開発ツールを導入する。",
+      "ウ": "全体の設計が完了する前に、仕様が固まっているモジュールの開発を開始する。",
+      "エ": "要員を追加投入する。"
+    },
+    "answer": "ウ",
+    "explanation": "ファストトラッキングは、プロジェクトの工期を短縮する技法の一つで、クリティカルパス上の後続作業を、先行作業が完全に完了するのを待たずに並行して開始することです。例えば、設計作業が完了する前に、既に仕様が固まっている一部のモジュールの開発を開始するなどがこれに該当します。この手法はリスクを伴いますが、作業の重複を通じて全体の所要時間を短縮できます。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=10",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "時間外勤務を増やすのは投入する作業時間を増やす方法で、工程の重なりを作る対策ではありません。ファストトラッキングは、通常なら順番に行う作業の一部を重ねて工程を短縮する技法です。",
+      "イ": "ツールで生産性を高めるのは各作業の効率改善であり、順次作業の並行化そのものではありません。ファストトラッキングは、通常なら順番に行う作業の一部を重ねて工程を短縮する技法です。",
+      "ウ": "確定した部分から後続の開発を始めれば、全体設計の完了待ちを減らし工程を並行化できます。ファストトラッキングは、通常なら順番に行う作業の一部を重ねて工程を短縮する技法です。",
+      "エ": "要員の追加投入による短縮はクラッシングに当たり、作業の実施順を重ねる技法とは異なります。ファストトラッキングは、通常なら順番に行う作業の一部を重ねて工程を短縮する技法です。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問19」。",
+    "officialAnswerNumber": "ウ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q20",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 20,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [
+      "SLA"
+    ],
+    "difficulty": 3,
+    "question": "SLAに記載する内容として、適切なものはどれか。",
+    "choices": {
+      "ア": "サービス及びサービス目標を特定した、サービス提供者と顧客との間の合意事項",
+      "イ": "サービス提供者が提供する全てのサービスの特徴、構成要素,料金",
+      "ウ": "サービスデスクなどの内部グループとサービス提供者との間の合意事項",
+      "エ": "利用者から出されたITサービスに対する業務要件"
+    },
+    "answer": "ア",
+    "explanation": "SLA (Service Level Agreement)は、サービス提供者と顧客との間で交わされる合意書であり、提供されるITサービスの品質レベル（可用性、性能、応答時間など）を明確に定義したものです。具体的には、サービスの範囲、目標となるサービスレベル、サービスレベルが達成できなかった場合の対応、責任範囲などが記載されます。これにより、サービス提供側と利用側の認識のずれを防ぎ、サービスの品質を保証します。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=10",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "対象サービスと目標を明確にした両者の合意であり、達成状況を評価する基準になります。ＳＬＡは、提供するサービスと達成する水準を、顧客と提供者の間で合意する文書です。",
+      "イ": "全サービスの特徴や料金を並べる説明はサービスカタログに相当し、個別の水準合意とは異なります。ＳＬＡは、提供するサービスと達成する水準を、顧客と提供者の間で合意する文書です。",
+      "ウ": "内部グループとの合意はＯＬＡに相当し、顧客とサービス提供者とのＳＬＡではありません。ＳＬＡは、提供するサービスと達成する水準を、顧客と提供者の間で合意する文書です。",
+      "エ": "利用者の業務要件はサービスの検討材料ですが、提供者との水準合意が成立したことを示しません。ＳＬＡは、提供するサービスと達成する水準を、顧客と提供者の間で合意する文書です。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問20」。",
+    "officialAnswerNumber": "ア",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q21",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 21,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [
+      "RPO"
+    ],
+    "difficulty": 3,
+    "question": "目標復旧時点(RPO)を24時間に定めているのはどれか。",
+    "choices": {
+      "ア": "業務アプリケーションをリリースするための中断時間は、24時間以内とする。",
+      "イ": "業務データの復旧は、障害発生時点から24時間以内に完了させる。",
+      "ウ": "障害発生時点の24時間前の業務データの復旧を保証する。",
+      "エ": "中断したITサービスを24時間以内に復旧させる。"
+    },
+    "answer": "ウ",
+    "explanation": "目標復旧時点(RPO: Recovery Point Objective)は、災害や障害が発生した際に、どの時点までのデータを復旧させる必要があるか、つまり「許容できるデータ損失の最大量」を時間で示す指標です。例えば、RPOが24時間であれば、障害発生時点から最大で24時間前のデータまでの復旧を保証し、24時間以内のデータ損失は許容するという意味になります。これは、システムの停止時間を示すRTO (目標復旧時間) とは異なります。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=10",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "リリース作業による中断の長さは停止時間の条件で、復旧するデータの時点を表していません。ＲＰＯは、障害から復旧する際にどの時点のデータまで戻すことを許容するかの目標です。",
+      "イ": "障害から復旧完了までの所要時間であり、復旧時間目標のＲＴＯに関する説明です。ＲＰＯは、障害から復旧する際にどの時点のデータまで戻すことを許容するかの目標です。",
+      "ウ": "障害発生の２４時間前の状態を保証するという、データの復旧時点を指定しています。ＲＰＯは、障害から復旧する際にどの時点のデータまで戻すことを許容するかの目標です。",
+      "エ": "サービスが使えるようになるまでの時間を指定しており、復旧時点ではなくＲＴＯの説明です。ＲＰＯは、障害から復旧する際にどの時点のデータまで戻すことを許容するかの目標です。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問21」。",
+    "officialAnswerNumber": "ウ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q22",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 22,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [
+      "在庫データの網羅性"
+    ],
+    "difficulty": 3,
+    "question": "在庫管理システムを対象とするシステム監査において,当該システムに記録された在庫データの網羅性のチェックポイントとして、適切なものはどれか。",
+    "choices": {
+      "ア": "設定された選定基準に従って、自動的に購入業者を選定していること",
+      "イ": "適正在庫高であることを、責任者が承認していること",
+      "ウ": "適正在庫量を維持するための発注点に達したときに、自動的に発注していること",
+      "エ": "入庫及び出庫記録に対して、自動的に連番を付与していること"
+    },
+    "answer": "エ",
+    "explanation": "在庫管理システムにおける在庫データの網羅性とは、入庫や出庫などの全ての在庫変動が漏れなくシステムに記録されていることを意味します。入庫および出庫記録に自動的に連番を付与する機能があれば、連番の連続性を確認することで記録の欠落や重複がないかを容易にチェックでき、データの網羅性を確保するための有効なチェックポイントとなります。他の選択肢は、選定基準、承認、自動発注機能の適切性に関するものであり、網羅性とは直接関係ありません。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=11",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "購入業者が基準どおり選ばれるかという妥当性の確認で、入出庫記録の漏れの検出ではありません。網羅性では、記録すべき入出庫が漏れなく登録され、欠落を発見できることを確認します。",
+      "イ": "適正在庫の承認は在庫水準の妥当性を確認する統制で、取引の記録漏れとは別です。網羅性では、記録すべき入出庫が漏れなく登録され、欠落を発見できることを確認します。",
+      "ウ": "自動発注は在庫を維持する処理であり、既に起きた入出庫の欠落を検出する仕組みではありません。網羅性では、記録すべき入出庫が漏れなく登録され、欠落を発見できることを確認します。",
+      "エ": "連続した番号の欠番を確認することで、入出庫記録の入力漏れや欠落を発見しやすくなります。網羅性では、記録すべき入出庫が漏れなく登録され、欠落を発見できることを確認します。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問22」。",
+    "officialAnswerNumber": "エ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q23",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "バランススコアカード"
+    ],
+    "difficulty": 3,
+    "question": "IT 投資の評価手法のうち、バランススコアカードを用いた手法を説明したものはどれか。",
+    "choices": {
+      "ア": "IT 投資の効果を正味現在価値などのキャッシュフローを用いて評価することによって、他の投資案件との整合性を確保する。",
+      "イ": "IT 投資をその性質やリスクの共通性によってカテゴリに分類し、カテゴリ単位での投資割合を評価することによって、経営戦略とIT投資の整合性を確保する。",
+      "ウ": "財務,顧客,内部業務プロセスなど複数の視点ごとに業績評価の指標を設定し、経営戦略との適合性を評価することによって、IT投資の効果を多面的に把握する。",
+      "エ": "初期投資の価値に加えて、後続のプロジェクトにおいて選択可能な収益やリスクの期待値を、金融市場で使われるオプション価格付け理論に基づいて評価する。"
+    },
+    "answer": "ウ",
+    "explanation": "バランススコアカード (BSC) を用いたIT投資評価手法は、単なる財務的側面に留まらず、企業の戦略目標とIT投資との適合性を多角的に評価するものです。具体的には、「財務の視点」「顧客の視点」「内部業務プロセスの視点」「学習と成長の視点」という四つの視点からそれぞれ業績評価指標を設定し、IT投資がこれら全ての視点にどのように貢献するかを評価することで、多面的な効果把握と経営戦略との整合性の確保を図ります。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=11",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "将来のキャッシュフローを現在価値で測る評価であり、複数視点の指標による手法ではありません。バランススコアカードは財務だけに偏らず、複数の視点の指標から戦略の実現を測ります。",
+      "イ": "投資を性質やリスクごとに配分するポートフォリオの評価で、視点別の業績測定とは異なります。バランススコアカードは財務だけに偏らず、複数の視点の指標から戦略の実現を測ります。",
+      "ウ": "財務や顧客、内部業務などの指標を対応付けることで、投資の効果を多面的に評価できます。バランススコアカードは財務だけに偏らず、複数の視点の指標から戦略の実現を測ります。",
+      "エ": "将来の選択肢の価値を織り込むリアルオプションの評価で、視点別の業績指標とは異なります。バランススコアカードは財務だけに偏らず、複数の視点の指標から戦略の実現を測ります。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問23」。",
+    "officialAnswerNumber": "ウ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q24",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 24,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [
+      "SOA"
+    ],
+    "difficulty": 3,
+    "question": "SOAを説明したものはどれか。",
+    "choices": {
+      "ア": "企業改革において既存の組織やビジネスルールを抜本的に見直し、業務フロー、管理機構,情報システムを再構築する手法のこと",
+      "イ": "企業の経営資源を有効に活用して経営の効率を向上させるために、基幹業務を部門ごとではなく統合的に管理するための業務システムのこと",
+      "ウ": "発注者と IT アウトソーシングサービス提供者との間で、サービスの品質について合意した文書のこと",
+      "エ": "ビジネスプロセスの構成要素とそれを支援する IT 基盤を、ソフトウェア部品であるサービスとして提供するシステムアーキテクチャのこと"
+    },
+    "answer": "エ",
+    "explanation": "SOA（Service-Oriented Architecture）は、ビジネスプロセスを構成する機能やIT基盤を、再利用可能なサービスというソフトウェア部品として定義し、これらを組み合わせてシステムを構築するアーキテクチャです。これにより、システムの柔軟性や保守性が向上します。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=12",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "業務や組織を抜本的に再設計するＢＰＲの説明であり、サービスとしての機能提供ではありません。ＳＯＡでは業務機能をサービスとして切り出し、組み合わせて業務を支える仕組みを構成します。",
+      "イ": "企業の基幹業務を統合的に管理するＥＲＰの説明で、サービス指向の構成方式とは異なります。ＳＯＡでは業務機能をサービスとして切り出し、組み合わせて業務を支える仕組みを構成します。",
+      "ウ": "提供者と顧客がサービスの品質を合意するＳＬＡの説明で、システムの構成方式ではありません。ＳＯＡでは業務機能をサービスとして切り出し、組み合わせて業務を支える仕組みを構成します。",
+      "エ": "業務機能を独立したサービスとして提供し、再利用や連携によって業務プロセスを実現します。ＳＯＡでは業務機能をサービスとして切り出し、組み合わせて業務を支える仕組みを構成します。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問24」。",
+    "officialAnswerNumber": "エ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q25",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 25,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [
+      "モデル取引・契約書"
+    ],
+    "difficulty": 3,
+    "question": "“情報システム・モデル取引・契約書”によれば、ユーザ(取得者)とベンダ(供給者)間で請負型の契約が適切であるとされるフェーズはどれか。",
+    "choices": {
+      "ア": "システム化計画フェーズから導入・受入支援フェーズまで",
+      "イ": "要件定義フェーズから導入・受入支援フェーズまで",
+      "ウ": "要件定義フェーズからシステム結合フェーズまで",
+      "エ": "システム内部設計フェーズからシステム結合フェーズまで"
+    },
+    "answer": "エ",
+    "explanation": "正答はエです。設問のモデル取引・契約書では、システム内部設計から、ソフトウェア設計・プログラミング・ソフトウェアテストを経て、システム結合までを請負型の範囲として扱います。請負は合意した仕事の完成を目的とするため、外部設計などによって実現すべき仕様が定まった後の開発工程と対応します。計画や要件定義ではユーザと協働して内容を具体化し、導入・受入支援も支援業務としての性格があります。ア・イ・ウは上流工程などを含めすぎています。全工程が一律に請負となるわけではありません。",
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=12",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html",
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_ap_am_qs.pdf#page=31"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問25」。",
+    "officialAnswerNumber": "エ",
+    "explanationCoverage": "full",
+    "imageUrls": [
+      "/questions/ipa/sm/2014-autumn-am1/q25.webp"
+    ],
+    "imageAltTexts": [
+      "左からシステム化計画、要件定義、システム外部設計、システム内部設計、ソフトウェア設計・プログラミング・ソフトウェアテスト、システム結合、システムテスト、導入・受入支援が並ぶ。矢印ア〜エの範囲は選択肢に記載。"
+    ],
+    "choiceExplanations": {
+      "ア": "システム化計画は投資目的や進め方を決める段階です。導入・受入支援もユーザの作業を助ける業務で、図の全工程を請負型とはできません。",
+      "イ": "要件定義ではユーザが要求を決め、ベンダは整理を支援します。導入・受入支援まで含めると、完成責任の対象外の工程も入ります。",
+      "ウ": "終了点のシステム結合は適切です。開始点の要件定義はユーザ自身が要求を確定する段階であり、請負型の範囲に含まれません。",
+      "エ": "外部設計で固めた仕様に沿って内部設計、製造・テスト、結合を行う区間です。合意した成果物の完成をベンダに求める請負型に対応します。"
+    }
+  },
+  {
+    "id": "sm-2014a-am1-q26",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 26,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "SCM"
+    ],
+    "difficulty": 3,
+    "question": "部品や資材の調達から製品の生産、流通、販売までの、企業間を含めたモノの流れを適切に計画・管理し、最適化して、リードタイムの短縮,在庫コストや流通コストの削減などを実現しようとする考え方はどれか。",
+    "choices": {
+      "ア": "CRM",
+      "イ": "ERP",
+      "ウ": "MRP",
+      "エ": "SCM"
+    },
+    "answer": "エ",
+    "explanation": "SCM（Supply Chain Management）は、部品や資材の調達から製品の生産、流通、販売に至るまでの一連のモノの流れ（サプライチェーン）を、企業間を含めて総合的に計画・管理する考え方です。これにより、リードタイムの短縮や在庫コスト、流通コストの削減を実現し、全体最適化を目指します。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=13",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "ＣＲＭは顧客との関係や応対履歴などを管理する考え方で、供給網全体の最適化とは異なります。ＳＣＭは調達から販売までの供給の連鎖を、企業の境界も含めて全体として最適化します。",
+      "イ": "ＥＲＰは企業内の経営資源や基幹業務の統合管理が中心で、企業間のモノの連鎖とは焦点が違います。ＳＣＭは調達から販売までの供給の連鎖を、企業の境界も含めて全体として最適化します。",
+      "ウ": "ＭＲＰは生産計画から必要な資材の量と時期を求める方式で、供給網全体を扱うＳＣＭより範囲が限定されます。ＳＣＭは調達から販売までの供給の連鎖を、企業の境界も含めて全体として最適化します。",
+      "エ": "調達、生産、流通、販売を通じて在庫やリードタイムを最適化する、供給網管理の考え方です。ＳＣＭは調達から販売までの供給の連鎖を、企業の境界も含めて全体として最適化します。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問26」。",
+    "officialAnswerNumber": "エ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q27",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 27,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "コア技術"
+    ],
+    "difficulty": 3,
+    "question": "コア技術の事例として適切なものはどれか。",
+    "choices": {
+      "ア": "アライアンスを組んでインタフェースなどを策定し、共通で使うことを目的とした技術",
+      "イ": "競合他社がまねできないような、自動車エンジンのアイドリングストップ技術",
+      "ウ": "競合他社と同じ CPUコアを採用し、ソフトウェアの移植性を生かす技術",
+      "エ": "製品の早期開発,早期市場投入を目的として,汎用部品を組み合わせて開発する技術"
+    },
+    "answer": "イ",
+    "explanation": "コア技術とは、他社が容易に模倣できない、企業独自の高い技術力やノウハウであり、企業の競争優位性の源泉となるものです。競合他社にはない独自の自動車エンジンのアイドリングストップ技術は、まさにその企業の差別化要因となるコア技術の典型的な例です。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=13",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "共通インタフェースの標準化は他社との互換性に役立ちますが、独自の強みを直接示していません。コア技術は、他社との差別化や競争優位を支える、その企業にとって中核となる技術です。",
+      "イ": "他社が容易に模倣できないエンジン技術は、独自性があり製品の競争優位を支える中核になります。コア技術は、他社との差別化や競争優位を支える、その企業にとって中核となる技術です。",
+      "ウ": "共通ＣＰＵの利用による移植性は互換性の利点であり、その企業だけの独自技術ではありません。コア技術は、他社との差別化や競争優位を支える、その企業にとって中核となる技術です。",
+      "エ": "汎用部品の組合せは短期開発に役立ちますが、それだけでは模倣困難な技術上の強みを示しません。コア技術は、他社との差別化や競争優位を支える、その企業にとって中核となる技術です。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問27」。",
+    "officialAnswerNumber": "イ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q28",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 28,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "コンカレントエンジニアリング"
+    ],
+    "difficulty": 3,
+    "question": "CE (コンカレントエンジニアリング)を説明したものはどれか。",
+    "choices": {
+      "ア": "CADで設計された図形データを基に、NCデータを作成すること",
+      "イ": "生産時点で収集した情報を基に問題を分析し、生産活動の効率の向上を図ること",
+      "ウ": "製品の開発や生産に関係する情報の中身や表現形式を標準化すること",
+      "エ": "製品の企画・設計・製造を同時並行処理し、全体のリードタイムを短縮すること"
+    },
+    "answer": "エ",
+    "explanation": "CE（コンカレントエンジニアリング）は、製品開発プロセスにおいて、企画・設計・製造といった本来逐次的に行われる工程を可能な限り同時並行で進める手法です。これにより、開発期間の大幅な短縮や、開発初期段階での問題発見による品質向上が期待されます。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=13",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "設計データから加工用のＮＣデータを作るのはＣＡＭに関する説明で、工程の並行化とは異なります。コンカレントエンジニアリングでは、関連部門が情報を共有し、設計や生産準備を並行します。",
+      "イ": "生産現場の情報を分析して効率を改善する活動であり、企画から製造までを同時並行にする説明ではありません。コンカレントエンジニアリングでは、関連部門が情報を共有し、設計や生産準備を並行します。",
+      "ウ": "情報の内容や形式の標準化は共有を支えますが、それだけでは関連工程を並行実施する方式を表しません。コンカレントエンジニアリングでは、関連部門が情報を共有し、設計や生産準備を並行します。",
+      "エ": "企画、設計、製造の工程を重ねて進めることで、工程間の待ち時間を減らし全体期間を短縮します。コンカレントエンジニアリングでは、関連部門が情報を共有し、設計や生産準備を並行します。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問28」。",
+    "officialAnswerNumber": "エ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q29",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 29,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [
+      "連関図"
+    ],
+    "difficulty": 3,
+    "question": "分析対象としている問題に数多くの要因が関係し、それらが相互に絡み合っているとき、原因と結果、目的と手段といった関係を追求していくことによって,因果関係を明らかにし、解決の糸口をつかむための図はどれか。",
+    "choices": {
+      "ア": "アローダイアグラム",
+      "イ": "パレート図",
+      "ウ": "マトリックス図",
+      "エ": "連関図"
+    },
+    "answer": "エ",
+    "explanation": "連関図は、複雑に絡み合う多数の要因がある問題について、それらの間の因果関係や相互関係を矢印で結んで図示し、全体像を把握するための新QC七つ道具の一つです。これにより、問題の構造を明らかにし、根本原因や解決の糸口を見つけるのに役立ちます。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=14",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "アローダイアグラムは作業の順序や日程を表し、要因間の複雑な因果関係を分析する図ではありません。連関図は複雑に絡む要因を原因と結果の矢印で結び、問題の因果構造を整理します。",
+      "イ": "パレート図は項目を大きい順に並べて重点を見つける図で、原因同士のつながりを追うものではありません。連関図は複雑に絡む要因を原因と結果の矢印で結び、問題の因果構造を整理します。",
+      "ウ": "マトリックス図は要素同士の対応を行列で表す図で、原因から結果への連鎖を追う図とは異なります。連関図は複雑に絡む要因を原因と結果の矢印で結び、問題の因果構造を整理します。",
+      "エ": "原因と結果、目的と手段の関係を結び付け、互いに影響する要因の構造と解決の糸口を探れます。連関図は複雑に絡む要因を原因と結果の矢印で結び、問題の因果構造を整理します。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問29」。",
+    "officialAnswerNumber": "エ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "sm-2014a-am1-q30",
+    "exam": "sm",
+    "session": "am1",
+    "year": 2014,
+    "season": "autumn",
+    "qNumber": 30,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [
+      "営業秘密"
+    ],
+    "difficulty": 3,
+    "question": "不正競争防止法において、営業秘密となる要件は、“秘密として管理されていること”,“事業活動に有用な技術上又は営業上の情報であること”と、もう一つはどれか。",
+    "choices": {
+      "ア": "営業譲渡が可能なこと",
+      "イ": "期間が10年を超えないこと",
+      "ウ": "公然と知られていないこと",
+      "エ": "特許出願をしていること"
+    },
+    "answer": "ウ",
+    "explanation": "不正競争防止法において営業秘密と認められるためには、「秘密として管理されていること（秘密管理性）」、「事業活動に有用な情報であること（有用性）」、そして「公然と知られていないこと（非公知性）」の三つの要件を満たす必要があります。このうち「公然と知られていないこと」が、広く一般に知られていない情報であるという非公知性を示します。",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_qs.pdf#page=14",
+    "license": "IPA-public",
+    "choiceExplanations": {
+      "ア": "営業譲渡ができるかは営業秘密の成立要件ではなく、情報が公然と知られていないことが必要です。出題当時の不正競争防止法に基づき、秘密管理性、有用性、非公知性の三要件で判断します。",
+      "イ": "営業秘密について一律に１０年という保護期間の上限を設ける要件は示されていません。出題当時の不正競争防止法に基づき、秘密管理性、有用性、非公知性の三要件で判断します。",
+      "ウ": "公然と知られていないという非公知性が、既に示された秘密管理性と有用性に加わります。出題当時の不正競争防止法に基づき、秘密管理性、有用性、非公知性の三要件で判断します。",
+      "エ": "特許出願は要件ではなく、出願内容が公開されればその情報の非公知性に関係する場合があります。出題当時の不正競争防止法に基づき、秘密管理性、有用性、非公知性の三要件で判断します。"
+    },
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000ye5-att/2014h26a_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「2014年度秋期 高度試験共通 午前I 問30」。",
+    "officialAnswerNumber": "ウ",
+    "explanationCoverage": "full",
+    "lastUpdated": "2026-12-14"
+  }
+]
