@@ -108,6 +108,15 @@ describe("morning-I canonical representative", () => {
     expect(getQuestionCanonicalRepresentative(pool, older)).toBe(older);
   });
 
+  it("keeps the 2018 autumn page-fault question canonical after correcting the NW heading", () => {
+    const slot = { yearSeason: "2018-autumn", section: "am1", qnum: "q6" };
+    const nw = findQuestionByRoute(ALL_QUESTIONS, { ...slot, exam: "nw" })!;
+    expect(nw.question).toContain("\n〔ページフォールト発生時の処理時間〕\n");
+    expect(questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, nw))).toBe(
+      "/q/sc/2018-autumn/am1/q6",
+    );
+  });
+
   it("does not consolidate identical morning-II questions", () => {
     const sc = q({ session: "am2" });
     const pm = q({ id: "pm-2024a-am2-q1", exam: "pm", session: "am2" });

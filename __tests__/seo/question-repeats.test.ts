@@ -62,6 +62,16 @@ describe("repeated printed questions", () => {
     expect(questionRedirects(pool)).toEqual({ [questionPagePath(earlier)]: questionPagePath(live) });
   });
 
+  it("preserves the published SC redirect after NW adds the 2019 autumn paper", () => {
+    const from = "/q/sc/2019-autumn/am1/q1";
+    const to = "/q/sc/2012-autumn/am1/q1";
+    const nw = findQuestionByRoute(ALL_QUESTIONS, paramsFor("/q/nw/2019-autumn/am1/q1"))!;
+    const redirects = questionRedirects(ALL_QUESTIONS);
+    expect(redirects[from]).toBe(to);
+    expect(redirects[to]).toBeUndefined();
+    expect(questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, nw))).toBe(to);
+  });
+
   it("requires identical material, answer and playable sources", () => {
     const changes: Partial<Question>[] = [
       { choices: { ...repeat.choices, ア: "4" } }, { answer: "ア" }, { requiredSelections: 2 },
