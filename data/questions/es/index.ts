@@ -1,5 +1,7 @@
 import supplementalExplanations from "./supplemental-explanations.json";
 import { appendReplenishedQuestions } from "../published";
+import { ES_OFFICIAL_2011_2014_SPRING_AM1 } from "./official-2011-2014-spring-am1";
+import official2015SpringAm2 from "./official-2015-spring-am2.json";
 import officialWrittenQuestions from "./official-2025-autumn-pm2.json";
 
 
@@ -71,6 +73,8 @@ const REPLENISHED_ES_QUESTIONS = appendReplenishedQuestions([...CHOICE_EXPLANATI
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
   applyIpaCorrections("es", RAW_ES_QUESTIONS),
 ), ...official2025Autumn as Question[]], [
+  ES_OFFICIAL_2011_2014_SPRING_AM1,
+  official2015SpringAm2,
   ES_OFFICIAL_2023_AUTUMN_PM2,
   ES_QUESTIONS_2022_AUTUMN_PM1,
   official2021AutumnPM2,
