@@ -1,4 +1,7 @@
 import { appendReplenishedQuestions } from "../published";
+import { ST_SHARED_AUTUMN_AM1_QUESTIONS } from "./shared-autumn-am1";
+import official2010to2014AutumnPm1 from "./official-2010-2014-autumn-pm1.json";
+import official2009to2015AutumnPm2 from "./official-2009-2015-autumn-pm2.json";
 import { ST_OFFICIAL_2024_SPRING_PM1 } from "./official-2024-spring-pm1";
 
 
@@ -123,4 +126,7 @@ export const ST_QUESTIONS: Question[] = appendReplenishedQuestions([...QB13_OFFI
   official2022SpringPm2,
   plan7_098,
   official2018AutumnPm2,
+  ST_SHARED_AUTUMN_AM1_QUESTIONS,
+  official2010to2014AutumnPm1,
+  official2009to2015AutumnPm2,
 ]);
