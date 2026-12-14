@@ -41,3 +41,34 @@ describe("GLOSSARY registry — DefinedTermSet + sort/group invariants", () => {
     expect(owasp?.detail ?? "").toContain("2025 年版");
   });
 });
+
+describe("資格別の出題例", () => {
+  it("各資格から公開・演習可能な正規の問題へリンクし、本文か選択肢に用語がある", async () => {
+    const { ALL_QUESTIONS } = await import("@/data/questions");
+    const { isPracticeReadyQuestion } = await import("@/lib/questions/filter");
+    const { questionPagePath } = await import("@/lib/seo/question-url");
+    const { getQuestionCanonicalRepresentative } = await import("@/lib/seo/question-canonical");
+    const terms = GLOSSARY.filter((t) => t.examples?.length);
+    expect(terms.length).toBeGreaterThan(0);
+    const paths = new Set<string>(terms.flatMap((t) => t.examples?.map((e) => e.href) ?? []));
+    const questions = new Map(
+      ALL_QUESTIONS.filter((q) => paths.has(questionPagePath(q)))
+        .map((q) => [questionPagePath(q), q]),
+    );
+
+    for (const { term, detail, examples = [] } of terms) {
+      expect(detail.match(/。/g)?.length).toBeGreaterThanOrEqual(2);
+      expect(detail.match(/。/g)?.length).toBeLessThanOrEqual(4);
+      expect(new Set(examples.map((e) => e.exam)).size).toBe(examples.length);
+      for (const { exam, href } of examples) {
+        const question = questions.get(href);
+        if (!question) throw new Error(`${term}: ${href}`);
+        expect(question.exam).toBe(exam);
+        expect(isPracticeReadyQuestion(question)).toBe(true);
+        expect(getQuestionCanonicalRepresentative(ALL_QUESTIONS, question)).toBe(question);
+        const text = [question.question, ...Object.values(question.choices ?? {})].join(" ");
+        expect(text.normalize("NFKC")).toContain(term);
+      }
+    }
+  });
+});

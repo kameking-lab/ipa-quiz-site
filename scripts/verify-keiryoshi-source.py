@@ -1,8 +1,12 @@
 """Audit staged transcriptions against the supplied official PDFs (stdlib + pdftotext).
 
 This is a source-data audit, separate from the required pnpm checks.
-Run from the repository root: python scripts/verify-keiryoshi-source.py
+Run from the repository root: python3 scripts/verify-keiryoshi-source.py
+Use --round 75 --pdf-dir PATH for the shared official PDF directory.
+Use --archived-round75 for checking the retained extraction and review evidence
+when the original PDFs are unavailable. This mode does not re-read PDF bytes.
 """
+import argparse
 import hashlib
 import difflib
 import json
@@ -47,6 +51,16 @@ def verify_round75_evidence(evidence, questions, papers, raw_directory, figures)
     expected_keys = {(q['subject'], q['qNumber']) for q in questions}
     assert len(expected_keys) == 200
     assert set(reviews) == set(classifications) == set(inventory) == expected_keys
+    hold_records = read_json(evidence / 'needs-review-holds.json')
+    holds = {(row['subject'], row['qNumber']): row['reason'] for row in hold_records}
+    assert len(holds) == len(hold_records), 'duplicate round-75 hold'
+    assert holds.keys() <= expected_keys, 'unknown round-75 hold'
+    assert all(isinstance(reason, str) and reason.strip() for reason in holds.values()), 'missing hold reason'
+    actual_holds = {(q['subject'], q['qNumber']) for q in questions if q.get('needsReview') is True}
+    assert actual_holds == holds.keys(), (
+        f'round-75 holds differ: missing {sorted(holds.keys() - actual_holds)}, '
+        f'unrecorded {sorted(actual_holds - holds.keys())}'
+    )
     figure_keys = {(f['subject'], f['qNumber']) for f in figures}
     assert len(figure_keys) == len(figures) == 55
     for q in questions:
@@ -54,14 +68,21 @@ def verify_round75_evidence(evidence, questions, papers, raw_directory, figures)
         slug, review = reviews[key]
         inv, classification = inventory[key], classifications[key]
         assert review['sourceSha256'] == inv['sourceSha256'] == papers[q['subject']]['sha256'], key
-        canonical = json.dumps(q, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
-        assert hashlib.sha256(canonical.encode()).hexdigest() == review['questionRecordSha256'], key
-        pdf = raw_directory / Path(q['sourcePdfUrl']).name
+        # The transcription receipts hash the record in its original staging
+        # state. Explanation edits have a separate receipt so the old hash survives.
+        canonical = json.dumps({**q, 'needsReview': True}, ensure_ascii=False,
+                               sort_keys=True, separators=(',', ':'))
+        expected_hash = review.get('questionRecordSha256AfterReview', review['questionRecordSha256'])
+        assert hashlib.sha256(canonical.encode()).hexdigest() == expected_hash, key
         page = q['qNumber'] + 1
         assert review['pdfPage'] == inv['pdfPage'] == page, key
-        raw = subprocess.check_output(['pdftotext', '-layout', '-f', str(page),
-                                      '-l', str(page), str(pdf), '-'],
-                                     text=True, stderr=subprocess.DEVNULL)
+        if raw_directory is None:
+            raw = inv['rawPdftotext'] + '\f'
+        else:
+            pdf = raw_directory / Path(q['sourcePdfUrl']).name
+            raw = subprocess.check_output(['pdftotext', '-layout', '-f', str(page),
+                                          '-l', str(page), str(pdf), '-'],
+                                         text=True, stderr=subprocess.DEVNULL)
         assert raw == review['rawPdftotext'], key
         # The inventory splits whole-PDF output at form-feed page separators.
         assert raw.removesuffix('\f') == inv['rawPdftotext'], key
@@ -74,7 +95,6 @@ def verify_round75_evidence(evidence, questions, papers, raw_directory, figures)
         assert review['visualTranscriptionReviewed'] and review['choiceCount'] == 5, key
         assert review['diffDisposition'] and '斜体' in review['notationNotes'], key
         assert review['publicationStatus'] == 'staging' and not review['independentReview'], key
-        assert q['needsReview'] is True, key
         assert classification['vectorPathCount'] == len(inv['vectorPaths']), key
         image_count = classification.get('imageObjectCount', len(classification.get('imageObjects', [])))
         assert image_count == len(inv['imageObjects']), key
@@ -104,7 +124,7 @@ def verify_round75_evidence(evidence, questions, papers, raw_directory, figures)
         assert law['revision']['amendment_enforcement_date'] <= '2024-12-15'
 
 
-def verify_round(round_number, year, raw_directory, exam_date, law_label):
+def verify_round(round_number, year, raw_directory, exam_date, law_label, public_directory=Path("public")):
     evidence = Path(f"docs/evidence/keiryoshi-{round_number}")
     manifest = read_json(evidence / "source-manifest.json")
     pack = read_json(f"data/exam-library/source-packs/keiryoshi-{round_number}.json")
@@ -118,13 +138,17 @@ def verify_round(round_number, year, raw_directory, exam_date, law_label):
     assert pack["examDate"] == exam_date and pack["publicationStatus"] == "staging"
     assert pack["sourceQuestionCount"] == 200
     assert len(manifest) == 9
-    for item in manifest:
-        assert sha256(raw_directory / item["file"]) == item["sha256"], item["file"]
+    if raw_directory is not None:
+        for item in manifest:
+            assert sha256(raw_directory / item["file"]) == item["sha256"], item["file"]
 
     answer_pdf = next(item for item in manifest if item["kind"] == "正答")
-    answer_text = subprocess.check_output([
-        "pdftotext", "-layout", str(raw_directory / answer_pdf["file"]), "-",
-    ], text=True)
+    if raw_directory is None:
+        answer_text = (evidence / "official-answers.txt").read_text()
+    else:
+        answer_text = subprocess.check_output([
+            "pdftotext", "-layout", str(raw_directory / answer_pdf["file"]), "-",
+        ], text=True)
     answers = {subject: {} for subject in subjects}
     for line in answer_text.splitlines():
         match = re.match(r"\s*問\s*(\d+)\s+([1-5※](?:\s+[1-5※]){7})\s*$", line)
@@ -182,12 +206,12 @@ def verify_round(round_number, year, raw_directory, exam_date, law_label):
         if q["subject"] == "法規":
             assert q.get("lawReferenceDate") == exam_date, label
         for url in q.get("imageUrls", []):
-            assert Path("public" + url).is_file(), label
+            assert (public_directory / url.removeprefix("/")).is_file(), label
             image_urls.add(url)
     assert len(image_urls) == len(figures)
     assert image_urls == {f["image"] for f in figures}
     for figure in figures:
-        assert sha256("public" + figure["image"]) == figure["imageSha256"], figure["image"]
+        assert sha256(public_directory / figure["image"].removeprefix("/")) == figure["imageSha256"], figure["image"]
         assert figure["sourceSha256"] == papers[figure["subject"]]["sha256"]
 
     assignments = {exam: [] for exam in pack["qualificationQuestionCounts"]}
@@ -209,12 +233,14 @@ def verify_round(round_number, year, raw_directory, exam_date, law_label):
     result = {
         "round": round_number,
         "complete": complete,
-        "pdfHashesVerified": len(manifest),
+        "sourceMode": "archived extraction" if raw_directory is None else "original PDFs",
+        "pdfHashesVerified": 0 if raw_directory is None else len(manifest),
         "officialAnswersVerified": len(questions),
         "sourceQuestions": len(questions),
         "choiceExplanations": sum(len(q["choiceExplanations"]) for q in questions),
         "qualificationQuestionCounts": {exam: len(ids) for exam, ids in assignments.items()},
         "figuresVerified": len(image_urls),
+        "needsReview": sum(q.get("needsReview", False) for q in questions),
         "scope": "source-data audit only; pnpm validation/typecheck/tests are separate",
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))
@@ -230,9 +256,24 @@ def verify_round(round_number, year, raw_directory, exam_date, law_label):
 
 
 if __name__ == "__main__":
-    ids76 = verify_round(76, 2025, Path("data/raw_pdfs/keiryoshi"),
-                         "2025-12-14", "令和7年12月（出題時点）の法令")
-    ids75 = verify_round(75, 2024, Path("data/raw_pdfs/keiryoshi/r06-75"),
-                         "2024-12-15", "令和6年12月（出題時点）の法令")
-    assert not ids76.intersection(ids75), "第75回と第76回のID衝突"
-    assert len(ids76 | ids75) == 600
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--round", type=int, choices=(75, 76))
+    parser.add_argument("--pdf-dir", type=Path)
+    parser.add_argument("--public-dir", type=Path, default=Path("public"))
+    parser.add_argument("--archived-round75", action="store_true")
+    args = parser.parse_args()
+    if args.archived_round75 and (args.round == 76 or args.pdf_dir):
+        parser.error("--archived-round75 reads the retained round-75 extraction without --pdf-dir")
+    if args.pdf_dir and args.round is None:
+        parser.error("--pdf-dir requires --round")
+
+    ids76 = ids75 = None
+    if args.round != 75 and not args.archived_round75:
+        ids76 = verify_round(76, 2025, args.pdf_dir or Path("data/raw_pdfs/keiryoshi"),
+                             "2025-12-14", "令和7年12月（出題時点）の法令", args.public_dir)
+    if args.round != 76:
+        pdf_dir = None if args.archived_round75 else args.pdf_dir or Path("data/raw_pdfs/keiryoshi/r06-75")
+        ids75 = verify_round(75, 2024, pdf_dir, "2024-12-15", "令和6年12月（出題時点）の法令", args.public_dir)
+    if ids76 is not None and ids75 is not None:
+        assert not ids76.intersection(ids75), "第75回と第76回のID衝突"
+        assert len(ids76 | ids75) == 600

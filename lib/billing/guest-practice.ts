@@ -115,6 +115,16 @@ if action == 'recover' then
   if claimed and claimed == owner then return cjson.encode({status='claimed', ids=redis.call('SMEMBERS', KEYS[2])}) end
   return cjson.encode({status='none'})
 end
+if action == 'preview_claim' then
+  if claimed and claimed ~= owner then return cjson.encode({status='none'}) end
+  return cjson.encode({status='claimed', ids=redis.call('SMEMBERS', KEYS[2])})
+end
+if action == 'quota' then
+  if claimed then return cjson.encode({status='claimed'}) end
+  local used = redis.call('SCARD', KEYS[2])
+  used = math.max(used, redis.call('SCARD', KEYS[4]))
+  return cjson.encode({status=used >= limit and 'limit' or 'ok', used=used})
+end
 if action == 'claim' then
   if claimed and claimed ~= owner then return cjson.encode({status='other'}) end
   if not claimed then
@@ -125,6 +135,7 @@ if action == 'claim' then
   return cjson.encode({status='claimed', ids=redis.call('SMEMBERS', KEYS[2])})
 end
 if claimed then return cjson.encode({status='claimed'}) end
+if action == 'read' then return cjson.encode({status='snapshot', ids=redis.call('SMEMBERS', KEYS[2])}) end
 local count = redis.call('INCR', KEYS[3])
 if count == 1 then redis.call('EXPIRE', KEYS[3], 60) end
 if count > 60 then return cjson.encode({status='rate', retry=redis.call('TTL', KEYS[3])}) end
@@ -154,8 +165,8 @@ redis.call('SADD', KEYS[2], id)
 redis.call('EXPIRE', KEYS[2], ttl)
 return cjson.encode({status='ok', used=math.max(used+1, deviceUsed)})
 `;
-interface ScriptResult { status: "ok" | "limit" | "rate" | "claimed" | "other" | "none"; used?: number; retry?: number; ids?: string[] }
-async function run(realm: string, guest: string, day: string, action: "grant" | "claim" | "recover", id: string, owner: string, limit: number, now: number, device?: string): Promise<ScriptResult> {
+interface ScriptResult { status: "ok" | "limit" | "rate" | "claimed" | "other" | "none" | "snapshot"; used?: number; retry?: number; ids?: string[] }
+async function run(realm: string, guest: string, day: string, action: "grant" | "claim" | "recover" | "preview_claim" | "read" | "quota", id: string, owner: string, limit: number, now: number, device?: string): Promise<ScriptResult> {
   const url = process.env.KV_REST_API_URL?.replace(/\/$/, ""), token = process.env.KV_REST_API_TOKEN;
   if (!url || !token) throw new BillingError("billing_unavailable", 503);
   const base = `practice:v1:${mac("realm", realm)}:${day}:${mac("guest", guest)}`;
@@ -176,10 +187,11 @@ async function run(realm: string, guest: string, day: string, action: "grant" | 
     const r = result as ScriptResult;
     const allowed: Record<typeof action, readonly string[]> = {
       grant: ["ok", "limit", "rate", "claimed"], claim: ["claimed", "other"], recover: ["claimed", "none"],
+      read: ["snapshot", "claimed"], preview_claim: ["claimed", "none"], quota: ["ok", "limit", "claimed"],
     };
     if (!allowed[action].includes(r.status)) throw new Error("KV action result");
     // Redis cjson represents an empty Lua table as an object on some versions.
-    if ((action !== "grant" && r.status === "claimed") || (r.status === "limit" && r.ids !== undefined)) {
+    if (r.status === "snapshot" || (["claim", "recover", "preview_claim"].includes(action) && r.status === "claimed") || (r.status === "limit" && r.ids !== undefined)) {
       const ids: unknown = r.ids;
       if (ids !== null && typeof ids === "object" && !Array.isArray(ids) && Object.keys(ids).length === 0) r.ids = [];
       if (!Array.isArray(r.ids) || !r.ids.every(x => typeof x === "string" && x.length > 0 && x.length <= 160)) throw new Error("KV snapshot");
@@ -189,11 +201,25 @@ async function run(realm: string, guest: string, day: string, action: "grant" | 
     return r;
   } catch { throw new BillingError("billing_unavailable", 503); }
 }
+/** Only this signed cookie's unclaimed IDs. */
+export async function guestGrantedIds(request: Request, realm: string, now: number) {
+  const guest = readGuestCookie(request, realm, now);
+  if (!guest) return [];
+  const result = await run(realm, guest, jstDay(new Date(now)), "read", "", "", 0, now);
+  return result.status === "snapshot" ? result.ids! : [];
+}
 /** Counts the day's free quota per guest cookie and per network+device bucket; either reaching the limit stops. */
 export async function guestGrant(realm: string, guest: string, id: string, limit: number, now: number, request: Request) {
   const day = jstDay(new Date(now));
   return run(realm, guest, day, "grant", id, "", limit, now, guestDeviceKey(request, realm, day));
 }
+export async function guestQuotaReached(realm: string, guest: string, limit: number, now: number, request: Request) {
+  const day = jstDay(new Date(now));
+  const result = await run(realm, guest, day, "quota", "", "", limit, now, guestDeviceKey(request, realm, day));
+  if (result.status === "claimed") throw new BillingError("sign_in_required", 401);
+  return result.status === "limit";
+}
+
 export async function guestClaim(realm: string, guest: string, user: string, limit: number, now: number): Promise<GuestSnapshot[]> {
   const owner = mac(`owner:${realm}`, user);
   const previous = jstDay(new Date(now - DAY)), today = jstDay(new Date(now));
@@ -203,4 +229,12 @@ export async function guestClaim(realm: string, guest: string, user: string, lim
   if (recovered.status === "claimed") result.push({ day: previous, ids: recovered.ids! });
   if (current.status === "claimed") result.push({ day: today, ids: current.ids! });
   return result;
+}
+
+/** Today's IDs that would transfer on the next grant, without claiming the guest cookie. */
+export async function guestClaimPreview(realm: string, guest: string, user: string, limit: number, now: number) {
+  const day = jstDay(new Date(now));
+  const owner = mac(`owner:${realm}`, user);
+  const result = await run(realm, guest, day, "preview_claim", "", owner, limit, now);
+  return result.ids ?? [];
 }

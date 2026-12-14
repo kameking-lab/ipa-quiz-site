@@ -56,15 +56,17 @@ export function CloudSyncAutoSync() {
         if (dismiss) clearTimeout(dismiss);
         setToast(null);
         setPhase("syncing");
-        const result = await syncAll({ expectedUserId: account.id });
+        const result = await syncAll({ expectedUserId: account.id, oncePerSession: true });
         if (cancelled) return;
+        if (!result) {
+          setPhase("idle");
+          return;
+        }
         setPhase("done");
-        if (result.overall === "ok") {
-          try { sessionStorage.setItem(successKey, "1"); } catch { /* optional guard */ }
-          const history = result.byType.history;
-          setToast(history.state === "ok" && history.limitReached
-            ? { tone: "info", message: HISTORY_LIMIT_MESSAGE }
-            : { tone: "success", message: "学習履歴・ブックマーク・タグ・学習計画を同期しました。" });
+        if (result.overall !== "deferred" && Object.values(result.byType).some(s => "limitReached" in s && s.limitReached)) {
+          setToast({ tone: "info", message: HISTORY_LIMIT_MESSAGE });
+        } else if (result.overall === "ok") {
+          setToast({ tone: "success", message: "学習履歴・ブックマーク・タグ・学習計画を同期しました。" });
         } else {
           setToast({
             tone: "info",

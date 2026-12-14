@@ -1,4 +1,5 @@
 .stack {
+  --section-gap: 18px;
   --hero-padding: .75rem;
   --hero-gap: .5rem;
   --plan-calendar: 8rem;
@@ -278,7 +279,7 @@
   min-block-size: calc(2 * var(--hero-padding) + 2 * var(--hero-gap) + var(--return-intro) + var(--return-actions) + var(--track-space) + var(--start-track));
 }
 
-.room, .recent, .upcoming { margin-top: 12px; }
+.room, .recent, .upcoming { margin-top: var(--section-gap); }
 .finishArt {
   width: 100%;
   height: 100%;
@@ -298,7 +299,7 @@
   height: 7px;
   flex: none;
   border-radius: 50%;
-  background: var(--p3-accent);
+  background: var(--warning);
   content: "";
 }
 .recent .rowName::before { background: var(--primary); }
@@ -340,6 +341,11 @@
     justify-self: center;
   }
   .hero[data-pace-view="new"] { min-block-size: 20rem; align-content: end; }
+  /* Reserve the calendar, search field and summary while the calendar script runs. */
+  .stack:not([data-home-state="loading"]) .hero[data-pace-view="new"],
+  :global(html:not([data-home-study-layout])) .hero[data-pace-view="new"] {
+    grid-template-rows: minmax(10.125rem, auto) minmax(1.72rem, auto);
+  }
   .hero[data-pace-view="returning"],
   :global([data-home-study-layout="returning"]) .stack[data-home-state="loading"] .hero { min-block-size: 20rem; }
   .hero[data-pace-view="returning"] { align-content: end; }
@@ -350,6 +356,7 @@
   .hero[data-pace-view="new"] > :global(.p3-event-track) { grid-row-end: span 2; }
   .secondarySearch, .recent, .upcoming, .directory { grid-column: 1; }
   .secondarySearch { grid-row: 2; }
+  .secondarySearch:has(~ .room) { margin-top: var(--section-gap); }
   .recent { grid-row: 3; }
   .upcoming { grid-row: 4; }
   .directory { grid-row: 5; }

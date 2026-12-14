@@ -1,6 +1,11 @@
 import type { ActivityData, ActivityRow } from "@/lib/analytics/activity-contract";
 
-const LABELS: Record<string, string> = { page_view: "ページ閲覧", quiz_started: "演習開始", question_answered: "問題に解答", exam_library_answered: "公表問題に解答", quiz_completed: "演習完了", ai_query_sent: "AI質問", exam_library_ai_query: "公表問題のAI質問", practice_limit_viewed: "無料上限の案内表示", practice_free_limit_reached: "無料上限に到達", practice_upgrade_clicked: "プラン選択", essay_viewed: "論文閲覧", blog_viewed: "ブログ閲覧", blog_article_scrolled: "ブログ読了", feedback_submitted: "意見送信", contact_form_submitted: "問い合わせ送信", book_click: "書籍リンク", home: "トップ", quiz: "演習", question: "個別問題", exam_library: "公表問題", qualification: "資格", pricing: "プラン", signin: "ログイン", billing: "契約", billing_success: "決済後", billing_cancel: "決済から戻る", blog: "ブログ", essay: "論文", other: "その他", unknown: "資格未指定" };
+const LABELS: Record<string, string> = {
+  explanation_next_clicked: "解答後に次の問題へ進む操作",
+  explanation_topic_clicked: "解答後に同じ分野へ進む操作",
+  explanation_next_reached: "解答後に次の問題へ到達",
+  explanation_topic_reached: "解答後に同じ分野の問題へ到達",
+  page_view: "ページ閲覧", quiz_started: "演習開始", question_answered: "問題に解答", exam_library_answered: "公表問題に解答", quiz_completed: "演習完了", ai_query_sent: "AI質問", exam_library_ai_query: "公表問題のAI質問", practice_limit_viewed: "無料上限の案内表示", practice_free_limit_reached: "無料上限に到達", practice_upgrade_clicked: "プラン選択", essay_viewed: "論文閲覧", blog_viewed: "ブログ閲覧", blog_article_scrolled: "ブログ読了", feedback_submitted: "意見送信", contact_form_submitted: "問い合わせ送信", book_click: "書籍リンク", home: "トップ", quiz: "演習", question: "個別問題", exam_library: "公表問題", qualification: "資格", pricing: "プラン", signin: "ログイン", billing: "契約", billing_success: "決済後", billing_cancel: "決済から戻る", blog: "ブログ", essay: "論文", other: "その他", unknown: "資格未指定" };
 const answers = (row: ActivityRow) => row.event === "question_answered" || row.event === "exam_library_answered";
 const sum = (rows: ActivityRow[], match: (row: ActivityRow) => boolean) => rows.filter(match).reduce((n, row) => n + row.count, 0);
 

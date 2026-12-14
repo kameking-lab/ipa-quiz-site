@@ -1,3 +1,4 @@
+import { checkAbort } from "./abort";
 import {Capacitor,CapacitorHttp} from "@capacitor/core";
 import {Network} from "@capacitor/network";
 /** The shared web components keep their relative API paths in the local shell. */
@@ -9,12 +10,12 @@ export function installLocalApi() {
     const url=new URL(request.url);
     if(url.protocol!==location.protocol || url.host!==location.host || !url.pathname.startsWith("/api/"))return original(input,init);
     if(!(await Network.getStatus()).connected)throw new Error("この機能はオンラインで利用できます。");
-    request.signal.throwIfAborted();
+    checkAbort(request.signal);
     const text=request.method==="GET"?undefined:await request.text();
     const data=text?JSON.parse(text):undefined;
     const result=await CapacitorHttp.request({url:"https://www.kakomon-ai.jp"+url.pathname+url.search,method:request.method,
       headers:Object.fromEntries(request.headers),data,responseType:"text",disableRedirects:true,connectTimeout:15000,readTimeout:60000});
-    request.signal.throwIfAborted();
+    checkAbort(request.signal);
     const headers=new Headers(result.headers);
     return new Response(result.status===204?null:typeof result.data==="string"?result.data:JSON.stringify(result.data),{status:result.status,headers});
   };

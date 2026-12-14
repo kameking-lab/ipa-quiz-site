@@ -30,6 +30,7 @@ run(process.execPath, ["scripts/configure-ads-pods.mjs"]);
 cap("sync", "ios");
 // configure-ios.rb generates the privacy manifest for the effective ads setting.
 await copyFile(new URL("../ios-assets/QualificationBridgeViewController.swift", import.meta.url), new URL("../ios/App/App/QualificationBridgeViewController.swift", import.meta.url));
+await copyFile(new URL("../ios-assets/DeviceProtection.swift", import.meta.url), new URL("../ios/App/App/DeviceProtection.swift", import.meta.url));
 await copyFile(new URL("../ios-assets/KakomonSpeech.swift", import.meta.url), new URL("../ios/App/App/KakomonSpeech.swift", import.meta.url));
 await copyFile(new URL("../ios-assets/StudyListening.swift", import.meta.url), new URL("../ios/App/App/StudyListening.swift", import.meta.url));
 await copyFile(new URL("../ios-assets/StudyPlaybackRules.swift", import.meta.url), new URL("../ios/App/App/StudyPlaybackRules.swift", import.meta.url));

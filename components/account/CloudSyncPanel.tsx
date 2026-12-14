@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { syncAll, readSyncMeta, type SyncAllResult } from "@/lib/sync";
 import { useSyncIdentity } from "@/lib/sync/use-sync-identity";
 import { SyncOwnershipNotice } from "@/components/sync/SyncOwnershipNotice";
-import { LS_KEYS } from "@/lib/storage/keys";
 
 const DATA_LABELS: Record<string, string> = {
   history: "学習履歴",
@@ -39,6 +38,8 @@ export function CloudSyncPanel() {
     setResult(null);
   }, [identity.account?.id]);
 
+  const limited = result && result.overall !== "deferred" && Object.values(result.byType).some(s => "limitReached" in s && s.limitReached);
+
   async function handleSync() {
     setBusy(true);
     setResult(null);
@@ -48,11 +49,6 @@ export function CloudSyncPanel() {
         expectedUserId: identity.account.id,
         confirmUnowned: identity.confirmedFor === identity.account.id,
       });
-      if (r.overall === "ok" && r.userId) {
-        try {
-          sessionStorage.setItem(LS_KEYS.syncSessionSuccessPrefix + encodeURIComponent(r.userId), "1");
-        } catch { /* optional guard */ }
-      }
       setResult(r);
       setLastSyncedAt(readSyncMeta(identity.account.id).lastSyncedAt);
     } finally {
@@ -67,7 +63,7 @@ export function CloudSyncPanel() {
         <ul className="flex flex-wrap gap-1.5">
           {Object.entries(DATA_LABELS).map(([key, label]) => {
             const st = result?.byType[key as keyof typeof result.byType];
-            const ok = st?.state === "ok";
+            const ok = st?.state === "ok" && !st.limitReached;
             return (
               <li
                 key={key}
@@ -115,7 +111,7 @@ export function CloudSyncPanel() {
               aria-live="polite"
             >
               <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
-              {result?.byType.history.state === "ok" && result.byType.history.limitReached
+              {limited
                 ? HISTORY_LIMIT_MESSAGE : `最終同期: ${formatRelative(lastSyncedAt)}`}
             </span>
           </div>
@@ -127,13 +123,13 @@ export function CloudSyncPanel() {
             現在クラウド同期を利用できません。学習記録はこの端末に残っています。
           </p>
         )}
-        {result && result.overall === "error" && (
+        {result && !limited && result.overall === "error" && (
           <p className="inline-flex items-center gap-1 text-xs text-destructive">
             <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
             同期に失敗しました。時間をおいて再度お試しください。
           </p>
         )}
-        {result && (result.overall === "partial" || result.overall === "deferred") && (
+        {result && !limited && (result.overall === "partial" || result.overall === "deferred") && (
           <p role="status" className="text-xs text-amber-700 dark:text-amber-400">
             {result.overall === "partial"
               ? "一部の同期に失敗しました。端末の記録は残っています。再試行できます。"

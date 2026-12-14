@@ -1,0 +1,25 @@
+{
+  "action": "rules.insert",
+  "value": {
+    "name": "Deny Meta and Amazon crawlers",
+    "active": false,
+    "conditionGroup": [
+      {
+        "conditions": [
+          {
+            "type": "user_agent",
+            "op": "re",
+            "value": "(?i)(?:^|[\\s(;])(?:meta-externalagent|meta-externalfetcher|meta-webindexer|amazonbot|amzn-searchbot)(?:/|[\\s;)]|$)"
+          },
+          {
+            "type": "user_agent",
+            "op": "re",
+            "neg": true,
+            "value": "(?i)facebookexternalhit|googlebot|bingbot"
+          }
+        ]
+      }
+    ],
+    "action": { "mitigate": { "action": "deny" } }
+  }
+}

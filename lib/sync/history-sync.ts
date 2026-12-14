@@ -4,7 +4,7 @@ import { LS_KEYS } from "@/lib/storage/keys";
 import type { HistoryEntry } from "@/lib/storage/history";
 import { HISTORY_BATCH, type HistoryAnswer, type HistoryWindow } from "./history-protocol";
 import { postSync, type SyncStatus } from "./client";
-import { beginSync, ownsSyncContext, type SyncContext, type SyncOptions } from "./ownership";
+import { beginSync, isSyncContextCurrent, ownsSyncContext, type SyncContext, type SyncOptions } from "./ownership";
 
 type SyncEntry = Omit<HistoryEntry, "selected"> & { selected?: string };
 interface HistorySnapshot {
@@ -86,6 +86,7 @@ export async function syncHistoryWithContext(context: SyncContext): Promise<Sync
     let mergedCount = 0;
     let total = 0;
     let limitReached = false;
+    let hasPages = false;
     while (!current.done) {
       const batch = current.value;
       const next = batches.next();
@@ -98,9 +99,18 @@ export async function syncHistoryWithContext(context: SyncContext): Promise<Sync
       }
       const historyPage: HistoryWindow = { after, through };
       do {
-        const reply = await postSync<SyncEntry>("/api/account/history-sync", batch, context, { historyPage });
+        const send = () => postSync<SyncEntry>("/api/account/history-sync", batch, context, { historyPage });
+        let reply = await send();
+        // A very large restore may span multiple rate windows. Retry the same
+        // page once at the next boundary instead of restarting at page one.
+        if (hasPages && reply.retryAfterMs) {
+          await new Promise(resolve => setTimeout(resolve, reply.retryAfterMs));
+          if (!(await isSyncContextCurrent(context))) return { state: "deferred", reason: "account_changed" };
+          reply = await send();
+        }
         if (reply.status.state !== "ok") return reply.status;
         if (!reply.entries.every(isEntry)) return { state: "error", message: "invalid_history_response" };
+        hasPages = true;
         const previous = historyPage.cursor;
         const cursor = reply.nextCursor;
         if (previous && cursor && (cursor.at < previous.at || (cursor.at === previous.at && cursor.rowId <= previous.rowId))) {

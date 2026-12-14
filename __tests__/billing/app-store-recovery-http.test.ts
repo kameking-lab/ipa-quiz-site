@@ -134,7 +134,7 @@ it.each(["active", "processing"] as const)("blocks a new Web signup with an %s A
   vi.stubGlobal("fetch", async () => Response.json(remote));
   vi.mocked(f.fetcher).mockClear();
   const response = await checkout(new Request("https://fixture.invalid/api/billing/checkout", {
-    method: "POST", body: JSON.stringify({ terms: monthlyTerms(f.config) }),
+    method: "POST", body: JSON.stringify({ terms: monthlyTerms(f.config), renewal: "monthly" }),
   }));
   expect(response.status).toBe(409);
   expect(await response.json()).toEqual({ error: state === "active" ? "app_store_subscription_exists" : "app_store_purchase_pending" });

@@ -103,7 +103,7 @@ export function startPwaUpdates(options: { buildId: string; native: boolean; rel
         // Retain its offline pages/chunks until a later uncontrolled opening.
         if (!controlled && typeof caches !== "undefined") {
           const names = await caches.keys();
-          await Promise.all(names.filter(n => /^ipa-quiz-(static|pages|content)-.+$/.test(n))
+          await Promise.all(names.filter(n => /^ipa-quiz-(static|pages|content|figures)-.+$/.test(n))
             .map(n => caches.delete(n)));
         }
         if (controlled) { pending = true; maybeReload(); }

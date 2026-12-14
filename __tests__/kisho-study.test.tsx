@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { KishoStudyReader } from '@/components/kisho/KishoStudyReader';
 import { KISHO_QUESTIONS } from '@/data/questions/kisho';
+import academicExplanations from '@/data/questions/kisho/academic-explanations.json';
 import { KISHO_STUDY_QUESTIONS, KISHO_STUDY_ASSETS } from '@/lib/kisho-study';
 import originalReader from '@/data/questions/kisho/study-data.json';
 import { getQuestionsForExam } from '@/lib/questions/get-questions';
@@ -39,6 +40,18 @@ describe('気象予報士の通常学習導線', () => {
     expect(practiceSessionLabel('ippan', 'kisho')).toBe('学科一般');
     expect(ipaSourceLabel(KISHO_QUESTIONS[0].sourcePdfUrl, 'question')).toContain('気象業務支援センター');
     expect(questionSourceEdition(KISHO_QUESTIONS[0])).toContain('第65回');
+  });
+  it('第65・66回の学科解説と全肢の根拠が通常クイズと個別演習に反映される', () => {
+    const updates = Object.entries(academicExplanations);
+    expect(updates.length).toBeGreaterThanOrEqual(10);
+    for (const [id, update] of updates) {
+      const quiz = KISHO_QUESTIONS.find(q => q.id === id);
+      const study = KISHO_STUDY_QUESTIONS.find(q => q.raw.id === id)?.raw;
+      expect(quiz?.explanation.length, id).toBeGreaterThanOrEqual(80);
+      expect(quiz, id).toMatchObject(update);
+      expect(study?.explanation, id).toBe(quiz?.explanation);
+      expect(study?.choiceExplanations, id).toEqual(quiz?.choiceExplanations);
+    }
   });
   it('130公開画像の実体・ハッシュと全78問・237欄の参照が一致する', () => {
     expect(originalReader.assets).toHaveLength(130);

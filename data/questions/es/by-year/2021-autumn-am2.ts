@@ -236,7 +236,7 @@ export const ES_QUESTIONS_2021_AUTUMN_AM2: Question[] = [
     "license": "IPA-public"
   },
   {
-    "needsReview": true,
+    "needsReview": false,
     "id": "es-2021a-am2-q10",
     "exam": "es",
     "session": "am2",
@@ -247,22 +247,23 @@ export const ES_QUESTIONS_2021_AUTUMN_AM2: Question[] = [
     "category": "組込みシステム",
     "topicTags": [],
     "difficulty": 3,
-    "question": "ハッシュ表の理論的な探索時間を示すグラフはどれか。ここで、複数のデータが同じハッシュ値になることはないものとする。",
+    "question": "ハッシュ表の理論的な探索時間を示すグラフはどれか。ここで、複数のデータが同じハッシュ値になることはないものとする。\n\nグラフの横軸は表の中のデータ個数、縦軸はデータ1個当たりの探索時間。",
     "choices": {
-      "ア": "",
-      "イ": "",
-      "ウ": "",
-      "エ": ""
+      "ア": "右上がりで、データ数が増すほど傾きが大きくなる曲線",
+      "イ": "右上がりの直線",
+      "ウ": "右上がりで、データ数が増すほど傾きが小さくなり、一定値に近づく曲線",
+      "エ": "データ数によらず探索時間が一定の水平な直線"
     },
     "answer": "エ",
-    "explanation": "正解はエです。（出典: IPA エンベデッドシステムスペシャリスト試験 令和3年度秋期 午前II 問10）",
+    "explanation": "正解はエです。衝突が起こらないという条件では、キーからハッシュ値を計算して格納場所へ直接アクセスできます。表の全データを順に比較する必要がなく、データ1個を探す理論的時間は件数によらず一定、O(1)です。従って横軸のデータ数が増えても縦軸の探索時間が変わらない水平線のエを選びます。",
     "explanationCoverage": "full",
-    "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2021h03_2/2021h03a_es_am2_qs.pdf",
-    "license": "IPA-public"
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_qs.pdf",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_ans.pdf"
   },
   {
-    "needsReview": true,
+    "needsReview": false,
     "id": "es-2021a-am2-q11",
     "exam": "es",
     "session": "am2",
@@ -275,17 +276,18 @@ export const ES_QUESTIONS_2021_AUTUMN_AM2: Question[] = [
     "difficulty": 3,
     "question": "PWM(パルス幅変調)で変調された信号をアナログ電圧として復調する回路はどれか。",
     "choices": {
-      "ア": "",
-      "イ": "",
-      "ウ": "",
-      "エ": ""
+      "ア": "入力から出力へ抵抗を直列接続し、出力と接地の間にコンデンサを接続",
+      "イ": "入力から出力へコンデンサを直列接続し、出力と接地の間に抵抗を接続",
+      "ウ": "入力から出力へ抵抗を直列接続し、出力と接地の間にも抵抗を接続",
+      "エ": "入力から出力へコンデンサを直列接続し、出力と接地の間にもコンデンサを接続"
     },
     "answer": "ア",
-    "explanation": "正解はアです。（出典: IPA エンベデッドシステムスペシャリスト試験 令和3年度秋期 午前II 問11）",
+    "explanation": "正解はアです。PWMの情報は周期に対するHigh期間の割合（デューティ比）に含まれます。抵抗を直列、コンデンサを出力と接地の間に置くRC低域通過フィルタで高周波のパルス成分を抑え、デューティ比に応じた平均電圧を取り出します。イは高域通過、ウは抵抗分圧、エはコンデンサの分圧であり、PWMを平滑化する構成ではありません。",
     "explanationCoverage": "full",
-    "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2021h03_2/2021h03a_es_am2_qs.pdf",
-    "license": "IPA-public"
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_qs.pdf",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_ans.pdf"
   },
   {
     "id": "es-2021a-am2-q12",
@@ -313,7 +315,7 @@ export const ES_QUESTIONS_2021_AUTUMN_AM2: Question[] = [
     "license": "IPA-public"
   },
   {
-    "needsReview": true,
+    "needsReview": false,
     "id": "es-2021a-am2-q13",
     "exam": "es",
     "session": "am2",
@@ -324,19 +326,20 @@ export const ES_QUESTIONS_2021_AUTUMN_AM2: Question[] = [
     "category": "ハードウェア設計",
     "topicTags": [],
     "difficulty": 3,
-    "question": "TTL レベルの2入力 AND 回路を3入力 AND 回路にするために入力部に回路を追加した。3入力 AND 回路として、適切なものはどれか。",
+    "question": "TTL レベルの2入力 AND 回路を3入力 AND 回路にするために入力部に回路を追加した。3入力 AND 回路として、適切なものはどれか。\n\n〔各回路に共通する配線〕\n上側2入力を各1本のダイオードを介して共通点へ接続し、その点を元の2入力ANDの一方の入力へ接続する。第3入力はANDのもう一方へ直接接続する。",
     "choices": {
-      "ア": "",
-      "イ": "",
-      "ウ": "",
-      "エ": ""
+      "ア": "共通点を抵抗で接地へプルダウン。各ダイオードのアノードは共通点側、カソードは入力側",
+      "イ": "共通点を抵抗で接地へプルダウン。各ダイオードのアノードは入力側、カソードは共通点側",
+      "ウ": "共通点を抵抗でVccへプルアップ。各ダイオードのアノードは共通点側、カソードは入力側",
+      "エ": "共通点を抵抗でVccへプルアップ。各ダイオードのアノードは入力側、カソードは共通点側"
     },
     "answer": "ウ",
-    "explanation": "正解はウです。（出典: IPA エンベデッドシステムスペシャリスト試験 令和3年度秋期 午前II 問13）",
+    "explanation": "正解はウです。一方でもLowなら、共通点はその入力のLow出力電圧にダイオードの順方向電圧を加えた値付近まで下がります。両方Highならプルアップで共通点は高くなりますが、High出力電圧と電源電圧の差によってはダイオードに電流が流れます。Low時とHigh時の共通点の電圧がそれぞれ後段TTLゲートのLow入力上限以下、High入力下限以上となるように回路を構成すれば、上側2入力のANDが得られます。後段のANDでその結果と第3入力の論理積を取ります。",
     "explanationCoverage": "full",
-    "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2021h03_2/2021h03a_es_am2_qs.pdf",
-    "license": "IPA-public"
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_qs.pdf",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_ans.pdf"
   },
   {
     "id": "es-2021a-am2-q14",

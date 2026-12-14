@@ -10,7 +10,12 @@ test("purchase offer is one button with one line of terms, and the full conditio
   await page.goto("/billing");
   const offer = page.locator('section[aria-labelledby="monthly-price"]');
   await expect(offer).toContainText("月額980円（税込）");
-  await expect(offer.getByText("継続する場合は毎月自動更新。解約は契約管理から。", { exact: true })).toBeVisible();
+  const conditions = offer.locator("#monthly-terms");
+  await expect(conditions.getByText("自動終了か毎月自動更新。解約は契約管理から。", { exact: true })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  expect(await conditions.evaluate(element => element.clientHeight / parseFloat(getComputedStyle(element).lineHeight))).toBe(1);
+  const closed = offer.getByText("現在、新規申込を受け付けていません。", { exact: true });
+  await expect(offer.locator("[data-monthly-plan]")).toHaveCount(await closed.isVisible() ? 0 : 1);
   await expect(offer.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", "/terms");
   await expect(offer.getByRole("link", { name: "プライバシーポリシー" })).toHaveAttribute("href", "/privacy");
   await expect(offer.getByText(/返信を受けて内容を確認してから|申込前に返信/)).toHaveCount(0);

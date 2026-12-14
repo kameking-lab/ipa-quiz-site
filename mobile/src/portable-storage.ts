@@ -13,6 +13,7 @@ const keys: string[] = [LS_KEYS.history, LS_KEYS.bookmarks, LS_KEYS.starred, LS_
   LS_KEYS.settings, LS_KEYS.customTags, LS_KEYS.mockScores, LS_KEYS.mockExam, LS_KEYS.studyDays, LS_KEYS.xpState,
   LS_KEYS.earnedBadges, LS_KEYS.achievements, LS_KEYS.dailyGoal, LS_KEYS.studyReward, LS_KEYS.studyRewardPreferences,
   LS_KEYS.dailyChallenge, LS_KEYS.dailyMissions, LS_KEYS.gold, LS_KEYS.motivation, LS_KEYS.reviewSchedule,
+  LS_KEYS.reviewScheduleBackup, LS_KEYS.learningActivity, LS_KEYS.learningPoints,
   LS_KEYS.reviewSeen, LS_KEYS.examDate, LS_KEYS.theme, LS_KEYS.character, LS_KEYS.characterEnabled,
   LS_KEYS.syncLocalOwner, LS_KEYS.petLearning, "ipa-quiz:essay-history:v1", "ipa-quiz:study-plans:v1", "ipa-quiz:study-plan-progress:v1"];
 const prefixes = [LS_KEYS.examLibraryPrefix, LS_KEYS.examLibrarySessionPrefix, LS_KEYS.petProfilesPrefix, "ipa-quiz:essay-draft:"];
@@ -101,7 +102,14 @@ export function restoreStudy(owner:string|null) { return serialize(async()=>{
     }
     // Pet documents have their own owner partitions. Keep other owners and the
     // exact old guest source in this origin; never sweep them on sign-in/out.
-    studyKeys().filter(key=>!isPetKey(key)).forEach(key=>localStorage.removeItem(key));
+    // Older snapshots never included activity. Preserve the same owner's
+    // local answers on upgrade, but always clear them on an account change.
+    for (const key of studyKeys()) {
+      if (isPetKey(key)) continue;
+      if (previous === owner && snapshot && !Object.hasOwn(snapshot.data, key) &&
+        (key === LS_KEYS.learningActivity || key === LS_KEYS.learningPoints || key === LS_KEYS.reviewScheduleBackup)) continue;
+      localStorage.removeItem(key);
+    }
     for(const [key,value] of Object.entries(snapshot?.data??{}))if(allowedForOwner(key,owner)) {
       if(key===LS_KEYS.petLearning&&localStorage.getItem(key)!==null)continue;
       localStorage.setItem(key,value);
