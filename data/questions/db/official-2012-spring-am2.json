@@ -1,0 +1,982 @@
+[
+  {
+    "id": "db-2012h-am2-q1",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 1,
+    "type": "multiple-choice",
+    "category": "データベース設計",
+    "topicTags": [
+      "3層スキーマ"
+    ],
+    "difficulty": 3,
+    "question": "データベースの3層スキーマアーキテクチャに関する記述として，適切なものはどれか。",
+    "choices": {
+      "ア": "概念スキーマは，内部スキーマと外部スキーマの間に位置し，エンティティやデータ項目相互の関係に関する情報をもつ。",
+      "イ": "外部スキーマは，概念スキーマをコンピュータ上に具体的に実現させるための記述であり，データベースに対して，ただ一つ存在する。",
+      "ウ": "サブスキーマは，複数のデータベースを結合した内部スキーマの一部を表す。",
+      "エ": "内部スキーマは，個々のプログラム又はユーザの立場から見たデータベースの記述である。"
+    },
+    "officialAnswerNumber": "ア",
+    "answer": "ア",
+    "explanation": "概念スキーマは、利用者ごとの外部スキーマと、物理的な格納方法を表す内部スキーマの間にある。データベース全体の論理構造を定義する。",
+    "choiceExplanations": {
+      "ア": "概念スキーマは、利用者ごとの見え方と物理格納から独立に、データ項目や実体の関係を定義する。",
+      "イ": " コンピュータ上の具体的な格納方法は内部スキーマに当たる。外部スキーマは利用者ごとに用意できる。",
+      "ウ": "サブスキーマは一般に個別の利用者やプログラム向けの外部スキーマを指す。",
+      "エ": "個々のプログラムや利用者の視点は外部スキーマであり、内部スキーマは物理的な格納構造を表す。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q2",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "データベース設計",
+    "topicTags": [
+      "外部キーと表の対応関係"
+    ],
+    "difficulty": 3,
+    "question": "関係データベースの表を設計する過程で，A表とB表が抽出された。主キーはそれぞれ列aと列bである。この二つの表の対応関係に基づいた表の設計に関する記述のうち，適切なものはどれか。\n\n| 表 | 主キー |\n| --- | --- |\n| A | a |\n| B | b |",
+    "choices": {
+      "ア": "A表とB表の対応関係が1対1の場合，列aをB表に追加して外部キーとしてもよいし，列bをA表に追加して外部キーとしてもよい。",
+      "イ": "A表とB表の対応関係が1対多の場合，列bをA表に追加して外部キーとする。",
+      "ウ": "A表とB表の対応関係が多対多の場合，新しい表を作成し，その表に列aか列bのどちらかを外部キーとして設定する。",
+      "エ": "A表とB表の対応関係が多対多の場合，列aをB表に，列bをA表にそれぞれ追加して外部キーとする。"
+    },
+    "officialAnswerNumber": "ア",
+    "answer": "ア",
+    "explanation": "1対1では一方の行が相手側の高々1行を参照するので、どちらの表に外部キーを置いても対応を表せる。1対1を維持するには、参照を持つ側でも外部キーの重複を許さない。",
+    "choiceExplanations": {
+      "ア": "aをBに置く方法とbをAに置く方法のどちらでも、参照側の一意性を確保して1対1にできる。",
+      "イ": "Aが1、Bが多なら、Bの各行にaを置く。一つのAに複数のbが対応するので、Aにbを一つ置く方法では全てを表せない。",
+      "ウ": "中間表の各行でAとBの一組を表すには、aとbの両方が必要である。",
+      "エ": "両方の表に相手のキーを一つずつ置いても、各側の複数行との関係を同時には記録できない。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q3",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "データベース設計",
+    "topicTags": [
+      "品目の型区分と階層の実装"
+    ],
+    "difficulty": 3,
+    "question": "次の概念データモデルを関係データベース上に実装するとき，適切な関係スキーマ定義はどれか。ここで，モデルの表記には UML を用いる。関係スキーマ定義中の実線の下線は主キーを，破線の下線は外部キーを表す。\n\nUML概念データモデル図。上位の抽象クラスは「{抽象} 品目」で，属性は「品目番号」「品目名」。下位クラスは「組立品」と「部品」で，型区分の一般化関係がある。関係「子品目」は上位の品目から下位の品目へ向かい，多重度は上位側が「*」，下位側が「0..1」。関連クラス「部品数」があり，属性は「数」。関連名として「{階層}」が示されている。",
+    "choices": {
+      "ア": "組立品（親品目番号，品目名）\n部品（子品目番号，品目名）\n部品数（親品目番号，子品目番号，数）",
+      "イ": "品目（親品目番号，品目名，型区分）\n部品数（子品目番号，数）",
+      "ウ": "品目（品目番号，品目名，型区分）\n組立品（組立品番号，品目番号，品目名）\n部品（部品番号，品目番号，品目名）\n部品数（部品番号，組立品番号，数）",
+      "エ": "品目（品目番号，品目名，型区分）\n部品数（親品目番号，子品目番号，数）"
+    },
+    "officialAnswerNumber": "エ",
+    "answer": "エ",
+    "explanation": "組立品と部品に共通の品目番号・品目名を一つの品目表に持ち、種類は型区分で表せる。品目同士の親子関係には親と子の二つの品目番号を保存し、その組に数量を記録する。",
+    "choiceExplanations": {
+      "ア": "親と子を組立品と部品の別表に固定すると、別の組立品を子として使う品目の階層を同じ構造で表せない。",
+      "イ": "部品数の表には親品目の番号がなく、一つの子品目をどの親と対応させたのか区別できない。",
+      "ウ": "品目表に加えて組立品表と部品表にも品目名を置くと、同じ品目の共通属性を重複して持つ。部品数の参照先も品目全体に広げられない。",
+      "エ": "品目を共通の番号で識別し、部品数で親と子の両方を品目に対応付けられる。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf#page=4",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "needsReview": true,
+    "publicAllowed": false,
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q4",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "データベース設計",
+    "topicTags": [
+      "多対多の関連と中間表"
+    ],
+    "difficulty": 3,
+    "question": "次の概念データモデルを関係データベース上に実装することとし、実装用のデータモデルを作成した。適切な多重度が指定されているものはどれか。ここで、モデルの表記にはUMLを用いる。\n\n会社（0..5）── 雇用する ──（0..*）人",
+    "choices": {
+      "ア": "会社（0..5）──（1）雇用（1）──（0..*）人",
+      "イ": "会社（0..*）──（1）雇用（1）──（0..5）人",
+      "ウ": "会社（1）──（0..5）雇用（0..*）──（1）人",
+      "エ": "会社（1）──（0..*）雇用（0..5）──（1）人"
+    },
+    "officialAnswerNumber": "エ",
+    "answer": "エ",
+    "explanation": "「雇用」の1行には一つの会社と一人の人が対応するので、会社側と人側の端はどちらも1となる。会社1社には雇用が0件から多数、人1人には雇用が0件から最大5件対応する。この二つの上限を雇用側の端に書く。",
+    "choiceExplanations": {
+      "ア": "会社側・人側の端に0..5と0..*があり、雇用1件で会社や人を複数結び付けられる形になっている。",
+      "イ": "雇用1件が複数の会社や人に対応する点が誤りで、元の図が示す人数と社数の上限も逆に使っている。",
+      "ウ": "雇用1件につき会社と人が一つずつという形はよいが、1社当たりの雇用件数の上限を5件としており、元の図と逆である。",
+      "エ": "会社1社から見た雇用件数は0..*で、人1人から見た雇用件数は0..5。雇用1件に対応する会社・人はそれぞれ1である。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf#page=5",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q5",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 5,
+    "type": "multiple-choice",
+    "category": "関係データベース",
+    "topicTags": [
+      "属性集合の閉包"
+    ],
+    "difficulty": 3,
+    "question": "関係 R は属性 {A, B, C, D, E} から成り，関数従属性 A → B, A → C, {C, D} → E が成立する。最初に属性集合 {A, B} を与えて，これらの関数従属性を適用して導出される属性をこの属性集合に加える。この操作を繰り返して得られる属性集合（属性集合の閉包）はどれか。",
+    "choices": {
+      "ア": "{A, B, C}",
+      "イ": "{A, B, C, D}",
+      "ウ": "{A, B, C, D, E}",
+      "エ": "{A, B, E}"
+    },
+    "officialAnswerNumber": "ア",
+    "answer": "ア",
+    "explanation": "初期集合にAがあるのでA→CでCを加えられる。A→BのBは初めからあり、Dを導く規則がないため{C, D}→Eは使えない。",
+    "choiceExplanations": {
+      "ア": "A、BにCを加えた時点で、左辺を満たして新しい属性を加えられる規則がなくなる。",
+      "イ": "Dを右辺に含む従属性がなく、初期集合にもDがないので、Dは加わらない。",
+      "ウ": "Dが得られないためEの導出に必要な{C, D}を満たせない。",
+      "エ": "AからCは導出できる一方、DがないのでEは得られない。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q6",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 6,
+    "type": "multiple-choice",
+    "category": "関係データベース",
+    "topicTags": [
+      "関係モデルの候補キー"
+    ],
+    "difficulty": 3,
+    "question": "関係モデルの候補キーの説明のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "関係Rの候補キーは関係Rの属性の中から選ばない。",
+      "イ": "候補キーは主キーの中から選ぶ。",
+      "ウ": "タプルごとに，候補キーの値は異なる。",
+      "エ": "一つの関係に候補キーが複数あってはならない。"
+    },
+    "officialAnswerNumber": "ウ",
+    "answer": "ウ",
+    "explanation": "候補キーはタプルを一意に識別する最小限の属性集合なので、異なる二つのタプルで候補キーの値が同じになることはない。",
+    "choiceExplanations": {
+      "ア": "候補キーは関係の属性又は属性の組合せから構成する。",
+      "イ": "主キーが候補キーの集合から選ばれるので、選ぶ向きが逆である。",
+      "ウ": "候補キーの値が同じ二つのタプルがあると、一意に識別できない。",
+      "エ": "たとえば社員番号と社内メールアドレスがそれぞれ一意なら、両方を候補キーとすることができる。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q7",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "関係データベース",
+    "topicTags": [
+      "体現ビュー"
+    ],
+    "difficulty": 3,
+    "question": "体現ビュー（Materialized view）に関する記述のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "同じデータが実表と体現ビューとに重複して格納されることはない。",
+      "イ": "更新可能であるとDBMSが判断したビューのことである。",
+      "ウ": "実表のようにデータベースに格納されるビューのことである。",
+      "エ": "問合せや更新要求のたびにビュー定義をSQL文に組み込んで処理する。"
+    },
+    "officialAnswerNumber": "ウ",
+    "answer": "ウ",
+    "explanation": "体現ビューは定義した問合せの実行結果をデータベースに保存する。検索時に集計や結合を一から計算する手間を減らせる一方、元データに合わせて保存結果を更新する必要がある。",
+    "choiceExplanations": {
+      "ア": "結果も実際に保存するため、基底表と重なる値が体現ビューにも格納され得る。",
+      "イ": "更新可能ビューかどうかは、ビュー経由の書込みを基底表に反映できるかという別の性質である。",
+      "ウ": "問合せ結果を実表に近い形で保持し、保存した結果を利用する。",
+      "エ": "毎回ビューの定義で基底表を処理する説明は通常の仮想ビューに当たる。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q8",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "データベース設計",
+    "topicTags": [
+      "関数従属と正規形の判定"
+    ],
+    "difficulty": 3,
+    "question": "第2正規形であるが第3正規形でない表はどれか。ここで、講義名に対して担当教員は一意に決まり，所属コードに対して勤務地は一意に決まるものとする。また，{ }は繰返し項目を表し，実線の下線は主キーを表す。",
+    "choices": {
+      "ア": "| 学生番号 | 講義名 | 担当教員 | 成績 |\n| --- | --- | --- | --- |\n| 2122 | 経済学 | 山田教授 | 優 |",
+      "イ": "| 社員番号 | 氏名 | 入社年月日 | 電話番号 |\n| --- | --- | --- | --- |\n| 71235 | 山田 太郎 | 2001-04-01 | 03-1234-5678 |",
+      "ウ": "| 社員番号 | 社員名 | 所属コード | 勤務地 |\n| --- | --- | --- | --- |\n| 15547 | 小林 明 | 75T | 東京 |",
+      "エ": "| 社員番号 | 身長 | 体重 | 趣味 |\n| --- | --- | --- | --- |\n| 71234 | 170 | 62 | {テニス,ゴルフ} |"
+    },
+    "officialAnswerNumber": "ウ",
+    "answer": "ウ",
+    "explanation": "社員番号から所属コードが決まり、所属コードから勤務地が決まる。主キーが単一列なのでその一部に対する従属はないが、勤務地が所属コードを経由して決まる推移的関数従属がある。",
+    "choiceExplanations": {
+      "ア": "担当教員は学生番号と講義名の組全体を必要とせず、講義名だけで決まる。主キーの一部への従属がある。",
+      "イ": "設問で示された依存関係は当てはまらず、ここでは各列が社員番号に直接従属する。第3正規形を崩す従属が示されていない。",
+      "ウ": "勤務地は所属コードを経由して社員番号に従属する。部分関数従属はなく、推移的関数従属がある。",
+      "エ": "趣味の一つの欄に複数の値が入り、繰返し項目が残るため、第1正規形の条件を満たさない。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf#page=7",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "needsReview": true,
+    "publicAllowed": false,
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q9",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "SQL",
+    "topicTags": [
+      "外部結合と集計"
+    ],
+    "difficulty": 3,
+    "question": "ある月の“月末商品在庫”表と“当月商品出荷実績”表を使って、ビュー“商品別出荷実績”を定義した。このビューにSQL文を実行した結果の値はどれか。\n\n月末商品在庫\n\n| 商品コード | 商品名 | 在庫数 |\n| --- | --- | --- |\n| S001 | A | 100 |\n| S002 | B | 250 |\n| S003 | C | 300 |\n| S004 | D | 450 |\n| S005 | E | 200 |\n\n当月商品出荷実績\n\n| 商品コード | 商品出荷日 | 出荷数 |\n| --- | --- | --- |\n| S001 | 2012-03-01 | 50 |\n| S003 | 2012-03-05 | 150 |\n| S001 | 2012-03-10 | 100 |\n| S005 | 2012-03-15 | 100 |\n| S005 | 2012-03-20 | 250 |\n| S003 | 2012-03-25 | 150 |\n\nビュー“商品別出荷実績”の定義\n\n```sql\nCREATE VIEW 商品別出荷実績（商品コード，出荷実績数，月末在庫数）\nAS SELECT 月末商品在庫.商品コード，SUM（出荷数），在庫数\nFROM 月末商品在庫 LEFT OUTER JOIN 当月商品出荷実績\nON 月末商品在庫.商品コード = 当月商品出荷実績.商品コード\nGROUP BY 月末商品在庫.商品コード，在庫数\n\n```\n\nSQL文\n\n```sql\nSELECT SUM（月末在庫数） AS 出荷商品在庫合計\nFROM 商品別出荷実績 WHERE 出荷実績数 <= 300\n```",
+    "choices": {
+      "ア": "400",
+      "イ": "500",
+      "ウ": "600",
+      "エ": "700"
+    },
+    "officialAnswerNumber": "ア",
+    "answer": "ア",
+    "explanation": "出荷実績数はS001が150、S003が300、S005が350。外部結合でS002とS004も残るが、SUMの結果はNULLで、WHEREの「300以下」には該当しない。従ってS001とS003の在庫数100＋300＝400となる。",
+    "choiceExplanations": {
+      "ア": "出荷実績数がNULLでも350でもない該当行は、出荷数150と300を持つS001、S003である。",
+      "イ": "S001とS003の在庫数はそれぞれ100、300なので、500にはならない。",
+      "ウ": "S005の在庫数200まで加えると600になるが、S005の出荷実績数350は上限300を超える。",
+      "エ": "S002とS004の在庫数250＋450は700だが、両方の出荷実績数は外部結合によりNULLとなり、条件から外れる。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q10",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 10,
+    "type": "multiple-choice",
+    "category": "関係データベース",
+    "topicTags": [
+      "関係代数の商と差"
+    ],
+    "difficulty": 3,
+    "question": "次の関係 R、S、T、U において、関係代数表現 R×S÷T−U の演算結果はどれか。\nここで、×は直積、÷は商、−は差の演算を表す。\n関係 R\n\n| A | B |\n| --- | --- |\n| 1 | a |\n| 2 | b |\n| 3 | a |\n| 3 | b |\n| 4 | a |\n\n関係 S\n\n| C |\n| --- |\n| x |\n| y |\n\n関係 T\n\n| A |\n| --- |\n| 1 |\n| 3 |\n\n関係 U\n\n| B | C |\n| --- | --- |\n| a | x |\n| c | z |",
+    "choices": {
+      "ア": "| B | C |\n| --- | --- |\n| a | y |",
+      "イ": "| B | C |\n| --- | --- |\n| b | x |",
+      "ウ": "| B | C |\n| --- | --- |\n| a | y−x |\n| b | x |\n| b | y |",
+      "エ": "| B | C |\n| --- | --- |\n| a | y−x |\n| −c | −z |"
+    },
+    "officialAnswerNumber": "ア",
+    "answer": "ア",
+    "explanation": "R×SをTで割り、Aの値1と3の両方に対応する(B, C)を残す。該当するBはaだけで、商は(a, x)と(a, y)。差ではUにある(a, x)を行ごと除くので(a, y)だけが残る。",
+    "choiceExplanations": {
+      "ア": "商で得た(a, x)と(a, y)から、Uにもある(a, x)を除いた結果である。",
+      "イ": "Bがbの行はA＝1に対応しないので、商を求める段階で除かれる。",
+      "ウ": "差は列の値を引き算する操作ではないのでy−xは作られない。さらにbを含む組は商に含まれない。",
+      "エ": "Uにだけある(c, z)を負の値で出力する操作ではない。差集合は左側の関係に属するタプルだけを残す。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q11",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 11,
+    "type": "multiple-choice",
+    "category": "SQL",
+    "topicTags": [
+      "INと副問合せ"
+    ],
+    "difficulty": 3,
+    "question": "“社員”表と“プロジェクト”表に対して、次のSQL文を実行した結果はどれか。\n\n```sql\nSELECT プロジェクト番号, 社員番号 FROM プロジェクト\nWHERE 社員番号 IN\n(SELECT 社員番号 FROM 社員 WHERE 部門 <= '2000')\n```\n\n社員\n\n| 社員番号 | 部門 | 社員名 |\n| --- | --- | --- |\n| 11111 | 1000 | 佐藤一郎 |\n| 22222 | 2000 | 田中太郎 |\n| 33333 | 3000 | 鈴木次郎 |\n| 44444 | 3000 | 高橋美子 |\n| 55555 | 4000 | 渡辺三郎 |\n\nプロジェクト\n\n| プロジェクト番号 | 社員番号 |\n| --- | --- |\n| P001 | 11111 |\n| P001 | 22222 |\n| P002 | 33333 |\n| P002 | 44444 |\n| P003 | 55555 |",
+    "choices": {
+      "ア": "| プロジェクト番号 | 社員番号 |\n| --- | --- |\n| P001 | 11111 |\n| P001 | 22222 |",
+      "イ": "| プロジェクト番号 | 社員番号 |\n| --- | --- |\n| P001 | 22222 |\n| P002 | 33333 |",
+      "ウ": "| プロジェクト番号 | 社員番号 |\n| --- | --- |\n| P002 | 33333 |\n| P002 | 44444 |",
+      "エ": "| プロジェクト番号 | 社員番号 |\n| --- | --- |\n| P002 | 44444 |\n| P003 | 55555 |"
+    },
+    "officialAnswerNumber": "ア",
+    "answer": "ア",
+    "explanation": "副問合せは部門が2000以下の社員を選ぶ。該当する11111、22222でプロジェクト表を絞り込むと、P001の2行が得られる。",
+    "choiceExplanations": {
+      "ア": "1000と2000の両方が条件を満たし、社員番号11111、22222の行はいずれもP001に対応する。",
+      "イ": "部門3000の33333を含み、部門1000の11111を落としている。",
+      "ウ": "33333と44444は両方とも部門3000のため、副問合せの結果に含まれない。",
+      "エ": "44444は部門3000、55555は部門4000で、いずれも上限2000を超える。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q12",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 12,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "2相コミットと通信障害"
+    ],
+    "difficulty": 3,
+    "question": "分散データベースのトランザクションは複数のサブトランザクションに分割され，複数のサイトで実行される。このとき，トランザクションのコミット制御に関する記述のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "2相コミットでは，全てのサブトランザクションからコミット了承応答が届いても，必ずしも全てのサブトランザクションをコミットするとは限らない。",
+      "イ": "2相コミットを用いても，サブトランザクションが実行されるサイトに主サイトの指示が届かず，サブトランザクションをコミットすべきかロールバックすべきか分からない場合がある。",
+      "ウ": "2相コミットを用いると，サブトランザクションがロールバックされてもトランザクションがコミットされる場合がある。",
+      "エ": "集中型データベースのコミット制御である1相コミットで，個々のサイトが独自に分散データベースのコミットを行っても，サイト間のデータベースの一貫性は保証できる。"
+    },
+    "officialAnswerNumber": "イ",
+    "answer": "イ",
+    "explanation": "第1相でコミットを了承した参加サイトは、第2相で主サイトが決めた結果に従う。途中で通信障害が起きると、了承を返したサイトがその指示を受け取れず、結果が分かるまで待つ場合がある。",
+    "choiceExplanations": {
+      "ア": "全参加サイトが了承すれば、主サイトは全サイトをコミットさせる決定を行う。",
+      "イ": "コミットの可否を参加サイトが単独で確定できないため、第2相の指示が届かないと待ち状態になり得る。",
+      "ウ": "一部だけがロールバックし残りがコミットする結果を防ぐための制御である。",
+      "エ": "サイトごとに独立に確定すると一部の更新だけが残り得るため、分散トランザクションの原子性は保証できない。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q13",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 13,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "デッドロック"
+    ],
+    "difficulty": 3,
+    "question": "デッドロックが発生する可能性のある排他制御の方式はどれか。",
+    "choices": {
+      "ア": "2相ロックプロトコルに従ってロックする方式",
+      "イ": "時刻印を用いて，トランザクションの優先順位を決める方式",
+      "ウ": "全てのトランザクションにおいて，ロック対象のデータは一定の順序でロックを行い，全てのロックが完了するまで，アンロックを行わない方式",
+      "エ": "トランザクション開始時に一括してロックする方式"
+    },
+    "officialAnswerNumber": "ア",
+    "answer": "ア",
+    "explanation": "2相ロックは新たにロックを取る段階と解放する段階を分けるが、取る順番までは統一しない。T1がaを、T2がbを確保して互いのロックを待つ循環が生じ得る。",
+    "choiceExplanations": {
+      "ア": "各トランザクションが別の資源を確保し、互いに必要なロックを待つケースを排除できない。",
+      "イ": "時刻順の方式では時刻による順序に反する操作を中止するなど、一巡する相互待ちを避けて順序を管理する。",
+      "ウ": "共通の順序で確保すれば、後順位を保有した処理が前順位を待つ循環は生じない。",
+      "エ": "必要な資源を最初にまとめて確保できる場合だけ進めるため、一部を保持しながら残りを待つ形を避けられる。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q14",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 14,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "耐久性とログ"
+    ],
+    "difficulty": 3,
+    "question": "システム障害発生時には、データベースの整合性を保ち、かつ、最新のデータベース状態に復旧する必要がある。このために、DBMS がトランザクションのコミット処理完了とみなすタイミングとして、適切なものはどれか。",
+    "choices": {
+      "ア": "アプリケーションの更新命令完了時点",
+      "イ": "チェックポイント処理完了時点",
+      "ウ": "ログバッファへのコミット情報書込み完了時点",
+      "エ": "ログファイルへのコミット情報書出し完了時点"
+    },
+    "officialAnswerNumber": "エ",
+    "answer": "エ",
+    "explanation": "コミットの記録を障害後も残るログファイルに書き出してから完了と扱う。障害後はログを基に、確定した更新の再適用と未確定の更新の取り消しを判別できる。",
+    "choiceExplanations": {
+      "ア": "アプリケーションの更新命令が完了しても、その変更が永続化されたとは限らない。",
+      "イ": "チェックポイントは障害時の復旧範囲を絞るための時点で、各トランザクションの確定条件ではない。",
+      "ウ": "メモリ上のログバッファだけでは障害で記録を失う可能性がある。",
+      "エ": "ログファイルに確定の証拠が残るので、データページが後で書かれる場合も障害後に確定済みと識別できる。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q15",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 15,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "READ COMMITTED"
+    ],
+    "difficulty": 3,
+    "question": "SQL でトランザクションの隔離性水準を READ COMMITTED に指定したときに発生する状態はどれか。",
+    "choices": {
+      "ア": "ダーティリードとアンリピータブルリードとファントムリードが発生する。",
+      "イ": "ダーティリードとアンリピータブルリードは発生しないが、ファントムリードが発生する。",
+      "ウ": "ダーティリードは発生しないが、アンリピータブルリードとファントムリードが発生する。",
+      "エ": "ダーティリードもアンリピータブルリードもファントムリードも発生しない。"
+    },
+    "officialAnswerNumber": "ウ",
+    "answer": "ウ",
+    "explanation": "READ COMMITTEDは他トランザクションの未確定値を読ませない。ただし次の検索までに別の更新や挿入がコミットされると、同じ行の値や検索結果の行集合が変わる可能性がある。",
+    "choiceExplanations": {
+      "ア": "未コミット値の読取りを含んでいるが、READ COMMITTEDはダーティリードを防ぐ。",
+      "イ": "同じ行の再読込みの変化まで防ぐという説明は、標準的な隔離性水準ではREPEATABLE READに当たる。",
+      "ウ": "未確定値は読めないが、コミット済みの変更で行の値や件数が読み直しの間に変わり得る。",
+      "エ": "三つすべての現象を禁止する隔離性水準はSERIALIZABLEである。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q16",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "データベース設計",
+    "topicTags": [
+      "実体間の存在依存"
+    ],
+    "difficulty": 3,
+    "question": "概念データモデルにおいて、実体 A のインスタンス a が他の実体 B のインスタンス b と関連しており、a が存在しなくなれば、b も存在しなくなる。このような実体 B を何と呼ぶか。",
+    "choices": {
+      "ア": "仮想実体",
+      "イ": "強実体",
+      "ウ": "弱実体",
+      "エ": "正実体"
+    },
+    "officialAnswerNumber": "ウ",
+    "answer": "ウ",
+    "explanation": "Bのインスタンスは対応するAの存在に依存するため弱実体と呼ばれる。たとえば注文明細は、それが属する注文が存在することを前提に識別・管理される。",
+    "choiceExplanations": {
+      "ア": "本問はAがなくなるとBも存在できないという依存性を問うており、仮想か実体化されたものかを区別していない。",
+      "イ": "強実体は他の実体に依存せずに識別できる。",
+      "ウ": "Aの消滅とともに存在が失われるBは、Aに存在を依存する弱実体である。",
+      "エ": "「正実体」はここでの存在依存を表す用語ではない。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q17",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 17,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "WAL"
+    ],
+    "difficulty": 3,
+    "question": "更新前レコードと更新後レコードをログとして利用するDBMSにおいて，ログを先に書き出す WAL（Write Ahead Log）プロトコルに従うとして，処理①〜⑥を正しい順番に並べたものはどれか。\n① begin transaction レコードを書き出す。\n② データベースを更新する。\n③ ログに更新前レコードを書き出す。\n④ ログに更新後レコードを書き出す。\n⑤ commit レコードを書き出す。\n⑥ end transaction レコードを書き出す。",
+    "choices": {
+      "ア": "①→②→③→④→⑤→⑥",
+      "イ": "①→③→②→④→⑥→⑤",
+      "ウ": "①→③→②→⑤→④→⑥",
+      "エ": "①→③→④→②→⑤→⑥"
+    },
+    "officialAnswerNumber": "エ",
+    "answer": "エ",
+    "explanation": "WALでは変更を反映したデータページより先に、復旧に必要なログを永続化する。設問の手順では開始、更新前・更新後のログ、更新、コミット、終了の順となる。",
+    "choiceExplanations": {
+      "ア": "データベース更新がログより先なので、更新だけが残った際に取り消しや再適用に必要な情報を失い得る。",
+      "イ": "更新後のログがデータベース更新の後で、さらに終了レコードとコミットレコードの順も逆である。",
+      "ウ": "更新後のログを残す前にコミットを記録しており、障害後の再適用に必要な情報がそろわない。",
+      "エ": "更新前と更新後の両レコードを先に記録し、更新、コミット、終了と進む。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q18",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 18,
+    "type": "multiple-choice",
+    "category": "データベース実装",
+    "topicTags": [
+      "入れ子ループ結合の計算量"
+    ],
+    "difficulty": 3,
+    "question": "関係データベースにおいて，タプル数 n の表二つに対する結合操作を入れ子ループ法によって実行する場合の計算量は幾らか。",
+    "choices": {
+      "ア": "2n",
+      "イ": "log n",
+      "ウ": "n²",
+      "エ": "n log n"
+    },
+    "officialAnswerNumber": "ウ",
+    "answer": "ウ",
+    "explanation": "外側の表のタプルn個それぞれについて、内側の表を最大n個走査して結合条件を比較する。比較回数はn×nなので、計算量はn²のオーダーになる。",
+    "choiceExplanations": {
+      "ア": "2nは二つの表を各1回読む場合の件数で、内側の走査を外側の全行に対して繰り返す回数を表せない。",
+      "イ": "log nは例えば二分探索のオーダーであり、設問の総当たりの比較には当てはまらない。",
+      "ウ": "外側の各行と内側の各行を比較するため、n²になる。",
+      "エ": "索引検索などを使う場合は別として、単純な入れ子ループでは内側1回の探索はlog nではなくnに比例する。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q19",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 19,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "2相ロック"
+    ],
+    "difficulty": 3,
+    "question": "二つのトランザクション T1, T2 が、データ a, b に並行してアクセスする。T1, T2 の組合せのうち、直列可能性を保証できるものはどれか。ここで、トランザクションの各操作の意味は次のとおりとする。\nLOCK x ：データ x をロックする\nREAD x ：データ x を読み込む\nWRITE x ：データ x を書き出す\nUNLOCK x ：データ x をアンロックする",
+    "choices": {
+      "ア": "| T1 | T2 |\n|---|---|\n| READ a | READ a |\n| LOCK a | LOCK a |\n| LOCK b | LOCK b |\n| a = a + 3 | a = a + 3 |\n|  |  |\n| WRITE a | WRITE a |\n| READ b | READ b |\n| b = b + 5 | b = b + 5 |\n|  |  |\n| WRITE b | WRITE b |\n| UNLOCK a | UNLOCK a |\n| UNLOCK b | UNLOCK b |",
+      "イ": "| T1 | T2 |\n|---|---|\n| LOCK a | LOCK a |\n| READ a | READ a |\n| a = a + 3 | a = a + 3 |\n|  |  |\n| WRITE a | WRITE a |\n| UNLOCK a | UNLOCK a |\n| LOCK b | LOCK b |\n| READ b | READ b |\n| b = b + 5 | b = b + 5 |\n|  |  |\n| WRITE b | WRITE b |\n| UNLOCK b | UNLOCK b |",
+      "ウ": "| T1 | T2 |\n|---|---|\n| LOCK a | LOCK a |\n| READ a | READ a |\n| a = a + 3 | LOCK b |\n|  | READ b |\n| WRITE a | UNLOCK a |\n| UNLOCK a | UNLOCK b |\n| LOCK b |  |\n| READ b |  |\n| b = b + 5 |  |\n|  |  |\n| WRITE b |  |\n| UNLOCK b |  |",
+      "エ": "| T1 | T2 |\n|---|---|\n| LOCK a | LOCK a |\n| READ a | READ a |\n| a = a + 3 | LOCK b |\n|  | READ b |\n| WRITE a | UNLOCK b |\n| LOCK b | UNLOCK a |\n| READ b |  |\n| b = b + 5 |  |\n|  |  |\n| WRITE b |  |\n| UNLOCK b |  |\n| UNLOCK a |  |"
+    },
+    "officialAnswerNumber": "エ",
+    "answer": "エ",
+    "explanation": "直列可能性を保証する方法の一つが2相ロックで、すべてのロック取得を済ませてから解放に移る。エではT1とT2の両方がaとbをロックした後に初めて解放する。",
+    "choiceExplanations": {
+      "ア": "aをロック前に読むので、二つの処理が同じ旧値に基づいて更新する可能性を排除できない。",
+      "イ": "aを解放してからbを取得するため、aとbで二つの処理の実行順が逆転し得る。",
+      "ウ": "T2は2相ロックだが、T1はaを解放してからbを取得するため、各データの操作順が食い違い得る。",
+      "エ": "両トランザクションとも取得段階を終えてから解放するので、他の処理との競合順を一貫させられる。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q20",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 20,
+    "type": "multiple-choice",
+    "category": "データ分析",
+    "topicTags": [
+      "データウェアハウスへの格納"
+    ],
+    "difficulty": 3,
+    "question": "業務系のデータベースから抽出したデータをデータウェアハウスに格納するために、整合されたデータ属性やコード体系などに合うように変換及び修正を行う処理はどれか。",
+    "choices": {
+      "ア": "クラスタリング",
+      "イ": "スライシング",
+      "ウ": "ダイシング",
+      "エ": "データクレンジング"
+    },
+    "officialAnswerNumber": "エ",
+    "answer": "エ",
+    "explanation": "データクレンジングは、たとえば部署コードや日付形式の揺れを統一し、ウェアハウスで同じ意味の値を同じように集計できるようにする処理である。",
+    "choiceExplanations": {
+      "ア": "クラスタリングは似たデータをグループに分ける分析で、元の値の不整合を修正する処理ではない。",
+      "イ": "スライシングはある分析軸の値を固定して集計結果の一断面を取り出す。",
+      "ウ": "ダイシングは複数の分析軸や項目を組み合わせて対象範囲を切り出す操作である。",
+      "エ": "異なる属性やコード体系を整合させ、格納後に一貫して分析できるようにする。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q21",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 21,
+    "type": "multiple-choice",
+    "category": "情報セキュリティ",
+    "topicTags": [
+      "情報セキュリティ基本方針"
+    ],
+    "difficulty": 3,
+    "question": "ISMS 適合性評価制度における情報セキュリティ基本方針に関する記述のうち、適切なものはどれか。",
+    "choices": {
+      "ア": "重要な基本方針を定めた機密文書であり、社内の関係者以外の目に触れないようにする。",
+      "イ": "情報セキュリティの基本方針を述べたものであり、ビジネス環境や技術が変化しても変更してはならない。",
+      "ウ": "情報セキュリティのための経営陣の方向性及び支持を規定する。",
+      "エ": "特定のシステムについてリスク分析を行い、そのセキュリティ対策とシステム運用の詳細を記述する。"
+    },
+    "officialAnswerNumber": "ウ",
+    "answer": "ウ",
+    "explanation": "情報セキュリティ基本方針は、経営陣が組織としてどの方向で情報を守るかを示し、対策の実施を支持する文書。具体的な対策や手順はこの方針に従って別途定める。",
+    "choiceExplanations": {
+      "ア": "必要な関係者が方針を理解できるように伝えるもので、機密扱いで社外の全員から隠すことが定義ではない。",
+      "イ": "環境や技術の変化に応じて、方針が引き続き適切かを確認して見直す。",
+      "ウ": "管理策の一つ一つより上位にあり、経営陣の意思と支援を示す。",
+      "エ": "個別システムの詳細なリスク分析や運用手順は、基本方針を具体化する文書で扱う内容である。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q22",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 22,
+    "type": "multiple-choice",
+    "category": "コンピュータ構成",
+    "topicTags": [
+      "メモリ転送速度"
+    ],
+    "difficulty": 3,
+    "question": "バス幅が 16 ビット，メモリサイクルタイムが 80 ナノ秒で連続して動作できるメモリがある。このメモリのデータ転送速度は何 M バイト/秒か。ここで，M は 10^6 を表す。",
+    "choices": {
+      "ア": "12.5",
+      "イ": "25",
+      "ウ": "160",
+      "エ": "200"
+    },
+    "officialAnswerNumber": "イ",
+    "answer": "イ",
+    "explanation": "16ビットは2バイトなので、80ナノ秒に2バイトを転送する。2÷(80×10⁻⁹)＝25×10⁶バイト/秒で、25 Mバイト/秒となる。",
+    "choiceExplanations": {
+      "ア": "12.5 Mは毎秒のサイクル数で、1サイクル当たり2バイトを掛けていない。",
+      "イ": "12.5×10⁶サイクル/秒と2バイト/サイクルの積が25 Mバイト/秒になる。",
+      "ウ": "160 Mバイト/秒は設問のサイクルなら1回に12.8バイト必要で、16ビットのバス幅と合わない。",
+      "エ": "200×10⁶は1秒当たりのビット数。Mバイト/秒へ直すには8で割る。"
+    },
+    "isCalculation": true,
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q23",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "分散システム",
+    "topicTags": [
+      "分散処理の障害透過性"
+    ],
+    "difficulty": 3,
+    "question": "分散処理システムにおける障害透明性（透過性）の説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "管理者は，システム全体の状況を常に把握でき，システムを構成する個々のコンピュータで起きた障害をリアルタイムに知ることができること",
+      "イ": "個々のコンピュータでの障害がシステム全体に影響を及ぼすことを防ぐために，データは1か所に集中した管理をすること",
+      "ウ": "どのコンピュータで障害が起きてもすぐ対処できるように，均一なシステムとなっていること",
+      "エ": "利用者は，システムに障害が起きていることを意識せずに，システムを利用できること"
+    },
+    "officialAnswerNumber": "エ",
+    "answer": "エ",
+    "explanation": "障害透過性は、一部で故障しても、たとえば別のサーバへ処理を引き継ぐことで、利用者が故障を意識せずに利用できる性質である。",
+    "choiceExplanations": {
+      "ア": "管理者が障害を把握する監視の説明で、利用者から障害を隠す性質を説明していない。",
+      "イ": "単一箇所へ集中させるだけでは、その箇所の故障でサービス全体が止まる可能性がある。",
+      "ウ": "ハードウェアや環境が均一でも、障害時に処理を引き継げるとは限らない。",
+      "エ": "利用者側の操作や利用に故障の影響を見せないことが障害透過性である。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q24",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 24,
+    "type": "multiple-choice",
+    "category": "システム開発",
+    "topicTags": [
+      "設計とテストの対応"
+    ],
+    "difficulty": 3,
+    "question": "システム開発で行われる各テストについて，そのテスト要求事項が定義されるアクティビティとテストの組合せのうち，適切なものはどれか。",
+    "choices": {
+      "ア": "システム方式設計：運用テスト、ソフトウェア方式設計：システム結合テスト、ソフトウェア詳細設計：ソフトウェア結合テスト",
+      "イ": "システム方式設計：運用テスト、ソフトウェア方式設計：ソフトウェア結合テスト、ソフトウェア詳細設計：ソフトウェアユニットテスト",
+      "ウ": "システム方式設計：システム結合テスト、ソフトウェア方式設計：ソフトウェア結合テスト、ソフトウェア詳細設計：ソフトウェアユニットテスト",
+      "エ": "システム方式設計：システム結合テスト、ソフトウェア方式設計：ソフトウェアユニットテスト、ソフトウェア詳細設計：ソフトウェア結合テスト"
+    },
+    "officialAnswerNumber": "ウ",
+    "answer": "ウ",
+    "explanation": "テストの粒度を設計の粒度に対応させる。システム方式設計ではシステム構成要素の結合、ソフトウェア方式設計ではソフトウェア構成要素の結合、詳細設計では個々のユニットを確かめる試験要求を定める。",
+    "choiceExplanations": {
+      "ア": "運用テストはシステムの運用を確認するもので、システム方式設計の構成要素の結合を確認するテストと異なる。",
+      "イ": "二つのソフトウェア設計に続くテストは合うが、システム方式設計の対応は運用テストではなくシステム結合テストである。",
+      "ウ": "システム結合、ソフトウェア結合、ユニットの順で、それぞれの設計対象に対応している。",
+      "エ": "ソフトウェア方式設計と詳細設計の対応が逆になっている。ユニットテストは詳細設計と対応する。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2012h-am2-q25",
+    "exam": "db",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 25,
+    "type": "multiple-choice",
+    "category": "システム開発",
+    "topicTags": [
+      "共通フレーム2007の企画プロセス"
+    ],
+    "difficulty": 3,
+    "question": "共通フレーム2007の企画プロセスのアクティビティ“システム化構想の立案”で実施すべきタスクはどれか。",
+    "choices": {
+      "ア": "業務モデルの作成",
+      "イ": "全体開発スケジュールの作成",
+      "ウ": "対象業務のシステム課題の定義",
+      "エ": "対象となる業務の明確化"
+    },
+    "officialAnswerNumber": "エ",
+    "answer": "エ",
+    "explanation": "システム化構想の立案では、まず対象となる業務を明確にして、システム化を検討する範囲を定める。詳細な業務モデルや開発日程の具体化は、その範囲を決めてから行う。",
+    "choiceExplanations": {
+      "ア": "業務モデルの作成は、対象の業務が明確になった後に業務の流れや関連を具体化する作業である。",
+      "イ": "全体開発スケジュールを具体化するには、対象範囲や実施方針を踏まえた計画が必要である。",
+      "ウ": "対象業務のシステム課題を定義するには、どの業務を対象とするかが先に決まっている必要がある。",
+      "エ": "システム化の構想を立てる段階で、何を対象とするかという境界を明確にする。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  }
+]

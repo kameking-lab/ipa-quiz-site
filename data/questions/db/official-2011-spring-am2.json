@@ -1,0 +1,987 @@
+[
+  {
+    "id": "db-2011h-am2-q1",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 1,
+    "type": "multiple-choice",
+    "category": "データベース設計",
+    "topicTags": [
+      "UMLの多重度"
+    ],
+    "difficulty": 3,
+    "question": "社員と年の関連が次の条件を満たす場合をUMLのクラス図で記述するとき、a, bに入る多重度の適切な組合せはどれか。ここで、年クラスのインスタンスは毎年存在する。\n\n条件\n\n(1) すべての社員は入社年を特定できる。\n\n(2) 年によっては社員が入社しないこともある。\n\n社員（a）── 入社年 ──（b）年",
+    "choices": {
+      "ア": "a：0..*、b：0..1",
+      "イ": "a：0..*、b：1..1",
+      "ウ": "a：1..*、b：0..1",
+      "エ": "a：1..*、b：1..1"
+    },
+    "officialAnswerNumber": "イ",
+    "answer": "イ",
+    "explanation": "関連の端に書く多重度は、反対側の一つのインスタンスにいくつ対応するかを示す。ある年に入社した社員は0人でも複数人でもよいので社員側aは0..*。ある社員が入社した年は必ず一つなので年側bは1..1である。",
+    "choiceExplanations": {
+      "ア": "bが0..1では入社年を特定できない社員を許してしまう。条件(1)では年が一つ必要である。",
+      "イ": "入社者のいない年を許すaの0..*と、全社員に一つの入社年を求めるbの1..1を満たす。",
+      "ウ": "aが1..*では入社者0人の年を許さず、bが0..1では入社年のない社員を許す。",
+      "エ": "bは条件(1)に合うが、aが1..*では入社者がいない年に対応できない。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf#page=3",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q2",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "関係データベース",
+    "topicTags": [
+      "関係モデルの候補キー"
+    ],
+    "difficulty": 3,
+    "question": "データベースの関係モデルの候補キーの説明として、最も適切なものはどれか。ここで、極小の組とは、その組から属性が一つでも欠落すると唯一識別性を失ってしまう組をいう。",
+    "choices": {
+      "ア": "関係のタプルを一意に識別できる属性、又は属性の組",
+      "イ": "関係のタプルを一意に識別できる属性、又は属性の組で極小のもの",
+      "ウ": "関係のタプルを一意に識別できる属性、又は属性の組で極小のものから選んだ一つ",
+      "エ": "関係のタプルを一意に識別できる属性、又は属性の組で極小のものから一つ選んだものの残り"
+    },
+    "officialAnswerNumber": "イ",
+    "answer": "イ",
+    "explanation": "候補キーはタプルの一意識別に必要な最小限の属性集合。社員番号だけで識別できる場合、社員番号と氏名を合わせても一意だが、氏名を外せるのでその組は候補キーにならない。",
+    "choiceExplanations": {
+      "ア": "一意性だけならスーパーキーの説明であり、余分な属性を含む組も該当する。",
+      "イ": "一意性があり、属性をどれか一つ除くと一意性が失われる組が候補キーである。",
+      "ウ": "候補キーの中から実装で一つを選んだものが主キーである。",
+      "エ": "主キーに選ばなかった候補キーだけを指しており、主キーに選んだ候補キーが除かれている。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q3",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "データベース設計",
+    "topicTags": [
+      "検査項目と計測記録のモデル化"
+    ],
+    "difficulty": 3,
+    "question": "人の健康状態の検査では，検査項目が人によって異なるだけでなく，あらかじめ決まっていないことも多い。このような場合の概念データモデルとして，最も適切なものはどれか。ここで，検査項目は標準値をもち，適宜見直しが発生するものとする。また，モデルの表記にはUMLを用いる。",
+    "choices": {
+      "ア": "人（識別）──1──＊──検査項目（項目名，標準値，計測日時，計測値）",
+      "イ": "人（識別）──1──＊──検査値（計測日時，計測値）──＊──1──検査項目（項目名，標準値）",
+      "ウ": "人（識別）──＊──＊──検査値（計測日時，計測値）\n　　　　　　│\n　　　　　　検査項目（項目名，標準値）",
+      "エ": "人（識別）──1──＊──検査項目（項目名，標準値）──＊──1──検査値（計測日時，計測値）"
+    },
+    "officialAnswerNumber": "イ",
+    "answer": "イ",
+    "explanation": "検査項目には項目名と標準値、検査値には計測日時と計測値を保持する。各検査値を一人の人と一つの検査項目に結び付ければ、人によって実施項目が異なっても、標準値を測定のたびに重複して記録せずに済む。",
+    "choiceExplanations": {
+      "ア": "標準値と個々の計測値が同じ検査項目に入るため、同じ項目を繰り返し測るたびに項目名や標準値を持つことになる。",
+      "イ": "各計測記録の対象者と項目をそれぞれ特定でき、項目の標準値と測定の履歴を別々に管理できる。",
+      "ウ": "一つの計測記録が複数の人に対応でき、測定した人が一人に定まらない。",
+      "エ": "モデルでは一つの検査項目から一つの検査値に対応する。同じ項目を日時を変えて測るときに複数の値を持てない。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf#page=4",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "needsReview": true,
+    "publicAllowed": false,
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q4",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "データベース設計",
+    "topicTags": [
+      "オブジェクト図と多重度"
+    ],
+    "difficulty": 3,
+    "question": "次のオブジェクト図（インスタンスを表す図）に対応する概念データモデルはどれか。ここで，オブジェクト図及び概念データモデルの表記には UML を用いる。\n\nオブジェクト図。左から右へ「地域」→「仕入先」→「仕入」→「部品」のインスタンスが線で結ばれている。\n- 「東京：地域」から「11：仕入先」へ接続。\n- 「大阪：地域」から「25：仕入先」「37：仕入先」へ接続。\n- 「11：仕入先」から「#01：仕入」「#02：仕入」「#03：仕入」へ接続。\n- 「25：仕入先」から「#04：仕入」「#05：仕入」へ接続。\n- 「37：仕入先」から「#06：仕入」へ接続。\n- 仕入インスタンスは部品インスタンス「136：部品」「205：部品」「338：部品」にそれぞれ接続されている。",
+    "choices": {
+      "ア": "地域 1 1 仕入先 * * 仕入 1 1 部品",
+      "イ": "地域 1 * 仕入先 1 * 仕入 * 1 部品",
+      "ウ": "地域 1 * 仕入先 * 1 仕入 1 * 部品",
+      "エ": "地域 * * 仕入先 * 1 仕入 1 * 部品"
+    },
+    "officialAnswerNumber": "イ",
+    "answer": "イ",
+    "explanation": "図では一つの地域に複数の仕入先、一つの仕入先に複数の仕入、一つの部品に複数の仕入が対応する。各仕入に対応する仕入先と部品はそれぞれ一つなので、三つの関連をこの向きで表したモデルが適切である。",
+    "choiceExplanations": {
+      "ア": "大阪に仕入先が二つあるので、地域と仕入先を一対一にすることはできない。",
+      "イ": "地域から仕入先、仕入先から仕入、部品から仕入のいずれも、一つに対して複数のインスタンスを許す。",
+      "ウ": "仕入先11から複数の仕入へ線が伸びるので、仕入先から見た仕入を一つに制限できない。",
+      "エ": "仕入先11から複数の仕入への関連と、部品から複数の仕入への関連を表せない。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf#page=4",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "needsReview": true,
+    "publicAllowed": false,
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q5",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 5,
+    "type": "multiple-choice",
+    "category": "SQL",
+    "topicTags": [
+      "差集合"
+    ],
+    "difficulty": 3,
+    "question": "“社員番号” と “氏名” を列としてもつ R 表と S 表に対して，差（R−S）を求める SQL 文はどれか。ここで，R 表と S 表の主キーは “社員番号” であり，“氏名” は “社員番号” に関数従属する。",
+    "choices": {
+      "ア": "```sql\nSELECT R.社員番号, S.氏名 FROM R, S\n　　WHERE R.社員番号 <> S.社員番号\n```",
+      "イ": "```sql\nSELECT 社員番号, 氏名 FROM R\n　　UNION SELECT 社員番号, 氏名 FROM S\n```",
+      "ウ": "```sql\nSELECT 社員番号, 氏名 FROM R\n　　WHERE NOT EXISTS (SELECT 社員番号 FROM S\n　　　　　　　　　　　WHERE R.社員番号 = S.社員番号)\n```",
+      "エ": "```sql\nSELECT 社員番号, 氏名 FROM S\n　　WHERE S.社員番号 NOT IN (SELECT 社員番号 FROM R\n　　　　　　　　　　　　　　WHERE R.社員番号 = S.社員番号)\n```"
+    },
+    "officialAnswerNumber": "ウ",
+    "answer": "ウ",
+    "explanation": "Rを外側に置き、同じ社員番号がSに存在するRの行を相関副問合せで除く。社員番号で氏名が決まるという前提なので、Rだけにある社員の組が残る。",
+    "choiceExplanations": {
+      "ア": "社員番号が異なる行同士を組み合わせるため、同じ社員番号がSにあるRの行も、別番号のSの行と組み合わされて残り得る。",
+      "イ": "UNIONはどちらかにある行を集める和集合で、Sにもある行を落とす処理がない。",
+      "ウ": "Rの各行につき同じ社員番号がSに存在しないものを選ぶため、Rを基準にした差を求められる。",
+      "エ": "外側がSなので、Rから取り出すという差演算の向きに合わない。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q6",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 6,
+    "type": "multiple-choice",
+    "category": "SQL",
+    "topicTags": [
+      "GROUP BYとHAVING"
+    ],
+    "difficulty": 3,
+    "question": "次のSQL文によって“会員”表から新たに得られる表はどれか。\nSQL文\n\n```sql\nSELECT AVG(年齢)\nFROM 会員\nGROUP BY グループ\nHAVING COUNT(*) > 1\n```\n\n会員\n\n| 会員番号 | 年齢 | グループ |\n| --- | --- | --- |\n| 001 | 20 | B |\n| 002 | 30 | C |\n| 003 | 60 | A |\n| 004 | 40 | C |\n| 005 | 40 | B |\n| 006 | 50 | C |",
+    "choices": {
+      "ア": "| AVG（年齢） |\n| --- |\n| 36 |",
+      "イ": "| AVG（年齢） |\n| --- |\n| 40 |",
+      "ウ": "| AVG（年齢） |\n| --- |\n| 30 |\n| 40 |",
+      "エ": "| AVG（年齢） |\n| --- |\n| 60 |\n| 30 |\n| 40 |"
+    },
+    "officialAnswerNumber": "ウ",
+    "answer": "ウ",
+    "explanation": "会員をグループ別にまとめ、件数が2件以上のBとCだけを残す。Bの平均は(20＋40)÷2＝30、Cの平均は(30＋40＋50)÷3＝40となる。",
+    "choiceExplanations": {
+      "ア": "一つの平均値だけでは、条件を満たすBとCの二つのグループを個別に集計できていない。",
+      "イ": "40はCの平均だが、2人いるBも条件を満たし、平均30が必要である。",
+      "ウ": "BとCの平均だけが含まれる。SELECTにグループ列がないため、結果は平均年齢の1列である。",
+      "エ": "60はAの平均で、Aは1人なのでHAVINGのCOUNT(*) > 1を満たさない。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q7",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "SQL",
+    "topicTags": [
+      "和集合と差集合"
+    ],
+    "difficulty": 3,
+    "question": "地域別に分かれている同じ構造の三つの商品表、“東京商品”、“名古屋商品”、“大阪商品”がある。次のSQL文と同等の結果が得られる関係代数式はどれか。ここで、三つの商品表の主キーは“商品番号”である。また、X－YはXからYの要素を除いた差集合を表す。\n\n```sql\nSELECT * FROM 大阪商品\n　　WHERE 商品番号 NOT IN (SELECT 商品番号 FROM 東京商品)\nUNION\nSELECT * FROM 名古屋商品\n　　WHERE 商品番号 NOT IN (SELECT 商品番号 FROM 東京商品)\n\n```",
+    "choices": {
+      "ア": "（大阪商品 ∩ 名古屋商品）－ 東京商品",
+      "イ": "（大阪商品 ∪ 名古屋商品）－ 東京商品",
+      "ウ": "東京商品－（大阪商品 ∩ 名古屋商品）",
+      "エ": "東京商品－（大阪商品 ∪ 名古屋商品）"
+    },
+    "officialAnswerNumber": "イ",
+    "answer": "イ",
+    "explanation": "SQLは大阪・名古屋の各表から東京にある商品番号を除き、UNIONで結果をまとめる。和集合を先に作ってから東京分を除く式と対応する。",
+    "choiceExplanations": {
+      "ア": "共通部分を取ると、大阪か名古屋の一方だけにある商品を落としてしまう。",
+      "イ": "大阪と名古屋の両方から候補を集め、東京にある商品番号を除く処理と対応する。",
+      "ウ": "大阪と名古屋の両方に存在する商品を東京の商品から除く。東京と大阪にあり、名古屋にない商品は残る。",
+      "エ": "差の左辺が東京なので、求まるのは大阪・名古屋のいずれにもない東京の商品となる。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q8",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "SQL",
+    "topicTags": [
+      "結合ビューの参照と更新"
+    ],
+    "difficulty": 3,
+    "question": "“取引先”表、“商品”表、“注文”表の3表を基底表とするビュー“注文123”を操作するSQL文のうち、実行できるものはどれか。ここで、各表の列のうち下線のあるものを主キーとする。\n\n取引先\n| 取引先ID | 名称 | 住所 |\n| --- | --- | --- |\n| 111 | 中央貿易 | 東京都中央区 |\n| 222 | 上野商会 | 東京都台東区 |\n| 333 | 目白商店 | 東京都豊島区 |\n\n商品\n\n| 商品番号 | 商品名 | 価格 |\n| --- | --- | --- |\n| 111 | スパナ | 1,000 |\n| 123 | レンチ | 1,300 |\n| 313 | ドライバ | 800 |\n\n注文\n| 注文番号 | 注文日 | 取引先ID | 商品番号 | 数量 |\n| --- | --- | --- | --- | --- |\n| 1 | 2011-04-20 | 111 | 111 | 3 |\n| 2 | 2011-04-21 | 222 | 123 | 4 |\n| 3 | 2011-04-22 | 111 | 313 | 3 |\n| 4 | 2011-04-23 | 333 | 123 | 2 |\n\nビュー「注文123」の定義\n\n```sql\nCREATE VIEW 注文123 AS\n  SELECT 注文番号, 取引先.名称 AS 取引先名, 数量\n    FROM 注文, 取引先, 商品\n   WHERE 注文.商品番号 = '123'\n     AND 注文.取引先ID = 取引先.取引先ID\n     AND 注文.商品番号 = 商品.商品番号\n```",
+    "choices": {
+      "ア": "```sql\nDELETE FROM 注文123 WHERE 取引先ID = '111'\n```",
+      "イ": "```sql\nINSERT INTO 注文123 VALUES (8, '目白商店', 'レンチ', 3)\n```",
+      "ウ": "```sql\nSELECT 取引先.名称 FROM 注文123\n```",
+      "エ": "```sql\nUPDATE 注文123 SET 数量 = 3 WHERE 取引先名 = '目白商店'\n```"
+    },
+    "officialAnswerNumber": "エ",
+    "answer": "エ",
+    "explanation": "ビューの出力列は注文番号・取引先名・数量の三つ。取引先名で対象行を絞り、注文表に由来する数量だけを変更するUPDATE文がこの問題で実行できる。",
+    "choiceExplanations": {
+      "ア": "取引先IDはビューの出力列にないので、ビューを対象とするWHERE句から参照できない。",
+      "イ": "ビューは3列で、VALUESには4値がある。商品名に相当する値を入れる出力列もない。",
+      "ウ": "FROMに指定したのはビューだけなので、基底表の取引先.名称は参照できない。ビューでは取引先名という列名になる。",
+      "エ": "取引先名は絞込みに使用できる出力列で、変更する数量は注文表の列に対応する。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf#page=7",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "needsReview": true,
+    "publicAllowed": false,
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q9",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "関係データベース",
+    "topicTags": [
+      "関係代数の商"
+    ],
+    "difficulty": 3,
+    "question": "関係Rと関係Sから，関係代数演算 R÷S で得られるものはどれか。ここで，÷は商の演算を表す。\n\nR\n\n| X | Y | Z |\n|---|---|---|\n| a | 1 | 甲 |\n| b | 2 | 甲 |\n| a | 1 | 乙 |\n| b | 2 | 丙 |\n\nS\n| X | Y |\n|---|---|\n| a | 1 |\n| b | 2 |",
+    "choices": {
+      "ア": "| X | Y | Z |\n|---|---|---|\n| a | 1 | 甲 |\n| b | 2 | 甲 |",
+      "イ": "| Z |\n|---|\n| 乙 |\n| 丙 |",
+      "ウ": "| Z |\n|---|\n| 甲 |\n| 乙 |\n| 丙 |",
+      "エ": "| Z |\n|---|\n| 甲 |"
+    },
+    "officialAnswerNumber": "エ",
+    "answer": "エ",
+    "explanation": "商R÷Sは、Sのすべての(X, Y)に対応するZを求める。甲には(a, 1)と(b, 2)の両方があり、乙と丙はそれぞれ片方しかない。商の属性はZだけである。",
+    "choiceExplanations": {
+      "ア": "甲に対応する組ではあるが、商の結果からは除数Sの属性XとYを取り除く。",
+      "イ": "乙と丙はSの組の片方しか満たさない。商ではSにある組をすべて満たす必要がある。",
+      "ウ": "Zだけを取り出した射影に相当する。乙と丙はSの全行に対応していない。",
+      "エ": "Sにある二つの組の双方とRで対応するZは甲だけである。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q10",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 10,
+    "type": "multiple-choice",
+    "category": "関係データベース",
+    "topicTags": [
+      "属性の定義域と直積"
+    ],
+    "difficulty": 3,
+    "question": "関係データモデルにおいて属性A，Bを考える。属性Aのドメイン（定義域）はm個の要素から成る集合であり，属性Bのドメインはn個の要素から成る集合であるとする。このとき，関係RをR(A，B)とすると，Rには最大何個のタプルがあるか。",
+    "choices": {
+      "ア": "2ᵐ × 2ⁿ",
+      "イ": "(m+n)²",
+      "ウ": "m+n",
+      "エ": "mn"
+    },
+    "officialAnswerNumber": "エ",
+    "answer": "エ",
+    "explanation": "AとBの値の組合せはドメイン同士の直積なので、Aの各値m個についてBの値がn通りずつある。関係を集合とするため同一の組は重複せず、最大mn個となる。",
+    "choiceExplanations": {
+      "ア": "2の累乗は各要素を採るかどうかという部分集合の数え方で、タプルの属性値を一つずつ選ぶ場合には使わない。",
+      "イ": "AとBの区別をなくして両方から選べると仮定した計算であり、各列に許された値の組合せを数えていない。",
+      "ウ": "m+nはドメインの要素数を加えただけで、Aの各値とBの各値の組を数えていない。",
+      "エ": "Aのm通りそれぞれにBのn通りを組み合わせられるので、最大mn個である。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q11",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 11,
+    "type": "multiple-choice",
+    "category": "SQL",
+    "topicTags": [
+      "副問合せの集計範囲"
+    ],
+    "difficulty": 3,
+    "question": "“社員”表から，男女それぞれの最年長社員を除くすべての社員を取り出す SQL 文とするために，a に入る副問合せはどれか。ここで，“社員”表は次の構造とし，下線部は主キーを表す。\n\n社員（社員番号，社員名，性別，生年月日）\n\n```sql\nSELECT 社員番号，社員名 FROM 社員 AS S1\n　　WHERE 生年月日 >（ a ）\n```",
+    "choices": {
+      "ア": "```sql\nSELECT MIN(生年月日) FROM 社員 AS S2\n　　GROUP BY S2.性別\n```",
+      "イ": "```sql\nSELECT MIN(生年月日) FROM 社員 AS S2\n　　WHERE S1.生年月日 > S2.生年月日\n　　OR S1.性別 = S2.性別\n```",
+      "ウ": "```sql\nSELECT MIN(生年月日) FROM 社員 AS S2\n　　WHERE S1.性別 = S2.性別\n```",
+      "エ": "```sql\nSELECT MIN(生年月日) FROM 社員\n　　GROUP BY S2.性別\n```"
+    },
+    "officialAnswerNumber": "ウ",
+    "answer": "ウ",
+    "explanation": "外側の社員S1と同性の社員だけを内側に残し、その生年月日の最小値を求める。その日付より後に生まれた社員だけが外側の条件を満たすので、男女それぞれで最も早く生まれた社員が除かれる。",
+    "choiceExplanations": {
+      "ア": "性別ごとに行が返るため、性別が複数あれば単一の値との比較に使えない。",
+      "イ": "ORを使うと、外側の社員より早く生まれた異性の社員も最小値の候補に入ってしまう。",
+      "ウ": "性別を外側の行に合わせてからMINを取るので、比較対象は同じ性別の最も早い生年月日になる。",
+      "エ": "FROMで別名S2を定義していないため参照できない。性別をグループ化するだけでも外側の性別には対応しない。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf#page=9",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "needsReview": true,
+    "publicAllowed": false,
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q12",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 12,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "2相コミットの手順"
+    ],
+    "difficulty": 3,
+    "question": "分散データベースシステムにおいて，複数のデータベースを更新する場合に用いられる 2 相コミットの処理手順として，適切なものはどれか。",
+    "choices": {
+      "ア": "主サイトが各データベースサイトにコミット準備要求を発行した場合，各データベースサイトは，準備ができていない場合だけ応答を返す。",
+      "イ": "主サイトは，各データベースサイトにコミットが可能であることを確認した後，コミットを発行する。",
+      "ウ": "主サイトは，各データベースサイトにコミットを発行し，コミットが失敗した場合には，再度コミットを発行する。",
+      "エ": "主サイトは，各データベースサイトのロックに成功した後，コミットを発行し，各データベースサイトをアンロックする。"
+    },
+    "officialAnswerNumber": "イ",
+    "answer": "イ",
+    "explanation": "第1相では主サイトが全参加サイトに準備できるかを確認し、第2相では全サイトが了承したときにコミットを指示する。これにより複数サイトの更新を一体として確定できる。",
+    "choiceExplanations": {
+      "ア": "了承の応答も必要。準備できないときだけ返答する方式では、無応答と準備完了を区別できない。",
+      "イ": "コミットの指示は、参加サイト全てから準備可能と確認した後に行う。",
+      "ウ": "準備可否を確認せずにコミットすると、一部のサイトだけで更新が確定する恐れがある。",
+      "エ": "ロックの獲得は排他制御であり、各参加サイトがトランザクションを確定できるかの確認とは異なる。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q13",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 13,
+    "type": "multiple-choice",
+    "category": "トランザクション",
+    "topicTags": [
+      "障害復旧時の処理の選択"
+    ],
+    "difficulty": 3,
+    "question": "DBMS をシステム障害発生後に再立上げするとき，前進復帰（ロールフォワード）すべきトランザクションと後退復帰（ロールバック）すべきトランザクションの組合せとして，適切なものはどれか。ここで，トランザクションの中で実行される処理内容は次のとおりとする。\n\n| トランザクション | データベースに対する Read 回数 と Write 回数 |\n| --- | --- |\n| T1, T2 | Read 10, Write 20 |\n| T3, T4 | Read 100 |\n| T5, T6 | Read 20, Write 10 |\n\n時間軸の図。左から右へ時間が進み、中央に縦長の「チェックポイント」、右側に縦線の「障害発生」がある。左側に T1〜T6 の各トランザクションの実行区間が横線で示され、黒丸はコミット済み、黒丸なしは未コミットを表す。T1 はチェックポイント前に黒丸で終了、T2 はチェックポイント後に黒丸で終了、T3 は障害発生時点まで未コミット、T4 は障害発生時点まで未コミット、T5 はチェックポイント後に黒丸で終了、T6 は障害発生時点まで未コミット。\n\n— はコミットされていないトランザクションを示す。\n—● はコミットされたトランザクションを示す。",
+    "choices": {
+      "ア": "前進復帰：T2, T5 ／ 後退復帰：T6",
+      "イ": "前進復帰：T2, T5 ／ 後退復帰：T3, T6",
+      "ウ": "前進復帰：T1, T2, T5 ／ 後退復帰：T6",
+      "エ": "前進復帰：T1, T2, T5 ／ 後退復帰：T3, T6"
+    },
+    "officialAnswerNumber": "ア",
+    "answer": "ア",
+    "explanation": "書込みを行い、チェックポイント後に確定したT2とT5はログからやり直す。障害時に未確定で書込みを行ったT6は取り消す。T1はチェックポイント前に確定済みで、T3とT4は読取り専用なのでいずれも更新を復旧する対象外となる。",
+    "choiceExplanations": {
+      "ア": "チェックポイント後に確定した書込みを再適用し、障害時点で未確定の書込みを取り消す組合せである。",
+      "イ": "T3はデータを読んだだけで、取り消すべき書込みがない。",
+      "ウ": "T1はチェックポイントより前に確定済みで、この障害からの前進復帰には含めない。",
+      "エ": "T1の再適用とT3の取消はいずれも不要である。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf#page=10",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "needsReview": true,
+    "publicAllowed": false,
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q14",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 14,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "ACID"
+    ],
+    "difficulty": 3,
+    "question": "トランザクションの ACID 特性のうち，一貫性（consistency）の説明はどれか。",
+    "choices": {
+      "ア": "整合性の取れたデータベースに対して，トランザクション実行後も整合性が取れている性質である。",
+      "イ": "同時実行される複数のトランザクションは互いに干渉しないという性質である。",
+      "ウ": "トランザクションは，完全に実行が完了するか，全く実行されなかったかの状態しかとらない性質である。",
+      "エ": "ひとたびコミットすれば，その後どのような障害が起こっても状態の変更が保たれるという性質である。"
+    },
+    "officialAnswerNumber": "ア",
+    "answer": "ア",
+    "explanation": "一貫性は、制約を満たしたデータベースをトランザクションが別の整合した状態へ移す性質。たとえば外部キー制約を破る状態のまま更新を確定させない。",
+    "choiceExplanations": {
+      "ア": "処理の前後で整合性を保つ性質が一貫性である。",
+      "イ": "同時実行で他の処理に干渉しない性質は隔離性である。",
+      "ウ": "全て実行するか全て取り消すかの性質は原子性である。",
+      "エ": "コミットした変更を障害後も保持する性質は耐久性である。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q15",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 15,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "ダーティリード"
+    ],
+    "difficulty": 3,
+    "question": "データベースのトランザクション T2 の振る舞いのうち，ダーティリード（dirty read）に関する記述はどれか。",
+    "choices": {
+      "ア": "トランザクション T1 が行を検索し，トランザクション T2 がその行を更新する。その後 T1 は先に読んだ行を更新する。その後に T2 が同じ行を読んでも，先の T2 による更新が反映されない値を得ることになる。",
+      "イ": "トランザクション T1 が行を更新し，トランザクション T2 がその行を検索する。その後 T1 がロールバックされると，T2 はその行に存在しない値を読んだことになる。",
+      "ウ": "トランザクション T2 がある条件を満たす行を検索しているときに，トランザクション T1 が T2 の検索条件を満たす行を挿入する。その後 T2 が同じ条件でもう一度検索を実行すると，前回は存在しなかった行を読むことになる。",
+      "エ": "トランザクション T2 が行を検索し，トランザクション T1 がその行を更新する。その後 T2 が同じ行を検索した場合，同じ行を読んだにもかかわらず，異なる値を得ることになる。"
+    },
+    "officialAnswerNumber": "イ",
+    "answer": "イ",
+    "explanation": "ダーティリードは別のトランザクションの未コミット値を読むこと。T1が更新を取り消した場合、T2が読んだ値は確定したデータとして一度も存在しない。",
+    "choiceExplanations": {
+      "ア": "T2の変更がT1によって上書きされる例で、失われた更新に当たる。",
+      "イ": "更新したT1のコミット前にT2が新しい値を読み、後からT1が取り消されるのでダーティリードである。",
+      "ウ": "同じ検索条件で後から挿入された行が現れる現象はファントムリードである。",
+      "エ": "同じ行を読み直すと値が変わる現象はアンリピータブルリードである。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q16",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "データベース実装",
+    "topicTags": [
+      "ビットマップインデックス"
+    ],
+    "difficulty": 3,
+    "question": "B+木インデックスとビットマップインデックスを比較した説明のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "ANDやOR操作だけで行える検索はB+木インデックスの方が有効である。",
+      "イ": "BETWEENを用いた範囲指定検索はビットマップインデックスの方が有効である。",
+      "ウ": "NOTを用いた否定検索はB+木インデックスの方が有効である。",
+      "エ": "少数の異なる値をもつ列への検索はビットマップインデックスの方が有効である。"
+    },
+    "officialAnswerNumber": "エ",
+    "answer": "エ",
+    "explanation": "ビットマップインデックスは値ごとに行の該当・非該当をビットで保持する。区分や状態など異なる値の種類が少ない列では、少数のビット列で複数条件の検索を効率化できる。",
+    "choiceExplanations": {
+      "ア": "対応するビット列同士のANDやORはビット演算で求められるので、ビットマップが有効な条件である。",
+      "イ": "範囲の始点から順に値をたどれるB+木が範囲検索に向く。",
+      "ウ": "ビットマップなら該当ビットの反転で補集合を作れる。否定条件だけを理由にB+木が有利とはいえない。",
+      "エ": "異なる値の種類が少ないほど、管理するビットマップの本数を抑えやすい。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q17",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 17,
+    "type": "multiple-choice",
+    "category": "関係データベース",
+    "topicTags": [
+      "参照整合性と外部キー制約"
+    ],
+    "difficulty": 3,
+    "question": "SQLにおいて，A表の主キーがB表の外部キーによって参照されている場合，行を追加・削除する操作の制限について，正しく整理した図はどれか。ここで，△印は操作が拒否される場合があることを表し，○印は制限なしに操作できることを表す。",
+    "choices": {
+      "ア": "|  | 追加 | 削除 |\n| --- | --- | --- |\n| A表 | ○ | △ |\n| B表 | △ | ○ |",
+      "イ": "|  | 追加 | 削除 |\n| --- | --- | --- |\n| A表 | ○ | △ |\n| B表 | ○ | △ |",
+      "ウ": "|  | 追加 | 削除 |\n| --- | --- | --- |\n| A表 | △ | ○ |\n| B表 | ○ | △ |",
+      "エ": "|  | 追加 | 削除 |\n| --- | --- | --- |\n| A表 | △ | ○ |\n| B表 | △ | ○ |"
+    },
+    "officialAnswerNumber": "ア",
+    "answer": "ア",
+    "explanation": "参照整合性では、B表の外部キーが参照するA表の行が存在する必要がある。存在しないAのキーを持つBの追加と、参照中のAの行の削除が拒否され得る。",
+    "choiceExplanations": {
+      "ア": "参照先Aの削除と参照元Bの追加にだけ、この外部キーによる制限が生じ得る。",
+      "イ": "Bの追加時にはAに参照先が必要。Bの行を削除して参照がなくなることは、この制約に反しない。",
+      "ウ": "Aを追加しても既存の参照は壊れない。逆にBから参照されているAを削除すると制約に反する。",
+      "エ": "B側は正しいが、Aの追加では参照は壊れず、Aの削除で参照先が失われる可能性がある。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q18",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 18,
+    "type": "multiple-choice",
+    "category": "データ分析",
+    "topicTags": [
+      "OLAP"
+    ],
+    "difficulty": 3,
+    "question": "OLAP（OnLine Analytical Processing）の操作に関する説明のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "集計単位をより大きくする操作をロールアップという。",
+      "イ": "集計単位をより小さくする操作をスライスアンドダイスという。",
+      "ウ": "分析軸を入れ替えずにデータの切り口を変えることをダイシングという。",
+      "エ": "分析軸を入れ替えてデータの切り口を変えることをスライシングという。"
+    },
+    "officialAnswerNumber": "ア",
+    "answer": "ア",
+    "explanation": "ロールアップは、たとえば月別から年別へ、細かい階層の値を上位の集計単位にまとめる操作である。",
+    "choiceExplanations": {
+      "ア": "細かい単位の結果を大きい単位へまとめる操作がロールアップである。",
+      "イ": "年別から月別など、細かな集計単位へ進む操作はドリルダウンである。",
+      "ウ": "一つの軸を特定の値に固定して切り出す操作はスライシングの例である。",
+      "エ": "分析の軸の組み替えを、軸の値を固定するスライシングと呼ぶことはできない。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q19",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 19,
+    "type": "multiple-choice",
+    "category": "データ分析",
+    "topicTags": [
+      "適合率と再現率"
+    ],
+    "difficulty": 3,
+    "question": "文献検索システム、データ検索システムなどの情報検索システムを評価する尺度として用いられる再現率（recall ratio）と精度（precision ratio）の組合せとして、適切なものはどれか。ここで、a, b, c は次の件数を示す。\n\na：蓄積されたすべてのデータのうち、質問に適合する件数\nb：検索されたデータのうち、質問に適合する件数\nc：検索されたデータの件数",
+    "choices": {
+      "ア": "再現率：a/b、精度：b/c",
+      "イ": "再現率：b/a、精度：b/c",
+      "ウ": "再現率：b/a、精度：c/b",
+      "エ": "再現率：c/b、精度：a/b"
+    },
+    "officialAnswerNumber": "イ",
+    "answer": "イ",
+    "explanation": "再現率は全適合データa件のうち検索できた適合データb件の割合。精度は検索結果c件のうち適合するb件の割合で、分子は同じでも分母が異なる。",
+    "choiceExplanations": {
+      "ア": "再現率が逆で、検索漏れが増えるほどa/bが大きくなってしまう。",
+      "イ": "再現率はb/a、精度はb/cで、いずれも実際に検索できた適合件数bが分子である。",
+      "ウ": "精度が逆で、不適合な検索結果が増えるほどc/bが大きくなってしまう。",
+      "エ": "c/bは精度の逆数、a/bは再現率の逆数で、どちらも定義の分母と分子が逆である。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q20",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 20,
+    "type": "multiple-choice",
+    "category": "分散データベース",
+    "topicTags": [
+      "複製透過性"
+    ],
+    "difficulty": 3,
+    "question": "分散データベースにおける“複製に対する透過性”の説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "それぞれのサーバの DBMS が異種であっても、プログラムは DBMS の相違を意識する必要がない。",
+      "イ": "一つの表が複数のサーバに分割されて配置されていても、プログラムは分割された配置を意識する必要がない。",
+      "ウ": "表が別のサーバに移動されても、プログラムは表が配置されたサーバを意識する必要がない。",
+      "エ": "複数のサーバに一つの表が重複して存在しても、プログラムは表の重複を意識する必要がない。"
+    },
+    "officialAnswerNumber": "エ",
+    "answer": "エ",
+    "explanation": "同じ表の複製が複数サーバに置かれても、利用するプログラムが複製の数や読み取る複製の選択を意識せず、一つの表として扱える性質が複製透過性である。",
+    "choiceExplanations": {
+      "ア": "異なるDBMSの差を隠すのは異種性に対する透過性で、同一データを何か所に置くかとは別である。",
+      "イ": "表を複数に分けても分割を意識しなくてよい性質は分割透過性である。",
+      "ウ": "データが置かれた場所が変わっても利用側に影響しないのは位置透過性である。",
+      "エ": "同じ表が重複して置かれても、利用側には一つの表として見える。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q21",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 21,
+    "type": "multiple-choice",
+    "category": "情報セキュリティ",
+    "topicTags": [
+      "通信の暗号化"
+    ],
+    "difficulty": 3,
+    "question": "通信の暗号化に関する記述のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "IPsec のトランスポートモードでは，ゲートウェイ間の通信経路上だけではなく，送信ホストと受信ホストとの間の全経路上でメッセージが暗号化される。",
+      "イ": "LDAP クライアントが LDAP サーバに接続するとき，その通信内容は暗号化することができない。",
+      "ウ": "S/MIME で暗号化した電子メールは，受信側のメールサーバ内に格納されている間は，メール管理者が平文として見ることができる。",
+      "エ": "SSL を使用すると，暗号化された HTML 文書はブラウザでキャッシュの有無が設定できず，ディスク内に必ず保存される。"
+    },
+    "officialAnswerNumber": "ア",
+    "answer": "ア",
+    "explanation": "ホスト間で暗号化するIPsecのトランスポートモードでは、IPヘッダはルーティング用に残しつつ、送信ホストから受信ホストまでメッセージを保護できる。",
+    "choiceExplanations": {
+      "ア": "送信側と受信側のホストが暗号化の端点となるので、その間のメッセージは経路を通じて保護される。",
+      "イ": "LDAPの通信はTLSやStartTLSで暗号化できる。",
+      "ウ": "S/MIMEは受信者向けにメール本文を暗号化する。復号鍵がなければ管理者は平文を読めない。",
+      "エ": "SSLは通信経路の暗号化を行う。受信後のキャッシュはブラウザの設定や応答ヘッダなどに従う。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q22",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 22,
+    "type": "multiple-choice",
+    "category": "ストレージ",
+    "topicTags": [
+      "SANとiSCSI"
+    ],
+    "difficulty": 3,
+    "question": "SAN（Storage Area Network）で用いられるインタフェースの記述として，適切なものはどれか。",
+    "choices": {
+      "ア": "FC（Fibre Channel）でサーバとストレージを接続する場合は，ループ接続にしなければならない。",
+      "イ": "iSCSI を用いれば IP ネットワーク上で SCSI コマンドが利用可能となり，FC を用いずにサーバとストレージを接続できる。",
+      "ウ": "NAS を用いれば，サーバから共有ストレージをブロックアクセスできる。",
+      "エ": "SCSI と FC とを用いれば，異なる OS のサーバがストレージ上のファイルを直接共有できる。"
+    },
+    "officialAnswerNumber": "イ",
+    "answer": "イ",
+    "explanation": "iSCSIはSCSIのブロック入出力コマンドをTCP/IP上で運ぶ。Fibre Channel専用の接続を使わず、IPネットワークでサーバとストレージを結べる。",
+    "choiceExplanations": {
+      "ア": "Fibre Channelにはスイッチを使うファブリック接続などもあり、ループに限らない。",
+      "イ": "SCSIコマンドをIPネットワーク上で運ぶため、FCを使わずにブロックストレージに接続できる。",
+      "ウ": "NASは一般にNFSやSMBなどでファイル単位のアクセスを提供する。",
+      "エ": "SCSIとFCが提供するのは主としてブロックへのアクセスで、異なるOS間のファイル共有は別のファイルシステムや共有手順が必要である。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q23",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "ストレージ",
+    "topicTags": [
+      "磁気ディスクのアクセス時間"
+    ],
+    "difficulty": 3,
+    "question": "磁気ディスクのレコードを，直接アクセスで検索するプログラムがある。このアクセス時間の大部分は，位置決め時間と回転待ち時間と転送時間から成る。ブロック長と検索時間の関係に関する説明のうち，適切なものはどれか。ここで，位置決め時間と回転待ち時間はブロック長に依存せず，同一ブロック内の複数レコードを同時に直接アクセスで検索することはないものとする。",
+    "choices": {
+      "ア": "ブロック長を大きくしても，1レコード当たりの転送時間は一定であるので，検索時間は変わらない。",
+      "イ": "ブロック長を大きくすると，1ブロック当たりのレコード数が増えるので，検索時間は短くなる。",
+      "ウ": "ブロック長を大きくすると，ブロックの転送時間が長くなり，その分だけ検索時間は長くなる。",
+      "エ": "ブロック長を調整するよりも，ディスクキャッシュを導入する方が，検索時間短縮に効果的である。"
+    },
+    "officialAnswerNumber": "ウ",
+    "answer": "ウ",
+    "explanation": "直接アクセスでは対象レコードを含むブロックを転送する。位置決め時間と回転待ち時間が一定で、同じブロック内の複数レコードをまとめて読む利点もないため、ブロックを長くした分だけ転送時間が増える。",
+    "choiceExplanations": {
+      "ア": "1レコードを探すときも転送単位はブロックなので、ブロック長が変われば転送時間が変わる。",
+      "イ": "複数の目的レコードをまとめて読めれば有利だが、本問では同一ブロック内を同時に検索しない。",
+      "ウ": "位置決めと回転待ちが同じなら、余分に転送するデータ量に応じて検索時間が長くなる。",
+      "エ": "キャッシュの効果はヒット率やアクセスの偏りに依存する。この条件だけではブロック長の調整より有効とは判断できない。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q24",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 24,
+    "type": "multiple-choice",
+    "category": "システム構成",
+    "topicTags": [
+      "故障時のフェールセーフ"
+    ],
+    "difficulty": 3,
+    "question": "フェールセーフの考えに基づいて設計したものはどれか。",
+    "choices": {
+      "ア": "RAID2を採用してハードディスクのMTBFが従来製品の2倍になるようにする。",
+      "イ": "乾電池のプラスとマイナスを逆にすると乾電池が入らないようにする。",
+      "ウ": "交通管制システムが故障したときには，信号機に赤色が点灯するようにする。",
+      "エ": "ネットワークカードのコントローラを二重化しておき，故障したコントローラの方を切り離しても運用できるようにする。"
+    },
+    "officialAnswerNumber": "ウ",
+    "answer": "ウ",
+    "explanation": "フェールセーフでは故障時に安全な状態へ遷移させる。信号機を赤に固定すると通行は制限されるが、交差する交通が同時に進入する危険を抑えられる。",
+    "choiceExplanations": {
+      "ア": "故障までの平均時間の向上は信頼性の改善で、故障後を安全側に制御する設計ではない。",
+      "イ": "逆向きに入れられない構造は、誤操作を防ぐフールプルーフである。",
+      "ウ": "交通管制の故障時に停止を示す赤にすることで、危険を抑える。",
+      "エ": "冗長化によって一部が故障しても運用を継続するフォールトトレラントの例である。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am2-q25",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 25,
+    "type": "multiple-choice",
+    "category": "システム開発",
+    "topicTags": [
+      "共通フレーム2007の保守プロセス"
+    ],
+    "difficulty": 3,
+    "question": "共通フレーム2007の保守プロセスにおいて修正分析を行い，既存システムの通信ミドルウェアを改修することとした。改修をソフトウェア要件定義アクティビティから始めるとき，最後に実行するアクティビティとして，適切なものはどれか。",
+    "choices": {
+      "ア": "運用テスト",
+      "イ": "システム適格性確認テスト",
+      "ウ": "ソフトウェア結合",
+      "エ": "ソフトウェア適格性確認テスト"
+    },
+    "officialAnswerNumber": "エ",
+    "answer": "エ",
+    "explanation": "変更の範囲は通信ミドルウェアのソフトウェアであり、ソフトウェア要件定義から始めた開発の最後は、結合済みのソフトウェアがその要件を満たすかを検証するソフトウェア適格性確認テストになる。",
+    "choiceExplanations": {
+      "ア": "運用テストは運用環境や運用手順を含む段階で、ここで問うソフトウェアの開発アクティビティより対象が広い。",
+      "イ": "システム適格性確認はシステム全体の要件に対する検証で、ソフトウェアだけに範囲を絞った設問とは異なる。",
+      "ウ": "ソフトウェアの各要素をまとめる結合は、その後に実施する適格性確認の前段階である。",
+      "エ": "改修したソフトウェアがソフトウェア要件を満たすことを最終的に確認する。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_db_am2_ans.pdf",
+    "sourceAttribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  }
+]

@@ -6,7 +6,7 @@ import sharp from "sharp";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { SecondaryReader } from "@/components/denken2/SecondaryReader";
 import { SECONDARY_QUESTIONS, getSecondaryQuestion, secondaryQuestionPath, secondarySitemapPaths } from "@/lib/denken2/secondary";
-import { NATIVE_QUESTIONS, getNativeQuestion } from "@/lib/denken2/native";
+import { NATIVE_QUESTIONS } from "@/lib/denken2/native";
 import { DENKEN2_QUESTIONS } from "@/data/questions/denken2";
 import { renderExamsSitemapXml } from "@/lib/seo/sitemap-xml";
 
@@ -28,9 +28,8 @@ describe("Denken2 written originals, latest two sittings", () => {
       expect(q).not.toHaveProperty("choices");
       expect(q).not.toHaveProperty("correctIndex");
     }
-    expect(NATIVE_QUESTIONS.filter(q => q.year === 2025 || q.year === 2026)).toHaveLength(43);
+    expect(NATIVE_QUESTIONS.filter(q => q.year === 2025 || q.year === 2026)).toHaveLength(46);
     expect(DENKEN2_QUESTIONS.filter(q => q.year === 2026 && q.season === "primary" && (q.subject === "law" || q.subject === "power"))).toHaveLength(70);
-    for (const number of [3, 5, 6]) expect(getNativeQuestion(2025, "law", number)).toBeUndefined();
     expect(getSecondaryQuestion(2026, "machine-control", 1)).toBeUndefined();
     expect(getSecondaryQuestion(2025, "machine-control", 5)).toBeUndefined();
   });

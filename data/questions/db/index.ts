@@ -67,6 +67,8 @@ import official2018SpringAm2 from "./official-2018-spring-am2.json";
 
 
 import official2018SpringPm1 from "./official-2018-spring-pm1.json";
+import official2011SpringAm2 from "./official-2011-spring-am2.json";
+import official2012SpringAm2 from "./official-2012-spring-am2.json";
 
 const RAW_DB_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...DB_2025_AUTUMN_PM1_QUESTIONS];
 
@@ -99,4 +101,6 @@ export const DB_QUESTIONS: Question[] = appendReplenishedQuestions([...QB13_OFFI
   official2019SpringPm2,
   official2018SpringAm2,
   official2018SpringPm1,
+  official2011SpringAm2,
+  official2012SpringAm2,
 ]);
