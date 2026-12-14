@@ -678,7 +678,7 @@ export const PM_QUESTIONS_2017_SPRING_AM1: Question[] = [
     "season": "spring",
     "qNumber": 22,
     "type": "multiple-choice",
-    "category": "企業と法務",
+    "category": "サービスマネジメント",
     "topicTags": [],
     "difficulty": 3,
     "question": "システム監査人が監査報告書に記載する改善勧告に関する説明のうち、適切なものはどれか。",
