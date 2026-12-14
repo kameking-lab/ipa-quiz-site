@@ -1,0 +1,1054 @@
+[
+  {
+    "id": "es-2019h-am1-q1",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 1,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "ビット演算"
+    ],
+    "difficulty": 3,
+    "question": "0以上255以下の整数 n に対して、next(n) を次のとおり定義する。next(n) と等しい式はどれか。ここで、x AND y 及び x OR y は、それぞれ x と y を2進数表現にして、桁ごとの論理積及び論理和をとったものとする。\n\n| 条件 | next(n) |\n| --- | --- |\n| 0 ≦ n ＜ 255 | n＋1 |\n| n＝255 | 0 |",
+    "choices": {
+      "ア": "(n+1) AND 255",
+      "イ": "(n+1) AND 256",
+      "ウ": "(n+1) OR 255",
+      "エ": "(n+1) OR 256"
+    },
+    "answer": "ア",
+    "explanation": "255は2進数で下位8ビットがすべて1です。n＋1と255のビットごとのANDを取ると、nが254以下ならn＋1がそのまま残ります。n＝255ではn＋1＝256の下位8ビットがすべて0なので、結果が0に戻ります。",
+    "choiceExplanations": {
+      "ア": "255との論理積は下位８ビットだけを残します。nが255未満ならn＋1が保たれ、255なら256の上位ビットが消えて０になります。",
+      "イ": "256との論理積は９桁目のビットだけを残します。nが255未満なら結果は０、255なら256となり、求める循環の動作とは逆です。",
+      "ウ": "255との論理和は下位８ビットをすべて１にします。例えばn＝０では１ではなく255となるため、n＋1を保つという条件を満たしません。",
+      "エ": "256との論理和は９桁目を必ず１にします。例えばn＝０でも257となり、結果が０から255までに収まるnextの定義に反します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q2",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "機械学習"
+    ],
+    "difficulty": 3,
+    "question": "AIにおけるディープラーニングに関する記述として、最も適切なものはどれか。",
+    "choices": {
+      "ア": "あるデータから結果を求める処理を、人間の脳神経回路のように多層の処理を重ねることによって、複雑な判断をできるようにする。",
+      "イ": "大量のデータからまだ知られていない新たな規則や仮説を発見するために、想定値から大きく外れている例外事項を取り除きながら分析を繰り返す手法である。",
+      "ウ": "多様なデータや大量のデータに対して、三段論法,統計的手法やパターン認識手法を組み合わせることによって、高度なデータ分析を行う手法である。",
+      "エ": "知識がルールに従って表現されており、演繹手法を利用した推論によって有意な結論を導く手法である。"
+    },
+    "answer": "ア",
+    "explanation": "深層学習では、多層のニューラルネットワークの重みをデータから学習します。例えば画像では、浅い層が局所的な輪郭などを捉え、後続の層がそれらを組み合わせて分類に必要な特徴を表せます。",
+    "choiceExplanations": {
+      "ア": "多層のニューラルネットワークで特徴を段階的に学習する点がディープラーニングの要点です。層を重ねることで複雑な入力と出力の関係を表現します。",
+      "イ": "未知の規則や仮説をデータから探すのはデータマイニングに関する説明です。例外を取り除く分析だけでは、多層の神経回路による学習を表していません。",
+      "ウ": "統計やパターン認識などを組み合わせた分析全般の説明です。ディープラーニングを特徴付ける、多層のニューラルネットワークによる学習が示されていません。",
+      "エ": "明示したルールから演繹的に結論を導く、ルールベースの推論の説明です。データから多層ネットワークの重みを学習する仕組みとは異なります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q3",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "整列の手順"
+    ],
+    "difficulty": 3,
+    "question": "次の手順はシェルソートによる整列を示している。データ列7,2, 8, 3, 1, 9, 4,5,6を手順 (1) ~ (4)に従って整列するとき、手順(3)を何回繰り返して完了するか。ここで、[ ] は小数点以下を切り捨てた結果を表す。\n[手順]\n(1) “H←[データ数÷3]”とする。\n(2) データ列を、互いに H要素分だけ離れた要素の集まりから成る部分列とし、それぞれの部分列を、挿入法を用いて整列する。\n(3) “H← [H÷3]” とする。\n(4) Hが0であればデータ列の整列は完了し、0でなければ (2) に戻る。",
+    "choices": {
+      "ア": "2",
+      "イ": "3",
+      "ウ": "4",
+      "エ": "5"
+    },
+    "answer": "ア",
+    "explanation": "要素が9個なので手順(1)でH＝3です。手順(3)の1回目でH＝1、2回目で小数点以下を切り捨ててH＝0になります。そこで手順(4)の終了条件を満たします。",
+    "choiceExplanations": {
+      "ア": "Hは最初が3で、手順(3)を行うたびに1、0と変わります。0になった時点で終了するので、変更は2回です。",
+      "イ": "3、1、0の3個の値を取りますが、最初の3は手順(1)で決めています。手順(3)による変更は二つだけです。",
+      "ウ": "H＝3での整列とH＝1での整列を含めれば処理を別に数えられます。設問が数えるのは、間隔を更新する手順(3)の2回です。",
+      "エ": "間隔を一つずつ減らすのではなく、3で割って小数を切り捨てます。3→1→0で終わるので、5回の更新は行いません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q4",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "CPUの高速化"
+    ],
+    "difficulty": 3,
+    "question": "スーパスカラの説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "一つのチップ内に複数のプロセッサコアを実装し、複数のスレッドを並列に実行する。",
+      "イ": "一つのプロセッサコアで複数のスレッドを切り替えて並列に実行する。",
+      "ウ": "一つの命令で、複数の異なるデータに対する演算を、複数の演算器を用いて並列に実行する。",
+      "エ": "並列実行可能な複数の命令を、複数の演算器に振り分けることによって並列に実行する。"
+    },
+    "answer": "エ",
+    "explanation": "スーパスカラでは、同じ命令列から互いに依存しない命令を複数選び、別々の演算器に振り分けて並列に実行します。異なるスレッドの切替えや、一つの命令で多数のデータを扱う方式とは区別します。",
+    "choiceExplanations": {
+      "ア": "一つのチップに複数の処理コアを置くのはマルチコアの説明です。スーパスカラは、一つのコア内で複数命令を演算器に振り分けて実行します。",
+      "イ": "一つのコアで複数スレッドを切り替えるのはマルチスレッディングの説明です。スーパスカラの焦点はスレッド数ではなく、複数命令の並列実行です。",
+      "ウ": "一つの命令で複数のデータを処理するのはSIMDの説明です。スーパスカラでは複数の独立した命令を複数の演算器へ発行する点が異なります。",
+      "エ": "命令間の依存関係を調べ、同時に実行できる複数の命令を別々の演算器へ渡します。命令レベルの並列性で処理性能を高める方式です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q5",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 5,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "処理能力"
+    ],
+    "difficulty": 3,
+    "question": "あるクライアントサーバシステムにおいて、クライアントから要求された 1件の検索を処理するために、サーバで平均 100 万命令が実行される。1件の検索につき,ネットワーク内で転送されるデータは平均2×10^5 バイトである。このサーバの性能は 100 MIPS であり、ネットワークの転送速度は8×10^7 ビット/秒である。このシステムにおいて、1秒間に処理できる検索要求は何件か。ここで、処理できる件数は、サーバとネットワークの処理能力だけで決まるものとする。また、1バイトは8ビットとする。",
+    "choices": {
+      "ア": "50",
+      "イ": "100",
+      "ウ": "200",
+      "エ": "400"
+    },
+    "answer": "ア",
+    "explanation": "サーバは毎秒100×10⁶命令、1件当たり10⁶命令なので毎秒100件を処理できます。回線は1件当たり2×10⁵×8ビットを転送できる回数が毎秒50件です。両方が必要なため上限は50件です。",
+    "choiceExplanations": {
+      "ア": "サーバは毎秒100件分を計算できますが、回線が運べるのは毎秒50件分です。両方を使うため、少ない方の50件です。",
+      "イ": "100件はサーバの計算だけなら可能です。1件に160万ビット必要なので、回線速度では100件分のデータを1秒で運べません。",
+      "ウ": "200件を1秒で運ぶには、160万ビット×200＝3.2億ビットが必要です。回線は毎秒8000万ビットなので足りません。",
+      "エ": "毎秒のビット数を1件当たりのバイト数のまま割ると400になります。1バイトは8ビットなので、ビットにそろえて割ります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q6",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 6,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "並行処理"
+    ],
+    "difficulty": 3,
+    "question": "二つのタスクが共用する二つの資源を排他的に使用するとき、デッドロックが発生するおそれがある。このデッドロックの発生を防ぐ方法はどれか。",
+    "choices": {
+      "ア": "一方のタスクの優先度を高くする。",
+      "イ": "資源獲得の順序を両方のタスクで同じにする。",
+      "ウ": "資源獲得の順序を両方のタスクで逆にする。",
+      "エ": "両方のタスクの優先度を同じにする。"
+    },
+    "answer": "イ",
+    "explanation": "両方が同じ順序で資源を獲得すれば、先頭の資源を持てなかったタスクは二つ目の資源を取らずに待ちます。互いが一つずつ資源を持って相手の解放を待つ状態を防げます。",
+    "choiceExplanations": {
+      "ア": "優先度はCPUを割り当てる順序に関係しますが、資源の獲得順序を統一しません。互いが相手の資源解放を待つ状態を防げるとは限りません。",
+      "イ": "両タスクが資源A、資源Bの順で取得すれば、Bを持ったままAを待つ逆向きの待機をなくせます。循環待ちを防ぐことでデッドロックを避けます。",
+      "ウ": "片方がAからB、他方がBからAの順で取得すると、それぞれ一つを保持して相手を待つことがあります。循環待ちが発生する典型的な組合せです。",
+      "エ": "同じ優先度にしても、各タスクが資源を取得する順序は制約されません。一方がA、他方がBを保持して待ち続ける状態が残ります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q7",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "論理回路"
+    ],
+    "difficulty": 3,
+    "question": "次の二つの回路の入力に値を与えたとき、入力 A, B, C, D と出力 E, F の組合せのうち、全ての素子が論理積素子で構成された左側の回路でだけ成立するものはどれか。",
+    "choices": {
+      "ア": "A=0, B=0, C=0, D=0 → E=0, F=0",
+      "イ": "A=0, B=0, C=1, D=1 → E=1, F=1",
+      "ウ": "A=1, B=1, C=0, D=1 → E=0, F=0",
+      "エ": "A=1, B=1, C=1, D=1 → E=1, F=1"
+    },
+    "answer": "ウ",
+    "explanation": "B＝1、C＝0の入力では、左側の論理積の中間出力は0、右側の論理和の中間出力は1です。A＝D＝1なので、左側の(E, F)は(0, 0)、右側は(1, 1)となり、この出力の組は左側だけで成立します。",
+    "choiceExplanations": {
+      "ア": "全入力が0では途中の値も左と右で0です。どちらの回路からもE＝0、F＝0が出るので、左だけに当てはまりません。",
+      "イ": "B＝0、C＝1から左の途中の値は0、右では1です。左のEとFは0、右のEとFは1となり、表と合うのは右だけです。",
+      "ウ": "B＝1、C＝0の途中の値は左のANDで0、右のORで1です。左ではEとFが0になり、右はどちらも1になります。",
+      "エ": "全入力が1なので、途中の値も出力も全て1です。左と右のどちらもE＝1、F＝1となり、左だけには絞れません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2019h-am1-q7.png"
+    ],
+    "imageAltTexts": [
+      "入力A、B、C、Dを同じ配線で結んだ、左が論理積素子、右が論理和素子の回路"
+    ],
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q8",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "画像生成"
+    ],
+    "difficulty": 3,
+    "question": "コンピュータグラフィックスにおける、レンダリングに関する記述として、適切なものはどれか。",
+    "choices": {
+      "ア": "異なる色のピクセルを混ぜて配置することによって、中間色を表現すること",
+      "イ": "複数の静止画を1枚ずつ連続表示することによって、動画を作ること",
+      "ウ": "物体の表面に陰影を付けたり、光を反射させたりして、画像を作ること",
+      "エ": "物体をワイヤフレーム、ポリゴンなどを用いて、モデル化すること"
+    },
+    "answer": "ウ",
+    "explanation": "レンダリングは、物体の形状、材質、照明、視点などの情報から最終的な画像を作る処理です。このとき光が当たった面の明るさや、反射、陰影を計算して画素の色に反映します。",
+    "choiceExplanations": {
+      "ア": "異なる色の画素を混ぜて中間色に見せるのはディザリングの説明です。物体や光源などの条件から最終画像を生成するレンダリングとは異なります。",
+      "イ": "静止画を連続して表示して動きを表すのはアニメーションの説明です。レンダリングは各画像を生成する処理であり、画像を連続表示する処理ではありません。",
+      "ウ": "形状だけのモデルに、光源、材質、視点などの条件を反映して画像を生成します。陰影や反射を計算して見た目を決めるのがレンダリングです。",
+      "エ": "ワイヤフレームやポリゴンで物体の形を定めるのはモデリングです。そのモデルに光や材質などを反映し画像を作る段階がレンダリングに当たります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q9",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "トランザクション"
+    ],
+    "difficulty": 3,
+    "question": "トランザクションのACID 特性のうち,一貫性(consistency)の説明はどれか。",
+    "choices": {
+      "ア": "整合性の取れたデータベースに対して、トランザクション実行後も整合性が取れている性質である。",
+      "イ": "同時実行される複数のトランザクションは互いに干渉しないという性質である。",
+      "ウ": "トランザクションは、完全に実行が完了するか、全く実行されなかったかの状態しかとらない性質である。",
+      "エ": "ひとたびコミットすれば、その後どのような障害が起こっても状態の変更が保たれるという性質である。"
+    },
+    "answer": "ア",
+    "explanation": "一貫性は、更新前に正しかったデータの制約が、トランザクションの完了後も成立することです。例えば在庫と商品を同時に更新しても、在庫の品番は実在する商品を参照し続けます。",
+    "choiceExplanations": {
+      "ア": "一貫性は、トランザクション前に満たしていた整合性の条件を実行後も満たす性質です。更新が完了しても、データの制約に矛盾を生じさせません。",
+      "イ": "同時に動くトランザクションが互いの途中状態に干渉しないのは独立性です。更新の前後でデータの整合性が保たれる一貫性とは区別します。",
+      "ウ": "処理をすべて実行するか、まったく実行しなかった状態に戻すかの二者にするのは原子性です。一部だけ更新された状態を残さない性質を表します。",
+      "エ": "コミットした変更を障害後も失わないのは永続性です。一貫性がデータの制約を保つ性質なのに対し、永続性は確定した結果の保持を表します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q10",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 10,
+    "type": "multiple-choice",
+    "category": "ネットワーク",
+    "topicTags": [
+      "アドレス変換"
+    ],
+    "difficulty": 3,
+    "question": "プライベート IP アドレスを割り当てられたPCが NAPT (IPマスカレード) 機能をもつルータを経由して、インターネット上の Web サーバにアクセスしている。Web サーバからPCへの応答パケットに含まれるヘッダ情報のうち、このルータで書き換えられるフィールドの組合せとして、適切なものはどれか。",
+    "choices": {
+      "ア": "宛先IPアドレスと送信元IPアドレス",
+      "イ": "宛先IPアドレスと宛先ポート番号",
+      "ウ": "送信元IPアドレスと送信元ポート番号",
+      "エ": "宛先ポート番号と送信元ポート番号"
+    },
+    "answer": "イ",
+    "explanation": "外出方向では、ルータがPCの送信元IPアドレスとポート番号を外部用の組に変換します。Webサーバの応答ではその組が宛先になるので、ルータは変換表を使って応答の宛先IPアドレスと宛先ポート番号を戻します。",
+    "choiceExplanations": {
+      "ア": "戻りのパケットではWebサーバを示す送信元IPアドレスは保ちます。内部PCへ届けるため、宛先IPアドレスと宛先ポート番号を復元します。",
+      "イ": "応答はルータの外側アドレスと変換後ポートへ届きます。NAPTの対応表を参照し、宛先を元の内部PCのIPアドレスとポート番号に戻します。",
+      "ウ": "送信元IPアドレスと送信元ポート番号の変換は、内部PCから外部へ出る要求側の処理です。本問の応答側では、届け先となる宛先を変換します。",
+      "エ": "宛先ポート番号だけ戻しても内部PCのIPアドレスに届きません。また送信元ポート番号はWebサーバのサービスを示すため、この変換では変更しません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q11",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 11,
+    "type": "multiple-choice",
+    "category": "ネットワーク",
+    "topicTags": [
+      "ネットワークの宛先"
+    ],
+    "difficulty": 3,
+    "question": "図のようなIPネットワークのLAN環境で、ホストAからホストBにパケットを送信する。LAN1 において、パケット内のイーサネットフレームの宛先と IP データグラムの宛先の組合せとして、適切なものはどれか。ここで、図中の MACn/IPm はホスト又はルータがもつインタフェースの MAC アドレスとIPアドレスを示す。",
+    "choices": {
+      "ア": "イーサネットフレームの宛先 (MAC2), IP データグラムの宛先 (IP2)",
+      "イ": "イーサネットフレームの宛先 (MAC2), IP データグラムの宛先 (IP3)",
+      "ウ": "イーサネットフレームの宛先 (MAC3), IP データグラムの宛先 (IP2)",
+      "エ": "イーサネットフレームの宛先 (MAC3), IP データグラムの宛先 (IP3)"
+    },
+    "answer": "ウ",
+    "explanation": "ホストAは、別のLANにいるBへ送るフレームをまずLAN1のルータに渡します。したがってフレームの宛先はルータのLAN1側のMAC3です。IPデータグラムの最終宛先はホストBなのでIP2です。",
+    "choiceExplanations": {
+      "ア": "IP2はBのIPアドレスなので合っています。MAC2は別のLANにいるBのMACアドレスで、LAN1で最初に渡す相手はMAC3です。",
+      "イ": "MAC2はBを指し、IP3はルータを指します。LAN1で直接受け取るのはルータ、最後にデータを受け取るのはBなので組合せが逆です。",
+      "ウ": "LAN1のフレームを受け取るのはルータのMAC3です。ルータが次に送る先を判断できるように、データの宛先IPはBのIP2のままです。",
+      "エ": "MAC3ならLAN1でルータに届きますが、IPもIP3にすると最終目的地がルータになります。データを届けたい相手はBです。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2019h-am1-q11.png"
+    ],
+    "imageAltTexts": [
+      "ホストAからLAN1、ルータ、LAN2を経由してホストBへ至るネットワーク構成"
+    ],
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q12",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 12,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "認証の強化"
+    ],
+    "difficulty": 3,
+    "question": "リスクベース認証の特徴はどれか。",
+    "choices": {
+      "ア": "いかなる環境からの認証の要求においても認証方法を変更せずに、同一の手順によって普段どおりにシステムが利用できる。",
+      "イ": "ハードウェアトークンとパスワードを併用させるなど、認証要求元の環境によらず常に二つの認証方式を併用することによって、安全性を高める。",
+      "ウ": "普段と異なる環境からのアクセスと判断した場合、追加の本人認証をすることによって、不正アクセスに対抗し安全性を高める。",
+      "エ": "利用者が認証情報を忘れ、かつ, Web ブラウザに保存しているパスワード情報も使用できない場合でも、救済することによって、利用者は普段どおりにシステムを利用できる。"
+    },
+    "answer": "ウ",
+    "explanation": "普段の端末や接続状況と異なるなど、不正利用の可能性が高いと判定したときだけ、追加の認証を要求します。アクセスごとの危険度に応じて本人確認を変える点がリスクベース認証の特徴です。",
+    "choiceExplanations": {
+      "ア": "どの環境からでも同じ認証手順にする方式では、アクセス状況に応じた対策を追加できません。リスクベース認証は普段と違う状況などを評価します。",
+      "イ": "常に二方式を併用するのは多要素認証などの考え方です。リスクベース認証は状況を評価して、必要な場合に追加の認証を求める点が異なります。",
+      "ウ": "利用場所や端末などが普段と異なるときにリスクが高いと判断し、追加認証を求めます。状況に応じて本人確認の強さを変える方式です。",
+      "エ": "認証情報を失った利用者を救済するのはアカウント復旧の仕組みです。リスクベース認証はアクセス時の状況を評価して認証の強さを調整します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q13",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 13,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "デジタル証拠"
+    ],
+    "difficulty": 3,
+    "question": "ディジタルフォレンジックスの手順を収集、検査、分析、報告に分けたとき、そのいずれかに該当するものはどれか。",
+    "choices": {
+      "ア": "サーバとネットワーク機器のログをログ管理サーバに集約し、リアルタイムに相関分析することによって、不正アクセスを検出する。",
+      "イ": "ディスクを解析し、削除されたログファイルを復元することによって、不正アクセスの痕跡を発見する。",
+      "ウ": "電子メールを外部に送る際に、本文及び添付ファイルを暗号化することによって、情報漏えいを防ぐ。",
+      "エ": "プログラムを実行する際に、プログラムファイルのハッシュ値と脅威情報を突き合わせることによって、マルウェアを発見する。"
+    },
+    "answer": "イ",
+    "explanation": "ディジタルフォレンジックスでは、保全したディスクなどから証拠となる記録を取り出し、調査します。削除されたログを復元して痕跡を確認する作業は、この検査と分析に該当します。",
+    "choiceExplanations": {
+      "ア": "複数のログを集めて相関分析し攻撃を検知するのはSIEMなどによる監視です。証拠を収集・検査して事実を解明するフォレンジックスとは目的が異なります。",
+      "イ": "削除したログを復元するのは媒体の検査です。取り出した記録から不正アクセスの時刻や経緯を読み解く活動は分析に当たります。",
+      "ウ": "メールや添付ファイルの暗号化は、通信内容の漏えいを予防する保護対策です。発生した事象の証拠を収集し、分析する調査活動ではありません。",
+      "エ": "既知の脅威情報とハッシュ値を照合して実行時にマルウェアを検出する対策です。証拠の保全や解析を通じて事実を調べる手順の説明ではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q14",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 14,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "実行環境の分離"
+    ],
+    "difficulty": 3,
+    "question": "情報セキュリティにおけるサンドボックスの説明はどれか。",
+    "choices": {
+      "ア": "OS, DBMS, アプリケーションソフトウェア、ネットワーク機器など多様なソフトウェアや機器が出力する大量のログデータを分析する。",
+      "イ": "Web アプリケーションの入力フォームへの入力データに含まれる HTML タグ, JavaScript, SQL 文などを他の文字列に置き換えることによって、入力データ中に含まれる悪意のあるプログラムの実行を防ぐ。",
+      "ウ": "Web サーバの前段に設置し、不特定多数のPCから特定の Web サーバへのリクエストに代理応答する。",
+      "エ": "不正な動作をする可能性があるプログラムを特別な領域で動作させることによって、他の領域に悪影響が及ぶのを防ぐ。"
+    },
+    "answer": "エ",
+    "explanation": "サンドボックスでは、プログラムが使えるファイルや機能を制限した隔離環境で動作させます。プログラムが予期しない動作をしても、環境の外にあるデータやシステムへの影響を抑えられます。",
+    "choiceExplanations": {
+      "ア": "大量のログを集め、関連付けて異常を調べるのはSIEMなどの説明です。プログラムの実行領域を隔離して影響を抑えるサンドボックスとは異なります。",
+      "イ": "入力の危険な文字列を無害化するサニタイジングに関する説明です。サンドボックスは入力の置換ではなく、実行する環境の分離によって影響を抑えます。",
+      "ウ": "Webサーバの前段で要求を受けて代理応答するのはリバースプロキシです。疑わしいプログラムを隔離した領域で実行する仕組みではありません。",
+      "エ": "プログラムを制限された実行環境に置き、他の領域への作用を抑えます。疑わしい処理を実行して調べる場合にも、隔離という考え方を用います。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q15",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 15,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "Webの保護"
+    ],
+    "difficulty": 3,
+    "question": "WAFの説明はどれか。",
+    "choices": {
+      "ア": "Webアプリケーションへの攻撃を検知し、阻止する。",
+      "イ": "Web ブラウザの通信内容を改ざんする攻撃をPC内で監視し、検出する。",
+      "ウ": "サーバのOSへの不正なログインを監視する。",
+      "エ": "ファイルへのマルウェア感染を監視し、検出する。"
+    },
+    "answer": "ア",
+    "explanation": "WAFはWebアプリケーション宛ての通信の内容を検査し、不正と判断した要求をアプリケーションの手前で止めます。例ではアプリケーションに向けられた攻撃の検知と遮断がこの働きに当たります。",
+    "choiceExplanations": {
+      "ア": "WAFはWebアプリケーションへの通信を調べ、不正な要求を検知・遮断します。SQLインジェクションなど、アプリケーション層の攻撃に備える対策です。",
+      "イ": "PC内でブラウザ通信の改ざんを監視するのは端末側の保護対策です。WAFはWebサーバ側への要求を調べ、Webアプリケーションを守ります。",
+      "ウ": "OSの不正ログイン監視はホストの認証ログ監視などの役割です。WAFが主に検査するのは、Webアプリケーションに送られるHTTPなどの通信です。",
+      "エ": "ファイルへのマルウェア感染を検知するのはウイルス対策ソフトなどの役割です。WAFの主な対象はファイル全般ではなくWebへの攻撃通信です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q16",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "故障時の安全設計"
+    ],
+    "difficulty": 3,
+    "question": "フェールセーフの考えに基づいて設計したものはどれか。",
+    "choices": {
+      "ア": "乾電池のプラスとマイナスを逆にすると、乾電池が装填できないようにする。",
+      "イ": "交通管制システムが故障したときには、信号機に赤色が点灯するようにする。",
+      "ウ": "ネットワークカードのコントローラを二重化しておき、片方のコントローラが故障しても運用できるようにする。",
+      "エ": "ハードディスクに RAID1を採用して、MTBF で示される信頼性が向上するようにする。"
+    },
+    "answer": "イ",
+    "explanation": "フェールセーフは、故障時の状態をあらかじめ安全側に定めます。例の信号機は、制御に異常が起きた場合に停止を指示する赤表示とし、車両の進入による危険を減らします。",
+    "choiceExplanations": {
+      "ア": "逆向きの電池を装填できなくするのは、人の操作ミスを起こさせないフールプルーフの考え方です。故障時に安全側へ移るフェールセーフとは異なります。",
+      "イ": "故障時に赤信号を点灯させて車両を止めるのは、安全を優先する動作です。機能の継続よりも危険の回避を重視するフェールセーフに当たります。",
+      "ウ": "コントローラを二重化して故障後も処理を続けるのは、耐故障性を高める対策です。故障時に安全な状態へ移すフェールセーフとは狙いが異なります。",
+      "エ": "RAID1で同じデータを二重に保持するのは、ディスク故障への耐性を高める構成です。故障時に危険を避ける状態へ移る設計の例ではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q17",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 17,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "アジャイル開発",
+      "バーンダウンチャート"
+    ],
+    "difficulty": 2,
+    "question": "アジャイル開発におけるプラクティスの一つであるバーンダウンチャートはどれか。ここで，図中の破線は予定又は予想を，実線は実績を表す。",
+    "choices": {
+      "ア": "残作業量が時間とともに減少し，ゼロに達するグラフ",
+      "イ": "発生不具合数が時間とともに減少した後，増加するグラフ",
+      "ウ": "累積バグ数が時間とともに増加し，横ばいになるグラフ",
+      "エ": "要員数が時間とともに段階的に増減するグラフ"
+    },
+    "answer": "ア",
+    "explanation": "バーンダウンチャートは、横軸の時間に対して、縦軸に未完了の作業量を示します。予定の破線と実績の実線を比べ、実線が破線より上にある時点では予定より作業が多く残っていると判断できます。作業が完了すると残作業量はゼロになります。",
+    "choiceExplanations": {
+      "ア": "縦軸は残作業量です。実線を予定の破線と比べれば、その時点で予定より作業が進んでいるかを把握できます。",
+      "イ": "縦軸は発生不具合数です。不具合の発生状況は読み取れますが、作業の残量は分かりません。",
+      "ウ": "縦軸は累積バグ数です。検出したバグの総数を積み上げたもので、残りの作業量の推移とは異なります。",
+      "エ": "縦軸は要員数です。計画と実績の人員配置を比べられますが、未完了の作業の量は分かりません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "choiceImageUrls": {
+      "ア": "/questions/ipa-20261214/es-2019h-am1-q17-1.webp",
+      "イ": "/questions/ipa-20261214/es-2019h-am1-q17-2.webp",
+      "ウ": "/questions/ipa-20261214/es-2019h-am1-q17-3.webp",
+      "エ": "/questions/ipa-20261214/es-2019h-am1-q17-4.webp"
+    },
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q18",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 18,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [
+      "進捗とコスト"
+    ],
+    "difficulty": 3,
+    "question": "ある組織では、プロジェクトのスケジュールとコストの管理にアーンドバリューマネジメントを用いている。期間 10日間のプロジェクトの、5日目の終了時点の状況は表のとおりである。この時点でのコスト効率が今後も続くとしたとき、完成時総コスト見積り (EAC) は何万円か。\n\n| 管理項目 | 金額（万円） |\n| --- | --- |\n| 完成時総予算（BAC） | 100 |\n| プランドバリュー（PV） | 50 |\n| アーンドバリュー（EV） | 40 |\n| 実コスト（AC） | 60 |",
+    "choices": {
+      "ア": "110",
+      "イ": "120",
+      "ウ": "135",
+      "エ": "150"
+    },
+    "answer": "エ",
+    "explanation": "予算上40万円分の作業を完了するのに60万円を使ったので、予算上の1万円分に対して実コストは1.5万円です。この比率が最後まで続くなら、完成時の費用は完成時総予算100万円の1.5倍で150万円です。",
+    "choiceExplanations": {
+      "ア": "110万円では、現在のコスト効率を残作業にも適用した見積りになりません。EV÷AC＝40÷60なので、BAC100をその効率で割る必要があります。",
+      "イ": "120万円は実コスト60を単純に２倍した値ですが、日数の半分で作業の半分が終わったわけではありません。出来高40に対し60を使った効率で計算します。",
+      "ウ": "135万円では、出来高40と実コスト60から求める効率を反映できていません。EACはBAC÷（EV÷AC）なので、100×60÷40で150万円です。",
+      "エ": "コスト効率CPIはEV÷AC＝40÷60＝2/3です。完成時予算100万円をこの効率で割り、EAC＝100÷（2/3）＝150万円と求めます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q19",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 19,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [
+      "工程計画"
+    ],
+    "difficulty": 3,
+    "question": "図のアローダイアグラムから読み取れることとして、適切なものはどれか。ここで、プロジェクトの開始日を1日目とする。",
+    "choices": {
+      "ア": "作業Cを最も早く開始できるのは6日目である。",
+      "イ": "作業Dはクリティカルパス上の作業である。",
+      "ウ": "作業Eの総余裕時間は30日である。",
+      "エ": "作業Fを最も遅く開始できるのは11日目である。"
+    },
+    "answer": "ウ",
+    "explanation": "Eの最早開始日は、10日間のBが終わった翌日の11日目です。CとGを経由する最長経路でHは51日目から始まります。Eは10日を要するので41日目からでも間に合い、総余裕時間は30日です。",
+    "choiceExplanations": {
+      "ア": "Aの終了だけならCを6日目に始められますが、Cはダミー作業の先行に当たるBの終了も待つので、最早開始は11日目です。",
+      "イ": "作業Dは30日ですが、同じ合流点に向かうC→Gは20＋20＝40日です。DよりC→Gの経路が全体の所要日数を決めます。",
+      "ウ": "Eは11日目に開始でき、Hの開始はC→Gの完了後の51日目です。Eは10日かかるので、41日目まで開始を遅らせられ、余裕は30日です。",
+      "エ": "11日目はBの完了直後で、Fを最も早く始められる日です。Hを51日目に始めるには、10日かかるFを41日目までに始めます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2019h-am1-q19.png"
+    ],
+    "imageAltTexts": [
+      "作業AからHの依存関係、所要日数、ダミー作業を示すアローダイアグラム"
+    ],
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q20",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 20,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [
+      "サービス運用"
+    ],
+    "difficulty": 3,
+    "question": "IT サービスマネジメントにおける問題管理プロセスにおいて実施することはどれか。",
+    "choices": {
+      "ア": "インシデントの発生後に暫定的にサービスを復旧させ、業務を継続できるようにする。",
+      "イ": "インシデントの発生後に未知の根本原因を特定し、恒久的な解決策を策定する。",
+      "ウ": "インシデントの発生に備えて、復旧のための設計をする。",
+      "エ": "インシデントの発生を記録し、関係する部署に状況を連絡する。"
+    },
+    "answer": "イ",
+    "explanation": "問題管理では、障害の暫定復旧後も、障害を生じさせた原因を調査し、再発しないための恒久策を作ります。発生時の復旧や連絡を行うインシデント管理とは、対処する時間軸と目的が異なります。",
+    "choiceExplanations": {
+      "ア": "暫定対応でサービスを早く復旧するのはインシデント管理の活動です。問題管理では、その後も再発の原因となる根本原因の調査と対策を扱います。",
+      "イ": "問題管理はインシデントの原因を追究し、再発を抑える対策や恒久的な解決策を考えます。即時のサービス復旧とは目的を分けて捉えます。",
+      "ウ": "中断に備えて復旧方法を設計するのは、サービス継続管理の活動です。復旧設計では、いつまでに何を再開するかを事前に定めます。",
+      "エ": "発生した事象を記録して関係先に連絡するのは、インシデント対応の受付・連絡に当たります。未知の根本原因を究明する問題管理の中心活動ではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q21",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 21,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [
+      "バックアップ計画"
+    ],
+    "difficulty": 3,
+    "question": "次の処理条件で磁気ディスクに保存されているファイルを磁気テープにバックアップするとき、バックアップの運用に必要な磁気テープは最少で何本か。\n[処理条件]\n(1) 毎月初日(1日)にフルバックアップを取る。フルバックアップは1本の磁気テープに1回分を記録する。\n(2) フルバックアップを取った翌日から次のフルバックアップを取るまでは、毎日,差分バックアップを取る。差分バックアップは、差分バックアップ用としてフルバックアップとは別の磁気テープに追記し、1本に1か月分を記録する。\n(3) 常に6か月前の同一日までのデータについて、指定日の状態にファイルを復元できるようにする。ただし、6か月前の月に同一日が存在しない場合は、当該月の末日までのデータについて、指定日の状態にファイルを復元できるようにする(例:本日が10月31日の場合は、4月30日までのデータについて、指定日の状態にファイルを復元できるようにする)。",
+    "choices": {
+      "ア": "12",
+      "イ": "13",
+      "ウ": "14",
+      "エ": "15"
+    },
+    "answer": "ウ",
+    "explanation": "最も古い復元対象が月末の場合、その月の1日のフルと、その日までの差分が必要です。例えば10月31日には4月30日まで復元できるように、4月から10月の7か月分のフルと差分を保管します。各月2本なので14本です。",
+    "choiceExplanations": {
+      "ア": "フルと差分を6か月分ずつ数えると12本です。10月末には4月から10月まで7か月分が必要なので、1か月分が足りません。",
+      "イ": "13本では7か月のうち1か月にフルか差分がありません。例えば4月分の差分だけでは、その土台となる4月1日の状態を復元できません。",
+      "ウ": "4月末の復元には4月のフルと差分の2本が必要で、5月から10月にも各2本が必要です。7×2で14本あれば足ります。",
+      "エ": "差分は日ごとに新しいテープを使わず、1か月分を1本に追記します。7か月分で14本なので、最少本数に予備の1本は含めません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q22",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 22,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "入退室の管理"
+    ],
+    "difficulty": 3,
+    "question": "事務所の物理的セキュリティ対策について、JIS Q 27002:2014(情報セキュリティ管理策の実践のための規範)に基づいて情報セキュリティ監査を実施した。判明した状況のうち、監査人が監査報告書に指摘事項として記載すべきものはどれか。",
+    "choices": {
+      "ア": "外部からの荷物の受渡しは、サーバ室などの情報処理施設にアクセスすることなく荷物の積降ろしができる場所で行っている。",
+      "イ": "機密性の高い情報資産が置かれている部屋には、入室許可を得た者が共通の暗証番号を入力して入室している。",
+      "ウ": "機密性の高い情報資産が置かれる部屋は、社員以外の者の目に触れる場所を避けて設けている。",
+      "エ": "取引先との打合せは、社員が業務を行っている執務室から分離された場所であって、かつ、機密性の高い情報資産が置かれていない場所で行っている。"
+    },
+    "answer": "イ",
+    "explanation": "共通の暗証番号を使うと、記録が残っても誰が入室したかを一人ずつ追跡できません。機密性の高い情報資産がある部屋では、許可の有無だけでなく、個人を識別できる入退室管理が必要です。",
+    "choiceExplanations": {
+      "ア": "荷物の受渡しを情報処理施設から分離することで、外部の人が重要施設へ立ち入る機会を減らせます。",
+      "イ": "共通暗証番号では入室者個人の識別や権限の取消しが難しくなり、監査上の指摘対象です。",
+      "ウ": "重要な情報資産のある部屋を外部の人の目に触れにくくするのは、物理的な保護に資する対策です。",
+      "エ": "打合せ場所を執務室や機密資産から分離すると、来訪者による不用意な情報接触を抑えられます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q23",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [
+      "組織のプロジェクト管理"
+    ],
+    "difficulty": 3,
+    "question": "事業目標達成のためのプログラムマネジメントの考え方として、適切なものはどれか。",
+    "choices": {
+      "ア": "活動全体を複数のプロジェクトの結合体と捉え、複数のプロジェクトの連携,統合,相互作用を通じて価値を高め、組織全体の戦略の実現を図る。",
+      "イ": "個々のプロジェクト管理を更に細分化することによって、プロジェクトに必要な技術や確保すべき経営資源の明確化を図る。",
+      "ウ": "システムの開発に使用するプログラム言語や開発手法を早期に検討することによって、開発リスクを低減し、投資効果の最大化を図る。",
+      "エ": "リスクを最小化するように支援する専門組織を設けることによって、組織全体のプロジェクトマネジメントの能力と品質の向上を図る。"
+    },
+    "answer": "ア",
+    "explanation": "新サービスを実現するために、複数の関連プロジェクトの成果や日程を合わせ、ある案件の成果を別案件に活用します。このように個別の成功に加えて全体で得られる価値を管理するのがプログラムマネジメントです。",
+    "choiceExplanations": {
+      "ア": "関連する複数のプロジェクトを連携させ、個別に管理するだけでは得られない価値を生みます。事業の戦略目標に結び付ける点がプログラム管理の特徴です。",
+      "イ": "個々のプロジェクトの作業を細分化して必要な資源を明らかにする説明です。プログラム管理は複数プロジェクトの連携による全体の価値を重視します。",
+      "ウ": "開発言語や手法の選定は開発方針の検討です。ここでいうプログラムはソースコードではなく、共通の目標へ向けて関連付けたプロジェクトのまとまりです。",
+      "エ": "組織全体のプロジェクト管理を支援する専門組織はPMOに関する説明です。プログラム管理そのものは、関連プロジェクトを連携させ価値を高める活動です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q24",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 24,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "顧客との関係"
+    ],
+    "difficulty": 3,
+    "question": "A社は、ソリューションプロバイダから、顧客に対するワントゥワンマーケティングを実現する統合的なソリューションの提案を受けた。この提案が該当するソリューションとして、最も適切なものはどれか。",
+    "choices": {
+      "ア": "CRMソリューション",
+      "イ": "HRMソリューション",
+      "ウ": "SCM ソリューション",
+      "エ": "財務管理ソリューション"
+    },
+    "answer": "ア",
+    "explanation": "顧客ごとに購入履歴、問い合わせ、属性をまとめれば、各顧客の関心に合う案内ができます。顧客との関係をまとめて管理し、個別の提案に生かす機能はCRMに該当します。",
+    "choiceExplanations": {
+      "ア": "CRMは顧客情報や接点を統合し、顧客ごとに合った提案や関係の維持を支援します。ワントゥワンマーケティングの実現という提案の目的に対応します。",
+      "イ": "HRMは人材の配置、育成、評価などを支援する人的資源管理です。顧客一人一人への働き掛けを統合する今回の目的にはCRMが対応します。",
+      "ウ": "SCMは調達、生産、物流など供給連鎖を全体として管理する仕組みです。顧客との関係や個別のマーケティング施策を管理するCRMとは対象が異なります。",
+      "エ": "財務管理は資金や会計などの情報を扱います。顧客情報を統合して一人一人に適した働き掛けを行うソリューションは、顧客関係管理のCRMです。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q25",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 25,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "要件のモデル化"
+    ],
+    "difficulty": 3,
+    "question": "要件定義において、利用者や外部システムと、業務の機能を分離して表現することによって、利用者を含めた業務全体の範囲を明らかにするために使用される図はどれか。",
+    "choices": {
+      "ア": "アクティビティ図",
+      "イ": "オブジェクト図",
+      "ウ": "クラス図",
+      "エ": "ユースケース図"
+    },
+    "answer": "エ",
+    "explanation": "ユースケース図では人や外部システムをアクターとして境界の外に置き、その相手に提供する業務機能を境界の内側のユースケースとして描きます。誰がどの機能を利用するかを通じて業務の対象範囲を示せます。",
+    "choiceExplanations": {
+      "ア": "アクティビティ図は処理や作業の流れ、分岐などを表す図です。利用者などをアクターとしてシステムの機能から分離し、範囲を示す図ではありません。",
+      "イ": "オブジェクト図は、ある時点の具体的なオブジェクトとその関係を示します。業務の利用者と機能の関係を通じて対象範囲を表す図とは異なります。",
+      "ウ": "クラス図はデータや操作を持つクラスとその関係を示す構造図です。利用者や外部システムと業務機能を分けるという要件にはユースケース図が適します。",
+      "エ": "利用者や外部システムをアクター、提供する機能をユースケースとして分けて表現します。境界と両者の関係を示すことで、対象業務の範囲を確認できます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q26",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 26,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "企業の競争力"
+    ],
+    "difficulty": 3,
+    "question": "コアコンピタンスに該当するものはどれか。",
+    "choices": {
+      "ア": "主な事業ドメインの高い成長率",
+      "イ": "競合他社よりも効率性が高い生産システム",
+      "ウ": "参入を予定している事業分野の競合状況",
+      "エ": "収益性が高い事業分野での市場シェア"
+    },
+    "answer": "イ",
+    "explanation": "コアコンピタンスは、競争力の源になる企業内部の能力です。競合より効率よく生産できるシステムには、企業が蓄積した工程設計や運用の能力が反映されています。市場シェアはこうした能力による結果です。",
+    "choiceExplanations": {
+      "ア": "事業分野の成長率は市場環境を表す指標です。自社が持ち、他社に対して競争優位を生む中核的な能力というコアコンピタンスの説明ではありません。",
+      "イ": "競合より効率の高い生産システムは、自社の強みとして価値を生む能力です。他社との差別化につながる中核的な能力という考え方に当てはまります。",
+      "ウ": "参入先の競合状況は外部環境に関する情報です。コアコンピタンスは、その環境に対抗するため自社の内部に蓄積された強みや能力を指します。",
+      "エ": "市場シェアは競争の結果として表れる指標です。コアコンピタンスはその結果を支える技術や仕組みなどの中核能力であり、シェア自体ではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q27",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 27,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "技術革新"
+    ],
+    "difficulty": 3,
+    "question": "オープンイノベーションに関する事例として、適切なものはどれか。",
+    "choices": {
+      "ア": "社外からアイディアを募集し、新サービスの開発に活用した。",
+      "イ": "社内の製造部と企画部で共同プロジェクトを設置し、新製品を開発した。",
+      "ウ": "物流システムを変更し、効率的な販売を行えるようにした。",
+      "エ": "ブランド向上を図るために、自社製品の革新性について Webに掲載した。"
+    },
+    "answer": "ア",
+    "explanation": "新サービスの開発に社外で生まれたアイデアを取り込むと、自社内で得られる知識に加えて外部の知見も使えます。このように組織の境界を越えて知見を利用する取組がオープンイノベーションです。",
+    "choiceExplanations": {
+      "ア": "社外から知識やアイディアを取り込み、自社の新サービスに生かしています。組織の境界を越えて革新を進めるオープンイノベーションの例です。",
+      "イ": "製造部と企画部の連携は、いずれも自社内の活動です。社外の知識や技術も取り込むというオープンイノベーションの特徴は示されていません。",
+      "ウ": "物流の変更による効率化は業務改善の例ですが、外部の知識や技術を取り込んだとは書かれていません。効率化だけではオープンイノベーションと判断できません。",
+      "エ": "自社製品の革新性をWebで紹介するのは情報発信や広報です。外部のアイディアや技術を取り入れ、新たな価値を生む活動の説明ではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q28",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 28,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [
+      "IoTの活用"
+    ],
+    "difficulty": 3,
+    "question": "IoT活用におけるディジタルツインの説明はどれか。",
+    "choices": {
+      "ア": "インターネットを介して遠隔地に設置した 3D プリンタへ設計データを送り、短時間に複製物を製作すること",
+      "イ": "システムを正副の二重に用意し、災害や故障時にシステムの稼働の継続を保証すること",
+      "ウ": "自宅の家電機器とインターネットでつながり、稼働監視や操作を遠隔で行うことができるウェアラブルデバイスのこと",
+      "エ": "ディジタル空間に現実世界と同等な世界を、様々なセンサで収集したデータを用いて構築し、現実世界では実施できないようなシミュレーションを行うこと"
+    },
+    "answer": "エ",
+    "explanation": "センサで測った現実の設備や環境の状態をデジタル上のモデルに反映します。モデルなら運転条件を変えたときの結果を、実機の停止や危険を伴わずに試せます。このような対応関係を利用するのがディジタルツインです。",
+    "choiceExplanations": {
+      "ア": "設計データを送って３Dプリンタで実物を作るのは製造の遠隔実行です。現実の状態をディジタル空間に再現して分析するディジタルツインとは異なります。",
+      "イ": "正副二つのシステムを用意するのは冗長化による可用性の確保です。現実の対象をデータで再現し、仮想空間で分析するディジタルツインではありません。",
+      "ウ": "家電を遠隔監視・操作する端末の説明です。ディジタルツインは端末の形態ではなく、現実の対象と対応したディジタル上のモデルを構築する考え方です。",
+      "エ": "センサで把握した現実の状態をディジタル空間のモデルに反映します。そのモデルで条件を変えて試すことで、実物では難しい予測や分析を行えます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q29",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 29,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [
+      "品質管理"
+    ],
+    "difficulty": 3,
+    "question": "発生した故障について,発生要因ごとの件数の記録を基に、故障発生件数で上位を占める主な要因を明確に表現するのに適している図法はどれか。",
+    "choices": {
+      "ア": "特性要因図",
+      "イ": "パレート図",
+      "ウ": "マトリックス図",
+      "エ": "連関図"
+    },
+    "answer": "イ",
+    "explanation": "故障要因別の件数を多い順に棒で並べ、左からの累積割合を折れ線で重ねると、上位の要因だけで全体の何割を占めるかが分かります。この優先順位付けにパレート図が適しています。",
+    "choiceExplanations": {
+      "ア": "特性要因図は結果とその原因候補の関係を魚の骨のように整理する図です。件数の多い要因を順に並べ、主要な要因を数量的に示す図ではありません。",
+      "イ": "パレート図は要因ごとの件数を多い順に並べ、累積の割合も示します。全体の中で大きな比率を占める要因を把握し、対策の優先順位を考えられます。",
+      "ウ": "マトリックス図は二つ以上の項目群の対応関係や関連の強さを表す図です。発生件数の上位要因を明確にする用途にはパレート図が適します。",
+      "エ": "連関図は要因間の複雑な因果関係を矢印などで整理します。件数の大小や累積割合を表して主要要因を見つける図ではないため、目的に合いません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2019h-am1-q30",
+    "exam": "es",
+    "session": "am1",
+    "year": 2019,
+    "season": "spring",
+    "qNumber": 30,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [
+      "個人に関する情報"
+    ],
+    "difficulty": 3,
+    "question": "個人情報のうち、個人情報保護法における要配慮個人情報に該当するものはどれか。",
+    "choices": {
+      "ア": "個人情報の取得時に、本人が取扱いの配慮を申告することによって設定される情報",
+      "イ": "個人に割り当てられた、運転免許証、クレジットカードなどの番号",
+      "ウ": "生存する個人に関する、個人を特定するために用いられる勤務先や住所などの情報",
+      "エ": "本人の病歴、犯罪の経歴など不当な差別や不利益を生じさせるおそれのある情報"
+    },
+    "answer": "エ",
+    "explanation": "病歴や犯罪の経歴は、本人に対する差別や偏見につながり得るため、出題時の個人情報保護法で要配慮個人情報に含まれます。本人を識別できる住所や勤務先であっても、それだけでこの区分に入るわけではありません。",
+    "choiceExplanations": {
+      "ア": "要配慮個人情報は法令に定める性質の情報で、本人の申告だけで自由に設定する区分ではありません。病歴や犯罪の経歴など、差別や不利益を招き得る情報が対象です。",
+      "イ": "運転免許証の番号などは個人識別符号に関係する情報ですが、それだけで要配慮個人情報になるわけではありません。要配慮は病歴など法令で指定された情報の区分です。",
+      "ウ": "勤務先や住所は特定の個人を識別できる通常の個人情報ですが、それだけでは要配慮個人情報に該当しません。要配慮は差別や不利益を生むおそれのある特定の情報です。",
+      "エ": "要配慮個人情報とは、人種、信条、社会的身分、病歴、犯罪の経歴など、不当な差別や偏見、不利益が生じる可能性が高い個人情報のことを指します。これらの情報は、取り扱いに特に配慮が必要であると個人情報保護法で定められています。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  }
+]

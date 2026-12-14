@@ -1,0 +1,1059 @@
+[
+  {
+    "id": "es-2018h-am1-q1",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 1,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "誤り訂正"
+    ],
+    "difficulty": 3,
+    "question": "ハミング符号とは、データに冗長ビットを付加して,1ビットの誤りを訂正できるようにしたものである。ここでは、X1, X2, X3, X4の4ビットから成るデータに、3ビットの冗長ビット P3, P2, P1を付加したハミング符号 X1 X2 X3 P3 X4 P2 P1を考える。付加したビット P1, P2, P3は、それぞれ\nX1 ⊕ X3 ⊕ X4 ⊕ P1 = 0\nX1 ⊕ X2 ⊕ X4 ⊕ P2 = 0\nX1 ⊕ X2 ⊕ X3 ⊕ P3 = 0\nとなるように決める。ここで、⊕は排他的論理和を表す。\nハミング符号 1110011 には1ビットの誤りが存在する。誤りビットを訂正したハミング符号はどれか。",
+    "choices": {
+      "ア": "0110011",
+      "イ": "1010011",
+      "ウ": "1100011",
+      "エ": "1110111"
+    },
+    "answer": "ア",
+    "explanation": "受信した各ビットを三つの検査式に代入すると、どの式の結果も1です。訂正するのは1ビットなので、三つすべてに現れるX1を反転すれば結果が同時に0になります。X1は先頭で、訂正結果は0110011です。",
+    "choiceExplanations": {
+      "ア": "受信符号では三つの検査式が全て1になります。全ての式に共通して現れるX1を1から0に直すと三つとも0となるため、訂正後の符号は0110011です。",
+      "イ": "X2だけを反転しても、X2を含まないX1⊕X3⊕X4⊕P1は1のままです。全ての検査式を0にするには三つに共通するX1を反転します。",
+      "ウ": "X3だけを反転しても、X3を含まないX1⊕X2⊕X4⊕P2は1のままです。この訂正では三つの検査式を全て満たせません。",
+      "エ": "X4だけを反転しても、X4を含まないX1⊕X2⊕X3⊕P3は1のままです。三つの検査式に共通するX1を反転する必要があります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q2",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "再帰計算"
+    ],
+    "difficulty": 3,
+    "question": "非負の整数 m、n に対して次のとおりに定義された関数 Ack(m, n) がある。Ack(1, 3) の値はどれか。\n\n| 条件 | Ack(m, n) |\n| --- | --- |\n| m＞0、かつ n＞0 | Ack(m−1, Ack(m, n−1)) |\n| m＞0、かつ n＝0 | Ack(m−1, 1) |\n| m＝0 | n＋1 |",
+    "choices": {
+      "ア": "3",
+      "イ": "4",
+      "ウ": "5",
+      "エ": "6"
+    },
+    "answer": "ウ",
+    "explanation": "m＝1なら、n＝0の場合はAck(0, 1)＝2です。nが正のときは一つ前のAck(1, n−1)をAck(0, …)に渡します。これは結果に1を足す操作なので、2から3回増えて5です。",
+    "choiceExplanations": {
+      "ア": "3はAck(1,1)です。最初のAck(1,0)が2で、nが0から3になるまでに1を3回足します。",
+      "イ": "4はAck(1,2)です。さらにAck(0,4)＝4＋1を計算すると、求めるAck(1,3)になります。",
+      "ウ": "Ack(1,0)は2です。その後nを1ずつ増やすたびに結果が1増えるので、2＋3＝5になります。",
+      "エ": "6は、そこからもう一度1を足したAck(1,4)です。設問ではnが3になったときの値を求めます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q3",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "呼出しと復帰"
+    ],
+    "difficulty": 3,
+    "question": "再帰的な処理を実現するためには、再帰的に呼び出したときのレジスタ及びメモリの内容を保存しておく必要がある。そのための記憶管理方式はどれか。",
+    "choices": {
+      "ア": "FIFO",
+      "イ": "LFU",
+      "ウ": "LIFO",
+      "エ": "LRU"
+    },
+    "answer": "ウ",
+    "explanation": "関数が再帰的に呼び出されると、最後の呼出しから先に処理を終えて元に戻ります。戻り先やレジスタを保存した順の逆に取り出す必要があるので、スタックの後入れ先出しを用います。",
+    "choiceExplanations": {
+      "ア": "ＦＩＦＯは先に入れたものを先に取り出す方式で、最も内側の呼出しから復帰する順序とは逆です。",
+      "イ": "ＬＦＵは利用頻度が低いものを置換対象にする方式で、呼出し順に対応した状態の保存と復元には使いません。",
+      "ウ": "ＬＩＦＯは後に入れたものから取り出すスタックの方式で、再帰の呼出しと復帰の順に一致します。",
+      "エ": "ＬＲＵは最も長く使われていないものを選ぶ置換方式で、再帰の戻り先を逆順に管理する仕組みではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q4",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "メモリアクセス"
+    ],
+    "difficulty": 3,
+    "question": "メモリインタリーブの説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "主記憶と外部記憶を一元的にアドレス付けし、主記憶の物理容量を超えるメモリ空間を提供する。",
+      "イ": "主記憶と磁気ディスク装置との間にバッファメモリを置いて、双方のアクセス速度の差を補う。",
+      "ウ": "主記憶と入出力装置との間でCPUとは独立にデータ転送を行う。",
+      "エ": "主記憶を複数のバンクに分けて, CPU からのアクセス要求を並列的に処理できるようにする。"
+    },
+    "answer": "エ",
+    "explanation": "連続したアドレスを別々のメモリバンクに割り当てれば、一つのバンクの処理中に、別のバンクへのアクセスを進められます。複数の要求を重ねて処理し、主記憶全体の転送効率を高めます。",
+    "choiceExplanations": {
+      "ア": "主記憶より広いアドレス空間を提供するのは仮想記憶の説明で、複数バンクへの並列アクセスとは異なります。",
+      "イ": "異なる装置間の速度差をバッファで吸収する説明で、主記憶バンクを分けて動作を重ねる方法ではありません。",
+      "ウ": "ＣＰＵに代わって装置間の転送を行うＤＭＡの説明で、主記憶を複数バンクに分ける技術とは異なります。",
+      "エ": "異なるバンクへ要求を分散させることで、各バンクのアクセスを重ね、主記憶全体の転送能力を高めます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q5",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 5,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "システムの稼働"
+    ],
+    "difficulty": 3,
+    "question": "4種類の装置で構成される次のシステムの稼働率は、およそ幾らか。ここで、アプリケーションサーバとデータベースサーバの稼働率は 0.8 であり、それぞれのサーバのどちらかが稼働していればシステムとして稼働する。また、負荷分散装置と磁気ディスク装置は、故障しないものとする。",
+    "choices": {
+      "ア": "0.64",
+      "イ": "0.77",
+      "ウ": "0.92",
+      "エ": "0.96"
+    },
+    "answer": "ウ",
+    "explanation": "各サーバは停止率0.2で、独立とすると同種の2台が共に停止する割合は0.2²＝0.04です。アプリケーション系とDB系の両方で少なくとも1台が稼働する必要があるので、0.96²＝0.9216になります。",
+    "choiceExplanations": {
+      "ア": "0.64は各種類に1台ずつしかないときの0.8×0.8です。この構成では、各種類に予備として使えるもう1台があります。",
+      "イ": "0.8×0.96＝0.768は、片方の種類だけに予備がある場合です。図ではアプリケーションとDBの両方が2台です。",
+      "ウ": "2台のうち1台でも動く割合は各種類で0.96です。二つの種類がいずれも使える割合を掛けると0.9216です。",
+      "エ": "0.96は同じ種類のサーバを2台用意した場合の値です。システム全体にはアプリケーションとDBの両方が必要です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2018h-am1-q5.png"
+    ],
+    "imageAltTexts": [
+      "負荷分散装置、2台のアプリケーションサーバ、2台のデータベースサーバ、磁気ディスク装置の構成"
+    ],
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q6",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 6,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "仮想記憶"
+    ],
+    "difficulty": 3,
+    "question": "ページング方式の仮想記憶における主記憶の割当てに関する記述のうち、適切なものはどれか。",
+    "choices": {
+      "ア": "プログラム実行時のページフォールトを契機に、ページをロードするのに必要な主記憶が割り当てられる。",
+      "イ": "プログラムで必要なページをロードするための主記憶の空きが存在しない場合には、実行中のプログラムのどれかが終了するまで待たされる。",
+      "ウ": "プログラムに割り当てられる主記憶容量は一定であり、プログラムの進行によって変動することはない。",
+      "エ": "プログラムの実行開始時には、プログラムのデータ領域とコード領域のうち, 少なくとも全てのコード領域に主記憶が割り当てられる。"
+    },
+    "answer": "ア",
+    "explanation": "実行中に主記憶にないページを参照するとページフォールトが発生します。この例外を受けてOSはページを置く枠を確保し、データを読み込みます。空きがない場合は既にあるページと置き換えます。",
+    "choiceExplanations": {
+      "ア": "主記憶にないページを参照してページフォールトが発生すると、そのページを置く領域を用意して読み込みます。",
+      "イ": "空きがなければ既存のページを置換対象にして退避でき、別のプログラムの終了を必ず待つわけではありません。",
+      "ウ": "参照されるページの変化や置換によって主記憶上のページ数は変わり得るため、容量が常に一定とは限りません。",
+      "エ": "実行開始時に全コードを常駐させる必要はなく、必要になったページから順に読み込んで実行できます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q7",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "クロック信号"
+    ],
+    "difficulty": 3,
+    "question": "ワンチップマイコンにおける内部クロック発生器のブロック図を示す。15MHzの発振器と,内部のPLL1, PLL2及び分周器の組合せで CPUに 240 MHz, シリアル通信(SIO)に 115 kHz のクロック信号を供給する場合の分周器の値は幾らか。ここで、 シリアル通信のクロック精度は±5%以内に収まればよいものとする。",
+    "choices": {
+      "ア": "1/2⁴",
+      "イ": "1/2⁶",
+      "ウ": "1/2⁸",
+      "エ": "1/2¹⁰"
+    },
+    "answer": "エ",
+    "explanation": "分周器に入るのはPLL1の出力15MHz×8＝120MHzです。これを2¹⁰＝1024で割ると約117.2kHzとなり、115kHzの±5％に当たる109.25～120.75kHzに入ります。",
+    "choiceExplanations": {
+      "ア": "2⁴は16です。分周器に入る120000kHzを16で割ると7500kHzになり、115kHzより大きすぎます。",
+      "イ": "2⁶は64です。120000kHzを64で割ると1875kHzで、許容範囲の上限120.75kHzを超えます。",
+      "ウ": "2⁸は256です。120000kHz÷256は約468.8kHzで、通信に必要な115kHzより大きくなります。",
+      "エ": "2¹⁰は1024です。120000kHz÷1024は約117.2kHzで、115kHzより約1.9％高く、5％以内です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2018h-am1-q7.png"
+    ],
+    "imageAltTexts": [
+      "発振器からCPU及びSIOへクロックを供給するブロック図"
+    ],
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q8",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "データベースの索引"
+    ],
+    "difficulty": 3,
+    "question": "関係データベースのテーブルにレコードを1件追加したところ、インデックスとして使う、図のB+木のリーフノードCがノード C1とC2に分割された。ノード分割後の B+木構造はどれか。ここで、矢印はノードへのポインタとする。また,中間ノードAには十分な空きがあるものとする。",
+    "choices": {
+      "ア": "Aの子はB、C1、D。リーフをB、C1、C2、Dの順につなぐ。",
+      "イ": "Aの子はB、C1、C2、D。リーフをB、C1、C2、Dの順につなぐ。",
+      "ウ": "Aの子はB、C1、D、C2。リーフをB、C1、D、C2の順につなぐ。",
+      "エ": "Aの子はB、C1、D。リーフをB、C1、Dの順につなぎ、C1とC2もつなぐ。"
+    },
+    "answer": "イ",
+    "explanation": "中間ノードAから検索する場合、分割後のC1とC2のどちらにも直接たどれる必要があります。葉を順に走査するときは、元のCの範囲を引き継いだC1、C2がBとDの間に並びます。",
+    "choiceExplanations": {
+      "ア": "下の箱の順序は合っていますが、AからC2を直接指す矢印がありません。C2にある値もAの指し先から見つけられるようにします。",
+      "イ": "AからC1とC2の両方を指し、下ではB、C1、C2、Dとつなぎます。個別の値も、続いた範囲も探せます。",
+      "ウ": "C2がDの後ろに置かれています。C2は元のCの一部なので、Dより手前でC1に続く位置に置く必要があります。",
+      "エ": "C2がC1の横の列から分かれる枝になっています。下は分岐させず一列につなぎ、AからもC2を指す必要があります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2018h-am1-q8.png"
+    ],
+    "imageAltTexts": [
+      "レコード追加前のB+木。Aの下にB、C、Dのリーフノードがある"
+    ],
+    "choiceImageUrls": {
+      "ア": "/questions/ipa-20261119/sc-2018h-am1-q8-1.png",
+      "イ": "/questions/ipa-20261119/sc-2018h-am1-q8-2.png",
+      "ウ": "/questions/ipa-20261119/sc-2018h-am1-q8-3.png",
+      "エ": "/questions/ipa-20261119/sc-2018h-am1-q8-4.png"
+    },
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q9",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "データモデル"
+    ],
+    "difficulty": 3,
+    "question": "ビッグデータの基盤技術として利用される NoSQL に分類されるデータベースはどれか。",
+    "choices": {
+      "ア": "関係データモデルをオブジェクト指向データモデルに拡張し、操作の定義や型の継承関係の定義を可能としたデータベース",
+      "イ": "経営者の意思決定を支援するために、ある主題に基づくデータを現在の情報とともに過去の情報も蓄積したデータベース",
+      "ウ": "様々な形式のデータを一つのキーに対応付けて管理するキーバリュー型データベース",
+      "エ": "データ項目の名称や形式など、データそのものの特性を表すメタ情報を管理するデータベース"
+    },
+    "answer": "ウ",
+    "explanation": "キーバリュー型は、例えば会員番号をキーとして、そのキーに対応する任意の形式のプロフィールを値として扱います。表同士の関係を基本にする関係データベースとは異なるモデルで、NoSQLの一種です。",
+    "choiceExplanations": {
+      "ア": "関係データベースへ型や継承などを追加するオブジェクト関係データベースの説明で、設問のＮｏＳＱＬの例とは異なります。",
+      "イ": "過去から現在までの情報を分析用に蓄えるデータウェアハウスの説明で、データモデルによるＮｏＳＱＬの分類ではありません。",
+      "ウ": "キーに対応させて様々な形式の値を保存するキーバリュー型は、ＮｏＳＱＬに分類される代表例です。",
+      "エ": "データの定義や性質を記録するメタデータ管理の説明であり、それだけではＮｏＳＱＬのデータモデルを示しません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q10",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 10,
+    "type": "multiple-choice",
+    "category": "ネットワーク",
+    "topicTags": [
+      "ネットワーク構成"
+    ],
+    "difficulty": 3,
+    "question": "ETSI(欧州電気通信標準化機構)によって提案された NFV (Network Functions Virtualisation) に関する記述として、適切なものはどれか。",
+    "choices": {
+      "ア": "インターネット上で地理情報システムと拡張現実の技術を利用することによって、現実空間と仮想空間をスムーズに融合させた様々なサービスを提供する。",
+      "イ": "仮想化技術を利用し、ネットワーク機能を汎用サーバ上にソフトウェアとして実現したコンポーネントを用いることによって、柔軟なネットワーク基盤を構築する。",
+      "ウ": "様々な入力情報に対する処理結果をニューラルネットワークに学習させることによって、画像認識や音声認識、自然言語処理などの問題に対する解を見いだす。",
+      "エ": "プレースとトランジションと呼ばれる2種類のノードをもつ有向グラフであり, システムの並列性や競合性の分析などに利用される。"
+    },
+    "answer": "イ",
+    "explanation": "NFVでは、例えば通信を振り分ける機能を汎用サーバ上の仮想環境で実行します。専用機器に固定されていた機能をソフトウェアとして置けるので、必要な機能の追加や移動がしやすくなります。",
+    "choiceExplanations": {
+      "ア": "地理情報や拡張現実を使うと、現実の場所に仮想の情報を載せられます。ネットワーク機器の機能をソフトにする説明ではありません。",
+      "イ": "仮想化によって汎用サーバにネットワーク機能を載せます。必要に応じてソフトを追加、移動しやすくするNFVの説明です。",
+      "ウ": "画像などを見分けるためにニューラルネットワークを学習させる説明です。専用の通信機能を仮想化する取組ではありません。",
+      "エ": "プレースとトランジションで処理の進み方を表すのはペトリネットです。並行する処理を分析するモデルで、通信機能の実装方式ではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q11",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 11,
+    "type": "multiple-choice",
+    "category": "ネットワーク",
+    "topicTags": [
+      "伝送品質"
+    ],
+    "difficulty": 3,
+    "question": "伝送速度 30M ビット/秒の回線を使ってデータを連続送信したとき、平均して 100秒に1回の1ビット誤りが発生した。この回線のビット誤り率は幾らか。",
+    "choices": {
+      "ア": "4.17×10⁻¹¹",
+      "イ": "3.33×10⁻¹⁰",
+      "ウ": "4.17×10⁻⁵",
+      "エ": "3.33×10⁻⁴"
+    },
+    "answer": "イ",
+    "explanation": "100秒で送る量は30×10⁶ビット/秒×100秒＝3×10⁹ビットです。誤るのは平均1ビットなので、総ビット数で割ると約3.33×10⁻¹⁰になります。",
+    "choiceExplanations": {
+      "ア": "100秒の送信ビット数は30×10⁶×100＝3×10⁹なので、その逆数が誤り率です。バイト換算などで8倍すると、ビット誤り率の分母が変わってしまいます。",
+      "イ": "100秒で送るビット数は30×10⁶×100＝3×10⁹です。そのうち平均1ビットが誤るので、ビット誤り率は1÷(3×10⁹)≒3.33×10⁻¹⁰です。",
+      "ウ": "回線速度のMは10⁶で、100秒では3×10⁹ビットを送ります。ビット誤り率の分母にこの全ビット数を用いるので、10⁻⁵の桁にはなりません。",
+      "エ": "30Mビット/秒を30ビット/秒として計算すると1÷3000≒3.33×10⁻⁴になります。M＝10⁶を含める必要があり、正しい値は3.33×10⁻¹⁰です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q12",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 12,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "Webアプリケーションの防御"
+    ],
+    "difficulty": 3,
+    "question": "クロスサイトスクリプティングの手口はどれか。",
+    "choices": {
+      "ア": "Web アプリケーションのフォームの入力フィールドに、悪意のある JavaScript コードを含んだデータを入力する。",
+      "イ": "インターネットなどのネットワークを通じてサーバに不正にアクセスしたり、 データの改ざんや破壊を行ったりする。",
+      "ウ": "大量のデータを Web アプリケーションに送ることによって、用意されたバッファ領域をあふれさせる。",
+      "エ": "パス名を推定することによって,本来は認証された後にしかアクセスが許可されないページに直接ジャンプする。"
+    },
+    "answer": "ア",
+    "explanation": "XSSでは、アプリケーションが外部から受け取ったデータを安全に扱わず、閲覧者のブラウザがスクリプトとして解釈してしまいます。ページに表示するデータと、実行してよい指示の境界が問題です。",
+    "choiceExplanations": {
+      "ア": "入力された悪意のあるスクリプトが画面に無害化されずに出力されると、閲覧者のブラウザで実行され得ます。",
+      "イ": "ネットワーク経由の侵入や改ざん全般の説明であり、ブラウザにスクリプトを実行させるという特徴がありません。",
+      "ウ": "用意した領域を超える入力で異常を起こすバッファオーバフローに関する説明で、スクリプト混入とは違います。",
+      "エ": "保護されたページへ直接アクセスして認証を回避する手口で、入力したスクリプトを閲覧者側で実行するものではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q13",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 13,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "閲覧環境の分離"
+    ],
+    "difficulty": 3,
+    "question": "内部ネットワークの PC からインターネット上の Web サイトを参照するときに DMZ 上に用意した VDI (Virtual Desktop Infrastructure) サーバ上の Web ブラウザを利用すると、未知のマルウェアがPCにダウンロードされて、PCが感染することを防ぐというセキュリティ上の効果が期待できる。この効果を生み出す VDI サーバの動作の特徴はどれか。",
+    "choices": {
+      "ア": "Web サイトからの受信データのうち、実行ファイルを削除し,その他のデータをPCに送信する。",
+      "イ": "Web サイトからの受信データのうち、不正なコード列が検知されない通信だけをPCに送信する。",
+      "ウ": "Web サイトからの受信データを処理して VDI サーバで生成したデスクトップ画面の画像データだけをPCに送信する。",
+      "エ": "Webサイトからの受信データを全て IPsec でカプセル化し、PCに送信する。"
+    },
+    "answer": "ウ",
+    "explanation": "Webサイトからのデータを受け取って表示するブラウザはVDIサーバで動きます。利用者のPCにはサーバが描画した画面が届くので、サイトが配布したファイルを利用者のPCが直接処理する経路を減らせます。",
+    "choiceExplanations": {
+      "ア": "実行ファイルだけを除く方式では、文書やスクリプトなどを通じた感染を防げず、ＶＤＩの分離の特徴と異なります。",
+      "イ": "既知の不正コードの検査だけでは未知のマルウェアを判定できず、コンテンツを端末で実行しない特徴を説明していません。",
+      "ウ": "ブラウザ処理はＶＤＩサーバ側で行い、端末へは描画結果を送るため、Ｗｅｂの不正プログラムを端末で実行させずに済みます。",
+      "エ": "ＩＰｓｅｃによるカプセル化は通信の保護であり、中に含まれる不正プログラムを端末で実行しないことを保証しません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q14",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 14,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "セキュリティテスト"
+    ],
+    "difficulty": 3,
+    "question": "ファジングに該当するものはどれか。",
+    "choices": {
+      "ア": "サーバに FIN パケットを送信し、サーバからの応答を観測して、稼働しているサービスを見つけ出す。",
+      "イ": "サーバの OS やアプリケーションソフトが生成したログやコマンド履歴などを解析して、ファイルサーバに保存されているファイルの改ざんを検知する。",
+      "ウ": "ソフトウェアに、問題を引き起こしそうな多様なデータを入力し、挙動を監視して、脆弱性を見つけ出す。",
+      "エ": "ネットワーク上を流れるパケットを収集し、そのプロトコルヘッダやデータを解析して、あらかじめ登録された攻撃パターンと一致した場合は不正アクセスと判断する。"
+    },
+    "answer": "ウ",
+    "explanation": "ファジングは、管理されたテスト環境で対象ソフトウェアの入力を変え、異常終了や想定しない挙動がないかを観察する検査です。通常の入力だけでは表れにくい欠陥を発見することに使います。",
+    "choiceExplanations": {
+      "ア": "ＦＩＮなどのパケットへの応答でポートやサービスの状態を調べる走査で、アプリケーションの異常入力試験ではありません。",
+      "イ": "ログや履歴から改ざんを調査する監視、分析の説明で、多様な入力を生成して脆弱性を探す試験とは異なります。",
+      "ウ": "問題を起こしそうな入力を大量に与え、処理中の異常や誤った動きを観察して潜在的な脆弱性を探します。",
+      "エ": "パケットと登録済み攻撃パターンを照合する侵入検知の説明であり、未知の弱点を入力によって探す手法ではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q15",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 15,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "セッション管理"
+    ],
+    "difficulty": 3,
+    "question": "Web システムにおいて、セッションの乗っ取りの機会を減らすために、利用者のログアウト時に Web サーバ又は Web ブラウザにおいて行うべき処理はどれか。ここで、利用者は自分専用のPCにおいて, Web ブラウザを利用しているものとする。",
+    "choices": {
+      "ア": "Web サーバにおいてセッションIDをディスクに格納する。",
+      "イ": "Web サーバにおいてセッションIDを無効にする。",
+      "ウ": "Web ブラウザにおいてキャッシュしているWebページをクリアする。",
+      "エ": "Web ブラウザにおいてセッションIDをディスクに格納する。"
+    },
+    "answer": "イ",
+    "explanation": "ログアウト時にサーバのセッションを無効にすると、同じIDを後から提示してもサーバが有効な認証状態として扱いません。ブラウザのキャッシュを消すだけでは、サーバ上に有効なセッションが残ります。",
+    "choiceExplanations": {
+      "ア": "セッションＩＤを保存するだけでは有効な状態が続き、盗まれたＩＤの再利用を防げません。",
+      "イ": "サーバがセッションを無効にすれば、過去のＩＤを攻撃者が持っていても認証済みのアクセスとして受け付けません。",
+      "ウ": "ページのキャッシュ消去は端末内の表示履歴への対策で、サーバが古いセッションＩＤを受け付ける状態は変わりません。",
+      "エ": "ブラウザ側でディスクに保存する処理は失効ではなく、保存済みのＩＤがサーバで有効なら悪用を止められません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q16",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "ソフトウェア設計"
+    ],
+    "difficulty": 3,
+    "question": "ソフトウェアライフサイクルプロセスにおいてソフトウェア実装プロセスを構成するプロセスのうち、次のタスクを実施するものはどれか。\n[タスク]\n・ソフトウェア品目の外部インタフェース、及びソフトウェアコンポーネント間のインタフェースについて最上位レベルの設計を行う。\n・データベースについて最上位レベルの設計を行う。\n・ソフトウェア結合のために暫定的なテスト要求事項及びスケジュールを定義する。",
+    "choices": {
+      "ア": "ソフトウェア結合プロセス",
+      "イ": "ソフトウェア構築プロセス",
+      "ウ": "ソフトウェア詳細設計プロセス",
+      "エ": "ソフトウェア方式設計プロセス"
+    },
+    "answer": "エ",
+    "explanation": "方式設計は、ソフトウェア品目をコンポーネントに分け、品目外部やコンポーネント間とのインタフェースを大枠で決める工程です。データベースの上位設計と、結合テストに向けた暫定計画もここに含まれます。",
+    "choiceExplanations": {
+      "ア": "結合プロセスは作成した構成要素を組み合わせて確かめる活動で、最上位の構造やインタフェースを設計する段階ではありません。",
+      "イ": "構築プロセスはコード化などの実装を行う活動で、構成要素の全体構造を定める設計の説明ではありません。",
+      "ウ": "詳細設計は内部をより細かく具体化する活動であり、最上位のインタフェースや結合の方針を決める設問とは段階が違います。",
+      "エ": "外部や構成要素間のインタフェース、データベースの最上位の構造を定めるタスクは方式設計に当たります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q17",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 17,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "開発プラクティス"
+    ],
+    "difficulty": 3,
+    "question": "アジャイル開発などで導入されている“ペアプログラミング”の説明はどれか。",
+    "choices": {
+      "ア": "開発工程の初期段階に要求仕様を確認するために、プログラマと利用者がペアとなり、試作した画面や帳票を見て、相談しながらプログラムの開発を行う。",
+      "イ": "効率よく開発するために、2人のプログラマがペアとなり、メインプログラムとサブプログラムを分担して開発を行う。",
+      "ウ": "短期間で開発するために、2人のプログラマがペアとなり、交互に作業と休憩を繰り返しながら長時間にわたって連続でプログラムの開発を行う。",
+      "エ": "品質の向上や知識の共有を図るために、2人のプログラマがペアとなり、その場で相談したりレビューしたりしながら、一つのプログラムの開発を行う。"
+    },
+    "answer": "エ",
+    "explanation": "二人で同じプログラムを扱い、一人がコードを書き、もう一人がその場で設計や誤りを確認します。役割を交代しながら進めることで、レビューと知識の共有を開発の中に組み込めます。",
+    "choiceExplanations": {
+      "ア": "利用者と試作品を確認するのはプロトタイピングなどの要求確認で、二人の開発者が同じコードへ取り組む方法とは違います。",
+      "イ": "二人が別々のプログラムを分担するだけでは、同じ作業を相談やレビューとともに進めるペアプログラミングになりません。",
+      "ウ": "一方が休んでいる間に他方が作業する交代勤務ではなく、二人が同時に実装と確認へ参加する方式です。",
+      "エ": "二人が同じプログラムについて実装、検討、確認をその場で行うことで、品質の改善や知識の共有につなげます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q18",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 18,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [
+      "プロジェクトの変更"
+    ],
+    "difficulty": 3,
+    "question": "プロジェクトマネジメントにおけるスコープコントロールの活動はどれか。",
+    "choices": {
+      "ア": "開発ツールの新機能の教育が不十分と分かったので、開発ツールの教育期間を 2日間延長した。",
+      "イ": "要件定義完了時に再見積りをしたところ、当初見積もった開発コストを超過することが判明したので、追加予算を確保した。",
+      "ウ": "連携する計画であった外部システムのリリースが延期になったので、この外部システムとの連携に関わる作業は別プロジェクトで実施することにした。",
+      "エ": "割り当てたテスト担当者が期待した成果を出せなかったので、経験豊富なテスト担当者と交代した。"
+    },
+    "answer": "ウ",
+    "explanation": "外部システムとの連携作業を別プロジェクトへ移すと、元のプロジェクトが実施すべき作業と成果物の範囲が変わります。その範囲の変更を扱うのがスコープコントロールです。",
+    "choiceExplanations": {
+      "ア": "教育期間の延長は要員育成やスケジュールの調整であり、開発対象の作業範囲を別案件へ移す変更ではありません。",
+      "イ": "追加予算の確保はコスト管理に関する対応で、対象となる機能や作業の範囲自体を変える説明ではありません。",
+      "ウ": "外部システムとの連携作業を今回の対象から外し別案件へ移すため、実施する範囲の変更を管理する活動に当たります。",
+      "エ": "作業担当者の交代は人的資源の配置の変更であり、プロジェクトで何を実施するかという範囲の管理とは違います。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q19",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 19,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [
+      "サービスのPDCA"
+    ],
+    "difficulty": 3,
+    "question": "JIS Q 20000-1:2012 (サービスマネジメントシステム要求事項)は,サービスマネジメントシステム(以下,SMS という)及びサービスのあらゆる場面で PDCA 方法論の適用を要求している。SMS の実行 (Do)の説明はどれか。",
+    "choices": {
+      "ア": "SMS 及びサービスのパフォーマンスを継続的に改善するための処置を実施する。",
+      "イ": "SMSを確立し、文書化し、合意する。",
+      "ウ": "サービスの設計,移行,提供及び改善のためにSMSを導入し、運用する。",
+      "エ": "方針、目的、計画及びサービスの要求事項について、SMS及びサービスを監視、測定及びレビューし、それらの結果を報告する。"
+    },
+    "answer": "ウ",
+    "explanation": "設計、移行、提供などを管理する仕組みをいったん計画したら、Doではその仕組みを導入し、実際に使って運用します。運用の結果を監視・評価するのは次のCheckです。",
+    "choiceExplanations": {
+      "ア": "運用を良くするために処置を取る段階はActです。実績を点検して分かった問題を次の仕事の進め方に反映します。",
+      "イ": "サービスを管理する仕組みを確立し、文書にして合意するのはPlanです。実際に動かす前にやり方を決めています。",
+      "ウ": "決めた仕組みを導入し、その仕組みに沿ってサービスを設計、移行、提供、改善する段階です。現場で実行するDoに当たります。",
+      "エ": "運用が計画や要求どおりか測定し、結果を報告するのはCheckです。ここでは既に行ったことの評価をしています。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q20",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 20,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [
+      "サービスの構成"
+    ],
+    "difficulty": 3,
+    "question": "JIS Q 20000-2:2013 (サービスマネジメントシステムの適用の手引)によれば、構成管理プロセスの活動として、適切なものはどれか。",
+    "choices": {
+      "ア": "構成品目の総所有費用及び総減価償却費用の計算",
+      "イ": "構成品目の特定,管理,記録,追跡,報告及び検証、並びに CMDB での CI 情報の管理",
+      "ウ": "正しい場所及び時間での構成品目の配付",
+      "エ": "変更管理方針で定義された構成品目に対する変更要求の管理"
+    },
+    "answer": "イ",
+    "explanation": "構成管理では、サービスを支える構成品目が何か、どの版でどこにあるか、他の品目とどう関連するかを把握します。情報をCMDBに記録し、現物と一致しているかを検証します。",
+    "choiceExplanations": {
+      "ア": "費用や減価償却額の計算は財務や資産の費用管理の観点で、構成情報を識別、追跡する活動とは異なります。",
+      "イ": "構成品目を特定し、状態や関連を記録、追跡、検証して、ＣＭＤＢで情報を管理する活動が対応します。",
+      "ウ": "決められた時点や場所へ構成品目を配付するのはリリースや展開の活動で、情報を管理する構成管理とは区別します。",
+      "エ": "変更要求の承認や取扱いを管理するのは変更管理であり、構成品目の状態や履歴を記録する構成管理そのものではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q21",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 21,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [
+      "監査の独立性"
+    ],
+    "difficulty": 3,
+    "question": "企業において整備したシステム監査規程の最終的な承認者として、最も適切な者は誰か。",
+    "choices": {
+      "ア": "監査対象システムの利用部門の長",
+      "イ": "経営者",
+      "ウ": "情報システム部門の長",
+      "エ": "被監査部門の長"
+    },
+    "answer": "イ",
+    "explanation": "監査規程は対象部門を越えて適用され、監査部門の権限や独立性にも関わります。そのため、監査を受ける部門の長ではなく、組織全体に責任を持つ経営者が最終承認を行うのが適切です。",
+    "choiceExplanations": {
+      "ア": "利用部門は監査される対象になり得るため、その部門の長だけでは監査全体の規程を最終承認する立場として不十分です。",
+      "イ": "経営者が監査の権限や独立性、組織上の位置付けを承認することで、全社的な監査の根拠を与えられます。",
+      "ウ": "情報システム部門自身も監査対象になるため、その長を最終承認者にすると全社的な独立性を確保しにくくなります。",
+      "エ": "被監査部門の長が監査の根拠を最終決定するのではなく、経営者が独立した監査活動の基盤を承認します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q22",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 22,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [
+      "データの保護"
+    ],
+    "difficulty": 3,
+    "question": "マスタファイル管理に関するシステム監査項目のうち、可用性に該当するものはどれか。",
+    "choices": {
+      "ア": "マスタファイルが置かれているサーバを二重化し,耐障害性の向上を図っていること",
+      "イ": "マスタファイルのデータを複数件まとめて検索・加工するための機能が,システムに盛り込まれていること",
+      "ウ": "マスタファイルのメンテナンスは、特権アカウントを付与された者だけに許されていること",
+      "エ": "マスタファイルへのデータ入力チェック機能が、システムに盛り込まれていること"
+    },
+    "answer": "ア",
+    "explanation": "マスタファイルを置くサーバを二重化すると、1台が故障してももう一方で必要なデータを提供できます。障害時も利用できる状態を保つという可用性に対応します。",
+    "choiceExplanations": {
+      "ア": "サーバを二重化すれば、一方の故障時も他方でサービスを続けられ、マスタファイルの利用停止を抑えられます。",
+      "イ": "まとめて検索、加工する機能は処理の利便性や効率の改善で、障害時にも利用できることを直接示しません。",
+      "ウ": "特権を持つ人に保守を制限するのはアクセス制御であり、権限のない変更や不正利用を防ぐ観点です。",
+      "エ": "入力データの誤りをチェックするのは完全性を保つ対策で、必要なときに利用できる可用性とは観点が違います。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q23",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [
+      "情報戦略"
+    ],
+    "difficulty": 3,
+    "question": "システム管理基準(平成16年)によれば、情報戦略策定段階の成果物はどれか。",
+    "choices": {
+      "ア": "関連する他の情報システムと役割を分担し、組織体として最大の効果を上げる機能を実現するために、全体最適化計画との整合性を考慮して策定する開発計画",
+      "イ": "経営戦略に基づいて組織体全体で整合性及び一貫性を確保した情報化を推進するために、方針及び目標に基づいて策定する全体最適化計画",
+      "ウ": "情報システムの運用を円滑に行うために、運用設計及び運用管理ルールに基づき,さらに規模,期間,システム特性を考慮して策定する運用手順",
+      "エ": "組織体として一貫し、効率的な開発作業を確実に遂行するために、組織体として標準化された開発方法に基づいて策定する開発手順"
+    },
+    "answer": "イ",
+    "explanation": "事業全体の方針に沿って、部門ごとの情報化をばらばらに進めず、重複を避けながら整合させる方針が全体最適化計画です。各システムの開発計画や運用手順より上位の段階で策定します。",
+    "choiceExplanations": {
+      "ア": "個別の情報システムの開発を進める開発計画であり、情報戦略として組織全体を最適化する計画とは段階が違います。",
+      "イ": "経営戦略と整合する全社の情報化の方針や目標を具体化する全体最適化計画が、情報戦略策定段階の成果物です。",
+      "ウ": "運用手順は構築したシステムを安定運用するための具体的な方法で、情報戦略を策定する段階の成果ではありません。",
+      "エ": "開発手順は開発作業を一貫して実施するための方法で、組織全体の情報化の方向を決める戦略成果物とは異なります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q24",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 24,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "電子機器の生産"
+    ],
+    "difficulty": 3,
+    "question": "EMS (electronics manufacturing services)の説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "相手先ブランドで販売する電子機器の設計だけを受託し、製造は相手先で行う。",
+      "イ": "外部から調達した電子機器に付加価値を加えて、自社ブランドで販売する。",
+      "ウ": "自社ブランドで販売する電子機器のソフトウェア開発だけを外部に委託し,ハードウェアは自社で設計製造する。",
+      "エ": "生産設備をもつ企業が、他社からの委託を受けて電子機器を製造する。"
+    },
+    "answer": "エ",
+    "explanation": "EMS事業者は、自ら持つ生産設備を使い、発注元が販売する電子機器の生産を請け負います。設計だけを請け負う場合や、自社ブランドの製品を外部から調達する場合とは役割が違います。",
+    "choiceExplanations": {
+      "ア": "設計だけを受託して製造を相手に任せる説明では、電子機器の製造を引き受けるＥＭＳの中心的な役割がありません。",
+      "イ": "仕入れた機器に価値を加えて自社で販売する事業の説明で、他社からの製造受託とは異なります。",
+      "ウ": "自社製品のソフトウェア開発を外注する説明であり、他社製品の電子機器を製造するサービスではありません。",
+      "エ": "製造設備を持つ企業が、他社ブランドの電子機器などの生産を引き受ける製造サービスが対応します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q25",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 25,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [
+      "調達手続"
+    ],
+    "difficulty": 3,
+    "question": "情報システムの調達の際に作成される RFI の説明はどれか。",
+    "choices": {
+      "ア": "調達者から供給者候補に対して、システム化の目的や業務内容などを示し、必要な情報の提供を依頼すること",
+      "イ": "調達者から供給者候補に対して、対象システムや調達条件などを示し、提案書の提出を依頼すること",
+      "ウ": "調達者から供給者に対して、契約内容で取り決めた内容に関して,変更を要請すること",
+      "エ": "調達者から供給者に対して、双方の役割分担などを確認し、契約の締結を要請すること"
+    },
+    "answer": "ア",
+    "explanation": "RFIは、具体的な提案を求める前に市場の情報を集める手続です。調達側が目的や対象業務を示して、候補先の技術、製品、対応可能な範囲などを尋ねます。",
+    "choiceExplanations": {
+      "ア": "供給者候補に目的や業務の概要を伝え、製品、技術、実現方法などの情報提供を求めるものです。",
+      "イ": "調達条件を示して提案書を求めるのはＲＦＰであり、検討に必要な情報を集めるＲＦＩとは段階が違います。",
+      "ウ": "既存契約の内容の変更を要請する手続であり、供給者候補から情報を収集するＲＦＩではありません。",
+      "エ": "役割分担を確認して契約を結ぶ手続であり、調達の準備段階で情報を集めるＲＦＩではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q26",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 26,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "事業への投資"
+    ],
+    "difficulty": 3,
+    "question": "PPMにおいて、投資用の資金源として位置付けられる事業はどれか。",
+    "choices": {
+      "ア": "市場成長率が高く,相対的市場占有率が高い事業",
+      "イ": "市場成長率が高く,相対的市場占有率が低い事業",
+      "ウ": "市場成長率が低く、相対的市場占有率が高い事業",
+      "エ": "市場成長率が低く、相対的市場占有率が低い事業"
+    },
+    "answer": "ウ",
+    "explanation": "市場で大きなシェアを持つ成熟事業は、安定した収入を得ながら高い市場成長に対応するための追加投資を抑えやすくなります。そこで生まれる余剰資金を、他の成長事業への投資に回せます。",
+    "choiceExplanations": {
+      "ア": "高成長、高シェアは花形で、競争力はあっても成長に向けた投資需要が大きく、主な資金源とは位置付けません。",
+      "イ": "高成長、低シェアは問題児で、地位を高めるための投資が必要となり、一般に資金の供給源ではありません。",
+      "ウ": "低成長、高シェアは金のなる木で、大きな成長投資を要さず、他事業へ回す資金を生み出す位置付けです。",
+      "エ": "低成長、低シェアは負け犬で、成長性も競争力も乏しく、他事業の投資を支える資金源とは見なしません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q27",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 27,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [
+      "予測手法"
+    ],
+    "difficulty": 3,
+    "question": "現在の動向から未来を予測したり、システム分析に使用したりする手法であり, 専門的知識や経験を有する複数の人にアンケート調査を行い、その結果を互いに参照した上で調査を繰り返して、集団としての意見を収束させる手法はどれか。",
+    "choices": {
+      "ア": "因果関係分析法",
+      "イ": "クロスセクション法",
+      "ウ": "時系列回帰分析法",
+      "エ": "デルファイ法"
+    },
+    "answer": "エ",
+    "explanation": "専門家の回答を集計して全員に示し、それを見た専門家が再び個別に回答します。同じ手続を反復して意見を収束させるところが、過去データの回帰分析などと異なるデルファイ法の特徴です。",
+    "choiceExplanations": {
+      "ア": "因果関係分析は原因と結果のつながりを調べる方法で、専門家への反復的なアンケートとは異なります。",
+      "イ": "同一時点の複数対象を比較する分析であり、専門家の意見を繰り返し集約する方法ではありません。",
+      "ウ": "時間の順に並ぶデータから関係や将来を推定する方法で、専門家への反復調査とは違います。",
+      "エ": "専門知識や経験を持つ複数の人の回答を集計し、それを参照して再回答する過程で意見をまとめます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q28",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 28,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "部品の所要量"
+    ],
+    "difficulty": 3,
+    "question": "図は、製品 A の構成部品を示し、括弧内の数字は上位の製品・部品1個当たりの所要数量である。この製品 Aを10個生産する場合,部品 Cは、少なくとも何個発注する必要があるか。ここで、現在の部品Bの在庫は0個,部品Cの在庫は5個である。",
+    "choices": {
+      "ア": "15",
+      "イ": "20",
+      "ウ": "25",
+      "エ": "30"
+    },
+    "answer": "ウ",
+    "explanation": "Aを10個作ると、直接組み込むCが10個必要です。さらにBが20個必要で、各BにCを1個使うので間接分が20個です。合計30個から手持ち5個を引いて、25個を発注します。",
+    "choiceExplanations": {
+      "ア": "15個はBに入るCの20個から在庫5個を引いた数です。Aに直接入るCがもう10個あるので足りません。",
+      "イ": "20個はBを作るためのCの数です。Aに直接入る10個も足し、在庫の5個を引くと25個になります。",
+      "ウ": "二つの経路でCを10個と20個使い、合計30個です。既に持つ5個を使うので、新しく頼むのは25個です。",
+      "エ": "30個は組み立てで使う総数です。在庫のCを5個使えるので、総数の全部を新しく発注する必要はありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2018h-am1-q28.png"
+    ],
+    "imageAltTexts": [
+      "製品Aの構成部品と所要数量を示す部品構成図"
+    ],
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q29",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 29,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [
+      "固定資産の計算"
+    ],
+    "difficulty": 3,
+    "question": "取得原価30万円のPCを2年間使用した後、廃棄処分し、廃棄費用2万円を現金で支払った。このときの固定資産の除却損は廃棄費用も含めて何万円か。ここで, 耐用年数は4年,減価償却方法は定額法,定額法の償却率は0.250,残存価額は0円とする。",
+    "choices": {
+      "ア": "9.5",
+      "イ": "13.0",
+      "ウ": "15.0",
+      "エ": "17.0"
+    },
+    "answer": "エ",
+    "explanation": "1年の償却額は30×0.250＝7.5万円です。2年間で15万円を償却したので帳簿価額は15万円です。廃棄でこの残額を失い、さらに2万円を支払うため、除却損は17万円になります。",
+    "choiceExplanations": {
+      "ア": "９．５万円では年間償却額７．５万円を２年分引いた残額１５万円と整合せず、廃棄費用も含められていません。",
+      "イ": "１３万円は帳簿価額１５万円から廃棄費用２万円を引いた値ですが、費用は損失に加える必要があります。",
+      "ウ": "１５万円は３０－３０×０．２５×２の帳簿価額のみであり、設問が含めるよう指定した廃棄費用が不足します。",
+      "エ": "２年分の償却１５万円を引いた帳簿価額１５万円に廃棄費用２万円を加え、除却損は１７万円です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2018h-am1-q30",
+    "exam": "es",
+    "session": "am1",
+    "year": 2018,
+    "season": "spring",
+    "qNumber": 30,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [
+      "法令と業務妨害"
+    ],
+    "difficulty": 3,
+    "question": "企業の Web サイトに接続して Web ページを改ざんし、システムの使用目的に反する動作をさせて業務を妨害する行為を処罰の対象とする法律はどれか。",
+    "choices": {
+      "ア": "刑法",
+      "イ": "特定商取引法",
+      "ウ": "不正競争防止法",
+      "エ": "プロバイダ責任制限法"
+    },
+    "answer": "ア",
+    "explanation": "設問では、システムを使用目的に反して動作させ、業務を妨害しています。この行為を対象にしている規定は、刑法第234条の2の電子計算機損壊等業務妨害です。",
+    "choiceExplanations": {
+      "ア": "企業のWebサイトを改ざんし、システムを本来の目的に反する動作をさせて業務を妨害する行為は、刑法における「電子計算機損壊等業務妨害罪」に該当します。この法律は、電子計算機や電磁的記録への不正な操作を通じて、他者の業務を妨害する行為を処罰の対象としています。",
+      "イ": "特定商取引法は通信販売などの取引の表示や勧誘を規制する法律です。コンピュータを不正に動作させる業務妨害を処罰する根拠は刑法です。",
+      "ウ": "不正競争防止法は営業秘密の侵害や商品表示の混同などの不正競争を規制します。設問のコンピュータに対する業務妨害は刑法の電子計算機損壊等業務妨害罪に関係します。",
+      "エ": "2018年当時のプロバイダ責任制限法はネット上の権利侵害に関する賠償責任や発信者情報開示の仕組みです。改ざんによる業務妨害を犯罪として処罰する刑法とは役割が異なります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  }
+]

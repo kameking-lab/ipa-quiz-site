@@ -57,6 +57,12 @@ import official2019SpringAm2 from "./official-2019-spring-am2.json";
 
 import official2018SpringAm2 from "./official-2018-spring-am2.json";
 
+import official2015SpringAm1 from "./official-2015-spring-am1.json";
+import official2016SpringAm1 from "./official-2016-spring-am1.json";
+import official2017SpringAm1 from "./official-2017-spring-am1.json";
+import official2018SpringAm1 from "./official-2018-spring-am1.json";
+import official2019SpringAm1 from "./official-2019-spring-am1.json";
+
 const RAW_ES_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQuestions as Question[])];
 
 // Keep independent overlays ordered, after the official question corrections.
@@ -82,4 +88,9 @@ export const ES_QUESTIONS: Question[] = appendReplenishedQuestions([...CHOICE_EX
   official2017SpringPm2,
   official2019SpringAm2,
   official2018SpringAm2,
+  official2015SpringAm1,
+  official2016SpringAm1,
+  official2017SpringAm1,
+  official2018SpringAm1,
+  official2019SpringAm1,
 ]);
