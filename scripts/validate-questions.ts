@@ -141,6 +141,7 @@ const QuestionSchema = z.object({
   choices: z
     .partialRecord(z.enum(CHOICE_KEYS), z.string())
     .optional(),
+  preserveChoiceOrder: z.boolean().optional(),
   officialScoring: z.object({ kind: z.enum(["credit-for-all", "excluded"]), reason: z.string().trim().min(1) }).optional(),
   publicAllowed: z.boolean().optional(),
   answer: z.union([z.string(), z.array(z.string().min(1))]),

@@ -296,6 +296,8 @@ export interface Question {
 
 }[];
   choices?: Partial<Record<ChoiceKey, string>>;
+  /** Keep answer labels aligned with the original labels printed in a question image. */
+  preserveChoiceOrder?: boolean;
   answer: ChoiceKey | ChoiceKey[] | string;
   requiredSelections?: number;
   explanation: string;
