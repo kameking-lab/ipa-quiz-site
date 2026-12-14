@@ -8,12 +8,13 @@
 
 .navigation {
   padding-bottom: var(--safe-bottom);
+  box-shadow: var(--bar-shadow);
 }
 
 .next {
   min-height: 48px;
   border: 1px solid var(--input);
-  border-radius: 16px;
+  border-radius: 14px;
 }
 
 .next:hover {
@@ -26,6 +27,6 @@
   color: var(--primary-foreground);
 }
 
-.questionPage:has([data-question-answered]) .next:hover {
+.questionPage:has([data-question-answered]) .next:is(:hover, :active) {
   background: var(--primary-hover);
 }

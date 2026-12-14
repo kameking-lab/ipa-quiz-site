@@ -16,6 +16,32 @@ for (const view of [
     denken: "/quiz?mode=year&source=weakness&exam=denken2&ids=denken2-2018-primary-riron-q1-1",
   },
 ]) {
+  test(`${view.name} keeps the AI composer clear of the fixed navigation on short screens`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 606 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.route("**/api/ai/**", route => route.fulfill({ json: {} }));
+    await page.route("**/api/copilot", route => route.abort());
+    await page.goto(view.ap);
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Emulation.setSafeAreaInsetsOverride", { insets: { bottom: 34 } });
+    const choice = page.getByRole("radio").nth(1);
+    await choice.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await choice.click();
+    await expect(choice).toBeChecked();
+    await page.locator("summary").filter({ hasText: /^AIに質問$/ }).click();
+    const input = page.getByRole("textbox", { name: /AIへの質問を入力/ });
+    const submit = page.getByRole("button", { name: "送信", exact: true });
+    await expect(input).toBeFocused();
+    await expect(submit).toBeEnabled();
+    const nav = page.getByRole("navigation", { name: view.navigation, exact: true });
+    for (const control of [input, submit]) {
+      await expect(control).toBeInViewport({ ratio: 1 });
+      const box = await control.boundingBox();
+      expect(box!.y + box!.height).toBeLessThanOrEqual((await nav.boundingBox())!.y);
+    }
+    await submit.click({ trial: true });
+  });
+
   test(`${view.name} leaves the last choice tappable above the safe area`, async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "Safe area emulation requires CDP");
     await page.goto(view.ap);
@@ -69,3 +95,15 @@ for (const view of [
     expect(page.url()).toBe(url);
   });
 }
+
+test("quiz footer remains reachable above the desktop navigation", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/quiz?mode=year&exam=ap&year=2023&season=spring&session=am&order=1");
+  const nav = page.getByRole("navigation", { name: "問題の移動", exact: true });
+  await expect(nav).toBeVisible();
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+  const link = page.getByRole("link", { name: "著作権・出典", exact: true });
+  const box = await link.boundingBox();
+  expect(box!.y + box!.height).toBeLessThanOrEqual((await nav.boundingBox())!.y);
+  await link.click({ trial: true });
+});

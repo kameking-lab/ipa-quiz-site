@@ -13,7 +13,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const hasQuery = ["q", "exam", "year", "season", "category", "difficulty", "calc", "sort", "recent"].some((key) => Boolean(params[key]));
   return <main data-native-banner-page className="p3-page p3-search study-column flex-1 pb-6">
     <BrowseQualifications key={query} domains={getHomeDirectory()} initialQuery={query} illustrated />
-    <details open={hasQuery || undefined} className="mt-6 rounded-lg border border-hairline bg-card px-4">
+    <details open={hasQuery || undefined} className="mt-6 rounded-2xl bg-card px-4 shadow-paper">
       <summary className="study-focus min-h-12 cursor-pointer py-3.5 text-sm font-semibold">問題文で探す</summary>
       <div className="pb-4">
         <Suspense fallback={<p role="status">検索を準備中…</p>}><SearchClient /></Suspense>

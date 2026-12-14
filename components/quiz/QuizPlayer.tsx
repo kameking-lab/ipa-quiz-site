@@ -1,5 +1,4 @@
 "use client";
-import { WeakMark } from "@/components/quiz/WeakMark";
 import { isSelfReviewedDescriptiveQuestion } from "@/lib/questions/descriptive";
 import { answerInputIssue } from "@/lib/questions/answer-input";
 import { Markdown } from "@/components/ui/markdown";
@@ -402,10 +401,10 @@ function ScoredQuizPlayer({
 
   const isLastQuestion = index + 1 >= total;
   const nextLabel = isLastQuestion ? "結果を見る" : "次の問題へ";
-  const renderNavigation = (showNext: boolean) => onPrevious && (
-    <nav aria-label="問題の移動" className="sticky bottom-0 z-20 mx-auto flex w-full max-w-2xl gap-3 border-t border-border bg-card p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-      <Button variant="outline" className="min-h-12 flex-1" disabled={index === 0 || answerPending} onClick={goPrevious}>前の問題</Button>
-      {showNext && <Button variant="primary" className="min-h-12 flex-1" disabled={answerPending} onClick={goNext}>{isLastQuestion ? nextLabel : "次の問題"}</Button>}
+  const renderNavigation = (showNext: boolean, fixed = false) => onPrevious && (
+    <nav aria-label="問題の移動" className={`${fixed ? "fixed inset-x-0" : "sticky"} bottom-0 z-20 mx-auto flex w-full max-w-2xl gap-2 border-t border-hairline bg-card px-3 py-2 shadow-(--bar-shadow) pb-[max(0.75rem,var(--safe-bottom))]`}>
+      <Button variant="outline" className="min-h-12 flex-1 px-2" disabled={index === 0 || answerPending} onClick={goPrevious}>前の問題</Button>
+      {showNext && <Button variant="primary" className="min-h-12 flex-1 px-2" disabled={answerPending} onClick={goNext}>{revealed || isLastQuestion ? nextLabel : "次の問題"}</Button>}
     </nav>
   );
 
@@ -562,7 +561,7 @@ function ScoredQuizPlayer({
           aria-valuemin={1}
           aria-valuemax={total}
           aria-valuetext={`${index + 1}問目 / 全${total}問`}
-          className="p3-quiz-progress h-2 bg-muted"
+          className="p3-quiz-progress h-1 bg-muted"
         >
           <div
             className="h-full bg-primary motion-safe:transition-all motion-safe:duration-300"
@@ -571,12 +570,9 @@ function ScoredQuizPlayer({
         </div>
       </div>
 
-      <div className="mt-1 px-3 sm:px-6">
-        <div className="mx-auto max-w-2xl"><WeakMark id={question.id} /></div>
-      </div>
       <div className="flex flex-1">
         <main aria-label="問題と解説"
-          className="min-w-0 w-full flex-1 px-3 pb-12 pt-1 sm:px-6"
+          className="min-w-0 w-full flex-1 px-3 pb-[calc(5rem+var(--safe-bottom))] pt-2 sm:px-6"
           onTouchStart={onTouchStart}
           onTouchMove={event => {
             if (touchStart.current && (event.touches.length !== 1 || Math.abs(event.touches[0].clientY - touchStart.current.y) > 30)) touchStart.current = null;
@@ -650,7 +646,7 @@ function ScoredQuizPlayer({
                 it invisible, out of flow and inert until the explicit answer. */}
             {(revealed || preparedExplanationId === question.id) && (
               <div key={`explanation:${question.id}`} ref={answerResultRef} tabIndex={-1} aria-hidden={!revealed} inert={!revealed}
-                className={`scroll-mt-24 space-y-4 outline-none${revealed ? " k-reveal" : " invisible pointer-events-none absolute inset-x-0 top-0 h-0 overflow-hidden"}`} aria-label="解答結果">
+                className={`scroll-mt-24 space-y-4 outline-none${revealed ? "" : " invisible pointer-events-none absolute inset-x-0 top-0 h-0 overflow-hidden"}`} aria-label="解答結果">
                 <ExplanationCard
                   question={question}
                   nativeBResult={nativeBResult}
@@ -658,9 +654,11 @@ function ScoredQuizPlayer({
                   isCorrect={isCorrect}
                   onNext={goNext}
                   nextLabel={nextLabel}
+                  nextInBar={!!onPrevious && !native}
                 />
                 {revealed && <AnswerStudyShare moment={moment} id={question.id} path={questionPagePath(question)} title={questionShareTitle(question.question)} />}
                 <span ref={explanationEndRef} aria-hidden="true" className="block h-px" />
+                {revealed && renderNavigation(!native, true)}
               </div>
             )}
 
@@ -675,7 +673,7 @@ function ScoredQuizPlayer({
       </div>
 
 
-      {renderNavigation(!revealed)}
+      {!revealed && renderNavigation(true, true)}
 
       {!quiet && burst && <FireworksBurst
         active

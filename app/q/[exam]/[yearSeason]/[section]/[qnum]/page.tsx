@@ -9,6 +9,7 @@ import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
 import { ContentPage } from "@/mobile/server/ContentPage";
 import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
+import { WeakMark } from "@/components/quiz/WeakMark";
 import { QuestionFigures } from "@/components/quiz/QuestionFigures";
 import { hasUnrenderableContent } from "@/lib/questions/content-quality";
 import type { Metadata } from "next";
@@ -176,6 +177,7 @@ export default async function QuestionPage({
   const answerKeys = Array.isArray(q.answer) ? q.answer : [q.answer];
   const questionNumber = questionNumberForLearner(q);
   const questionContext = questionHeadingContext(q);
+  const edition = questionSourceEdition(q);
   const showRealExplanation = !isPlaceholderExplanation(q);
 
   // 分野見出しリンクは /[exam]/topic/[category] へ張るが、そのページは
@@ -241,8 +243,8 @@ export default async function QuestionPage({
   const hasAnswerCard = (q.type === "native-b" || q.type === "numeric" || q.choices) && !hasUnrenderableContent(q);
 
   const explanation = (
-    <section id="explanation" aria-label="解説" className="p3-listed mt-4 scroll-mt-20 p-3.5">
-      <h2 className="mb-3 text-xl font-bold">解説</h2>
+    <section id="explanation" aria-label="解説" className="p3-listed mt-4 scroll-mt-20 p-4 sm:p-5">
+      <h2 className="mb-3 text-lg font-bold">解説</h2>
       {showRealExplanation ? (
         <>
           <ExplanationLayers explanation={displayQuestionExplanation(q, q.explanation, Boolean(hasAnswerCard))} />
@@ -346,11 +348,12 @@ export default async function QuestionPage({
       {/* Header */}
       <header className={`${questionHeroClassName} p3-question-hero mb-2 sm:mb-3`} data-auto-ad-keep-clear="question-hero">
         <div className="min-w-0 self-center">
-        <h1 className="font-semibold leading-tight text-foreground">
-          <span className="block text-sm break-keep wrap-anywhere">{questionContext}</span>{" "}
-          <span className="mt-1 block font-display text-2xl leading-tight tabular-nums sm:text-[32px]">{questionNumber}</span>
+        <h1 className="inline font-semibold">
+          <Badge>{edition}</Badge>{" "}
+          <Badge>{questionContext.slice(edition.length).trim()}</Badge>{" "}
+          <br /><span className="study-title mt-1">{questionNumber}</span>
         </h1>
-        <p className="mt-1 text-sm text-foreground">{categoryLabel}</p>
+        <Badge className="ml-2 align-middle">{categoryLabel}</Badge>
         {(q.explanationCoverage === "official-summary" || q.isCalculation) && (
           <div className="mt-2 flex flex-wrap gap-2 text-xs">
             {q.explanationCoverage === "official-summary" && <Badge variant="outline">公式正答と一般解説</Badge>}
@@ -384,8 +387,9 @@ export default async function QuestionPage({
       <section
         aria-label="問題文"
         data-auto-ad-keep-clear="question-body"
-        className="p3-listed selectable-content px-3.5 py-3 text-base leading-[1.78] text-foreground"
+        className="p3-listed selectable-content flow-root px-4 py-3 text-[17px] leading-[1.85] wrap-anywhere text-foreground sm:p-5"
       >
+        {hasAnswerCard && q.type !== "descriptive" && q.type !== "essay" && <WeakMark id={q.id} compact />}
         {q.lawReferenceDate && (
           <p className="mb-3 text-sm font-medium text-muted-foreground">
             法令基準日: {q.lawReferenceDate}（この日の制度で解答）
@@ -404,8 +408,8 @@ export default async function QuestionPage({
           adds the grading interaction so a search visitor can answer right here
           instead of hopping to /quiz (致命傷⑤). */}
       {hasAnswerCard && (
-        <section aria-label={q.type === "native-b" ? "五つの空欄と解答" : q.type === "numeric" ? "数値記入と解答" : "選択肢と解答"} className="mt-4" data-auto-ad-keep-clear="question-choices">
-          <h2 className="mb-1.5 text-sm font-bold">{q.type === "native-b" ? "五つの空欄" : q.type === "numeric" ? "数値記入" : "選択肢"}</h2>
+        <section aria-label={q.type === "native-b" ? "五つの空欄と解答" : q.type === "numeric" ? "数値記入と解答" : "選択肢と解答"} className="mt-3" data-auto-ad-keep-clear="question-choices">
+          <h2 className="mb-1.5 text-lg font-bold">{q.type === "native-b" ? "五つの空欄" : q.type === "numeric" ? "数値記入" : "選択肢"}</h2>
           <QuestionPageAnswerCard key={q.id} question={q} explanation={explanation} source={source} />
         </section>
       )}
@@ -472,7 +476,7 @@ export default async function QuestionPage({
           {prev && <Link href={questionPagePath(prev)} prefetch={false} className="study-focus flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1 rounded-xl border border-input px-2.5 text-sm hover:bg-muted">
             <ArrowLeft aria-hidden="true" className="size-4 shrink-0" /> 前の問題へ
           </Link>}
-          <Link href={nextHref} prefetch={false} className={`${styles.next} study-focus flex min-w-0 flex-1 items-center justify-between gap-2 px-3 py-2 text-sm font-semibold`}>
+          <Link href={nextHref} prefetch={false} className={`${styles.next} study-focus study-press flex min-w-0 flex-1 items-center justify-between gap-2 px-4 py-2 text-base font-bold`}>
             {nextLabel}<ArrowRight aria-hidden="true" className="size-5 shrink-0" />
           </Link>
         </div>

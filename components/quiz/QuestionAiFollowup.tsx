@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { MessageCircleQuestion } from "lucide-react";
 import dynamic from "next/dynamic";
 import type { Question } from "@/lib/questions/types";
 import { readAiCheckoutDraft } from "@/lib/ai/access-client";
@@ -26,11 +27,13 @@ export function QuestionAiFollowup({ question, selectedChoice, isCorrect, paper 
     : undefined;
 
   return (
-    <details open={open} className={paper ? "mt-6 rounded-lg border border-hairline bg-card px-4" : "mt-4"} onToggle={(event) => {
+    <details open={open} className={paper ? "p3-followup mt-4 open:study-surface" : "p3-followup mt-4"} onToggle={(event) => {
       setOpen(event.currentTarget.open);
       if (event.currentTarget.open) setOpening((value) => value + 1);
     }}>
-      <summary className="study-focus min-h-11 cursor-pointer py-3 text-sm font-medium">AIに質問</summary>
+      <summary className="study-focus study-press ml-auto flex min-h-11 w-fit cursor-pointer items-center gap-1.5 rounded-full bg-primary-soft px-4 text-sm font-bold text-primary">
+        <MessageCircleQuestion aria-hidden="true" className="size-5" />AIに質問
+      </summary>
       {opening > 0 && <CopilotInline question={question} selectedChoice={selectedChoice} isCorrect={isCorrect} active={open} paper={paper}
         focusRequest={{ sequence: open ? opening : 0, prompt: wrongAnswerPrompt }} />}
     </details>

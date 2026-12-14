@@ -28,6 +28,7 @@ interface Props {
   isCorrect: boolean;
   onNext: () => void;
   nextLabel?: string;
+  nextInBar?: boolean;
 }
 
 export function ExplanationCard({
@@ -37,6 +38,7 @@ export function ExplanationCard({
   isCorrect,
   onNext,
   nextLabel = "次の問題へ",
+  nextInBar = false,
 }: Props) {
   if (question.type === "native-b" && question.nativeB) return <div className="space-y-4" role="region" aria-label="五枠の解説">
     <NativeBFeedback data={question.nativeB} result={nativeBResult} />
@@ -58,35 +60,25 @@ export function ExplanationCard({
     <div
       role="region"
       aria-label={isCorrect ? "正解の解説" : "不正解の解説"}
-      className={cn(
-        "motion-safe:animate-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-200",
-        "p3-explanation rounded-2xl border border-hairline bg-card p-4 sm:p-5",
-      )}
+      className="p3-explanation rounded-2xl bg-card p-4 shadow-paper sm:p-5"
     >
-      <div className="p3-question-result p3-landscape mb-4 rounded-2xl p-3" data-outcome={isCorrect ? "correct" : "incorrect"}>
+      <div className="p3-question-result mb-4 rounded-xl p-2.5" data-outcome={isCorrect ? "correct" : "incorrect"}>
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           {isCorrect ? (
             <CheckCircle2
               aria-hidden="true"
-              className="h-5 w-5 text-emerald-700 dark:text-emerald-300"
+              className="size-5 text-success"
             />
           ) : (
             <AlertCircle
               aria-hidden="true"
-              className="h-5 w-5 text-red-700 dark:text-red-300"
+              className="size-5 text-destructive"
             />
           )}
-          <span
-            className={cn(
-              "text-xl font-bold",
-              isCorrect
-                ? "text-emerald-900 dark:text-emerald-100"
-                : "text-red-800 dark:text-red-200",
-            )}
-          >
+          <span className="text-lg font-bold">
             {isCorrect ? "正解!" : "不正解"}
           </span>
-          <span className="basis-full text-base font-medium wrap-anywhere text-foreground">
+          <span className="rounded-full bg-card px-3 py-1 text-[13px] font-semibold wrap-anywhere text-foreground">
             正解: {answerLabel}
             {selected ? ` / あなた: ${formatQuestionAnswerForDisplay(question, selected)}` : ""}
           </span>
@@ -94,6 +86,7 @@ export function ExplanationCard({
         <LearningPetCorner qualificationId={question.exam} questionId={question.id} compact />
       </div>
 
+      <h2 className="mb-3 text-lg font-bold">解説</h2>
       {isPlaceholderExplanation(question.explanation) ? (
         <div className="selectable-content mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
           解説は準備中です。AI コパイロットに詳しい解説を依頼してください。
@@ -110,7 +103,7 @@ export function ExplanationCard({
       {!isCorrect && selected && selectedChoiceExplanation && (
         <section
           aria-label="あなたが選んだ誤答の理由"
-          className="mb-4 rounded-xl border border-red-300 bg-red-50 p-3 text-base leading-[1.75] wrap-anywhere text-red-950 dark:border-red-800 dark:bg-red-950/40 dark:text-red-100"
+          className="mb-4 rounded-xl bg-danger-soft p-3 text-base leading-[1.75] wrap-anywhere text-danger-soft-foreground"
         >
           <h3 className="mb-1 font-semibold">あなたが選んだ「{choiceDisplayLabel(question, selected as ChoiceKey)}」が違う理由</h3>
           <p><QuestionInlineText text={selectedChoiceExplanation} linkReferences /></p>
@@ -118,8 +111,8 @@ export function ExplanationCard({
       )}
 
       {remainingChoiceExplanations.length > 0 && (
-        <section aria-label="選択肢ごとの解説" className="mb-4 rounded-xl border border-border bg-card p-2 sm:p-3">
-          <h3 className="mb-2 px-2 text-base font-semibold text-foreground">
+        <section aria-label="選択肢ごとの解説" className="mb-4 border-t border-hairline pt-4">
+          <h3 className="mb-2 text-base font-semibold text-foreground">
             {!isCorrect && selectedChoiceExplanation ? "ほかの選択肢" : "選択肢ごとの解説"}
           </h3>
           <dl className="space-y-2 text-base leading-[1.75]">
@@ -147,11 +140,11 @@ export function ExplanationCard({
 
       <QuestionAiFollowup key={question.id} question={question} selectedChoice={selected} isCorrect={isCorrect} />
       <AiTransparencyDisclaimer question={question} />
-      <div className="mt-4">
+      {!nextInBar && <div className="mt-4">
         <Button size="xl" onClick={onNext} className="w-full min-w-11 whitespace-normal px-5 py-2.5 sm:w-auto">
           {nextLabel}<ArrowRight aria-hidden="true" className="h-4 w-4" />
         </Button>
-      </div>
+      </div>}
     </div>
   );
 }

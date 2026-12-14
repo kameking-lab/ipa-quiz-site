@@ -22,6 +22,7 @@ describe("decimal solve-in-place reader",()=>{
     fireEvent.change(input,{target:{value}});
     fireEvent.keyDown(input,{key:"Enter"});
     expect(createHistoryStore().getAllEntries()).toMatchObject([{id:question.id,selected:correct?"23.4":"23.3",correct}]);
+    expect(screen.getByRole("group",{name:"採点結果"})).toHaveTextContent(`正解: 23.4 BMI / あなた: ${correct ? "23.4" : "23.3"} BMI`);
     expect(readLastQuestion()).toMatchObject({year:2024,qNumber:90});
     expect(screen.getAllByText(/23.4 BMI/).length).toBeGreaterThan(0);
     reader.unmount();render(<QuestionAnswerCard {...props}/>);

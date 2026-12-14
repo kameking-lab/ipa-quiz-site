@@ -148,14 +148,25 @@ export default async function ExamTopPage({
   // 作業療法士の第61・60回と視能訓練士の第56・55回は、データ上の年度 2025・2024（2026・2025年実施）。
   const latestTwoRoundCount = questions.filter((question) => question.year === 2025 || question.year === 2024).length;
   const publishedOriginalCount = questions.length + (code === "sharoushi" ? PUBLISHED_SENTAKU.length : 0);
+  const showYearProgress = code === "ip" || code === "fe" || code === "takken";
   const years = groupByYearSeason(questions).map((group) => {
     const items = questions.filter((q) => q.year === group.year && q.season === group.season);
     const sessions = orderedEntrySessions(code, items.map(q => q.session));
     const coverageLabels = [...new Set(sessions.flatMap(session =>
       items.filter(q => q.session === session).map(questionPracticeSessionLabel)))];
     const limited = entryEditionCoverage(items);
+    // Preserve exact membership, including gaps and multiple sessions, without
+    // repeating the qualification, year and session for every question in Flight.
+    const groups: Record<string, string[]> = {};
+    if (showYearProgress) {
+      for (const { id } of items) {
+        const prefix = id.slice(0, id.lastIndexOf("-") + 1);
+        (groups[prefix] ??= []).push(id.slice(prefix.length));
+      }
+    }
     return {
       ...group,
+      progressGroups: showYearProgress ? groups : undefined,
       label: entryEditionLabel(items),
       // The card's badge owns the total question count. Keep this line for the
       // covered range only so assistive technology and visual readers do not
@@ -236,17 +247,17 @@ export default async function ExamTopPage({
         <header className="mb-4">
           <div className="p3-landscape p3-hero p3-exam-hero" data-auto-ad-keep-clear="exam-hero">
             <div className="min-w-0 self-center">
-              <h1 className="text-[clamp(1.35rem,5.65vw,1.625rem)] font-bold leading-tight tracking-tight wrap-anywhere sm:text-3xl">
-                <span className="block text-balance">{name}{code === "junkango-kansai" && "（関西広域連合）"}</span>{" "}
-                <span className="block text-xl">{code === "literas" ? "公式例題・解説" : "過去問・解説"}</span>
+              <h1 className="study-title wrap-anywhere">
+                <span className="block text-balance break-keep">{name}{code === "junkango-kansai" && "（関西広域連合）"}</span>{" "}
+                <span className="mt-1 block text-lg">{code === "literas" ? "公式例題・解説" : "過去問・解説"}</span>
               </h1>
-              <p className="mt-2 text-sm leading-relaxed">{years[0]?.label} ／ 収録{publishedOriginalCount.toLocaleString("ja-JP")}問。登録なしで1日{PLAN_OFFER.freeDaily}問まで無料。</p>
+              <p className="mt-2 text-[13px] leading-relaxed">{years[0]?.label} ／ 収録{publishedOriginalCount.toLocaleString("ja-JP")}問。登録なしで1日{PLAN_OFFER.freeDaily}問まで無料。</p>
             </div>
             <P3Mascot exam={code} />
           </div>
           {isExamEntryCode(code) && <FirstPracticeEntry exam={code} referralHref={referralPracticeHref(questions, "/" + exam)} qualification={examLabel(code)} />}
         {/* Big CTA */}
-        {!FIRST_PRACTICE_EXAMS.some((entry) => entry === code) && <section aria-label="今すぐ解く" className="mt-2">
+        {!FIRST_PRACTICE_EXAMS.some((entry) => entry === code) && <section aria-label="今すぐ解く" className="mt-4">
           {code === "fp2" || code === "fp3" ? (
             <div className="grid gap-3 sm:grid-cols-2">
               <Button asChild variant="gradient" size="lg" className="w-full font-semibold min-h-12 min-w-11 h-auto whitespace-normal py-2.5">
@@ -292,7 +303,7 @@ export default async function ExamTopPage({
               asChild
               variant="gradient"
               size="xl"
-              className="w-full font-semibold shadow-md hover:shadow-lg min-h-14 min-w-11 h-auto whitespace-normal py-2.5"
+              className="w-full text-lg font-bold shadow-paper min-h-14 min-w-11 h-auto whitespace-normal py-2.5"
             >
               <ReferralPracticeLink href={'/quiz?mode=random&exam=' + exam} referralHref={code === "takken" ? referralPracticeHref(questions, "/" + exam) : null} qualification={examLabel(code)}>
                 今すぐ解く

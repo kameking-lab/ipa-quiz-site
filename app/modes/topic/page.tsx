@@ -119,7 +119,7 @@ function TopicTags({ tags }: { tags: string[] }) {
   if (!tags.length) return null;
   return (
     <span className="mt-2 flex flex-wrap gap-1.5">
-      {tags.map(tag => <Badge key={tag} className="rounded-md px-1.5 text-muted-foreground">{tag}</Badge>)}
+      {tags.map(tag => <Badge key={tag} className="px-2 text-muted-foreground">{tag}</Badge>)}
     </span>
   );
 }

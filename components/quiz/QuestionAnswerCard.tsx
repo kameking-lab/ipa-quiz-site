@@ -1,5 +1,4 @@
 "use client";
-import { WeakMark } from "@/components/quiz/WeakMark";
 import { NativeQuestionGate } from "@/mobile/shared/NativeQuestionGate";
 
 import { QuestionBody } from "./QuestionBody";
@@ -63,9 +62,11 @@ export function QuestionPageAnswerCard({ question, explanation, source }: {
   source: React.ReactNode;
 }) {
   const keys = Array.isArray(question.answer) ? question.answer : [question.answer];
-  const answerText = question.type !== "ordering" && question.choices
-    ? keys.map(key => question.choices?.[key as ChoiceKey]).filter(Boolean).join(" ／ ")
+  const answerTexts = question.type !== "ordering" && question.choices
+    ? keys.map(key => question.choices?.[key as ChoiceKey]).filter(Boolean)
     : undefined;
+  // Keep each multiline choice in its own block so adjacent tables cannot merge.
+  const answerText = answerTexts?.join(answerTexts.some(text => text?.includes("\n")) ? "\n\n" : " ／ ");
   return <QuestionAnswerCard question={question} questionId={question.id} choices={question.choices}
     choiceImageUrls={question.choiceImageUrls} answerKey={question.answer} answerText={answerText}
     exam={question.exam} year={question.year} season={question.season} session={question.session}
@@ -242,13 +243,17 @@ function ScoredQuestionAnswerCard({
 
   const answered = native ? nativeBResult !== undefined : ordering ? orderedSelected !== undefined : numeric ? numericSelected !== undefined : multiSelect ? revealed && picked.length > 0 : selected !== undefined;
   const isCorrect = native ? nativeBResult?.isCorrect === true : ordering ? isOrderingAnswerCorrect(question!, orderedSelected ?? []) : numeric ? isNumericAnswerCorrect(question!, numericSelected ?? "") : multiSelect ? isCompleteSelectionCorrect(answerKey, picked, requiredSelections, question?.acceptedAnswerCombinations) : isAcceptedAnswer(answerKey, selected);
+  const selectionLabel = !answered ? undefined
+    : ordering ? orderedSelected?.join("→")
+    : numeric ? numericSelected
+    : multiSelect ? formatSelection(picked)
+    : selected;
   const answerLabel = question ? formatQuestionAnswerForDisplay(question, answerKey) : usesNumberedChoices(exam)
     ? (Array.isArray(answerKey) ? answerKey : [answerKey]).map(key => choiceDisplayLabel(exam, key as ChoiceKey)).join("・")
     : formatAcceptedAnswers(answerKey);
 
   return (
     <div data-study-presence-exam={exam} data-question-answered={answered || undefined} data-question-revealed={revealed || undefined} className="space-y-3">
-      {(!question || (question.type !== "descriptive" && question.type !== "essay")) && <WeakMark id={questionId} />}
       {question?.acceptedAnswerCombinations && !revealed && (
         <Button className="min-h-12" disabled={picked.length < 1 || picked.length > requiredSelections}
           onClick={() => recordOutcome(formatSelection(picked), isCompleteSelectionCorrect(answerKey, picked, requiredSelections, question.acceptedAnswerCombinations), { kind: "multiple-choice", selected: [...picked] })}>
@@ -313,18 +318,14 @@ function ScoredQuestionAnswerCard({
       ) : (
         <div role="group" aria-label={answered ? "採点結果" : "正答"}
           data-outcome={answered && !isCorrect ? "incorrect" : "correct"}
-          className={
-            !answered || isCorrect
-              ? "p3-question-result p3-landscape rounded-2xl bg-success-soft px-3.5 py-3 text-success-soft-foreground"
-              : "p3-question-result p3-landscape rounded-2xl bg-danger-soft px-3.5 py-3 text-danger-soft-foreground"
-          }
+          className="p3-question-result k-reveal rounded-2xl px-3.5 py-2.5"
         >
           <div className="text-base leading-[1.7] font-bold">
             {!answered ? (
               <span>正解は {answerLabel}</span>
             ) : (
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <span className="inline-flex items-center gap-1.5 text-xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 text-base">
                   {isCorrect ? (
                     <Check aria-hidden="true" className="size-5 shrink-0" />
                   ) : (
@@ -333,6 +334,11 @@ function ScoredQuestionAnswerCard({
                   {isCorrect ? "正解！" : `不正解 — 正解は ${answerLabel}`}
                 </span>
                 {isCorrect && usesNumberedChoices(question ?? exam) && <span>正答は {answerLabel}</span>}
+                {selectionLabel && question && (
+                  <span className="rounded-full bg-card px-2.5 py-1 text-[13px] font-semibold wrap-anywhere text-foreground">
+                    正解: {answerLabel} / あなた: {formatQuestionAnswerForDisplay(question, selectionLabel)}
+                  </span>
+                )}
               </div>
             )}
             {answerText && (answerText.includes("\n") ? (
@@ -341,7 +347,7 @@ function ScoredQuestionAnswerCard({
               <p className="mt-1 font-normal text-foreground">{answerText}</p>
             ))}
           </div>
-          {question ? <div className="mt-3"><LearningPetCorner qualificationId={question.exam} questionId={question.id} compact /></div> : null}
+          {question && <LearningPetCorner qualificationId={question.exam} questionId={question.id} compact />}
         </div>
       )}
       {revealed && <RikuTech2CylinderGuide questionId={questionId} revealed={revealed} />}
@@ -352,7 +358,7 @@ function ScoredQuestionAnswerCard({
         <QuestionAiFollowup
           paper
           question={question}
-          selectedChoice={answered ? (ordering ? orderedSelected?.join("→") : numeric ? numericSelected : multiSelect ? formatSelection(picked) : selected) : undefined}
+          selectedChoice={selectionLabel}
           isCorrect={answered ? isCorrect : undefined}
         />
       )}
