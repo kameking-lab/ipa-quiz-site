@@ -9,7 +9,7 @@ on:
         options: [macos-26, xcode-27]
         default: macos-26
   push:
-    branches: ['qa/ios104-*']
+    branches: ['qa/ios104-*', 'cx/ios106-shots-*']
     # Keep shots outside the asc-kakomon-* Codemagic metadata trigger.
     tags: ['kakomon-ios106-shots-v1.0.6-*']
 
@@ -142,7 +142,7 @@ jobs:
           retention-days: 7
 
   shots106:
-    if: startsWith(github.ref, 'refs/tags/kakomon-ios106-shots-v1.0.6-')
+    if: startsWith(github.ref, 'refs/tags/kakomon-ios106-shots-v1.0.6-') || startsWith(github.ref, 'refs/heads/cx/ios106-shots-')
     runs-on: macos-26
     timeout-minutes: 45
     defaults:
