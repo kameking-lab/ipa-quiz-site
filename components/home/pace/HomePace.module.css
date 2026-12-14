@@ -1,4 +1,5 @@
 .stack {
+  --section-gap: 18px;
   --hero-padding: .75rem;
   --hero-gap: .5rem;
   --plan-calendar: 8rem;
@@ -278,7 +279,7 @@
   min-block-size: calc(2 * var(--hero-padding) + 2 * var(--hero-gap) + var(--return-intro) + var(--return-actions) + var(--track-space) + var(--start-track));
 }
 
-.room, .recent, .upcoming { margin-top: 18px; }
+.room, .recent, .upcoming { margin-top: var(--section-gap); }
 .finishArt {
   width: 100%;
   height: 100%;
@@ -355,6 +356,7 @@
   .hero[data-pace-view="new"] > :global(.p3-event-track) { grid-row-end: span 2; }
   .secondarySearch, .recent, .upcoming, .directory { grid-column: 1; }
   .secondarySearch { grid-row: 2; }
+  .secondarySearch:has(~ .room) { margin-top: var(--section-gap); }
   .recent { grid-row: 3; }
   .upcoming { grid-row: 4; }
   .directory { grid-row: 5; }
