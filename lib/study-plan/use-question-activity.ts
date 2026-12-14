@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import type { Question } from "@/lib/questions/types";
 import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
 import { readSettings } from "@/lib/storage/settings";
@@ -17,7 +17,8 @@ export function useQuestionActivity(question: { id: string; exam: string; type: 
   const endRef = useRef<HTMLSpanElement>(null);
   const atEnd = useRef(false);
   const questionId = question?.id;
-  useEffect(() => {
+  // The first answer can arrive before passive effects run.
+  useLayoutEffect(() => {
     if (!questionId) return;
     const foreground = () => document.visibilityState === "visible" && document.hasFocus();
     const clock = createActiveClock(() => performance.now(), foreground());

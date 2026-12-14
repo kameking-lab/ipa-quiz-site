@@ -62,6 +62,39 @@ describe("repeated printed questions", () => {
     expect(questionRedirects(pool)).toEqual({ [questionPagePath(earlier)]: questionPagePath(live) });
   });
 
+  it.each([
+    ["/q/st/2017-autumn/am1/q6", "/q/ap/2021-spring/am/q17", ["/q/ap/2025-spring/am/q14"]],
+    ["/q/st/2017-autumn/am1/q25", "/q/ap/2012-autumn/am/q66", ["/q/ap/2017-autumn/am/q66"]],
+    ["/q/st/2019-autumn/am1/q1", "/q/sc/2012-autumn/am1/q1", ["/q/sc/2019-autumn/am1/q1", "/q/ap/2012-autumn/am/q1"]],
+  ] as const)("canonicalizes %s to %s and preserves its published redirects", (added, target, sources) => {
+    const question = findQuestionByRoute(ALL_QUESTIONS, paramsFor(added))!;
+    expect(questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, question))).toBe(target);
+    const redirects = questionRedirects(ALL_QUESTIONS);
+    for (const source of sources) expect(redirects[source]).toBe(target);
+    expect(redirects[target]).toBeUndefined();
+  });
+
+  it.each([
+    ["/q/st/2015-autumn/am1/q13", "/q/ap/2015-autumn/am/q42"],
+    ["/q/st/2015-autumn/am1/q16", "/q/ap/2015-autumn/am/q46"],
+    ["/q/st/2015-autumn/am1/q24", "/q/ap/2013-spring/am/q66"],
+    ["/q/st/2015-autumn/am1/q26", "/q/ap/2017-spring/am/q66"],
+    ["/q/st/2016-autumn/am1/q17", "/q/ap/2016-autumn/am/q50"],
+    ["/q/st/2017-autumn/am1/q8", "/q/ap/2017-autumn/am/q24"],
+    ["/q/st/2017-autumn/am1/q22", "/q/ap/2014-autumn/am/q60"],
+    ["/q/st/2018-autumn/am1/q21", "/q/ap/2018-autumn/am/q58"],
+    ["/q/st/2019-autumn/am1/q4", "/q/ap/2010-autumn/am/q5"],
+    ["/q/st/2019-autumn/am1/q30", "/q/ap/2023-autumn/am/q78"],
+  ])("redirects %s to %s and keeps the AP archive redirect", (added, target) => {
+    const base = "https://example.org";
+    for (const path of [added, target + "/"]) {
+      const response = middleware(new NextRequest(base + path));
+      expect(response.status, path).toBe(301);
+      expect(response.headers.get("location"), path).toBe(base + target);
+    }
+    expect(middleware(new NextRequest(base + target)).status).toBe(200);
+  });
+
   it("requires identical material, answer and playable sources", () => {
     const changes: Partial<Question>[] = [
       { choices: { ...repeat.choices, ア: "4" } }, { answer: "ア" }, { requiredSelections: 2 },

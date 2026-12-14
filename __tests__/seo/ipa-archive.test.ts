@@ -96,6 +96,10 @@ describe("IPA question archive", () => {
   it.each([
     ["/q/au/2022-autumn/am1/q18", "/q/sc/2022-autumn/am1/q18"],
     ["/Q/AU/2022/FALL/午前Ⅰ/問018/", "/q/sc/2022-autumn/am1/q18"],
+    ["/q/db/2016-autumn/am1/q7", "/q/au/2016-autumn/am1/q7"],
+    ["/q/es/2016-autumn/am1/q7", "/q/au/2016-autumn/am1/q7"],
+    ["/q/pm/2016-autumn/am1/q7", "/q/au/2016-autumn/am1/q7"],
+    ["/q/sc/2016-autumn/am1/q7", "/q/au/2016-autumn/am1/q7"],
     ["/ap/q/2025-spring-am/q1", "/q/ap/2025-spring/am/q1"],
     ["/ap/2025-spring/am/q1", "/q/ap/2025-spring/am/q1"],
     ["/q/ap/2025-spring/am", "/ap/2025-spring"],

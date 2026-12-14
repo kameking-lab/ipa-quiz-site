@@ -42,6 +42,11 @@ export function buildIpaArchiveIndex(questions: Question[]) {
     if (!samePaper.has(key) || q.exam === "sc") samePaper.set(key, q);
   }
   const byId = new Map(ipa.map(q => [q.id, q]));
+  // The retired 2016 autumn morning-I Q7 URLs already redirect to AU.
+  const publishedTarget = byId.get("au-2016a-am1-q7");
+  if (publishedTarget && isPracticeReadyQuestion(publishedTarget)) {
+    samePaper.set(sourceKey(publishedTarget), publishedTarget);
+  }
   const duplicatesById: Record<string, string> = duplicates;
   for (const q of ipa) {
     const ready = isPracticeReadyQuestion(q);

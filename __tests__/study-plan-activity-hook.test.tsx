@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { Question } from "@/lib/questions/types";
 import { useQuestionActivity } from "@/lib/study-plan/use-question-activity";
 import { getLearningActions } from "@/lib/study-plan/pace-storage";
@@ -29,6 +29,23 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 describe("existing quiz instrumentation", () => {
+  it("records one answer when a learner can respond before passive effects run", () => {
+    function ImmediateAnswer({ id }: { id: string }) {
+      const { recordAnswer } = useQuestionActivity({ ...question, id }, false);
+      const button = useRef<HTMLButtonElement>(null);
+      useLayoutEffect(() => {
+        button.current?.click();
+        button.current?.click();
+      }, [id]);
+      return <button ref={button} onClick={() => recordAnswer(true)}>解答</button>;
+    }
+    const view = render(<ImmediateAnswer id={question.id} />);
+    view.rerender(<ImmediateAnswer id="next-question" />);
+    expect(getLearningActions()).toMatchObject([
+      { questionId: question.id, kind: "answer", correct: true },
+      { questionId: "next-question", kind: "answer", correct: true },
+    ]);
+  });
   it("retains the attempt across navigation and excludes time on another question", () => {
     const hook = renderHook(({ id }) => useQuestionActivity({ ...question, id }, false, true), { initialProps: { id: question.id } });
     now = 3000;
