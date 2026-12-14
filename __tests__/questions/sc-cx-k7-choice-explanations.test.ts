@@ -7,18 +7,17 @@ import { BY_YEAR_QUESTIONS } from "@/data/questions/sc/by-year";
 import { applyIpaCorrections } from "@/data/questions/corrections";
 import { applyChoiceExplanationOverlay } from "@/lib/questions/apply-choice-explanations";
 
-const skipped = [
-
-  "sc-2014a-am1-q3",
-];
 const target = SC_QUESTIONS.filter(q => q.year >= 2009 && q.year <= 2025 && q.session === "am1");
 
 describe("SC cx-k7 morning I choice explanations", () => {
-  it("accounts for all 960 target questions and the remaining documented skips", () => {
-    expect(target).toHaveLength(960);
-    expect(Object.keys(overlay)).toHaveLength(770);
-    expect(target.filter(q => q.choiceExplanations)).toHaveLength(target.length - skipped.length);
-    expect(target.filter(q => !q.choiceExplanations).map(q => q.id).sort()).toEqual(skipped.sort());
+  it("accounts for all 990 target questions", () => {
+    expect(target).toHaveLength(990);
+    expect(Object.keys(overlay)).toHaveLength(771);
+    expect(target.filter(q => q.choiceExplanations)).toHaveLength(target.length);
+    const graph = target.find(q => q.id === "sc-2014a-am1-q3")!;
+    expect(graph.answer).toBe("イ");
+    expect(graph.choiceExplanations?.イ).toContain("V₆に進むと4、V₅に進むと5");
+    expect(Object.keys(graph.choiceExplanations!).sort()).toEqual(Object.keys(graph.choices!).sort());
     expect(Object.keys(overlay).filter(id => id in existingOverlay)).toEqual([]);
   });
 

@@ -8,18 +8,29 @@ const chapterSchema = z.strictObject({
   qNumber: questionNumber.optional(),
 });
 
-const videoSchema = z.strictObject({
+const videoFields = {
   youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
   channelHandle: z.string().regex(/^@[^\s/?#@]+$/u),
   examCode: z.string().regex(/^[a-z0-9-]+$/),
   year: z.int().min(1900).max(9999),
   periodCode: z.enum(QUESTION_SEASONS),
   sessionCode: z.string().regex(/^[A-Za-z0-9-]+$/),
+  title: z.string().trim().min(1),
+  publishedAt: z.iso.datetime({ offset: true }),
+};
+
+export const youtubeListeningVideoSchema = z.strictObject({
+  ...videoFields,
+  libraryPaperId: z.string().regex(/^[a-z0-9-]+$/i).optional(),
+});
+
+export type YoutubeListeningVideo = z.infer<typeof youtubeListeningVideoSchema>;
+
+const videoSchema = z.strictObject({
+  ...videoFields,
   from: questionNumber,
   to: questionNumber,
   questionIds: z.array(z.string().trim().min(1)).nonempty(),
-  title: z.string().trim().min(1),
-  publishedAt: z.iso.datetime({ offset: true }),
   durationSec: z.int().positive(),
   chapters: z.array(chapterSchema).optional(),
 }).superRefine((video, ctx) => {
@@ -47,7 +58,7 @@ const videoSchema = z.strictObject({
 
 export type YoutubeVideo = z.infer<typeof videoSchema>;
 
-export const youtubeCatalogSchema = z.array(videoSchema).superRefine((videos, ctx) => {
+function checkUniqueYoutubeIds(videos: { youtubeId: string }[], ctx: z.RefinementCtx) {
   const ids = new Set<string>();
   for (const [index, video] of videos.entries()) {
     if (ids.has(video.youtubeId)) {
@@ -55,7 +66,10 @@ export const youtubeCatalogSchema = z.array(videoSchema).superRefine((videos, ct
     }
     ids.add(video.youtubeId);
   }
-});
+}
+
+export const youtubeCatalogSchema = z.array(videoSchema).superRefine(checkUniqueYoutubeIds);
+export const youtubeListeningCatalogSchema = z.array(youtubeListeningVideoSchema).superRefine(checkUniqueYoutubeIds);
 
 type QuestionReference = Pick<Question, "id" | "exam" | "year" | "season" | "session" | "qNumber">;
 

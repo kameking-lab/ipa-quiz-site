@@ -1,7 +1,7 @@
 "use client";
 
 import { getAllBookmarks, mergeServerBookmarks } from "@/lib/storage/bookmarks";
-import { postSync, type SyncStatus } from "./client";
+import { postSnapshot, type SyncStatus } from "./client";
 import type { BookmarkSyncEntry } from "./types";
 import { ownsSyncContext, type SyncContext } from "./ownership";
 
@@ -29,13 +29,14 @@ export async function syncBookmarks(context: SyncContext): Promise<SyncStatus> {
     updatedAt: b.bookmarkedAt,
   }));
 
-  const { status, entries: server } = await postSync<BookmarkSyncEntry>(
+  const { status, entries: server } = await postSnapshot<BookmarkSyncEntry>(
+    "bookmarks",
     "/api/account/bookmark-sync",
     entries,
     context,
   );
 
-  if (status.state === "ok") {
+  if (status.state === "ok" && !status.limitReached) {
     if (!ownsSyncContext(context)) return { state: "deferred", reason: "account_changed" };
     mergeServerBookmarks(server);
   }

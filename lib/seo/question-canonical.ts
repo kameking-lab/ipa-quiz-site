@@ -1,4 +1,6 @@
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
+import { repeatedQuestions } from "./question-repeats";
+import { questionPagePath } from "./question-url";
 import type { Question } from "@/lib/questions/types";
 
 const CHOICE_KEYS = ["ア", "イ", "ウ", "エ", "オ", "カ", "キ", "ク", "ケ", "コ", "サ", "シ", "ス", "セ", "ソ"] as const;
@@ -85,7 +87,7 @@ function getCanonicalIndex(pool: readonly Question[]): Map<string, Question> {
 }
 
 /** Resolve the canonical representative without replacing the requested page's content. */
-export function getQuestionCanonicalRepresentative(
+export function sharedPaperRepresentative(
   pool: readonly Question[],
   question: Question,
 ): Question {
@@ -108,6 +110,36 @@ export function getQuestionCanonicalRepresentative(
     // Duplicate IDs and a shared-paper match keep the original resolution.
   }
   return getCanonicalIndex(pool).get(question.id) ?? question;
+}
+
+const repeatsByPool = new WeakMap<readonly Question[], Map<string, Question>>();
+
+function repeatIndex(pool: readonly Question[]) {
+  let repeats = repeatsByPool.get(pool);
+  if (!repeats) {
+    repeats = repeatedQuestions(pool, q => sharedPaperRepresentative(pool, q));
+    repeatsByPool.set(pool, repeats);
+  }
+  return repeats;
+}
+
+export function getQuestionCanonicalRepresentative(
+  pool: readonly Question[],
+  question: Question,
+): Question {
+  const source = sharedPaperRepresentative(pool, question);
+  return repeatIndex(pool).get(source.id) ?? source;
+}
+
+/** Common booklets retain their exam-specific views. Only repeat appearances redirect. */
+export function questionRedirects(pool: readonly Question[]) {
+  const redirects: Record<string, string> = {};
+  const repeats = repeatIndex(pool);
+  for (const q of pool) {
+    const target = repeats.get(q.id);
+    if (target) redirects[questionPagePath(q)] = questionPagePath(target);
+  }
+  return redirects;
 }
 
 export function isQuestionCanonicalRepresentative(

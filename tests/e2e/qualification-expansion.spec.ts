@@ -111,7 +111,7 @@ test("denko2 publishes five full sittings with wrong-choice explanations and ret
   const explanations = page.getByRole("region", { name: "不正解の解説" });
   await expect(explanations).toBeVisible();
   await expect(explanations.getByRole("heading", { name: "あなたが選んだ「ア」が違う理由" })).toBeVisible();
-  await expect(explanations.getByRole("region", { name: "選択肢ごとの解説" }).locator("dd")).toHaveCount(3);
+  await expect(explanations.getByRole("region", { name: "選択肢ごとの解説" }).locator("dd")).toHaveCount(4);
   await page.goBack();
   await expect(page).toHaveURL(/\/denko2\/2024-first$/);
   await expect(page.locator('a[href*="question=denko2-2024-first-gakka-q1&"]')).toBeVisible();
@@ -124,7 +124,8 @@ test("denko2 publishes five full sittings with wrong-choice explanations and ret
 test("denko2 complete 2026 sitting publishes question 10 and all-choice explanations", async ({ page }) => {
   const response = await page.goto("/q/denko2/2026-first/gakka/q10");
   expect(response?.status()).toBe(200);
-  await expect(page.getByText("低圧屋内配線の分岐回路の設計で", { exact: false })).toBeVisible();
+  const questionBody = page.getByRole("region", { name: "問題文", exact: true });
+  await expect(questionBody.getByText("低圧屋内配線の分岐回路の設計で")).toBeVisible();
   const choices = page.getByRole("radiogroup", { name: /選択肢/ }).getByRole("radio");
   await expect(choices).toHaveCount(4);
   await expect(page.getByRole("radiogroup", { name: /選択肢/ })).toHaveAttribute("data-shortcuts-ready", "true");

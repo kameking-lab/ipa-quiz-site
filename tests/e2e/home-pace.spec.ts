@@ -349,7 +349,7 @@ for (const width of [390, 1280]) {
     });
     test("③ returning: one resume action, start track, search, and up to three recent qualifications", async ({ page }) => {
       await fixtures(page, undefined, 0, true, true); await page.goto("/");
-      const resume = page.getByRole("link", { name: /続きを解く/ });
+      const resume = page.getByRole("link", { name: "前回の問題を開く", exact: true });
       await expect(resume).toHaveCount(1);
       await expect(resume).toHaveAttribute("href", /\/quiz\?mode=year&exam=ip/);
       await expect(page.getByText("前回 2026年度 · 問1")).toBeVisible();

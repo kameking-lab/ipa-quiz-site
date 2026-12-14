@@ -12,7 +12,7 @@ export function readOfflineQuestions(): Map<string, SavedQuestion> {
     return new Map(rows.filter((row): row is SavedQuestion =>
       row && typeof row.id === "string" && typeof row.exam === "string" &&
       typeof row.label === "string" && typeof row.href === "string" &&
-      /^\/q\/[\w/-]+$/.test(row.href),
+      /^\/q\/[\w/-]+(?:\?paper=1)?$/.test(row.href),
     ).map(row => [row.id, row]));
   } catch {
     return new Map();

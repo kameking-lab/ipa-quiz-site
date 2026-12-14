@@ -1,4 +1,5 @@
-import ReactMarkdown from "react-markdown";
+import { verifiedImageUrls } from "@/lib/verified-image-urls";
+import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +18,8 @@ export function Markdown({
       )}
     >
       <ReactMarkdown
+        urlTransform={(url, key, node) => node.tagName === "img" && key === "src" && verifiedImageUrls.has(url)
+          ? url : defaultUrlTransform(url)}
         remarkPlugins={[remarkGfm]}
         components={{
           h1: ({ ...p }) => <h3 className="mt-3 mb-2 text-base font-semibold" {...p} />,
