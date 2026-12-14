@@ -4,6 +4,19 @@ import { FP2_QUESTIONS } from "@/data/questions/fp2";
 // Keep the isolated scene responder for this unsigned build.
 export function installLocalApi() {}
 
+// Both the free and catalog scenes mount the real bundled home. Its native
+// login observer reads Keychain at startup, outside the scene's fetch handler.
+export async function observeLogin() {
+  return () => {};
+}
+
+export async function beginLogin() {
+  throw new Error("Sign-in is unavailable during screenshot capture");
+}
+
+// An anonymous capture has no lease to refresh via CapacitorHttp.
+export async function refreshDeviceRights() {}
+
 // CachedImage must use the same bundled asset instead of downloading it via CapacitorHttp.
 export async function cachedImage(src: string) {
   return src;

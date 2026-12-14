@@ -240,7 +240,7 @@ async function show(scene: string) {
     return box.width > 0 && box.height > 0 && box.top >= 0 && box.bottom <= innerHeight + 1 &&
       element.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2));
   };
-  if (document.querySelector(".animate-spin, [aria-busy=true], ins.adsbygoogle, [role=alert]") ||
+  if (document.querySelector(".animate-spin, [aria-busy=true], ins.adsbygoogle, [role=alert], .native-notice") ||
       /読み込めません|読み込み中|準備中|接続できません/.test(text) ||
       (scene === "02-listening" && (!text.includes(episode.title) || !text.includes("問5") ||
         !visible('dialog[open] [aria-label="再生位置"]') || !visible('dialog[open] [aria-label="再生速度"]'))) ||

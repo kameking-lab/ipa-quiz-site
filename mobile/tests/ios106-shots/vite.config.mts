@@ -38,6 +38,8 @@ export default defineConfig({
       { find: "@/lib/home/home-directory", replacement: at("./offline.ts") },
       { find: "@/mobile/src/study-listening", replacement: at("./listening.ts") },
       { find: "./local-api", replacement: at("./offline.ts") },
+      { find: "./login", replacement: at("./offline.ts") },
+      { find: "./refresh-rights", replacement: at("./offline.ts") },
       { find: "../src/images", replacement: at("./offline.ts") },
       { find: "@/lib/kisho-study", replacement: at("../../shared/gated-kisho-study.ts") },
       { find: "./kisho-study", replacement: at("../../shared/gated-kisho-study.ts") },

@@ -20,6 +20,27 @@ for (const { slug, width, height } of devices) {
       });
       page.on("pageerror", error => console.error(scene, error));
       page.on("console", message => { if (message.type() === "error") console.error(scene, message.text()); });
+      const bundledHome = scene === "04-free" || scene === "07-catalog";
+      if (bundledHome) {
+        // Plain Chromium skips the native login observer. Exercise the iOS
+        // startup path with web storage and an unavailable Keychain instead.
+        await page.addInitScript(() => {
+          window.__ascCaptureLocal = true;
+          window.CapacitorCustomPlatform = { name: "ios" };
+          window.Capacitor = {
+            PluginHeaders: [
+              { name: "TrackingTransparency", methods: [{ name: "prepare", rtype: "promise" }] },
+              { name: "DeviceProtection", methods: [{ name: "getLogin", rtype: "promise" }] },
+              { name: "CapacitorHttp", methods: [{ name: "get", rtype: "promise" }, { name: "request", rtype: "promise" }] },
+            ],
+            async nativePromise(plugin, method) {
+              if (plugin === "TrackingTransparency" && method === "prepare") return { enabled: false };
+              window.unexpectedNativeCall = plugin + "." + method;
+              throw new Error(window.unexpectedNativeCall);
+            },
+          };
+        });
+      }
       await page.route("**/*", route => {
         const url = new URL(route.request().url());
         const path = resolve(root, "." + url.pathname);
@@ -34,6 +55,13 @@ for (const { slug, width, height } of devices) {
         html.dataset.scene = name;
       }, scene);
       await page.waitForSelector("html[data-ready],html[data-failed]", { timeout: 30000 });
+      if (bundledHome) {
+        const unexpected = await page.evaluate(() => {
+          if (window.Capacitor.getPlatform() !== "ios") throw new Error("Expected iOS startup");
+          return window.unexpectedNativeCall;
+        });
+        if (unexpected) throw new Error(scene + " called " + unexpected);
+      }
       if (await page.getAttribute("html", "data-ready") !== scene) throw new Error("Scene failed: " + scene);
       const path = join(output, scene + "-" + slug + ".png");
       await page.screenshot({ path, animations: "disabled" });
