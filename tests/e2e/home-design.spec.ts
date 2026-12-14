@@ -93,7 +93,7 @@ test("search accepts surrounding spaces and announces matching results", async (
   await page.goto("/");
   const search = page.getByRole("searchbox", { name: "資格名・略称で検索" });
   await search.fill("　ITパスポート　");
-  await expect(page.getByRole("status")).toHaveText("検索結果 1件");
+  await expect(page.getByRole("status").filter({ hasText: "検索結果" })).toHaveText("検索結果 1件");
   await expect(page.locator("#home-qualification-results").getByRole("link")).toHaveCount(1);
   await search.fill("　　");
   await expect(page.getByRole("heading", { name: "試験が近い資格" })).toBeVisible();
