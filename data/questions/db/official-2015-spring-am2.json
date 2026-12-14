@@ -1,0 +1,978 @@
+[
+  {
+    "id": "db-2015h-am2-q1",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 1,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "3層スキーマ"
+    ],
+    "difficulty": 3,
+    "question": "データベースの3層スキーマアーキテクチャに関する記述として，適切なものはどれか。",
+    "choices": {
+      "ア": "概念スキーマは，内部スキーマと外部スキーマの間に位置し，エンティティやデータ項目相互の関係に関する情報をもつ。",
+      "イ": "外部スキーマは，概念スキーマをコンピュータ上に具体的に実現させるための記述であり，データベースに対して，ただ一つ存在する。",
+      "ウ": "サブスキーマは，複数のデータベースを結合した内部スキーマの一部を表す。",
+      "エ": "内部スキーマは，個々のプログラム又はユーザの立場から見たデータベースの記述である。"
+    },
+    "answer": "ア",
+    "explanation": "3層の中央にある概念スキーマは、データベース全体の論理構造を定義します。例えば、顧客と注文の項目や、どの顧客が注文したかを表す関係を定義します。外部スキーマは利用者ごとの見え方を、内部スキーマはファイルや索引などの物理的な格納方法を定義します。",
+    "choiceExplanations": {
+      "ア": "概念スキーマには、データモデル上のエンティティ、属性、相互の関連が定義されます。外部スキーマと内部スキーマの間にある論理構造です。",
+      "イ": "論理構造をコンピュータ上で実現する格納方式は内部スキーマで記述します。外部スキーマは業務や利用者ごとに複数定義できます。",
+      "ウ": "サブスキーマは、プログラムや利用者に見せる外部スキーマを指します。対象業務に必要なデータの見え方を記述し、物理的な格納構造には依存しません。",
+      "エ": "利用者やプログラムごとの見え方を記述するのは外部スキーマです。内部スキーマはデータの配置やアクセス経路などを記述します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=3",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問1」。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q2",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "SQLでの期首残高と取引集計"
+    ],
+    "difficulty": 3,
+    "question": "図のデータモデルは会計取引の仕訳を表現している。“移動”がリンクする“勘定”の残高を増やす場合は金額の符号を正に，減らす場合は負にすることで，貸借平均の原理を表現する。このモデルに基づき，“勘定”表，“会計取引”表，“移動”表を定義した。勘定科目“現金”の2015年4月30日における残高を導出するためのSQL文はどれか。ここで，モデルの表記にはUMLを用い，各表の主キーは「主キー」欄に示す。また，“会計取引”表には今期分のデータだけが保持される。\n\nデータモデル\n\n| クラス | 属性 |\n| --- | --- |\n| 勘定 | 勘定科目，期首残高，/残高 |\n| 会計取引 | 取引番号，取引日 |\n| 移動（関連クラス） | 金額 |\n\n勘定（2..*） ─ （*）会計取引。この関連に関連クラス「移動」が付く。\n\n制約：一つの会計取引につながる移動の金額の和はゼロであること。\n\n| 表 | 列 | 主キー |\n| --- | --- | --- |\n| 勘定 | 勘定科目，期首残高 | 勘定科目 |\n| 会計取引 | 取引番号，取引日 | 取引番号 |\n| 移動 | 勘定科目，取引番号，金額 | 勘定科目，取引番号 |",
+    "choices": {
+      "ア": "```sql\nSELECT SUM(金額) AS 残高 FROM 勘定, 移動, 会計取引\nWHERE 勘定.勘定科目 = 移動.勘定科目 AND\n  会計取引.取引番号 = 移動.取引番号 AND\n  勘定.勘定科目 = '現金' AND\n  取引日 <= '2015-04-30'\n```",
+      "イ": "```sql\nSELECT 期首残高 + SUM(金額) AS 残高 FROM 勘定, 移動, 会計取引\nWHERE 勘定.勘定科目 = 移動.勘定科目 AND\n  会計取引.取引番号 = 移動.取引番号 AND\n  勘定.勘定科目 = '現金' AND\n  取引日 <= '2015-04-30'\nGROUP BY 勘定.勘定科目, 期首残高\n```",
+      "ウ": "```sql\nSELECT 残高 FROM 勘定, 移動, 会計取引\nWHERE 勘定.勘定科目 = '現金' AND\n  取引日 <= '2015-04-30'\n```",
+      "エ": "```sql\nSELECT 残高 FROM 勘定, 移動, 会計取引\nWHERE 勘定.勘定科目 = 移動.勘定科目 AND\n  勘定.勘定科目 = '現金' AND\n  取引日 <= '2015-04-30'\n```"
+    },
+    "answer": "イ",
+    "explanation": "移動表で勘定科目と取引番号を結び、取引日が4月30日以前の現金の移動だけを集計します。金額は増加を正、減少を負で表すので、合計した増減を期首残高に加えると指定日の残高が得られます。",
+    "choiceExplanations": {
+      "ア": "取引の絞り方は合っていますが、SUM(金額)が示すのは期首からの増減です。残高には期首残高が必要です。",
+      "イ": "二つのキーで現金の対応取引を結合し、指定日までの金額を合計して期首残高に加えています。",
+      "ウ": "残高は図の導出属性であり、定義された表の列にはありません。さらに移動と取引の結合条件がないため、対応する仕訳を特定できません。",
+      "エ": "勘定科目は移動と対応しますが、移動の取引番号と会計取引が結合されていません。残高を計算する式もありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=4",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問2」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q3",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "候補キーと属性閉包"
+    ],
+    "difficulty": 3,
+    "question": "関係Rは属性{A, B, C, D, E}から成り，関数従属 A→{B, C}，{C, D}→E が成立する。これらの関数従属から決定できるRの候補キーはどれか。",
+    "choices": {
+      "ア": "{A, C}",
+      "イ": "{A, C, D}",
+      "ウ": "{A, D}",
+      "エ": "{C, D}"
+    },
+    "answer": "ウ",
+    "explanation": "AからBとCが定まり、CとDからEも定まります。したがって{A, D}の属性閉包は{A, B, C, D, E}です。AだけではDが、DだけではAが定まらないので、この組は最小です。",
+    "choiceExplanations": {
+      "ア": "AからCを得られますが、Dを右辺にもつ従属性がありません。DがないためEも得られません。",
+      "イ": "全属性は決まりますが、CはAから得られます。Cを取り除いた{A, D}だけで十分なので、候補キーの最小性を満たしません。",
+      "ウ": "AでBとCを求め、CとDを使ってEを求められます。AとDはどちらも与えられた従属性の右辺に現れないので省けません。",
+      "エ": "CとDからEは求められますが、Aを得られず、Aから決まるBも得られません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=5",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問3」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q4",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "UMLの関連を構成する属性"
+    ],
+    "difficulty": 3,
+    "question": "UMLを用いて記述したデータモデルにおいて，“受講”クラスの属性として，適切なものはどれか。\n\n| 関連 | 受講側の多重度 | 相手側の多重度 |\n| --- | --- | --- |\n| 受講 ─ 学期 | * | 1 |\n| 受講 ─ 授業科目 | * | 1 |\n| 受講 ─ 学生 | * | 1 |",
+    "choices": {
+      "ア": "学期名",
+      "イ": "科目名",
+      "ウ": "氏名",
+      "エ": "成績"
+    },
+    "answer": "エ",
+    "explanation": "図の受講1件は、ある学生がある学期にある科目を受講したことを表します。成績は、この学生・学期・授業科目の組合せで決まります。同じ学生であっても学期や科目が違えば成績は別なので、受講の属性です。",
+    "choiceExplanations": {
+      "ア": "同じ学期なら、学生や授業科目を問わず学期名が同じです。学期の属性に置けます。",
+      "イ": "科目名は授業科目を特定すれば決まります。同じ科目の受講が何件あっても学期や学生には依存しません。",
+      "ウ": "氏名は学生を特定すれば分かり、学期と科目の情報を必要としません。",
+      "エ": "ある学生がある学期にある授業科目で得た評価なので、三つを対応付ける受講で管理します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=5",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問4」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q5",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 5,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "トランザクションログ"
+    ],
+    "difficulty": 3,
+    "question": "DBMSが取得するログに関する記述として，適切なものはどれか。",
+    "choices": {
+      "ア": "トランザクションの取消しに備えて，データベースの更新されたページに対する更新後情報を取得する。",
+      "イ": "媒体障害からの復旧に備えて，データベースの更新されたページに対する更新前情報を取得する。",
+      "ウ": "ロールバック後のトランザクション再実行に備えて，データベースの更新されたページに対する更新後情報を取得する。",
+      "エ": "ロールフォワードに備えて，データベースの更新されたページに対する更新後情報を取得する。"
+    },
+    "answer": "エ",
+    "explanation": "ロールフォワードは、障害の前に確定していた更新を、復旧の基点にもう一度適用する操作です。例えばバックアップ復元時点の値が10、確定更新後の値が12なら、更新後情報を使って12を復元します。",
+    "choiceExplanations": {
+      "ア": "取消しでは更新前の値に戻すので、必要なのは更新前情報です。",
+      "イ": "媒体障害からの復旧ではバックアップを戻し、その後の確定更新を更新後情報で反映します。更新前情報だけでは最新の確定状態に進めません。",
+      "ウ": "ロールバックした処理を再試行する場合は、業務処理を実行し直します。取り消した処理の更新後情報をそのまま復旧で反映することはできません。",
+      "エ": "確定済みの変更を復旧時にやり直すには、その変更がどの状態に更新したかを記録しておく必要があります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=5",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問5」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q6",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 6,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "第1正規形と部分関数従属"
+    ],
+    "difficulty": 3,
+    "question": "受注入力システムによって作成される次の表に関する記述のうち，適切なものはどれか。受注番号は受注ごとに新たに発行される番号であり，項番は1回の受注で商品コード別に連番で発行される番号である。なお，単価は商品コードによって一意に定まる。\n\n| 受注日 | 受注番号 | 得意先コード | 項番 | 商品コード | 数量 | 単価 |\n| --- | --- | --- | --- | --- | --- | --- |\n| 2015-03-05 | 995867 | 0256 | 1 | 20121 | 20 | 20,000 |\n| 2015-03-05 | 995867 | 0256 | 2 | 24005 | 10 | 15,000 |\n| 2015-03-05 | 995867 | 0256 | 3 | 28007 | 5 | 5,000 |",
+    "choices": {
+      "ア": "正規化は行われていない。",
+      "イ": "第1正規形まで正規化されている。",
+      "ウ": "第2正規形まで正規化されている。",
+      "エ": "第3正規形まで正規化されている。"
+    },
+    "answer": "イ",
+    "explanation": "表では各セルに値が一つずつ入るので第1正規形です。受注番号と項番の組は明細を識別しますが、受注日や得意先コードは受注番号だけで決まります。非キー属性が候補キーの一部に従属しているため、第2正規形には達していません。",
+    "choiceExplanations": {
+      "ア": "商品ごとに明細行を分けており、一つのセルに複数の商品を並べる繰返し項目がありません。",
+      "イ": "値は単一で、受注日などには受注番号への部分関数従属があります。この二つが第1正規形止まりの根拠です。",
+      "ウ": "受注日や得意先コードを決めるのに項番は不要です。こうした部分関数従属が残る表は第2正規形の条件を満たしません。",
+      "エ": "部分関数従属が残るうえ、単価は商品コードで決まります。受注・明細・商品で異なる粒度の情報を分ける必要があります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=6",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問6」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q7",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "SQLの集計とHAVING"
+    ],
+    "difficulty": 3,
+    "question": "過去3年分の記録を保存している“試験結果”表から，2014年度の平均点数が600点以上となったクラスのクラス名と平均点数の一覧を取得するSQL文はどれか。\n\n試験結果（学生番号，受験年月日，点数，クラス名）\n\n主キーは学生番号と受験年月日。",
+    "choices": {
+      "ア": "```sql\nSELECT クラス名, AVG(点数) FROM 試験結果\nGROUP BY クラス名 HAVING AVG(点数) >= 600\n```",
+      "イ": "```sql\nSELECT クラス名, AVG(点数) FROM 試験結果\nWHERE 受験年月日 BETWEEN '2014-04-01' AND '2015-03-31'\nGROUP BY クラス名 HAVING AVG(点数) >= 600\n```",
+      "ウ": "```sql\nSELECT クラス名, AVG(点数) FROM 試験結果\nWHERE 受験年月日 BETWEEN '2014-04-01' AND '2015-03-31'\nGROUP BY クラス名 HAVING 点数 >= 600\n```",
+      "エ": "```sql\nSELECT クラス名, AVG(点数) FROM 試験結果\nWHERE 点数 >= 600\nGROUP BY クラス名\nHAVING (MAX(受験年月日)\n  BETWEEN '2014-04-01' AND '2015-03-31')\n```"
+    },
+    "answer": "イ",
+    "explanation": "まずWHEREで2014年4月1日から2015年3月31日までの受験記録を残します。次にGROUP BY クラス名でまとめ、HAVING AVG(点数) >= 600で平均が条件を満たすクラスを選びます。",
+    "choiceExplanations": {
+      "ア": "日付条件がないため、集計に2014年度以外の記録も混ざります。",
+      "イ": "年度は個々の記録を選ぶ条件、平均600点以上はクラス単位の条件です。WHEREとHAVINGにそれぞれ置くと両方を満たします。",
+      "ウ": "クラス内に複数の点数があるため、集計していない点数列一つでクラス平均を評価できません。",
+      "エ": "WHEREで600点未満の個別記録を外すと、平均が実際より高くなり得ます。さらにMAXによる日付条件では集計対象の各記録を2014年度に限定できません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=7",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問7」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q8",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "自己結合と左外部結合"
+    ],
+    "difficulty": 3,
+    "question": "“社員取得資格”表に対し，SQL文を実行して結果を得た。SQL文のaに入る字句はどれか。\n\n社員取得資格\n\n| 社員コード | 資格 |\n| --- | --- |\n| S001 | FE |\n| S001 | AP |\n| S001 | DB |\n| S002 | FE |\n| S002 | SM |\n| S003 | FE |\n| S004 | AP |\n| S005 | NULL |\n\n結果\n\n| 社員コード | 資格1 | 資格2 |\n| --- | --- | --- |\n| S001 | FE | AP |\n| S002 | FE | NULL |\n| S003 | FE | NULL |\n\nSQL文\n\n```sql\nSELECT C1.社員コード, C1.資格 AS 資格1, C2.資格 AS 資格2\nFROM 社員取得資格 C1 LEFT OUTER JOIN 社員取得資格 C2\na\n```",
+    "choices": {
+      "ア": "```sql\nON C1.社員コード = C2.社員コード\n  AND C1.資格 = 'FE' AND C2.資格 = 'AP'\nWHERE C1.資格 = 'FE'\n```",
+      "イ": "```sql\nON C1.社員コード = C2.社員コード\n  AND C1.資格 = 'FE' AND C2.資格 = 'AP'\nWHERE C1.資格 IS NOT NULL\n```",
+      "ウ": "```sql\nON C1.社員コード = C2.社員コード\n  AND C1.資格 = 'FE' AND C2.資格 = 'AP'\nWHERE C2.資格 = 'AP'\n```",
+      "エ": "```sql\nON C1.社員コード = C2.社員コード\nWHERE C1.資格 = 'FE' AND C2.資格 = 'AP'\n```"
+    },
+    "answer": "ア",
+    "explanation": "FEの行を左側から選び、同じ社員のAPを右側の結合条件に指定します。左外部結合ではAPがない場合も左側のFEの行が残り、資格2がNULLになります。S002とS003も結果に含まれるのはこのためです。",
+    "choiceExplanations": {
+      "ア": "左側をWHEREでFEに絞り、右側のAPをONで照合します。右側に一致がない社員も資格2がNULLの行として残ります。",
+      "イ": "左側にはFE以外の資格が入った行も残ります。例えばS004のAP行はNULLでないので、結合相手がない状態で結果に混ざります。",
+      "ウ": "結合後に右側がAPの行だけを残すため、資格2がNULLのS002とS003が除外されます。",
+      "エ": "右側のAP条件をWHEREに置くと、同じ社員にAPがないときに左側のFE行を保持できません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=8",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問8」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q9",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "関係代数の除算"
+    ],
+    "difficulty": 3,
+    "question": "関係RとSにおいて，R÷Sの関係演算結果として，適切なものはどれか。ここで，÷は除算を表す。\n\n関係R\n\n| 店 | 商品 |\n| --- | --- |\n| A | a |\n| A | b |\n| B | a |\n| B | b |\n| B | c |\n| C | c |\n| D | c |\n| D | d |\n| E | d |\n| E | e |\n\n関係S\n\n| 商品 |\n| --- |\n| a |\n| b |\n| c |",
+    "choices": {
+      "ア": "| 店 |\n| --- |\n| A |\n| A |\n| B |\n| B |\n| B |\n| C |\n| D |",
+      "イ": "| 店 |\n| --- |\n| A |\n| B |\n| C |\n| D |",
+      "ウ": "| 店 |\n| --- |\n| B |",
+      "エ": "| 店 |\n| --- |\n| E |"
+    },
+    "answer": "ウ",
+    "explanation": "R÷Sは、Sの全商品について、その店との組がRに存在する店を集めます。Bにはa・b・cがそろいます。Aにはcがなく、C・Dにはaとbがなく、Eにも必要な商品がそろわないので、結果はBの1行です。",
+    "choiceExplanations": {
+      "ア": "Sのいずれかの商品を取り扱う行から店を取り出した形です。商品がすべてそろうという条件がなく、重複も残っています。",
+      "イ": "重複はありませんが、A・C・DはSの全商品を扱っていません。「一つでもある」と「すべてある」を区別します。",
+      "ウ": "Bと各商品a・b・cの組がすべてRに含まれます。この条件を満たす店はBだけです。",
+      "エ": "Eが扱う商品はdとeです。Sの商品をすべて扱うという除算の条件を満たしません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=9",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問9」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q10",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 10,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "等結合"
+    ],
+    "difficulty": 3,
+    "question": "“商品”表と“納品”表を商品番号で等結合した結果はどれか。\n\n商品\n\n| 商品番号 | 商品名 | 価格 |\n| --- | --- | --- |\n| S01 | ボールペン | 150 |\n| S02 | 消しゴム | 80 |\n| S03 | クリップ | 200 |\n\n納品\n\n| 商品番号 | 顧客番号 | 納品数 |\n| --- | --- | --- |\n| S01 | C01 | 10 |\n| S01 | C02 | 30 |\n| S02 | C02 | 20 |\n| S02 | C03 | 40 |\n| S03 | C03 | 60 |",
+    "choices": {
+      "ア": "| 商品番号 | 商品名 | 価格 | 顧客番号 | 納品数 |\n| --- | --- | --- | --- | --- |\n| S01 | ボールペン | 150 | C01 | 10 |\n| S02 | 消しゴム | 80 | C02 | 20 |\n| S03 | クリップ | 200 | C03 | 60 |",
+      "イ": "| 商品番号 | 商品名 | 価格 | 商品番号 | 顧客番号 | 納品数 |\n| --- | --- | --- | --- | --- | --- |\n| S01 | ボールペン | 150 | S01 | C01 | 10 |\n| S02 | 消しゴム | 80 | S02 | C02 | 20 |\n| S03 | クリップ | 200 | S03 | C03 | 60 |",
+      "ウ": "| 商品番号 | 商品名 | 価格 | 顧客番号 | 納品数 |\n| --- | --- | --- | --- | --- |\n| S01 | ボールペン | 150 | C01 | 10 |\n| S01 | ボールペン | 150 | C02 | 30 |\n| S02 | 消しゴム | 80 | C02 | 20 |\n| S02 | 消しゴム | 80 | C03 | 40 |\n| S03 | クリップ | 200 | C03 | 60 |",
+      "エ": "| 商品番号 | 商品名 | 価格 | 商品番号 | 顧客番号 | 納品数 |\n| --- | --- | --- | --- | --- | --- |\n| S01 | ボールペン | 150 | S01 | C01 | 10 |\n| S01 | ボールペン | 150 | S01 | C02 | 30 |\n| S02 | 消しゴム | 80 | S02 | C02 | 20 |\n| S02 | 消しゴム | 80 | S02 | C03 | 40 |\n| S03 | クリップ | 200 | S03 | C03 | 60 |"
+    },
+    "answer": "エ",
+    "explanation": "等結合では、両表の商品番号が等しい行の組を列挙します。納品はS01が2件、S02が2件、S03が1件なので、結果は5行です。等結合の結果には両表の商品番号列を残します。共通列を1本にまとめる結果は自然結合に相当します。",
+    "choiceExplanations": {
+      "ア": "同じ商品番号への2件目の納品が省かれ、S01→C02とS02→C03の組がありません。商品番号列も一つにまとめています。",
+      "イ": "両側の商品番号を保持していますが、納品表では一つの商品に複数の行が一致するため、3行では足りません。",
+      "ウ": "一致する行はすべて含まれますが、両表の商品番号を1列にまとめています。これは自然結合の出力です。",
+      "エ": "結合条件に一致する5件をすべて取り出し、商品表と納品表の商品番号をそれぞれ保持しています。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=10",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問10」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q11",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 11,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "相関副問合せとNOT EXISTS"
+    ],
+    "difficulty": 3,
+    "question": "庭に訪れた野鳥の数を記録する“観測”表がある。観測のたびに通番を振り，鳥名と観測数を記録している。AVG関数を用いて鳥名別に野鳥の観測数の平均値を得るために，一度でも訪れた野鳥については，観測されなかったときの観測数を0とするデータを明示的に挿入する。SQL文のaに入る句はどれか。ここで，通番は初回を1として，観測のタイミングごとにカウントアップされる。\n\n```sql\nCREATE TABLE 観測 (\n    通番 INTEGER,\n    鳥名 CHAR(20),\n    観測数 INTEGER,\n    PRIMARY KEY (通番, 鳥名))\n\nINSERT INTO 観測\n    SELECT DISTINCT obs1.通番, obs2.鳥名, 0\n    FROM 観測 AS obs1, 観測 AS obs2\n    WHERE NOT EXISTS (\n        SELECT * FROM 観測 AS obs3\n        WHERE a\n          AND obs2.鳥名 = obs3.鳥名)\n```",
+    "choices": {
+      "ア": "obs1.通番 = obs1.通番",
+      "イ": "obs1.通番 = obs2.通番",
+      "ウ": "obs1.通番 = obs3.通番",
+      "エ": "obs2.通番 = obs3.通番"
+    },
+    "answer": "ウ",
+    "explanation": "挿入する候補は、obs1の通番とobs2の鳥名の組です。副問合せでobs3の通番と鳥名をそれぞれ比較し、その組が既に存在するかを調べます。NOT EXISTSにより、まだない組だけに観測数0が入ります。",
+    "choiceExplanations": {
+      "ア": "obs3の通番を比較していないので、同じ鳥が別の回に一度でも出ているだけで候補を除外してしまいます。",
+      "イ": "外側の二つの通番を比べても、obs3に挿入予定の通番と鳥名の組があるかは分かりません。",
+      "ウ": "挿入予定の通番はobs1から、鳥名はobs2から取ります。obs3の両列と対応させることで主キーの重複を避けられます。",
+      "エ": "obs2の通番は鳥名を取り出した元の行の通番です。挿入予定のobs1の通番と異なる回を検査してしまいます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=11",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問11」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q12",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 12,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "分散トランザクションの2相コミット"
+    ],
+    "difficulty": 3,
+    "question": "分散データベースのトランザクションは複数のサブトランザクションに分割され，複数のサイトで実行される。このとき，トランザクションのコミット制御に関する記述のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "2相コミットでは，サブトランザクションが実行される全てのサイトからコミット了承応答が主サイトに届いても，主サイトはサブトランザクションごとにコミット又はロールバックの異なる指示をする場合がある。",
+      "イ": "2相コミットを用いても，サブトランザクションが実行されるサイトに主サイトの指示が届かず，サブトランザクションをコミットすべきかロールバックすべきか分からない場合がある。",
+      "ウ": "2相コミットを用いると，サブトランザクションがロールバックされてもトランザクションがコミットされる場合がある。",
+      "エ": "集中型データベースのコミット制御である1相コミットで，個々のサイトが独自に分散データベースのコミットを行っても，サイト間のデータベースの一貫性は保証できる。"
+    },
+    "answer": "イ",
+    "explanation": "2相コミットでは、主サイトが参加サイトの可否を集めて全体の結果を決定し、次にその決定を通知します。了承を送った参加サイトは、障害でこの通知を受け取れないと、勝手に確定も取消しもできず、決定を確認するまで待ちます。",
+    "choiceExplanations": {
+      "ア": "2相コミットは分散処理の全体を同じ結果にそろえます。最終指示を参加サイトごとに変えると原子性が失われます。",
+      "イ": "了承した参加サイトでも、主サイトが他の応答を受けて最終的に何を決めたかは通知が届くまで分かりません。",
+      "ウ": "ある参加サイトが確定できなければ、処理全体を取り消すのが原子性を守る動作です。",
+      "エ": "独立に判断すると、あるサイトが確定し、別のサイトが取り消す事態が起こり得ます。これでは全体の一貫性を保証できません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=12",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問12」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q13",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 13,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "2相ロック"
+    ],
+    "difficulty": 3,
+    "question": "2相ロック方式を用いたトランザクションの同時実行制御に関する記述のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "全てのトランザクションが直列に制御され，デッドロックが発生することはない。",
+      "イ": "トランザクションのコミット順序は，トランザクション開始の時刻順となるように制御される。",
+      "ウ": "トランザクションは，自分が獲得したロックを全て解除した後にだけ，コミット操作を実行できる。",
+      "エ": "トランザクションは，必要なロック獲得命令を全て実行した後にだけ，ロック解除命令を実行できる。"
+    },
+    "answer": "エ",
+    "explanation": "通常の2相ロックでは、ロックを取得する成長相と、取得済みロックを解放する縮退相を設けます。一つでもロックを解放した後には、新規のロックは取得できません。",
+    "choiceExplanations": {
+      "ア": "結果をある直列順序と等価にできますが、実行そのものは並行します。相互に相手のロックを待つデッドロックも起こり得ます。",
+      "イ": "2相ロックが制約するのはロックの取得と解放の順序です。開始が早い処理でも、待ちがあれば後でコミットすることがあります。",
+      "ウ": "2相ロックの定義には全ロックを解放してからコミットするという条件はありません。厳密2相ロックでは排他ロックを処理の終了まで保持します。",
+      "エ": "最初のロック解放が縮退相の開始です。それ以降に必要になるロックまで、成長相で取得を済ませておく必要があります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=12",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問13」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q14",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 14,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "チェックポイントと障害回復"
+    ],
+    "difficulty": 3,
+    "question": "DBMSをシステム障害発生後に再立上げするとき，ロールフォワードすべきトランザクションとロールバックすべきトランザクションの組合せとして，適切なものはどれか。ここで，トランザクションの中で実行される処理内容は次のとおりとする。\n\n| トランザクション | データベースに対するRead回数とWrite回数 |\n| --- | --- |\n| T1, T2 | Read 10, Write 20 |\n| T3, T4 | Read 100 |\n| T5, T6 | Read 20, Write 10 |\n\n時間軸の図の内容\n\n| トランザクション | 実行開始 | 終了・コミット状況 |\n| --- | --- | --- |\n| T1 | チェックポイント前 | チェックポイント前にコミット |\n| T2 | チェックポイント前 | チェックポイント後・障害発生前にコミット |\n| T3 | チェックポイント後 | 障害発生時点で未コミット |\n| T4 | チェックポイント前 | 障害発生時点で未コミット |\n| T5 | チェックポイント後 | 障害発生前にコミット |\n| T6 | チェックポイント後 | 障害発生時点で未コミット |",
+    "choices": {
+      "ア": "ロールフォワード：T2, T5 ／ ロールバック：T6",
+      "イ": "ロールフォワード：T2, T5 ／ ロールバック：T3, T6",
+      "ウ": "ロールフォワード：T1, T2, T5 ／ ロールバック：T6",
+      "エ": "ロールフォワード：T1, T2, T5 ／ ロールバック：T3, T6"
+    },
+    "answer": "ア",
+    "explanation": "T2とT5はチェックポイント後にコミット済みの書込みを行ったため、ログから更新を再適用します。T6は書込みがあり、障害発生時点で未コミットなので更新を取り消します。T1はチェックポイント前にコミット済みで、T3とT4は読取り専用です。",
+    "choiceExplanations": {
+      "ア": "確定済みの更新T2・T5をやり直し、未確定の更新T6を取り消します。",
+      "イ": "T3には読取りしかありません。未コミットでも、取り消すデータの更新はありません。",
+      "ウ": "T1はチェックポイントより前に終了・コミットしているため、この問題で指定されたチェックポイントでの回復ではやり直しません。",
+      "エ": "やり直し対象に不要なT1を含み、取り消し対象にも更新のないT3を含めています。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=13",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問14」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q15",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 15,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "B+木とビットマップインデックス"
+    ],
+    "difficulty": 3,
+    "question": "B⁺木インデックスとビットマップインデックスを比較した説明のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "ANDやOR操作だけで行える検索はB+木インデックスの方が有効である。",
+      "イ": "BETWEENを用いた範囲指定検索はビットマップインデックスの方が有効である。",
+      "ウ": "NOTを用いた否定検索はB+木インデックスの方が有効である。",
+      "エ": "少数の異なる値をもつ列への検索はビットマップインデックスの方が有効である。"
+    },
+    "answer": "エ",
+    "explanation": "ビットマップインデックスでは値ごとに、どの行がその値を持つかをビット列で記録します。状態コードのように値の種類が少ない列ではビット列の本数が少なく、ANDやORなどで条件を効率よく組み合わせられます。",
+    "choiceExplanations": {
+      "ア": "条件に合う行を表すビット列どうしのAND、ORは、ビットマップが直接処理できる操作です。",
+      "イ": "B+木では葉にキーが順番に並ぶため、下限のキーを探索してから上限までたどる範囲指定に向いています。",
+      "ウ": "ビットマップでは対象の値を表すビット列から、否定条件に合う行をビット演算で求められます。",
+      "エ": "異なる値が少ないほど必要なビット列が少なくなります。少数種類の状態や区分の検索に使いやすい構造です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=14",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問15」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q16",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "ダーティリード"
+    ],
+    "difficulty": 3,
+    "question": "二つのトランザクションが，同じデータに対して，更新，参照を行うときに発生し得るダーティリードの事象を記述したものはどれか。",
+    "choices": {
+      "ア": "トランザクションAがある検索条件を満たすある表の行の集合を参照した。次に，トランザクションBがトランザクションAと同じ検索条件を満たす新しい行を挿入しコミットした。その後，トランザクションAが同じ検索条件で再度参照すると，以前には存在しなかった行が出現した。",
+      "イ": "トランザクションAがある表の行の列を参照した。次に，トランザクションBがその列の値を更新しコミットした。その後，トランザクションAがその列を再度参照すると，以前の値と異なった。",
+      "ウ": "二つのトランザクションがそれぞれ2相ロックをかけ，デッドロックを起こした。",
+      "エ": "まだコミットしていないトランザクションAの更新後データをトランザクションBが参照した。その後，更新後データはロールバックされた。"
+    },
+    "answer": "エ",
+    "explanation": "ダーティリードは他の処理の未確定な変更を読んでしまう現象です。変更元がロールバックすると、読み手はデータベースに確定しなかった値を使って判断したことになります。",
+    "choiceExplanations": {
+      "ア": "同じ条件の再検索で、確定済みの新しい行が現れるファントムリードです。",
+      "イ": "同じ行を再読したときに他の処理による確定済みの変更が見えるので、非反復読みに当たります。",
+      "ウ": "互いが相手のロック解放を待つ現象です。未コミットの値を読む状況とは異なります。",
+      "エ": "Aの変更が確定する前にBが読み、Aはその値を取り消しています。Bには確定しなかった値が見えています。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=14",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問16」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q17",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 17,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "入れ子ループ結合"
+    ],
+    "difficulty": 3,
+    "question": "関係データベースにおいて，タプル数nの表二つに対する結合操作を，入れ子ループ法によって実行する場合の計算量はどれか。",
+    "choices": {
+      "ア": "O(2n)",
+      "イ": "O(log n)",
+      "ウ": "O(n²)",
+      "エ": "O(n log n)"
+    },
+    "answer": "ウ",
+    "explanation": "一方の表の1行ごとに、他方の表のn行すべてと結合条件を比べます。外側の反復がn回、内側の比較が毎回n回なので、比較はn×n回となります。",
+    "choiceExplanations": {
+      "ア": "2nは二つの表をそれぞれ1回ずつ走査するときの件数です。入れ子ループでは外側の各行に対して内側を走査します。",
+      "イ": "対数時間は探索範囲を順次絞るときに現れます。素朴な入れ子ループでは、内側の表を毎回全件調べます。",
+      "ウ": "二つの表から取り得る行の組はn×n通りです。その全組を比較するためO(n²)になります。",
+      "エ": "各行の結合相手を対数時間で探索できればn log nに近づきますが、この方法では毎回n件と照合します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=14",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問17」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14",
+    "isCalculation": true
+  },
+  {
+    "id": "db-2015h-am2-q18",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 18,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "NoSQLの結果整合性"
+    ],
+    "difficulty": 3,
+    "question": "インターネット販売などの巨大な取引データを高速に処理するために，NoSQLと呼ばれるデータ処理方式が使われることがある。その特性のうち結果整合性（Eventual Consistency）の説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "データを複製し，複数サイトに分散して保持するとき，コンシステントハッシング手法によって，時間帯別に格納先を固定する。",
+      "イ": "複数のクライアントからの更新要求が衝突する場合，ロック機構によってどちらかを待たせることで整合性を保つ。",
+      "ウ": "分散した複製サイト間で更新内容を厳密に同期させずに，同期の一時的な遅れを許容する。",
+      "エ": "分散した複製サイト間で更新内容を整合させるために，2相ロック方式を採用する。"
+    },
+    "answer": "ウ",
+    "explanation": "更新直後には、伝播が済んだ複製と、古い値を持つ複製が混在することがあります。更新が止まり伝播が完了すれば、各複製が同じ値に収束するのが結果整合性です。",
+    "choiceExplanations": {
+      "ア": "コンシステントハッシングは、ノードの増減によるデータの再配置を抑える割当て手法です。更新が各複製にいつ届くかは定めません。",
+      "イ": "ロックで処理を待たせるのは並行制御の方法です。結果整合性の特徴は、複製間で一時的に古い値を読める点です。",
+      "ウ": "更新を各複製に伝えるまでの遅れを許容します。新たな更新がなければ、伝播の完了後に内容がそろいます。",
+      "エ": "2相ロックはトランザクションのロック取得と解放を制御する方式です。複製の非同期な更新伝播を説明するものではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=15",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問18」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q19",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 19,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "データクレンジング"
+    ],
+    "difficulty": 3,
+    "question": "業務系のデータベースから抽出したデータをデータウェアハウスに格納するために，整合されたデータ属性やコード体系などに合うように変換及び修正を行う処理はどれか。",
+    "choices": {
+      "ア": "クラスタリング",
+      "イ": "スライシング",
+      "ウ": "ダイシング",
+      "エ": "データクレンジング"
+    },
+    "answer": "エ",
+    "explanation": "集約先で比較できるように、異なるデータ源の表記やコードをそろえ、欠損や重複、誤りを処理するのがデータクレンジングです。例えば、部門ごとに異なる都道府県コードを共通コードに変換してから格納します。",
+    "choiceExplanations": {
+      "ア": "クラスタリングは、データを特徴の似たグループにまとめる分析手法です。異なるコード体系を共通化する作業とは目的が異なります。",
+      "イ": "スライシングは、多次元データから特定の年や地域のように一つの条件で断面を取り出す分析操作です。",
+      "ウ": "ダイシングは、期間と地域などの条件を組み合わせ、多次元データの部分集合を取り出す分析操作です。",
+      "エ": "移行元にある表記揺れやコードの違いを、格納先の規則に従って修正する作業です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=15",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問19」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q20",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 20,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "AESの鍵長"
+    ],
+    "difficulty": 3,
+    "question": "米国NISTが制定した，AESにおける鍵長の条件はどれか。",
+    "choices": {
+      "ア": "128ビット，192ビット，256ビットから選択する。",
+      "イ": "256ビット未満で任意に指定する。",
+      "ウ": "暗号化処理単位のブロック長よりも32ビット長くする。",
+      "エ": "暗号化処理単位のブロック長よりも32ビット短くする。"
+    },
+    "answer": "ア",
+    "explanation": "AESのブロック長は128ビット固定で、鍵長には128、192、256ビットの三つがあります。AES-256は256ビットの鍵を使うAESで、ブロック長は128ビットのままです。",
+    "choiceExplanations": {
+      "ア": "三つの鍵長が仕様に定められており、いずれでもブロック長は128ビットです。",
+      "イ": "任意長ではありません。また、256ビットは使える鍵長の一つです。",
+      "ウ": "128＋32＝160ビットはAESの鍵長として定められていません。",
+      "エ": "128−32＝96ビットはAESの鍵長として定められていません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=15",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問20」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q21",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 21,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "クラウドの法的リスク"
+    ],
+    "difficulty": 3,
+    "question": "クラウドサービスにおける情報セキュリティ上のリスクを“ポリシ及び組織関連のリスク”，“技術関連のリスク”，及び“法的なリスク”に分類したとき，海外に設置されたデータセンタにデータが保管されることに起因するリスクのうち，“法的なリスク”に分類されるものはどれか。",
+    "choices": {
+      "ア": "データセンタが設置された国の法執行機関の命令を受けて，保管されたデータが開示されたり，ハードウェアが差し押さえられたりする。",
+      "イ": "ハイパーバイザの脆弱性によって，サービス運用妨害が引き起こされる。",
+      "ウ": "不具合によって，データセンタの他のテナントに情報が漏えいする。",
+      "エ": "利用料金が従量課金制であるので，様々な国から通信回線などのリソースを大量に消費する攻撃が行われ，経済的な損失を被る。"
+    },
+    "answer": "ア",
+    "explanation": "設問が問うのは、データを置いた場所に適用される法制度に由来するリスクです。現地の法執行機関の権限による開示や差押えがこれに当たります。",
+    "choiceExplanations": {
+      "ア": "法執行機関の命令によってデータ公開や設備の差押えが起こり得るという、管轄と法令に由来する例です。",
+      "イ": "仮想化を支えるソフトウェアの脆弱性がサービス停止につながる例で、原因は技術上の問題です。",
+      "ウ": "テナント間の分離が不具合で機能しなくなる例で、原因は技術上の問題です。",
+      "エ": "攻撃によって使用量が増え、従量課金の費用が増える例です。行政や司法の命令でデータを扱われる状況とは異なります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=16",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問21」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q22",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 22,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "内部割込みと外部割込み"
+    ],
+    "difficulty": 3,
+    "question": "外部割込みの要因となる事象として，適切なものはどれか。",
+    "choices": {
+      "ア": "アクセスしようとしたページが主記憶に存在しないので，ページフォールトが発生した。",
+      "イ": "システム管理命令を一般ユーザモードで実行しようとしたので，特権命令違反が発生した。",
+      "ウ": "数値演算命令を実行したときに，除数が小さ過ぎたので，演算オーバフローが発生した。",
+      "エ": "入出力動作が終了したので，DMAコントローラからプロセッサへの通知が発生した。"
+    },
+    "answer": "エ",
+    "explanation": "外部割込みは周辺装置など、実行中の命令とは別の要因から届く通知です。DMA転送が完了したときのコントローラからの通知は、実行中のプロセッサに対する外部割込みです。",
+    "choiceExplanations": {
+      "ア": "ページフォールトは、命令が主記憶にないページを参照したときに同期して起きる例外です。",
+      "イ": "現在の実行権限で許されない命令を実行しようとしたことが原因なので、命令に伴う内部割込みです。",
+      "ウ": "実行した演算命令の結果が表現可能範囲を超えたことが原因の例外です。",
+      "エ": "プロセッサの外で入出力を行うDMAコントローラが、動作完了を非同期に知らせます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=16",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問22」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q23",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "シェアードエブリシング"
+    ],
+    "difficulty": 3,
+    "question": "データベースサーバのクラスタリング技術に関する記述のうち，シェアードエブリシングを説明したものはどれか。",
+    "choices": {
+      "ア": "HA構成を用いたクラスタリングを行い，障害発生時には待機系のサーバに担当していたデータ範囲を引き継ぐことができる。",
+      "イ": "アクティブ－アクティブ構成によって負荷分散を行うことによって，サーバリソースの有効活用が可能となり，さらにデータが共有されているので，1台のサーバの障害発生時でも処理を継続することができる。",
+      "ウ": "サーバごとに管理する対象データが決まっているので，1台のサーバに障害が発生すると対象データを処理できなくなり，システム全体の可用性が低下する。",
+      "エ": "データを複数の磁気ディスクに分割配置し，さらにサーバと磁気ディスクが1対1に対応しているので，複数サーバを用いた並列処理が可能となる。"
+    },
+    "answer": "イ",
+    "explanation": "この設問でのシェアードエブリシングは、複数の稼働中サーバから同じデータを利用できる構成です。普段は稼働系どうしで負荷を分散し、1台が停止しても残るサーバは共有データを使って処理できます。",
+    "choiceExplanations": {
+      "ア": "障害時に待機系へ担当範囲を引き継ぐ構成です。通常時から複数の稼働系が同じデータにアクセスする説明ではありません。",
+      "イ": "サーバが共有データを処理するので、特定のサーバにデータを固定せず、負荷分散と処理の継続ができます。",
+      "ウ": "サーバごとに担当データが分かれています。全サーバで共通のデータにアクセスできる構成とは異なります。",
+      "エ": "サーバとディスクが1対1で、データも分割するため、各ノードが独立した資源を使うシェアードナッシングに当たります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=17",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問23」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q24",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 24,
+    "type": "multiple-choice",
+    "category": "ソフトウェア開発",
+    "topicTags": [
+      "ブローカパターン"
+    ],
+    "difficulty": 3,
+    "question": "アーキテクチャパターンのうち，ブローカの説明はどれか。",
+    "choices": {
+      "ア": "機能の中核部分と拡張部分を分離して，変更要求に対する拡張性を向上させる。",
+      "イ": "データストリームに対する一連の処理を，容易に追加又は削除できるように分割して，段階的に実施する。",
+      "ウ": "データの管理，利用者への情報表示，利用者からの入力と制御の三つのコンポーネントでGUIシステムを構成して，表示部分の変更に対して柔軟に対応する。",
+      "エ": "分散環境において，サービスの登録，検索，メッセージのやり取りを行い，クライアントとサーバの相互依存性を弱める。"
+    },
+    "answer": "エ",
+    "explanation": "ブローカはサービス提供側と利用側の仲介役です。クライアントはサービス名などでブローカに問い合わせ、登録されたサービスと通信できます。提供側の場所や接続方法の変更を各クライアントに直接反映する必要が減ります。",
+    "choiceExplanations": {
+      "ア": "中核と拡張を分離する説明はマイクロカーネルの考え方です。サービス探索を仲介する機構の説明ではありません。",
+      "イ": "処理を段に分割してデータを引き渡すパイプ＆フィルタに当たります。",
+      "ウ": "データ、表示、制御を分けるモデル・ビュー・コントローラ（MVC）の説明です。",
+      "エ": "ブローカがサービス発見とメッセージの仲介を担当するため、利用側と提供側を個別に結び付ける必要が減ります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=17",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問24」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2015h-am2-q25",
+    "exam": "db",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 25,
+    "type": "multiple-choice",
+    "category": "ソフトウェア開発",
+    "topicTags": [
+      "マッシュアップ"
+    ],
+    "difficulty": 3,
+    "question": "マッシュアップを利用してWebコンテンツを表示している例として，最も適切なものはどれか。",
+    "choices": {
+      "ア": "Webブラウザにプラグインを組み込み，動画やアニメーションを表示する。",
+      "イ": "地図上のカーソル移動に伴い，Webページを切り替えずにスクロール表示する。",
+      "ウ": "鉄道経路の探索結果上に，各鉄道会社のWebページへのリンクを表示する。",
+      "エ": "店舗案内のWebページ上に，他のサイトが提供する地図検索機能を利用して出力された情報を表示する。"
+    },
+    "answer": "エ",
+    "explanation": "マッシュアップは、外部サービスのデータや機能を自分のサービスの情報と組み合わせて提示する手法です。他サイトの地図を取得し、店舗の情報と一緒に同じページで使えるようにする例が当てはまります。",
+    "choiceExplanations": {
+      "ア": "プラグインを入れるとブラウザで扱える形式が増えますが、この例では複数のWebサービスの情報を組み合わせていません。",
+      "イ": "同じページ内での地図の操作方法です。スクロール時にページ全体を切り替えるかどうかは、マッシュアップの条件とは関係ありません。",
+      "ウ": "リンクは利用者を他サイトに移動させる仕組みです。鉄道会社のデータや機能を探索結果の表示に組み込む説明がありません。",
+      "エ": "自サイトの店舗案内に別サイトの地図検索結果を取り込み、二つの情報を一つの画面で提供しています。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_qs.pdf#page=18",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_db_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「データベーススペシャリスト試験 2015年度春期 午前II 問25」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  }
+]

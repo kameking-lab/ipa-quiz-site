@@ -27,6 +27,14 @@ import official2016SpringAm2 from "./official-2016-spring-am2.json";
 import official2017SpringPm2 from "./official-2017-spring-pm2.json";
 import official2016SpringPm2 from "./official-2016-spring-pm2.json";
 
+import official2011SpringAm1 from "./official-2011-spring-am1.json";
+import official2012SpringAm1 from "./official-2012-spring-am1.json";
+import official2013SpringAm1 from "./official-2013-spring-am1.json";
+import official2014SpringAm1 from "./official-2014-spring-am1.json";
+import official2015SpringAm2 from "./official-2015-spring-am2.json";
+import official2015SpringPm1 from "./official-2015-spring-pm1.json";
+import official2015SpringPm2 from "./official-2015-spring-pm2.json";
+
 import { applyIpaCorrections } from "../corrections";
 
 
@@ -99,4 +107,11 @@ export const DB_QUESTIONS: Question[] = appendReplenishedQuestions([...QB13_OFFI
   official2019SpringPm2,
   official2018SpringAm2,
   official2018SpringPm1,
+  official2011SpringAm1,
+  official2012SpringAm1,
+  official2013SpringAm1,
+  official2014SpringAm1,
+  official2015SpringAm2,
+  official2015SpringPm1,
+  official2015SpringPm2,
 ]);
