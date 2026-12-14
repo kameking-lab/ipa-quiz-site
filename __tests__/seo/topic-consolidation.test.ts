@@ -14,8 +14,19 @@ import { SITE_BASE_URL } from "@/lib/seo/config";
 
 describe("topic consolidation", () => {
   it("keeps the edge redirect list in sync with the entire published corpus", () => {
-    expect(buildTopicRedirects(ALL_QUESTIONS.filter(isPracticeReadyQuestion))).toEqual(groups);
+    expect(buildTopicRedirects(ALL_QUESTIONS.filter(isPracticeReadyQuestion), groups)).toEqual(groups);
     expect(Object.keys(groups).filter(path => topicRedirectForPath(path))).toEqual([]);
+  });
+
+  it("keeps published aliases and routes new aliases directly to a retained category", () => {
+    const pool = [{ ...ALL_QUESTIONS[0], exam: "sm" as const, category: "管理", topicTags: ["新しい分野", "旧分野"] }];
+    const category = `/sm/topic/${encodeURIComponent("管理")}`;
+    const published = { [category]: ["topics/廃止分野"], "/nw": ["topics/旧分野"] };
+
+    expect(buildTopicRedirects(pool, published)).toEqual({
+      [category]: ["topics/廃止分野", "topics/新しい分野"],
+      "/nw": ["topics/旧分野"],
+    });
   });
 
   it("sends double-encoded and trailing-slash variants directly to the retained topic", () => {
