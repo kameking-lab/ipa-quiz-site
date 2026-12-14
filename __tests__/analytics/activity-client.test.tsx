@@ -1,11 +1,11 @@
-import { act, cleanup, render } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { Blob as NodeBlob } from "node:buffer";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 let pathname = "/q/sc/2025/am2/1";
-vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
+vi.mock("next/navigation", () => ({ usePathname: () => pathname, useSearchParams: () => new URLSearchParams(location.search) }));
 beforeEach(() => { vi.useFakeTimers(); vi.resetModules(); vi.stubGlobal("Blob", NodeBlob); pathname = "/q/sc/2025/am2/1"; window.history.replaceState({}, "", pathname + "?email=private&token=private"); vi.stubEnv("NEXT_PUBLIC_POSTHOG_KEY", ""); });
-afterEach(() => { cleanup(); vi.clearAllTimers(); vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.clearAllTimers(); vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); sessionStorage.clear(); });
 
 it("records page views once per navigation and answers even without the external SDK", async () => {
   const beacon = vi.fn<(url: string, body?: Blob) => boolean>(() => true); Object.defineProperty(navigator, "sendBeacon", { configurable: true, value: beacon });
@@ -48,4 +48,38 @@ it("flushes before page hide and does not send arbitrary events or auth/admin vi
   captureActivity("user_signed_in", { email: "private" });
   window.history.replaceState({}, "", "/auth/signin"); captureActivity("page_view"); flushActivity();
   expect(beacon).toHaveBeenCalledTimes(1);
+});
+
+it("sends separate continuation actions for native users without initializing PostHog", async () => {
+  vi.stubEnv("NEXT_PUBLIC_POSTHOG_KEY", "configured-web-key");
+  vi.stubGlobal("Capacitor", { isNativePlatform: () => true });
+  const beacon = vi.fn<(url: string, body?: Blob) => boolean>(() => true);
+  Object.defineProperty(navigator, "sendBeacon", { configurable: true, value: beacon });
+  const { getPostHogClient } = await import("@/lib/posthog");
+  const { PostHogProvider } = await import("@/components/PostHogProvider");
+  const { ExplanationContinuation } = await import("@/components/quiz/ExplanationContinuation");
+  const { flushActivity } = await import("@/lib/analytics/activity-client");
+  const { finishExplanationContinuation } = await import("@/lib/analytics/explanation-continuation");
+  render(<><PostHogProvider /><ExplanationContinuation exam="sc" questionId="sc-private-id" answered destinations={{
+    nextHref: "/q/sc/2025/am2/2", nextQuestionId: "sc-next",
+    topic: { href: "/quiz?mode=topic&question=sc-topic", questionId: "sc-topic" },
+  }} /></>);
+
+  fireEvent.click(screen.getByRole("link", { name: "次の問題へ" }), { ctrlKey: true });
+  const topic = screen.getByRole("link", { name: "この分野を続けて解く" });
+  // Next Link would intercept only an actual router transition. JSDOM cannot navigate.
+  document.addEventListener("click", event => event.preventDefault(), { once: true });
+  fireEvent.click(topic);
+  window.history.replaceState({}, "", "/quiz?mode=topic&question=sc-topic");
+  finishExplanationContinuation("sc-topic");
+  finishExplanationContinuation("sc-topic");
+  act(flushActivity);
+
+  expect(getPostHogClient()).toBeNull();
+  const payload = JSON.parse(await beacon.mock.calls[0][1]!.text());
+  expect(payload.events).toEqual([
+    { event: "explanation_next_clicked", qualification: "sc", page: "question" },
+    { event: "explanation_topic_clicked", qualification: "sc", page: "question" },
+    { event: "explanation_topic_reached", qualification: "sc", page: "quiz" },
+  ]);
 });

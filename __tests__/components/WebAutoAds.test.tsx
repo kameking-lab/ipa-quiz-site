@@ -1,9 +1,11 @@
 /// <reference types="vitest/jsdom" />
 import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { QuestionAfterChoicesAd } from "@/components/ads/QuestionAfterChoicesAd";
 import { ContentEndAd } from "@/components/ads/ContentEndAd";
 import { WebAutoAds } from "@/components/ads/WebAutoAds";
-import { WEB_ADS_ERROR_PAGE_ID, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_URL, webAdsNavigation } from "@/lib/ads/web-ads";
+import { WEB_ADS_ERROR_PAGE_ID, WEB_ADS_PAUSED, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_URL, questionAfterChoicesSlot, webAdsNavigation } from "@/lib/ads/web-ads";
+import * as analytics from "@/lib/posthog";
 import { SYNC_SESSION_CHANGED } from "@/lib/sync/session-observation";
 
 const hooks = vi.hoisted(() => ({ pathname: "/", native: false }));
@@ -34,12 +36,14 @@ describe("WebAutoAds", () => {
 
   afterEach(() => {
     cleanup();
+    delete window.adsbygoogle;
     script()?.remove();
-    document.documentElement.removeAttribute("data-web-ads-paused");
+    document.documentElement.removeAttribute(WEB_ADS_PAUSED);
     document.documentElement.removeAttribute("data-web-ads-reloading");
     delete document.documentElement.dataset.homeEventLayout;
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
   });
 
   it.each([
@@ -81,6 +85,95 @@ describe("WebAutoAds", () => {
     expect(request).toHaveBeenCalledTimes(1);
     flushIdle();
     expect(script()).toBeNull();
+  });
+
+  it.each([
+    [undefined, "3773902048"],
+    ["", "3773902048"],
+    ["invalid", "3773902048"],
+    [" 1234567890 ", "1234567890"],
+  ])("resolves the question display unit for slot override %s", (slot, expected) => {
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_QUESTION_AFTER_CHOICES_SLOT", slot);
+    expect(questionAfterChoicesSlot()).toBe(expected);
+  });
+
+  it.each([false, true])("requests the after-choices unit only on a confirmed free question visit (entitled=%s)", async entitled => {
+    const capture = vi.spyOn(analytics, "posthogCapture").mockImplementation(() => {});
+    hooks.pathname = "/q/fp2/2024-may/gakka/q53";
+    history.replaceState(null, "", hooks.pathname);
+    vi.stubEnv("NEXT_PUBLIC_ADSENSE_QUESTION_AFTER_CHOICES_SLOT", undefined);
+    request.mockImplementation(async () => Response.json({ entitled }));
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 358, 100));
+    vi.stubGlobal("IntersectionObserver", undefined);
+    const { container } = render(<><WebAutoAds /><QuestionAfterChoicesAd slot={questionAfterChoicesSlot()} /></>);
+    const host = container.querySelector("[data-ad-placement]")!;
+    expect(host.querySelector("ins")).toBeNull();
+    await act(async () => {});
+    flushIdle();
+    expect(host.querySelector("ins")).toBeNull();
+    expect(capture).not.toHaveBeenCalled();
+    if (entitled) {
+      expect(script()).toBeNull();
+      expect(host.querySelector("ins")).toBeNull();
+      expect(window.adsbygoogle).toBeUndefined();
+      expect(capture).not.toHaveBeenCalled();
+    } else {
+      fireEvent.load(script()!);
+      await waitFor(() => expect(host.querySelector("ins")).toHaveAttribute("data-ad-slot", "3773902048"));
+      await act(async () => { window.dispatchEvent(new Event("focus")); });
+      expect(window.adsbygoogle).toHaveLength(1);
+      expect(capture).toHaveBeenCalledExactlyOnceWith("question_ad_requested", { placement: "question_after_choices_v1" });
+    }
+  });
+
+  it("keeps the reservation and omits the request event if the script fails to load", async () => {
+    const capture = vi.spyOn(analytics, "posthogCapture").mockImplementation(() => {});
+    hooks.pathname = "/q/fp2/2024-may/gakka/q53";
+    history.replaceState(null, "", hooks.pathname);
+    request.mockImplementation(async () => Response.json({ entitled: false }));
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 358, 100));
+    vi.stubGlobal("IntersectionObserver", undefined);
+    const { container } = render(<><WebAutoAds /><QuestionAfterChoicesAd slot={questionAfterChoicesSlot()} /></>);
+    await waitFor(() => expect(idle.size).toBe(1));
+    flushIdle();
+    await act(async () => { fireEvent.error(script()!); });
+    const host = container.querySelector("[data-ad-placement]")!;
+    expect(host).toHaveClass("h-[100px]");
+    expect(host.querySelector("ins")).toBeNull();
+    expect(window.adsbygoogle).toBeUndefined();
+    expect(capture).not.toHaveBeenCalled();
+  });
+
+  it.each(["503", "network error"])("keeps question navigation working after a membership %s and resumes ads on recovery", async failure => {
+    const reload = vi.spyOn(webAdsNavigation, "reload").mockImplementation(() => {});
+    hooks.pathname = "/q/fp2/2024-may/gakka/q53";
+    history.replaceState(null, "", hooks.pathname);
+    request.mockResolvedValueOnce(Response.json({ entitled: false }));
+    if (failure === "503") request.mockResolvedValueOnce(Response.json({}, { status: 503 }));
+    else request.mockRejectedValueOnce(new TypeError("Network error"));
+    request.mockResolvedValueOnce(Response.json({ entitled: false }));
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 358, 100));
+    vi.stubGlobal("IntersectionObserver", undefined);
+    const page = () => <><WebAutoAds /><QuestionAfterChoicesAd key={hooks.pathname} slot={questionAfterChoicesSlot()} /></>;
+    const { container, rerender } = render(page());
+    await waitFor(() => expect(idle.size).toBe(1));
+    flushIdle();
+    fireEvent.load(script()!);
+    await waitFor(() => expect(window.adsbygoogle).toHaveLength(1));
+    await act(async () => { window.dispatchEvent(new Event(SYNC_SESSION_CHANGED)); });
+    expect(document.documentElement).toHaveAttribute(WEB_ADS_PAUSED);
+
+    hooks.pathname = "/q/fp2/2024-may/gakka/q54";
+    history.pushState(null, "", hooks.pathname);
+    await act(async () => { rerender(page()); });
+    expect(request).toHaveBeenCalledTimes(2);
+    expect(container.querySelector("ins")).toBeNull();
+    expect(reload).not.toHaveBeenCalled();
+
+    await act(async () => { window.dispatchEvent(new Event("online")); });
+    await waitFor(() => expect(window.adsbygoogle).toHaveLength(2));
+    expect(document.documentElement).not.toHaveAttribute(WEB_ADS_PAUSED);
+    expect(reload).not.toHaveBeenCalled();
   });
 
   it("waits while the initial check is unresolved", () => {

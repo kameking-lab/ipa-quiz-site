@@ -241,8 +241,9 @@ it("checks verified alternate accounts before extending a Web order with no over
 });
 
 const request = (path: string, origin = "http://localhost:3338", cancellation?: Record<string, string>) => new Request(`http://localhost:3338/api/${path}`, {
-  method: cancellation ? "DELETE" : "POST", headers: { origin }, body: JSON.stringify(cancellation ?? { terms: monthlyTerms(config) }),
+  method: cancellation ? "DELETE" : "POST", headers: { origin }, body: JSON.stringify(cancellation ?? { terms: monthlyTerms(config), ...(path === "billing/checkout" ? { renewal: "monthly" } : {}) }),
 });
+const purchaseRoutes = [[checkout, "billing/checkout"], [nativeCheck, "mobile/purchase-check"]] as const;
 const webRequest = () => request("billing/checkout");
 const nativeRequest = () => request("mobile/purchase-check");
 const release = (reservationId: string) => cancelNative(request("mobile/purchase-check", undefined, { reservationId }));
@@ -263,7 +264,7 @@ async function reserveAndRelease() {
 }
 it.each(["stripe", "appStore"])("HTTP: both purchase entry points stop before a reservation for another account's %s", async source => {
   if (source === "stripe") await stripePaid(); else await appPaid();
-  for (const [route, path] of [[checkout, "billing/checkout"], [nativeCheck, "mobile/purchase-check"]] as const) {
+  for (const [route, path] of purchaseRoutes) {
     const response = await route(request(path));
     expect(response.status).toBe(409); expect(await response.json()).toEqual({ error: "duplicate_purchase_google" });
   }
@@ -286,8 +287,8 @@ it("HTTP: a legacy login with no active duplicate can buy on Web and iOS", async
 it.each(["stripe", "appStore"])("HTTP: a legacy login is blocked only while a same-email %s right is active", async source => {
   await pg.exec(`UPDATE "User" SET "emailVerified"=NULL WHERE id='alice'`);
   if (source === "stripe") await stripePaid(); else await appPaid();
-  for (const route of [checkout, nativeCheck]) {
-    const response = await route(request("purchase"));
+  for (const [route, path] of purchaseRoutes) {
+    const response = await route(request(path));
     expect(response.status).toBe(409);
     expect(await response.json()).toEqual({ error: "purchase_email_unverified" });
   }
@@ -296,10 +297,10 @@ it.each(["stripe", "appStore"])("HTTP: a legacy login is blocked only while a sa
 });
 it("HTTP: preserves the existing own-account paid rejection and CSRF protection", async () => {
   await stripePaid(); wiring.user = "bob";
-  for (const route of [checkout, nativeCheck]) {
-    const response = await route(request("purchase"));
+  for (const [route, path] of purchaseRoutes) {
+    const response = await route(request(path));
     expect(response.status).toBe(409); expect(await response.json()).toEqual({ error: "subscription_exists" });
-    expect((await route(request("purchase", "https://untrusted.invalid"))).status).toBe(403);
+    expect((await route(request(path, "https://untrusted.invalid"))).status).toBe(403);
   }
 });
 it("HTTP: identical relay email is excluded at both purchase entry points", async () => {

@@ -1,10 +1,12 @@
 import type { Question } from "@/lib/questions/types";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import type { QuickActionId } from "@/lib/ai/prompts";
 import { buildRAGDirective } from "@/lib/ai/prompts";
 import { captureException } from "@/lib/monitoring/sentry";
 import { ragEnabled, ragMinScore, runRAG } from "@/lib/copilot/rag";
 import { buildCitationFooter, buildRAGContextBlock } from "@/lib/copilot/citations";
 import type { RAGResult } from "@/lib/copilot/types";
+import type { QuestionFilter } from "@/lib/copilot/retriever";
 import { buildCitationMetas, encodeCitationsHeader } from "@/lib/copilot/citation-meta";
 import { encodeRelatedHeader, findRelatedQuestions, matchesQuestionTopic } from "@/lib/copilot/related";
 import { buildQuestionDoc } from "@/lib/copilot/corpus-docs";
@@ -18,6 +20,8 @@ export interface RAGPipelineInput {
   questionContextIncluded?: boolean;
   /** 問題データと索引の入手口（省略時は getCopilotSource()）。 */
   source?: CopilotSource;
+  /** 現在の問題はルートで確認済み。他の問題は明示的に許可されたものだけ使う。 */
+  loadQuestionAccess?: () => Promise<(id: string) => boolean>;
 }
 
 export interface RAGPipelineOutput {
@@ -61,6 +65,19 @@ export async function runCopilotRAGPipeline(
 
   let ragResult: RAGResult = EMPTY.ragResult;
   let source: CopilotSource;
+  const permitted = new Map([[question.id, question]]);
+  let allowed: ((id: string) => boolean) | undefined;
+  const canUseQuestion: QuestionFilter = (docId, exam) => {
+    if (exam !== question.exam || !docId.startsWith("q:")) return false;
+    const id = docId.slice(2);
+    if (permitted.has(id)) return true;
+    if (allowed?.(id) !== true) return false;
+    const candidate = source.getQuestion(id);
+    if (!candidate || candidate.id !== id || candidate.exam !== question.exam ||
+        !isPracticeReadyQuestion(candidate)) return false;
+    permitted.set(id, candidate);
+    return true;
+  };
   try {
     source = input.source ?? (await getCopilotSource());
     ragResult = await runRAG({
@@ -68,6 +85,10 @@ export async function runCopilotRAGPipeline(
       question,
       quickAction,
       source,
+      loadQuestionFilter: async () => {
+        allowed = await input.loadQuestionAccess?.();
+        return canUseQuestion;
+      },
     });
   } catch (err) {
     await captureException(err, {
@@ -77,8 +98,9 @@ export async function runCopilotRAGPipeline(
     return EMPTY;
   }
 
+  // 検索を実行し、しきい値が 0 なら、閲覧中の問題だけでも出典にできる。
   const passesThreshold = ragResult.topScore >= ragMinScore();
-  if (!(ragResult.passages.length > 0 && passesThreshold)) {
+  if (!passesThreshold || (!ragResult.passages.length && !ragResult.retrievalEmpty)) {
     return { ...EMPTY, ragResult };
   }
 
@@ -125,7 +147,7 @@ export async function runCopilotRAGPipeline(
   const ragContextBlock = buildRAGContextBlock(promptPassages);
   const citationFooter = buildCitationFooter(ragResult.passages);
 
-  const citationMetas = buildCitationMetas(ragResult.passages, source.getQuestion);
+  const citationMetas = buildCitationMetas(ragResult.passages, id => permitted.get(id));
   const citationsHeader = encodeCitationsHeader(citationMetas);
 
   let relatedHeader = "";
@@ -140,7 +162,8 @@ export async function runCopilotRAGPipeline(
       currentQuestionText: question.question,
       excludeDocIds: excluded,
       limit: 4,
-      source,
+      source: { getQuestion: id => permitted.get(id), index: () => source.index() },
+      canUseQuestion,
     });
     relatedHeader = encodeRelatedHeader(related);
   } catch (relErr) {

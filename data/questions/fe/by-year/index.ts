@@ -17,6 +17,9 @@ import { FE_QUESTIONS_2010_SPRING_AM } from "./2010-spring-am";
 import { FE_QUESTIONS_2011_AUTUMN_AM } from "./2011-autumn-am";
 
 
+import { FE_QUESTIONS_2011_SPRING_AM } from "./2011-spring-am";
+
+
 import { FE_QUESTIONS_2012_AUTUMN_AM } from "./2012-autumn-am";
 
 
@@ -100,6 +103,7 @@ export const BY_YEAR_QUESTIONS: Question[] = [
   ...FE_QUESTIONS_2010_AUTUMN_AM,
   ...FE_QUESTIONS_2010_SPRING_AM,
   ...FE_QUESTIONS_2011_AUTUMN_AM,
+  ...FE_QUESTIONS_2011_SPRING_AM,
   ...FE_QUESTIONS_2012_AUTUMN_AM,
   ...FE_QUESTIONS_2012_SPRING_AM,
   ...FE_QUESTIONS_2013_AUTUMN_AM,

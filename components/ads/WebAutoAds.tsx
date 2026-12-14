@@ -6,8 +6,9 @@ import { nativeClient } from "@/mobile/shared/contracts";
 import { onBrowserIdle } from "@/lib/performance/browser-idle";
 import { SYNC_SESSION_CHANGED } from "@/lib/sync/session-observation";
 import {
-  discardWebAds, hasFreeWebAccess, isProductionAdBrowser, isWebAdPath, mayHaveWebAds, WEB_ADS_ERROR_PAGE_ID,
-  WEB_ADS_MEMBERSHIP_CHANNEL, WEB_ADS_RELOADING, WEB_ADS_SCRIPT_FAILED, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_URL,
+  discardWebAds, isProductionAdBrowser, isWebAdPath, webAdAccess, WEB_ADS_ERROR_PAGE_ID,
+  WEB_ADS_MEMBERSHIP_CHANNEL, WEB_ADS_PAUSED, WEB_ADS_READY, WEB_ADS_RELOADING,
+  WEB_ADS_SCRIPT_FAILED, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_LOADED, WEB_ADS_SCRIPT_URL,
 } from "@/lib/ads/web-ads";
 
 function afterHomeEventArt(load: () => void): () => void {
@@ -62,6 +63,15 @@ export function WebAutoAds() {
 
     const hasErrorPage = () => !!document.getElementById(WEB_ADS_ERROR_PAGE_ID);
     const eligible = () => !root.hasAttribute(WEB_ADS_RELOADING) && isWebAdPath(window.location.pathname) && !hasErrorPage();
+    const pauseAds = () => {
+      root.setAttribute(WEB_ADS_PAUSED, "");
+      root.removeAttribute(WEB_ADS_READY);
+    };
+    const markAdsReady = (script: HTMLElement) => {
+      if (script.hasAttribute(WEB_ADS_SCRIPT_LOADED) && !root.hasAttribute(WEB_ADS_PAUSED) && eligible()) {
+        root.setAttribute(WEB_ADS_READY, "");
+      }
+    };
     let request: AbortController | undefined;
     let cancelLoad: (() => void) | undefined;
 
@@ -71,17 +81,22 @@ export function WebAutoAds() {
       request?.abort();
       const controller = new AbortController();
       request = controller;
-      if (mayHaveWebAds()) root.setAttribute("data-web-ads-paused", "");
+      pauseAds();
 
-      void hasFreeWebAccess(controller.signal).catch(() => false).then(free => {
+      void webAdAccess(controller.signal).catch(() => "unknown" as const).then(access => {
         if (controller.signal.aborted) return;
         request = undefined;
-        if (!free || !eligible()) {
+        if (access === "paid" || !eligible()) {
           discardWebAds();
           return;
         }
-        root.removeAttribute("data-web-ads-paused");
-        if (document.getElementById(WEB_ADS_SCRIPT_ID)) return;
+        if (access !== "free") return;
+        root.removeAttribute(WEB_ADS_PAUSED);
+        const existing = document.getElementById(WEB_ADS_SCRIPT_ID);
+        if (existing) {
+          markAdsReady(existing);
+          return;
+        }
         cancelLoad = afterHomeEventArt(() => {
           if (!eligible() || document.getElementById(WEB_ADS_SCRIPT_ID)) return;
           const script = document.createElement("script");
@@ -90,6 +105,10 @@ export function WebAutoAds() {
           script.async = true;
           script.crossOrigin = "anonymous";
           script.setAttribute("fetchpriority", "low");
+          script.addEventListener("load", () => {
+            script.setAttribute(WEB_ADS_SCRIPT_LOADED, "");
+            markAdsReady(script);
+          }, { once: true });
           script.addEventListener("error", () => script.setAttribute(WEB_ADS_SCRIPT_FAILED, ""), { once: true });
           document.head.appendChild(script);
         });
@@ -118,6 +137,7 @@ export function WebAutoAds() {
       if (nextErrorPage === errorPage) return;
       errorPage = nextErrorPage;
       if (errorPage) {
+        pauseAds();
         cancelLoad?.();
         request?.abort();
         request = undefined;
@@ -132,6 +152,7 @@ export function WebAutoAds() {
     else recheck();
 
     return () => {
+      root.removeAttribute(WEB_ADS_READY);
       request?.abort();
       cancelLoad?.();
       observer.disconnect();

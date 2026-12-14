@@ -1,3 +1,4 @@
+import { clearLogin } from "./login-storage";
 import { Preferences } from "@capacitor/preferences";
 import { downloads } from "./downloads";
 import { deleteStudy } from "./portable-storage";
@@ -7,7 +8,7 @@ import { clearFreePracticeReminder, clearStudyReminders } from "./study-reminder
 import { studyListening, supportsStudyListening } from "./study-listening";
 import { Filesystem,Directory } from "@capacitor/filesystem";
 export async function deleteDeviceData(){
-  await downloads.invalidate();
+  await Promise.all([downloads.invalidate(), clearLogin()]);
   // Explicit device-data deletion clears all saved accounts on this device.
   for(const code of Object.keys(await downloads.list()))await downloads.remove(code);
   await deleteStudy();

@@ -2,11 +2,12 @@
 
 import Link from "@/components/navigation/IntentLink";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { SiteMenu } from "./SiteMenu";
+import { Search } from "lucide-react";
 import { SiteLogo } from "./SiteLogo";
 import { StreakBadge } from "@/lib/streak/StreakBadge";
 
-const navLink = "inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary";
+const navLink = "inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold hover:bg-muted aria-current:bg-primary-soft aria-current:text-primary focus-visible:outline-2 focus-visible:outline-primary";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -17,12 +18,11 @@ export function SiteHeader() {
           <SiteLogo />
         </Link>
         <nav aria-label="グローバルナビゲーション" className="flex items-center">
-          <Link href="/search" className={`hidden md:inline-flex ${navLink}`}>さがす</Link>
-          <StreakBadge className="hidden sm:inline-flex" />
-          <Link href="/me" className={navLink} aria-current={pathname === "/me" ? "page" : undefined}>
-            <Menu aria-hidden="true" className="size-4" />
-            メニュー
-          </Link>
+          <Link href="/search" aria-current={pathname === "/search" ? "page" : undefined} className={`hidden md:inline-flex ${navLink}`}><Search aria-hidden="true" className="size-4" />さがす</Link>
+          <span className="hidden min-w-16 justify-center sm:inline-flex">
+            <StreakBadge />
+          </span>
+          <SiteMenu key={pathname} className={navLink} />
         </nav>
       </div>
     </header>

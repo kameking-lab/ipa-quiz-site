@@ -112,6 +112,7 @@ class QualificationBridgeViewController: CAPBridgeViewController {
 
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(QualificationBridgePlugin())
+        bridge?.registerPluginInstance(DeviceProtection())
         bridge?.registerPluginInstance(KakomonSpeech())
         bridge?.registerPluginInstance(TrackingTransparencyPlugin())
         #if canImport(GoogleMobileAds) && canImport(UserMessagingPlatform)

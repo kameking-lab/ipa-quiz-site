@@ -130,7 +130,7 @@ describe("foreground PWA updates", () => {
       { scope: `${location.origin}/other/`, active: { scriptURL: `${location.origin}/other/sw.js` }, unregister: other },
     ]);
     const remove = vi.fn(async () => true);
-    vi.stubGlobal("caches", { keys: async () => ["ipa-quiz-pages-old", "native-signed-study"], delete: remove });
+    vi.stubGlobal("caches", { keys: async () => ["ipa-quiz-pages-old", "ipa-quiz-figures-old", "native-signed-study"], delete: remove });
     start(true);
     for (let i = 0; i < 10; i++) await tick();
     expect(sw.register).not.toHaveBeenCalled();
@@ -143,10 +143,11 @@ describe("foreground PWA updates", () => {
   it("cleans only known PWA cache families on an uncontrolled native opening", async () => {
     sw.controller = null;
     const remove = vi.fn(async (name: string) => name.length > 0);
-    vi.stubGlobal("caches", { keys: async () => ["ipa-quiz-pages-old", "ipa-quiz-content-old", "ipa-quiz-static-old", "ipa-quiz-native-study", "another-app"], delete: remove });
+    const pwaCaches = ["ipa-quiz-pages-old", "ipa-quiz-content-old", "ipa-quiz-static-old", "ipa-quiz-figures-old"];
+    vi.stubGlobal("caches", { keys: async () => [...pwaCaches, "native-signed-study", "ipa-quiz-native-study", "another-app"], delete: remove });
     start(true);
     for (let i = 0; i < 10; i++) await tick();
-    expect(remove.mock.calls.map(([name]) => name)).toEqual(["ipa-quiz-pages-old", "ipa-quiz-content-old", "ipa-quiz-static-old"]);
+    expect(remove.mock.calls.map(([name]) => name)).toEqual(pwaCaches);
     expect(reload).not.toHaveBeenCalled();
   });
 

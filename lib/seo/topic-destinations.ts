@@ -13,6 +13,16 @@ export function mergedTopic(scope: string, slug: string) {
   return destinations.get(`${scope}/${slug}`);
 }
 
+// /denken{1,2,3}/[edition]/[subject] takes precedence over
+// /[exam]/topic/[topicSlug]. "topic" is not a valid electrical paper edition.
+export function supportsExamTopicRoute(exam: string) {
+  return !/^denken[123]$/.test(exam);
+}
+
+export function hasExamTopicPage(exam: string, category: string) {
+  return supportsExamTopicRoute(exam) && !mergedTopic(exam, category);
+}
+
 export function topicRedirectForPath(pathname: string) {
   const match = /^\/(?:topics\/|([^/]+)\/topic\/)([^/]+)$/.exec(pathname);
   if (!match || match[1] === "topics") return;

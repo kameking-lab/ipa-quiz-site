@@ -4,6 +4,14 @@ let pending: ActivityEvent[] = [];
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 export function captureActivity(event: string, props?: Record<string, unknown>): void {
+  // Aggregate only post-answer actions using fixed public event names.
+  if (event === "explanation_continuation_clicked" || event === "explanation_continuation_reached") {
+    if (props?.answered !== true) return;
+    const stage = event === "explanation_continuation_clicked" ? "clicked" : "reached";
+    if (props.action === "next_question") event = `explanation_next_${stage}`;
+    else if (props.action === "continue_topic") event = `explanation_topic_${stage}`;
+    else return;
+  }
   if (typeof window === "undefined" || /^\/(admin|api|auth)(\/|$)/.test(location.pathname) || !(ACTIVITY_EVENTS as readonly string[]).includes(event)) return;
   try {
     pending.push({ event: event as ActivityEventName, qualification: activityQualification(location.pathname, location.search, props), page: activityPage(location.pathname) });

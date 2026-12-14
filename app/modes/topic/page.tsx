@@ -1,12 +1,11 @@
+import { getIpPracticeQuestions, IpYearPractice } from "@/components/exam/IpYearPractice";
+import { Badge } from "@/components/ui/badge";
+import { PracticeLink, PracticeList } from "../PracticeList";
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
 import { defaultPracticeSession, parsePracticeSession, practiceCategoryLabel, PRACTICE_SESSIONS } from "@/lib/questions/practice-session";
 import { PracticeSessionTabs } from "@/components/quiz/PracticeSessionTabs";
 import type { Metadata } from "next";
-import Link from "@/components/navigation/IntentLink";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ALL_QUESTIONS } from "@/data/questions";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { examLabel } from "@/lib/utils";
 import type { ExamCode } from "@/lib/questions/types";
 import { countByExam, examMetaDescription } from "@/lib/seo/exam-meta";
@@ -51,8 +50,9 @@ export default async function TopicModePage({
   const params = await searchParams;
   const exam: ExamCode = isExamCode(params.exam) ? params.exam : DEFAULT_EXAM;
   const label = examLabel(exam);
-  const session = parsePracticeSession(params.session) ?? defaultPracticeSession(exam);
-  const sessions = PRACTICE_SESSIONS.filter((s) => ALL_QUESTIONS.some((q) => q.exam === exam && q.session === s));
+  const questions = exam === "ip" ? getIpPracticeQuestions() : ALL_QUESTIONS;
+  const session = exam === "ip" ? "am" : parsePracticeSession(params.session) ?? defaultPracticeSession(exam);
+  const sessions = PRACTICE_SESSIONS.filter((s) => questions.some((q) => q.exam === exam && q.session === s));
 
   // AP は AP+FE+IP+SG を横断して分野プール（合計 4,980+問）。
   const isApPool = exam === "ap";
@@ -60,7 +60,7 @@ export default async function TopicModePage({
 
   const byCategory = new Map<string, { count: number; tags: Set<string> }>();
   if (!isApPool) {
-    for (const q of ALL_QUESTIONS) {
+    for (const q of questions) {
       if (q.exam !== exam || q.session !== session) continue;
       const entry = byCategory.get(q.category) ?? { count: 0, tags: new Set() };
       entry.count += 1;
@@ -77,124 +77,52 @@ export default async function TopicModePage({
   const categoryCount = isApPool ? apGroups.length : items.length;
 
   return (
-    <main data-native-banner-page className="relative flex-1">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-radial-spotlight"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-grid opacity-30 [mask-image:radial-gradient(60%_50%_at_50%_0%,#000_30%,transparent_70%)]"
-      />
+    <PracticeList
+      exam={exam}
+      title={`${label} 分野別出題`}
+      summary={`${categoryCount} 分野`}
+      total={total}
+      extra={isApPool && <Badge variant="soft">AP+FE+IP+SG 横断</Badge>}
+      sessions={!isApPool && <PracticeSessionTabs className="max-w-none px-0 pt-0 sm:px-0" sessions={[...sessions]} selected={session} />}
+    >
+      {exam === "ip" && <div className="col-span-full"><IpYearPractice pool={questions} /></div>}
+      {isApPool ? apGroups.map((g) => {
+        const resolved = resolveApTopicGroup(g.label);
+        const qs = new URLSearchParams({
+          mode: "topic",
+          examGroup: g.examGroup.join(","),
+          categoryGroup: (resolved?.categories ?? [g.label]).join(","),
+        });
+        return (
+          <PracticeLink key={g.label} href={`/quiz?${qs.toString()}`} title={g.label} count={`${g.count.toLocaleString("ja-JP")}問`}>
+            <TopicTags tags={(Object.entries(g.byExam) as Array<[ExamCode, number]>)
+              .sort((a, b) => b[1] - a[1])
+              .map(([code, n]) => `${code.toUpperCase()} ${n}`)} />
+          </PracticeLink>
+        );
+      }) : items.length === 0 ? (
+        <div className="col-span-full rounded-2xl border border-border bg-card p-6 text-center text-sm text-muted-foreground">
+          {label}の分野別データはまだ収録されていません。
+        </div>
+      ) : items.map(([category, v]) => (
+        <PracticeLink
+          key={category}
+          href={`/quiz?mode=topic&exam=${exam}&category=${encodeURIComponent(category)}&session=${session}&returnTo=${encodeURIComponent(`/modes/topic?exam=${exam}&session=${session}`)}`}
+          title={practiceCategoryLabel(category, exam)}
+          count={`${v.count}問`}
+        >
+          <TopicTags tags={[...v.tags].slice(0, 4).map(tag => `#${tag}`)} />
+        </PracticeLink>
+      ))}
+    </PracticeList>
+  );
+}
 
-      <div className="relative mx-auto w-full max-w-3xl px-4 pb-20 pt-6 sm:px-6 sm:pt-10">
-        <Button asChild variant="ghost" size="sm" className="mb-4 min-h-11 min-w-11 h-auto whitespace-normal py-2.5">
-          <Link href={`/${exam}`}>
-            <ArrowLeft className="h-4 w-4" />
-            試験ページに戻る
-          </Link>
-        </Button>
-
-        {exam !== "ap" && <PracticeSessionTabs sessions={[...sessions]} selected={session} />}
-        <header className="mb-8 animate-fade-in">
-          <h1 className="text-balance text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            {label} 分野別出題
-          </h1>
-          <div className="mt-3 flex flex-wrap gap-2 text-xs">
-            <Badge variant="outline">{categoryCount} 分野</Badge>
-            <Badge variant="outline">合計 {total.toLocaleString("ja-JP")} 問</Badge>
-            {isApPool && <Badge variant="soft">AP+FE+IP+SG 横断</Badge>}
-          </div>
-        </header>
-
-        {isApPool ? (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {apGroups.map((g) => {
-              const resolved = resolveApTopicGroup(g.label);
-              const qs = new URLSearchParams({
-                mode: "topic",
-                examGroup: g.examGroup.join(","),
-                categoryGroup: (resolved?.categories ?? [g.label]).join(","),
-              });
-              return (
-                <Link
-                  prefetch={false}
-                  key={g.label}
-                  href={`/quiz?${qs.toString()}`}
-                  className="group relative overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
-                >
-                  <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0 flex-1">
-                      <div className="mb-1.5 flex items-center gap-2">
-                        <span className="text-base font-semibold text-foreground">
-                          {g.label}
-                        </span>
-                        <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[11px] font-bold text-primary-soft-foreground">
-                          {g.count.toLocaleString("ja-JP")}問
-                        </span>
-                      </div>
-                      <div className="mt-2 flex flex-wrap gap-1">
-                        {(Object.entries(g.byExam) as Array<[ExamCode, number]>)
-                          .sort((a, b) => b[1] - a[1])
-                          .map(([code, n]) => (
-                            <span
-                              key={code}
-                              className="inline-flex items-center rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
-                            >
-                              {code.toUpperCase()} {n}
-                            </span>
-                          ))}
-                      </div>
-                    </div>
-                    <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        ) : items.length === 0 ? (
-          <div className="rounded-2xl border border-border bg-card p-6 text-center text-sm text-muted-foreground">
-            {label}の分野別データはまだ収録されていません。
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {items.map(([category, v]) => (
-              <Link
-                prefetch={false}
-                key={category}
-                href={`/quiz?mode=topic&exam=${exam}&category=${encodeURIComponent(category)}&session=${session}&returnTo=${encodeURIComponent(`/modes/topic?exam=${exam}&session=${session}`)}`}
-                className="group relative overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
-              >
-                <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <div className="mb-1.5 flex items-center gap-2">
-                      <span className="text-base font-semibold text-foreground">
-                        {practiceCategoryLabel(category, exam)}
-                      </span>
-                      <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[11px] font-bold text-primary-soft-foreground">
-                        {v.count}問
-                      </span>
-                    </div>
-                    <div className="mt-2 flex flex-wrap gap-1">
-                      {[...v.tags].slice(0, 4).map((t) => (
-                        <span
-                          key={t}
-                          className="inline-flex items-center rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
-                        >
-                          #{t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
-                </div>
-              </Link>
-            ))}
-          </div>
-        )}
-      </div>
-    </main>
+function TopicTags({ tags }: { tags: string[] }) {
+  if (!tags.length) return null;
+  return (
+    <span className="mt-2 flex flex-wrap gap-1.5">
+      {tags.map(tag => <Badge key={tag} className="px-2 text-muted-foreground">{tag}</Badge>)}
+    </span>
   );
 }

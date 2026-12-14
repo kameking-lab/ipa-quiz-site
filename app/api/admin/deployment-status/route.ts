@@ -5,12 +5,13 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
+const headers = { "Cache-Control": "private, no-store" };
+
 export async function GET(): Promise<NextResponse<DeploymentStatusData | { error: string }>> {
   try {
     const data = await fetchDeploymentStatus();
-    return NextResponse.json(data);
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    return NextResponse.json({ error: msg }, { status: 500 });
+    return NextResponse.json(data, { headers });
+  } catch {
+    return NextResponse.json({ error: "status_unavailable" }, { status: 500, headers });
   }
 }

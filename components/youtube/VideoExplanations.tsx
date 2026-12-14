@@ -4,11 +4,13 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { Question } from "@/lib/questions/types";
 import { findQuestionVideo } from "@/lib/youtube/catalog";
-import { buildVideoObject, youtubeWatchUrl } from "@/lib/youtube/presentation";
-import type { YoutubeVideo } from "@/lib/youtube/schema";
+import { buildListeningVideoObject, buildVideoObject, youtubeWatchUrl } from "@/lib/youtube/presentation";
+import type { YoutubeListeningVideo, YoutubeVideo } from "@/lib/youtube/schema";
 import { YoutubePlayer } from "./YoutubePlayer";
 
-function VideoCard({ video, startSec }: { video: YoutubeVideo; startSec?: number }) {
+type DisplayVideo = YoutubeVideo | YoutubeListeningVideo;
+
+function VideoCard({ video, startSec }: { video: DisplayVideo; startSec?: number }) {
   return (
     <Card className="min-w-0 space-y-2 p-3">
       <p className="break-words text-sm font-semibold">{video.title}</p>
@@ -23,8 +25,9 @@ function VideoCard({ video, startSec }: { video: YoutubeVideo; startSec?: number
   );
 }
 
-function VideoJsonLd({ videos }: { videos: readonly YoutubeVideo[] }) {
-  return <JsonLd data={{ "@context": "https://schema.org", "@graph": videos.map(buildVideoObject) }} />;
+function VideoJsonLd({ videos }: { videos: readonly DisplayVideo[] }) {
+  const graph = videos.map((video) => "from" in video ? buildVideoObject(video) : buildListeningVideoObject(video));
+  return <JsonLd data={{ "@context": "https://schema.org", "@graph": graph }} />;
 }
 
 export function QuestionVideoExplanation({ question }: { question: Pick<Question, "id" | "qNumber"> }) {
@@ -43,7 +46,7 @@ export function QuestionVideoExplanation({ question }: { question: Pick<Question
   );
 }
 
-export function VideoExplanations({ videos }: { videos: readonly YoutubeVideo[] }) {
+export function VideoExplanations({ videos }: { videos: readonly DisplayVideo[] }) {
   if (videos.length === 0) return null;
 
   return (
