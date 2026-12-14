@@ -125,6 +125,7 @@ Claudeは入力しない。新規運用では既存ASC情報の再利用を使�
 ## Windows検証
 
 ```powershell
+python -m pip install -r mobile/asc/auth-requirements.txt -r mobile/asc/capture-requirements.txt
 python mobile/scripts/asc_validate.py
 python -m unittest discover -s mobile/scripts -p "asc*test.py" -v
 ruby mobile/scripts/asc_config_test.rb

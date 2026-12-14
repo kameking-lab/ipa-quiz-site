@@ -171,3 +171,21 @@ it("keeps all launch parsing and automation inside the dedicated simulator compi
   expect(gate).toContain("#else\n        return false\n        #endif");
   for (const forbidden of ['fetch(', 'XMLHttpRequest', 'setItem(', 'requestPermission', 'requestPermissions', '/api/', '/q/', '/quiz']) expect(script).not.toContain(forbidden);
 });
+
+const { shots106 }: { shots106: string[] } = JSON.parse(readFileSync(new URL("../asc/capture.json", import.meta.url), "utf8"));
+it.each(shots106)("requires the exact local receipt for %s", scene => {
+  const f = fixture("shot-" + scene);
+  const dataset: Record<string, string> = {};
+  Object.assign(f.context.document, { documentElement: { dataset } });
+  expect(f.tick()).toBe("waiting for local app");
+  expect(dataset.scene).toBeUndefined();
+  f.context.location.origin = "capacitor://localhost";
+  expect(f.tick()).toBe("waiting for scene");
+  expect(dataset.scene).toBe(scene);
+  dataset.ready = "another-scene";
+  expect(f.tick()).toBe("waiting for scene");
+  dataset.ready = dataset.scene;
+  expect(f.tick()).toBe("ready");
+  dataset.failed = dataset.scene;
+  expect(f.tick()).toBe("scene-failed");
+});

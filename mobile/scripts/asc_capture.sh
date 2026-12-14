@@ -2,8 +2,8 @@
 set -Eeuo pipefail
 cd "$(dirname "$0")/.."
 [[ "$(uname -s)" == Darwin ]] || { echo 'Capture requires macOS.' >&2; exit 1; }
-if [[ $# -ne 0 && ( $# -ne 1 || $1 != --smoke ) ]]; then
-  echo 'Usage: asc_capture.sh [--smoke]' >&2
+if [[ $# -ne 0 && ( $# -ne 1 || $1 != --smoke && $1 != --shots106 ) ]]; then
+  echo 'Usage: asc_capture.sh [--smoke | --shots106]' >&2
   exit 2
 fi
 mkdir -p build/asc/diagnostics
@@ -36,6 +36,6 @@ xcodebuild "${BUILD_ARGS[@]}" build 2>&1 | python3 scripts/asc_diagnostics.py bu
 # No Appium, XCUITest driver, WebDriverAgent, remote inspector or npm tooling.
 STAGE=capture
 python3 -u scripts/asc_capture.py "$@"
-if [[ ${1:-} == --smoke ]]; then exit 0; fi
+if [[ ${1:-} == --smoke || ${1:-} == --shots106 ]]; then exit 0; fi
 STAGE=validate-screenshots
 python3 scripts/asc_validate.py --screenshots

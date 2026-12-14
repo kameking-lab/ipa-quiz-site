@@ -84,6 +84,54 @@ class CaptureDiagnosticsTest(unittest.TestCase):
         self.assertFalse((self.directory / "fastlane").exists())
 
 
+    def test_review_slot_keeps_legacy_jpeg_and_listing_png_separate(self):
+        device = capture.CONFIG["devices"][0]
+        png = self.directory / "source.png"
+        png.write_bytes(b"raw")
+
+        def command(*args, **kwargs):
+            if args[0] == "sips":
+                Path(args[-1]).write_bytes(b"jpeg")
+            return "udid"
+
+        with patch.object(capture, "run", side_effect=command), patch.object(capture, "check_created_simulator"), \
+                patch.object(capture, "simulator_inventory", return_value=(RUNTIMES, TYPES)), \
+                patch.object(capture, "launch_screen", return_value=(png, {})):
+            for routes, scene, key, data in [(capture.CAPTURE_ROUTES, "03-review", "file", b"jpeg"),
+                                             (capture.SHOT_ROUTES, "05-review", "raw_file", b"raw")]:
+                images = capture.capture_device(device, Path("App.app"), self.directory,
+                                                {scene: routes[scene]})
+                self.assertEqual((self.directory / images[0][key]).read_bytes(), data)
+
+    def test_listing_preflight_rejects_old_ui_before_simulator_start(self):
+        for path, markers in capture.SHOT_SOURCES.items():
+            source = self.directory / path
+            source.parent.mkdir(parents=True, exist_ok=True)
+            source.write_text("\n".join(markers), encoding="utf-8")
+        capture.check_shot_sources(self.directory)
+        (self.directory / "components/copilot/CopilotPanel.tsx").write_text("data-copilot-sheet")
+        with self.assertRaisesRegex(RuntimeError, "全画面で表示"):
+            capture.check_shot_sources(self.directory)
+
+    def test_listing_uses_dedicated_plan_and_never_directs_smoke_to_it(self):
+        app = self.directory / "build/asc-simulator/Build/Products/Debug-iphonesimulator/App.app"
+        app.mkdir(parents=True)
+        with patch.object(capture, "ROOT", self.directory), patch.object(capture.platform, "system", return_value="Darwin"), \
+                patch.object(capture.sys, "argv", ["asc_capture.py", "--shots106"]), patch.object(capture, "capture_listing") as listing:
+            capture.main()
+            listing.assert_called_once_with(app, capture.CONFIG["devices"])
+            capture.sys.argv.append("--smoke")
+            with self.assertRaises(ValueError):
+                capture.main()
+        controller = (capture.ROOT / "ios-assets/QualificationBridgeViewController.swift").read_text()
+        for scene, route in capture.SHOT_ROUTES.items():
+            self.assertEqual(route, "shot-" + scene)
+            self.assertIn('"' + route + '"', controller)
+        with self.assertRaises(ValueError):
+            capture.launch_screen("udid", "03-ai", "/api/copilot", capture.CONFIG["devices"][0])
+        with self.assertRaises(ValueError):
+            capture.launch_screen("udid", "01-explanation", "shot-03-ai", capture.CONFIG["devices"][0])
+
     def test_redaction_covers_environment_auth_urls_and_source_values(self):
         with patch.dict(os.environ, {"ASC_REVIEW_CODE": "review-fixture-secret", "APP_STORE_CONNECT_PRIVATE_KEY": "private-fixture-secret"}):
             text = redact('review-fixture-secret private-fixture-secret Authorization: Bearer bearer-secret\nhttps://user:pass@example.com/path?code=oauth-secret#token-secret')
@@ -136,7 +184,7 @@ class CaptureDiagnosticsTest(unittest.TestCase):
 
     def test_timeout_never_counts_as_ready_and_dead_stream_can_recover(self):
         stream = self.stream_fixture()
-        with patch.object(capture.time, "monotonic", side_effect=[0, 0, 2]):
+        with patch.object(capture.time, "monotonic", side_effect=[0, 2]):
             self.assertFalse(stream.wait_ready("/review", seconds=1))
         stream.events.put(None)
         stream.events.put(f"ASC_CAPTURE_READY {stream.token} /review")
@@ -188,7 +236,7 @@ class CaptureDiagnosticsTest(unittest.TestCase):
     def test_launch_subscribes_before_restarting_app_and_always_closes_stream(self):
         events = []
         stream = Mock()
-        stream.wait_ready.side_effect = lambda route: events.append(("ready", route)) or True
+        stream.wait_ready.side_effect = lambda route: events.append(("ready", route)) or "log"
         stream.close.side_effect = lambda: events.append(("close",))
         with patch.object(capture, "CaptureLog", side_effect=lambda *args: events.append(("subscribe",)) or stream), patch.object(capture, "run", side_effect=lambda *args, **kwargs: events.append(args)), patch.object(capture, "checked_screenshot", return_value={"accepted": True}):
             capture.launch_screen("udid", "03-review", "/review", capture.CONFIG["devices"][0])
@@ -249,27 +297,76 @@ class CaptureDiagnosticsTest(unittest.TestCase):
         caches.mkdir(parents=True)
         receipt = caches / ("asc-capture-" + token + ".json")
         valid = {"token": token, "route": "/review", "event": "READY", "detail": "/review"}
-        with patch.object(capture, "run", return_value=str(self.directory)):
-            for overrides in ({"token": "old-token"}, {"route": "/ap"}, {"event": "STATE"}, {"event": "FAILED"}, {"detail": "/ap"}):
-                receipt.write_text(json.dumps({**valid, **overrides}))
-                with self.assertRaisesRegex(RuntimeError, "not READY"):
-                    capture.native_receipt("udid", token, "/review")
-            receipt.write_text(json.dumps(valid))
-            self.assertEqual(capture.native_receipt("udid", token, "/review"), valid)
+        for overrides in ({"token": "old-token"}, {"route": "/ap"}, {"event": "STATE"}, {"event": "FAILED"}, {"detail": "/ap"}):
+            receipt.write_text(json.dumps({**valid, **overrides}))
+            with self.assertRaisesRegex(RuntimeError, "not READY"):
+                capture.read_receipt(receipt, token, "/review")
+        receipt.write_text(json.dumps(valid))
+        self.assertEqual(capture.read_receipt(receipt, token, "/review"), valid)
+
+    def test_all_fourteen_shots_without_logs_use_early_receipts_and_two_frames(self):
+        caches = self.directory / "Library/Caches"
+        caches.mkdir(parents=True)
+        now = 0
+        frames = []
+        launches = []
+
+        def command(*args, **kwargs):
+            if "launch" in args:
+                launches.append((now, args[-1], args[-3]))
+            elif "get_app_container" in args:
+                return str(self.directory)
+            elif "screenshot" in args:
+                frames.append((now, Path(args[-1])))
+            elif args[0] == "node":
+                self.assertEqual(Path(args[2]), frames[-2][1])
+                self.assertEqual(Path(args[-1]), frames[-1][1])
+                return json.dumps({"accepted": True})
+            else:
+                self.fail(f"Unexpected command {args}")
+
+        def advance(seconds):
+            nonlocal now
+            now += seconds
+
+        def no_log(timeout):
+            advance(timeout)
+            start, token, route = launches[-1]
+            elapsed = now - start
+            if elapsed >= 2:
+                event = "STATE" if elapsed < 5 else "READY"
+                (caches / f"asc-capture-{token}.json").write_text(json.dumps({
+                    "token": token, "route": route, "event": event, "detail": route,
+                }))
+            raise queue.Empty
+
+        with patch.object(capture.subprocess, "Popen", side_effect=OSError("no stream")), \
+                patch.object(capture.queue.Queue, "get", side_effect=no_log), \
+                patch.object(capture.time, "monotonic", side_effect=lambda: now), \
+                patch.object(capture.time, "sleep", side_effect=advance), patch.object(capture, "run", side_effect=command):
+            for device in capture.CONFIG["devices"]:
+                for name, route in capture.SHOT_ROUTES.items():
+                    path, result = capture.launch_screen("udid", name, route, device)
+                    self.assertEqual(result["readiness"], "receipt+pixels")
+                    self.assertEqual(path, frames[-1][1])
+                    self.assertEqual(frames[-1][0] - frames[-2][0], 3)
+                    self.assertLessEqual(now - launches[-1][0], 10)
+        self.assertEqual(len(launches), 14)
+        self.assertEqual(len(frames), 28)
 
     def test_fallback_never_accepts_pixels_without_semantic_ready_and_closes_after_rejection(self):
         stream = Mock()
         stream.wait_ready.return_value = False
         device = capture.CONFIG["devices"][0]
-        with patch.object(capture, "CaptureLog", return_value=stream), patch.object(capture, "run"), patch.object(capture, "native_receipt", side_effect=FileNotFoundError("no receipt")), patch.object(capture, "checked_screenshot") as pixels:
+        with patch.object(capture, "CaptureLog", return_value=stream), patch.object(capture, "run", return_value=str(self.directory)), patch.object(capture, "read_receipt", side_effect=FileNotFoundError("no receipt")), patch.object(capture, "checked_screenshot") as pixels:
             with self.assertRaisesRegex(RuntimeError, "Debug ASC_CAPTURE"):
                 capture.launch_screen("udid", "03-review", "/review", device)
             pixels.assert_not_called()
-        with patch.object(capture, "CaptureLog", return_value=stream), patch.object(capture, "run"), patch.object(capture, "native_receipt"), patch.object(capture, "checked_screenshot", return_value={"accepted": True}) as pixels:
+        with patch.object(capture, "CaptureLog", return_value=stream), patch.object(capture, "run", return_value=str(self.directory)), patch.object(capture, "read_receipt"), patch.object(capture, "checked_screenshot", return_value={"accepted": True}) as pixels:
             path, verification = capture.launch_screen("udid", "03-review", "/review", device)
             self.assertEqual(verification["readiness"], "receipt+pixels")
             self.assertTrue(pixels.call_args.kwargs["fallback"])
-        with patch.object(capture, "CaptureLog", return_value=stream), patch.object(capture, "run"), patch.object(capture, "native_receipt"), patch.object(capture, "checked_screenshot", side_effect=RuntimeError("blank/loading")):
+        with patch.object(capture, "CaptureLog", return_value=stream), patch.object(capture, "run", return_value=str(self.directory)), patch.object(capture, "read_receipt"), patch.object(capture, "checked_screenshot", side_effect=RuntimeError("blank/loading")):
             with self.assertRaisesRegex(RuntimeError, "blank/loading"):
                 capture.launch_screen("udid", "03-review", "/review", device)
         self.assertEqual(stream.close.call_count, 3)
@@ -309,7 +406,7 @@ class CaptureDiagnosticsTest(unittest.TestCase):
         with patch.object(capture.subprocess, "Popen", side_effect=OSError("stream spawn failed")):
             stream = capture.CaptureLog("udid", str(uuid.uuid4()))
         self.assertIn("stream spawn failed", stream.path.read_text())
-        with patch.object(capture.time, "monotonic", side_effect=[0, 0, 181]):
+        with patch.object(capture.time, "monotonic", side_effect=[0, 181]):
             self.assertFalse(stream.wait_ready("/review"))
         stream.close()
 

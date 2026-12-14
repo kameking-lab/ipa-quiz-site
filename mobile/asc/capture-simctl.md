@@ -64,10 +64,11 @@ process名（実行ファイルAppとbundle IDの相違）に依存しない。�
 補助コマンドは残り待機時間以下、最大3秒に制限し、timeout/非zeroは記録して待機を続ける。
 log stream起動失敗・途中終了も即停止せず、期限まで履歴取得と予備経路を待つ。
 
-ログが取れない場合、180秒待機後に `get_app_container ... data` で
-`Library/Caches/asc-capture-<UUID>.json` を読む。これはネイティブが各通知時にatomic保存する
-独立経路。今回のUUID・route・READY・detailの一致が必須。準備失敗・不一致・ファイル欠落は
-撮影候補として採用しない。ログの明示FAILEDも即停止する。
+ログ待機中も約2秒ごとに `Library/Caches/asc-capture-<UUID>.json` を確認する。
+保存先は `get_app_container ... data` で取得し、起動ごとに再利用する。ネイティブが各通知時に
+ファイルをアトミックに置き換える。未作成・STARTED・STATE の間は待機を続け、
+今回のUUID・route・READY・detailが一致したら直ちに2枚の画像検証に進む。
+FAILEDや不一致は撮影を中止する。待機期限までログが届かない場合も受領ファイルを最終確認する。
 
 全撮影で既存の固定sharp依存を使い原寸確認とピクセル統計を計算する。中央本文領域
 （左右5%、上12%、下10%を除外）を240×480に縮小し、暗色画素0.8%以上、標準偏差8以上、

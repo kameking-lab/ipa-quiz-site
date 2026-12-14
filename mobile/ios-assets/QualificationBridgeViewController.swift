@@ -293,6 +293,10 @@ enum ASCCaptureGate {
 #if ASC_CAPTURE && DEBUG && targetEnvironment(simulator)
 private final class ASCCapture {
     static let routes = ["/", "/ap", "/review", "/account/dashboard", "reminder"]
+    static let shotRoutes = [
+        "shot-01-explanation", "shot-02-listening", "shot-03-ai", "shot-04-free",
+        "shot-05-review", "shot-06-record", "shot-07-catalog"
+    ]
     static let request: (route: String, token: String)? = {
         let arguments = ProcessInfo.processInfo.arguments
         // simctl passes application arguments after the bundle ID: -key value.
@@ -305,7 +309,7 @@ private final class ASCCapture {
             return arguments[index + 1]
         }
         guard let route = value("-ascCaptureRoute"), let token = value("-ascCaptureToken") else { return nil }
-        guard ASCCapture.routes.contains(route), UUID(uuidString: token) != nil else { return nil }
+        guard ASCCapture.routes.contains(route) || ASCCapture.shotRoutes.contains(route), UUID(uuidString: token) != nil else { return nil }
         return (route, token)
     }()
     static var isActive: Bool { request != nil }
@@ -358,7 +362,7 @@ private final class ASCCapture {
             return
         }
         evaluating = true
-        if !navigated {
+        if !navigated && !Self.shotRoutes.contains(request.route) {
             // Wait for privacy blocking, public SDK config, React and actual
             // anonymous local history restoration before any online navigation.
             webView.evaluateJavaScript("location.origin === 'capacitor://localhost' && !!document.querySelector('#root main[data-mobile-ready=true]')") { [weak self] result, _ in
@@ -386,6 +390,10 @@ private final class ASCCapture {
                 self.finished = true
                 self.emit("READY", request.route)
                 self.timer?.invalidate()
+            } else if result as? String == "scene-failed" {
+                self.finished = true
+                self.emit("FAILED", "scene-failed")
+                self.timer?.invalidate()
             } else if self.ticks % 20 == 0 {
                 self.emit("STATE", (result as? String) ?? (error == nil ? "pending" : "javascript-error"))
             }
@@ -395,6 +403,14 @@ private final class ASCCapture {
     // ASC_CAPTURE_PAGE_SCRIPT: evaluated only by the gated simulator helper.
     static let pageScript = #"""
 const route = captureRequest.route;
+if (route.startsWith('shot-')) {
+  if (location.origin !== 'capacitor://localhost' || document.readyState !== 'complete') return 'waiting for local app';
+  const state = document.documentElement.dataset;
+  const scene = route.slice(5);
+  if (!state.scene) state.scene = scene;
+  if (state.failed || state.scene !== scene) return 'scene-failed';
+  return state.ready === scene ? 'ready' : 'waiting for scene';
+}
 const local = route === 'reminder';
 if (location.origin !== (local ? 'capacitor://localhost' : 'https://www.kakomon-ai.jp') ||
     (!local && location.pathname !== route)) return 'waiting for expected URL';

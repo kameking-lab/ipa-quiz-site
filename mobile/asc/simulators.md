@@ -91,6 +91,7 @@ SDKがあるだけでruntime導入済みとは扱わず、導入後も上記2つ
 ## Windows検証
 
 ```powershell
+python -m pip install -r mobile/asc/auth-requirements.txt -r mobile/asc/capture-requirements.txt
 python -m unittest discover -s mobile/scripts -p 'asc*test.py' -v
 python mobile/scripts/asc_validate.py
 bash -n mobile/scripts/asc_capture.sh
